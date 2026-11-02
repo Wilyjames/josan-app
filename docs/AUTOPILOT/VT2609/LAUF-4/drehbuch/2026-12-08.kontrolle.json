@@ -73,7 +73,7 @@
     "anker": [
      "erfahrung.lehre-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -221,7 +221,7 @@
     "anker": [
      "erfahrung.lehre-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -302,7 +302,7 @@
     "anker": [
      "erfahrung.lehre-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -408,7 +408,7 @@
     "anker": [
      "erfahrung.lehre-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -497,7 +497,7 @@
     "anker": [
      "erfahrung.festhalten-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
@@ -640,7 +640,7 @@
     "anker": [
      "erfahrung.festhalten-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
@@ -730,7 +730,7 @@
     "anker": [
      "erfahrung.festhalten-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
@@ -841,7 +841,7 @@
     "anker": [
      "erfahrung.festhalten-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
@@ -1270,7 +1270,7 @@
     "anker": [
      "erfahrung.lehre-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -1365,7 +1365,7 @@
     "anker": [
      "erfahrung.festhalten-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
@@ -1451,7 +1451,7 @@
     "anker": [
      "erfahrung.lehre-wiederoeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -3739,7 +3739,7 @@
     "anker": [
      "erfahrung.lehre-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -3817,7 +3817,7 @@
     "anker": [
      "erfahrung.festhalten-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
@@ -3941,7 +3941,7 @@
     "anker": [
      "erfahrung.lehre-wiederoeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -4078,7 +4078,7 @@
     "anker": [
      "erfahrung.lehre-wiederoeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -4237,7 +4237,7 @@
     "anker": [
      "erfahrung.lehre-wiederoeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -4319,7 +4319,7 @@
     "anker": [
      "erfahrung.lehre-wiederoeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -4425,7 +4425,7 @@
     "anker": [
      "erfahrung.lehre-wiederoeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -4956,7 +4956,7 @@
     "anker": [
      "erfahrung.lehre-wiederoeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
@@ -5030,7 +5030,7 @@
     "anker": [
      "erfahrung.festhalten-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"

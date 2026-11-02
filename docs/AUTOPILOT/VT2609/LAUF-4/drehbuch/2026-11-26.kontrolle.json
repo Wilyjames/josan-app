@@ -7346,7 +7346,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur der Administrator (Master) darf das.",
-    "quelle": "src/modules/demo/global.js:57"
+    "quelle": "src/modules/demo/global.js:58"
    },
    "lesen": [
     {
@@ -7368,7 +7368,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
-     "quelle": "src/modules/demo/global.js:57",
+     "quelle": "src/modules/demo/global.js:58",
      "sieht": false,
      "garde": "eigen"
     }
@@ -7670,7 +7670,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur der Administrator (Master) darf das.",
-    "quelle": "src/modules/demo/global.js:57"
+    "quelle": "src/modules/demo/global.js:58"
    },
    "lesen": [
     {
@@ -7692,7 +7692,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
-     "quelle": "src/modules/demo/global.js:57",
+     "quelle": "src/modules/demo/global.js:58",
      "sieht": false,
      "garde": "eigen"
     }
@@ -14505,7 +14505,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)",
-    "quelle": "src/modules/kraftstoff/repository.js:1212"
+    "quelle": "src/modules/kraftstoff/repository.js:1213"
    },
    "lesen": [
     {
@@ -14527,7 +14527,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)",
-     "quelle": "src/modules/kraftstoff/repository.js:1212",
+     "quelle": "src/modules/kraftstoff/repository.js:1213",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant la Bearbeitungs-Notiz, qui documente l'acceptation : sans notiz, refus"
     }
    ],
@@ -16302,7 +16302,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -16377,7 +16377,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -16476,7 +16476,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -16629,7 +16629,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -16709,7 +16709,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -16811,7 +16811,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -16971,7 +16971,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17054,7 +17054,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17161,7 +17161,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17313,7 +17313,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -17393,7 +17393,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -17495,7 +17495,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -17657,7 +17657,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -17740,7 +17740,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -17847,7 +17847,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -23186,7 +23186,7 @@
     "anker": [
      "material.baustellen-qr-sperren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:94 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
    }
   },
   {
@@ -23261,7 +23261,7 @@
     "anker": [
      "material.baustellen-qr-sperren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:94 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
    },
    "nach": [
     "2026-11-26|material|passage|baustellenQrRepository.baustellenQrEntziehen#kontrolle"
@@ -23359,7 +23359,7 @@
     "anker": [
      "material.baustellen-qr-sperren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:94 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
    },
    "nach": [
     "2026-11-26|material|passage|baustellenQrRepository.baustellenQrEntziehen#kontrolle"
@@ -23511,7 +23511,7 @@
     "anker": [
      "material.baustellen-qr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:56 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:67 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
    }
   },
   {
@@ -23586,7 +23586,7 @@
     "anker": [
      "material.baustellen-qr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:56 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:67 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
    },
    "nach": [
     "2026-11-26|material|passage|baustellenQrRepository.baustellenQrErzeugen#kontrolle"
@@ -23685,7 +23685,7 @@
     "anker": [
      "material.baustellen-qr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:56 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:67 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
    },
    "nach": [
     "2026-11-26|material|passage|baustellenQrRepository.baustellenQrErzeugen#kontrolle"
@@ -23768,7 +23768,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -23927,7 +23927,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -24018,7 +24018,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -24130,7 +24130,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -25049,7 +25049,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -25136,7 +25136,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -25237,7 +25237,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -25733,7 +25733,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1565 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1576 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -25886,7 +25886,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1565 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1576 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -25974,7 +25974,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1565 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1576 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -26083,7 +26083,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1565 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1576 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -29139,7 +29139,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur Geschäftsführung, Teamleitung, Qualitätsmanagement und Administration legen die Momentaufnahme an.",
-    "quelle": "src/modules/smart/bilanzRepository.js:32"
+    "quelle": "src/modules/smart/bilanzRepository.js:33"
    },
    "lesen": [
     {
@@ -29161,7 +29161,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung, Teamleitung, Qualitätsmanagement und Administration legen die Momentaufnahme an.",
-     "quelle": "src/modules/smart/bilanzRepository.js:32",
+     "quelle": "src/modules/smart/bilanzRepository.js:33",
      "sieht": true,
      "garde": "eigen"
     }
@@ -38769,7 +38769,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur Geschäftsführung, Teamleitung, Qualitätsmanagement und Administration legen die Momentaufnahme an.",
-    "quelle": "src/modules/smart/bilanzRepository.js:32"
+    "quelle": "src/modules/smart/bilanzRepository.js:33"
    },
    "lesen": [
     {
@@ -38791,7 +38791,7 @@
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung, Teamleitung, Qualitätsmanagement und Administration legen die Momentaufnahme an.",
-     "quelle": "src/modules/smart/bilanzRepository.js:32",
+     "quelle": "src/modules/smart/bilanzRepository.js:33",
      "halter": "master",
      "garde": "eigen"
     }
@@ -38842,7 +38842,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur der Administrator (Master) darf das.",
-    "quelle": "src/modules/demo/global.js:57"
+    "quelle": "src/modules/demo/global.js:58"
    },
    "lesen": [
     {
@@ -38864,7 +38864,7 @@
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
-     "quelle": "src/modules/demo/global.js:57",
+     "quelle": "src/modules/demo/global.js:58",
      "halter": "master",
      "garde": "eigen"
     }
@@ -38923,7 +38923,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur der Administrator (Master) darf das.",
-    "quelle": "src/modules/demo/global.js:57"
+    "quelle": "src/modules/demo/global.js:58"
    },
    "lesen": [
     {
@@ -38945,7 +38945,7 @@
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
-     "quelle": "src/modules/demo/global.js:57",
+     "quelle": "src/modules/demo/global.js:58",
      "halter": "master",
      "garde": "eigen"
     }
@@ -39589,7 +39589,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -39673,7 +39673,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -39765,7 +39765,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -39918,7 +39918,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/anschlaege/repository.js:355"
+    "quelle": "src/modules/anschlaege/repository.js:358"
    },
    "lesen": [
     {
@@ -39940,7 +39940,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/anschlaege/repository.js:355"
+     "quelle": "src/modules/anschlaege/repository.js:358"
     }
    ],
    "deckt": [
@@ -45711,7 +45711,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ablehnungsgrund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1526"
+    "quelle": "src/modules/kraftstoff/repository.js:1527"
    },
    "lesen": [
     {
@@ -45733,7 +45733,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ablehnungsgrund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1526"
+     "quelle": "src/modules/kraftstoff/repository.js:1527"
     }
    ],
    "deckt": [
@@ -46186,7 +46186,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Belegverlust ist bereits zurückgenommen",
-      "quelle": "src/modules/kraftstoff/repository.js:2171"
+      "quelle": "src/modules/kraftstoff/repository.js:2172"
      },
      "gelesen": "une seule reprise : une seule marque zurueckgenommenAm, une seule cloche au Mitarbeiter, une seule ligne belegverlust_zurueckgenommen au Verlauf ; le second appel lit la marque"
     },
@@ -46292,7 +46292,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1588"
+    "quelle": "src/modules/kraftstoff/repository.js:1589"
    },
    "lesen": [
     {
@@ -46314,7 +46314,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1588"
+     "quelle": "src/modules/kraftstoff/repository.js:1589"
     }
    ],
    "deckt": [
@@ -48948,7 +48948,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:686"
+    "quelle": "src/modules/lohn/buero.js:688"
    },
    "lesen": [
     {
@@ -48970,7 +48970,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:686"
+     "quelle": "src/modules/lohn/buero.js:688"
     }
    ],
    "deckt": [
@@ -49082,7 +49082,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Keine Kondition vorhanden",
-      "quelle": "src/modules/lohn/buero.js:691"
+      "quelle": "src/modules/lohn/buero.js:693"
      },
      "gelesen": "une seule ligne buero_kondition_entfernt ; la clé de m03 a disparu une seule fois, le second appel ne trouve plus rien"
     },
@@ -49272,7 +49272,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Kondition vorhanden",
-    "quelle": "src/modules/lohn/buero.js:691",
+    "quelle": "src/modules/lohn/buero.js:693",
     "werte": [
      {
       "was": "collision du magasin",
@@ -49312,7 +49312,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine Kondition vorhanden",
-     "quelle": "src/modules/lohn/buero.js:691",
+     "quelle": "src/modules/lohn/buero.js:693",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
@@ -53522,7 +53522,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1274 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1285 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -60124,7 +60124,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1588"
+    "quelle": "src/modules/kraftstoff/repository.js:1589"
    },
    "lesen": [
     {
@@ -60146,7 +60146,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1588"
+     "quelle": "src/modules/kraftstoff/repository.js:1589"
     }
    ],
    "deckt": [
@@ -66305,7 +66305,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -66396,7 +66396,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -66477,7 +66477,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -69367,7 +69367,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -69647,7 +69647,7 @@
     "anker": [
      "material.baustellen-qr-sperren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:94 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrEntziehen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › Neuen QR-Code erzeugen › Nur sperren »"
    },
    "nach": [
     "2026-11-26|material|passage|baustellenQrRepository.baustellenQrEntziehen#kontrolle"
@@ -69713,7 +69713,7 @@
     "anker": [
      "material.baustellen-qr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:56 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/BaustellenQr.jsx:67 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustellenQrRepository.baustellenQrErzeugen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Ausgabe-QR je Baustelle › QR-Code erzeugen / Neuen QR-Code erzeugen »"
    },
    "nach": [
     "2026-11-26|material|passage|baustellenQrRepository.baustellenQrErzeugen#kontrolle"
@@ -69778,7 +69778,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1565 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1576 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
