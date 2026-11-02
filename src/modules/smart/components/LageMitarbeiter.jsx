@@ -27,7 +27,7 @@
 import { tt } from "../../../i18n.js";
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 import { vorname } from "../../../lib/assistent/lesart.js";
-import { startTageszeit, startDatum, startNaechste, startMaKennzahlen, startStand } from "../../../lib/smart/startseite.js";
+import { startTageszeit, startDatum, startNaechste, startMaKennzahlen, startStand, startKw } from "../../../lib/smart/startseite.js";
 
 const MAX_PUNKTE = 3;
 
@@ -100,7 +100,7 @@ function Begruessung({ lage, name, jetzt, onPlan }) {
   return (
     <section className="start-held start-held-ma" data-anker="start.ma">
       <div className="start-held-text">
-        <p className="start-datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}</p>
+        <p className="start-datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}{startKw(zeit) ? <> · <b className="start-kw" data-anker="start.ma.kw">{startKw(zeit)}</b></> : null}</p>
         <h2 className="lage-gruss">{tt("Schön, dass du da bist")}{vn ? `, ${vn}` : ""}</h2>
         <p className="start-stand" data-anker="start.ma.stand"><span className="start-stand-punkt" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
       </div>

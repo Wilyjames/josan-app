@@ -20,6 +20,7 @@
 //  Ohne React und ohne DOM, damit eine Bank es ohne Browser lesen kann.
 // ============================================================
 import { KOMPASS_SCHWERPUNKT } from "../kompass.js";
+import { isoWeek } from "../dates.js";
 
 /** Wie viele Kacheln die Startseite zeigt (einstellbar). */
 export const START_KACHELN = 4;
@@ -76,6 +77,14 @@ export function startDatum(jetzt = new Date()) {
   if (!(jetzt instanceof Date) || Number.isNaN(jetzt.getTime())) return "";
   try { return jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }); }
   catch { return ""; }
+}
+
+/** Hotfix 02.11. (Inhaber) : « la KW affichée est toujours la KW actuelle » —
+ *  aus der Uhr (Berlin), nie aus einer gewählten Woche. */
+export function startKw(jetzt = new Date()) {
+  if (!(jetzt instanceof Date) || Number.isNaN(jetzt.getTime())) return "";
+  const kw = isoWeek(jetzt);
+  return Number.isFinite(kw) ? `KW ${kw}` : "";
 }
 
 /**
