@@ -2383,27 +2383,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .datei-vorschau-h>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .datei-vorschau-inhalt{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#F2F0EB;padding:12px;overflow:auto}
 .datei-vorschau-inhalt>img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
-/* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) — mise en page seulement : les
-   couleurs sont celles des classes du module (kpi, ln-card, wchip, chip-pick). */
-.lnz{display:flex;flex-direction:column;gap:12px;min-width:0}
-.lnz-ordnung{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.lnz-ordnung>select,.lnz-ordnung>div:not(.wm-head),.lnz-ordnung>.inp{flex:1 1 220px;min-width:0;margin:0}
-.lnz-menues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.lnz-menue-kopf{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lnz-menue-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:6px}
-.lnz-teile{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.lnz-zahl{min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;display:inline-grid;place-items:center;background:var(--flaeche-tief);font-size:var(--fs-xxs);font-weight:900;font-variant-numeric:tabular-nums}
-.chip-pick.on .lnz-zahl{background:rgba(255,255,255,.22)}
-.lnz-pfad{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lnz-pfad b{font-size:var(--fs-md)}
-.lnz-dateien{display:flex;flex-direction:column;gap:2px}
-@media(max-width:560px){.lnz .kpis{grid-template-columns:repeat(2,1fr)}}
-.lnz-werkzeuge{border-top:1px dashed var(--line, rgba(0,0,0,.12));padding-top:10px;display:flex;flex-direction:column;gap:8px}
-.pdf-scroll{overflow:auto;background:#F2F0EB;padding:8px;box-sizing:border-box}
-.pdf-seiten{display:flex;flex-direction:column;align-items:center;gap:10px}
-.pdf-seiten>img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.datei-vorschau-seiten{align-self:flex-start;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
-.datei-vorschau-seiten>img{display:block;width:100%;max-width:980px;height:auto;background:#fff;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
 .datei-vorschau-inhalt>iframe{width:100%;height:100%;border:0;border-radius:8px;background:#fff}
 .datei-mini-hinweis{width:min(560px,90%);min-height:310px;border:1px solid #D7C8A6;border-radius:18px;background:linear-gradient(145deg,#FFFCF5,#F2E8D4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:28px;box-sizing:border-box;color:#1A2738}
 .datei-mini-hinweis>span{font-size:72px}.datei-mini-hinweis>b{font-size:var(--fs-3xl);overflow-wrap:anywhere}.datei-mini-hinweis>p{margin:0;max-width:440px;font-weight:650}.datei-mini-hinweis>small{color:#706759}
