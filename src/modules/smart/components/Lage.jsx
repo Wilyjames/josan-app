@@ -25,7 +25,7 @@
 //  « Deine Aufträge an Josan ».
 // ============================================================
 import { useState } from "react";
-import { startKacheln, startDringend, startTageszeit, startDatum } from "../../../lib/smart/startseite.js";
+import { startKennzahlen, startKachelnOhne, startDringend, startTageszeit, startDatum, startStand } from "../../../lib/smart/startseite.js";
 import { tt } from "../../../i18n.js";
 import Kompass from "../../../components/Kompass.jsx";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
@@ -92,7 +92,10 @@ export default function Lage({
   const saetze = l.horizonte[horizont] || [];
   const zeit = jetzt ? new Date(jetzt) : new Date();
   const k = l.kompass || null;
-  const kacheln = startKacheln(k);
+  // Hotfix 02.11. (Inhaber) : oben die Zahlen, die für DIESES Profil zählen
+  // (Schwerpunkt des Kompass) ; die Kacheln tragen den Rest, ohne Doppel.
+  const kennzahlen = startKennzahlen(k, drole);
+  const kacheln = startKachelnOhne(k, kennzahlen);
   const dringend = startDringend(k);
   const offen = k && k.gelesen ? k.aufgaben.length : null;
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
@@ -103,13 +106,32 @@ export default function Lage({
           <p className="start-datum" data-anker="start.datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}</p>
           <h2 className="lage-gruss" data-anker="start.gruss">{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2>
           <p className="start-satz">{tt("Schön, dass du da bist. Hier ist dein Überblick.")}</p>
+          <p className="start-stand" data-anker="start.stand"><span className="start-stand-punkt" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
         </div>
         {l.gelesen ? (
-          <ul className="start-zahlen" data-anker="start.zahlen" aria-label={tt("Überblick")}>
-            {[[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"]].map(([h, w]) => (
-              <li key={h} className="start-zahl"><b className="start-zahl-n">{l.horizontZahlen[h]}</b><span className="start-zahl-w">{tt(w)}</span></li>))}
-            {offen !== null ? <li className="start-zahl"><b className="start-zahl-n">{offen}</b><span className="start-zahl-w">{tt("Offen")}</span></li> : null}
-          </ul>
+          <div className="start-kopf-zahlen">
+            {kennzahlen.length ? (
+              <ul className="start-kennzahlen" data-anker="start.kennzahlen" aria-label={tt("Wichtig für dich")}>
+                {kennzahlen.map((ka) => {
+                  const inhalt = (<>
+                    <b className="start-kennzahl-n">{ka.zahl}</b>
+                    <span className="start-kennzahl-w"><span aria-hidden="true">{ka.ic || "•"}</span> {tt(ka.text)}</span>
+                  </>);
+                  const cls = "start-kennzahl start-kennzahl-" + (ka.schwere || "info");
+                  return (<li key={ka.regel} className="start-kennzahl-li">
+                    {geh
+                      ? <button type="button" className={cls} data-anker="start.kennzahl" data-regel={ka.regel} onClick={() => geh(ka.erste)}>{inhalt}</button>
+                      : <div className={cls} data-anker="start.kennzahl" data-regel={ka.regel}>{inhalt}</div>}
+                  </li>);
+                })}
+              </ul>
+            ) : null}
+            <ul className={"start-zahlen" + (kennzahlen.length ? "" : " start-zahlen-gross")} data-anker="start.zahlen" aria-label={tt("Überblick")}>
+              {offen !== null ? <li className="start-zahl"><b className="start-zahl-n">{offen}</b><span className="start-zahl-w">{tt("Offen gesamt")}</span></li> : null}
+              <li className="start-zahl"><b className="start-zahl-n">{l.horizontZahlen[HORIZONT.HEUTE]}</b><span className="start-zahl-w">{tt("Fällig bis heute")}</span></li>
+              <li className="start-zahl"><b className="start-zahl-n">{l.horizontZahlen[HORIZONT.WOCHE]}</b><span className="start-zahl-w">{tt("Fällig in 6 Tagen")}</span></li>
+            </ul>
+          </div>
         ) : null}
       </header>
 
