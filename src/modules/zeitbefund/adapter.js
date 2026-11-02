@@ -347,6 +347,27 @@ function antragEintrag(a, t) {
     status: clean(a.status) || null, tag: t };
 }
 
+/** r35 · E9 — les Anträge tels que le MITARBEITER les lit (sa part,
+ *  `app_state_eigen_lesen`, migration 20261029180600) : le sien ENTIER, celui
+ *  d'un collègue réduit à {id, name, maId, von, bis, status} et `typ:
+ *  "abwesend"` — le motif (krank, urlaub…) d'un autre ne le regarde pas.
+ *  L'écran MA l'applique lui-même, pour que la vue empruntée (`viewAs`, la
+ *  Dispo qui lit TOUT) montre exactement ce que montre la session du MA.
+ *  Même clé que le serveur : `maId` s'il est posé, sinon le nom. Idempotent. */
+export function antraegeMaTeil(antraege, { maId = "", name = "" } = {}) {
+  if (!Array.isArray(antraege)) return antraege;
+  const id = clean(maId); const schl = name ? namensSchluessel(name) : "";
+  return antraege.map((a) => {
+    if (!a || typeof a !== "object") return a;
+    const aId = clean(a.maId);
+    const eigen = aId ? (!!id && aId === id) : (!!schl && namensSchluessel(a.name) === schl);
+    if (eigen) return a;
+    const r = {};
+    for (const k of ["id", "name", "maId", "von", "bis", "status"]) if (a[k] !== undefined) r[k] = a[k];
+    return { ...r, typ: "abwesend" };
+  });
+}
+
 /** L'absence approuvée d'une personne un jour donné — `null` quand le jour
  *  n'est pas connu (on ne répond pas « aucune » à une question qu'on n'a pas
  *  pu poser : [[ein-unbekanntes-als-tatsache-zeigen]]). Exportée pour Z3 : les
