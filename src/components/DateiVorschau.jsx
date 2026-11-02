@@ -6,6 +6,11 @@ import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
 import { downloadDataUrl } from "../lib/files.js";
 import { dataUrlZuBlob } from "../lib/data-url.js";
+import PdfSeiten from "./PdfSeiten.jsx";
+// 02.11.2026 · HOTFIX : le PDF est peint par pdf.js (`PdfSeiten`), plus par
+// le lecteur du navigateur dans un cadre — refusé en production par
+// `object-src 'none'`, absent de Chrome Android et de l'APK. Le cadre ne
+// reste qu'en secours. Le pourquoi au long : l'en-tête de PdfSeiten.jsx.
 
 function dateiTyp(file) {
   const typ = String((file && file.type) || "").toLowerCase();
@@ -47,6 +52,12 @@ export default function DateiVorschau({ file, name, onClose }) {
     return () => URL.revokeObjectURL(objektUrl);
   }, [objektUrl]);
 
+  const neuerTab = () => {
+    if (!objektUrl) return;
+    const w = window.open(objektUrl, "_blank");
+    if (!w) downloadDataUrl(titel, file.data);
+  };
+
   useEffect(() => {
     const taste = (e) => { if (e.key === "Escape") onClose && onClose(); };
     window.addEventListener("keydown", taste);
@@ -83,6 +94,11 @@ export default function DateiVorschau({ file, name, onClose }) {
         <div className="datei-vorschau-h">
           <b title={titel}>{titel}</b>
           <span className="grow" />
+          {istPdf && objektUrl && (
+            <button className="btn-ghost sm" data-anker="datei-vorschau-neuer-tab" onClick={neuerTab}>
+              ↗ {tt("In neuem Tab öffnen")}
+            </button>
+          )}
           <button className="btn-ghost sm" onClick={() => downloadDataUrl(titel, file.data)}>
             ⬇ {tt("Herunterladen")}
           </button>
@@ -99,7 +115,10 @@ export default function DateiVorschau({ file, name, onClose }) {
             </div>
           )}
           {istPdf && !objektUrl && <div className="datei-mini-hinweis"><span>⏳</span><b>{tt("PDF wird geladen …")}</b></div>}
-          {istPdf && objektUrl && <iframe src={objektUrl} title={titel} />}
+          {istPdf && objektUrl && (
+            <PdfSeiten data={file.data} titel={titel} className="datei-vorschau-seiten"
+              ersatz={<iframe src={objektUrl} title={titel} />} />
+          )}
           {!istBild && !istPdf && (
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">📄</span><div>{tt("Für diesen Dateityp ist keine Vorschau verfügbar.")}</div>

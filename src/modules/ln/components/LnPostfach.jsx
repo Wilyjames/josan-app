@@ -64,7 +64,7 @@
 //  `.lnp-`), jetons de P0, aucune couleur en dur, une colonne sous 390 px,
 //  cibles de 44 px, focus visible. Chaque texte passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { clean } from "../../../lib/format.js";
@@ -1178,10 +1178,10 @@ export default function LnPostfach({
           </div>
           {vorschau && vorschau.data
             ? <>
-              <object className="lnp-v-pdf" data={vorschau.data} type={vorschau.type || "application/pdf"}
-                aria-label={tt("Vorschau")}>
-                <p className="lnp-hinweis">{tt("Die Vorschau lässt sich hier nicht anzeigen.")}</p>
-              </object>
+              <div className="lnp-v-pdf pdf-scroll" aria-label={tt("Vorschau")}>{/^data:image\//.test(vorschau.data)
+                ? <img src={vorschau.data} alt={vorschau.name || tt("Vorschau")} style={{ width: "100%" }} />
+                : <PdfSeiten data={vorschau.data} titel={vorschau.name || tt("Leistungsnachweis")} breite={1000} />}
+              </div>
               <button type="button" className="btn-ghost" data-anker="ln-postfach.vorschau-laden"
                 onClick={() => downloadDataUrl(vorschau.name || "Leistungsnachweis", vorschau.data)}>
                 ⬇ {tt("Herunterladen")}
