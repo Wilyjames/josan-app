@@ -509,7 +509,7 @@ import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // besoin que de la FORME que la file unique sait lire.
 import { entscheidungsQuelleAbrechnung,
   wochenMitAbrechnung, istAbweichungFuerLohn } from "../modules/zeitbefund/abrechnung.js";
-import { zeitbefundAus } from "../modules/zeitbefund/adapter.js";
+import { zeitbefundAus, antraegeMaTeil } from "../modules/zeitbefund/adapter.js";
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
@@ -20811,7 +20811,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
         anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
         durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
-        antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
+        antraege={antraege!=null?antraegeMaTeil(antraege,{maId:me&&me.id,name}):null} conf={conf2!=null?conf2:null}
         klaerungen={zbKlaerungen}
         toast={toast}/>
     </div>}
