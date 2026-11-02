@@ -127,3 +127,36 @@ describe("⑤ der Schirm « Material je Baustelle »", () => {
     expect(SRC).toMatch(/darfSchreiben && \(\s*<button className="btn-ghost sm no-print" data-anker="material-sammel-ausgabe-baustelle"/);
   });
 });
+
+describe("⑥ die Bilanz einer Baustelle : zu geben, zurück, fehlt, defekt, Probleme", () => {
+  it("liest nur, was das Magazin trägt — je Baustelle, ohne Storno", async () => {
+    const { baustelleBilanz } = await import("../baustelleArtikelweise.js");
+    const ausgabe = [
+      { artikelId: "a", name: "Leitkegel", geplantJa: true, imBestand: true, noch: 6, imLager: 2 },
+      { artikelId: null, name: "Sonderbake", geplantJa: true, imBestand: false, noch: 2, imLager: 0 },
+      { artikelId: "b", name: "Bake", geplantJa: true, imBestand: true, noch: 0, imLager: 9 },
+    ];
+    const gruppe = { positionen: [{ artikelId: "b", name: "Bake", ueberfaellig: true, alterTage: 12, inPruefung: 1 }] };
+    const bewegungen = [
+      { typ: "rueckgabe", artikelId: "b", baustelle: "Speyer", menge: 1, zustand: "defekt", einheitNr: 3, ts: "2026-11-01T08:00:00Z" },
+      { typ: "rueckgabe", artikelId: "b", baustelle: "Speyer", menge: 1, zustand: "gebraucht" },
+      { typ: "schaden", artikelId: "a", baustelle: "Speyer", menge: 1 },
+      { typ: "verlust", artikelId: "a", baustelle: "Speyer", menge: 2 },
+      { typ: "verlust", artikelId: "a", baustelle: "Speyer", menge: 5, storniert: true },
+      { typ: "verlust", artikelId: "a", baustelle: "Mainz", menge: 1 },
+    ];
+    const meldungen = [{ baustelle: "speyer", artikelId: "a", person: "Timon" }, { baustelle: "Mainz", artikel: "x" }];
+    const b = baustelleBilanz({ baustelle: "Speyer", ausgabe, gruppe, bewegungen, meldungen, inventar: [{ id: "a", name: "Leitkegel" }, { id: "b", name: "Bake" }] });
+    expect(b.zaehler).toEqual({ zuGeben: 2, zurueck: 1, fehlt: 4, defekt: 2, probleme: 2 });
+    expect(b.fehlt.map((x) => x.art).sort()).toEqual(["bestand", "lager", "nichtErhalten", "verlust"]);
+    expect(b.fehlt.find((x) => x.art === "lager")).toMatchObject({ name: "Leitkegel", menge: 4 });
+    expect(b.defekt.map((x) => x.zustand).sort()).toEqual(["defekt", "schaden"]);
+    expect(b.probleme.map((x) => x.art)).toEqual(["ueberfaellig", "pruefung"]);
+  });
+  it("der Schirm zeigt die Zähler je Baustelle und die Liste beim Öffnen ; Meldungen über den einzigen Richter", () => {
+    const SRC = readFileSync(new URL("../components/MaterialBaustellen.jsx", import.meta.url), "utf8");
+    expect(SRC).toMatch(/data-anker="material-baustelle-bilanz-chips"/);
+    expect(SRC).toMatch(/data-anker="material-baustelle-bilanz"/);
+    expect(SRC).toMatch(/offeneMeldungen\(mat && mat\.nichtErhalten, bewegungen, \{ inventar \}\)/);
+  });
+});

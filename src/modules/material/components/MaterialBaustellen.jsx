@@ -34,7 +34,8 @@ import {
 } from "../baustellenSicht.js";
 // HOTFIX material-artikelweise (Inhaber 02.11.) — je Baustelle die geplanten Artikel, Ausgabe und Rückgabe Artikel für Artikel ; der QR gilt nur dem Artikel, der Scan ist Pflicht.
 import { planListeJeBaustelle, planListeFuer } from "../radarPlan.js";
-import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel } from "../baustelleArtikelweise.js";
+import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel, baustelleBilanz } from "../baustelleArtikelweise.js";
+import { offeneMeldungen } from "../nichterhalten.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
@@ -90,6 +91,8 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   const lager = useMemo(() => (inventar || []).map((a) => ({ a, frei: artikelStand(a, bewegungen, { verbrauch }).imLager }))
     .filter((x) => x.frei > 0).sort((x, y) => String(x.a.name).localeCompare(String(y.a.name), "de")), [inventar, bewegungen, verbrauch]);
   const freiJe = useMemo(() => new Map(lager.map(({ a, frei }) => [a.id, frei])), [lager]);
+  const meldungen = useMemo(() => offeneMeldungen(mat && mat.nichtErhalten, bewegungen, { inventar }) || [], [mat, bewegungen, inventar]);
+  const bilanzVon = (bs) => baustelleBilanz({ baustelle: bs, ausgabe: ausgabeVon(bs), gruppe: gruppeVon(bs), bewegungen, meldungen, inventar });
   const gruppeVon = (bs) => gruppenAlle.find((g) => normName(g.baustelle) === normName(bs)) || null;
   const ausgabeVon = (bs) => ausgabeListe({ planZeilen: planListeFuer(planListe, bs), gruppe: gruppeVon(bs), frei: freiJe,
     inventar, extra: extraJe[normName(bs)] || [] });
@@ -278,6 +281,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
               const istAuf = auf === k;
               const rueck = modus && modus.art === "rueckgabe" && normName(modus.bs) === k;
               const ausg = modus && modus.art === "ausgabe" && normName(modus.bs) === k;
+              const bil = bilanzVon(g.baustelle);
               return (
                 <div key={k} className={"kf-item " + (g.ueberfaellig ? "rot" : g.positionenOffen ? "orange" : "gruen")} data-anker="material-baustelle-gruppe" data-baustelle={g.baustelle}>
                   <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}>
@@ -287,6 +291,12 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       ? <span className="kf-chip grau" data-anker="material-baustelle-nur-plan">{planListeFuer(planListe, g.baustelle).length} {tt("Artikel geplant · noch nichts draußen")}</span>
                       : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")}>{g.positionenOffen} {tt("Position(en) offen")} · {zahlDe(g.mengeOffen)}</span>}
                     {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
+                    <span data-anker="material-baustelle-bilanz-chips" style={{ display: "contents" }}>
+                      {bil.zaehler.zuGeben > 0 && <span className="kf-chip blau">↗ {bil.zaehler.zuGeben} {tt("zu geben")}</span>}
+                      {bil.zaehler.fehlt > 0 && <span className="kf-chip rot">✖ {bil.zaehler.fehlt} {tt("fehlt")}</span>}
+                      {bil.zaehler.defekt > 0 && <span className="kf-chip orange">🔧 {bil.zaehler.defekt} {tt("defekt")}</span>}
+                      {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt("Problem(e)")}</span>}
+                    </span>
                     {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {tageText(g.aeltesteTage)}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}
                     <span className="grow" /><span className="kf-lt-akt no-print">
@@ -297,6 +307,16 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       <button className="btn-ghost sm no-print" data-anker="material-sammel-ausgabe-baustelle"
                         onClick={() => (ausg ? setModus(null) : oeffne(g.baustelle, "ausgabe"))}>↗ {tt("Ausgabe")}</button>)}</span>
                   </div>
+                  {istAuf && (bil.fehlt.length + bil.defekt.length + bil.probleme.length > 0) && (
+                    <div className="kf-item rot" data-anker="material-baustelle-bilanz" style={{ marginTop: 6 }}>
+                      <div className="kf-item-h"><b className="kf-item-t">{tt("Was auf dieser Baustelle nicht stimmt")}</b></div>
+                      {[["✖", "Fehlt", bil.fehlt], ["🔧", "Defekt", bil.defekt], ["❗", "Probleme", bil.probleme]].filter(([, , l]) => l.length).map(([ic, titel, l]) => (
+                        <div key={titel} style={{ marginTop: 4 }}><b>{ic} {tt(titel)} ({l.length})</b>
+                          <ul className="fns" style={{ margin: "2px 0 0 18px" }}>
+                            {l.slice(0, 12).map((x, i) => <li key={i}>{x.name}{x.menge ? ` · ${zahlDe(x.menge)}` : ""} — {tt(x.text)}{x.ts ? ` · ${berlinDatum(x.ts)}` : ""}</li>)}
+                            {l.length > 12 && <li>… {l.length - 12} {tt("weitere")}</li>}
+                          </ul></div>))}
+                    </div>)}
                   {(istAuf || rueck) && g.positionen.length > 0 && (
                     <div className="table-scroll tbl-karten" style={{ marginTop: 6 }}>
                       <table className="tbl"><thead><tr>

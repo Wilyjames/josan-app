@@ -96,3 +96,60 @@ export function scanZiel(artikelId, { ausgabe = [], gruppe = null } = {}) {
   const draussen = ((gruppe && gruppe.positionen) || []).some((p) => p.artikelId === artikelId);
   return { imPlan, draussen };
 }
+
+// ============================================================
+//  DIE BILANZ EINER BAUSTELLE (Inhaber 02.11. : « il doit savoir ce qui doit
+//  être donné, ce qui doit être retourné, ce qui manque, ce qui est
+//  défectueux, ce qui est problématique »).
+//
+//  Nichts Neues gespeichert : gelesen wird, was das Magazin schon trägt —
+//  Plan-Liste, offene Positionen, Rückgabe-Buchungen mit Zustand, Verlust-
+//  und Schaden-Buchungen, offene « Nicht erhalten »-Meldungen (`offeneMeldungen`,
+//  der einzige Richter). Rein, ohne Datum implizit.
+// ============================================================
+const echt = (b) => b && !b.storniert && !b.fehlgeschlagen && b.quelle !== "storno" && b.quelle !== "fehlschlag"
+  && !b.stornoVon && !b.fehlschlagVon;
+/** Rückgabe-Zustände, die ein Problem sind (gebraucht ist keins). */
+export const ZUSTAND_DEFEKT = Object.freeze(["defekt", "beschaedigt", "unvollstaendig"]);
+const ZUSTAND_WORT = { defekt: "defekt", beschaedigt: "beschädigt", unvollstaendig: "unvollständig" };
+
+/**
+ * @returns {{ zuGeben, zurueck, fehlt, defekt, probleme, zaehler }}
+ *  zuGeben  : Ausgabe-Zeilen mit noch > 0
+ *  zurueck  : offene Positionen (draußen)
+ *  fehlt    : [{ art, name, menge?, text }] — Lager reicht nicht, nicht im Bestand,
+ *             « nicht erhalten » gemeldet, als Verlust gebucht
+ *  defekt   : [{ name, menge, zustand, text, ts }] — Rückgabe defekt/beschädigt/unvollständig, Schaden
+ *  probleme : [{ art, name, text }] — überfällig, Rückgabe in Prüfung
+ */
+export function baustelleBilanz({ baustelle, ausgabe = [], gruppe = null, bewegungen = [], meldungen = [], inventar = [] } = {}) {
+  const k = normName(baustelle);
+  const name = new Map((inventar || []).map((a) => [a.id, a.name]));
+  const nameVon = (id, fallback) => name.get(id) || fallback || id || "—";
+  const zuGeben = ausgabe.filter((z) => z.geplantJa && z.noch > 0);
+  const zurueck = ((gruppe && gruppe.positionen) || []).slice();
+  const fehlt = [], defekt = [], probleme = [];
+  for (const z of ausgabe) {
+    if (!z.geplantJa || !(z.noch > 0)) continue;
+    if (!z.imBestand) fehlt.push({ art: "bestand", name: z.name, menge: z.noch, text: "nicht im Lagerbestand" });
+    else if (z.imLager < z.noch) fehlt.push({ art: "lager", name: z.name, menge: R2(z.noch - z.imLager), text: `im Lager nur ${z.imLager} von ${z.noch}` });
+  }
+  for (const m of meldungen || []) {
+    if (!m || normName(m.baustelle) !== k) continue;
+    fehlt.push({ art: "nichtErhalten", name: nameVon(m.artikelId, m.artikel), text: `nicht erhalten — gemeldet${m.person ? " von " + m.person : ""}` });
+  }
+  for (const b of bewegungen || []) {
+    if (!echt(b) || normName(b.baustelle) !== k) continue;
+    if (b.typ === "verlust") fehlt.push({ art: "verlust", name: nameVon(b.artikelId), menge: R2(b.menge), text: "als Verlust gebucht", ts: b.ts || null });
+    else if (b.typ === "schaden") defekt.push({ name: nameVon(b.artikelId), menge: R2(b.menge), zustand: "schaden", text: "Schaden gebucht", ts: b.ts || null });
+    else if (b.typ === "rueckgabe" && ZUSTAND_DEFEKT.includes(b.zustand))
+      defekt.push({ name: nameVon(b.artikelId), menge: R2(b.menge), zustand: b.zustand, text: `zurück ${ZUSTAND_WORT[b.zustand]}${b.einheitNr != null ? " #" + b.einheitNr : ""}`, ts: b.ts || null });
+  }
+  for (const p of zurueck) {
+    if (p.ueberfaellig) probleme.push({ art: "ueberfaellig", name: p.name, text: `Rückgabe überfällig${p.alterTage != null ? ` (seit ${p.alterTage} Tagen draußen)` : ""}` });
+    if (p.inPruefung > 0) probleme.push({ art: "pruefung", name: p.name, text: `${p.inPruefung} vom Mitarbeiter zurückgemeldet — wartet auf Prüfung` });
+  }
+  defekt.sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  return { zuGeben, zurueck, fehlt, defekt, probleme,
+    zaehler: { zuGeben: zuGeben.length, zurueck: zurueck.length, fehlt: fehlt.length, defekt: defekt.length, probleme: probleme.length } };
+}
