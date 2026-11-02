@@ -32,7 +32,7 @@ import {
   baustellenGruppen, baustellenZaehler, baustellenFiltern, navFilter,
   sammelRueckgabePlan, sammelAusgabePlan, sammelAusfuehren,
 } from "../baustellenSicht.js";
-// HOTFIX material-artikelweise (Inhaber 02.11.) — je Baustelle die geplanten Artikel, Ausgabe und Rückgabe Artikel für Artikel ; der QR gilt nur dem Artikel.
+// HOTFIX material-artikelweise (Inhaber 02.11.) — je Baustelle die geplanten Artikel, Ausgabe und Rückgabe Artikel für Artikel ; der QR gilt nur dem Artikel, der Scan ist Pflicht.
 import { planListeJeBaustelle, planListeFuer } from "../radarPlan.js";
 import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel } from "../baustelleArtikelweise.js";
 import MaterialScan from "./MaterialScan.jsx";
@@ -84,7 +84,8 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   const [extraJe, setExtraJe] = useState({});      // normName(Baustelle) → [artikelId] nicht geplant, aber gewählt/gescannt
   const [fokus, setFokus] = useState(null);         // zuletzt gescannter Artikel (Zeile hervorgehoben)
   const [scan, setScan] = useState(false);
-  const [zusatz, setZusatz] = useState("");
+  // Inhaber 02.11. : « le scan est obligatoire » — gebucht wird nur, was auf DIESER Baustelle gescannt ist.
+  const [gescanntJe, setGescanntJe] = useState({});  // normName(Baustelle)|art → { [artikelId]: [einheitNr…] }
 
   const lager = useMemo(() => (inventar || []).map((a) => ({ a, frei: artikelStand(a, bewegungen, { verbrauch }).imLager }))
     .filter((x) => x.frei > 0).sort((x, y) => String(x.a.name).localeCompare(String(y.a.name), "de")), [inventar, bewegungen, verbrauch]);
@@ -94,7 +95,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     inventar, extra: extraJe[normName(bs)] || [] });
 
   const oeffne = (bs, art) => {
-    setModus(art ? { bs, art } : null); setAuf(normName(bs)); setRw({}); setAw({}); setEmpf({ name: "", grund: "" }); setFokus(null); setZusatz("");
+    setModus(art ? { bs, art } : null); setAuf(normName(bs)); setRw({}); setAw({}); setEmpf({ name: "", grund: "" }); setFokus(null); setGescanntJe({});
   };
 
   const ergebnisMelden = (r, wort) => {
@@ -110,8 +111,11 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     const w = rw[p.artikelId];
     const v = w || { ok: p.frei };
     const defektNr = String((w && w.defektNr) || "").split(/[ ,;]+/).map(Number).filter((n) => p.einheiten.includes(n));
+    if (!istGescannt(g.baustelle, "rueckgabe", p.artikelId)) { toast && toast(tt("Erst den Artikel-QR scannen"), "warn"); return; }
+    const scanNr = ((gescanntJe[scanSchluessel(g.baustelle, "rueckgabe")] || {})[p.artikelId] || []).filter((n) => p.einheiten.includes(n));
     const auswahl = { [p.artikelId]: { ok: v.ok ?? 0, defekt: v.defekt ?? 0, fehlt: v.fehlt ?? 0,
-      einheiten: defektNr.length ? [...p.einheiten.filter((n) => !defektNr.includes(n)), ...defektNr] : undefined } };
+      einheiten: defektNr.length ? [...scanNr.filter((n) => !defektNr.includes(n)), ...p.einheiten.filter((n) => !defektNr.includes(n) && !scanNr.includes(n)), ...defektNr]
+        : scanNr.length ? [...scanNr, ...p.einheiten.filter((n) => !scanNr.includes(n))] : undefined } };
     const plan = sammelRueckgabePlan({ ...g, positionen: [p] }, auswahl, { wer });
     if (plan.fehler.length) { toast && toast(plan.fehler.map((x) => tt(x)).join(" · "), "err"); return; }
     if (!plan.buchungen.length) { toast && toast(tt("Nichts zurückzubuchen"), "warn"); return; }
@@ -119,11 +123,12 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     try {
       const r = await sammelAusfuehren(mat, plan);
       ergebnisMelden(r, "Rückgabe(n) gebucht");
-      if (!r.abgelehnt.length) setRw((x) => { const n = { ...x }; delete n[p.artikelId]; return n; });
+      if (!r.abgelehnt.length) { setRw((x) => { const n = { ...x }; delete n[p.artikelId]; return n; }); scanVergessen(g.baustelle, "rueckgabe", p.artikelId); }
     } finally { setBusy(false); }
   };
 
   const ausgabeArtikel = async (bs, z) => {
+    if (!istGescannt(bs, "ausgabe", z.artikelId)) { toast && toast(tt("Erst den Artikel-QR scannen"), "warn"); return; }
     const geplant = geplanteAuf(bs) || [];
     const name = clean(empf.name);
     const ma = (mitarbeiter || []).find((m) => normName(m.name) === normName(name));
@@ -137,12 +142,18 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     try {
       const r = await sammelAusfuehren(mat, plan);
       ergebnisMelden(r, "Ausgabe(n) gebucht");
-      if (!r.abgelehnt.length) setAw((x) => { const n = { ...x }; delete n[z.artikelId]; return n; });
+      if (!r.abgelehnt.length) { setAw((x) => { const n = { ...x }; delete n[z.artikelId]; return n; }); scanVergessen(bs, "ausgabe", z.artikelId); }
     } finally { setBusy(false); }
   };
 
-  // Der QR gilt dem ARTIKEL : gescannt, wird er in der Liste DIESER Baustelle gesucht.
-  const gescannt = (artikelId) => {
+  const scanSchluessel = (bs, art) => `${normName(bs)}|${art}`;
+  const istGescannt = (bs, art, artikelId) => !!(gescanntJe[scanSchluessel(bs, art)] || {})[artikelId];
+  const scanVergessen = (bs, art, artikelId) => setGescanntJe((x) => {
+    const sk = scanSchluessel(bs, art); const n = { ...(x[sk] || {}) }; delete n[artikelId]; return { ...x, [sk]: n };
+  });
+
+  // Der QR gilt dem ARTIKEL : gescannt, wird er in der Liste DIESER Baustelle gesucht und freigegeben.
+  const gescannt = (artikelId, einheitNr = null) => {
     setScan(false);
     if (!modus) return;
     const k = normName(modus.bs);
@@ -154,6 +165,20 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     if (modus.art === "ausgabe" && !ziel.imPlan) {
       setExtraJe((x) => ({ ...x, [k]: [...new Set([...(x[k] || []), artikelId])] }));
       toast && toast(`${(a && a.name) || tt("Artikel")}: ${tt("nicht für diese Baustelle geplant — zur Liste hinzugefügt")}`, "warn");
+    }
+    const sk = scanSchluessel(modus.bs, modus.art);
+    setGescanntJe((x) => {
+      const alt = (x[sk] || {})[artikelId] || [];
+      const nr = einheitNr != null && !alt.includes(Number(einheitNr)) ? [...alt, Number(einheitNr)] : alt;
+      return { ...x, [sk]: { ...(x[sk] || {}), [artikelId]: nr } };
+    });
+    if (modus.art === "rueckgabe" && einheitNr != null) {
+      const p = ((gruppeVon(modus.bs) || {}).positionen || []).find((x) => x.artikelId === artikelId);
+      if (p && p.einheiten.includes(Number(einheitNr))) {
+        const alt = (gescanntJe[sk] || {})[artikelId] || [];
+        const n = [...new Set([...alt, Number(einheitNr)])].length;
+        setRw((x) => ({ ...x, [artikelId]: { ...(x[artikelId] || {}), ok: n } }));
+      }
     }
     setFokus(artikelId);
     setTimeout(() => { try { const el = document.querySelector(`[data-artikel-zeile="${artikelId}"]`); el && el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* ohne DOM */ } }, 50);
@@ -170,14 +195,13 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     const nichtGeplant = clean(empf.name) && !geplant.some((n) => normName(n) === normName(empf.name));
     const liste = ausgabeVon(bs);
     const st = ausgabeStand(liste);
-    const k = normName(bs);
     return (
       <div className="kf-item blau" data-anker="material-sammel-ausgabe-formular" style={{ marginTop: 8 }}>
         <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}><b className="kf-item-t">↗ {tt("Ausgabe auf")} {bs}</b>
           {st.artikel > 0 && <span className={"kf-chip " + (st.fehlen ? "orange" : "gruen")} data-anker="material-ausgabe-stand">
             {st.fehlen ? `${st.fehlen} ${tt("von")} ${st.artikel} ${tt("Artikeln fehlen noch")}` : `✓ ${tt("alle geplanten Artikel draußen")}`}</span>}
           <span className="grow" />{scanKnopf()}</div>
-        <div className="hint">{tt("Alle Artikel, die laut Planung auf diese Baustelle müssen. Artikel für Artikel ausgeben — den Artikel-QR scannen oder in der Liste wählen.")}</div>
+        <div className="hint">{tt("Alle Artikel, die laut Planung auf diese Baustelle müssen. Artikel für Artikel: den Artikel-QR scannen, dann ausgeben. Ohne Scan keine Ausgabe.")}</div>
         <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
           <label className="lbl">{tt("Empfänger")}
             <JosanWahl className="inp sm w-kurz" value={empf.name} onChange={(e) => setEmpf((x) => ({ ...x, name: e.target.value }))}>
@@ -209,20 +233,15 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                     aria-label={tt("Menge") + " " + z.name}
                     onChange={(e) => setAw((x) => ({ ...x, [z.artikelId]: e.target.value }))} />}</td>
                 <td data-l="">{z.imBestand && (
-                  <button className="btn-prim sm" data-anker="material-artikel-ausgeben" disabled={busy || !(z.imLager > 0)}
-                    onClick={() => ausgabeArtikel(bs, z)}>↗ {tt("Ausgeben")}</button>)}</td>
+                  istGescannt(bs, "ausgabe", z.artikelId)
+                    ? <button className="btn-prim sm" data-anker="material-artikel-ausgeben" disabled={busy || !(z.imLager > 0)}
+                      onClick={() => ausgabeArtikel(bs, z)}>↗ {tt("Ausgeben")}</button>
+                    : <span className="kf-chip grau" data-anker="material-artikel-erst-scannen">📷 {tt("erst scannen")}</span>)}</td>
               </tr>))}
-            {!liste.length && <tr><td colSpan={7} className="fns">{tt("Für diese Baustelle ist kein Material geplant. Artikel-QR scannen oder unten einen Artikel wählen.")}</td></tr>}
+            {!liste.length && <tr><td colSpan={7} className="fns">{tt("Für diese Baustelle ist kein Material geplant. Ein nicht geplanter Artikel kommt nur per Artikel-QR-Scan dazu.")}</td></tr>}
           </tbody></table>
         </div>
         <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
-          <JosanWahl className="inp sm w-text" value={zusatz} aria-label={tt("Weiteren Artikel hinzufügen")} onChange={(e) => {
-            const id = e.target.value; setZusatz("");
-            if (id) { setExtraJe((x) => ({ ...x, [k]: [...new Set([...(x[k] || []), id])] })); setFokus(id); }
-          }}>
-            <option value="">{tt("+ Weiteren Artikel (nicht geplant) hinzufügen …")}</option>
-            {lager.filter(({ a }) => !liste.some((z) => z.artikelId === a.id)).map(({ a, frei }) => <option key={a.id} value={a.id}>{a.name} ({zahlDe(frei)})</option>)}
-          </JosanWahl>
           <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Schließen")}</button>
         </div>
       </div>);
@@ -306,8 +325,10 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                                       value={w.defektNr || ""} onChange={(e) => setzeRw(p.artikelId, "defektNr", e.target.value)} />)}</td>
                                 <td className="r" data-l={tt("fehlt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
                                   aria-label={tt("fehlt") + " " + p.name} value={w.fehlt ?? ""} onChange={(e) => setzeRw(p.artikelId, "fehlt", e.target.value)} /></td>
-                                <td data-l=""><button className="btn-prim sm" data-anker="material-artikel-zurueck" disabled={busy}
-                                  onClick={() => rueckgabeArtikel(g, p)}>↩ {tt("Zurück")}</button></td>
+                                <td data-l="">{istGescannt(g.baustelle, "rueckgabe", p.artikelId)
+                                  ? <button className="btn-prim sm" data-anker="material-artikel-zurueck" disabled={busy}
+                                    onClick={() => rueckgabeArtikel(g, p)}>↩ {tt("Zurück")}</button>
+                                  : <span className="kf-chip grau" data-anker="material-artikel-erst-scannen">📷 {tt("erst scannen")}</span>}</td>
                               </>}
                             </tr>);
                         })}
@@ -315,7 +336,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                     </div>)}
                   {rueck && (
                     <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
-                      <div className="hint">{tt("Alle Artikel, die auf dieser Baustelle draußen sind. Artikel für Artikel zurückbuchen — den Artikel-QR scannen oder in der Liste wählen. Vorgabe: alles ok; nur abtragen, was defekt ist oder fehlt (was fehlt, bleibt offen).")}</div>
+                      <div className="hint">{tt("Alle Artikel, die auf dieser Baustelle draußen sind. Artikel für Artikel: den Artikel-QR scannen, dann zurückbuchen. Ohne Scan keine Rückgabe. Vorgabe: alles ok; nur abtragen, was defekt ist oder fehlt (was fehlt, bleibt offen).")}</div>
                       {scanKnopf()}
                       <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Schließen")}</button>
                     </div>)}
@@ -328,7 +349,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                 </div>);
             })}
           </div>}
-        {scan && <MaterialScan inventar={inventar} toast={toast} onErkannt={(id) => gescannt(id)} onClose={() => setScan(false)} />}
+        {scan && <MaterialScan inventar={inventar} toast={toast} onErkannt={(id, nr) => gescannt(id, nr)} onClose={() => setScan(false)} />}
       </div>
     </section>
   );
