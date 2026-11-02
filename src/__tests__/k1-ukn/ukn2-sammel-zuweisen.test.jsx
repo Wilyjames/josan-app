@@ -14,7 +14,7 @@
 //  ④ Das Ziel des Hakens am Telefon (≤ 560 px) ist ≥ 44 px.
 // ============================================================
 /* global process */
-import { describe, it, expect, beforeEach, afterAll } from "vitest";
+import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
@@ -217,7 +217,14 @@ describe("UKN2 ③ · das MA-Telefon wird nie gezeigt", () => {
       expect(h, drole).not.toContain("geheim@ma.invalid");
       expect(h, drole + " : das Haus-☎ bleibt sichtbar").toContain("☎ 0000 HAUS");
     }
-    const n = renderToStaticMarkup(createElement(NeueAnfragen, { weeks: WEEKS, unterkuenfte: UK, mitarbeiter: MA, baustellenAdr: ADR, onOeffnen: () => {} }));
+    // `NeueAnfragen` zählt ab der LAUFENDEN KW (diese + 3) : die Uhr steht auf
+    // Mo 26.10.2026 (KW 44 der WEEKS), sonst fällt die Woche mit der Zeit heraus.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 9, 26, 10, 0, 0));
+    let n;
+    try {
+      n = renderToStaticMarkup(createElement(NeueAnfragen, { weeks: WEEKS, unterkuenfte: UK, mitarbeiter: MA, baustellenAdr: ADR, onOeffnen: () => {} }));
+    } finally { vi.useRealTimers(); }
     expect(n).toContain("P-UKN2-BILAL");
     expect(n).not.toContain("GEHEIM");
   });

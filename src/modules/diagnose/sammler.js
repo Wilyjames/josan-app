@@ -91,6 +91,12 @@ export const ERLAUBTE_PREFIXE = [
   // Mappe du jour, la file des gestes sans réseau et leur panier
   // (lib/geraete-schluessel.js, UNTERWEGS_*).
   "unterwegs:",           // le terrain sans réseau (concept LN digital §8)
+  // 02.11.2026 · r363.8 (33d658691, Treffpunkt als Karten-Link) — le cache local des
+  // liens-cartes courts résolus par le serveur (lib/kartenlink.js kurzLinkPunkt) : la clé
+  // est « geolink:<empreinte> » (cacheSchluessel, lib/geo.js ; le lien n'est jamais dans le
+  // nom, n°443), la valeur un simple { lat, lon }. Un cache de CET appareil, il se remplit de
+  // nouveau au premier appel manqué. La clé s'ajoute à la liste, jamais l'inverse.
+  "geolink:",             // cache local des liens-cartes courts déjà résolus
   // ============================================================
   //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR WILFRID SUR SON ÉCRAN :
   //  « 🟠 2 Schlüssel außerhalb des Schemas — josan:navigation,

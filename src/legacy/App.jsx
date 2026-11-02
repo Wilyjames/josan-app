@@ -509,7 +509,7 @@ import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // besoin que de la FORME que la file unique sait lire.
 import { entscheidungsQuelleAbrechnung,
   wochenMitAbrechnung, istAbweichungFuerLohn } from "../modules/zeitbefund/abrechnung.js";
-import { zeitbefundAus } from "../modules/zeitbefund/adapter.js";
+import { zeitbefundAus, antraegeMaTeil } from "../modules/zeitbefund/adapter.js";
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
@@ -19540,7 +19540,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
   // change, c'est l'écran sur lequel on ARRIVE — celui qui dit ce qui se passe
   // aujourd'hui, au lieu d'une semaine entière qu'il faut parcourir.
-  const[tab,setTab]=useState(MA_START_TAB);   // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : er landet auf seinem Plan (adresse.js MA_START_TAB) ; Heute bleibt einen Tipp daneben
+  const[tab,setTab]=useState(MA_START_TAB);const[,setMaUhr]=useState(0);useEffect(()=>{const t=setInterval(()=>setMaUhr(x=>x+1),60000);const sicht=()=>{if(typeof document!=="undefined"&&!document.hidden)setMaUhr(x=>x+1);};if(typeof document!=="undefined")document.addEventListener("visibilitychange",sicht);return()=>{clearInterval(t);if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sicht);};},[]);   // Hotfix 02.11. : sein Empfang rechnet jede Minute und beim Zurückkehren neu · r363.8 · MA-START-HEUTE (Auftrag Inhaber 02.11.) : er landet auf dem Empfang « heute » (adresse.js MA_START_TAB) ; der Plan bleibt einen Tipp daneben
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N6 — L'ONGLET DU MITARBEITER A UNE ADRESSE.
   //  (`/ma/<onglet>`, `lib/navigation/adresse.js`.) Le téléphone est son
@@ -20811,7 +20811,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
         anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
         durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
-        antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
+        antraege={antraege!=null?antraegeMaTeil(antraege,{maId:me&&me.id,name}):null} conf={conf2!=null?conf2:null}
         klaerungen={zbKlaerungen}
         toast={toast}/>
     </div>}

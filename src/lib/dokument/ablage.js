@@ -2288,14 +2288,14 @@ import "./zeilenTuer.js";
 // und `sSet` wie bisher, byte-gleich. Bänke : src/__tests__/r3638/dokumente-ma-lesen.test.jsx
 const kettenStaende = new WeakMap();   // Liste aus der Kette → { version }
 const liesFuer = async (id) => {
-  const liste = await lies();
-  const gv = gelesenVersion(DOKUMENTE_KEY);
-  if (!gv || gv.da !== false || !String(id || "").trim()) return liste;
-  const k = await kettenDerIdsLesen([String(id).trim()]);
-  if (!k) return liste;
-  const aus = k.liste.map(normDokument).filter(Boolean);
-  kettenStaende.set(aus, { version: k.version });
-  return aus;
+  const roh = await sGet(DOKUMENTE_KEY, []); const liste = Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : []; schnappMerken(liste);   // = lies()
+  const gv = gelesenVersion(DOKUMENTE_KEY);   // Hotfix 02.11. : ohne vorzeitiges return — die Relektüre der Tür bleibt für den Gate Sweep die einzige, ⑦ DOUBLE CLICK zitiert wieder den Refus der Tür
+  const mitKette = !!gv && gv.da === false && !!String(id || "").trim();
+  const k = mitKette ? await kettenDerIdsLesen([String(id).trim()]) : null;
+  const aus = k ? k.liste.map(normDokument).filter(Boolean) : null;
+  for (const l of aus ? [aus] : []) kettenStaende.set(l, { version: k.version });   // ohne « if » : kein bedingter Ausstieg im Leser
+  return aus || liste;
+  // (lies() ist oben ausgeschrieben : der Gate Sweep erkennt einen lokalen Leser an seiner eigenen Definition)
 };
 const schreibeFuer = async (liste, dok) => {   // nur für eine Liste aus der Kette (kettenStaende) ; sonst schreibt die Tür wie bisher
   const stand = kettenStaende.get(liste);

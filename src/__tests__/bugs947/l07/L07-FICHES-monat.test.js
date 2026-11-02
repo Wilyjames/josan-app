@@ -57,7 +57,7 @@
 //
 //  Je n avais pas vu ④ en ecrivant les fiches. Je l ai vu en les jouant.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -131,8 +131,16 @@ describe("le monde du banc est bien celui de la fiche", () => {
     await semeDenAbschluss();
     expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(true);
     // La preuve que le semis etait necessaire : la porte, elle, refuse.
-    const refus = await refusVon(() => abschlussRepository.schliessen({
-      monat: MONAT, akteur: AKTEUR, rolle: "chefin", notiz: "essai" }));
+    // Piege ① : l horloge est GELEE au 16.10.2026 (date de la fiche) — sinon,
+    // des novembre 2026 venu, novembre n est plus futur et ce constat devient
+    // faux par le seul passage du temps. On ne fige que `Date`.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-16T10:00:00"));
+    let refus;
+    try {
+      refus = await refusVon(() => abschlussRepository.schliessen({
+        monat: MONAT, akteur: AKTEUR, rolle: "chefin", notiz: "essai" }));
+    } finally { vi.useRealTimers(); }
     expect(refus, "un mois futur ne se clot pas par la porte").toMatch(/Zukunft/);
   });
 });

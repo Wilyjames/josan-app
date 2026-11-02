@@ -1772,7 +1772,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
-    "quelle": "src/lib/storage.js:329",
+    "quelle": "src/lib/storage.js:330",
     "werte": [
      {
       "was": "collision du magasin",
@@ -1812,7 +1812,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
-     "quelle": "src/lib/storage.js:329",
+     "quelle": "src/lib/storage.js:330",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
@@ -2240,7 +2240,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieses Dossier ist bereits geschlossen.",
-      "quelle": "src/lib/audit/nichtkonformitaeten.js:113"
+      "quelle": "src/lib/audit/nichtkonformitaeten.js:116"
      },
      "gelesen": "une seule clôture par dossier (abschluss posé une fois), une seule ligne nichtkonformitaet_geschlossen"
     },
@@ -2418,7 +2418,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieses Dossier ist bereits geschlossen.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:113",
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:116",
     "werte": [
      {
       "was": "collision du magasin",
@@ -2458,7 +2458,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieses Dossier ist bereits geschlossen.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:113",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:116",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
@@ -6744,7 +6744,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieses Dossier ist bereits geschlossen.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:113"
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:116"
    },
    "lesen": [
     {
@@ -6766,7 +6766,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Dieses Dossier ist bereits geschlossen.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:113",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:116",
      "erwartung": "R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE"
     }
    ],

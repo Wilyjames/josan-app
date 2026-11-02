@@ -996,8 +996,8 @@
           "modul": "components",
           "was": "RichtigstellungMarke — logHolen",
           "datei": "src/components/RichtigstellungMarke.jsx",
-          "zeile": 48,
-          "anker": "LOG_CACHE = verlaufListe"
+          "zeile": 50,
+          "anker": "LOG_CACHE = verlaufFuerMarke(verlaufListe)"
         },
         {
           "modul": "diagnose",

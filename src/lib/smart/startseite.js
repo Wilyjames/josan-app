@@ -19,6 +19,8 @@
 //   · Tageszeit-Zeichen und Datum für die Begrüßung.
 //  Ohne React und ohne DOM, damit eine Bank es ohne Browser lesen kann.
 // ============================================================
+import { KOMPASS_SCHWERPUNKT } from "../kompass.js";
+import { isoWeek } from "../dates.js";
 
 /** Wie viele Kacheln die Startseite zeigt (einstellbar). */
 export const START_KACHELN = 4;
@@ -77,6 +79,14 @@ export function startDatum(jetzt = new Date()) {
   catch { return ""; }
 }
 
+/** Hotfix 02.11. (Inhaber) : « la KW affichée est toujours la KW actuelle » —
+ *  aus der Uhr (Berlin), nie aus einer gewählten Woche. */
+export function startKw(jetzt = new Date()) {
+  if (!(jetzt instanceof Date) || Number.isNaN(jetzt.getTime())) return "";
+  const kw = isoWeek(jetzt);
+  return Number.isFinite(kw) ? `KW ${kw}` : "";
+}
+
 /**
  * Die nächste Schicht des Mitarbeiters, für seine Begrüßung : was
  * `lageMitarbeiter` schon aus `nextShifts` gelesen hat (`lage.naechste`).
@@ -97,4 +107,74 @@ export function startNaechste(lage, jetzt = new Date()) {
     uhrzeit: txt(n.uhrzeit) || null,
     heute: txt(n.tag) === heute,
   };
+}
+
+// ============================================================
+//  r363.8 · 02.11.2026 — HOTFIX EMPFANG : DIE ZAHLEN, DIE FÜR DIESES PROFIL
+//  ZÄHLEN. Inhaber, 02.11. : « c'est très beau, mais ça doit être plus
+//  imposant… et les chiffres doivent être vrais et s'actualiser » ; « les
+//  chiffres là doivent être des chiffres importants qui renseignent sur
+//  quelque chose de très wichtig selon le profil qui se connecte ».
+//
+//  NICHTS ERFUNDEN. Die Kennzahlen sind die offenen Aufgaben des Kompass je
+//  Regel, und zwar NUR die Regeln, die `KOMPASS_SCHWERPUNKT` für dieses
+//  Profil an die Spitze stellt (der Schwerpunkt des Berufs, §9 / SMART v1
+//  §5), in dieser Reihenfolge. Eine Regel ohne offene Aufgabe erscheint
+//  nicht : ein fehlender Eintrag ist kein gemessenes « 0 ». Profile ohne
+//  Schwerpunkt (oder ohne offenen Schwerpunkt-Punkt) bekommen keine
+//  Kennzahl — der Kopf zeigt dann groß, was offen und was fällig ist.
+// ============================================================
+/** Wie viele Kennzahlen der Kopf höchstens trägt (einstellbar). */
+export const START_KENNZAHLEN = 3;
+
+/**
+ * Die Kennzahlen des Profils : offene Aufgaben je Schwerpunkt-Regel.
+ * @returns [{ regel, ic, text, schwere, zahl, erste }] in der Reihenfolge des
+ *          Schwerpunkts ; leer, wenn nichts gelesen oder nichts offen ist.
+ */
+export function startKennzahlen(kompass, profil, max = START_KENNZAHLEN) {
+  const liste = KOMPASS_SCHWERPUNKT[txt(profil)];
+  if (!Array.isArray(liste) || !liste.length) return [];
+  const alle = startKacheln(kompass, Number.MAX_SAFE_INTEGER);
+  const je = new Map(alle.map((k) => [k.regel, k]));
+  return liste.map((r) => je.get(r)).filter(Boolean).slice(0, Math.max(0, max));
+}
+
+/** Die Kacheln OHNE die Regeln, die schon als Kennzahl oben stehen. */
+export function startKachelnOhne(kompass, ohne = [], max = START_KACHELN) {
+  const weg = new Set((ohne || []).map((k) => (k && typeof k === "object" ? k.regel : k)));
+  return startKacheln(kompass, Number.MAX_SAFE_INTEGER).filter((k) => !weg.has(k.regel)).slice(0, Math.max(0, max));
+}
+
+/** « Stand 10:42 » : wann die Zahlen zuletzt gerechnet wurden (Ortszeit). */
+export function startStand(jetzt = new Date()) {
+  const d = jetzt instanceof Date ? jetzt : new Date(jetzt);
+  if (Number.isNaN(d.getTime())) return "";
+  const p = (x) => String(x).padStart(2, "0");
+  return `${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/**
+ * Die Kennzahlen des Mitarbeiters, aus dem, was `lageMitarbeiter` gelesen hat :
+ * Schichten in den nächsten 7 Tagen, Nachweise, die in 30 Tagen ablaufen
+ * (« heute offen » trägt schon die Kachel « Heute zu tun »). Ein nicht
+ * gelesener Horizont liefert keine Zahl.
+ * @returns [{ id, zahl, wort, schwere }]
+ */
+export function startMaKennzahlen(lage) {
+  const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
+  const von = (id) => hz.find((h) => h && h.id === id) || null;
+  const gelesenH = (h) => !!(h && h.stand !== "nicht_gelesen");
+  const out = [];
+  const woche = von("woche");
+  if (gelesenH(woche)) {
+    const n = woche.schichten || 0;
+    out.push({ id: "woche", zahl: n, wort: n === 1 ? "Schicht in 7 Tagen" : "Schichten in 7 Tagen", schwere: "info" });
+  }
+  const monat = von("monat");
+  if (gelesenH(monat) && monat.nachweise && monat.nachweise.gelesen) {
+    const n = (monat.nachweise.liste || []).length;
+    if (n > 0) out.push({ id: "nachweise", zahl: n, wort: n === 1 ? "Nachweis läuft ab" : "Nachweise laufen ab", schwere: "rot" });
+  }
+  return out;
 }

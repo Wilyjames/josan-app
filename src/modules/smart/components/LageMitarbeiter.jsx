@@ -27,7 +27,7 @@
 import { tt } from "../../../i18n.js";
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 import { vorname } from "../../../lib/assistent/lesart.js";
-import { startTageszeit, startDatum, startNaechste } from "../../../lib/smart/startseite.js";
+import { startTageszeit, startDatum, startNaechste, startMaKennzahlen, startStand, startKw } from "../../../lib/smart/startseite.js";
 
 const MAX_PUNKTE = 3;
 
@@ -88,6 +88,7 @@ function Begruessung({ lage, name, jetzt, onPlan }) {
   const n = lage ? startNaechste(lage, zeit) : null;
   const h = lage && Array.isArray(lage.horizonte) ? lage.horizonte[0] : null;
   const planGelesen = !!(lage && lage.stand !== LAGE_STAND.NICHT_GELESEN);
+  const kennzahlen = planGelesen ? startMaKennzahlen(lage) : [];
   const naechsteInhalt = n ? (<>
     <span className="start-kachel-w">{tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}</span>
     <b className="start-naechste-ort">{n.baustelle || tt("Baustelle offen")}</b>
@@ -99,8 +100,9 @@ function Begruessung({ lage, name, jetzt, onPlan }) {
   return (
     <section className="start-held start-held-ma" data-anker="start.ma">
       <div className="start-held-text">
-        <p className="start-datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}</p>
+        <p className="start-datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}{startKw(zeit) ? <> · <b className="start-kw" data-anker="start.ma.kw">{startKw(zeit)}</b></> : null}</p>
         <h2 className="lage-gruss">{tt("Schön, dass du da bist")}{vn ? `, ${vn}` : ""}</h2>
+        <p className="start-stand" data-anker="start.ma.stand"><span className="start-stand-punkt" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
       </div>
       {planGelesen ? (
         <div className="start-ma-reihe">
@@ -117,6 +119,19 @@ function Begruessung({ lage, name, jetzt, onPlan }) {
             </div>
           ) : null}
         </div>
+      ) : null}
+      {/* Hotfix 02.11. (Inhaber) : die Zahlen, die für SEINE Arbeit zählen,
+          groß — nur was lageMitarbeiter gelesen hat. */}
+      {kennzahlen.length ? (
+        <ul className="start-kennzahlen start-kennzahlen-ma" data-anker="start.ma.kennzahlen" aria-label={tt("Wichtig für dich")}>
+          {kennzahlen.map((z) => (
+            <li key={z.id} className="start-kennzahl-li">
+              <div className={"start-kennzahl start-kennzahl-" + z.schwere} data-anker="start.ma.kennzahl" data-kennzahl={z.id}>
+                <b className="start-kennzahl-n">{z.zahl}</b>
+                <span className="start-kennzahl-w">{tt(z.wort)}</span>
+              </div>
+            </li>))}
+        </ul>
       ) : null}
     </section>
   );

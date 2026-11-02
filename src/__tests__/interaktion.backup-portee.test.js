@@ -183,7 +183,12 @@ describe("aucun magasin de module n'échappe à la sauvegarde", () => {
     // la relecture de sa copie serveur (data/kvLeseQuellen.js, coupée par défaut) et la carte
     // générée (lib/echtzeitKarte.js). On l'excuse seulement à ces conditions, et seulement ces
     // trois fichiers-là : un quatrième qui le cite (un écrivain) rougit ici.
-    const HORS_PHOTO = { "state:admin_reset_audit": ["data/kvLeseQuellen.js", "lib/echtzeitKarte.js", "lib/umzug/d9.js"] };
+    // 02.11.2026 — ZEILE-A (8aa8e5ac6, K1-BAU-ZEILE-A) a sorti la clé de la liste « bleibt BLOB »
+    // de lib/umzug/d9.js pour la poser dans lib/umzug/zeileA.js : un registre de DONNÉES PURES
+    // (aucun import, la gruppe "ws" + son Wächter-Bereich « ruf »), qui ne l'écrit pas — l'écriture
+    // reste celle de backup.js (zeileASchreiben de d9.js reçoit la clé, il ne la nomme pas). La carte
+    // régénérée (5db2c1ae5) ne la cite plus non plus. Les registres sont donc désormais ces deux-là.
+    const HORS_PHOTO = { "state:admin_reset_audit": ["data/kvLeseQuellen.js", "lib/umzug/zeileA.js"] };
     expect(lire("lib/backup.js"), "la clé d'audit vit dans backup.js")
       .toContain('export const ADMIN_RESET_AUDIT_KEY = "state:admin_reset_audit";');
     for (const [k, nur] of Object.entries(HORS_PHOTO)) {

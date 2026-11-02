@@ -31,7 +31,12 @@
 //  Bank : src/__tests__/k3-ma-start-plan.test.js ; scripts/r363/ma-start-plan-bank.mjs
 // ============================================================
 
-export const MA_START_REITER = "plan";
+// r363.8 · MA-START-HEUTE (Auftrag Inhaber 02.11.) : « le compte des
+// Mitarbeiter s'ouvre sur l'accueil » — der Start-Reiter ist wieder « heute »
+// (die Sakra-Mappe, der Empfang des Mitarbeiters). Der Plan bleibt einen Tipp
+// daneben, und ③ (die Baustelle des Tages in den Blick rollen) wirkt
+// unverändert, sobald er den Plan öffnet.
+export const MA_START_REITER = "heute";
 export const MA_START_ADRESSE = "/ma/" + MA_START_REITER;
 const WACHE_MS = 60000;
 
