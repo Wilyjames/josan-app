@@ -193,6 +193,12 @@ const DYNAMISCHE_STELLEN = [
   //  `zeitraumGemerkt` reçoivent la clé de `zeitraumMerkKey`, toujours sous
   //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
   "lib/dokument/zeitraumKette.js  key",
+  // 02.11.2026 (r363.8, 33d658691 — Treffpunkt als Karten-Link) : `kurzLinkPunkt`
+  //  lit et pose `key = await cacheSchluessel("geolink:", u)`, toujours
+  //  « geolink:<empreinte> » (le lien lui-même n'entre jamais dans le nom, n°443),
+  //  valeur { lat, lon } — préfixe « geolink: » inscrit le même jour dans
+  //  ERLAUBTE_PREFIXE (sammler.js) — lu, sain.
+  "lib/kartenlink.js  key",
   // 28.10.2026 (EXT-31, Audit P06, Schalter `v2:outbox_idb`) : `hooks.key` vaut
   //  AUSSTAND_KEY (« ausstand:schreiben »), `ziel` sa sauvegarde
   //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.

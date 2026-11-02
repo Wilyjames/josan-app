@@ -95,6 +95,8 @@ const INVENTAR = {
   "modules/verwaltung/components/VerwaltungBereich.jsx | Schulung": "FORMULAR — speichern : RUF (VerwaltungBereich.jsx:1519)",
   "modules/unterkunft/components/UnterkunftBedarf.jsx | Neue Unterkunft anlegen": "ZUSTAND — onNeu wechselt nur in die Sicht « Häuser » (UnterkunftBereich.jsx:359 : setFokusHaus(null) ; setSeg(\"haeuser\")) und legt nichts an ; die Bedarf-Sicht ist danach weg. Das Anlegen ist dort « Anlegen » (UnterkunftHaeuser.jsx:255). r363.6 UKN FEHLER 85, GRÜN K1-PRÜFER-R24 #43 6542961415",
   "modules/verwaltung/components/VerwaltungBereich.jsx | Typ": "FORMULAR — speichern : PORTE (Name eindeutig, verwaltung/logic.js:686, Porte serialisiert)",
+  "modules/erfahrung/components/ErfahrungAbschnitt.jsx | Lehre festhalten": "FORMULAR — « + Lehre festhalten » ist nur die <summary> der kompakten Karte (r3638 K1-BAU-MATUX), sichtbar nur mit darfFesthalten (darfSchreiben && onSchreiben, ErfahrungAbschnitt.jsx:397) ; sie klappt das Formular Festhalten auf und legt nichts an. Das Absenden « Lehre festhalten » : BUSY (disabled={laeuft}, setLaeuft(true) zu Beginn von speichern, ErfahrungAbschnitt.jsx:226/282) ; nach Erfolg wird der Text geleert (ZUSTAND)",
+  "modules/material/components/MaterialBaustellen.jsx | Weiteren Artikel (nicht geplant) hinzufügen …": "ZUSTAND — Platzhalter-Option einer Auswahl im Ausgabe-Formular (nur über die Knöpfe hinter darfSchreiben erreichbar, MaterialBaustellen.jsx:251/288) ; die Wahl fügt die Artikel-Id nur der lokalen Liste hinzu (new Set, ein zweites Mal ist derselbe Eintrag) und setzt die Auswahl zurück — kein Schreiben. Das Buchen ist « Ausgeben » : BUSY (disabled={busy}, setBusy(true), MaterialBaustellen.jsx:139/218)",
 };
 
 describe("K4-PLUS · Inventar der « + … »-Gesten", () => {
