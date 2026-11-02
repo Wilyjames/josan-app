@@ -7,6 +7,7 @@
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
+import PdfSeiten from "../../../components/PdfSeiten.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -830,9 +831,9 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                   bord de la palette, et une hauteur qui s'ouvre en svh. */}
               {ansicht.datei && (/^data:image\//.test(ansicht.datei.data || "")
                 ? <img className="dz-vorschau" src={ansicht.datei.data} alt={ansicht.dok.name} />
-                : <object className="dz-vorschau-pdf" data={ansicht.datei.data} type="application/pdf">
-                    <div className="hint">{tt("Vorschau nicht möglich — bitte herunterladen.")}</div>
-                  </object>)}
+                : <div className="dz-vorschau-pdf pdf-scroll">{/* 02.11.2026 · HOTFIX : `<object>` est refusé en prod (object-src 'none') — pdf.js peint les pages (PdfSeiten.jsx). */}
+                    <PdfSeiten data={ansicht.datei.data} titel={ansicht.dok.name} />
+                  </div>)}
               {/* WORTLAUT 455, LOT D — la fiche (§11) sous l'aperçu : origine,
                   versions, « qui s'en sert », liens clos, exigences couvertes. */}
               {!lz.lesung
