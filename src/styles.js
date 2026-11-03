@@ -2402,6 +2402,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .pdf-scroll{overflow:auto;background:#F2F0EB;padding:8px;box-sizing:border-box}
 .pdf-seiten{display:flex;flex-direction:column;align-items:center;gap:10px}
 .pdf-seiten>img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.dv-knopf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+@media(max-width:640px){.datei-vorschau-h{flex-wrap:wrap;row-gap:8px}.datei-vorschau-h>b{order:1;flex:1 1 calc(100% - 60px)}.datei-vorschau-h>.m-x{order:2}.datei-vorschau-h>.grow{display:none}.datei-vorschau-h>.dv-knopf{order:3;flex:1 1 auto;min-width:max-content;justify-content:center;min-height:44px}}
 .datei-vorschau-seiten{align-self:flex-start;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .datei-vorschau-seiten>img{display:block;width:100%;max-width:980px;height:auto;background:#fff;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
 .datei-vorschau-inhalt>iframe{width:100%;height:100%;border:0;border-radius:8px;background:#fff}
@@ -2412,7 +2414,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .datei-vorschau-h{border-color:#2D3948}
 [data-theme=dark] .datei-vorschau-inhalt{background:#0E151F}
 [data-theme=dark] .datei-mini-hinweis{background:linear-gradient(145deg,#1E2937,#121A25);border-color:#5B4824;color:#EAF0F6}.datei-mini-hinweis>small{color:#8D98A6}
-@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .btn-ghost{font-size:0}.datei-vorschau-h .btn-ghost:first-letter{font-size:var(--fs-xl)}}
+@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .dv-knopf{padding:6px 10px;gap:5px;font-size:var(--fs-xs)}.datei-vorschau-h .dv-knopf>span[aria-hidden]{font-size:var(--fs-lg)}.datei-vorschau-h>b{font-size:var(--fs-md)}}
 [data-theme=dark] .k2-span{background:#221D12;border-color:#4A3D22;color:#E4C98D}
 [data-theme=dark] .k2-mini{background:#222E3C;color:#E4C98D}
 [data-theme=dark] .k2-mini:hover{background:#2A3644}

@@ -37,8 +37,9 @@ const Q = vi.hoisted(() => ({ gelesen: [], viewports: [], absichten: [] }));
 // pdf.js, la VRAIE bibliothèque (build legacy, celle que node sait lire) :
 // seule la peinture est doublée, parce qu'il n'y a pas de canvas hors
 // navigateur. Le banc garde la trace des octets que pdf.js a reçus.
-vi.mock("pdfjs-dist", async () => {
-  const echt = await import("pdfjs-dist/legacy/build/pdf.mjs");
+// 03.11.2026 : `pdfjsLaden` charge la version legacy (polyfills) — c'est elle qu'on double.
+vi.mock("pdfjs-dist/legacy/build/pdf.mjs", async () => {
+  const echt = await vi.importActual("pdfjs-dist/legacy/build/pdf.mjs");
   return {
     GlobalWorkerOptions: {},
     getDocument: (opts) => {
@@ -61,7 +62,7 @@ vi.mock("pdfjs-dist", async () => {
     },
   };
 });
-vi.mock("pdfjs-dist/build/pdf.worker.min.mjs?url", () => ({ default: "pdf.worker.min.mjs" }));
+vi.mock("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url", () => ({ default: "pdf.worker.min.mjs" }));
 
 // L'arbre des modules se paie AVANT la montre (jspdf, pdf.js).
 await import("../dokument/pdf.js");
