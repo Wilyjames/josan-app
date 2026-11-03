@@ -121,7 +121,7 @@ export const ECHTZEIT_KARTE = {
   "state:statistik_entscheidungen": [["statistik"]],
   "state:statistik_wirtschaftregeln": [["statistik"]],
   "state:steuerfaelle": [["einsatzsteuerung"],["sonstige_antraege"]],
-  "state:tankbelegzuordnung": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["nichtkonformitaeten"],["sonstige_antraege"],["unterkunft"]],
+  "state:tankbelegzuordnung": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["eventlog"],["fuhrpark"],["kraftstoff"],["ln"],["nichtkonformitaeten"],["sonstige_antraege"],["unterkunft"]],
   "state:unterkunft": [["abschluss"],["chat-unread"],["durchfuehrung"],["kraftstoff"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
   "state:unterkunft:elmarke": [["unterkunft"]],
   "state:unterkunft_entscheidung_regeln": [["sonstige_antraege"],["unterkunft"],["verwaltung"]],

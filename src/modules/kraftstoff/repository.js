@@ -2457,7 +2457,15 @@ async function rpcLeitstand(name, params, uuidNoetig) {
   return data;
 }
 
-async function tablesFahrzeuge() {
+// 03.11.2026 (audit serveur) — LE VÉHICULE HORS SERVICE. L'enum public.fahrzeug_status
+// (20260717200000) : verfuegbar, unterwegs, werkstatt, stillgelegt. Le filtre demandait
+// « ausgemustert », valeur que la base ne connaît pas : 22P02 à chaque lecture dès
+// read_from.kraftstoff = tables (repli silencieux sur le KV). Aucun mapping
+// « ausgemustert » dans le code ; le chemin KV (fuhrpark/logic.js listeFuerAnfrage)
+// exclut « stillgelegt » — même règle ici.
+export const FAHRZEUG_AUSSER_DIENST = "stillgelegt";
+
+export async function tablesFahrzeuge() {
   const supabase = await sb();
   // Test final 09.08 — `tuev_bis` MANQUAIT à cette projection.
   //
@@ -2474,7 +2482,7 @@ async function tablesFahrzeuge() {
   // Kraftstoff, lui, ne recevait pas de quoi le dire.
   const { data, error } = await supabase.from("fahrzeuge")
     .select("id,kennzeichen,typ,verbrauch_l_100km,status,aktueller_mitarbeiter_id,tuev_bis")
-    .neq("status", "ausgemustert").order("kennzeichen");
+    .neq("status", FAHRZEUG_AUSSER_DIENST).order("kennzeichen");
   if (error) throw new Error("fahrzeuge: " + error.message);
   return (data || []).map((f) => ({
     id: f.id, kennzeichen: f.kennzeichen, typ: f.typ,

@@ -230,7 +230,8 @@ describe("⑦ K-1676 — l'entrée du seuil d'archive a un libellé, et le balay
     // ce banc garde est inchangé : la marque est posée dans la MÊME passe, par
     // un `sSet` direct sur la clef de la tranche, et jamais par un appel
     // récursif à `logEreignis`, qui se bloquerait sur le verrou `sSeriell`.
-    expect(V).toContain("const dazu = k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k);");
+    // perf-0311 (03.11) : la tranche ne se réécrit que si elle CHANGE (filtre des ids déjà archivés) — la marque reste dans la MÊME passe, par sSet direct
+    expect(V).toContain("const dazu = (k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k))");
     expect(V).toContain("await sSet(k, [...gelesen.get(k), ...dazu]);");
   });
 

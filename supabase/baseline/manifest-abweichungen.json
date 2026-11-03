@@ -13,42 +13,10 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
-    "20261103120600": [
-      "funktion:kollision_baustelle_nur_dieser_kasten(p_bst uuid, p_block uuid)",
-      "koerper:kollision_baustelle_nur_dieser_kasten(p_bst uuid, p_block uuid)",
-      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)"
-    ],
-    "20261103120700": [
-      "index:buero_konditionen_ma_idx",
-      "index:fahrgemeinschaft_fahrten_baustelle_id_fk_idx",
-      "index:fahrgemeinschaft_fahrten_fahrzeug_id_fk_idx",
-      "index:fahrgemeinschaft_vorschlaege_baustelle_id_fk_idx",
-      "index:fahrgemeinschaft_vorschlaege_fahrzeug_id_fk_idx",
-      "index:fahrgemeinschaften_baustelle_id_fk_idx",
-      "index:fahrgemeinschaften_fahrzeug_id_fk_idx",
-      "index:kosten_positionen_datei_id_fk_idx",
-      "index:kosten_positionen_ma_dokument_id_fk_idx",
-      "index:kosten_positionen_mitarbeiter_id_fk_idx",
-      "index:kosten_positionen_psa_bestellung_id_fk_idx",
-      "index:kraftstoff_anfragen_datei_id_fk_idx",
-      "index:kraftstoff_anfragen_fahrzeug_id_fk_idx",
-      "index:kraftstoff_anfragen_verbucht_bs_id_fk_idx",
-      "index:material_rueckgaben_baustelle_id_fk_idx",
-      "index:material_rueckgaben_bewegung_id_fk_idx",
-      "index:material_rueckgaben_mitarbeiter_id_fk_idx",
-      "index:notation_regeln_aktuell_idx",
-      "index:planungs_faelle_mitarbeiter_id_fk_idx",
-      "index:planungs_faelle_presence_id_fk_idx",
-      "index:planungs_faelle_woche_id_fk_idx",
-      "index:schicht_bestaetigungen_woche_id_fk_idx",
-      "index:zuweisungen_fahrzeug_id_fk_idx"
-    ],
-    "20261103140000": [
-      "funktion:dispo_praesenz_kanal_darf()",
-      "koerper:dispo_praesenz_kanal_darf()"
-    ],
-    "20261103140100": [
-      "koerper:dispo_verzeichnis_folgen()"
+    "20261103160000": [
+      "funktion:app_state_ma_tankbeleg_sicht(p_praefix text, p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_tankbeleg_sicht(p_praefix text, p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)"
     ]
   }
 }

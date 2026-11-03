@@ -1054,7 +1054,10 @@ function welt() {
  */
 async function journalFertig() {
   const { sSeriell } = await import("../storage.js");
-  const { EVENTLOG_KEY } = await import("../verlauf.js");
+  const { EVENTLOG_KEY, verlaufOffen } = await import("../verlauf.js");
+  // perf-0311 (03.11) : sans carte lue, la trace essaie d'abord la TABLE (elle fait foi), puis le KV en repli —
+  // elle arrive donc un peu plus tard dans la file ; on attend qu'aucune ne soit plus en route (borné à 3 s).
+  for (let i = 0; i < 300 && verlaufOffen().length; i++) await new Promise((ok) => setTimeout(ok, 10));
   await sSeriell(EVENTLOG_KEY, async () => null);
   await sSeriell(EVENTLOG_KEY, async () => null);
 }
@@ -1149,7 +1152,12 @@ describe("CHAÎNE · §3.3 — la libération passe la porte, et une correction 
     const verlauf = W.lies("state:eventlog") || [];
     const codes = verlauf.map((v) => v.aktion);
     expect(codes).toContain("ausgangsdokument_freigegeben");
-    expect(codes).toContain("ausgangsdokument_freigabe_zurueck");
+    // perf-0311 (03.11) : une trace refusée par la table (ce banc n'a ni session ni porte) n'est jamais perdue —
+    // elle reste dans la file du journal (r35, Entscheid a) jusqu'au rejeu. Le Verlauf la nomme : écrite, ou en route.
+    let spaeter = codes;
+    for (let i = 0; i < 500 && !spaeter.includes("ausgangsdokument_freigabe_zurueck"); i++) { await new Promise((ok) => setTimeout(ok, 10)); spaeter = (W.lies("state:eventlog") || []).map((v) => v.aktion); }
+    const { verlaufOffen } = await import("../verlauf.js");
+    expect([...spaeter, ...verlaufOffen().map((e) => e.aktion)]).toContain("ausgangsdokument_freigabe_zurueck");
   });
 
   it("une Checkliste n'est pas un Leistungsnachweis : la libération du LN ne s'y applique pas", async () => {

@@ -65,12 +65,21 @@ describe("state:tankbelegzuordnung (le cas du Befund)", () => {
   it("son Beleg : passe (belegEinreichen → zuordnungAendern)", async () => {
     ok(await aendern(db, "anna", K, (z) => ({ ...z, "bl-a": { ziele: [{ baustelleKey: "KW43|0" }], modus: "manuell", von: "Anna Arndt" } })));
   });
-  it("le Beleg d'un autre : refusé, en ajout comme en retrait", async () => {
+  // 03.11.2026 (20261103160000) : la ligne est cachée au MA, il lit SA part (ses Belege) et
+  // écrit par app_state_eigen_schreiben. L'entrée d'un autre, il ne la voit plus : la poser
+  // reste refusé (trg_15) ; la « retirer » ou tout remplacer ne l'atteint pas — elle reste.
+  it("le Beleg d'un autre : refusé en ajout ; hors de sa vue, il ne se retire pas", async () => {
+    const fremd = (await lesen(db, K)).value["bl-b"];
+    expect(Object.keys((await eigenLesen(db, "anna", K)).value), "sa part : ses Belege").toEqual(["bl-a"]);
     nein(await aendern(db, "anna", K, (z) => ({ ...z, "bl-b": { baustelleKey: "KW43|0" } })));
-    nein(await aendern(db, "anna", K, (z) => { delete z["bl-b"]; return z; }));
+    await aendern(db, "anna", K, (z) => { delete z["bl-b"]; return z; });
+    expect((await lesen(db, K)).value["bl-b"]).toEqual(fremd);
   });
-  it("Ganz-Ersetzen : refusé ; la carte est intacte", async () => {
-    nein(await upsert(db, "anna", K, {}));
+  it("Ganz-Ersetzen : l'entrée étrangère est intacte", async () => {
+    const fremd = (await lesen(db, K)).value["bl-b"];
+    await upsert(db, "anna", K, {});
+    expect((await lesen(db, K)).value["bl-b"]).toEqual(fremd);
+    ok(await aendern(db, "anna", K, (z) => ({ ...z, "bl-a": { ziele: [{ baustelleKey: "KW43|0" }], modus: "manuell", von: "Anna Arndt" } })));
     expect(Object.keys((await lesen(db, K)).value).sort()).toEqual(["bl-a", "bl-b"]);
   });
   it("la Dispo (Kraftstoff, LN) n'est pas jugée ici", async () => {
@@ -350,7 +359,7 @@ describe("garde-fous généraux", () => {
 
 describe("ROUGE sans la migration", () => {
   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
-    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql"] });   // 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql", "20261103160000_kraftstoff_lesematrix_luecken.sql"] });   // 03.11.2026 : + 160000 (cache la ligne au MA : sans elle, le rouge d'avant reste mesurable). 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
     try {
       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);
