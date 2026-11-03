@@ -996,6 +996,7 @@ export const AKTION_LABEL = {
   zugang_eingeladen: "Zugang eingeladen",
   zugang_geloescht: "Zugang gelöscht",
   zuordnung_angelegt: "Zuordnung angelegt",
+  zuordnung_nach_protokoll_offen: "Zuordnung nach Protokoll offen",
   zuordnung_beendet: "Zuordnung beendet",
   zuordnung_geaendert: "Zuordnung geändert",
   zuordnung_mit_hinweis: "Zuordnung mit Hinweis",

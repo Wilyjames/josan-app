@@ -4284,7 +4284,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    (« enleve le Aa »). Il se distingue donc par son liseré doré, et il porte
    la fonte qu'il propose : App.jsx ecrit le selecteur DANS la police choisie
    et chaque option dans la sienne. Aucune ligne de plus au pied. */
-.schrift-sel{border-color:rgba(255,255,255,.1)!important;color:#E7DCC2!important;
+.schrift-sel{border-color:rgba(194,154,75,.38)!important;color:#E7DCC2!important;
   background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0))!important}
 .schrift-sel:hover,.schrift-sel:focus{border-color:rgba(194,154,75,.45)!important;
   color:#F2E3BE!important;
