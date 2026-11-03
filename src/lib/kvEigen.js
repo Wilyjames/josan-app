@@ -58,12 +58,26 @@ export function eigenGedaechtnis() {
 
 /** Lit la part. Rend `{ value, version, da: true }` ou `null` (clé sans part,
  *  absente, RPC pas encore posée). Une erreur réelle remonte telle quelle. */
-export async function eigenLesen(client, key, { abbruch = (q) => q, mitStatus = (e) => e } = {}) {
+export async function eigenLesen(client, key, { abbruch = (q) => q, mitStatus = (e) => e, teilen = null } = {}) {
   if (!eigenSchluessel(key) || !client || typeof client.rpc !== "function") return null;
-  const { data, error, status } = await abbruch(client.rpc("app_state_eigen_lesen", { p_key: key }));
-  if (error) { if (OHNE_RPC(error, status)) return null; throw mitStatus(error, status); }
-  return teilAusAntwort(key, data);
+  // LOT C (03.11.2026) : dieselbe Part, die für DASSELBE Konto gerade unterwegs ist, wird nicht
+  // ein zweites Mal gelesen — der zweite Leser wartet auf die laufende Antwort (nichts wird
+  // gemerkt : ist sie da, liest der nächste wieder). Nur mit `teilen` = Konto und ohne eigenen
+  // Abbruch (der Aufrufer entscheidet) ; ein anderes Konto teilt nie.
+  const unterwegs = teilen ? UNTERWEGS.get(client) || new Map() : null;
+  const merk = teilen ? String(teilen) + "|" + key : null;
+  if (unterwegs && unterwegs.has(merk)) return unterwegs.get(merk);
+  const lauf = (async () => {
+    const { data, error, status } = await abbruch(client.rpc("app_state_eigen_lesen", { p_key: key }));
+    if (error) { if (OHNE_RPC(error, status)) return null; throw mitStatus(error, status); }
+    return teilAusAntwort(key, data);
+  })();
+  if (!unterwegs) return lauf;
+  UNTERWEGS.set(client, unterwegs);
+  unterwegs.set(merk, lauf);
+  try { return await lauf; } finally { if (unterwegs.get(merk) === lauf) unterwegs.delete(merk); }
 }
+const UNTERWEGS = new WeakMap();
 function teilAusAntwort(key, data) {
   if (!data || data.value == null) return null;
   if (data.quelle_fehlt) quelleFehltMelden(key); else quelleWiederDa(key);
