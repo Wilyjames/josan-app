@@ -2383,6 +2383,23 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .datei-vorschau-h>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .datei-vorschau-inhalt{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#F2F0EB;padding:12px;overflow:auto}
 .datei-vorschau-inhalt>img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+/* 03.11.2026 · LN — die fünf Bereiche (LnBereiche.jsx) über dem Reiterband ;
+   das Band zeigt nur die Reiter des gewählten Bereichs. Farben : ln-card. */
+.ln-bereiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:4px 0 10px}
+.ln-bereich{font:inherit;color:inherit;text-align:left;cursor:pointer;gap:4px;transition:box-shadow .15s,border-color .15s,transform .15s}
+.ln-bereich:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
+.ln-bereich:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.ln-bereich.an{box-shadow:var(--sh-2);background:linear-gradient(180deg,var(--akzent-weich,#F6EFDD),var(--flaeche,#fff) 70%)}
+.ln-bereich-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ln-bereich-kopf .ln-bereich-zahl{margin-left:auto}
+.ln-bereich-unter{margin:0}
+.ln-bereich-reiter{font-size:var(--fs-xxs);color:var(--tx-muted);letter-spacing:.02em}
+.plan-toolbar[data-ln-gruppe="eingang"] .ln-reiter>button[data-gruppe]:not([data-gruppe="eingang"]),
+.plan-toolbar[data-ln-gruppe="zuordnung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="zuordnung"]),
+.plan-toolbar[data-ln-gruppe="vorbereitung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="vorbereitung"]),
+.plan-toolbar[data-ln-gruppe="abrechnung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="abrechnung"]),
+.plan-toolbar[data-ln-gruppe="archiv"] .ln-reiter>button[data-gruppe]:not([data-gruppe="archiv"]){display:none}
+@media(max-width:560px){.ln-bereiche{grid-template-columns:1fr 1fr}.ln-bereich-unter{display:none}}
 /* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) — mise en page seulement : les
    couleurs sont celles des classes du module (kpi, ln-card, wchip, chip-pick). */
 .lnz{display:flex;flex-direction:column;gap:12px;min-width:0}
