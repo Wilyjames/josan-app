@@ -36,7 +36,7 @@
 // (die Sakra-Mappe, der Empfang des Mitarbeiters). Der Plan bleibt einen Tipp
 // daneben, und ③ (die Baustelle des Tages in den Blick rollen) wirkt
 // unverändert, sobald er den Plan öffnet.
-export const MA_START_REITER = "heute";
+export const MA_START_REITER = "plan";   // 03.11.2026 (Inhaber) : « quand le collaborateur ouvre l'application, il doit directement tomber sur son planning » — wieder der Plan (r363.2), Heute bleibt einen Tipp daneben
 export const MA_START_ADRESSE = "/ma/" + MA_START_REITER;
 const WACHE_MS = 60000;
 

@@ -26,7 +26,7 @@ describe("① MA landet auf Plan", () => {
     const { MA_START_TAB, MA_ADRESS_TABS } = await import("../lib/navigation/adresse.js");
     const { MA_START_REITER } = await import("../ma/maSchale.js");
     const plan = await import("../lib/maStartPlan.js");
-    expect(MA_START_TAB).toBe("heute");
+    expect(MA_START_TAB).toBe("plan");   // 03.11. (Inhaber) : die App öffnet wieder auf dem Plan
     expect(MA_START_REITER).toBe(MA_START_TAB);
     expect(plan.MA_START_REITER).toBe(MA_START_TAB);
     expect(MA_ADRESS_TABS).toContain(MA_START_TAB);
