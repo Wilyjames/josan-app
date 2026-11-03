@@ -139,8 +139,9 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
     //  ouvrait UNE des deux, parce que l'autre suffisait à satisfaire le
     //  motif. Une porte sur deux ouverte, c'est la porte ouverte.
     const portes = (APP.match(/busy=\{bstBusy\|\|nurLesen\|\|!wocheFreigegeben\}/g) || []).length;
-    expect(portes, "les DEUX portes de Bestätigung (la Schicht et la semaine entière) "
-      + "se ferment avec la permission — pas une seule").toBe(2);
+    // 03.11.2026 : une TROISIÈME porte, le bouton de « Deine Woche » (MA-Woche, même geste wocheOk) — fermée pareil
+    expect(portes, "les TROIS portes de Bestätigung (la Schicht, la semaine entière, « Deine Woche ») "
+      + "se ferment avec la permission — pas une seule").toBe(3);
     expect(APP, "et aucune ne reste sur l'ancien gabarit, qui ne lisait pas la permission")
       .not.toMatch(/busy=\{bstBusy\|\|nurLesen\}/);
   });

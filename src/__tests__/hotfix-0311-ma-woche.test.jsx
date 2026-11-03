@@ -38,6 +38,14 @@ describe("② die nächste Aktion", () => {
     expect(naechsteAktion({ alleGruen: true, schichten: 2 })).toMatchObject({ art: "ok", knopf: null });
     expect(naechsteAktion({ schichten: 0 })).toMatchObject({ art: "leer" });
   });
+  it("Inhaber 03.11. : « on ne doit pas pouvoir confirmer un planning qui est déjà dans le passé » — vorbei : kein Knopf", () => {
+    expect(naechsteAktion({ schichten: 3, vorbei: 2 })).toMatchObject({ art: "vorbei", knopf: null, text: "Vorbei — die Einsatzleitung bestätigt" });
+    expect(naechsteAktion({ schichten: 3, faellige: 1, vorbei: 2 })).toMatchObject({ art: "bestaetigen", anzahl: 1 });
+    // im Plan : nur beantwortbare geänderte Schichten laden ein (Kalender UND Leiste unten), vorbei wird gezählt
+    expect(MAPLAN).toMatch(/geaenderte:best\.geaenderte\.filter\(e=>selbstAntwortErlaubt\(e,week\.monday\)\)\.length/);
+    expect(MAPLAN).toMatch(/vorbei:best\.offene\.filter\(e=>!selbstAntwortErlaubt\(e,week\.monday\)\)\.length/);
+    expect(MAPLAN).toMatch(/if\(best\.geaenderte\.some\(e=>selbstAntwortErlaubt\(e,week\.monday\)\)\)return<div className="cbar-hint">/);
+  });
   it("startZeit", () => {
     expect(startZeit("07:00-19:00")).toBe("07:00");
     expect(startZeit("7.30 – 16:00")).toBe("07:30");
@@ -73,7 +81,7 @@ describe("③ der Kalender", () => {
     expect(i).toBeGreaterThan(MAPLAN.indexOf("<WeekPicker "));
     expect(i).toBeLessThan(MAPLAN.indexOf('className={"next-card '));
     expect(MAPLAN).toMatch(/onAktion=\{akt\.art==="bestaetigen"\?wocheOk/);
-    expect(MAPLAN).toMatch(/busy=\{bstBusy\|\|nurLesen\}/);
+    expect(MAPLAN).toMatch(/busy=\{bstBusy\|\|nurLesen\|\|!wocheFreigegeben\}/);
   });
   it("die Feuille ist geladen", () => {
     for (const k of [".mwk{", ".mwk-tage{", ".mwk-cta{", ".mwk-punkt.ok{"]) expect(css).toContain(k);

@@ -47,7 +47,7 @@ export const MA_WOCHE_CSS = `
 .mwk-aktion-text small{font-size:var(--t-mikro);color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mwk-zeichen{flex:0 0 auto;width:8px;height:8px;border-radius:var(--r-voll);background:var(--st-neutral)}
 .mwk-zeichen.bestaetigen{background:var(--akzent);box-shadow:0 0 0 4px color-mix(in srgb,var(--akzent) 20%,transparent);animation:mwk-puls 2.4s ease-in-out infinite}
-.mwk-zeichen.geaendert,.mwk-zeichen.gesperrt{background:var(--st-warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-warn) 16%,transparent)}
+.mwk-zeichen.geaendert,.mwk-zeichen.gesperrt,.mwk-zeichen.vorbei{background:var(--st-warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-warn) 16%,transparent)}
 .mwk-zeichen.ok{background:var(--st-ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-ok) 16%,transparent)}
 .mwk-cta{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);
  padding:0 var(--sp-5);border-radius:var(--r-voll);background:var(--akzent);color:var(--auf-akzent);cursor:pointer;

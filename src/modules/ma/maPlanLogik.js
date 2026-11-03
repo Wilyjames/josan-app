@@ -66,7 +66,7 @@ export function startZeit(uhrzeit) {
  *  geaendert (neu zu bestätigen) · ok (alles bestätigt) · leer (keine Schicht).
  * @returns {{art:string, anzahl:number, text:string, knopf:string|null}}
  */
-export function naechsteAktion({ faellige = 0, geaenderte = 0, alleGruen = false, freigegeben = true, schichten = 0 } = {}) {
+export function naechsteAktion({ faellige = 0, geaenderte = 0, alleGruen = false, freigegeben = true, schichten = 0, vorbei = 0 } = {}) {   // 03.11. (Inhaber) : « on ne doit pas pouvoir confirmer un planning qui est déjà dans le passé » — `geaenderte` zählt nur noch Beantwortbare ; `vorbei` = offene, schon vorbei
   if (!schichten) return { art: "leer", anzahl: 0, text: "Diese Woche keine Schicht geplant", knopf: null };
   if (faellige > 0 && !freigegeben) return { art: "gesperrt", anzahl: faellige, text: "Die Dispo gibt deinen Plan gleich frei", knopf: null };
   if (faellige > 0) return { art: "bestaetigen", anzahl: faellige,
@@ -75,5 +75,6 @@ export function naechsteAktion({ faellige = 0, geaenderte = 0, alleGruen = false
   if (geaenderte > 0) return { art: "geaendert", anzahl: geaenderte,
     text: geaenderte === 1 ? "1 Schicht wurde geändert" : `${geaenderte} Schichten wurden geändert`, knopf: "Ansehen" };
   if (alleGruen) return { art: "ok", anzahl: 0, text: "Woche bestätigt — danke!", knopf: null };
+  if (vorbei > 0) return { art: "vorbei", anzahl: vorbei, text: "Vorbei — die Einsatzleitung bestätigt", knopf: null };
   return { art: "ok", anzahl: 0, text: "Alles beantwortet", knopf: null };
 }
