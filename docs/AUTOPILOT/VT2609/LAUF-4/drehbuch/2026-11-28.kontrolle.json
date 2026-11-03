@@ -9196,7 +9196,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3341"
+      "quelle": "src/modules/kraftstoff/repository.js:3349"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule libération, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_freigegeben"
     },
@@ -9361,7 +9361,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3341",
+    "quelle": "src/modules/kraftstoff/repository.js:3349",
     "werte": [
      {
       "was": "collision du magasin",
@@ -9401,7 +9401,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3341",
+     "quelle": "src/modules/kraftstoff/repository.js:3349",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
@@ -9874,7 +9874,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückzahlung bereits angefordert",
-      "quelle": "src/modules/kraftstoff/repository.js:2666"
+      "quelle": "src/modules/kraftstoff/repository.js:2674"
      },
      "gelesen": "une seule Rückzahlung offen par Anfrage : une seule cloche kritisch au Mitarbeiter, une seule ligne rueckzahlung_angefordert ; le second appel retrouve la demande ouverte"
     },
@@ -10062,7 +10062,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückzahlung bereits angefordert",
-    "quelle": "src/modules/kraftstoff/repository.js:2666",
+    "quelle": "src/modules/kraftstoff/repository.js:2674",
     "werte": [
      {
       "was": "collision du magasin",
@@ -10102,7 +10102,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückzahlung bereits angefordert",
-     "quelle": "src/modules/kraftstoff/repository.js:2666",
+     "quelle": "src/modules/kraftstoff/repository.js:2674",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
@@ -33475,7 +33475,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:676"
+    "quelle": "src/modules/fuhrpark/repository.js:681"
    },
    "lesen": [
     {
@@ -33497,7 +33497,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:676"
+     "quelle": "src/modules/fuhrpark/repository.js:681"
     }
    ],
    "deckt": [
@@ -33896,7 +33896,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1117"
+    "quelle": "src/modules/fuhrpark/repository.js:1122"
    },
    "lesen": [
     {
@@ -33918,7 +33918,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1117"
+     "quelle": "src/modules/fuhrpark/repository.js:1122"
     }
    ],
    "deckt": [
@@ -37836,7 +37836,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für das Verwerfen fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3379"
+    "quelle": "src/modules/kraftstoff/repository.js:3387"
    },
    "lesen": [
     {
@@ -37858,7 +37858,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für das Verwerfen fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3379"
+     "quelle": "src/modules/kraftstoff/repository.js:3387"
     }
    ],
    "deckt": [
@@ -37962,7 +37962,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3378"
+      "quelle": "src/modules/kraftstoff/repository.js:3386"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_verworfen"
     },
@@ -38153,7 +38153,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3378",
+    "quelle": "src/modules/kraftstoff/repository.js:3386",
     "werte": [
      {
       "was": "collision du magasin",
@@ -38193,7 +38193,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3378",
+     "quelle": "src/modules/kraftstoff/repository.js:3386",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
@@ -48253,7 +48253,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückzahlung bereits angefordert",
-    "quelle": "src/modules/kraftstoff/repository.js:2666"
+    "quelle": "src/modules/kraftstoff/repository.js:2674"
    },
    "lesen": [
     {
@@ -48275,7 +48275,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Rückzahlung bereits angefordert",
-     "quelle": "src/modules/kraftstoff/repository.js:2666",
+     "quelle": "src/modules/kraftstoff/repository.js:2674",
      "erwartung": "R2 ne tient pas : la porte AJOUTE une Rückzahlung ; la reposer est refusée tant que la première est offen, et aucune porte ne la retire (erledigen la solde, wiederOeffnen rouvre une soldée)"
     }
    ],
