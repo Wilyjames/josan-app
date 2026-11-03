@@ -48,12 +48,12 @@ export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : Unterkunft et Fahrgemeinschaft sont DEUX profils. Chacun
   // a sa Zentrale ; celle de l'Unterkunft est dans son module
   // (UnterkunftBereich : Kopf + Bereiche), la bande ne s'affiche pas.
-  { id: "unterkunft", ic: "🏠", linie: "haus", titel: "Unterkunft", eigner: "unterkunft", einzeln: true,
+  { id: "unterkunft", ic: "🏠", linie: "bett", titel: "Unterkunft", eigner: "unterkunft", einzeln: true,
     satz: "Unterkünfte, Bedarf, Verträge und Zahlungen.",
     glieder: [
       { view: "unterkunft", unter: "Entscheidung, Unterkünfte, Baustellen, Verträge & Zahlungen, Bedarf." },
     ] },
-  { id: "fahrgemeinschaft", ic: "🚗", linie: "users", titel: "Fahrgemeinschaften", eigner: "fahrgemeinschaft", einzeln: true,
+  { id: "fahrgemeinschaft", ic: "🚗", linie: "auto", titel: "Fahrgemeinschaften", eigner: "fahrgemeinschaft", einzeln: true,
     satz: "Wer fährt mit wem zur Baustelle.",
     glieder: [
       { view: "fahrgemeinschaft", unter: "Fahrgemeinschaften vorschlagen und bestätigen." },
@@ -126,7 +126,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "abwesenheiten", unter: "Urlaub, Krankheit, Abwesenheiten." },
       { view: "showroom", unter: "Der Showroom." },
     ] },
-  { id: "qualitaet", ic: "✅", linie: "check", titel: "Qualitätsmanagement", eigner: "qm",
+  { id: "qualitaet", ic: "✅", linie: "schild", titel: "Qualitätsmanagement", eigner: "qm",
     satz: "QM-Übersicht, Abweichungen und Maßnahmen, Audit-Mappe.",
     glieder: [
       { view: "qmcockpit", unter: "Die QM-Übersicht." },
@@ -141,7 +141,7 @@ export const ZENTRALEN = Object.freeze([
     ] },
   // Inhaber 03.11 soir : « tout ce qui est sur la barre de navigation doit être soit inclus dans
   // une Zentrale soit être une Zentrale lui-même … rien que les Zentrale ont le droit d'y être ».
-  { id: "assistenz", ic: "✨", linie: "cockpit", titel: "Assistenz", eigner: "einsatzleiter",
+  { id: "assistenz", ic: "✨", linie: "stern", titel: "Assistenz", eigner: "einsatzleiter",
     satz: "Die Lage, der Josan-Assistent und die offenen Entscheidungen.",
     glieder: [
       { view: "lage", unter: "Was jetzt zählt — der Tag in einem Blick." },
@@ -238,7 +238,11 @@ export function zentraleBand(view, nav) {
  *  bleiben im DOM, mit ihren Ankern, und die Bande der Zentrale führt hin.
  *  Kein Recht ändert sich : die Sicht ist das gefilterte NAV. */
 export function menueZentrale(id, nav) {
-  const z = zentraleSicht(id, nav);
+  // Inhaber 03.11 : le nom du Ressort s'affiche même quand le profil n'en voit qu'UN écran.
+  const z = zentraleVon(id, nav);
   if (!z) return null;
-  return { id: z.id, titel: z.titel, ic: z.ic, glieder: z.glieder.map((g) => g.view), kopf: z.glieder[0].view === id };
+  const worte = menueWorte(nav);
+  const glieder = z.glieder.filter((g) => worte[g.view] && (g.view === id || (zentraleVon(g.view, nav) || {}).id === z.id)).map((g) => g.view);
+  if (!glieder.length) return null;
+  return { id: z.id, titel: z.titel, ic: z.ic, linie: z.linie, glieder, kopf: glieder[0] === id };
 }

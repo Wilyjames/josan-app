@@ -5269,7 +5269,7 @@ function Dispo(props){
         {/* Wortlaut 364, corrigé sur la Wortlaut 372 : « l ajout de tutoriel en haut a détruit l harmonie
             des menus ». Le point se fond dans le menu : la forme exacte de ses
             voisins, le signe puis le nom, ni cadre, ni dégradé, ni flèche. */}
-        🎓<span>{tt("Tutorial")}</span></button>
+        <LinienIcon name="hut" size={18}/><span>{tt("Tutorial")}</span></button>
       {/* 30.09.2026 · D5 — LE MENU RENDU : l'ordre vient de `NAVS` (règle ③),
           le repli de l'appareil (règle ②), le chiffre de la file (règle ①) et
           le libellé n'a plus de parenthèse (règle ⑥). Aucune entrée ne
@@ -5358,7 +5358,7 @@ function Dispo(props){
           return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id} data-zentrale={mz?mz.id:undefined} data-zentrale-kopf={zk?"ja":undefined}
             className={view===id||(zk&&zk.glieder.includes(view))?"on":""} title={zk?tt(zk.titel):(titel||tt(name))} aria-label={zk?tt(zk.titel):tt(name)}
             onClick={()=>{if(go(id))setMenuOpen(false);}}>
-          {ic}<span>{tt(name)}</span>{zk&&<span className="side-zentrale">{tt(zk.titel)}</span>}
+          {zk&&zk.linie?<LinienIcon name={zk.linie} size={18}/>:ic}<span>{tt(name)}</span>{zk&&<span className="side-zentrale">{tt(zk.titel)}</span>}
           {ztext&&<i className={"badge"+(z.zahl==null?" badge-stumm":"")}>{ztext}</i>}</button>);})}</div>
       </div>)}/>);})}
       {/* ③ LA SURCHARGE LOCALE de l'ordre par usage. Elle est ici, au bas du
@@ -5400,7 +5400,7 @@ function Dispo(props){
             ============================================================ */}
         <div className="ui-tgl no-print">
           <button className="ui-ic" title={tt("Hell / Dunkel")} aria-label={tt("Hell / Dunkel")}
-            onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
+            onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?<LinienIcon name="sonne" size={18}/>:<LinienIcon name="mond" size={18}/>}</button>
           <div className="fs-grp" role="group" aria-label={tt("Schriftgröße")}>
             <button className="fs-btn" title={tt("Schrift kleiner")} aria-label={tt("Schrift kleiner")}
               disabled={(ui.fsProzent||100)<=SCHRIFT_STUFEN[0]}
@@ -5411,7 +5411,7 @@ function Dispo(props){
               onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}><span className="fs-zeichen plus" aria-hidden="true" /></button>
           </div>
           <button className="ui-ic" title={tt("Passwort ändern")} aria-label={tt("Passwort ändern")}
-            onClick={()=>setPwModal(true)}>🔑</button></div>
+            onClick={()=>setPwModal(true)}><LinienIcon name="schloss" size={18}/></button></div>
         {/* 12.09.2026, ordre de Wilfrid : « la langue dans la nav n'est plus
             nécessaire parce que la langue se règle déjà en haut ». Le sélecteur
             de la barre du haut (`mbt-lang`) devient donc le SEUL — et il cesse
@@ -5489,7 +5489,7 @@ function Dispo(props){
             n'etait pas sa forme mais la QUATRIEME ligne, la pastille « Lokal »
             qui la repoussait vers le bas. Celle-ci est partie sur son ordre,
             et le bouton reste tel qu'il etait, a cote d'Abmelden. */}
-        {props.onProfilwahl&&<button className="side-out side-wechsel" onClick={()=>{setMenuOpen(false);props.onProfilwahl();}}>🔀<span>{tt("Profil wechseln")}</span></button>}
+        {props.onProfilwahl&&<button className="side-out side-wechsel" onClick={()=>{setMenuOpen(false);props.onProfilwahl();}}><LinienIcon name="sync" size={18}/><span>{tt("Profil wechseln")}</span></button>}
         {/* S86 : la file se dit, et « Abmelden » ne part plus en silence. */}
         <WarteschlangeFuss onHome={onHome} toast={props.toast}/></div>
     </aside>

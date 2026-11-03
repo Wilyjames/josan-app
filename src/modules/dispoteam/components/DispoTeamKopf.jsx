@@ -34,7 +34,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   const summe = Object.values(ungelesen).reduce((a, b) => a + b, 0);
   const zu = useCallback(() => setOffen(null), []);
   if (!email) return null;
-  const stapel = team.online.slice(0, 3);
+  // 03.11 : la pastille verte dit COMBIEN sont là (Inhaber : « je ne vois pas les personnes en ligne »).
   const titel = team.online.length
     ? tt("Dispo-Team") + " · " + team.online.length + " " + tt("online") + (summe ? " · " + summe + " " + tt("ungelesen") : "")
     : tt("Dispo-Team") + (summe ? " · " + summe + " " + tt("ungelesen") : "");
@@ -42,7 +42,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     <>
       <button type="button" className="mbt dt-kopf dt-kopf-leer" title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
         <span className="dt-stapel"><DtIcon name="team" groesse={20} /></span>
-        {stapel.length > 0 && <span className="dt-kopf-online" aria-hidden="true" />}
+        {team.online.length > 0 && <span className="dt-kopf-online" aria-hidden="true">{team.online.length > 9 ? "9+" : team.online.length}</span>}
         {summe > 0 && <span className="nbell-badge" aria-hidden="true">{summe > 99 ? "99+" : summe}</span>}
       </button>
       {/* 03.11.2026 · Inhaber : « les miniatures des personnes connectées

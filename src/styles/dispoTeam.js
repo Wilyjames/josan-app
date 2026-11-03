@@ -38,7 +38,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-stapel{display:inline-flex;align-items:center;padding-left:8px}
 .dt-stapel>.dt-av{margin-left:-8px;border:2px solid var(--flaeche)}
 .dt-kopf-leer .dt-stapel{padding-left:0}
-.dt-kopf-online{position:absolute;right:7px;bottom:7px;width:9px;height:9px;border-radius:50%;background:var(--st-ok);box-shadow:0 0 0 2px var(--flaeche)}
+.dt-kopf-online{position:absolute;right:2px;bottom:2px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:999px;display:inline-grid;place-items:center;font-size:var(--fs-3xs);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--flaeche);background:var(--st-ok);box-shadow:0 0 0 2px var(--flaeche)}
 .dt-kopf-mehr{font-size:var(--fs-3xs);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx-muted);padding-left:2px}
 .dt-kopf-zahl{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;display:inline-grid;place-items:center;font-size:var(--fs-3xs);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--flaeche);background:var(--st-gefahr);box-shadow:0 0 0 2px var(--grund)}
 /* — Leiste der Kommunikation-Zentrale — */

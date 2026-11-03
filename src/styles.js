@@ -4284,11 +4284,11 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    (« enleve le Aa »). Il se distingue donc par son liseré doré, et il porte
    la fonte qu'il propose : App.jsx ecrit le selecteur DANS la police choisie
    et chaque option dans la sienne. Aucune ligne de plus au pied. */
-.schrift-sel{border-color:rgba(194,154,75,.38)!important;color:#E7DCC2!important;
-  background:linear-gradient(180deg,rgba(26,39,64,.92),rgba(17,27,46,.92))!important}
-.schrift-sel:hover,.schrift-sel:focus{border-color:rgba(194,154,75,.66)!important;
+.schrift-sel{border-color:rgba(255,255,255,.1)!important;color:#E7DCC2!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.035))!important}
+.schrift-sel:hover,.schrift-sel:focus{border-color:rgba(194,154,75,.45)!important;
   color:#F2E3BE!important;
-  background:linear-gradient(180deg,rgba(31,46,74,.96),rgba(21,33,54,.96))!important}
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.06))!important}
 /* 12.09.2026, ordre de Wilfrid : « la selection doit etre dans le meme theme
    que la nav, bleu nuit or ». La liste deroulante est rendue par le systeme,
    pas par la page : sans ces deux regles Windows la peint en blanc, et le
