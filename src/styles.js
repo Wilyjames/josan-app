@@ -3401,8 +3401,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .mainbar-t:before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(180deg,${C.primSoft},${C.prim});box-shadow:0 0 10px rgba(194,154,75,.5);flex:0 0 auto}
 /* --- Boutons-outils (pastilles raffinées, mobile) --- */
 .mainbar-tools{gap:7px}
-.burger,.mbt,.mbt-lang{border:1px solid rgba(19,26,38,.10)!important;background:linear-gradient(180deg,#ffffff,#eef1f5)!important;box-shadow:0 2px 6px -3px rgba(16,26,44,.4),0 1px 0 rgba(255,255,255,.85) inset!important;transition:transform .13s,box-shadow .13s,border-color .13s,background .13s!important}
-.burger:hover,.mbt:hover,.mbt-lang:hover{transform:translateY(-1px);border-color:rgba(194,154,75,.55)!important;box-shadow:0 7px 16px -7px rgba(16,26,44,.55)!important}
+.burger,.mbt,.mbt-lang{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;transition:background .13s,border-color .13s!important}
+.burger:hover,.mbt:hover,.mbt-lang:hover{background:color-mix(in srgb,var(--tinte) 7%,transparent)!important}
 .burger:active,.mbt:active{transform:translateY(0) scale(.95)!important}
 /* Marque JOSAN Cockpit (Wortlaut 18.07 : « redesign josan cockpit dans l'app,
    plus beau, desktop » + logo rempli de couleur & lignes d'or retracées). */
@@ -3483,8 +3483,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .mainbar{background:linear-gradient(180deg,rgba(19,24,32,.94),rgba(13,17,23,.86));border-bottom:1px solid rgba(194,154,75,.16)}
 [data-theme=dark] .mainbar:after{background:linear-gradient(90deg,transparent,rgba(194,154,75,.4),transparent)}
 [data-theme=dark] .mainbar-t{color:var(--nacht-creme)}
-[data-theme=dark] .burger,[data-theme=dark] .mbt,[data-theme=dark] .mbt-lang{background:linear-gradient(180deg,#212832,#161c23)!important;border-color:rgba(194,154,75,.32)!important;box-shadow:0 2px 8px -4px rgba(0,0,0,.65)!important}
-[data-theme=dark] .burger:hover,[data-theme=dark] .mbt:hover,[data-theme=dark] .mbt-lang:hover{border-color:rgba(194,154,75,.62)!important}
+[data-theme=dark] .burger,[data-theme=dark] .mbt,[data-theme=dark] .mbt-lang{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+[data-theme=dark] .burger:hover,[data-theme=dark] .mbt:hover,[data-theme=dark] .mbt-lang:hover{background:color-mix(in srgb,var(--tinte) 8%,transparent)!important}
 
 /* ============================================================
    P8 — QA MOBILE (Wortlaut 18.07 : « la vue téléphone n'est pas bonne …

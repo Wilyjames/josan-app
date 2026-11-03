@@ -19,12 +19,12 @@ export default function ZentraleBand({ view, nav, go }) {
       <div className="zentrale-kopf">
         <span className="zentrale-ic" aria-hidden="true"><LinienIcon name={z.linie} size={24} /></span>
         <div className="zentrale-text">
-          <span className="zentrale-ueber">{tt("Zentrale")} · {z.glieder.length} {tt("Module")}</span>
+          <span className="zentrale-ueber">{tt("Ressort")} · {z.glieder.length} {tt("Module")}</span>
           <h2 className="zentrale-titel">{tt(z.titel)}</h2>
           <p className="zentrale-satz">{tt(z.satz)}</p>
         </div>
       </div>
-      <nav className="zentrale-glieder" aria-label={tt("Module der Zentrale")}>
+      <nav className="zentrale-glieder" aria-label={tt("Module des Ressorts")}>
         {z.glieder.map((g) => (
           <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined}
             data-anker={`zentrale.${z.id}.${g.view}`} onClick={() => { if (!g.an && typeof go === "function") go(g.view); }}>

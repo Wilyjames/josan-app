@@ -24,7 +24,7 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
     <header className="ln-kopf" data-anker="ln.kopf">
       <div className="ln-kopf-text">
         <span className="ln-kopf-ueber">{tt("Leistungsnachweise")}{wocheTag ? ` · ${wocheTag}` : ""}</span>
-        <h2 className="ln-kopf-titel">{tt("Leistungsnachweis-Zentrale")}</h2>
+        <h2 className="ln-kopf-titel">{tt("Leistungsnachweise")}</h2>
         <p className="ln-kopf-satz">
           {ohneLn || zuPruefen
             ? [ohneLn ? `${ohneLn} ${tt("Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt("zu prüfen")}` : "",

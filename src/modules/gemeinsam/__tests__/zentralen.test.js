@@ -14,15 +14,29 @@ describe("Zentralen", () => {
     for (const z of ZENTRALEN) for (const g of z.glieder)
       expect(navg.includes(`["${g.view}","`), `${z.id}:${g.view}`).toBe(true);
   });
-  it("chaque écran appartient à une seule Zentrale", () => {
-    const alle = ZENTRALEN.flatMap((z) => z.glieder.map((g) => g.view));
-    expect(new Set(alle).size).toBe(alle.length);
+  it("chaque écran a UNE Zentrale principale (une seconde n'est qu'un repli « ersatz », Inhaber 03.11 soir)", () => {
+    const haupt = ZENTRALEN.flatMap((z) => z.glieder.filter((g) => !g.ersatz).map((g) => g.view));
+    expect(new Set(haupt).size).toBe(haupt.length);
+    const ersatz = ZENTRALEN.flatMap((z) => z.glieder.filter((g) => g.ersatz).map((g) => g.view));
+    for (const v of ersatz) expect(haupt.includes(v), `${v} : repli sans Zentrale principale`).toBe(true);
+  });
+  it("Berichte et Meine Aufgaben : Koordination pour la Leitung, Protokoll pour les autres", () => {
+    const nav = (views) => [["X", views.map((v) => [v, v, null])]];
+    const leitung = nav(["koord", "todosall", "ziele", "ueberwachung", "gfcockpit", "berichte", "todos", "dokumentation", "verlauf"]);
+    expect(zentraleVon("berichte", leitung).id).toBe("koordination");
+    expect(zentraleVon("todos", leitung).id).toBe("koordination");
+    const andere = nav(["todos", "dokumentation", "verlauf", "monat"]);
+    expect(zentraleVon("todos", andere).id).toBe("protokoll");
+    expect(zentraleSicht("dokumentation", leitung).glieder.map((g) => g.view)).toEqual(["dokumentation", "verlauf"]);
+    expect(zentraleSicht("dokumentation", andere).glieder.map((g) => g.view)).toEqual(["dokumentation", "verlauf", "todos"]);
   });
   it("une Zentrale ne mélange pas deux profils : son propriétaire voit TOUS ses écrans", () => {
     for (const z of ZENTRALEN) {
       const allow = DISPO_ALLOW[z.eigner];
       expect(Array.isArray(allow), `${z.id}: eigner ${z.eigner}`).toBe(true);
-      for (const g of z.glieder) expect(allow.includes(g.view), `${z.id}: ${z.eigner} ne voit pas ${g.view}`).toBe(true);
+      // Un repli (« ersatz ») ou un écran réservé à la Leitung (« leitung ») ne s'affiche
+      // qu'au profil qui le voit déjà dans son menu : aucun droit ne s'ouvre par la Zentrale.
+      for (const g of z.glieder) if (!g.ersatz && !g.leitung) expect(allow.includes(g.view), `${z.id}: ${z.eigner} ne voit pas ${g.view}`).toBe(true);
     }
   });
   it("aucune Zentrale n'avale l'écran d'accueil d'un AUTRE profil (deux profils = deux Zentralen)", () => {
@@ -56,6 +70,15 @@ describe("Zentralen", () => {
     expect(zentraleSicht("plan", nav)).toBe(null);
     expect(zentraleVon("rentab").id).toBe("statistik");
     expect(menueWorte(null)).toEqual({});
+  });
+  it("chaque profil ne voit dans un Ressort QUE ses écrans autorisés (Inhaber 03.11 soir)", () => {
+    for (const [profil, allow] of Object.entries(DISPO_ALLOW)) {
+      const nav = [["X", allow.map((v) => [v, v, null])]];
+      for (const v of allow) {
+        const s = zentraleSicht(v, nav);
+        if (s) for (const g of s.glieder) expect(allow.includes(g.view), `${profil} voit ${g.view} dans ${s.id}`).toBe(true);
+      }
+    }
   });
   it("la bande est montée une fois, avant les écrans", () => {
     expect(app.match(/<ZentraleBand view=\{view\} nav=\{NAV\} go=\{go\}\/>/g)).toHaveLength(1);

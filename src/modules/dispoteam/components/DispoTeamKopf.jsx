@@ -12,7 +12,6 @@ import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz, useDispoPraesenzKanal } from "../hooks.js";
 import { teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
-import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
@@ -41,15 +40,16 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     : tt("Dispo-Team") + (summe ? " · " + summe + " " + tt("ungelesen") : "");
   return (
     <>
-      <button type="button" className={"mbt dt-kopf" + (stapel.length ? "" : " dt-kopf-leer")} title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
-        <span className="dt-stapel">
-          {stapel.length
-            ? stapel.map((k) => <TeamAvatar key={k.email || k.kennung} email={k.email || k.kennung} name={k.name} online groesse="s" />)
-            : <DtIcon name="team" groesse={20} />}
-        </span>
-        {team.online.length > 3 && <span className="dt-kopf-mehr">+{team.online.length - 3}</span>}
-        {summe > 0 && <span className="dt-kopf-zahl" aria-hidden="true">{summe > 99 ? "99+" : summe}</span>}
+      <button type="button" className="mbt dt-kopf dt-kopf-leer" title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
+        <span className="dt-stapel"><DtIcon name="team" groesse={20} /></span>
+        {stapel.length > 0 && <span className="dt-kopf-online" aria-hidden="true" />}
+        {summe > 0 && <span className="nbell-badge" aria-hidden="true">{summe > 99 ? "99+" : summe}</span>}
       </button>
+      {/* 03.11.2026 · Inhaber : « les miniatures des personnes connectées
+          surchargent l'écran ». Plus de pile d'avatars dans la barre : le
+          bouton est le carré de la maison (comme la cloche), l'icône équipe,
+          un point vert si quelqu'un est là, la pastille rouge de la cloche
+          pour les non-lus. Les visages restent dans la fenêtre. */}
       {/* Das Fenster geht an <body> : in der Kopfleiste (backdrop-filter) wäre .modal-bg an die Leiste gebunden statt an den Bildschirm. */}
       {offen !== null && typeof document !== "undefined" && createPortal(<Suspense fallback={null}><DispoTeamPanel ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={offen}
         onListe={onListe} onClose={zu} toast={toast} bezug={view ? { view, titel: viewTitel || view } : null} go={go} /></Suspense>, document.body)}
