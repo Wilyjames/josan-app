@@ -280,7 +280,7 @@ import { useKoordination } from "../modules/koordination/hooks.js";
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
-import { faul } from "../components/FaulerBildschirm.jsx";
+import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale } from "../modules/gemeinsam/zentralen.js";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
@@ -719,7 +719,7 @@ const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonst
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 // 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
-const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));const MaterialAusgabeRueckgabe=faul(()=>import("../modules/material/components/MaterialAusgabeRueckgabe.jsx")); /* K1-AUSGABE-RUECKGABE 31.10 : an diese Zeile geklebt, App.jsx bleibt zeilenneutral */
+const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));const MaterialAusgabeRueckgabe=faul(()=>import("../modules/material/components/MaterialAusgabeRueckgabe.jsx")); /* K1-AUSGABE-RUECKGABE 31.10 : an diese Zeile geklebt, App.jsx bleibt zeilenneutral */const MaterialModulKopf=faul(()=>import("../modules/material/components/MaterialModulKopf.jsx"));const ZentraleBand=faul(()=>import("../modules/gemeinsam/ZentraleBand.jsx"));const MitteilungenZentrale=faul(()=>import("../modules/mitteilungen/components/MitteilungenZentrale.jsx"));   // 03.11.2026 : Kopf + Bereiche des Moduls Material ; die Zentralen (gemeinsam/zentralen.js)
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
 // 30.09.2026 · F1 (update 12, clause 219) — « Material-Lage mit Verbrauch » :
 // le plan contre le geste, une ligne par article, et la seule colonne qui
@@ -3455,7 +3455,7 @@ const NAVG=[
  // 01.10.2026 · Wortlaut 325 — LE JOSAN-ASSISTENT, le collegue virtuel de chaque
  // profil (concept version 4). En tete du menu : c est a lui qu on parle d abord.
  // 07.10.2026 · SMART v2, lot B — le groupe ASSISTENT (clause 325) est absorbé par le groupe SMART en tête.
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],["MATERIAL",[["material","Material",I.box],["matverfolgung","Material-QR",I.qr]]],["KRAFTSTOFF",[["fuel","Kraftstoff",I.fuel]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
@@ -3473,7 +3473,7 @@ const NAVG=[
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Befähigungen",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["bestaetigungen","Bestätigungen",I.check],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
  // n°60 (04.08) : « restaure tout..meme les menu lohn d avant..tout les 3 menu
  // lohn d avant » — la ligne d'AVANT le commit 12f0ef4, à l'identique.
- ["VERWALTUNG",[["lohnauto","Lohn (automatisch)",I.calc],["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
+ ["LOHN",[["lohnauto","Lohn (automatisch)",I.calc],["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet]]],["VERWALTUNG",[["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
  // CORRECTION 3 : cockpit Diagnostic / Santé de l'app — EXCLUSIF Administrator
  // (« diagnose » n'est présent que dans DISPO_ALLOW.master → ce groupe
  //  n'apparaît que pour lui, filtré par `allow` comme les autres).
@@ -5294,8 +5294,8 @@ function Dispo(props){
         const zugeklappt=istGruppeZu(menueGeraet,grp);
         const gopen=!zugeklappt&&openGrp===grp;
         const gz=gruppenZaehler(items.map(it=>it[0]),fileZaehler,altZaehler);
-        const gztext=zaehlerAnzeige(gz);
-        return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp}
+        const gztext=zaehlerAnzeige(gz);const einzeln=items.filter(([id])=>{const m=menueZentrale(id,NAV);return !m||m.kopf;}).length===1;
+        return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp} data-einzeln={einzeln?"ja":undefined}
           className={"side-grp"+(gopen?" gopen":"")+(zugeklappt?" zu":"")}>
         {/* Le chevron ouvre et ferme comme avant ; le cadenas, lui, est le
             repli VOULU, et il est le seul à survivre au rechargement. Les deux
@@ -5353,12 +5353,12 @@ function Dispo(props){
           //    d'explication ; l'explication vit dans l'infobulle. » Rien
           //    n'est jeté : ce que la parenthèse disait devient le titre.
           const{name,klammer}=ohneKlammer(lbl);
-          const z=zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
+          const mz=menueZentrale(id,NAV);const zk=mz&&mz.kopf?mz:null;const z=zk?gruppenZaehler(zk.glieder,fileZaehler,altZaehler):zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
           const titel=[klammer?tt(klammer):"",zwort].filter(Boolean).join(" — ");
-          return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id}
-            className={view===id?"on":""} title={titel||tt(name)} aria-label={tt(name)}
+          return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id} data-zentrale={mz?mz.id:undefined} data-zentrale-kopf={zk?"ja":undefined}
+            className={view===id||(zk&&zk.glieder.includes(view))?"on":""} title={zk?tt(zk.titel):(titel||tt(name))} aria-label={zk?tt(zk.titel):tt(name)}
             onClick={()=>{if(go(id))setMenuOpen(false);}}>
-          {ic}<span>{tt(name)}</span>
+          {ic}<span>{tt(name)}</span>{zk&&<span className="side-zentrale">{tt(zk.titel)}</span>}
           {ztext&&<i className={"badge"+(z.zahl==null?" badge-stumm":"")}>{ztext}</i>}</button>);})}</div>
       </div>);})}
       {/* ③ LA SURCHARGE LOCALE de l'ordre par usage. Elle est ici, au bas du
@@ -5716,7 +5716,7 @@ function Dispo(props){
           <span>🗓 {tt("Noch keine Woche angelegt — die Disposition beginnt direkt in der App.")}</span>
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
           <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
-        {view==="cockpit"&&<Cockpit {...props} antraegeSicht={(antraege||[]).filter(seesAntrag)} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
+        <ZentraleBand view={view} nav={NAV} go={go}/>{view==="cockpit"&&<Cockpit {...props} antraegeSicht={(antraege||[]).filter(seesAntrag)} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {/* 05.09.2026, S79 : `goto` — le panneau de l'Abschluss renvoie vers
             l'écran où un point ouvert se traite ; sans lui les chiffres du
             panneau ne mènent nulle part (même contrat qu'au Cockpit). */}
@@ -5807,7 +5807,7 @@ function Dispo(props){
             `dispoIch` (modules/chat/logic.js) rend l'identité de l'accès
             connecté — clé `dpAvatarId`, nom du profil, jamais un libellé de
             rôle. ============================================================ */}
-        {view==="msgs"&&<DispoChatFaeden data={data} week={week} drole={drole}
+        {view==="msgs"&&<div className="mz-mod" data-anker="mitteilungen"><MitteilungenZentrale data={data} drole={drole} ansichten={allow} msgs={msgs} topics={topics} antraege={antraege} lnState={props.lnState} go={go} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={props.toast}/>{view==="msgs"&&<DispoChatFaeden data={data} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           me={dispoIch(props.account?.email,props.dispoProfiles)} tt={tt} toast={props.toast}
           fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}/>}
@@ -5821,7 +5821,7 @@ function Dispo(props){
           michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null}
           michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}
           toast={props.toast} onFaden={setPultFaden}/>}
-        {view==="msgs"&&<MsgsView {...props} topics={topics} pultFaden={pultFaden} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}/>}
+        {view==="msgs"&&<MsgsView {...props} topics={topics} pultFaden={pultFaden} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}/>}</div>}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
               (Verwaltung, Einsatzplanung, Lohn) » — le Lohn voit désormais
@@ -13613,12 +13613,12 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                       details:tt(genehmigungDetails(a,urlaubVorschau(a))),
                       gefahr:true,okLabel:tt("Ja, genehmigen")}))return;
                     setStatus(a.id,"genehmigt");}}>{tt("→ genehmigen")}</button>}
-                  {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
+                  {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
                   {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
                   {/* 04.09.2026, règle (1) — A1-17. On défait ici une décision
                       DÉJÀ tranchée et on recrédite des jours de congé : la
                       question est obligatoire, la raison aussi. */}
-                  {st==="genehmigt"&&<button className="linkbtn" style={{color:C.red}} onClick={async()=>{
+                  {st==="genehmigt"&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={async()=>{
                     const r=await frage({titel:tt("Genehmigten Antrag stornieren?"),text:`${a.name||""} · ${tt(label)||""}`,
                       /* 11.09.2026 (campagne VT2609) — LA PHRASE PARLAIT TOUJOURS
                          DE CONGÉS. Ce bouton annule un Antrag GENEHMIGT de
@@ -14664,7 +14664,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
                 {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
             {/* BOUTON ③ */}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&lnDarf&&
-              <button className="linkbtn" style={{marginLeft:4,color:C.green}} disabled={nurLesen}
+              <button className="linkbtn" style={{marginLeft:4,color:"var(--st-ok)"}} disabled={nurLesen}
                 title={nurLesen?tt(lesegrund(r)):undefined}
                 onClick={()=>waErhalten(r)}>{tt("📱 per WhatsApp erhalten ✓")}</button>}
             {/* n°209 : UN VERROU MUET N EST PAS UN VERROU JUSTE.
@@ -14687,7 +14687,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&r.team.length>0&&
               <button className="linkbtn" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
             {/* BOUTON ⑤ */}
-            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined)} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
+            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:"var(--st-gefahr)"}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined)} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
             {/* E3 · LE LIEN VERS LE DOSSIER. Il ne paraît QUE si l'hôte a
                 branché la porte (`onDossier`) : un lien qui ne mène nulle
                 part est pire qu'une absence de lien. */}
@@ -15610,24 +15610,24 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
+  return(<div className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
-        <button className={seg==="woche"?"on":""} data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
-        <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
-        <button className={seg==="bestand"?"on":""} data-anker="mat-volet-bestand" onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
+        <button className={seg==="woche"?"on":""} data-gruppe="planung" data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
+        <button className={seg==="verlauf"?"on":""} data-gruppe="verfolgung" onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
+        <button className={seg==="bestand"?"on":""} data-gruppe="lager" data-anker="mat-volet-bestand" onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
         {/* 30.09.2026 · F1 (update 12, clause 219) — LE SIXIÈME SEGMENT, entre
             « Bestand & Radar » et « QR-Verfolgung », à la place que le rapport
             F1 nomme. Une entrée NEUVE ; aucune des cinq existantes n'est
             retirée, renommée ni fondue (n°60). Clause 264 : l'Einsatzleiter a
             la vue Material depuis e21fc26c, donc il a aussi celui-ci. */}
-        <button className={seg==="verbrauch"?"on":""} data-anker="mat-volet-verbrauch"
+        <button className={seg==="verbrauch"?"on":""} data-gruppe="analyse" data-anker="mat-volet-verbrauch"
           onClick={()=>setSeg("verbrauch")}>{tt("Material-Lage mit Verbrauch")}</button>
-        <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
+        <button className={seg==="verfolgung"?"on":""} data-gruppe="verfolgung" onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
-        <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button></div>
-      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}<button type="button" className={"chip-pick"+(seg==="ar"?" on":"")} aria-pressed={seg==="ar"} data-anker="mat-volet-ausgabe-rueckgabe" onClick={()=>setSeg(seg==="ar"?"woche":"ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
+        <button className={seg==="lage"?"on":""} data-gruppe="analyse" onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-gruppe="lager" data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button></div>
+      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}<button type="button" className={"chip-pick"+(seg==="ar"?" on":"")} data-gruppe="planung" aria-pressed={seg==="ar"} data-anker="mat-volet-ausgabe-rueckgabe" onClick={()=>setSeg(seg==="ar"?"woche":"ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
@@ -15755,7 +15755,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         </tbody></table></div>:<Empty>{tt("Nichts gefunden.")}</Empty>}
       {gefiltert.length>400&&<div className="hint">{tt("Nur die ersten 400 Treffer angezeigt — Suche verfeinern.")}</div>}
     </Sec></>}
-    {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
+    {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast} eingebettet
       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
       drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
       onPlanMengeAendern={async(v,menge)=>{if(v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
@@ -17989,7 +17989,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           <div className="rowbtns" style={{justifyContent:"center",marginTop:8}}>
             <label className="btn-ghost filebtn sm">{I.camera}<span>{tt("Foto")}</span>
               <input type="file" accept="image/*" style={{display:"none"}} onChange={upFoto}/></label></div>
-          {FOTO[dpAvatarId(em)]&&<button className="linkbtn" style={{color:C.red}} onClick={delFoto}>🗑 {tt("entfernen")}</button>}
+          {FOTO[dpAvatarId(em)]&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={delFoto}>🗑 {tt("entfernen")}</button>}
         </div>
         <div style={{flex:"1 1 260px",display:"flex",flexDirection:"column",gap:10,minWidth:220}}>
           <label className="lbl" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
@@ -18105,7 +18105,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <td style={{whiteSpace:"nowrap"}}>
               <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button>
               {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
-              {!mine(p)&&<button className="linkbtn del" style={{color:C.red,marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
+              {!mine(p)&&<button className="linkbtn del" style={{color:"var(--st-gefahr)",marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
             </td></tr>)):
             /* S32 — LA PHRASE QUI MENTAIT. Après un refus de la porte des
                comptes (401 mesuré à l'écran le 04.09), la liste était vidée et
@@ -18184,7 +18184,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       <div className="msg-editbar" style={{marginTop:6}}>
         <button className="linkbtn" onClick={()=>{setReplyOpen(replyOpen===p.id?null:p.id);setReplyTxt("");}}>{tt("Antworten")}</button>
         {canManage(p)&&<button className="linkbtn" onClick={()=>togglePin(p.id)}>{p.pinned?tt("Lösen"):tt("Anpinnen")}</button>}
-        {canManage(p)&&<button className="linkbtn del" style={{color:C.red}} onClick={()=>delPost(p.id)}>{tt("Löschen")}</button>}</div>
+        {canManage(p)&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} onClick={()=>delPost(p.id)}>{tt("Löschen")}</button>}</div>
       {(p.replies||[]).length>0&&<div style={{marginTop:8,paddingLeft:12,borderLeft:"2px solid rgba(120,132,150,.25)",display:"flex",flexDirection:"column",gap:8}}>
         {p.replies.map(r=>(<div key={r.id} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
           <Avatar id={dpAvatarId(r.from)} name={r.fromName} size={26}/>
@@ -18240,7 +18240,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     {view==="feed"?<>
       {pinned.length>0&&<Sec n="📌" t={tt("Angepinnte Mitteilungen")}>{pinned.map(PostCard)}</Sec>}
       <Sec n="💬" t="TEAM-FEED" sub="Öffentlicher Austausch der ganzen Disposition — alle Zugänge sehen alles."
-        actions={isAdmin&&hasUnpinned?<button className="linkbtn" style={{color:C.red}} onClick={clearFeed}>🗑 {tt("Feed leeren")}</button>:null}>
+        actions={isAdmin&&hasUnpinned?<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={clearFeed}>🗑 {tt("Feed leeren")}</button>:null}>
         {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty>{tt("Noch keine Beiträge — schreib den ersten!")}</Empty>}
       </Sec>
     </>:
@@ -19358,7 +19358,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                 title={tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
               {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>Reset</button>}
-              {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
+              {isAdmin&&a&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
           {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
               il répond de LUI, et une réponse posée loin de sa question oblige
               à se souvenir de qui on parlait. Un seul tiroir à la fois. */}
@@ -19917,7 +19917,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
     </nav>
-    <div className="macontent">
+    <div className="macontent" data-ma-tab={tab}>
       {/* n°303 · Wortlaut 162 — « masqués ou inertes, AVEC UN MOT QUI DIT
           POURQUOI ». Le mot est ici, une fois, en haut de l'écran : il nomme
           ce qui reste (tout l'affichage) et où l'on agit (son propre écran,
@@ -21049,7 +21049,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                     :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
                   {/* 04.09.2026, règle (1) — A1-14. Ce justificatif SERT À LA PAIE
                       et partait sans un mot. Mot à saisir + phrase d'irréversibilité. */}
-                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
+                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
                     // `upLn` pose la MEME meta (donc le meme fileId) sous CHAQUE
                     // jour du Leistungszeitraum. Effacer le binaire en ne
                     // retirant que la carte de CE jour laissait les autres jours

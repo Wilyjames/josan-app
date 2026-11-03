@@ -203,33 +203,6 @@
      "deckung": []
     },
     {
-     "view": "fuel",
-     "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-06|k10-master-fuel#deckung"
-     ]
-    },
-    {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
-     "v3": [
-      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
-     ],
-     "deckung": []
-    },
-    {
-     "view": "matverfolgung",
-     "label": "Material-QR",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-07|k10-master-matverfolgung#deckung"
-     ]
-    },
-    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -245,6 +218,33 @@
      "v3": [],
      "deckung": [
       "2026-12-09|k10-master-notation#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-master-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "KRAFTSTOFF",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-master-fuel#deckung"
      ]
     },
     {
@@ -493,7 +493,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
      ],
@@ -502,7 +502,7 @@
     {
      "view": "lohn",
      "label": "Lohnabrechnungen",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
      ],
@@ -511,7 +511,7 @@
     {
      "view": "lohnmonat",
      "label": "Lohn-Monat",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-13|k10-master-lohnmonat#deckung"
@@ -520,7 +520,7 @@
     {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
      ],
@@ -1511,33 +1511,6 @@
      ]
     },
     {
-     "view": "fuel",
-     "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-15|k10-gf-fuel#deckung"
-     ]
-    },
-    {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-16|k10-gf-material#deckung"
-     ]
-    },
-    {
-     "view": "matverfolgung",
-     "label": "Material-QR",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-11-26|k10-gf-matverfolgung#deckung"
-     ]
-    },
-    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -1554,6 +1527,33 @@
       "DREHBUCH-14-TAGE.json#2026-12-06/gf/0"
      ],
      "deckung": []
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-gf-material#deckung"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-gf-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "KRAFTSTOFF",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-gf-fuel#deckung"
+     ]
     },
     {
      "view": "wa",
@@ -1801,7 +1801,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-03|k10-gf-lohnauto#deckung"
@@ -1810,7 +1810,7 @@
     {
      "view": "lohn",
      "label": "Lohnabrechnungen",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-04|k10-gf-lohn#deckung"
@@ -1819,7 +1819,7 @@
     {
      "view": "lohnmonat",
      "label": "Lohn-Monat",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-05|k10-gf-lohnmonat#deckung"
@@ -1828,7 +1828,7 @@
     {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-06|k10-gf-loehne#deckung"
@@ -2621,43 +2621,6 @@
      ]
     },
     {
-     "view": "fuel",
-     "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-09|k10-teamleiter-fuel#deckung"
-     ],
-     "verweigert": [
-      {
-       "tor": "kraftstoffRepository.ablehnen",
-       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kraftstoff“ nicht schreiben"
-      },
-      {
-       "tor": "lnManagementRepository.tankbelegZuordnen",
-       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
-      }
-     ]
-    },
-    {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-10|k10-teamleiter-material#deckung"
-     ]
-    },
-    {
-     "view": "matverfolgung",
-     "label": "Material-QR",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-11|k10-teamleiter-matverfolgung#deckung"
-     ]
-    },
-    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -2679,6 +2642,43 @@
      "v3": [],
      "deckung": [
       "2026-12-13|k10-teamleiter-notation#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-teamleiter-material#deckung"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-teamleiter-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "KRAFTSTOFF",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-teamleiter-fuel#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kraftstoff“ nicht schreiben"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+      }
      ]
     },
     {
@@ -3503,9 +3503,18 @@
      ]
     },
     {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-einsatzleiter-notation#deckung"
+     ]
+    },
+    {
      "view": "material",
      "label": "Material",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "v3": [],
      "deckung": [
       "2026-12-16|k10-einsatzleiter-material#deckung"
@@ -3514,19 +3523,10 @@
     {
      "view": "matverfolgung",
      "label": "Material-QR",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "v3": [],
      "deckung": [
       "2026-11-26|k10-einsatzleiter-matverfolgung#deckung"
-     ]
-    },
-    {
-     "view": "notation",
-     "label": "Notation & Stellungnahme",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-11-27|k10-einsatzleiter-notation#deckung"
      ]
     },
     {
@@ -3700,7 +3700,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-14|k10-einsatzleiter-lohnauto#deckung"
@@ -5462,7 +5462,7 @@
     {
      "view": "fuel",
      "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
+     "gruppe": "KRAFTSTOFF",
      "komponente": "KraftstoffFuelView, repli sur KraftstoffView (sans le Leitstand)",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5677",
@@ -5710,7 +5710,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnBereich (sept onglets: Lohn-Monat, Mitarbeiter-Verlauf, Nachweis, Büro, Abzüge, Klärung, Konditionen)",
      "datei": "src/modules/lohn/components/LohnBereich.jsx",
      "renderZeile": "src/legacy/App.jsx:5821",
@@ -5922,7 +5922,7 @@
     {
      "view": "lohn",
      "label": "Lohnabrechnungen",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnView",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5808",
@@ -5941,7 +5941,7 @@
     {
      "view": "lohnmonat",
      "label": "Lohn-Monat",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnMonatView (version historique du Lohn-Monat)",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5809",
@@ -5963,7 +5963,7 @@
     {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "komponente": "LohnSaetzeView (LohnZustaendig + LohnSaetze)",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5810",
@@ -8093,7 +8093,7 @@
     {
      "view": "material",
      "label": "Material",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "komponente": "MaterialView",
      "datei": "src/legacy/App.jsx",
      "renderZeile": "src/legacy/App.jsx:5678",
@@ -8192,7 +8192,7 @@
     {
      "view": "matverfolgung",
      "label": "Material-QR",
-     "gruppe": "PLANUNG",
+     "gruppe": "MATERIAL",
      "komponente": "MatVerfolgungStandalone (rend MaterialVerfolgung)",
      "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
      "renderZeile": "src/legacy/App.jsx:5680",
@@ -11148,7 +11148,7 @@
     {
      "view": "fuel",
      "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
+     "gruppe": "KRAFTSTOFF",
      "komponente": "KraftstoffFuelView (KraftstoffLeitstand + KraftstoffView)",
      "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
      "renderZeile": "src/legacy/App.jsx:5677",
@@ -19595,48 +19595,6 @@
      ]
     },
     {
-     "view": "fuel",
-     "label": "Kraftstoff",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-09|k10-qm-fuel#deckung"
-     ],
-     "verweigert": [
-      {
-       "tor": "kraftstoffRepository.ablehnen",
-       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben"
-      },
-      {
-       "tor": "lnManagementRepository.tankbelegZuordnen",
-       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
-      }
-     ]
-    },
-    {
-     "view": "material",
-     "label": "Material",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [
-      "2026-12-10|k10-qm-material#deckung"
-     ],
-     "verweigert": [
-      {
-       "tor": "materialRepository.ausgabeStornieren",
-       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben"
-      }
-     ]
-    },
-    {
-     "view": "matverfolgung",
-     "label": "Material-QR",
-     "gruppe": "PLANUNG",
-     "v3": [],
-     "deckung": [],
-     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
-    },
-    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -19658,6 +19616,48 @@
      "v3": [],
      "deckung": [],
      "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-qm-material#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "materialRepository.ausgabeStornieren",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben"
+      }
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "MATERIAL",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "KRAFTSTOFF",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-qm-fuel#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+      }
+     ]
     },
     {
      "view": "wa",
@@ -19917,7 +19917,7 @@
     {
      "view": "lohnauto",
      "label": "Lohn (automatisch)",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-01|k10-qm-lohnauto#deckung"
@@ -19940,7 +19940,7 @@
     {
      "view": "lohn",
      "label": "Lohnabrechnungen",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [],
      "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
@@ -19948,7 +19948,7 @@
     {
      "view": "lohnmonat",
      "label": "Lohn-Monat",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [],
      "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
@@ -19956,7 +19956,7 @@
     {
      "view": "loehne",
      "label": "Stundenlöhne",
-     "gruppe": "VERWALTUNG",
+     "gruppe": "LOHN",
      "v3": [],
      "deckung": [
       "2026-12-02|k10-qm-loehne#deckung"

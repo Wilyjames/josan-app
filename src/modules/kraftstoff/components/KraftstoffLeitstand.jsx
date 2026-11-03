@@ -9,7 +9,7 @@
 //  Le volet Zuordnung n'apparaît que si le legacy fournit kaesten + actions
 //  (câblées au repository partagé state:tankbelegzuordnung).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
@@ -99,7 +99,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
     : 0;
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-kf-zentrale="ja" data-kf-gruppe={bereichVonSeg(KF_BEREICHE, seg, "eingang")}><ModulKopf anker="kraftstoff" ueber={tt("Kraftstoff")} titel="Kraftstoff-Zentrale" satz={[offen ? `${offen} ${tt(offen === 1 ? "neue Anfrage" : "neue Anfragen")}` : "", (zuPruefen + fehlt) ? `${zuPruefen + fehlt} ${tt("Belege offen")}` : "", offeneZuordnung ? `${offeneZuordnung} ${tt("zuzuordnen")}` : "", rueckOffen ? `${rueckOffen} ${tt("Rückzahlungen offen")}` : ""].filter(Boolean).join(" · ") || tt("Alles erledigt.")} kennzahl={{ wert: offen + zuPruefen + fehlt + offeneZuordnung + rueckOffen, label: "offen" }} aktionen={[offen > 0 && { text: `${offen} ${tt(offen === 1 ? "Anfrage prüfen" : "Anfragen prüfen")} →`, onClick: () => setSeg("anfragen"), anker: "kraftstoff.kopf-anfragen" }, (zuPruefen + fehlt) > 0 && { text: tt("Belege prüfen"), art: "ghost", onClick: () => setSeg("belege"), anker: "kraftstoff.kopf-belege" }, rueckOffen > 0 && { text: tt("Rückzahlungen"), art: "ghost", onClick: () => setSeg("rueck"), anker: "kraftstoff.kopf-rueck" }]} /><ModulBereiche anker="kraftstoff" bereiche={KF_BEREICHE} aktiv={bereichVonSeg(KF_BEREICHE, seg, "eingang")} zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }} da={(x) => x !== "zuordnung" || kannZuordnen} onWahl={setSeg} reiterLabel={KF_REITER_LABEL} />
       {/* n°110 : LE GROS WARNUNG du Tankbeleg-Managers — argent versé,
           Beleg inexistant. Il crie aussi chez le Mitarbeiter. */}
       {(() => {
@@ -117,22 +117,22 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           en tete, sans ouvrir le volet. Rien n est bloque. */}
       <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
         onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && <MaAnfragen nav={arNav} anfragen={ar.maAnfragen} titel="Neue Anfragen von Mitarbeitern" leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
-      <div className="seg2 wide no-print" role="tablist"> <button className={seg === "ar" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>
-        <button className={seg === "anfragen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
+      <div className="seg2 wide no-print kf-reiter" role="tablist"> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>
+        <button className={seg === "anfragen" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>
-        <button className={seg === "belege" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-belege" aria-selected={seg === "belege"}
+        <button className={seg === "belege" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-belege" aria-selected={seg === "belege"}
           onClick={() => setSeg("belege")}>🧾 {tt("Belege & Konten")}{(zuPruefen + fehlt) > 0 && <i className="seg-badge">{zuPruefen + fehlt}</i>}</button>
         {kannZuordnen &&
-          <button className={seg === "zuordnung" ? "on" : ""} role="tab" aria-selected={seg === "zuordnung"}
+          <button className={seg === "zuordnung" ? "on" : ""} data-gruppe="belege" role="tab" aria-selected={seg === "zuordnung"}
             onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
-        <button className={seg === "rueck" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
+        <button className={seg === "rueck" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
           onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>
-        <button className={seg === "verbrauch" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-verbrauch"
+        <button className={seg === "verbrauch" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-verbrauch"
           aria-selected={seg === "verbrauch"} onClick={() => setSeg("verbrauch")}>📈 {tt("Verbrauch")}</button>
-        <button className={seg === "navigation" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-navigation"
+        <button className={seg === "navigation" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-navigation"
           aria-selected={seg === "navigation"} onClick={() => setSeg("navigation")}>🧭 {tt("Navigation")}</button>
-        <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
-          onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
+        <button className={seg === "bericht" ? "on" : ""} data-gruppe="analyse" role="tab" aria-selected={seg === "bericht"}
+          onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} data-gruppe="einstellungen" role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}

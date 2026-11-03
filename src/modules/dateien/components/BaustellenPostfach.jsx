@@ -1321,7 +1321,7 @@ export default function BaustellenPostfach(props) {
                   </tr>))}</tbody></table></div>
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
           {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
+            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: "var(--st-gefahr)" }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
 
           {/* ============================================================
               30.09.2026 · Wortlaut 266 — LE MÊME DOSSIER, VU D'ICI.
@@ -1388,7 +1388,7 @@ export default function BaustellenPostfach(props) {
               {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
             </div>);})}
           {canRech && kannSchreiben && (kasten.rechnr || rechnungen.length) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
+            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: "var(--st-gefahr)" }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
         </Sec>
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
@@ -1420,7 +1420,7 @@ export default function BaustellenPostfach(props) {
                         onClick={() => dl(fid, tt("Tankbeleg"))}>
                         📎 {alle.length > 1 ? `${i + 1}/${alle.length}` : tt("öffnen")}
                       </button>))}
-                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
+                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
         </Sec>

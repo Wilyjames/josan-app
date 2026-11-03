@@ -637,7 +637,7 @@ export default function LnManagementView(props) {
             {!zz.ziele.length &&
               <span className="fns" style={{ color: C.red, fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</span>}
-            <button className="linkbtn" style={{ color: C.green }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
+            <button className="linkbtn" style={{ color: "var(--st-ok)" }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
           </>}
           {/* ============================================================
               04.09.2026 — UN LN ACCEPTÉ REDEVIENT EXAMINABLE.
@@ -669,7 +669,7 @@ export default function LnManagementView(props) {
             <button className="linkbtn" onClick={() => { setEntkZiel(e.key); setEntkGrund(""); }}>
               ⛓ {tt("Baustelle entfallen — entkoppeln")}</button>}
           {e.needsRe && darfLnSchreiben &&
-            <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true, drole || null,
+            <button className="linkbtn" style={{ color: "var(--st-ok)" }} onClick={() => mgmt.reSetzen(e, true, drole || null,
               (data && data.stammdaten && data.stammdaten.schreibrechte) || null)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
             data-anker="lnb-klaerung-fragen" data-id={e.key}

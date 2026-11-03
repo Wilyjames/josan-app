@@ -38,7 +38,7 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
         </div>
         <div className="ln-kopf-aktionen no-print">
           {schritt && <button type="button" className="btn-dark" data-anker="ln.kopf-schritt" onClick={() => onSchritt && onSchritt(schritt.seg)}>{schritt.text} →</button>}
-          {typeof onAnmahnen === "function" && <button type="button" className="btn-ghost" data-anker="ln.kopf-anmahnen" onClick={onAnmahnen}>⏰ {tt("Fehlende anmahnen")}</button>}
+          {typeof onAnmahnen === "function" && <button type="button" className="btn-ghost" data-anker="ln.kopf-anmahnen" onClick={onAnmahnen}>{tt("Fehlende anmahnen")}</button>}
         </div>
       </div>
     </header>);

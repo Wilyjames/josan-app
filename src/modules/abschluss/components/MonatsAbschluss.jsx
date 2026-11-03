@@ -295,7 +295,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                       {/* Ce qui est ouvert doit s'OUVRIR : le chiffre mène là où
                           ces cas sont regroupés et se traitent. */}
                       {oeffenbar
-                        ? <button className="linkbtn" style={{ color: C.amber, fontWeight: 800 }}
+                        ? <button className="linkbtn" style={{ color: "var(--st-warn)", fontWeight: 800 }}
                           title={`${tt("Öffnen in")} ${tt(ziel.wo)}`}
                           onClick={() => goto(ziel.view)}>
                           {p.offen} {tt("offen")} →</button>

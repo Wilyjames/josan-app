@@ -5678,7 +5678,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
     plus clair du theme : 5,84:1 pour le courant, 6,34:1 pour le
     libelle. Ils restent un cran SOUS le texte principal (#D8DFE9,
     11,92:1), pour que la hierarchie se voie encore. */
- --tx-body:#A4AFBE;--tx-muted:#9AA4B2;
+ --tx-body:#A4AFBE;--tx-muted:#9AA4B2;--tx-gold:${C.primSoft};
 }
 /* Le papier est blanc dans les deux themes. Sans ce retour, imprimer
    depuis le theme sombre poserait du gris clair sur du blanc. Ce bloc

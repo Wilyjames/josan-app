@@ -11,19 +11,19 @@
 // ============================================================
 
 export const LN_BEREICHE = Object.freeze([
-  { id: "eingang", ic: "📥", titel: "Eingang & Prüfung",
+  { id: "eingang", icon: "inbox", ic: "📥", titel: "Eingang & Prüfung",
     unter: "Was zurückkommt: öffnen, prüfen, annehmen, ablehnen.",
     segs: ["ar", "postfach", "offen"] },
-  { id: "zuordnung", ic: "🔗", titel: "Zuordnung",
+  { id: "zuordnung", icon: "link", ic: "🔗", titel: "Zuordnung",
     unter: "Den LN seinem Leistungszeitraum und seiner Baustelle zuordnen.",
     segs: ["zeitraum", "dossier", "klassisch"] },
-  { id: "vorbereitung", ic: "✍", titel: "Vorbereitung & Versand",
+  { id: "vorbereitung", icon: "send", ic: "✍", titel: "Vorbereitung & Versand",
     unter: "LN vorbereiten, an Sakra und Mitarbeiter schicken.",
     segs: ["lnw", "kanal"] },
-  { id: "abrechnung", ic: "💶", titel: "Abrechnung & Belege",
+  { id: "abrechnung", icon: "euro", ic: "💶", titel: "Abrechnung & Belege",
     unter: "Rechnungen, Tankbelege und Präsenz der Woche.",
     segs: ["rechnung", "tankbelege", "praesenz"] },
-  { id: "archiv", ic: "📊", titel: "Qualität & Archiv",
+  { id: "archiv", icon: "verlauf", ic: "📊", titel: "Qualität & Archiv",
     unter: "Sakra-Qualität, alle Dateien, der Verlauf.",
     segs: ["qualitaet", "dateien", "verlauf"] },
 ]);
