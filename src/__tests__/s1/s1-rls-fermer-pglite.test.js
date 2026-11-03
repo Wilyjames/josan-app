@@ -243,13 +243,20 @@ describe("S1 · ② EIN · la session Mitarbeiter ne lit que sa liste blanche", 
 
 const sortiert = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [...v].sort()]).sort());
 // Les pertes de lecture attendues sous EIN : (clé, profil) sans l'écran qui la lit.
+// Le journal au KV : la ligne state:eventlog* (r35 A4, menu Verlauf = ansicht.verlauf) armée — les
+// profils sans le menu lisent le Verlauf par verlauf_seite (leurs domaines), la table fait foi ;
+// ils n'écrivent plus le KV du journal (repli seulement : verlauf = tables, verlauf:kv = aus).
+const OHNE_VERLAUF = DROLES.filter((d) => !["master", "chefin", "teamleiter", "qm"].includes(d));
+const JOURNAL = Object.fromEntries(KEYS.filter((k) => k.startsWith("state:eventlog")).map((k) => [k, OHNE_VERLAUF]));
 const LESE_VERLUST_ERWARTET = {
+  ...JOURNAL,
   // Diagnose (ansicht.diagnose / config.write) ; reprise des cascades (darfSchreiben plan / adresse)
   "state:admin_reset_audit": ["teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"],
   "state:kaskade_journal": ["fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "qm"],
 };
 // Les pertes d'écriture attendues sous EIN : (clé, profil) sans l'écran.
 const VERLUST_ERWARTET = {
+  ...JOURNAL,
   // Chaque ligne : le domaine d'écriture que l'écran exige (torWache / darfSchreiben / droit du
   // menu) manque au profil — l'UI ne le lui permet pas ; seule la REST le pouvait (E1).
   "plan:index": ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "verwaltung", "qm"],
@@ -304,7 +311,7 @@ describe("S1 · ③ EIN · chaque profil Dispo garde ce que ses écrans font", (
     expect(U.ein.material.schreibbar[`plan:week:${W}`]).toBe(true);
     expect(U.ein.lnb.schreibbar["state:kaskade_journal"]).toBe(true);
     for (const d of DROLES) {
-      expect(U.ein[d].schreibbar["state:eventlog"], `${d} journal (repli)`).toBe(U.aus[d].schreibbar["state:eventlog"]);
+      expect(U.ein[d].schreibbar["state:eventlog"], `${d} journal (repli)`).toBe(U.aus[d].schreibbar["state:eventlog"] && !OHNE_VERLAUF.includes(d));
       expect(U.ein[d].schreibbar["chat:konv:a_lohn_anna-arndt"], `${d} chat`).toBe(U.aus[d].schreibbar["chat:konv:a_lohn_anna-arndt"]);
     }
   });

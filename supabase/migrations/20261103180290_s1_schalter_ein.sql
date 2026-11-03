@@ -11,7 +11,19 @@
 --   update public.app_state_matrix_schalter set schreiben_scharf = false;
 --   update public.app_state_lesematrix set scharf = false where notiz like 'S1 %' or grundschluessel = 'state:eventlog*';
 -- =============================================================================
-update public.app_state_ma_schalter set lesen_scharf = true;
-update public.app_state_matrix_schalter set schreiben_scharf = true;
-update public.app_state_lesematrix set scharf = true
- where notiz like 'S1 %' or grundschluessel = 'state:eventlog*';
+do $do$
+begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'app_state_ma_schalter' and column_name = 'lesen_scharf') then
+    update public.app_state_ma_schalter set lesen_scharf = true;
+  else
+    raise notice 'S1 EIN : app_state_ma_schalter.lesen_scharf fehlt (Welt ohne Phase 1 / ohne 20261103180000)';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'app_state_matrix_schalter' and column_name = 'schreiben_scharf') then
+    update public.app_state_matrix_schalter set schreiben_scharf = true;
+  end if;
+  if to_regclass('public.app_state_lesematrix') is not null then
+    update public.app_state_lesematrix set scharf = true
+     where notiz like 'S1 %' or grundschluessel = 'state:eventlog*';
+  end if;
+end
+$do$;

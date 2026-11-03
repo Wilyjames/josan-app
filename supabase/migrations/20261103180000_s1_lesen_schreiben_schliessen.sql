@@ -37,7 +37,7 @@
 --     schreiben_scharf → AUS = aujourd'hui.
 --  ④ app_state_lesematrix : les clés sensibles, mappées sur les droits des
 --     écrans qui les lisent, posées scharf = FALSE (sans effet) ; EIN les arme.
---     state:eventlog* : permission complétée (scharf reste false ici).
+--     state:eventlog* : inchangée ici (r35 A4 : ansicht.verlauf) ; EIN l'arme.
 --  ⑤ app_state_ma_lesen_urteil (nouveau), et ses deux juges
 --     app_state_ma_lese_beteiligt (chat) / app_state_ma_lese_datei (file:*) ;
 --     app_state_dispo_schreib_urteil (nouveau).
@@ -57,7 +57,7 @@
 --   update public.app_state_matrix_schalter set schreiben_scharf = false;
 --   -- (complet) les corps de lesbar/schreibbar de 20261103120000, puis :
 --   delete from public.app_state_lesematrix where notiz like 'S1 %';
---   update public.app_state_lesematrix set permission = 'ansicht.verlauf', scharf = false where grundschluessel = 'state:eventlog*';
+--   update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:eventlog*';
 --   drop function if exists public.app_state_ma_lesen_urteil(text), public.app_state_ma_lese_beteiligt(text),
 --     public.app_state_ma_lese_datei(text), public.app_state_dispo_schreib_urteil(text);
 --   drop table if exists public.app_state_ma_leseliste, public.app_state_schreibmatrix_ergaenzung;
@@ -66,12 +66,25 @@
 -- =============================================================================
 
 -- ① ---------------------------------------------------------------------------
-alter table public.app_state_ma_schalter     add column if not exists lesen_scharf     boolean not null default false;
-alter table public.app_state_matrix_schalter add column if not exists schreiben_scharf boolean not null default false;
-comment on column public.app_state_ma_schalter.lesen_scharf is
-  'S1 (03.11.2026) : true = la session Mitarbeiter ne lit que sa liste blanche (app_state_ma_lesen_urteil). false = comme avant.';
-comment on column public.app_state_matrix_schalter.schreiben_scharf is
-  'S1 (03.11.2026) : true = un profil Dispo n''écrit pas une clé sans ligne de matrice, de lacune ou de Ergänzung (app_state_dispo_schreib_urteil). false = comme avant.';
+-- (une base de banc sans la phase 1 / sans la matrice n'a pas la table : NOTICE, rien d'autre)
+do $do$
+begin
+  if to_regclass('public.app_state_ma_schalter') is not null then
+    alter table public.app_state_ma_schalter add column if not exists lesen_scharf boolean not null default false;
+    comment on column public.app_state_ma_schalter.lesen_scharf is
+      'S1 (03.11.2026) : true = la session Mitarbeiter ne lit que sa liste blanche (app_state_ma_lesen_urteil). false = comme avant.';
+  else
+    raise notice 'S1 : app_state_ma_schalter fehlt (diese Welt ohne Phase 1)';
+  end if;
+  if to_regclass('public.app_state_matrix_schalter') is not null then
+    alter table public.app_state_matrix_schalter add column if not exists schreiben_scharf boolean not null default false;
+    comment on column public.app_state_matrix_schalter.schreiben_scharf is
+      'S1 (03.11.2026) : true = un profil Dispo n''écrit pas une clé sans ligne de matrice, de lacune ou de Ergänzung (app_state_dispo_schreib_urteil). false = comme avant.';
+  else
+    raise notice 'S1 : app_state_matrix_schalter fehlt';
+  end if;
+end
+$do$;
 
 -- ② ---------------------------------------------------------------------------
 create table if not exists public.app_state_ma_leseliste (
@@ -205,10 +218,8 @@ insert into public.app_state_lesematrix (grundschluessel, permission, scharf, no
   ('state:unterkunft*',        'unterkunft.select|ansicht.unterkunft|unterkunft.daten_lesen|schreiben.unterkunft|dokumentation.select|ansicht.plan', false,
    'S1 : Unterkunft, Plan (SaatPanel), Verwaltung, Kraftstoff, Statistik, Dokumentation.')
 on conflict (grundschluessel) do nothing;
--- le journal : les droits du Rechte-Editor qui ouvrent le Verlauf (verlauf.alle_lesen : les 15 profils en prod).
-update public.app_state_lesematrix
-   set permission = 'ansicht.verlauf|verlauf.select|verlauf.alle_lesen'
- where grundschluessel = 'state:eventlog*' and not scharf;
+-- le journal : la ligne state:eventlog* reste celle de r35 (A4 : ansicht.verlauf, le menu Verlauf) ;
+-- 20261103180290 l'arme. verlauf_seite rend à chacun ses domaines (r35), la table fait foi.
 
 -- ⑤ ---------------------------------------------------------------------------
 create or replace function public.app_state_ma_lese_beteiligt(p_key text)
@@ -226,6 +237,9 @@ declare
   m      text[];
 begin
   if v_gk not like 'chat:konv:%' then return false; end if;
+  -- un fil NEUF (pas encore de ligne) : rien à lire, et il doit pouvoir le créer (WITH CHECK
+  -- de l'insert ; la garde juge ses messages) — ensuite « qui a écrit est participant ».
+  if not exists (select 1 from public.app_state a where a.key = p_key) then return true; end if;
   v_konv := substr(v_gk, length('chat:konv:') + 1);
   if public.app_state_ma_konv_beteiligt(v_vor, v_konv) then return true; end if;
   -- le fil d'un chantier (chat/logic.js baustelleKonvId : b_<semaine>_b<bloc>) :
@@ -255,20 +269,57 @@ as $$
 declare
   v_gk   text := public.app_state_grundschluessel(p_key);
   v_akte record;
+  v_neu  boolean;
+  v_vor  text := case when p_key like 'demo:%' then 'demo:' else '' end;
+  v_id   text;
+  v_j    jsonb;
+  v_doc  text;
 begin
   if v_gk not like 'file:%' then return false; end if;
   if exists (select 1 from public.app_state_ma_dateiautor d where d.key = p_key and d.profil = auth.uid()) then
     return true;
   end if;
   if v_gk like 'file:dokp-%' and public.c15_e16_dokp_beteiligt(p_key) then return true; end if;
+  -- une pièce NEUVE (ni ligne KV, ni objet du bucket) : rien à lire, et son dépôt doit passer
+  -- (WITH CHECK du bucket kv-dateien, qui juge avant que la garde n'inscrive l'auteur).
+  if not exists (select 1 from public.app_state a where a.key = p_key) then
+    if to_regclass('storage.objects') is null then return true; end if;
+    execute 'select not exists (select 1 from storage.objects o where o.name = $1)' into v_neu using p_key;
+    if v_neu then return true; end if;
+  end if;
   select a.ma_id, a.ma_name into v_akte from public.app_state_ma_akte() a;
   -- ses LN, ses Qualis, ses Anträge : la même règle que l'écriture (sans rien écrire : p_neu_zeile = false).
   if (v_akte.ma_id is not null or v_akte.ma_name is not null)
      and public.app_state_ma_datei(p_key, false, v_akte.ma_id, v_akte.ma_name) is null then
     return true;
   end if;
-  -- sa fiche de paie (state:lohn, maId = lui) : le juge des fichiers de paie.
-  return coalesce(public.app_state_datei_urteil(p_key), false);
+  -- son Antrag (AU, Urlaub…) au nom de son compte ; ses pièces de Personalakte (tous types).
+  v_id := substr(v_gk, length('file:') + 1);
+  begin
+    select a.value::jsonb into v_j from public.app_state a where a.key = v_vor || 'state:antraege';
+    if jsonb_typeof(v_j) = 'array' and exists (select 1 from jsonb_array_elements(v_j) e
+         where jsonb_typeof(e) = 'object' and e ->> 'fileId' = v_id
+           and ((nullif(e ->> 'maId', '') is not null and e ->> 'maId' = any(public.app_state_eigene_ids()))
+                or public.app_state_ma_namensschluessel(e ->> 'name') = public.app_state_ma_namensschluessel(public.app_state_eigener_name()))) then
+      return true;
+    end if;
+    select a.value::jsonb into v_j from public.app_state a where a.key = v_vor || 'state:personalakte';
+    if jsonb_typeof(v_j -> 'dokumente') = 'object' then
+      select d.key into v_doc from jsonb_each(v_j -> 'dokumente') d
+       where jsonb_typeof(d.value) = 'object' and d.value ->> 'dateiId' = v_id limit 1;
+      if v_doc is not null then
+        select a.value::jsonb into v_j from public.app_state a where a.key = v_vor || 'state:verwaltung';
+        if jsonb_typeof(v_j -> 'maDokumente') = 'array' and exists (select 1 from jsonb_array_elements(v_j -> 'maDokumente') x
+             where jsonb_typeof(x) = 'object' and x ->> 'id' = v_doc
+               and x ->> 'mitarbeiterId' = any(public.app_state_eigene_ids())) then
+          return true;
+        end if;
+      end if;
+    end if;
+  exception when others then null;
+  end;
+  -- sa fiche de paie (state:lohn, maId = lui) / son document médical : les juges des fichiers.
+  return coalesce(public.app_state_datei_urteil(p_key), false) or coalesce(public.app_state_datei_gesundheit(p_key), false);
 end;
 $$;
 revoke all on function public.app_state_ma_lese_datei(text) from public, anon, authenticated;
@@ -296,8 +347,10 @@ begin
   if v_regel = 'zu' then return false; end if;
   if v_regel = 'offen' then return true; end if;
   if v_regel = 'teil' then return null; end if;
-  if v_regel = 'beteiligt' then return public.app_state_ma_lese_beteiligt(p_key); end if;
-  if v_regel = 'eigene_datei' then return public.app_state_ma_lese_datei(p_key); end if;
+  -- participant / sa pièce : null — les urteile d'aujourd'hui (Lesematrix, fichiers de santé…) jugent
+  -- encore ; sinon : non.
+  if v_regel = 'beteiligt' then return case when public.app_state_ma_lese_beteiligt(p_key) then null else false end; end if;
+  if v_regel = 'eigene_datei' then return case when public.app_state_ma_lese_datei(p_key) then null else false end; end if;
   -- sa part : les urteile d'aujourd'hui décident (ligne entière ou part par la RPC).
   if public.app_state_eigen_spec_von(v_gk) is not null then return null; end if;
   -- ce qu'il écrit, il le lit (le client relit la ligne avant son compare-and-swap).
@@ -312,7 +365,7 @@ $$;
 revoke all on function public.app_state_ma_lesen_urteil(text) from public, anon;
 grant execute on function public.app_state_ma_lesen_urteil(text) to authenticated, service_role;
 comment on function public.app_state_ma_lesen_urteil(text) is
-  'S1 (03.11.2026) : null hors session Mitarbeiter ou AUS ; sinon la liste blanche (ma_leseliste, eigen_spec → null, ma_schreibregel → true, le reste → false).';
+  'S1 (03.11.2026) : null hors session Mitarbeiter ou AUS ; sinon la liste blanche (offen → true, zu → false, beteiligt/eigene_datei → null si à lui sinon false, eigen_spec → null, ma_schreibregel → true, le reste → false).';
 
 create or replace function public.app_state_dispo_schreib_urteil(p_key text)
 returns boolean
@@ -326,7 +379,8 @@ declare
   v_gk    text;
   v_recht text;
 begin
-  if not coalesce((select s.schreiben_scharf from public.app_state_matrix_schalter s limit 1), false) then return null; end if;
+  -- le levier de la matrice (scharf) désarme aussi ce juge ; schreiben_scharf est le sien.
+  if not coalesce((select s.scharf and s.schreiben_scharf from public.app_state_matrix_schalter s limit 1), false) then return null; end if;
   -- hors session Dispo : muet (comme app_state_matrix_urteil).
   v_drole := public.app_state_drole();
   if v_drole is null or not exists (select 1 from public.app_state_dispo_profil d where d.drole = v_drole) then return null; end if;
@@ -349,7 +403,9 @@ comment on function public.app_state_dispo_schreib_urteil(text) is
 do $do$
 begin
   if not (position('else coalesce(public.app_state_ma_lese_urteil(p_key),' in coalesce((select prosrc from pg_proc where oid = to_regprocedure('public.app_state_lesbar(text)')), '')) > 0
-      and position('rentabilitaet.select' in coalesce((select prosrc from pg_proc where oid = to_regprocedure('public.app_state_lesbar(text)')), '')) > 0) then
+      and position('rentabilitaet.select' in coalesce((select prosrc from pg_proc where oid = to_regprocedure('public.app_state_lesbar(text)')), '')) > 0
+      and to_regclass('public.app_state_ma_schalter') is not null and to_regclass('public.app_state_ma_schreibregel') is not null
+      and to_regclass('public.app_state_eigen_spec') is not null and to_regclass('public.app_state_ma_dateiautor') is not null) then
     raise notice 'S1 : app_state_lesbar unveraendert (diese Welt traegt nicht die Fassung 20261103120000)';
     return;
   end if;
@@ -387,7 +443,8 @@ grant execute on function public.app_state_lesbar(text) to authenticated, servic
 do $do$
 begin
   if not (position('schreiben.lohnkosten_ablage' in coalesce((select prosrc from pg_proc where oid = to_regprocedure('public.app_state_schreibbar(text)')), '')) > 0
-      and position('v_u := public.app_state_luecken_urteil(p_key);' in coalesce((select prosrc from pg_proc where oid = to_regprocedure('public.app_state_schreibbar(text)')), '')) > 0) then
+      and position('v_u := public.app_state_luecken_urteil(p_key);' in coalesce((select prosrc from pg_proc where oid = to_regprocedure('public.app_state_schreibbar(text)')), '')) > 0
+      and to_regclass('public.app_state_matrix_schalter') is not null and to_regclass('public.app_state_dispo_profil') is not null) then
     raise notice 'S1 : app_state_schreibbar unveraendert (diese Welt traegt nicht die Fassung 20261103120000)';
     return;
   end if;

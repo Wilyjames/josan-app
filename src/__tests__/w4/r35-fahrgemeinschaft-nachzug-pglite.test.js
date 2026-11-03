@@ -45,7 +45,9 @@ const ERLAUBT = { "state:fahrgemeinschaft": ["Carla Clever", "Carlastr. 9"], "st
 async function bauen(mitFix) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== MIGRATION) await spielen(db, f);
+  // S1 (03.11.2026) : le contre-factuel « sans le fix » se mesure aussi sans 20261103180290 (EIN),
+  // qui ferme à lui seul la lecture MA hors liste blanche (2e barrière, banc s1/).
+  for (const f of migrationsListe()) if (mitFix || (f !== MIGRATION && f !== "20261103180290_s1_schalter_ein.sql")) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

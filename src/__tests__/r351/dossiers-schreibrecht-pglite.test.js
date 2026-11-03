@@ -46,7 +46,10 @@ describe("R3.5.1 · state:dossiers — chaque profil", () => {
 
 describe("ROUGE sans 20261030280000", () => {
   it("sans la migration, le QM écrit state:dossiers", async () => {
-    const roh = await r32Base({ ohne: [MIGRATION] });
+    // S1 (03.11.2026) : sous 20261103180290 (EIN), une clé sans ligne de matrice ni Ergänzung
+    // est refusée à la Dispo — la 2e barrière. Le contre-factuel « sans 280000 » se mesure donc
+    // aussi sans l'interrupteur EIN (le monde d'avant S1).
+    const roh = await r32Base({ ohne: [MIGRATION, "20261103180290_s1_schalter_ein.sql"] });
     try {
       await setzen(roh, KEY, A());
       ok(await aendern(roh, "qm", KEY, G), "qm");

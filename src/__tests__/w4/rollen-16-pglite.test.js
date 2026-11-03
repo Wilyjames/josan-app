@@ -128,7 +128,9 @@ const DOMAENEN = [
 // 27.10.2026 — la table du document (Lesen·Schreiben·Menü, ᵗ = menu sans droit de table),
 // colonnes dans l'ordre de ROLLEN.
 const ERWARTET = {
-  "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
+  // S1 (03.11.2026, 20261103180290 EIN) : plan:week:* sans ligne de matrice — la Ergänzung exige un
+  // domaine d'écriture du plan ; unterkunft, fahrgemeinschaft, statistiker, projektmanager, qm n'écrivent plus.
+  "Planung (Wochenplan)": "LSM LSM LSM LSM L–M L–M L–M LSM LSM LSM LSM LSM LSM L–M L–M Ls·",
   // 27.10.2026 (R3.2, RLS-Schreiben) : kraftstoff et lohn écrivent LEURS champs de la fiche
   // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté (`e`, 3.1 040770/040790).
   "Stammdaten (Personal-Fiche)": "LSM LSM eSM eSM eS– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",   // K1 30.10.2026 : unterkunft écrit SA part (baustellenAdr, groupe `baustellen_adresse`, droit baustellen.adresse_bearbeiten, 20261031146100)   // r35 (28.10.2026, Inhaber) : le Teamleiter écrit (schreiben.stammdaten_import, 20261029180900)
@@ -147,29 +149,40 @@ const ERWARTET = {
   "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM e–– LSM e–– L–M e–– L–M LSM LSM L–– e–– e–– e–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– L–M es·",
-  "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
+  // S1 (03.11.2026, 20261103180290 EIN) : la ligne state:eventlog* (A4, menu Verlauf) armée — sans le
+  // menu, le journal se lit par verlauf_seite (table), plus au KV ; le MA ne lit plus le KV du journal.
+  "Verlauf (Journal)": "LSM LSM LSM ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– LSM ––·",
   // r35 (20261029180600, E6) : le Mitarbeiter lit sa part (le Kasten de sa Schicht).
   "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–M es·",
   // r35 (20261029180600, E4) : le Mitarbeiter lit sa part (ses mouvements ; ceux des autres sans personne).
   "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M es·",
-  "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M L–·",
+  // S1 (03.11.2026, 20261103180290 EIN) : le MA ne lit plus state:unterkunft_zuordnungen (hors liste blanche ;
+  // MaUnterkunftPanel/Kommend ne lisent que state:unterkunft, qui reste ouvert).
+  "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M ––·",
   // r35 Nachzug (20261029180700) : le Mitarbeiter ne lit plus les propositions (part vide).
   "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M e–·",
   "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
-  "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM L–·",
+  // S1 (03.11.2026, 20261103180290 EIN) : le MA ne lit plus statistik (lesematrix S1, hors liste blanche).
+  "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM ––·",
   "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M ––·",
   "Anträge & Abwesenheiten": "LSM LSM eSM eSM eSM eSM eS– eS– eS– eSM eSM eS– eS– eS– eSM es·",
-  "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSM Ls·",
-  "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
+  // S1 (03.11.2026, 20261103180290 EIN) : écriture hors matrice fermée (Ergänzung : domaine du plan/LN requis).
+  "Durchführung": "LSM LSM LSM LSM L–– L–– L–– LS– LS– LS– LSM LS– LS– L–– L–M Ls·",
+  // S1 (03.11.2026, 20261103180290 EIN) : écriture hors matrice fermée (Ergänzung : domaine du plan/LN requis).
+  "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM L–– L–– L–– LS– LS– LS– L–– LS– LS– L–– L–M Ls·",
   // r35 (20261029180600, E3) : le Mitarbeiter lit son fil seulement.
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM es·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
-  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–·",
+  // S1 (03.11.2026, 20261103180290 EIN) : clé hors liste blanche du MA (aucun écran MA ne la lit).
+  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM ––·",
   "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM Ls·",
   "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– L–M ––·",
-  "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M L–·",
-  "Dateien & Datencenter": "LSM LSM LSM LSM L–M L–M L–M LSM LSM LSM LSM L–M LSM L–M L–M L–·",
-  "Bestätigungen": "LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LS– LSM Ls·",
+  // S1 (03.11.2026, 20261103180290 EIN) : statistik_* fermé au MA (lesematrix S1).
+  "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M ––·",
+  // S1 (03.11.2026, 20261103180290 EIN) : clé hors liste blanche du MA (aucun écran MA ne la lit).
+  "Dateien & Datencenter": "LSM LSM LSM LSM L–M L–M L–M LSM LSM LSM LSM L–M LSM L–M L–M ––·",
+  // S1 (03.11.2026, 20261103180290 EIN) : écriture hors matrice fermée (Ergänzung : domaine du plan/LN requis).
+  "Bestätigungen": "LSM LSM LS– LS– L–– L–– L–– LS– LS– LSM LS– LS– LS– L–– L–M Ls·",
   "Diagnose / Sicherungen": "LSM LS– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––Mᵗ ––·",
 };
 
@@ -509,7 +522,8 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   });
   // r35 : der Journal-Teil bleibt offen, bis Schritt 3 von docs/BETRIEB-VERLAUF-TABELLE.md die Lesezeile
   // state:eventlog* (ansicht.verlauf, 20261029180400) scharf schaltet.
-  it.fails("A4 · mittel : Journal nur lesbar mit Menü-Bedarf (désarmé)", () => {
+  // S1 (03.11.2026) : 20261103180290 (EIN) arme la ligne — l'écart A4 (journal) est fermé.
+  it("A4 · mittel : Journal nur lesbar mit Menü-Bedarf (armé par S1)", () => {
     expect(a4Ohne({ "state:eventlog": ["verlauf"] })).toEqual([]);
   });
 
@@ -530,7 +544,8 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   // r35 (27.10.2026) : app:stammdaten (projection) et state:finanzen (false) sont déjà fermés ; reste le journal,
   // dont la ligne state:eventlog* (ansicht.verlauf, 20261029180400) arrive DÉSARMÉE — elle s'arme à l'étape 3 de
   // docs/BETRIEB-VERLAUF-TABELLE.md, après la reprise du KV et read_from.verlauf = tables. Jusque-là : it.fails.
-  it.fails("A8 · niedrig : der Mitarbeiter liest Journal, Stammdaten, Erlöse nicht ganz (désarmé)", () => {
+  // S1 (03.11.2026) : 20261103180290 (EIN) — l'écart A8 est fermé.
+  it("A8 · niedrig : der Mitarbeiter liest Journal, Stammdaten, Erlöse nicht ganz (armé par S1)", () => {
     for (const k of ["state:eventlog", "app:stammdaten", "state:finanzen"]) expect(M.lesbar.mitarbeiter[k], k).toBe(false);
   });
 

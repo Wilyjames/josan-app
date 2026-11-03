@@ -138,7 +138,9 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
       for (const d of DISPO) expect(await liest(DU[d], k), `${d} ${k}`).toBe(true);
       expect(await liest(MA1, k), k).toBe(false);
     }
-    expect(await liest(MA1, "state:eventlog")).toBe(true);
+    // S1 (03.11.2026, 20261103180290 EIN) : verlauf = tables — le MA écrit le journal par
+    // verlauf_anhaengen, il ne lit plus state:eventlog* au KV (liste blanche « zu »).
+    expect(await liest(MA1, "state:eventlog")).toBe(false);
   });
 
   it("② A2 : fuelreq — la ligne au Leitstand et à la paie ; la Dispo sans les € des autres ; le MA ses €", async () => {
