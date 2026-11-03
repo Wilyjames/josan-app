@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-03 21:15.
+Compile le 2026-11-03 21:33.
 
 ## Le compte
 
@@ -598,12 +598,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 434 | LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, | Revier seul | FENSTER-Import (w440-import: die Mappe aus Downloads) | 0 | — |
 | 435 | DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET | code | — | 10 | — |
 | 436 | TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR | code | — | 11 | — |
-| 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | code | — | 6 | — |
+| 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | code | — | 7 | — |
 | 438 | TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN | Revier seul | FENSTER-Koordination (alles Verbleibende auf einmal, durch parallele Agenten) | 0 | — |
 | 439 | CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ | Revier seul | FENSTER-Koordination (alles Verbleibende den Agenten anvertraut) | 0 | — |
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | code | FENSTER-Import (w440-import: der Import der Einsatzplanung passt sich der Mappe an) | 2 | — |
 | 441 | AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU | code | — | 3 | — |
-| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | code | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 11 | — |
+| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | code | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 12 | — |
 | 443 | TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la | code | FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert) | 4 | — |
 | 444 | LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE | code | FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet) | 11 | — |
 | 445 | L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE | code | FENSTER-Koordination (die Widmung, im Kern als Quellkommentar) | 1 | — |
@@ -650,7 +650,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 486 | LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI | Revier seul | FENSTER-Koordination (der Film des Mitarbeiters ist weder in Kette 7 noch 7 bis, er kommt direkt vor der Seitenabdeckung) | 0 | — |
 | 487 | DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION. Reçu le | Revier seul | FENSTER-Koordination (sobald die Kette gruen ist, geht sie in Produktion) | 0 | — |
 | 488 | LA CHAÎNE 7 BIS SE DÉPLOIE VITE. Reçu le 08.10.2026, application | Revier seul | FENSTER-Koordination (Kette 7 bis wird schnell deployt) | 0 | — |
-| 489 | LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PA | code | — | 3 | — |
+| 489 | LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PA | code | — | 4 | — |
 | 490 | LE PLANUNGSASSISTENT S'OUVRE REPLIÉ : TOUS LES JOURS FERMÉS PAR DÉFAUT, LA FLÈCHE LES OUVRE, ET « ERSATZ VORSCH | code | — | 1 | — |
 | 491 | LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES | code | FENSTER-Film (der Film des Mitarbeiters geht nicht in die App, er wird zum Herunterladen uebergeben) | 3 | — |
 | 492 | LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT | Revier seul | FENSTER-Film (der Film des Mitarbeiters wird neu gemacht, Aufnahmen premium, ein Video pro Thema) | 0 | — |

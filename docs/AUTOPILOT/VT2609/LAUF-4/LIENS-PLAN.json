@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-03T20:16:49.868Z",
+ "erzeugtAm": "2026-11-03T20:32:58.644Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13587,
-  "ancresIntrouvables": 514
+  "ancresIntrouvables": 500
  },
  "parJour": {
   "2026-11-26": {
@@ -139082,118 +139082,6 @@
   ],
   "fav-r2": [
    "2026-11-28|einsatzleiter|funktion|fav-r2#v3"
-  ],
-  "fg-ablehnen": [
-   "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.ablehnen#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle",
-   "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnen#kontrolle"
-  ],
-  "fg-ablehnung-aufheben": [
-   "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
-   "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
-   "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle"
-  ],
-  "fg-analyse": [
-   "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle",
-   "2026-11-26|gf|veraltet|fgVorschlagRepository.speichern#kontrolle",
-   "2026-11-26|gf|veraltet|fgVorschlagRepository.speichern#kontrolle",
-   "2026-11-26|qm|falscher-akteur|fgVorschlagRepository.speichern#kontrolle",
-   "2026-11-26|unterkunft|funktion|uh-r3#v3",
-   "2026-11-26|unterkunft|funktion|uh-r4#v3"
-  ],
-  "fg-aussteigen": [
-   "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.aussteigen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.aussteigen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.aussteigen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.aussteigen#kontrolle",
-   "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.aussteigen#kontrolle"
-  ],
-  "fg-bestaetigen": [
-   "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
-   "2026-11-26|gf|veraltet|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
-   "2026-11-26|gf|veraltet|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
-   "2026-11-26|qm|falscher-akteur|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|funktion|fg-analyse#v3",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.bestaetigen#kontrolle"
-  ],
-  "fg-bestaetigung-aufheben": [
-   "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
-   "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
-   "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle"
-  ],
-  "fg-durchgefuehrt": [
-   "2026-11-28|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-   "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-   "2026-11-28|gf|veraltet|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-   "2026-11-28|gf|veraltet|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-   "2026-11-28|qm|falscher-akteur|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle"
-  ],
-  "fg-einsteigen": [
-   "2026-11-29|fahrgemeinschaft|ohne-r2|fahrgemeinschaftRepository.einsteigen#kontrolle",
-   "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.einsteigen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.einsteigen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.einsteigen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.einsteigen#kontrolle"
-  ],
-  "fg-fahrt-anlegen": [
-   "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.anlegen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.anlegen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.anlegen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.anlegen#kontrolle",
-   "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.anlegen#kontrolle"
-  ],
-  "fg-fahrt-loeschen": [
-   "2026-11-29|fahrgemeinschaft|ohne-grund|fahrgemeinschaftRepository.loeschen#kontrolle",
-   "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.loeschen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.loeschen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.loeschen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.loeschen#kontrolle"
-  ],
-  "fg-fahrt-wiederherstellen": [
-   "2026-11-29|fahrgemeinschaft|ohne-grund|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
-   "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.wiederherstellen#kontrolle"
-  ],
-  "fg-problem-melden-vorschlaege": [
-   "2026-11-30|fahrgemeinschaft|ohne-g0|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
-   "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.statusSetzen#kontrolle"
-  ],
-  "fg-regeln": [
-   "2026-11-29|fahrgemeinschaft|ohne-r2|fgRegelnRepository.setzen#kontrolle",
-   "2026-11-29|fahrgemeinschaft|passage|fgRegelnRepository.setzen#kontrolle",
-   "2026-11-29|gf|veraltet|fgRegelnRepository.setzen#kontrolle",
-   "2026-11-29|gf|veraltet|fgRegelnRepository.setzen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|fgRegelnRepository.setzen#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fgRegelnRepository.setzen#kontrolle"
-  ],
-  "fg-treffpunkt-aendern": [
-   "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.aendern#kontrolle",
-   "2026-11-30|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aendern#kontrolle",
-   "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.aendern#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.aendern#kontrolle",
-   "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.aendern#kontrolle",
-   "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.aendern#kontrolle"
   ],
   "finanzen": [
    "2026-12-02|k10-teamleiter-finanzen#deckung",
