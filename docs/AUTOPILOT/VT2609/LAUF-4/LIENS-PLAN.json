@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-03T10:24:43.825Z",
+ "erzeugtAm": "2026-11-03T11:15:24.001Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 6161,
+  "liens": 6168,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7467,
   "gestesPorteurs": 5547,
-  "liensOuverts": 6161,
+  "liensOuverts": 6162,
   "liensFermes": 0,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 539,
+  "liensSansGeste": 6,
+  "portesSansGeste": 4,
+  "portesEcriture": 545,
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13560,
@@ -20407,6 +20407,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -20635,6 +20636,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -20876,6 +20878,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -21080,6 +21083,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -21344,6 +21348,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -25742,6 +25747,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -27614,6 +27620,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:dateien_status",
     "backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+    "backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
     "backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -92241,6 +92248,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -97176,6 +97184,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:dateien_status",
     "backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+    "backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
     "backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -131023,6 +131032,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -131302,6 +131312,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:dateien_status",
     "backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+    "backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
     "backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -132857,7 +132868,84 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 52,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+     "zeile": 136,
+     "ecran": "Gespraech",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.senden"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.gelesen",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 36,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+     "zeile": 97,
+     "ecran": "Gespraech",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.senden"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.senden",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 20,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+     "zeile": 117,
+     "ecran": "Gespraech",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.senden"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:notifv2",
+    "dispoNachrichtenRepository.senden>tabelle:notifications"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.uebernehmen",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 45,
+   "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
+   "liens": [
+    "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -133142,6 +133230,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:dateien_status",
     "backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+    "backup.dashboardsZuruecksetzen>kv:state:dispopraesenz",
     "backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
@@ -133197,6 +133286,10 @@
     "dateienRepository.fotoWiederherstellen>kv:state:baustellenfotos",
     "dateienRepository.statusEntfernen>kv:state:dateien_status",
     "dateienRepository.statusSetzen>kv:state:dateien_status",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
     "dokumentAblage.anManagerZurueck>kv:state:fileindex",
     "dokumentAblage.exportieren>kv:state:fileindex",
     "dokumentAblage.freigeben>kv:state:fileindex",

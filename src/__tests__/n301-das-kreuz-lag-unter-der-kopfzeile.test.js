@@ -362,9 +362,13 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  `document.body`, et son en-tête dit pourquoi (la section qui coupe).
     //  Vérifiée ici : un seul appel, la cible est le corps, la raison écrite.
     // ============================================================
+    //  03.11.2026 · LE SEPTIÈME PORTAIL : le fenêtre du Dispo-Team
+    //  (`modules/dispoteam/components/DispoTeamKopf.jsx`) naît dans la
+    //  barre du haut, qui porte un backdrop-filter : sans portail, .modal-bg
+    //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
-        "modules/gemeinsam/JosanWahl.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
