@@ -83,6 +83,8 @@ export function isoJahr(d){
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
 const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
 const DTF_PUFFER=new Map(),REV_PUFFER=new Map();export function datumsFormat(loc,schluessel,opt){const k=String(loc)+"\u0001"+schluessel;let f=DTF_PUFFER.get(k);if(!f){f=new Intl.DateTimeFormat(loc,opt);DTF_PUFFER.set(k,f);}return f;};export function dateLabel(d){return d instanceof Date&&!isNaN(d)?datumsFormat(activeLocale(),"dateLabel",{day:"2-digit",month:"2-digit",year:"2-digit"}).format(d):"";}   // R3.3 P5b : profil Staging (CPU×4) — `toLocaleDateString(loc, opts)` reconstruit un formateur Intl À CHAQUE appel (≈ 90 µs) ; le même formateur, gardé par (langue, site), rend la même chaîne (≈ 2 µs). Les sites passent des champs explicites : aucun défaut implicite ne change.
+// PERF 03.11.2026 (audit client : monthLabel 45 ms Lohn / 137 ms au démarrage MA, startDatum 73 ms) — le même cache que `datumsFormat`, la clé étant (langue, options) : `d.toLocaleDateString(loc, opt)` ≡ `formatFuer(loc, opt).format(d)` (banc src/__tests__/perf-0311/datums-format.test.js).
+const OPT_PUFFER=new Map();export function formatFuer(loc,opt){const k=String(loc)+"\u0002"+JSON.stringify(opt||{});let f=OPT_PUFFER.get(k);if(!f){f=new Intl.DateTimeFormat(loc,opt);if(OPT_PUFFER.size>=200)OPT_PUFFER.clear();OPT_PUFFER.set(k,f);}return f;}
 // 03.09 (banc zeit-datumsautoritaet ②) — `instanceof Date` est vrai pour une Date
 // INVALIDE : `NaN` traversait les gabarits et `padStart`, et `isoDay` rendait la
 // CLÉ « NaN-NaN-NaN ». Ce n'est pas un formateur d'écran, c'est ce qui DATE ce que
@@ -492,7 +494,7 @@ export const monthKey=(d)=>{const x=monatDatum(d);
 export const monthLabel=(mk)=>{const m=/^(\d{4})-(\d{1,2})$/.exec(String(mk==null?"":mk).trim());
   if(!m)return"";
   const mo=Number(m[2]);if(mo<1||mo>12)return"";
-  return new Date(Number(m[1]),mo-1,1).toLocaleDateString(activeLocale(),{month:"long",year:"numeric"});};
+  return formatFuer(activeLocale(),{month:"long",year:"numeric"}).format(new Date(Number(m[1]),mo-1,1));};
 export function quartalLabel(data){if(!data?.weeks?.length)return"";
   const set=new Set();
   data.weeks.forEach(w=>{const m=revDate(w.monday);if(!m)return;
@@ -500,7 +502,7 @@ export function quartalLabel(data){if(!data?.weeks?.length)return"";
     const e=new Date(m);e.setDate(e.getDate()+6);set.add(e.getMonth()+"|"+e.getFullYear());});
   const arr=[...set].map(s=>s.split("|").map(Number)).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
   if(!arr.length)return"";const f=arr[0],l=arr[arr.length-1];
-  const ml=(m,y)=>new Date(y,m,1).toLocaleDateString(activeLocale(),{month:"short"}).replace(/\.$/,"");
+  const ml=(m,y)=>formatFuer(activeLocale(),{month:"short"}).format(new Date(y,m,1)).replace(/\.$/,"");
   // S047-3 (= defaut 42 route par L16) — A CHEVAL SUR DEUX ANNEES, SEULE LA
   // DERNIERE S'ECRIVAIT : « Dez–Jan 2027 » donnait un decembre 2027 qui n'est
   // pas dans le plan. Quand les deux annees diffErent, chacune porte la sienne.

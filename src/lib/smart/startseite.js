@@ -20,7 +20,7 @@
 //  Ohne React und ohne DOM, damit eine Bank es ohne Browser lesen kann.
 // ============================================================
 import { KOMPASS_SCHWERPUNKT } from "../kompass.js";
-import { isoWeek } from "../dates.js";
+import { isoWeek, formatFuer } from "../dates.js";
 
 /** Wie viele Kacheln die Startseite zeigt (einstellbar). */
 export const START_KACHELN = 4;
@@ -75,7 +75,7 @@ export function startTageszeit(jetzt = new Date()) {
 /** Das Datum der Begrüßung : « Sonntag, 1. November » (Ortszeit des Geräts). */
 export function startDatum(jetzt = new Date()) {
   if (!(jetzt instanceof Date) || Number.isNaN(jetzt.getTime())) return "";
-  try { return jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }); }
+  try { return formatFuer("de-DE", { weekday: "long", day: "numeric", month: "long" }).format(jetzt); }
   catch { return ""; }
 }
 
@@ -103,7 +103,7 @@ export function startNaechste(lage, jetzt = new Date()) {
   return {
     baustelle: txt(n.baustelle) || null,
     tag: txt(n.tag),
-    wochentag: ok ? d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) : txt(n.tag),
+    wochentag: ok ? formatFuer("de-DE", { weekday: "long", day: "numeric", month: "long" }).format(d) : txt(n.tag),
     uhrzeit: txt(n.uhrzeit) || null,
     heute: txt(n.tag) === heute,
   };
