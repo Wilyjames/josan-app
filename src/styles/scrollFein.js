@@ -78,4 +78,13 @@ export const SCROLL_FEIN_VOILE_CSS = `
 .content .sec:has(>.sec-b:empty):not(:has(>.sec-h)){display:none}
 .content .sec-b:has(>.drow){scroll-snap-type:y proximity;scroll-padding-block:var(--sp-4)}
 .content .sec-b:has(>.drow)>.drow{scroll-snap-align:start}
+/* ---- 03.11.2026 · JOSAN-ASSISTENT · LA PAGE DEFILE DIRECTEMENT ----
+   Inhaber : « oui la page doit défiler directement ». Le catalogue était un
+   cadre borné (.kat-wrap, ~6 900 px dans 480) contenant 17 listes bornées
+   (.kat-liste) : la molette faisait défiler deux niveaux avant la page.
+   Ici, plus de cadre dans le cadre : catalogue et listes prennent leur
+   hauteur, c'est la page qui défile. */
+.content .kat-wrap{max-height:none;overflow:visible}
+.content .kat-wrap .kat-liste{max-height:none;overflow:visible;padding-bottom:0;mask-image:none}
+/* ---- fin JOSAN-ASSISTENT · LA PAGE DEFILE DIRECTEMENT ---- */
 `;
