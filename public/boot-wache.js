@@ -16,7 +16,11 @@
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
         navigator.serviceWorker.getRegistrations().then(function (rs) {
           return Promise.all(rs.map(function (r) { return r.unregister(); }));
+        }).then(function () {   // 03.11. : auch die eigenen Caches (josan-cockpit-*) — sonst kam in Safari die alte Seite zurück
+          if (!window.caches) return null;
+          return caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("josan-cockpit-") === 0; }).map(function (k) { return caches.delete(k); })); });
         }).then(los, los);
+        setTimeout(los, 2500);
         return;
       }
     } catch { /* ohne Service-Worker */ }

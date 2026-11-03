@@ -58,6 +58,23 @@ async function beschneideCache() {
 // Le ménage coûte un parcours du cache : on ne le refait pas à chaque
 // fichier téléchargé, seulement de loin en loin (et à chaque activation).
 let seitLetztemSchnitt = 0;
+
+// 03.11.2026 (Inhaber, Safari) — die Seiten, die frühere Worker je Adresse abgelegt haben (« /ma/plan »,
+// « /lage » …), sind HTML eines alten Builds. Bei der Aktivierung gehen sie : es bleiben die Dateien
+// (/assets, Bilder) und die Schale KERN, die install() eben frisch geholt hat.
+async function alteSeitenWeg() {
+  try {
+    const c = await caches.open(CACHE);
+    const eintraege = await c.keys();
+    const kern = new Set(KERN.map((u) => new URL(u, self.location.origin).href));
+    const weg = eintraege.filter((r) => {
+      const u = new URL(r.url);
+      return !kern.has(u.origin + u.pathname) && !/\.[a-z0-9]{2,5}$/i.test(u.pathname);
+    });
+    await Promise.all(weg.map((r) => c.delete(r)));
+    return weg.length;
+  } catch { return 0; }
+}
 // Coquille précachée à l'installation (P8 offline) : l'app démarre hors ligne
 // même si la page n'a jamais été revisitée ; les JS/CSS hachés entrent dans le
 // cache au premier chargement en ligne (handler fetch ci-dessous).
@@ -124,6 +141,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   const alle = await caches.keys();
   await Promise.all(alle.filter((k) => k.startsWith("josan-cockpit-") && k !== CACHE).map((k) => caches.delete(k)));
   // …et, DANS le cache courant, les fichiers des builds révolus.
+  await alteSeitenWeg();   // 03.11. : alte Seiten je Adresse (vor diesem Build) verlassen den Cache
   await beschneideCache();
   seitLetztemSchnitt = 0;
   await self.clients.claim();
@@ -312,6 +330,9 @@ self.addEventListener("fetch", (e) => {
       if (!abgelehnt) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        // 03.11.2026 (Inhaber, Safari) : jede frische Seite wird AUCH die eine Kopie /index.html, aus der
+        // ausCache Seiten liefert — nie mehr die alte Seite einer Adresse (/ma/plan …) nach einem Deploy.
+        if (!istDatei && /text\/html/i.test(typ) && url.pathname !== "/index.html") { const seite = res.clone(); caches.open(CACHE).then((c) => c.put("/index.html", seite)).catch(() => {}); }
         // Le cache reste borné même sans nouvelle activation (un onglet
         // resté ouvert des semaines télécharge, lui aussi, sans fin).
         if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
@@ -320,7 +341,7 @@ self.addEventListener("fetch", (e) => {
     return res;
   };
   const vomNetz = () => fetch(req).then(ablegen);
-  const ausCache = () => caches.match(req).then((r) => {
+  const ausCache = () => (istDatei ? caches.match(req) : caches.match("/index.html").then((r) => r || caches.match(req))).then((r) => {   // 03.11. : Seiten aus der EINEN frischen Kopie
     if (r) return r;
     // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
     // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
