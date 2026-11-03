@@ -12,43 +12,6 @@
     "trigger:app_state.trg_96_kv_lese_form_weg": "Mesuré 03.11.2026 (manifeste Production remesuré après 20261102180200) : MÊMES 122 clés des deux côtés, seul l'ORDRE du tableau WHEN diffère — la liste est triée à la création, PGlite trie en collation C, la Production en en_US (« state:unterkunft:elmarke » avant/après « state:unterkunft_… »). « key = ANY (…) » ne dépend pas de l'ordre : aucun effet."
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
-    "20261103120600": [
-      "funktion:kollision_baustelle_nur_dieser_kasten(p_bst uuid, p_block uuid)",
-      "koerper:kollision_baustelle_nur_dieser_kasten(p_bst uuid, p_block uuid)",
-      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)"
-    ],
-    "20261103120700": [
-      "index:buero_konditionen_ma_idx",
-      "index:fahrgemeinschaft_fahrten_baustelle_id_fk_idx",
-      "index:fahrgemeinschaft_fahrten_fahrzeug_id_fk_idx",
-      "index:fahrgemeinschaft_vorschlaege_baustelle_id_fk_idx",
-      "index:fahrgemeinschaft_vorschlaege_fahrzeug_id_fk_idx",
-      "index:fahrgemeinschaften_baustelle_id_fk_idx",
-      "index:fahrgemeinschaften_fahrzeug_id_fk_idx",
-      "index:kosten_positionen_datei_id_fk_idx",
-      "index:kosten_positionen_ma_dokument_id_fk_idx",
-      "index:kosten_positionen_mitarbeiter_id_fk_idx",
-      "index:kosten_positionen_psa_bestellung_id_fk_idx",
-      "index:kraftstoff_anfragen_datei_id_fk_idx",
-      "index:kraftstoff_anfragen_fahrzeug_id_fk_idx",
-      "index:kraftstoff_anfragen_verbucht_bs_id_fk_idx",
-      "index:material_rueckgaben_baustelle_id_fk_idx",
-      "index:material_rueckgaben_bewegung_id_fk_idx",
-      "index:material_rueckgaben_mitarbeiter_id_fk_idx",
-      "index:notation_regeln_aktuell_idx",
-      "index:planungs_faelle_mitarbeiter_id_fk_idx",
-      "index:planungs_faelle_presence_id_fk_idx",
-      "index:planungs_faelle_woche_id_fk_idx",
-      "index:schicht_bestaetigungen_woche_id_fk_idx",
-      "index:zuweisungen_fahrzeug_id_fk_idx"
-    ],
-    "20261103140000": [
-      "funktion:dispo_praesenz_kanal_darf()",
-      "koerper:dispo_praesenz_kanal_darf()"
-    ],
-    "20261103140100": [
-      "koerper:dispo_verzeichnis_folgen()"
-    ]
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit."
   }
 }
