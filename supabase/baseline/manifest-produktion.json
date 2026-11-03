@@ -497,7 +497,10 @@
   "20261103120910",
   "20261103120920",
   "20261103140000",
-  "20261103140100"
+  "20261103140100",
+  "20261103160000",
+  "20261103160300",
+  "20261103160400"
  ],
  "schema": {
   "constraint": {
@@ -1879,6 +1882,7 @@
    "app_state_ma_stammdaten(p_alt jsonb, p_neu jsonb, p_id text, p_name text)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_ma_stammdaten_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_ma_tankbeleg_eigen(p_beleg text, p_id text, p_fuel jsonb)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
+   "app_state_ma_tankbeleg_sicht(p_praefix text, p_wert jsonb, p_id text)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_ma_tausch_garde()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_ma_verborgen(p_key text)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_ma_woche_zellen(p_w jsonb)": "f definer=false config= exec=service_role public=false",
@@ -3729,7 +3733,7 @@
    "app_state_ma_nur(p_e jsonb, p_felder text[])": "80ea96e63562ea8687f62403abc3df35",
    "app_state_ma_plan_sicht(p_w jsonb, p_id text, p_name text)": "a87193ee035d5420526932fec92477de",
    "app_state_ma_plan_woche(p_key text, p_alt jsonb, p_neu jsonb, p_id text, p_name text)": "51b3291a2abc453f9213595f4e50857e",
-   "app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)": "f20a63ee1bffe947430fbba99ce6b51e",
+   "app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)": "6e6e4c96ad98f7726b5ef3913bacc91c",
    "app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)": "f1e2860a505e77524db14555806d90f2",
    "app_state_ma_r32_feld(p_key text, p_voll jsonb, p_aus jsonb)": "ad082966d208844a9f61018f8c2f2185",
    "app_state_ma_r32_oeffnet(p_key text)": "5600599595ae38dc86204f9e713eb7b6",
@@ -3743,6 +3747,7 @@
    "app_state_ma_stammdaten(p_alt jsonb, p_neu jsonb, p_id text, p_name text)": "a48a3ade64e3a34c0d97c847452bcba0",
    "app_state_ma_stammdaten_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)": "8b5afa73933bc7c75a70730f8ec802db",
    "app_state_ma_tankbeleg_eigen(p_beleg text, p_id text, p_fuel jsonb)": "d7fd84e598bf8b81180228633a6705b7",
+   "app_state_ma_tankbeleg_sicht(p_praefix text, p_wert jsonb, p_id text)": "023b7d086b5d78bd101d7165015ced90",
    "app_state_ma_tausch_garde()": "26bc936d1116da1793658c653a0ce9b5",
    "app_state_ma_verborgen(p_key text)": "6d39fa2655f7a113a8c88a1381f45f68",
    "app_state_ma_woche_zellen(p_w jsonb)": "d34a8821fced1c6f0eff115e84ccfded",
@@ -10534,5 +10539,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-03T18:46:56.442Z"
+ "gelesen_am": "2026-11-03T20:28:31.854Z"
 }

@@ -208,6 +208,9 @@ const fzWie2710 = (t) => { const rest = { ...t }; delete rest.fremd; delete rest
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
  *  20261029180600/180700 (« spec - 'ma' », leere Zeile weg) und die Weißliste von state:fuhrpark zurück. */
 export function specOhneMa(k, v) {
+  // 03.11.2026 (20261103160000, Audit : der MA las fremde Tankbeleg-Zuordnungen) : die MA-Teil-Spec von
+  // state:tankbelegzuordnung ist KEINE der Projektionen 20261029180600/180700, die C1.b zurücknimmt — sie bleibt.
+  if (k === "state:tankbelegzuordnung") return v;
   const s0 = v && v.spec;
   if (!s0 || typeof s0 !== "object" || Array.isArray(s0)) return v;
   const s = { ...s0 };
