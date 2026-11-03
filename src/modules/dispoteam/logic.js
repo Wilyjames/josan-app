@@ -9,14 +9,15 @@
 //  REINE LOGIK (kein Magazin, kein React) — der Banc liest sie direkt.
 //
 //  ① PRÄSENZ — KEIN SCHLÜSSEL, KEINE ZEILE IN DER DATENBANK (Koordination
-//     03.11.2026). Sie lebt im flüchtigen Kanal von Supabase Realtime
-//     (Presence, `dispo-praesenz`, praesenzKanal.js) : Schlüssel = das Konto
-//     (profiles.id), Nutzlast NUR { name, ansicht, seit, kennung } — die
-//     `kennung` ist ein Streuwert der E-Mail (praesenzKennung), damit die
-//     Adresse nie im Klartext über den Kanal geht und die Gegenseite sie
-//     trotzdem ihrem Profil im Register (state:dispoprofiles) zuordnet.
-//     Wer den Kanal verlässt (Tab zu, Abmelden), fällt sofort heraus ; « zuletzt
-//     gesehen » merkt sich nur der eigene Tab (praesenzSpeicher.js).
+//     03.11.2026). Sie lebt im flüchtigen, PRIVATEN Kanal von Supabase
+//     Realtime (Presence, `dispo-praesenz`, hooks.js) — nur Dispo-Konten
+//     treten bei (Policy auf realtime.messages, 20261103140000). Schlüssel =
+//     das Konto (profiles.id), Nutzlast NUR { name, ansicht, seit } : keine
+//     Adresse, kein Streuwert. Die Zuordnung Konto → Profil im Register
+//     (state:dispoprofiles) geht über das Konto, wenn das Register es trägt,
+//     sonst über den eindeutigen Namen ; gelingt keine, steht der Eintrag
+//     mit seinem Namen da (sichtbar, aber ohne Adresse nicht anschreibbar).
+//     « zuletzt gesehen » merkt sich nur der eigene Tab (praesenzSpeicher.js).
 //
 //  ② NACHRICHTEN `state:dispomsgs` (dieselbe Liste wie der Showroom) :
 //     { id, from, fromName, to:[], cc:[], text, ts, readBy:[] } — kompatibel
@@ -65,47 +66,42 @@ export function vorname(name, email = "") {
 //  ① PRÄSENZ
 // ------------------------------------------------------------
 
-/** Die Kennung einer E-Mail im Kanal : ein Streuwert (53 Bit, cyrb53), kein
- *  Geheimnis — wer die Adresse schon kennt, rechnet ihn nach (so ordnet die
- *  Gegenseite zu) ; wer nur den Kanal liest, liest keine Adresse. */
-export function praesenzKennung(email) {
-  const str = em(email);
-  if (!str) return "";
-  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0; i < str.length; i++) {
-    const c = str.charCodeAt(i);
-    h1 = Math.imul(h1 ^ c, 2654435761);
-    h2 = Math.imul(h2 ^ c, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return "k" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-}
-
-/** Was ich in den Kanal lege : Name (nie eine Adresse), Schirm, seit wann, Kennung. */
+/** Was ich in den Kanal lege : Name (nie eine Adresse), Schirm, seit wann. */
 export function praesenzNutzlast(ich, ansicht = "", seit = "") {
   const name = clean(ich && ich.name);
-  return { name: name.includes("@") ? "" : name, ansicht: clean(ansicht), seit: clean(seit), kennung: praesenzKennung(ich && ich.email) };
+  return { name: name.includes("@") ? "" : name, ansicht: clean(ansicht), seit: clean(seit) };
 }
+
+const namensForm = (n) => clean(n).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 
 /** `channel.presenceState()` ({ konto: [meta…] }) → je Person EIN Eintrag
  *  { email, name, kontoId, ansicht, seit, sitzungen }. Die E-Mail kommt aus
- *  dem Register (Kennung → E-Mail) ; wer dort nicht steht, zählt nicht. */
-export function praesenzAusKanal(state, dispoProfiles = {}) {
-  const zuEmail = new Map();
-  for (const p of Object.values(dispoProfiles || {})) { const m = em(p && p.email); if (m) zuEmail.set(praesenzKennung(m), m); }
+ *  dem Register : über das Konto (id/kontoId des Eintrags, oder `ich`), sonst
+ *  über einen Namen, den genau EIN Eintrag trägt. Ohne Zuordnung : email "". */
+export function praesenzAusKanal(state, dispoProfiles = {}, ich = null) {
+  const jeKonto = new Map(), jeName = new Map(), doppelt = new Set();
+  for (const p of Object.values(dispoProfiles || {})) {
+    const m = em(p && p.email);
+    if (!m) continue;
+    for (const k of [p.kontoId, p.id, p.profilId]) if (clean(k)) jeKonto.set(clean(k), m);
+    const n = namensForm(p.name);
+    if (n) { if (jeName.has(n) && jeName.get(n) !== m) doppelt.add(n); else jeName.set(n, m); }
+  }
+  if (ich && clean(ich.kontoId) && em(ich.email)) jeKonto.set(clean(ich.kontoId), em(ich.email));
   const je = new Map();
   for (const [konto, metas] of Object.entries(state && typeof state === "object" ? state : {})) {
+    const kid = clean(konto);
     for (const meta of liste(metas)) {
-      const email = zuEmail.get(clean(meta && meta.kennung));
-      if (!email) continue;
-      const a = je.get(email);
-      const seit = clean(meta.seit) || null;
-      if (!a) { je.set(email, { email, name: clean(meta.name), kontoId: clean(konto) || null, ansicht: clean(meta.ansicht), seit, sitzungen: 1 }); continue; }
+      const name = clean(meta && meta.name);
+      const n = namensForm(name);
+      const email = jeKonto.get(kid) || (n && !doppelt.has(n) ? jeName.get(n) : "") || "";
+      const schluessel = email || "konto:" + kid;
+      const seit = clean(meta && meta.seit) || null;
+      const a = je.get(schluessel);
+      if (!a) { je.set(schluessel, { email, name, kontoId: kid || null, ansicht: clean(meta && meta.ansicht), seit, sitzungen: 1 }); continue; }
       a.sitzungen += 1;
       if (seit && (!a.seit || seit < a.seit)) a.seit = seit;
-      if (!a.name && meta.name) a.name = clean(meta.name);
-      if (!a.kontoId && konto) a.kontoId = clean(konto);
+      if (!a.name && name) a.name = name;
     }
   }
   return [...je.values()].sort((x, y) => String(x.seit || "").localeCompare(String(y.seit || "")));
@@ -125,7 +121,11 @@ export function kontoIdVon(praesenz, email) {
  *  (nach « seit »), dann offline (nach « zuletzt », Name). */
 export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungelesen = {} } = {}) {
   const me = em(ich);
-  const lebend = new Map(personenVon(praesenz).map((p) => [em(p.email), { ...p, email: em(p.email) }]));
+  const lebend = new Map(personenVon(praesenz).filter((p) => em(p.email)).map((p) => [em(p.email), { ...p, email: em(p.email) }]));
+  // Im Kanal, aber keinem Eintrag des Registers zuzuordnen : mit seinem Namen
+  // sichtbar (online), ohne Adresse — also nicht anschreibbar.
+  const ohneAdresse = personenVon(praesenz).filter((p) => !em(p.email) && p.kontoId)
+    .map((p) => ({ email: "", kennung: "konto:" + p.kontoId, name: clean(p.name), drole: "", online: true, seit: p.seit || null, zuletzt: null, ungelesen: 0 }));
   const merk = (praesenz && praesenz.zuletzt && typeof praesenz.zuletzt === "object") ? praesenz.zuletzt : {};
   const alle = new Map();
   for (const p of Object.values(dispoProfiles || {})) {
@@ -143,7 +143,8 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
       online: !!l, seit: l ? l.seit : null, zuletzt: z, ungelesen: zahl(ungelesen[k.email]) };
     (l ? online : offline).push(zeile);
   }
-  online.sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")) || a.email.localeCompare(b.email));
+  online.push(...ohneAdresse);
+  online.sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")) || (a.email || a.kennung).localeCompare(b.email || b.kennung));
   offline.sort((a, b) => (zahl(b.zuletzt) - zahl(a.zuletzt)) || String(a.name || a.email).localeCompare(String(b.name || b.email), "de"));
   return { online, offline };
 }

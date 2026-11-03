@@ -30,9 +30,9 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
       </div>
       <div className="dt-leiste-reihe">
         {team.online.map((k) => (
-          <button key={k.email} type="button" className="dt-karte" onClick={() => dispoTeamOeffnen(k.email)} data-anker={"dispoteam.leiste." + k.email}
-            title={tt("Nachricht an") + " " + (k.name || k.email)}>
-            <TeamAvatar email={k.email} name={k.name} online />
+          <button key={k.email || k.kennung} type="button" className="dt-karte" onClick={() => dispoTeamOeffnen(k.email)} data-anker={"dispoteam.leiste." + (k.email || k.kennung)}
+            title={k.email ? tt("Nachricht an") + " " + (k.name || k.email) : (k.name || tt("Kollege")) + " · " + tt("online, nicht im Dispo-Verzeichnis")}>
+            <TeamAvatar email={k.email || k.kennung} name={k.name} online />
             <span className="dt-karte-text">
               <b className="dt-zeile-name">{k.name || k.email}</b>
               <span className="dt-zeile-profil">{tt(DROLE_LABEL[k.drole] || k.drole || "Disposition")}</span>

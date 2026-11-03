@@ -44,7 +44,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
       <button type="button" className={"mbt dt-kopf" + (stapel.length ? "" : " dt-kopf-leer")} title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
         <span className="dt-stapel">
           {stapel.length
-            ? stapel.map((k) => <TeamAvatar key={k.email} email={k.email} name={k.name} online groesse="s" />)
+            ? stapel.map((k) => <TeamAvatar key={k.email || k.kennung} email={k.email || k.kennung} name={k.name} online groesse="s" />)
             : <DtIcon name="team" groesse={20} />}
         </span>
         {team.online.length > 3 && <span className="dt-kopf-mehr">+{team.online.length - 3}</span>}

@@ -1,9 +1,9 @@
-// 03.11.2026 · Dispo-Team — die reine Logik : Präsenz aus dem Realtime-Kanal
-// (eine Person = ein Eintrag, Kennung statt Adresse), Faden, Lesen,
+// 03.11.2026 · Dispo-Team — die reine Logik : Präsenz aus dem privaten Realtime-
+// Kanal (eine Person = ein Eintrag, keine Adresse im Kanal), Faden, Lesen,
 // Zusammenführen, Empfehlung → Aufgabe, Glocke nur an das Konto.
 import { describe, it, expect } from "vitest";
 import {
-  praesenzKennung, praesenzNutzlast, praesenzAusKanal, kontoIdVon, teamListe, nachrichtBauen, nachrichtFehler, faden, istUngelesen,
+  praesenzNutzlast, praesenzAusKanal, kontoIdVon, teamListe, nachrichtBauen, nachrichtFehler, faden, istUngelesen,
   ungelesenJeAbsender, zuMarkieren, gelesenSetzen, gelesenVom, nachrichtenZusammenfuehren,
   empfehlungAlsAufgabe, aufgabeVermerkt, dmGlocke, initialen, vorname, zeitLabel,
 } from "../logic.js";
@@ -18,37 +18,44 @@ const profiles = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin
   "master@josan.local": { email: "master@josan.local", drole: "master", name: "Wilfrid" } };
 const seit = (ms) => new Date(T0 + ms).toISOString();
 
-describe("Präsenz (Realtime-Kanal, nichts geschrieben)", () => {
-  it("die Nutzlast trägt Name, Schirm, seit und eine Kennung — nie die Adresse", () => {
+describe("Präsenz (privater Realtime-Kanal, nichts geschrieben)", () => {
+  it("die Nutzlast trägt NUR Name, Schirm, seit — keine Adresse, kein Streuwert", () => {
     const n = praesenzNutzlast(annie, "plan", seit(0));
-    expect(Object.keys(n).sort()).toEqual(["ansicht", "kennung", "name", "seit"]);
+    expect(Object.keys(n).sort()).toEqual(["ansicht", "name", "seit"]);
     expect(n).toMatchObject({ name: "Annie Kunz", ansicht: "plan" });
     expect(JSON.stringify(n).toLowerCase()).not.toContain("annie@josan.app");
-    expect(n.kennung).toBe(praesenzKennung("annie@josan.app"));            // gross/klein egal
-    expect(praesenzKennung("annie@josan.app")).not.toBe(praesenzKennung("thierry@josan.app"));
     // ein Name, der eine Adresse ist, geht nicht in den Kanal
     expect(praesenzNutzlast({ email: "x@y.de", name: "x@y.de" }).name).toBe("");
   });
-  it("presenceState → je Person EIN Eintrag (zwei Tabs), frühestes « seit », Konto aus dem Schlüssel", () => {
+  it("presenceState → je Person EIN Eintrag (zwei Tabs), Zuordnung über Konto, sonst über den eindeutigen Namen", () => {
+    const mitKonto = { ...profiles, "thierry@josan.app": { ...profiles["thierry@josan.app"], id: "k-thierry" } };
     const state = {
-      "k-annie": [{ ...praesenzNutzlast(annie, "plan", seit(5000)) }, { ...praesenzNutzlast(annie, "lohn", seit(0)) }],
-      "k-thierry": [praesenzNutzlast(thierry, "msgs", seit(7000))],
-      "k-fremd": [praesenzNutzlast({ email: "fremd@x.de", name: "Fremd" }, "x", seit(1))],   // nicht im Register : zählt nicht
+      "k-annie": [praesenzNutzlast(annie, "plan", seit(5000)), praesenzNutzlast(annie, "lohn", seit(0))],   // über den Namen « Annie Kunz »
+      "k-thierry": [praesenzNutzlast({ name: "T." }, "msgs", seit(7000))],                                  // über das Konto im Register
+      "k-fremd": [praesenzNutzlast({ name: "Fremd" }, "x", seit(1))],                                       // keine Zuordnung
     };
-    const p = praesenzAusKanal(state, profiles);
-    expect(p.map((x) => x.email)).toEqual(["annie@josan.app", "thierry@josan.app"]);
+    const p = praesenzAusKanal(state, mitKonto);
+    expect(p.map((x) => x.email)).toEqual(["annie@josan.app", "", "thierry@josan.app"]);
     expect(p[0]).toMatchObject({ kontoId: "k-annie", sitzungen: 2, seit: seit(0) });
+    expect(p[1]).toMatchObject({ kontoId: "k-fremd", name: "Fremd" });
     expect(kontoIdVon({ personen: p }, "THIERRY@josan.app")).toBe("k-thierry");
     expect(kontoIdVon({ personen: p }, "medard@josan.app")).toBe(null);
+    // zwei Einträge mit demselben Namen : keine Zuordnung über den Namen
+    const zwei = { a: { email: "a@x.de", name: "Alex" }, b: { email: "b@x.de", name: "alex" } };
+    expect(praesenzAusKanal({ k1: [{ name: "Alex" }] }, zwei)[0].email).toBe("");
+    // mein eigenes Konto kenne ich
+    expect(praesenzAusKanal({ "k-ich": [{ name: "?" }] }, {}, { email: "ich@x.de", kontoId: "k-ich" })[0].email).toBe("ich@x.de");
   });
-  it("teamListe : ohne mich, online zuerst, offline mit « zuletzt » (Tab), Zähler je Kollege", () => {
+  it("teamListe : ohne mich, online zuerst (auch ohne Adresse, mit Namen), offline mit « zuletzt » (Tab), Zähler je Kollege", () => {
     const personen = praesenzAusKanal({
       "k-annie": [praesenzNutzlast(annie, "plan", seit(0))],
-      "k-master": [praesenzNutzlast({ email: "master@josan.local", name: "Wilfrid" }, "cockpit", seit(0))],
-    }, profiles);
+      "k-master": [praesenzNutzlast({ name: "Wilfrid" }, "cockpit", seit(0))],
+      "k-fremd": [praesenzNutzlast({ name: "Fremd" }, "x", seit(9))],
+    }, profiles, { email: "master@josan.local", kontoId: "k-master" });
     const t = teamListe({ dispoProfiles: profiles, praesenz: { personen, zuletzt: { "thierry@josan.app": T0 - 3000000 } },
       ich: "master@josan.local", ungelesen: { "thierry@josan.app": 2 } });
-    expect(t.online.map((k) => k.email)).toEqual(["annie@josan.app"]);
+    expect(t.online.map((k) => k.email || k.kennung)).toEqual(["annie@josan.app", "konto:k-fremd"]);
+    expect(t.online[1]).toMatchObject({ name: "Fremd", online: true });
     expect(t.offline.map((k) => k.email)).toEqual(["thierry@josan.app", "medard@josan.app"]);
     expect(t.offline[0]).toMatchObject({ zuletzt: T0 - 3000000, ungelesen: 2, online: false });
     expect(teamListe({ dispoProfiles: profiles, ich: "master@josan.local" }).online).toEqual([]);

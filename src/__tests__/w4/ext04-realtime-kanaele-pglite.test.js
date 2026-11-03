@@ -126,7 +126,7 @@ describe("EXT-04 · CH1 · Realtime-Topics lesen nach dem Leserecht der Daten", 
     const f = migrationsListe().find((x) => String(x).includes("20261030040000_ext04_realtime_kanaele"));
     expect(f, "die Migration fehlt in der Liste").toBeTruthy();
     await spielen(db, f);
-    expect((await roh("select count(*)::int n from pg_policies where schemaname = 'realtime' and tablename = 'messages'"))[0].n).toBe(1);
+    expect((await roh("select count(*)::int n from pg_policies where schemaname = 'realtime' and tablename = 'messages' and policyname = 'ext04_kanal_lesen'"))[0].n).toBe(1);   // 03.11.2026 : nur SEINE Policy — 20261103140000 legt zwei für das Topic dispo-praesenz daneben (eigener Banc w4/dispo-praesenz-kanal-pglite)
     expect(await darf(MA1, "user:" + MA1)).toBe(true);
   });
 

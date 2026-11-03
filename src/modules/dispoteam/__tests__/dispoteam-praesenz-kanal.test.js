@@ -4,9 +4,10 @@
 //
 //  Der Haken wird mit einem auf seine Haken reduzierten React gespielt (wie
 //  notifications/lot522) und einem Kanal-Double an Stelle von src/supabase.js :
-//  Schlüssel = Konto, track() mit { name, ansicht, seit, kennung } nach
+//  PRIVATER Kanal, Schlüssel = Konto, track() mit { name, ansicht, seit } nach
 //  SUBSCRIBED, sync/join/leave speisen den Speicher des Tabs, untrack +
-//  removeChannel beim Abbau. In der Demo : kein Kanal, kein Netz.
+//  removeChannel beim Abbau. Abgewiesen : leerer Stapel, Neuversuch nicht vor
+//  20 s. In der Demo : kein Kanal, kein Netz.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
@@ -33,12 +34,12 @@ vi.mock("../../../supabase.js", () => ({
 }));
 
 import { setDemo, MEM } from "../../../lib/storage.js";
-import { useDispoPraesenzKanal, useDispoPraesenz } from "../hooks.js";
+import { useDispoPraesenzKanal, useDispoPraesenz, neuVersuchMs } from "../hooks.js";
 import { praesenzLeeren, praesenzJetzt } from "../praesenzSpeicher.js";
 import { praesenzNutzlast, PRAESENZ_KANAL } from "../logic.js";
 
 const ich = { email: "master@josan.local", name: "Wilfrid", kontoId: "k-master" };
-const profile = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie" } };
+const profile = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie" } };   // Zuordnung über den Namen
 const warte = () => new Promise((f) => setTimeout(f, 0));
 const spiele = () => { for (const f of r.effekte.splice(0)) { const a = f(); if (typeof a === "function") r.aufraeumen.push(a); } };
 
@@ -61,12 +62,12 @@ describe("Dispo-Team · Präsenz über Realtime Presence", () => {
     expect(k.kanaele).toHaveLength(1);
     const c = k.kanaele[0];
     expect(c.name).toBe(PRAESENZ_KANAL);
-    expect(c.opts).toEqual({ config: { presence: { key: "k-master" } } });
+    expect(c.opts).toEqual({ config: { private: true, presence: { key: "k-master" } } });
     expect(c.track).not.toHaveBeenCalled();             // erst nach dem Beitritt
     c.cb("SUBSCRIBED");
     await warte();
     expect(c.getrackt).toHaveLength(1);
-    expect(Object.keys(c.getrackt[0]).sort()).toEqual(["ansicht", "kennung", "name", "seit"]);
+    expect(Object.keys(c.getrackt[0]).sort()).toEqual(["ansicht", "name", "seit"]);
     expect(c.getrackt[0]).toMatchObject({ name: "Wilfrid", ansicht: "plan" });
     expect(JSON.stringify(c.getrackt[0])).not.toContain("@");
     // eine Kollegin tritt bei
@@ -84,6 +85,32 @@ describe("Dispo-Team · Präsenz über Realtime Presence", () => {
     await warte();
     expect(c.untrack).toHaveBeenCalledTimes(1);
     expect(k.entfernt).toEqual([c]);
+  });
+
+  it("abgewiesen (Migration fehlt) : leerer Stapel, Kanal zu, Neuversuch erst nach 20 s, dann länger", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      useDispoPraesenzKanal(ich, { ansicht: "plan", dispoProfiles: profile });
+      spiele();
+      await vi.dynamicImportSettled?.();
+      for (let i = 0; i < 5 && !k.kanaele.length; i++) await Promise.resolve();
+      await vi.waitFor(() => expect(k.kanaele).toHaveLength(1));
+      const c = k.kanaele[0];
+      c.state = { "k-annie": [praesenzNutzlast({ name: "Annie" }, "lohn", "x")] };
+      c.hoerer.sync();
+      expect(praesenzJetzt().personen).toHaveLength(1);
+      c.cb("CHANNEL_ERROR", new Error("Unauthorized"));
+      expect(praesenzJetzt().personen).toEqual([]);                 // der Stapel ist leer, ohne Meldung
+      await vi.waitFor(() => expect(k.entfernt).toEqual([c]));      // der Kanal ist zu (kein realtime-js-Neuversuch)
+      expect(c.track).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(19999);
+      await Promise.resolve();
+      expect(k.kanaele).toHaveLength(1);                            // nicht vor 20 s
+      vi.advanceTimersByTime(1);
+      await vi.waitFor(() => expect(k.kanaele).toHaveLength(2));
+      expect([0, 1, 2, 3, 9].map(neuVersuchMs)).toEqual([20000, 40000, 80000, 160000, 300000]);
+      for (const a of r.aufraeumen) a();
+    } finally { vi.useRealTimers(); }
   });
 
   it("Demo und lokaler Modus : kein Kanal, kein Netz", async () => {

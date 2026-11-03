@@ -24,9 +24,10 @@ const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
 
 function KollegeZeile({ k, an, onWahl }) {
   return (
-    <button type="button" className={"dt-zeile" + (an ? " an" : "") + (k.online ? "" : " dt-aus")} onClick={() => onWahl(k.email)}
-      aria-current={an ? "true" : undefined} data-anker={"dispoteam.kollege." + k.email}>
-      <TeamAvatar email={k.email} name={k.name} online={k.online} />
+    <button type="button" className={"dt-zeile" + (an ? " an" : "") + (k.online ? "" : " dt-aus")} onClick={() => k.email && onWahl(k.email)}
+      disabled={!k.email} title={k.email ? undefined : tt("Online, aber nicht im Dispo-Verzeichnis — keine Nachricht möglich")}
+      aria-current={an ? "true" : undefined} data-anker={"dispoteam.kollege." + (k.email || k.kennung)}>
+      <TeamAvatar email={k.email || k.kennung} name={k.name} online={k.online} />
       <span className="dt-zeile-text">
         <b className="dt-zeile-name">{k.name || k.email}</b>
         <span className="dt-zeile-profil">{profilLabel(k.drole)}</span>
@@ -44,7 +45,7 @@ function KollegeZeile({ k, an, onWahl }) {
 // Kartei. Eine einzige Ausnahme, damit keine Nachricht unlesbar wird : wer mir
 // geschrieben hat und inzwischen gegangen ist, steht unter « Ungelesen ».
 export function TeamListe({ team, gewaehlt, onWahl }) {
-  const wartend = team.offline.filter((k) => k.ungelesen > 0 || k.email === gewaehlt);
+  const wartend = team.offline.filter((k) => k.ungelesen > 0 || (gewaehlt && k.email === gewaehlt));
   return (
     <div className="dt-liste" role="list">
       <div className="dt-gruppe-t">{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{tt("Jetzt online")} · {team.online.length}</div>
@@ -53,7 +54,7 @@ export function TeamListe({ team, gewaehlt, onWahl }) {
         <b className="dt-leer-t">{tt("Gerade ist niemand sonst online")}</b>
         <p>{tt("Sobald sich jemand aus der Disposition anmeldet, erscheint er hier mit grünem Punkt.")}</p>
       </div>}
-      {team.online.map((k) => <KollegeZeile key={k.email} k={k} an={gewaehlt === k.email} onWahl={onWahl} />)}
+      {team.online.map((k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl} />)}
       {wartend.length > 0 && <div className="dt-gruppe-t dt-gruppe-aus">{tt("Ungelesene Nachrichten")}</div>}
       {wartend.map((k) => <KollegeZeile key={k.email} k={k} an={gewaehlt === k.email} onWahl={onWahl} />)}
       <p className="dt-hinweis"><DtIcon name="schloss" groesse={14} />{tt("Nur die Disposition. Jedes Gespräch bleibt zwischen euch beiden.")}</p>
@@ -212,7 +213,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose]);
-  const kollege = [...team.online, ...team.offline].find((k) => k.email === gewaehlt) || null;
+  const kollege = gewaehlt ? [...team.online, ...team.offline].find((k) => k.email === gewaehlt) || null : null;
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className={"modal dt-panel" + (kollege ? " dt-mit-faden" : "")} role="dialog" aria-modal="true" aria-label={tt("Dispo-Team")} data-anker="dispoteam.fenster">
@@ -231,7 +232,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
                 <span className="dt-leer-ring dt-leer-gross" aria-hidden="true"><DtIcon name="nachricht" groesse={30} /></span>
                 <b className="dt-leer-t">{team.online.length ? tt("Mit wem möchtest du sprechen?") : tt("Gerade ist es still im Team")}</b>
                 <p>{tt("Wähle eine Kollegin oder einen Kollegen, um zu schreiben, eine Datei zu senden oder eine Empfehlung zu geben.")}</p>
-                {team.online.length > 0 && <div className="dt-schnell">{team.online.slice(0, 4).map((k) => (
+                {team.online.some((k) => k.email) && <div className="dt-schnell">{team.online.filter((k) => k.email).slice(0, 4).map((k) => (
                   <button key={k.email} type="button" className="dt-schnell-k" onClick={() => setGewaehlt(k.email)}>
                     <TeamAvatar email={k.email} name={k.name} online groesse="s" /><span>{k.name || k.email}</span>
                   </button>))}</div>}
