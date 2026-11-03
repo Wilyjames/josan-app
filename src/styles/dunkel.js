@@ -41,4 +41,6 @@ export const DUNKEL_CSS = `
 [data-theme=dark] td.r>b,[data-theme=dark] .drow>b,[data-theme=dark] .lnp-zahl,[data-theme=dark] .lnp-zahl b{color:var(--tinte)}
 [data-theme=dark] .sec-b>.fns,[data-theme=dark] .antrag-btns>.fns{color:var(--tx-muted)}
 [data-theme=dark] .rowbtns>.btn-ghost{color:var(--tinte)}
+[data-theme=dark] .bt{background:var(--flaeche-tief)}
+[data-theme=dark] .wchip:not(.gold):not(.red):not(.amber):not(.green):not(.blue):not(.slate){background:var(--flaeche-hoch);color:var(--tinte)}
 `;
