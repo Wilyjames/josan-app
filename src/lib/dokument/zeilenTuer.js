@@ -42,6 +42,11 @@ function kastenBasis(aenderungen, basis) {
 //  Nie ein ganzer Wert, nie ein Entfernen (fehlendBleibt), nie ohne alt.
 // ============================================================
 const istFiche = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+// LOT B 03.11.2026 : die Lese-Tür (kv_zeilen_lesen) und der Nachzug des Texts geben jede Fiche in der
+// Schlüsselreihenfolge von jsonb — verglichen wird der INHALT (Schlüssel sortiert), nie die Reihenfolge.
+const stabilW = (v) => (Array.isArray(v) ? v.map(stabilW) : istFiche(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stabilW(v[k])])) : v);
+const stabil = (x) => JSON.stringify(stabilW(x));
+const stabilText = (s) => { if (s == null) return s; try { return stabil(JSON.parse(s)); } catch { return s; } };
 function ohneBasisLive(key, wert, teil) {
   const d = teil && teil.dok;
   if (!istFiche(d) || typeof d.id !== "string" || !d.id) return null;
@@ -50,7 +55,7 @@ function ohneBasisLive(key, wert, teil) {
   if (!Array.isArray(stand)) return null;   // nichts gelesen : der heutige Weg
   const a = stand.find((x) => istFiche(x) && x.id === d.id) || null;
   const neu = JSON.stringify(d);
-  if (a && JSON.stringify(a) === neu) return { leer: true };
+  if (a && stabil(a) === stabil(d)) return { leer: true };
   return { aenderungen: [{ teil: "", id: d.id, alt: a, neu }], kasten: stand };
 }
 function kollisionKette(id, regel) {
@@ -69,13 +74,13 @@ async function ohneBasisWarte(key, json, eintrag) {
   const frisch = await window.storage.get(key, true);   // wie dokumenteNachspielen : die Lesung des Hosts (Netz weg = bleibt in der Schlange)
   let server; try { server = frisch && frisch.value != null ? JSON.parse(frisch.value) : []; } catch { throw kollisionKette("?", "lesung"); }
   if (!Array.isArray(server)) server = [];
-  const da = new Map(server.filter((x) => istFiche(x) && x.id).map((x) => [x.id, JSON.stringify(x)]));
-  const senden = liste.filter((x) => istFiche(x) && typeof x.id === "string" && x.id && eigen.has(x.id) && da.get(x.id) !== JSON.stringify(x));
+  const da = new Map(server.filter((x) => istFiche(x) && x.id).map((x) => [x.id, stabil(x)]));
+  const senden = liste.filter((x) => istFiche(x) && typeof x.id === "string" && x.id && eigen.has(x.id) && da.get(x.id) !== stabil(x));
   if (senden.some((x) => !hat(x.id))) return null;   // eine eigene Fiche ohne Basis-Text : der heutige Weg
   const ids = new Set(senden.map((x) => x.id));
   for (const x of senden) {
     const w = wz(x);
-    if (server.some((y) => istFiche(y) && y.id && !ids.has(y.id) && wz(y) === w && (!hat(y.id) || da.get(y.id) !== basis[y.id]))) throw kollisionKette(x.id, "kette");
+    if (server.some((y) => istFiche(y) && y.id && !ids.has(y.id) && wz(y) === w && (!hat(y.id) || da.get(y.id) !== stabilText(basis[y.id])))) throw kollisionKette(x.id, "kette");
   }
   const aenderungen = [];
   for (const x of senden) {
