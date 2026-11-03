@@ -381,3 +381,13 @@ export function dispoTeamOeffnen(email = "") {
       window.dispatchEvent(new CustomEvent(OEFFNEN_EREIGNIS, { detail: { email: em(email) } }));
   } catch { /* ohne Fenster kein Ereignis */ }
 }
+
+/** 03.11.2026 · Diagnose (coordination) : « Dispo-Präsenz : SUBSCRIBED /
+ *  CHANNEL_ERROR <raison> / TIMED_OUT, n en ligne » — pour voir la cause sans
+ *  deviner. `zustand` = kanalZustand(PRAESENZ_KANAL) ; `praesenz` = le magasin. */
+export function praesenzDiagnose(zustand, praesenz) {
+  const n = personenVon(praesenz).length;
+  if (!zustand || !zustand.status) return { status: "NICHT GEÖFFNET", grund: null, online: n, text: "nicht geöffnet · " + n + " online" };
+  const grund = zustand.status === "SUBSCRIBED" ? null : (zustand.grund || null);
+  return { status: zustand.status, grund, online: n, text: zustand.status + (grund ? " " + grund : "") + " · " + n + " online" };
+}
