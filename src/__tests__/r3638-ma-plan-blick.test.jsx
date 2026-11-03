@@ -77,7 +77,7 @@ describe("③ MaPlan : die Woche direkt unter der Schichtkarte, Tageskarten eing
   it("eingeklappt bleiben Kopf, Funktion, offene Antwort, Warnung und Richtigstellung sichtbar ; PSA, LN, Ist, Problem … nur aufgeklappt — im DOM bleibt alles", () => {
     expect(css).toContain("/* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu>:not(.mc-t,.mc-r,.bst,.ma-warn,.richtig-marke){display:none}");
     expect(css).toContain("/* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu>.bst:has(.bst-pill.gruen):not(:has(.bst-band)){display:none}");
-    for (const s of ['className="btn-problem"', 'className="btn-problem ma-kann-nicht"', '{tt("🦺 PSA & Kleidung")}', 'data-testid="mc-ln-nachweis"', 'data-testid="mc-ln-ist"', "<SchichtBestaetigung "]) expect(MAPLAN, s).toContain(s);
+    for (const s of ['className="btn-problem"', 'className="btn-problem ma-kann-nicht"', 'tt("🦺 PSA & Kleidung")' /* 03.11. DESIGN PLAN : Wortlaut gleich, das führende Emoji wird zum Strich-Icon (ohneEmoji) */, 'data-testid="mc-ln-nachweis"', 'data-testid="mc-ln-ist"', "<SchichtBestaetigung "]) expect(MAPLAN, s).toContain(s);
   });
   it("die Liste ist dicht und nur aus Jetons", () => {
     const z = (css.match(/\/\* r363\.8 PREMIUM \*\/ \.maapp \.(ma-blick|mc-auf-knopf|macontent \.mcard\.mc-zu)[^\n]*/g) || []);

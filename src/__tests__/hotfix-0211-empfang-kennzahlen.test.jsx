@@ -60,23 +60,18 @@ describe("① Kennzahlen : der Schwerpunkt des Profils, wahr gezählt", () => {
 });
 
 describe("② keine Doppel, ③ die Leiste sagt, was sie zählt", () => {
-  it("Einsatzleiter : oben die Kennzahlen, die Kacheln ohne sie ; Leiste « Offen gesamt / Fällig bis heute / Fällig in 6 Tagen »", () => {
+  // design/lage-real (03.11., Inhaber : « 85 Offen gesamt / 40 Fällig bis heute /
+  // 0 Fällig in 6 Tagen » — « des chiffres qui ne veulent rien dire dans le
+  // concret ») : der Kopf trägt KEINE Warteschlangen-Zählung mehr. Die Zahlen
+  // stehen in « Heute im Einsatz » und « Jetzt erledigen » (Tatsachen mit Tür) ;
+  // die Regeln des Kompass stehen je einmal in « Deine Aufgaben ».
+  it("der Kopf zählt keine Warteschlange mehr ; jede Regel steht genau einmal", () => {
     const l = lage("einsatzleiter");
-    const z = startKennzahlen(l.kompass, "einsatzleiter");
-    expect(startKachelnOhne(l.kompass, z).some((k) => z.some((x) => x.regel === k.regel))).toBe(false);
     const html = rendu(Lage, { lage: l, drole: "einsatzleiter", name: "Wim Muster", jetzt: JETZT, onGehZu: () => {} });
     const kopf = html.slice(html.indexOf('data-anker="lage.kopf"'), html.indexOf("</header>"));
-    expect(kopf).toContain('data-anker="start.kennzahlen"');
-    expect((kopf.match(/data-anker="start\.kennzahl"/g) || []).length).toBe(3);
-    expect(kopf).toContain('<button type="button" class="start-kennzahl');
-    for (const w of ["Offen gesamt", "Fällig bis heute", "Fällig in 6 Tagen"]) expect(kopf).toContain(w);
-    expect(kopf).not.toContain(">Diese Woche<");
-    expect(html).not.toContain('data-anker="start.kachel" data-regel="einweisung_fehlt"');
-  });
-  it("ohne Kennzahl wird die Leiste selbst groß (start-zahlen-gross)", () => {
-    const html = rendu(Lage, { lage: lage("master"), drole: "master", jetzt: JETZT });
-    expect(html).not.toContain('data-anker="start.kennzahlen"');
-    expect(html).toContain("start-zahlen start-zahlen-gross");
+    for (const w of ["Offen gesamt", "Fällig bis heute", "Fällig in 6 Tagen", 'data-anker="start.kennzahlen"']) expect(kopf).not.toContain(w);
+    for (const r of ["einweisung_fehlt", "material_nicht_bereit", "unterkunft_fehlt"])
+      expect((html.match(new RegExp(`data-anker="start\\.kachel" data-regel="${r}"`, "g")) || []).length, r).toBe(1);
   });
 });
 

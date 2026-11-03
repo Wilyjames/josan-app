@@ -74,23 +74,25 @@ describe("A4 · ② la carte peint deux lignes nommées, en lecture seule", () =
   });
 });
 
-describe("A4 · ③ une valeur absente se dit absente (F2) — la ligne reste, nommée, et dit « — »", () => {
-  it("plan sans SAP ni Share-ID : les deux lignes disent « — », rien n'est inventé", () => {
+// 03.11.2026 (Inhaber : « c'est le SAP-Nummer du Schicht ») : une ligne vide « — » sur chaque carte
+// n'apprenait rien — la ligne n'apparaît que si le PLAN porte le numéro ; toujours jamais inventé (F2).
+describe("A4 · ③ une valeur absente n'est pas peinte (03.11) — jamais inventée (F2)", () => {
+  it("plan sans SAP ni Share-ID : aucune des deux lignes, rien n'est inventé", () => {
     const html = karte(modellFuer("Sam Sakra", woche({ sap: "", shareId: "" })));
-    expect(zeile(html, "ma-schicht-sap")).toContain("—");
-    expect(zeile(html, "ma-schicht-share")).toContain("—");
+    expect(zeile(html, "ma-schicht-sap")).toBeNull();
+    expect(zeile(html, "ma-schicht-share")).toBeNull();
     expect(html).not.toContain("SAP-4711");
     expect(html).not.toContain("SH-99");
   });
 });
 
 describe("A4 · ④ la semaine copiée dit vrai (mot de Wilfrid 04 h 38) : SAP gardé, Share-ID vidée", () => {
-  it("sap présent + shareId vide — la carte montre le SAP et dit la Share absente", () => {
+  it("sap présent + shareId vide — la carte montre le SAP, pas de ligne Share (03.11)", () => {
     const html = karte(modellFuer("Hugo Helfer", woche({ shareId: "" })));
     expect(zeile(html, "ma-schicht-sap")).toContain("SAP-4711");
-    expect(zeile(html, "ma-schicht-share")).toContain("—");
+    expect(zeile(html, "ma-schicht-share")).toBeNull();
+    expect(html).not.toMatch(/Share-ID[^<]*<b>SAP-4711/);
     // « sans mentir » : la ligne Share ne recopie JAMAIS le SAP en secours —
     // une Share-ID vidée par la copie reste dite absente.
-    expect(zeile(html, "ma-schicht-share")).not.toContain("SAP-4711");
   });
 });

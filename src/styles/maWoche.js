@@ -47,7 +47,7 @@ export const MA_WOCHE_CSS = `
 .mwk-aktion-text small{font-size:var(--t-mikro);color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mwk-zeichen{flex:0 0 auto;width:8px;height:8px;border-radius:var(--r-voll);background:var(--st-neutral)}
 .mwk-zeichen.bestaetigen{background:var(--akzent);box-shadow:0 0 0 4px color-mix(in srgb,var(--akzent) 20%,transparent);animation:mwk-puls 2.4s ease-in-out infinite}
-.mwk-zeichen.geaendert,.mwk-zeichen.gesperrt{background:var(--st-warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-warn) 16%,transparent)}
+.mwk-zeichen.geaendert,.mwk-zeichen.gesperrt,.mwk-zeichen.vorbei{background:var(--st-warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-warn) 16%,transparent)}
 .mwk-zeichen.ok{background:var(--st-ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-ok) 16%,transparent)}
 .mwk-cta{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);
  padding:0 var(--sp-5);border-radius:var(--r-voll);background:var(--akzent);color:var(--auf-akzent);cursor:pointer;
@@ -61,4 +61,19 @@ export const MA_WOCHE_CSS = `
 @keyframes mwk-ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes mwk-puls{0%,100%{opacity:1}50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.mwk,.mwk-zeichen.bestaetigen{animation:none}.mwk-knopf,.mwk-cta{transition:none}}
+/* 03.11 DUNKEL (Inhaber : « le dark mode doit être très très bien fait ») : der Wecker-Knopf
+   trägt in beiden Welten das Gold — seine Schrift ist die AUF dem Akzent, nie --tinte
+   (im Dunkeln hell : hell auf Gold, unlesbar). */
+.maapp .ma-erinnerungen .btn-ics,.maapp .ma-erinnerungen .btn-ics .ma-er-t{color:var(--auf-akzent)}
+/* 03.11 FEIN (Inhaber : « tout le profil du Mitarbeiter haut de gamme ») :
+   · der Umschalter (Tag / Woche / Monat …) bleibt EINE Zeile, gleich breite Teile, wie viele es auch sind
+     (vorher : zwei Spalten fest, « Monat » fiel allein in eine zweite Zeile) ;
+   · die Zahlen der Material-Bühne : vier Zahlen = zwei mal zwei, keine Waise. */
+.maapp .seg2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.maapp .ma-mat-stats:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 03.11 FEIN : « Meine Verfügbarkeit » — sieben Tage passen in jede Breite (vorher 1fr = min-content :
+   der Donnerstag lief rechts aus der Karte). */
+.maapp .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.maapp .verf-day{padding:6px 0;border-radius:var(--r-m)}
+.maapp .verf-day .vd-d{font-size:var(--t-mikro);letter-spacing:0}
 `;

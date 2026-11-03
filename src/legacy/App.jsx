@@ -222,7 +222,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import JosanBand, { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import LageMitarbeiter from "../modules/smart/components/LageMitarbeiter.jsx"; import KatalogSchirm from "../modules/smart/components/KatalogSchirm.jsx"; import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
+import JosanBand, { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; import LageMitarbeiter from "../modules/smart/components/LageMitarbeiter.jsx"; import KatalogSchirm from "../modules/smart/components/KatalogSchirm.jsx"; import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
 import { beifahrerFuer } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
@@ -373,9 +373,9 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
-import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, ohneEmoji } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
 import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
-import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
+import { maPasst } from "../lib/maSuche.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import NotificationBell from "../modules/notifications/components/NotificationBell.jsx"; import PushOptIn from "../modules/notifications/components/PushOptIn.jsx"; import NotifyAbweisung from "../modules/notifications/components/NotifyAbweisung.jsx";
@@ -5680,7 +5680,7 @@ function Dispo(props){
           livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
-      {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()}
+      {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow})}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
@@ -19958,7 +19958,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           Schichten, sans doubler ce que la Mappe montre Schicht par Schicht.
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
-      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")}
+      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name}):null}
         lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
@@ -20783,7 +20783,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     m.getPushStatus().then(setNotif,()=>{});};
   return(<>
     <div className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
-      <span className="ma-hsum">{eins.length} {eins.length===1?tt("Einsatz ·"):tt("Einsätze ·")} {fmtH(total)} h</span></div>{/* 03.11.2026 · MA-WOCHE (Inhaber : « il doit tomber sur son planning […] voir rapidement tout son planning de la semaine […] invité à Bestätigen, à la prochaine action ») — die sieben Tage oben, EINE nächste Aktion ; Antippen springt zur Tageskarte. Bank : src/__tests__/hotfix-0311-ma-woche.test.jsx */}{week&&(()=>{const n=eins.filter(geplanteSchicht).length;const akt=naechsteAktion({faellige:best.faellige.length,geaenderte:best.geaenderte.length,alleGruen:best.alleGruen,freigegeben:wocheFreigegeben,schichten:n});const zu=(s)=>{if(!s)return;setMcAuf(p=>({...p,[s.block+"-"+s.tag]:true}));setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById(`mcard-${s.block}-${s.tag}`);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},80);};const g=best.geaenderte[0];return <MaWocheKalender tage={wochenBlickTage({tage:DAYS_S.map(x=>tt(x)),datumVon:d=>dayDate(week.monday,d),eins,statusVon:e=>best.statusVon(e),abwesend:dd=>isAbsent(abs,name,dd)||null,heute:now})} kopf={tt("Deine Woche")} unter={`KW ${isoWeek(dayDate(week.monday,0))} · ${n} ${n===1?tt("Schicht"):tt("Schichten")} · ${fmtH(total)} h`} aktion={akt} busy={bstBusy||nurLesen} naechste={(akt.art==="ok"||akt.art==="gesperrt")&&next?`${tt("Nächste Schicht")}: ${tt(DAYS_S[(next.start.getDay()+6)%7])} ${dateLabel(next.start)} · ${next.baustelle} · ${startZeit(next.uhrzeit)}`:null} onTag={zu} onAktion={akt.art==="bestaetigen"?wocheOk:akt.art==="geaendert"&&g?()=>zu({block:g.block,tag:g.tag}):null}/>;})()}
+      <span className="ma-hsum">{eins.length} {eins.length===1?tt("Einsatz ·"):tt("Einsätze ·")} {fmtH(total)} h</span></div>{/* 03.11.2026 · MA-WOCHE (Inhaber : « il doit tomber sur son planning […] voir rapidement tout son planning de la semaine […] invité à Bestätigen, à la prochaine action ») — die sieben Tage oben, EINE nächste Aktion ; Antippen springt zur Tageskarte. Bank : src/__tests__/hotfix-0311-ma-woche.test.jsx */}{week&&(()=>{const n=eins.filter(geplanteSchicht).length;const akt=naechsteAktion({faellige:best.faellige.length,geaenderte:best.geaenderte.filter(e=>selbstAntwortErlaubt(e,week.monday)).length,alleGruen:best.alleGruen,freigegeben:wocheFreigegeben,schichten:n,vorbei:best.offene.filter(e=>!selbstAntwortErlaubt(e,week.monday)).length});const zu=(s)=>{if(!s)return;setMcAuf(p=>({...p,[s.block+"-"+s.tag]:true}));setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById(`mcard-${s.block}-${s.tag}`);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},80);};const g=best.geaenderte.find(e=>selbstAntwortErlaubt(e,week.monday));return <MaWocheKalender tage={wochenBlickTage({tage:DAYS_S.map(x=>tt(x)),datumVon:d=>dayDate(week.monday,d),eins,statusVon:e=>best.statusVon(e),abwesend:dd=>isAbsent(abs,name,dd)||null,heute:now})} kopf={tt("Deine Woche")} unter={`KW ${isoWeek(dayDate(week.monday,0))} · ${n} ${n===1?tt("Schicht"):tt("Schichten")} · ${fmtH(total)} h`} aktion={akt} busy={bstBusy||nurLesen||!wocheFreigegeben} naechste={(akt.art==="ok"||akt.art==="gesperrt")&&next?`${tt("Nächste Schicht")}: ${tt(DAYS_S[(next.start.getDay()+6)%7])} ${dateLabel(next.start)} · ${next.baustelle} · ${startZeit(next.uhrzeit)}`:null} onTag={zu} onAktion={akt.art==="bestaetigen"?wocheOk:akt.art==="geaendert"&&g?()=>zu({block:g.block,tag:g.tag}):null}/>;})()}
     {/* ============================================================
         29.09.2026 · Z4, CLAUSE 226 — LA MAPPE DU SAKRA REÇOIT LA VUE DU JOUR.
         « Le Sakra signale pour sa propre équipe et le jour même » : la vue
@@ -20815,7 +20815,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         klaerungen={zbKlaerungen}
         toast={toast}/>
     </div>}
-    {next&&(()=>{const diff=next.start-now;
+    <div className="mpl-seite">{next&&(()=>{const diff=next.start-now;
       // ============================================================
       //  Test final 09.08 · S-077 (montage) — « IN 2 TAGEN » ET « In 3 Tagen »
       //  SUR LA MÊME CARTE, ET AUCUN DES DEUX N'ÉTAIT LE BON JOUR.
@@ -20866,19 +20866,19 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
       fahrzeugStart={me?.start&&eins.some(e=>e.auto)?me.start:null}/>
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));
-      return <MaFreieTage tage={freie.map(x=>({key:x.d,label:tt(DAYS_S[x.d])+" "+(x.dd?dateLabel(x.dd):"")}))}/>;})()}{/* 01.11 Inhaber : « mets Leistungsnachweis fehlt en bas des Freie Tage » */}{lnZeile}{josanZeile}
+      return <MaFreieTage tage={freie.map(x=>({key:x.d,label:tt(DAYS_S[x.d])+" "+(x.dd?dateLabel(x.dd):"")}))}/>;})()}{/* 01.11 Inhaber : « mets Leistungsnachweis fehlt en bas des Freie Tage » */}{lnZeile}{josanZeile}</div>{/* 03.11 DESIGN PLAN : links (Desktop) die Seite — nächste Schicht, Erinnerungen, Hinweise ; rechts die Tage */}
     {/* « Freie Tage » steht NACH der Gruppe, als eigene leise Zeile (gehört nicht zu den Erinnerungen). */}
     {/* Grund : Foto des Inhabers « surchargé et moche » — drei große Kacheln mit Emoji unter den Hinweiszeilen.
         Nichts entfernt : .ics, Push (mit Sperre der Ansicht), Fahrzeug-Start, freie Tage bleiben, gleiche Bedingungen.
         Bank : src/__tests__/r3637-ma-plan-schirm.test.jsx ⑤ (Render der Gruppe). */}
     {/* §3.4 : ce qui est arrive APRES « Ganze Woche bestaetigen » se nomme. */}
-    {week&&(()=>{const ns=best.neueSeit();
+    <div className="mpl-haupt">{week&&(()=>{const ns=best.neueSeit();
       // n°222, BALAYAGE DE FAMILLE : ce bandeau comptait `offene` comme la
       // barre du bas — sur une semaine passée il annonçait « 2 Schichten
       // warten auf deine Antwort » et offrait un « ✓✓ Ganze Woche bestätigen »
       // que la commande refusait en silence. Il compte maintenant ce qui est
       // RÉELLEMENT dû ; les jours écartés sont nommés par la barre du bas.
-      return <GanzeWocheLeiste anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
+      return <GanzeWocheLeiste sammeln={false} anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
         busy={bstBusy||nurLesen||!wocheFreigegeben} onAlle={wocheOk}/>;})()}
     {week&&<MaBestZaehler week={week} name={name} best={best} nurUnbestaetigte={nurUnbest} setNurUnbestaetigte={setNurUnbest}/>}<div className="mdays">
       {week?DAYS.map((day,d)=>{const list=maSichtbareKarten(eins,best,nurUnbest,week,name).filter(e=>e.tag===d);
@@ -20902,15 +20902,15 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
               <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span><button type="button" className="mc-auf-knopf no-print" data-anker="ma-plan-karte-details" aria-expanded={!!(mcAuf[e.block+"-"+e.tag]??isToday)} onClick={()=>setMcAuf(p=>({...p,[e.block+"-"+e.tag]:!(p[e.block+"-"+e.tag]??isToday)}))}>{(mcAuf[e.block+"-"+e.tag]??isToday)?tt("Weniger"):tt("Details")} <span aria-hidden="true">{(mcAuf[e.block+"-"+e.tag]??isToday)?"▴":"▾"}</span></button></div>
               {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
-                <div className="mc-line tp-zeile">{tt("📍 Treffpunkt:")} {t.text&&<b>{t.text}</b>}
-                  {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(e.tp)&&<a className="tp-link" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
+                <div className="mc-line tp-zeile"><MaIcon n="ort"/>{ohneEmoji(tt("📍 Treffpunkt:"))} {t.text&&<b>{t.text}</b>}
+                  {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer"><MaIcon n="karte"/>{tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(e.tp)&&<a className="tp-link" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer"><MaIcon n="karte"/>{ohneEmoji(tt("🗺 Route"))}</a>}
                 </div>);})()}
-              {sm.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{sm.ap}</b></div>}
+              {sm.ap&&<div className="mc-line"><MaIcon n="person"/>{ohneEmoji(tt("👤 Ansprechpartner:"))} <b>{sm.ap}</b></div>}
               {/* n°322 : sur un nom divergent, le Sakra se voyait annoncé comme
                   le Sakra de quelqu'un d'autre — avec son propre téléphone. */}
               {sak&&(gleicherName(sak.name,name)
-                ?<div className="mc-sakra self">{tt("⭐ Du bist Sakra dieser Schicht (")}{sak.funktion})</div>
-                :<div className="mc-sakra">{tt("⭐ Sakra:")} <b>{sak.name}</b>{sm.sakra&&sm.sakra.tel?` · +${sm.sakra.tel}`:""}</div>)}
+                ?<div className="mc-sakra self"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Du bist Sakra dieser Schicht ("))}{sak.funktion})</div>
+                :<div className="mc-sakra"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Sakra:"))} <b>{sak.name}</b>{sm.sakra&&sm.sakra.tel?<a className="mc-sakra-tel" href={"tel:+"+sm.sakra.tel}><MaIcon n="tel"/>+{sm.sakra.tel}</a>:""}</div>)}
               <MaSchichtInfo m={sm} tt={tt}/><SchichtUnterkunft maId={me?.id||""} name={name} datum={(()=>{const dU=dayDate(week.monday,e.tag);return dU?isoDay(dU):"";})()}/>{/* R34 · U5 : la maison de cette nuit */}
               {sm.voll&&hw&&<div className="mc-hinweis">⚑ {hw}</div>}
               {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
@@ -20932,7 +20932,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               <RichtigstellungMarke bezug={{weekTag:week.tag,bi:e.block,tag:d}}/>
               <div className="mc-actions no-print">
                 {/* r363.6 Δ2 (K1, 31.10.) : « 🗺 Route » steht jetzt in der Treffpunkt-Zeile oben, derselbe Link (treffpunktRoute) */}
-                {(()=>{const t=(sm.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
+                {(()=>{const t=(sm.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}><MaIcon n="tel"/>{ohneEmoji(tt("📞 Ansprechpartner"))}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
                     {/* 13.10.2026 · K16 (renfort conversion) — L'ANCRE DU STATUT DE TRAJET.
@@ -20951,12 +20951,12 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                         la pose elle-même, et un banc la compte deux fois.) Sans cet attribut, l'ancre
                         serait la MÊME sur chaque Schicht du jour et le premier clic viserait
                         une autre que celle du geste. */}
-                    {[["unterwegs","🚗"],["vorort","🟢"],["feierabend","🏁"]].map(([s,ic])=>(
+                    {[["unterwegs","weg"],["vorort","ort"],["feierabend","ende"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
                         data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}
                         onClick={()=>{if(nurLesen)return sperrHinweis();
                           // 24.09 : par la file, et par ENTREE (voir `mutiereAnwesen`).
-                          mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
+                          mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}><MaIcon n={ic}/>{s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
                   </span>);})()}
               </div>
               {/* Bloc 7 (mission 48) : « Le SAKRA doit pouvoir signaler les
@@ -21042,7 +21042,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                 // les distinguait, et viser « Zeiten erfassen » tombait sur le
                 // LN. L'ancre stable, elle, ne dépend d'aucune langue.
                 return(<div className="mc-ln no-print" data-testid="mc-ln-nachweis">
-                  <span className="fns" style={{fontWeight:800}}>{tt("📄 LN:")}</span>
+                  <span className="fns mc-kopf" style={{fontWeight:800}}><MaIcon n="doc"/>{ohneEmoji(tt("📄 LN:"))}</span>
                   {rec?(rec.st==="geprueft"?<span className="wchip green">{tt("✓ geprüft")}</span>
                     :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
                     :rec.st==="digital"?<span className="wchip blue">{tt("digital erfasst")}</span>
@@ -21090,7 +21090,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                 // calcule pas.
                 const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis},datum:dd||null}):null;   // X18 : le meme jour que la cellule, deja gardé par `dd&&dd<=new Date()` au-dessus
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
-                  <span className="fns" style={{fontWeight:800}}>{tt("🕒 Ist:")}</span>
+                  <span className="fns mc-kopf" style={{fontWeight:800}}><MaIcon n="uhr2"/>{ohneEmoji(tt("🕒 Ist:"))}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
                     :<span className="fns">{tt(MA_IST_NICHT_ERFASST)}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
                   {abwIst&&<span className={"wchip "+(abwIst.art==="gleich"?"green":"amber")}
@@ -21108,7 +21108,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                       <input className="inp cell w-zeit num" aria-label={tt("bis")} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;tipp.bis=b2;}}/>
                       <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));delete istTipp.current[e.id];setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
-              {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
+              {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}><MaIcon n="warn"/>{ohneEmoji(tt("⚠ Problem auf dieser Baustelle melden"))}</button>}
               {geplanteSchicht(e)&&<button className="btn-problem ma-kann-nicht" {...gesperrt}
                 onClick={async()=>{if(nurLesen)return sperrHinweis();
                   const a=await frage({titel:tt("Kann nicht — Einsatzleitung informieren"),
@@ -21118,16 +21118,16 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                   if(!a.ok)return;const g=a.text;
                   const m={id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
                     text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text});
-                  ok?toast(tt("Absage gemeldet — die Einsatzleitung plant um")):toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");}}>{tt("✋ Kann nicht — Einsatzleitung informieren")}</button>}
+                  ok?toast(tt("Absage gemeldet — die Einsatzleitung plant um")):toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");}}><MaIcon n="absage"/>{ohneEmoji(tt("✋ Kann nicht — Einsatzleitung informieren"))}</button>}
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
-                  {tt("🦺 PSA & Kleidung")} <i>{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).length}</i><span className="chev">▾</span></button>
+                  <MaIcon n="weste"/>{ohneEmoji(tt("🦺 PSA & Kleidung"))} <i>{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).length}</i><span className="chev">▾</span></button>
                 {open[ok+"p"]&&<><ul className="acc-list">{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>
                   <label className="chk" style={{padding:"4px 0 2px 6px"}} data-anker="mitarbeiter-psa" data-id={e.id} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}><input type="checkbox" checked={!!psaq[e.id]} disabled={nurLesen}
                     onChange={ev=>{if(nurLesen)return sperrHinweis();setPsaq({...psaq,[e.id]:ev.target.checked?{ts:new Date().toISOString(),name}:undefined});}}/>
                     {tt("PSA vollständig — hiermit bestätigt")}  {psaq[e.id]&&"✓"}</label></>}
                 <button className={"acc "+(open[ok+"s"]?"open":"")} onClick={()=>setOpen({...open,[ok+"s"]:!open[ok+"s"]})}>
-                  {tt("🛡 Sicherheit")}<span className="chev">▾</span></button>
+                  <MaIcon n="schild"/>{ohneEmoji(tt("🛡 Sicherheit"))}<span className="chev">▾</span></button>
                 {open[ok+"s"]&&<ul className="acc-list safe">{safeFuer(data.stammdaten,e.funktion,e.zweitfunktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>}
               </div></div>);})}
         </div>);}):<Empty quelle="plan:week:*">{tt("Noch keine Wochen geplant.")}</Empty>}
@@ -21155,25 +21155,25 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
       const nomme=(l)=>l.map(x=>tt(DAYS[x.tag])).join(" · ");
       const nbV=nb.filter(x=>x.grund==="vorbei"),nbZ=nb.filter(x=>x.grund==="zaehlt_nicht");
       const genannt=<>
-        {nbV.length>0&&<div className="cbar-hint">🚫 {tt("Vorbei — die Einsatzleitung bestätigt")}: {nomme(nbV)}</div>}
-        {nbZ.length>0&&<div className="cbar-hint">🚫 {tt("Nicht bestätigbar")}: {nomme(nbZ)}</div>}</>;
+        {nbV.length>0&&<div className="cbar-hint"><MaIcon n="schloss"/>{tt("Vorbei — die Einsatzleitung bestätigt")}: {nomme(nbV)}</div>}
+        {nbZ.length>0&&<div className="cbar-hint"><MaIcon n="schloss"/>{tt("Nicht bestätigbar")}: {nomme(nbZ)}</div>}</>;
       if(!eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))
         // S38 (11.09.2026) — SOURCE UNIQUE : ce bouton porte son propre motif
         // dans son libellé ; l'infobulle reprend la même phrase, elle n'en
         // invente pas une seconde.
-        return nb.length?genannt:<button className="cbtn" disabled title={tt("Diese Woche keine Einsätze")}>{tt("Diese Woche keine Einsätze")}</button>;
-      if(best.alleGruen)return<>{nb.length>0&&genannt}<div className="cok">{tt("✓ Plan bestätigt · danke")}</div></>;
+        return nb.length?genannt:null; /* 03.11 DESIGN PLAN : kein grauer Schein-Knopf — « Deine Woche » sagt « keine Schicht geplant » */
+      if(best.alleGruen)return nb.length>0?genannt:null; /* 03.11 DESIGN PLAN : « Woche bestätigt — danke! » sagt « Deine Woche » oben, einmal */
       if(best.faellige.length)return<>
-        <button className="cbtn" disabled={bstBusy||!wocheFreigegeben} title={!wocheFreigegeben?tt(BST_SPERRE.plan):undefined} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.faellige.length})</button>{!wocheFreigegeben&&<div className="cbar-hint" data-testid="cbar-plan-sperre">📤 {tt(BST_SPERRE.plan)}</div>}
+        {/* 03.11 DESIGN PLAN (Inhaber : Doppel) : « Wochenplan bestätigen » steht EINMAL — oben in « Deine Woche » (wocheOk) */}{!wocheFreigegeben&&<div className="cbar-hint" data-testid="cbar-plan-sperre"><MaIcon n="schloss"/>{tt(BST_SPERRE.plan)}</div>}
         {nb.length>0&&genannt}</>;
       if(nb.length)return genannt;
-      if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;
-      return<div className="cbar-hint rot">✕ {best.abgelehnte.length} {tt("abgelehnt")} — {tt("Einsatzleitung ist informiert")}</div>;})()}
+      if(best.geaenderte.some(e=>selbstAntwortErlaubt(e,week.monday)))return<div className="cbar-hint"><MaIcon n="warn"/>{tt("Geänderte Schichten bitte neu bestätigen")}</div>;
+      return best.abgelehnte.length?<div className="cbar-hint rot"><MaIcon n="warn"/>{best.abgelehnte.length} {tt("abgelehnt")} — {tt("Einsatzleitung ist informiert")}</div>:null;})()}
     </div>
     <div className="notfall no-print" data-anker="mitarbeiter-notfall">
-      <b>🚨 {tt("Notfall")}</b>
+      <b><MaIcon n="schild"/>{tt("Notfall")}</b>
       <a href="tel:112" className="btn-wa" style={{background:C.red,color:"#fff"}}>112</a>
-      {data.stammdaten.chefTel&&<a href={"tel:+"+normTel(data.stammdaten.chefTel)} className="btn-ghost sm">{tt("Geschäftsführung anrufen")}</a>}
+      {data.stammdaten.chefTel&&<a href={"tel:+"+normTel(data.stammdaten.chefTel)} className="btn-ghost sm"><MaIcon n="tel"/>{tt("Geschäftsführung anrufen")}</a>}
       {/* n°303 : c'est la position du navigateur du VISITEUR qui partait à
           l'Einsatzleitung sous le nom du salarié — « 🚨 NOTFALL-STANDORT von
           <lui> ». Les numéros d'urgence, eux, restent composables. */}
@@ -21184,8 +21184,8 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
           const m={id:uid(),maId:me?.id,name,from:"ma",topic:"problem",
             text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});
-          ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}>{tt("📍 Meinen Standort senden")}</button>
-    </div>
+          ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}><MaIcon n="standort"/>{ohneEmoji(tt("📍 Meinen Standort senden"))}</button>
+    </div></div>
     <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>
     {lnForm&&<div className="modal-bg" onClick={ev=>ev.target===ev.currentTarget&&setLnForm(null)}>
       <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
@@ -21682,7 +21682,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <button className="linkbtn" onClick={()=>maAnsehen(l.fileId,"Lohn_"+l.monat+".pdf")}>👁 {tt("ansehen")}</button><button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
         :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
     <Sec n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
-      <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>{maKennungen(me,data.weeks).map(k=><div key={k.feld} className="prof-row" data-testid={"ma-profil-"+k.anker} title={tt("Aus dem Wochenplan deiner Schichten")}><span>{tt(k.label)}</span><b>{k.wert||"—"}</b></div>)}{/* 25.10 (Wilfrid) : SAP-Nr. et Share-ID LUES DU WOCHENPLAN (plus des Stammdaten), lecture seule — « — » quand le plan ne les porte pas, jamais inventes */}
+      <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>{/* 03.11 (Inhaber) : SAP-Nr./Share-ID gehören der SCHICHT (Karte im Plan), nicht dem Konto — hier nicht mehr */}{/* 25.10 (Wilfrid) : SAP-Nr. et Share-ID LUES DU WOCHENPLAN (plus des Stammdaten), lecture seule — « — » quand le plan ne les porte pas, jamais inventes */}
       {/* U1.5 — MEINE ANGABEN : SES FAITS, JAMAIS SON RANG (D3).
           Place ICI et pas dans un ecran neuf : c est deja l endroit ou il
           corrige son adresse et son telephone. Lui montrer ses trous a

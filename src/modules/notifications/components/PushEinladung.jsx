@@ -1,0 +1,82 @@
+// ============================================================
+//  PushEinladung — 03.11.2026 (Inhaber : « décide selon ton Vorschlag »).
+//
+//  BEFUND (Prod, 02.11., lesend) : die Kette läuft, aber nur 5 Geräte haben
+//  ein Abo — die meisten Empfänger bekommen nichts aufs Handy, weil sie die
+//  Benachrichtigungen nie eingeschaltet haben (die Karte dafür liegt tief im
+//  Profil).
+//  WAS : auf der Startseite (Disposition « Lage », Mitarbeiter « Heute ») eine
+//  ruhige Einladung — NUR wenn dieses Gerät bereit wäre (getPushStatus ===
+//  « inaktiv » : Browser kann, Server-Kette bereit, kein Abo, nicht blockiert).
+//  Ein Knopf « Aktivieren » (derselbe Weg wie PushOptIn : subscribeToPush),
+//  ein « Später » (14 Tage Ruhe auf DIESEM Gerät). Kein Zwang, kein Dialog
+//  beim Laden : die Erlaubnis fragt der Browser erst nach dem Antippen.
+// ============================================================
+import { useEffect, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { getPushStatus, subscribeToPush } from "../push.js";
+
+export const EINLADUNG_RUHE_KEY = "josan.push.einladung.spaeter";
+export const EINLADUNG_RUHE_TAGE = 14;
+
+/** true, wenn « Später » auf diesem Gerät noch gilt. Nie ein Fehler (privates Fenster). */
+export function einladungRuht(jetzt = Date.now()) {
+  try {
+    const t = Number(window.localStorage.getItem(EINLADUNG_RUHE_KEY) || 0);
+    return t > 0 && jetzt - t < EINLADUNG_RUHE_TAGE * 864e5;
+  } catch { return false; }
+}
+
+/** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
+export const einladungZeigen = (status, ruht) => !ruht && status === "inaktiv";
+
+export default function PushEinladung({ toast = null }) {
+  const [status, setStatus] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [hinweis, setHinweis] = useState("");
+  const [weg, setWeg] = useState(() => einladungRuht());
+
+  useEffect(() => {
+    if (weg) return undefined;
+    let lebt = true;
+    getPushStatus().then((s) => { if (lebt) setStatus(s); }, () => {});
+    return () => { lebt = false; };
+  }, [weg]);
+
+  if (!einladungZeigen(status, weg)) return null;
+
+  const spaeter = () => {
+    try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster : nur für jetzt */ }
+    setWeg(true);
+  };
+  const aktivieren = async () => {
+    setBusy(true);
+    try {
+      const r = await subscribeToPush();
+      if (r && r.ok) { if (toast) toast(tt("Benachrichtigungen aktiviert ✓")); setWeg(true); return; }
+      const wort = tt(r && r.grund === "verweigert"
+        ? "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."
+        : "Aktivierung fehlgeschlagen — im Profil unter « Benachrichtigungen » erneut versuchen.");
+      if (toast) toast(wort, "warn"); else setHinweis(wort);
+    } catch (err) {
+      const wort = String((err && err.message) || err);
+      if (toast) toast(wort, "err"); else setHinweis(wort);
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <aside className="push-einladung" data-anker="start.push-einladung" aria-label={tt("Benachrichtigungen")}>
+      <span className="push-einladung-zeichen" aria-hidden="true">🔔</span>
+      <div className="push-einladung-text">
+        <b>{tt("Nichts mehr verpassen")}</b>
+        <span>{tt("Neue Schichten, Änderungen und Aufgaben direkt aufs Handy — auch wenn die App geschlossen ist.")}</span>
+        {hinweis ? <span className="push-einladung-hinweis" role="status">{hinweis}</span> : null}
+      </div>
+      <div className="push-einladung-knoepfe">
+        <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker="start.push-einladung.ja">
+          {busy ? "…" : tt("Benachrichtigungen aktivieren")}</button>
+        <button type="button" className="push-einladung-spaeter" onClick={spaeter} disabled={busy}>{tt("Später")}</button>
+      </div>
+    </aside>
+  );
+}

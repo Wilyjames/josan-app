@@ -110,12 +110,14 @@ describe("③ keine leere Adresszeile ; Karte bleibt", () => {
 
 describe("④ « Plan bestätigt » ohne Überlappung ; der J-Knopf deckt nichts", () => {
   const mobil = css.slice(css.indexOf("@media (max-width:620px){\n /* 1 · L ECHELLE DU TELEPHONE"));
-  it("die Leiste trägt im Status « bestätigt » (und bei reinen Hinweisen) die Klasse cbar-status ; nur der Knopf klebt (Render, r363.7.2 Auflage 6)", async () => {
+  // 03.11. DESIGN PLAN (Inhaber : Bande + « Ganze Woche bestätigen » + klebende Leiste = dreimal dieselbe Geste) :
+  // « Wochenplan bestätigen » steht nur noch oben in « Deine Woche » ; die Leiste ist IMMER ein Status im Fluss.
+  it("die Leiste trägt in jeder Woche die Klasse cbar-status — kein klebender Knopf mehr (03.11. DESIGN PLAN)", async () => {
     const { cbarKlasse } = await import("../modules/ma/maPlanLogik.js");
     const leiste = (p) => renderToStaticMarkup(createElement("div", { className: cbarKlasse(p) }));
     const week = { monday: new Date(2026, 9, 26) };
     const offen = { faellige: [{ id: 1 }], alleGruen: false };
-    expect(leiste({ week, best: offen, eins: [{ wirk: { zaehlt: true } }] })).toBe('<div class="cbar"></div>');
+    expect(leiste({ week, best: offen, eins: [{ wirk: { zaehlt: true } }] })).toBe('<div class="cbar cbar-status"></div>');
     expect(leiste({ week, best: { faellige: [], alleGruen: true }, eins: [{ wirk: { zaehlt: true } }] })).toBe('<div class="cbar cbar-status"></div>');
     expect(leiste({ week, best: offen, eins: [{ wirk: { zaehlt: false } }] })).toBe('<div class="cbar cbar-status"></div>');
     expect(leiste({ week: null, best: offen, eins: [] })).toBe('<div class="cbar"></div>');
@@ -329,6 +331,6 @@ describe("⑮ Auflage 5 : Tageskarten ruhiger — weniger Linien und Kästen, kl
     for (const z of REST) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important/);
   });
   it("nichts entfernt : MaPlan rendert weiter Problem, Kann nicht, PSA, Sicherheit, LN, Ist, Bestätigung", () => {
-    for (const s of ['className="btn-problem"', 'className="btn-problem ma-kann-nicht"', '{tt("🦺 PSA & Kleidung")}', '{tt("🛡 Sicherheit")}', 'data-testid="mc-ln-nachweis"', 'data-testid="mc-ln-ist"', "<SchichtBestaetigung "]) expect(MAPLAN, s).toContain(s);
+    for (const s of ['className="btn-problem"', 'className="btn-problem ma-kann-nicht"', 'tt("🦺 PSA & Kleidung")' /* 03.11. DESIGN PLAN : Wortlaut gleich, das führende Emoji wird zum Strich-Icon (ohneEmoji) */, 'tt("🛡 Sicherheit")', 'data-testid="mc-ln-nachweis"', 'data-testid="mc-ln-ist"', "<SchichtBestaetigung "]) expect(MAPLAN, s).toContain(s);
   });
 });

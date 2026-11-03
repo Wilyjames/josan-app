@@ -23,11 +23,23 @@
 //  den Plan, wenn das Hôte `onPlan` gibt) und was heute offen ist. Nur was
 //  `lageMitarbeiter` schon gelesen hat ; ohne Plan sagt die Kachel nichts
 //  Erfundenes. Ancres : start.ma, start.ma.naechste, start.ma.heute.
+//
+//  design/lage-real · 03.11.2026 — Inhaber : « des chiffres qui ne veulent rien
+//  dire dans le concret … on doit facilement se repérer ». Der Empfang des MA
+//  sagt jetzt : WO er als Nächstes arbeitet (Baustelle, Tag, von–bis, wie
+//  lange noch, bestätigt oder nicht), WAS er jetzt tun soll (Schicht
+//  bestätigen, Punkte der Mappe für heute, ablaufende Nachweise — jede Zeile
+//  mit ihrer Tür) und SEINE nächsten 7 Tage als Leiste. « Deine Lage »
+//  (Horizonte, Dimensionen) bleibt unverändert, zum Aufklappen. Ancres neu :
+//  start.ma.countdown, start.ma.tun, start.ma.woche, start.ma.tag, start.ma.mehr.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
-import { vorname } from "../../../lib/assistent/lesart.js";
-import { startTageszeit, startDatum, startNaechste, startMaKennzahlen, startStand, startKw } from "../../../lib/smart/startseite.js";
+import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
+import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
+import { maCountdown, maWoche } from "../../../lib/smart/startTag.js";
+import StartIcon from "./StartIcon.jsx";
+import { ZU_ART } from "../../../lib/sakra-mappe.js";
 
 const MAX_PUNKTE = 3;
 
@@ -81,66 +93,156 @@ function Horizont({ h }) {
 }
 
 
-/** r363.8 — die Begrüßung des Mitarbeiters über seiner Lage. */
-function Begruessung({ lage, name, jetzt, onPlan }) {
+/** design/lage-real · 03.11. — der Empfang des Mitarbeiters : wo er heute
+ *  hinmuss, wann, was er jetzt tun soll, und seine Woche auf einen Blick. */
+/** « 22.10. » aus « 2026-10-22 » (Ortszeit, mittags : kein Sprung über Mitternacht). */
+const kurzDatum = (iso) => { const d = new Date(`${iso}T12:00:00`); return Number.isNaN(d.getTime()) ? (iso || "") : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }); };
+
+/** Zur Stelle derselben Seite rollen (die Mappe und die LN-Warnung stehen darunter). */
+const zeige = (sel) => () => {
+  try { const el = typeof document !== "undefined" ? document.querySelector(sel) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* nichts */ }
+};
+
+function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift = null, lnFehlt = null }) {
   const zeit = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
   const vn = vorname(name);
   const n = lage ? startNaechste(lage, zeit) : null;
-  const h = lage && Array.isArray(lage.horizonte) ? lage.horizonte[0] : null;
+  const roh = lage && lage.naechste ? lage.naechste : null;
   const planGelesen = !!(lage && lage.stand !== LAGE_STAND.NICHT_GELESEN);
-  const kennzahlen = planGelesen ? startMaKennzahlen(lage) : [];
+  const cd = roh && roh.start ? maCountdown(roh.start, roh.ende, zeit) : null;
+  const woche = planGelesen ? maWoche(lage.schichten, zeit) : null;
+  const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
+  const hHeute = hz.find((h) => h && h.id === "heute") || null;
+  const hWoche = hz.find((h) => h && h.id === "woche") || null;
+  const hMonat = hz.find((h) => h && h.id === "monat") || null;
+  const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
+  // WAS JETZT ZU TUN IST — nur aus Gelesenem, jede Zeile mit ihrer Tür.
+  const tun = [];
+  if (roh && roh.unbestaetigt) tun.push({ id: "bestaetigen", ic: "haken", ton: "gelb", verb: "Schicht bestätigen",
+    sub: [roh.baustelle, n ? n.wochentag : null].filter(Boolean).join(" · "), tuer: onPlan });
+  const weitere = hWoche && hWoche.stand !== LAGE_STAND.NICHT_GELESEN ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt ? 1 : 0) : 0;
+  if (weitere > 0) tun.push({ id: "weitere", ic: "kalender", ton: "gelb", verb: weitere === 1 ? "Weitere Schicht bestätigen" : "Weitere Schichten bestätigen",
+    zahl: weitere, sub: tt("Nächste 7 Tage"), tuer: onPlan });
+  // Was die Mappe schon gelesen hat : Dokumente, die ER jetzt unterschreiben
+  // kann, und vergangene Schichten ohne Leistungsnachweis (lnFehltFuerMa).
+  const zuListe = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(zurUnterschrift.liste)
+    ? zurUnterschrift.liste.filter((d) => d && d.art === ZU_ART.UNTERSCHREIBEN) : [];
+  if (zuListe.length) tun.push({ id: "unterschreiben", ic: "dokument", ton: "gelb",
+    verb: zuListe.length === 1 ? "Dokument unterschreiben" : "Dokumente unterschreiben", zahl: zuListe.length > 1 ? zuListe.length : null,
+    sub: [tt(zuListe[0].wort || "Dokument"), zuListe[0].baustelle].filter(Boolean).join(" · "), tuer: zeige('[data-anker="sakra-mappe-zur-unterschrift"]') });
+  if (Array.isArray(lnFehlt) && lnFehlt.length) tun.push({ id: "ln", ic: "dokument", ton: "rot",
+    verb: lnFehlt.length === 1 ? "Leistungsnachweis hochladen" : "Leistungsnachweise hochladen", zahl: lnFehlt.length > 1 ? lnFehlt.length : null,
+    sub: [lnFehlt[0].baustelle, kurzDatum(lnFehlt[0].datum)].filter(Boolean).join(" · "), tuer: zeige(".warn-gross") });
+  if (hHeute && hHeute.kompass && hHeute.kompass.gelesen) {
+    for (const p of hHeute.kompass.punkte.slice(0, 3)) tun.push({ id: "k-" + p.id, ic: "liste", ton: "info", verb: p.text || "", sub: p.baustelle || "", tuer: onPlan });
+  }
+  if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && hMonat.nachweise.liste.length) {
+    const l = hMonat.nachweise.liste;
+    const d0 = l[0] && l[0].stueck ? l[0].stueck : {};
+    tun.push({ id: "nachweise", ic: "dokument", ton: "rot", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
+      sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${d0.gueltigBis}` : null].filter(Boolean).join(" · "),
+      tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
+  }
   const naechsteInhalt = n ? (<>
-    <span className="start-kachel-w">{tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}</span>
-    <b className="start-naechste-ort">{n.baustelle || tt("Baustelle offen")}</b>
-    <span className="start-naechste-zeit">{n.heute ? (n.uhrzeit || tt("Heute")) : `${n.wochentag}${n.uhrzeit ? ` · ${n.uhrzeit}` : ""}`}</span>
+    <span className="sx-eyebrow">
+      <span className={"sx-live" + (n.heute ? "" : " sx-live-ruhig")} aria-hidden="true" />
+      {tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}
+      {cd ? <span className={"sx-countdown sx-countdown-" + cd.art} data-anker="start.ma.countdown">{tt(cd.wort)}{cd.wert ? ` ${cd.wert}` : ""}</span> : null}
+    </span>
+    <b className="sx-held-ort">{n.baustelle || tt("Baustelle offen")}</b>
+    <span className="sx-held-fakten">
+      <span className="sx-fakt"><StartIcon name="kalender" groesse={18} />{n.heute ? tt("Heute") : n.wochentag}</span>
+      {roh && roh.von ? <span className="sx-fakt sx-fakt-zeit"><StartIcon name="uhr" groesse={18} />{roh.von}{roh.bis ? `–${roh.bis}` : ""}</span>
+        : n.uhrzeit ? <span className="sx-fakt sx-fakt-zeit"><StartIcon name="uhr" groesse={18} />{n.uhrzeit}</span> : null}
+    </span>
+    <span className="sx-held-fuss">
+      {roh && roh.unbestaetigt
+        ? <span className="sx-pille sx-pille-gelb"><i aria-hidden="true" />{tt("Noch nicht bestätigt")}</span>
+        : <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("Bestätigt")}</span>}
+      {typeof onPlan === "function" ? <span className="sx-link sx-link-still">{tt("Im Plan ansehen")}<StartIcon name="pfeil" groesse={16} /></span> : null}
+    </span>
   </>) : (<>
-    <span className="start-kachel-w">{tt("Nächste Schicht")}</span>
-    <b className="start-naechste-ort">{tt("Keine Schicht geplant")}</b>
+    <span className="sx-eyebrow">{tt("Nächste Schicht")}</span>
+    <b className="sx-held-ort">{tt("Keine Schicht geplant")}</b>
+    <span className="sx-held-fakten"><span className="sx-fakt">{tt("Sobald du eingeplant bist, steht sie hier.")}</span></span>
   </>);
   return (
-    <section className="start-held start-held-ma" data-anker="start.ma">
-      <div className="start-held-text">
-        <p className="start-datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}{startKw(zeit) ? <> · <b className="start-kw" data-anker="start.ma.kw">{startKw(zeit)}</b></> : null}</p>
-        <h2 className="lage-gruss">{tt("Schön, dass du da bist")}{vn ? `, ${vn}` : ""}</h2>
-        <p className="start-stand" data-anker="start.ma.stand"><span className="start-stand-punkt" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
-      </div>
-      {planGelesen ? (
-        <div className="start-ma-reihe">
-          {typeof onPlan === "function"
-            ? <button type="button" className="start-kachel start-naechste" data-anker="start.ma.naechste" onClick={onPlan}>
-              {naechsteInhalt}<span className="start-kachel-pfeil" aria-hidden="true">→</span></button>
-            : <div className="start-kachel start-naechste" data-anker="start.ma.naechste">{naechsteInhalt}</div>}
-          {h ? (
-            <div className="start-kachel start-ma-heute" data-anker="start.ma.heute">
-              <span className="start-kachel-w">{tt("Heute zu tun")}</span>
-              {h.stand === LAGE_STAND.OFFEN && (h.offen || 0) > 0
-                ? <><b className="start-kachel-n">{h.offen}</b><span className="start-naechste-zeit">{tt("offen")}</span></>
-                : <b className="start-naechste-ort">{tt("Alles erledigt")}</b>}
-            </div>
-          ) : null}
+    <section className="start-held-ma sx sx-ma" data-anker="start.ma">
+      <header className="sx-kopf sx-kopf-ma">
+        <div className="sx-kopf-text">
+          <p className="sx-wo"><StartIcon name={nachts ? "mond" : "sonne"} groesse={16} /><span>{startDatum(zeit)}</span>{startKw(zeit) ? <><span className="sx-punkt" aria-hidden="true" /><b className="sx-kw" data-anker="start.ma.kw">{startKw(zeit)}</b></> : null}</p>
+          <h2 className="lage-gruss sx-gruss">{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2>
         </div>
-      ) : null}
-      {/* Hotfix 02.11. (Inhaber) : die Zahlen, die für SEINE Arbeit zählen,
-          groß — nur was lageMitarbeiter gelesen hat. */}
-      {kennzahlen.length ? (
-        <ul className="start-kennzahlen start-kennzahlen-ma" data-anker="start.ma.kennzahlen" aria-label={tt("Wichtig für dich")}>
-          {kennzahlen.map((z) => (
-            <li key={z.id} className="start-kennzahl-li">
-              <div className={"start-kennzahl start-kennzahl-" + z.schwere} data-anker="start.ma.kennzahl" data-kennzahl={z.id}>
-                <b className="start-kennzahl-n">{z.zahl}</b>
-                <span className="start-kennzahl-w">{tt(z.wort)}</span>
-              </div>
-            </li>))}
-        </ul>
+        <p className="sx-stand" data-anker="start.ma.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
+      </header>
+      {planGelesen ? (
+        <div className="sx-raster sx-raster-ma">
+          {typeof onPlan === "function"
+            ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
+            : <div className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste">{naechsteInhalt}</div>}
+          <section className="sx-karte sx-erledigen" data-anker="start.ma.heute" aria-labelledby="sx-ma-tun">
+            <div className="sx-karte-kopf">
+              <h3 className="sx-h" id="sx-ma-tun"><StartIcon name="blitz" />{tt("Jetzt zu tun")}</h3>
+              {tun.length ? <span className="sx-zaehler">{tun.length}</span> : null}
+            </div>
+            {tun.length ? (
+              <ul className="sx-tun">
+                {tun.map((z) => {
+                  const inhalt = (<>
+                    <span className={"sx-tun-ic sx-ton-" + z.ton}><StartIcon name={z.ic} /></span>
+                    <span className="sx-tun-text">
+                      <b className="sx-tun-verb">{tt(z.verb)}</b>
+                      {z.sub ? <span className="sx-tun-sub"><span>{z.sub}</span></span> : null}
+                    </span>
+                    {z.zahl ? <b className="sx-tun-n">{z.zahl}</b> : null}
+                    {z.tuer ? <StartIcon name="rechts" className="sx-chevron" groesse={18} /> : null}
+                  </>);
+                  return (
+                    <li key={z.id} className="sx-tun-li" data-anker="start.ma.tun" data-id={z.id}>
+                      {z.tuer ? <button type="button" className="sx-tun-zeile" onClick={z.tuer}>{inhalt}</button>
+                        : <div className="sx-tun-zeile">{inhalt}</div>}
+                    </li>);
+                })}
+              </ul>
+            ) : <p className="sx-leer sx-leer-gut" data-anker="start.ma.alles"><StartIcon name="kreishaken" />{tt(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
+              ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da."
+              : "Deine Schichten sind bestätigt.")}</p>}
+          </section>
+        </div>
+      ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
+      {woche ? (
+        <section className="sx-karte sx-woche" data-anker="start.ma.woche" aria-labelledby="sx-ma-woche">
+          <div className="sx-karte-kopf">
+            <h3 className="sx-h" id="sx-ma-woche"><StartIcon name="kalender" />{tt("Deine nächsten 7 Tage")}</h3>
+            <span className="sx-zaehler" data-anker="start.ma.woche.zahl">{woche.reduce((s, t) => s + t.schichten.length, 0)}</span>
+          </div>
+          <ol className="sx-tage">
+            {woche.map((t) => {
+              const s = t.schichten[0] || null;
+              return (
+                <li key={t.tag} className={"sx-tag" + (t.heute ? " sx-tag-heute" : "") + (s ? " sx-tag-voll" : "")} data-anker="start.ma.tag" data-tag={t.tag}>
+                  <span className="sx-tag-kopf"><span className="sx-tag-wt">{t.kurz}</span><b className="sx-tag-nr">{t.nr}</b></span>
+                  {s ? (<span className="sx-tag-schicht">
+                    <span className="sx-tag-zeit">{s.von || "—"}</span>
+                    <span className="sx-tag-ort">{s.baustelle || tt("Baustelle offen")}</span>
+                    {s.unbestaetigt ? <i className="sx-tag-offen" title={tt("Noch nicht bestätigt")} aria-label={tt("Noch nicht bestätigt")} /> : null}
+                    {t.schichten.length > 1 ? <span className="sx-tag-mehr">+{t.schichten.length - 1}</span> : null}
+                  </span>) : <span className="sx-tag-frei">{tt("frei")}</span>}
+                </li>);
+            })}
+          </ol>
+        </section>
       ) : null}
     </section>
   );
 }
 
-export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null, name = "", jetzt = null, onPlan = null }) {
-  const gruss = <Begruessung lage={lage} name={name} jetzt={jetzt} onPlan={onPlan} />;
+export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null, name = "", jetzt = null, onPlan = null,
+  zurUnterschrift = null, lnFehlt = null }) {
+  const gruss = <Begruessung lage={lage} name={name} jetzt={jetzt} onPlan={onPlan} onDimension={onDimension}
+    zurUnterschrift={zurUnterschrift} lnFehlt={lnFehlt} />;
   if (!lage) {
-    return (<>{gruss}
+    return (<>{gruss}<PushEinladung />
       <section className="lma card" data-anker="lage-ma">
         <h3 className="lma-t">{tt("Deine Lage")}</h3>
         <p className="lma-leer" data-anker="lage-ma-stumm">{tt("nicht gemessen")}</p>
@@ -148,7 +250,9 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
     );
   }
   const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
-  return (<>{gruss}
+  return (<>{gruss}<PushEinladung />
+    <details className="sx-mehr sx-mehr-ma" data-anker="start.ma.mehr">
+      <summary className="sx-mehr-knopf"><span className="sx-mehr-t">{tt("Deine Lage")}</span><span className="sx-mehr-wer">{tt("Heute, 7 und 30 Tage")}</span><StartIcon name="rechts" className="sx-chevron" groesse={18} /></summary>
     <section className="lma card" data-anker="lage-ma">
       <h3 className="lma-t">{tt("Deine Lage")}</h3>
       <ul className="lma-horizonte">
@@ -194,6 +298,6 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
             {namen.join(", ")}{" · "}{tt(grund || "nicht gemessen")}
           </p>));
       })()}
-    </section></>
+    </section></details></>
   );
 }

@@ -54,8 +54,9 @@ describe("② LA SAISIE DES STAMMDATEN EST RETIREE — une seule autorité de mo
     expect(APP).not.toMatch(/upd\(m\.id,"sapNr"/);
     expect(APP).not.toMatch(/upd\(m\.id,"shareId"/);
   });
-    it("la fiche n'est plus lue : `maKennungen` reçoit le PLAN", () => {
-    expect(APP).toContain("maKennungen(me,data.weeks)");
+    it("la fiche n'est plus lue — et depuis le 03.11 (Inhaber) le Konto ne les montre plus du tout : ce sont les numéros de la SCHICHT", () => {
+    expect(APP).not.toContain("maKennungen(me,data.weeks)");
+    expect(APP).toContain("SAP-Nr./Share-ID gehören der SCHICHT (Karte im Plan), nicht dem Konto");
   });
 });
 
@@ -97,15 +98,15 @@ describe("③ CE QUE LE PLAN PORTE, ET RIEN D'AUTRE", () => {
 });
 
 describe("④ QUI LIT : le Mitarbeiter, sur SA fiche d'information, en lecture seule", () => {
-  it("« MEINE DATEN » peint les deux lignes nommées, « — » si vide, sans champ de saisie", () => {
-    expect(APP).toContain('{maKennungen(me,data.weeks).map(k=><div key={k.feld} className="prof-row" data-testid={"ma-profil-"+k.anker} title={tt("Aus dem Wochenplan deiner Schichten")}><span>{tt(k.label)}</span><b>{k.wert||"—"}</b></div>)}');
+  it("« MEINE DATEN » ne peint plus SAP-Nr./Share-ID (Inhaber 03.11 : « ils font quoi dans le Konto ? »)", () => {
+    expect(APP).not.toContain('data-testid={"ma-profil-"+k.anker}');
   });
   it("la carte de Schicht n'est PAS touchée : elle lit toujours le jour du plan (train 3)", () => {
     const CARTE = readFileSync(new URL("../../components/MaSchichtInfo.jsx", import.meta.url), "utf8");
     expect(CARTE).toContain('data-anker="ma-schicht-sap"');
     expect(CARTE).toContain('data-anker="ma-schicht-share"');
-    expect(CARTE).toMatch(/\{m\.sap \|\| "—"\}/);
-    expect(CARTE).toMatch(/\{m\.shareId \|\| "—"\}/);
+    expect(CARTE).toMatch(/\{m\.sap \? <div[^>]*ma-schicht-sap/);
+    expect(CARTE).toMatch(/\{m\.shareId \? <div[^>]*ma-schicht-share/);
   });
   });
 

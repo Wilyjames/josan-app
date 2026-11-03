@@ -75,6 +75,17 @@ function plusTage(iso, n) {
   return isoDay(d);
 }
 
+/** Début, fin (ISO) et état de confirmation d'une Schicht de `nextShifts`. */
+function schichtZeiten(e) {
+  const m = /^(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/.exec(txt(e.uhrzeit));
+  const von = m ? `${m[1].padStart(2, "0")}:${m[2]}` : null;
+  const bis = m ? `${m[3].padStart(2, "0")}:${m[4]}` : null;
+  const start = e.start instanceof Date && !isNaN(e.start) ? e.start : null;
+  let ende = null;
+  if (start && bis) { ende = new Date(start); ende.setHours(Number(m[3]), Number(m[4]), 0, 0); if (ende <= start) ende.setDate(ende.getDate() + 1); }
+  return { von, bis, start: start ? start.toISOString() : null, ende: ende ? ende.toISOString() : null, unbestaetigt: !!e.unbestaetigt };
+}
+
 /** Le jour ISO d'une Schicht. */
 const schichtTag = (e) => isoDay(dayDate(e.monday, e.tag));
 
@@ -167,8 +178,14 @@ export function lageMitarbeiter({
     // Neues gelesen ; ohne Plan `null` (die Seite sagt dann nichts).
     naechste: (() => {
       const e = planGelesen ? schichten.find((x) => schichtTag(x) >= heute) : null;
-      return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null } : null;
+      return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null, ...schichtZeiten(e) } : null;
     })(),
+    // 03.11.2026 (design/lage-real) : seine Schichten der nächsten sieben Tage,
+    // knapp — für « Deine Woche » auf dem Empfang. Nicht gelesen ⇒ null.
+    schichten: planGelesen
+      ? schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= plusTage(heute, 6); })
+        .map((e) => ({ tag: schichtTag(e), baustelle: txt(e.baustelle) || null, ...schichtZeiten(e) }))
+      : null,
   };
 }
 
