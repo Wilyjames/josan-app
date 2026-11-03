@@ -147,9 +147,14 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     // GÉNÉRIQUE elle-même (`when … app_state_lese_urteil(p_key) is not null`),
     // et on exige en plus que TOUT ce qui précède les branches nommées soit une
     // branche à clé propre qui n'est ni paie, ni taux, ni coûts, ni personal.
+    // 03.11.2026 (PERF RLS, 20261103120000) : la branche générique devient
+    // « else coalesce(ma_lese_urteil, lese_urteil, true) » — même verdict, chaque
+    // urteil calculé une fois ; elle reste DERNIÈRE, après les branches nommées.
+    const generisch = src.includes("when public.app_state_lese_urteil(p_key) is not null")
+      ? "when public.app_state_lese_urteil(p_key) is not null"
+      : "else coalesce(public.app_state_ma_lese_urteil(p_key),";
     const ordre = ["= 'state:lohnsaetze'", "= 'state:lohnkosten'", "app_state_ist_lohn",
-                   "app_state_ist_personal",
-                   "when public.app_state_lese_urteil(p_key) is not null"];
+                   "app_state_ist_personal", generisch];
     let pos = -1;
     for (const marke of ordre) {
       const i = src.indexOf(marke);
