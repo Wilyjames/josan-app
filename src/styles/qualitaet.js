@@ -17,7 +17,7 @@
 import { C } from "./tokens.js";
 import { WOCHENPLAN_CSS } from "./wochenplan.js";   // r363.6 : der Wochenplan am Telefon und am Rechner (eigene Datei)
 
-import { STARTSEITE_CSS } from "./startseite.js"; import { LN_ZENTRALE_CSS } from "./lnZentrale.js"; import { LN_MODUL_CSS } from "./lnModul.js"; import { MA_WOCHE_CSS } from "./maWoche.js"; import { STARTSEITE_FEIN_CSS } from "./startseiteFein.js";   // r363.8 : die Startseite warm (eigene Datei, K1-BAU-START) ; 02.11. : LN-Zentrale + PDF-Seiten (eigene Datei, styles.js zeilengenau)
+import { STARTSEITE_CSS } from "./startseite.js"; import { LN_ZENTRALE_CSS } from "./lnZentrale.js"; import { LN_MODUL_CSS } from "./lnModul.js"; import { MA_WOCHE_CSS } from "./maWoche.js"; import { STARTSEITE_FEIN_CSS } from "./startseiteFein.js"; import { MA_PLAN_FEIN_CSS } from "./maPlanFein.js";   // r363.8 : die Startseite warm (eigene Datei, K1-BAU-START) ; 02.11. : LN-Zentrale + PDF-Seiten (eigene Datei, styles.js zeilengenau)
 import { MA_START_CSS } from "./ma-start.js"; import { MATERIAL_UX_CSS } from "./material-ux.js"; export const QUALITAET_CSS = MA_START_CSS + MATERIAL_UX_CSS + `
 /* Q1 · DIE KLEBENDE ERSTE SPALTE TRÄGT DEN GRUND IHRER UMGEBUNG.
    .table-scroll .tbl td.b:first-child bekam fest #fff : auf dem Seitengrund
@@ -175,4 +175,4 @@ import { MA_START_CSS } from "./ma-start.js"; import { MATERIAL_UX_CSS } from ".
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody td.r{text-align:left}
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody tr:nth-child(2n) td{background:transparent}
 }
-` + WOCHENPLAN_CSS + STARTSEITE_CSS + LN_ZENTRALE_CSS + LN_MODUL_CSS + MA_WOCHE_CSS + STARTSEITE_FEIN_CSS;   // 03.11. : MA-Woche (Kalender + nächste Aktion)
+` + WOCHENPLAN_CSS + STARTSEITE_CSS + LN_ZENTRALE_CSS + LN_MODUL_CSS + MA_WOCHE_CSS + STARTSEITE_FEIN_CSS + MA_PLAN_FEIN_CSS;   // 03.11. : MA-Woche (Kalender + nächste Aktion) ; 03.11. DESIGN PLAN : der Plan des MA (maPlanFein.js, zuletzt)

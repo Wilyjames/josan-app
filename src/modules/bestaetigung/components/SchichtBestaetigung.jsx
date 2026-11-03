@@ -147,7 +147,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
           <button className="bst-later" data-testid="bst-unsicher-zeile" disabled={busy}
             onClick={() => sende("pendeln")}>⏳ {tt("Noch unsicher")}</button>
         )}
-        {sperre ? <span className="bst-hint" data-testid="bst-sperre" data-sperre={status.sperre}>🚫 {tt(sperre)}</span> : st !== "abgelehnt" && (
+        {sperre ? <span className="bst-hint" data-testid="bst-sperre" data-sperre={status.sperre}><svg className="bst-schloss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg> {tt(sperre)}</span> : st !== "abgelehnt" && (
           <button className="bst-nein" data-anker="bestaetigung.nein" disabled={busy}
             onClick={() => setAblehnenOffen((v) => !v)}>
             ✕ {tt("Ablehnen")}
