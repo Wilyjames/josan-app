@@ -1,10 +1,9 @@
-// 03.11.2026 · Dispo-Team — die reine Logik : Präsenz (TTL, eigene Sitzung,
-// eine Person = ein Eintrag), Faden, Lesen, Zusammenführen, Empfehlung → Aufgabe,
-// Glocke nur an das Konto.
+// 03.11.2026 · Dispo-Team — die reine Logik : Präsenz aus dem Realtime-Kanal
+// (eine Person = ein Eintrag, Kennung statt Adresse), Faden, Lesen,
+// Zusammenführen, Empfehlung → Aufgabe, Glocke nur an das Konto.
 import { describe, it, expect } from "vitest";
 import {
-  PRAESENZ_TTL_MS, praesenzNachSchlag, praesenzNachAbschied, praesenzJePerson, sitzungenLebend,
-  zuletztGesehen, kontoIdVon, teamListe, nachrichtBauen, nachrichtFehler, faden, istUngelesen,
+  praesenzKennung, praesenzNutzlast, praesenzAusKanal, kontoIdVon, teamListe, nachrichtBauen, nachrichtFehler, faden, istUngelesen,
   ungelesenJeAbsender, zuMarkieren, gelesenSetzen, gelesenVom, nachrichtenZusammenfuehren,
   empfehlungAlsAufgabe, aufgabeVermerkt, dmGlocke, initialen, vorname, zeitLabel,
 } from "../logic.js";
@@ -13,64 +12,46 @@ import { todoFehler } from "../../koordination/logic.js";
 const T0 = Date.parse("2026-11-03T09:00:00Z");
 const annie = { email: "Annie@Josan.app", name: "Annie Kunz", drole: "chefin", kontoId: "k-annie" };
 const thierry = { email: "thierry@josan.app", name: "Thierry", drole: "einsatzleiter", kontoId: "k-thierry" };
+const profiles = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie Kunz" },
+  "thierry@josan.app": { email: "thierry@josan.app", drole: "einsatzleiter", name: "Thierry" },
+  "medard@josan.app": { email: "medard@josan.app", drole: "lohn", name: "Medard" },
+  "master@josan.local": { email: "master@josan.local", drole: "master", name: "Wilfrid" } };
+const seit = (ms) => new Date(T0 + ms).toISOString();
 
-describe("Präsenz", () => {
-  it("ein Schlag setzt die Sitzung mit TTL 90 s und einen Merkzettel je E-Mail", () => {
-    const { wert, geaendert } = praesenzNachSchlag({}, "sz-1", annie, T0);
-    expect(geaendert).toBe(true);
-    expect(wert["sz-1"]).toMatchObject({ email: "annie@josan.app", drole: "chefin", kontoId: "k-annie", bis: T0 + PRAESENZ_TTL_MS });
-    expect(wert["z:annie@josan.app"]).toMatchObject({ zuletzt: T0, kontoId: "k-annie" });
+describe("Präsenz (Realtime-Kanal, nichts geschrieben)", () => {
+  it("die Nutzlast trägt Name, Schirm, seit und eine Kennung — nie die Adresse", () => {
+    const n = praesenzNutzlast(annie, "plan", seit(0));
+    expect(Object.keys(n).sort()).toEqual(["ansicht", "kennung", "name", "seit"]);
+    expect(n).toMatchObject({ name: "Annie Kunz", ansicht: "plan" });
+    expect(JSON.stringify(n).toLowerCase()).not.toContain("annie@josan.app");
+    expect(n.kennung).toBe(praesenzKennung("annie@josan.app"));            // gross/klein egal
+    expect(praesenzKennung("annie@josan.app")).not.toBe(praesenzKennung("thierry@josan.app"));
+    // ein Name, der eine Adresse ist, geht nicht in den Kanal
+    expect(praesenzNutzlast({ email: "x@y.de", name: "x@y.de" }).name).toBe("");
   });
-  it("ein Schlag ohne Neues schreibt nicht, bis der Eintrag bald abläuft", () => {
-    const a = praesenzNachSchlag({}, "sz-1", annie, T0).wert;
-    expect(praesenzNachSchlag(a, "sz-1", annie, T0 + 30000).geaendert).toBe(false);
-    const spaeter = praesenzNachSchlag(a, "sz-1", annie, T0 + 61000);
-    expect(spaeter.geaendert).toBe(true);
-    expect(spaeter.wert["sz-1"].seit).toBe(a["sz-1"].seit);   // « seit » bleibt
-  });
-  it("abgelaufen nach 90 s ; der Merkzettel bleibt", () => {
-    const a = praesenzNachSchlag({}, "sz-1", annie, T0).wert;
-    expect(sitzungenLebend(a, T0 + PRAESENZ_TTL_MS - 1)).toHaveLength(1);
-    expect(sitzungenLebend(a, T0 + PRAESENZ_TTL_MS + 1)).toHaveLength(0);
-    const b = praesenzNachSchlag(a, "sz-2", thierry, T0 + PRAESENZ_TTL_MS + 5);
-    expect(b.wert["sz-1"]).toBeUndefined();             // der Tote fällt beim nächsten Schlag
-    expect(zuletztGesehen(b.wert)["annie@josan.app"].zuletzt).toBe(T0);
-  });
-  it("zwei Tabs derselben Person = ein Eintrag, frühestes « seit », eigene Sitzung ausblendbar", () => {
-    let w = praesenzNachSchlag({}, "sz-1", annie, T0).wert;
-    w = praesenzNachSchlag(w, "sz-2", annie, T0 + 5000).wert;
-    w = praesenzNachSchlag(w, "sz-3", thierry, T0 + 7000).wert;
-    const p = praesenzJePerson(w, T0 + 8000);
+  it("presenceState → je Person EIN Eintrag (zwei Tabs), frühestes « seit », Konto aus dem Schlüssel", () => {
+    const state = {
+      "k-annie": [{ ...praesenzNutzlast(annie, "plan", seit(5000)) }, { ...praesenzNutzlast(annie, "lohn", seit(0)) }],
+      "k-thierry": [praesenzNutzlast(thierry, "msgs", seit(7000))],
+      "k-fremd": [praesenzNutzlast({ email: "fremd@x.de", name: "Fremd" }, "x", seit(1))],   // nicht im Register : zählt nicht
+    };
+    const p = praesenzAusKanal(state, profiles);
     expect(p.map((x) => x.email)).toEqual(["annie@josan.app", "thierry@josan.app"]);
-    expect(p[0].sitzungen).toBe(2);
-    expect(p[0].seit).toBe(new Date(T0).toISOString());
-    expect(praesenzJePerson(w, T0 + 8000, { ohneSitzung: "sz-3" }).map((x) => x.email)).toEqual(["annie@josan.app"]);
+    expect(p[0]).toMatchObject({ kontoId: "k-annie", sitzungen: 2, seit: seit(0) });
+    expect(kontoIdVon({ personen: p }, "THIERRY@josan.app")).toBe("k-thierry");
+    expect(kontoIdVon({ personen: p }, "medard@josan.app")).toBe(null);
   });
-  it("Abschied : die Sitzung fällt sofort, « zuletzt » = jetzt", () => {
-    const a = praesenzNachSchlag({}, "sz-1", annie, T0).wert;
-    const { wert } = praesenzNachAbschied(a, "sz-1", T0 + 10000);
-    expect(sitzungenLebend(wert, T0 + 10001)).toHaveLength(0);
-    expect(zuletztGesehen(wert)["annie@josan.app"].zuletzt).toBe(T0 + 10000);
-    expect(praesenzNachAbschied(wert, "sz-1", T0).geaendert).toBe(false);
-  });
-  it("das Konto kommt aus der Sitzung oder dem Merkzettel ; sonst null", () => {
-    const a = praesenzNachSchlag({}, "sz-1", annie, T0).wert;
-    expect(kontoIdVon(a, "ANNIE@josan.app", T0)).toBe("k-annie");
-    expect(kontoIdVon(a, "annie@josan.app", T0 + 999999)).toBe("k-annie");
-    expect(kontoIdVon(a, "niemand@josan.app", T0)).toBe(null);
-  });
-  it("teamListe : ohne mich, online zuerst, offline mit « zuletzt », Zähler je Kollege", () => {
-    let w = praesenzNachSchlag({}, "sz-1", annie, T0).wert;
-    w = praesenzNachSchlag(w, "sz-2", { email: "master@josan.local", name: "Wilfrid", drole: "master" }, T0).wert;
-    w = praesenzNachAbschied(praesenzNachSchlag(w, "sz-3", thierry, T0 - 3600000).wert, "sz-3", T0 - 3000000).wert;
-    const profiles = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie Kunz" },
-      "thierry@josan.app": { email: "thierry@josan.app", drole: "einsatzleiter", name: "Thierry" },
-      "medard@josan.app": { email: "medard@josan.app", drole: "lohn", name: "Medard" },
-      "master@josan.local": { email: "master@josan.local", drole: "master", name: "Wilfrid" } };
-    const t = teamListe({ dispoProfiles: profiles, praesenz: w, ich: "master@josan.local", jetzt: T0 + 1000, ungelesen: { "thierry@josan.app": 2 } });
+  it("teamListe : ohne mich, online zuerst, offline mit « zuletzt » (Tab), Zähler je Kollege", () => {
+    const personen = praesenzAusKanal({
+      "k-annie": [praesenzNutzlast(annie, "plan", seit(0))],
+      "k-master": [praesenzNutzlast({ email: "master@josan.local", name: "Wilfrid" }, "cockpit", seit(0))],
+    }, profiles);
+    const t = teamListe({ dispoProfiles: profiles, praesenz: { personen, zuletzt: { "thierry@josan.app": T0 - 3000000 } },
+      ich: "master@josan.local", ungelesen: { "thierry@josan.app": 2 } });
     expect(t.online.map((k) => k.email)).toEqual(["annie@josan.app"]);
     expect(t.offline.map((k) => k.email)).toEqual(["thierry@josan.app", "medard@josan.app"]);
     expect(t.offline[0]).toMatchObject({ zuletzt: T0 - 3000000, ungelesen: 2, online: false });
+    expect(teamListe({ dispoProfiles: profiles, ich: "master@josan.local" }).online).toEqual([]);
   });
 });
 

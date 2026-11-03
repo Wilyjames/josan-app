@@ -101,7 +101,7 @@ export const STATE_KEYS = [
   // que la cascade ne détruit plus : hors de cette liste, une restauration
   // les laisserait derrière elle — exactement la perte que S77 refuse.
   "state:dateien_archiv",
-  "state:dispomsgs", "state:dispoprofiles", "state:dispopraesenz",
+  "state:dispomsgs", "state:dispoprofiles",
   "state:elkontrolle", "state:erinner", "state:eventlog", "state:eventlog_archiv", "state:finanzen", "state:fuelreq", "state:fuelwk",
   "state:fuhrpark", "state:hinweise", "state:ist", "state:koordination", "state:ln",
   "state:lohn", "state:lohnabschluss", "state:lohnkonfig",
@@ -553,7 +553,7 @@ const RESET_DEFAULTS = {
   "state:baustellenfotos": {},
   "state:brett": [], "state:brettack": {}, "state:conf": {}, "state:dateien_status": {},
   "state:dateien_archiv": {},
-  "state:dispomsgs": [], "state:dispopraesenz": {}, "state:elkontrolle": {}, "state:erinner": {}, "state:eventlog": [], "state:eventlog_archiv": [], "state:finanzen": {},
+  "state:dispomsgs": [], "state:elkontrolle": {}, "state:erinner": {}, "state:eventlog": [], "state:eventlog_archiv": [], "state:finanzen": {},
   "state:fuelreq": { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] },
   "state:fuelwk": {},
   "state:fuhrpark": { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] },

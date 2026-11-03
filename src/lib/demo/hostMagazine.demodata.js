@@ -114,12 +114,11 @@ export async function demoDispoTeamVersen(S, { demo, sGet, sSet, sSeriell } = {}
       geschrieben.push("state:dispomsgs");
     });
   }
-  if (S.dispopraesenz && typeof S.dispopraesenz === "object" && Object.keys(S.dispopraesenz).length) {
-    await sSeriell("state:dispopraesenz", async () => {
-      const frisch = await sGet("state:dispopraesenz", null);
-      await sSet("state:dispopraesenz", { ...S.dispopraesenz, ...(frisch && typeof frisch === "object" ? frisch : {}) });
-      geschrieben.push("state:dispopraesenz");
-    });
+  // Die Präsenz der Demo : KEIN Schlüssel (die echte lebt im Realtime-Kanal),
+  // also kein sSet — sie geht in den Speicher des Tabs, ohne Netz.
+  if (Array.isArray(S.dispopraesenz) && S.dispopraesenz.length) {
+    const { praesenzSetzen } = await import("../../modules/dispoteam/praesenzSpeicher.js");
+    praesenzSetzen(S.dispopraesenz);
   }
   return geschrieben;
 }

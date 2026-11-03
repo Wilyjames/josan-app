@@ -1,54 +1,84 @@
 // ============================================================
-//  03.11.2026 · DISPO-TEAM — der Takt der Präsenz und ihre Lesung.
-//  Der Schlag läuft NUR bei sichtbarer Seite (useSeiteSichtbar) ; Abschied
-//  beim Abbau und bei `pagehide`. Die Lesung ist eine TanStack-Abfrage
-//  (["dispoteam", "praesenz"]) : der Echtzeit-Abgleich relädt sie, sobald
-//  ein Kollege schlägt (lib/echtzeitKarte.js), und alle 30 s ohnehin.
+//  03.11.2026 · DISPO-TEAM — DIE PRÄSENZ ÜBER DEN KANAL, NICHT ÜBER DIE DATENBANK.
+//
+//  Entscheidung der Koordination (03.11.2026) : die Präsenz wird NICHT
+//  geschrieben — kein Schlüssel, keine Zeile, kein Takt. Supabase Realtime
+//  Presence : ein flüchtiger Kanal `dispo-praesenz`, Schlüssel = mein Konto
+//  (profiles.id), `track({ name, ansicht, seit, kennung })` beim Aufbau,
+//  `presenceState()` + sync/join/leave speisen die Avatar-Liste,
+//  untrack/removeChannel beim Abbau. Keine Abfrage, kein Polling : der Kanal
+//  meldet sich selbst.
+//
+//  Nur die Dispo-Schale baut den Kanal auf (DispoTeamKopf, App.jsx `Dispo`) —
+//  nie eine Mitarbeiter-Sitzung. Demo und lokaler Modus : KEIN Netz, die Demo
+//  sät ihre Kolleginnen in den Speicher des Tabs (lib/demo/hostMagazine.demodata.js).
 // ============================================================
-import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js";
-import { useSeiteSichtbar } from "../../lib/waechterGate.js";
-import { dispoPraesenzRepository } from "./repository.js";
-import { praesenzLesen } from "./praesenzLesen.js";
-import { PRAESENZ_TAKT_MS } from "./logic.js";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { DEMO, istTeamModus } from "../../lib/storage.js";
+import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalstatus.js";
+import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren } from "./praesenzSpeicher.js";
+import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast } from "./logic.js";
 
-export const PRAESENZ_ABFRAGE = ["dispoteam", "praesenz"];
-
-/** Die Präsenz lesen (alle Komponenten teilen dieselbe Abfrage). */
+/** Die Präsenz lesen (alle Schirme teilen denselben Speicher des Tabs). */
 export function useDispoPraesenz() {
-  const sichtbar = useSeiteSichtbar();
-  const q = useQuery({
-    queryKey: PRAESENZ_ABFRAGE,
-    queryFn: () => praesenzLesen(),
-    refetchInterval: sichtbar ? PRAESENZ_TAKT_MS : false,
-    staleTime: 10000,
-  });
-  return q.data || {};
+  return useSyncExternalStore(praesenzAbonnieren, praesenzJetzt, praesenzJetzt);
 }
 
-/** Der Takt : nur in der Dispo-Schale montiert, nur für eine Dispo-Sitzung. */
-export function useDispoPraesenzTakt(ich) {
-  const sichtbar = useSeiteSichtbar();
-  const email = ich && ich.email ? String(ich.email).toLowerCase() : "";
-  const name = (ich && ich.name) || "", drole = (ich && ich.drole) || "", kontoId = (ich && ich.kontoId) || "";
+/** Der Kanal : nur in der Dispo-Schale montiert, nur für eine Dispo-Sitzung.
+ *  `ich` = { email, name, kontoId } ; `ansicht` = der Schirm, auf dem ich bin. */
+export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } = {}) {
+  const kontoId = (ich && ich.kontoId) || "";
+  const email = (ich && ich.email) || "";
+  const seit = useRef(new Date().toISOString());
+  const nutzlast = praesenzNutzlast(ich, ansicht, seit.current);
+  const nutzlastRef = useRef(nutzlast);
+  nutzlastRef.current = nutzlast;
+  const profileRef = useRef(dispoProfiles);
+  profileRef.current = dispoProfiles;
+  const kanalRef = useRef(null);   // { kanal, bereit, sync }
+
   useEffect(() => {
-    if (!email || !sichtbar) return undefined;
-    let lebt = true;
-    const schlag = async () => {
-      try {
-        const r = await dispoPraesenzRepository.schlagen({ email, name, drole, kontoId });
-        if (lebt && r && r.wert) queryClient.setQueryData(PRAESENZ_ABFRAGE, r.wert);
-      } catch (e) { console.warn("[dispoteam] Präsenz", e); }   // best-effort : die Präsenz bricht nie einen Bildschirm
+    if (!kontoId || !email || DEMO || !istTeamModus()) return undefined;
+    let zu = false;
+    // Wie data/broadcast.js : src/supabase.js erst laden, wenn wirklich ein Kanal aufgeht.
+    import("../../supabase.js").then(({ supabase }) => {
+      if (zu) return;
+      const kanal = supabase.channel(PRAESENZ_KANAL, { config: { presence: { key: kontoId } } });
+      const k = { kanal, bereit: false, supabase };
+      k.sync = () => praesenzSetzen(praesenzAusKanal(kanal.presenceState(), profileRef.current));
+      kanal.on("presence", { event: "sync" }, k.sync)
+        .on("presence", { event: "join" }, k.sync)
+        .on("presence", { event: "leave" }, k.sync);
+      const status = kanalStatusLeser(PRAESENZ_KANAL);
+      kanal.subscribe((s, err) => {
+        status(s, err);
+        if (s !== "SUBSCRIBED" || zu) return;
+        k.bereit = true;
+        Promise.resolve(kanal.track(nutzlastRef.current)).catch((e) => console.warn("[dispoteam] Präsenz", e));
+      });
+      kanalRef.current = k;
+    }).catch((e) => console.warn("[dispoteam] Präsenz-Kanal", e));   // best-effort : die Präsenz bricht nie einen Bildschirm
+    return () => {
+      zu = true;
+      const k = kanalRef.current;
+      kanalRef.current = null;
+      praesenzLeeren();
+      if (!k) return;
+      kanalAbsichtlichSchliessen(PRAESENZ_KANAL);
+      Promise.resolve(k.bereit ? k.kanal.untrack() : null).catch(() => {})
+        .finally(() => { k.supabase.removeChannel(k.kanal); });
     };
-    schlag();
-    const t = setInterval(schlag, PRAESENZ_TAKT_MS);
-    const weg = () => { dispoPraesenzRepository.verlassen().catch(() => {}); };
-    if (typeof window !== "undefined") window.addEventListener("pagehide", weg);
-    return () => { lebt = false; clearInterval(t);
-      if (typeof window !== "undefined") window.removeEventListener("pagehide", weg); };
-  }, [email, name, drole, kontoId, sichtbar]);
-  // Abschied beim Abbau der Schale (Abmelden, Profilwechsel) — nicht beim
-  // Verstecken des Tabs : dann läuft der Eintrag nach 90 s von selbst ab.
-  useEffect(() => () => { if (email) dispoPraesenzRepository.verlassen().catch(() => {}); }, [email]);
+  }, [kontoId, email]);
+
+  // Ein anderer Schirm, ein anderer Name : dieselbe Sitzung meldet sich neu (kein Takt).
+  useEffect(() => {
+    const k = kanalRef.current;
+    if (k && k.bereit) Promise.resolve(k.kanal.track(nutzlastRef.current)).catch(() => {});
+  }, [nutzlast.name, nutzlast.ansicht]);
+
+  // Das Register (Kennung → E-Mail) hat sich bewegt : neu zuordnen, ohne Netz.
+  useEffect(() => {
+    const k = kanalRef.current;
+    if (k && k.sync) k.sync();
+  }, [dispoProfiles]);
 }

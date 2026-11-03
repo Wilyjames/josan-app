@@ -1,33 +1,33 @@
-// 03.11.2026 · Dispo-Team — die Magazine in der Demo-Welt (MEM) : Schlag und
-// Abschied, Senden ohne Überschreiben, Gelesen, Glocke nur an das Konto, die
+// 03.11.2026 · Dispo-Team — das Magazin in der Demo-Welt (MEM) : die Präsenz
+// schreibt NICHTS (Realtime-Kanal, Speicher des Tabs), Senden ohne Überschreiben, Gelesen, Glocke nur an das Konto, die
 // Empfehlung wird über die bestehende Koordination zur Aufgabe.
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { koordinationRepository } from "../../koordination/repository.js";
-import { dispoPraesenzRepository, dispoNachrichtenRepository } from "../repository.js";
-import { PRAESENZ_KEY, NACHRICHTEN_KEY, sitzungenLebend, empfehlungAlsAufgabe } from "../logic.js";
+import * as repo from "../repository.js";
+import { NACHRICHTEN_KEY, empfehlungAlsAufgabe } from "../logic.js";
+import { praesenzSetzen, praesenzLeeren, praesenzJetzt } from "../praesenzSpeicher.js";
 
-const ANNIE = { email: "annie@josan.app", name: "Annie", drole: "chefin", kontoId: "k-annie" };
+const { dispoNachrichtenRepository } = repo;
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
   setVerlaufAkteur({ name: "Annie", rolle: "Geschäftsführung", drole: "chefin" });
+  praesenzLeeren();
 });
 
-describe("Präsenz-Magazin", () => {
-  it("Schlag, zweiter Schlag ohne Schreibung, Abschied", async () => {
-    const r = await dispoPraesenzRepository.schlagen(ANNIE);
-    expect(r.gesetzt).toBe(true);
-    expect(sitzungenLebend(await sGet(PRAESENZ_KEY, {}))).toHaveLength(1);
-    expect((await dispoPraesenzRepository.schlagen(ANNIE)).unveraendert).toBe(true);
-    await dispoPraesenzRepository.verlassen();
-    const nach = await dispoPraesenzRepository.lesen();
-    expect(sitzungenLebend(nach)).toHaveLength(0);
-    expect(nach["z:annie@josan.app"].kontoId).toBe("k-annie");
+describe("Präsenz : kein Magazin", () => {
+  it("es gibt kein Präsenz-Repository und keinen Schlüssel state:dispopraesenz", async () => {
+    expect(Object.keys(repo)).toEqual(["dispoNachrichtenRepository"]);
+    praesenzSetzen([{ email: "thierry@josan.app", name: "Thierry", kontoId: "k-thierry", seit: "x" }]);
+    expect(Object.keys(MEM).some((k) => k.includes("dispopraesenz"))).toBe(false);
+    // wer den Kanal verlässt, behält im Tab « zuletzt »
+    praesenzSetzen([], 1234);
+    expect(praesenzJetzt()).toEqual({ personen: [], zuletzt: { "thierry@josan.app": 1234 } });
   });
 });
 
@@ -49,8 +49,8 @@ describe("Nachrichten-Magazin", () => {
     expect((await sGet(NACHRICHTEN_KEY, [])).map((m) => m.id)).toEqual(["s1", "fremd", "s2"]);
   });
   it("gelesen setzt nur meinen Vermerk ; die Glocke geht an konto:<id> des Empfängers, wenn er bekannt ist", async () => {
-    // Thierry war online → sein Konto ist bekannt
-    await sSet(PRAESENZ_KEY, { "sz-t": { email: "thierry@josan.app", name: "Thierry", drole: "einsatzleiter", kontoId: "k-thierry", seit: "x", bis: Date.now() + 60000 } });
+    // Thierry ist im Kanal → sein Konto ist bekannt
+    praesenzSetzen([{ email: "thierry@josan.app", name: "Thierry", kontoId: "k-thierry", seit: "x" }]);
     const r = await dispoNachrichtenRepository.senden({ id: "g1", von: "annie@josan.app", vonName: "Annie", an: "thierry@josan.app", text: "geheim" });
     expect(r.glocke).toBe(true);
     const beiThierry = await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter", kontoId: "k-thierry" });
@@ -79,13 +79,11 @@ describe("Nachrichten-Magazin", () => {
     const v = await dispoNachrichtenRepository.aufgabeVermerken("e1", t1.id);
     expect(v.liste.find((m) => m.id === "e1").aufgabe.id).toBe(t1.id);
   });
-  it("ohne das Recht « nachrichten » schweigt der Schlag ; die Nachrichten behalten ihr Recht von gestern", async () => {
+  it("ohne das Recht « nachrichten » : die Nachrichten behalten ihr Recht von gestern", async () => {
     const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
     setSchreibRechteAktuell({ nachrichten: ["lohn"] });
     try {
       expect((await dispoNachrichtenRepository.senden({ id: "x", von: "annie@josan.app", an: "b@x", text: "x" })).nachricht.id).toBe("x");
-      expect((await dispoPraesenzRepository.schlagen(ANNIE)).still).toBe(true);
-      expect(await sGet(PRAESENZ_KEY, null)).toBe(null);
     } finally { setSchreibRechteAktuell(null); }
   });
 });

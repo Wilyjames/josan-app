@@ -8,13 +8,15 @@
 //
 //  REINE LOGIK (kein Magazin, kein React) — der Banc liest sie direkt.
 //
-//  ① PRÄSENZ `state:dispopraesenz` : ein Objekt Sitzung → Eintrag
-//     { email, name, drole, kontoId, seit, bis }. Gleiche Regel wie
-//     `plan:praesenz:<tag>` (data/repositories/planung.js) : TTL 90 s, Takt
-//     30 s nur bei sichtbarer Seite, beim Verlassen sofort weg. Dazu, je
-//     E-Mail, EIN Merkzettel `z:<email>` = { email, name, drole, kontoId,
-//     zuletzt } — « zuletzt gesehen » und das Konto, an das die Glocke geht.
-//     Die Zahl der Merkzettel ist durch die Zahl der Dispo-Zugänge begrenzt.
+//  ① PRÄSENZ — KEIN SCHLÜSSEL, KEINE ZEILE IN DER DATENBANK (Koordination
+//     03.11.2026). Sie lebt im flüchtigen Kanal von Supabase Realtime
+//     (Presence, `dispo-praesenz`, praesenzKanal.js) : Schlüssel = das Konto
+//     (profiles.id), Nutzlast NUR { name, ansicht, seit, kennung } — die
+//     `kennung` ist ein Streuwert der E-Mail (praesenzKennung), damit die
+//     Adresse nie im Klartext über den Kanal geht und die Gegenseite sie
+//     trotzdem ihrem Profil im Register (state:dispoprofiles) zuordnet.
+//     Wer den Kanal verlässt (Tab zu, Abmelden), fällt sofort heraus ; « zuletzt
+//     gesehen » merkt sich nur der eigene Tab (praesenzSpeicher.js).
 //
 //  ② NACHRICHTEN `state:dispomsgs` (dieselbe Liste wie der Showroom) :
 //     { id, from, fromName, to:[], cc:[], text, ts, readBy:[] } — kompatibel
@@ -30,13 +32,9 @@
 //     entfernen) — in der Warteschlange der Schlüssels (repository.js).
 // ============================================================
 
-export const PRAESENZ_KEY = "state:dispopraesenz";
 export const NACHRICHTEN_KEY = "state:dispomsgs";
-/** 90 s : drei verpasste Schläge, dann gilt man als offline. */
-export const PRAESENZ_TTL_MS = 90000;
-/** 30 s : der Takt, solange die Seite sichtbar ist. */
-export const PRAESENZ_TAKT_MS = 30000;
-export const ZULETZT_PRAEFIX = "z:";
+/** Der Kanal der Präsenz (Supabase Realtime Presence, flüchtig). */
+export const PRAESENZ_KANAL = "dispo-praesenz";
 export const NACHRICHT_ARTEN = ["nachricht", "empfehlung"];
 export const TEXT_MAX = 4000;
 export const TITEL_MAX = 140;
@@ -67,123 +65,82 @@ export function vorname(name, email = "") {
 //  ① PRÄSENZ
 // ------------------------------------------------------------
 
-/** Nur die Sitzungseinträge (ohne Merkzettel), noch nicht abgelaufen. */
-export function sitzungenLebend(roh, jetzt = Date.now()) {
-  const o = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
-  return Object.entries(o)
-    .filter(([k, e]) => !k.startsWith(ZULETZT_PRAEFIX) && e && typeof e === "object"
-      && em(e.email) && zahl(e.bis) > jetzt)
-    .map(([sitzung, e]) => ({ sitzung, email: em(e.email), name: clean(e.name), drole: clean(e.drole),
-      kontoId: clean(e.kontoId) || null, seit: e.seit || null, bis: zahl(e.bis) }));
+/** Die Kennung einer E-Mail im Kanal : ein Streuwert (53 Bit, cyrb53), kein
+ *  Geheimnis — wer die Adresse schon kennt, rechnet ihn nach (so ordnet die
+ *  Gegenseite zu) ; wer nur den Kanal liest, liest keine Adresse. */
+export function praesenzKennung(email) {
+  const str = em(email);
+  if (!str) return "";
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return "k" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
-/** Je E-Mail EIN Eintrag (zwei Tabs = eine Person), der früheste « seit ». */
-export function praesenzJePerson(roh, jetzt = Date.now(), { ohneSitzung = null } = {}) {
+/** Was ich in den Kanal lege : Name (nie eine Adresse), Schirm, seit wann, Kennung. */
+export function praesenzNutzlast(ich, ansicht = "", seit = "") {
+  const name = clean(ich && ich.name);
+  return { name: name.includes("@") ? "" : name, ansicht: clean(ansicht), seit: clean(seit), kennung: praesenzKennung(ich && ich.email) };
+}
+
+/** `channel.presenceState()` ({ konto: [meta…] }) → je Person EIN Eintrag
+ *  { email, name, kontoId, ansicht, seit, sitzungen }. Die E-Mail kommt aus
+ *  dem Register (Kennung → E-Mail) ; wer dort nicht steht, zählt nicht. */
+export function praesenzAusKanal(state, dispoProfiles = {}) {
+  const zuEmail = new Map();
+  for (const p of Object.values(dispoProfiles || {})) { const m = em(p && p.email); if (m) zuEmail.set(praesenzKennung(m), m); }
   const je = new Map();
-  for (const e of sitzungenLebend(roh, jetzt)) {
-    if (ohneSitzung && e.sitzung === ohneSitzung) continue;
-    const a = je.get(e.email);
-    if (!a) { je.set(e.email, { ...e, sitzungen: 1 }); continue; }
-    a.sitzungen += 1;
-    if (String(e.seit || "") && (!a.seit || String(e.seit) < String(a.seit))) a.seit = e.seit;
-    if (e.bis > a.bis) a.bis = e.bis;
-    if (!a.name && e.name) a.name = e.name;
-    if (!a.kontoId && e.kontoId) a.kontoId = e.kontoId;
+  for (const [konto, metas] of Object.entries(state && typeof state === "object" ? state : {})) {
+    for (const meta of liste(metas)) {
+      const email = zuEmail.get(clean(meta && meta.kennung));
+      if (!email) continue;
+      const a = je.get(email);
+      const seit = clean(meta.seit) || null;
+      if (!a) { je.set(email, { email, name: clean(meta.name), kontoId: clean(konto) || null, ansicht: clean(meta.ansicht), seit, sitzungen: 1 }); continue; }
+      a.sitzungen += 1;
+      if (seit && (!a.seit || seit < a.seit)) a.seit = seit;
+      if (!a.name && meta.name) a.name = clean(meta.name);
+      if (!a.kontoId && konto) a.kontoId = clean(konto);
+    }
   }
   return [...je.values()].sort((x, y) => String(x.seit || "").localeCompare(String(y.seit || "")));
 }
 
-/** Die Merkzettel : E-Mail → { name, drole, kontoId, zuletzt }. */
-export function zuletztGesehen(roh) {
-  const aus = {};
-  const o = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
-  for (const [k, e] of Object.entries(o)) {
-    if (!k.startsWith(ZULETZT_PRAEFIX) || !e || typeof e !== "object") continue;
-    const mail = em(e.email) || em(k.slice(ZULETZT_PRAEFIX.length));
-    if (!mail) continue;
-    aus[mail] = { email: mail, name: clean(e.name), drole: clean(e.drole), kontoId: clean(e.kontoId) || null,
-      zuletzt: zahl(e.zuletzt) || null };
-  }
-  return aus;
-}
+/** Die Präsenz, wie die Schirme sie lesen : { personen: [...], zuletzt: { email: ms } }. */
+const personenVon = (praesenz) => liste(praesenz && praesenz.personen);
 
-/** Das Konto (profiles.id) eines Kollegen — aus seiner lebenden Sitzung oder
- *  seinem Merkzettel. `null`, wenn er sich seit der Einführung nie gezeigt hat. */
-export function kontoIdVon(roh, email, jetzt = Date.now()) {
+/** Das Konto (profiles.id) eines Kollegen, solange er im Kanal ist ; sonst null. */
+export function kontoIdVon(praesenz, email) {
   const m = em(email);
-  if (!m) return null;
-  const lebend = praesenzJePerson(roh, jetzt).find((p) => p.email === m);
-  if (lebend && lebend.kontoId) return lebend.kontoId;
-  const z = zuletztGesehen(roh)[m];
-  return (z && z.kontoId) || null;
-}
-
-/** Der neue Wert nach MEINEM Schlag : abgelaufene Sitzungen fallen, meine
- *  Sitzung wird (neu) gesetzt, mein Merkzettel nachgeführt. Rein. */
-export function praesenzNachSchlag(roh, sitzung, ich, jetzt = Date.now()) {
-  const alt = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
-  const mail = em(ich && ich.email);
-  if (!sitzung || !mail) return { wert: alt, geaendert: false };
-  const vorher = alt[sitzung] && typeof alt[sitzung] === "object" ? alt[sitzung] : null;
-  const gleich = !!vorher && em(vorher.email) === mail && clean(vorher.drole) === clean(ich.drole)
-    && clean(vorher.name) === clean(ich.name) && clean(vorher.kontoId) === clean(ich.kontoId);
-  // Ein Schlag, der nichts Neues sagt, schreibt nicht (wie plan:praesenz) —
-  // sonst ginge der Schlüssel alle 30 s je Tab ins Netz.
-  if (gleich && zahl(vorher.bis) > jetzt + PRAESENZ_TTL_MS / 3) return { wert: alt, geaendert: false };
-  const neu = {};
-  for (const [k, e] of Object.entries(alt)) {
-    if (k.startsWith(ZULETZT_PRAEFIX)) { neu[k] = e; continue; }
-    if (k === sitzung) continue;
-    if (e && typeof e === "object" && zahl(e.bis) > jetzt) neu[k] = e;
-  }
-  neu[sitzung] = {
-    email: mail, name: clean(ich.name), drole: clean(ich.drole), kontoId: clean(ich.kontoId) || null,
-    seit: (gleich || (vorher && em(vorher.email) === mail)) && vorher.seit ? vorher.seit : new Date(jetzt).toISOString(),
-    bis: jetzt + PRAESENZ_TTL_MS,
-  };
-  neu[ZULETZT_PRAEFIX + mail] = { email: mail, name: clean(ich.name), drole: clean(ich.drole),
-    kontoId: clean(ich.kontoId) || (alt[ZULETZT_PRAEFIX + mail] && alt[ZULETZT_PRAEFIX + mail].kontoId) || null,
-    zuletzt: jetzt };
-  return { wert: neu, geaendert: true };
-}
-
-/** Der Wert nach meinem Abschied : meine Sitzung fällt sofort, der Merkzettel
- *  behält « zuletzt » = jetzt. Rein. */
-export function praesenzNachAbschied(roh, sitzung, jetzt = Date.now()) {
-  const alt = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
-  if (!sitzung || !alt[sitzung]) return { wert: alt, geaendert: false };
-  const neu = {};
-  for (const [k, e] of Object.entries(alt)) {
-    if (k === sitzung) continue;
-    if (!k.startsWith(ZULETZT_PRAEFIX) && !(e && typeof e === "object" && zahl(e.bis) > jetzt)) continue;
-    neu[k] = e;
-  }
-  const mail = em(alt[sitzung].email);
-  const z = neu[ZULETZT_PRAEFIX + mail];
-  if (mail && z) neu[ZULETZT_PRAEFIX + mail] = { ...z, zuletzt: jetzt };
-  return { wert: neu, geaendert: true };
+  const p = m && personenVon(praesenz).find((x) => em(x.email) === m);
+  return (p && p.kontoId) || null;
 }
 
 /** Die Liste für die Leiste : alle Dispo-Kollegen (ohne mich), online zuerst
  *  (nach « seit »), dann offline (nach « zuletzt », Name). */
-export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", jetzt = Date.now(), ungelesen = {} } = {}) {
+export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungelesen = {} } = {}) {
   const me = em(ich);
-  const lebend = new Map(praesenzJePerson(praesenz, jetzt).map((p) => [p.email, p]));
-  const merk = zuletztGesehen(praesenz);
+  const lebend = new Map(personenVon(praesenz).map((p) => [em(p.email), { ...p, email: em(p.email) }]));
+  const merk = (praesenz && praesenz.zuletzt && typeof praesenz.zuletzt === "object") ? praesenz.zuletzt : {};
   const alle = new Map();
   for (const p of Object.values(dispoProfiles || {})) {
     const m = em(p && p.email);
     if (m) alle.set(m, { email: m, name: clean(p.name), drole: clean(p.drole) });
   }
   // Wer gerade da ist, aber (noch) kein Profil im Register hat, fehlt nicht.
-  for (const p of lebend.values()) if (!alle.has(p.email)) alle.set(p.email, { email: p.email, name: p.name, drole: p.drole });
+  for (const p of lebend.values()) if (!alle.has(p.email)) alle.set(p.email, { email: p.email, name: p.name, drole: "" });
   const online = [], offline = [];
   for (const k of alle.values()) {
     if (k.email === me) continue;
     const l = lebend.get(k.email);
-    const z = merk[k.email];
-    const zeile = { ...k, name: k.name || (l && l.name) || (z && z.name) || "", drole: k.drole || (l && l.drole) || (z && z.drole) || "",
-      online: !!l, seit: l ? l.seit : null, zuletzt: z ? z.zuletzt : null, ungelesen: zahl(ungelesen[k.email]) };
+    const z = zahl(merk[k.email]) || null;
+    const zeile = { ...k, name: k.name || (l && l.name) || "", drole: k.drole || "",
+      online: !!l, seit: l ? l.seit : null, zuletzt: z, ungelesen: zahl(ungelesen[k.email]) };
     (l ? online : offline).push(zeile);
   }
   online.sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")) || a.email.localeCompare(b.email));

@@ -6,7 +6,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { praesenzLesen } from "./praesenzLesen.js";
+import { praesenzJetzt } from "./praesenzSpeicher.js";
 import {
   NACHRICHTEN_KEY, kontoIdVon, nachrichtBauen, gelesenSetzen, nachrichtenZusammenfuehren,
   aufgabeVermerkt, dmGlocke, em,
@@ -16,7 +16,9 @@ const lies = async () => { const l = await sGet(NACHRICHTEN_KEY, []); return Arr
 
 const _nachrichtenRoh = {
   /** Eine neue Direktnachricht (Nachricht oder Empfehlung) anhängen, dann die
-   *  Glocke an das Konto des Empfängers. Rendet { nachricht, liste, glocke }. */
+   *  Glocke an das Konto des Empfängers — das Konto kennt nur der Kanal der
+   *  Präsenz (praesenzSpeicher.js) : wer gerade nicht verbunden ist, findet die
+   *  Nachricht beim nächsten Öffnen ungelesen vor. Rendet { nachricht, liste, glocke }. */
   async senden(eingabe) {
     const m = nachrichtBauen(eingabe);
     const alt = await lies();
@@ -24,7 +26,7 @@ const _nachrichtenRoh = {
     if (liste !== alt) await sSet(NACHRICHTEN_KEY, liste);
     let glocke = false;
     try {
-      const praesenz = await praesenzLesen();
+      const praesenz = praesenzJetzt();
       for (const an of m.to) {
         const n = dmGlocke(m, kontoIdVon(praesenz, an));
         if (n) { await notificationsRepository.sende(n); glocke = true; }

@@ -1,16 +1,16 @@
 // ============================================================
 //  03.11.2026 · DISPO-TEAM IN DER KOPFLEISTE — ein kleiner Avatar-Stapel
 //  (wer gerade da ist) und der Zähler der ungelesenen Direktnachrichten.
-//  Ein Klick öffnet das Fenster. Diese Komponente hält auch den TAKT der
-//  Präsenz : sie wird nur in der Dispo-Schale montiert (App.jsx, `Dispo`),
-//  also schlägt nie eine Mitarbeiter-Sitzung. Sie hört auf
+//  Ein Klick öffnet das Fenster. Diese Komponente hält auch den KANAL der
+//  Präsenz (Realtime Presence, hooks.js) : sie wird nur in der Dispo-Schale
+//  montiert (App.jsx, `Dispo`), also meldet sich nie eine Mitarbeiter-Sitzung. Sie hört auf
 //  `dispoteam:oeffnen` (Leiste der Kommunikation-Zentrale, Glocke).
 // ============================================================
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
-import { useDispoPraesenz, useDispoPraesenzTakt } from "../hooks.js";
+import { useDispoPraesenz, useDispoPraesenzKanal } from "../hooks.js";
 import { teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
@@ -22,7 +22,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   const ichName = (dispoIch(email, dispoProfiles) || {}).name || email;
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
     [email, ichName, drole, account]);
-  useDispoPraesenzTakt(email ? ich : null);
+  useDispoPraesenzKanal(email ? ich : null, { ansicht: view || "", dispoProfiles });
   const praesenz = useDispoPraesenz();
   const [offen, setOffen] = useState(null);   // null = zu ; "" = Team ; "<email>" = Gespräch
   useEffect(() => {

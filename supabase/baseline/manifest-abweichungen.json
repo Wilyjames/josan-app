@@ -3264,9 +3264,6 @@
       "tabelle:kv_zeilen_form",
       "trigger:app_state.trg_96_kv_zeilen_form",
       "trigger:app_state.trg_96_kv_zeilen_form_weg"
-    ],
-    "20261103140000": [
-      "koerper:c15_e16_schluessel(p_key text)"
     ]
   }
 }
