@@ -97,6 +97,8 @@ export const HAUT_DE_GAMME_CSS = `
 .shell .btn-dark{background:var(--tinte);color:var(--flaeche);border-radius:var(--hg-r-knopf);font-weight:650;letter-spacing:-.003em;box-shadow:0 8px 18px -12px color-mix(in srgb,var(--hg-schatten-farbe) 80%,transparent);transition:background-color var(--hg-tr),box-shadow var(--hg-tr)}
 .shell .btn-dark:hover:not(:disabled){background:color-mix(in srgb,var(--tinte) 88%,var(--akzent));box-shadow:0 12px 24px -14px color-mix(in srgb,var(--hg-schatten-farbe) 90%,transparent)}
 .shell .btn-dark:active:not(:disabled){box-shadow:none}
+[data-theme=dark] .shell .btn-dark{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche-hoch));color:var(--tinte);border:1px solid color-mix(in srgb,var(--akzent) 32%,transparent)}
+[data-theme=dark] .shell .btn-dark:hover:not(:disabled){background:color-mix(in srgb,var(--akzent) 20%,var(--flaeche-hoch))}
 .shell .btn-ghost{background:var(--flaeche);color:var(--tinte);border:1px solid var(--hg-rand-feld);border-radius:var(--hg-r-knopf);font-weight:600;box-shadow:var(--hg-sh-1);transition:background-color var(--hg-tr),border-color var(--hg-tr),box-shadow var(--hg-tr),color var(--hg-tr)}
 .shell .btn-ghost:hover:not(:disabled){background:color-mix(in srgb,var(--akzent) 6%,var(--flaeche));border-color:color-mix(in srgb,var(--akzent) 55%,transparent)}
 .shell .btn-ghost:active:not(:disabled){background:color-mix(in srgb,var(--akzent) 11%,var(--flaeche));box-shadow:none}
