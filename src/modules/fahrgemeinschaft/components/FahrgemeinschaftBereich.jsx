@@ -10,7 +10,7 @@
 //  Géré à deux mains (Einsatzplanung + Fuhrpark) ; le Mitarbeiter voit SA
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -277,20 +277,20 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  const offeneProbleme = probleme.filter((p) => p.status === "offen").length;
+  const offeneProbleme = probleme.filter((p) => p.status === "offen").length; const tagVorschlaege = vorschlaege.filter((v) => v.datum === datum).length; const fgGeladen = q.isSuccess && qV.isSuccess && qP.isSuccess; const fgGruppe = bereichVonSeg(FG_BEREICHE, seg, "planen");   // 03.11 · Ressort Fahrgemeinschaften : Kopf + Bereiche, nur schon gerechnete Zahlen
 
   return (
     /* 05.09.2026, ronde PREMIUM — `fg-bereich` est la POIGNEE du territoire :
        `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
-    <div className="kf-lt fg-bereich">
-      <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
-        <button className={seg === "vorschlaege" ? "on" : ""} data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}>🎯 {tt("Vorschläge")}</button>
-        <button className={seg === "fahrten" ? "on" : ""} data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}>🚗 {tt("Fahrten")}</button>
-        <button className={seg === "nichtoptimiert" ? "on" : ""} data-anker="fg.reiter-nichtoptimiert" onClick={() => setSeg("nichtoptimiert")}>🧐 {tt("Nicht optimiert")}</button>
-        <button className={seg === "probleme" ? "on" : ""} data-anker="fg.reiter-probleme" onClick={() => setSeg("probleme")}>
-          ⚠ {tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
-        <button className={seg === "statistik" ? "on" : ""} data-anker="fg.reiter-statistik" onClick={() => setSeg("statistik")}>📊 {tt("Statistik")}</button>
+    <div className="kf-lt fg-bereich" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[{ text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" }, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} />
+      <div className="seg2 wide no-print" data-reiter="fg">
+        <button className={seg === "vorschlaege" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}><LinienIcon name="ziel" size={16} />{tt("Vorschläge")}</button>
+        <button className={seg === "fahrten" ? "on" : ""} data-gruppe="fahrten" data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}><LinienIcon name="auto" size={16} />{tt("Fahrten")}</button>
+        <button className={seg === "nichtoptimiert" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-nichtoptimiert" onClick={() => setSeg("nichtoptimiert")}><LinienIcon name="suche" size={16} />{tt("Nicht optimiert")}</button>
+        <button className={seg === "probleme" ? "on" : ""} data-gruppe="probleme" data-anker="fg.reiter-probleme" onClick={() => setSeg("probleme")}>
+          <LinienIcon name="alert" size={16} />{tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
+        <button className={seg === "statistik" ? "on" : ""} data-gruppe="statistik" data-anker="fg.reiter-statistik" onClick={() => setSeg("statistik")}><LinienIcon name="chart" size={16} />{tt("Statistik")}</button>
       </div>
       {/* ============================================================
           04.09.2026, ronde RESPONSIVE — LE JOUR N'EST PAS UN ONGLET.

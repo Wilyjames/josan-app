@@ -10,7 +10,7 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { Fragment, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
@@ -166,7 +166,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
 
   const [offenId, setOffenId] = useState(null);
-  const [ansicht, setAnsicht] = useState("kw");
+  const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte");   // 03.11 · Ressort Projekte : der Bereich des Etage 1
   const [aufgeklappt, setAufgeklappt] = useState(null); // clé de période dépliée
   const [neuOffen, setNeuOffen] = useState(false);
   const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
@@ -435,8 +435,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   };
 
   // ============ ÉTAGE 1 — les cartes projets ============
-  if (!projekt) return (
-    <div className="kf-lt stk">
+  if (!projekt) { const pjGruppe = bereichVonSeg(PJ_BEREICHE, pjSeg, "projekte"); const nOffen = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)).length; const nOhne = darfSchreiben ? vorschlaege.length : 0; return (
+    <div className="kf-lt stk" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfSchreiben && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
@@ -448,7 +448,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               onClick={() => setNeuOffen(!neuOffen)}>➕ {tt("Neues Projekt")}</button></div>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div>
+          <div className="hint" data-pj-teil="projekte">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div>
           {/* 14.10.2026, ANC3 — `pm-projekt-anlegen` (7 cit.) nomme « le bouton
               Neues Projekt, les champs du formulaire (Kunde, Projekt-Nr.,
               A-Nummern, Share-ID, SAP-Nr., von, bis, Budget) ET son Anlegen ».
@@ -457,7 +457,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               « ➕ Neues Projekt » n'est que son interrupteur — il ne rend cette
               feuille visible que quand `neuOffen`, et c'est elle que la fiche
               décrit par le détail. */}
-          {neuOffen && <div className="fgrid no-print pj-abstand" data-anker="pm-projekt-anlegen">
+          {neuOffen && <div className="fgrid no-print pj-abstand" data-pj-teil="projekte" data-anker="pm-projekt-anlegen">
             <label>{tt("Titel (Maßnahme)")}
               <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
             <label>{tt("Kunde")}
@@ -482,8 +482,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <button className="btn-dark" onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
             </div>
           </div>}
-          {!projekte.length && !neuOffen &&
-            (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>)}
+          {!projekte.length && !neuOffen && <div data-pj-teil="projekte">{
+            (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>)}</div>}
           {/* ============================================================
               04.09.2026, ronde « formatage » — LA LISTE DES PROJETS.
               Une `.kf-liste` de `.kf-item` : le liseré gauche dit le degré
@@ -493,7 +493,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               la MÊME colonne. Ce que Wilfrid voyait avant : trois faits de
               rangs différents empilés sur une ligne, rien d'alignable.
               ============================================================ */}
-          <div className="kf-liste pj-abstand">
+          <div className="kf-liste pj-abstand" data-pj-teil="projekte">
           {projekte.map((p) => {
             // AUDIT 06.08 (JOSAN-P1-031) — la carte calculait le budget sur l'Ist
             // BRUT du plan, alors que la vue du projet ouvert applique
@@ -568,11 +568,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Vorschläge du même Kunde, plus bas (l.744), se cachaient déjà
               ainsi : la même porte prend la même forme. */}
           {darfSchreiben && vorschlaege.length > 0 && <>
-            <div className="hint pj-abstand">💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
+            <div className="hint pj-abstand" data-pj-teil="register">💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
             {/* `.kf-lt-akt` EST la rangée de boutons de la maison — même
                 gouttière, même retour à la ligne, et la loi du pouce (44 px)
                 en dessous de 640 (styles.js:2930). */}
-            <div className="kf-lt-akt pj-abstand">
+            <div className="kf-lt-akt pj-abstand" data-pj-teil="register">
               {vorschlaege.slice(0, 8).map((v, i) => (
                 <button key={i} className="btn-ghost sm" onClick={() => anlegen(v)}>
                   ➕ {v.pnr ? "📋 " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
@@ -581,7 +581,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {/* n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan,
               classées Kunde → Projekt-Nr → A-Nummer (+ Share-ID/SAP).
               Compact : un Kunde se déplie, la recherche traverse tout. */}
-          <div className="kf-item pj-abstand">
+          <div className="kf-item pj-abstand" data-pj-teil="register">
             <div className="kf-item-h">
               <span aria-hidden="true">🗂</span>
               <b className="kf-item-t">{tt("Baustellen-Register — nach Kunde, Projekt-Nr, A-Nummer, SAP")}</b>
@@ -629,7 +629,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               correction d'un projet, avec son champ « Kunde wählen/tippen … ».
               Le catalogue de prix qu'il coiffe EST ancré (`projekte.preiskatalog.`,
               une ancre construite par poste) ; le bandeau, lui, ne l'était pas. */}
-          <div className="kf-item no-print pj-abstand" data-anker="pm-projekt-bearbeiten">
+          <div className="kf-item no-print pj-abstand" data-pj-teil="katalog" data-anker="pm-projekt-bearbeiten">
             <div className="kf-item-h">
               <span aria-hidden="true">💶</span>
               <b className="kf-item-t">{tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
@@ -664,7 +664,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         </div>
       </section>
     </div>
-  );
+  ); }
 
   // ============ ÉTAGE 2 — UN projet ============
   const perioden = (ist.perioden[ansicht] || []);
