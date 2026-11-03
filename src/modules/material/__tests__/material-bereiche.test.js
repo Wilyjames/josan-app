@@ -45,6 +45,6 @@ describe("Material · Bereiche", () => {
   it("la feuille a une règle de masque par Bereich (rien retiré du DOM)", () => {
     for (const b of MAT_BEREICHE) for (const s of b.segs)
       expect(sheet.includes(`.mat-mod[data-mat-seg="${s}"]`), s).toBe(true);
-    for (const b of MATQR_BEREICHE) expect(sheet.includes(`.matqr-mod[data-qr-gruppe="${b.id}"]`), b.id).toBe(true);
+    for (const b of MATQR_BEREICHE) expect(sheet.includes(`.mat-verf[data-qr-zentrale][data-qr-gruppe="${b.id}"]`), b.id).toBe(true);
   });
 });

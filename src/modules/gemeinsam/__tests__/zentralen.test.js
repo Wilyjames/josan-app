@@ -1,0 +1,38 @@
+// 03.11.2026 · Banc des Zentralen : chaque écran d'une Zentrale existe dans
+// le menu (NAVG), n'appartient qu'à UNE Zentrale, et la bande suit les
+// droits (seuls les écrans du menu filtré apparaissent). Rien n'est retiré.
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { ZENTRALEN, zentraleVon, zentraleSicht, menueWorte } from "../zentralen.js";
+
+const app = readFileSync("src/legacy/App.jsx", "utf8");
+const navg = app.slice(app.indexOf("const NAVG=["), app.indexOf("const NAVG=[") + 20000);
+
+describe("Zentralen", () => {
+  it("chaque écran existe dans le menu", () => {
+    for (const z of ZENTRALEN) for (const g of z.glieder)
+      expect(navg.includes(`["${g.view}","`), `${z.id}:${g.view}`).toBe(true);
+  });
+  it("chaque écran appartient à une seule Zentrale", () => {
+    const alle = ZENTRALEN.flatMap((z) => z.glieder.map((g) => g.view));
+    expect(new Set(alle).size).toBe(alle.length);
+  });
+  it("les Zentralen demandées existent", () => {
+    for (const id of ["kraftstoff", "unterkunft", "lohn", "statistik", "fuhrpark", "kommunikation", "qualitaet", "koordination"])
+      expect(ZENTRALEN.some((z) => z.id === id), id).toBe(true);
+  });
+  it("la bande suit les droits du menu", () => {
+    const nav = [["VERWALTUNG", [["lohnauto", "Lohn"], ["lohnmonat", "Lohn-Monat"]]]];
+    const s = zentraleSicht("lohnauto", nav);
+    expect(s.glieder.map((g) => g.view)).toEqual(["lohnauto", "lohnmonat"]);
+    expect(s.glieder[0].an).toBe(true);
+    expect(s.glieder[0].label).toBe("Lohn");
+    expect(zentraleSicht("lohnauto", [["V", [["lohnauto", "Lohn"]]]])).toBe(null);
+    expect(zentraleSicht("plan", nav)).toBe(null);
+    expect(zentraleVon("rentab").id).toBe("statistik");
+    expect(menueWorte(null)).toEqual({});
+  });
+  it("la bande est montée une fois, avant les écrans", () => {
+    expect(app.match(/<ZentraleBand view=\{view\} nav=\{NAV\} go=\{go\}\/>/g)).toHaveLength(1);
+  });
+});
