@@ -699,21 +699,43 @@ const einsatzTag = (d) => {
   const x = d instanceof Date ? d : null;
   return x && !isNaN(x) ? `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}` : "";
 };
+// PERF 03.11.2026 (audit : connexion Statistiker 12,1 s, 8 s de long tasks).
+// Chaque Belegung parcourait TOUS les Einsätze, et la Statistik le refait par
+// période (le Cockpit : 12 semaines). L'index range une fois par appel les
+// Einsätze qui comptent, par `maId` et par nom (minuscules), dans leur ordre ;
+// `wer` reste la même règle : le maId égal, ou — Einsatz sans maId, ou
+// Belegung sans maId — le nom égal. Banc : src/__tests__/perf-0311/statistik-cockpit.test.js
+function einsatzIndex(einsaetze) {
+  const maId = new Map(), name = new Map();
+  for (const e of einsaetze || []) {
+    if (!e || (e.wirk && e.wirk.zaehlt === false)) continue;
+    let tag;
+    const x = { maId: clean(e.maId), bs: clean(e.baustelle),
+      tag: () => (tag !== undefined ? tag : (tag = einsatzTag(e.date || (e.monday ? dayDate(e.monday, e.tag) : null)))) };
+    const n = clean(e.name).toLowerCase();
+    if (x.maId) { if (!maId.has(x.maId)) maId.set(x.maId, []); maId.get(x.maId).push(x); }
+    if (n) { if (!name.has(n)) name.set(n, []); name.get(n).push(x); }
+  }
+  return { maId, name };
+}
 export function unterkunftBelegungenAufloesen(positionen = [], einsaetze = []) {
   const out = [];
+  let idx = null;
   for (const kp of positionen || []) {
     const b = kp && kp.belegung;
     if (!b) { out.push(kp); continue; }
     const name = clean(b.name).toLowerCase();
     const je = new Map();
-    for (const e of einsaetze || []) {
-      if (!e || (e.wirk && e.wirk.zaehlt === false)) continue;
-      const wer = (b.maId && clean(e.maId) === b.maId) || (!b.maId && name && clean(e.name).toLowerCase() === name)
-        || (b.maId && !clean(e.maId) && name && clean(e.name).toLowerCase() === name);
-      if (!wer) continue;
-      const t = einsatzTag(e.date || (e.monday ? dayDate(e.monday, e.tag) : null));   // R34 S3 : aussi allEinsaetze (écran Zuordnung)
+    // PERF 03.11.2026 : la même règle qu'avant (« wer »), lue dans l'index par
+    // personne au lieu de tous les Einsätze à chaque Belegung — voir `einsatzIndex`.
+    if (!idx) idx = einsatzIndex(einsaetze);
+    const kandidaten = b.maId
+      ? [...(idx.maId.get(b.maId) || []), ...(name ? (idx.name.get(name) || []).filter((x) => !x.maId) : [])]
+      : (name ? idx.name.get(name) || [] : []);
+    for (const x of kandidaten) {
+      const t = x.tag();   // R34 S3 : aussi allEinsaetze (écran Zuordnung)
       if (!t || t < b.von || t > b.bis) continue;
-      const bs = clean(e.baustelle);
+      const bs = x.bs;
       if (!bs || bs === "—") continue;
       je.set(bs, (je.get(bs) || 0) + 1);
     }

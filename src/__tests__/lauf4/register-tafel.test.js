@@ -27,6 +27,9 @@ import {
 } from "../../modules/diagnose/registerSpalten.js";
 import GATE from "../../diagnose/gate-sweep.json";
 import ABDECKUNG from "../../diagnose/seiten-abdeckung.json";
+import { registerLaden } from "../../modules/diagnose/registerLaden.js";
+// PERF 03.11.2026 : les registres se lisent à la demande (registerLaden.js) ; le banc les lit d'abord, comme l'écran au montage.
+await registerLaden();
 
 const K = ["GOOD ACTOR", "WRONG ACTOR", "LIVE RIGHT REMOVED", "CLOSED MONTH", "MISSING REASON",
   "STALE VERSION/CAS", "DOUBLE CLICK", "IDEMPOTENCE", "AUDIT", "NOTIFICATION", "RÜCKWEG"];

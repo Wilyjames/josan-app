@@ -152,6 +152,28 @@ export function mitFirmenKosten(res, seaue = {}) {
 //  pour les mêmes chantiers. Désormais UN calcul, deux lecteurs.
 // ============================================================
 
+// PERF 03.11.2026 (audit : connexion Statistiker 12,1 s, dont 8 s de long tasks).
+// Les positions de coûts dépliées (récurrences jusqu'à l'horizon, Belegungen
+// lues dans les Schichten, parts de véhicule) ne dépendent que de `geld`, de
+// `st` et de l'HORIZON — pas de la période. Le Cockpit en demande 12 semaines,
+// qui partagent deux ou trois horizons (la fin du mois) : on les déplie une
+// fois par (geld, st, horizon). Lecture seule en aval (verteileKostenPositionen
+// ne modifie aucune position). Banc : src/__tests__/perf-0311/statistik-cockpit.test.js
+const POSITIONEN_MEMO = new WeakMap();
+const OHNE_ST = {};
+function kostenPositionenFuer(geld, st, horizont) {
+  const rechnen = () => fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(expandRecurring((st && st.alleKosten) || [], { bis: horizont }), geld.all), { ...((st && st.fahrzeugPlan) || {}), einsaetze: geld.all }, { decisions: (st && st.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(st && st.einstellungen)) === "nicht_umlegen" });
+  if (!geld || typeof geld !== "object") return rechnen();
+  let jeSt = POSITIONEN_MEMO.get(geld);
+  if (!jeSt) { jeSt = new WeakMap(); POSITIONEN_MEMO.set(geld, jeSt); }
+  const stSchluessel = st && typeof st === "object" ? st : OHNE_ST;
+  let jeHorizont = jeSt.get(stSchluessel);
+  if (!jeHorizont) { jeHorizont = new Map(); jeSt.set(stSchluessel, jeHorizont); }
+  const k = String(horizont);
+  if (!jeHorizont.has(k)) jeHorizont.set(k, rechnen());
+  return jeHorizont.get(k);
+}
+
 /** La rentabilité de la période, avec exactement les entrées de l'écran. */
 export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, anker, sortBy = "gewinn" }) {
   return rentabilitaetJeBaustelle({
@@ -162,7 +184,7 @@ export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, an
     // 27.10.2026 R3.3 (Etappe 2, Punkt 5) : dépliées jusqu'au horizon affiché, pas 60 mois.
     // R3.4 S2 : la Baustelle d'une Belegung se lit dans les Schichten de la personne.
     // EXT-01 · 28.10.2026 (Inhaber-Entscheid) : les coûts d'un véhicule vont aux chantiers de ses jours planifiés (fuhrpark/kostenAnteil.js).
-    kostenPositionen: fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(expandRecurring((st && st.alleKosten) || [], { bis: kostenHorizont(periode, anker) }), geld.all), { ...((st && st.fahrzeugPlan) || {}), einsaetze: geld.all }, { decisions: (st && st.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(st && st.einstellungen)) === "nicht_umlegen" }), decisions: (st && st.zuordnungen) || {},
+    kostenPositionen: kostenPositionenFuer(geld, st, kostenHorizont(periode, anker)), decisions: (st && st.zuordnungen) || {},
     // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
     einstellungen: st && st.einstellungen,
     // Là où le carburant RÉEL est connu, l'estimation se tait (25.07) :
