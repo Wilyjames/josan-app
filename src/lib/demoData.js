@@ -277,7 +277,8 @@ export function demoData(){
     "z:annie@josan.app":{email:"annie@josan.app",name:"Annie",drole:"chefin",kontoId:"demo-konto-annie",zuletzt:heute.getTime()},
     "sz-demo-thierry":{email:"thierry@josan.app",name:"Thierry",drole:"einsatzleiter",kontoId:"demo-konto-thierry",seit:iso2(new Date(heute.getTime()-1500000)),bis:heute.getTime()+8*3600000},
     "z:thierry@josan.app":{email:"thierry@josan.app",name:"Thierry",drole:"einsatzleiter",kontoId:"demo-konto-thierry",zuletzt:heute.getTime()},
-    "z:medard@josan.app":{email:"medard@josan.app",name:"Medard",drole:"lohn",kontoId:"demo-konto-medard",zuletzt:heute.getTime()-5400000}},
+    "sz-demo-medard":{email:"medard@josan.app",name:"Medard",drole:"lohn",kontoId:"demo-konto-medard",seit:iso2(new Date(heute.getTime()-600000)),bis:heute.getTime()+8*3600000},
+    "z:medard@josan.app":{email:"medard@josan.app",name:"Medard",drole:"lohn",kontoId:"demo-konto-medard",zuletzt:heute.getTime()}},
    showroom:[
     {id:"sr-demo1",from:"annie@josan.app",fromName:"Annie",drole:"chefin",text:"Willkommen im neuen Showroom! Hier tauschen wir uns als ganzes Dispo-Team aus. 👋",ts:iso2(new Date(heute.getTime()-5400000)),pinned:true,replies:[]},
     {id:"sr-demo2",from:"thierry@josan.app",fromName:"Thierry",drole:"einsatzleiter",text:"Wer kann Freitag früh die Baustelle Kaiserslautern übernehmen?",ts:iso2(new Date(heute.getTime()-1800000)),pinned:false,replies:[{id:"sr-r1",from:"medard@josan.app",fromName:"Medard",text:"Ich frage nach — melde mich gleich.",ts:iso2(new Date(heute.getTime()-900000))}]}]

@@ -41,11 +41,11 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     : tt("Dispo-Team") + (summe ? " · " + summe + " " + tt("ungelesen") : "");
   return (
     <>
-      <button type="button" className={"dt-kopf" + (stapel.length ? "" : " dt-kopf-leer")} title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
+      <button type="button" className={"mbt dt-kopf" + (stapel.length ? "" : " dt-kopf-leer")} title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
         <span className="dt-stapel">
           {stapel.length
             ? stapel.map((k) => <TeamAvatar key={k.email} email={k.email} name={k.name} online groesse="s" />)
-            : <DtIcon name="team" groesse={20} className="dt-kopf-ic" />}
+            : <DtIcon name="team" groesse={20} />}
         </span>
         {team.online.length > 3 && <span className="dt-kopf-mehr">+{team.online.length - 3}</span>}
         {summe > 0 && <span className="dt-kopf-zahl" aria-hidden="true">{summe > 99 ? "99+" : summe}</span>}

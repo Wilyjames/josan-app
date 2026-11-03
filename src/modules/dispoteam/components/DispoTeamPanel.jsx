@@ -47,7 +47,7 @@ export function TeamListe({ team, gewaehlt, onWahl }) {
   const wartend = team.offline.filter((k) => k.ungelesen > 0 || k.email === gewaehlt);
   return (
     <div className="dt-liste" role="list">
-      <div className="dt-gruppe-t"><span className="dt-live" aria-hidden="true" />{tt("Jetzt online")} · {team.online.length}</div>
+      <div className="dt-gruppe-t">{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{tt("Jetzt online")} · {team.online.length}</div>
       {team.online.length === 0 && <div className="dt-leer">
         <span className="dt-leer-ring" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
         <b className="dt-leer-t">{tt("Gerade ist niemand sonst online")}</b>
@@ -215,7 +215,7 @@ export default function DispoTeamPanel({ ich, dispoProfiles, dispoMsgs, praesenz
         <div className="modal-h dt-panel-h">
           <span className="dt-panel-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
           <div className="dt-panel-titel"><span className="dt-ueber">{tt("Disposition")}</span><b>{tt("Team & Nachrichten")}</b></div>
-          <span className="dt-panel-zahl"><span className="dt-live" aria-hidden="true" />{team.online.length} {tt("online")}</span>
+          <span className={"dt-panel-zahl" + (team.online.length ? "" : " dt-still")}>{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{team.online.length ? team.online.length + " " + tt("online") : tt("niemand online")}</span>
           <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={onClose}>×</button>
         </div>
         <div className="dt-panel-b">
@@ -225,7 +225,7 @@ export default function DispoTeamPanel({ ich, dispoProfiles, dispoMsgs, praesenz
                 go={(v) => { onClose(); if (typeof go === "function") go(v); }} onZurueck={() => setGewaehlt("")} />
             : <div className="dt-wahl-leer">
                 <span className="dt-leer-ring dt-leer-gross" aria-hidden="true"><DtIcon name="nachricht" groesse={30} /></span>
-                <b className="dt-leer-t">{team.online.length ? tt("Mit wem möchtest du sprechen?") : tt("Gerade ist niemand sonst online")}</b>
+                <b className="dt-leer-t">{team.online.length ? tt("Mit wem möchtest du sprechen?") : tt("Gerade ist es still im Team")}</b>
                 <p>{tt("Wähle eine Kollegin oder einen Kollegen, um zu schreiben, eine Datei zu senden oder eine Empfehlung zu geben.")}</p>
                 {team.online.length > 0 && <div className="dt-schnell">{team.online.slice(0, 4).map((k) => (
                   <button key={k.email} type="button" className="dt-schnell-k" onClick={() => setGewaehlt(k.email)}>

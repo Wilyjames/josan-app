@@ -24,7 +24,7 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
   return (
     <section className="dt-leiste no-print" aria-label={tt("Dispo-Team")} data-anker="dispoteam.leiste">
       <div className="dt-leiste-kopf">
-        <span className="dt-ueber"><span className="dt-live" aria-hidden="true" />{tt("Team online")}</span>
+        <span className="dt-ueber">{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{tt("Team online")}</span>
         <button type="button" className="dt-leiste-alle" onClick={() => dispoTeamOeffnen("")}>{tt("Team & Nachrichten")}<DtIcon name="weiter" groesse={16} /></button>
         <b className="dt-leiste-t">{team.online.length ? team.online.length + " " + (team.online.length === 1 ? tt("Kollege verbunden") : tt("Kollegen verbunden")) : tt("Gerade niemand sonst verbunden")}</b>
       </div>
@@ -35,9 +35,12 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
             <TeamAvatar email={k.email} name={k.name} online />
             <span className="dt-karte-text">
               <b className="dt-zeile-name">{k.name || k.email}</b>
-              <span className="dt-zeile-profil">{tt(DROLE_LABEL[k.drole] || k.drole || "Disposition")} · {tt("seit")} {uhrzeit(k.seit)}</span>
+              <span className="dt-zeile-profil">{tt(DROLE_LABEL[k.drole] || k.drole || "Disposition")}</span>
             </span>
-            {k.ungelesen > 0 && <span className="dt-zahl">{k.ungelesen}</span>}
+            <span className="dt-zeile-rechts">
+              {k.ungelesen > 0 && <span className="dt-zahl" aria-label={k.ungelesen + " " + tt("ungelesen")}>{k.ungelesen}</span>}
+              <span className="dt-zeile-zeit">{tt("seit")} {uhrzeit(k.seit)}</span>
+            </span>
           </button>))}
         {team.online.length === 0 && <p className="dt-leiste-leer"><span className="dt-leer-ring" aria-hidden="true"><DtIcon name="team" groesse={20} /></span><span>{tt("Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch.")}</span></p>}
       </div>
