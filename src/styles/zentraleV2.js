@@ -127,6 +127,10 @@ ${kopf("::after")}{content:none;display:none}
 .shell .kpi .kic{display:none}
 .shell .ks-ansicht>button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .shell .ks-ansicht>button>.linien-icon{flex:none}
+.linien-icon.warn-ic{display:inline-block;vertical-align:-3px;margin-right:6px;color:var(--st-gefahr)}
+.linien-icon.zeile-ic{display:inline-block;vertical-align:-3px;margin-right:4px;color:var(--akzent-tx)}
+.shell .warn-gross:has(>.warn-ic){display:block;text-align:left;line-height:1.6}
+.shell .warn-gross:has(>.warn-ic)>.linkbtn{display:inline;padding:0;margin-left:8px;min-height:0}
 @media (max-width:640px){
   ${KOPF}{padding:24px 20px;border-radius:20px}
   ${kopf("::before")}{right:-152px;top:-160px}

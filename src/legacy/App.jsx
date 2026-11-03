@@ -15633,7 +15633,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
         chercher l'onglet Bestand. */}
     {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" style={{marginBottom:12}} role="alert">
-      🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
+      <LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
@@ -15927,7 +15927,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
             *(mengeZahl(v.menge)||0)*100)})));
         return(<div className="warn-gross mat-storno-warn" role="alert">
-        <div className="mat-storno-warn-kopf">🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
+        <div className="mat-storno-warn-kopf"><LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
         {k.kostenHinweis&&<div className="warn-gross-sub">
           {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
         {k.positionen.slice(0,12).map((v,i)=>(

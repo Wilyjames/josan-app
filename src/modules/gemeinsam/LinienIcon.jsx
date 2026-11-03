@@ -57,6 +57,7 @@ const P = {
   pause: <path d="M9 5v14M15 5v14" />,
   hut: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /></>,
   punkt: <circle cx="12" cy="12" r="3.5" />,
+  person: <><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a7 7 0 0 1 16 0v1" /></>,
 };
 
 export const LINIEN_ICONS = Object.freeze(Object.keys(P));
