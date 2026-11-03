@@ -38,15 +38,21 @@
 -- Bank : src/__tests__/s2/s2-rechte-pglite.test.js
 -- =============================================================================
 
-revoke execute on function public.tankbeleg_doppel_sha(text) from public, anon, authenticated;
-grant execute on function public.tankbeleg_doppel_sha(text) to service_role;
-revoke execute on function public.c12_doppelte_konten() from public, anon, authenticated;
-grant execute on function public.c12_doppelte_konten() to service_role;
-
 do $s2$
 declare
   f regprocedure;
+  g text;
 begin
+  -- ① (eine Welt ohne die Funktion — z. B. eine Bank ohne ihre Migration — wird übersprungen)
+  foreach g in array array['public.tankbeleg_doppel_sha(text)', 'public.c12_doppelte_konten()'] loop
+    if to_regprocedure(g) is null then
+      raise notice 'S2 M7 : % fehlt — übersprungen', g;
+      continue;
+    end if;
+    execute format('revoke execute on function %s from public, anon, authenticated', g);
+    execute format('grant execute on function %s to service_role', g);
+  end loop;
+
   if to_regnamespace('net') is null then
     raise notice 'S2 M7 : Schema net fehlt — nichts zu tun';
     return;

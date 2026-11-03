@@ -163,5 +163,10 @@ revoke all on function public.s2_aufbewahrung_purgen(boolean, timestamptz) from 
 -- ② monatlich ; cron.schedule ersetzt einen Auftrag desselben Namens.
 select cron.schedule('s2-aufbewahrung', '23 3 2 * *', 'select public.s2_aufbewahrung_purgen()');
 
-alter table public.eventlog_archiv_marken
-  set (autovacuum_vacuum_scale_factor = 0.02, autovacuum_vacuum_threshold = 1000);
+do $s2$
+begin
+  if to_regclass('public.eventlog_archiv_marken') is not null then
+    alter table public.eventlog_archiv_marken
+      set (autovacuum_vacuum_scale_factor = 0.02, autovacuum_vacuum_threshold = 1000);
+  end if;
+end $s2$;
