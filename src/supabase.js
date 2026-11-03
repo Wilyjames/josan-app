@@ -866,7 +866,7 @@ SUPABASE_SPEICHER._dokTeilFuerBank = () => { dokTeilTuerFehlt = false; };   // p
 const PUFFER_MIN = 256;   // PERF-0311 ② (03.11.2026) : 2048 → 256 — la lecture conditionnelle vaut pour presque toute clé (en dessous, rien à gagner) ; 685 k lectures pleines `key=eq` relevées en Prod
 const lesePuffer = new Map();
 let lesePufferKonto;
-const puffer = () => { if (lesePufferKonto !== aktuellesKonto) { lesePuffer.clear(); lesePufferKonto = aktuellesKonto; } return lesePuffer; };
+const puffer = (konto = aktuellesKonto) => { if (lesePufferKonto !== konto) { lesePuffer.clear(); lesePufferKonto = konto; } return lesePuffer; };   // 03.11 (train 2, rls-lesen-smoke ②) : la lecture passe le compte du JETON (sitzungsKonto, R3.5) — un changement de compte sans événement ne sert plus la copie de l'autre
 const pufferbar = (key) => versionSpalteDa === true && !parTuer(key) && !eigenGelesen.hat(aktuellesKonto, key);   // parTuer (l.10) : la porte des tables (P4)
 const vollGet = SUPABASE_SPEICHER.get;
 // Lectures SIMULTANÉES d'une même clé (staging, master : state:dokumente lu 4×
@@ -905,7 +905,7 @@ SUPABASE_SPEICHER.get = function get(key, frisch, opts) {
   });
 };
 async function pufferGet(key, frisch, opts) {
-  const p = puffer();
+  const p = puffer((await sitzungsKonto()) || aktuellesKonto || null);
   const alt = p.get(key);
   if (alt && pufferbar(key)) {
     const { data, error, status } = await mitAbbruch(supabase
