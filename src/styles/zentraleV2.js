@@ -131,6 +131,14 @@ ${kopf("::after")}{content:none;display:none}
 .linien-icon.zeile-ic{display:inline-block;vertical-align:-3px;margin-right:4px;color:var(--akzent-tx)}
 .shell .warn-gross:has(>.warn-ic){display:block;text-align:left;line-height:1.6}
 .shell .warn-gross:has(>.warn-ic)>.linkbtn{display:inline;padding:0;margin-left:8px;min-height:0}
+/* ⑫ la barre du haut, plus douce (Inhaber : « au niveau du desktop ça doit être plus soft, plus premium ;
+   au mobile c est surchargé ») : les boutons ronds perdent cadre et ombre, l icône au trait porte seule ;
+   la cloche garde un voile d or quand elle sonne. Taille et place inchangées (cible 44 px au téléphone). */
+.shell .mbt.mbt,.shell .nbell.nbell{background:transparent;border-color:transparent;box-shadow:none;color:var(--tinte)}
+.shell .mbt.mbt:hover,.shell .nbell.nbell:hover{background:color-mix(in srgb,var(--tinte) 7%,transparent)}
+.shell .mbt svg,.shell .nbell svg{color:currentColor}
+.shell .nbell.nbell.has{background:transparent;border-color:transparent;color:var(--akzent-tx)}
+.shell .mbt:focus-visible,.shell .nbell:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media (max-width:640px){
   ${KOPF}{padding:24px 20px;border-radius:20px}
   ${kopf("::before")}{right:-152px;top:-160px}
@@ -163,5 +171,22 @@ ${kopf("::after")}{content:none;display:none}
   .shell .ukb-anfrage .wchip{justify-self:start}
   .shell .zentrale[data-kompakt] .zentrale-glieder{flex-wrap:nowrap;margin:0;padding:0 0 4px}
   .shell .sec-n:has(>.sec-ic){padding:10px 2px 10px 12px}
+  .shell .zentrale:not([data-kompakt]){padding:16px;gap:12px;border-radius:18px}
+  .shell .zentrale:not([data-kompakt])::before{display:none}
+  .shell .zentrale .zentrale-ueber,.shell .zentrale .zentrale-satz{display:none}
+  .shell .zentrale .zentrale-kopf{gap:12px}
+  .shell .zentrale .zentrale-ic{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+  .shell .zentrale .zentrale-ic svg{width:18px;height:18px}
+  .shell .zentrale .zentrale-titel{font-size:var(--fs-xl)}
+  .shell .zentrale .zentrale-glieder{margin:0 -16px;padding:0 16px 2px}
+  .shell .zentrale .zentrale-glied{min-height:44px}
+  .shell .plan-toolbar:has(>.conf-pill){display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+  .shell .plan-toolbar:has(>.conf-pill)>:is(.btn-dark,.conf-pill,.addweek){grid-column:1/-1}
+  .shell .plan-toolbar:has(>.conf-pill)>:is(.btn-dark,.btn-ghost){width:auto;min-height:48px;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;white-space:normal;line-height:1.25;border-radius:14px}
+  .shell .plan-toolbar:has(>.conf-pill)>.btn-ghost{font-size:var(--fs-sm);padding:6px 12px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:none}
+  .shell .plan-toolbar:has(>.conf-pill)>.conf-pill{min-height:48px;margin:0;display:flex;align-items:center;justify-content:center;border-radius:14px;box-shadow:none}
+  .shell .plan-toolbar:has(>.conf-pill)>.addweek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}
+  .shell .plan-toolbar:has(>.conf-pill)>.addweek>*{min-height:48px;height:auto;margin:0;border-radius:14px;align-self:stretch}
+  .shell .fsearch-fbtn{display:inline-flex;flex-direction:row;align-items:center;gap:6px}
 }
 `;

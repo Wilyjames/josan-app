@@ -29,7 +29,7 @@
 //
 //  Aucune dépendance neuve. Aucun appelant ne change de contrat.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx";
 import { tt, activeLocale } from "../i18n.js";
 
 // Une date ISO se lit à MIDI local, pas via `new Date("2026-09-04")` :
@@ -120,7 +120,7 @@ export default function DatumFeld({ value, onChange, className, style, disabled,
         onChange={(e) => { setGesehen(e.target.value); if (onChange) onChange(e); }}
       />
       <span className="datum-anzeige" aria-hidden="true">{anzeige}</span>
-      <span className="datum-icon" aria-hidden="true">📅</span>
+      <span className="datum-icon" aria-hidden="true"><LinienIcon name="plan" size={16} /></span>
     </span>
   );
 }
