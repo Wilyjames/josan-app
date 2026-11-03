@@ -53,7 +53,7 @@ export const ZENTRALEN = Object.freeze([
     glieder: [
       { view: "unterkunft", unter: "Entscheidung, Unterkünfte, Baustellen, Verträge & Zahlungen, Bedarf." },
     ] },
-  { id: "fahrgemeinschaft", ic: "🚗", linie: "users", titel: "Fahrgemeinschaft-Zentrale", eigner: "fahrgemeinschaft",
+  { id: "fahrgemeinschaft", ic: "🚗", linie: "users", titel: "Fahrgemeinschaft-Zentrale", eigner: "fahrgemeinschaft", einzeln: true,
     satz: "Wer fährt mit wem zur Baustelle.",
     glieder: [
       { view: "fahrgemeinschaft", unter: "Fahrgemeinschaften vorschlagen und bestätigen." },
@@ -70,12 +70,15 @@ export const ZENTRALEN = Object.freeze([
       { view: "postfach", unter: "Alles, was je Baustelle eingeht." },
       { view: "datencenter", unter: "Alle Dateien und Nachweise der Baustellen." },
       { view: "notation", unter: "Notationen und Stellungnahmen." },
+      { view: "cockpit", unter: "Der Tag auf einen Blick: Einsätze, Warnungen, Bestätigungen." },
     ] },
   { id: "protokoll", ic: "📜", linie: "verlauf", titel: "Protokoll-Zentrale", eigner: "teamleiter",
     satz: "Die Dokumentation jeder Abteilung und der Verlauf: wer hat was getan.",
     glieder: [
       { view: "dokumentation", unter: "Die Dokumentation zum Herunterladen." },
       { view: "verlauf", unter: "Wer hat was getan — die ganze App." },
+      { view: "berichte", unter: "Die Berichte der Geschäftsführung.", ersatz: true },
+      { view: "todos", unter: "Meine Aufgaben.", ersatz: true },
     ] },
   { id: "material", ic: "📦", linie: "box", titel: "Material-Zentrale", eigner: "material", band: false,
     satz: "Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung.",
@@ -98,6 +101,8 @@ export const ZENTRALEN = Object.freeze([
       { view: "statzuord", unter: "Kosten den Baustellen zuordnen." },
       { view: "statkosten", unter: "Das Kostenmodell." },
       { view: "defizit", unter: "Wirtschaft und Erlöse." },
+      { view: "monat", unter: "Der Monat in Zahlen." },
+      { view: "finanzen", unter: "Kosten und Erlöse." },
     ] },
   { id: "koordination", ic: "🧭", linie: "cockpit", titel: "Koordination-Zentrale", eigner: "teamleiter",
     satz: "Koordination, alle Aufgaben, Ziele und Überwachung an einem Ort.",
@@ -106,6 +111,9 @@ export const ZENTRALEN = Object.freeze([
       { view: "todosall", unter: "Alle Aufgaben des Teams." },
       { view: "ziele", unter: "Ziele und ihr Stand." },
       { view: "ueberwachung", unter: "Was überwacht wird." },
+      { view: "gfcockpit", unter: "Alle Zahlen der Geschäftsführung.", leitung: true },
+      { view: "berichte", unter: "Die Berichte.", leitung: true },
+      { view: "todos", unter: "Meine eigenen Aufgaben." },
     ] },
   { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation-Zentrale", eigner: "einsatzleiter",
     satz: "Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
@@ -124,6 +132,12 @@ export const ZENTRALEN = Object.freeze([
       { view: "abweichungen", unter: "Abweichungen erfassen, Maßnahmen verfolgen." },
       { view: "auditmappe", unter: "Die Mappe für das Audit." },
     ] },
+  // Inhaber 03.11 soir : « Projekte & Nachträge doit également avoir sa centrale ».
+  { id: "projekt", ic: "📁", linie: "doc", titel: "Projekt-Zentrale", eigner: "projektmanager", einzeln: true,
+    satz: "Projekte je Kunde, Budget, Soll/Ist und Nachträge.",
+    glieder: [
+      { view: "projekte", unter: "Projekte je Kunde, Budget, Soll/Ist, Nachträge." },
+    ] },
   { id: "personal", ic: "👷", linie: "users", titel: "Personal-Zentrale", eigner: "verwaltung",
     satz: "Dokumente, Schulungen, Urlaub, PSA und medizinische Unterlagen der Mitarbeiter.",
     glieder: [
@@ -138,8 +152,17 @@ export const ZENTRALEN = Object.freeze([
 ]);
 
 /** Die Zentrale eines Schirms, oder null. */
-export function zentraleVon(view) {
-  return ZENTRALEN.find((z) => z.glieder.some((g) => g.view === view)) || null;
+export function zentraleVon(view, nav) {
+  const kandidaten = ZENTRALEN.filter((z) => z.glieder.some((g) => g.view === view));
+  if (kandidaten.length < 2 || !nav) return kandidaten.find((z) => !z.glieder.find((g) => g.view === view).ersatz) || kandidaten[0] || null;
+  // Ein Schirm in ZWEI Zentralen (Inhaber 03.11 soir : « Berichte … et pour les Leitungs dans
+  // Koordination »). Es gilt die Hauptzentrale, wenn DIESER Profil dort mindestens zwei
+  // Schirme sieht ; sonst die Ersatz-Zentrale. Die Sicht ist das gefilterte NAV : kein Recht ändert sich.
+  const worte = menueWorte(nav);
+  const sichtbar = (z) => z.glieder.filter((g) => worte[g.view]).length >= (z.einzeln ? 1 : 2);
+  const haupt = kandidaten.filter((z) => !z.glieder.find((g) => g.view === view).ersatz);
+  const ersatz = kandidaten.filter((z) => z.glieder.find((g) => g.view === view).ersatz);
+  return haupt.find(sichtbar) || ersatz.find(sichtbar) || haupt[0] || ersatz[0] || null;
 }
 
 /** Die Wörter des Menüs ({view: label}) aus NAV ([[grp, [[key, label, icon]…]]…]). */
@@ -159,12 +182,12 @@ export function menueIkonen(nav) {
 /** Was die Bande zeigt : die Glieder, die der Profil sieht (im Menü steht).
  *  Unter zwei sichtbaren Gliedern gibt es nichts zu verbinden → null. */
 export function zentraleSicht(view, nav) {
-  const z = zentraleVon(view);
+  const z = zentraleVon(view, nav);
   if (!z) return null;
   const worte = menueWorte(nav);
   const ikonen = menueIkonen(nav);
-  const glieder = z.glieder.filter((g) => worte[g.view]).map((g) => ({ ...g, label: worte[g.view], ikone: ikonen[g.view] || null, an: g.view === view }));
-  if (glieder.length < 2) return null;
+  const glieder = z.glieder.filter((g) => worte[g.view] && (g.view === view || (zentraleVon(g.view, nav) || {}).id === z.id)).map((g) => ({ ...g, label: worte[g.view], ikone: ikonen[g.view] || null, an: g.view === view }));
+  if (glieder.length < (z.einzeln ? 1 : 2)) return null;
   return { id: z.id, ic: z.ic, linie: z.linie, titel: z.titel, satz: z.satz, glieder };
 }
 
@@ -175,8 +198,8 @@ export function zentraleSicht(view, nav) {
 export const EIGENER_KOPF = Object.freeze(["msgs", "ln", "fuel", "unterkunft", "material", "matverfolgung"]);
 
 export function zentraleBand(view, nav) {
-  const z = zentraleVon(view);
-  if (z && z.band === false) return null;
+  const z = zentraleVon(view, nav);
+  if (z && (z.band === false || z.einzeln)) return null;   // ein einzelnes Modul trägt seinen eigenen Kopf (ModulKopf)
   return zentraleSicht(view, nav);
 }
 
