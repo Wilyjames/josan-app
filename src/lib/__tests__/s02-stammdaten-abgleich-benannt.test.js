@@ -98,6 +98,7 @@ describe("S02 · stammdatenLesen — fiches et taux rapprochés nommément", () 
 
   it("④ le bilan ne porte ni nom, ni téléphone, ni taux", async () => {
     await stammdatenLesen();
-    expect(JSON.stringify(abgleichBilanz())).not.toMatch(/Anna|Bernd|0170|15\.5|a1|b1/);
+    // Hotfix 03.11. : die Zeitstempel des Bilans (« seit ») fallen vorher weg — « …:15.544Z » ist kein Satz von 15.5
+    expect(JSON.stringify(abgleichBilanz()).replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g, "<ts>")).not.toMatch(/Anna|Bernd|0170|15\.5|a1|b1/);
   });
 });
