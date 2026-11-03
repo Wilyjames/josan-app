@@ -8,7 +8,7 @@
 // r363.8 · MA-START-HEUTE (Auftrag Inhaber 02.11.) : der Start-Reiter ohne Adresse
 // (wie lib/maStartPlan.js MA_START_REITER ; keine Importe hier) — der Mitarbeiter
 // öffnet seine App auf dem Empfang « heute ».
-export const MA_START_REITER = "heute";
+export const MA_START_REITER = "plan";   // 03.11.2026 (Inhaber) : die App öffnet auf dem Plan der aktuellen Woche (wie lib/maStartPlan.js)
 export const MA_REITER = Object.freeze([["heute", "Heute"], ["plan", "Plan"], ["stunden", "Stunden"], ["chat", "Chat"], ["material", "Material"], ["antr", "Anträge"], ["profil", "Profil"]]);
 
 // K3-MA (28.10.2026) : die Schale kennt nur /, /ma und /ma/<reiter> (wie adresse.js

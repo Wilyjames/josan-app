@@ -184,9 +184,13 @@ describe("K1-UMZUG-U3 · kaskade_journal · Zeile statt Blob (KERN)", () => {
     const wert = await serverWert(KK);
     console.log("[U3-kaskade] (h) " + JSON.stringify({ blob: H.mess.setFamilie, koll: H.mess.kollisionFamilie, rpc: H.mess.rpc, ids: wert.map((e) => e.id) }));
     expect(geraete.flatMap((g) => g.fehler)).toEqual([]);
-    expect(wert.map((e) => e.id).sort(), "beide neu, die Doppelten bleiben").toEqual(["h:0", "h:1", "x", "x"]);
-    expect(H.mess.setFamilie, "der ganze Wert (Rückfall)").toBeGreaterThanOrEqual(2);
-    expect(H.antworten.filter((a) => a && a.ok), "keine Zeile geschrieben").toEqual([]);
+    // Hotfix 02.11.2026 (archivEindeutig) : die Doppelten bleiben BEIDE, die ältere geschlossene trägt fortan `id@Zeit`
+    expect(wert.map((e) => e.id).sort(), "beide neu, die Doppelten bleiben (eindeutig benannt)").toEqual(["h:0", "h:1", "x", "x@ohne-zeit"]);
+    expect(wert.find((e) => e.id === "x@ohne-zeit"), "nichts verloren").toMatchObject({ archivVon: "x", offen: false });
+    expect(H.mess.setFamilie, "die erste Geste : der ganze Wert (Rückfall, die Basis trägt die Doppelten)").toBeGreaterThanOrEqual(1);
+    // Hotfix 02.11. : danach ist jede id eindeutig — die nächste Geste darf wieder als Zeile gehen
+    expect(new Set(wert.map((e) => e.id)).size, "keine doppelte id mehr im Wert").toBe(wert.length);
+    expect(H.antworten.filter((a) => a && a.ok).length, "höchstens die zweite Geste als Zeile").toBeLessThanOrEqual(1);
   });
 
   it("(i) Delta 2 : beschneiden — Gleichstand im Archiv mit EIN nach begonnenAm, nicht nach Position ; AUS wie heute", async () => {

@@ -2383,46 +2383,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .datei-vorschau-h>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .datei-vorschau-inhalt{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#F2F0EB;padding:12px;overflow:auto}
 .datei-vorschau-inhalt>img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
-/* 03.11.2026 · LN — die fünf Bereiche (LnBereiche.jsx) über dem Reiterband ;
-   das Band zeigt nur die Reiter des gewählten Bereichs. Farben : ln-card. */
-.ln-bereiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:4px 0 10px}
-.ln-bereich{font:inherit;color:inherit;text-align:left;cursor:pointer;gap:4px;transition:box-shadow .15s,border-color .15s,transform .15s}
-.ln-bereich:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
-.ln-bereich:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
-.ln-bereich.an{box-shadow:var(--sh-2);background:linear-gradient(180deg,var(--akzent-weich,#F6EFDD),var(--flaeche,#fff) 70%)}
-.ln-bereich-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ln-bereich-kopf .ln-bereich-zahl{margin-left:auto}
-.ln-bereich-unter{margin:0}
-.ln-bereich-reiter{font-size:var(--fs-xxs);color:var(--tx-muted);letter-spacing:.02em}
-.plan-toolbar[data-ln-gruppe="eingang"] .ln-reiter>button[data-gruppe]:not([data-gruppe="eingang"]),
-.plan-toolbar[data-ln-gruppe="zuordnung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="zuordnung"]),
-.plan-toolbar[data-ln-gruppe="vorbereitung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="vorbereitung"]),
-.plan-toolbar[data-ln-gruppe="abrechnung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="abrechnung"]),
-.plan-toolbar[data-ln-gruppe="archiv"] .ln-reiter>button[data-gruppe]:not([data-gruppe="archiv"]){display:none}
-@media(max-width:560px){.ln-bereiche{grid-template-columns:1fr 1fr}.ln-bereich-unter{display:none}}
-/* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) — mise en page seulement : les
-   couleurs sont celles des classes du module (kpi, ln-card, wchip, chip-pick). */
-.lnz{display:flex;flex-direction:column;gap:12px;min-width:0}
-.lnz-ordnung{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.lnz-ordnung>select,.lnz-ordnung>div:not(.wm-head),.lnz-ordnung>.inp{flex:1 1 220px;min-width:0;margin:0}
-.lnz-menues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.lnz-menue-kopf{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lnz-menue-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:6px}
-.lnz-teile{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.lnz-zahl{min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;display:inline-grid;place-items:center;background:var(--flaeche-tief);font-size:var(--fs-xxs);font-weight:900;font-variant-numeric:tabular-nums}
-.chip-pick.on .lnz-zahl{background:rgba(255,255,255,.22)}
-.lnz-pfad{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lnz-pfad b{font-size:var(--fs-md)}
-.lnz-dateien{display:flex;flex-direction:column;gap:2px}
-@media(max-width:560px){.lnz .kpis{grid-template-columns:repeat(2,1fr)}}
-.lnz-werkzeuge{border-top:1px dashed var(--line, rgba(0,0,0,.12));padding-top:10px;display:flex;flex-direction:column;gap:8px}
-.pdf-scroll{overflow:auto;background:#F2F0EB;padding:8px;box-sizing:border-box}
-.pdf-seiten{display:flex;flex-direction:column;align-items:center;gap:10px}
-.pdf-seiten>img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.dv-knopf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-@media(max-width:640px){.datei-vorschau-h{flex-wrap:wrap;row-gap:8px}.datei-vorschau-h>b{order:1;flex:1 1 calc(100% - 60px)}.datei-vorschau-h>.m-x{order:2}.datei-vorschau-h>.grow{display:none}.datei-vorschau-h>.dv-knopf{order:3;flex:1 1 auto;min-width:max-content;justify-content:center;min-height:44px}}
-.datei-vorschau-seiten{align-self:flex-start;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
-.datei-vorschau-seiten>img{display:block;width:100%;max-width:980px;height:auto;background:#fff;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
 .datei-vorschau-inhalt>iframe{width:100%;height:100%;border:0;border-radius:8px;background:#fff}
 .datei-mini-hinweis{width:min(560px,90%);min-height:310px;border:1px solid #D7C8A6;border-radius:18px;background:linear-gradient(145deg,#FFFCF5,#F2E8D4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:28px;box-sizing:border-box;color:#1A2738}
 .datei-mini-hinweis>span{font-size:72px}.datei-mini-hinweis>b{font-size:var(--fs-3xl);overflow-wrap:anywhere}.datei-mini-hinweis>p{margin:0;max-width:440px;font-weight:650}.datei-mini-hinweis>small{color:#706759}
@@ -2431,7 +2391,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .datei-vorschau-h{border-color:#2D3948}
 [data-theme=dark] .datei-vorschau-inhalt{background:#0E151F}
 [data-theme=dark] .datei-mini-hinweis{background:linear-gradient(145deg,#1E2937,#121A25);border-color:#5B4824;color:#EAF0F6}.datei-mini-hinweis>small{color:#8D98A6}
-@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .dv-knopf{padding:6px 10px;gap:5px;font-size:var(--fs-xs)}.datei-vorschau-h .dv-knopf>span[aria-hidden]{font-size:var(--fs-lg)}.datei-vorschau-h>b{font-size:var(--fs-md)}}
+@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .btn-ghost{font-size:0}.datei-vorschau-h .btn-ghost:first-letter{font-size:var(--fs-xl)}}
 [data-theme=dark] .k2-span{background:#221D12;border-color:#4A3D22;color:#E4C98D}
 [data-theme=dark] .k2-mini{background:#222E3C;color:#E4C98D}
 [data-theme=dark] .k2-mini:hover{background:#2A3644}

@@ -118,7 +118,7 @@ describe("U2 · dokumente · zwei Geräte, eine Zeile je Fiche", () => {
     const e = await S.sSet(KEY, setze(liste, neu), { dok: neu }).then(() => null, (x) => x);
     expect(nachweis(e), "0 Kollision").toBeNull();
     expect((await zeile()).liste).toEqual([fremd, dok(2), neu]);
-    expect(await paritaet(), "(e) die Fiche von A hat ihre Zeile").toBe(1);
+    expect(await paritaet(), "(e) die Fiche von A hat ihre Zeile — und, seit dem Hotfix 02.11. (trg_97_u2_dokumente_zeilen_folgen), auch die von B, an der Tür vorbei geschrieben").toBe(2);
   });
 
   it("(a) ganze Liste (Kaskade, Sicherung, Duplikation schreiben ohne `dok`) : B schrieb eine andere Fiche → beide bleiben", async () => {
@@ -466,5 +466,102 @@ describe("U2 · dokumente · zwei Geräte, eine Zeile je Fiche", () => {
     } finally {
       await admin("drop trigger if exists trg_00_u2_bank_wache on public.app_state; drop function if exists public.u2_bank_wache(); drop table if exists public.u2_bank_zaehler");
     }
+  });
+});
+
+// ============================================================
+//  HOTFIX 02.11.2026 (Inhaber : « corrige tous les écarts ») — die Zeilen folgen
+//  JEDER Schreibung von state:dokumente, auch an der Tür vorbei
+//  (Migration 20261102180000). Prod 02.11. : 27 Fassungen ohne Zeile (Geburt
+//  über dokument_setzen nach einer Archivierung), 25 Zeilen archivierter
+//  Vorgänger ohne Fiche.
+// ============================================================
+describe("Hotfix 02.11. · dokumente · Zeilen folgen jeder Schreibung", () => {
+  const genau = async () => {
+    const { liste } = await zeile();
+    const erste = new Map();
+    for (const d of liste) if (d && d.id && !erste.has(d.id)) erste.set(d.id, d);
+    const kz = await roh("select eintrag_id, daten from public.kv_zeilen where schluessel = $1 and daten is not null order by eintrag_id", [KEY]);
+    expect(kz.map((z) => z.eintrag_id), "eine Zeile je Fiche, keine Zeile ohne Fiche").toEqual([...erste.keys()].sort());
+    for (const z of kz) expect(z.daten, z.eintrag_id).toEqual(erste.get(z.eintrag_id));
+    const p = (await admin("select public.kv_zeilen_paritaet('dokumente') r", []))[0].r;
+    expect(p, "kv_zeilen_paritaet").toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
+  };
+
+  it("Geburt an der Tür vorbei (dokument_setzen) → die Fiche hat ihre Zeile", async () => {
+    await start(true);   // start() leert kv_zeilen : der Stand vorher = der Abgleich (wie ③ der Migration)
+    await admin("select public.dokumente_zeilen_abgleichen(value, key) from public.app_state where key = $1", [KEY]);
+    const vorher = await roh("select eintrag_id, version from public.kv_zeilen where schluessel = $1 order by eintrag_id", [KEY]);
+    const v2 = dok(21, { wurzel: "dok-1", vorgaenger: "dok-1", version: 2, vorlage: dok(1).vorlage });
+    expect(await bSchreibt(v2)).toMatchObject({ ok: true });
+    await genau();
+    const nachher = await roh("select eintrag_id, version from public.kv_zeilen where schluessel = $1 and eintrag_id <> 'dok-21' order by eintrag_id", [KEY]);
+    expect(nachher, "der schnelle Weg berührt NUR die geschriebene Fiche").toEqual(vorher);
+  });
+
+  it("Entfernen (dokumente_entfernen, wie die Archivierung : die Liste schrumpft) → die Zeile wird SQL-NULL", async () => {
+    await start(true);
+    await bSchreibt(dok(2, { zustand: "gesendet" }));
+    const { v } = await zeile();
+    const r = (await alsB("select public.dokumente_entfernen($1, $2::text[], $3, $4) r", [KEY, ["dok-2"], v, "bank"]))[0].r;
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
+    expect((await zeile()).liste.map((d) => d.id)).not.toContain("dok-2");
+    expect((await roh("select daten from public.kv_zeilen where schluessel = $1 and eintrag_id = 'dok-2'", [KEY]))[0].daten, "entfernt = NULL").toBeNull();
+    await genau();
+  });
+
+  it("Schreibung der ganzen Liste durch die Wache umgeschrieben / mehrere Fiches → Abgleich, Parität 0", async () => {
+    await start(true);
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2",
+      [JSON.stringify([dok(1, { zustand: "x" }), dok(2), dok(3), dok(4)]), KEY]);
+    await genau();
+  });
+
+  it("Rückfüllung : die Zeilen fehlen ganz → dokumente_zeilen_abgleichen bringt Parität 0, ein zweiter Lauf bucht nichts", async () => {
+    await start(true);
+    await admin("delete from public.kv_zeilen where schluessel = $1", [KEY]);
+    await admin("insert into public.kv_zeilen (schluessel, teil, eintrag_id, domaene, daten) values ($1, '', 'dok-alt', 'dokumente', '{\"id\":\"dok-alt\"}'::jsonb)", [KEY]);
+    const r1 = (await admin("select public.dokumente_zeilen_abgleichen(value, key) r from public.app_state where key = $1", [KEY]))[0].r;
+    expect(r1).toMatchObject({ ok: true, gebucht: 3, entfernt: 1 });
+    await genau();
+    const r2 = (await admin("select public.dokumente_zeilen_abgleichen(value, key) r from public.app_state where key = $1", [KEY]))[0].r;
+    expect(r2).toMatchObject({ ok: true, gebucht: 0, entfernt: 0 });
+  });
+
+  it("Ursache (Prod 01.11.) : die Basis trägt eine inzwischen archivierte Fiche → die nächste Geburt geht TROTZDEM durch die Tür (CAS, Ketten-Regeln), nicht an ihr vorbei", async () => {
+    const liste = await start(true);   // A hat [dok-1, dok-2, dok-3] gelesen
+    const { v } = await zeile();
+    // die Archivierung (dokument_version_archivieren) / das Entfernen nimmt dok-2 aus der Liste — A weiß es nicht
+    expect((await alsB("select public.dokumente_entfernen($1, $2::text[], $3, $4) r", [KEY, ["dok-2"], v, "bank"]))[0].r).toMatchObject({ ok: true });
+    const v2 = dok(41, { wurzel: "dok-3", vorgaenger: "dok-3", version: 2, vorlage: dok(3).vorlage });
+    G.protokoll.length = 0;
+    const e = await S.sSet(KEY, [...liste.filter((d) => d.id !== "dok-2"), v2], { dok: v2 }).then(() => null, (x) => x);
+    expect(nachweis(e), "0 Kollision").toBeNull();
+    const rpcs = G.protokoll.filter((p) => p.rpc).map((p) => p.rpc);
+    expect(rpcs, "durch die Tür").toContain("dokumente_zeilen_setzen");
+    expect(rpcs, "nicht am heutigen Weg vorbei").not.toContain("dokument_setzen");
+    expect((await zeile()).liste.map((d) => d.id), "das Entfernen bleibt, die Geburt ist da").toEqual(["dok-1", "dok-3", "dok-41"]);
+    const g = (await roh("select geste from public.kv_zeilen where schluessel = $1 and eintrag_id = 'dok-41'", [KEY]))[0];
+    expect(g, "die Zeile der Geburt").toBeTruthy();
+  });
+
+  it("ein Wert, der eine Fiche WEGLÄSST, entfernt sie nie (das Entfernen hat seine Geste)", async () => {
+    const liste = await start(true);
+    const neu = dok(1, { zustand: "gesendet" });
+    const e = await S.sSet(KEY, [neu, liste[2]], { dok: neu }).then(() => null, (x) => x);
+    expect(nachweis(e)).toBeNull();
+    expect((await zeile()).liste.map((d) => d.id), "dok-2 bleibt").toEqual(["dok-1", "dok-2", "dok-3"]);
+    expect((await zeile()).liste[0]).toEqual(neu);
+  });
+
+  it("Schalter AUS → kein Zeilen-Schreiben (wie heute)", async () => {
+    await start(false);
+    await bSchreibt(dok(31));
+    expect((await roh("select count(*)::int n from public.kv_zeilen where schluessel = $1", [KEY]))[0].n).toBe(0);
+  });
+
+  it("die Abgleich-Funktion ist kein Client-Weg", async () => {
+    const e = await alsB("select public.dokumente_zeilen_abgleichen('[]', 'state:dokumente')").then(() => null, (x) => x);
+    expect(nachweis(e)).toMatch(/permission denied/i);
   });
 });

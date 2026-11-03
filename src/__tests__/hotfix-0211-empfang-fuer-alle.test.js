@@ -53,13 +53,13 @@ describe("HOTFIX 02.11. · der Empfang für alle", () => {
     }
   });
 
-  it("② Baustelle : « heute » ist der Startreiter — eine Quelle, drei Träger", () => {
-    expect(MA_START_REITER).toBe("heute");
+  it("② Baustelle : der Startreiter — eine Quelle, drei Träger (03.11. Inhaber : wieder « plan »)", () => {
+    expect(MA_START_REITER).toBe("plan");
     expect(SCHALE_START).toBe(MA_START_REITER);
     expect(MA_START_TAB).toBe(MA_START_REITER);
-    expect(MA_START_ADRESSE).toBe("/ma/heute");
+    expect(MA_START_ADRESSE).toBe("/ma/plan");
     expect(MA_ADRESS_TABS).toContain(MA_START_REITER);
-    expect(MA_REITER[0][0]).toBe(MA_START_REITER);   // der Empfang steht vorn in der Leiste
+    expect(MA_REITER.map((x) => x[0])).toContain(MA_START_REITER);   // der Plan steht in der Leiste (der Empfang « heute » bleibt vorn)
   });
 
   it("③ Kaltstart des Mitarbeiters : « / » wird zu /ma/heute, vor dem ersten Rendu", () => {

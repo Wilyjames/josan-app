@@ -2120,7 +2120,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     if (a && a.wiederaufnahme && a.kaskade === kaskade) { alterIndex = i; break; }
   }
   const alterVersuch = alterIndex >= 0 ? altListe[alterIndex] : null;
-  const eintrag = { id: alterVersuch ? alterVersuch.id : `bst-audit-${Date.now()}`,
+  const eintrag = { id: alterVersuch ? alterVersuch.id : auditIdFrei(altListe, `bst-audit-${Date.now()}`),   // Hotfix 02.11. : zwei Löschungen in derselben Millisekunde (Staging-Robot 07.10.) trugen dieselbe id — die Zeile je id (KERN) hielt nur eine
     baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
     // Ronde ABC : QUI, avec QUEL droit — et si ce droit a seulement ete
@@ -2553,4 +2553,14 @@ export function loeschplanWochenText(plan) {
   if (!liste.length) return "";
   return `Betroffene Wochen (${liste.length}):\n` + liste.map((w) =>
     `· ${w.label} — ${w.kaesten} ${w.kaesten === 1 ? "Kasten" : "Kästen"}${w.archiv ? " · Archiv" : ""}`).join("\n");
+}
+
+// Hotfix 02.11.2026 (ZEILE baustelle_delete_audit) — eine id, die die Liste schon trägt, bekommt `-2`, `-3` …
+// (die Form `bst-audit-<ms>` bleibt ; nur der seltene Gleichstand derselben Millisekunde wird unterschieden).
+export function auditIdFrei(liste, id) {
+  const da = new Set((Array.isArray(liste) ? liste : []).map((a) => a && a.id).filter(Boolean));
+  if (!da.has(id)) return id;
+  let n = 2;
+  while (da.has(`${id}-${n}`)) n += 1;
+  return `${id}-${n}`;
 }
