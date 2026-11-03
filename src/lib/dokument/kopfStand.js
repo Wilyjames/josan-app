@@ -28,16 +28,30 @@
 //  avant. Une réponse n'est jamais rendue à un autre compte que celui qui l'a
 //  lue. Bank : src/__tests__/k3boot/k3-koepfe-stand-ohne-version.test.js
 // ============================================================
+// ============================================================
+//  LOT B2 · 03.11.2026 — LES TÊTES DEPUIS UN ZUG. `dokumente_koepfe_stand_seit`
+//  (20261103171500) : première lecture = entière, avec son `zug` ; ensuite on
+//  envoie ce zug et le serveur ne rend que les fiches changées (`neu`), retirées
+//  (`weg`) et, si l'ordre a bougé, l'ordre (`ids`). La base du delta (`basis`)
+//  survit à nos écritures (elle n'est jamais rendue telle quelle) ; un delta qui
+//  ne colle pas (longueur, id inconnu) → lecture entière. Porte absente (serveur
+//  d'avant), en erreur, réponse vide ou sans `ganz` → la porte unique d'EXT-17
+//  comme avant (absente/refusée/sans `ganz` : plus redemandée).
+//  Bank : src/__tests__/lot-b2/lotb2-koepfe-delta-pglite.test.js
+// ============================================================
 import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js";
 
 export const KOPF_STAND_RPC = "dokumente_koepfe_stand_lesen";
 export const KOPF_FICHE_RPC = "dokumente_kopf_stand_fiche";   // K4-WELLE (20261031099600)
+export const KOPF_SEIT_RPC = "dokumente_koepfe_stand_seit";   // LOT B2 (20261103171500)
 const DOKUMENTE_KEY = "state:dokumente";   // = ablage.js (sans import : ablage → serverZaehler → ici)
 
 let tuerFehlt = false;
 let laufend = null;     // promesse en vol
 let letzter = null;     // { version, data, am, konto }
 let horcht = false;
+let seitTuerFehlt = false;   // LOT B2 : la porte delta manque (serveur d'avant)
+let basis = null;       // LOT B2 : { konto, zug, ids, liste } — la base du delta
 // Vereinigung (K3-QCM-2, Nachzug auf r363.3m): die Naht der Welle und der
 // Störungsgrund des Trains sind zwei verschiedene Dinge am selben Modul —
 // die eine sagt, woher der Kopf kommt, der andere, warum die letzte Lesung
@@ -61,8 +75,63 @@ function horchen() {
   try { aufFicheGeschrieben(ficheGeschrieben); } catch { /* hors navigateur */ }
 }
 
+const FEHLT = Symbol("seitFehlt");
+const istFehlend = (error, status) => status === 404 || /PGRST202|42883/.test(String((error && error.code) || ""));
+
+/** LOT B2 : les têtes depuis le zug de `basis` ; FEHLT = prendre la porte d'EXT-17. */
+async function holenSeit(rpc, konto) {
+  const b = basis && basis.konto === konto && basis.zug != null ? basis : null;
+  for (const zug of b ? [b.zug, null] : [null]) {
+    const { data, error, status } = await rpc(KOPF_SEIT_RPC, { p_zug: zug });
+    if (error) {
+      // absente ou refusée (4xx) : plus redemandée ; réseau : cette fois seulement — la porte d'EXT-17 répond
+      if (istFehlend(error, status) || !istNetzStoerung(status)) seitTuerFehlt = true;
+      return FEHLT;
+    }
+    if (!data || typeof data !== "object" || typeof data.ganz !== "boolean") { if (data) seitTuerFehlt = true; return FEHLT; }
+    let liste = null;
+    if (data.ganz) { if (gueltig(data)) liste = data.liste; else { letzteStoerung = "anders"; return null; } }
+    else if (zug != null) liste = mischen(b, data);
+    if (!liste || !Number.isInteger(data.n) || data.n < 0) continue;   // le delta ne colle pas : lecture entière
+    const ids = liste.map((k) => (k && typeof k === "object" ? String(k.id) : null));
+    basis = data.zug != null && ids.every((x) => x != null) ? { konto, zug: data.zug, ids, liste } : null;
+    const out = { liste, n: data.n, version: data.version, am: data.am };
+    letzter = { version: out.version, data: out, am: Date.now(), konto };
+    return out;
+  }
+  basis = null;
+  letzteStoerung = "anders";
+  return null;
+}
+
+/** Applique un delta à la base ; null = il ne colle pas. */
+function mischen(b, d) {
+  if (!b || !Array.isArray(d.neu) || !Array.isArray(d.weg) || !Number.isInteger(d.laenge)) return null;
+  const map = new Map(b.ids.map((id, i) => [id, b.liste[i]]));
+  for (const id of d.weg) map.delete(String(id));
+  for (const e of d.neu) {
+    if (!e || typeof e !== "object" || e.kopf == null) return null;
+    const id = String(e.id);
+    if (!Array.isArray(d.ids) && !map.has(id)) return null;   // une fiche nouvelle vient avec l'ordre
+    map.set(id, e.kopf);
+  }
+  if (!Array.isArray(d.ids) && d.weg.length) return null;
+  const ids = Array.isArray(d.ids) ? d.ids.map(String) : b.ids;
+  if (ids.length !== d.laenge) return null;
+  const liste = new Array(ids.length);
+  for (let i = 0; i < ids.length; i++) { const k = map.get(ids[i]); if (k === undefined) return null; liste[i] = k; }
+  return liste;
+}
+
 async function holen(rpc, konto) {
   letzteStoerung = null;
+  if (!seitTuerFehlt) {
+    try {
+      const r = await holenSeit(rpc, konto);
+      if (r !== FEHLT) return r;
+    } catch { letzteStoerung = "netz"; return null; }
+    letzteStoerung = null;
+  }
   try {
     const { data, error, status } = await rpc(KOPF_STAND_RPC);
     if (error) {
@@ -160,5 +229,5 @@ async function naehen(basis, id, nach, konto) {
 // Vereinigung: das Vergessen muss ALLES vergessen, sonst trägt eine Bank den
 // Rest der vorigen in sich — die Naht der Welle und den Störungsgrund des
 // Trains.
-export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; letzteStoerung = null; }
+export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; letzteStoerung = null; seitTuerFehlt = false; basis = null; }
 export function _kopfStandNahtRpc(fn) { nahtRpc = typeof fn === "function" ? fn : null; }
