@@ -27,24 +27,4 @@ export const LN_ZENTRALE_CSS = `
 .pdf-seiten>img{display:block;width:100%;height:auto;background:var(--flaeche);border-radius:6px;box-shadow:var(--sh)}
 .datei-vorschau-seiten{align-self:flex-start;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .datei-vorschau-seiten>img{display:block;width:100%;max-width:980px;height:auto;background:var(--flaeche);border-radius:6px;box-shadow:var(--sh)}
-/* 03.11.2026 · LN (aus der Fenster-Sitzung LN, Farben auf Jetons) — die fünf Bereiche (LnBereiche.jsx) über dem Reiterband ;
-   das Band zeigt nur die Reiter des gewählten Bereichs. Farben : ln-card. */
-.ln-bereiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:4px 0 10px}
-.ln-bereich{font:inherit;color:inherit;text-align:left;cursor:pointer;gap:4px;transition:box-shadow .15s,border-color .15s,transform .15s}
-.ln-bereich:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
-.ln-bereich:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
-.ln-bereich.an{box-shadow:var(--sh-2);background:var(--akzent-weich)}
-.ln-bereich-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ln-bereich-kopf .ln-bereich-zahl{margin-left:auto}
-.ln-bereich-unter{margin:0}
-.ln-bereich-reiter{font-size:var(--fs-xxs);color:var(--tx-muted);letter-spacing:.02em}
-.plan-toolbar[data-ln-gruppe="eingang"] .ln-reiter>button[data-gruppe]:not([data-gruppe="eingang"]),
-.plan-toolbar[data-ln-gruppe="zuordnung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="zuordnung"]),
-.plan-toolbar[data-ln-gruppe="vorbereitung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="vorbereitung"]),
-.plan-toolbar[data-ln-gruppe="abrechnung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="abrechnung"]),
-.plan-toolbar[data-ln-gruppe="archiv"] .ln-reiter>button[data-gruppe]:not([data-gruppe="archiv"]){display:none}
-@media(max-width:560px){.ln-bereiche{grid-template-columns:1fr 1fr}.ln-bereich-unter{display:none}}
-.dv-knopf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.dv-txt{white-space:nowrap}
-@media(max-width:640px){.datei-vorschau-h{flex-wrap:wrap;row-gap:8px}.datei-vorschau-h>b{order:1;flex:1 1 calc(100% - 60px)}.datei-vorschau-h>.m-x{order:2}.datei-vorschau-h>.grow{display:none}.datei-vorschau-h>.dv-knopf{order:3;flex:1 1 auto;min-width:max-content;justify-content:center;min-height:44px}}
 `;

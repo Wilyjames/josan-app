@@ -21,8 +21,8 @@ export default function LnBereiche({ aktiv, zahlen = {}, da = () => true, onWahl
             onClick={() => onWahl && onWahl(ersterReiter(b.id, da))}>
             <span className="ln-bereich-kopf">
               <span className="ln-card-tag">{String(i + 1).padStart(2, "0")}</span>
-              <b className="ln-card-t">{b.ic} {tt(b.titel)}</b>
-              {n > 0 && <span className="wchip amber ln-bereich-zahl" aria-label={`${n} ${tt("offen")}`}>{n} {tt("offen")}</span>}
+              <b className="ln-card-t">{tt(b.titel)}</b>
+              {n > 0 && <span className="ln-bereich-zahl" title={`${n} ${tt("offen")}`} aria-label={`${n} ${tt("offen")}`}>{n}</span>}
             </span>
             <span className="fns ln-bereich-unter">{tt(b.unter)}</span>
             <span className="ln-bereich-reiter">{reiter.map((s) => tt(reiterLabel[s] || s)).join(", ")}</span>

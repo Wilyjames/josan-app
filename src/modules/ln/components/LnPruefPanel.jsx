@@ -113,9 +113,9 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
   if (!prioritaet.length && !potenzial.length && !scores.length) return null;
 
   return (
-    <section className="sec">
-      <div className="sec-h"><span className="sec-n">🎯</span>
-        <span className="sec-t">{tt("WOMIT ANFANGEN")}</span></div>
+    <details className="sec ln-zuerst" data-anker="ln.womit-anfangen">{/* 03.11.2026 : repliable — le contenu reste rendu, la page s'ouvre sur la navigation */}
+      <summary className="sec-h"><span className="sec-n">🎯</span>
+        <span className="sec-t">{tt("WOMIT ANFANGEN")}</span><span className="wchip amber ln-zuerst-zahl">{prioritaet.length + scores.length + potenzial.length}</span></summary>
       <div className="sec-b">
         <div className="hint">{tt("Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe.")}</div>
 
@@ -201,6 +201,6 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
           </div>
         </>}
       </div>
-    </section>
+    </details>
   );
 }
