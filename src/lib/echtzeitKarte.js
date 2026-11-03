@@ -52,7 +52,7 @@ export const ECHTZEIT_KARTE = {
   "state:distanzmatrix": [["einsatzsteuerung"],["sonstige_antraege"]],
   "state:dokumentation_regeln": [["abschluss"],["durchfuehrung"]],
   "state:dokumentationen": [["akten"],["dateien"],["datencenter"],["projekte"]],
-  "state:dokumente": [["akten"],["dateien"],["datencenter"],["dokumente"],["erfahrung"],["erloeszuordnung"],["ketten"]],
+  "state:dokumente": [["akten"],["dateien"],["datencenter"],["dokumente"],["erfahrung"],["erloeszuordnung"],["ketten"],["material"]],
   "state:dokumentregister": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dokumentregister_zeiger": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dossiers": [["smart"]],
