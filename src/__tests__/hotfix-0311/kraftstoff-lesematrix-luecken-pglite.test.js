@@ -11,7 +11,11 @@
 //     tankbelegzuordnung = les entrées de SES Belege ; de fuelwk, rien ;
 //   ③ la Dispo (kraftstoff.daten_lesen : tous les profils) lit la ligne
 //     (cascade du plan, Baustellen-Postfach : ils écrivent la carte) ;
-//     fuelwk : kraftstoff.select|kosten.select seuls ;
+//     fuelwk : kraftstoff.select|kosten.select|schreiben.kraftstoff — qui écrit
+//     lit (décision coordinateur 03.11 : l'einsatzleiter de prod a
+//     schreiben.kraftstoff sans kraftstoff.select ni kosten.select) ; sans
+//     aucun des trois (statistiker privé de kosten.select et kraftstoff.select, fuhrpark) : rien ;
+//     le MA n'a jamais schreiben.kraftstoff ;
 //   ④ fuelwk : le statistiker n'écrit plus, le profil kraftstoff écrit ;
 //   ⑤ le MA range SON Beleg par sa part (rien d'étranger ne bouge) et ne
 //     touche pas le Beleg d'un autre ;
@@ -132,7 +136,38 @@ describe("Hotfix 03.11 · tankbelegzuordnung et fuelwk dans les matrices", () =>
       expect(await eigen(DU[d], TB), `${d} : pas de part, la ligne`).toBe(null);
     }
     for (const d of ["chefin", "kraftstoff", "statistiker"]) expect(await liest(DU[d], FW), d).toBe(true);
-    for (const d of ["einsatzleiter", "fuhrpark"]) expect(await liest(DU[d], FW), `${d} : ni kraftstoff.select, ni kosten.select`).toBe(false);
+    for (const d of ["einsatzleiter", "fuhrpark"]) expect(await liest(DU[d], FW), `${d} : ni kraftstoff.select, ni kosten.select, ni schreiben.kraftstoff`).toBe(false);
+  });
+
+  it("③b fuelwk : qui écrit lit (schreiben.kraftstoff seul suffit) ; sans aucun des trois droits, rien ; le MA jamais", async () => {
+    const recht = (r, p) => q("select count(*)::int n from public.role_permissions where rolle::text = $1 and permission = $2", [r, p]).then((x) => x[0].n);
+    // l'einsatzleiter de prod : schreiben.kraftstoff, ni kraftstoff.select ni kosten.select
+    expect(await recht("einsatzleiter", "kraftstoff.select")).toBe(0);
+    expect(await recht("einsatzleiter", "kosten.select")).toBe(0);
+    await q("insert into public.role_permissions (rolle, permission) values ('einsatzleiter', 'schreiben.kraftstoff') on conflict do nothing");
+    try {
+      expect(await liest(DU.einsatzleiter, FW), "einsatzleiter + schreiben.kraftstoff").toBe(true);
+      expect(await schreibtRest(DU.einsatzleiter, FW, WOCHE), "et il écrit, en voyant ce qu'il écrit").toBe(true);
+    } finally {
+      await q("delete from public.role_permissions where rolle::text = 'einsatzleiter' and permission = 'schreiben.kraftstoff'");
+    }
+    expect(await liest(DU.einsatzleiter, FW), "retiré : plus de lecture").toBe(false);
+    // le statistiker privé de kosten.select et kraftstoff.select (il n'a pas schreiben.kraftstoff) ne lit plus
+    expect(await recht("statistiker", "schreiben.kraftstoff")).toBe(0);
+    const weg = ["kosten.select", "kraftstoff.select"];
+    const hatte = [];
+    for (const p of weg) if (await recht("statistiker", p)) hatte.push(p);
+    expect(hatte.length, "la Saat lui donne au moins un des deux").toBeGreaterThan(0);
+    await q("delete from public.role_permissions where rolle::text = 'statistiker' and permission = any($1::text[])", [hatte]);
+    try {
+      expect(await liest(DU.statistiker, FW), "statistiker sans kosten.select ni kraftstoff.select").toBe(false);
+    } finally {
+      for (const p of hatte) await q("insert into public.role_permissions (rolle, permission) values ('statistiker', $1) on conflict do nothing", [p]);
+    }
+    expect(await liest(DU.statistiker, FW)).toBe(true);
+    // le MA n'a jamais schreiben.kraftstoff : il ne lit pas
+    expect(await recht("mitarbeiter", "schreiben.kraftstoff")).toBe(0);
+    for (const ma of [MA1, MA2]) expect(await liest(ma, FW)).toBe(false);
   });
 
   it("④ fuelwk : le statistiker n'écrit plus, le profil kraftstoff écrit, le MA non", async () => {
@@ -166,7 +201,7 @@ describe("Hotfix 03.11 · tankbelegzuordnung et fuelwk dans les matrices", () =>
     expect({ l: await lese(), s: await q("select * from public.app_state_schreibmatrix where grundschluessel = $1", [FW]),
       e: await q("select spec from public.app_state_eigen_spec where grundschluessel = $1", [TB]) }).toEqual(vor);
     expect(vor.l).toEqual([
-      { grundschluessel: FW, permission: "kraftstoff.select|kosten.select", scharf: true },
+      { grundschluessel: FW, permission: "kraftstoff.select|kosten.select|schreiben.kraftstoff", scharf: true },
       { grundschluessel: TB, permission: "ln.select|kraftstoff.select|kraftstoff.daten_lesen", scharf: true }]);
   });
 });

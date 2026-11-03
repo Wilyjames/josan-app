@@ -30,12 +30,16 @@
 --    SECURITY INVOKER und sähe die Zeile nicht → Kaskade gestoppt, Bank
 --    r32-schreibprobe), Fuhrpark, Verwaltung (Baustellen-Postfach, schreiben.dateien).
 --    Eine Lese-Lücke dort ließe ihre Schreibungen kollidieren.)
---      state:fuelwk              kraftstoff.select|kosten.select
---    (FOLGE, bewusst : das Kostenband der Planung (PlanEdit, sonder.plan_lohnschaetzung)
---    und der Cockpit-Trend zeigen dem Einsatzleiter — weder kraftstoff.select noch
---    kosten.select — keinen Kraftstoff-Betrag mehr (fu = 0, die Zeile entfällt). Ein
---    sonder.*-Recht in der Lesematrix würde es als « serverseitig geprüft » kennzeichnen
---    (C15 E21) ; darüber entscheidet der Inhaber.)
+--      state:fuelwk              kraftstoff.select|kosten.select|schreiben.kraftstoff
+--    (WER SCHREIBT, LIEST — Entscheid Koordinator 03.11 : in Prod hat der
+--    Einsatzleiter schreiben.kraftstoff (+ sonder.plan_lohnschaetzung), aber weder
+--    kraftstoff.select noch kosten.select. Ohne das dritte Glied schriebe er die
+--    Wochenzahlen blind (KraftstoffView.calc / FinanzenView.computeFuel lesen
+--    fuelwk und mischen) und verlöre den Betrag « · Kraftstoff » im Kostenband von
+--    PlanEdit und den Cockpit-Trend. Der MA hat nie schreiben.kraftstoff. Ein
+--    schreiben.*-Recht ist kein Sonderrecht : die Kennzeichnung C15 E21 misst nur
+--    sonder.*, sie ändert sich nicht. Wer keines der drei hat (Statistiker ohne
+--    kosten.select, Fuhrpark), liest nicht.)
 --  · app_state_schreibmatrix : (state:fuelwk, kraftstoff) — schreiben.kraftstoff.
 --    Der Client hat dieselbe Tür (KraftstoffView.calc, FinanzenView.computeFuel :
 --    darfSchreiben("kraftstoff", …)).
@@ -144,8 +148,8 @@ on conflict (grundschluessel) do update set spec = excluded.spec, notiz = exclud
 insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
   ('state:tankbelegzuordnung', 'ln.select|kraftstoff.select|kraftstoff.daten_lesen', true,
    'HOTFIX 03.11.2026 (20261103160000) : Tankbeleg -> Baustellenkasten. LN, Kraftstoff und jedes Dispo-Profil (Kaskade, Baustellen-Postfach schreiben die Karte) ; der MA nur seine Belege (app_state_eigen_lesen).'),
-  ('state:fuelwk', 'kraftstoff.select|kosten.select', true,
-   'HOTFIX 03.11.2026 (20261103160000) : Kraftstoff-Zahlen je Woche. Kraftstoff, Kosten (Statistik, Finanzen, GF, Teamleitung). Keine MA-Ansicht liest sie.')
+  ('state:fuelwk', 'kraftstoff.select|kosten.select|schreiben.kraftstoff', true,
+   'HOTFIX 03.11.2026 (20261103160000) : Kraftstoff-Zahlen je Woche. Kraftstoff, Kosten (Statistik, Finanzen, GF, Teamleitung) und wer sie schreibt (schreiben.kraftstoff : kein blindes Schreiben). Keine MA-Ansicht liest sie.')
 on conflict (grundschluessel) do update
   set permission = excluded.permission, scharf = excluded.scharf, notiz = excluded.notiz;
 
