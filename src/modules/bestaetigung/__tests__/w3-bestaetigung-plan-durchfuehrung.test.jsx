@@ -77,8 +77,13 @@ describe("W3 · Mitarbeiter — la carte dit pourquoi elle ne répond pas", () =
     expect(APP).toContain('const bst={...best.statusVon(e),sperre:!wocheFreigegeben?"plan":!selbstAntwortErlaubt(e,week.monday)?"vorbei":null};');
     expect(APP).toContain("<SchichtBestaetigung e={e} status={bst} busy={bstBusy||nurLesen||!wocheFreigegeben} onAntwort={antworte}/>");
   });
-  it("① la barre du bas obéit à la même porte « Plan senden », et le geste aussi", () => {
-    expect(APP).toMatch(/<button className="cbtn" disabled=\{bstBusy\|\|!wocheFreigegeben\}[^>]*onClick=\{wocheOk\}>/);
+  // 03.11. DESIGN PLAN (Inhaber : derselbe Knopf dreimal) : « Wochenplan bestätigen » steht nur noch in
+  // « Deine Woche » (MaWocheKalender) — dieselbe Geste wocheOk, dieselbe Sperre ; die Leiste unten nennt
+  // den Grund (cbar-plan-sperre), sie trägt keinen zweiten Knopf.
+  it("① die Wochen-Geste gehorcht derselben Tür « Plan senden » — oben in « Deine Woche », nicht doppelt unten", () => {
+    expect(APP).not.toMatch(/<button className="cbtn" disabled=\{bstBusy\|\|!wocheFreigegeben\}/);
+    expect(APP).toMatch(/aktion=\{akt\} busy=\{bstBusy\|\|nurLesen\|\|!wocheFreigegeben\}[^]*onAktion=\{akt\.art==="bestaetigen"\?wocheOk/);
+    expect(APP).toContain('data-testid="cbar-plan-sperre"');
     expect(APP).toMatch(/const wocheOk=async\(\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\); if\(!wocheFreigegeben\)return toast/);
     expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\); if\(!wocheFreigegeben\)return toast/);
   });

@@ -6,10 +6,13 @@
 /** Führendes Emoji (und Leerraum) eines Wortlauts weglassen ; der Text bleibt. */
 export const ohneEmoji = (s) => String(s == null ? "" : s).replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, "");
 
-/** Die Leiste unter dem Plan klebt NUR, wenn « Wochenplan bestätigen » zu zeigen ist ; sonst steht sie im Fluss. */
-export function cbarKlasse({ week, best, eins = [] }) {
-  const knopf = !!(best && best.faellige && best.faellige.length && !best.alleGruen && eins.some((e) => (e.wirk && e.wirk.zaehlt) || e.unbestaetigt));
-  return "cbar" + (week && !knopf ? " cbar-status" : "");
+/** Die Leiste unter dem Plan steht im Fluss : sie nennt nur noch den Stand (vorbei, nicht bestätigbar,
+ *  noch nicht freigegeben). 03.11. DESIGN PLAN (Inhaber : « bandeau + Ganze Woche bestätigen + barre
+ *  collante — doublon ») : « Wochenplan bestätigen » steht EINMAL, oben in « Deine Woche » (dieselbe
+ *  Geste wocheOk) ; die klebende Leiste mit demselben Knopf entfällt. Die Aufrufer übergeben weiter
+ *  `best`/`eins` ; gelesen wird nur noch `week`. */
+export function cbarKlasse({ week } = {}) {
+  return "cbar" + (week ? " cbar-status" : "");
 }
 
 // ============================================================
