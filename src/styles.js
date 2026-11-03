@@ -2391,7 +2391,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .datei-vorschau-h{border-color:#2D3948}
 [data-theme=dark] .datei-vorschau-inhalt{background:#0E151F}
 [data-theme=dark] .datei-mini-hinweis{background:linear-gradient(145deg,#1E2937,#121A25);border-color:#5B4824;color:#EAF0F6}.datei-mini-hinweis>small{color:#8D98A6}
-@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .btn-ghost{font-size:0}.datei-vorschau-h .btn-ghost:first-letter{font-size:var(--fs-xl)}}
+@media(max-width:640px){.datei-vorschau-bg{padding:0}.datei-vorschau{width:100vw;height:100dvh;border-radius:0}.datei-vorschau-h{padding:8px}.datei-vorschau-h .dv-knopf{padding:6px 10px;gap:5px;font-size:var(--fs-xs)}.datei-vorschau-h .dv-knopf>span[aria-hidden]{font-size:var(--fs-lg)}.datei-vorschau-h>b{font-size:var(--fs-md)}}
 [data-theme=dark] .k2-span{background:#221D12;border-color:#4A3D22;color:#E4C98D}
 [data-theme=dark] .k2-mini{background:#222E3C;color:#E4C98D}
 [data-theme=dark] .k2-mini:hover{background:#2A3644}
