@@ -6,20 +6,21 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL, DROLE_IC } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "../../chat/components/ChatAnhang.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { koordinationRepository } from "../../koordination/repository.js";
 import { dispoNachrichtenRepository } from "../repository.js";
 import TeamAvatar from "./TeamAvatar.jsx";
+import DtIcon from "./DtIcon.jsx";
 import {
   teamListe, faden, zuMarkieren, ungelesenJeAbsender, gelesenVom, empfehlungAlsAufgabe,
   zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
 } from "../logic.js";
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
-const profilLabel = (d) => (d ? (DROLE_IC[d] ? DROLE_IC[d] + " " : "") + tt(DROLE_LABEL[d] || d) : tt("Disposition"));
+const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
 
 function KollegeZeile({ k, an, onWahl }) {
   return (
@@ -47,10 +48,15 @@ export function TeamListe({ team, gewaehlt, onWahl }) {
   return (
     <div className="dt-liste" role="list">
       <div className="dt-gruppe-t"><span className="dt-live" aria-hidden="true" />{tt("Jetzt online")} · {team.online.length}</div>
-      {team.online.length === 0 && <p className="dt-leer">{tt("Gerade ist niemand sonst aus der Disposition online.")}</p>}
+      {team.online.length === 0 && <div className="dt-leer">
+        <span className="dt-leer-ring" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
+        <b className="dt-leer-t">{tt("Gerade ist niemand sonst online")}</b>
+        <p>{tt("Sobald sich jemand aus der Disposition anmeldet, erscheint er hier mit grünem Punkt.")}</p>
+      </div>}
       {team.online.map((k) => <KollegeZeile key={k.email} k={k} an={gewaehlt === k.email} onWahl={onWahl} />)}
       {wartend.length > 0 && <div className="dt-gruppe-t dt-gruppe-aus">{tt("Ungelesene Nachrichten")}</div>}
       {wartend.map((k) => <KollegeZeile key={k.email} k={k} an={gewaehlt === k.email} onWahl={onWahl} />)}
+      <p className="dt-hinweis"><DtIcon name="schloss" groesse={14} />{tt("Nur die Disposition. Jedes Gespräch bleibt zwischen euch beiden.")}</p>
     </div>
   );
 }
@@ -61,16 +67,16 @@ function Blase({ m, mein, kollege, onVorschau, onAufgabe, onBezug, busy }) {
   return (
     <div className={"dt-msg" + (mein ? " dt-mein" : "")} data-anker={"dispoteam.nachricht." + m.id}>
       <div className={"dt-blase" + (empf ? " dt-empf" : "")}>
-        {empf && <div className="dt-empf-kopf"><span className="dt-empf-marke">✦ {tt("Empfehlung")}</span>{m.titel && <b className="dt-empf-t">{m.titel}</b>}</div>}
+        {empf && <div className="dt-empf-kopf"><span className="dt-empf-marke"><DtIcon name="empfehlung" groesse={13} />{tt("Empfehlung")}</span>{m.titel && <b className="dt-empf-t">{m.titel}</b>}</div>}
         {m.text && <div className="dt-text">{m.text}</div>}
         {m.dateiId && <div className="dt-anhang"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={onVorschau} /></div>}
-        {m.bezug && m.bezug.view && <button type="button" className="dt-bezug" onClick={() => onBezug(m.bezug.view)}>↗ {tt(m.bezug.titel || m.bezug.view)}</button>}
+        {m.bezug && m.bezug.view && <button type="button" className="dt-bezug" onClick={() => onBezug(m.bezug.view)}><DtIcon name="pfeil" groesse={14} />{tt(m.bezug.titel || m.bezug.view)}</button>}
         {empf && !mein && (m.aufgabe && m.aufgabe.id
-          ? <div className="dt-aufgabe-ok">✓ {tt("Als Aufgabe übernommen")}</div>
-          : <button type="button" className="dt-aufgabe" disabled={busy} onClick={() => onAufgabe(m)}>＋ {tt("Als Aufgabe übernehmen")}</button>)}
-        {empf && mein && m.aufgabe && m.aufgabe.id && <div className="dt-aufgabe-ok">✓ {tt("Als Aufgabe übernommen")}</div>}
+          ? <div className="dt-aufgabe-ok"><DtIcon name="haken" groesse={14} />{tt("Als Aufgabe übernommen")}</div>
+          : <button type="button" className="dt-aufgabe" disabled={busy} onClick={() => onAufgabe(m)}><DtIcon name="plus" groesse={14} />{tt("Als Aufgabe übernehmen")}</button>)}
+        {empf && mein && m.aufgabe && m.aufgabe.id && <div className="dt-aufgabe-ok"><DtIcon name="haken" groesse={14} />{tt("Als Aufgabe übernommen")}</div>}
       </div>
-      <div className="dt-meta">{zeitLabel(m.ts)}{mein && <span className={"dt-quittung" + (gelesen ? " ok" : "")}>{gelesen ? "✓✓ " + tt("gelesen") : "✓ " + tt("gesendet")}</span>}</div>
+      <div className="dt-meta">{zeitLabel(m.ts)}{mein && <span className={"dt-quittung" + (gelesen ? " ok" : "")}>{gelesen ? tt("gelesen") : tt("gesendet")}</span>}</div>
     </div>
   );
 }
@@ -86,6 +92,9 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
   const [vorschau, setVorschau] = useState(null);
   const dateiRef = useRef(null);
   const endeRef = useRef(null);
+  const taRef = useRef(null);
+  // Das Feld wächst mit dem Text (eine Zeile bis höchstens sechs) — nie ein Rollbalken für drei Wörter.
+  useEffect(() => { const ta = taRef.current; if (!ta) return; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 144) + "px"; }, [text]);
   const markiert = useRef(new Set());
 
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen.
@@ -147,7 +156,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
   return (
     <section className="dt-gespraech" aria-label={tt("Gespräch mit") + " " + (kollege.name || kollege.email)}>
       <header className="dt-g-kopf">
-        <button type="button" className="dt-zurueck" onClick={onZurueck} aria-label={tt("Zurück zum Team")}>‹</button>
+        <button type="button" className="dt-zurueck" onClick={onZurueck} aria-label={tt("Zurück zum Team")}><DtIcon name="zurueck" groesse={20} /></button>
         <TeamAvatar email={kollege.email} name={kollege.name} online={kollege.online} groesse="l" />
         <div className="dt-g-wer">
           <b className="dt-g-name">{kollege.name || kollege.email}</b>
@@ -157,27 +166,31 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
         </div>
       </header>
       <div className="dt-faden" aria-live="polite">
-        {msgs.length === 0 && <div className="dt-faden-leer"><span aria-hidden="true">✉</span><p>{tt("Noch keine Nachricht. Schreib das erste Wort — nur ihr beide seht dieses Gespräch.")}</p></div>}
+        {msgs.length === 0 && <div className="dt-faden-leer">
+          <TeamAvatar email={kollege.email} name={kollege.name} online={kollege.online} groesse="xl" />
+          <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>
+          <p>{tt("Schreib das erste Wort, schick eine Datei oder gib eine Empfehlung — nur ihr beide seht dieses Gespräch.")}</p>
+        </div>}
         {msgs.map((m) => <Blase key={m.id} m={m} mein={em(m.from) === em(ich.email)} kollege={kollege.email}
           onVorschau={setVorschau} onAufgabe={aufgabe} onBezug={onBezug} busy={busy} />)}
         <div ref={endeRef} />
       </div>
       <div className="dt-composer">
         <div className="dt-arten" role="tablist" aria-label={tt("Art")}>
-          <button type="button" role="tab" aria-selected={art === "nachricht"} className={"dt-art" + (art === "nachricht" ? " an" : "")} onClick={() => setArt("nachricht")}>{tt("Nachricht")}</button>
-          <button type="button" role="tab" aria-selected={art === "empfehlung"} className={"dt-art" + (art === "empfehlung" ? " an" : "")} onClick={() => setArt("empfehlung")}>✦ {tt("Empfehlung")}</button>
+          <button type="button" role="tab" aria-selected={art === "nachricht"} className={"dt-art" + (art === "nachricht" ? " an" : "")} onClick={() => setArt("nachricht")}><DtIcon name="nachricht" groesse={15} />{tt("Nachricht")}</button>
+          <button type="button" role="tab" aria-selected={art === "empfehlung"} className={"dt-art" + (art === "empfehlung" ? " an" : "")} onClick={() => setArt("empfehlung")}><DtIcon name="empfehlung" groesse={15} />{tt("Empfehlung")}</button>
         </div>
         {art === "empfehlung" && <>
           <input className="inp dt-titel" maxLength={TITEL_MAX} placeholder={tt("Titel der Empfehlung")} value={titel} onChange={(e) => setTitel(e.target.value)} />
-          {bezug && bezug.view && <label className="dt-bezug-wahl"><input type="checkbox" checked={mitBezug} onChange={(e) => setMitBezug(e.target.checked)} /> {tt("Bezug auf diesen Bildschirm")} : <b>{tt(bezug.titel || bezug.view)}</b></label>}
+          {bezug && bezug.view && <label className="dt-bezug-wahl"><input type="checkbox" checked={mitBezug} onChange={(e) => setMitBezug(e.target.checked)} /><span>{tt("Bezug auf diesen Bildschirm")}: <b>{tt(bezug.titel || bezug.view)}</b></span></label>}
         </>}
-        {datei && <div className="dt-datei-chip">📎 {datei.name}<button type="button" className="dt-datei-weg" aria-label={tt("Anhang entfernen")} onClick={() => { setDatei(null); if (dateiRef.current) dateiRef.current.value = ""; }}>×</button></div>}
+        {datei && <div className="dt-datei-chip"><DtIcon name="datei" groesse={16} /><span className="dt-datei-name">{datei.name}</span><button type="button" className="dt-datei-weg" aria-label={tt("Anhang entfernen")} onClick={() => { setDatei(null); if (dateiRef.current) dateiRef.current.value = ""; }}>×</button></div>}
         <div className="dt-eingabe">
-          <button type="button" className="dt-klammer" title={tt("Datei anhängen")} aria-label={tt("Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}>📎</button>
+          <button type="button" className="dt-klammer" title={tt("Datei anhängen")} aria-label={tt("Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><DtIcon name="klammer" groesse={20} /></button>
           <input ref={dateiRef} type="file" className="dt-datei-feld" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt" onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
-          <textarea className="dt-ta" rows={2} maxLength={TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={tasten}
+          <textarea ref={taRef} className="dt-ta" rows={1} maxLength={TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={tasten}
             placeholder={art === "empfehlung" ? tt("Was empfiehlst du — und warum?") : tt("Nachricht an") + " " + (kollege.name || kollege.email) + " …"} />
-          <button type="button" className="dt-senden" disabled={busy} onClick={senden} data-anker="dispoteam.senden">{busy ? "…" : tt("Senden")}</button>
+          <button type="button" className="dt-senden" disabled={busy} onClick={senden} data-anker="dispoteam.senden" aria-label={tt("Senden")}><DtIcon name="senden" groesse={18} /><span className="dt-senden-t">{busy ? "…" : tt("Senden")}</span></button>
         </div>
       </div>
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
@@ -200,7 +213,7 @@ export default function DispoTeamPanel({ ich, dispoProfiles, dispoMsgs, praesenz
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className={"modal dt-panel" + (kollege ? " dt-mit-faden" : "")} role="dialog" aria-modal="true" aria-label={tt("Dispo-Team")} data-anker="dispoteam.fenster">
         <div className="modal-h dt-panel-h">
-          <span className="dt-panel-ic" aria-hidden="true">◎</span>
+          <span className="dt-panel-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
           <div className="dt-panel-titel"><span className="dt-ueber">{tt("Disposition")}</span><b>{tt("Team & Nachrichten")}</b></div>
           <span className="dt-panel-zahl"><span className="dt-live" aria-hidden="true" />{team.online.length} {tt("online")}</span>
           <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={onClose}>×</button>
@@ -210,7 +223,15 @@ export default function DispoTeamPanel({ ich, dispoProfiles, dispoMsgs, praesenz
           {kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} onListe={onListe} toast={toast} bezug={bezug}
                 go={(v) => { onClose(); if (typeof go === "function") go(v); }} onZurueck={() => setGewaehlt("")} />
-            : <div className="dt-wahl-leer"><span aria-hidden="true">◎</span><p>{tt("Wähle eine Kollegin oder einen Kollegen, um zu schreiben, eine Datei zu senden oder eine Empfehlung zu geben.")}</p></div>}
+            : <div className="dt-wahl-leer">
+                <span className="dt-leer-ring dt-leer-gross" aria-hidden="true"><DtIcon name="nachricht" groesse={30} /></span>
+                <b className="dt-leer-t">{team.online.length ? tt("Mit wem möchtest du sprechen?") : tt("Gerade ist niemand sonst online")}</b>
+                <p>{tt("Wähle eine Kollegin oder einen Kollegen, um zu schreiben, eine Datei zu senden oder eine Empfehlung zu geben.")}</p>
+                {team.online.length > 0 && <div className="dt-schnell">{team.online.slice(0, 4).map((k) => (
+                  <button key={k.email} type="button" className="dt-schnell-k" onClick={() => setGewaehlt(k.email)}>
+                    <TeamAvatar email={k.email} name={k.name} online groesse="s" /><span>{k.name || k.email}</span>
+                  </button>))}</div>}
+              </div>}
         </div>
       </div>
     </div>

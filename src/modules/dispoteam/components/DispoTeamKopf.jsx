@@ -13,6 +13,7 @@ import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz, useDispoPraesenzTakt } from "../hooks.js";
 import { teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
 import TeamAvatar from "./TeamAvatar.jsx";
+import DtIcon from "./DtIcon.jsx";
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 
@@ -40,14 +41,14 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     : tt("Dispo-Team") + (summe ? " · " + summe + " " + tt("ungelesen") : "");
   return (
     <>
-      <button type="button" className="dt-kopf" title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
+      <button type="button" className={"dt-kopf" + (stapel.length ? "" : " dt-kopf-leer")} title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
         <span className="dt-stapel">
           {stapel.length
             ? stapel.map((k) => <TeamAvatar key={k.email} email={k.email} name={k.name} online groesse="s" />)
-            : <span className="dt-kopf-ic" aria-hidden="true">◎</span>}
+            : <DtIcon name="team" groesse={20} className="dt-kopf-ic" />}
         </span>
         {team.online.length > 3 && <span className="dt-kopf-mehr">+{team.online.length - 3}</span>}
-        {summe > 0 && <span className="dt-kopf-zahl">{summe > 99 ? "99+" : summe}</span>}
+        {summe > 0 && <span className="dt-kopf-zahl" aria-hidden="true">{summe > 99 ? "99+" : summe}</span>}
       </button>
       {/* Das Fenster geht an <body> : in der Kopfleiste (backdrop-filter) wäre .modal-bg an die Leiste gebunden statt an den Bildschirm. */}
       {offen !== null && typeof document !== "undefined" && createPortal(<Suspense fallback={null}><DispoTeamPanel ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={offen}

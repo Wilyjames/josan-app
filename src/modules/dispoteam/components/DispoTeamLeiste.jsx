@@ -12,6 +12,7 @@ import { zentraleBand } from "../../gemeinsam/zentralen.js";
 import { useDispoPraesenz } from "../hooks.js";
 import { teamListe, ungelesenJeAbsender, dispoTeamOeffnen, uhrzeit, em } from "../logic.js";
 import TeamAvatar from "./TeamAvatar.jsx";
+import DtIcon from "./DtIcon.jsx";
 
 export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dispoMsgs }) {
   const z = zentraleBand(view, nav);
@@ -24,8 +25,8 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
     <section className="dt-leiste no-print" aria-label={tt("Dispo-Team")} data-anker="dispoteam.leiste">
       <div className="dt-leiste-kopf">
         <span className="dt-ueber"><span className="dt-live" aria-hidden="true" />{tt("Team online")}</span>
+        <button type="button" className="dt-leiste-alle" onClick={() => dispoTeamOeffnen("")}>{tt("Team & Nachrichten")}<DtIcon name="weiter" groesse={16} /></button>
         <b className="dt-leiste-t">{team.online.length ? team.online.length + " " + (team.online.length === 1 ? tt("Kollege verbunden") : tt("Kollegen verbunden")) : tt("Gerade niemand sonst verbunden")}</b>
-        <button type="button" className="dt-leiste-alle" onClick={() => dispoTeamOeffnen("")}>{tt("Team & Nachrichten")} ›</button>
       </div>
       <div className="dt-leiste-reihe">
         {team.online.map((k) => (
@@ -38,7 +39,7 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
             </span>
             {k.ungelesen > 0 && <span className="dt-zahl">{k.ungelesen}</span>}
           </button>))}
-        {team.online.length === 0 && <p className="dt-leiste-leer">{tt("Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch.")}</p>}
+        {team.online.length === 0 && <p className="dt-leiste-leer"><span className="dt-leer-ring" aria-hidden="true"><DtIcon name="team" groesse={20} /></span><span>{tt("Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch.")}</span></p>}
       </div>
     </section>
   );
