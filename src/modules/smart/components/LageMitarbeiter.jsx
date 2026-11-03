@@ -24,7 +24,7 @@
 //  `lageMitarbeiter` schon gelesen hat ; ohne Plan sagt die Kachel nichts
 //  Erfundenes. Ancres : start.ma, start.ma.naechste, start.ma.heute.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 import { vorname } from "../../../lib/assistent/lesart.js";
 import { startTageszeit, startDatum, startNaechste, startMaKennzahlen, startStand, startKw } from "../../../lib/smart/startseite.js";
@@ -140,7 +140,7 @@ function Begruessung({ lage, name, jetzt, onPlan }) {
 export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null, name = "", jetzt = null, onPlan = null }) {
   const gruss = <Begruessung lage={lage} name={name} jetzt={jetzt} onPlan={onPlan} />;
   if (!lage) {
-    return (<>{gruss}
+    return (<>{gruss}<PushEinladung />
       <section className="lma card" data-anker="lage-ma">
         <h3 className="lma-t">{tt("Deine Lage")}</h3>
         <p className="lma-leer" data-anker="lage-ma-stumm">{tt("nicht gemessen")}</p>
@@ -148,7 +148,7 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
     );
   }
   const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
-  return (<>{gruss}
+  return (<>{gruss}<PushEinladung />
     <section className="lma card" data-anker="lage-ma">
       <h3 className="lma-t">{tt("Deine Lage")}</h3>
       <ul className="lma-horizonte">

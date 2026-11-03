@@ -77,7 +77,27 @@ button.start-kachel:hover{transform:none;box-shadow:var(--sh-1);border-color:col
 .app-bg .lma .lma-h:last-child{border-bottom:0}
 .app-bg .lma .lma-d{background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:var(--r-m)}
 
+/* ⑧ die Einladung zu den Benachrichtigungen (PushEinladung) : eine ruhige Zeile, kein Alarm */
+.push-einladung{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2) var(--sp-3);align-items:start;margin:0 0 var(--sp-3);
+ padding:var(--sp-3) var(--sp-4);border:1px solid color-mix(in srgb,var(--akzent) 30%,var(--linie-weich));border-radius:var(--r-l);
+ background:color-mix(in srgb,var(--akzent) 6%,var(--flaeche));color:var(--tinte);animation:start-auf .4s ease-out backwards}
+.push-einladung-zeichen{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--r-voll);
+ background:color-mix(in srgb,var(--akzent) 14%,transparent);font-size:var(--fs-md)}
+.push-einladung-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.push-einladung-text b{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte)}
+.push-einladung-text span{font-size:var(--t-klein);line-height:1.4;color:var(--tx-body);overflow-wrap:break-word}
+.push-einladung-text .push-einladung-hinweis{color:var(--st-warn)}
+.push-einladung-knoepfe{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
+.push-einladung-knoepfe button{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-knopf);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
+.push-einladung-ja{border:0;background:var(--akzent);color:var(--auf-akzent)}
+.push-einladung-spaeter{border:1px solid var(--linie-weich);background:none;color:var(--tx-body)}
+.push-einladung-knoepfe button:focus-visible{outline:none;box-shadow:var(--ring)}
+.push-einladung-knoepfe button:disabled{opacity:.6;cursor:default}
+@media (prefers-reduced-motion:reduce){.push-einladung{animation:none}}
+
 @media (min-width:760px){
+ .push-einladung{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+ .push-einladung-knoepfe{grid-column:auto}
  .start-held{padding:var(--sp-6)}
  .start-held .lage-gruss{font-size:clamp(34px,3.4vw,46px)}
  .start-kacheln{gap:var(--sp-3)}

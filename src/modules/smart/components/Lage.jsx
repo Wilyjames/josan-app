@@ -37,7 +37,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { herkunftVon } from "../../../lib/smart/herkunft.js";
+import { herkunftVon } from "../../../lib/smart/herkunft.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
 
 function Dimension({ d, lage, onGehZu }) {
   const gemessen = d.zahl !== null && d.zahl !== undefined;
@@ -134,6 +134,7 @@ export default function Lage({
           </div>
         ) : null}
       </header>
+      <PushEinladung />
 
       {kacheln.length ? (
         <section className="start-kacheln" data-anker="start.kacheln" aria-label={tt("Das Wichtigste")}>
