@@ -45,11 +45,24 @@ export const ZENTRALEN = Object.freeze([
       { view: "fzversicherung", unter: "Policen und Schadensfälle." },
       { view: "fzkosten", unter: "Tank-, Werkstatt- und sonstige Kosten je Fahrzeug." },
     ] },
+  // Inhaber 03.11 : Unterkunft et Fahrgemeinschaft sont DEUX profils. Chacun
+  // a sa Zentrale ; celle de l'Unterkunft est dans son module
+  // (UnterkunftBereich : Kopf + Bereiche), la bande ne s'affiche pas.
   { id: "unterkunft", ic: "🏠", titel: "Unterkunft-Zentrale", eigner: "unterkunft",
-    satz: "Unterkünfte, Bedarf, Verträge und die Fahrgemeinschaften zur Baustelle.",
+    satz: "Unterkünfte, Bedarf, Verträge und Zahlungen.",
     glieder: [
       { view: "unterkunft", unter: "Entscheidung, Unterkünfte, Baustellen, Verträge & Zahlungen, Bedarf." },
-      { view: "fahrgemeinschaft", unter: "Wer fährt mit wem zur Baustelle." },
+    ] },
+  { id: "fahrgemeinschaft", ic: "🚗", titel: "Fahrgemeinschaft-Zentrale", eigner: "fahrgemeinschaft",
+    satz: "Wer fährt mit wem zur Baustelle.",
+    glieder: [
+      { view: "fahrgemeinschaft", unter: "Fahrgemeinschaften vorschlagen und bestätigen." },
+    ] },
+  { id: "material", ic: "📦", titel: "Material-Zentrale", eigner: "material", band: false,
+    satz: "Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung.",
+    glieder: [
+      { view: "material", unter: "Planung, Lager, Analyse, Verfolgung." },
+      { view: "matverfolgung", unter: "Scannen, prüfen, Journal der QR-Codes." },
     ] },
   { id: "lohn", ic: "💶", titel: "Lohn-Zentrale", eigner: "lohn",
     satz: "Der Lohn von der automatischen Berechnung bis zur Abrechnung.",
@@ -126,4 +139,25 @@ export function zentraleSicht(view, nav) {
   const glieder = z.glieder.filter((g) => worte[g.view]).map((g) => ({ ...g, label: worte[g.view], an: g.view === view }));
   if (glieder.length < 2) return null;
   return { id: z.id, ic: z.ic, titel: z.titel, satz: z.satz, glieder };
+}
+
+/** Die Bande über dem Schirm — nicht für Zentralen, deren Modul seinen
+ *  eigenen Kopf trägt (`band: false`, z. B. Material). */
+export function zentraleBand(view, nav) {
+  const z = zentraleVon(view);
+  if (z && z.band === false) return null;
+  return zentraleSicht(view, nav);
+}
+
+/** DAS MENÜ NACH ZENTRALEN (Inhaber 03.11 : « il ne doit plus y avoir trop
+ *  de menus à cliquer … selon les profils et selon les accès »).
+ *  Für einen Menüeintrag : gehört er zu einer Zentrale, von der DIESER Profil
+ *  mindestens zwei Schirme sieht, dann trägt nur der ERSTE sichtbare die
+ *  Zentrale im Menü (`kopf`), die anderen werden im Menü eingeklappt — sie
+ *  bleiben im DOM, mit ihren Ankern, und die Bande der Zentrale führt hin.
+ *  Kein Recht ändert sich : die Sicht ist das gefilterte NAV. */
+export function menueZentrale(id, nav) {
+  const z = zentraleSicht(id, nav);
+  if (!z) return null;
+  return { id: z.id, titel: z.titel, ic: z.ic, glieder: z.glieder.map((g) => g.view), kopf: z.glieder[0].view === id };
 }

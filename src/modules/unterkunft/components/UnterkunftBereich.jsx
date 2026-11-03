@@ -9,7 +9,7 @@
 //  🏠 vit dans l'Einsatztabelle (App.jsx), le bloc « Meine Unterkunft »
 //  chez le Mitarbeiter (sans finances).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
@@ -287,18 +287,18 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
        aussi chez Lohn, Projekte et Statistik ; sans cette poignee, la matiere
        posee ici pour l'Unterkunft repeindrait leurs ecrans. Aucune classe
        existante ne bouge, aucune sonde ne perd sa prise. */
-    <div className="kf-lt stk uk-bereich">{alleGeladen && <NeueAnfragen weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} onOeffnen={() => setSeg("bedarf")} />}
-      <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
+    <div className="kf-lt stk uk-bereich" data-uk-zentrale="ja" data-uk-gruppe={bereichVonSeg(UK_BEREICHE, seg, "entscheiden")}><ModulKopf anker="unterkunft" ueber={tt("Unterkunft")} titel="Unterkunft-Zentrale" satz={alleGeladen ? [`${unterkuenfte.length} ${tt(unterkuenfte.length === 1 ? "Unterkunft" : "Unterkünfte")}`, `${zuordnungen.length} ${tt("Zuordnungen")}`, `${vertraege.length} ${tt("Verträge")}`].join(" · ") : tt("Wird geladen …")} kennzahl={alleGeladen ? { wert: faelleMitVerbund.length, label: "Bedarfsfälle" } : null} aktionen={[alleGeladen && faelleMitVerbund.length > 0 && { text: `${tt("Bedarf entscheiden")} →`, onClick: () => setSeg("entscheidung"), anker: "unterkunft.kopf-entscheiden" }, { text: `🏠 ${tt("Unterkünfte")}`, art: "ghost", onClick: () => { setFokusHaus(null); setSeg("haeuser"); }, anker: "unterkunft.kopf-haeuser" }]} /><ModulBereiche anker="unterkunft" bereiche={UK_BEREICHE} aktiv={bereichVonSeg(UK_BEREICHE, seg, "entscheiden")} onWahl={(x) => { if (x === "haeuser") setFokusHaus(null); setSeg(x); }} reiterLabel={UK_REITER_LABEL} />{alleGeladen && <NeueAnfragen weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} onOeffnen={() => setSeg("bedarf")} />}
+      <div className="seg2 wide no-print uk-reiter" style={{ marginBottom: 12 }}>
         {/* F2 (update 13, Wortlaut 219) : « Unterkunft-Entscheidung entre dans
             Unterkunft comme premier onglet ». Il est PREMIER ; l'écran
             d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
-        <button className={seg === "entscheidung" ? "on" : ""} data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
-        <button className={seg === "uebersicht" ? "on" : ""} data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
-        <button className={seg === "haeuser" ? "on" : ""} data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
-        <button className={seg === "zuordnungen" ? "on" : ""} data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
-        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button> <button className={seg === "bedarf" ? "on" : ""} data-anker="unterkunft.seg-bedarf" onClick={() => setSeg("bedarf")}>🛏 {tt("Bedarf")}</button>{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
+        <button className={seg === "entscheidung" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
+        <button className={seg === "uebersicht" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
+        <button className={seg === "haeuser" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
+        <button className={seg === "zuordnungen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
+        <button className={seg === "vertraege" ? "on" : ""} data-gruppe="vertraege" data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button> <button className={seg === "bedarf" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-bedarf" onClick={() => setSeg("bedarf")}>🛏 {tt("Bedarf")}</button>{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
       </div>
 
       {lese.zustand === "fehler" && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Die Unterkünfte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />}{alleGeladen && (lese.veraltet || !!lf) && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Nicht alle Unterkunfts-Daten wurden gelesen — angezeigt wird der zuletzt bekannte Stand.")} />}{lese.zustand === "laedt" &&

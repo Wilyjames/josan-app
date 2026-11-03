@@ -5,10 +5,10 @@
 //  derselbe Weg wie das Menü (Rechte inklusive). Warum : `zentralen.js`.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleSicht } from "./zentralen.js";
+import { zentraleBand } from "./zentralen.js";
 
 export default function ZentraleBand({ view, nav, go }) {
-  const z = zentraleSicht(view, nav);
+  const z = zentraleBand(view, nav);
   if (!z) return null;
   return (
     <section className="zentrale no-print" data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)}>

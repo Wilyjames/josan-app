@@ -4,7 +4,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { ZENTRALEN, zentraleVon, zentraleSicht, menueWorte } from "../zentralen.js";
-import { DISPO_ALLOW } from "../../../lib/roles.js";
+import { DISPO_ALLOW, DROLE_START } from "../../../lib/roles.js";
 
 const app = readFileSync("src/legacy/App.jsx", "utf8");
 const navg = app.slice(app.indexOf("const NAVG=["), app.indexOf("const NAVG=[") + 20000);
@@ -24,6 +24,17 @@ describe("Zentralen", () => {
       expect(Array.isArray(allow), `${z.id}: eigner ${z.eigner}`).toBe(true);
       for (const g of z.glieder) expect(allow.includes(g.view), `${z.id}: ${z.eigner} ne voit pas ${g.view}`).toBe(true);
     }
+  });
+  it("aucune Zentrale n'avale l'écran d'accueil d'un AUTRE profil (deux profils = deux Zentralen)", () => {
+    const fautes = [];
+    for (const z of ZENTRALEN) for (const g of z.glieder)
+      for (const [p, start] of Object.entries(DROLE_START))
+        if (start === g.view && p !== z.eigner && !["master", "chefin"].includes(p)) fautes.push(`${z.id} contient ${g.view}, accueil du profil ${p}`);
+    expect(fautes).toEqual([]);
+  });
+  it("Unterkunft et Fahrgemeinschaft sont deux Zentralen", () => {
+    expect(zentraleVon("unterkunft").id).toBe("unterkunft");
+    expect(zentraleVon("fahrgemeinschaft").id).toBe("fahrgemeinschaft");
   });
   it("Kraftstoff ne contient ni Fahrten ni Kfz-Kosten (domaine Fuhrpark)", () => {
     const k = ZENTRALEN.find((z) => z.id === "kraftstoff");

@@ -280,7 +280,7 @@ import { useKoordination } from "../modules/koordination/hooks.js";
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
-import { faul } from "../components/FaulerBildschirm.jsx";
+import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale } from "../modules/gemeinsam/zentralen.js";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
@@ -5353,12 +5353,12 @@ function Dispo(props){
           //    d'explication ; l'explication vit dans l'infobulle. » Rien
           //    n'est jeté : ce que la parenthèse disait devient le titre.
           const{name,klammer}=ohneKlammer(lbl);
-          const z=zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
+          const mz=menueZentrale(id,NAV);const zk=mz&&mz.kopf?mz:null;const z=zk?gruppenZaehler(zk.glieder,fileZaehler,altZaehler):zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
           const titel=[klammer?tt(klammer):"",zwort].filter(Boolean).join(" — ");
-          return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id}
-            className={view===id?"on":""} title={titel||tt(name)} aria-label={tt(name)}
+          return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id} data-zentrale={mz?mz.id:undefined} data-zentrale-kopf={zk?"ja":undefined}
+            className={view===id||(zk&&zk.glieder.includes(view))?"on":""} title={zk?tt(zk.titel):(titel||tt(name))} aria-label={zk?tt(zk.titel):tt(name)}
             onClick={()=>{if(go(id))setMenuOpen(false);}}>
-          {ic}<span>{tt(name)}</span>
+          {ic}<span>{tt(name)}</span>{zk&&<span className="side-zentrale">{tt(zk.titel)}</span>}
           {ztext&&<i className={"badge"+(z.zahl==null?" badge-stumm":"")}>{ztext}</i>}</button>);})}</div>
       </div>);})}
       {/* ③ LA SURCHARGE LOCALE de l'ordre par usage. Elle est ici, au bas du

@@ -121,4 +121,28 @@ export const MODUL_PREMIUM_CSS = `
 @media (max-width:640px){
   .kf-lt[data-kf-zentrale]>.kf-reiter>button{padding:9px 10px 11px}
 }
+/* — Unterkunft-Zentrale (UnterkunftBereich) : même langage que Kraftstoff — */
+.uk-bereich[data-uk-zentrale]{display:flex;flex-direction:column;gap:14px}
+.uk-bereich[data-uk-zentrale]>.mod-kopf{order:-2}
+.uk-bereich[data-uk-zentrale]>.mod-bereiche{order:-1}
+.uk-bereich[data-uk-gruppe="entscheiden"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="entscheiden"]),
+.uk-bereich[data-uk-gruppe="bestand"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="bestand"]),
+.uk-bereich[data-uk-gruppe="baustellen"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="baustellen"]),
+.uk-bereich[data-uk-gruppe="vertraege"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="vertraege"]){display:none}
+.uk-bereich[data-uk-zentrale]>.uk-reiter{background:transparent;padding:0;gap:4px;border-radius:0;margin-bottom:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+.uk-bereich[data-uk-zentrale]>.uk-reiter>button{background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.uk-bereich[data-uk-zentrale]>.uk-reiter>button:hover{color:var(--tinte)}
+.uk-bereich[data-uk-zentrale]>.uk-reiter>button.on{background:transparent;color:var(--tinte);border-bottom-color:var(--akzent);box-shadow:none}
+@media (max-width:640px){
+  .uk-bereich[data-uk-zentrale]>.uk-reiter>button{padding:9px 10px 11px}
+}
+/* — Dark mode : les cartes « Neue Anfragen / Rückgaben von Mitarbeitern » (lnp-*)
+   portaient la couleur FIXE de la carte claire ; en sombre, la carte restait
+   blanche et son titre (var(--tinte), clair) disparaissait. Les jetons
+   donnent la même carte en clair et la bonne en sombre. — */
+.lnp-gruppe,.lnp-zeile{background:var(--flaeche);border-color:color-mix(in srgb,var(--tinte) 10%,transparent)}
+.lnp-zeile-an{border-color:var(--akzent)}
+.lnp-g-kopf h5,.lnp-titel,.lnp-zahl b{color:var(--tinte)}
+.lnp-nr,.lnp-naechste{color:var(--tx-muted)}
+.lnp-v-pdf,.lnp-uebergang,.lnp-pruefen{border-color:color-mix(in srgb,var(--tinte) 10%,transparent)}
 `;
