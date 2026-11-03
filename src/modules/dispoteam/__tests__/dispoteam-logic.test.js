@@ -5,7 +5,7 @@ import { describe, it, expect } from "vitest";
 import {
   praesenzNutzlast, praesenzAusKanal, kontoIdVon, teamListe, nachrichtBauen, nachrichtFehler, faden, istUngelesen,
   ungelesenJeAbsender, zuMarkieren, gelesenSetzen, gelesenVom, nachrichtenZusammenfuehren,
-  empfehlungAlsAufgabe, aufgabeVermerkt, dmGlocke, initialen, vorname, zeitLabel,
+  empfehlungAlsAufgabe, aufgabeVermerkt, dmGlocke, initialen, vorname, zeitLabel, kennungen, istVon,
 } from "../logic.js";
 import { todoFehler } from "../../koordination/logic.js";
 
@@ -59,6 +59,39 @@ describe("Präsenz (privater Realtime-Kanal, nichts geschrieben)", () => {
     expect(t.offline.map((k) => k.email)).toEqual(["thierry@josan.app", "medard@josan.app"]);
     expect(t.offline[0]).toMatchObject({ zuletzt: T0 - 3000000, ungelesen: 2, online: false });
     expect(teamListe({ dispoProfiles: profiles, ich: "master@josan.local" }).online).toEqual([]);
+    // ungelesen, das nur das Konto des Absenders kennt, zählt bei seiner Zeile
+    const mitId = { ...profiles, "medard@josan.app": { ...profiles["medard@josan.app"], id: "k-medard" } };
+    const m = teamListe({ dispoProfiles: mitId, ich: "master@josan.local", ungelesen: { "k-medard": 1, "medard@josan.app": 2 } });
+    expect(m.offline.find((k) => k.email === "medard@josan.app")).toMatchObject({ id: "k-medard", ungelesen: 3 });
+  });
+});
+
+describe("Adressierung über das Konto (state:dispoprofiles trägt id, 20261103140100)", () => {
+  const ICH = { email: "master@josan.local", kontoId: "k-master" };
+  const ANNIE = { email: "annie@josan.app", id: "k-annie" };
+  const alt = nachrichtBauen({ id: "alt", von: "annie@josan.app", an: ["master@josan.local"], text: "per Adresse", ts: "2026-11-03T08:00:00Z" });
+  const neu = nachrichtBauen({ id: "neu", von: ANNIE, an: [{ email: "master@josan.local", id: "k-master" }], text: "per Konto", ts: "2026-11-03T09:00:00Z" });
+  const nurId = { id: "nurid", fromId: "k-annie", toIds: ["k-master"], to: [], cc: [], text: "nur Konto", ts: "2026-11-03T10:00:00Z", readBy: ["k-annie"] };
+  it("eine neue Nachricht trägt Konto UND Adresse (der Showroom liest die Adresse)", () => {
+    expect(neu).toMatchObject({ from: "annie@josan.app", fromId: "k-annie", to: ["master@josan.local"], toIds: ["k-master"] });
+    expect(neu.readBy).toEqual(["annie@josan.app", "k-annie"]);
+    expect(kennungen(ICH)).toEqual(["k-master", "master@josan.local"]);
+    expect(istVon(nurId, ANNIE)).toBe(true);
+    expect(istVon(alt, ANNIE)).toBe(true);
+  });
+  it("EIN Faden zeigt beide : per Adresse und per Konto (auch nur per Konto)", () => {
+    expect(faden([nurId, neu, alt], ICH, ANNIE).map((m) => m.id)).toEqual(["alt", "neu", "nurid"]);
+    expect(faden([nurId, neu, alt], "master@josan.local", "annie@josan.app").map((m) => m.id)).toEqual(["alt", "neu"]);
+  });
+  it("ungelesen, zu markieren, gelesen-Vermerk und Quittung über beide Kennungen", () => {
+    expect(ungelesenJeAbsender([alt, neu, nurId], ICH)).toEqual({ "annie@josan.app": 2, "k-annie": 1 });
+    expect(zuMarkieren([alt, neu, nurId], ICH, ANNIE)).toEqual(["alt", "neu", "nurid"]);
+    const g = gelesenSetzen([alt, neu, nurId], ICH, ["alt", "nurid"]);
+    expect(g[0].readBy).toEqual(["annie@josan.app", "master@josan.local", "k-master"]);
+    expect(g[1]).toBe(neu);
+    expect(ungelesenJeAbsender(g, ICH)).toEqual({ "annie@josan.app": 1 });
+    expect(gelesenVom(g[2], { email: "master@josan.local", id: "k-master" })).toBe(true);
+    expect(gelesenVom(nurId, { email: "x@y.de", id: "k-annie" })).toBe(true);   // nur das Konto steht da
   });
 });
 

@@ -3044,9 +3044,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:54)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
    "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:54",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
    "eingabe": {
     "id": "dm-empf-lauf4-01",
     "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
@@ -3137,7 +3137,7 @@
      "grund": "D1",
      "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
      "ergebnis": "ok",
-     "erwartung": "D1 : rien ne refuse le second appel entre la relecture et l'écriture (l.55-56) ; la file du magasin (seriellesRepository) sérialise les deux appels, et le second relit l'état que le premier a écrit"
+     "erwartung": "D1 : rien ne refuse le second appel entre la relecture et l'écriture (l.58-59) ; la file du magasin (seriellesRepository) sérialise les deux appels, et le second relit l'état que le premier a écrit"
     },
     {
      "porte": "dispoNachrichtenRepository.aufgabeVermerken",
@@ -3183,9 +3183,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:54)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
    "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:54",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
    "eingabe": {
     "id": "dm-empf-lauf4-02",
     "aufgabeId": "<id de la seconde tâche>",
@@ -3200,11 +3200,11 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dispomsgs",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:56"
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:59"
      },
      {
       "was": "état final",
-      "wert": "les deux Empfehlungen portent chacune leur tâche : la seconde écriture, rejouée dans la file du magasin sur la liste fraîche (lies(), l.55), ne touche que SON message (aufgabeVermerkt, logic.js:279)"
+      "wert": "les deux Empfehlungen portent chacune leur tâche : la seconde écriture, rejouée dans la file du magasin sur la liste fraîche (lies(), l.58), ne touche que SON message (aufgabeVermerkt, logic.js:323)"
      }
     ]
    },
@@ -3230,16 +3230,16 @@
      "porte": "dispoNachrichtenRepository.aufgabeVermerken",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:56",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:59",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: state:dispomsgs",
-      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:56"
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:59"
      },
-     "endzustand": "les deux Empfehlungen portent chacune leur tâche : la seconde écriture, rejouée dans la file du magasin sur la liste fraîche (lies(), l.55), ne touche que SON message (aufgabeVermerkt, logic.js:279)"
+     "endzustand": "les deux Empfehlungen portent chacune leur tâche : la seconde écriture, rejouée dans la file du magasin sur la liste fraîche (lies(), l.58), ne touche que SON message (aufgabeVermerkt, logic.js:323)"
     }
    ],
    "deckt": [
@@ -3270,9 +3270,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:38)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
    "tor": "dispoNachrichtenRepository.gelesen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:38",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
    "eingabe": {
     "ich": "marek.wolf@josan.app",
     "ids": [
@@ -3338,7 +3338,7 @@
      "grund": "I0",
      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
      "ergebnis": "ok",
-     "erwartung": "I0 : un visa déjà posé n'est pas reposé (gelesenSetzen garde l'objet, l.41)"
+     "erwartung": "I0 : un visa déjà posé n'est pas reposé (gelesenSetzen garde l'objet, l.44)"
     },
     {
      "porte": "dispoNachrichtenRepository.gelesen",
@@ -3365,7 +3365,7 @@
      "grund": "D1",
      "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
      "ergebnis": "ok",
-     "erwartung": "D1 : le Gate Sweep ne voit pas de refus, mais le second appel n'écrit RIEN : rien n'a changé, la porte rend { gesetzt: false } avant sSet (l.41)"
+     "erwartung": "D1 : le Gate Sweep ne voit pas de refus, mais le second appel n'écrit RIEN : rien n'a changé, la porte rend { gesetzt: false } avant sSet (l.44)"
     },
     {
      "porte": "dispoNachrichtenRepository.gelesen",
@@ -3393,7 +3393,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : MON visa de lecture (readBy) sur les messages d'un fil de state:dispomsgs : les autres messages restent les mêmes objets (gelesenSetzen, logic.js:221) (dispoNachrichtenRepository.gelesen), passage du geste",
+   "text": "Marek Wolf : MON visa de lecture (readBy : mon adresse ET l'id de mon compte, 20261103140100) sur les messages d'un fil de state:dispomsgs : les autres messages restent les mêmes objets (gelesenSetzen, logic.js:261) (dispoNachrichtenRepository.gelesen), passage du geste",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.gelesen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule) »"
@@ -3408,9 +3408,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:38)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
    "tor": "dispoNachrichtenRepository.gelesen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:38",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
    "eingabe": {
     "ich": "annie@josan.app",
     "ids": [
@@ -3427,7 +3427,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dispomsgs",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:42"
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:45"
      },
      {
       "was": "état final",
@@ -3457,14 +3457,14 @@
      "porte": "dispoNachrichtenRepository.gelesen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:42",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:45",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: state:dispomsgs",
-      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:42"
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:45"
      },
      "endzustand": "les deux visas sont posés : le second, rejoué dans la file sur la liste fraîche, ajoute le sien sans effacer le premier"
     }
@@ -3539,7 +3539,7 @@
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "dispo_nachricht",
-     "bedingung": "seulement si le destinataire est connecté au moment de l'envoi (kontoIdVon, logic.js) ; sinon aucune cloche, le message attend non lu"
+     "bedingung": "l'id du compte vient de l'adressage (toIds, l'annuaire porte l'id) ; pour une entrée sans id, seulement si le destinataire est connecté (kontoIdVon, logic.js), sinon aucune cloche, le message attend non lu"
     }
    ],
    "kontrollen": [
@@ -3579,7 +3579,7 @@
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
-      "konto:<id d'Annie, lu dans le canal de présence>"
+      "konto:<id d'Annie, lu dans l'annuaire ou le canal de présence>"
      ]
     },
     {
@@ -3645,7 +3645,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : un message direct (Nachricht ou Empfehlung, avec pièce jointe et rapport à l'écran) AJOUTÉ à state:dispomsgs, puis une cloche SANS texte à konto:<id> du destinataire, l'identifiant du compte ne vient que du canal de présence (praesenzSpeicher.js) : un collègue non connecté trouve le message non lu à sa prochaine ouverture, sans cloche (dispoNachrichtenRepository.senden), passage du geste",
+   "text": "Marek Wolf : un message direct (Nachricht ou Empfehlung, avec pièce jointe et rapport à l'écran) AJOUTÉ à state:dispomsgs, adressé par l'id du compte quand l'annuaire la porte (toIds, state:dispoprofiles depuis 20261103140100 ; l'adresse reste dans `to` pour le Showroom), puis une cloche SANS texte à konto:<id> du destinataire, l'id vient de l'adressage, ou, pour une entrée sans id, du canal de présence (praesenzSpeicher.js) (dispoNachrichtenRepository.senden), passage du geste",
    "rezept": {
     "schirm": "msgs",
     "anker": [
@@ -3758,9 +3758,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:47)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
    "tor": "dispoNachrichtenRepository.uebernehmen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:47",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
    "eingabe": {
     "alt": [],
     "neu": [
@@ -3865,7 +3865,7 @@
      "grund": "D1",
      "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
      "ergebnis": "ok",
-     "erwartung": "D1 : la même différence rejouée ne change plus rien, la liste fusionnée égale celle du serveur et la porte n'écrit pas (l.50)"
+     "erwartung": "D1 : la même différence rejouée ne change plus rien, la liste fusionnée égale celle du serveur et la porte n'écrit pas (l.53)"
     },
     {
      "porte": "dispoNachrichtenRepository.uebernehmen",
@@ -3893,7 +3893,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la liste du Showroom (App.jsx setDispoMsgs) appliquée PAR DIFFÉRENCE à state:dispomsgs : seul le changement alt → neu (message ajouté, visas réunis, message retiré) passe sur la liste fraîche du serveur (nachrichtenZusammenfuehren, logic.js:239), plus jamais la liste entière d'une vieille image (dispoNachrichtenRepository.uebernehmen), passage du geste",
+   "text": "Marek Wolf : la liste du Showroom (App.jsx setDispoMsgs) appliquée PAR DIFFÉRENCE à state:dispomsgs : seul le changement alt → neu (message ajouté, visas réunis, message retiré) passe sur la liste fraîche du serveur (nachrichtenZusammenfuehren, logic.js:283), plus jamais la liste entière d'une vieille image (dispoNachrichtenRepository.uebernehmen), passage du geste",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.uebernehmen : ansicht « msgs », chemin « Mitteilungen › Showroom › un message posté »"
@@ -3908,9 +3908,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:47)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
    "tor": "dispoNachrichtenRepository.uebernehmen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:47",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
    "eingabe": {
     "alt": [],
     "neu": [
@@ -3939,11 +3939,11 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dispomsgs",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:50"
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:53"
      },
      {
       "was": "état final",
-      "wert": "les deux messages sont au serveur : la seconde différence s'applique à la liste que la première a écrite (l.48-50)"
+      "wert": "les deux messages sont au serveur : la seconde différence s'applique à la liste que la première a écrite (l.51-53)"
      }
     ]
    },
@@ -3969,16 +3969,16 @@
      "porte": "dispoNachrichtenRepository.uebernehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:50",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:53",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: state:dispomsgs",
-      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:50"
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:53"
      },
-     "endzustand": "les deux messages sont au serveur : la seconde différence s'applique à la liste que la première a écrite (l.48-50)"
+     "endzustand": "les deux messages sont au serveur : la seconde différence s'applique à la liste que la première a écrite (l.51-53)"
     }
    ],
    "deckt": [
@@ -27171,9 +27171,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:54)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
    "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:54",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
    "eingabe": {
     "id": "dm-empf-lauf4-01",
     "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
@@ -27240,9 +27240,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:38)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
    "tor": "dispoNachrichtenRepository.gelesen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:38",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
    "eingabe": {
     "ich": "marek.wolf@josan.app",
     "ids": [
@@ -27387,9 +27387,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:47)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
    "tor": "dispoNachrichtenRepository.uebernehmen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:47",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
    "eingabe": {
     "alt": [],
     "neu": [
@@ -47167,9 +47167,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:54)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
    "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:54",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
    "eingabe": {
     "id": "dm-empf-lauf4-01",
     "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
@@ -47236,9 +47236,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:38)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
    "tor": "dispoNachrichtenRepository.gelesen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:38",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
    "eingabe": {
     "ich": "marek.wolf@josan.app",
     "ids": [
@@ -47306,9 +47306,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:47)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
    "tor": "dispoNachrichtenRepository.uebernehmen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:47",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
    "eingabe": {
     "alt": [],
     "neu": [

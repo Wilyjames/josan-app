@@ -130,17 +130,17 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
   const alle = new Map();
   for (const p of Object.values(dispoProfiles || {})) {
     const m = em(p && p.email);
-    if (m) alle.set(m, { email: m, name: clean(p.name), drole: clean(p.drole) });
+    if (m) alle.set(m, { email: m, id: em(p.id || p.kontoId) || null, name: clean(p.name), drole: clean(p.drole) });
   }
   // Wer gerade da ist, aber (noch) kein Profil im Register hat, fehlt nicht.
-  for (const p of lebend.values()) if (!alle.has(p.email)) alle.set(p.email, { email: p.email, name: p.name, drole: "" });
+  for (const p of lebend.values()) if (!alle.has(p.email)) alle.set(p.email, { email: p.email, id: em(p.kontoId) || null, name: p.name, drole: "" });
   const online = [], offline = [];
   for (const k of alle.values()) {
     if (k.email === me) continue;
     const l = lebend.get(k.email);
     const z = zahl(merk[k.email]) || null;
     const zeile = { ...k, name: k.name || (l && l.name) || "", drole: k.drole || "",
-      online: !!l, seit: l ? l.seit : null, zuletzt: z, ungelesen: zahl(ungelesen[k.email]) };
+      online: !!l, seit: l ? l.seit : null, zuletzt: z, ungelesen: zahl(ungelesen[k.email]) + (k.id ? zahl(ungelesen[k.id]) : 0) };
     (l ? online : offline).push(zeile);
   }
   online.push(...ohneAdresse);
@@ -153,13 +153,35 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
 //  ② NACHRICHTEN
 // ------------------------------------------------------------
 const liste = (x) => (Array.isArray(x) ? x : []);
-const empfaenger = (m) => [...liste(m && m.to), ...liste(m && m.cc)].map(em).filter(Boolean);
+/** Die Kennungen einer Person : « email » oder { email, id } — die id (Konto,
+ *  profiles.id, aus state:dispoprofiles seit 20261103140100) ZUERST gemeint,
+ *  die Adresse für alles, was vorher geschrieben wurde. Kleinbuchstaben. */
+export function kennungen(x) {
+  if (!x) return [];
+  if (typeof x !== "object") return [em(x)].filter(Boolean);
+  return [...new Set([em(x.id || x.kontoId), em(x.email)].filter(Boolean))];
+}
+const absender = (m) => [em(m && m.fromId), em(m && m.from)].filter(Boolean);
+const empfaenger = (m) => [...liste(m && m.toIds), ...liste(m && m.to), ...liste(m && m.cc)].map(em).filter(Boolean);
+const trifft = (werte, wer) => wer.some((k) => werte.includes(k));
+/** Eine Liste von Empfängern (Adressen oder { email, id }) → { to, toIds }. */
+const adressieren = (an) => {
+  const to = [], toIds = [];
+  for (const x of (Array.isArray(an) ? an : [an])) {
+    if (x && typeof x === "object") {
+      const id = em(x.id || x.kontoId), mail = em(x.email);
+      if (id && !toIds.includes(id)) toIds.push(id);
+      if (mail && !to.includes(mail)) to.push(mail);   // die Adresse bleibt : der Showroom (App.jsx) liest nur sie
+    } else if (em(x) && !to.includes(em(x))) to.push(em(x));
+  }
+  return { to, toIds };
+};
 
 /** Der Fehler einer Nachricht, oder null. */
 export function nachrichtFehler(n) {
   const x = n || {};
-  if (!em(x.from)) return "Kein Absender";
-  if (!liste(x.to).map(em).filter(Boolean).length) return "Empfänger wählen";
+  if (!em(x.from) && !em(x.fromId)) return "Kein Absender";
+  if (![...liste(x.to), ...liste(x.toIds)].map(em).filter(Boolean).length) return "Empfänger wählen";
   if (x.art && !NACHRICHT_ARTEN.includes(x.art)) return "Unbekannte Art";
   if (x.art === "empfehlung" && !clean(x.titel)) return "Titel der Empfehlung fehlt";
   if (!clean(x.text) && !clean(x.dateiId)) return "Nachricht eingeben";
@@ -167,15 +189,21 @@ export function nachrichtFehler(n) {
   return null;
 }
 
-/** Eine neue Direktnachricht in der Form der Liste. Wirft bei Fehler. */
+/** Eine neue Direktnachricht in der Form der Liste. Wirft bei Fehler.
+ *  `von` / `an` : Adresse oder { email, id } — mit id wird über das Konto
+ *  adressiert (fromId, toIds), die Adresse bleibt daneben (alte Leser). */
 export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "nachricht", titel = "",
   dateiId = null, dateiName = null, bezug = null, ts = null } = {}) {
+  const ich = von && typeof von === "object" ? von : { email: von };
+  const { to, toIds } = adressieren(an);
   const roh = {
     id: clean(id) || ("dm-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8)),
-    from: clean(von), fromName: clean(vonName),
-    to: (Array.isArray(an) ? an : [an]).map(em).filter(Boolean), cc: [],
-    text: clean(text), ts: ts || new Date().toISOString(), readBy: [em(von)],
+    from: clean(ich.email), fromName: clean(vonName),
+    to, cc: [],
+    text: clean(text), ts: ts || new Date().toISOString(), readBy: kennungen(ich).reverse(),
   };
+  if (em(ich.id || ich.kontoId)) roh.fromId = em(ich.id || ich.kontoId);
+  if (toIds.length) roh.toIds = toIds;
   if (art && art !== "nachricht") roh.art = art;
   if (clean(titel)) roh.titel = clean(titel).slice(0, TITEL_MAX);
   if (clean(dateiId)) { roh.dateiId = clean(dateiId); roh.dateiName = clean(dateiName) || "Datei"; }
@@ -185,13 +213,18 @@ export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "na
   return roh;
 }
 
-/** Ist diese Nachricht ein Gespräch zwischen a und b (in beide Richtungen) ? */
+/** Ist diese Nachricht ein Gespräch zwischen a und b (in beide Richtungen) ?
+ *  a, b : Adresse oder { email, id } — eine alte Nachricht (nur Adressen) und
+ *  eine neue (über das Konto) gehören in DENSELBEN Faden. */
 export function zwischen(m, a, b) {
-  const x = em(a), y = em(b);
-  if (!m || !x || !y || x === y) return false;
-  const von = em(m.from);
-  return (von === x && empfaenger(m).includes(y)) || (von === y && empfaenger(m).includes(x));
+  const x = kennungen(a), y = kennungen(b);
+  if (!m || !x.length || !y.length || trifft(x, y)) return false;
+  const von = absender(m), an = empfaenger(m);
+  return (trifft(von, x) && trifft(an, y)) || (trifft(von, y) && trifft(an, x));
 }
+
+/** Kommt diese Nachricht von dieser Person (Adresse oder Konto) ? */
+export function istVon(m, wer) { return !!m && trifft(absender(m), kennungen(wer)); }
 
 /** Der Faden zwischen mir und dem Kollegen — älteste oben, neueste unten. */
 export function faden(msgs, ich, kollege) {
@@ -201,34 +234,44 @@ export function faden(msgs, ich, kollege) {
 
 /** Ungelesen : an mich (An oder CC), nicht von mir, mein Vermerk fehlt. */
 export function istUngelesen(m, ich) {
-  const me = em(ich);
-  return !!m && !!me && em(m.from) !== me && empfaenger(m).includes(me)
-    && !liste(m.readBy).map(em).includes(me);
+  const me = kennungen(ich);
+  return !!m && me.length > 0 && !trifft(absender(m), me) && trifft(empfaenger(m), me)
+    && !trifft(liste(m.readBy).map(em), me);
 }
 
-/** Je Absender die Zahl meiner ungelesenen Nachrichten. */
+/** Je Absender (Adresse) die Zahl meiner ungelesenen Nachrichten. */
 export function ungelesenJeAbsender(msgs, ich) {
   const aus = {};
-  for (const m of liste(msgs)) if (istUngelesen(m, ich)) aus[em(m.from)] = (aus[em(m.from)] || 0) + 1;
+  for (const m of liste(msgs)) {
+    if (!istUngelesen(m, ich)) continue;
+    const k = em(m.from) || em(m.fromId);
+    aus[k] = (aus[k] || 0) + 1;
+  }
   return aus;
 }
 
 /** Die Ids, die beim Öffnen des Fadens als gelesen gelten. */
 export function zuMarkieren(msgs, ich, kollege) {
-  return faden(msgs, ich, kollege).filter((m) => em(m.from) === em(kollege) && istUngelesen(m, ich)).map((m) => m.id);
+  const k = kennungen(kollege);
+  return faden(msgs, ich, kollege).filter((m) => trifft(absender(m), k) && istUngelesen(m, ich)).map((m) => m.id);
 }
 
-/** Mein Vermerk auf genau diesen Ids — die anderen bleiben dieselben Objekte. */
+/** Mein Vermerk auf genau diesen Ids — die anderen bleiben dieselben Objekte.
+ *  Vermerkt werden Adresse UND Konto (der Showroom liest die Adresse). */
 export function gelesenSetzen(msgs, ich, ids) {
-  const me = em(ich);
+  const me = kennungen(ich).reverse();
   const set = new Set(liste(ids));
-  return liste(msgs).map((m) => (m && set.has(m.id) && !liste(m.readBy).map(em).includes(me)
-    ? { ...m, readBy: [...liste(m.readBy), me] } : m));
+  return liste(msgs).map((m) => {
+    if (!m || !set.has(m.id)) return m;
+    const da = liste(m.readBy).map(em);
+    const fehlt = me.filter((k) => !da.includes(k));
+    return fehlt.length ? { ...m, readBy: [...liste(m.readBy), ...fehlt] } : m;
+  });
 }
 
 /** Gelesen-Quittung für MEINE Nachricht an den Kollegen. */
 export function gelesenVom(m, kollege) {
-  return !!m && liste(m.readBy).map(em).includes(em(kollege));
+  return !!m && trifft(liste(m.readBy).map(em), kennungen(kollege));
 }
 
 // ------------------------------------------------------------

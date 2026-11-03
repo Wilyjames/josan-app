@@ -12,6 +12,9 @@
     "trigger:app_state.trg_96_kv_lese_form_weg": "Mesuré 03.11.2026 (manifeste Production remesuré après 20261102180200) : MÊMES 122 clés des deux côtés, seul l'ORDRE du tableau WHEN diffère — la liste est triée à la création, PGlite trie en collation C, la Production en en_US (« state:unterkunft:elmarke » avant/après « state:unterkunft_… »). « key = ANY (…) » ne dépend pas de l'ordre : aucun effet."
   },
   "ausstehend": {
+    "20261103140100": [
+      "koerper:dispo_verzeichnis_folgen()"
+    ],
     "20261103140000": [
       "funktion:dispo_praesenz_kanal_darf()",
       "koerper:dispo_praesenz_kanal_darf()"

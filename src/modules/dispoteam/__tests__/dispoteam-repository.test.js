@@ -65,6 +65,16 @@ describe("Nachrichten-Magazin", () => {
     const l = await dispoNachrichtenRepository.gelesen("thierry@josan.app", ["g1"]);
     expect(l.liste.find((m) => m.id === "g1").readBy).toEqual(["annie@josan.app", "thierry@josan.app"]);
   });
+  it("über das Konto adressiert : die Glocke geht an konto:<id>, auch wenn der Empfänger nicht verbunden ist", async () => {
+    const r = await dispoNachrichtenRepository.senden({ id: "k1", von: { email: "annie@josan.app", kontoId: "k-annie" }, vonName: "Annie",
+      an: [{ email: "medard@josan.app", id: "k-medard" }], text: "per Konto" });
+    expect(r.glocke).toBe(true);
+    expect(r.nachricht).toMatchObject({ to: ["medard@josan.app"], toIds: ["k-medard"], fromId: "k-annie" });
+    const g = (await notificationsRepository.list({ art: "dispo", drole: "lohn", kontoId: "k-medard" })).find((n) => n.id === "dm:k1:konto:k-medard");
+    expect(g).toBeTruthy();
+    const l = await dispoNachrichtenRepository.gelesen({ email: "medard@josan.app", kontoId: "k-medard" }, ["k1"]);
+    expect(l.liste.find((m) => m.id === "k1").readBy).toEqual(["annie@josan.app", "k-annie", "medard@josan.app", "k-medard"]);
+  });
   it("Empfehlung → Aufgabe über koordinationRepository, einmal je Empfehlung, vermerkt", async () => {
     const { nachricht } = await dispoNachrichtenRepository.senden({ id: "e1", von: "annie@josan.app", vonName: "Annie", an: "thierry@josan.app",
       art: "empfehlung", titel: "Plan KW45 prüfen", text: "Freitag ist dünn.", bezug: { view: "plan", titel: "Einsatzplanung" } });

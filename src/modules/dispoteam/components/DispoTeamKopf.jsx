@@ -30,7 +30,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     window.addEventListener(OEFFNEN_EREIGNIS, f);
     return () => window.removeEventListener(OEFFNEN_EREIGNIS, f);
   }, []);
-  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, email), [dispoMsgs, email]);
+  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
   const summe = Object.values(ungelesen).reduce((a, b) => a + b, 0);
   const zu = useCallback(() => setOffen(null), []);

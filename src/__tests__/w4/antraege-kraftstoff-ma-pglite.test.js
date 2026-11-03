@@ -270,14 +270,15 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     expect(await eigen(MA1, "state:dispoprofiles")).toBeNull();
     expect((await fehler(schreibt(MA1, "state:dispoprofiles", {}, null)))?.code).toBe("42501");
     const tl = await eigen(DU.teamleiter, "state:dispoprofiles");
-    expect(tl.value["teamleiter@w4m.test"]).toEqual(PROFILE["teamleiter@w4m.test"]);
-    expect(tl.value["lohn@w4m.test"]).toEqual({ email: "lohn@w4m.test", drole: "lohn", name: "Lars" });
+    // 03.11.2026 (20261103140100) : chaque entrée porte aussi l'id du compte (clé du canal de présence)
+    expect(tl.value["teamleiter@w4m.test"]).toEqual({ ...PROFILE["teamleiter@w4m.test"], id: DU.teamleiter });
+    expect(tl.value["lohn@w4m.test"]).toEqual({ email: "lohn@w4m.test", drole: "lohn", name: "Lars", id: DU.lohn });
     // KontoView : son tel change, celui des autres reste
     tl.value["teamleiter@w4m.test"].tel = "T-TL2";
     await schreibt(DU.teamleiter, "state:dispoprofiles", tl.value, tl.version);
     const s = await voll("state:dispoprofiles");
     expect(s["teamleiter@w4m.test"].tel).toBe("T-TL2");
-    expect(s["lohn@w4m.test"]).toEqual(PROFILE["lohn@w4m.test"]);
+    expect(s["lohn@w4m.test"]).toEqual({ ...PROFILE["lohn@w4m.test"], id: DU.lohn });
   });
 
   it("⑥ kv_tabellen_lesen juge par app_state_lesbar (les lignes armées le suivent)", async () => {

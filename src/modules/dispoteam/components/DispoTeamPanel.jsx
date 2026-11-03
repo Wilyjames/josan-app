@@ -15,7 +15,7 @@ import { dispoNachrichtenRepository } from "../repository.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
 import {
-  teamListe, faden, zuMarkieren, ungelesenJeAbsender, gelesenVom, empfehlungAlsAufgabe,
+  teamListe, faden, zuMarkieren, ungelesenJeAbsender, gelesenVom, istVon, empfehlungAlsAufgabe,
   zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
 } from "../logic.js";
 
@@ -83,7 +83,7 @@ function Blase({ m, mein, kollege, onVorschau, onAufgabe, onBezug, busy }) {
 }
 
 function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurueck }) {
-  const msgs = useMemo(() => faden(dispoMsgs, ich.email, kollege.email), [dispoMsgs, ich.email, kollege.email]);
+  const msgs = useMemo(() => faden(dispoMsgs, ich, kollege), [dispoMsgs, ich, kollege]);
   const [art, setArt] = useState("nachricht");
   const [text, setText] = useState("");
   const [titel, setTitel] = useState("");
@@ -99,12 +99,12 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
   const markiert = useRef(new Set());
 
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen.
-  const offen = zuMarkieren(dispoMsgs, ich.email, kollege.email).filter((id) => !markiert.current.has(id));
+  const offen = zuMarkieren(dispoMsgs, ich, kollege).filter((id) => !markiert.current.has(id));
   const offenSchluessel = offen.join(",");
   useEffect(() => {
     if (!offen.length) return;
     offen.forEach((id) => markiert.current.add(id));
-    dispoNachrichtenRepository.gelesen(ich.email, offen)
+    dispoNachrichtenRepository.gelesen({ email: ich.email, kontoId: ich.kontoId }, offen)
       .then((r) => { if (r && r.liste) onListe(r.liste); })
       .catch((e) => { offen.forEach((id) => markiert.current.delete(id)); console.warn("[dispoteam] gelesen", e); });
   }, [offenSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -125,7 +125,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
         dateiName = pf.name || datei.name;
       }
       const r = await dispoNachrichtenRepository.senden({
-        id: neueId(), von: ich.email, vonName: ich.name, an: [kollege.email], text: t, art,
+        id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: [{ email: kollege.email, id: kollege.id }], text: t, art,
         titel: art === "empfehlung" ? titel : "", dateiId, dateiName,
         bezug: art === "empfehlung" && mitBezug && bezug && bezug.view ? bezug : null,
       });
@@ -172,7 +172,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
           <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>
           <p>{tt("Schreib das erste Wort, schick eine Datei oder gib eine Empfehlung — nur ihr beide seht dieses Gespräch.")}</p>
         </div>}
-        {msgs.map((m) => <Blase key={m.id} m={m} mein={em(m.from) === em(ich.email)} kollege={kollege.email}
+        {msgs.map((m) => <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege}
           onVorschau={setVorschau} onAufgabe={aufgabe} onBezug={onBezug} busy={busy} />)}
         <div ref={endeRef} />
       </div>
@@ -204,7 +204,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
 const NIEMAND = Object.freeze({ email: "", name: "", drole: "" });
 const nichts = () => {};
 export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go }) {
-  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich.email), [dispoMsgs, ich.email]);
+  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
   const [gewaehlt, setGewaehlt] = useState(em(start));
   useEffect(() => { if (start) setGewaehlt(em(start)); }, [start]);

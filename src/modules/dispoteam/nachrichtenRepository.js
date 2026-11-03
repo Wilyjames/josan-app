@@ -9,16 +9,16 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { praesenzJetzt } from "./praesenzSpeicher.js";
 import {
   NACHRICHTEN_KEY, kontoIdVon, nachrichtBauen, gelesenSetzen, nachrichtenZusammenfuehren,
-  aufgabeVermerkt, dmGlocke, em,
+  aufgabeVermerkt, dmGlocke,
 } from "./logic.js";
 
 const lies = async () => { const l = await sGet(NACHRICHTEN_KEY, []); return Array.isArray(l) ? l : []; };
 
 const _nachrichtenRoh = {
   /** Eine neue Direktnachricht (Nachricht oder Empfehlung) anhängen, dann die
-   *  Glocke an das Konto des Empfängers — das Konto kennt nur der Kanal der
-   *  Präsenz (praesenzSpeicher.js) : wer gerade nicht verbunden ist, findet die
-   *  Nachricht beim nächsten Öffnen ungelesen vor. Rendet { nachricht, liste, glocke }. */
+   *  Glocke an das Konto des Empfängers — aus der Adressierung (toIds) oder,
+   *  für einen Eintrag ohne id, aus dem Kanal der Präsenz (praesenzSpeicher.js).
+   *  Rendet { nachricht, liste, glocke }. */
   async senden(eingabe) {
     const m = nachrichtBauen(eingabe);
     const alt = await lies();
@@ -26,18 +26,21 @@ const _nachrichtenRoh = {
     if (liste !== alt) await sSet(NACHRICHTEN_KEY, liste);
     let glocke = false;
     try {
+      // Über das Konto adressiert (toIds, aus state:dispoprofiles) : die Glocke
+      // findet den Empfänger auch, wenn er gerade nicht verbunden ist.
       const praesenz = praesenzJetzt();
-      for (const an of m.to) {
-        const n = dmGlocke(m, kontoIdVon(praesenz, an));
+      const konten = new Set([...(m.toIds || []), ...m.to.map((an) => kontoIdVon(praesenz, an))].filter(Boolean));
+      for (const konto of konten) {
+        const n = dmGlocke(m, konto);
         if (n) { await notificationsRepository.sende(n); glocke = true; }
       }
     } catch (e) { console.warn("[dispoteam] Glocke", e); }   // die Glocke ist best-effort : die Nachricht steht
     return { nachricht: m, liste, glocke };
   },
-  /** Meinen gelesen-Vermerk auf diese Ids setzen. */
+  /** Meinen gelesen-Vermerk auf diese Ids setzen. `ich` : Adresse oder { email, id }. */
   async gelesen(ich, ids) {
     const alt = await lies();
-    const neu = gelesenSetzen(alt, em(ich), ids);
+    const neu = gelesenSetzen(alt, ich, ids);
     if (neu.every((m, i) => m === alt[i])) return { gesetzt: false, liste: alt };
     await sSet(NACHRICHTEN_KEY, neu);
     return { gesetzt: true, liste: neu };

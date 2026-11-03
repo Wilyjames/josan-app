@@ -18,7 +18,7 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
   const z = zentraleBand(view, nav);
   const email = em(account && account.email);
   const praesenz = useDispoPraesenz();
-  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, email), [dispoMsgs, email]);
+  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, { email, kontoId: (account && account.id) || "" }), [dispoMsgs, email, account]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
   if (!z || z.id !== "kommunikation" || !email) return null;
   return (
