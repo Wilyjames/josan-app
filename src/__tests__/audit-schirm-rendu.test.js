@@ -612,7 +612,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "smart/Herkunft",
       "smart/JosanBand",
       "smart/JosanKnopf",
-      "smart/Lage", "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
+      "smart/Lage", "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */ "notifications/PushEinladung", /* 03.11.2026 (design/lage-real, nachgetragen) : die Einladung zu den Benachrichtigungen schweigt ohne bereites Gerät (kein Push-Support, schon abonniert oder « Später ») ; gemalt in src/__tests__/hotfix-0311/push-einladung. Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.

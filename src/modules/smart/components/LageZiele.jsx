@@ -17,13 +17,14 @@ import { tt } from "../../../i18n.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import { lageZieleVon } from "../lageZiele.js";
 import { zielStatusInfo } from "../../koordination/logic.js";
+import StartIcon from "./StartIcon.jsx";   // design/lage-real : Strich-Icon statt Emoji
 
 export function LageZieleTafel({ ziele, drole, onGehZu = null, anker }) {
   const offen = lageZieleVon(ziele, drole, anker);
   if (!offen.length) return null;
   return (
-    <section className="lage-auftraege" data-anker="lage.ziele" aria-label={tt("Deine Ziele")}>
-      <h3 className="lage-h">🎯 {tt("Deine Ziele")} ({offen.length})</h3>
+    <section className="lage-auftraege sx-ziele" data-anker="lage.ziele" aria-label={tt("Deine Ziele")}>
+      <h3 className="lage-h"><StartIcon name="ziel" />{tt("Deine Ziele")} <span className="sx-zaehler">{offen.length}</span></h3>
       <ul className="lage-ziele-liste">
         {offen.slice(0, 5).map((z) => {
           const st = zielStatusInfo(z.status);

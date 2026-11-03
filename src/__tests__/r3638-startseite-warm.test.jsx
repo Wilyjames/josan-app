@@ -85,13 +85,15 @@ describe("② der Kompass ist keine Wand mehr : eingeklappt, mit Zähler", () =>
     expect(details).toContain('data-anker="lage.kompass"');
     expect(HTML).toContain(`data-anker="start.aufgaben.zahl">${n}<`);
   });
-  it("vor « Alle Aufgaben » stehen genau die drei dringendsten, in der Reihenfolge des Kompass", () => {
+  // design/lage-real (03.11., Inhaber : « des chiffres qui ne veulent rien dire dans le concret ») : vor « Alle Aufgaben »
+  // stehen die Aufgaben NACH ART gebündelt (eine Zeile je Regel, mit ihrer Zahl und
+  // der Tür der ersten) — keine Einzelkarte des Kompass doppelt.
+  it("vor « Alle Aufgaben » steht je Regel eine Zeile mit Tür, keine Kompass-Karte doppelt", () => {
     const k = LAGE().kompass;
     const vorher = HTML.slice(0, HTML.indexOf('data-anker="start.alle"'));
     expect(anzahl(vorher, 'data-anker="kompass-aufgabe"')).toBe(0);
-    const ids = [...vorher.matchAll(/data-anker="start\.dringend" data-entscheidung="([^"]+)"/g)].map((m) => m[1]);
-    expect(ids).toEqual(k.aufgaben.slice(0, 3).map((a) => a.id));
-    expect(anzahl(vorher, 'data-anker="start.dringend.oeffnen"')).toBe(3);
+    const regeln = [...new Set(k.aufgaben.map((a) => a.regel))];
+    expect(anzahl(vorher, 'data-anker="start.dringend.oeffnen"')).toBe(Math.min(5, regeln.length));
   });
 });
 
@@ -111,22 +113,24 @@ describe("③ alle Aktionen bleiben erreichbar, aufgeklappt", () => {
 });
 
 describe("④ die Kacheln : nur was der Kompass schon zählt, jede mit Tür", () => {
-  it("höchstens vier Kacheln, je Regel gezählt, die Summe nie größer als die Aufgaben", () => {
+  // design/lage-real (03.11., Inhaber : « des chiffres qui ne veulent rien dire dans le concret ») : die Zeilen nach Art
+  // (höchstens fünf) stehen IN der Karte « Deine Aufgaben ».
+  it("höchstens fünf Zeilen nach Art, je Regel gezählt, die Summe nie größer als die Aufgaben", () => {
     const k = LAGE().kompass;
     const kacheln = [...HTML.matchAll(/data-anker="start\.kachel" data-regel="([^"]+)"/g)].map((m) => m[1]);
     expect(kacheln.length).toBeGreaterThan(0);
-    expect(kacheln.length).toBeLessThanOrEqual(4);
+    expect(kacheln.length).toBeLessThanOrEqual(5);
     for (const r of kacheln) {
       const soll = k.aufgaben.filter((a) => a.regel === r).length;
       expect(soll, r).toBeGreaterThan(0);
       const stueck = HTML.slice(HTML.indexOf(`data-regel="${r}"`), HTML.indexOf("</button>", HTML.indexOf(`data-regel="${r}"`)));
-      expect(stueck, r).toContain(`class="start-kachel-n">${soll}<`);
+      expect(stueck, r).toContain(`start-kachel-n">${soll}<`);
     }
-    expect(HTML.indexOf('data-anker="start.kacheln"')).toBeLessThan(HTML.indexOf('data-anker="start.aufgaben"'));
+    expect(HTML.indexOf('data-anker="start.kacheln"')).toBeGreaterThan(HTML.indexOf('data-anker="start.aufgaben"'));
   });
   it("ohne Tür (onGehZu) keine Knöpfe : Kachel und Zeile werden nicht zum toten Geste", () => {
     const ohne = rendu(Lage, { lage: LAGE(), drole: "master", jetzt: JETZT });
-    expect(ohne).not.toContain('<button type="button" class="start-kachel');
+    expect(ohne).not.toContain('<button type="button" class="sx-tun-zeile');
     expect(ohne).not.toContain('data-anker="start.dringend.oeffnen"');
   });
 });
@@ -167,18 +171,21 @@ const TABELLE = LAGE_DIMENSIONEN.map((id) => ({ id, wort: id, ic: "◆", satz: "
 describe("⑥ MA-Heute : dieselbe Wärme — Begrüßung, nächste Schicht, was heute offen ist", () => {
   const lage = lageMitarbeiter({ data: DATA, person: { name: MA, maId: "" }, jetzt: DIENSTAG, welt: null, dossiers: [], auftraege: [] });
   it("die Lage nennt die nächste Schicht, die nextShifts schon gelesen hat", () => {
-    expect(lage.naechste).toEqual({ baustelle: ORT, tag: "2026-10-08", uhrzeit: "22:00-06:00" });
+    // design/lage-real : dazu Beginn/Ende und ob sie bestätigt ist (für den Countdown).
+    expect(lage.naechste).toMatchObject({ baustelle: ORT, tag: "2026-10-08", uhrzeit: "22:00-06:00", von: "22:00", bis: "06:00" });
+    expect(new Date(lage.naechste.ende) - new Date(lage.naechste.start)).toBe(8 * 3600e3);
     const ohnePlan = lageMitarbeiter({ data: null, person: { name: MA, maId: "" }, jetzt: DIENSTAG });
     expect(ohnePlan.naechste).toBe(null);
   });
   it("über « Deine Lage » steht die Begrüßung mit Vorname, Datum und der nächsten Schicht als Tür zum Plan", () => {
     const html = rendu(LageMitarbeiter, { lage, dimensionen: TABELLE, name: MA, jetzt: DIENSTAG, onPlan: () => {} });
     expect(html).toContain('data-anker="start.ma"');
-    expect(html).toContain("Schön, dass du da bist, Erika");
+    // design/lage-real : der Gruß der Tageszeit (wie die Dispo), die Zeit als von–bis.
+    expect(html).toContain("Guten Morgen, Erika");
     expect(html).toContain("Oktober");
-    expect(html).toContain('<button type="button" class="start-kachel start-naechste" data-anker="start.ma.naechste"');
+    expect(html).toContain('<button type="button" class="sx-karte sx-held" data-anker="start.ma.naechste"');
     expect(html).toContain(ORT);
-    expect(html).toContain("22:00-06:00");
+    expect(html).toContain("22:00–06:00");
     expect(html).toContain('data-anker="start.ma.heute"');
     expect(html.indexOf('data-anker="start.ma"')).toBeLessThan(html.indexOf('data-anker="lage-ma"'));
     expect(anzahl(html, 'data-anker="lage-ma-horizont"'), "Deine Lage bleibt ganz").toBe(3);
