@@ -332,21 +332,37 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_gk    text;
-  v_regel text;
+  v_gk     text;
+  v_regel  text;
+  v_claims text;
+  v_merk   text;
+  v_ma     boolean;
 begin
   -- AUS (défaut) : muet — lesbar juge comme avant.
   if not coalesce((select s.lesen_scharf from public.app_state_ma_schalter s limit 1), false) then return null; end if;
-  if not public.app_state_ma_sitzung() then return null; end if;
+  -- PERF (mesure S1) : la règle d'abord — « teil » est muet pour tous, sans juger la session.
   v_gk := public.app_state_grundschluessel(p_key);
   select l.regel into v_regel from public.app_state_ma_leseliste l
    where l.muster = v_gk
       or (right(l.muster, 1) = '*' and left(v_gk, length(l.muster) - 1) = left(l.muster, length(l.muster) - 1))
    order by (l.muster = v_gk) desc, length(l.muster) desc
    limit 1;
+  if v_regel = 'teil' then return null; end if;
+  -- PERF (mesure S1) : app_state_ma_sitzung() une fois par transaction (une requête PostgREST), pas une
+  -- par ligne. Le souvenir est local à la transaction et lié aux claims mot pour mot : d'autres claims,
+  -- un autre souvenir. Seul du SQL de la même session peut poser ce réglage (PostgREST ne pose que
+  -- request.*) ; il est effacé en fin de transaction.
+  v_claims := coalesce(current_setting('request.jwt.claims', true), '');
+  v_merk := coalesce(current_setting('app_state.s1_ma_sitzung', true), '');
+  if v_merk = v_claims || '#t' then v_ma := true;
+  elsif v_merk = v_claims || '#f' then v_ma := false;
+  else
+    v_ma := public.app_state_ma_sitzung();
+    perform set_config('app_state.s1_ma_sitzung', v_claims || case when v_ma then '#t' else '#f' end, true);
+  end if;
+  if not v_ma then return null; end if;
   if v_regel = 'zu' then return false; end if;
   if v_regel = 'offen' then return true; end if;
-  if v_regel = 'teil' then return null; end if;
   -- participant / sa pièce : null — les urteile d'aujourd'hui (Lesematrix, fichiers de santé…) jugent
   -- encore ; sinon : non.
   if v_regel = 'beteiligt' then return case when public.app_state_ma_lese_beteiligt(p_key) then null else false end; end if;
