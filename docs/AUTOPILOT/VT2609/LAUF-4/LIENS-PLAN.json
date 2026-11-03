@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-03T10:55:30.267Z",
+ "erzeugtAm": "2026-11-03T11:16:34.951Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 6161,
+  "liens": 6162,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7467,
   "gestesPorteurs": 5547,
-  "liensOuverts": 6161,
+  "liensOuverts": 6162,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -59236,6 +59236,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -62046,6 +62047,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -63394,6 +63396,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -63523,6 +63526,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -67299,6 +67303,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -69432,6 +69437,7 @@
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>tabelle:rechte_katalog",
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
+    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:app_state",
     "unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -95075,6 +95081,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -100196,6 +100203,7 @@
     "unterkunftEntscheidungRepository.kandidatHinzufuegen>tabelle:rechte_katalog",
     "unterkunftEntscheidungRepository.kandidatHinzufuegen>tabelle:role_permissions",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
+    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:app_state",
     "unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -110161,6 +110169,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state",
       "lien:unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
@@ -113283,6 +113292,7 @@
     "unterkunftEntscheidungRepository.schrittSetzen>tabelle:rechte_katalog",
     "unterkunftEntscheidungRepository.schrittSetzen>tabelle:role_permissions",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
+    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:app_state",
     "unterkunftRegelnRepository.setzen>tabelle:app_state_ma_dateiautor",
