@@ -43,7 +43,7 @@ describe("Zentralen", () => {
     expect(zentraleVon("fzkosten").id).toBe("fuhrpark");
   });
   it("les Zentralen demandées existent", () => {
-    for (const id of ["kraftstoff", "unterkunft", "lohn", "statistik", "fuhrpark", "kommunikation", "qualitaet", "koordination"])
+    for (const id of ["kraftstoff", "unterkunft", "lohn", "statistik", "fuhrpark", "kommunikation", "qualitaet", "koordination", "planung", "protokoll"])
       expect(ZENTRALEN.some((z) => z.id === id), id).toBe(true);
   });
   it("la bande suit les droits du menu", () => {

@@ -58,6 +58,25 @@ export const ZENTRALEN = Object.freeze([
     glieder: [
       { view: "fahrgemeinschaft", unter: "Fahrgemeinschaften vorschlagen und bestätigen." },
     ] },
+  // Inhaber 03.11 : « voilà 2 nouvelles Zentralen » — PLANUNG et PROTOKOLL.
+  // Les Leistungsnachweise restent hors de la Planung : c'est le module du
+  // profil LN-Management (son écran d'accueil), une autre Zentrale.
+  { id: "planung", ic: "🗓", titel: "Planung-Zentrale", eigner: "einsatzleiter",
+    satz: "Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation.",
+    glieder: [
+      { view: "plan", unter: "Die Woche planen: Baustellen, Teams, Schichten." },
+      { view: "quartal", unter: "Mehrere Wochen auf einen Blick." },
+      { view: "bilanz", unter: "Was die Woche ergeben hat." },
+      { view: "postfach", unter: "Alles, was je Baustelle eingeht." },
+      { view: "datencenter", unter: "Alle Dateien und Nachweise der Baustellen." },
+      { view: "notation", unter: "Notationen und Stellungnahmen." },
+    ] },
+  { id: "protokoll", ic: "📜", titel: "Protokoll-Zentrale", eigner: "teamleiter",
+    satz: "Die Dokumentation jeder Abteilung und der Verlauf: wer hat was getan.",
+    glieder: [
+      { view: "dokumentation", unter: "Die Dokumentation zum Herunterladen." },
+      { view: "verlauf", unter: "Wer hat was getan — die ganze App." },
+    ] },
   { id: "material", ic: "📦", titel: "Material-Zentrale", eigner: "material", band: false,
     satz: "Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung.",
     glieder: [
