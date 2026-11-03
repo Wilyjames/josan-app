@@ -25,12 +25,12 @@ export const ZENTRALEN = Object.freeze([
   // travaille que dans `fuel` : sa Zentrale est À L'INTÉRIEUR du module
   // (KraftstoffLeitstand : Kopf + Bereiche de ses onglets) ; la bande ne
   // s'affiche donc pas (un seul module). Fahrten et Kfz-Kosten restent au Fuhrpark.
-  { id: "kraftstoff", ic: "⛽", linie: "fuel", titel: "Kraftstoff-Zentrale", eigner: "kraftstoff",
+  { id: "kraftstoff", ic: "⛽", linie: "fuel", titel: "Kraftstoff", eigner: "kraftstoff", einzeln: true,
     satz: "Tankanfragen, Belege, Rückzahlungen, Verbrauch.",
     glieder: [
       { view: "fuel", unter: "Anfragen, Belege & Konten, Zuordnung, Rückzahlungen, Verbrauch, Bericht." },
     ] },
-  { id: "fuhrpark", ic: "🚐", linie: "truck", titel: "Fuhrpark-Zentrale", eigner: "fuhrpark",
+  { id: "fuhrpark", ic: "🚐", linie: "truck", titel: "Fuhrpark", eigner: "fuhrpark",
     satz: "Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort.",
     glieder: [
       { view: "fzliste", unter: "Alle Fahrzeuge, Status und Stammdaten." },
@@ -48,12 +48,12 @@ export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : Unterkunft et Fahrgemeinschaft sont DEUX profils. Chacun
   // a sa Zentrale ; celle de l'Unterkunft est dans son module
   // (UnterkunftBereich : Kopf + Bereiche), la bande ne s'affiche pas.
-  { id: "unterkunft", ic: "🏠", linie: "haus", titel: "Unterkunft-Zentrale", eigner: "unterkunft",
+  { id: "unterkunft", ic: "🏠", linie: "haus", titel: "Unterkunft", eigner: "unterkunft", einzeln: true,
     satz: "Unterkünfte, Bedarf, Verträge und Zahlungen.",
     glieder: [
       { view: "unterkunft", unter: "Entscheidung, Unterkünfte, Baustellen, Verträge & Zahlungen, Bedarf." },
     ] },
-  { id: "fahrgemeinschaft", ic: "🚗", linie: "users", titel: "Fahrgemeinschaft-Zentrale", eigner: "fahrgemeinschaft", einzeln: true,
+  { id: "fahrgemeinschaft", ic: "🚗", linie: "users", titel: "Fahrgemeinschaften", eigner: "fahrgemeinschaft", einzeln: true,
     satz: "Wer fährt mit wem zur Baustelle.",
     glieder: [
       { view: "fahrgemeinschaft", unter: "Fahrgemeinschaften vorschlagen und bestätigen." },
@@ -61,7 +61,7 @@ export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : « voilà 2 nouvelles Zentralen » — PLANUNG et PROTOKOLL.
   // Les Leistungsnachweise restent hors de la Planung : c'est le module du
   // profil LN-Management (son écran d'accueil), une autre Zentrale.
-  { id: "planung", ic: "🗓", linie: "plan", titel: "Planung-Zentrale", eigner: "einsatzleiter",
+  { id: "planung", ic: "🗓", linie: "plan", titel: "Disposition", eigner: "einsatzleiter",
     satz: "Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation.",
     glieder: [
       { view: "plan", unter: "Die Woche planen: Baustellen, Teams, Schichten." },
@@ -72,7 +72,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "notation", unter: "Notationen und Stellungnahmen." },
       { view: "cockpit", unter: "Der Tag auf einen Blick: Einsätze, Warnungen, Bestätigungen." },
     ] },
-  { id: "protokoll", ic: "📜", linie: "verlauf", titel: "Protokoll-Zentrale", eigner: "teamleiter",
+  { id: "protokoll", ic: "📜", linie: "verlauf", titel: "Protokoll & Archiv", eigner: "teamleiter",
     satz: "Die Dokumentation jeder Abteilung und der Verlauf: wer hat was getan.",
     glieder: [
       { view: "dokumentation", unter: "Die Dokumentation zum Herunterladen." },
@@ -80,13 +80,13 @@ export const ZENTRALEN = Object.freeze([
       { view: "berichte", unter: "Die Berichte der Geschäftsführung.", ersatz: true },
       { view: "todos", unter: "Meine Aufgaben.", ersatz: true },
     ] },
-  { id: "material", ic: "📦", linie: "box", titel: "Material-Zentrale", eigner: "material", band: false,
+  { id: "material", ic: "📦", linie: "box", titel: "Material", eigner: "material", band: false,
     satz: "Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung.",
     glieder: [
       { view: "material", unter: "Planung, Lager, Analyse, Verfolgung." },
       { view: "matverfolgung", unter: "Scannen, prüfen, Journal der QR-Codes." },
     ] },
-  { id: "lohn", ic: "💶", linie: "calc", titel: "Lohn-Zentrale", eigner: "lohn",
+  { id: "lohn", ic: "💶", linie: "calc", titel: "Lohn & Gehalt", eigner: "lohn",
     satz: "Der Lohn von der automatischen Berechnung bis zur Abrechnung.",
     glieder: [
       { view: "lohnauto", unter: "Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen." },
@@ -94,7 +94,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "lohn", unter: "Die Lohnabrechnungen." },
       { view: "loehne", unter: "Stundenlöhne und Sätze." },
     ] },
-  { id: "statistik", ic: "📊", linie: "chart", titel: "Statistik-Zentrale", eigner: "statistiker",
+  { id: "statistik", ic: "📊", linie: "chart", titel: "Controlling", eigner: "statistiker",
     satz: "Rentabilität, Kosten-Zuordnung, Kostenmodell und Wirtschaft — alle Zahlen beisammen.",
     glieder: [
       { view: "rentab", unter: "Erlös, Kosten und Gewinn je Baustelle." },
@@ -104,7 +104,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "monat", unter: "Der Monat in Zahlen." },
       { view: "finanzen", unter: "Kosten und Erlöse." },
     ] },
-  { id: "koordination", ic: "🧭", linie: "cockpit", titel: "Koordination-Zentrale", eigner: "teamleiter",
+  { id: "koordination", ic: "🧭", linie: "cockpit", titel: "Koordination", eigner: "teamleiter",
     satz: "Koordination, alle Aufgaben, Ziele und Überwachung an einem Ort.",
     glieder: [
       { view: "koord", unter: "Die Koordination der Woche." },
@@ -115,7 +115,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "berichte", unter: "Die Berichte.", leitung: true },
       { view: "todos", unter: "Meine eigenen Aufgaben." },
     ] },
-  { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation-Zentrale", eigner: "einsatzleiter",
+  { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation", eigner: "einsatzleiter",
     satz: "Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
     glieder: [
       { view: "msgs", unter: "Chat, Posteingang, Schwarzes Brett." },
@@ -124,8 +124,9 @@ export const ZENTRALEN = Object.freeze([
       { view: "durchfuehrung", unter: "Durchführungs-Board und Zeiterfassung." },
       { view: "antr", unter: "Anträge der Mitarbeiter." },
       { view: "abwesenheiten", unter: "Urlaub, Krankheit, Abwesenheiten." },
+      { view: "showroom", unter: "Der Showroom." },
     ] },
-  { id: "qualitaet", ic: "✅", linie: "check", titel: "Qualitätsmanagement-Zentrale", eigner: "qm",
+  { id: "qualitaet", ic: "✅", linie: "check", titel: "Qualitätsmanagement", eigner: "qm",
     satz: "QM-Übersicht, Abweichungen und Maßnahmen, Audit-Mappe.",
     glieder: [
       { view: "qmcockpit", unter: "Die QM-Übersicht." },
@@ -133,12 +134,38 @@ export const ZENTRALEN = Object.freeze([
       { view: "auditmappe", unter: "Die Mappe für das Audit." },
     ] },
   // Inhaber 03.11 soir : « Projekte & Nachträge doit également avoir sa centrale ».
-  { id: "projekt", ic: "📁", linie: "doc", titel: "Projekt-Zentrale", eigner: "projektmanager", einzeln: true,
+  { id: "projekt", ic: "📁", linie: "doc", titel: "Projekte", eigner: "projektmanager", einzeln: true,
     satz: "Projekte je Kunde, Budget, Soll/Ist und Nachträge.",
     glieder: [
       { view: "projekte", unter: "Projekte je Kunde, Budget, Soll/Ist, Nachträge." },
     ] },
-  { id: "personal", ic: "👷", linie: "users", titel: "Personal-Zentrale", eigner: "verwaltung",
+  // Inhaber 03.11 soir : « tout ce qui est sur la barre de navigation doit être soit inclus dans
+  // une Zentrale soit être une Zentrale lui-même … rien que les Zentrale ont le droit d'y être ».
+  { id: "assistenz", ic: "✨", linie: "cockpit", titel: "Assistenz", eigner: "einsatzleiter",
+    satz: "Die Lage, der Josan-Assistent und die offenen Entscheidungen.",
+    glieder: [
+      { view: "lage", unter: "Was jetzt zählt — der Tag in einem Blick." },
+      { view: "assistent", unter: "Fragen an die App, in ganzen Sätzen." },
+      { view: "entscheidungen", unter: "Was auf eine Entscheidung wartet.", leitung: true },
+    ] },
+  { id: "leistungsnachweise", ic: "✅", linie: "check", titel: "Leistungsnachweise", eigner: "lnb", einzeln: true,
+    satz: "Ausgabe, Eingang, Prüfung und Zuordnung der Leistungsnachweise.",
+    glieder: [
+      { view: "ln", unter: "Alle Leistungsnachweise der Woche." },
+    ] },
+  { id: "system", ic: "🗄", linie: "einstellungen", titel: "Verwaltung & System", eigner: "master",
+    satz: "Stammdaten, Speicher und der Zustand des Systems.",
+    glieder: [
+      { view: "stamm", unter: "Stammdaten, Rechte und Einstellungen." },
+      { view: "speicher", unter: "Speicher und Sicherungen." },
+      { view: "diagnose", unter: "System-Health: der Zustand der App." },
+    ] },
+  { id: "team", ic: "👤", linie: "person", titel: "Mein Konto", eigner: "einsatzleiter", einzeln: true,
+    satz: "Dein Konto, Passwort und Einstellungen.",
+    glieder: [
+      { view: "konto", unter: "Dein Konto, Passwort und Einstellungen." },
+    ] },
+  { id: "personal", ic: "👷", linie: "users", titel: "Personal", eigner: "verwaltung",
     satz: "Dokumente, Schulungen, Urlaub, PSA und medizinische Unterlagen der Mitarbeiter.",
     glieder: [
       { view: "dokumente", unter: "Dokumente und Befähigungen." },
@@ -195,7 +222,7 @@ export function zentraleSicht(view, nav) {
  *  eigenen Kopf trägt (`band: false`, z. B. Material). */
 /** Die Module, die ihre eigene Szene (ModulKopf/LnKopf) tragen : über ihnen
  *  wird die Bande der Zentrale zur Pastillen-Reihe (keine zwei Szenen übereinander). */
-export const EIGENER_KOPF = Object.freeze(["msgs", "ln", "fuel", "unterkunft", "material", "matverfolgung"]);
+export const EIGENER_KOPF = Object.freeze(["lage", "msgs", "ln", "fuel", "unterkunft", "material", "matverfolgung"]);
 
 export function zentraleBand(view, nav) {
   const z = zentraleVon(view, nav);

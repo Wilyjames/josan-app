@@ -5680,7 +5680,7 @@ function Dispo(props){
           livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
-      {view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow})}
+      <ZentraleBand view={view} nav={NAV} go={go}/>{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow})}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
@@ -5716,7 +5716,7 @@ function Dispo(props){
           <span>🗓 {tt("Noch keine Woche angelegt — die Disposition beginnt direkt in der App.")}</span>
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
           <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
-        <ZentraleBand view={view} nav={NAV} go={go}/><DispoTeamLeiste view={view} nav={NAV} account={props.account} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs}/>{view==="cockpit"&&<Cockpit {...props} antraegeSicht={(antraege||[]).filter(seesAntrag)} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
+        <DispoTeamLeiste view={view} nav={NAV} account={props.account} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs}/>{view==="cockpit"&&<Cockpit {...props} antraegeSicht={(antraege||[]).filter(seesAntrag)} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {/* 05.09.2026, S79 : `goto` — le panneau de l'Abschluss renvoie vers
             l'écran où un point ouvert se traite ; sans lui les chiffres du
             panneau ne mènent nulle part (même contrat qu'au Cockpit). */}

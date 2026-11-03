@@ -16,7 +16,7 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
   const satz = [`${total} ${tt("Positionen")}`, knapp ? `${knapp} ${tt("Engpässe")}` : "", pruef ? `${pruef} ${tt(pruef === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",
     `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
   return (<>
-    <ModulKopf anker="material" ueber={`${tt("Material")}${wocheText ? ` · ${wocheText}` : ""}`} titel="Material-Zentrale" satz={satz}
+    <ModulKopf anker="material" ueber={`${tt("Material")}${wocheText ? ` · ${wocheText}` : ""}`} titel="Material" satz={satz}
       kennzahl={{ wert: total, label: "Positionen" }}
       aktionen={[
         pruef > 0 && { text: `${pruef} ${tt(pruef === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setSeg("ar"), anker: "material.kopf-rueckgaben" },

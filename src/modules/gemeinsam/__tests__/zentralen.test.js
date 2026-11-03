@@ -71,6 +71,15 @@ describe("Zentralen", () => {
     expect(zentraleVon("rentab").id).toBe("statistik");
     expect(menueWorte(null)).toEqual({});
   });
+  it("chaque profil ne voit dans un Ressort QUE ses écrans autorisés (Inhaber 03.11 soir)", () => {
+    for (const [profil, allow] of Object.entries(DISPO_ALLOW)) {
+      const nav = [["X", allow.map((v) => [v, v, null])]];
+      for (const v of allow) {
+        const s = zentraleSicht(v, nav);
+        if (s) for (const g of s.glieder) expect(allow.includes(g.view), `${profil} voit ${g.view} dans ${s.id}`).toBe(true);
+      }
+    }
+  });
   it("la bande est montée une fois, avant les écrans", () => {
     expect(app.match(/<ZentraleBand view=\{view\} nav=\{NAV\} go=\{go\}\/>/g)).toHaveLength(1);
   });
