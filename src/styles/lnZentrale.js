@@ -45,5 +45,6 @@ export const LN_ZENTRALE_CSS = `
 .plan-toolbar[data-ln-gruppe="archiv"] .ln-reiter>button[data-gruppe]:not([data-gruppe="archiv"]){display:none}
 @media(max-width:560px){.ln-bereiche{grid-template-columns:1fr 1fr}.ln-bereich-unter{display:none}}
 .dv-knopf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dv-txt{white-space:nowrap}
 @media(max-width:640px){.datei-vorschau-h{flex-wrap:wrap;row-gap:8px}.datei-vorschau-h>b{order:1;flex:1 1 calc(100% - 60px)}.datei-vorschau-h>.m-x{order:2}.datei-vorschau-h>.grow{display:none}.datei-vorschau-h>.dv-knopf{order:3;flex:1 1 auto;min-width:max-content;justify-content:center;min-height:44px}}
 `;
