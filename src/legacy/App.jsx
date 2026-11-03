@@ -222,7 +222,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import JosanBand, { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; import LageMitarbeiter from "../modules/smart/components/LageMitarbeiter.jsx"; import KatalogSchirm from "../modules/smart/components/KatalogSchirm.jsx"; import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
+import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; import LageMitarbeiter from "../modules/smart/components/LageMitarbeiter.jsx"; import KatalogSchirm from "../modules/smart/components/KatalogSchirm.jsx"; import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
 import { beifahrerFuer } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
@@ -5213,9 +5213,9 @@ function Dispo(props){
   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
   const bandUnten=bandInDerReihe(telefonHoch,view);
-  const josanBeifahrer=beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
+  const beifahrerJetzt=()=>beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
     // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
-    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});
+    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});const josanBeifahrer=beifahrerJetzt();
   return(<div className="shell">
     {/* ============================================================
         PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
@@ -5680,7 +5680,7 @@ function Dispo(props){
           livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
-      {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow})}
+      {view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow})}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
@@ -5694,7 +5694,7 @@ function Dispo(props){
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
         onAuftragVerwerfen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
         dossiers={dossierUebersicht} onDossiers={(k)=>{setSmartDossier(null);setDossierStapel(k);}}
-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/></div>}
+        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/></div>}/>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Wilfrid, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
@@ -5722,7 +5722,7 @@ function Dispo(props){
             panneau ne mènent nulle part (même contrat qu'au Cockpit). */}
         {view==="monat"&&<MonatView {...props} goto={go}/>}
         {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel} oeffneZiel={oeffneZiel}
-          josanBand={bandUnten?<JosanBand beifahrer={josanBeifahrer}
+          josanBand={bandUnten?<JosanBand beifahrer={josanBeifahrer} frisch={beifahrerJetzt}
             onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
             onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
             onLage={()=>go("lage")}
@@ -6137,7 +6137,7 @@ function Dispo(props){
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
           showroom={props.showroom} setShowroom={props.setShowroom}/>}
-      <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer} onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)} onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}} onLage={()=>go("lage")} onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div></div>
+      <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer} frisch={beifahrerJetzt} onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)} onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}} onLage={()=>go("lage")} onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div></div>
     </main>
     {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN, fixe sur chaque écran
         (concept V2 §2.1). La pastille compte ce qui attend le profil, tous
@@ -6148,7 +6148,7 @@ function Dispo(props){
         tiroir sur l'écran courant, avec son contexte, les phrases d'ici, le
         champ de question (mêmes portes que l'écran de l'assistant) et le
         chemin vers la conversation entière. */}
-    {allow.includes("assistent")&&(()=>{
+    {allow.includes("assistent")&&<MinutenTakt render={()=>{
       const hier=josanZahlHier(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
         planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});
       return <div className="jt-tor" data-anker="josan-tiroir.tor">
@@ -6175,7 +6175,7 @@ function Dispo(props){
               planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
                 istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)})}}/>
         </JosanTiroir>
-      </div>;})()}
+      </div>;}}/>}
     {/* ============================================================
         30.09.2026 · D5 (clause 219, section 4A, règle ⑤) — LA BARRE MOBILE :
         QUATRE ENTRÉES PAR PROFIL, PLUS « MEHR ».
@@ -15659,18 +15659,18 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} listId={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onCommit={v=>setPlanMaterial(bi,mi,"name",v)}/></td>
+            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} listId={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"name",v)}/></td>
             {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m · 4 Box ».
                 Le mot vient de l'écran (`tt("Box")`, cinq langues) : `matAnzeige`
                 reste pure et ne tire pas i18n.js dans lib/. La légende
                 n'apparaît que pour un ATWS ; ailleurs elle répéterait mot pour
                 mot les champs d'à côté. */}
-            <td><GeduldigesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} onCommit={v=>setPlanMaterial(bi,mi,"menge",v)}/>
+            <td><GeduldigesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"menge",v)}/>
               {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
             {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                 cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                 l'absence est une question (n°450). */}
-            <td>{istAtws(m)?<GeduldigesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}/>:null}</td>
+            <td>{istAtws(m)?<GeduldigesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}/>:null}</td>
             {/* n°141 : DIRE D'OÙ VIENT LE STATUT AUTOMATIQUE — l'écran du
                 Wochenplan le fait depuis toujours (« QR · bei Mitarbeiter ») ;
                 celui-ci, qui porte le MÊME réglage, affichait « Automatisch:
@@ -15685,7 +15685,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
-            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
+            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
             <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
