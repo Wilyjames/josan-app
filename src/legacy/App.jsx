@@ -3455,7 +3455,7 @@ const NAVG=[
  // 01.10.2026 · Wortlaut 325 — LE JOSAN-ASSISTENT, le collegue virtuel de chaque
  // profil (concept version 4). En tete du menu : c est a lui qu on parle d abord.
  // 07.10.2026 · SMART v2, lot B — le groupe ASSISTENT (clause 325) est absorbé par le groupe SMART en tête.
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],["MATERIAL",[["material","Material",I.box],["matverfolgung","Material-QR",I.qr]]],["KRAFTSTOFF",[["fuel","Kraftstoff",I.fuel]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
@@ -3473,7 +3473,7 @@ const NAVG=[
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Befähigungen",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["bestaetigungen","Bestätigungen",I.check],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
  // n°60 (04.08) : « restaure tout..meme les menu lohn d avant..tout les 3 menu
  // lohn d avant » — la ligne d'AVANT le commit 12f0ef4, à l'identique.
- ["VERWALTUNG",[["lohnauto","Lohn (automatisch)",I.calc],["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
+ ["LOHN",[["lohnauto","Lohn (automatisch)",I.calc],["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet]]],["VERWALTUNG",[["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
  // CORRECTION 3 : cockpit Diagnostic / Santé de l'app — EXCLUSIF Administrator
  // (« diagnose » n'est présent que dans DISPO_ALLOW.master → ce groupe
  //  n'apparaît que pour lui, filtré par `allow` comme les autres).
