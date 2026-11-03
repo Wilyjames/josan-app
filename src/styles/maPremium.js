@@ -1,0 +1,132 @@
+// ============================================================
+//  03.11.2026 · MA-PREMIUM — DIE MITARBEITER-APP AM TELEFON, WARM UND RUHIG.
+//
+//  Inhaber (französisch) : « que l application soit addictive, très belle,
+//  agréable, qu on ait envie d y rester … au niveau des collaborateurs qui
+//  vont au chantier ». Gemessen : Fotos 390×844 und 430×932, hell und dunkel,
+//  jeder Reiter des Mitarbeiters (`?dev=ma&mid=fabian-nack`).
+//
+//  ABGRENZUNG (Koordination 03.11.) : die Startseite « Heute », der Plan
+//  « Deine Woche », die Erinnerungen und die Schichtkarten gehören einem
+//  anderen Fenster (maWoche.js, ma-start.js). Diese Datei fasst sie NICHT an :
+//  jede Regel hängt an S = .macontent mit einem Reiter, der weder « heute »
+//  noch « plan » ist (Attribut data-ma-tab, zeilenneutral in App.jsx gesetzt),
+//  oder an der Reiterleiste selbst.
+//
+//  Was hier geschieht, und nur das : Form, Abstand, Tippfläche (mindestens
+//  44 px), Lesbarkeit, Dunkelmodus aus Jetons. Kein Recht, kein Reiter, kein
+//  Knopf verschwindet ; nichts wird ausgeblendet.
+//  Nur Jetons (var(--…), color-mix) — keine festen Farben, keine Verläufe.
+// ============================================================
+
+const S = ".macontent:not([data-ma-tab=heute]):not([data-ma-tab=plan])";
+const D = "[data-theme=dark] " + S;
+
+export const MA_PREMIUM_CSS = `
+/* ① DIE REITERLEISTE — ruhig, deutlich, der aktive Reiter trägt eine Pille. */
+.maapp>.tabbar{background:color-mix(in srgb,var(--flaeche-hoch) 94%,transparent);border-top:1px solid var(--linie-weich);box-shadow:0 -10px 30px color-mix(in srgb,var(--tinte) 7%,transparent);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.maapp>.tabbar button{min-height:60px;padding:7px 0 7px;gap:3px;color:var(--tx-muted);font-weight:700;letter-spacing:.01em;transition:color .18s ease}
+.maapp>.tabbar button svg{box-sizing:content-box;width:20px;height:20px;padding:4px 14px;border-radius:999px;transition:background-color .2s ease,color .2s ease}
+.maapp>.tabbar button.on{color:var(--akzent-tx);font-weight:800}
+.maapp>.tabbar button.on svg{background:var(--akzent-weich);color:var(--akzent-tx);filter:none}
+.maapp>.tabbar button.on:after{content:none}
+.maapp>.tabbar button:focus-visible{outline:2px solid var(--akzent);outline-offset:-3px;border-radius:14px}
+.maapp>.tabbar .tab-badge{top:3px;right:calc(50% - 26px);min-width:18px;height:18px;border-radius:9px;background:var(--st-gefahr);color:var(--flaeche-hoch);border:2px solid var(--flaeche-hoch);font-size:var(--fs-3xs)}
+[data-theme=dark] .maapp>.tabbar{background:color-mix(in srgb,var(--flaeche) 94%,transparent);border-top-color:var(--linie);box-shadow:0 -10px 30px color-mix(in srgb,var(--grund) 60%,transparent)}
+[data-theme=dark] .maapp>.tabbar button{color:var(--tx-muted)}
+[data-theme=dark] .maapp>.tabbar button.on{color:var(--akzent-tx)}
+[data-theme=dark] .maapp>.tabbar .tab-badge{border-color:var(--flaeche)}
+
+/* ② DIE FLÄCHE — Abschnitte als ruhige Karten, gleiche Sprache auf jedem Reiter. */
+${S}{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+${S} .sec{background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-radius:22px;box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 4%,transparent),0 10px 28px color-mix(in srgb,var(--tinte) 6%,transparent);overflow:hidden;margin-bottom:16px}
+${S} .sec-h{padding:14px 16px 10px;gap:10px;border-bottom:1px solid var(--linie-weich)}
+${S} .sec-n{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-md)}
+${S} .sec-t{color:var(--tx-muted);letter-spacing:.08em}
+${S} .sec-sub{color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.55}
+${S} .hint{border-radius:12px;line-height:1.5}
+${S} .drow .mono,${S} .drow .b{font-variant-numeric:tabular-nums}
+${S} .drow{min-height:44px}
+${D} .sec{background:var(--flaeche);border-color:var(--linie);box-shadow:0 1px 2px color-mix(in srgb,var(--grund) 50%,transparent)}
+${D} .sec-h{border-bottom-color:var(--linie)}
+
+/* ③ DIE UMSCHALTER (.seg2) und die Material-Zahlen (.ma-mat-stats) ordnet
+   maWoche.js (anderes Fenster, Koordination 03.11.) : hier keine Regel dafür. */
+
+/* ④ ZEITERFASSUNG (Stunden) — die Zahl steht ruhig, mit Ziffern gleicher Breite. */
+${S} .geld-hero{border-radius:24px;padding:24px 20px 22px}
+${S} .geld-hero .gh-v{font-size:var(--fs-4xl);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+${S} .geld-hero .gh-m{line-height:1.5}
+${D} .geld-hero{background:var(--flaeche-hoch);border:1px solid var(--linie);box-shadow:none}
+${D} .geld-hero .gh-l,${D} .geld-hero .gh-m{color:var(--tx-muted)}
+${D} .geld-hero .gh-v{color:var(--akzent-tx)}
+
+/* ⑤ ANTRÄGE — neun Kacheln aus einem Guss : dieselbe warme Fläche für die
+   Formulare wie für die eigenen Bereiche (Kraftstoff, LN, Tausch …), große
+   Tippfläche ; die letzte Kachel einer ungeraden Reihe nimmt die ganze Breite. */
+${S} .antr-btns{gap:12px}
+${S} .antr-btns button{min-height:104px;padding:16px 10px;gap:8px;border-radius:20px;background:color-mix(in srgb,var(--akzent-weich) 55%,var(--flaeche-hoch));border:1px solid color-mix(in srgb,var(--akzent) 30%,var(--linie-weich));box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 4%,transparent);transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+${S} .antr-btns button span{font-size:var(--fs-sm);font-weight:800;color:var(--tinte);line-height:1.25}
+${S} .antr-btns button small{font-size:var(--fs-xxs);font-weight:700;color:var(--akzent-tx)}
+${S} .antr-btns button:active{background:var(--akzent-weich);border-color:var(--akzent)}
+${S} .antr-btns button:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+${S} .antr-btns.four button:last-child:nth-child(odd){grid-column:1/-1;min-height:84px}
+${S} .antr-list{border-radius:20px;border:1px solid var(--linie-weich);background:var(--flaeche-hoch);margin-top:16px}
+${S} .antr-item{min-height:56px;border-bottom-color:var(--linie-weich)}
+${S} .antr-item:last-child{border-bottom:0}
+${S} .antrag-ic.sm{border-radius:10px}
+${D} .antr-btns button{background:var(--akzent-weich);border-color:color-mix(in srgb,var(--akzent) 28%,var(--linie))}
+${D} .antr-btns button span{color:var(--tinte)}
+${D} .antr-list{background:var(--flaeche);border-color:var(--linie)}
+${D} .antr-item{border-bottom-color:var(--linie)}
+
+/* ⑥ CHAT — Abteilungen als klare Zeilen mit Symbolfeld und Pfeil,
+   Baustellen-Chats als Karten, Blasen weicher, Eingabe groß. */
+${S} .chat-abt{border-radius:22px}
+${S} .chat-abt-karte{min-height:60px;padding:10px 14px;gap:12px;border-radius:16px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);transition:border-color .15s ease,background-color .15s ease}
+${S} .chat-abt-karte:after{content:"›";margin-left:auto;padding-left:8px;color:var(--tx-muted);font-size:var(--fs-xl);line-height:1}
+${S} .chat-abt-karte:active{background:var(--akzent-weich);border-color:var(--akzent)}
+${S} .cak-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--akzent-weich);font-size:var(--fs-xl)}
+${S} .chat-schicht-karte{border-radius:20px;padding:14px 16px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 4%,transparent),0 8px 22px color-mix(in srgb,var(--tinte) 5%,transparent)}
+${S} .chat-schicht-karte:active{border-color:var(--akzent)}
+${S} .csk-bst{font-size:var(--fs-md)}
+${S} .bub{border-radius:18px 18px 18px 6px;padding:10px 14px;line-height:1.45}
+${S} .bub.me{border-radius:18px 18px 6px 18px}
+${S} .chat-input .inp,${S} textarea.inp{font-size:var(--fs-lg);border-radius:16px;min-height:48px}
+${S} .sendbtn{min-height:48px;border-radius:14px}
+${S} .ma-an-item{border-radius:18px;padding:14px 16px;background:var(--flaeche-hoch);border-color:var(--linie-weich);border-left-color:var(--akzent)}
+${D} .chat-abt-karte,${D} .chat-schicht-karte{background:var(--flaeche);border-color:var(--linie);color:var(--tx-body);box-shadow:none}
+${D} .cak-ic{background:var(--flaeche-hoch)}
+${D} .ma-an-item{background:var(--flaeche);border-color:var(--linie);border-left-color:var(--akzent)}
+
+/* ⑦ MATERIAL — der leere Zustand aus Jetons, auch im Dunkeln. */
+${S} .ma-mat-hero{border-radius:24px}
+${S} .ma-mat-scan{min-height:56px;border-radius:16px}
+${S} .ma-mat-stats strong{font-variant-numeric:tabular-nums}
+${S} .ma-mat-empty{border-radius:18px;background:var(--st-ok-fl);border:1px solid color-mix(in srgb,var(--st-ok) 24%,transparent);color:var(--st-ok)}
+${S} .ma-mat-empty>span{background:var(--st-ok);color:var(--flaeche-hoch)}
+${S} .ma-mat-empty b{color:var(--st-ok)}
+${S} .ma-mat-empty small{color:var(--tx-muted)}
+
+/* ⑧ PROFIL UND FORMULARE — große Felder (16 px, kein Zoom am iPhone),
+   ruhige Zeilen, das Foto mit weichem Ring. */
+${S} .prof-photo .av{border-radius:24px;box-shadow:0 0 0 3px var(--flaeche-hoch),0 0 0 5px color-mix(in srgb,var(--akzent) 45%,transparent)}
+${S} .prof-row{min-height:48px;border-bottom:1px solid var(--linie-weich)}
+${S} .inp{min-height:48px;border-radius:14px}
+${S} .btn-prim{min-height:50px;border-radius:16px}
+${S} .btn-ghost{min-height:46px;border-radius:14px}
+${S} .linkbtn{min-height:44px}
+${S} .lbl{line-height:1.4}
+${D} .prof-photo .av{box-shadow:0 0 0 3px var(--flaeche),0 0 0 5px color-mix(in srgb,var(--akzent) 45%,transparent)}
+${D} .prof-row{border-bottom-color:var(--linie)}
+
+/* ⑨ LEERE ZUSTÄNDE — kein gestrichelter Kasten mehr, sondern eine ruhige
+   Fläche mit einem kurzen goldenen Strich (die Sprache der Reiter). */
+${S} .empty{background:var(--flaeche-tief);border:1px dashed var(--linie);border-radius:18px;padding:26px 20px;color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.55}
+${S} .empty:before{content:"";display:block;width:28px;height:3px;margin:0 auto 12px;border-radius:2px;background:var(--akzent)}
+${D} .empty{background:var(--flaeche-tief);border-color:var(--linie)}
+
+/* ⑩ SANFTE BESTÄTIGUNG — eine gelungene Meldung trägt einen grünen Rand,
+   Warnung und Fehler behalten ihre Farbe. Nur am Telefon des Mitarbeiters. */
+.app-bg:has(.maapp>.tabbar)>.toasts .toast:not(.warn):not(.err){border-left:4px solid var(--st-ok)}
+`;
