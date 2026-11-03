@@ -136,6 +136,31 @@ export const MODUL_PREMIUM_CSS = `
 @media (max-width:640px){
   .uk-bereich[data-uk-zentrale]>[data-reiter="uk"]>button{padding:9px 10px 11px}
 }
+/* — Ressort Fahrgemeinschaften (FahrgemeinschaftBereich) : Kopf, Bereiche, puis les onglets du Bereich — */
+.fg-bereich[data-fg-zentrale]{display:flex;flex-direction:column;gap:14px}
+.fg-bereich[data-fg-zentrale]>.mod-kopf{order:-2}
+.fg-bereich[data-fg-zentrale]>.mod-bereiche{order:-1}
+.fg-bereich[data-fg-zentrale]>*{margin-top:0;margin-bottom:0}
+.fg-bereich[data-fg-gruppe="planen"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="planen"]),
+.fg-bereich[data-fg-gruppe="fahrten"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="fahrten"]),
+.fg-bereich[data-fg-gruppe="probleme"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="probleme"]),
+.fg-bereich[data-fg-gruppe="statistik"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="statistik"]){display:none}
+.fg-bereich[data-fg-zentrale]>[data-reiter="fg"]{background:transparent;padding:0;gap:4px;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+.fg-bereich[data-fg-zentrale]>[data-reiter="fg"]>button{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.fg-bereich[data-fg-zentrale]>[data-reiter="fg"]>button>.linien-icon{flex:none;color:var(--tx-gold)}
+.fg-bereich[data-fg-zentrale]>[data-reiter="fg"]>button:hover{color:var(--tinte)}
+.fg-bereich[data-fg-zentrale]>[data-reiter="fg"]>button.on{background:transparent;color:var(--tinte);border-bottom-color:var(--akzent);box-shadow:none}
+@media (max-width:640px){
+  .fg-bereich[data-fg-zentrale]>[data-reiter="fg"]>button{padding:9px 10px 11px}
+}
+/* — Ressort Projekte (ProjekteBereich, étage 1) : Kopf, Bereiche ; le Bereich choisit la partie montrée — */
+.kf-lt[data-pj-zentrale]{display:flex;flex-direction:column;gap:14px}
+.kf-lt[data-pj-zentrale]>.mod-kopf{order:-2}
+.kf-lt[data-pj-zentrale]>.mod-bereiche{order:-1}
+.kf-lt[data-pj-zentrale]>*{margin-top:0;margin-bottom:0}
+.kf-lt[data-pj-gruppe="projekte"] [data-pj-teil]:not([data-pj-teil="projekte"]),
+.kf-lt[data-pj-gruppe="register"] [data-pj-teil]:not([data-pj-teil="register"]),
+.kf-lt[data-pj-gruppe="katalog"] [data-pj-teil]:not([data-pj-teil="katalog"]){display:none}
 /* — Dark mode : les cartes « Neue Anfragen / Rückgaben von Mitarbeitern » (lnp-*)
    portaient la couleur FIXE de la carte claire ; en sombre, la carte restait
    blanche et son titre (var(--tinte), clair) disparaissait. Les jetons
