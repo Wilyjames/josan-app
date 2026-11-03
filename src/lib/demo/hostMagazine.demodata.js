@@ -94,3 +94,32 @@ export async function demoStammdatenVersen(sd, { demo, sGet, sSet, sSeriell } = 
   });
   return geschrieben;
 }
+
+// ============================================================
+//  03.11.2026 · DISPO-TEAM : DIE NACHRICHTEN UND DIE PRÄSENZ DER DEMO IM
+//  MAGASIN. Dieselbe Regel wie oben : das Fenster des Dispo-Teams liest und
+//  schreibt `state:dispomsgs` in der File des Schlüssels (frisch gelesen) —
+//  ohne den Semis im Magasin hätte die erste Nachricht die Demo-Nachrichten
+//  des Bildschirms verdrängt. Was eine Schreibung schon gesetzt hat, gewinnt.
+//  Hors de la démo, rien n'est écrit.
+// ============================================================
+export async function demoDispoTeamVersen(S, { demo, sGet, sSet, sSeriell } = {}) {
+  if (!demo || !S || typeof S !== "object") return [];
+  const geschrieben = [];
+  if (Array.isArray(S.dispomsgs) && S.dispomsgs.length) {
+    await sSeriell("state:dispomsgs", async () => {
+      const frisch = await sGet("state:dispomsgs", null);
+      if (Array.isArray(frisch) && frisch.length) return;
+      await sSet("state:dispomsgs", S.dispomsgs);
+      geschrieben.push("state:dispomsgs");
+    });
+  }
+  if (S.dispopraesenz && typeof S.dispopraesenz === "object" && Object.keys(S.dispopraesenz).length) {
+    await sSeriell("state:dispopraesenz", async () => {
+      const frisch = await sGet("state:dispopraesenz", null);
+      await sSet("state:dispopraesenz", { ...S.dispopraesenz, ...(frisch && typeof frisch === "object" ? frisch : {}) });
+      geschrieben.push("state:dispopraesenz");
+    });
+  }
+  return geschrieben;
+}

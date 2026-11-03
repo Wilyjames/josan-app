@@ -1,0 +1,58 @@
+// ============================================================
+//  03.11.2026 · DISPO-TEAM IN DER KOPFLEISTE — ein kleiner Avatar-Stapel
+//  (wer gerade da ist) und der Zähler der ungelesenen Direktnachrichten.
+//  Ein Klick öffnet das Fenster. Diese Komponente hält auch den TAKT der
+//  Präsenz : sie wird nur in der Dispo-Schale montiert (App.jsx, `Dispo`),
+//  also schlägt nie eine Mitarbeiter-Sitzung. Sie hört auf
+//  `dispoteam:oeffnen` (Leiste der Kommunikation-Zentrale, Glocke).
+// ============================================================
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { tt } from "../../../i18n.js";
+import { dispoIch } from "../../chat/logic.js";
+import { useDispoPraesenz, useDispoPraesenzTakt } from "../hooks.js";
+import { teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
+import TeamAvatar from "./TeamAvatar.jsx";
+import DtIcon from "./DtIcon.jsx";
+// Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
+const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
+
+export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, view, viewTitel, go }) {
+  const email = em(account && account.email);
+  const ichName = (dispoIch(email, dispoProfiles) || {}).name || email;
+  const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
+    [email, ichName, drole, account]);
+  useDispoPraesenzTakt(email ? ich : null);
+  const praesenz = useDispoPraesenz();
+  const [offen, setOffen] = useState(null);   // null = zu ; "" = Team ; "<email>" = Gespräch
+  useEffect(() => {
+    const f = (e) => setOffen(em(e && e.detail && e.detail.email));
+    window.addEventListener(OEFFNEN_EREIGNIS, f);
+    return () => window.removeEventListener(OEFFNEN_EREIGNIS, f);
+  }, []);
+  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, email), [dispoMsgs, email]);
+  const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
+  const summe = Object.values(ungelesen).reduce((a, b) => a + b, 0);
+  const zu = useCallback(() => setOffen(null), []);
+  if (!email) return null;
+  const stapel = team.online.slice(0, 3);
+  const titel = team.online.length
+    ? tt("Dispo-Team") + " · " + team.online.length + " " + tt("online") + (summe ? " · " + summe + " " + tt("ungelesen") : "")
+    : tt("Dispo-Team") + (summe ? " · " + summe + " " + tt("ungelesen") : "");
+  return (
+    <>
+      <button type="button" className={"mbt dt-kopf" + (stapel.length ? "" : " dt-kopf-leer")} title={titel} aria-label={titel} onClick={() => setOffen("")} data-anker="dispoteam.kopf">
+        <span className="dt-stapel">
+          {stapel.length
+            ? stapel.map((k) => <TeamAvatar key={k.email} email={k.email} name={k.name} online groesse="s" />)
+            : <DtIcon name="team" groesse={20} />}
+        </span>
+        {team.online.length > 3 && <span className="dt-kopf-mehr">+{team.online.length - 3}</span>}
+        {summe > 0 && <span className="dt-kopf-zahl" aria-hidden="true">{summe > 99 ? "99+" : summe}</span>}
+      </button>
+      {/* Das Fenster geht an <body> : in der Kopfleiste (backdrop-filter) wäre .modal-bg an die Leiste gebunden statt an den Bildschirm. */}
+      {offen !== null && typeof document !== "undefined" && createPortal(<Suspense fallback={null}><DispoTeamPanel ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={offen}
+        onListe={onListe} onClose={zu} toast={toast} bezug={view ? { view, titel: viewTitel || view } : null} go={go} /></Suspense>, document.body)}
+    </>
+  );
+}
