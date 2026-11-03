@@ -263,7 +263,7 @@ const BEKANNT = {
   // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
   // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
   // voit pas parce qu'il ne lit que le CORPS de la methode.
-  fuhrpark: ["panneStatusSetzen"],
+  fuhrpark: [],   // 03.11.2026 : panneStatusSetzen trace désormais dans son corps (Übergabe → zuordnen), sa dispense sort
   // 31.10.2026 · Zug r363.4s — `berichtLoeschen` SORT. Die Freistellung vom
   // 03.09 galt der FASSADE, nicht der Tür : `async berichtLoeschen(id, grund)`
   // steht in `koordination/repository.js` ZWEIMAL, und die zweite (:1997,
