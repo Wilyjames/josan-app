@@ -61,4 +61,8 @@ export const MA_WOCHE_CSS = `
 @keyframes mwk-ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes mwk-puls{0%,100%{opacity:1}50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.mwk,.mwk-zeichen.bestaetigen{animation:none}.mwk-knopf,.mwk-cta{transition:none}}
+/* 03.11 DUNKEL (Inhaber : « le dark mode doit être très très bien fait ») : der Wecker-Knopf
+   trägt in beiden Welten das Gold — seine Schrift ist die AUF dem Akzent, nie --tinte
+   (im Dunkeln hell : hell auf Gold, unlesbar). */
+.maapp .ma-erinnerungen .btn-ics,.maapp .ma-erinnerungen .btn-ics .ma-er-t{color:var(--auf-akzent)}
 `;
