@@ -23,7 +23,15 @@ export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden
   const fkQ = useFirmenQuellen();
   const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });
   const schluessel = (perioden || []).map((p) => `${p.periode}|${ankerText(p.anker)}`).join(",");
+  // PERF 03.11.2026 (audit : connexion Statistiker 12,1 s, 8 s de long tasks) : tant
+  // qu'une des quatre lectures est EN ROUTE, aucun calcul. Avant, chaque arrivée
+  // (Statistik, sources, agrégat, Erlös) relançait les 12 semaines du Cockpit sur
+  // des entrées encore incomplètes — quatre calculs jetés avant le bon. Pendant
+  // la lecture l'écran dit « nicht gemessen » (null), comme sans données ; une
+  // lecture en ERREUR n'est pas en route : on calcule avec ce qu'on a, comme avant.
+  const unterwegs = !!(st && st.laedt) || fkQ.isLoading === true || lkQ.isLoading === true || ezQ.isLoading === true;   // isLoading : une lecture en pause (hors ligne) ne bloque pas
   return useMemo(() => {
+    if (unterwegs) return null;
     if (!data || !data.weeks || !data.weeks.length || !(perioden || []).length) return null;
     try {
       // R3.3 : sans Lohn (ni taux ni agrégat déposé), pas de Gewinn affiché — il serait trop haut.
@@ -32,5 +40,5 @@ export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden
       console.warn("[statistik] firmenErgebnisse", e);
       return null;
     }
-  }, [data, fin, fuelwk, rechnreg, ist, st, fkQ.data, lkQ.data, ezQ.data, schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [unterwegs, data, fin, fuelwk, rechnreg, ist, st, fkQ.data, lkQ.data, ezQ.data, schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
 }
