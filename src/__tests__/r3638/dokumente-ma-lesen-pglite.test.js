@@ -60,7 +60,8 @@ const ANNA = ["d-a1", "d-c1", "d-s1", "d-u1"].sort();   // A1 : + zugestellt, + 
 async function bauen(mitNeu) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if ((mitNeu || (f !== NEU && f !== A1)) && !(A1_OHNE && f === A1)) await spielen(db, f);
+  // LOT B 03.11.2026 : 20261103171xxx_lotb_* fassen die Leser dieser Migration neu (Kopf je Fiche) — « heute » ohne sie
+  for (const f of migrationsListe()) if ((mitNeu || (f !== NEU && f !== A1 && !/^20261103171\d{3}_lotb_/.test(f))) && !(A1_OHNE && f === A1)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

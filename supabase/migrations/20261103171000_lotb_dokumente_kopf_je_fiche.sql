@@ -3,6 +3,7 @@
 -- eine Zeile je Fiche (dokumente_kopf_zeile) statt einer Liste von 765 Ko,
 -- und die Leser der Köpfe und Ketten aus diesen Zeilen (Index, kein Blob).
 -- =============================================================================
+
 -- BEFUND (Prod uvtruhrykxkvjutbzkup, 03.11., nur lesend) :
 --  · dokumente_kopf_stand : 1 Zeile, 339 Köpfe in EINER jsonb-Liste (209 Ko
 --    komprimiert), 1 lebendes / 28–35 tote Tupel (3,3 Mo) : jede Schreibung
@@ -62,6 +63,9 @@
 --   drop function if exists public.dokumente_kopf_zeile_setzen(text, jsonb, boolean);
 --   (dokumente_kopf_zeile, je_fiche und dokumente_direkt_aktiv dürfen liegen bleiben.)
 -- =============================================================================
+
+-- Körper der SQL-Funktionen erst beim Aufruf binden (sie nennen Funktionen anderer Lose).
+set check_function_bodies = off;
 
 -- ① ---------------------------------------------------------------------------
 create table if not exists public.dokumente_kopf_zeile (
@@ -789,3 +793,4 @@ grant execute on function public.dokumente_ma_koepfe_lesen() to authenticated, s
 -- Neuaufbau (idempotent) : der Stand der heutigen Zeile, je Fiche.
 select public.dokumente_kopf_stand_setzen(a.key, a.value, a.version, a.updated_at)
   from public.app_state a where a.key = 'state:dokumente';
+reset check_function_bodies;

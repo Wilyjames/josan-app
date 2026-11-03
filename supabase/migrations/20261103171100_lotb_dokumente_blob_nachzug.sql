@@ -4,6 +4,7 @@
 -- Hinter dem Schalter read_from["dokumente:blob"] = "nachzug" (Standard AUS :
 -- jeder Weg wie heute, Wort für Wort ; eingeschaltet von 20261103171300).
 -- =============================================================================
+
 -- BEFUND (Prod uvtruhrykxkvjutbzkup, 03.11., pg_stat_statements, lesend) :
 --  · state:dokumente 2 831 406 Bytes, 339 Fiches, v6005. dokument_setzen Ø 920 ms,
 --    2,03 Mo WAL je Aufruf ; dokumente_zeilen_setzen Ø 551 ms, 1,19 Mo WAL ;
@@ -76,6 +77,7 @@
 --   drop function if exists public.dokumente_fiches_direkt(text, text[], text[], bigint),
 --     public.dokumente_fiches_folgen(text, text[], text[], text[], bigint, timestamptz),
 --     public.dokumente_vor_ganzer_geste(text, bigint), public.dokumente_blob_nachziehen(text),
+--     public.dokumente_blob_nachziehen_intern(text),
 --     public.app_state_dokumente_blob_nachzug(), public.dokumente_blob_paritaet(),
 --     public.dokumente_zeilen_alt(text, text[]), public.dokumente_form_fiche(jsonb, text, text, jsonb, jsonb),
 --     public.dokumente_blob_zusammensetzen(text), public.dokumente_direkt_bereit(text),
@@ -87,6 +89,9 @@
 --   über die Fiches der direkten Tür (dokumente_probe_paritaet zeigt es ; die
 --   Bank lot-b prüft es).
 -- =============================================================================
+
+-- Körper der SQL-Funktionen erst beim Aufruf binden (sie nennen Funktionen anderer Lose).
+set check_function_bodies = off;
 
 -- ① ---------------------------------------------------------------------------
 create or replace function public.dokumente_nachzug_an()
@@ -163,8 +168,10 @@ begin
        and t.tgname <> 'trg_99_dokumente_blob_nachzug'
      order by t.tgname
   loop
+    -- Name « probe_<name> » : dieselbe Reihenfolge (alle mit demselben Präfix), und ein Name auf
+    -- app_state bleibt einmalig (Bänke, die pg_trigger nach Namen fragen).
     v_def := regexp_replace(r.d, '^CREATE TRIGGER (\S+) BEFORE .*? ON public\.app_state ',
-                            'CREATE TRIGGER \1 BEFORE UPDATE ON public.dokumente_wache_probe ');
+                            'CREATE TRIGGER probe_\1 BEFORE UPDATE ON public.dokumente_wache_probe ');
     if v_def = r.d then
       raise exception 'dokumente_probe_wachen_angleichen : Auslöser % nicht lesbar', r.tgname;
     end if;
@@ -189,7 +196,7 @@ as $$
               where t.tgrelid = 'public.app_state'::regclass and not t.tgisinternal and t.tgenabled <> 'D'
                 and (t.tgtype & 1) = 1 and (t.tgtype & 2) = 2 and (t.tgtype & 16) = 16
                 and t.tgname <> 'trg_99_dokumente_blob_nachzug'),
-       p as (select t.tgname, t.tgfoid, regexp_replace(pg_get_triggerdef(t.oid), '^CREATE TRIGGER (\S+) BEFORE .*? ON public\.dokumente_wache_probe ', '\1 ') w
+       p as (select substr(t.tgname, 7)::name as tgname, t.tgfoid, regexp_replace(pg_get_triggerdef(t.oid), '^CREATE TRIGGER probe_(\S+) BEFORE .*? ON public\.dokumente_wache_probe ', '\1 ') w
                from pg_trigger t where t.tgrelid = 'public.dokumente_wache_probe'::regclass and not t.tgisinternal)
   select jsonb_build_object('app_state', (select count(*) from a), 'probe', (select count(*) from p),
     'fehlt', coalesce((select jsonb_agg(a.tgname) from a where not exists (select 1 from p where p.tgname = a.tgname and p.tgfoid = a.tgfoid and p.w = a.w)), '[]'::jsonb),
@@ -568,7 +575,7 @@ create trigger trg_99_dokumente_blob_nachzug
 -- Client, der den Text liest, ihn neu holt). Für pg_cron (jede Minute, 171300), für die
 -- ganzen Gesten (dokumente_entfernen, dokument_version_archivieren : vor ihrer Lesung) und
 -- für jeden, der den Schlüssel schreiben darf (kein MA-Konto).
-create or replace function public.dokumente_blob_nachziehen(p_key text default 'state:dokumente')
+create or replace function public.dokumente_blob_nachziehen_intern(p_key text)
 returns jsonb
 language plpgsql
 volatile
@@ -576,17 +583,12 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_claims text := coalesce(current_setting('request.jwt.claims', true), '');
   v_text   text;
   v_ver    bigint;
   v_n      bigint;
 begin
   if p_key is distinct from 'state:dokumente' then
     raise exception 'dokumente_blob_nachziehen : clé non admise (%)', p_key using errcode = '22023';
-  end if;
-  if v_claims <> '' and coalesce(v_claims::jsonb ->> 'role', '') <> 'service_role'
-     and (not coalesce(public.app_state_schreibbar(p_key), false) or public.app_state_ma_sitzung()) then
-    raise exception 'Keine Berechtigung — dokumente_blob_nachziehen' using errcode = '42501';
   end if;
   perform 1 from public.dokumente_blob_stand s where s.key = p_key and s.veraltet;
   if not found then return jsonb_build_object('ok', true, 'nachgezogen', false); end if;
@@ -613,6 +615,29 @@ begin
   return jsonb_build_object('ok', true, 'nachgezogen', true, 'version', v_ver, 'bytes', octet_length(v_text), 'fiches', v_n);
 end;
 $$;
+revoke all on function public.dokumente_blob_nachziehen_intern(text) from public, anon, authenticated;
+
+-- Die Tür des Nachzugs : pg_cron (ohne Sitzung), service_role, oder wer den Schlüssel schreibt (kein MA-Konto).
+create or replace function public.dokumente_blob_nachziehen(p_key text default 'state:dokumente')
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_claims text := coalesce(current_setting('request.jwt.claims', true), '');
+begin
+  if p_key is distinct from 'state:dokumente' then
+    raise exception 'dokumente_blob_nachziehen : clé non admise (%)', p_key using errcode = '22023';
+  end if;
+  if v_claims <> '' and coalesce(v_claims::jsonb ->> 'role', '') <> 'service_role'
+     and (not coalesce(public.app_state_schreibbar(p_key), false) or public.app_state_ma_sitzung()) then
+    raise exception 'Keine Berechtigung — dokumente_blob_nachziehen' using errcode = '42501';
+  end if;
+  return public.dokumente_blob_nachziehen_intern(p_key);
+end;
+$$;
 revoke all on function public.dokumente_blob_nachziehen(text) from public, anon;
 grant execute on function public.dokumente_blob_nachziehen(text) to authenticated, service_role;
 
@@ -633,7 +658,7 @@ begin
   perform 1 from public.dokumente_blob_stand s where s.key = p_key and s.veraltet;
   if not found then return p_version; end if;
   select a.version into v_vor from public.app_state a where a.key = p_key;
-  r := public.dokumente_blob_nachziehen(p_key);
+  r := public.dokumente_blob_nachziehen_intern(p_key);   -- innerhalb einer bewachten Geste : ohne eigene Prüfung
   if coalesce((r ->> 'nachgezogen')::boolean, false) and p_version is not distinct from v_vor then
     return (r ->> 'version')::bigint;
   end if;
@@ -1311,3 +1336,4 @@ $body$;
 
 -- die Probe trägt die Wachen von heute
 select public.dokumente_probe_wachen_angleichen();
+reset check_function_bodies;
