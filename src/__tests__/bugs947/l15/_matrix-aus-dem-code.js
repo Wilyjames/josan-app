@@ -75,7 +75,14 @@ export const HANDGARDE = [{ datei: "src/modules/projekte/repository.js", schlues
   // `importDarf` (Stammdaten, App.jsx) ; il écrit app:stammdaten par stammdatenSchreiben, commun à
   // tous les écrans — la clé reçoit donc le domaine nommé, migration 20261029180900.
   { datei: "src/legacy/App.jsx", schluessel: "app:stammdaten", bereich: "stammdaten_import",
-    beleg: 'darfSchreiben("stammdaten_import",drole,schreibRechte)' }];
+    beleg: 'darfSchreiben("stammdaten_import",drole,schreibRechte)' },
+  // Hotfix 03.11.2026 (audit serveur) : state:fuelwk s'écrit par le miroir de l'hôte
+  // (spiegelSchreiben, que la dérivation ne lit pas) depuis les DEUX seuls gestes qui le
+  // calculent — KraftstoffView.calc et FinanzenView.computeFuel — tous deux jugés par
+  // `darfSchreiben("kraftstoff", …)`. `spiegel` : la clé entre même si aucune porte de
+  // fichier ne la nomme ; `anzahl` : le beleg doit tenir aux deux gestes. 20261103160000.
+  { datei: "src/legacy/App.jsx", schluessel: "state:fuelwk", bereich: "kraftstoff", spiegel: true, anzahl: 2,
+    beleg: 'if(!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)){toast&&toast(tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"),"err");return;}' }];
 /** 27.10.2026 (R33, coordination : variante A) — UNE CASCADE HORS PORTE COUVERTE PAR LA PORTE
  *  DE SON APPELANT, déclarée et VÉRIFIÉE. `materialRepository.mitarbeiterEntfernt` (ohneWache)
  *  n'est atteinte que par l'Austritt de la Verwaltung, sous `torWache("verwaltung")` : sa clé
@@ -361,9 +368,11 @@ export function matrixAusDemCode(root) {
       }
   }
 
-  for (const h of HANDGARDE)
-    if (quelle.has(h.datei) && quelle.get(h.datei).includes(h.beleg) && perKey.has(h.schluessel))
-      perKey.get(h.schluessel).add(h.bereich);
+  for (const h of HANDGARDE) {
+    if (!quelle.has(h.datei) || quelle.get(h.datei).split(h.beleg).length - 1 < (h.anzahl || 1)) continue;
+    if (h.spiegel && !perKey.has(h.schluessel)) perKey.set(h.schluessel, new Set());
+    if (perKey.has(h.schluessel)) perKey.get(h.schluessel).add(h.bereich);
+  }
 
   // KASKADE_GEDECKT : la cascade est couverte seulement si la verification tient.
   for (const g of KASKADE_GEDECKT) {
