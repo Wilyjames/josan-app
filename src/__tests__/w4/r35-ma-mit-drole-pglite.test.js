@@ -79,8 +79,13 @@ describe("r35 · role=mitarbeiter, drole=qm ist ein einfacher MA", () => {
       // die Form, die der MA-Wächter für einen Schlüssel ohne eigene Einträge annimmt (Wert wie zuvor) :
       // geprüft wird die TÜR (Matrix-Urteil, RLS), nicht der Inhalt.
       const neu = JSON.stringify(k === "state:notifv2" ? [] : {});
-      const m = await als(MA, () => q("update public.app_state set value = $2 where key = $1 returning key", [k, neu]).catch((e) => e));
-      const h = await als(HYBRID, () => q("update public.app_state set value = $2 where key = $1 returning key", [k, neu]).catch((e) => e));
+      // Hotfix 03.11.2026 (20261103160000) : state:tankbelegzuordnung liest und schreibt der MA nur
+      // noch ÜBER SEINE PART (wie state:fuelreq) — die Tür ist app_state_eigen_schreiben, nicht das REST-Update.
+      const tuer = k === "state:tankbelegzuordnung"
+        ? (sub) => als(sub, () => q("select public.app_state_eigen_schreiben($1, $2, null) as r", [k, neu]).catch((e) => e))
+        : (sub) => als(sub, () => q("update public.app_state set value = $2 where key = $1 returning key", [k, neu]).catch((e) => e));
+      const m = await tuer(MA);
+      const h = await tuer(HYBRID);
       const n = (r) => (Array.isArray(r) ? r.length : `Fehler: ${r && r.message}`);
       expect(n(m), `${k} : der normale MA schreibt (sonst wäre die Probe leer)`).toBe(1);
       expect(n(h), `${k} : das Konto mit Marke wie der MA`).toBe(1);

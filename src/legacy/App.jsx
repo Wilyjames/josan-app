@@ -15132,7 +15132,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     return[...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>a.name.localeCompare(b.name));},[data]);
   const setAdr=(name,val)=>setStammdaten({...sd,baustellenAdr:{...(sd.baustellenAdr||{}),[name]:clean(val)}});
   const adrCount=baustellen.filter(b=>clean((sd.baustellenAdr||{})[b.name])).length;
-  const calc=async(wt)=>{if(busyW)return;setBusyW(wt);
+  const calc=async(wt)=>{if(busyW)return;if(!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)){toast&&toast(tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"),"err");return;}setBusyW(wt);   // 03.11.2026 : la porte de state:fuelwk (domaine kraftstoff, 20261103160000)
     try{await calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast);}finally{setBusyW("");}};
   const rowsAll=data.weeks.map(w=>{const E=weekEinsaetze(w).filter(e=>e.auto&&e.wirk.fuel);
     return{tag:w.tag,monday:revDate(w.monday),n:E.length,rec:fuelwk[w.tag]};});
@@ -17022,7 +17022,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   // Kraftstoff der Baustellen: Wochen im Zeitraum mit Auto-Einsätzen, aber noch nicht berechnet
   const[busyFuel,setBusyFuel]=useState(false);
   const fuelMissing=useMemo(()=>[...new Set(pe.filter(e=>e.auto&&e.wirk.fuel).map(e=>e.wi))].map(wi=>data.weeks[wi]).filter(w=>w&&!fuelwk[w.tag]),[pe,fuelwk,data]);
-  const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;setBusyFuel(true);const acc={...fuelwk};
+  const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;if(!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)){toast&&toast(tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"),"err");return;}setBusyFuel(true);const acc={...fuelwk};   // 03.11.2026 : la porte de state:fuelwk (20261103160000)
     try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);}
     finally{setBusyFuel(false);}};
   // ------------------------------------------------------------
