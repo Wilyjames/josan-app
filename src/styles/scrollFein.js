@@ -44,3 +44,38 @@ export const SCROLL_FEIN_CSS = `
 .ja-gross .ja-faden>*{scroll-margin-bottom:calc(var(--tap) + var(--sp-7))}
 /* ---- fin ASSISTENT · DIE ANTWORTKARTE ---- */
 `;
+
+// ============================================================
+//  03.11.2026 (soir) · LE VOILE DU BAS, LES BLOCS VIDES, LA LUCARNE DES
+//  ALARMES (Inhaber : « un voile blanc cache le bas … on doit pouvoir
+//  scroller », captures Papierkorb, Wirtschafts-Alarme, Josan-Assistent).
+//  ① LE VOILE. Ce n'était pas un élément posé sur la page mais la couche
+//    « écran incurvé » du Wortlaut 489 (.app-bg::after, styles.js) : une
+//    ombre intérieure de 140 px de flou tout autour de l'écran. Sur un
+//    tableau blanc elle se lit comme un voile qui mange les 80 derniers
+//    pixels (et le bord droit). La couche reste (muette, pointer-events:none,
+//    coins arrondis, reflet du haut, bandes latérales du 21:9) ; seul le
+//    voile tout autour devient un liseré de bord qui ne touche plus le
+//    contenu. Elle ne prenait aucun clic : la molette n'était pas retenue
+//    par elle — la page défile partout (vérifié à 1500 × 800).
+//  ② LES BLOCS VIDES. Un conteneur de section qui ne rend rien ne laisse
+//    plus de case blanche au-dessus de la section suivante.
+//  ③ LA LUCARNE (EXT-22, .sec-b:has(>.drow), styles.js) garde sa hauteur
+//    bornée ; ses lignes s'arrêtent sur une ligne entière au lieu d'être
+//    tranchées sous l'en-tête, et une ancre qui défile la page (« ▸ Öffnen »,
+//    liens) s'arrête sous la barre du haut, pas dessous.
+// ============================================================
+export const SCROLL_FEIN_VOILE_CSS = `
+@media screen and (min-width:1021px){
+ .app-bg::after{box-shadow:
+  inset 0 1px 0 var(--kurve-licht),
+  inset 0 0 var(--sp-4) calc(var(--sp-4) / -2) var(--kurve-rand),
+  inset var(--kurve-seite) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand),
+  inset calc(var(--kurve-seite) * -1) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand)}
+ html{scroll-padding-top:calc(var(--sp-7) + var(--sp-6))}
+}
+.content .sec-b:empty,.content .sec:not(:has(*)),.content .kf-lt:empty,.content .stk:empty,.content .card:empty,
+.content .sec:has(>.sec-b:empty):not(:has(>.sec-h)){display:none}
+.content .sec-b:has(>.drow){scroll-snap-type:y proximity;scroll-padding-block:var(--sp-4)}
+.content .sec-b:has(>.drow)>.drow{scroll-snap-align:start}
+`;
