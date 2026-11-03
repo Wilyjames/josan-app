@@ -20,7 +20,8 @@ import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryCli
 // ============================================================
 const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
   && ((window.location.hash || "").includes("type=invite")
-    || (window.location.hash || "").includes("type=recovery"));
+    || (window.location.hash || "").includes("type=recovery")
+    || !!ankunftGemerkt().art);   // 04.11.2026 : retenue par lib/ankunft.js avant que l'auth n'efface le hash
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
 // S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
@@ -32,7 +33,7 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import L
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
 // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
 // module et jamais recopiees : un nom en dur divergerait au premier
 // renommage, et la demonstration survivrait de nouveau en silence.
@@ -311,7 +312,9 @@ export default function AuthGate() {
   const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
   const [showPw, setShowPw] = useState(false);           // afficher / masquer le mot de passe
   const [err, setErr] = useState("");
-  const [info, setInfo] = useState("");
+  // 04.11.2026 : un lien d'e-mail déjà consommé (scanner de messagerie, second clic) arrive
+  // avec `otp_expired` : l'écran le DIT au lieu d'afficher la connexion sans un mot.
+  const [info, setInfo] = useState(() => { const a = ankunftGemerkt(); if (a.fehler && !a.art) ankunftVergessen(); return a.fehler && !a.art ? tt("Dieser Link ist abgelaufen oder wurde schon benutzt (manche E-Mail-Programme öffnen Links vorab). Gib unten deine E-Mail ein und tippe auf „Passwort vergessen?“ — du bekommst einen neuen Link.") : ""; });
   const [busy, setBusy] = useState(false);
   // ============================================================
   //  n°338 — LE DÉPART VOULU ET LE DÉPART SUBI NE SE RESSEMBLENT PAS.
@@ -882,7 +885,7 @@ export default function AuthGate() {
       sessionStorage.removeItem(AUFTRAG_KEY);
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
-    setProfile(undefined); setZustand("laedt"); setRecovery(false);
+    setProfile(undefined); setZustand("laedt"); setRecovery(false); ankunftVergessen();   // 04.11 : Abmelden oublie aussi l arrivée par lien
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
     // réapparaisse à la prochaine connexion (même onglet). Sans ça, sessionStorage
     // conserverait le rôle (josan_drole:<email>) et sauterait le sélecteur au re-login.
@@ -955,7 +958,7 @@ export default function AuthGate() {
     if (error) { setBusy(false); setErr(anmeldeFehlerText(error)); return; }
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
-    setRecovery(false); setNp("");
+    setRecovery(false); setNp(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
     try { window.history.replaceState(null, "", window.location.pathname); } catch {}
     // 24.09.2026, DÉCISION DE WILFRID (« Abmelden » : appareil courant) : CETTE
     // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
