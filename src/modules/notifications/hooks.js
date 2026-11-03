@@ -3,6 +3,7 @@
 //  (PLAN-V2 §4.1 : invalidations par broadcast debouncé, jamais
 //  de polling). En démo/local le broadcast est un no-op propre.
 // ============================================================
+import { alsGelesenVorStichtag } from "./stichtag.js";
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
@@ -54,6 +55,7 @@ export function useNotifications(who, { userId, lesemarkierung = false } = {}) {
   const q = useQuery({
     queryKey: ["notifications", key],
     queryFn: () => notificationsRepository.list(who),
+    select: alsGelesenVorStichtag,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
     enabled: !!who,
     // Wortlaut 526 ② — voir `glockeNetzIntervall` plus haut.
     refetchOnWindowFocus: true,

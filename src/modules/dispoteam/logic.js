@@ -1,3 +1,4 @@
+import { vorStichtag } from "../notifications/stichtag.js";   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
 // ============================================================
 //  03.11.2026 · DISPO-TEAM — WER IST DA, UND EIN WORT AN IHN.
 //
@@ -235,7 +236,7 @@ export function faden(msgs, ich, kollege) {
 /** Ungelesen : an mich (An oder CC), nicht von mir, mein Vermerk fehlt. */
 export function istUngelesen(m, ich) {
   const me = kennungen(ich);
-  return !!m && me.length > 0 && !trifft(absender(m), me) && trifft(empfaenger(m), me)
+  return !!m && me.length > 0 && !vorStichtag(m.ts) && !trifft(absender(m), me) && trifft(empfaenger(m), me)
     && !trifft(liste(m.readBy).map(em), me);
 }
 

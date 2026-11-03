@@ -23,13 +23,13 @@ export const MENUE_ZENTRALEN_CSS = `
 .side .side-foot.side-foot{margin:0;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));gap:2px 6px;border:0;border-top:1px solid color-mix(in srgb,var(--nacht-gold) 22%,transparent);border-radius:0;background:transparent;grid-template-columns:auto minmax(0,1fr)}
 .side .side-foot .ui-tgl.ui-tgl{gap:0;padding:0;border:0;border-radius:0;background:transparent;align-items:center;justify-content:space-between}
 .side .side-foot .ui-tgl .ui-ic,.side .side-foot .ui-tgl .fs-grp{min-height:40px;height:40px}
-.side .side-foot .ui-tgl button{min-height:40px;border:0;box-shadow:none;border-radius:10px;background:transparent;color:var(--nacht-dunst);display:inline-grid;place-items:center;transition:background .15s,color .15s}
+.side .side-foot .ui-tgl button{min-height:36px;border:0;box-shadow:none;border-radius:10px;background:transparent;color:var(--nacht-dunst);display:inline-grid;place-items:center;transition:background .15s,color .15s}
 .side .side-foot .ui-tgl button:hover:not(:disabled){background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent);color:var(--nacht-elfenbein)}
 .side .side-foot .ui-tgl .ui-ic{width:40px}
 .side .side-foot .ui-tgl .fs-grp{flex:0 1 auto;display:flex;align-items:center;gap:2px;border:0;border-radius:0;background:transparent;margin:0;padding:0;box-shadow:none}
 .side .side-foot .ui-tgl .fs-btn{width:36px;min-height:36px;height:36px}
 .side .side-foot .ui-tgl .fs-wert{min-width:52px;text-align:center;color:var(--nacht-elfenbein);font-size:var(--fs-xs);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.side .side-foot .lang-sel.lang-sel{padding:0;border:0;border-radius:10px;min-height:0;overflow:hidden;box-shadow:none}
+.side .side-foot .lang-sel.lang-sel{padding:0;border:0;border-radius:10px;overflow:hidden;box-shadow:none}
 .side .side-foot .lang-sel .jw-knopf{min-height:40px;padding:0 10px 0 12px;border-radius:10px;border:0;background:transparent;color:var(--nacht-elfenbein);font-size:var(--fs-sm);font-weight:500;box-shadow:none}
 .side .side-foot .lang-sel .jw-knopf:hover:not(:disabled){background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent)}
 .side .side-foot .lang-sel .jw-wert{flex:1 1 auto;min-width:0;text-align:left}
@@ -39,6 +39,15 @@ export const MENUE_ZENTRALEN_CSS = `
 .side .side-foot .side-out.side-out:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent);color:var(--nacht-elfenbein)}
 .side .side-foot .side-out svg{width:17px;height:17px;flex:0 0 auto}
 .side .side-foot .side-out span{overflow:hidden;text-overflow:ellipsis}
+/* La loi du pouce (charte4b, écart 1) : au téléphone, chaque cible du pied fait 44 px. */
+@media (max-width:820px){
+ .side .side-foot .ui-tgl .ui-ic{min-height:44px;height:44px}
+ .side .side-foot .ui-tgl .fs-grp{min-height:46px;height:46px}
+ .side .side-foot .ui-tgl button{min-height:44px;height:44px}
+ .side .side-foot .ui-tgl .fs-btn{min-height:44px;height:44px;width:44px}
+ .side .side-foot .ui-tgl .ui-ic{width:44px}
+ .side .side-foot .lang-sel .jw-knopf,.side .side-foot .side-out.side-out{min-height:44px}
+}
 /* 03.11.2026 · LA BARRE NE PORTE PLUS QUE DES RESSORTS (Inhaber : « rien que
    les Zentralen ont le droit d'y être »). Les titres de groupe (« Steuerung »,
    « Planung » …) classaient des écrans ; il n'y a plus d'écrans isolés, donc
@@ -46,8 +55,8 @@ export const MENUE_ZENTRALEN_CSS = `
    compteur aligné à droite. Rien ne quitte le DOM (ancres n°60, repli par
    appareil) — seule la lecture change. Mitarbeiter-Ansicht reste un accordéon. */
 .side .side-nav .side-grp:not(.mvs-grp){margin:0}
-.side .side-nav .side-grp:not(.mvs-grp)>.side-grp-h,.side .side-nav .side-grp:not(.mvs-grp)>.side-grp-pin{display:none}
-.side .side-nav .side-grp:not(.mvs-grp) .side-grp-items{max-height:none;overflow:visible;display:flex;flex-direction:column;gap:2px}
+.side .side-nav .side-grp:not(.mvs-grp):not(.zu)>.side-grp-h,.side .side-nav .side-grp:not(.mvs-grp)>.side-grp-pin{display:none}
+.side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items{max-height:none;overflow:visible;display:flex;flex-direction:column;gap:2px}
 .side .side-nav{padding-top:6px}
 .side .side-nav .side-grp-items>button{min-height:42px;padding:4px 10px 4px 5px;gap:12px;justify-content:flex-start;text-align:left;border-radius:13px;font-size:var(--fs-md);font-weight:600;letter-spacing:-.005em;color:var(--nacht-dunst);align-items:center;transition:background .15s,color .15s}
 .side .side-nav .side-grp-items>button>svg{width:32px;height:32px;padding:7px;box-sizing:border-box;border-radius:10px;opacity:1;color:var(--nacht-dunst);background:color-mix(in srgb,var(--nacht-elfenbein) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent);transition:background .15s,color .15s}
