@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js";
+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js";
 import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -133,7 +133,7 @@ export function statusWirkung(st){const k=statusSchluessel(st);
 //  ohne Zuschläge »). C'est la case qui ouvre, jamais le code qui suppose.
 // ============================================================
 export let AUSFALL_BEZAHLT_ZUSCHLAEGE=false; export const AUSFALL_OHNE_ZUSCHLAEGE_AB="2026-10-01";   // D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. Dernier mois payé : septembre 2026 ; la case ne vaut plus que pour les Schichten AVANT ce jour.
-export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<AUSFALL_OHNE_ZUSCHLAEGE_AB;}
+export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;einsatzWeltGeaendert("ausfallZuschlaege",AUSFALL_BEZAHLT_ZUSCHLAEGE);} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<AUSFALL_OHNE_ZUSCHLAEGE_AB;}
 /** LA question, posée une seule fois : cette Wirkung donne-t-elle droit aux
  *  majorations À CE JOUR-LÀ ? `zuschl` vrai = Schicht normale. `lohn` vrai sans
  *  `zuschl` = Ausfall bezahlt — la case ne tranche que AVANT le Stichtag D1 ; un jour absent
@@ -843,7 +843,7 @@ export const normPausen=(arr)=>{
     .map(r=>({h:+(r&&r.h)||0,min:Math.max(0,Math.round(+(r&&r.min)||0))}))
     .filter(r=>r.h>0);
   return o.length?o.sort((a,b)=>a.h-b.h):PAUSE_DEF();};
-export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);}
+export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);einsatzWeltGeaendert("pausenregel",JSON.stringify(PAUSENREGEL));}
 export function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
 // Wortlaut 04.08 : les clés par fonction (barèmes, PSA, listes de fonctions
 // d'un MA) se réécrivent en écriture officielle ; une clé sans code est

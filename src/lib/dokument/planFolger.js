@@ -85,7 +85,7 @@ export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP 
 import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
-import { isoDay } from "../dates.js";
+import { isoDay } from "../dates.js"; import { kurzAtmen } from "../leerlauf.js";
 import { sKopf, DEMO, istTeamModus } from "../storage.js";
 import { hatRecht, rechteGeladen, rechteAbonnieren } from "../rechte.js";
 import { rechtOderStandard } from "../rechteSpeicher.js";
@@ -258,7 +258,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     }
     return r;
   };
-  for (const gruppe of checklisteGrappen({ weeks })) {
+  for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
     bilanz.grappen += 1;
     const ab = planAbleiten(data, gruppe);
     const planStaende = planStaendeDerGruppe(weeks, gruppe);

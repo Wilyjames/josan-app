@@ -136,7 +136,7 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
   it("⑦ LE GARDE-FOU GARDE SON ROLE — l ecran blanc du 23.07 ne revient pas", () => {
     const corps = corpsDe(APP, "  const updateWeek=useCallback((i,mut)=>{setData(d=>{");
     const iGarde = corps.indexOf("if(!weeks[ix])");
-    const iParse = corps.indexOf("JSON.parse(JSON.stringify(weeks[ix]))");
+    const iParse = corps.indexOf("wocheAendern(weeks[ix],mut)");   // PERF 03.11 : la copie structurelle a remplacé JSON.parse(JSON.stringify(…))
     expect(iGarde, "le garde-fou est la").toBeGreaterThan(-1);
     expect(iGarde, "et il passe AVANT la copie — JSON.parse(undefined) jamais atteint")
       .toBeLessThan(iParse);

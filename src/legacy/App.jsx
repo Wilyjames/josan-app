@@ -12,7 +12,7 @@ import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CO
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
-import { C, css, FONT_STACK } from "../styles.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
+import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";
 // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
 // La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
@@ -197,7 +197,7 @@ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingepl
   , SPERRE } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
-import StabilesFeld from "../components/StabilesFeld.jsx";
+import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx";
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
@@ -315,7 +315,7 @@ import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFr
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js"; import { unterschriftPerson, kontoOhneAkte } from "../lib/dokument/unterschriftKennung.js"; import UnterschriftNachgesendetHinweis from "../components/UnterschriftNachgesendetHinweis.jsx"; import { maStartUrteil, maStartLeseFehler, maStartNeuLaden, MA_START_QUELLE } from "../lib/maStartLesung.js";   // K29.29 : un Lesefehler n'est pas « keine_akte »
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
-import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
   // les Box d'un ATWS. `lib/woche.js` ré-exporte `schichtId.js` et `atws.js` en
   // entier : l'écran n'a qu'UNE porte à connaître, et le jour où la règle bouge
@@ -1373,7 +1373,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   useEffect(()=>{
     if(!session||session.role!=="dispo")return undefined;
     if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
-    const id=setTimeout(()=>{
+    const halt=leerlaufNach(()=>{   /* PERF 03.11 : quand le navigateur est libre (requestIdleCallback, 5 s au plus), plus juste après le premier rendu */
       if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
       import("../lib/dokument/planFolger.js").then(async({planFolgenAufGeraet,planFolgerMeldung,planFolgerSignatur,planAnlassBleibt})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;const anlass=planGeschrieben.current?"plan":"laden";planGeschrieben.current=false;   // K4 · DOK-BOOT 30.10.2026 : ohne eigenes Plan-Schreiben nur Geburten (planFolger.js)
@@ -1386,8 +1386,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
           toast(tt(satz));}
       }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
-    },planFolgerSigRef.current===null?0:2000);   // R3.5 · 28.10.2026 (perf) : au démarrage sans pause (les têtes du menu sont partagées, koepfe.js) ; ensuite 2 s, l'anti-rebond des écritures du plan
-    return()=>clearTimeout(id);
+    },{verzoegerung:planFolgerSigRef.current===null?0:2000,timeout:5000});   // R3.5 · 28.10.2026 (perf) : au démarrage sans pause (les têtes du menu sont partagées, koepfe.js) ; ensuite 2 s, l'anti-rebond des écritures du plan
+    return()=>halt();
   },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss]);
   // 10.09.2026 · VT10F-G1-003/004 — la surcharge SCHREIBRECHTE des Stammdaten
   // voyage jusqu'aux portes : elles jugent le même droit que l'écran, retrait
@@ -2407,7 +2407,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[]);
 
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=wochenIndex(weeks,i);
-    if(!weeks[ix]){toast("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.","err");return d;}const w=JSON.parse(JSON.stringify(weeks[ix]));mut(w);weeks[ix]=w;saveWeekDebounced(w);
+    if(!weeks[ix]){toast("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.","err");return d;}const w=wocheAendern(weeks[ix],mut);weeks[ix]=w;saveWeekDebounced(w);
     return{...d,weeks};});},[toast]);
   // n°370 — l'écran garde l'objet COMPLET (les 109 lecteurs de `sd.loehne`
   // ne changent pas) ; c'est la porte du magasin qui sépare les deux clés.
@@ -3026,12 +3026,12 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
     toast("Demo geladen — alle Rollen & Szenarien aktiv");};
 
-  if(kundenSperre)return<div className="app-bg"><style>{css}</style>
+  if(kundenSperre)return<div className="app-bg"><AppStil css={css}/>
     <KundenModusSperre gemerkt={kundenSperre}
       gastgeberPruefen={async(pw)=>(await import("../lib/kundenmodus-gastgeber.js")).gastgeberPruefen(pw)}
       onAbmelden={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);setKundenSperre(null);}}}
       onVerlassen={()=>setKundenSperre(null)}/></div>;
-  if(!loaded)return<div className="boot"><style>{css}</style>
+  if(!loaded)return<div className="boot"><AppStil css={css}/>
     <div className="boot-c">
       <img className="boot-logo" src="/logo.png" alt="Josan Cockpit"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
@@ -3076,7 +3076,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
 
   // Connecté via un compte, mais AUCUNE donnée en base → import (Disposition) ou patienter (Mitarbeiter)
   if(account&&!data)
-    return(<div className="app-bg"><style>{css}</style>{demoBanner}
+    return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
         {/* 05.09.2026, coquille premium — deux lois de FORME sur les ecrans-portes
             de la coquille, sans un mot de change : le titre passe de 900 a 700
@@ -3124,7 +3124,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     ||!!account&&!session&&account.role==="disposition"&&kontoWelt===WELT_MA&&!onWeltVerweigert
       &&maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="verweigert";
   const maLeseFehler=maOhneAkte&&maStartLeseFehler();if(maOhneAkte)
-    return(<div className="app-bg"><style>{css}</style>{demoBanner}
+    return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
         <div style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):tt("Kein Mitarbeiter-Datensatz")}</div>
         {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" onErneut={()=>maStartNeuLaden(frischLesen.current)} text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
@@ -3134,7 +3134,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // Auto-connexion en cours (données présentes, session en attribution).
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
   if(account&&!session&&screen!=="profilwahl")
-    return(<div className="app-bg"><style>{css}</style>{demoBanner}
+    return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot
           gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit
           2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le
@@ -3144,7 +3144,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       <div className="laedt">{tt("Lädt …")}
         <span className="laedt-balken" aria-hidden="true"><span/></span></div></div>);
 
-  return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>{demoBanner}
+  return(<div className={"app-bg"+(demoOn?" demoact":"")}><AppStil css={css}/>{demoBanner}
     {/* P8 : le bandeau hors ligne, au-dessus de tout — une file d'attente
         invisible est presque aussi mauvaise qu'une perte. */}
     <OfflineLeiste nurLesen={screen==="dispo"&&!!viewAsMa}/>{screen==="ma"&&<UnterschriftNachgesendetHinweis ohneAkte={kontoOhneAkte({konto:account,mitarbeiter:data?(data.stammdaten?.mitarbeiter||null):null})}/>/* K1-BAU-SIGNATUR : nachgesendete Unterschrift, die der Server nicht trägt */}
@@ -3532,7 +3532,7 @@ function pwGruppiere(liste) {
 function ProfilWahl({droleList,onPick,onHome,eigeneAkte:akte=null,onPickAkte=null}){
   const gruppen=pwGruppiere(droleList||[]);
   let n=0;
-  return(<div className="pw-root"><style>{css}</style>
+  return(<div className="pw-root"><AppStil css={css}/>
     <div className="pw-bg1"/><div className="pw-bg2"/>
     <div className="pw-panel">
       <div className="pw-kopf">
@@ -3995,7 +3995,7 @@ function Dispo(props){
   // `null` = non lu, et la reponse le dit au lieu d annoncer « aucun ecart ».
   const abwWelt=useAbweichungenWelt();
   const[pwModal,setPwModal]=useState(false);
-  const[sucheOpen,setSucheOpen]=useState(false);const[minuteTick,setMinuteTick]=useState(0);useEffect(()=>{const t=setInterval(()=>setMinuteTick(x=>x+1),60000);return()=>clearInterval(t);},[]);
+  const[sucheOpen,setSucheOpen]=useState(false);const menueTaktFrage=useRef(null);const minuteTick=useMinutenTakt(()=>menueTaktFrage.current?menueTaktFrage.current():true);   /* PERF 03.11 : le tic ne re-rend la Disposition que si l heure change la file du menu (hooks/useMinutenTakt.js) */
   // Raccourci Ctrl+K / ⌘K → recherche globale (comme le bouton 🔎).
   useEffect(()=>{const onKey=(e)=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){e.preventDefault();setSucheOpen(true);}};
     window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey);},[]);
@@ -4521,8 +4521,8 @@ function Dispo(props){
       fzProtokolle:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.protokolle:null,
       fahrzeuge:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.fahrzeuge:null}),
     [week,vwSchale.maDokumente,vwSchale.dokumentTypen,data.stammdaten,ukFehltMenue,fzSchaleQ.isSuccess,fzSchaleQ.data]);
-  const menueWelt=useMemo(()=>weltFuerKoordination({
-    jetzt:new Date().toISOString(),
+  const menueWeltBau=(jetztIso)=>weltFuerKoordination({   /* PERF 03.11 : le bâtisseur, rejoué par le tic avec l heure neuve */
+    jetzt:jetztIso||new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
     // ce n'est pas « aucun défaut » : c'est « rien n'a été lu ».
     problemSchichten:week?problemSchichten(week):undefined,
@@ -4572,10 +4572,10 @@ function Dispo(props){
     // ne la ferme (lib/entscheidungen.js). Tant que la Koordination n'a pas
     // répondu, la clé reste absente : on ne ferme rien sur un inconnu.
     akten:koSchale.gelesen?koSchale.entscheidungen:undefined,
-  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
+  });const menueWelt=useMemo(()=>menueWeltBau(),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
     anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau,
     koSchale.gelesen,koSchale.entscheidungen,minuteTick]);
-  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt);if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
+  menueTaktFrage.current=()=>{const sig=(w)=>JSON.stringify([zaehlerFuerMenue(drole,w),zaehlerUnvollstaendig(drole,w),entscheidungenFuer(drole,w).map(x=>x&&x.id)]);return sig(menueWelt)!==sig(menueWeltBau(new Date().toISOString()));};  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt);if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // ============================================================
   // 08.10.2026 · Wortlaut 455, lot C — CE QUE LA LAGE ET LE TIROIR LISENT EN PLUS.
@@ -4625,7 +4625,7 @@ function Dispo(props){
     fuel:kfBadge,postfach:dokOffen,stamm:kundenOffen}),
     [openA,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
   /** Le compteur d'une entrée : `{zahl, quelle, vollstaendig}`. */
-  const zaehler=(id)=>menueZaehler(id,fileZaehler,altZaehler);
+  const zaehler=(id)=>menueZaehler(id,fileZaehler,altZaehler);const menueGo=useRef(null);const menueGoStabil=useCallback((v,ziel)=>menueGo.current(v,ziel),[]);
   /** Le mot qui dit pourquoi une pastille est grise — vide quand tout va. */
   const zaehlerWort=(id)=>{const z=zaehler(id);
     if(z.zahl==null)return tt("Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.");
@@ -4716,7 +4716,7 @@ function Dispo(props){
       grund:`${nom} — nicht in DISPO_ALLOW[${drole}]`,
       details:{ansicht:v,profil:drole,art:"navigation"}})
       .catch(e=>console.warn("[go] Verlauf",e));
-    return false;};
+    return false;};menueGo.current=go;
   // ============================================================
   //  oeffneZiel — LE SEUL CHEMIN POUR « VA VOIR LÀ-BAS ».
   //
@@ -5291,11 +5291,11 @@ function Dispo(props){
           </div>))}</div>
       </div>}
       {NAVS.map(([grp,items])=>{
-        const zugeklappt=istGruppeZu(menueGeraet,grp);
+        const go=menueGoStabil;const zugeklappt=istGruppeZu(menueGeraet,grp);   /* PERF 03.11 : chaque groupe est un GemerkterTeil ; go est ici la porte STABLE (menueGoStabil) qui appelle le go du dernier rendu */
         const gopen=!zugeklappt&&openGrp===grp;
         const gz=gruppenZaehler(items.map(it=>it[0]),fileZaehler,altZaehler);
-        const gztext=zaehlerAnzeige(gz);const einzeln=items.filter(([id])=>{const m=menueZentrale(id,NAV);return !m||m.kopf;}).length===1;
-        return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp} data-einzeln={einzeln?"ja":undefined}
+        const gztext=zaehlerAnzeige(gz);const einzeln=items.filter(([id])=>{const m=menueZentrale(id,NAV);return !m||m.kopf;}).length===1;const aktivHier=items.some(([id])=>{const m=menueZentrale(id,NAV);return view===id||(m&&m.kopf&&m.glieder.includes(view));})?view:null;const zSig=JSON.stringify(items.map(([id])=>{const m=menueZentrale(id,NAV);const zk=m&&m.kopf?m:null;const z=zk?gruppenZaehler(zk.glieder,fileZaehler,altZaehler):zaehler(id);return[id,zaehlerAnzeige(z),z.zahl==null,zaehlerWort(id),zk?zk.titel:"",zk?zk.glieder.join(","):""];}));
+        return(<GemerkterTeil key={grp} deps={[grp,zugeklappt,gopen,gztext,gz.zahl==null,einzeln,aktivHier,zSig,menueGeraet,openGrp===grp]} render={()=>(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp} data-einzeln={einzeln?"ja":undefined}
           className={"side-grp"+(gopen?" gopen":"")+(zugeklappt?" zu":"")}>
         {/* Le chevron ouvre et ferme comme avant ; le cadenas, lui, est le
             repli VOULU, et il est le seul à survivre au rechargement. Les deux
@@ -5360,7 +5360,7 @@ function Dispo(props){
             onClick={()=>{if(go(id))setMenuOpen(false);}}>
           {ic}<span>{tt(name)}</span>{zk&&<span className="side-zentrale">{tt(zk.titel)}</span>}
           {ztext&&<i className={"badge"+(z.zahl==null?" badge-stumm":"")}>{ztext}</i>}</button>);})}</div>
-      </div>);})}
+      </div>)}/>);})}
       {/* ③ LA SURCHARGE LOCALE de l'ordre par usage. Elle est ici, au bas du
           menu qu'elle range, et elle ne vaut que pour CET appareil — comme la
           police et la taille. Le mot dit ce qu'il fait, et ce qu'il ne mesure
@@ -15659,18 +15659,18 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
+            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} listId={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onCommit={v=>setPlanMaterial(bi,mi,"name",v)}/></td>
             {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m · 4 Box ».
                 Le mot vient de l'écran (`tt("Box")`, cinq langues) : `matAnzeige`
                 reste pure et ne tire pas i18n.js dans lib/. La légende
                 n'apparaît que pour un ATWS ; ailleurs elle répéterait mot pour
                 mot les champs d'à côté. */}
-            <td><StabilesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/>
+            <td><GeduldigesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} onCommit={v=>setPlanMaterial(bi,mi,"menge",v)}/>
               {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
             {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                 cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                 l'absence est une question (n°450). */}
-            <td>{istAtws(m)?<StabilesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}/>:null}</td>
+            <td>{istAtws(m)?<GeduldigesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}/>:null}</td>
             {/* n°141 : DIRE D'OÙ VIENT LE STATUT AUTOMATIQUE — l'écran du
                 Wochenplan le fait depuis toujours (« QR · bei Mitarbeiter ») ;
                 celui-ci, qui porte le MÊME réglage, affichait « Automatisch:
@@ -15685,7 +15685,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
-            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
+            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
             <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),

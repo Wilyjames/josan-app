@@ -191,7 +191,7 @@ describe("D5 — la coque appelle les fonctions nommées, pas une copie locale",
   });
 
   it("le monde du menu n'écrit une source QUE si elle a été mesurée", () => {
-    const m = /const menueWelt=useMemo\(\(\)=>weltFuerKoordination\(\{([\s\S]*?)\}\),\[/.exec(APP);
+    const m = /const menueWeltBau=\(jetztIso\)=>weltFuerKoordination\(\{([\s\S]*?)\}\);const menueWelt=useMemo\(\(\)=>menueWeltBau\(\),\[/.exec(APP);   // PERF 03.11 : le bâtisseur, que le tic de la minute rejoue
     expect(m, "le monde du menu est introuvable").toBeTruthy();
     // Chaque source porte un `undefined` explicite pour le cas non lu : un
     // `|| 0` ici peindrait un menu calme sur une lecture qui n'a pas eu lieu.

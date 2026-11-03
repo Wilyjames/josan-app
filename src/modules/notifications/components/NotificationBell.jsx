@@ -7,7 +7,7 @@
 //  l'élément concerné (n.ziel = { view, wi } côté Dispo legacy,
 //  { tab } côté MA, { route } quand le module v2 existera).
 // ============================================================
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react"; import { useAnkerUnterkante } from "../../../hooks/useAnkerUnterkante.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
@@ -47,7 +47,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  touche à rien. C'est l'effet plus bas qui retire le paramètre de l'adresse.
   const [open, setOpen] = useState(() => typeof window !== "undefined" && !!window.location
     && !!tieflinkLesen(window.location.href));
-  const wrapRef = useRef(null);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
+  const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren, lesemarkierungOffen } =
@@ -255,11 +255,10 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
           (les trois de la clause 232 ne bougent pas, la pastille reste sans). */}
       {ruf && !open && (
         <div className="nbell-ruf" role="status" aria-live="polite" data-anker="schale-glocke-ruf"
-          ref={(el) => {
-            // Au téléphone (styles.js), la carte se cale sous la cloche mesurée.
-            if (el && wrapRef.current)
-              el.style.setProperty("--ruf-oben", Math.round(wrapRef.current.getBoundingClientRect().bottom + 8) + "px");
-          }}>
+          ref={rufRef}>{/* Au téléphone (styles.js), la carte se cale sous la cloche mesurée.
+            PERF 03.11 : ref STABLE (useAnkerUnterkante) — mesurée à l'apparition
+            et au redimensionnement, plus à chaque commit (layout forcé).
+            */}
           <button type="button" className="nbell-ruf-b" onClick={() => { setRuf(null); setOpen(true); }}>
             <span className="nbell-ruf-k">
               {ruf.liste.length > 1 ? ruf.liste.length + " " + tt("neue Benachrichtigungen") : tt("Neue Benachrichtigung")}
