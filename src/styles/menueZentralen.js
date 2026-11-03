@@ -12,4 +12,6 @@ export const MENUE_ZENTRALEN_CSS = `
 .side-grp-items>button[data-zentrale]:not([data-zentrale-kopf]){display:none}
 .side-grp-items>button[data-zentrale-kopf]>span:not(.side-zentrale){display:none}
 .side-grp-items>button[data-zentrale-kopf]>.side-zentrale{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.005em}
+.side-grp[data-einzeln]:not(.zu) .side-grp-items{max-height:none}
+.side-grp[data-einzeln]:not(.zu) .grp-caret{visibility:hidden}
 `;

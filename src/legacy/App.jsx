@@ -5294,8 +5294,8 @@ function Dispo(props){
         const zugeklappt=istGruppeZu(menueGeraet,grp);
         const gopen=!zugeklappt&&openGrp===grp;
         const gz=gruppenZaehler(items.map(it=>it[0]),fileZaehler,altZaehler);
-        const gztext=zaehlerAnzeige(gz);
-        return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp}
+        const gztext=zaehlerAnzeige(gz);const einzeln=items.filter(([id])=>{const m=menueZentrale(id,NAV);return !m||m.kopf;}).length===1;
+        return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp} data-einzeln={einzeln?"ja":undefined}
           className={"side-grp"+(gopen?" gopen":"")+(zugeklappt?" zu":"")}>
         {/* Le chevron ouvre et ferme comme avant ; le cadenas, lui, est le
             repli VOULU, et il est le seul à survivre au rechargement. Les deux
