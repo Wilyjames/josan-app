@@ -26,6 +26,7 @@ import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
 // 02.10.2026 · ordre de Wilfrid : la mise à jour se fait seule, la saisie
 // la fait seulement ATTENDRE.
 import { nachDerEingabe } from "./updateOhneKlick.js";
+import { hartNeuLaden } from "./hartNeuLaden.js";   // 03.11. (Inhaber, Safari) : nach einem Deploy sicher vom Netz
 
 /** Fenêtre pendant laquelle on ne retente PAS un rechargement automatique. */
 export const NEULADUNG_SPERRE_MS = 60000;
@@ -56,7 +57,7 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
   let wartet = null;
   const neuLaden = () => {
     try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* stockage bloqué */ }
-    fenster.location.reload();
+    hartNeuLaden({ fenster });   // 03.11. : ohne den alten Worker-Cache (Safari bekam sonst die alte Seite zurück)
   };
   fenster.addEventListener("vite:preloadError", (e) => {
     let letzte = 0;

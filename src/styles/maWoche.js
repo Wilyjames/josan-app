@@ -8,7 +8,7 @@ export const MA_WOCHE_CSS = `
 /* ---- 03.11.2026 · MA-Woche : Kalender + nächste Aktion ---- */
 .mwk{background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:var(--r-l);
  padding:var(--sp-5) var(--sp-4) var(--sp-4);margin:0 0 var(--sp-4);box-shadow:var(--sh-1);
- animation:mwk-ein .45s cubic-bezier(.2,.7,.3,1) both}
+ animation:mwk-ein .45s cubic-bezier(.2,.7,.3,1) backwards}
 .mwk-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);flex-wrap:wrap;padding:0 var(--sp-1) var(--sp-4)}
 .mwk-titel{font-size:var(--t-titel);font-weight:var(--fw-stark);color:var(--tinte);letter-spacing:-.02em;line-height:1.1}
 .mwk-unter{font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.01em;font-variant-numeric:tabular-nums}
