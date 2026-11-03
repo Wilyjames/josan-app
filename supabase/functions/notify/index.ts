@@ -52,11 +52,11 @@ const CORS_URSPRUENGE = [
   "capacitor://localhost",
   "https://localhost",
 ];
-export function ursprungErlaubt(origin: string | null): boolean {
+function ursprungErlaubt(origin: string | null): boolean {
   const o = String(origin || "");
   return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
 }
-export function corsKoepfe(origin: string | null): Record<string, string> {
+function corsKoepfe(origin: string | null): Record<string, string> {
   const k: Record<string, string> = {
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -65,7 +65,7 @@ export function corsKoepfe(origin: string | null): Record<string, string> {
   if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
   return k;
 }
-export async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
     return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
@@ -129,7 +129,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 //  ③ GRENZEN : titel 200, text 600, id 160 (wie bisher), ziel höchstens
 //     2 000 Zeichen JSON (sonst ohne ziel).
 //  Der Block ist rein (keine Abfrage) ; die Bank src/__tests__/s2/s2-edge-funktionen spielt ihn.
-export const NOTIFY_TYPEN: string[] = [
+const NOTIFY_TYPEN: string[] = [
   "abwesenheit_konflikt", "adresse_pruefen", "anfrage", "anschlag", "antrag_entfallen", "antrag_entschieden",
   "antrag_geloescht", "antrag_krank", "antrag_neu", "antrag_rueckfrage", "antrag_wiederhergestellt",
   "assistent_relais", "assistent_wache_eingetreten", "au_eingegangen", "au_fehlt", "aufgabe_erinnerung",
@@ -194,21 +194,21 @@ export const NOTIFY_TYPEN: string[] = [
   "whatsapp_rueckmeldung", "woerterbuch_entschieden", "zeitbefund_gemeldet", "ziel_bewertet",
   "ziel_rueckmeldung", "ziel_unzureichend", "ziel_zugewiesen", "zuweisung_status"
 ];
-export const NOTIFY_TYP_PRAEFIXE: string[] = ["dokument_", "statistik_", "einsatz_freigabe_", "fahrgemeinschaft_"];
-export function typNorm(typ: unknown): string {
+const NOTIFY_TYP_PRAEFIXE: string[] = ["dokument_", "statistik_", "einsatz_freigabe_", "fahrgemeinschaft_"];
+function typNorm(typ: unknown): string {
   const t = String(typ ?? "").trim().slice(0, 60);
   if (NOTIFY_TYPEN.includes(t)) return t;
   if (NOTIFY_TYP_PRAEFIXE.some((p) => t.startsWith(p) && /^[a-z0-9_]{1,60}$/.test(t) && t.length > p.length)) return t;
   return "nachricht";
 }
-export const ZIEL_MAX = 2000;
-export function zielBegrenzt(ziel: unknown): Record<string, unknown> | null {
+const ZIEL_MAX = 2000;
+function zielBegrenzt(ziel: unknown): Record<string, unknown> | null {
   if (!ziel || typeof ziel !== "object" || Array.isArray(ziel)) return null;
   try { return JSON.stringify(ziel).length <= ZIEL_MAX ? ziel as Record<string, unknown> : null; } catch { return null; }
 }
 /** Die Adresse, wie ein Mitarbeiter sie benutzen darf : `art` (konto | ma |
  *  dispo), `wer` (die Person) — oder null (gesperrt / unbekannt). */
-export function maAdresse(an: string): { art: string; wer: string } | null {
+function maAdresse(an: string): { art: string; wer: string } | null {
   const m = /^(konto|ma|dispo)(?::(.*))?$/.exec(String(an || ""));
   if (!m) return null;
   return { art: m[1], wer: m[2] ?? "" };
@@ -216,7 +216,7 @@ export function maAdresse(an: string): { art: string; wer: string } | null {
 /** ① : darf dieser Mitarbeiter diese Adresse benutzen ? `teilnehmer` = die ids
  *  (Konto-ids und Mitarbeiter-ids) seiner Gesprächspartner ; `zielMa` = die
  *  mitarbeiter_id des Kontos hinter `konto:<id>` (falls bekannt). */
-export function maDarf(an: string, ich: { id: string; mitarbeiter_id?: string | null },
+function maDarf(an: string, ich: { id: string; mitarbeiter_id?: string | null },
   teilnehmer: Set<string>, zielMa: string | null = null): boolean {
   const a = maAdresse(an);
   if (!a) return false;
@@ -226,7 +226,7 @@ export function maDarf(an: string, ich: { id: string; mitarbeiter_id?: string | 
   return (!!ich.mitarbeiter_id && a.wer === ich.mitarbeiter_id) || teilnehmer.has(a.wer);
 }
 /** Braucht die Entscheidung die Gesprächspartner ? (eine Person, nicht man selbst) */
-export function maBrauchtTeilnehmer(an: string, ich: { id: string; mitarbeiter_id?: string | null }): boolean {
+function maBrauchtTeilnehmer(an: string, ich: { id: string; mitarbeiter_id?: string | null }): boolean {
   const a = maAdresse(an);
   if (!a || a.art === "dispo" || !a.wer || a.wer === "*") return false;
   return a.art === "konto" ? a.wer !== ich.id : a.wer !== (ich.mitarbeiter_id || "");

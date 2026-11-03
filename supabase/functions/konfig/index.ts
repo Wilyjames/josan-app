@@ -27,11 +27,11 @@ const CORS_URSPRUENGE = [
   "capacitor://localhost",
   "https://localhost",
 ];
-export function ursprungErlaubt(origin: string | null): boolean {
+function ursprungErlaubt(origin: string | null): boolean {
   const o = String(origin || "");
   return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
 }
-export function corsKoepfe(origin: string | null): Record<string, string> {
+function corsKoepfe(origin: string | null): Record<string, string> {
   const k: Record<string, string> = {
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -40,7 +40,7 @@ export function corsKoepfe(origin: string | null): Record<string, string> {
   if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
   return k;
 }
-export async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
     return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
