@@ -123,7 +123,7 @@ ${kopf("::after")}{content:none;display:none}
 .shell .sec-ic .linien-icon,.maapp .sec-ic .linien-icon{width:18px;height:18px}
 /* ⑪ la tuile chiffrée : plus de liseré latéral sur une carte arrondie — le statut
    devient un court onglet en tête ; le pictogramme coloré se tait. */
-.shell .kpi .ka{top:0;bottom:auto;left:16px;width:32px;height:3px;border-radius:0 0 3px 3px}
+.shell .kpi .ka{display:none}
 .shell .kpi .kic{display:none}
 @media (max-width:640px){
   ${KOPF}{padding:24px 20px;border-radius:20px}

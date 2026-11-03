@@ -19,7 +19,7 @@ export const DISPO_TEAM_CSS = `
 .dt-av[data-ton="1"]{background:color-mix(in srgb,var(--st-ok) 22%,var(--flaeche))}
 .dt-av[data-ton="2"]{background:color-mix(in srgb,var(--st-info) 22%,var(--flaeche))}
 .dt-av[data-ton="3"]{background:color-mix(in srgb,var(--lila) 22%,var(--flaeche))}
-.dt-av[data-ton="4"]{background:color-mix(in srgb,var(--tx-gold) 24%,var(--flaeche))}
+.dt-av[data-ton="4"]{background:color-mix(in srgb,var(--akzent) 24%,var(--flaeche))}
 .dt-av-i{font-size:var(--fs-xs);line-height:1}
 .dt-av-s{width:28px;height:28px}.dt-av-s .dt-av-i{font-size:var(--fs-3xs)}
 .dt-av-l{width:48px;height:48px}.dt-av-l .dt-av-i{font-size:var(--fs-md)}
@@ -137,7 +137,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-art:hover{color:var(--tinte)}
 .dt-art.an{background:var(--flaeche);color:var(--tinte);border-color:color-mix(in srgb,var(--akzent) 45%,transparent);box-shadow:0 2px 8px -4px color-mix(in srgb,var(--tinte) 40%,transparent)}
 .dt-art.an .dt-ic{color:var(--akzent-tx)}
-.dt-composer .inp.dt-titel{margin:0;height:44px;box-sizing:border-box;padding:0 16px;border-radius:12px;font-size:var(--fs-md);font-weight:600;color:var(--tinte);background:var(--flaeche);border:1px solid color-mix(in srgb,var(--tx-muted) 80%,transparent);box-shadow:none}
+.dt-composer .inp.dt-titel{margin:0;height:44px;box-sizing:border-box;padding:0 16px;border-radius:12px;font-size:var(--fs-md);font-weight:600;color:var(--tinte);background:var(--flaeche);border:1px solid color-mix(in srgb,var(--tinte) 45%,transparent);box-shadow:none}
 .dt-composer .inp.dt-titel:focus{outline:none;border-color:var(--akzent);box-shadow:0 0 0 3px color-mix(in srgb,var(--akzent) 18%,transparent)}
 .dt-bezug-wahl{display:flex;align-items:flex-start;gap:8px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-body);cursor:pointer}
 .dt-bezug-wahl input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:var(--akzent)}
@@ -148,7 +148,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-datei-weg{flex:0 0 auto;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;font:inherit;font-size:var(--fs-lg);line-height:1;color:var(--tx-muted);background:transparent;border:none;border-radius:8px;cursor:pointer}
 .dt-datei-weg:hover{color:var(--st-gefahr);background:var(--st-gefahr-fl)}
 .dt-datei-feld{display:none}
-.dt-eingabe{display:flex;align-items:flex-end;gap:4px;padding:4px;border-radius:16px;border:1px solid color-mix(in srgb,var(--tx-muted) 80%,transparent);background:var(--flaeche-tief);transition:border-color .15s,box-shadow .15s}
+.dt-eingabe{display:flex;align-items:flex-end;gap:4px;padding:4px;border-radius:16px;border:1px solid color-mix(in srgb,var(--tinte) 45%,transparent);background:var(--flaeche-tief);transition:border-color .15s,box-shadow .15s}
 .dt-eingabe:focus-within{border-color:var(--akzent);box-shadow:0 0 0 3px color-mix(in srgb,var(--akzent) 16%,transparent)}
 .dt-klammer{flex:0 0 auto;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;border:none;background:transparent;cursor:pointer;color:var(--tx-muted);transition:background-color .15s,color .15s}
 .dt-klammer:hover{background:var(--flaeche);color:var(--akzent-tx)}

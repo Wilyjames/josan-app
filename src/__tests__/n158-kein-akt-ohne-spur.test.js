@@ -244,6 +244,7 @@ const BEKANNT_VERWALTUNG = [];
 const BEKANNT = {
   material: BEKANNT_MATERIAL,
   verwaltung: BEKANNT_VERWALTUNG,
+  dispoteam: ["schlagen", "verlassen"], // 03.11.2026 : le pouls de présence (TTL 90 s) — aucun acte métier, une trace par battement noierait le Verlauf
   abschluss: [],
   anschlaege: ["alsGelesen"],
   // 03.09 (14 h) : tauschUmsetzen — PROUVE PAR EXECUTION, pas par lecture. Le banc

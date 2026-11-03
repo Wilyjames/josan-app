@@ -46,6 +46,7 @@ export const REST_LESBAR = [
   "state:eventlog_stand", "state:fahrgemeinschaften", "state:fileindex",
   "state:hinweise", "state:kaskade_journal", "state:sentinelle",
   "state:wa",
+  "state:dispomsgs", // 03.11.2026 Dispo-Team : écrit sans porte, comme le Showroom — aucun droit nouveau (Inhaber)
 ];
 /** Lacunes passées dans la matrice, avec leurs domaines (R33 : 20261029120200). */
 const IN_DER_MATRIX = ["state:material"];
