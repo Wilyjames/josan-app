@@ -10,7 +10,7 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -295,7 +295,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           lit en descendant. */}
       <div className="vw-grid2" data-anker="verwaltung-radare-dokumente">
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🚫</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🚫")}</span>
             <span className="sec-t">{tt("WER IST NICHT PLANBAR")} ({gesperrt.length})</span></div>
           <div className="sec-b">
             {/* 05.09.2026, premium — UN ETAT VIDE EST UNE FORME, PAS UNE PHRASE
@@ -361,7 +361,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
         </section>
 
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⏳</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
             <span className="sec-t">{tt("LÄUFT DEMNÄCHST AB")} ({baldAb.length})</span></div>
           <div className="sec-b">
             {!baldAb.length && <div className="empty vw-leer"><span className="empty-ic">⏳</span>{tt("Kein Dokument in der Warnfenster-Zone (J-30/J-7).")}</div>}
@@ -413,7 +413,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           ============================================================ */}
       {vorschau ? (
         <section className="sec" data-anker="vorschau.verwaltung">
-          <div className="sec-h"><span className="sec-n">📅</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
             <span className="sec-t">
               {tt("Nachweise, die vor einer geplanten Schicht ablaufen")}
               {Array.isArray(vorschau.dossiers) ? ` (${vorschau.dossiers.length})` : ""}
@@ -512,7 +512,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
       {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
            rangé, documenté, avec l'Ablaufdatum. --- */}
       <section className="sec" data-anker="verwaltung.unterlagenkasten">
-        <div className="sec-h"><span className="sec-n">🗄️</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗄️")}</span>
           <span className="sec-t">{tt("UNTERLAGENKASTEN — JE MITARBEITER")}</span>
           <span className="grow" />
           {/* ronde RESPONSIVE : `.sec-act kf-lt-akt` replie le choix du
@@ -601,7 +601,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
 
   return (
     <section className="sec" data-anker="verwaltung.uebersicht">
-      <div className="sec-h"><span className="sec-n">📊</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📊")}</span>
         <span className="sec-t">{tt("ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten.")}</div>
@@ -744,7 +744,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🗂️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🗂️")}</span>
         <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} ({vw.dokumentTypen.length})</span>
         <span className="grow" />
         {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
@@ -1559,7 +1559,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🎓</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🎓")}</span>
         <span className="sec-t">{tt("AUSBILDUNG & SCHULUNGEN")} ({list.length})</span>
         {/* §72 — ce qui reste DEVANT : la liste mélangeait passé et avenir. */}
         {kommend > 0 && <span className="kf-chip blau" style={{ marginLeft: 8 }}>
@@ -1907,7 +1907,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🏖</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🏖")}</span>
         <span className="sec-t">{tt("URLAUB-VERWALTUNG")}</span></div>
       <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-urlaub-schreibwache-refus">🔒 {wacheFehler}</div>}
         {/* Bloc 10 : la Vorlage officielle — téléverser / consulter.
@@ -2257,7 +2257,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
 
   return (
     <section className="sec kos-bereich">
-      <div className="sec-h"><span className="sec-n">💶</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
         <span className="sec-t">{tt("KOSTEN")} ({vw.kostenPositionen.length})</span>
         <span className="grow" />
         {!form && !wacheFehler && <button className="btn-ghost sm no-print kos-akt"
@@ -2560,7 +2560,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   return (
     <div className="kf-lt">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔒</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔒")}</span>
           <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({docs.length})</span>
           <span className="grow" />
           {!form && !wacheFehler && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-medizinisch-hochladen"
@@ -2659,7 +2659,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
 
       {/* Zugriffsprotokoll (DSGVO) */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📋</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ZUGRIFFSPROTOKOLL")} ({vw.medizinischZugriffe.length})</span></div>
         <div className="sec-b">
           {!vw.medizinischZugriffe.length && <div className="empty vw-leer"><span className="empty-ic">📋</span>{tt("Noch kein protokollierter Zugriff.")}</div>}
@@ -2768,7 +2768,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
     <div className="kf-lt">
       {/* --- Radar Unterbestand --- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚠</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
           <span className="sec-t">{tt("PSA UNTER MINDESTBESTAND")} ({unterMindest.length})</span></div>
         <div className="sec-b">
           {!unterMindest.length && <div className="okrow">✓ <span>{tt("Alle PSA-Artikel über dem Mindestbestand.")}</span></div>}
@@ -2785,7 +2785,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
 
       {/* --- Stock EPI --- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🦺</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🦺")}</span>
           <span className="sec-t">{tt("PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG)")} ({artikel.length})</span>
           <span className="grow" />
           {!artForm && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
@@ -2842,7 +2842,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
 
       {/* --- Bestellungen --- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🛒</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🛒")}</span>
           <span className="sec-t">{tt("BESTELLUNGEN")} ({bestellungen.length})</span>
           <span className="grow" />
           {/* 17.09.2026 — L'ARTICLE NON PLUS NE SE CHOISIT PAS TOUT SEUL.

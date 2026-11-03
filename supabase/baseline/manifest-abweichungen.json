@@ -42,6 +42,13 @@
       "index:planungs_faelle_woche_id_fk_idx",
       "index:schicht_bestaetigungen_woche_id_fk_idx",
       "index:zuweisungen_fahrzeug_id_fk_idx"
+    ],
+    "20261103140000": [
+      "funktion:dispo_praesenz_kanal_darf()",
+      "koerper:dispo_praesenz_kanal_darf()"
+    ],
+    "20261103140100": [
+      "koerper:dispo_verzeichnis_folgen()"
     ]
   }
 }

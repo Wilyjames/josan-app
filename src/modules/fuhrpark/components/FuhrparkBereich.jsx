@@ -11,8 +11,8 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { createContext, createElement, useContext, useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { createContext, createElement, useContext, useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
  *  remonter en haut ». Les formulaires des TABLEAUX (Versicherung, Kfz-Kosten)
@@ -137,17 +137,17 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   };
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⚙️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚙️")}</span>
         <span className="sec-t">{tt("EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)")}</span></div>
       {/* `sec-b` porte la respiration de TOUTES les sections de l app. Sans
           lui, ce corps se collait au bord de la carte pendant que ses
           voisines s en ecartaient de 20 px — c est ca, le « disharmonieux ». */}
       <div className="sec-b">
       <div className="fp-einst" data-anker="fuhrpark-verbrauch-einstellungen">
-        <label className="lbl">🚗 {tt("Auto l/100 km")}
+        <label className="lbl">{tt("Auto l/100 km")}
           <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
             value={auto} placeholder="8" onChange={(e) => setAuto(e.target.value)} /></label>
-        <label className="lbl">🚐 {tt("Bus l/100 km")}
+        <label className="lbl">{tt("Bus l/100 km")}
           <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
             value={bus} placeholder="12" onChange={(e) => setBus(e.target.value)} /></label>
         {/* 05.09.2026, S73 — n°145 : LE BOUTON NOMME SA TÂCHE. Cet écran
@@ -209,7 +209,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
   return (
     <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug">
       <div className="kf-item-h">
-        <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+        <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
         {f.adac && <span className="kf-chip gruen" title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + f.adacBis : "")}>{tt("🛟 ADAC")}</span>}
         {tuev && (
@@ -221,9 +221,9 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         )}
       </div>
       <div className="kf-item-z">
-        <span>⛽ {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
+        <span><LinienIcon name="fuel" size={16} className="zeile-ic" /> {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
         {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
-        <span>👤 {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("niemand zugeordnet")}
+        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("niemand zugeordnet")}
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span>🔑 {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
@@ -505,7 +505,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     <div className="kf-lt" data-anker="fzliste">
       {unnoetig.length > 0 &&
         <section className="sec" data-anker="fp.unnoetig">
-          <div className="sec-h"><span className="sec-n">💡</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
             <span className="sec-t">{tt("WAS DER FUHRPARK UNNÖTIG KOSTET")} ({unnoetig.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch.")}</div>
@@ -520,7 +520,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
       <VerbrauchEinstellungen einstellungen={fp.einstellungen}
         speichern={fp.einstellungenSpeichern} toast={toast} />
       <section className="sec" data-anker="fp.fahrzeuge">
-        <div className="sec-h"><span className="sec-n">🚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🚙")}</span>
           <span className="sec-t">{tt("FUHRPARK — FAHRZEUGE")} ({fp.fahrzeuge.length})</span>
           <span className="grow" />
           {!form && <button className="btn-ghost sm no-print"
@@ -640,7 +640,7 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   // fallait une marge en px pour ne pas coller à ses voisins.
   if (!offen) return (
     <section className="sec no-print">
-      <div className="sec-h"><span className="sec-n">🚐</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🚐")}</span>
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
         <span className="sec-act">
           <LeseKnopf className="btn-ghost sm" onClick={() => setOffen(true)}>{tt("Öffnen")}</LeseKnopf>
@@ -662,7 +662,7 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   const best = liste[0] || null;
   return (
     <section className="sec" data-anker="fuhrpark-welches-fahrzeug">
-      <div className="sec-h"><span className="sec-n">🚐</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🚐")}</span>
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
         {best && <span className="kf-chip gruen">★ {best.kennzeichen}</span>}
         <span className="sec-act no-print">
@@ -869,8 +869,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   return (
     <div className="kf-item" data-anker="fuhrpark-zuordnen-periode" data-id={f.id}>
       <div className="kf-item-h">
-        <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
-        <span className="kf-chip grau">👤 {f.mitarbeiterId ? maName : tt("niemand zugeordnet")}</span>
+        <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+        <span className="kf-chip grau"><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? maName : tt("niemand zugeordnet")}</span>
         {/* n°332 : l'état du permis du conducteur EN PLACE — la carte le
             calculait déjà pour personne. Un permis périmé après coup ne
             défait aucune Zuordnung : au moins il se voit. */}
@@ -958,7 +958,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
   };
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🪪</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span>
         <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({bestand.erfasst}/{bestand.gesamt})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
@@ -1190,7 +1190,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
                   <LeseKnopf className="linkbtn no-print" onClick={() => oeffnen(d)}>👁 {tt("Öffnen")}</LeseKnopf>
                   <button className="linkbtn no-print" data-anker="fuhrpark-postfach-loeschen" data-id={d.id} onClick={() => loeschen(d)}>🗑</button>
                 </div>
-                {d.wer && <div className="fns">👤 {d.wer}</div>}
+                {d.wer && <div className="fns"><LinienIcon name="person" size={16} className="zeile-ic" /> {d.wer}</div>}
               </div>
             ))}
           </div>
@@ -1234,7 +1234,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
   if (!liste.length) return null;
   return (
     <section className="sec" data-anker="fp.protokolle">
-      <div className="sec-h"><span className="sec-n">📝</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
       {/* 05.09.2026, vague PREMIUM (loi II) — NEUF COLONNES SUR UN TELEPHONE.
           Le proces-verbal signe est ce qu on relit le plus souvent depuis le
           parking : sous 620 px chaque ligne devient une carte nommee, par la
@@ -1287,7 +1287,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
   };
   return (<>
     {offeneAnfragen.length > 0 && <section className="sec" data-anker="fp.anfragen">
-      <div className="sec-h"><span className="sec-n">🙋</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🙋")}</span>
         <span className="sec-t">{tt("FAHRZEUG-ANFRAGEN DER MITARBEITER")} ({offeneAnfragen.length})</span></div>
       <div className="sec-b"><div className="kf-liste">
         {/* 24.09.2026 — DEUX DEMANDES DU MÊME HOMME SONT LE MÊME OBJET À
@@ -1307,7 +1307,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                   voiture ; celui qui répond doit voir laquelle, sinon le
                   champ ne servirait qu'à la cascade. Sans lien nommé, rien
                   ne s'affiche : c'est la demande d'un véhicule en général. */}
-              {a.kennzeichen && <span className="kf-chip grau">🚗 {a.kennzeichen}</span>}
+              {a.kennzeichen && <span className="kf-chip grau"><LinienIcon name="auto" size={16} className="zeile-ic" /> {a.kennzeichen}</span>}
               <span className="kf-chip grau">📅 {dateLabel(new Date(a.createdAt))}</span>
               <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button></div>
             <div className="kf-item-g">{a.grund}</div>
@@ -1316,7 +1316,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
       </div></div>
     </section>}
     <section className="sec" data-anker="fp.uebergabe">
-      <div className="sec-h"><span className="sec-n">📝</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span>
         <span className="sec-t">{tt("ÜBERGABE / RÜCKGABE JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Übergabe und Rückgabe finden im Betrieb statt: Protokoll in der App, Unterschrift auf dem Telefon — oder das PAPIER-Protokoll hier hochladen. Der QR am Fahrzeug erlaubt die Übernahme, wenn der Manager nicht da ist.")}</div>
@@ -1333,10 +1333,10 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
             const warnung = fahrzeugWarnung(f);   // n°418 : l'atelier se dit, sans refuser
             return (
               <div key={f.id} className={"kf-item" + (sperre ? " rot" : "")}>
-                <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
+                <div className="kf-item-h"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   {sperre && <span className="kf-chip rot" title={tt(sperre)}>⛔ {tt("TÜV abgelaufen")}</span>}
                   <span className="grow" />
-                  {fahrer ? <span className="kf-chip blau">👤 {fahrer.name}</span> : <span className="kf-chip grau">{tt("frei")}</span>}</div>
+                  {fahrer ? <span className="kf-chip blau"><LinienIcon name="person" size={16} className="zeile-ic" /> {fahrer.name}</span> : <span className="kf-chip grau">{tt("frei")}</span>}</div>
                 {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
                 {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
@@ -1389,7 +1389,7 @@ function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
   const [postfach, setPostfach] = useState(null);
   return (<>
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">📮</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📮")}</span>
         <span className="sec-t">{tt("FAHRZEUGPOSTFACH — JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jedes Fahrzeug hat sein Postfach: ALLE Dokumente des Autos an einem Ort — Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen.")}</div>
@@ -1398,7 +1398,7 @@ function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
             const n = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length;
             return (
               <div key={f.id} className="kf-item">
-                <div className="kf-item-h fp-postfach-kopf"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
+                <div className="kf-item-h fp-postfach-kopf"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   <span className="grow" />
                   <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt("Dokument(e)")}</span>
                   {/* n°406 : la SEULE porte vers les documents du véhicule —
@@ -1431,7 +1431,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
   };
   return (<>
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🛟</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🛟")}</span>
         <span className="sec-t">{tt("ADAC-SCHUTZ — ÜBERSICHT")} ({mit}/{(fp.fahrzeuge || []).length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Welche Fahrzeuge haben bereits ADAC? Hier abhaken, Nr./Gültigkeit erfassen — und den ADAC-Ausweis direkt ins Fahrzeugpostfach hochladen.")}</div>
@@ -1439,7 +1439,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
           {(fp.fahrzeuge || []).map((f) => (
             <div key={f.id} className={"kf-item " + (f.adac ? "gruen" : "orange")}>
               <div className="kf-item-h">
-                <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+                <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
                 <span className="grow" />
                 {f.adac
                   ? <span className="kf-chip gruen">{tt("🛟 ADAC")}{f.adacNummer ? " · " + f.adacNummer : ""}{f.adacBis ? " · " + tt("bis") + " " + f.adacBis : ""}</span>
@@ -1483,7 +1483,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         un véhicule. Elle propose ; elle n'attribue pas. */}
     <FahrzeugVorschlag fahrzeuge={fp.fahrzeuge} />
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🔗</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔗")}</span>
         <span className="sec-t">{tt("ZUORDNUNG — AUTO ↔ MITARBEITER")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Wer fährt welches Fahrzeug — und in WELCHEM Zeitraum? Fahrer wechseln schnell: jede Zuordnung trägt einen Gültigkeitszeitraum (von→bis), die Historie sagt, wer wann fuhr. „Fahrten je Fahrzeug“ und der Verbrauch nutzen die zum Fahrtdatum gültige Zuordnung. Die offene Periode liefert das Standard-Fahrzeug im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
@@ -1571,7 +1571,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   return (
     <div className="kf-lt" data-anker="fzwartung">
       <section className="sec" data-anker="fp.tuev-faellig">
-        <div className="sec-h"><span className="sec-n">⏰</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen.")}</div>
@@ -1583,7 +1583,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                 onClick={() => fahrzeugLesen(f, tuev)}
                 onKeyDown={tasteOeffnen(() => fahrzeugLesen(f, tuev))}>
                 <div className="kf-item-h">
-                  <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+                  <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
                   <span className={"kf-chip " + tuev.farbe}>
                     {tuev.stufe === "abgelaufen"
                       ? `TÜV ${tt("abgelaufen")} · ${Math.abs(tuev.tage)} ${tt("Tage überfällig")}`
@@ -1599,7 +1599,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
       </section>
 
       <section className="sec" data-anker="fp.tuev-alle">
-        <div className="sec-h"><span className="sec-n">📋</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ALLE TÜV-TERMINE")} ({alle.length})</span></div>
         <div className="sec-b">
           {!alle.length && <div className="hint">{tt("Für kein Fahrzeug ist ein TÜV-Datum hinterlegt.")}</div>}
@@ -1631,7 +1631,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔧</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔧")}</span>
           {/* n°329 : la boîte s'appelait « LETZTE WARTUNGEN » — ce qui est
               FAIT — et mettait en tête un entretien daté de 54 jours plus
               tard. Le titre ne promet plus le passé, et chaque ligne dit
@@ -1792,7 +1792,7 @@ function EreignisseTab({ fp, toast }) {
 
   return (
     <section className="sec" data-anker="fzereignis">
-      <div className="sec-h"><span className="sec-n">⚠️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚠️")}</span>
         <span className="sec-t">{tt("EREIGNISSE")} ({fp.ereignisse.length})</span>
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
@@ -1932,7 +1932,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
   return (
     <div className="kf-lt" data-anker="fzfahrten">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🧭</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")}</span>
           <span className="grow" />
           <span className="kf-chip grau">{zeitraumLabel}</span>
@@ -1963,7 +1963,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
 
       {proFz.map(({ fahrzeug: f, fahrten, summe }) => (
         <section className="sec" key={f.id}>
-          <div className="sec-h"><span className="sec-n">{f.typ === "bus" ? "🚐" : "🚗"}</span>
+          <div className="sec-h"><span className="sec-n">{secIkone(f.typ === "bus" ? "🚐" : "🚗")}</span>
             <span className="sec-t">{f.kennzeichen}{f.name ? " · " + f.name : ""} ({summe.anzahl})</span>
             <span className="grow" />
             {summe.km > 0 && <span className="kf-chip grau">{String(summe.km).replace(".", ",")} km</span>}
@@ -2044,7 +2044,7 @@ function VersicherungTab({ fp, toast }) {
     try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));}
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec" data-anker="fzversicherung">
-    <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
+    <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
     <div className="sec-b">
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
@@ -2063,7 +2063,7 @@ function VersicherungTab({ fp, toast }) {
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}>🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
+        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;
@@ -2120,7 +2120,7 @@ function KfzKostenTab({ fp, toast }) {
 
   return (
     <section className="sec" data-anker="fzkosten">
-      <div className="sec-h"><span className="sec-n">💶</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
         <span className="sec-t">{tt("KFZ-KOSTEN")} ({fp.kfzKosten.length})</span>
         <span className="grow" />
         {/* La fiche pose les deux cas à égalité, « soit un véhicule précis,

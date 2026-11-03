@@ -8,7 +8,7 @@
 //  note ; cet écart + la note sont VISIBLES par Teamleiter, Geschäftsführung et
 //  Administrator (§ Überwachung). Composant autonome (lit les Anfragen lui-même).
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { useLeitstand } from "../hooks.js";
@@ -23,7 +23,7 @@ export default function KraftstoffAbweichungen() {
 
   return (
     <section className="sec" data-anker="kraftstoff-abweichungen">
-      <div className="sec-h"><span className="sec-n">⚖️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚖️")}</span>
         <span className="sec-t">{tt("KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet)")} ({abw.length})</span></div>
       <div className="sec-b">
         <div className="hint">

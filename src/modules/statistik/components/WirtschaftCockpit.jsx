@@ -7,7 +7,7 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -349,7 +349,7 @@ export default function WirtschaftCockpit({ ctx }) {
       {/* ---------- §P : les alertes, d'abord ---------- */}
       {(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🚨</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} ({alarme.length + doppel.length})</span></div>
           <div className="sec-b">
             {alarme.map((a, i) => {
@@ -385,7 +385,7 @@ export default function WirtschaftCockpit({ ctx }) {
 
       {/* ---------- §M : le tableau de pilotage ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🎛</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
           <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} — 🔴 {pilot.kennzahlen.rot} · 🟠 {pilot.kennzahlen.orange} · ⚪ {pilot.kennzahlen.unvollstaendig} · 🟢 {pilot.kennzahlen.gruen}</span>
           <span className="grow" />
           {pilot.kennzahlen.potenzialGesamt > 0 &&
@@ -447,7 +447,7 @@ export default function WirtschaftCockpit({ ctx }) {
 
       {/* ---------- §H/§B.9 : les Regeln ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("WIRTSCHAFTS-REGELN")}</span></div>
         <div className="sec-b">
           {!regelForm
@@ -678,7 +678,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     <>
       {/* ---------- §N : Kostenstruktur + §F : Erlösstruktur ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🧮</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧮")}</span>
           <span className="sec-t">{tt("KOSTENSTRUKTUR & ERLÖSE")} — {row.baustelle}</span></div>
         <div className="sec-b">
           <div className="uk-fakten">
@@ -725,7 +725,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
 
       {/* ---------- §I : Ursachen ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔍</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔍")}</span>
           <span className="sec-t">{tt("URSACHEN")} — {row.baustelle}</span>
           <span className="grow" />
           <span className="wchip slate" title={(row.qualitaet.fehlend || []).join(" · ") || tt("nichts fehlt")}>
@@ -748,7 +748,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
 
       {/* ---------- §J/§K : Entscheidungscenter ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">✅</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("✅")}</span>
           <span className="sec-t">{tt("ENTSCHEIDUNGSCENTER")} ({meine.length})</span>
           <span className="grow" />
           {/* 23.09.2026 : le bouton suit le domaine « entscheidung_vorschlag »,
@@ -889,7 +889,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           Wirtschafts-Cockpit (§L, « ändert nie die echten Zahlen »). Rien n'y
           était ancré. */}
       <section className="sec" data-anker="statistiker-simulation">
-        <div className="sec-h"><span className="sec-n">🧪</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧪")}</span>
           <span className="sec-t">{tt("SIMULATION")} — {tt("ändert NIE die echten Daten")}</span></div>
         <div className="sec-b">
           <div className="uk-akt no-print" style={{ flexWrap: "wrap" }}>

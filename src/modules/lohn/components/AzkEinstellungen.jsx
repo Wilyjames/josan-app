@@ -11,7 +11,7 @@
 //  (Konditionen › Stundenlöhne, grundlohnAm) und die Tagesreferenz (die
 //  ÜZ-Regel, tagesreferenzAm — EINE Referenz, K3 #43 6524555703).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
 import { tt } from "../../../i18n.js";
@@ -89,7 +89,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   return (
     <div className="kf-lt stk" data-testid="azk-einstellungen">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⏱</span><span className="sec-t">{tt("AZK-EINSTELLUNGEN")}</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("⏱")}</span><span className="sec-t">{tt("AZK-EINSTELLUNGEN")}</span></div>
         <div className="sec-b">
           {!darf && <div className="hint" data-testid="azk-einstellung-nur-lesen">{tt("Nur lesen — AZK-Einstellungen ändert nur, wer im Lohn schreiben darf.")}</div>}
           <div className="hint">{tt("Jede Eingabe gilt ab dem gewählten Monat und wird als neue Zeile gespeichert — ältere Monate rechnen weiter wie bisher. Leere Felder bleiben unverändert. Ohne Eintrag rechnet das AZK wie bisher (Soll aus dem Vertrag, voller Übertrag, Überstunden ins Konto).")}</div>
@@ -152,7 +152,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">≡</span><span className="sec-t">{tt("GILT IM MONAT")} {ab}</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("≡")}</span><span className="sec-t">{tt("GILT IM MONAT")} {ab}</span></div>
         <div className="sec-b"><div className="table-scroll"><table className="tbl"><tbody>
           {Object.keys(AZK_FELDER).filter((f) => f !== "startSaldo").map((f) => (
             <tr key={f}><td>{tt(AZK_FELDER[f].label)}</td>
@@ -162,7 +162,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">↺</span><span className="sec-t">{tt("VERLAUF")}</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("↺")}</span><span className="sec-t">{tt("VERLAUF")}</span></div>
         <div className="sec-b">{verlauf.length === 0 ? <div className="hint">{tt("Noch keine Einstellung.")}</div>
           : <div className="table-scroll"><table className="tbl" data-testid="azk-einstellung-verlauf"><thead><tr>
               <th>{tt("gültig ab")}</th><th>{tt("Werte")}</th><th>{tt("Grund")}</th><th>{tt("Autor")}</th><th>{tt("Datum")}</th><th>{tt("Status")}</th><th className="no-print" />

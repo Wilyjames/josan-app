@@ -6,7 +6,7 @@
 //  `darfVerwalten` : la personne peut créer/supprimer (direction) ; sinon vue
 //  lecture + accusé « gelesen ».
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -275,7 +275,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   return (
     <section className="sec anschlaege">
       {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
-      <div className="sec-h"><span className="sec-n">📌</span><span className="sec-t">{tt("SCHWARZES BRETT")}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📌")}</span><span className="sec-t">{tt("SCHWARZES BRETT")}</span>
         {meineOffenen > 0 && <span className="sec-act"><span className="wchip red">{meineOffenen} {tt("neu")}</span></span>}</div>
       <div className="sec-sub">{tt("Aushänge & Ankündigungen für alle oder gezielte Gruppen — mit Lesebestätigung.")}</div>
       <div className="sec-b">

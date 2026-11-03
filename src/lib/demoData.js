@@ -265,7 +265,18 @@ export function demoData(){
     "leo.ln@josan.app":{email:"leo.ln@josan.app",drole:"lnb",name:"Leo"},
     "leo.fuel@josan.app":{email:"leo.fuel@josan.app",drole:"kraftstoff",name:"Leo"}},
    dispomsgs:[
-    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]}],
+    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]},
+    // 03.11.2026 · Dispo-Team : ein Gespräch zu zweit und eine Empfehlung (Demo).
+    {id:"dm-demo2",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],text:"Guten Morgen! Die Abrechnung für Oktober ist durch — schaust du bitte noch auf die offenen Stunden?",ts:iso2(new Date(heute.getTime()-2700000)),readBy:["annie@josan.app","master@josan.local"]},
+    {id:"dm-demo3",from:"master@josan.local",fromName:"Wilfrid",to:["annie@josan.app"],cc:[],text:"Mache ich bis Mittag. Danke dir!",ts:iso2(new Date(heute.getTime()-2400000)),readBy:["master@josan.local","annie@josan.app"]},
+    {id:"dm-demo4",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],art:"empfehlung",titel:"Freitag doppelt besetzen",text:"Am Freitag fehlen zwei Fahrer für Kaiserslautern. Ich empfehle, Timon und Dorian dort einzuplanen.",bezug:{view:"plan",titel:"Einsatzplanung"},ts:iso2(new Date(heute.getTime()-600000)),readBy:["annie@josan.app"]}],
+   // 03.11.2026 · Dispo-Team : drei Kolleginnen « verbunden » — NUR die Demo. Die
+   // Präsenz hat keinen Schlüssel (Realtime-Kanal) : die Demo sät sie in den
+   // Speicher des Tabs, ohne Netz (hostMagazine.demodata.js#demoDispoTeamVersen).
+   dispopraesenz:[
+    {email:"annie@josan.app",name:"Annie",kontoId:"demo-konto-annie",ansicht:"cockpit",seit:iso2(new Date(heute.getTime()-3600000))},
+    {email:"thierry@josan.app",name:"Thierry",kontoId:"demo-konto-thierry",ansicht:"plan",seit:iso2(new Date(heute.getTime()-1500000))},
+    {email:"medard@josan.app",name:"Medard",kontoId:"demo-konto-medard",ansicht:"lohnmonat",seit:iso2(new Date(heute.getTime()-600000))}],
    showroom:[
     {id:"sr-demo1",from:"annie@josan.app",fromName:"Annie",drole:"chefin",text:"Willkommen im neuen Showroom! Hier tauschen wir uns als ganzes Dispo-Team aus. 👋",ts:iso2(new Date(heute.getTime()-5400000)),pinned:true,replies:[]},
     {id:"sr-demo2",from:"thierry@josan.app",fromName:"Thierry",drole:"einsatzleiter",text:"Wer kann Freitag früh die Baustelle Kaiserslautern übernehmen?",ts:iso2(new Date(heute.getTime()-1800000)),pinned:false,replies:[{id:"sr-r1",from:"medard@josan.app",fromName:"Medard",text:"Ich frage nach — melde mich gleich.",ts:iso2(new Date(heute.getTime()-900000))}]}]

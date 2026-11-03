@@ -8,14 +8,14 @@
 //  keine Nummer, kein Emoji. Das geöffnete Modul ist die goldene Karte.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleBand } from "./zentralen.js";
+import { zentraleBand, EIGENER_KOPF } from "./zentralen.js";
 import LinienIcon from "./LinienIcon.jsx";
 
 export default function ZentraleBand({ view, nav, go }) {
   const z = zentraleBand(view, nav);
   if (!z) return null;
   return (
-    <section className="zentrale no-print" data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)}>
+    <section className="zentrale no-print" data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={EIGENER_KOPF.includes(view) ? "ja" : undefined}>
       <div className="zentrale-kopf">
         <span className="zentrale-ic" aria-hidden="true"><LinienIcon name={z.linie} size={24} /></span>
         <div className="zentrale-text">

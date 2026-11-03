@@ -21,7 +21,7 @@
 //     clôturé n'est pas réécrit ; une ligne qui a bougé depuis la lecture non
 //     plus. Les mouvements et le stock ne sont jamais touchés.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -99,7 +99,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
   return (
     <div className="kf-lt mat-abgleich" data-anker="mat.abgleich">
       <section className="sec" data-anker="mat.abgleich.artikel">
-        <div className="sec-h"><span className="sec-n">⚖️</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚖️")}</span>
           <span className="sec-t">{tt("LAGER-ABGLEICH")}</span>
           <span className="sec-act fns">{sicht.zeilen.length} {tt("Artikel geplant")}</span>
         </div>
@@ -151,7 +151,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
 
       {sicht.ohneArtikel.length > 0 && (
         <section className="sec" data-anker="mat.abgleich.ohne-artikel">
-          <div className="sec-h"><span className="sec-n">❓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("❓")}</span>
             <span className="sec-t">{tt("NICHT IM LAGERBESTAND")}</span>
             <span className="sec-act fns">{sicht.ohneArtikel.length}</span></div>
           <div className="sec-b">
@@ -170,7 +170,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
       )}
 
       <section className="sec" data-anker="mat.abgleich.namen">
-        <div className="sec-h"><span className="sec-n">🔤</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔤")}</span>
           <span className="sec-t">{tt("MATERIALNAMEN VEREINHEITLICHEN")}</span>
           <span className="sec-act fns">{namen.gruppen.length}</span></div>
         <div className="sec-b">

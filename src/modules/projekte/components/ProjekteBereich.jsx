@@ -10,7 +10,7 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
@@ -438,7 +438,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   if (!projekt) return (
     <div className="kf-lt stk">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📁</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
           {/* `.sec-act` porte déjà le `margin-left:auto` et la marge de droite
               de tous les en-têtes de la maison — un `style` en pixels de plus
@@ -674,7 +674,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   return (
     <div className="kf-lt stk" data-anker="projekte">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📁</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t" data-anker="projekte.titel">{projekt.titel || projekt.pnr}</span>
           {/* Les trois boutons de l'en-tête dans UNE rangée `.sec-act` +
               `.kf-lt-akt` : une seule gouttière, un seul retour à la ligne,
@@ -787,7 +787,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🛠</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🛠")}</span>
           <span className="sec-t" data-anker="projekte.baustellen">{tt("BAUSTELLEN DES PROJEKTS")}</span></div>
         <div className="sec-b">
           {/* Ce qui est rattaché : les numéros et les noms — retirables. */}
@@ -836,7 +836,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
       {/* ---- LE SOLL, einstellbar en détail ---- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🎯</span><span className="sec-t" data-anker="projekte.soll">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span><span className="sec-t" data-anker="projekte.soll">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
         <div className="sec-b">
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
@@ -919,7 +919,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
       {/* ---- ÉTAGE 2/3 : le tableau par période, dépliable ---- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📈</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
           <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>
           <div className="sec-act no-print"><div className="pj-tabs">
@@ -962,7 +962,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
       {/* ---- Les CANDIDATS de la machine ---- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">💡</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
           <span className="sec-t" data-anker="projekte.nachtrag-kandidaten">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
         {/* §9.3 — les détections que la comparaison au Soll ne peut PAS voir :
             du monde en plus, une prolongation, un changement demandé par le
@@ -1024,7 +1024,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
       {/* ---- Les Nachträge erfasst : le circuit + le PDF ---- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚖</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
           <span className="sec-t" data-anker="projekte.nachtraege">{tt("NACHTRÄGE")} ({projektNachtraege.length})</span>
           {/* §9.3 — ce qui est acquis, ce qui est encore en jeu, et ce qui
               dort depuis trop longtemps. Un Nachtrag oublié en « erfasst »

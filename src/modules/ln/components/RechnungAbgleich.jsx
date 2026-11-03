@@ -7,8 +7,8 @@
 //  Rétrocompatibilité : confirmer écrit rechnr + haken RE exactement comme
 //  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
 // ============================================================
-import { useEffect, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
@@ -21,7 +21,7 @@ import { wochenTage } from "../management.js";
 function Sec({ n, t, sub, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{tt(t)}</span></div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
     </section>);
@@ -383,7 +383,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             NOMMENT maintenant, avec leur semaine et leurs chantiers. */}
         {fremdeAnzahl > 0 &&
           <div className="warn-gross" role="alert">
-            🚨 {fremdeAnzahl} {tt("Vorschlag/Vorschläge warten in ANDEREN Wochen — der Rechnungsausgang gilt fürs ganze Haus, die Zuordnung nur für die angezeigte Woche.")}
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {fremdeAnzahl} {tt("Vorschlag/Vorschläge warten in ANDEREN Wochen — der Rechnungsausgang gilt fürs ganze Haus, die Zuordnung nur für die angezeigte Woche.")}
             {/* 05.09.2026 · S66, 2ᵉ mesure — NOMMER NE SUFFIT PAS. L'écran
                 nommait la semaine du Vorschlag et disait « oben umschalten » :
                 il fallait compter les ‹ à la main, et la mesure s'est perdue

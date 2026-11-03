@@ -23,7 +23,7 @@
 //  les actes les moins réversibles de l'app. `rolle` reste "master" : c'est
 //  le DROIT que `nurMaster` contrôle, et il ne se confond pas avec un nom.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026, agents — l'horodatage de la trace vient désormais du formateur
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
@@ -225,7 +225,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
     : befunde.probleme.length ? "warn" : "ok");
   return (
     <section className="sec" data-anker="dg.pruefungen">
-      <div className="sec-h"><span className="sec-n">🔎</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t">{tt("AUTOMATISCHE PRÜFUNGEN")}</span>
         <span className="sec-act"><span className="kf-chip" style={{ background: gA.soft, color: gA.farbe }}>
           {gA.ic} {tt(befunde.text)}</span></span>
@@ -1081,7 +1081,7 @@ export default function DiagnoseView(props) {
       <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
-        <div className="sec-h"><span className="sec-n">🎛</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
           <span className="sec-t">{tt("MASTER-SCHALTER")}</span></div>
         <div className="sec-b">
           <div className="drow">
@@ -1131,7 +1131,7 @@ export default function DiagnoseView(props) {
       {/* En-tête : santé globale */}
       <section className="sec" data-anker="dg.system-health">
         <div className="sec-h">
-          <span className="sec-n">🩺</span>
+          <span className="sec-n">{secIkone("🩺")}</span>
           <span className="sec-t">{tt("System-Health / Diagnose")}</span>
           <span className="sec-act">
             <button className="linkbtn" onClick={() => setBump((b) => b + 1)}>↻ {tt("neu prüfen")}</button>

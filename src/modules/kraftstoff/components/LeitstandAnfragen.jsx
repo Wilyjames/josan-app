@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useState, useRef } from "react";
+import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -741,7 +741,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat });
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⛽</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
         <span className="sec-t">{tt("ANFRAGEN — FREIGABE")} ({offen} {tt("offen")})</span>
         {entfallen.size > 0 &&
           <span className="kf-chip rot">🚫 {entfallen.size} {tt("ohne Schicht")}</span>}

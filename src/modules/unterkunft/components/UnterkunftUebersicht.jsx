@@ -8,7 +8,7 @@
 //  Les rappels d'écran partent en notifications à id DÉTERMINISTE :
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
@@ -607,7 +607,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       {/* ---------- §4.4 : ce qu'on peut RÉELLEMENT optimiser ---------- */}
       {(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0) &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">💡</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
             {/* ============================================================
                 12.08 · DÉFAUT n°103 — UN PANNEAU QUI S'OUVRE POUR TROIS
                 SOURCES ET N'EN COMPTE QUE DEUX.
@@ -668,7 +668,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       {/* ---------- Ce qui coûte pour rien + les échéances ---------- */}
       {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0) &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⚠</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
             <span className="sec-t" data-anker="unterkunft.uebersicht.verluste">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length})</span></div>
           <div className="sec-b">
             {faelligkeiten.map(({ z, status }) => {
@@ -741,7 +741,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
          ============================================================ */}
       {nachfass.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⏰</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
             <span className="sec-t" data-anker="unterkunft.uebersicht.nachfassen">{tt("BELEGUNG NACHFASSEN")} ({nachfassZahl})</span>
             <span className="grow" />
             {nachfassFaellig > 0 &&

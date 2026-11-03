@@ -3036,9 +3036,974 @@
    ]
   },
   {
-   "id": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
+   "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T18:14",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
+   "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
+   "eingabe": {
+    "id": "dm-empf-lauf4-01",
+    "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen »"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "IDEMPOTENCE",
+    "NOTIFICATION",
+    "WRONG ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "rot",
+     "grund": "A1",
+     "bedeutung": "Kein Akteur und keine Rolle in der Signatur: das Tor weiß nicht, wer handelt",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : aucun motif n'est dû, la porte ne retire et ne défait rien"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "I0 : la marque est REMPLACÉE (aufgabe: { id, am }), pas empilée : rejouée, elle repose la même tâche au même message"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucune cloche, la porte ne décide rien pour personne"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "rot",
+     "grund": "W1",
+     "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
+     "ergebnis": "ok",
+     "erwartung": "W1 : INJOUABLE À LA PORTE, aucun rôle n'y est lu (signature sans drole), donc aucun profil n'y est refusé : le refus n'existe qu'à l'écran (le Dispo-Team n'est monté que dans la Dispo-Schale). Décision du propriétaire, voir recht.begruendung : une garde serait un droit nouveau"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "rot",
+     "grund": "D1",
+     "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
+     "ergebnis": "ok",
+     "erwartung": "D1 : rien ne refuse le second appel entre la relecture et l'écriture (l.58-59) ; la file du magasin (seriellesRepository) sérialise les deux appels, et le second relit l'état que le premier a écrit"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "AUDIT",
+     "stand": "rot",
+     "grund": "P1",
+     "bedeutung": "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
+     "ergebnis": "ok",
+     "erwartung": "P1 : aucune ligne de Verlauf (règle n°158), un message entre deux collègues est une conversation, pas un acte métier ; la lecture d'un message encore moins (Q8). Le trou est NOMMÉ, pas comblé ici : l'ajouter serait une décision de la maison"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|GOOD ACTOR",
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|MISSING REASON",
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|IDEMPOTENCE",
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|NOTIFICATION",
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|WRONG ACTOR",
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|DOUBLE CLICK",
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|AUDIT",
+    "tor:dispoNachrichtenRepository.aufgabeVermerken"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : la marque « Als Aufgabe übernommen » sur UNE Empfehlung de state:dispomsgs (aufgabe: { id, am }) : la tâche elle-même est posée AVANT, par koordinationRepository.todoSpeichern (clientRequestId dm-empf-<id>, DispoTeamPanel.jsx:143-145) ; cette porte ne fait que la rattacher à la recommandation (dispoNachrichtenRepository.aufgabeVermerken), passage du geste",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeVermerken : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen » »"
+   },
+   "nach": [
+    "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:14",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
+   "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
+   "eingabe": {
+    "id": "dm-empf-lauf4-02",
+    "aufgabeId": "<id de la seconde tâche>",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:dispomsgs",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:59"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux Empfehlungen portent chacune leur tâche : la seconde écriture, rejouée dans la file du magasin sur la liste fraîche (lies(), l.58), ne touche que SON message (aufgabeVermerkt, logic.js:323)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen »"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen »"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:59",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: state:dispomsgs",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:59"
+     },
+     "endzustand": "les deux Empfehlungen portent chacune leur tâche : la seconde écriture, rejouée dans la file du magasin sur la liste fraîche (lies(), l.58), ne touche que SON message (aufgabeVermerkt, logic.js:323)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|STALE VERSION/CAS",
+    "tor:dispoNachrichtenRepository.aufgabeVermerken"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit dispoNachrichtenRepository.aufgabeVermerken depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeVermerken : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen » »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:15",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
+   "tor": "dispoNachrichtenRepository.gelesen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
+   "eingabe": {
+    "ich": "marek.wolf@josan.app",
+    "ids": [
+     "dm-lauf4-01"
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule)"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "IDEMPOTENCE",
+    "NOTIFICATION",
+    "WRONG ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "rot",
+     "grund": "A1",
+     "bedeutung": "Kein Akteur und keine Rolle in der Signatur: das Tor weiß nicht, wer handelt",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : aucun motif n'est dû, la porte ne retire et ne défait rien"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "I0 : un visa déjà posé n'est pas reposé (gelesenSetzen garde l'objet, l.44)"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucune cloche, la porte ne décide rien pour personne"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "rot",
+     "grund": "W1",
+     "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
+     "ergebnis": "ok",
+     "erwartung": "W1 : INJOUABLE À LA PORTE, aucun rôle n'y est lu (signature sans drole), donc aucun profil n'y est refusé : le refus n'existe qu'à l'écran (le Dispo-Team n'est monté que dans la Dispo-Schale). Décision du propriétaire, voir recht.begruendung : une garde serait un droit nouveau"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "rot",
+     "grund": "D1",
+     "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
+     "ergebnis": "ok",
+     "erwartung": "D1 : le Gate Sweep ne voit pas de refus, mais le second appel n'écrit RIEN : rien n'a changé, la porte rend { gesetzt: false } avant sSet (l.44)"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "AUDIT",
+     "stand": "rot",
+     "grund": "P1",
+     "bedeutung": "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
+     "ergebnis": "ok",
+     "erwartung": "P1 : aucune ligne de Verlauf (règle n°158), un message entre deux collègues est une conversation, pas un acte métier ; la lecture d'un message encore moins (Q8). Le trou est NOMMÉ, pas comblé ici : l'ajouter serait une décision de la maison"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.gelesen|GOOD ACTOR",
+    "kontrolle:dispoNachrichtenRepository.gelesen|MISSING REASON",
+    "kontrolle:dispoNachrichtenRepository.gelesen|IDEMPOTENCE",
+    "kontrolle:dispoNachrichtenRepository.gelesen|NOTIFICATION",
+    "kontrolle:dispoNachrichtenRepository.gelesen|WRONG ACTOR",
+    "kontrolle:dispoNachrichtenRepository.gelesen|DOUBLE CLICK",
+    "kontrolle:dispoNachrichtenRepository.gelesen|AUDIT",
+    "tor:dispoNachrichtenRepository.gelesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : MON visa de lecture (readBy : mon adresse ET l'id de mon compte, 20261103140100) sur les messages d'un fil de state:dispomsgs : les autres messages restent les mêmes objets (gelesenSetzen, logic.js:261) (dispoNachrichtenRepository.gelesen), passage du geste",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.gelesen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule) »"
+   }
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.gelesen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:15",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
+   "tor": "dispoNachrichtenRepository.gelesen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
+   "eingabe": {
+    "ich": "annie@josan.app",
+    "ids": [
+     "dm-lauf4-02"
+    ],
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:dispomsgs",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:45"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux visas sont posés : le second, rejoué dans la file sur la liste fraîche, ajoute le sien sans effacer le premier"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule)"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:45",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: state:dispomsgs",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:45"
+     },
+     "endzustand": "les deux visas sont posés : le second, rejoué dans la file sur la liste fraîche, ajoute le sien sans effacer le premier"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.gelesen|STALE VERSION/CAS",
+    "tor:dispoNachrichtenRepository.gelesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit dispoNachrichtenRepository.gelesen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.gelesen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule) »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.senden#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:16",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.senden (src/modules/dispoteam/nachrichtenRepository.js:22)",
+   "tor": "dispoNachrichtenRepository.senden",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:22",
+   "eingabe": {
+    "id": "dm-lauf4-01",
+    "von": "marek.wolf@josan.app",
+    "vonName": "Marek Wolf",
+    "an": [
+     "annie@josan.app"
+    ],
+    "text": "LAUF 4, essai : kannst du KW48 gegenprüfen?",
+    "art": "nachricht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "dispoteam.senden",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "dispo_nachricht",
+     "bedingung": "l'id du compte vient de l'adressage (toIds, l'annuaire porte l'id) ; pour une entrée sans id, seulement si le destinataire est connecté (kontoIdVon, logic.js), sinon aucune cloche, le message attend non lu"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "NOTIFICATION",
+    "MISSING REASON",
+    "WRONG ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "rot",
+     "grund": "A1",
+     "bedeutung": "Kein Akteur und keine Rolle in der Signatur: das Tor weiß nicht, wer handelt",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:25",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "le message porte son id, posé par l'ÉCRAN avant l'appel (neueId, DispoTeamPanel.jsx) : rejoué avec le même id, il n'est pas ajouté une seconde fois (l.25) et rien n'est écrit (l.26)",
+     "quelle": "src/modules/dispoteam/nachrichtenRepository.js:25"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:27",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "konto:<id d'Annie, lu dans l'annuaire ou le canal de présence>"
+     ]
+    },
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : aucun motif n'est dû, la porte ne retire et ne défait rien"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "rot",
+     "grund": "W1",
+     "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
+     "ergebnis": "ok",
+     "erwartung": "W1 : INJOUABLE À LA PORTE, aucun rôle n'y est lu (signature sans drole), donc aucun profil n'y est refusé : le refus n'existe qu'à l'écran (le Dispo-Team n'est monté que dans la Dispo-Schale). Décision du propriétaire, voir recht.begruendung : une garde serait un droit nouveau"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "rot",
+     "grund": "D1",
+     "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
+     "ergebnis": "ok",
+     "erwartung": "D1 : rien ne refuse le second appel entre la relecture et l'écriture (l.24-26 ; et l'id porté par l'écran fait du second un rejeu sans écriture) ; la file du magasin (seriellesRepository) sérialise les deux appels, et le second relit l'état que le premier a écrit"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "AUDIT",
+     "stand": "rot",
+     "grund": "P1",
+     "bedeutung": "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
+     "ergebnis": "ok",
+     "erwartung": "P1 : aucune ligne de Verlauf (règle n°158), un message entre deux collègues est une conversation, pas un acte métier ; la lecture d'un message encore moins (Q8). Le trou est NOMMÉ, pas comblé ici : l'ajouter serait une décision de la maison"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "RÜCKWEG",
+     "stand": "rot",
+     "grund": "R1",
+     "bedeutung": "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
+     "ergebnis": "ok",
+     "erwartung": "R1 : aucune porte ne retire un message envoyé, le trou est NOMMÉ ; le Showroom (uebernehmen) retire un message qu'il a lui-même supprimé de sa liste"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.senden|GOOD ACTOR",
+    "kontrolle:dispoNachrichtenRepository.senden|IDEMPOTENCE",
+    "kontrolle:dispoNachrichtenRepository.senden|NOTIFICATION",
+    "kontrolle:dispoNachrichtenRepository.senden|MISSING REASON",
+    "kontrolle:dispoNachrichtenRepository.senden|WRONG ACTOR",
+    "kontrolle:dispoNachrichtenRepository.senden|DOUBLE CLICK",
+    "kontrolle:dispoNachrichtenRepository.senden|AUDIT",
+    "kontrolle:dispoNachrichtenRepository.senden|RÜCKWEG",
+    "tor:dispoNachrichtenRepository.senden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : un message direct (Nachricht ou Empfehlung, avec pièce jointe et rapport à l'écran) AJOUTÉ à state:dispomsgs, adressé par l'id du compte quand l'annuaire la porte (toIds, state:dispoprofiles depuis 20261103140100 ; l'adresse reste dans `to` pour le Showroom), puis une cloche SANS texte à konto:<id> du destinataire, l'id vient de l'adressage, ou, pour une entrée sans id, du canal de présence (praesenzSpeicher.js) (dispoNachrichtenRepository.senden), passage du geste",
+   "rezept": {
+    "schirm": "msgs",
+    "anker": [
+     "dispoteam.senden"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/dispoteam/components/DispoTeamPanel.jsx:194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.senden : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤ »"
+   }
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.senden#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:16",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.senden (src/modules/dispoteam/nachrichtenRepository.js:22)",
+   "tor": "dispoNachrichtenRepository.senden",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:22",
+   "eingabe": {
+    "id": "dm-lauf4-02",
+    "von": "annie@josan.app",
+    "vonName": "Annie",
+    "an": [
+     "marek.wolf@josan.app"
+    ],
+    "text": "LAUF 4, essai : zweites Fenster",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.senden#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:dispomsgs",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:26"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux messages sont dans la liste : le second, rejoué dans la file sur la liste fraîche (l.24), s'ajoute au premier au lieu de l'écraser, c'était le défaut du Showroom avant le 03.11"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "dispoteam.senden",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "dispoteam.senden",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:26",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: state:dispomsgs",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:26"
+     },
+     "endzustand": "les deux messages sont dans la liste : le second, rejoué dans la file sur la liste fraîche (l.24), s'ajoute au premier au lieu de l'écraser, c'était le défaut du Showroom avant le 03.11"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.senden|STALE VERSION/CAS",
+    "tor:dispoNachrichtenRepository.senden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit dispoNachrichtenRepository.senden depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "msgs",
+    "anker": [
+     "dispoteam.senden"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/dispoteam/components/DispoTeamPanel.jsx:194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.senden : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤ »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.senden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:17",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
+   "tor": "dispoNachrichtenRepository.uebernehmen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
+   "eingabe": {
+    "alt": [],
+    "neu": [
+     {
+      "id": "sr-lauf4-01",
+      "from": "marek.wolf@josan.app",
+      "to": [
+       "annie@josan.app"
+      ],
+      "cc": [],
+      "text": "LAUF 4, essai Showroom",
+      "ts": "2026-11-28T10:00:00.000Z",
+      "readBy": [
+       "marek.wolf@josan.app"
+      ]
+     }
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Showroom › un message posté"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "IDEMPOTENCE",
+    "NOTIFICATION",
+    "WRONG ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "rot",
+     "grund": "A1",
+     "bedeutung": "Kein Akteur und keine Rolle in der Signatur: das Tor weiß nicht, wer handelt",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : aucun motif n'est dû, la porte ne retire et ne défait rien"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "I0 : la fusion est par id : rejouée, elle rend la même liste"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucune cloche, la porte ne décide rien pour personne"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "rot",
+     "grund": "W1",
+     "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
+     "ergebnis": "ok",
+     "erwartung": "W1 : INJOUABLE À LA PORTE, aucun rôle n'y est lu (signature sans drole), donc aucun profil n'y est refusé : le refus n'existe qu'à l'écran (le Dispo-Team n'est monté que dans la Dispo-Schale). Décision du propriétaire, voir recht.begruendung : une garde serait un droit nouveau"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "rot",
+     "grund": "D1",
+     "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
+     "ergebnis": "ok",
+     "erwartung": "D1 : la même différence rejouée ne change plus rien, la liste fusionnée égale celle du serveur et la porte n'écrit pas (l.53)"
+    },
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "AUDIT",
+     "stand": "rot",
+     "grund": "P1",
+     "bedeutung": "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
+     "ergebnis": "ok",
+     "erwartung": "P1 : aucune ligne de Verlauf (règle n°158), un message entre deux collègues est une conversation, pas un acte métier ; la lecture d'un message encore moins (Q8). Le trou est NOMMÉ, pas comblé ici : l'ajouter serait une décision de la maison"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|GOOD ACTOR",
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|MISSING REASON",
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|IDEMPOTENCE",
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|NOTIFICATION",
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|WRONG ACTOR",
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|DOUBLE CLICK",
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|AUDIT",
+    "tor:dispoNachrichtenRepository.uebernehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : la liste du Showroom (App.jsx setDispoMsgs) appliquée PAR DIFFÉRENCE à state:dispomsgs : seul le changement alt → neu (message ajouté, visas réunis, message retiré) passe sur la liste fraîche du serveur (nachrichtenZusammenfuehren, logic.js:283), plus jamais la liste entière d'une vieille image (dispoNachrichtenRepository.uebernehmen), passage du geste",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.uebernehmen : ansicht « msgs », chemin « Mitteilungen › Showroom › un message posté »"
+   }
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.uebernehmen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:17",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
+   "tor": "dispoNachrichtenRepository.uebernehmen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
+   "eingabe": {
+    "alt": [],
+    "neu": [
+     {
+      "id": "sr-lauf4-02",
+      "from": "annie@josan.app",
+      "to": [
+       "marek.wolf@josan.app"
+      ],
+      "cc": [],
+      "text": "LAUF 4, second onglet",
+      "ts": "2026-11-28T10:00:01.000Z",
+      "readBy": [
+       "annie@josan.app"
+      ]
+     }
+    ],
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:dispomsgs",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:53"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux messages sont au serveur : la seconde différence s'applique à la liste que la première a écrite (l.51-53)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Showroom › un message posté"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Showroom › un message posté"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:53",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: state:dispomsgs",
+      "clefQuelle": "src/modules/dispoteam/nachrichtenRepository.js:53"
+     },
+     "endzustand": "les deux messages sont au serveur : la seconde différence s'applique à la liste que la première a écrite (l.51-53)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|STALE VERSION/CAS",
+    "tor:dispoNachrichtenRepository.uebernehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit dispoNachrichtenRepository.uebernehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.uebernehmen : ansicht « msgs », chemin « Mitteilungen › Showroom › un message posté »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T18:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3184,7 +4149,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|distanzRepository.adresseGeaendert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:14",
+   "uhr": "2026-11-28T18:18",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -3271,7 +4236,7 @@
   {
    "id": "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:15",
+   "uhr": "2026-11-28T18:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3365,7 +4330,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:15",
+   "uhr": "2026-11-28T18:19",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -3517,7 +4482,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:16",
+   "uhr": "2026-11-28T18:20",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3605,7 +4570,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:16",
+   "uhr": "2026-11-28T18:20",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3699,7 +4664,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.geklaert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:17",
+   "uhr": "2026-11-28T18:21",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -3766,7 +4731,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:17",
+   "uhr": "2026-11-28T18:21",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -3910,7 +4875,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|fgProblemRepository.geklaert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:18",
+   "uhr": "2026-11-28T18:22",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3998,7 +4963,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fgProblemRepository.geklaert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:18",
+   "uhr": "2026-11-28T18:22",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4093,7 +5058,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:19",
+   "uhr": "2026-11-28T18:23",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -4247,7 +5212,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:19",
+   "uhr": "2026-11-28T18:23",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -4337,7 +5302,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.ereignisSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:20",
+   "uhr": "2026-11-28T18:24",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4434,7 +5399,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:20",
+   "uhr": "2026-11-28T18:24",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -4590,7 +5555,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:21",
+   "uhr": "2026-11-28T18:25",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -4677,7 +5642,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:21",
+   "uhr": "2026-11-28T18:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4771,7 +5736,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:22",
+   "uhr": "2026-11-28T18:26",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -4927,7 +5892,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:22",
+   "uhr": "2026-11-28T18:26",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -5019,7 +5984,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:23",
+   "uhr": "2026-11-28T18:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -5118,7 +6083,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:23",
+   "uhr": "2026-11-28T18:27",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -5311,7 +6276,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:24",
+   "uhr": "2026-11-28T18:28",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -5401,7 +6366,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:24",
+   "uhr": "2026-11-28T18:28",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -5497,7 +6462,7 @@
   {
    "id": "2026-11-28|gf|passage|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:25",
+   "uhr": "2026-11-28T18:29",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -5648,7 +6613,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:25",
+   "uhr": "2026-11-28T18:29",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5735,7 +6700,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:26",
+   "uhr": "2026-11-28T18:30",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -5829,7 +6794,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:26",
+   "uhr": "2026-11-28T18:30",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -5907,7 +6872,7 @@
   {
    "id": "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:27",
+   "uhr": "2026-11-28T18:31",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -6060,7 +7025,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:27",
+   "uhr": "2026-11-28T18:31",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -6152,7 +7117,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:28",
+   "uhr": "2026-11-28T18:32",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -6253,7 +7218,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungVertagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:28",
+   "uhr": "2026-11-28T18:32",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -6332,7 +7297,7 @@
   {
    "id": "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:29",
+   "uhr": "2026-11-28T18:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -6481,7 +7446,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungVertagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:29",
+   "uhr": "2026-11-28T18:33",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -6574,7 +7539,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungVertagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:30",
+   "uhr": "2026-11-28T18:34",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -6672,7 +7637,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-grund|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:30",
+   "uhr": "2026-11-28T18:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -6751,7 +7716,7 @@
   {
    "id": "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:31",
+   "uhr": "2026-11-28T18:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -6899,7 +7864,7 @@
   {
    "id": "2026-11-28|lohn|falscher-akteur|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:31",
+   "uhr": "2026-11-28T18:35",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6989,7 +7954,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:32",
+   "uhr": "2026-11-28T18:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -7086,7 +8051,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:32",
+   "uhr": "2026-11-28T18:36",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -7232,7 +8197,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:33",
+   "uhr": "2026-11-28T18:37",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -7320,7 +8285,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:33",
+   "uhr": "2026-11-28T18:37",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -7414,7 +8379,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.belegPruefen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:34",
+   "uhr": "2026-11-28T18:38",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -7575,7 +8540,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.belegPruefen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:34",
+   "uhr": "2026-11-28T18:38",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -7662,7 +8627,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.belegPruefen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:35",
+   "uhr": "2026-11-28T18:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -7760,7 +8725,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:35",
+   "uhr": "2026-11-28T18:39",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -7916,7 +8881,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.chatSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:36",
+   "uhr": "2026-11-28T18:40",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -7998,7 +8963,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.chatSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:36",
+   "uhr": "2026-11-28T18:40",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8087,7 +9052,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:37",
+   "uhr": "2026-11-28T18:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8153,7 +9118,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:37",
+   "uhr": "2026-11-28T18:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8296,7 +9261,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:38",
+   "uhr": "2026-11-28T18:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -8374,7 +9339,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:38",
+   "uhr": "2026-11-28T18:42",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8471,7 +9436,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:39",
+   "uhr": "2026-11-28T18:43",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8637,7 +9602,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:39",
+   "uhr": "2026-11-28T18:43",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -8724,7 +9689,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:40",
+   "uhr": "2026-11-28T18:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8822,7 +9787,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:40",
+   "uhr": "2026-11-28T18:44",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8984,7 +9949,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:41",
+   "uhr": "2026-11-28T18:45",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -9074,7 +10039,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:41",
+   "uhr": "2026-11-28T18:45",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9175,7 +10140,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:42",
+   "uhr": "2026-11-28T18:46",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -9330,7 +10295,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:42",
+   "uhr": "2026-11-28T18:46",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -9418,7 +10383,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:43",
+   "uhr": "2026-11-28T18:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9513,7 +10478,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.vorschussFehlend#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:43",
+   "uhr": "2026-11-28T18:47",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -9589,7 +10554,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.vorschussFehlend#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:44",
+   "uhr": "2026-11-28T18:48",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -9726,7 +10691,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.vorschussFehlend#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:44",
+   "uhr": "2026-11-28T18:48",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -9814,7 +10779,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.vorschussFehlend#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:45",
+   "uhr": "2026-11-28T18:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9909,7 +10874,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|dokumentAblage.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:45",
+   "uhr": "2026-11-28T18:49",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9972,7 +10937,7 @@
   {
    "id": "2026-11-28|lnb|passage|dokumentAblage.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:46",
+   "uhr": "2026-11-28T18:50",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -10120,7 +11085,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|dokumentAblage.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:46",
+   "uhr": "2026-11-28T18:50",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -10207,7 +11172,7 @@
   {
    "id": "2026-11-28|gf|veraltet|dokumentAblage.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:47",
+   "uhr": "2026-11-28T18:51",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -10305,7 +11270,7 @@
   {
    "id": "2026-11-28|lnb|passage|dokumentAblage.papierLnAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:47",
+   "uhr": "2026-11-28T18:51",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -10457,7 +11422,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|dokumentAblage.papierLnAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:48",
+   "uhr": "2026-11-28T18:52",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -10554,7 +11519,7 @@
   {
    "id": "2026-11-28|gf|veraltet|dokumentAblage.papierLnAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:48",
+   "uhr": "2026-11-28T18:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -10657,7 +11622,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|dokumentAblage.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:49",
+   "uhr": "2026-11-28T18:53",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -10730,7 +11695,7 @@
   {
    "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:49",
+   "uhr": "2026-11-28T18:53",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -10884,7 +11849,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|dokumentAblage.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:50",
+   "uhr": "2026-11-28T18:54",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -10982,7 +11947,7 @@
   {
    "id": "2026-11-28|gf|veraltet|dokumentAblage.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:50",
+   "uhr": "2026-11-28T18:54",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -11091,7 +12056,7 @@
   {
    "id": "2026-11-28|statistiker|ohne-grund|erloesSchichtRepository.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:51",
+   "uhr": "2026-11-28T18:55",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11167,7 +12132,7 @@
   {
    "id": "2026-11-28|statistiker|passage|erloesSchichtRepository.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:51",
+   "uhr": "2026-11-28T18:55",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11310,7 +12275,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|erloesSchichtRepository.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:52",
+   "uhr": "2026-11-28T18:56",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -11397,7 +12362,7 @@
   {
    "id": "2026-11-28|gf|veraltet|erloesSchichtRepository.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:52",
+   "uhr": "2026-11-28T18:56",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -11490,7 +12455,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:53",
+   "uhr": "2026-11-28T18:57",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -11645,7 +12610,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:53",
+   "uhr": "2026-11-28T18:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -11736,7 +12701,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:54",
+   "uhr": "2026-11-28T18:58",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -11838,7 +12803,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:54",
+   "uhr": "2026-11-28T18:58",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -11997,7 +12962,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:55",
+   "uhr": "2026-11-28T18:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -12092,7 +13057,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:55",
+   "uhr": "2026-11-28T18:59",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -12198,7 +13163,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:56",
+   "uhr": "2026-11-28T19:00",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -12361,7 +13326,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:56",
+   "uhr": "2026-11-28T19:00",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -12460,7 +13425,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:57",
+   "uhr": "2026-11-28T19:01",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -12565,7 +13530,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.ausnahmeSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:57",
+   "uhr": "2026-11-28T19:01",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -12632,7 +13597,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:58",
+   "uhr": "2026-11-28T19:02",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -12779,7 +13744,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.ausnahmeSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:58",
+   "uhr": "2026-11-28T19:02",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -12865,7 +13830,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnPostfachRepository.ausnahmeSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:59",
+   "uhr": "2026-11-28T19:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -12958,7 +13923,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.erwartungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T18:59",
+   "uhr": "2026-11-28T19:03",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -13028,7 +13993,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:00",
+   "uhr": "2026-11-28T19:04",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -13208,7 +14173,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:00",
+   "uhr": "2026-11-28T19:04",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -13297,7 +14262,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnPostfachRepository.erwartungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:01",
+   "uhr": "2026-11-28T19:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -13393,7 +14358,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:01",
+   "uhr": "2026-11-28T19:05",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -13459,7 +14424,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:02",
+   "uhr": "2026-11-28T19:06",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -13639,7 +14604,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.kwSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:02",
+   "uhr": "2026-11-28T19:06",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -13728,7 +14693,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnPostfachRepository.kwSchliessen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:03",
+   "uhr": "2026-11-28T19:07",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -13828,7 +14793,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:03",
+   "uhr": "2026-11-28T19:07",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -13897,7 +14862,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:04",
+   "uhr": "2026-11-28T19:08",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -14046,7 +15011,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:04",
+   "uhr": "2026-11-28T19:08",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -14134,7 +15099,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:05",
+   "uhr": "2026-11-28T19:09",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -14229,7 +15194,7 @@
   {
    "id": "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:05",
+   "uhr": "2026-11-28T19:09",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -14364,7 +15329,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:06",
+   "uhr": "2026-11-28T19:10",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -14434,7 +15399,7 @@
   {
    "id": "2026-11-28|gf|veraltet|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:06",
+   "uhr": "2026-11-28T19:10",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -14505,7 +15470,7 @@
   {
    "id": "2026-11-28|mitarbeiter|passage|materialRepository.rueckgabeEinreichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:07",
+   "uhr": "2026-11-28T19:11",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -14670,7 +15635,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|materialRepository.rueckgabeEinreichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:07",
+   "uhr": "2026-11-28T19:11",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -14764,7 +15729,7 @@
   {
    "id": "2026-11-28|mitarbeiter|veraltet|materialRepository.rueckgabeEinreichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:08",
+   "uhr": "2026-11-28T19:12",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -14865,7 +15830,7 @@
   {
    "id": "2026-11-28|mitarbeiter|ohne-grund|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:08",
+   "uhr": "2026-11-28T19:12",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -14943,7 +15908,7 @@
   {
    "id": "2026-11-28|mitarbeiter|passage|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:09",
+   "uhr": "2026-11-28T19:13",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -15090,7 +16055,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:09",
+   "uhr": "2026-11-28T19:13",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -15179,7 +16144,7 @@
   {
    "id": "2026-11-28|mitarbeiter|veraltet|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:10",
+   "uhr": "2026-11-28T19:14",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -15276,7 +16241,7 @@
   {
    "id": "2026-11-28|gf|ohne-g0|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:10",
+   "uhr": "2026-11-28T19:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -15336,7 +16301,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:11",
+   "uhr": "2026-11-28T19:15",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -15478,7 +16443,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:11",
+   "uhr": "2026-11-28T19:15",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -15564,7 +16529,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:12",
+   "uhr": "2026-11-28T19:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -15655,7 +16620,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:12",
+   "uhr": "2026-11-28T19:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -15721,7 +16686,7 @@
   {
    "id": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:13",
+   "uhr": "2026-11-28T19:17",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -15860,7 +16825,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:13",
+   "uhr": "2026-11-28T19:17",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -15943,7 +16908,7 @@
   {
    "id": "2026-11-28|gf|veraltet|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:14",
+   "uhr": "2026-11-28T19:18",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16033,7 +16998,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:14",
+   "uhr": "2026-11-28T19:18",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16173,7 +17138,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:15",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -16254,7 +17219,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:15",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -16342,7 +17307,7 @@
   {
    "id": "2026-11-28|gf|ohne-g0|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:16",
+   "uhr": "2026-11-28T19:20",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16412,7 +17377,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:16",
+   "uhr": "2026-11-28T19:20",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16560,7 +17525,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:17",
+   "uhr": "2026-11-28T19:21",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -16649,7 +17614,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:17",
+   "uhr": "2026-11-28T19:21",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -16745,7 +17710,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:18",
+   "uhr": "2026-11-28T19:22",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16896,7 +17861,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:18",
+   "uhr": "2026-11-28T19:22",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -16981,7 +17946,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:19",
+   "uhr": "2026-11-28T19:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17071,7 +18036,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:19",
+   "uhr": "2026-11-28T19:23",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17234,7 +18199,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.stellungnahmeSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:20",
+   "uhr": "2026-11-28T19:24",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -17322,7 +18287,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.stellungnahmeSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:20",
+   "uhr": "2026-11-28T19:24",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17415,7 +18380,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:21",
+   "uhr": "2026-11-28T19:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17579,7 +18544,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.stellungnahmeStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:21",
+   "uhr": "2026-11-28T19:25",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -17659,7 +18624,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.stellungnahmeStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:22",
+   "uhr": "2026-11-28T19:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17746,7 +18711,7 @@
   {
    "id": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:22",
+   "uhr": "2026-11-28T19:26",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17899,7 +18864,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:23",
+   "uhr": "2026-11-28T19:27",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -17993,7 +18958,7 @@
   {
    "id": "2026-11-28|gf|veraltet|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:23",
+   "uhr": "2026-11-28T19:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18102,7 +19067,7 @@
   {
    "id": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:24",
+   "uhr": "2026-11-28T19:28",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -18251,7 +19216,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|aktenRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:24",
+   "uhr": "2026-11-28T19:28",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18335,7 +19300,7 @@
   {
    "id": "2026-11-28|gf|veraltet|aktenRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:25",
+   "uhr": "2026-11-28T19:29",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18427,7 +19392,7 @@
   {
    "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:27",
+   "uhr": "2026-11-28T19:31",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -18530,7 +19495,7 @@
   {
    "id": "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:28",
+   "uhr": "2026-11-28T19:32",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18611,7 +19576,7 @@
   {
    "id": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:28",
+   "uhr": "2026-11-28T19:32",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18773,7 +19738,7 @@
   {
    "id": "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:28",
+   "uhr": "2026-11-28T19:32",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -18872,7 +19837,7 @@
   {
    "id": "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:28",
+   "uhr": "2026-11-28T19:32",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18981,7 +19946,7 @@
   {
    "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:28",
+   "uhr": "2026-11-28T19:32",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -19157,7 +20122,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:28",
+   "uhr": "2026-11-28T19:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -19277,7 +20242,7 @@
   {
    "id": "2026-11-28|gf|veraltet|projekteRepository.varianteSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:29",
+   "uhr": "2026-11-28T19:33",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -19404,7 +20369,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:29",
+   "uhr": "2026-11-28T19:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -19545,7 +20510,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:30",
+   "uhr": "2026-11-28T19:34",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -19628,7 +20593,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:30",
+   "uhr": "2026-11-28T19:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -19717,7 +20682,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:31",
+   "uhr": "2026-11-28T19:35",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -19873,7 +20838,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:31",
+   "uhr": "2026-11-28T19:35",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -19971,7 +20936,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:32",
+   "uhr": "2026-11-28T19:36",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20075,7 +21040,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:32",
+   "uhr": "2026-11-28T19:36",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20143,7 +21108,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:33",
+   "uhr": "2026-11-28T19:37",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20284,7 +21249,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:33",
+   "uhr": "2026-11-28T19:37",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -20374,7 +21339,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:34",
+   "uhr": "2026-11-28T19:38",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20473,7 +21438,7 @@
   {
    "id": "2026-11-28|master|ohne-g0|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:34",
+   "uhr": "2026-11-28T19:38",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20542,7 +21507,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:35",
+   "uhr": "2026-11-28T19:39",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20692,7 +21657,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:35",
+   "uhr": "2026-11-28T19:39",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -20782,7 +21747,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:36",
+   "uhr": "2026-11-28T19:40",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20881,7 +21846,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:36",
+   "uhr": "2026-11-28T19:40",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21026,7 +21991,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:37",
+   "uhr": "2026-11-28T19:41",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -21113,7 +22078,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:37",
+   "uhr": "2026-11-28T19:41",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21206,7 +22171,7 @@
   {
    "id": "2026-11-28|master|ohne-g0|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:38",
+   "uhr": "2026-11-28T19:42",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21270,7 +22235,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:38",
+   "uhr": "2026-11-28T19:42",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21420,7 +22385,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:39",
+   "uhr": "2026-11-28T19:43",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -21508,7 +22473,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:39",
+   "uhr": "2026-11-28T19:43",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21606,7 +22571,7 @@
   {
    "id": "2026-11-28|master|ohne-g0|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:40",
+   "uhr": "2026-11-28T19:44",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21672,7 +22637,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:40",
+   "uhr": "2026-11-28T19:44",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21824,7 +22789,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:41",
+   "uhr": "2026-11-28T19:45",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -21914,7 +22879,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:41",
+   "uhr": "2026-11-28T19:45",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -22014,7 +22979,7 @@
   {
    "id": "2026-11-28|master|passage|lohnkostenRepository.hinterlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:42",
+   "uhr": "2026-11-28T19:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -22161,7 +23126,7 @@
   {
    "id": "2026-11-28|projektmanager|falscher-akteur|lohnkostenRepository.hinterlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:42",
+   "uhr": "2026-11-28T19:46",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22248,7 +23213,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lohnkostenRepository.hinterlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:43",
+   "uhr": "2026-11-28T19:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -22342,7 +23307,7 @@
   {
    "id": "2026-11-28|einsatzleiter|passage|unterkunftElMarkeRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:43",
+   "uhr": "2026-11-28T19:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -22475,7 +23440,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|unterkunftElMarkeRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:44",
+   "uhr": "2026-11-28T19:48",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -22561,7 +23526,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftElMarkeRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:44",
+   "uhr": "2026-11-28T19:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -22654,7 +23619,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-n0|unterkunftElMarkeRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:45",
+   "uhr": "2026-11-28T19:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -22727,7 +23692,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:45",
+   "uhr": "2026-11-28T19:49",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -22883,7 +23848,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:46",
+   "uhr": "2026-11-28T19:50",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -22975,7 +23940,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:46",
+   "uhr": "2026-11-28T19:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -23074,7 +24039,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:47",
+   "uhr": "2026-11-28T19:51",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -23237,7 +24202,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:47",
+   "uhr": "2026-11-28T19:51",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -23336,7 +24301,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:48",
+   "uhr": "2026-11-28T19:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -23436,7 +24401,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:48",
+   "uhr": "2026-11-28T19:52",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -23599,7 +24564,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:49",
+   "uhr": "2026-11-28T19:53",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -23695,7 +24660,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:49",
+   "uhr": "2026-11-28T19:53",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -23798,7 +24763,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:50",
+   "uhr": "2026-11-28T19:54",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -23955,7 +24920,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:50",
+   "uhr": "2026-11-28T19:54",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -24046,7 +25011,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:51",
+   "uhr": "2026-11-28T19:55",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -24144,7 +25109,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:51",
+   "uhr": "2026-11-28T19:55",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24299,7 +25264,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:52",
+   "uhr": "2026-11-28T19:56",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -24387,7 +25352,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:52",
+   "uhr": "2026-11-28T19:56",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -24482,7 +25447,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:53",
+   "uhr": "2026-11-28T19:57",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24640,7 +25605,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:53",
+   "uhr": "2026-11-28T19:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -24734,7 +25699,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:54",
+   "uhr": "2026-11-28T19:58",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -24835,7 +25800,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:54",
+   "uhr": "2026-11-28T19:58",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24991,7 +25956,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:55",
+   "uhr": "2026-11-28T19:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -25074,7 +26039,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:55",
+   "uhr": "2026-11-28T19:59",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -25164,7 +26129,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:56",
+   "uhr": "2026-11-28T20:00",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -25330,7 +26295,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:56",
+   "uhr": "2026-11-28T20:00",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -25423,7 +26388,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:57",
+   "uhr": "2026-11-28T20:01",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -25523,7 +26488,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:57",
+   "uhr": "2026-11-28T20:01",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -25588,7 +26553,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:58",
+   "uhr": "2026-11-28T20:02",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -25741,7 +26706,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:58",
+   "uhr": "2026-11-28T20:02",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -25829,7 +26794,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:59",
+   "uhr": "2026-11-28T20:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -25924,7 +26889,7 @@
   {
    "id": "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:59",
+   "uhr": "2026-11-28T20:03",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26059,7 +27024,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:00",
+   "uhr": "2026-11-28T20:04",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26129,7 +27094,7 @@
   {
    "id": "2026-11-28|gf|veraltet|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:00",
+   "uhr": "2026-11-28T20:04",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -26198,9 +27163,307 @@
    ]
   },
   {
+   "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T20:05",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
+   "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
+   "eingabe": {
+    "id": "dm-empf-lauf4-01",
+    "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "ok",
+     "erwartung": "V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.aufgabeVermerken"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de dispoNachrichtenRepository.aufgabeVermerken : V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeVermerken : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen » »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+    "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.gelesen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T20:05",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
+   "tor": "dispoNachrichtenRepository.gelesen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
+   "eingabe": {
+    "ich": "marek.wolf@josan.app",
+    "ids": [
+     "dm-lauf4-01"
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "ok",
+     "erwartung": "V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.gelesen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.gelesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de dispoNachrichtenRepository.gelesen : V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.gelesen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule) »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.senden#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T20:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.senden (src/modules/dispoteam/nachrichtenRepository.js:22)",
+   "tor": "dispoNachrichtenRepository.senden",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:22",
+   "eingabe": {
+    "id": "dm-lauf4-01",
+    "von": "marek.wolf@josan.app",
+    "vonName": "Marek Wolf",
+    "an": [
+     "annie@josan.app"
+    ],
+    "text": "LAUF 4, essai : kannst du KW48 gegenprüfen?",
+    "art": "nachricht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "dispoteam.senden",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.senden",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "ok",
+     "erwartung": "V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.senden|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.senden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de dispoNachrichtenRepository.senden : V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture",
+   "rezept": {
+    "schirm": "msgs",
+    "anker": [
+     "dispoteam.senden"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/dispoteam/components/DispoTeamPanel.jsx:194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.senden : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤ »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.senden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.uebernehmen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T20:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
+   "tor": "dispoNachrichtenRepository.uebernehmen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
+   "eingabe": {
+    "alt": [],
+    "neu": [
+     {
+      "id": "sr-lauf4-01",
+      "from": "marek.wolf@josan.app",
+      "to": [
+       "annie@josan.app"
+      ],
+      "cc": [],
+      "text": "LAUF 4, essai Showroom",
+      "ts": "2026-11-28T10:00:00.000Z",
+      "readBy": [
+       "marek.wolf@josan.app"
+      ]
+     }
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Showroom › un message posté"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "ok",
+     "erwartung": "V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.uebernehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de dispoNachrichtenRepository.uebernehmen : V1 : INJOUABLE pour la même raison, il n'y a aucun droit à retirer : la porte n'en lit aucun, et en retirer un à la Rechte-Matrix ne changerait rien à l'écriture",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.uebernehmen : ansicht « msgs », chemin « Mitteilungen › Showroom › un message posté »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle"
+   ]
+  },
+  {
    "id": "2026-11-28|master|rechte-entzug|akte|lnb#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:01",
+   "uhr": "2026-11-28T20:07",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26250,7 +27513,7 @@
   {
    "id": "2026-11-28|lnb|recht-entzogen|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:01",
+   "uhr": "2026-11-28T20:07",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -26342,7 +27605,7 @@
   {
    "id": "2026-11-28|master|rechte-rueckgabe|akte|lnb#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:02",
+   "uhr": "2026-11-28T20:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26395,7 +27658,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:02",
+   "uhr": "2026-11-28T20:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26472,7 +27735,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:03",
+   "uhr": "2026-11-28T20:09",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26564,7 +27827,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:03",
+   "uhr": "2026-11-28T20:09",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26648,7 +27911,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:04",
+   "uhr": "2026-11-28T20:10",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26732,7 +27995,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:04",
+   "uhr": "2026-11-28T20:10",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26813,7 +28076,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:05",
+   "uhr": "2026-11-28T20:11",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26895,7 +28158,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:05",
+   "uhr": "2026-11-28T20:11",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26979,7 +28242,7 @@
   {
    "id": "2026-11-28|master|recht-entzogen|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:06",
+   "uhr": "2026-11-28T20:12",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27059,7 +28322,7 @@
   {
    "id": "2026-11-28|master|rechte-entzug|erloes_zuordnung|statistiker#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:06",
+   "uhr": "2026-11-28T20:12",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27109,7 +28372,7 @@
   {
    "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.entfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:07",
+   "uhr": "2026-11-28T20:13",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27194,7 +28457,7 @@
   {
    "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:07",
+   "uhr": "2026-11-28T20:13",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27279,7 +28542,7 @@
   {
    "id": "2026-11-28|master|rechte-rueckgabe|erloes_zuordnung|statistiker#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:08",
+   "uhr": "2026-11-28T20:14",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27333,7 +28596,7 @@
   {
    "id": "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:08",
+   "uhr": "2026-11-28T20:14",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27383,7 +28646,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:09",
+   "uhr": "2026-11-28T20:15",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27467,7 +28730,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:09",
+   "uhr": "2026-11-28T20:15",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27553,7 +28816,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:10",
+   "uhr": "2026-11-28T20:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27634,7 +28897,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:10",
+   "uhr": "2026-11-28T20:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27713,7 +28976,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:11",
+   "uhr": "2026-11-28T20:17",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27790,7 +29053,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:11",
+   "uhr": "2026-11-28T20:17",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27877,7 +29140,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:12",
+   "uhr": "2026-11-28T20:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27960,7 +29223,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:12",
+   "uhr": "2026-11-28T20:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28038,7 +29301,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:13",
+   "uhr": "2026-11-28T20:19",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28124,7 +29387,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:13",
+   "uhr": "2026-11-28T20:19",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28202,7 +29465,7 @@
   {
    "id": "2026-11-28|master|rechte-rueckgabe|notation|einsatzleiter#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:14",
+   "uhr": "2026-11-28T20:20",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -28264,7 +29527,7 @@
   {
    "id": "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:14",
+   "uhr": "2026-11-28T20:20",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -28314,7 +29577,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.planKonfliktWahlSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:15",
+   "uhr": "2026-11-28T20:21",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28393,7 +29656,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.praesenzSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:15",
+   "uhr": "2026-11-28T20:21",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28471,7 +29734,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.praesenzVerlassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:16",
+   "uhr": "2026-11-28T20:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28548,7 +29811,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.vormerkenWeek#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:16",
+   "uhr": "2026-11-28T20:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28626,7 +29889,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeIndex#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:17",
+   "uhr": "2026-11-28T20:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28706,7 +29969,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeWeek#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:17",
+   "uhr": "2026-11-28T20:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28780,7 +30043,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeWeekZusammengefuehrt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:18",
+   "uhr": "2026-11-28T20:24",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28869,7 +30132,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|baremRepository.wechseln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:18",
+   "uhr": "2026-11-28T20:24",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28953,7 +30216,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.adresseGeaendert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:19",
+   "uhr": "2026-11-28T20:25",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -29038,7 +30301,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.entfernenWo#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:19",
+   "uhr": "2026-11-28T20:25",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -29117,7 +30380,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:20",
+   "uhr": "2026-11-28T20:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -29206,7 +30469,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzenViele#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:20",
+   "uhr": "2026-11-28T20:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -29311,7 +30574,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:21",
+   "uhr": "2026-11-28T20:27",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -29400,7 +30663,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antwortZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:21",
+   "uhr": "2026-11-28T20:27",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -29483,7 +30746,7 @@
   {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.entfernenWo#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:22",
+   "uhr": "2026-11-28T20:28",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -29562,7 +30825,7 @@
   {
    "id": "2026-11-28|master|rechte-rueckgabe|plan|einsatzleiter#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:22",
+   "uhr": "2026-11-28T20:28",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -29629,7 +30892,7 @@
   {
    "id": "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:23",
+   "uhr": "2026-11-28T20:29",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -29679,7 +30942,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.punktGeprueft#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:23",
+   "uhr": "2026-11-28T20:29",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -29764,7 +31027,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:24",
+   "uhr": "2026-11-28T20:30",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -29846,7 +31109,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:24",
+   "uhr": "2026-11-28T20:30",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -29936,7 +31199,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:25",
+   "uhr": "2026-11-28T20:31",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30037,7 +31300,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.katalogSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:25",
+   "uhr": "2026-11-28T20:31",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30123,7 +31386,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:26",
+   "uhr": "2026-11-28T20:32",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30203,7 +31466,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragErfassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:26",
+   "uhr": "2026-11-28T20:32",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30297,7 +31560,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:27",
+   "uhr": "2026-11-28T20:33",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30391,7 +31654,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:27",
+   "uhr": "2026-11-28T20:33",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30488,7 +31751,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:28",
+   "uhr": "2026-11-28T20:34",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30606,7 +31869,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:28",
+   "uhr": "2026-11-28T20:34",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30697,7 +31960,7 @@
   {
    "id": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:29",
+   "uhr": "2026-11-28T20:35",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30760,7 +32023,7 @@
   {
    "id": "2026-11-28|verwaltung|ohne-v1|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:29",
+   "uhr": "2026-11-28T20:35",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -30818,7 +32081,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zeileEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:30",
+   "uhr": "2026-11-28T20:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -30891,7 +32154,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.zeileEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:30",
+   "uhr": "2026-11-28T20:36",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -30976,7 +32239,7 @@
   {
    "id": "2026-11-28|gf|veraltet|bestaetigungRepository.zeileEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:31",
+   "uhr": "2026-11-28T20:37",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31068,7 +32331,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:31",
+   "uhr": "2026-11-28T20:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -31143,7 +32406,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|bestaetigungRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:32",
+   "uhr": "2026-11-28T20:38",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -31230,7 +32493,7 @@
   {
    "id": "2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:32",
+   "uhr": "2026-11-28T20:38",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31324,7 +32587,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:33",
+   "uhr": "2026-11-28T20:39",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -31387,7 +32650,7 @@
   {
    "id": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:33",
+   "uhr": "2026-11-28T20:39",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -31535,7 +32798,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:34",
+   "uhr": "2026-11-28T20:40",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -31610,7 +32873,7 @@
   {
    "id": "2026-11-28|gf|veraltet|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:34",
+   "uhr": "2026-11-28T20:40",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31686,7 +32949,7 @@
   {
    "id": "2026-11-28|master|ohne-i0|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:35",
+   "uhr": "2026-11-28T20:41",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -31753,7 +33016,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-grund|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:35",
+   "uhr": "2026-11-28T20:41",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -31828,7 +33091,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:36",
+   "uhr": "2026-11-28T20:42",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -32007,7 +33270,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:36",
+   "uhr": "2026-11-28T20:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -32094,7 +33357,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:37",
+   "uhr": "2026-11-28T20:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32188,7 +33451,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:37",
+   "uhr": "2026-11-28T20:43",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -32262,7 +33525,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:38",
+   "uhr": "2026-11-28T20:44",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -32430,7 +33693,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:38",
+   "uhr": "2026-11-28T20:44",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -32516,7 +33779,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:39",
+   "uhr": "2026-11-28T20:45",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32609,7 +33872,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:39",
+   "uhr": "2026-11-28T20:45",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -32686,7 +33949,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:40",
+   "uhr": "2026-11-28T20:46",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -32845,7 +34108,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:40",
+   "uhr": "2026-11-28T20:46",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -32932,7 +34195,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:41",
+   "uhr": "2026-11-28T20:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33026,7 +34289,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:41",
+   "uhr": "2026-11-28T20:47",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -33105,7 +34368,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:42",
+   "uhr": "2026-11-28T20:48",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -33194,7 +34457,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:42",
+   "uhr": "2026-11-28T20:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33290,7 +34553,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:43",
+   "uhr": "2026-11-28T20:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33364,7 +34627,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:43",
+   "uhr": "2026-11-28T20:49",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -33452,7 +34715,7 @@
   {
    "id": "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:44",
+   "uhr": "2026-11-28T20:50",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -33544,7 +34807,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:44",
+   "uhr": "2026-11-28T20:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33620,7 +34883,7 @@
   {
    "id": "2026-11-28|gf|passage|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:45",
+   "uhr": "2026-11-28T20:51",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33781,7 +35044,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:45",
+   "uhr": "2026-11-28T20:51",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -33869,7 +35132,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:46",
+   "uhr": "2026-11-28T20:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33964,7 +35227,7 @@
   {
    "id": "2026-11-28|material|ohne-grund|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:46",
+   "uhr": "2026-11-28T20:52",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -34028,7 +35291,7 @@
   {
    "id": "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:47",
+   "uhr": "2026-11-28T20:53",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -34163,7 +35426,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:47",
+   "uhr": "2026-11-28T20:53",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -34241,7 +35504,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:48",
+   "uhr": "2026-11-28T20:54",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -34318,7 +35581,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:48",
+   "uhr": "2026-11-28T20:54",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34390,7 +35653,7 @@
   {
    "id": "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:49",
+   "uhr": "2026-11-28T20:55",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34558,7 +35821,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:49",
+   "uhr": "2026-11-28T20:55",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -34644,7 +35907,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:50",
+   "uhr": "2026-11-28T20:56",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -34735,7 +35998,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:50",
+   "uhr": "2026-11-28T20:56",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34807,7 +36070,7 @@
   {
    "id": "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:51",
+   "uhr": "2026-11-28T20:57",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34981,7 +36244,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:51",
+   "uhr": "2026-11-28T20:57",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -35067,7 +36330,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:52",
+   "uhr": "2026-11-28T20:58",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35162,7 +36425,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:52",
+   "uhr": "2026-11-28T20:58",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35238,7 +36501,7 @@
   {
    "id": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:53",
+   "uhr": "2026-11-28T20:59",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -35326,7 +36589,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:53",
+   "uhr": "2026-11-28T20:59",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35425,7 +36688,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:54",
+   "uhr": "2026-11-28T21:00",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35502,7 +36765,7 @@
   {
    "id": "2026-11-28|gf|passage|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:54",
+   "uhr": "2026-11-28T21:00",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35670,7 +36933,7 @@
   {
    "id": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:55",
+   "uhr": "2026-11-28T21:01",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -35759,7 +37022,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:55",
+   "uhr": "2026-11-28T21:01",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35858,7 +37121,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:56",
+   "uhr": "2026-11-28T21:02",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -35935,7 +37198,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:56",
+   "uhr": "2026-11-28T21:02",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36024,7 +37287,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:57",
+   "uhr": "2026-11-28T21:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36124,7 +37387,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:57",
+   "uhr": "2026-11-28T21:03",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -36201,7 +37464,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:58",
+   "uhr": "2026-11-28T21:04",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -36365,7 +37628,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:58",
+   "uhr": "2026-11-28T21:04",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36454,7 +37717,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:59",
+   "uhr": "2026-11-28T21:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36554,7 +37817,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:59",
+   "uhr": "2026-11-28T21:05",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -36620,7 +37883,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:00",
+   "uhr": "2026-11-28T21:06",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -36790,7 +38053,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:00",
+   "uhr": "2026-11-28T21:06",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36868,7 +38131,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:01",
+   "uhr": "2026-11-28T21:07",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36965,7 +38228,7 @@
   {
    "id": "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:01",
+   "uhr": "2026-11-28T21:07",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -37120,7 +38383,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:02",
+   "uhr": "2026-11-28T21:08",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -37189,7 +38452,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:02",
+   "uhr": "2026-11-28T21:08",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -37335,7 +38598,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:03",
+   "uhr": "2026-11-28T21:09",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -37425,7 +38688,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:03",
+   "uhr": "2026-11-28T21:09",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37525,7 +38788,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:04",
+   "uhr": "2026-11-28T21:10",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -37678,7 +38941,7 @@
   {
    "id": "2026-11-28|statistiker|ohne-grund|erloesSchichtRepository.entfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:04",
+   "uhr": "2026-11-28T21:10",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -37753,7 +39016,7 @@
   {
    "id": "2026-11-28|statistiker|passage|erloesSchichtRepository.entfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:05",
+   "uhr": "2026-11-28T21:11",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -37917,7 +39180,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|erloesSchichtRepository.entfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:05",
+   "uhr": "2026-11-28T21:11",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38004,7 +39267,7 @@
   {
    "id": "2026-11-28|gf|veraltet|erloesSchichtRepository.entfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:06",
+   "uhr": "2026-11-28T21:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38097,7 +39360,7 @@
   {
    "id": "2026-11-28|lnb|ohne-grund|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:06",
+   "uhr": "2026-11-28T21:12",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -38181,7 +39444,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:07",
+   "uhr": "2026-11-28T21:13",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -38350,7 +39613,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:07",
+   "uhr": "2026-11-28T21:13",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38446,7 +39709,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:08",
+   "uhr": "2026-11-28T21:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38553,7 +39816,7 @@
   {
    "id": "2026-11-28|lnb|ohne-grund|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:08",
+   "uhr": "2026-11-28T21:14",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -38644,7 +39907,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:09",
+   "uhr": "2026-11-28T21:15",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -38817,7 +40080,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:09",
+   "uhr": "2026-11-28T21:15",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38920,7 +40183,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:10",
+   "uhr": "2026-11-28T21:16",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39029,7 +40292,7 @@
   {
    "id": "2026-11-28|lnb|ohne-grund|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:10",
+   "uhr": "2026-11-28T21:16",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -39120,7 +40383,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:11",
+   "uhr": "2026-11-28T21:17",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -39283,7 +40546,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:11",
+   "uhr": "2026-11-28T21:17",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -39386,7 +40649,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:12",
+   "uhr": "2026-11-28T21:18",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39495,7 +40758,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:12",
+   "uhr": "2026-11-28T21:18",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -39638,7 +40901,7 @@
   {
    "id": "2026-11-28|lnb|ohne-grund|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:13",
+   "uhr": "2026-11-28T21:19",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -39712,7 +40975,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:13",
+   "uhr": "2026-11-28T21:19",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -39886,7 +41149,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:14",
+   "uhr": "2026-11-28T21:20",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -39972,7 +41235,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:14",
+   "uhr": "2026-11-28T21:20",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -40069,7 +41332,7 @@
   {
    "id": "2026-11-28|lnb|ohne-grund|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:15",
+   "uhr": "2026-11-28T21:21",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -40146,7 +41409,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:15",
+   "uhr": "2026-11-28T21:21",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -40353,7 +41616,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:16",
+   "uhr": "2026-11-28T21:22",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -40442,7 +41705,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:16",
+   "uhr": "2026-11-28T21:22",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -40542,7 +41805,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:17",
+   "uhr": "2026-11-28T21:23",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -40607,7 +41870,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:17",
+   "uhr": "2026-11-28T21:23",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -40808,7 +42071,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:18",
+   "uhr": "2026-11-28T21:24",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -40892,7 +42155,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:18",
+   "uhr": "2026-11-28T21:24",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -40987,7 +42250,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:19",
+   "uhr": "2026-11-28T21:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41063,7 +42326,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:19",
+   "uhr": "2026-11-28T21:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41229,7 +42492,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:20",
+   "uhr": "2026-11-28T21:26",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -41317,7 +42580,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:20",
+   "uhr": "2026-11-28T21:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -41416,7 +42679,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:21",
+   "uhr": "2026-11-28T21:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41483,7 +42746,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:21",
+   "uhr": "2026-11-28T21:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41631,7 +42894,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:22",
+   "uhr": "2026-11-28T21:28",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -41710,7 +42973,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:22",
+   "uhr": "2026-11-28T21:28",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -41796,7 +43059,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:23",
+   "uhr": "2026-11-28T21:29",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41864,7 +43127,7 @@
   {
    "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:23",
+   "uhr": "2026-11-28T21:29",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42026,7 +43289,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:24",
+   "uhr": "2026-11-28T21:30",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -42106,7 +43369,7 @@
   {
    "id": "2026-11-28|einsatzleiter|veraltet|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:24",
+   "uhr": "2026-11-28T21:30",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -42193,7 +43456,7 @@
   {
    "id": "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:25",
+   "uhr": "2026-11-28T21:31",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -42276,7 +43539,7 @@
   {
    "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:25",
+   "uhr": "2026-11-28T21:31",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -42451,7 +43714,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:26",
+   "uhr": "2026-11-28T21:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -42544,7 +43807,7 @@
   {
    "id": "2026-11-28|gf|veraltet|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:26",
+   "uhr": "2026-11-28T21:32",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42644,7 +43907,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:27",
+   "uhr": "2026-11-28T21:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -42711,7 +43974,7 @@
   {
    "id": "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:27",
+   "uhr": "2026-11-28T21:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -42877,7 +44140,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:28",
+   "uhr": "2026-11-28T21:34",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -42966,7 +44229,7 @@
   {
    "id": "2026-11-28|master|veraltet|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:28",
+   "uhr": "2026-11-28T21:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -43064,7 +44327,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-grund|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:29",
+   "uhr": "2026-11-28T21:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43140,7 +44403,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:29",
+   "uhr": "2026-11-28T21:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43301,7 +44564,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:30",
+   "uhr": "2026-11-28T21:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43387,7 +44650,7 @@
   {
    "id": "2026-11-28|gf|veraltet|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:30",
+   "uhr": "2026-11-28T21:36",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43480,7 +44743,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:31",
+   "uhr": "2026-11-28T21:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43559,7 +44822,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:31",
+   "uhr": "2026-11-28T21:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43723,7 +44986,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:32",
+   "uhr": "2026-11-28T21:38",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43812,7 +45075,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:32",
+   "uhr": "2026-11-28T21:38",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43908,7 +45171,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:33",
+   "uhr": "2026-11-28T21:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43979,7 +45242,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:33",
+   "uhr": "2026-11-28T21:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44142,7 +45405,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:34",
+   "uhr": "2026-11-28T21:40",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -44223,7 +45486,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:34",
+   "uhr": "2026-11-28T21:40",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -44319,7 +45582,7 @@
   {
    "id": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:35",
+   "uhr": "2026-11-28T21:41",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -44480,7 +45743,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:35",
+   "uhr": "2026-11-28T21:41",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44640,7 +45903,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-grund|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:36",
+   "uhr": "2026-11-28T21:42",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44718,7 +45981,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:36",
+   "uhr": "2026-11-28T21:42",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44897,7 +46160,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:37",
+   "uhr": "2026-11-28T21:43",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -44985,7 +46248,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:37",
+   "uhr": "2026-11-28T21:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45080,7 +46343,7 @@
   {
    "id": "2026-11-28|gf|veraltet|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:38",
+   "uhr": "2026-11-28T21:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45158,7 +46421,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-w2|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:38",
+   "uhr": "2026-11-28T21:44",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -45214,7 +46477,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-grund|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:39",
+   "uhr": "2026-11-28T21:45",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45294,7 +46557,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:39",
+   "uhr": "2026-11-28T21:45",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -45386,7 +46649,7 @@
   {
    "id": "2026-11-28|gf|veraltet|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:40",
+   "uhr": "2026-11-28T21:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45493,7 +46756,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|bestaetigungRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:40",
+   "uhr": "2026-11-28T21:46",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45572,7 +46835,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:41",
+   "uhr": "2026-11-28T21:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45643,7 +46906,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.dispoSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:41",
+   "uhr": "2026-11-28T21:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45731,7 +46994,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|datencenterRepository.einstellungenSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:42",
+   "uhr": "2026-11-28T21:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -45817,7 +47080,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:42",
+   "uhr": "2026-11-28T21:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -45896,9 +47159,235 @@
    }
   },
   {
+   "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T21:49",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:57)",
+   "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
+   "eingabe": {
+    "id": "dm-empf-lauf4-01",
+    "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen »"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeVermerken",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : la même porte repose une autre marque ; il n'y a pas de retour séparé, la tâche se reprend dans la Koordination (koordinationRepository), la marque n'en est que le reflet"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeVermerken|RÜCKWEG",
+    "tor:dispoNachrichtenRepository.aufgabeVermerken"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de dispoNachrichtenRepository.aufgabeVermerken : R2 : la même porte repose une autre marque ; il n'y a pas de retour séparé, la tâche se reprend dans la Koordination (koordinationRepository), la marque n'en est que le reflet",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeVermerken : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen » »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+    "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.gelesen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T21:49",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:41)",
+   "tor": "dispoNachrichtenRepository.gelesen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:41",
+   "eingabe": {
+    "ich": "marek.wolf@josan.app",
+    "ids": [
+     "dm-lauf4-01"
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule)"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.gelesen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R5 de fait : une marque de lecture ne se retire par aucune porte, et ce n'est pas une décision, Q8, une lecture n'est pas un acte"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.gelesen|RÜCKWEG",
+    "tor:dispoNachrichtenRepository.gelesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de dispoNachrichtenRepository.gelesen : R5 de fait : une marque de lecture ne se retire par aucune porte, et ce n'est pas une décision, Q8, une lecture n'est pas un acte",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.gelesen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule) »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.uebernehmen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T21:50",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:50)",
+   "tor": "dispoNachrichtenRepository.uebernehmen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:50",
+   "eingabe": {
+    "alt": [],
+    "neu": [
+     {
+      "id": "sr-lauf4-01",
+      "from": "marek.wolf@josan.app",
+      "to": [
+       "annie@josan.app"
+      ],
+      "cc": [],
+      "text": "LAUF 4, essai Showroom",
+      "ts": "2026-11-28T10:00:00.000Z",
+      "readBy": [
+       "marek.wolf@josan.app"
+      ]
+     }
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Showroom › un message posté"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.uebernehmen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : la même porte défait, un message retiré de `neu` est retiré du serveur"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.uebernehmen|RÜCKWEG",
+    "tor:dispoNachrichtenRepository.uebernehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de dispoNachrichtenRepository.uebernehmen : R2 : la même porte défait, un message retiré de `neu` est retiré du serveur",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.uebernehmen : ansicht « msgs », chemin « Mitteilungen › Showroom › un message posté »"
+   },
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dispoNachrichtenRepository.uebernehmen"
+    }
+   }
+  },
+  {
    "id": "2026-11-28|einsatzleiter|ohne-r2|distanzRepository.adresseGeaendert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:43",
+   "uhr": "2026-11-28T21:50",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45973,7 +47462,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:43",
+   "uhr": "2026-11-28T21:51",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -46059,7 +47548,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:44",
+   "uhr": "2026-11-28T21:51",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46143,7 +47632,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:44",
+   "uhr": "2026-11-28T21:52",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46233,7 +47722,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:45",
+   "uhr": "2026-11-28T21:52",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46321,7 +47810,7 @@
   {
    "id": "2026-11-28|gf|ohne-r2|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:45",
+   "uhr": "2026-11-28T21:53",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -46407,7 +47896,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:46",
+   "uhr": "2026-11-28T21:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -46494,7 +47983,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:46",
+   "uhr": "2026-11-28T21:54",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46571,7 +48060,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:47",
+   "uhr": "2026-11-28T21:54",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46652,7 +48141,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:47",
+   "uhr": "2026-11-28T21:55",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46736,7 +48225,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:48",
+   "uhr": "2026-11-28T21:55",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46823,7 +48312,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:48",
+   "uhr": "2026-11-28T21:56",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46909,7 +48398,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:49",
+   "uhr": "2026-11-28T21:56",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -46996,7 +48485,7 @@
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:49",
+   "uhr": "2026-11-28T21:57",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -47075,7 +48564,7 @@
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:50",
+   "uhr": "2026-11-28T21:57",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -47153,7 +48642,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r2|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:50",
+   "uhr": "2026-11-28T21:58",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -47255,7 +48744,7 @@
   {
    "id": "2026-11-28|projektmanager|ohne-r2|aktenRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:51",
+   "uhr": "2026-11-28T21:58",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -47327,7 +48816,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:51",
+   "uhr": "2026-11-28T21:59",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47402,7 +48891,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:52",
+   "uhr": "2026-11-28T21:59",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47510,7 +48999,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:52",
+   "uhr": "2026-11-28T22:00",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47592,7 +49081,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:53",
+   "uhr": "2026-11-28T22:00",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47674,7 +49163,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:53",
+   "uhr": "2026-11-28T22:01",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47760,7 +49249,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:54",
+   "uhr": "2026-11-28T22:01",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47848,7 +49337,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:54",
+   "uhr": "2026-11-28T22:02",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47940,7 +49429,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|lohnkostenRepository.hinterlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:55",
+   "uhr": "2026-11-28T22:02",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -48023,7 +49512,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|unterkunftElMarkeRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:55",
+   "uhr": "2026-11-28T22:03",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -48109,7 +49598,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:56",
+   "uhr": "2026-11-28T22:03",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48201,7 +49690,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:56",
+   "uhr": "2026-11-28T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48297,7 +49786,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:57",
+   "uhr": "2026-11-28T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48389,7 +49878,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:57",
+   "uhr": "2026-11-28T22:05",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48476,7 +49965,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:58",
+   "uhr": "2026-11-28T22:05",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48570,7 +50059,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:58",
+   "uhr": "2026-11-28T22:06",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48653,7 +50142,7 @@
   {
    "id": "2026-11-28|material|ohne-r0|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:59",
+   "uhr": "2026-11-28T22:06",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -48728,7 +50217,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:59",
+   "uhr": "2026-11-28T22:07",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -48811,7 +50300,7 @@
   {
    "id": "2026-11-28|lohn|ohne-r0|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:00",
+   "uhr": "2026-11-28T22:07",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -48889,7 +50378,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:00",
+   "uhr": "2026-11-28T22:08",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -48964,7 +50453,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:01",
+   "uhr": "2026-11-28T22:08",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -49044,7 +50533,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:01",
+   "uhr": "2026-11-28T22:09",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49134,7 +50623,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:02",
+   "uhr": "2026-11-28T22:09",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49231,7 +50720,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:02",
+   "uhr": "2026-11-28T22:10",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49328,7 +50817,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:03",
+   "uhr": "2026-11-28T22:10",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49406,7 +50895,7 @@
   {
    "id": "2026-11-28|einsatzleiter|rueckweg|dateienRepository.baustelleArchivieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:03",
+   "uhr": "2026-11-28T22:11",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -49471,7 +50960,7 @@
   {
    "id": "2026-11-28|master|rueckweg|dokumentregisterRepository.ablegenViele#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:04",
+   "uhr": "2026-11-28T22:11",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -49522,7 +51011,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|dokumentAblage.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:04",
+   "uhr": "2026-11-28T22:12",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49590,7 +51079,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|dokumentAblage.papierLnAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:05",
+   "uhr": "2026-11-28T22:12",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49659,7 +51148,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|dokumentAblage.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:05",
+   "uhr": "2026-11-28T22:13",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49733,7 +51222,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:06",
+   "uhr": "2026-11-28T22:13",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49806,7 +51295,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:06",
+   "uhr": "2026-11-28T22:14",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -49885,7 +51374,7 @@
   {
    "id": "2026-11-28|mitarbeiter|rueckweg|materialRepository.rueckgabeEinreichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:07",
+   "uhr": "2026-11-28T22:14",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -49955,7 +51444,7 @@
   {
    "id": "2026-11-28|mitarbeiter|rueckweg|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:07",
+   "uhr": "2026-11-28T22:15",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -50026,7 +51515,7 @@
   {
    "id": "2026-11-28|gf|rueckweg|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:08",
+   "uhr": "2026-11-28T22:15",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -50089,7 +51578,7 @@
   {
    "id": "2026-11-28|einsatzleiter|rueckweg|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:08",
+   "uhr": "2026-11-28T22:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -50151,7 +51640,7 @@
   {
    "id": "2026-11-28|gf|rueckweg|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:09",
+   "uhr": "2026-11-28T22:16",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -50219,7 +51708,7 @@
   {
    "id": "2026-11-28|gf|rueckweg|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:09",
+   "uhr": "2026-11-28T22:17",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -50293,7 +51782,7 @@
   {
    "id": "2026-11-28|unterkunft|rueckweg|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:10",
+   "uhr": "2026-11-28T22:17",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

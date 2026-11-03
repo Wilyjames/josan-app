@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-03T12:38:03.689Z",
+ "erzeugtAm": "2026-11-03T15:44:42.689Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7467
+   "gestes": 7486
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 6162,
+  "liens": 6168,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7467,
-  "gestesPorteurs": 5547,
-  "liensOuverts": 6162,
+  "gestes": 7486,
+  "gestesPorteurs": 5566,
+  "liensOuverts": 6168,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 539,
+  "portesEcriture": 543,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13560,
+  "lectures": 13587,
   "ancresIntrouvables": 514
  },
  "parJour": {
@@ -29342,6 +29342,30 @@
      ]
     },
     {
+     "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
+     ]
+    },
+    {
      "id": "2026-11-28|einsatzleiter|ohne-r2|distanzRepository.adresseGeaendert#kontrolle",
      "tor": "distanzRepository.adresseGeaendert",
      "akteur": "einsatzleiter",
@@ -29394,6 +29418,40 @@
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:rechte_katalog",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.senden#kontrolle",
+     "tor": "dispoNachrichtenRepository.senden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -29470,6 +29528,40 @@
       "lien:dateienRepository.baustelleArchivieren>tabelle:papierkorb",
       "lien:dateienRepository.baustelleArchivieren>tabelle:rechte_katalog",
       "lien:dateienRepository.baustelleArchivieren>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.senden#kontrolle",
+     "tor": "dispoNachrichtenRepository.senden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -30019,6 +30111,40 @@
       "lien:notationRepository.bewertungZuruecknehmen>tabelle:papierkorb",
       "lien:notationRepository.bewertungZuruecknehmen>tabelle:rechte_katalog",
       "lien:notationRepository.bewertungZuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.senden#kontrolle",
+     "tor": "dispoNachrichtenRepository.senden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -41832,6 +41958,12 @@
     "datencenterRepository.einstellungenSpeichern>tabelle:papierkorb",
     "datencenterRepository.einstellungenSpeichern>tabelle:rechte_katalog",
     "datencenterRepository.einstellungenSpeichern>tabelle:role_permissions",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:notifv2",
+    "dispoNachrichtenRepository.senden>tabelle:notifications",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
     "distanzRepository.adresseGeaendert>kv:state:eventlog",
     "distanzRepository.adresseGeaendert>lokal:verlauf:offen",
@@ -88394,6 +88526,40 @@
      ]
     },
     {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.senden#kontrolle",
+     "tor": "dispoNachrichtenRepository.senden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
+     ]
+    },
+    {
      "id": "2026-12-04|einsatzleiter|ohne-m2|distanzRepository.adresseGeaendert#kontrolle",
      "tor": "distanzRepository.adresseGeaendert",
      "akteur": "einsatzleiter",
@@ -97594,6 +97760,12 @@
     "datencenterRepository.unterlageAnfordern>tabelle:papierkorb",
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:notifv2",
+    "dispoNachrichtenRepository.senden>tabelle:notifications",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
     "distanzRepository.adresseGeaendert>kv:state:eventlog",
     "distanzRepository.adresseGeaendert>lokal:verlauf:offen",
@@ -133207,6 +133379,10 @@
     "dateienRepository.fotoWiederherstellen>kv:state:baustellenfotos",
     "dateienRepository.statusEntfernen>kv:state:dateien_status",
     "dateienRepository.statusSetzen>kv:state:dateien_status",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
     "dokumentAblage.anManagerZurueck>kv:state:fileindex",
     "dokumentAblage.exportieren>kv:state:fileindex",
     "dokumentAblage.freigeben>kv:state:fileindex",

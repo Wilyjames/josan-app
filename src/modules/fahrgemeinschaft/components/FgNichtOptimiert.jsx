@@ -5,7 +5,7 @@
 //  N véhicules qui dépose plus de N demandes. La machine montre,
 //  l'homme regroupe (Wortlaut 34).
 // ============================================================
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { konfliktGlocken, FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-04
 
@@ -37,7 +37,7 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
      laquelle. Ce fichier ne portait aucune ancre. */
   return (
     <section className="sec" data-anker="fg-nicht-optimiert">
-      <div className="sec-h"><span className="sec-n">🧐</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🧐")}</span>
         {/* BUGS-947 S131-6 : le compte du titre oubliait `erkannt`, alors
             que ces cartes sont listees juste en dessous. Le titre annonçait
             « 3 » et l oeil en comptait cinq — et un etat vide se juge sur les

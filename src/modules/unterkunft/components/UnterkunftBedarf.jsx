@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
@@ -156,7 +156,7 @@ function PersonenTabelle({ eintraege, darf, gewaehlt, umschalten }) {
 function Adressbuch({ unterkuenfte, onHaus, onNeu, onAdressen }) {
   return (
     <details className="sec ukb-buch" data-anker="unterkunft.bedarf.adressbuch">
-      <summary className="sec-h"><span className="sec-n">📒</span><span className="sec-t">{tt("ADRESSBUCH : UNTERKÜNFTE UND VERMIETER")} ({unterkuenfte.length})</span></summary>
+      <summary className="sec-h"><span className="sec-n">{secIkone("📒")}</span><span className="sec-t">{tt("ADRESSBUCH : UNTERKÜNFTE UND VERMIETER")} ({unterkuenfte.length})</span></summary>
       <div className="sec-b">
         <div className="ukb-aktionen">
           {onNeu && <button type="button" className="btn-ghost sm" data-anker="unterkunft.bedarf.neu" onClick={onNeu}>＋ {tt("Neue Unterkunft anlegen")}</button>}
@@ -183,7 +183,7 @@ function Schnittstellen({ speicher }) {
   const [geo, setGeo] = useState(() => geoEinstellungLesen(speicher));
   return (
     <details className="sec ukb-buch" data-anker="unterkunft.bedarf.schnittstellen">
-      <summary className="sec-h"><span className="sec-n">🔌</span><span className="sec-t">{tt("ADRESS-SCHNITTSTELLEN")}</span></summary>
+      <summary className="sec-h"><span className="sec-n">{secIkone("🔌")}</span><span className="sec-t">{tt("ADRESS-SCHNITTSTELLEN")}</span></summary>
       <div className="sec-b">
         <div className="hint">{tt("Karte, Route und « in der Nähe suchen » sind Links : sie öffnen die Adresse im Browser, die App sendet nichts.")}</div>
         <label className="ukb-schalter">

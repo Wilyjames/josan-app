@@ -6,7 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
 import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
@@ -484,7 +484,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
          partout ailleurs. */}
     {(lt.tankbelegPapierkorb || []).length > 0 && (
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗑</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
           <span className="sec-t">{tt("PAPIERKORB — TANKBELEGE")} ({(lt.tankbelegPapierkorb || []).length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Entfernte Tankbelege werden nicht vernichtet — Betrag, Notiz und Datei bleiben lesbar und lassen sich wiederherstellen.")}</div>
@@ -528,7 +528,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       if (!gemessen.length) return null;
       return (
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⛽</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
             <span className="sec-t">{tt("TATSÄCHLICHER VERBRAUCH — VON TANK ZU TANK")} ({gemessen.length})</span></div>
           <div className="sec-b">
             <div className="hint">

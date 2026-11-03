@@ -21,7 +21,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
 import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
@@ -173,7 +173,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
 
   return (
     <section className="sec" data-anker="lohn.buero-personal">
-      <div className="sec-h"><span className="sec-n">👥</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
         <span className="sec-t">{tt("BÜRO-PERSONAL")} ({sichtbar.length})</span>
         <span className="grow" />
         {anlegen && <button className="btn-prim sm no-print" onClick={() => oeffnen(null)}>{tt("+ Büro-Mitarbeiter")}</button>}

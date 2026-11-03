@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -287,7 +287,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
   }
   return (<>
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">📥</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
         {/* BUGS-947 S141-7 — L'EN-TETE COMPTAIT CE QU'IL NE MONTRAIT PAS.
             `liste.length` est le TOTAL des rapports ; quand `alle` est faux,
             les lignes viennent de `zeigen = [...letzte.values()]`, le dernier
@@ -341,7 +341,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
     </section>
 
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🗂</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
         <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
         <span className="grow" />
         <button className="btn-ghost sm no-print" onClick={() => setArchivOffen((o) => !o)}>
@@ -419,7 +419,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
             (`AlleAufgaben`, et son « ＋ Aufgabe zuweisen »). Aucune seconde
             porte de création n'est inventée : celle-ci ROUTE.
             ============================================================ */}
-        <div className="sec-h"><span className="sec-n">🎯</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("KOORDINATION — LAGE HEUTE")}</span>
           {istErreichbar("todosall") &&
             <div className="sec-act no-print">
@@ -454,7 +454,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
       </section>
 
       <section className="sec" data-anker={D4_ANKER.koordination}>
-        <div className="sec-h"><span className="sec-n">🚨</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
           <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gesamt})</span>
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
@@ -1008,7 +1008,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
             grossier ». L'en-tête de la maison : l'icône, le titre, UN jeton de
             compte, puis les actions dans `.sec-act` (jamais une marge écrite à
             la main). Le compte est celui de TOUTES les tâches, comme avant. */}
-        <div className="sec-h"><span className="sec-n">📋</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}</span>
           <span className={"kf-chip " + (tz.ueberfaellig > 0 ? "rot" : "orange")}>
             {tz.offen} {tt("offen")} · {tz.ueberfaellig} {tt("überfällig")}</span>
@@ -1223,7 +1223,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
   akteur = "teamleiter" }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🎯</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
         <span className="sec-t">{tt(titel)} ({ziele.length})</span>
         <span className="grow" />
         {p.quote != null && <span className={"kf-chip " + (p.quote >= 100 ? "gruen" : p.quote >= 50 ? "orange" : "rot")}>{p.erreicht}/{p.gesamt} · {p.quote}%</span>}
@@ -1593,7 +1593,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
         .sort((a, b) => (b[1].ueberfaellig - a[1].ueberfaellig) || (b[1].offen - a[1].offen));
       return (
         <section className="sec" data-anker={D4_ANKER.abteilungen}>
-          <div className="sec-h"><span className="sec-n">🏢</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🏢")}</span>
             <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
           <div className="sec-b">
             {!zeilen.length &&
@@ -1691,7 +1691,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       );
     })()}
     <section className="sec" data-anker={D4_ANKER.zugewiesen}>
-      <div className="sec-h"><span className="sec-n">👁️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("👁️")}</span>
         <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation (Deadline) vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>

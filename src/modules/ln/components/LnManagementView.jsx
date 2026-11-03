@@ -12,8 +12,8 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useEffect, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
 // 04.09.2026 — la question de la maison : les deux 🗑 de cet écran retiraient
@@ -90,7 +90,7 @@ const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akze
 function Sec({ n, t, sub, actions, children, anker }) {
   return (
     <section className="sec" data-anker={anker || undefined}>
-      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{tt(t)}</span>
         {actions && <span className="sec-act">{actions}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
@@ -1152,14 +1152,14 @@ export default function LnManagementView(props) {
           Tankbeleg-Manager. */}
       {bilanz.ohneLn > 0 &&
         <div className="warn-gross" role="alert">
-          🚨 {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
+          <LinienIcon name="alert" size={16} className="warn-ic" /> {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
           <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("zeitraum")}>→ {tt("Ohne LN (Zeitraum)")}</button>
         </div>}
 
       {/* n°110(b) — TOUTES les semaines, pas seulement celle qu'on regarde. */}
       {fehltAndereWochen.length > 0 &&
         <div className="warn-gross" role="alert">
-          🚨 {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}
+          <LinienIcon name="alert" size={16} className="warn-ic" /> {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}
           <div className="hint" style={{ marginTop: 4 }}>
             {[...new Set(fehltAndereWochen.map((x) => x.weekTag))].slice(0, 6).join(" · ")}
           </div>

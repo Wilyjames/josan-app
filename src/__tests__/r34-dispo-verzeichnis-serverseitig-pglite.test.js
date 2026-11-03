@@ -41,7 +41,8 @@ describe("R3.4 · Dispo-Verzeichnis serverseitig", () => {
     await nutzer("00000000-0000-4000-8000-0000034b0001", "Neu.Lohn@R34.test");
     await profil("00000000-0000-4000-8000-0000034b0001", "Neu.Lohn@R34.test", "disposition", "lohn");
     const nach = await verz();
-    expect(nach.d["neu.lohn@r34.test"]).toEqual({ email: "Neu.Lohn@R34.test", drole: "lohn" });
+    // 03.11.2026 (20261103140100) : l'entrée porte aussi l'id du compte (clé du canal de présence)
+    expect(nach.d["neu.lohn@r34.test"]).toEqual({ email: "Neu.Lohn@R34.test", drole: "lohn", id: "00000000-0000-4000-8000-0000034b0001" });
     expect(nach.v).toBe(vor.v + 1);
     await nutzer("00000000-0000-4000-8000-0000034b0002", "ma@r34.test");
     await profil("00000000-0000-4000-8000-0000034b0002", "ma@r34.test", "mitarbeiter", null);
@@ -56,7 +57,7 @@ describe("R3.4 · Dispo-Verzeichnis serverseitig", () => {
     await db.query("update public.app_state set value = $1 where key = 'state:dispoprofiles'", [JSON.stringify(a.d)]);
     await db.query("update public.profiles set drole = 'qm' where id = '00000000-0000-4000-8000-0000034b0001'");
     const b = await verz();
-    expect(b.d["neu.lohn@r34.test"]).toEqual({ email: "Neu.Lohn@R34.test", drole: "qm", name: "Lea Lohn", tel: "0176" });
+    expect(b.d["neu.lohn@r34.test"]).toEqual({ email: "Neu.Lohn@R34.test", drole: "qm", name: "Lea Lohn", tel: "0176", id: "00000000-0000-4000-8000-0000034b0001" });
     await db.query("update public.profiles set aktiv = true where id = '00000000-0000-4000-8000-0000034b0001'");
     await db.query("update public.profiles set drole = 'qm' where id = '00000000-0000-4000-8000-0000034b0001'");
     expect((await verz()).v).toBe(b.v);

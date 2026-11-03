@@ -10,7 +10,7 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -95,7 +95,7 @@ const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{ic}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
         {chip != null && <span className="sec-act">{chip}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>

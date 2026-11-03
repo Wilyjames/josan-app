@@ -9,7 +9,7 @@
 //     articles du Lager, une quantité par ligne, puis UNE Ausgabe par ligne
 //     sur la Baustelle du QR (`bewegungBuchen`, inchangée).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -65,13 +65,13 @@ export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", we
   };
   if (!baustellen.length) return (
     <section className="sec no-print" data-anker="material.baustellen-qr">
-      <div className="sec-h"><span className="sec-n">🏗</span><span className="sec-t">{tt("AUSGABE-QR JE BAUSTELLE")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("AUSGABE-QR JE BAUSTELLE")}</span></div>
       <div className="sec-b"><div className="empty"><span className="empty-ic">🏗</span>{tt("Keine aktive Baustelle — noch kein Ausgabe-QR-Code nötig.")}</div></div>
     </section>
   );
   return (
     <section className="sec no-print" data-anker="material.baustellen-qr">
-      <div className="sec-h"><span className="sec-n">🏗</span><span className="sec-t">{tt("AUSGABE-QR JE BAUSTELLE")} ({baustellen.length})</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("AUSGABE-QR JE BAUSTELLE")} ({baustellen.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Ein QR-Code je Baustelle: scannen, Materialien und Mengen wählen, Ausgabe buchen. Der Artikel-QR dient nur noch zur Identifikation.")}</div>
         <div className="mat-qr-grid">

@@ -13,7 +13,7 @@
 //  Refuser est un choix légitime, pas un oubli : la dette reste alors entière
 //  et le Kraftstoff en est averti, avec le motif.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel, clean, gleicherName } from "../../../lib/format.js";
@@ -457,7 +457,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     <>
     {/* n°114/115 : L'ÜBERSICHT DES VORSCHÜSSE + LA COUPE AU 15. */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">💸</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💸")}</span>
         <span className="sec-t">{tt("VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.")} ({vorschuesse.length})</span>
         <span className="grow" />
         {vUeberfaellig.length > 0 &&
@@ -619,7 +619,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       </div>
     </section>
     <section className="sec" data-anker="lohn-abzuege-kraftstoff-decide">
-      <div className="sec-h"><span className="sec-n">💶</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
         <span className="sec-t">{tt("KRAFTSTOFF-ABZÜGE")} ({az.liste.length})</span>
         <span className="grow" />
         {az.offen.length > 0 &&

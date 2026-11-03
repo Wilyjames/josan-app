@@ -11,7 +11,7 @@
 //  · ausgeben_geplant : le plan prévoit du matériel non sorti → accepter = Ausgabe.
 //  Refuser mémorise le Vorschlag (ne réapparaît plus). Mobile-responsive.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -118,7 +118,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
 
   if (!vorschlaege.length) {
     return kompakt ? null : (
-      <section className="sec"><div className="sec-h"><span className="sec-n">🤖</span>
+      <section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
         <span className="sec-t">{tt("VORSCHLÄGE DES RADARS")} (0)</span></div>
         <div className="sec-b"><div className="okrow">✓ <span>{tt("Keine offenen Vorschläge — alles im grünen Bereich.")}</span></div></div>
       </section>
@@ -127,7 +127,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🤖</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
         <span className="sec-t">{tt("VORSCHLÄGE DES RADARS")} ({vorschlaege.length})</span></div>
       <div className="sec-b">
         {!kompakt && <div className="hint">{tt("Das Material-Radar erkennt in Echtzeit, was zu tun ist, und schlägt es vor. Einsatzplaner & Material-Manager übernehmen oder lehnen ab — abgelehnte Vorschläge kommen nicht wieder.")}</div>}

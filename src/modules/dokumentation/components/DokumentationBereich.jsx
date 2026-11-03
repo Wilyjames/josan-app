@@ -26,7 +26,7 @@
 //  fabrique une pièce à la demande. Il se rend donc hors ligne
 //  (react-dom/server) sans Provider — c'est ce que le banc mesure.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
@@ -49,7 +49,7 @@ import { hatRecht } from "../../../lib/rechte.js";
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{ic}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
         {chip != null && <span className="sec-act">{chip}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>

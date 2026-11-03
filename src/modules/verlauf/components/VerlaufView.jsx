@@ -15,7 +15,7 @@
 //  personne, période, recherche), archives dépliables, export CSV.
 //  Lecture SEULE — un journal ne se corrige pas.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
@@ -410,7 +410,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     <div className="kf-lt vlf" data-anker="verlauf">
       <section className="sec" data-anker="verlauf.liste">
         <div className="sec-h">
-          <span className="sec-n">🧾</span>
+          <span className="sec-n">{secIkone("🧾")}</span>
           <span className="sec-t">{tt("VERLAUF — WER HAT WAS GETAN")}</span>
           <span className="grow" />
           <span className="sec-act no-print">

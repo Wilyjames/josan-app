@@ -11,7 +11,7 @@
 //  Un « nicht durchgeführt » touche le salaire : le motif est donc obligatoire
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -340,7 +340,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         if (!u.gesamt) return null;
         return (
           <section className="sec" data-anker="df.abschluss">
-            <div className="sec-h"><span className="sec-n">✔</span>
+            <div className="sec-h"><span className="sec-n">{secIkone("✔")}</span>
               <span className="sec-t">{tt("ABSCHLUSS")} — {u.quote} % {tt("vollständig")}</span>
               <span className="grow" />
               {u.rot > 0 && <span className="kf-chip rot">{u.rot} {tt("nicht abschließbar")}</span>}
@@ -367,7 +367,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           bougé. */}
       {differenzen.length > 0 &&
         <section className="sec" data-anker="df.abweichungen">
-          <div className="sec-h"><span className="sec-n">≠</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("≠")}</span>
             <span className="sec-t">{tt("WAS ANDERS WAR")} ({abweichend.length})</span>
             {wieGeplant.length > 0 &&
               <span className="sec-act fns">
@@ -399,7 +399,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           vrai en même temps. L'Einsatzleitung tranche. */}
       {konflikte.length > 0 &&
         <section className="sec" data-anker="df.widersprueche">
-          <div className="sec-h"><span className="sec-n">⚠</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
             <span className="sec-t">{tt("WIDERSPRÜCHE")} ({konflikte.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.")}</div>
@@ -416,7 +416,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           réponse reste rattachée à la Schicht. */}
       {darf && offeneFragen.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">❓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("❓")}</span>
             <span className="sec-t">{tt("KLÄRUNGEN DES LN-MANAGEMENTS")} ({offeneFragen.length})</span></div>
           <div className="sec-b">
             {offeneFragen.map((k) => (
@@ -445,7 +445,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           revient sur le cas (« Antwort erhalten ») et le Lohn est prévenu. */}
       {darf && lohnFragen.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⚖</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
             <span className="sec-t">{tt("KLÄRUNGEN DES LOHNBÜROS")} ({lohnFragen.length})</span></div>
           <div className="sec-b">
             {lohnFragen.map((f) => (
@@ -472,7 +472,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           </div>
         </section>}
       <section className="sec" data-anker="df.schichten">
-        <div className="sec-h"><span className="sec-n">✓</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
           <span className="sec-t">{tt("DURCHFÜHRUNG DER SCHICHTEN")}</span>
           <span className="sec-act">
             <button className={"btn-ghost sm" + (filter === "offen" ? " on" : "")} data-anker="df.filter-offen" onClick={() => setFilter("offen")}>
@@ -510,7 +510,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📋</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("BEENDETE SCHICHTEN")} ({sichtbar.length})</span></div>
         <div className="sec-b">
           {df.laedt && <div className="hint">{tt("Lädt …")}</div>}
@@ -641,7 +641,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       {/* Bloc 7 (mission 48) : Planung ⇄ tatsächliche Durchführung — le
           comparatif complet, les corrections et la décision finale. */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚖</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
           <div><div className="sec-t">{tt("PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT")}</div>
             <div className="sec-sub">{tt("Wer war wirklich da · Ersatz · echte Zeiten · Abweichungen — bestätigen und abschließen.")}</div></div></div>
         {/* `sec-b` : la respiration commune a toutes les sections. */}

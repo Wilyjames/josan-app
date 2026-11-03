@@ -9,7 +9,7 @@
 //  Le volet Zuordnung n'apparaît que si le legacy fournit kaesten + actions
 //  (câblées au repository partagé state:tankbelegzuordnung).
 // ============================================================
-import { useMemo, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js";
+import { useMemo, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
@@ -107,7 +107,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         if (!ohneBeleg.length) return null;
         return (
           <div className="warn-gross" role="alert">
-            🚨 {ohneBeleg.length} {tt("Tankbeleg(e) FEHLEN — Geld ist ausgezahlt:")} {" "}
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt("Tankbeleg(e) FEHLEN — Geld ist ausgezahlt:")} {" "}
             {ohneBeleg.slice(0, 4).map((a) => a.name || a.maName || "?").join(", ")}
             {ohneBeleg.length > 4 ? " …" : ""}
             <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>

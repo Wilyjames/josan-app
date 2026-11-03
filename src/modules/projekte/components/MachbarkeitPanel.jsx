@@ -15,7 +15,7 @@
 //  « faisable ». Les lectures lourdes (dossiers, matériel, logements) ne
 //  partent qu'au clic : un projet qu'on ne simule pas ne coûte rien.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -101,7 +101,7 @@ export default function MachbarkeitPanel({
   if (!projekt || typeof projekt !== "object" || Array.isArray(projekt)) {
     return (
       <section className="sec" data-anker="machbarkeit.panel">
-        <div className="sec-h"><span className="sec-n">🧭</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("MACHBARKEIT PRÜFEN")}</span></div>
         <div className="sec-b">
           <div className="hint" data-anker="machbarkeit.projekt-ungelesen">{tt(PROJEKT_UNGELESEN_TEXT)}</div>
@@ -122,7 +122,7 @@ export default function MachbarkeitPanel({
   const intro = tt("Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.");
   return (
     <section className="sec mbk" data-anker="machbarkeit.panel">
-      <div className="sec-h"><span className="sec-n">🧭</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
         <span className="sec-t">{tt("MACHBARKEIT PRÜFEN")}</span>
         <span className="kauf-info mbk-info" tabIndex={0} title={intro} aria-label={intro}>ⓘ</span></div>
       <div className="sec-b">

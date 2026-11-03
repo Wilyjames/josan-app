@@ -55,7 +55,7 @@
 //  style en ligne (largeurs en pixels, couleurs hexadécimales en dur), ce que
 //  la loi de la maison interdit — et c'est ce « P » que Wilfrid a lu à l'écran.
 // ============================================================
-import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { fadenGlockenEmpfaenger } from "../pultAntwort.js";
@@ -139,7 +139,7 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
 function Fadenliste({ faeden, unread, darf, tt, oeffnen }) {
   return (
     <section className="sec chatwrap dispo-chat">
-      <div className="sec-h"><span className="sec-n">💬</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💬")}</span>
         <span className="sec-t">{tt("BAUSTELLEN-CHAT")}</span></div>
       <div className="sec-sub">
         {tt("Ein Faden pro Baustelle dieser Woche — derselbe Faden, den das Team auf dem Handy liest.")}

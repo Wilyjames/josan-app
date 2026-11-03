@@ -4,7 +4,7 @@
 //    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
@@ -506,7 +506,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           elle sort des listes, et elle revient — avec un motif, comme partout
           ailleurs dans la maison. */}
       {papierkorb.length > 0 && <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗑</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
           <span className="sec-t">{tt("PAPIERKORB")} ({papierkorb.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Gelöschte Anträge werden nicht vernichtet — Betrag, Grund und Dokument bleiben lesbar und lassen sich wiederherstellen.")}</div>
@@ -520,7 +520,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
       </section>}
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🟢</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>
           <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({checkins.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.")}</div>

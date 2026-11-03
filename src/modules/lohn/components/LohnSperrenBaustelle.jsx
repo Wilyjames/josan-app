@@ -8,7 +8,7 @@
 //  Liste (../lohnSperrenBaustelle.js) trägt nur Namen und Gründe. Nicht
 //  gelesen heißt « nicht gelesen », nie « keine Sperre ».
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { hatRecht } from "../../../lib/rechte.js";
@@ -27,7 +27,7 @@ export default function LohnSperrenBaustelle({ week = null, bi = null, sd = null
   if (!darf || !week) return null;
   return (
     <section className="sec" data-testid="lohnsperren-baustelle" data-anker="postfach.lohnsperren">
-      <div className="sec-h"><span className="sec-n">🔒</span><span className="sec-t">{tt("LOHNSPERREN DIESER BAUSTELLE")}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔒")}</span><span className="sec-t">{tt("LOHNSPERREN DIESER BAUSTELLE")}</span>
         {liste && <span className="sec-act"><span className="wchip slate">{liste.length}</span></span>}</div>
       <div className="sec-sub">{tt("Wessen Lohn-Freigabe gesperrt ist und warum — ohne Beträge.")}</div>
       <div className="sec-b">

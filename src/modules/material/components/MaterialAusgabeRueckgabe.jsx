@@ -13,7 +13,7 @@
 //  Geschrieben wird hier nichts ; die Sammel-Gesten bleiben in « Material je
 //  Baustelle » (QR-Verfolgung), die Prüfung in deren Prüf-Liste.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx";
 import { useOrdnung } from "../../gemeinsam/useOrdnung.js";
@@ -32,7 +32,7 @@ export default function MaterialAusgabeRueckgabe({ mat, weeks = [], week = null,
   }
   return (
     <section className="sec" data-anker="material.ausgabe-rueckgabe">
-      <div className="sec-h"><span className="sec-n">⇄</span><span className="sec-t">{tt("MATERIAL · AUSGABE UND RÜCKGABE")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("⇄")}</span><span className="sec-t">{tt("MATERIAL · AUSGABE UND RÜCKGABE")}</span></div>
       <div className="sec-sub">{tt("Links, was an Baustellen und Mitarbeiter ausgegeben wurde, rechts, was zurückgekommen ist oder als Rückgabe geprüft wird. Je Baustelle, Woche für Woche.")}</div>
       <div className="sec-b">
         <AusgabeRueckgabe nav={nav} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Buchung", "Buchungen"]}

@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -145,7 +145,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     <>
       {/* ---------- §6 : le besoin, chantier par chantier ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🏗</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span>
           <span className="sec-t">{tt("BEDARF JE BAUSTELLE")} ({bedarf.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da.")}</div>
@@ -191,7 +191,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
 
       {/* ---------- §5B : les Zuordnungen ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔗</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔗")}</span>
           <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({zuordnungen.filter((z) => !z.beendet).length})</span></div>
         <div className="sec-b">
           {unterkuenfte.map((u) => {
