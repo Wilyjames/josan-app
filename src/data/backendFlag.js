@@ -20,7 +20,7 @@ import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import 
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
 let konfig = null;
-let geladen = false; let konfigLesung = null;   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée du démarrage, partagée avec la planung (appConfigZeilen)
+let geladen = false; let konfigLesung = null; let ersteLesung = null;   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée du démarrage, partagée avec la planung (appConfigZeilen)
 
 async function sb() {
   const m = await import("../supabase.js");
@@ -73,7 +73,7 @@ function ladeKonfig() {
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
-  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
+  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
 } /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
@@ -342,4 +342,20 @@ export const TABLES_WEICHE_VERALTET = Object.freeze({
 });
 export function tablesWeicheVeraltet(domain) {
   return Object.prototype.hasOwnProperty.call(TABLES_WEICHE_VERALTET, domain);
+}
+
+/** PERF-0311 (03.11.2026, audit collisions Prod) — LA PREMIÈRE LECTURE DE
+ *  read_from, ATTENDUE PAR LES ÉCRIVAINS. Avant elle, `backendFuer` rend « kv »
+ *  et `kvAus` faux : les sentinelles du démarrage (sende/sendeAlle/
+ *  zurueckziehen) réécrivaient `state:notifv2` — copie abandonnée sous kvAus —
+ *  depuis une lecture périmée (15 traces, 3 appareils, une entrée perdue le
+ *  28.10). La promesse rend dès que la première lecture a répondu (ou échoué), au plus
+ *  `maxMs` ; sans lecture en cours (DEMO, hors navigateur, banc, déjà lue) : null. */
+export function konfigWarten(maxMs = 4000) {
+  // ne LANCE rien (la première lecture KV du démarrage — modusFuer — l'a lancée) ; rien à attendre :
+  // null, SANS tick (l'appelant décide dans le même tour, comme avant)
+  if (!ersteLesung || konfig) return null;
+  let t = null;
+  return Promise.race([Promise.resolve(ersteLesung).catch(() => {}), new Promise((ok) => { t = setTimeout(ok, maxMs); })])
+    .finally(() => { if (t) clearTimeout(t); });
 }

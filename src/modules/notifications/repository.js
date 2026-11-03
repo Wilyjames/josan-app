@@ -21,7 +21,7 @@
 // ============================================================
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { backendFuer, edgeFehler, kvAus } from "../../data/backendFlag.js";
+import { backendFuer, edgeFehler, kvAus, konfigWarten } from "../../data/backendFlag.js"; const konfigBereit = () => { try { return konfigWarten(); } catch { return null; /* banc sans konfigWarten : comme avant */ } };   // PERF-0311 (ligne neutre)
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
@@ -742,7 +742,7 @@ const kv = {
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       const vorhanden = (alt || []).find((n) => n && n.id === id) || null;
       if (vorhanden) { alteFrist = vorhanden.deadline || null; titel = vorhanden.titel || null; }
-      await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
+      if (vorhanden && !kvAus("notifications")) await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));   // PERF-0311 : sans l'entrée (une Hinweis-Id n'est jamais dans la copie) ou sous kvAus, rien à réécrire
     };
     kvSendeKette = kvSendeKette.then(frist, frist); // survit à un échec
     await kvSendeKette;
@@ -1755,7 +1755,7 @@ const _notificationsRepositoryRoh = {
   async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
   async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
   async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
-  async erinnern(who, id, stunden) { return backends[notificationsBackend()].erinnern(who, id, stunden); },
+  async erinnern(who, id, stunden) { { const w = konfigBereit(); if (w) await w; } return backends[notificationsBackend()].erinnern(who, id, stunden); },
   /** 04.09.2026 — R6. Les trois portes de correction du sidecar de statut.
    *  Elles travaillent TOUJOURS sur le KV — qui reste écrit même en mode
    *  tables (Doppelschreiben 24.07), exactement comme `zurueckziehen` juste
@@ -1802,7 +1802,7 @@ const _notificationsRepositoryRoh = {
   // magasin. Le push n'a plus de miroir à retirer : la ligne retirée ne part pas.
   async zurueckziehen(id) {
     vergiss([id]);
-    const be = notificationsBackend();
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
       const n = await tables.tabelleZurueckziehen([id]);
       // Plan KV, étape 3 : la copie du magasin n'est plus tenue.
@@ -1818,13 +1818,13 @@ const _notificationsRepositoryRoh = {
   // qui reste écrit même en mode tables (Doppelschreiben 24.07) : lire ailleurs
   // laisserait la sentinelle aveugle sur ce qu'elle a elle-même posé.
   async meldungenVomTyp(typen) {
-    const be = notificationsBackend();
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables" && kvAus("notifications")) return tables.tabelleMeldungen(typen);
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
   },
   async zurueckziehenAlle(ids) {
     vergiss(ids);
-    const be = notificationsBackend();
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
       const n = await tables.tabelleZurueckziehen(ids);
       if (kvAus("notifications")) { queryClient.invalidateQueries({ queryKey: ["notifications"] }); return { entfernt: Number(n) || 0 }; }
@@ -1900,7 +1900,7 @@ const _notificationsRepositoryRoh = {
     // part AUSSI dans la table `notifications` via l'Edge Function `notify`
     // (service_role : routage an:→profils + remplacement par quelle_id) —
     // quel que soit le backend de LECTURE (tables.sende est un no-op voulu).
-    const be = notificationsBackend();
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     // 10.10.2026 · Wortlaut 532 : en mode `tables`, la TABLE D'ABORD (elle fait
     // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
     // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
@@ -1945,7 +1945,7 @@ const _notificationsRepositoryRoh = {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return [];
     for (const n of lot) { pruefeEmpfaenger(n); const e1 = zielFehler(n); if (e1) throw new Error(e1); }   /* E1 : ein Refus im Lot refuse das Lot — eine verschwiegene Glocke wäre schlimmer (QCM 30.10.2026) */
-    const be = notificationsBackend();
+    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
       // au dernier envoi réussi de cette session) partent ; l'ordre du retour
