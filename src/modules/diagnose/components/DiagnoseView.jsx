@@ -94,7 +94,7 @@ import SystemLupe from "./SystemLupe.jsx";
 import GateSweepTafel from "./GateSweepTafel.jsx";
 // 24.09.2026 — le MÊME registre que le tableau ci-dessous : le contrôle ⑥ et
 //  la surface qui le montre lisent un seul fichier, jamais deux vérités.
-import GATE_SWEEP from "../../../diagnose/gate-sweep.json";
+import { useRegister } from "../registerLaden.js";   // PERF 03.11.2026 : le registre du Gate Sweep (2,7 Mo) se lit à la demande, plus dans le JavaScript de l'écran
 // clause 520 : la porte qui retire une cloche, la MEME que les sentinelles.
 import { notificationsRepository } from "../../notifications/repository.js";
 
@@ -312,6 +312,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
 }
 
 export default function DiagnoseView(props) {
+  const { gate: GATE_SWEEP } = useRegister();   // null tant qu'il n'est pas lu : ⑥ reste « nicht geprüft »
   const [resetAudit,setResetAudit]=useState([]);
   const [resetBackup,setResetBackup]=useState(null);
   // L'etat d'AVANT la derniere restauration — tant qu'il existe, le retour est
@@ -550,7 +551,7 @@ export default function DiagnoseView(props) {
     });
     return diagnose(daten);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten, meldungenRoh, divergenzRoh]);
+  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten, meldungenRoh, divergenzRoh, GATE_SWEEP]);
 
   // ---- Gesamt-Gesundheit (agrégat worst-wins) ----
   const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);
