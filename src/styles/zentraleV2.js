@@ -125,6 +125,8 @@ ${kopf("::after")}{content:none;display:none}
    devient un court onglet en tête ; le pictogramme coloré se tait. */
 .shell .kpi .ka{display:none}
 .shell .kpi .kic{display:none}
+.shell .ks-ansicht>button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.shell .ks-ansicht>button>.linien-icon{flex:none}
 @media (max-width:640px){
   ${KOPF}{padding:24px 20px;border-radius:20px}
   ${kopf("::before")}{right:-152px;top:-160px}
