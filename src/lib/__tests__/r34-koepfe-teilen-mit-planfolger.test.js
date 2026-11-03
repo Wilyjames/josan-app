@@ -120,6 +120,7 @@ describe("R3.5 · têtes du menu et du planFolger : une lecture, sans attendre",
   it("⑦ la coque : planFolger du démarrage sans pause, ensuite 2 s", async () => {
     const fs = await import("node:fs"); const path = await import("node:path"); const process = (await import("node:process")).default;
     const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
-    expect(APP).toContain("},planFolgerSigRef.current===null?0:2000);");
+    // PERF 03.11 : « sans pause » = dès que le navigateur est libre (requestIdleCallback, 5 s au plus) ; ensuite 2 s d'anti-rebond.
+    expect(APP).toContain("},{verzoegerung:planFolgerSigRef.current===null?0:2000,timeout:5000});");
   });
 });

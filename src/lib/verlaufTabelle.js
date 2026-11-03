@@ -218,6 +218,7 @@ export function verlaufNurEinfuegen() {
  *  zusätzlich `read_from["verlauf:kv"] = "aus"` — dann schreibt kein Client mehr
  *  den KV, der Server ist sein einziger Schreiber. */
 export function verlaufZeileSchreiben() {
-  if (verlaufModus() !== "dual") return false;
+  const modus = verlaufModus(); if (modus === "tables") return true;   // PERF-0311 Zusatz ⑤ (03.11.2026) : en « tables », AUCUNE écriture de la famille ne va au KV — la file d'avant le passage aussi part par verlauf_anhaengen (storage.js, fin du fichier)
+  if (modus !== "dual") return false;
   try { return schreibZeile("eventlog") && verlaufKvAus(); } catch { return false; }   // v2 (Deploy-Review ③) : wie der Server (eventlog_schreib_zeile_an) — auch verlauf:kv = aus
 }

@@ -362,6 +362,25 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  // 03.11.2026 (PERF, audit client) — LES POLICES : nom NON haché (/fonts/inter.css,
+  // /fonts/inter-latin.woff2…), mais déclarées `immutable` dans _headers. Elles
+  // passaient par « réseau d'abord » : à chaque démarrage, un aller-retour avant la
+  // première peinture du texte. CACHE D'ABORD AVEC REVALIDATION EN FOND : la copie
+  // part tout de suite, le réseau la remplace pour le démarrage suivant (via `ablegen`,
+  // donc avec les mêmes gardes : type, refus, 206). Sans copie : réseau, comme avant.
+  // Ni pages ni /index.html ne passent ici : hartNeuLaden/alteSeitenWeg sont intacts.
+  if (istDatei && url.pathname.startsWith("/fonts/") && !teilAnfrage) {
+    e.respondWith(caches.match(req).then((r) => {
+      const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
+      if (r && !(istSkript && /text\/html/i.test(typ))) {
+        e.waitUntil(vomNetz().then(() => {}, () => {}));
+        return r;
+      }
+      return vomNetz().catch(ausCache);
+    }, () => vomNetz().catch(ausCache)));
+    return;
+  }
+
   if (!istDatei) {
     const netz = vomNetz();
     e.waitUntil(netz.then(() => {}, () => {})); // le worker vit tant que le réseau travaille : la copie se rafraîchit

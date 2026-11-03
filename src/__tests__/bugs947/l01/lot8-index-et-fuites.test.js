@@ -42,7 +42,7 @@ describe("S022-3 — l'ecriture se designe par le TAG, pas par un indice perime"
       APP.indexOf("const updateWeek=useCallback") + 420);
     // 52df8f6bb : la sortie dit sa perte (toast) puis rend `d` — toujours AVANT la copie profonde.
     expect(suite).toContain("if(!weeks[ix]){toast(");
-    expect(suite).toContain("\"err\");return d;}const w=JSON.parse(JSON.stringify(weeks[ix]));");
+    expect(suite).toContain("\"err\");return d;}const w=wocheAendern(weeks[ix],mut);");   // PERF 03.11 : copie structurelle, toujours APRÈS la garde
     // L'ancienne forme jetait : JSON.parse(JSON.stringify(undefined)).
     expect(() => JSON.parse(JSON.stringify(undefined))).toThrow();
   });

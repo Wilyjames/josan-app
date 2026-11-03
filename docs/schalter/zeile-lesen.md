@@ -23,6 +23,17 @@ Mit `schreib_zeile.<d> = "ein"` stehen die Einträge einer Domäne in `kv_zeilen
 | ln | `ln` | `state:ln` | ganz aus den Zeilen; der Mitarbeiter liest seine Part wie heute |
 | chat | `chat` | `chat:konv:<id>` | Die Domäne meldet K1-BAU-ZEILE-A an (Wächter-Zeile). Bis dahin antwortet die Tür `nicht_angemeldet` und chat liest den Blob. Der Schalter ist schon jetzt gefahrlos setzbar. |
 
+### Stand 03.11.2026 (Zweig `kollision/lies-zeile`, Migration `20261103120800_kollision_lies_zeile.sql`)
+
+| KERN-Domäne | Schlüssel | lies_zeile | Grund |
+|---|---|---|---|
+| `bestaetigungen` | `state:conf2` | EIN (Migration, nur bei Parität 0) | Form billig (Objekt, ~45 ms je Schreibung bei 115 Ko). Die Garde `trg_15y_conf2_vorbei` urteilt auch auf dem Weg je Zeile (`kv_zeilen_setzen` ist INVOKER und schreibt `app_state`). |
+| `dokumente` | `state:dokumente` | AUS (Client bereit) | Die Form kostet bei 2,3 Mo / 280 Fiches 560–630 ms je Schreibung (`kvl_form`), Lesen über die Tür 124–197 ms statt 10–50 ms. Kollisionen ändert der Schalter nicht. Umlegen erst, wenn `kvl_form`/`kvl_zusammensetzen` für Listen billig sind. |
+| `notifv2` | `state:notifv2` | AUS | Liste : 554 ms (300 Ko / 900) bis 1111 ms (770 Ko / 2300, Staging) je Schreibung. |
+| `praesenz` | `plan:praesenz:<Woche>` | AUS | liest schon aus `plan_praesenz` (`kvs:praesenz = tables`). |
+
+Kollisionen (Bank `src/__tests__/kollision-0311/`) : zwei Geräte an zwei verschiedenen Fiches bzw. Einträgen kollidieren schon heute nicht, mit und ohne `lies_zeile`. Es kollidiert, was die Tür NICHT nimmt : ein Wert ohne gelesene Basis (Kopie, Kette, `kopfStand`) geht als `dokument_setzen`/`set` mit der Version des Schlüssels (Fall « Rest »), und ein Rejeu der Warteschlange ohne Zeilen-Basis geht über `dokumenteNachspielen`.
+
 **Die alte Weiche `read_from[chat|kraftstoff|ln] = "tables"` ist veraltet.** Sie liest die alten relationalen Tabellen (nachrichten, konversationen, kraftstoff_anfragen, tankbelege, kraftstoff_transaktionen, leistungsnachweise). In Prod sind sie leer, und kein Spiegel schreibt sie. Wer sie umschaltet, bekommt leere Bildschirme. System-Health sperrt deshalb den Knopf „Tables“ für diese drei Bereiche und zeigt „veraltet — würde leer lesen“. Gelöscht ist nichts: `backendFuer` und `VERDRAHTETE_DOMAENEN` sind unverändert. Diese Weiche bitte auch nicht per SQL setzen.
 
 ## Reihenfolge je Domäne `<d>`: zuerst Staging, dann Prod

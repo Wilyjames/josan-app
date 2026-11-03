@@ -112,7 +112,7 @@ describe("R25 · A9 — la demo est VISIBLEMENT la demo", () => {
       "④ pose au-dessus de tout, personne ne peut le manquer").toBe(true);
     // Trois `return` rendent l'app selon l'etat du boot : le bandeau doit etre
     // sur les TROIS, sinon un ecran de la demo se fait passer pour le reel.
-    const chemins = [...APP_JSX.matchAll(/<style>\{css\}<\/style>\{demoBanner\}/g)].length;
+    const chemins = [...APP_JSX.matchAll(/<AppStil css=\{css\}\/>\{demoBanner\}/g)].length;   // PERF 03.11 : la feuille s injecte une fois (hooks/useAppStil.js), la branche garde sa place
     expect(chemins >= 3, "⑤ le bandeau est sur les trois chemins de rendu (" + chemins + ")").toBe(true);
   });
 });

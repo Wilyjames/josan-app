@@ -29,8 +29,7 @@ import { kannBearbeiten } from "../antraege/logic.js";
 import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { darfSchreiben, msgTopic } from "../../lib/roles.js";
-import { kwVon } from "../gemeinsam/modulNavigation.js";
-import { euro } from "../../lib/format.js";
+import { kwVon } from "../gemeinsam/modulNavigation.js"; import { euro } from "../../lib/format.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 const TAG_MS = 24 * 60 * 60 * 1000;

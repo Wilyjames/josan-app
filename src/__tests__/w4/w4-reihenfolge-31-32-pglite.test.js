@@ -26,7 +26,9 @@ const istW4 = (f) => W4_32.includes(f.split("_")[0]);
 // 28.10.2026 (EXT-13) : 20261030130* redéfinit la porte de 110600 — elle s'appuie dessus et ne se pose
 // qu'APRÈS la 3.2, jamais avant (en Production la porte W4 n'est pas encore posée du tout). B la pose donc
 // après les W4-3.2, comme le Deploy-Agent ; tout le reste de B est inchangé, la zusicherung aussi.
-const NACH_32 = ["20261030130"];
+// 03.11.2026 (PERF RLS) : 20261103120000 ersetzt app_state_ma_sitzung nur, wenn die EXT-13-Fassung
+// (20261030130300) schon liegt — sie folgt ihr also, in B wie in der Production.
+const NACH_32 = ["20261030130", "20261103120000"];
 const istNach = (f) => NACH_32.some((p) => f.startsWith(p));
 
 async function bauen(reihe) {

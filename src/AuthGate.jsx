@@ -4,7 +4,7 @@ import ZugVideo from "./components/ZugVideo.jsx";
 import { useState, useEffect, useRef } from "react";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
-import { LOGO_GOLD } from "./lib/logo.js";
+import LOGO_GOLD from "./assets/logo-gold.png";   // PERF 03.11 : le logo de la connexion en fichier haché (21 ko, cache d'abord dans sw.js) — plus 58 ko de base64 (lib/logo.js) dans le morceau de démarrage. Même image, octet pour octet (LOGO_GOLD de lib/logo.js).
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
 import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité

@@ -21,7 +21,8 @@ export async function prepFile(file,max=1600){
 // `sha256` apportée par l'appelant n'est pas reprise, parce qu'une empreinte
 // qui n'a pas pesé ces octets-là ne prouve rien. Sans WebCrypto, le champ est
 // simplement absent (jamais une empreinte de repli déguisée).
-export async function saveFile(id,f){
+export async function saveFile(id,f,{einmal=false}={}){
+  if(einmal)return dateiAblegen(id,f);   // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const roh={...f};delete roh.sha256;
   const sha256=await sha256VonDatenUrl(roh.data);
@@ -38,7 +39,60 @@ export async function saveFile(id,f){
   // ligne n'est pas écrite est un fichier DÉJÀ PERDU. Il ne s'annonce donc
   // plus « réussi ».
   await dateiIndexieren(id);
+  return id;
 }
+// ------------------------------------------------------------
+//  perf-0311 (03.11.2026, audit Prod) — LE MÊME FICHIER N'ENTRE QU'UNE FOIS.
+//
+//  MESURÉ : `file:` = 40,6 Mo dans app_state, dont 17 doublons = 22 Mo ; un
+//  PDF de 3 Mo (« Dokument.pdf ») déposé CINQ fois en cinq minutes, un scan
+//  trois fois en onze minutes — chaque fois sous une id neuve, la plupart sans
+//  aucune fiche qui les cite (envois répétés du même geste).
+//
+//  `saveFile(id, f, { einmal: true })` = `dateiAblegen(id, f)` rend l'id SOUS LAQUELLE le contenu est au magasin :
+//  ① un dépôt du même contenu (même SHA-256 des octets, même nom, même type)
+//    en cours ou fait dans cette session depuis moins de 15 min → son id, sans
+//    rien réécrire (le double envoi du même geste) ;
+//  ② sinon, parmi les 200 dernières pièces de l'index, une clé de même
+//    empreinte que l'utilisateur LIT (app_state_datei_meta, SECURITY INVOKER :
+//    la RLS de app_state décide, aucune clé illisible n'en sort) → son id ;
+//  ③ sinon `saveFile(id, f)`, comme avant.
+//  Le partage d'un binaire entre deux fiches est déjà la règle du LN (S67 :
+//  « le MÊME REC, même fichier »). `saveFile` ne change pas : un appelant qui
+//  ne lit pas l'id rendue garde exactement l'ancien chemin. Rien n'est effacé.
+// ------------------------------------------------------------
+export const DEPOT_FRIST_MS=15*60*1000, DEPOT_SUCHE_MAX=200;
+const depotNachSha=new Map();   // `${sha}|${name}|${type}` → { id, at, lauf }
+const depotSchluessel=(sha,f)=>sha+"|"+String(f.name||"")+"|"+String(f.type||"");
+async function vorhandeneMitSha(sha,f){
+  let ids;
+  try{ids=fileindexIds(await sGet(FILEINDEX_KEY,[])||[]);}catch{return null;}
+  if(!Array.isArray(ids)||!ids.length)return null;
+  const keys=ids.slice(-DEPOT_SUCHE_MAX).map((x)=>"file:"+x);
+  const meta=await sDateiMeta(keys);
+  if(!meta)return null;   // hôte sans métadonnées, démo, lecture tombée : pas de recherche, on dépose
+  for(let i=keys.length-1;i>=0;i--){const m=meta[keys[i]];
+    if(m&&m.sha256===sha&&(m.name??"")===String(f.name||"")&&(m.typ??"")===String(f.type||""))return keys[i].slice(5);}
+  return null;
+}
+export async function dateiAblegen(id,f,{suchen=true}={}){
+  if(!id||!f||!f.data)throw new Error("Datei ist leer");
+  const sha=await sha256VonDatenUrl(f.data);
+  if(!sha)return saveFile(id,f).then(()=>id);   // sans empreinte, aucun rapprochement n'est sûr
+  const sk=depotSchluessel(sha,f),jetzt=Date.now(),alt=depotNachSha.get(sk);
+  if(alt&&jetzt-alt.at<DEPOT_FRIST_MS)return alt.lauf;
+  const eintrag={id,at:jetzt,lauf:null};
+  eintrag.lauf=(async()=>{
+    const da=suchen?await vorhandeneMitSha(sha,f):null;
+    if(da){eintrag.id=da;return da;}
+    await saveFile(id,f);return id;
+  })();
+  depotNachSha.set(sk,eintrag);
+  eintrag.lauf.catch(()=>{if(depotNachSha.get(sk)===eintrag)depotNachSha.delete(sk);});   // un dépôt ÉCHOUÉ n'est pas retenu : le suivant retente
+  return eintrag.lauf;
+}
+/** Pour les bancs : oublie les dépôts de la session. */
+export function dateiAblageVergessen(){depotNachSha.clear();}
 let indexStapel=null;   // W2 P09 : le lot de dépôts qui attend sa passe d'index (dateiIndexieren)
 // ------------------------------------------------------------
 //  03.09.2026, R21 — L'ÉCRITURE DE L'INDEX, SÉRIALISÉE ET PARLANTE.

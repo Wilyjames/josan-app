@@ -130,7 +130,10 @@ async function schirm(w, reiter, extra = {}) {
   const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: qc }, h(MA, props)));
   let html = "";
   for await (const t of prelude) html += t;
-  expect(html).not.toMatch(/<template data-dgst|\$\?-->|Suspense/);
+  // React 19.2 « détache » une grande frontière TERMINÉE (<!--$?--><template id="B:n"> + $RC("B:n","S:n")) :
+  // son contenu est dans la page. Interdit reste : une erreur, ou une frontière sans achèvement.
+  expect(html).not.toMatch(/<template data-dgst|<!--\$!-->/);
+  for (const [, b] of html.matchAll(/<template id="(B:\d+)"/g)) expect(html).toContain(`$RC("${b}","S:${b.slice(2)}")`);
   return html;
 }
 

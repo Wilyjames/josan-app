@@ -117,16 +117,21 @@ function alterCache(key, aenderungen) {
  *  Netzausfall der heutige Weg (Schlange mit seiner Fiche-Basis, dokumente) ;
  *  sonst wartet der Wert in der Schlange des Kerns MIT seiner Basis
  *  (KERN v2 D5 e) und geht beim Nachsenden als Zeilen durch die Tür. */
-export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null, netz = "warten", anreichern = null, fehlendBleibt = false }) {
-  const senden = async (key, wert, basis) => {
-    const plan = listenAenderungen(basis, wert, { idFeld, pfad, fehlendBleibt });
+//  KOLLISION 03.11.2026 (Tür der dokumente) — `ohneBasis` : { live(key, wert, teil, ent) → { aenderungen, kasten } | null,
+//  warte(key, json, eintrag) → Promise<{ aenderungen } | null> } (lib/dokument/zeilenTuer.js). Eine Geste OHNE Basis
+//  (Kopie, Kette, Kopf-Stand) bzw. eine Wartende ohne zeileBasis, aber mit Fiche-Basis (fb), geht dann mit dem
+//  `alt`, das die Domäne kennt, durch DIESELBE Tür (CAS je Fiche, Regeln unter der Sperre) — statt mit der
+//  Version des ganzen Schlüssels (dokument_setzen) gegen jede fremde Fiche zu laufen. null = der heutige Weg.
+export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null, netz = "warten", anreichern = null, fehlendBleibt = false, ohneBasis = null }) {
+  const senden = async (key, wert, basis, vorgeplant = null) => {
+    const plan = vorgeplant || listenAenderungen(basis, wert, { idFeld, pfad, fehlendBleibt });
     if (!plan) return ZEILE_BLOB;
     const { bleiben, ersatz } = alterCache(key, plan.aenderungen);   // B2 : der alte Cache eines umgeschriebenen Eintrags geht nicht noch einmal
     if (!bleiben.length) return { ok: true, zeilen: [], basis: basisNachSpeichern(wert, ersatz, { idFeld, pfad }) };
     plan.aenderungen = bleiben;
-    if (anreichern) anreichern(plan.aenderungen, basis);   // Prüfangaben der Domäne für ihre Regeln über mehrere Einträge (Write-Skew)
+    if (anreichern) anreichern(plan.aenderungen, vorgeplant ? vorgeplant.kasten : basis);   // Prüfangaben der Domäne für ihre Regeln über mehrere Einträge (Write-Skew) — ohne Basis : was DIESES Gerät gelesen hat (oder nichts)
     const { supabase } = await import("../supabase.js");
-    const offline = netz === "blob" ? ZEILE_BLOB : ZEILE_WARTET;
+    const offline = vorgeplant && vorgeplant.offline ? vorgeplant.offline : netz === "blob" ? ZEILE_BLOB : ZEILE_WARTET;
     let antwort;
     try { antwort = await supabase.rpc(rpc, { p_key: key, p_aenderungen: plan.aenderungen }); }
     catch (e) { if (netzFehler(e)) return offline; if (tuerFehlt(e)) return ZEILE_BLOB; throw e; }
@@ -156,7 +161,24 @@ export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = nul
       if (ent && Array.isArray(ent.ids) && ent.ids.length) return ZEILE_BLOB;   // angekündigtes Entfernen : seine Geste, seine Wache (der Kern gibt die Ankündigung zurück)
       return senden(key, wert, basis);
     },
+    ...(ohneBasis && typeof ohneBasis.live === "function" ? {
+      async ohneBasis(key, wert, teil, ent) {
+        if (ent && Array.isArray(ent.ids) && ent.ids.length) return ZEILE_BLOB;
+        const plan = ohneBasis.live(key, wert, teil);
+        if (plan && plan.leer) return { ok: true, zeilen: [], ohneBasisZeile: true };   // die Fiche steht schon so im zuletzt Gelesenen : nichts zu schreiben
+        if (!plan || !plan.aenderungen || !plan.aenderungen.length) return ZEILE_BLOB;
+        const r = await senden(key, wert, undefined, { ...plan, offline: ZEILE_BLOB });   // Netz weg : der heutige Weg (Schlange mit Fiche-Basis fb)
+        return r && r.ok ? { ...r, ohneBasisZeile: true } : r;
+      },
+    } : {}),
     async nachsenden(key, json, eintrag) {
+      if (eintrag && typeof eintrag.zeileBasis !== "string" && ohneBasis && typeof ohneBasis.warte === "function") {   // KOLLISION 03.11 : ohne zeileBasis, mit Fiche-Basis → die Tür, nicht das Nachspielen mit Versionen
+        let wert; try { wert = JSON.parse(json); } catch { return ZEILE_BLOB; }
+        const plan = await ohneBasis.warte(key, json, eintrag);
+        if (!plan) return ZEILE_BLOB;
+        if (!plan.aenderungen.length) return { ok: true, zeilen: [], nachlesen: true };   // alles schon da
+        return senden(key, wert, undefined, plan);
+      }
       if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;   // ohne Basis (Schlange von vor der Tür) : der heutige Weg
       let wert, basis;
       try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }

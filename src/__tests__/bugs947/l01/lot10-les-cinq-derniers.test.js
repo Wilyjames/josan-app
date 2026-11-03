@@ -64,17 +64,29 @@ describe("S027-2 — copier une semaine ne peut plus la copier deux fois", () =>
 
 describe("S027-8 — les regles d'heure du menu ne restent plus figees", () => {
   it("le memo qui lit l'instant a une dependance qui avance toute seule", () => {
-    const i = APP.indexOf("const menueWelt=useMemo(()=>weltFuerKoordination({");
+    // PERF 03.11 : le memo appelle le bâtisseur `menueWeltBau`, que le tic
+    // rejoue avec l'heure neuve ; sans heure donnée, il lit l'instant.
+    const i = APP.indexOf("const menueWeltBau=(jetztIso)=>weltFuerKoordination({");
     expect(i).toBeGreaterThan(0);
-    expect(koerperAb(APP, i)).toContain("jetzt:new Date().toISOString(),");
+    expect(koerperAb(APP, i)).toContain("jetzt:jetztIso||new Date().toISOString(),");
+    expect(APP).toContain("const menueWelt=useMemo(()=>menueWeltBau(),[week,");
     const deps = APP.slice(APP.indexOf("koSchale.gelesen,koSchale.entscheidungen", i));
     expect(deps.slice(0, 80)).toContain("minuteTick");
   });
 
-  it("et le battement est bien une minute, nettoye au demontage", () => {
-    const l = ligneAvec(/^.*const\[minuteTick,setMinuteTick\]=useState\(0\);.*$/m);
-    expect(l).toContain("setInterval(()=>setMinuteTick(x=>x+1),60000)");
-    expect(l).toContain("return()=>clearInterval(t);");
+  it("et le battement est bien une minute, nettoye au demontage", async () => {
+    // PERF 03.11 : l'horloge vit dans `useMinutenTakt` ; elle n'avance que si
+    // l'heure neuve change la file du menu (une question qui tombe vaut oui).
+    const l = ligneAvec(/^.*const minuteTick=useMinutenTakt\(.*$/m);
+    expect(l).toContain("menueTaktFrage.current?menueTaktFrage.current():true");
+    const HOOK = fs.readFileSync(new URL("../../../hooks/useMinutenTakt.js", import.meta.url), "utf8");
+    expect(HOOK).toContain("intervall = 60000");
+    expect(HOOK).toContain("return () => clearInterval(t);");
+    const { minutenTaktPruefen } = await import("../../../hooks/useMinutenTakt.js");
+    expect(minutenTaktPruefen(() => true)).toBe(true);
+    expect(minutenTaktPruefen(() => false)).toBe(false);
+    expect(minutenTaktPruefen(() => { throw new Error("x"); })).toBe(true);
+    expect(minutenTaktPruefen(null)).toBe(true);
   });
 });
 

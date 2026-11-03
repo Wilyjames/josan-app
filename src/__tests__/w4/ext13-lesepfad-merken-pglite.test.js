@@ -125,7 +125,8 @@ describe("EXT-13 · (i) (ii) (iii) les conditions", () => {
   });
 
   it("(ii) seules les clés C2/C3 se gardent ; la part du Mitarbeiter jamais", async () => {
-    expect((await eins("select public.kvl_gemerkt_domaenen() d")).d.sort()).toEqual([...DOMAENEN].sort());
+    // PERF-0311 (20261103120200) : zeitbefunde se garde aussi, par sa source groupée (banc perf-0311/perf-lese-form-cache)
+    expect((await eins("select public.kvl_gemerkt_domaenen() d")).d.sort()).toEqual([...DOMAENEN, "zeitbefunde"].sort());
     await q("delete from public.kv_lese_wert");
     // une autre clé lue en tables : rien de gardé
     for (const d of ["qualis", "hinweise", "msgs"]) {
