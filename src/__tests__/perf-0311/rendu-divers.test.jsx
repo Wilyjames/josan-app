@@ -64,7 +64,7 @@ describe("PERF 03.11 · GemerkterTeil (menu)", () => {
   });
 
   it("App.jsx : chaque groupe du menu est un GemerkterTeil, les gestes lisent go par une ref", () => {
-    expect(APP).toContain("return(<GemerkterTeil key={grp} deps={[grp,items,zugeklappt,gopen,gztext,");
+    expect(APP).toContain("return(<GemerkterTeil key={grp} deps={[grp,zugeklappt,gopen,gztext,");
     expect(APP).toContain("const go=menueGoStabil;const zugeklappt=istGruppeZu(menueGeraet,grp);");
     expect(APP).toContain("const menueGoStabil=useCallback((v,ziel)=>menueGo.current(v,ziel),[]);");
     expect(APP).toContain("    return false;};menueGo.current=go;");
@@ -78,6 +78,23 @@ describe("PERF 03.11 · cloche et champs", () => {
     expect(NB).toContain("const rufRef = useAnkerUnterkante(wrapRef);");
     expect(NB).toContain("ref={rufRef}");
     expect(NB).not.toContain("getBoundingClientRect");
+  });
+
+  it("useAnkerUnterkante : une mesure à l'apparition, la variable écrite seulement si elle change", async () => {
+    const { ankerUnterkanteBauen } = await import("../../hooks/useAnkerUnterkante.js");
+    let lectures = 0, ecritures = 0, bas = 40;
+    const anker = { current: { getBoundingClientRect: () => { lectures += 1; return { bottom: bas }; } } };
+    const el = { style: { setProperty: (k, v) => { ecritures += 1; el.wert = [k, v]; } } };
+    const s = ankerUnterkanteBauen(anker);
+    const ref = s.ref;
+    ref(el);
+    expect(el.wert).toEqual(["--ruf-oben", "48px"]);
+    expect([lectures, ecritures]).toEqual([1, 1]);
+    expect(s.messen()).toBe(false);           // même valeur : rien n'est réécrit
+    expect(ecritures).toBe(1);
+    bas = 60; expect(s.messen()).toBe(true);  // l'ancre a bougé (ResizeObserver / resize)
+    expect(el.wert).toEqual(["--ruf-oben", "68px"]);
+    expect(s.ref).toBe(ref);                  // la ref ne change jamais : React ne la rappelle pas à chaque commit
   });
 
   it("feldPassung : la largeur vient du ResizeObserver, la police est lue une fois par classe", async () => {

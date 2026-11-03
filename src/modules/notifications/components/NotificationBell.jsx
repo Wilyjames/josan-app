@@ -257,8 +257,9 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
         <div className="nbell-ruf" role="status" aria-live="polite" data-anker="schale-glocke-ruf"
           ref={rufRef}>{/* Au téléphone (styles.js), la carte se cale sous la cloche mesurée.
             PERF 03.11 : ref STABLE (useAnkerUnterkante) — mesurée à l'apparition
-            et au redimensionnement, plus à chaque commit (layout forcé).
-            */}
+            et au redimensionnement, plus à chaque commit (layout forcé) :
+            la ligne de code garde sa place (les fiches LAUF 4 citent ce fichier
+            à la ligne). */}
           <button type="button" className="nbell-ruf-b" onClick={() => { setRuf(null); setOpen(true); }}>
             <span className="nbell-ruf-k">
               {ruf.liste.length > 1 ? ruf.liste.length + " " + tt("neue Benachrichtigungen") : tt("Neue Benachrichtigung")}
