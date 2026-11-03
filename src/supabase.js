@@ -1072,7 +1072,7 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
 // K1-BAU-ZEILE-B (01.11.2026, fin de fichier : liens LAUF 4) — LESEN AUS DEN ZEILEN : read_from["lies_zeile.<d>"] = "ein"
 // (avec schreib_zeile.<d>) → la porte kv_zeilen_lesen (20261101570000) ; réponse « blob », porte absente, réseau : le chemin
 // d'aujourd'hui (lib/liesZeile.js). La part du Mitarbeiter ne passe jamais par les lignes ; la base du CAS je Eintrag est notée.
-import("./lib/liesZeile.js").then((m) => { if (typeof SUPABASE_SPEICHER.get === "function") m.zeilenLesenUmhuellen(SUPABASE_SPEICHER, { rpc: (n, a) => supabase.rpc(n, a), eigen: (k) => eigenGelesen.hat(aktuellesKonto, k), nachLesen: (k, r) => { if (eintragSpecFuer(k)) eintragBasisMerken(k, r); } }); }).catch((e) => console.warn("[lies-zeile] lib/liesZeile.js nicht ladbar — alles liest den Blob, wie heute", e));
+import("./lib/liesZeile.js").then((m) => { liesZeileModul = m; if (typeof SUPABASE_SPEICHER.get === "function") m.zeilenLesenUmhuellen(SUPABASE_SPEICHER, { rpc: (n, a) => supabase.rpc(n, a), eigen: (k) => eigenGelesen.hat(aktuellesKonto, k), nachLesen: (k, r) => { if (eintragSpecFuer(k)) eintragBasisMerken(k, r); } }); }).catch((e) => console.warn("[lies-zeile] lib/liesZeile.js nicht ladbar — alles liest den Blob, wie heute", e));
 
 // ============================================================
 //  03.11.2026 · PERF-0311 ② — LA ECHTZEIT ATTESTE CE QUI N'A PAS BOUGÉ.
@@ -1089,7 +1089,7 @@ SUPABASE_SPEICHER.stillSeit = function stillSeit(key, ab) {
   const zuletzt = echtzeitZuletzt.get(key);
   return !(zuletzt >= ab);
 };
-/** Banc : la porte paginée comme au premier appel. */
+let liesZeileModul = null; SUPABASE_SPEICHER.abwesendStillSeit = function abwesendStillSeit(key, ab) { if (typeof key !== "string" || !key || !liesZeileModul) return false; try { if (eigenSchluessel(key) || parTuer(key) || liesZeileModul.liesZeileDomaene(key)) return false; } catch { return false; } return SUPABASE_SPEICHER.stillSeit(key, ab) === true; };   // LOT H (03.11.2026) — L'ABSENCE ATTESTÉE : vrai seulement si la clé est lue de la LIGNE app_state (ni porte de tables kv_tabellen_lesen, ni part du Mitarbeiter, ni lignes kv_zeilen_lesen — leurs écritures ne passent pas toutes par app_state_signal) ET que stillSeit(key, ab) tient ; lu par lib/storage.js#abwesendGilt (une clé lue absente n'est pas relue tant que rien n'a été signalé) ; modules pas encore chargés ou doute : faux, on relit comme avant ; ligne neutre (LAUF 4) /** Banc : la porte paginée comme au premier appel. */
 SUPABASE_SPEICHER._praefixSeiteFuerBank = () => { praefixSeiteTuerFehlt = false; };
 
 // ============================================================
