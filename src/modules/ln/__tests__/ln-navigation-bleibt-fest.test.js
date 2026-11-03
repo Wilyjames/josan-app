@@ -14,7 +14,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { css } from "../../../styles.js";
 
-const FEUILLES = ["src/styles/lnModul.js", "src/styles/lnZentrale.js", "src/styles/modulPremium.js"].map((f) => [f, readFileSync(f, "utf8")]);
+const FEUILLES = ["src/styles/lnModul.js", "src/styles/lnZentrale.js", "src/styles/modulPremium.js", "src/styles/hautDeGamme.js"].map((f) => [f, readFileSync(f, "utf8")]);
 const regeln = (t) => [...t.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), decl: m[2] }));
 
 describe("LN · la navigation reste fixe", () => {
