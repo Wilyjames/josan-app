@@ -30,6 +30,7 @@ import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { darfSchreiben, msgTopic } from "../../lib/roles.js";
 import { kwVon } from "../gemeinsam/modulNavigation.js";
+import { euro } from "../../lib/format.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 const TAG_MS = 24 * 60 * 60 * 1000;
@@ -212,7 +213,7 @@ function ausSonstigen(antraege, drole, jetzt) {
     .map((a) => {
       const ref = a.schichtRef || {};
       const betrag = a.typ === "vorschuss" && Number.isFinite(Number(a.betrag)) && a.betrag != null
-        ? `${Number(a.betrag).toLocaleString("de-DE")} €` : "";
+        ? euro(a.betrag) : "";
       const genehmigt = clean(a.status) === "genehmigt";
       return zeile("antrag", {
         id: `sonstig:${a.id}`, maName: a.name, maId: a.mitarbeiterId || null,

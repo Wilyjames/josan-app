@@ -198,7 +198,11 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
   );
 }
 
-export default function DispoTeamPanel({ ich, dispoProfiles, dispoMsgs, praesenz, start = "", onListe, onClose, toast, bezug, go }) {
+// Ohne Sitzung (kein `ich`) und ohne Gesten (kein `onClose`, `onListe`) malt das
+// Fenster sein leeres Team, statt zu fallen — wie die anderen Modulschirme.
+const NIEMAND = Object.freeze({ email: "", name: "", drole: "" });
+const nichts = () => {};
+export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go }) {
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich.email), [dispoMsgs, ich.email]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
   const [gewaehlt, setGewaehlt] = useState(em(start));
