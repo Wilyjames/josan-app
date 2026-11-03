@@ -73,7 +73,7 @@ function ladeKonfig() {
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
-  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
+  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
 } /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
@@ -259,7 +259,7 @@ export function dateienModus(key) {
   return w === "dual" || w === "storage" ? w : "kv";
 }
 // 28.10.2026 · EXT-33 A04 — toute nouvelle carte `read_from` passe ici : si elle diffère de la précédente, le cache TanStack est vidé (data/queryClient.js cacheQuelle).
-function konfigSetzen(neu) { konfig = neu; cacheQuelle(neu); }
+function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
 
 /** EXT-32 (28.10.2026, audit P10/P11) — le bilan des fils de chat (boîte des
  *  Abteilungen, badge de non-lus) calculé au SERVEUR (rpc chat_faden_bilanz,
@@ -359,3 +359,16 @@ export function konfigWarten(maxMs = 4000) {
   return Promise.race([Promise.resolve(ersteLesung).catch(() => {}), new Promise((ok) => { t = setTimeout(ok, maxMs); })])
     .finally(() => { if (t) clearTimeout(t); });
 }
+/** perf-0311 (03.11.2026, audit d'écriture Prod) — LA CARTE PAS ENCORE LUE.
+ *  Avant la première réponse de `app_config` (démarrage) ou après une relecture
+ *  tombée (`konfigSetzen(null)`), `modusFuer` rend « kv » : le journal partait
+ *  alors au KV (state:eventlog, ses tranches, l'archive, les compteurs) alors
+ *  que l'équipe est en tables — c'est la double écriture mesurée (archives
+ *  écrites encore le 01.11 et le 02.11, 125 entrées seulement au KV).
+ *  `konfigAusstehend()` : une lecture a été lancée et aucune carte n'est là ;
+ *  `konfigZuletzt()` : la dernière carte lue (null si jamais). Rien ne change pour un poste sans
+ *  lecture (démo, bancs, hors navigateur). */
+let lesungGestartet = false; let letzteKarte = null;
+function lesungMerken() { lesungGestartet = true; }
+export function konfigAusstehend() { return !konfig && lesungGestartet; }
+export function konfigZuletzt() { return letzteKarte; }
