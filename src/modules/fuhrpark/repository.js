@@ -28,7 +28,7 @@ import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
-import { darfSchreiben, schreibRollen } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen, istProfil } from "../../lib/roles.js";
 // 04.09.2026, constructeur B — le verrou du mois clos sur la porte NEUVE :
 // révoquer un procès-verbal déplace la responsabilité d'un véhicule et les
 // kilomètres d'un mois qui a pu être payé.
@@ -40,6 +40,7 @@ import {
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
   fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
+  protokollZuordnungsPlan, protokollZuordnungMeldung,
 } from "./logic.js";
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
@@ -167,7 +168,7 @@ export function fuhrparkBackend() {
 }
 
 /** Notification best-effort autour d'une Zuordnung Fahrzeug↔MA. */
-async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis }) {
+async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis, protokollId = null }) {
   const bez = `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " + fahrzeug.name : ""}`;
   const zeitraum = von ? ` (${String(von).slice(0, 10)}${bis ? " – " + String(bis).slice(0, 10) : ""})` : "";
   try {
@@ -175,7 +176,10 @@ async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von,
       await notificationsRepository.sende({ an: "ma:" + mitarbeiterId, typ: "fahrzeug_zugeordnet",
         prioritaet: "wichtig", id: `fz-zuordnung:${fahrzeug.id}:${mitarbeiterId}`,
         titel: "Fahrzeug zugeordnet",
-        text: `${bez}${zeitraum} — bitte Zustand prüfen und das Übergabe-Protokoll ausfüllen.`
+        // 03.11.2026 : nach einem unterschriebenen Übergabe-Protokoll ist das
+        // Protokoll schon da — der Text bittet nicht mehr darum.
+        text: `${bez}${zeitraum} — ` + (protokollId ? "per Übergabe-Protokoll zugeordnet."
+          : "bitte Zustand prüfen und das Übergabe-Protokoll ausfüllen.")
           + (akteur ? ` (${akteur})` : ""),
         ziel: { tab: "profil" } });
     // Le conducteur PRÉCÉDENT doit savoir qu'il n'a plus la voiture — sinon il
@@ -286,7 +290,7 @@ const kv = {
    *  la période ouverte est close, une nouvelle s'ouvre si un MA est
    *  nommé ; mitarbeiterId null = véhicule freigegeben. */
   async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId,
-                   rolle = null, schreibRechte = null, grund = null }) {
+                   rolle = null, schreibRechte = null, grund = null, protokollId = null }) {
     // S45 (05.09.2026) — le droit AVANT le magasin : c'est la porte que le
     // scénario fait jouer à Adam une fois son droit retiré.
     const rf = fuhrparkRechtFehler(rolle, schreibRechte);
@@ -336,7 +340,7 @@ const kv = {
     });
     // AUDIT 24.07 : le conducteur désigné n'était prévenu par RIEN. Il est
     // pourtant responsable du véhicule (état, carburant, protocole).
-    await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur });
+    await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur, protokollId });
     // ============================================================
     //  05.09.2026 (S45 « Kein Schein, keine Zuordnung », colonne Verlauf) —
     //  LA ZUORDNUNG IMMÉDIATE ÉTAIT MUETTE (n°158, « kein Akt ohne Spur »).
@@ -365,7 +369,8 @@ const kv = {
       details: { kennzeichen: f.kennzeichen || null, fahrzeugId,
         mitarbeiterId: neuId, mitarbeiterName: clean(mitarbeiterName) || null,
         vorherMitarbeiterId: f.mitarbeiterId || null, sofort: true,
-        ...(neuId && clean(grund) ? { grund: clean(grund) } : {}) } });
+        ...(neuId && clean(grund) ? { grund: clean(grund) } : {}),
+        ...(protokollId ? { quelle: "protokoll", protokollId } : {}) } });
     if (hinweis) {
       try {
         const { logEreignis } = await import("../../lib/verlauf.js");
@@ -1265,22 +1270,18 @@ const kv = {
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
       unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
       ts: new Date().toISOString() };
+    // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
+    // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
+    // PIÈCE. Il recopiait ici, à la main, `fahrzeuge[].mitarbeiterId` et la
+    // période de `zuordnungen` : une SECONDE porte d'attribution, sans le CAS
+    // `erwartetMaId`, sans la cloche du conducteur précédent, sans la ligne
+    // `zuordnung_angelegt` au Verlauf, sans le droit de `zuordnen`. Et une
+    // Übernahme sans `maId` (nom tapé hors liste) fermait la période ouverte
+    // tout en laissant `mitarbeiterId` en place. L'attribution suit désormais,
+    // APRÈS la pièce, par la porte `zuordnen` elle-même : voir
+    // `protokollZuordnungFolgen` sous la façade.
     await sSet(FUHRPARK_KEY, { ...S,
-      protokolle: [...(S.protokolle || []), neu],
-      // miroir de l'attribution courante (comme kv.zuordnen)
-      fahrzeuge: S.fahrzeuge.map((f) => f.id === fz.id
-        ? { ...f, mitarbeiterId: p.art === "uebernahme" ? (p.maId || f.mitarbeiterId) : null }
-        : f),
-      // AUDIT 24.07 (scénario Fuhrpark) : la Zuordnung créée par le protocole
-      // n'avait NI le nom du conducteur NI son auteur — la fiche du véhicule
-      // affichait alors une période courante anonyme, impossible à imputer.
-      zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
-        { id: uid(), fahrzeugId: fz.id,
-          mitarbeiterId: p.art === "uebernahme" ? (p.maId || null) : null,
-          mitarbeiterName: p.art === "uebernahme" ? (clean(p.maName) || null) : null,
-          ...(zweitGrund ? { grund: zweitGrund } : {}),
-          ...herkunftFelder(clean(p.wer) || clean(p.maName)) },
-        new Date().toISOString()) });
+      protokolle: [...(S.protokolle || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158). Le procès-verbal SIGNÉ
     // de remise/restitution déplace la responsabilité du véhicule d'une
     // personne à une autre, kilométrage et défauts à l'appui — et la
@@ -1679,6 +1680,91 @@ export const fuhrparkRepository = seriellesRepository(FUHRPARK_KEY, _fuhrparkRep
     ohneWache: ["mitarbeiterEntfernt", "liste", "einstellungen"],
   }),
 });
+
+// ============================================================
+//  03.11.2026 (Inhaber, abends) — « pour le Fuhrpark, quand on fait
+//  l'Übergabe-Protokoll, la voiture doit être automatiquement zugeordnet au
+//  Mitarbeiter ».
+//
+//  DEUX GESTES, DEUX PORTES EXISTANTES, AUCUNE NOUVELLE. La pièce signée passe
+//  par `protokollAnlegen` (sa garde, ses refus, son Verlauf) ; l'attribution
+//  passe ENSUITE par `fuhrparkRepository.zuordnen` — la porte du select
+//  « Aktueller Fahrer (sofort) » de `fzzuord`, avec sa `torWache`, son droit
+//  `fuhrparkRechtFehler`, son CAS `erwartetMaId`, sa ligne
+//  `zuordnung_angelegt` / `zuordnung_beendet` (vorher → nachher) et la cloche
+//  au conducteur précédent. Rückgabe = le « — frei — » manuel (mitarbeiterId
+//  null). Même homme : aucune écriture (la porte rend déjà sans écrire).
+//
+//  POURQUOI APRÈS ET PAS DEDANS. Les écritures sont sérialisées par clé : une
+//  porte qui en appelle une autre DEPUIS sa file s'attendrait elle-même. Et
+//  une seconde écriture dans le même geste serait rejouée AVEC la première
+//  sur une collision CAS (`mitWiederholung`) — un PV en double. Le second pas
+//  prend donc son tour dans la file, et le CAS dit ce qui a changé entre-temps
+//  (« Fahrzeug wurde inzwischen X zugeordnet »), il ne l'écrase pas.
+//
+//  LE PV NE TOMBE JAMAIS AVEC L'ATTRIBUTION. Sans le droit (rôle nommé à qui
+//  la maison a retiré « Fuhrpark »), ou si la porte refuse, la pièce RESTE
+//  écrite, le résultat porte `zuordnung.status` et son motif, le Verlauf note
+//  `zuordnung_nach_protokoll_offen`, et le Fuhrpark reçoit la cloche : quelqu'un
+//  avec le droit doit finir le geste. Rien ne se tait.
+// ============================================================
+const _protokollNurPiece = fuhrparkRepository.protokollAnlegen;
+
+async function protokollZuordnungFolgen(neu, p) {
+  const plan = protokollZuordnungsPlan(neu);
+  let vonName = plan.vorher;
+  let zweitGrund = null;
+  try {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const offen = (S.zuordnungen || []).find((z) => z.fahrzeugId === neu.fahrzeugId && !z.bis);
+    if (plan.vorher && offen && offen.mitarbeiterId === plan.vorher && clean(offen.mitarbeiterName)) vonName = clean(offen.mitarbeiterName);
+    // R33 · 27.10 : la remise des clés ne bloque jamais — le motif du second
+    // véhicule s'écrit tout seul, comme le PV le faisait.
+    if (plan.schritt === "zuordnen" && fahrzeugAndersBesetzt(S, neu.fahrzeugId, plan.ziel))
+      zweitGrund = `Übergabe per Protokoll ${berlinDatum(neu.ts || new Date().toISOString())}`;
+  } catch { /* une lecture muette ne change pas le plan : la porte relira */ }
+  const basis = { protokollId: neu.id, fahrzeugId: neu.fahrzeugId, kennzeichen: neu.kennzeichen,
+    von: plan.vorher, vonName, an: plan.ziel, anName: plan.ziel ? (neu.maName || null) : null };
+  if (plan.schritt === "unveraendert") return { ...basis, status: "unveraendert" };
+  const offenBleibt = async (status, fehler) => {
+    const z = { ...basis, ...(plan.schritt === "ohne_mitarbeiter" ? { anName: neu.maName || null } : {}), status, fehler };
+    const m = protokollZuordnungMeldung(z);
+    await spure({ aktion: "zuordnung_nach_protokoll_offen", ref: neu.fahrzeugId, akteur: neu.wer || null,
+      vorher: vonName || null, nachher: z.anName || null,
+      details: { protokollId: neu.id, kennzeichen: neu.kennzeichen, art: neu.art, status, grund: fehler || null } });
+    fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: "hoch",
+      titel: "Zuordnung nach Protokoll offen", text: m ? m.text : `${neu.kennzeichen} — ${fehler || status}`,
+      id: `fz-protokoll-zuordnung:${neu.id}`, ziel: { view: "fzzuord" } });
+    return z;
+  };
+  if (plan.schritt === "ohne_mitarbeiter")
+    return offenBleibt("ohne_mitarbeiter", "Mitarbeiter nicht in der Liste");
+  // LE DROIT EST CELUI DE `zuordnen`, jugé PAR `zuordnen` (sa `torWache`, puis
+  // `fuhrparkRechtFehler`) : on lui passe le rôle de l'écran tel quel. Une
+  // seule exception, et c'est celle de la garde de porte elle-même
+  // (torwache.js : « mitarbeiter N'EST PAS UN PROFIL ») : le Mitarbeiter qui
+  // signe SA remise ou SA restitution au QR (Wortlaut n°5, self-service) n'a
+  // pas de profil Dispo à juger — sa signature, déjà gardée par Q58 dans
+  // `protokollAnlegen`, est l'autorisation. Son rôle ne part donc pas.
+  const rolle = p && istProfil(clean(p.rolle)) ? clean(p.rolle) : null;
+  try {
+    await fuhrparkRepository.zuordnen({ fahrzeugId: neu.fahrzeugId, mitarbeiterId: plan.ziel,
+      mitarbeiterName: plan.ziel ? (neu.maName || null) : null, akteur: neu.wer || null,
+      erwartetMaId: plan.vorher, rolle, schreibRechte: (p && p.schreibRechte) ?? null,
+      ...(zweitGrund ? { grund: zweitGrund } : {}), protokollId: neu.id });
+  } catch (e) {
+    const msg = String((e && e.message) || e || "Nicht gespeichert");
+    const recht = /^Kein Schreibrecht|^Keine Berechtigung/.test(msg);
+    return offenBleibt(recht ? "kein_recht" : "fehlgeschlagen", msg);
+  }
+  return { ...basis, status: plan.ziel ? "zugeordnet" : "freigegeben" };
+}
+
+fuhrparkRepository.protokollAnlegen = async function protokollAnlegen(p) {
+  const neu = await _protokollNurPiece(p);
+  const zuordnung = await protokollZuordnungFolgen(neu, p);
+  return { ...neu, zuordnung };
+};
 
 // ============================================================
 //  Seed DÉMO — 4 véhicules cohérents avec les Anfragen seedées du
