@@ -23,11 +23,11 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben } from "./verlaufTabelle.js";
-import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
+import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -430,28 +430,54 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   const ets = ts || new Date().toISOString();
   const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets };
   const kvLauf = () => logEreignisKv(e);
-  const modusJetzt = verlaufModus();
-  if (modusJetzt === "kv") return verlaufGemerkt(e, kvLauf);
   const zurTabelle = (ev) => tabelleAnhaengen(ev);
-  if (modusJetzt === "dual" && !verlaufNurEinfuegen()) {   // K4-KOLL-EVENTLOG (30.10) : 'dual' + read_from["verlauf:kv"]="aus" → l'insert seul, comme 'tables' (plus d'écriture entière de state:eventlog, cause des collisions)
-    return verlaufGemerkt(e, async () => {
-      const ev = await kvLauf();
-      zurTabelle(ev).catch((err) => console.warn("[verlauf] copie en table non écrite (dual)", err));
-      return ev;
-    });
-  }
-  return verlaufGemerkt(e, async () => {
+  const dualLauf = async () => {
+    const ev = await kvLauf();
+    zurTabelle(ev).catch((err) => console.warn("[verlauf] copie en table non écrite (dual)", err));
+    return ev;
+  };
+  // `nurKvWennFehlt` : en 'tables' (r35, Entscheid a) seule une porte ABSENTE
+  // renvoie au KV ; tout autre refus lève et l'entrée reste dans la file
+  // (verlaufNachholen). Carte inconnue (perf-0311) : tout refus renvoie au KV —
+  // on ne sait pas si la table est la source, et rien ne doit se perdre.
+  const tabelleLauf = (nurKvWennFehlt = true) => async () => {
     const ev = eintragBauen(e);
     try {
       await zurTabelle(ev);
       try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
       return ev;
-    } catch (err) {   // r35 (27.10.2026, Entscheid a) : en 'tables' le KV du journal ne se relit plus — seule une porte ABSENTE (client en avance sur la migration) y renvoie ; tout autre refus lève et l'entrée reste dans la file (verlaufNachholen)
-      if (!tabelleFehlt(err)) throw err; console.warn("[verlauf] la porte du journal manque — l'entrée part au KV", err);
+    } catch (err) {
+      if (nurKvWennFehlt && !tabelleFehlt(err)) throw err; console.warn("[verlauf] la porte du journal manque — l'entrée part au KV", err);
       return kvLauf();
     }
-  });
+  };
+  const wegFuer = (m) => m === "kv" ? kvLauf
+    : (m === "dual" && !verlaufNurEinfuegen()) ? dualLauf   // K4-KOLL-EVENTLOG (30.10) : 'dual' + read_from["verlauf:kv"]="aus" → l'insert seul, comme 'tables' (plus d'écriture entière de state:eventlog, cause des collisions)
+      : tabelleLauf(true);
+  const modusJetzt = verlaufModus();
+  // perf-0311 (03.11.2026) — LA CARTE PAS ENCORE LUE N'EST PAS « kv ». Au
+  // démarrage (avant la réponse de app_config) ou après une relecture tombée,
+  // `verlaufModus` rendait « kv » faute de carte : la trace partait alors au KV
+  // entier (state:eventlog, tranches, archive, compteurs — ~40 déclencheurs
+  // app_state à chaque fois), et pas à la table qui fait foi. Mesuré en Prod :
+  // tranches d'archive écrites le 01.11 et le 02.11 sous verlauf:kv = aus, 125
+  // entrées présentes au KV seulement. Sans carte : la DERNIÈRE carte lue si
+  // elle existe ; sinon la table d'abord (elle fait foi en 'dual' comme en
+  // 'tables'), et le KV en repli sur tout refus — rien ne se perd. Pas
+  // d'attente : la trace ne prend pas de retard sur le geste.
+  if (modusJetzt === "kv" && !DEMO && istTeamModus() && karteAussteht()) {
+    const k = letzteKarte();
+    const m = !k ? null : (k.verlauf === "tables" || k.verlauf === "dual") ? k.verlauf : "kv";
+    if (m === "kv") return verlaufGemerkt(e, kvLauf);
+    if (m === "dual" && k["verlauf:kv"] !== "aus" && k["schreib_zeile.eventlog"] !== "ein") return verlaufGemerkt(e, dualLauf);
+    return verlaufGemerkt(e, tabelleLauf(m === "tables"));
+  }
+  return verlaufGemerkt(e, wegFuer(modusJetzt));
 }
+
+/** perf-0311 : une lecture de la carte est lancée et rien n'est encore là (un module simulé sans cette porte = non). */
+function karteAussteht() { try { return !!konfigAusstehend(); } catch { return false; } }
+function letzteKarte() { try { const k = konfigZuletzt(); return k && typeof k === "object" ? k : null; } catch { return null; } }
 
 /** L'entrée telle que le journal la porte (mêmes champs dans les deux formes). */
 function eintragBauen({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
@@ -493,6 +519,10 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
     //  fera au premier acte en ligne. Même garde, mêmes mots que l'archive.
     // ============================================================
     const altes = Array.isArray(log) ? log : [];
+    // perf-0311 : la MÊME entrée (même id, frappée avant la file) déjà dans la
+    // tranche du jour — un rejeu de la file hors ligne pendant que l'original
+    // est en route — ne réécrit rien, comme verlauf_anhaengen côté table.
+    if (altes.some((x) => x && x.id === ev.id)) return ev;
     // LE COMPTEUR SE LIT AVANT LA ROTATION, et l'ordre n'est pas un détail :
     // quand il n'a jamais été écrit, il se SÈME par une lecture des tranches ;
     // lu après la rotation, il compterait deux fois ce que la rotation vient
@@ -518,7 +548,11 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
         gelesenLive.set(k, Array.isArray(s) ? s : []);
       }
       if (frischLive) {
-        for (const [k, dazu] of nachLiveTag) await sSet(k, [...gelesenLive.get(k), ...dazu]);
+        for (const [k, dazu] of nachLiveTag) {   // perf-0311 : rien de neu → pas de réécriture
+          const da = new Set(gelesenLive.get(k).map((x) => x && x.id).filter(Boolean));
+          const neuDazu = dazu.filter((x) => !(x && x.id && da.has(x.id)));
+          if (neuDazu.length) await sSet(k, [...gelesenLive.get(k), ...neuDazu]);
+        }
         gedreht = true;
       }
     }
@@ -707,8 +741,11 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       const tage = [...nachTag.keys()];
       const letzte = tage[tage.length - 1];
       for (const k of tage) {
-        const dazu = k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k);
-        await sSet(k, [...gelesen.get(k), ...dazu]);
+        // perf-0311 : une tranche ne se réécrit que si elle CHANGE — une entrée
+        // déjà archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois.
+        const da = new Set(gelesen.get(k).map((x) => x && x.id).filter(Boolean));
+        const dazu = (k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k)).filter((x) => !(x && x.id && da.has(x.id)));
+        if (dazu.length) await sSet(k, [...gelesen.get(k), ...dazu]);
       }
       // Le compteur suit. Inconnu, il reste inconnu : le réécrire avec un
       // chiffre deviné ferait mentir la seule source du seuil.
