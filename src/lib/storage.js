@@ -422,14 +422,14 @@ function versionAusLesung(key,r,losAm,losZ){
 //  lecture GROUPÉE (`sGetViele` : démarrage, filet `leseBuendel`) applique la
 //  même règle — elle relisait ces valeurs en entier à chaque passe.
 // ============================================================
-const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2","state:dokumente","state:material","app:stammdaten","state:personalakte"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas) · K3-FIX-W1C-VERSIONEN (30.10.2026, Audit « Muster A ») : + dokumente (4,4–11,9 Mo, relu à chaque signature), material, stammdaten, personalakte — `dokument_setzen` et `dokumente_entfernen` montent version et heure
+const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2","state:dokumente","state:material","app:stammdaten","state:personalakte","state:lohnsaetze"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas) · K3-FIX-W1C-VERSIONEN (30.10.2026, Audit « Muster A ») : + dokumente (4,4–11,9 Mo, relu à chaque signature), material, stammdaten, personalakte — `dokument_setzen` et `dokumente_entfernen` montent version et heure
 const geprueftWerte=new Map();
-function versionWertMerken(key,r,stand){
-  if(!VERSIONS_GEPRUEFT.has(key))return;
-  if(r&&r.am&&stand&&stand.da&&stand.v!=null)geprueftWerte.set(key,{v:stand.v,am:r.am,raw:r.value});else geprueftWerte.delete(key);}
+function versionWertMerken(key,r,stand,ab){
+  if(!VERSIONS_GEPRUEFT.has(key))return;   // PERF-0311 ② (03.11) : + `ab` (départ de la lecture) et le compte — la copie sert sans aller-retour tant que la Echtzeit n'a rien dit de la clé (gleicheVersion) ; sans `am` (part du MA, porte des tables) elle ne sert QUE par ce chemin
+  if(r&&typeof r.value==="string"&&stand&&stand.da&&stand.v!=null&&stand.v===r.version)geprueftWerte.set(key,{v:stand.v,am:r.am||null,raw:r.value,ab:Number.isFinite(ab)?ab:0,konto:kontoJetzt(),nurFrisch:!r.am});else geprueftWerte.delete(key);}
 async function gleicheVersion(key){
   const g=geprueftWerte.get(key);if(!g)return undefined;
-  const vorher=versionen.get(key);if(!vorher||vorher.v!==g.v){geprueftWerte.delete(key);return undefined;}const k=await sKopf(key);   // W1-c : eigene Schreibung (Version schon anders) → kein Kopf-Rundweg, gleich die volle Lesung
+  const vorher=versionen.get(key);if(!vorher||vorher.v!==g.v){geprueftWerte.delete(key);return undefined;}if(echtzeitStill(key,g)){try{return JSON.parse(g.raw);}catch{geprueftWerte.delete(key);return undefined;}}if(g.nurFrisch||!g.am){geprueftWerte.delete(key);return undefined;}const kopfAb=Date.now();const k=await sKopf(key);if(k&&k.da&&k.v===g.v&&k.am===g.am)g.ab=kopfAb;   // PERF-0311 ② : la Echtzeit muette depuis la dernière confirmation (≤ FRISCH_MS) → la copie, sans tête ; la tête confirmée repousse la confirmation   // W1-c : eigene Schreibung (Version schon anders) → kein Kopf-Rundweg, gleich die volle Lesung
   const bekannt=versionen.get(key);
   if(!k||!k.da||k.v==null||k.v!==g.v||k.am!==g.am||!bekannt||bekannt.v!==g.v){geprueftWerte.delete(key);return undefined;}
   try{return JSON.parse(g.raw);}catch{geprueftWerte.delete(key);return undefined;}}
@@ -465,7 +465,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
       const wartend=ausstandWert(key);
       if(wartend!=null)return zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);
-      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
+      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
       geprueftWerte.delete(key);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
@@ -525,7 +525,7 @@ export async function sGetViele(rohKeys,fb){
       if(frisch)nachKollision.delete(key);
       const wartend=ausstandWert(key);
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
-      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
+      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);aus[k]=repliKopie(fb);});
   }}}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
 // ============================================================
@@ -760,7 +760,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 const schreibSchlangen=new Map();async function dokumenteNachspielen(key,json,erw,fb){const kol=(id)=>{const k=new Error(id?"Kollision: Dokument "+id+" wurde inzwischen von jemand anderem geändert — die wartende Änderung wurde NICHT darübergeschrieben":"Kollision: "+key);k.kollision=true;if(id)k.ficheKonflikt=id;return k;};let liste;try{liste=JSON.parse(json);}catch{liste=null;}if(!Array.isArray(liste))throw kol();const eigen=fb&&Array.isArray(fb.e)&&fb.e.length?new Set(fb.e.map(String)):null,basis=eigen&&fb.b&&typeof fb.b==="object"?fb.b:null,hat=(o,id)=>!!o&&Object.prototype.hasOwnProperty.call(o,id),wz=(d)=>String((d&&(d.wurzel||d.id))||""),geschrieben=new Set();let fiche=false;for(let runde=0;;runde++){const frisch=await window.storage.get(key,true);let server;try{server=frisch&&frisch.value!=null?JSON.parse(frisch.value):[];}catch{throw kol();}if(!Array.isArray(server))server=[];const da=new Map(server.filter((d)=>d&&d.id).map((d)=>[d.id,JSON.stringify(d)]));const bewegt=!!(erw&&erw.v!=null&&frisch&&frisch.version!=null&&frisch.version!==erw.v);let v=frisch?frisch.version:null,offen=false,nochmal=false;if(bewegt)fiche=true;for(const d of liste){if(!d||typeof d!=="object"||!d.id||geschrieben.has(d.id)||da.get(d.id)===JSON.stringify(d))continue;if(!bewegt){const r=await window.storage.dokSetzen(key,d,v);if(!r||!r.ok)throw kol();v=r.version;geschrieben.add(d.id);if(r.cas==="fiche")fiche=true;continue;}if(eigen&&!eigen.has(String(d.id)))continue;if(hat(basis,d.id)){const w=wz(d);if((da.has(d.id)?da.get(d.id):null)!==basis[d.id]||server.some((x)=>x&&x.id&&wz(x)===w&&!geschrieben.has(x.id)&&(!hat(basis,x.id)||da.get(x.id)!==basis[x.id])))throw kol(d.id);const r=await window.storage.dokSetzen(key,d,v);if(r&&r.ok){v=r.version;geschrieben.add(d.id);continue;}if(r&&r.grund==="kollision"&&runde<NACHSPIEL_RUNDEN){nochmal=true;break;}throw kol(d.id);}let r=null;for(let i=0;i<NACHSPIEL_RUNDEN&&!(r&&r.ok);i++){r=await window.storage.dokSetzen(key,d,erw.v);if(!r||r.grund!=="kollision")break;}if(r&&r.ok){v=r.version;geschrieben.add(d.id);continue;}if(!r||r.grund!=="kollision")throw kol();if(eigen)throw kol(d.id);offen=true;}if(nochmal)continue;if(offen)throw kol();return fiche?{version:v,cas:"fiche"}:{version:v};}}const NACHSPIEL_RUNDEN=3;function ficheBasisVorher(key){if(!SCHRUMPF_SCHLUESSEL.test(key))return undefined;const alt=ausstandLesen()[key];return alt?(alt.fb||null):undefined;}function ficheBasisMerken(key,teil,fbAlt){if(!SCHRUMPF_SCHLUESSEL.test(key)||fbAlt===null)return;const o=ausstandLesen();if(!o[key])return;const id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!id){if(o[key].fb){const n={...o[key]};delete n.fb;ausstandSchreiben({...o,[key]:n});}return;}const fb={e:[...new Set([...(fbAlt&&Array.isArray(fbAlt.e)?fbAlt.e:[]),id])]};if(fbAlt&&fbAlt.b&&typeof fbAlt.b==="object")fb.b=fbAlt.b;ausstandSchreiben({...o,[key]:{...o[key],fb}});}function ficheBasisNachtragen(key,teil){const o=ausstandLesen(),fb=o[key]&&o[key].fb,id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!SCHRUMPF_SCHLUESSEL.test(key)||!fb||!Array.isArray(fb.e)||!id||!fb.e.includes(id)||(fb.b&&Object.prototype.hasOwnProperty.call(fb.b,id)))return;let l;try{l=JSON.parse(localStorage.getItem("spiegel:"+key)||"null");}catch{l=null;}if(!Array.isArray(l))return;const b={...(fb.b||{})},w=String(teil.dok.wurzel||id);for(const x of l)if(x&&x.id&&(x.id===id||String(x.wurzel||x.id)===w)&&!Object.prototype.hasOwnProperty.call(b,x.id))b[x.id]=JSON.stringify(x);if(!Object.prototype.hasOwnProperty.call(b,id))b[id]=null;ausstandSchreiben({...o,[key]:{...o[key],fb:{...fb,b}}});}export async function sEntfernen(rohKey,ids){const key=echteKey(rohKey);if(!SCHRUMPF_SCHLUESSEL.test(key))throw new Error("sEntfernen: "+key);const weg=[...new Set((ids||[]).filter(Boolean))];if(!weg.length)return{ok:true,entfernt:[]};if(DEMO||!istTeamModus()||typeof window.storage.entfernen!=="function"){const alt=await sGet(key,[]);await sSet(key,(Array.isArray(alt)?alt:[]).filter((d)=>!(d&&weg.includes(d.id))));return{ok:true,entfernt:weg};}return seriellSchreiben(key,async()=>{let r=null;for(let i=0;i<2&&!(r&&r.ok);i++){await sGet(key,[]);r=await window.storage.entfernen(key,weg,versionen.get(key));if(r&&r.grund==="kollision")kollisionMerken(key);versionen.delete(key);}await sGet(key,[]);meldeSchreiben(key);if(!r||!r.ok){const k=new Error("Kollision: "+key);k.kollision=true;throw k;}return r;});}   // EXT-19 (3.5.2) : LA GESTE DE SUPPRESSION — seule porte qui retire des fiches de state:dokumente (RPC dokumente_entfernen, ids nommés) . La liste est relue ensuite. Les gestes qui l'emploient : lib/dokument/loeschGeste.js. dokumenteNachspielen : le rejeu de la file pour state:dokumente — FICHE PAR FICHE (dokument_setzen), les fiches qui diffèrent du serveur ; jamais la liste entière, jamais un retrait
 function seriellSchreiben(key,fn){
   const vorher=schreibSchlangen.get(key)||Promise.resolve();
-  const starten=()=>mitSchreibFrist(fn(),key),lauf=vorher.then(starten,starten);   // un échec précédent ne bloque jamais la file ; la BORNE est en fin de fichier
+  const starten=()=>mitKvSperre("josan-kv:"+key,()=>mitSchreibFrist(fn(),key)),lauf=vorher.then(starten,starten);   // PERF-0311 Zusatz ② : le même ordre entre les onglets (lib/kvSperre.js)   // un échec précédent ne bloque jamais la file ; la BORNE est en fin de fichier
   // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet non
   // capturé remonterait à chaque maillon suivant (même doctrine que sSeriell).
   schreibSchlangen.set(key,lauf.then(()=>{},()=>{}));
@@ -1435,7 +1435,7 @@ async function ausstandSendenIntern(){
   const konto=kontoAngleichen();
   const o=ausstandLesen();
   const keys=Object.keys(o);
-  if(!keys.length)return{gesendet:0,offen:0};
+  if(!keys.length)return{gesendet:0,offen:0};if(keys.some(istEventlogFamilie))await eventlogTuerLaden();   // PERF-0311 Zusatz ⑤ : la porte du journal posée AVANT le rejeu (verlauf = tables : vers verlauf_anhaengen, jamais vers le KV)
   let gesendet=0,zurueckgehalten=0,fremd=0;
   // Ronde ABC — CE QUI A COUPE LE REJEU, retenu ici et dit APRES la boucle.
   let abbruch=null;
@@ -1479,7 +1479,7 @@ async function ausstandSendenIntern(){
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
     if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
-    try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=f;continue;}}   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
+    try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
       // (supabase.js l.113) : l'envoi retombait sur l'`upsert` INCONDITIONNEL
@@ -1680,7 +1680,7 @@ async function mitWiederholung(key,fn,versuche=KOLLISION_VERSUCHE){   // R3.4 : 
 }
 const schlangen=new Map();
 export function sSeriell(key,fn){const versuche=arguments[2];   // R3.4 : 3e argument facultatif, le nombre d'essais du magasin (seriellesRepository `versuche`)
-  const lauf1=()=>mitWiederholung(key,fn,versuche);
+  const lauf1=()=>mitKvSperre("josan-kv-geste:"+key,()=>mitWiederholung(key,fn,versuche));   // PERF-0311 Zusatz ② : le geste entier, un onglet à la fois
   const vorher=schlangen.get(key)||Promise.resolve();
   const lauf=vorher.then(lauf1,lauf1); // un échec précédent ne bloque jamais la file
   // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet
@@ -2615,7 +2615,7 @@ let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schrei
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
+import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 async function quittungErledigt(key,e){
   if(!schreibQuittungAn()||!e||!e.intent||typeof window==="undefined"||!window.storage||typeof window.storage.quittung!=="function")return false;
   let q;try{q=await window.storage.quittung(e.intent);}catch{return false;}
@@ -2887,3 +2887,37 @@ function zeileBasisAusVerlauf(key,st,val){try{
 }catch{return null;}}
 export function _zeileFensterFuerBank(ms){/* banc : le temps passe */for(const h of ZEILE_VERLAUF.values())for(const e of h.rows.values())if(e.wechsel)e.wechsel-=ms;}
 export function _zeileStandFuerBank(key){/* banc (r363.7.1, LOW 4) : lecture seule de la base de ligne */return ZEILE_STAND.get(key);}
+// ============================================================
+//  03.11.2026 · PERF-0311 ② — CE QUI EST FRAIS NE SE RELIT PAS AVANT CHAQUE GESTE.
+//  Kraftstoff relisait `state:fuelreq` (et le Fuhrpark, conf, conf2) avant chaque geste, juste après que l'écran les
+//  avait lus ; chez le Mitarbeiter, c'est `app_state_eigen_lesen` (Prod : 31 720 appels, 159 ms) à chaque fois.
+//  La copie de VERSIONS_GEPRUEFT sert SANS aller-retour seulement si TOUT tient : même compte, lue ou confirmée par la
+//  tête il y a moins de FRISCH_MS, la version connue pour le CAS est la sienne, rien en file ni en vol, pas de
+//  collision, et l'hôte atteste que son canal temps réel (app_state_signal) est vivant depuis AVANT la confirmation
+//  sans aucun changement de la clé depuis (`window.storage.stillSeit`). Sinon : la tête, ou la lecture, comme avant.
+//  Le CAS ne bouge pas : l'écriture part de la version connue ; une écriture d'ailleurs que la Echtzeit n'a pas
+//  encore dite fait refuser le CAS — la collision oublie la version, et le rejeu relit en entier.
+// ============================================================
+const FRISCH_MS=15000;
+function echtzeitStill(key,g){
+  if(!g||!Number.isFinite(g.ab)||g.ab<=0||Date.now()-g.ab>FRISCH_MS||g.konto!==kontoJetzt())return false;
+  if(ausstandWert(key)!=null||ausstandHat(key)||nachKollision.has(key)||memUnsicher.has(key))return false;
+  const s=typeof window!=="undefined"?window.storage:null;
+  try{return !!(s&&typeof s.stillSeit==="function"&&s.stillSeit(key,g.ab)===true);}catch{return false;}
+}
+// ============================================================
+//  03.11.2026 · PERF-0311 Zusatz ⑤ — LA FILE NE RENVOIE PLUS LE JOURNAL AU KV
+//  QUAND IL VIT EN TABLES.
+//  Une écriture de state:eventlog* mise en file AVANT le passage à
+//  `read_from.verlauf = "tables"` repartait par `window.storage.set` vers le
+//  KV. La porte de la famille (lib/verlauf.js, zeilenTuerSetzen « eventlog »)
+//  s'ouvre désormais aussi en « tables » (lib/verlaufTabelle.js
+//  verlaufZeileSchreiben) : les entrées partent par `verlauf_anhaengen`
+//  (idempotent par l'id : une entrée déjà là compte « bereits », rien n'est
+//  doublé ni perdu), le compteur et ce qui n'est pas une liste sortent de la
+//  file sans toucher le KV. Il suffit que la porte soit POSÉE quand la file
+//  repart : `verlauf.js` est chargé ici, à la demande (pas d'import statique,
+//  cycle n°98), seulement si la file porte une clé de la famille.
+// ============================================================
+function istEventlogFamilie(k){return /^(demo:)?state:eventlog(_|$)/.test(String(k||""));}
+async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){console.warn("[storage] verlauf.js nicht ladbar — die Warteschlange des Journals wartet",e);}}

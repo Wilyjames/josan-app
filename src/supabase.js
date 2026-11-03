@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js"; import { intentFuer } from
 import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
-import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
+import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js";
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
@@ -57,7 +57,7 @@ if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(welt.url, welt.key);
+export const supabase = createClient(welt.url, welt.key, { global: { fetch: ohneSitzungFetch(() => globalThis.fetch) } }); import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js";   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
 // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
 // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
 // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
@@ -88,7 +88,7 @@ if (typeof window !== "undefined")
 let versionSpalteDa = null;   // null = pas encore su, true/false = constaté
 // Wortlaut 531 : le canal temps réel unique et ses abonnés (voir `subscribe`).
 let echtzeitKanal = null;
-const echtzeitHoerer = new Set();
+const echtzeitHoerer = new Set(); const echtzeitZuletzt = new Map();   // PERF-0311 ② : l'heure du dernier changement annoncé par clé (stillSeit, fin du fichier)
 
 const OHNE_SPALTE = (e) =>
   !!e && /column .*version.* does not exist|42703/i.test(e.message || e.code || "");
@@ -416,10 +416,10 @@ const SUPABASE_SPEICHER = {
       if (error) versionSpalteDa = false;
     }
 
+    if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler); if (ohne) return ohne; }   // 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
     const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
-    if (error) throw mitStatus(error, status);
-    return { version: null };
+    if (error) throw mitStatus(error, status); return { version: null };
   },
   // ----------------------------------------------------------
   //  n°339 — LA PORTE DE SORTIE D'UNE SESSION MORTE.
@@ -521,7 +521,7 @@ const SUPABASE_SPEICHER = {
                 || (payload && payload.old && payload.old.key) || null,
               eventType: payload && payload.eventType,
             };
-            for (const h of [...echtzeitHoerer]) {
+            if (change.key) echtzeitZuletzt.set(change.key, Date.now()); for (const h of [...echtzeitHoerer]) {
               try { h(change); } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
             }
           }
@@ -697,7 +697,29 @@ SUPABASE_SPEICHER.getBereich = async function getBereich(praefix, von, bis) {
 SUPABASE_SPEICHER.SEITE_MIN = 1000;
 SUPABASE_SPEICHER.SEITEN_MAX = 50;
 SUPABASE_SPEICHER.JETONS_MAX = 40;
-const seiteLesen = async ({ praefix, von = null, bis = null, nach = null, muster = null }) => {
+// 03.11.2026 · PERF-0311 ① — la page passe par app_state_praefix_lesen (D01) : `like` n'est pas leakproof, la RLS
+// (app_state_lesbar) tombait sur TOUTE la table avant lui (Prod, chefin : Seq Scan 442 ms ; par la RPC, bornes ~>=~/~<~
+// sur l'index : 26,7 ms). `nach` et `muster` filtrent la sortie de la RPC (même RLS, SECURITY INVOKER : mêmes lignes).
+// La plage `von/bis` reste en REST (text_ge/text_le sont leakproof). RPC absente (PGRST202/42883/404) : le `like` d'avant.
+let praefixSeiteTuerFehlt = false;
+const seiteLesen = async (auftrag) => {
+  const { praefix, von = null, bis = null, nach = null, muster = null } = auftrag;
+  if ((von == null || bis == null) && !praefixSeiteTuerFehlt && typeof supabase.rpc === "function") {
+    let q = supabase.rpc("app_state_praefix_lesen", { p_praefix: praefix, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX });
+    if (nach != null) q = q.gt("key", nach);
+    if (muster) q = q.filter("value", "match", muster);
+    const { data, error, status } = await q.order("key", { ascending: true }).limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+    if (!error) {
+      const roh = Array.isArray(data) ? data : [];
+      return { zeilen: roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix)),
+        gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };
+    }
+    if (error.code === "PGRST202" || error.code === "42883" || status === 404) praefixSeiteTuerFehlt = true;
+    else throw mitStatus(error, status);
+  }
+  return seiteLesenLike(auftrag);
+};
+const seiteLesenLike = async ({ praefix, von = null, bis = null, nach = null, muster = null }) => {
   let q = supabase.from("app_state").select("key,value");
   q = von != null && bis != null
     ? q.gte("key", praefix + von).lte("key", praefix + bis)
@@ -841,7 +863,7 @@ SUPABASE_SPEICHER._dokTeilFuerBank = () => { dokTeilTuerFehlt = false; };   // p
 //  montrer) pendant la session reste lue depuis le tampon jusqu'au
 //  rechargement — le client ne supprime jamais de ligne app_state.
 // ============================================================
-const PUFFER_MIN = 2048;
+const PUFFER_MIN = 256;   // PERF-0311 ② (03.11.2026) : 2048 → 256 — la lecture conditionnelle vaut pour presque toute clé (en dessous, rien à gagner) ; 685 k lectures pleines `key=eq` relevées en Prod
 const lesePuffer = new Map();
 let lesePufferKonto;
 const puffer = () => { if (lesePufferKonto !== aktuellesKonto) { lesePuffer.clear(); lesePufferKonto = aktuellesKonto; } return lesePuffer; };
@@ -887,15 +909,15 @@ async function pufferGet(key, frisch, opts) {
   const alt = p.get(key);
   if (alt && pufferbar(key)) {
     const { data, error, status } = await mitAbbruch(supabase
-      .from("app_state").select("value,version").eq("key", key).neq("version", alt.version), opts && opts.signal).maybeSingle();
+      .from("app_state").select("value,version,updated_at").eq("key", key).neq("version", alt.version), opts && opts.signal).maybeSingle();
     if (error) throw mitStatus(error, status);
-    if (!data) return { value: alt.value, version: alt.version, da: true };
-    if (typeof data.value === "string" && data.value.length >= PUFFER_MIN && data.version != null) p.set(key, { value: data.value, version: data.version });
+    if (!data) return { value: alt.value, version: alt.version, am: alt.am || null, da: true };   // PERF-0311 ② : `am` voyage aussi depuis le tampon — sans lui, sGet (VERSIONS_GEPRUEFT) oubliait sa copie et ne revenait plus jamais à la tête seule
+    if (typeof data.value === "string" && data.value.length >= PUFFER_MIN && data.version != null) p.set(key, { value: data.value, version: data.version, am: data.updated_at || null });
     else p.delete(key);
-    return { value: data.value, version: data.version, da: true };
+    return { value: data.value, version: data.version, am: data.updated_at || null, da: true };
   }
   const r = await vollGet.call(this, key, frisch, opts);
-  if (r && r.da && r.version != null && typeof r.value === "string" && r.value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value: r.value, version: r.version });
+  if (r && r.da && r.version != null && typeof r.value === "string" && r.value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value: r.value, version: r.version, am: r.am || null });
   else p.delete(key);
   return r;
 }
@@ -1051,3 +1073,59 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
 // (avec schreib_zeile.<d>) → la porte kv_zeilen_lesen (20261101570000) ; réponse « blob », porte absente, réseau : le chemin
 // d'aujourd'hui (lib/liesZeile.js). La part du Mitarbeiter ne passe jamais par les lignes ; la base du CAS je Eintrag est notée.
 import("./lib/liesZeile.js").then((m) => { if (typeof SUPABASE_SPEICHER.get === "function") m.zeilenLesenUmhuellen(SUPABASE_SPEICHER, { rpc: (n, a) => supabase.rpc(n, a), eigen: (k) => eigenGelesen.hat(aktuellesKonto, k), nachLesen: (k, r) => { if (eintragSpecFuer(k)) eintragBasisMerken(k, r); } }); }).catch((e) => console.warn("[lies-zeile] lib/liesZeile.js nicht ladbar — alles liest den Blob, wie heute", e));
+
+// ============================================================
+//  03.11.2026 · PERF-0311 ② — LA ECHTZEIT ATTESTE CE QUI N'A PAS BOUGÉ.
+//  `stillSeit(key, ab)` : vrai seulement si le canal app_state_rt est ouvert
+//  ET vivant (SUBSCRIBED) depuis avant `ab`, et qu'aucun changement de `key`
+//  n'est arrivé depuis `ab`. Lu par lib/storage.js#echtzeitStill pour servir
+//  une copie confirmée il y a moins de 15 s sans aller-retour. Un canal fermé,
+//  refusé, rouvert après `ab` ou jamais ouvert : faux — on relit comme avant.
+// ============================================================
+SUPABASE_SPEICHER.stillSeit = function stillSeit(key, ab) {
+  if (!echtzeitKanal || !Number.isFinite(ab)) return false;
+  let z = null; try { z = kanalZustand("app_state_rt"); } catch { return false; }
+  if (!z || z.status !== "SUBSCRIBED" || !z.seit || !(Date.parse(z.seit) <= ab)) return false;
+  const zuletzt = echtzeitZuletzt.get(key);
+  return !(zuletzt >= ab);
+};
+/** Banc : la porte paginée comme au premier appel. */
+SUPABASE_SPEICHER._praefixSeiteFuerBank = () => { praefixSeiteTuerFehlt = false; };
+
+// ============================================================
+//  03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) — L'ÉCRITURE SANS
+//  VERSION CONNUE N'ÉCRASE PLUS EN SILENCE.
+//  `set()` retombait sur `upsert` (le dernier qui écrit gagne) dès que
+//  l'appelant n'avait pas de version : clé jamais lue dans cet onglet, lecture
+//  tombée, entrée de file d'avant le 03.09. Désormais : la version est RELUE
+//  (quelques octets), puis
+//   · ligne absente → insert (un autre l'a créée entre-temps : 23505 → collision) ;
+//   · ligne présente → CAS sur la version relue (`version=eq.<v>`, ou
+//     `version=is.null` pour une ligne d'avant la colonne) : deux écrivains
+//     concurrents → un seul passe, l'autre reçoit la collision, que storage.js
+//     traite comme aujourd'hui (oubli de la version, relecture, rejeu de la
+//     mutation par sSeriell, ou retenue en file) ; 0 ligne touchée sur la
+//     version relue = refus de la RLS (lib/nullZeilenRefus.js), comme le CAS.
+//  Rend null quand la base n'a pas la colonne : l'upsert d'avant.
+// ============================================================
+async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler) {
+  const { data: zeile, error: le, status: ls } = await sb.from("app_state").select("version").eq("key", key).maybeSingle();
+  if (le) { if (OHNE_SPALTE(le)) { versionSpalteDa = false; return null; } throw mitStatus(le, ls); }
+  versionSpalteDa = true;
+  if (!zeile) {
+    const { data, error, status } = await sb.from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
+    if (!error) return { version: data && data.length && data[0].version != null ? data[0].version : 1 };
+    if (/duplicate key|23505/i.test(error.message || error.code || "")) { const kol = await kollisionsFehler(key); throw kol; }
+    throw mitStatus(error, status);
+  }
+  const v = zeile.version == null ? null : Number(zeile.version);
+  let q = sb.from("app_state").update({ value, version: (v == null ? 0 : v) + 1, updated_at: jetzt }).eq("key", key);
+  q = v == null ? q.is("version", null) : q.eq("version", v);
+  const { data, error, status } = await q.select("version");
+  if (error) throw mitStatus(error, status);
+  if (data && data.length) return { version: data[0].version };
+  // 0 ligne : version relue de nouveau égale → la RLS a refusé (T6-S) ; sinon un autre est passé : la collision, nommée par `set`
+  let jetztV = null; try { const r = await sb.from("app_state").select("version").eq("key", key).maybeSingle(); jetztV = r && !r.error && r.data ? r.data : null; } catch { jetztV = null; }
+  if (v != null && nullZeilenIstRefus(jetztV, { da: true, v })) throw nurLesenRefus(key);
+  const kol = await kollisionsFehler(key); throw kol;
+}
