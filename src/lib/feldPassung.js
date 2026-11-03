@@ -120,21 +120,48 @@ function leinwandBreite(schrift, cs, text) {
   return b;
 }
 
-/** Passt `text` in die Innenbreite des Felds ? Ohne messbare Breite : ja. */
-export function platzhalterPasst(feld, text) {
-  if (!feld || !text || typeof getComputedStyle !== "function" || typeof document === "undefined") return true;
+// PERF 03.11 (Audit : 34–116 ms je geöffneter Ansicht) — die Schrift eines
+// Felds hängt an seiner Klasse, nicht an seinem Text : `getComputedStyle`
+// (Feld + ::placeholder) wird je Klasse EINMAL gelesen und gepuffert (bei
+// Fenstergröße neu, wegen Media-Queries). Die Innenbreite kommt, wo es geht,
+// aus dem ResizeObserver (`contentRect.width`) — keine Layout-Lesung mehr.
+const SCHRIFTEN = new Map();
+let SCHRIFTEN_WACHE = false;
+function schriftVon(feld) {
+  const klasse = typeof feld.className === "string" && feld.className ? (feld.tagName || "") + "." + feld.className : "";
+  if (klasse && SCHRIFTEN.has(klasse)) return SCHRIFTEN.get(klasse);
   const cs = getComputedStyle(feld);
-  const px = (v) => parseFloat(v) || 0;
-  const innen = feld.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);
-  if (innen <= 0) return true;
   let ps; try { ps = getComputedStyle(feld, "::placeholder"); } catch { ps = null; }
-  const schrift = ps && ps.fontSize ? ps : cs;
-  const lb = leinwandBreite(schrift, cs, text);
+  const q = ps && ps.fontSize ? ps : cs;
+  const s = {
+    font: q.font || cs.font, fontSize: q.fontSize, fontFamily: q.fontFamily, fontWeight: q.fontWeight,
+    fontStyle: q.fontStyle, letterSpacing: q.letterSpacing,
+    padding: (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0),
+  };
+  if (klasse) {
+    if (SCHRIFTEN.size >= 500) SCHRIFTEN.clear();
+    SCHRIFTEN.set(klasse, s);
+    if (!SCHRIFTEN_WACHE && typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      SCHRIFTEN_WACHE = true;
+      window.addEventListener("resize", () => SCHRIFTEN.clear());
+    }
+  }
+  return s;
+}
+
+/** Passt `text` in die Innenbreite des Felds ? Ohne messbare Breite : ja.
+ *  `innenBreite` (optional) : die Inhaltsbreite, schon gemessen (ResizeObserver). */
+export function platzhalterPasst(feld, text, innenBreite) {
+  if (!feld || !text || typeof getComputedStyle !== "function" || typeof document === "undefined") return true;
+  const schrift = schriftVon(feld);
+  const innen = typeof innenBreite === "number" ? innenBreite : feld.clientWidth - schrift.padding;
+  if (innen <= 0) return true;
+  const lb = leinwandBreite(schrift, schrift, text);
   if (lb != null) return !lb || lb <= innen + 1;
   const mass = document.createElement("span");
   mass.setAttribute("aria-hidden", "true");
   mass.style.cssText = "position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0";
-  mass.style.font = schrift.font || cs.font;
+  mass.style.font = schrift.font;
   mass.style.fontSize = schrift.fontSize; mass.style.fontFamily = schrift.fontFamily; mass.style.fontWeight = schrift.fontWeight; mass.style.fontStyle = schrift.fontStyle;
   mass.style.letterSpacing = schrift.letterSpacing;
   mass.textContent = text;
@@ -144,16 +171,21 @@ export function platzhalterPasst(feld, text) {
   return !breite || breite <= innen + 1;
 }
 
-/** [ref, placeholder, title] : der lange Platzhalter, oder die Kurzform, wo er nicht passt. */
+/** [ref, placeholder, title] : der lange Platzhalter, oder die Kurzform, wo er nicht passt.
+ *  PERF 03.11 : gemessen wird NUR im Rückruf des ResizeObserver (er meldet
+ *  sich beim Beobachten ohnehin einmal) — vorher zusätzlich direkt, also
+ *  zweimal je Öffnung, mit erzwungenem Layout. Ohne ResizeObserver : einmal. */
 export function usePasstPlatzhalter(lang, kurz) {
   const [feld, setFeld] = useState(null);
   const [passt, setPasst] = useState(true);
   useEffect(() => {
     if (!feld || !kurz) return undefined;
-    const messen = () => setPasst(platzhalterPasst(feld, lang));
-    messen();
-    if (typeof ResizeObserver !== "function") return undefined;
-    const ro = new ResizeObserver(messen);
+    const messen = (b) => setPasst(platzhalterPasst(feld, lang, b));
+    if (typeof ResizeObserver !== "function") { messen(); return undefined; }
+    const ro = new ResizeObserver((eintraege) => {
+      const e = eintraege && eintraege[eintraege.length - 1];
+      messen(e && e.contentRect ? e.contentRect.width : undefined);
+    });
     ro.observe(feld);
     return () => ro.disconnect();
   }, [feld, lang, kurz]);

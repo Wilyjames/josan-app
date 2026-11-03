@@ -48,6 +48,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { feldStart, feldSchritt, vorschlaegeFiltern, istEinsetzen } from "../lib/geduldigesFeld.js";
+import { useEntwurfSicherung } from "../hooks/useEntwurfSicherung.js";
 
 export default function GeduldigesFeld({
   value,
@@ -61,12 +62,15 @@ export default function GeduldigesFeld({
   listId,
   refusAussen = "",
   ankerName = "",
+  sichern = false,   // PERF 03.11 : envoi aussi au démontage, en arrière-plan et après une pause (hooks/useEntwurfSicherung.js)
+  pauseMs = 0,
   ...rest
 }) {
   const extern = value == null ? "" : String(value);
   const [zustand, setZustand] = useState(() => feldStart(extern));
   const hatFokus = useRef(false);
   const eigeneId = useId();
+  useEntwurfSicherung({ aktiv: !!sichern, zustand, setZustand, pruefen, vorschlaege, onCommit, pauseMs });
   const liste = listId || (vorschlaege.length ? `gf-${eigeneId}` : undefined);
 
   // La valeur venue d'ailleurs n'entre que hors frappe (règle du 24.07).
