@@ -1549,7 +1549,7 @@ let _d9TuerFehlt = false;
 function _d9An(tag) { try { return !_d9TuerFehlt && _d9Modus("planung") === "tables" && _d9SchreibZeile("plan_week") && !_d9TeilGelesen("plan:week:" + tag); } catch { return false; } }   // R12 B2 : NUR in `tables` — en `dual` le KV fait foi, le serveur ne doit pas l'écraser avec les tables
 // Eigen-Schlüssel (plan:week:* steht in kvEigen EIGEN_SCHLUESSEL) : en part gelesen → nie die Tür (Wache wie D5).
 function _d9TeilGelesen(key) { try { const st = typeof window !== "undefined" && window.storage; return !!(st && typeof st.alsTeilGelesen === "function" && st.alsTeilGelesen(key)); } catch { return false; } }
-async function _d9PlanRpc(supabase, args) {
+async function _d9PlanRpc(supabase, args) { const _k0311 = _k0311OhneAenderung(args); if (_k0311) return _k0311;   // KOLLISION 0311 : rien de changé depuis la lecture → aucun appel (fin du fichier)
   if (!_d9An(args && args.p_tag)) return supabase.rpc("plan_woche_schreiben", args);
   const r = await supabase.rpc("plan_woche_schreiben_zeile", args);
   if (r && r.error && (r.error.code === "PGRST202" || r.error.code === "42883" || r.status === 404)) { _d9TuerFehlt = true; return supabase.rpc("plan_woche_schreiben", args); }
@@ -1559,7 +1559,7 @@ function kvVomServerMerken(tag, data) {
   if (data && data.ok === true && data.kv === "server") {
     _d9KvServer.add(tag); _kvOffen.delete(tag);
     try { _d9Absicht("plan:week:" + tag); _d9VersionVergessen("plan:week:" + tag); } catch { /* témoin : la relecture suivante prend la version du serveur */ }
-  } else _d9KvServer.delete(tag);
+  } else if (data && data.ok === true && data.kv === K0311_UNVERAENDERT) _d9KvServer.add(tag); else _d9KvServer.delete(tag);   // KOLLISION 0311 : rien n'est parti, la copie KV n'a rien à suivre
 }
 function kvVomServerNehmen(tag) { return _d9KvServer.delete(tag); }
 /** Banc : la porte comme au premier appel. */
@@ -1593,7 +1593,7 @@ export function _d9PlanFuerBank() { _d9TuerFehlt = false; _d9KvServer.clear(); }
 const _gelesenRoh = new Map();   // tag -> Kästen tels que rendus par le serveur à la dernière lecture/écriture
 function _rohMerken(tag, data) {
   const bl = data && data.woche && Array.isArray(data.woche.blocks) ? data.woche.blocks : null;
-  if (bl && data.gelesen) _gelesenRoh.set(tag, bl); else _gelesenRoh.delete(tag);
+  if (bl && data.gelesen) _gelesenRoh.set(tag, bl); else _gelesenRoh.delete(tag); if (bl && data.gelesen) _k0311Woche.set(tag, data.woche); else _k0311Woche.delete(tag);   // KOLLISION 0311 (fin du fichier)
 }
 function _kanonisch(paket) { return packWeek(unpackWeek(paket)); }
 /** ③ — reprend `funktion` (index 0) et `zweitfunktion` (index 6) du paquet
@@ -1682,3 +1682,39 @@ async function praesenzSchreiben(tag, alt, neu, sz) {
   try { await sSet(praesenzKey(tag), rest); }   // ② aufräumen, tolerant
   catch (e) { if (!e || !e.kollision) console.warn("[planung] Präsenz : Aufräumen abgelaufener Sitzungen verschoben", e); }
 }
+
+// ============================================================
+//  KOLLISION 03.11.2026 — LE DIFF AVANT L'ENVOI.
+//  Audit prod du 01.11. (journal event_log, lecture seule) : 322 écritures
+//  des tables, chacune d'UN Kasten — le serveur ne réécrit pas les Kästen
+//  non touchés (c44f0203c). Il reste l'appel lui-même : une sauvegarde dont
+//  la semaine canonique (kanonischPacken) est EXACTEMENT celle que le serveur
+//  a rendue à la dernière lecture/écriture de cette page ne part plus. Pas
+//  d'appel, pas de verrou de la semaine, pas de kopf réécrit par-dessus celui
+//  d'un collègue, aucune copie KV (rien n'a changé). La réponse est celle du
+//  serveur à la dernière lecture : `ok`, `geschrieben: []`.
+//  Conditions : une lecture des tables existe pour ce tag (`_gelesen` et la
+//  semaine rendue), la sauvegarde porte ces empreintes, et la copie KV n'est
+//  pas en retard (`_kvOffen`). Comparaison sans ordre des clés (jsonb trie
+//  les siennes). Le serveur garde sa propre garde (w1h, cpu_2210, 120600).
+//  Banc : src/__tests__/kollision-0311/plan-diff-vor-dem-senden.test.js
+// ============================================================
+const K0311_UNVERAENDERT = "unveraendert";
+const _k0311Woche = new Map();   // tag -> semaine telle que rendue par le serveur (même moment que _gelesenRoh)
+function _k0311Stabil(x) {
+  if (Array.isArray(x)) return "[" + x.map(_k0311Stabil).join(",") + "]";
+  if (x && typeof x === "object") return "{" + Object.keys(x).filter((k) => x[k] !== undefined).sort().map((k) => JSON.stringify(k) + ":" + _k0311Stabil(x[k])).join(",") + "}";
+  return JSON.stringify(x === undefined ? null : x);
+}
+function _k0311OhneAenderung(args) {
+  try {
+    const tag = args && args.p_tag;
+    const gel = tag ? _gelesen.get(tag) : null;
+    const server = tag ? _k0311Woche.get(tag) : null;
+    if (!gel || !server || !args.p_gelesen || _kvOffen.has(tag)) return null;
+    if (_k0311Stabil(args.p_woche) !== _k0311Stabil(server)) return null;
+    return { data: { ok: true, geschrieben: [], woche: server, gelesen: gel, kv: K0311_UNVERAENDERT }, error: null };
+  } catch { return null; }
+}
+/** Banc : oublie les semaines rendues. */
+export function _k0311FuerBank() { _k0311Woche.clear(); }
