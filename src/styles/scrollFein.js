@@ -93,4 +93,7 @@ export const SCROLL_FEIN_VOILE_CSS = `
 .content .kat-wrap{max-height:none;overflow:visible}
 .content .kat-wrap .kat-liste{max-height:none;overflow:visible;padding-bottom:0;mask-image:none}
 /* ---- fin JOSAN-ASSISTENT · LA PAGE DEFILE DIRECTEMENT ---- */
+/* 03.11.2026 · BESTÄTIGUNGEN › ENTSCHIEDEN : la liste « n/m · Name » de
+   chacun défile dans la hauteur standard des longues listes (EXT-22). */
+.ub-personen{display:flex;flex-direction:column;gap:var(--sp-1);max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:auto;padding-right:var(--sp-1);scrollbar-gutter:stable}
 `;

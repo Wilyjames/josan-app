@@ -777,10 +777,12 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             onClick={() => setNurUnbest((v) => !v)}>
             {nurUnbest ? tt("Alle zeigen") : tt("Nur unbestätigte zeigen")}</button>
         </div>}
-        {(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
+        {/* 03.11.2026 · Inhaber : « il faut pouvoir scroller » — la liste de
+            chacun est une liste longue : elle défile dans sa hauteur standard. */}
+        {personen.length > 0 && <div className="ub-personen" data-anker="bestaetigung.personen">{(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
           <div key={p.schluessel} className="ub-meta">
             <span className={"bst-pill " + (p.n === p.m ? "gruen" : "rot")}>{p.n}/{p.m}</span>
-            {" "}{p.name}</div>))}
+            {" "}{p.name}</div>))}</div>}
         {entschiedene.length ? <div className="ub-hist feed-scroll">
           {entschiedene.map((r) => {
             const ja = r.antwort === "bestaetigt";
