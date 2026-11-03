@@ -136,10 +136,21 @@ describe("K1-FEHLER-EIGEN-VIELE : app_state_eigen_viele_lesen ohne statement tim
     expect(basis.parse, "Basis parste je Zelle").toBeGreaterThan(kopf.zellen.length);
   });
 
-  it("② Kopf mindestens 5× schneller als die Basis (wochen_zellen und viele, MA)", () => {
+  // LOT C (03.11., 20261103172100) : die MA-Sichten (stammdaten, antraege, ln,
+  // Karte) gehen über app_state_ma_schichten_sicht, NICHT mehr über
+  // app_state_ma_wochen_zellen — das Zurücksetzen von wochen_zellen auf die
+  // Basis ändert « viele » nicht mehr ; der Vergleich « viele 5× » misst also
+  // nichts mehr. Geprüft : wochen_zellen 5× (wie vorher), und dass keine
+  // MA-Sicht wochen_zellen ruft (darum hängt « viele » nicht mehr daran) ;
+  // die Zeiten von « viele » stehen im Log, die LOT-C-Bank misst sie gegen
+  // die Fassung vor LOT C (lot-c/eigen-lesen-schnell-pglite).
+  it("② Kopf mindestens 5× schneller als die Basis (wochen_zellen) ; « viele » hängt nicht mehr an wochen_zellen", async () => {
     expect(kopf.zeiten.wochen_zellen * 5).toBeLessThan(basis.zeiten.wochen_zellen);
-    const k = Object.keys(kopf.zeiten).find((x) => x.startsWith("viele mitarbeiter"));
-    expect(kopf.zeiten[k] * 5).toBeLessThan(basis.zeiten[k]);
+    const rufer = (await q(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.proname <> 'app_state_ma_wochen_zellen' and p.prosrc like '%app_state_ma_wochen_zellen%'
+        and p.proname in ('app_state_ma_projektion', 'app_state_ma_stammdaten_sicht', 'app_state_ma_antraege_sicht',
+                          'app_state_ma_ln_sicht', 'app_state_ma_karte_sicht', 'app_state_eigen_viele_lesen', 'app_state_eigen_lesen')`)).map((x) => x.proname);
+    expect(rufer, "MA-Sichten rufen wochen_zellen nicht mehr").toEqual([]);
   });
 
   it("③ ergebnisgleich : dieselben Zellen, dieselben Parts, bytegleich", () => {
