@@ -483,7 +483,8 @@
   "20261102170000",
   "20261102180000",
   "20261102180100",
-  "20261102180200"
+  "20261102180200",
+  "20261103090000"
  ],
  "schema": {
   "constraint": {
@@ -1927,6 +1928,8 @@
    "chat_ungelesen_tabellen(p_konv uuid[])": "f definer=false config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "chatindex_folgen()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "checkin_basis()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
+   "conf2_schicht_ende(p_snap jsonb)": "f definer=false config=search_path=public, pg_temp exec=authenticated,service_role public=false",
+   "conf2_vorbei_garde()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "custom_access_token_hook(event jsonb)": "f definer=false config= exec=service_role public=false",
    "d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)": "f definer=false config=search_path=public, pg_temp exec=service_role public=false",
    "d5_regeln_trg()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
@@ -3754,6 +3757,8 @@
    "chat_ungelesen_tabellen(p_konv uuid[])": "fe7e72c9ea1e9fea5bbbb37653dd8115",
    "chatindex_folgen()": "987706e0b4c8de2468ac3d6ddb8f1a65",
    "checkin_basis()": "76b8d0ee48eb20e516a24ff2c03c9e44",
+   "conf2_schicht_ende(p_snap jsonb)": "db4b0a764f62c8b350752590ac0748aa",
+   "conf2_vorbei_garde()": "4c0bdb791bd0c1c2913e96ee84ea9e16",
    "custom_access_token_hook(event jsonb)": "96a50d34940bcd8592cdbe28835692ab",
    "d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)": "5ab9775206423dcd7af5fb62704c8892",
    "d5_regeln_trg()": "9c195f6b4d3ef77fe82818596cd1518e",
@@ -10048,6 +10053,7 @@
    "app_state.trg_12_lohn_zuschlaege_recht": "CREATE TRIGGER trg_12_lohn_zuschlaege_recht BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:lohnsaetze'::text, 'demo:state:lohnsaetze'::text]))) EXECUTE FUNCTION lohn_zuschlaege_recht_pruefen()",
    "app_state.trg_15_app_state_ma_eigene": "CREATE TRIGGER trg_15_app_state_ma_eigene BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW EXECUTE FUNCTION app_state_ma_eigene_garde()",
    "app_state.trg_15_app_state_ma_tausch": "CREATE TRIGGER trg_15_app_state_ma_tausch BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW EXECUTE FUNCTION app_state_ma_tausch_garde()",
+   "app_state.trg_15y_conf2_vorbei": "CREATE TRIGGER trg_15y_conf2_vorbei BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = 'state:conf2'::text)) EXECUTE FUNCTION conf2_vorbei_garde()",
    "app_state.trg_15z_app_state_ist_pruefung": "CREATE TRIGGER trg_15z_app_state_ist_pruefung BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW EXECUTE FUNCTION app_state_ist_pruefung_garde()",
    "app_state.trg_16_app_state_teilrecht": "CREATE TRIGGER trg_16_app_state_teilrecht BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW EXECUTE FUNCTION app_state_teilrecht_garde()",
    "app_state.trg_16_material_freigabe_grenze": "CREATE TRIGGER trg_16_material_freigabe_grenze BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:material'::text, 'demo:state:material'::text]))) EXECUTE FUNCTION material_freigabe_grenze()",
@@ -10447,5 +10453,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-02T23:10:49.927Z"
+ "gelesen_am": "2026-11-03T16:24:53.269Z"
 }
