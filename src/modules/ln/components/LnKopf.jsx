@@ -1,0 +1,45 @@
+// ============================================================
+//  03.11.2026 · DER KOPF DES MODULS LEISTUNGSNACHWEISE.
+//
+//  Inhaber : « très très beau, très premium … réorganise tous les menus …
+//  fais attention à la police ». Der Schirm begann mit zwei roten Bannern
+//  und einem langen « Womit anfangen » — die Navigation lag in der Mitte.
+//  Jetzt öffnet er wie die « Lage » : ein heller Kopf mit Woche, Titel, dem
+//  Stand in einem Satz und DEM nächsten Schritt. Die Zahlen sind die, die
+//  der Schirm schon rechnet (`bilanz`, `boxBilanz`) — nichts Neues gezählt.
+// ============================================================
+import { tt } from "../../../i18n.js";
+
+export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuPruefen = 0, onSchritt, onAnmahnen }) {
+  const ohneLn = bilanz.ohneLn || 0;
+  const gesamt = bilanz.gesamt || 0;
+  const komplett = bilanz.komplett || 0;
+  const anteil = gesamt ? Math.round((komplett / gesamt) * 100) : 0;
+  const schritt = zuPruefen > 0
+    ? { seg: "ar", text: `${zuPruefen} ${tt(zuPruefen === 1 ? "Leistungsnachweis prüfen" : "Leistungsnachweise prüfen")}` }
+    : ohneLn > 0
+      ? { seg: "zeitraum", text: `${boxBilanz.ohneLn || ohneLn} ${tt("Baustellen ohne LN bearbeiten")}` }
+      : null;
+  return (
+    <header className="ln-kopf" data-anker="ln.kopf">
+      <div className="ln-kopf-text">
+        <span className="ln-kopf-ueber">{tt("Leistungsnachweise")}{wocheTag ? ` · ${wocheTag}` : ""}</span>
+        <h2 className="ln-kopf-titel">{tt("Leistungsnachweis-Zentrale")}</h2>
+        <p className="ln-kopf-satz">
+          {ohneLn || zuPruefen
+            ? [ohneLn ? `${ohneLn} ${tt("Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt("zu prüfen")}` : "",
+              `${komplett}/${gesamt} ${tt("komplett")}`].filter(Boolean).join(" · ")
+            : tt("Alles erledigt in dieser Woche.")}
+        </p>
+      </div>
+      <div className="ln-kopf-rechts">
+        <div className="ln-kopf-ring" role="img" aria-label={`${anteil} % ${tt("komplett")}`} style={{ "--anteil": `${anteil}%` }}>
+          <b>{anteil}<small>%</small></b><span>{tt("komplett")}</span>
+        </div>
+        <div className="ln-kopf-aktionen no-print">
+          {schritt && <button type="button" className="btn-dark" data-anker="ln.kopf-schritt" onClick={() => onSchritt && onSchritt(schritt.seg)}>{schritt.text} →</button>}
+          {typeof onAnmahnen === "function" && <button type="button" className="btn-ghost" data-anker="ln.kopf-anmahnen" onClick={onAnmahnen}>⏰ {tt("Fehlende anmahnen")}</button>}
+        </div>
+      </div>
+    </header>);
+}
