@@ -15,7 +15,7 @@ import { fzDeepLink } from "../../../lib/qr.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
-import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund } from "../logic.js";
+import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung } from "../logic.js";
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 // Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
@@ -70,10 +70,15 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht");
       const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now();
       await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift });
-      await fp.protokollAnlegen({ fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
+      const r = await fp.protokollAnlegen({ fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
         selbstAbholung: selbst, unterschriftId, wer, rolle });
-      toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben")));
+      // 03.11.2026 — la Zuordnung suit le PV par la porte `zuordnen` : le toast
+      // dit de qui à qui, ou pourquoi elle n'a pas suivi (jamais en silence).
+      const zm = protokollZuordnungMeldung(r && r.zuordnung);
+      const zText = zm ? tt(zm.vorlage).replace(/\{(\w+)\}/g, (_, k) => (k in zm.werte ? zm.werte[k] : "{" + k + "}")) : "";
+      toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben"))
+        + (zText ? " · " + zText : ""), zm && zm.art === "warn" ? "warn" : undefined);
       onClose && onClose();
     } catch (e) {
       // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais

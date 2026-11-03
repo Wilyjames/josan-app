@@ -2272,7 +2272,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       // existe pour boucher (« l'écran injecte, la porte refuse »), et ce
       // n est pas un geste du Mitarbeiter : chiffrer une reparation et
       // envoyer la facture a la Leitung, c est le Fuhrpark-Manager.
-      panneStatusSetzen: (a) => fpRoh.panneStatusSetzen({ ...a, ...recht }),
+      panneStatusSetzen: (a) => fpRoh.panneStatusSetzen({ ...a, ...recht }),   protokollAnlegen: (a) => fpRoh.protokollAnlegen({ schreibRechte, ...a }),   // 03.11.2026 : le PV fait suivre la Zuordnung par la porte `zuordnen` — la surcharge SCHREIBRECHTE voyage avec (même droit que le select « sofort ») ; le rôle reste celui de la feuille (le flux QR n'en a pas)
       // `fahrzeugAnfrageStellen` et `panneMelden` restent SANS droit : ce sont
       // les deux gestes du Mitarbeiter, et il n'a aucun droit d'écriture ici.
     };

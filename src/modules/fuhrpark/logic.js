@@ -1619,3 +1619,62 @@ export function fuhrparkGlockeEmpfaenger(fahrzeug, protokolle, { abgelaufen = fa
   if (abgelaufen && spiegel) return [...FUHRPARK_GLOCKE_BUERO, "ma:" + spiegel];
   return [...FUHRPARK_GLOCKE_BUERO];
 }
+
+// ============================================================
+//  03.11.2026 (Inhaber, abends) — « pour le Fuhrpark, quand on fait
+//  l'Übergabe-Protokoll, la voiture doit être automatiquement zugeordnet au
+//  Mitarbeiter ». Le PV signé n'écrit plus que la pièce ; l'attribution suit
+//  par la porte `zuordnen`, la MÊME que le select « Aktueller Fahrer
+//  (sofort) » de `fzzuord` (même garde, même droit, même CAS, même Verlauf).
+//  Ces deux fonctions sont le plan et la phrase de ce second pas.
+// ============================================================
+
+/** Ce que le PV demande à la Zuordnung, lu sur la pièce elle-même
+ *  (`mitarbeiterIdVorher` est l'état au moment de la signature).
+ *   - `zuordnen`         Übernahme vers un autre homme (ou un véhicule libre)
+ *   - `freigeben`        Rückgabe d'un véhicule attribué (= le « — frei — » manuel)
+ *   - `unveraendert`     même homme, ou Rückgabe d'un véhicule déjà libre : rien à écrire
+ *   - `ohne_mitarbeiter` Übernahme sans Mitarbeiter reconnu (nom hors liste) */
+export function protokollZuordnungsPlan(protokoll) {
+  const p = protokoll || {};
+  const vorher = clean(p.mitarbeiterIdVorher) || null;
+  if (p.art === "uebernahme") {
+    const ziel = clean(p.maId) || null;
+    if (!ziel) return { schritt: "ohne_mitarbeiter", ziel: null, vorher };
+    return { schritt: ziel === vorher ? "unveraendert" : "zuordnen", ziel, vorher };
+  }
+  if (p.art === "rueckgabe")
+    return { schritt: vorher ? "freigeben" : "unveraendert", ziel: null, vorher };
+  return { schritt: "unveraendert", ziel: vorher, vorher };
+}
+
+/** La phrase que l'écran montre après le PV : de qui à qui, ou pourquoi
+ *  l'attribution n'a PAS suivi. `vorlage` est la clé tt() (le patron),
+ *  `werte` les morceaux qui se posent après traduction ; `text` est la phrase
+ *  allemande déjà composée (Verlauf, cloche, bancs). `art` : "ok" | "warn".
+ *  Rend `null` quand il n'y a rien à dire. */
+export function protokollZuordnungMeldung(z) {
+  if (!z || !z.status) return null;
+  const werte = { kennzeichen: clean(z.kennzeichen) || "—", von: clean(z.vonName) || clean(z.von) || "—",
+    an: clean(z.anName) || clean(z.an) || "—", grund: clean(z.fehler) || "—" };
+  const satz = (vorlage, art) => ({ vorlage, werte, art,
+    text: vorlage.replace(/\{(\w+)\}/g, (_, k) => (k in werte ? werte[k] : "{" + k + "}")) });
+  switch (z.status) {
+    case "zugeordnet":
+      return z.von ? satz("Zuordnung: {kennzeichen} von {von} an {an} übergeben", "ok")
+        : satz("Zuordnung: {kennzeichen} ist jetzt {an} zugeordnet", "ok");
+    case "freigegeben":
+      return satz("Zuordnung beendet: {kennzeichen} ist nicht mehr {von} zugeordnet", "ok");
+    case "unveraendert":
+      return z.an ? satz("Zuordnung unverändert: {kennzeichen} bleibt bei {an}", "ok") : null;
+    case "kein_recht":
+      return z.an
+        ? satz("Protokoll gespeichert — die Zuordnung von {kennzeichen} an {an} braucht jemanden mit Schreibrecht „Fuhrpark“", "warn")
+        : satz("Protokoll gespeichert — die Freigabe von {kennzeichen} braucht jemanden mit Schreibrecht „Fuhrpark“", "warn");
+    case "ohne_mitarbeiter":
+      return satz("Protokoll gespeichert — {an} steht nicht in der Mitarbeiterliste: die Zuordnung von {kennzeichen} bitte im Tab „Zuordnung“ setzen", "warn");
+    case "fehlgeschlagen":
+      return satz("Protokoll gespeichert — Zuordnung von {kennzeichen} nicht geändert: {grund}", "warn");
+    default: return null;
+  }
+}
