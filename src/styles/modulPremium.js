@@ -170,4 +170,15 @@ export const MODUL_PREMIUM_CSS = `
 .lnp-g-kopf h5,.lnp-titel,.lnp-zahl b{color:var(--tinte)}
 .lnp-nr,.lnp-naechste{color:var(--tx-muted)}
 .lnp-v-pdf,.lnp-uebergang,.lnp-pruefen{border-color:color-mix(in srgb,var(--tinte) 10%,transparent)}
+/* 03.11.2026 · PAPIERKORB (Inhaber : « css problème … on doit pouvoir scroller ») :
+   les deux gestes d'une ligne forment une colonne de même largeur, sans
+   retour à la ligne ; le tableau défile dans son cadre au lieu de déborder. */
+.pk-titel{display:flex;align-items:center;gap:var(--sp-2)}
+.pk-titel>.linien-icon{color:var(--akzent-tx)}
+.pk-rahmen{overflow-x:auto;max-width:100%}
+.pk-tbl td{vertical-align:middle}
+.pk-akt-zelle{width:1%;white-space:nowrap}
+.pk-akt{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-1);min-width:max-content}
+.pk-akt>button{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);white-space:nowrap;width:100%}
+.pk-akt>.muted{white-space:normal}
 `;

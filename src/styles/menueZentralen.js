@@ -20,22 +20,24 @@ export const MENUE_ZENTRALEN_CSS = `
    un seul objet : une carte nocturne. Ligne 1 = une capsule de réglages
    (thème · taille · mot de passe) ; ligne 2 = la police, en sombre ;
    ligne 3 = Profil wechseln | Abmelden, même poids, même hauteur. */
-.side .side-foot.side-foot{margin:8px 6px calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:6px;border:1px solid color-mix(in srgb,var(--nacht-gold) 16%,transparent);border-radius:18px;background:color-mix(in srgb,var(--nacht-elfenbein) 4%,transparent);grid-template-columns:auto minmax(0,1fr)}
-.side .side-foot .ui-tgl.ui-tgl{gap:0;padding:3px;border-radius:13px;border:1px solid color-mix(in srgb,var(--nacht-elfenbein) 9%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 3%,transparent);align-items:center}
+.side .side-foot.side-foot{margin:0;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));gap:2px 6px;border:0;border-top:1px solid color-mix(in srgb,var(--nacht-gold) 22%,transparent);border-radius:0;background:transparent;grid-template-columns:auto minmax(0,1fr)}
+.side .side-foot .ui-tgl.ui-tgl{gap:0;padding:0;border:0;border-radius:0;background:transparent;align-items:center;justify-content:space-between}
 .side .side-foot .ui-tgl .ui-ic,.side .side-foot .ui-tgl .fs-grp{min-height:40px;height:40px}
 .side .side-foot .ui-tgl button{min-height:40px;border:0;box-shadow:none;border-radius:10px;background:transparent;color:var(--nacht-dunst);display:inline-grid;place-items:center;transition:background .15s,color .15s}
-.side .side-foot .ui-tgl button:hover:not(:disabled){background:color-mix(in srgb,var(--nacht-elfenbein) 8%,transparent);color:var(--nacht-elfenbein)}
-.side .side-foot .ui-tgl .ui-ic{width:42px}
-.side .side-foot .ui-tgl .fs-grp{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;border:0;border-inline:1px solid color-mix(in srgb,var(--nacht-elfenbein) 9%,transparent);border-radius:0;background:transparent;margin:0 3px;padding:0 2px}
+.side .side-foot .ui-tgl button:hover:not(:disabled){background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent);color:var(--nacht-elfenbein)}
+.side .side-foot .ui-tgl .ui-ic{width:40px}
+.side .side-foot .ui-tgl .fs-grp{flex:0 1 auto;display:flex;align-items:center;gap:2px;border:0;border-radius:0;background:transparent;margin:0;padding:0;box-shadow:none}
 .side .side-foot .ui-tgl .fs-btn{width:36px;min-height:36px;height:36px}
-.side .side-foot .ui-tgl .fs-wert{color:var(--nacht-gold);font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.side .side-foot .lang-sel.lang-sel{padding:0;border-radius:12px;min-height:0;overflow:hidden}
-.side .side-foot .lang-sel .jw-knopf{min-height:40px;padding:0 12px;border-radius:11px;border:0;background:transparent;color:var(--nacht-elfenbein);font-size:var(--fs-sm);font-weight:600;box-shadow:none}
+.side .side-foot .ui-tgl .fs-wert{min-width:52px;text-align:center;color:var(--nacht-elfenbein);font-size:var(--fs-xs);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.side .side-foot .lang-sel.lang-sel{padding:0;border:0;border-radius:10px;min-height:0;overflow:hidden;box-shadow:none}
+.side .side-foot .lang-sel .jw-knopf{min-height:40px;padding:0 10px 0 12px;border-radius:10px;border:0;background:transparent;color:var(--nacht-elfenbein);font-size:var(--fs-sm);font-weight:500;box-shadow:none}
+.side .side-foot .lang-sel .jw-knopf:hover:not(:disabled){background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent)}
 .side .side-foot .lang-sel .jw-wert{flex:1 1 auto;min-width:0;text-align:left}
-.side .side-foot .lang-sel .jw-pfeil{color:var(--nacht-gold)}
-.side .side-foot .side-out.side-out{min-height:42px;padding:0 8px;gap:6px;border-radius:12px;border:1px solid color-mix(in srgb,var(--nacht-elfenbein) 9%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 3%,transparent);color:var(--nacht-dunst);font-size:var(--fs-xs);font-weight:700;letter-spacing:.01em;white-space:nowrap;justify-content:center}
+.side .side-foot .lang-sel .jw-pfeil{color:var(--nacht-dunst)}
+.side .side-foot .side-out.side-out{min-height:40px;padding:0 6px;gap:6px;border:0;border-radius:10px;background:transparent;color:var(--nacht-dunst);font-size:var(--fs-xs);font-weight:600;letter-spacing:0;white-space:nowrap;justify-content:flex-start;box-shadow:none}
+.side .side-foot .side-out.side-out:not(.side-wechsel){justify-content:flex-end}
 .side .side-foot .side-out.side-out:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent);color:var(--nacht-elfenbein)}
-.side .side-foot .side-out svg{width:16px;height:16px;flex:0 0 auto}
+.side .side-foot .side-out svg{width:17px;height:17px;flex:0 0 auto}
 .side .side-foot .side-out span{overflow:hidden;text-overflow:ellipsis}
 /* 03.11.2026 · LA BARRE NE PORTE PLUS QUE DES RESSORTS (Inhaber : « rien que
    les Zentralen ont le droit d'y être »). Les titres de groupe (« Steuerung »,

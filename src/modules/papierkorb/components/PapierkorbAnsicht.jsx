@@ -9,7 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { berlinZeit } from "../../../lib/dates.js";
 import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
@@ -97,7 +97,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
 
   return (
     <section className="card" data-testid="papierkorb">
-      <h3>🗑 {tt("Papierkorb")}</h3>
+      <h3 className="pk-titel"><LinienIcon name="box" size={20} />{tt("Papierkorb")}</h3>
       {/* QCM K12.8b : der Satz sagt jetzt auch, dass die Frist-Purge täglich
           läuft und eine Sicherung schreibt — und dass der ausdrückliche Griff
           des Administrators das NICHT tut. Beides gehört zur Zusage. */}
@@ -106,7 +106,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
         : zeilen.length === 0 ? <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>
         : (
-          <table className="tbl"><thead><tr>
+          <div className="pk-rahmen"><table className="tbl pk-tbl"><thead><tr>
             <th>{tt("Domäne")}</th><th>{tt("Was")}</th><th>{tt("Wer")}</th><th>{tt("Wann")}</th><th>{tt("Grund")}</th><th></th>
           </tr></thead><tbody>
             {zeilen.map((z) => (
@@ -116,20 +116,20 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
                 <td>{z.wer === "System" ? tt("System") : z.wer}</td>
                 <td>{wannText(z.wann)}</td>
                 <td>{z.grund || <span className="muted">—</span>}</td>
-                <td>
+                <td className="pk-akt-zelle"><div className="pk-akt">
                   {z.zurueck ? <span className="muted" data-testid="papierkorb-zurueck">{tt("wiederhergestellt")} {wannText(z.zurueck)}</span>
                     : darfZurueck && (
                       <button type="button" className="btn-ghost sm" data-testid="papierkorb-wiederherstellen"
-                        disabled={laeuft === z.id} onClick={() => zurueck(z)}>↩ {tt("Wiederherstellen")}</button>)}
+                        disabled={laeuft === z.id} onClick={() => zurueck(z)}><LinienIcon name="zurueck" size={15} />{tt("Wiederherstellen")}</button>)}
                   {/* QCM K12.8b : auch neben einer schon wiederhergestellten
                       Zeile — sie liegt weiter im Papierkorb und zählt für die
                       Frist. Nur der Administrator sieht den Knopf. */}
                   {darfEndgueltig && (
                     <button type="button" className="btn-danger sm" data-testid="papierkorb-endgueltig"
-                      disabled={laeuft === z.id} onClick={() => endgueltigLoeschen(z)}>🗑 {tt("Endgültig löschen")}</button>)}
-                </td>
+                      disabled={laeuft === z.id} onClick={() => endgueltigLoeschen(z)}><LinienIcon name="kreuz" size={15} />{tt("Endgültig löschen")}</button>)}
+                </div></td>
               </tr>))}
-          </tbody></table>)}
+          </tbody></table></div>)}
     </section>
   );
 }
