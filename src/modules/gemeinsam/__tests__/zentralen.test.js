@@ -4,6 +4,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { ZENTRALEN, zentraleVon, zentraleSicht, menueWorte } from "../zentralen.js";
+import { DISPO_ALLOW } from "../../../lib/roles.js";
 
 const app = readFileSync("src/legacy/App.jsx", "utf8");
 const navg = app.slice(app.indexOf("const NAVG=["), app.indexOf("const NAVG=[") + 20000);
@@ -16,6 +17,19 @@ describe("Zentralen", () => {
   it("chaque écran appartient à une seule Zentrale", () => {
     const alle = ZENTRALEN.flatMap((z) => z.glieder.map((g) => g.view));
     expect(new Set(alle).size).toBe(alle.length);
+  });
+  it("une Zentrale ne mélange pas deux profils : son propriétaire voit TOUS ses écrans", () => {
+    for (const z of ZENTRALEN) {
+      const allow = DISPO_ALLOW[z.eigner];
+      expect(Array.isArray(allow), `${z.id}: eigner ${z.eigner}`).toBe(true);
+      for (const g of z.glieder) expect(allow.includes(g.view), `${z.id}: ${z.eigner} ne voit pas ${g.view}`).toBe(true);
+    }
+  });
+  it("Kraftstoff ne contient ni Fahrten ni Kfz-Kosten (domaine Fuhrpark)", () => {
+    const k = ZENTRALEN.find((z) => z.id === "kraftstoff");
+    expect(k.glieder.map((g) => g.view)).toEqual(["fuel"]);
+    expect(zentraleVon("fzfahrten").id).toBe("fuhrpark");
+    expect(zentraleVon("fzkosten").id).toBe("fuhrpark");
   });
   it("les Zentralen demandées existent", () => {
     for (const id of ["kraftstoff", "unterkunft", "lohn", "statistik", "fuhrpark", "kommunikation", "qualitaet", "koordination"])

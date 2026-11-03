@@ -13,19 +13,24 @@
 //  cartes, un clic passe de l'un à l'autre. AUCUN écran n'est retiré,
 //  renommé ni déplacé (n°60) ; le menu reste tel quel. Les droits restent
 //  ceux du menu : une carte n'apparaît que si le profil voit l'écran.
-//  Chaque écran appartient à AU PLUS une Zentrale (banc zentralen).
+//  Chaque écran appartient à AU PLUS une Zentrale, et le profil PROPRIÉTAIRE
+//  (`eigner`) de la Zentrale voit TOUS ses écrans — une Zentrale ne mélange
+//  jamais les domaines de deux profils (banc zentralen, lu dans DISPO_ALLOW).
 //  Pur : la table et les règles ; la bande ne fait que les lire.
 // ============================================================
 
 export const ZENTRALEN = Object.freeze([
-  { id: "kraftstoff", ic: "⛽", titel: "Kraftstoff-Zentrale",
-    satz: "Tankanfragen, Belege, Rückzahlungen, Verbrauch — mit den Fahrten und Kosten je Fahrzeug.",
+  // Inhaber 03.11 : « tu ne peux pas mettre Fahrzeug et Kfz-Kosten dans
+  // Kraftstoff, ce sont deux profils différents ». Le profil Kraftstoff ne
+  // travaille que dans `fuel` : sa Zentrale est À L'INTÉRIEUR du module
+  // (KraftstoffLeitstand : Kopf + Bereiche de ses onglets) ; la bande ne
+  // s'affiche donc pas (un seul module). Fahrten et Kfz-Kosten restent au Fuhrpark.
+  { id: "kraftstoff", ic: "⛽", titel: "Kraftstoff-Zentrale", eigner: "kraftstoff",
+    satz: "Tankanfragen, Belege, Rückzahlungen, Verbrauch.",
     glieder: [
       { view: "fuel", unter: "Anfragen, Belege & Konten, Zuordnung, Rückzahlungen, Verbrauch, Bericht." },
-      { view: "fzfahrten", unter: "Gefahrene Strecken je Fahrzeug — Grundlage des Verbrauchs." },
-      { view: "fzkosten", unter: "Tank-, Werkstatt- und sonstige Kosten je Fahrzeug." },
     ] },
-  { id: "fuhrpark", ic: "🚐", titel: "Fuhrpark-Zentrale",
+  { id: "fuhrpark", ic: "🚐", titel: "Fuhrpark-Zentrale", eigner: "fuhrpark",
     satz: "Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort.",
     glieder: [
       { view: "fzliste", unter: "Alle Fahrzeuge, Status und Stammdaten." },
@@ -36,15 +41,17 @@ export const ZENTRALEN = Object.freeze([
       { view: "fzadac", unter: "ADAC-Mitgliedschaften und Pannenhilfe." },
       { view: "fzwartung", unter: "TÜV, Inspektion, Wartung — die Fristen." },
       { view: "fzereignis", unter: "Schäden, Unfälle, Bußgelder." },
+      { view: "fzfahrten", unter: "Gefahrene Strecken je Fahrzeug." },
       { view: "fzversicherung", unter: "Policen und Schadensfälle." },
+      { view: "fzkosten", unter: "Tank-, Werkstatt- und sonstige Kosten je Fahrzeug." },
     ] },
-  { id: "unterkunft", ic: "🏠", titel: "Unterkunft-Zentrale",
+  { id: "unterkunft", ic: "🏠", titel: "Unterkunft-Zentrale", eigner: "unterkunft",
     satz: "Unterkünfte, Bedarf, Verträge und die Fahrgemeinschaften zur Baustelle.",
     glieder: [
       { view: "unterkunft", unter: "Entscheidung, Unterkünfte, Baustellen, Verträge & Zahlungen, Bedarf." },
       { view: "fahrgemeinschaft", unter: "Wer fährt mit wem zur Baustelle." },
     ] },
-  { id: "lohn", ic: "💶", titel: "Lohn-Zentrale",
+  { id: "lohn", ic: "💶", titel: "Lohn-Zentrale", eigner: "lohn",
     satz: "Der Lohn von der automatischen Berechnung bis zur Abrechnung.",
     glieder: [
       { view: "lohnauto", unter: "Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen." },
@@ -52,7 +59,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "lohn", unter: "Die Lohnabrechnungen." },
       { view: "loehne", unter: "Stundenlöhne und Sätze." },
     ] },
-  { id: "statistik", ic: "📊", titel: "Statistik-Zentrale",
+  { id: "statistik", ic: "📊", titel: "Statistik-Zentrale", eigner: "statistiker",
     satz: "Rentabilität, Kosten-Zuordnung, Kostenmodell und Wirtschaft — alle Zahlen beisammen.",
     glieder: [
       { view: "rentab", unter: "Erlös, Kosten und Gewinn je Baustelle." },
@@ -60,7 +67,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "statkosten", unter: "Das Kostenmodell." },
       { view: "defizit", unter: "Wirtschaft und Erlöse." },
     ] },
-  { id: "koordination", ic: "🧭", titel: "Koordination-Zentrale",
+  { id: "koordination", ic: "🧭", titel: "Koordination-Zentrale", eigner: "teamleiter",
     satz: "Koordination, alle Aufgaben, Ziele und Überwachung an einem Ort.",
     glieder: [
       { view: "koord", unter: "Die Koordination der Woche." },
@@ -68,7 +75,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "ziele", unter: "Ziele und ihr Stand." },
       { view: "ueberwachung", unter: "Was überwacht wird." },
     ] },
-  { id: "kommunikation", ic: "💬", titel: "Kommunikation-Zentrale",
+  { id: "kommunikation", ic: "💬", titel: "Kommunikation-Zentrale", eigner: "einsatzleiter",
     satz: "Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
     glieder: [
       { view: "msgs", unter: "Chat, Posteingang, Schwarzes Brett." },
@@ -78,14 +85,14 @@ export const ZENTRALEN = Object.freeze([
       { view: "antr", unter: "Anträge der Mitarbeiter." },
       { view: "abwesenheiten", unter: "Urlaub, Krankheit, Abwesenheiten." },
     ] },
-  { id: "qualitaet", ic: "✅", titel: "Qualitätsmanagement-Zentrale",
+  { id: "qualitaet", ic: "✅", titel: "Qualitätsmanagement-Zentrale", eigner: "qm",
     satz: "QM-Übersicht, Abweichungen und Maßnahmen, Audit-Mappe.",
     glieder: [
       { view: "qmcockpit", unter: "Die QM-Übersicht." },
       { view: "abweichungen", unter: "Abweichungen erfassen, Maßnahmen verfolgen." },
       { view: "auditmappe", unter: "Die Mappe für das Audit." },
     ] },
-  { id: "personal", ic: "👷", titel: "Personal-Zentrale",
+  { id: "personal", ic: "👷", titel: "Personal-Zentrale", eigner: "verwaltung",
     satz: "Dokumente, Schulungen, Urlaub, PSA und medizinische Unterlagen der Mitarbeiter.",
     glieder: [
       { view: "dokumente", unter: "Dokumente und Befähigungen." },

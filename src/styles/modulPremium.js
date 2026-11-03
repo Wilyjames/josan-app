@@ -105,4 +105,20 @@ export const MODUL_PREMIUM_CSS = `
   .zentrale-glieder{grid-template-columns:repeat(2,minmax(0,1fr))}
   .zentrale-glied-u{display:none}
 }
+/* — Kraftstoff-Zentrale (KraftstoffLeitstand) : Kopf, Bereiche, puis les alertes et les onglets du Bereich — */
+.kf-lt[data-kf-zentrale]{display:flex;flex-direction:column;gap:14px}
+.kf-lt[data-kf-zentrale]>.mod-kopf{order:-2}
+.kf-lt[data-kf-zentrale]>.mod-bereiche{order:-1}
+.kf-lt[data-kf-zentrale]>*{margin-top:0;margin-bottom:0}
+.kf-lt[data-kf-gruppe="eingang"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="eingang"]),
+.kf-lt[data-kf-gruppe="belege"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="belege"]),
+.kf-lt[data-kf-gruppe="analyse"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="analyse"]),
+.kf-lt[data-kf-gruppe="einstellungen"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="einstellungen"]){display:none}
+.kf-lt[data-kf-zentrale]>.kf-reiter{background:transparent;padding:0;gap:4px;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+.kf-lt[data-kf-zentrale]>.kf-reiter>button{background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.kf-lt[data-kf-zentrale]>.kf-reiter>button:hover{color:var(--tinte)}
+.kf-lt[data-kf-zentrale]>.kf-reiter>button.on{background:transparent;color:var(--tinte);border-bottom-color:var(--akzent);box-shadow:none}
+@media (max-width:640px){
+  .kf-lt[data-kf-zentrale]>.kf-reiter>button{padding:9px 10px 11px}
+}
 `;
