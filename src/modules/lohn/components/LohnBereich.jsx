@@ -16,7 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -1772,7 +1772,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   return (
     <div className="kf-lt stk">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📈</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           <span className="sec-t">{tt("MITARBEITER-VERLAUF")}</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE — la barre du Mitarbeiter-Verlauf
@@ -2240,7 +2240,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           Chaque rangée porte le nom avec sa Vertragsart à côté ; la case d'une
           absence donnée se vise par son `data-lbl`. */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🏖</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🏖")}</span>
           <span className="sec-t">{tt("ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART)")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Standard = die vereinbarte Regel: Krank und UP (Schulung) werden NUR bei Vollzeit bezahlt; Urlaub, Feiertag und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).")}</div>
@@ -2325,7 +2325,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
 
       {/* Réglages automatiques v2 */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
         <div className="sec-b">
           <div className="st-form">
@@ -2509,7 +2509,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
 
       {/* BEFUND LNS-005 : le VMA — versé, ou seulement imprimé. */}
       <fieldset className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec">
-        <div className="sec-h"><span className="sec-n">🍽</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🍽")}</span>
           <span className="sec-t">{tt("VERPFLEGUNGSMEHRAUFWAND (VMA)")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Der VMA wird pro Tag ab der eingestellten Schwelle NETTO-Stunden fällig. Zwei Möglichkeiten, und das Haus entscheidet: als eigene Lohnart auszahlen (steuerfrei, ohne Zuschlag, ohne AZK — er erscheint in Auszahlung, DATEV, CSV und in den Lohnkosten der Baustelle), oder nur als Hinweis auf dem Nachweis drucken (dann zählt er NICHT in Lohnkosten-Gesamt). Voreinstellung: nur Hinweis — kein Euro bewegt sich ohne diese Entscheidung.")}</div>
@@ -2552,7 +2552,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
 
       {/* Pausenregeln */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⏸</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⏸")}</span>
           <span className="sec-t">{tt("PAUSENREGELN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Ab X Stunden Arbeit → Y Minuten Pause (wird von den Netto-Stunden abgezogen).")}</div>

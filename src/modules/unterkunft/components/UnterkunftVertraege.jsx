@@ -7,7 +7,7 @@
 //    règle 19), six statuts, acomptes cumulés, In Klärung décidé (§5D).
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
-import { useRef, useState } from "react";
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -248,7 +248,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     <>
       {/* ---------- §5C : les Verträge ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📄</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📄")}</span>
           <span className="sec-t">{tt("VERTRÄGE")} ({vertraege.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll des Monats; die Kündigungsfrist rechnet die Deadline aus, bevor sie verstreicht.")}</div>
@@ -416,7 +416,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
 
       {/* ---------- §17 : les Regeln ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("REGELN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Die Schwellen des Moduls — einstellbar hier, nirgends im Code fest verdrahtet.")}</div>

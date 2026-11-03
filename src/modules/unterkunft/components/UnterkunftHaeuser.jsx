@@ -5,7 +5,7 @@
 //  verfügbar/Beendet) et type. La 🏠 de l'Einsatztabelle et le
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
-import { useState, useRef } from "react";
+import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
@@ -404,7 +404,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
 
   return (
     <section className="sec" data-anker="unterkunft.haeuser">
-      <div className="sec-h"><span className="sec-n">🏠</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🏠")}</span>
         <span className="sec-t">{tt("UNTERKÜNFTE")} ({unterkuenfte.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf.")}</div>

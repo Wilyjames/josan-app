@@ -7,7 +7,7 @@
 //  Baustelle | Büro | Gesamt — trois colonnes, jamais fusionnées.
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
-import { Fragment, useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -506,7 +506,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   return (
     <div className="kf-lt"><BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} />
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🏢</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🏢")}</span>
           <span className="sec-t">{tt("BÜRO-STUNDEN")} · {monthLabel(monat)}</span>
           {geschlossen && <span className="wchip green" style={{ marginLeft: 8 }}>{tt("Monat geschlossen")}</span>}
           <span className="grow" />

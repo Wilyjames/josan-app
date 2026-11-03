@@ -6,7 +6,7 @@
 //  Le classement est automatique (déduit de l'origine du document) ; le TRI
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import PdfSeiten from "../../../components/PdfSeiten.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
@@ -412,7 +412,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   return (
     <div className="kf-lt" data-anker="datencenter">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗄</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗄")}</span>
           {/* CORRECTION 25.07 (démo) : le titre comptait TOUT le centre alors que
               l'écran n'affiche que « Mein Bereich ». L'Einsatzleitung lisait
               « DATENCENTER (17) » au-dessus de trois lignes — et les puces de
@@ -784,7 +784,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       <div data-anker={DC_PAKET_TOR}><DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} /></div>
       {protokoll.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🗑</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
             <span className="sec-t">{tt("LÖSCH-PROTOKOLL")} ({protokoll.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Eine gelöschte Baustelle zieht ALLES mit — automatisch, in der ganzen App. Nur dieses Protokoll bleibt: wer, wann, was, warum.")}</div>

@@ -13,7 +13,7 @@
 //     `VerbrauchMeineWoche.jsx`, et reprend les trois cases d ici.
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -138,7 +138,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
 
   return (
     <section className="sec kfv" data-anker="kraftstoff.verbrauch">
-      <div className="sec-h"><span className="sec-n">⛽</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
         <span className="sec-t">{tt("VERBRAUCH DER WOCHE — SCHÄTZUNG UND AUSZAHLUNG")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Die Schätzung kommt aus dem Wochenplan: jede Schicht mit Auto, hin und zurück, mal den Verbrauch des zugeordneten Fahrzeugs. Jede Auszahlung für eine Schicht der Woche wird abgezogen; Fahrten außerhalb des Plans zählen getrennt.")}</div>

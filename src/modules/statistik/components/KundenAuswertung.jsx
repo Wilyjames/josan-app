@@ -8,7 +8,7 @@
 //  derselben Tabelle. Die Sortierung ist die des Reiters (« Sortierung »),
 //  der Filter wählt einen Kunden oder « ohne Kunde ».
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -26,7 +26,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
   if (!zeilen.length) return null;
   return (
     <div className="sec" data-testid="renta-je-kunde">
-      <div className="sec-h"><span className="sec-n">👥</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
         <span className="sec-t">{tt("RENTABILITÄT JE KUNDE")}</span>
         <span className="grow" />
         <label className="st-sortl">{tt("Kunde")}

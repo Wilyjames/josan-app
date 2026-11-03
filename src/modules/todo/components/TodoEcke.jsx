@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
@@ -151,7 +151,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
     .slice(0, 3);
   return (
     <section className="sec" data-anker="einsatzleiter-todos-ziele-bericht">
-      <div className="sec-h"><span className="sec-n">📤</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📤")}</span>
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
@@ -819,7 +819,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   return (
     <div className="kf-lt">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗒️</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗒️")}</span>
           <span className="sec-t">
             {bereich === "tag" ? tt("MEIN ARBEITSTAG")
               : bereich === "fristen" ? tt("FRISTEN — MEINE ZUSAGEN")
@@ -882,7 +882,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {/* System-Vorschläge (auto-recensement) concernant ce profil */}
       {vorschlaege.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🤖</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
             <span className="sec-t">{tt("SYSTEM-VORSCHLÄGE")} ({vorschlaege.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Automatisch aus Anomalien erkannt (LN · Belege · Dokumente · Bestätigungen). Übernehmen, um sie im Kalender zu verfolgen.")}</div>

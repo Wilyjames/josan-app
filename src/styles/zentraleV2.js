@@ -100,6 +100,31 @@ ${kopf("::after")}{content:none;display:none}
 .shell .ln-mgmt[data-anker="ln"] .ln-bereich.an .ln-bereich-unter{color:var(--nacht-dunst)}
 .shell .ln-mgmt[data-anker="ln"] .ln-bereich.an .mod-bereich-ic{background:var(--nacht-gold);color:var(--akzent-tinte)}
 .shell .ln-mgmt[data-anker="ln"] .ln-bereich-zahl{position:absolute;top:16px;right:16px;min-width:24px;height:24px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:var(--akzent);color:var(--akzent-tinte);font-size:var(--fs-3xs);font-weight:700;border:0;box-shadow:none}
+/* ⑨ la bande d une Zentrale au-dessus d un module qui porte déjà sa propre scène
+   (Mitteilungen, Material, LN, Unterkunft, Kraftstoff) : plus deux scènes l une
+   sur l autre, la bande devient la rangée de pastilles de la Zentrale. */
+.shell .zentrale[data-kompakt]{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;overflow:visible;gap:0}
+.shell .zentrale[data-kompakt]::before{content:none;display:none}
+.shell .zentrale[data-kompakt]>.zentrale-kopf{display:none}
+.shell .zentrale[data-kompakt] .zentrale-glieder{display:flex;flex-wrap:wrap;gap:8px}
+.shell .zentrale[data-kompakt] .zentrale-glied{grid-template-columns:28px auto;column-gap:8px;min-height:44px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 6%,transparent)}
+.shell .zentrale[data-kompakt] .zentrale-glied:hover{border-color:color-mix(in srgb,var(--akzent) 50%,var(--linie));background:var(--flaeche-hoch)}
+.shell .zentrale[data-kompakt] .zentrale-glied-ic{width:28px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche));color:var(--akzent-tx)}
+.shell .zentrale[data-kompakt] .zentrale-glied-ic svg{width:16px;height:16px}
+.shell .zentrale[data-kompakt] .zentrale-glied-t{color:var(--tinte);white-space:nowrap}
+.shell .zentrale[data-kompakt] .zentrale-glied-u{display:none}
+.shell .zentrale[data-kompakt] .zentrale-glied.an{background:var(--navy);border-color:var(--navy)}
+.shell .zentrale[data-kompakt] .zentrale-glied.an .zentrale-glied-t{color:var(--nacht-elfenbein)}
+.shell .zentrale[data-kompakt] .zentrale-glied.an .zentrale-glied-ic{background:var(--nacht-gold);color:var(--akzent-tinte)}
+.shell .zentrale[data-kompakt] .zentrale-glied:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+/* ⑩ la tête de section : l icône au trait dans une tuile dorée, à la place de l emoji. */
+.shell .sec-n:has(>.sec-ic),.maapp .sec-n:has(>.sec-ic){display:flex;align-items:center;padding:12px 4px 12px 16px}
+.shell .sec-ic,.maapp .sec-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--akzent) 13%,var(--flaeche));color:var(--akzent-tx)}
+.shell .sec-ic .linien-icon,.maapp .sec-ic .linien-icon{width:18px;height:18px}
+/* ⑪ la tuile chiffrée : plus de liseré latéral sur une carte arrondie — le statut
+   devient un court onglet en tête ; le pictogramme coloré se tait. */
+.shell .kpi .ka{top:0;bottom:auto;left:16px;width:32px;height:3px;border-radius:0 0 3px 3px}
+.shell .kpi .kic{display:none}
 @media (max-width:640px){
   ${KOPF}{padding:24px 20px;border-radius:20px}
   ${kopf("::before")}{right:-152px;top:-160px}
@@ -130,5 +155,7 @@ ${kopf("::after")}{content:none;display:none}
   .shell .ukb-anfrage{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"kw name" "kw unter" "kw chip";row-gap:4px}
   .shell .ukb-anfrage .ukb-kw{width:44px}
   .shell .ukb-anfrage .wchip{justify-self:start}
+  .shell .zentrale[data-kompakt] .zentrale-glieder{flex-wrap:nowrap;margin:0;padding:0 0 4px}
+  .shell .sec-n:has(>.sec-ic){padding:10px 2px 10px 12px}
 }
 `;

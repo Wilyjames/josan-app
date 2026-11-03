@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -180,7 +180,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
   if (!offen.length && !entschieden.length) return null;
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⚖</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
         <span className="sec-t">{tt("EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT")} ({offen.length})</span>
       </div>
       <div className="sec-b">
@@ -411,7 +411,7 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">📎</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📎")}</span>
         <span className="sec-t">{tt("KRANKMELDUNG OHNE AU-BESCHEINIGUNG")} ({offen.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.")}</div>
@@ -514,7 +514,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   return (
     <div className="kf-lt stk" data-anker="abwesenheiten">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📅</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
           <span className="sec-t">{tt("ABWESENHEITEN — WER FEHLT WANN")}</span>
           <span className="grow" />
           <label className="abw-tgl no-print">
@@ -545,7 +545,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
         </div>
       </section>
       {filterMonat && <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗓</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗓")}</span>
           <span className="sec-t">{tt("MONATSÜBERSICHT")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
         <div className="sec-b"><MonatsRaster raster={raster} /></div>
       </section>}

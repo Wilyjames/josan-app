@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query";
@@ -384,7 +384,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
   };
   return (
     <section className="sec" data-anker="gf.aufgabe">
-      <div className="sec-h"><span className="sec-n">📌</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📌")}</span>
         <span className="sec-t">{tt("AUFGABE ZUWEISEN")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print koo-sec-btn" data-anker="gf.aufgabe-neu"
@@ -505,7 +505,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       </section>
       {/* Gewinn-Header */}
       <section className="sec" data-anker="gf.gesamtlage">
-        <div className="sec-h"><span className="sec-n">💼</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("💼")}</span>
           <span className="sec-t">{tt("ZAHLEN-COCKPIT — GESAMTLAGE")}</span>
           <span className="grow" />
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
@@ -541,7 +541,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
-        <div className="sec-h"><span className="sec-n">🌅</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
           <span className="sec-t">{tt("MORGEN-DIGEST")} ({digest.fakten.length + digest.ausserhalb.length})</span></div>
         <div className="sec-b">
           {(() => {
@@ -624,7 +624,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           zone : une sonde d'écran ouvre cette section par son nom, pas par la
           position d'un `nth-child`. */}
       <section className="sec" data-anker={D4_ANKER.kacheln}>
-        <div className="sec-h"><span className="sec-n">📊</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📊")}</span>
           <span className="sec-t" data-anker="gf.abteilungen">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
         <div className="sec-b">
           <div className="gf-kacheln">
@@ -681,7 +681,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 
       {/* Dashboard par Mitarbeiter */}
       <section className="sec" data-anker="gf.ma-dashboard">
-        <div className="sec-h"><span className="sec-n">👥</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
           <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.")}</div>
@@ -918,7 +918,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   return (
     <div className="kf-lt">
       <section className="sec" data-anker="gf.berichte">
-        <div className="sec-h"><span className="sec-n">📥</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
@@ -944,7 +944,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗂</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
           <span className="sec-t">{tt("ALLE BERICHTE")}</span>
           <span className="grow" />
         </div>
@@ -1005,7 +1005,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
           Ce qui est rangé reste LISIBLE (📖) et REVIENT (↩), avec un motif.
           ------------------------------------------------------------ */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗂</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
           <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
           <span className="grow" />
           <button className="btn-ghost sm no-print" onClick={() => setArchivOffen((o) => !o)}>

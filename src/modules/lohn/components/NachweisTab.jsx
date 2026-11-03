@@ -5,7 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -253,7 +253,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   return (
     <div className="kf-lt">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📄</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📄")}</span>
           <span className="sec-t">{tt("STUNDENZETTEL – ZUSAMMENSTELLUNG")}</span>
           <span className="grow" />
           {n && <button className="btn-ghost sm no-print" title={tt("Bloc 15b: das PDF auf DER Vorlage — der neue Template ersetzt den alten vollständig")}

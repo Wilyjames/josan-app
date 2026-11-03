@@ -12,7 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -90,7 +90,7 @@ const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akze
 function Sec({ n, t, sub, actions, children, anker }) {
   return (
     <section className="sec" data-anker={anker || undefined}>
-      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{tt(t)}</span>
         {actions && <span className="sec-act">{actions}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>

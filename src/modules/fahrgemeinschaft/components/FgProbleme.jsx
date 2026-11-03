@@ -3,7 +3,7 @@
 //  indisponible, capacité, adresse incorrecte, refus, passager sans
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { fgProblemRepository } from "../repository.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -50,7 +50,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⚠</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
         <span className="sec-t">{tt("PROBLEME")} ({offen.length} {tt("offen")})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von selbst auf. Die Klärung wandert in den Verlauf.")}</div>

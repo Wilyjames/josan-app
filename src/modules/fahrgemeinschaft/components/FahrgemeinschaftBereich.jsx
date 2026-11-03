@@ -10,7 +10,7 @@
 //  Géré à deux mains (Einsatzplanung + Fuhrpark) ; le Mitarbeiter voit SA
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -335,7 +335,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 
       {seg === "fahrten" && <>
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🚗</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
           <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>

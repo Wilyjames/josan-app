@@ -59,7 +59,7 @@ describe("Dispo/Admin : die Bande steht nach dem Inhalt jedes Schirms, nie im Ko
 
 describe("Mitarbeiter : auf allen Reitern steht die Bande am Seitenende", () => {
   const MA = ab("function MA({data:weltRoh", "function MaPlan(");
-  const INHALT = MA.slice(MA.indexOf('<div className="macontent">'), MA.indexOf("{maSuche&&<MaSearch"));
+  const INHALT = MA.slice(MA.indexOf('<div className="macontent"'), MA.indexOf("{maSuche&&<MaSearch"));
   it("maBand wird genau einmal gerendert : ohne Reiter-Bedingung, nach dem Inhalt aller Reiter", () => {
     const aufrufe = INHALT.match(/maBand\(/g) || [];
     expect(aufrufe.length).toBe(1);

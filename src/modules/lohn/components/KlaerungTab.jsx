@@ -4,7 +4,7 @@
 //  DEPUIS le cas) → Antwort erhalten → geklärt → für Lohn freigegeben.
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -186,7 +186,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
         <p className="hint orange" role="status" data-testid="lohn-klaerung-schreibwache-refus">🔒 {ohneLohnRecht}</p>
       )}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚖</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
           <span className="sec-t">{tt("LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET")}</span></div>
         <div className="sec-b">
           {/* ============================================================

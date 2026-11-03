@@ -52,7 +52,7 @@
 //  rien) et avec son `okLabel` — banc n°145 : une boîte sans libellé de
 //  bouton laisse l'utilisateur devant un « OK » qui ne dit pas ce qu'il fait.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { useKoordination } from "../hooks.js";
@@ -147,7 +147,7 @@ function ZielBlock({ titel, ziele, drole, melden }) {
   const p = zielFortschritt(ziele);
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🎯</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
         <span className="sec-t">{tt(titel)} ({ziele.length})</span>
         <span className="grow" />
         {p.quote != null &&
@@ -223,7 +223,7 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
   return (
     <>
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🎯</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("MEINE ZIELE")}</span>
         </div>
         <div className="sec-b">

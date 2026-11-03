@@ -5,7 +5,7 @@
 //  ce qui a ete decaisse pour ses Schichten, le reste, et le hors planning.
 //  Meme lecture que le Leitstand (`useVerbrauchsWochen`), jamais une seconde.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -76,7 +76,7 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
   const z = w ? zeileDesMitarbeiters(w, { maId, name }) : null;
   return (
     <section className="sec kfv kfv-mein" data-anker="kraftstoff.meine-woche">
-      <div className="sec-h"><span className="sec-n">⛽</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
         <span className="sec-t">{tt("MEINE WOCHE — KRAFTSTOFF")}</span></div>
       <div className="sec-b">
         {/* BUGS-947 S149-7 : `weeksQ.isError` n etait jamais regarde, et

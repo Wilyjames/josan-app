@@ -15,7 +15,7 @@
 //  Une ligne par catégorie, triée par ce qu'elle coûte : on règle d'abord là où
 //  il y a de l'argent.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -240,7 +240,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🧮</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🧮")}</span>
         {/* 06.09.2026 — QUARANTE-DEUX CAPITALES POUR NOMMER UN PANNEAU. Le
             titre portait la question en plus du nom : « KOSTEN-INVENTAR — WIE
             WIRKEN DIESE KOSTEN? ». Le nom reste au titre ; la question descend

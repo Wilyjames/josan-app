@@ -3,7 +3,7 @@
 //  + demander un Tausch / Vorschuss. Le check-in alimente la Pünktlichkeit
 //  (note objective) ; les Anträge partent en 'beantragt' vers la Dispo.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -377,7 +377,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
   return (
     <div className="kf-lt">
       {ansicht === "checkin" && <section className="sec">
-        <div className="sec-h"><span className="sec-n">📍</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📍")}</span>
           <span className="sec-t">{tt("CHECK-IN — ICH BIN VOR ORT")}</span>
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
@@ -385,7 +385,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       </section>}
 
       {ansicht === "tausch" && <section className="sec antrag-einzeln tausch">
-        <div className="sec-h"><span className="sec-n">🔄</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔄")}</span>
           <span className="sec-t">{tt("SCHICHT-TAUSCH BEANTRAGEN")}</span>
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
@@ -400,7 +400,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           d'abord ». Sans cette section, il n'a nulle part où le faire. */}
       {ansicht === "tausch" && anMich.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🙋</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🙋")}</span>
             <span className="sec-t">{tt("TAUSCH-ANFRAGEN AN MICH")} ({anMich.length})</span></div>
           <div className="sec-b"><div className="hint">{tt("Es ist deine Schicht, die sich ändern würde — ohne deine Zusage passiert nichts.")}</div>
             <div className="kf-liste">
@@ -430,7 +430,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
         </section>}
 
       {ansicht === "vorschuss" && <section className="sec antrag-einzeln vorschuss">
-        <div className="sec-h"><span className="sec-n">💶</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
           <span className="sec-t">{tt("VORSCHUSS BEANTRAGEN")}</span>
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
@@ -440,7 +440,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
 
       {meine.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">≣</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("≣")}</span>
             <span className="sec-t">{tt(ansicht === "tausch" ? "MEINE TAUSCHANTRÄGE" : "MEINE VORSCHÜSSE")} ({meine.length})</span></div>
           <div className="sec-b"><div className="kf-liste">
             {meine.map((a) => {

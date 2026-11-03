@@ -7,7 +7,7 @@
 //    · il est prêt → on ferme, et on garde la photo ;
 //    · il est fermé → on montre la photo, et l'écart s'il a bougé.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
@@ -243,7 +243,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   return (
     <section className="sec">
       <div className="sec-h">
-        <span className="sec-n">{geschlossen ? "🔒" : "📋"}</span>
+        <span className="sec-n">{secIkone(geschlossen ? "🔒" : "📋")}</span>
         <span className="sec-t">{tt("MONATSABSCHLUSS")} — {monatLabel}</span>
         <span className="grow" />
         {geschlossen

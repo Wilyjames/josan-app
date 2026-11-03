@@ -7,7 +7,7 @@
 //  P6 : annonces ÉPINGLÉES de la direction (gepinnt), temps réel (broadcast)
 //  et boutons d'appel (tel:/WhatsApp) sur chaque membre — Wortlaut §14 + §16.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
@@ -99,7 +99,7 @@ export default function SakraKanal({ data, mich, toast }) {
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">💬</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("💬")}</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS")}</span></div>
       <div className="sec-sub">{tt("Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.")}</div>
       <div className="sec-b">
         <div className="kanal">

@@ -7,7 +7,7 @@
 //  Rétrocompatibilité : confirmer écrit rechnr + haken RE exactement comme
 //  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
@@ -21,7 +21,7 @@ import { wochenTage } from "../management.js";
 function Sec({ n, t, sub, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{tt(t)}</span></div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
     </section>);

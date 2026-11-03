@@ -34,7 +34,7 @@
 //  que la lecture n'a pas abouti, on ne dit rien du tout, on ne dit pas
 //  « aucune recherche en cours » (la règle de l'écran voisin, l.236-238).
 // ============================================================
-import { useRef, useState } from "react";
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -110,7 +110,7 @@ export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", d
   if (!liste.length) return null;
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🔎</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t" data-anker="unterkunft.uebersicht.suche">
           {tt("UNTERKUNFT SUCHEN")} ({liste.length})</span>
         <span className="grow" /></div>

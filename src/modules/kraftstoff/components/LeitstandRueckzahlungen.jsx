@@ -4,7 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -144,7 +144,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   return (
     <div className="kf-lt">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔎</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
           <span className="sec-t">{tt("ERKANNTE FÄLLE — GELD MUSS ZURÜCK")} ({faelle.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant.")}</div>
@@ -191,7 +191,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           lisibles sans qu'un seul euro ait à exister.
           ============================================================ */}
       <section className="sec" data-testid="kf-belegdifferenzen">
-        <div className="sec-h"><span className="sec-n">🧾</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧾")}</span>
           <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie über den Lohnabzug, damit derselbe Betrag nie zweimal einbehalten wird.")}</div>
@@ -224,7 +224,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⏳</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
           <span className="sec-t">{tt("OFFENE RÜCKZAHLUNGEN")} ({offene.length})</span></div>
         <div className="sec-b">
           {!offene.length && <div className="hint">{tt("Keine offene Rückzahlung.")}</div>}
@@ -258,7 +258,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       </section>
 
       {erledigt.length > 0 && <section className="sec">
-        <div className="sec-h"><span className="sec-n">✓</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
           <span className="sec-t">{tt("ERLEDIGTE RÜCKZAHLUNGEN")} ({erledigt.length})</span></div>
         <div className="sec-b"><div className="kf-liste">
           {erledigt.map((r) => (

@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { createContext, createElement, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, createElement, useContext, useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -137,7 +137,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   };
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⚙️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚙️")}</span>
         <span className="sec-t">{tt("EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)")}</span></div>
       {/* `sec-b` porte la respiration de TOUTES les sections de l app. Sans
           lui, ce corps se collait au bord de la carte pendant que ses
@@ -505,7 +505,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     <div className="kf-lt" data-anker="fzliste">
       {unnoetig.length > 0 &&
         <section className="sec" data-anker="fp.unnoetig">
-          <div className="sec-h"><span className="sec-n">💡</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
             <span className="sec-t">{tt("WAS DER FUHRPARK UNNÖTIG KOSTET")} ({unnoetig.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch.")}</div>
@@ -520,7 +520,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
       <VerbrauchEinstellungen einstellungen={fp.einstellungen}
         speichern={fp.einstellungenSpeichern} toast={toast} />
       <section className="sec" data-anker="fp.fahrzeuge">
-        <div className="sec-h"><span className="sec-n">🚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🚙")}</span>
           <span className="sec-t">{tt("FUHRPARK — FAHRZEUGE")} ({fp.fahrzeuge.length})</span>
           <span className="grow" />
           {!form && <button className="btn-ghost sm no-print"
@@ -640,7 +640,7 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   // fallait une marge en px pour ne pas coller à ses voisins.
   if (!offen) return (
     <section className="sec no-print">
-      <div className="sec-h"><span className="sec-n">🚐</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🚐")}</span>
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
         <span className="sec-act">
           <LeseKnopf className="btn-ghost sm" onClick={() => setOffen(true)}>{tt("Öffnen")}</LeseKnopf>
@@ -662,7 +662,7 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   const best = liste[0] || null;
   return (
     <section className="sec" data-anker="fuhrpark-welches-fahrzeug">
-      <div className="sec-h"><span className="sec-n">🚐</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🚐")}</span>
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
         {best && <span className="kf-chip gruen">★ {best.kennzeichen}</span>}
         <span className="sec-act no-print">
@@ -958,7 +958,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
   };
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🪪</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span>
         <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({bestand.erfasst}/{bestand.gesamt})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
@@ -1234,7 +1234,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
   if (!liste.length) return null;
   return (
     <section className="sec" data-anker="fp.protokolle">
-      <div className="sec-h"><span className="sec-n">📝</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
       {/* 05.09.2026, vague PREMIUM (loi II) — NEUF COLONNES SUR UN TELEPHONE.
           Le proces-verbal signe est ce qu on relit le plus souvent depuis le
           parking : sous 620 px chaque ligne devient une carte nommee, par la
@@ -1287,7 +1287,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
   };
   return (<>
     {offeneAnfragen.length > 0 && <section className="sec" data-anker="fp.anfragen">
-      <div className="sec-h"><span className="sec-n">🙋</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🙋")}</span>
         <span className="sec-t">{tt("FAHRZEUG-ANFRAGEN DER MITARBEITER")} ({offeneAnfragen.length})</span></div>
       <div className="sec-b"><div className="kf-liste">
         {/* 24.09.2026 — DEUX DEMANDES DU MÊME HOMME SONT LE MÊME OBJET À
@@ -1316,7 +1316,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
       </div></div>
     </section>}
     <section className="sec" data-anker="fp.uebergabe">
-      <div className="sec-h"><span className="sec-n">📝</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span>
         <span className="sec-t">{tt("ÜBERGABE / RÜCKGABE JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Übergabe und Rückgabe finden im Betrieb statt: Protokoll in der App, Unterschrift auf dem Telefon — oder das PAPIER-Protokoll hier hochladen. Der QR am Fahrzeug erlaubt die Übernahme, wenn der Manager nicht da ist.")}</div>
@@ -1389,7 +1389,7 @@ function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
   const [postfach, setPostfach] = useState(null);
   return (<>
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">📮</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📮")}</span>
         <span className="sec-t">{tt("FAHRZEUGPOSTFACH — JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jedes Fahrzeug hat sein Postfach: ALLE Dokumente des Autos an einem Ort — Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen.")}</div>
@@ -1431,7 +1431,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
   };
   return (<>
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🛟</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🛟")}</span>
         <span className="sec-t">{tt("ADAC-SCHUTZ — ÜBERSICHT")} ({mit}/{(fp.fahrzeuge || []).length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Welche Fahrzeuge haben bereits ADAC? Hier abhaken, Nr./Gültigkeit erfassen — und den ADAC-Ausweis direkt ins Fahrzeugpostfach hochladen.")}</div>
@@ -1483,7 +1483,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         un véhicule. Elle propose ; elle n'attribue pas. */}
     <FahrzeugVorschlag fahrzeuge={fp.fahrzeuge} />
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🔗</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔗")}</span>
         <span className="sec-t">{tt("ZUORDNUNG — AUTO ↔ MITARBEITER")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Wer fährt welches Fahrzeug — und in WELCHEM Zeitraum? Fahrer wechseln schnell: jede Zuordnung trägt einen Gültigkeitszeitraum (von→bis), die Historie sagt, wer wann fuhr. „Fahrten je Fahrzeug“ und der Verbrauch nutzen die zum Fahrtdatum gültige Zuordnung. Die offene Periode liefert das Standard-Fahrzeug im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
@@ -1571,7 +1571,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   return (
     <div className="kf-lt" data-anker="fzwartung">
       <section className="sec" data-anker="fp.tuev-faellig">
-        <div className="sec-h"><span className="sec-n">⏰</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen.")}</div>
@@ -1599,7 +1599,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
       </section>
 
       <section className="sec" data-anker="fp.tuev-alle">
-        <div className="sec-h"><span className="sec-n">📋</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ALLE TÜV-TERMINE")} ({alle.length})</span></div>
         <div className="sec-b">
           {!alle.length && <div className="hint">{tt("Für kein Fahrzeug ist ein TÜV-Datum hinterlegt.")}</div>}
@@ -1631,7 +1631,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔧</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔧")}</span>
           {/* n°329 : la boîte s'appelait « LETZTE WARTUNGEN » — ce qui est
               FAIT — et mettait en tête un entretien daté de 54 jours plus
               tard. Le titre ne promet plus le passé, et chaque ligne dit
@@ -1792,7 +1792,7 @@ function EreignisseTab({ fp, toast }) {
 
   return (
     <section className="sec" data-anker="fzereignis">
-      <div className="sec-h"><span className="sec-n">⚠️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚠️")}</span>
         <span className="sec-t">{tt("EREIGNISSE")} ({fp.ereignisse.length})</span>
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
@@ -1932,7 +1932,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
   return (
     <div className="kf-lt" data-anker="fzfahrten">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🧭</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")}</span>
           <span className="grow" />
           <span className="kf-chip grau">{zeitraumLabel}</span>
@@ -1963,7 +1963,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
 
       {proFz.map(({ fahrzeug: f, fahrten, summe }) => (
         <section className="sec" key={f.id}>
-          <div className="sec-h"><span className="sec-n">{f.typ === "bus" ? "🚐" : "🚗"}</span>
+          <div className="sec-h"><span className="sec-n">{secIkone(f.typ === "bus" ? "🚐" : "🚗")}</span>
             <span className="sec-t">{f.kennzeichen}{f.name ? " · " + f.name : ""} ({summe.anzahl})</span>
             <span className="grow" />
             {summe.km > 0 && <span className="kf-chip grau">{String(summe.km).replace(".", ",")} km</span>}
@@ -2044,7 +2044,7 @@ function VersicherungTab({ fp, toast }) {
     try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));}
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec" data-anker="fzversicherung">
-    <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
+    <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
     <div className="sec-b">
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
@@ -2120,7 +2120,7 @@ function KfzKostenTab({ fp, toast }) {
 
   return (
     <section className="sec" data-anker="fzkosten">
-      <div className="sec-h"><span className="sec-n">💶</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
         <span className="sec-t">{tt("KFZ-KOSTEN")} ({fp.kfzKosten.length})</span>
         <span className="grow" />
         {/* La fiche pose les deux cas à égalité, « soit un véhicule précis,

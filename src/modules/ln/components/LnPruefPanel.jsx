@@ -7,7 +7,7 @@
 //  Le score par LN vit sur la carte du LN concerné (là où on le regarde) ;
 //  ce panneau répond à la question d'avant : par lequel commencer ?
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 // n°251 — `e.dd` est une Date LOCALE à minuit (elle vient de `dayDate`).
@@ -114,7 +114,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
 
   return (
     <details className="sec ln-zuerst" data-anker="ln.womit-anfangen">{/* 03.11.2026 : repliable — le contenu reste rendu, la page s'ouvre sur la navigation */}
-      <summary className="sec-h"><span className="sec-n">🎯</span>
+      <summary className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
         <span className="sec-t">{tt("WOMIT ANFANGEN")}</span><span className="wchip amber ln-zuerst-zahl">{prioritaet.length + scores.length + potenzial.length}</span></summary>
       <div className="sec-b">
         <div className="hint">{tt("Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe.")}</div>

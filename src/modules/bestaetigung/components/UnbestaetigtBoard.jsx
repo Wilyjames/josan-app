@@ -12,7 +12,7 @@
 //      planungs_fall documenté, volet 3).
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -760,7 +760,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         arrière. Les éléments gardent `.ub-hist-i <st>` : les sondes d'écran
         de la VT2609 les lisent sous ce nom. ---------- */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✓</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
         <span className="sec-t">{tt("Entschieden").toLocaleUpperCase(activeLocale())} ({entschiedene.length})</span></div>
       <div className="sec-b">
         <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {stand.bestaetigt.length}</span>
@@ -812,7 +812,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
 
     {/* ---------- 2) File de validation Einsatzleiter ---------- */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✓</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
         <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({ub.offeneRueck.length})</span></div>
       <div className="sec-b">
       {ub.offeneRueck.length ? <div className="feed-scroll">{ub.offeneRueck.map((r) => {
@@ -840,7 +840,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
 
     {/* ---------- 3) Planungs-Fälle documentés ---------- */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⚠</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
         <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({ub.offeneFaelle.length})</span></div>
       <div className="sec-b">
       {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>

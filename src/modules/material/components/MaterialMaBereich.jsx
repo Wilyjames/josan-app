@@ -5,7 +5,7 @@
 //  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -211,7 +211,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </div>
       </section>
 
-      {uebergaben.length>0&&<section className="sec"><div className="sec-h"><span className="sec-n">📍</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
+      {uebergaben.length>0&&<section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("📍")}</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
         <div className="sec-b"><div className="hint">{tt("Das Lager hat das Material am dokumentierten Ausgabeort abgelegt. Prüfe es vor Ort und bestätige erst dann den Empfang.")}</div>
           {/* n°312 : la carte annonce ce qui est ENCORE DEHORS, pas la
               quantité de l'écriture d'origine. Une remise de 4 dont 2 sont
@@ -391,7 +391,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           </article>;})}</div></div></section>}
 
       <section className="sec ma-mat-open">
-        <div className="sec-h"><span className="sec-n">📦</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>
           <span className="sec-t">{tt("NOCH BEI MIR")} ({mein.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.")}</div>
@@ -441,7 +441,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
 
       {verlauf.length > 0 &&
         <section className="sec ma-mat-history-sec">
-          <div className="sec-h"><span className="sec-n">🕓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🕓")}</span>
             <span className="sec-t">{tt("MEIN VERLAUF")} ({verlauf.length})</span></div>
           <div className="sec-b"><div className="ma-mat-history">
             {verlauf.map((b) => (

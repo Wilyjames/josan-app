@@ -46,7 +46,7 @@ import {
   wartetSeitText, initialen,
 } from "../warteschlange.js";
 
-const BEREICH_SPEICHER = "app:mitteilungen:bereich";
+const BEREICH_SPEICHER = "josan-mitteilungen-bereich";
 export const MZ_BEREICHE = [
   { id: "anfragen", icon: "inbox", titel: "Anfragen der Mitarbeiter", unter: "Was ein Mitarbeiter von dir erwartet — nach Dringlichkeit, mit einem Klick erledigt.", segs: ["anfragen"] },
   { id: "nachrichten", icon: "chat", titel: "Nachrichten", unter: "Baustellen-Chat, Posteingang der Abteilung, Mitteilungen und Schwarzes Brett.", segs: ["nachrichten"] },

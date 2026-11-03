@@ -6,7 +6,7 @@
 //  À l'ouverture, les FG confirmées du jour sont confrontées au plan
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
@@ -230,7 +230,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   return (
     <>
       <section className="sec" data-anker="fg.vorschlaege">
-        <div className="sec-h"><span className="sec-n">🎯</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE (loi 5) : sous 760 px l'en-tete de
@@ -412,7 +412,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       {/* ---------- Les FG TRAITÉES du jour : le cycle §11 visible ---------- */}
       {tagesFgs.length > 0 &&
         <section className="sec" data-anker="fg.entschieden">
-          <div className="sec-h"><span className="sec-n">✓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
             <span className="sec-t">{tt("ENTSCHIEDEN AN DIESEM TAG")} ({tagesFgs.length})</span></div>
           <div className="sec-b">
             {tagesFgs.map((f) => {

@@ -12,7 +12,7 @@
 //  le trajet) · taux d'occupation · refus par motif · Baustellen à
 //  potentiel. Les seuils du module se règlent ICI, jamais dans le code.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
@@ -114,7 +114,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
       </div>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📊</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📊")}</span>
           <span className="sec-t">{tt("AUSWERTUNG")}</span></div>
         <div className="sec-b">
           <div className="uk-fakten">
@@ -149,7 +149,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
 
       {/* ---------- §23 : les Regeln ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("REGELN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Die Schwellen des Moduls — einstellbar hier, nirgends im Code fest verdrahtet.")}</div>

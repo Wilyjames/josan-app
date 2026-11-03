@@ -10,7 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useMemo, useState, useEffect, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -586,7 +586,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
   return (
     <div className="kf-lt stk">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📥</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
@@ -630,7 +630,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">✅</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("✅")}</span>
           <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({erledigt.length})</span></div>
         <div className="sec-b">
           {erledigt.length > 0 && darf &&
@@ -842,7 +842,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🗓</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🗓")}</span>
         <span className="sec-t">{tt("RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG)")}</span>
         {offeneVorschlaege > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{offeneVorschlaege} {tt("offen")}</span>}
         <span className="grow" />
@@ -1232,7 +1232,7 @@ export function RentabilitaetTab({ ctx, goto }) {
     <div className="kf-lt stk">
       <RechnungZeitraumVorschlag fin={ctx.fin} setFin={ctx.setFin} rechnreg={ctx.rechnreg} toast={ctx.toast} drole={ctx.drole} schreibRechte={ctx.schreibRechte} />
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📈</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           <span className="sec-t">{tt("RENTABILITÄT JE BAUSTELLE")}</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE — la barre d'export vivait dans une
@@ -1576,7 +1576,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   return (
     <div className="kf-lt stk">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">➕</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("➕")}</span>
           <span className="sec-t">{tt("EIGENE KOSTEN ERFASSEN")}</span></div>
         <div className="sec-b">
           {/* 11.09.2026 (audit de l'app) — « Remontées » : même défaut que le
@@ -1721,7 +1721,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📋</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("EIGENE KOSTEN")} ({st.eigeneKosten.length})</span></div>
         <div className="sec-b">
           {!st.eigeneKosten.length && <div className="empty">
@@ -1789,7 +1789,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
          ============================================================ */}
       {(st.papierkorb || []).length > 0 && (
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🗑</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
             <span className="sec-t">{tt("PAPIERKORB — GELÖSCHTE EIGENE KOSTEN")} ({st.papierkorb.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Diese Positionen zählen in KEINER Rentabilität mehr. Sie bleiben lesbar und können mit Grund zurückgeholt werden.")}</div>
@@ -1819,7 +1819,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
       )}
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">↗</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("↗")}</span>
           {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — LE TITRE
               DE CETTE SECTION ÉTAIT UN MOT FRANÇAIS, ET SA TRADUCTION AUTOMATIQUE
               UN CONTRESENS.
@@ -1893,7 +1893,7 @@ function DefizitTab({ ctx }) {
   return (
     <div className="kf-lt stk">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🚨</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
           <span className="sec-t">{tt("DEFIZIT — GESAMTÜBERSICHT")}</span></div>
         <div className="sec-b">
           {/* ronde RESPONSIVE : `.kf-lt-akt` replie deja la rangee de pastilles
@@ -1933,7 +1933,7 @@ function DefizitTab({ ctx }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔎</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
           <span className="sec-t">{tt("DEFIZIT-ANALYSE")}</span>
           <span className="grow" />
           <div className="sec-act kf-lt-akt">

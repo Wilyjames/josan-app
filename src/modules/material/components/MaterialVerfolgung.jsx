@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js";
+import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -846,7 +846,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
         {/* ---------- Bloc 18 : L'APERÇU ECHTZEIT — huit colonnes ---------- */}
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">📡</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("📡")}</span>
             <span className="sec-t">{tt("ECHTZEIT-ÜBERSICHT — MATERIAL")} ({echtzeit.length})</span>
             <span className="grow" />
             <JosanWahl className="inp sm no-print w-kurz" style={{ margin: "0 12px" }}
@@ -894,7 +894,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             🤖 <span>{vorschlaege.length} {tt("offene Vorschläge des Radars — ansehen")}</span></div>}
 
         <section className="sec" data-anker="material-rueckgaben-offen" ref={offenRef} tabIndex={-1}>
-          <div className="sec-h"><span className="sec-n">↩</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("↩")}</span>
             <span className="sec-t">{tt("RÜCKGABEN OFFEN")} ({offen.length})</span></div>
           <div className="sec-b">
             {/* Wortlaut 160 — depuis le n°305 le drapeau a DEUX causes ; le
@@ -1130,7 +1130,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
       {tab === "pruefung" &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">✅</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("✅")}</span>
             <span className="sec-t">{tt("RÜCKGABEN PRÜFEN")} ({offenePruefungen.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Foto und Menge prüfen. Erst mit „Freigeben“ wird die Rückgabe gebucht und der Bestand überall aktualisiert.")}</div>
@@ -1225,7 +1225,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
       {tab === "bericht" &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">📋</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
             <span className="sec-t">{tt("BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)")} ({bericht.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.")}</div>
@@ -1263,7 +1263,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
       {tab === "journal" &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🕓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🕓")}</span>
             <span className="sec-t">{tt("JOURNAL — MATERIALBEWEGUNGEN")} ({journal.length})</span>
             <span className="grow" />
             {/* 04.09.2026, constructeur B — l'écran des Ausgaben PLANIFIÉES.
@@ -1625,7 +1625,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="mat-qr-switches">{kategorien.map((k)=>{const on=!!mat.qrEinzelKategorien?.[k];return <label key={k} className={`mat-qr-switch ${on?"on":""}`}>
             <input type="checkbox" checked={on} onChange={(e)=>qrKategorieRuf(qrRufe,mat,k,e.target.checked,wer,toast)}/>{matKategorieIcon(k)} {tt(matKategorieLabel(k))}</label>;})}</div></div>}
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">📦</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>
             <span className="sec-t">{tt("ARTIKEL IM LAGER")} ({liste.length})</span></div>
           <div className="sec-b">
             {/* 05.09.2026, ronde PREMIUM — un état vide s'ÉCRIT : une forme

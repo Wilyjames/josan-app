@@ -170,6 +170,10 @@ export function zentraleSicht(view, nav) {
 
 /** Die Bande über dem Schirm — nicht für Zentralen, deren Modul seinen
  *  eigenen Kopf trägt (`band: false`, z. B. Material). */
+/** Die Module, die ihre eigene Szene (ModulKopf/LnKopf) tragen : über ihnen
+ *  wird die Bande der Zentrale zur Pastillen-Reihe (keine zwei Szenen übereinander). */
+export const EIGENER_KOPF = Object.freeze(["msgs", "ln", "fuel", "unterkunft", "material", "matverfolgung"]);
+
 export function zentraleBand(view, nav) {
   const z = zentraleVon(view);
   if (z && z.band === false) return null;

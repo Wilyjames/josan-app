@@ -10,7 +10,7 @@
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -774,7 +774,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   return (
     <div className="kf-lt" data-anker="notation">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📝</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span>
           <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>
           {offeneFragen.length > 0 &&
             <span className="kf-chip orange st-kopf-chip">
@@ -880,7 +880,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           le même geste. ============================================================ */}
       {offeneVs.length > 0 && (
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">⚖</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
             <span className="sec-t">{tt("Notenpunkt vorgeschlagen")} ({offeneVs.length})</span>
             <span className="kf-chip orange st-kopf-chip">{tt("Vorgeschlagen")}</span></div>
           <div className="sec-b">
@@ -895,7 +895,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       )}
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">★</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("★")}</span>
           <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({noten.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente.")}</div>
@@ -989,7 +989,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
 
       {erledigt.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">✓</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
             <span className="sec-t">{tt("ERLEDIGT")} ({erledigt.length})</span></div>
           <div className="sec-b"><div className="kf-liste">
             {/* 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-18. La carte
