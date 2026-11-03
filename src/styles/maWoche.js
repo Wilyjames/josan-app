@@ -65,4 +65,15 @@ export const MA_WOCHE_CSS = `
    trägt in beiden Welten das Gold — seine Schrift ist die AUF dem Akzent, nie --tinte
    (im Dunkeln hell : hell auf Gold, unlesbar). */
 .maapp .ma-erinnerungen .btn-ics,.maapp .ma-erinnerungen .btn-ics .ma-er-t{color:var(--auf-akzent)}
+/* 03.11 FEIN (Inhaber : « tout le profil du Mitarbeiter haut de gamme ») :
+   · der Umschalter (Tag / Woche / Monat …) bleibt EINE Zeile, gleich breite Teile, wie viele es auch sind
+     (vorher : zwei Spalten fest, « Monat » fiel allein in eine zweite Zeile) ;
+   · die Zahlen der Material-Bühne : vier Zahlen = zwei mal zwei, keine Waise. */
+.maapp .seg2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.maapp .ma-mat-stats:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 03.11 FEIN : « Meine Verfügbarkeit » — sieben Tage passen in jede Breite (vorher 1fr = min-content :
+   der Donnerstag lief rechts aus der Karte). */
+.maapp .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.maapp .verf-day{padding:6px 0;border-radius:var(--r-m)}
+.maapp .verf-day .vd-d{font-size:var(--t-mikro);letter-spacing:0}
 `;
