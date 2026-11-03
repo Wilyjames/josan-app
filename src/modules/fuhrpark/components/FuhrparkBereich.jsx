@@ -144,10 +144,10 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
           voisines s en ecartaient de 20 px — c est ca, le « disharmonieux ». */}
       <div className="sec-b">
       <div className="fp-einst" data-anker="fuhrpark-verbrauch-einstellungen">
-        <label className="lbl">🚗 {tt("Auto l/100 km")}
+        <label className="lbl">{tt("Auto l/100 km")}
           <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
             value={auto} placeholder="8" onChange={(e) => setAuto(e.target.value)} /></label>
-        <label className="lbl">🚐 {tt("Bus l/100 km")}
+        <label className="lbl">{tt("Bus l/100 km")}
           <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
             value={bus} placeholder="12" onChange={(e) => setBus(e.target.value)} /></label>
         {/* 05.09.2026, S73 — n°145 : LE BOUTON NOMME SA TÂCHE. Cet écran
