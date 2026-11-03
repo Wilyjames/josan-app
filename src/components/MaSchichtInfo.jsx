@@ -44,10 +44,13 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
     {m.addr ? <div className="mc-line" data-anker="ma-schicht-adresse">🗺 {tt("Adresse")}: <b>{m.addr}</b></div> : null}
     {m.artDerArbeit ? <div className="mc-line">🛠 {tt("Art der Arbeit")}: {m.artDerArbeit}</div> : null}
     {/* A4 (Wilfrid 23.10, 04 h 43) : SAP-Nummer et Share-ID pour CHAQUE
-        Mitarbeiter, en lecture seule. Les lignes restent quand la valeur
-        manque : une valeur absente se dit « — », jamais inventée (F2). */}
-    <div className="mc-line" data-anker="ma-schicht-sap">🔢 {tt("SAP-Nr.")}: <b>{m.sap || "—"}</b></div>
-    <div className="mc-line" data-anker="ma-schicht-share">🔗 {tt("Share-ID")}: <b>{m.shareId || "—"}</b></div>
+        Mitarbeiter, en lecture seule — ce sont les numéros de la SCHICHT, lus
+        du jour du Wochenplan (D.sap / D.shareId). 03.11 (Inhaber : « le Share-ID
+        et le SAP-Nummer font quoi dans le Konto ? … c'est le SAP-Nummer du
+        Schicht ») : une ligne n'apparaît que si le plan porte le numéro ; un
+        tiret vide sur chaque carte n'apprenait rien. Jamais inventé (F2). */}
+    {m.sap ? <div className="mc-line" data-anker="ma-schicht-sap">🔢 {tt("SAP-Nr.")}: <b>{m.sap}</b></div> : null}
+    {m.shareId ? <div className="mc-line" data-anker="ma-schicht-share">🔗 {tt("Share-ID")}: <b>{m.shareId}</b></div> : null}
     {(m.kontakte || []).map((k, i) => (
       <div key={"k" + i} className="mc-line">📞 {tt(k.art)}: {kontaktText(k)}</div>))}
     {m.team.length > 0 ? (
