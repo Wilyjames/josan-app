@@ -23,7 +23,7 @@ Mit `schreib_zeile.<d> = "ein"` stehen die Einträge einer Domäne in `kv_zeilen
 | ln | `ln` | `state:ln` | ganz aus den Zeilen; der Mitarbeiter liest seine Part wie heute |
 | chat | `chat` | `chat:konv:<id>` | Die Domäne meldet K1-BAU-ZEILE-A an (Wächter-Zeile). Bis dahin antwortet die Tür `nicht_angemeldet` und chat liest den Blob. Der Schalter ist schon jetzt gefahrlos setzbar. |
 
-### Stand 03.11.2026 (Zweig `kollision/lies-zeile`, Migration `20261103120600_kollision_lies_zeile.sql`)
+### Stand 03.11.2026 (Zweig `kollision/lies-zeile`, Migration `20261103120800_kollision_lies_zeile.sql`)
 
 | KERN-Domäne | Schlüssel | lies_zeile | Grund |
 |---|---|---|---|

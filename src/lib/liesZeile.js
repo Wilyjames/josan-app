@@ -33,7 +33,7 @@ import { liesZeile } from "../data/backendFlag.js";
 import { ZEILEN_DOMAENEN } from "./schreibZeile.js";
 
 /** Lese-Domänen ohne Eintrag in ZEILEN_DOMAENEN : chat (Schlüssel chat:konv:<id>) ;
- *  KOLLISION 03.11.2026 (Migration 20261103120600) : dokumente (eigene Tür
+ *  KOLLISION 03.11.2026 (Migration 20261103120800) : dokumente (eigene Tür
  *  dokumente_zeilen_setzen, lib/dokument/zeilenTuer.js) und bestaetigungen (state:conf2,
  *  Tür von lib/umzug/d6Anmelden.js) — beide melden nur ihre Schreib-Tür an. */
 export const LIES_ZEILE_ZUSATZ = Object.freeze([

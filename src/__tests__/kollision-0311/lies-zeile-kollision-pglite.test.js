@@ -1,6 +1,6 @@
 // ============================================================
 //  KOLLISION 03.11.2026 — LESEN JE ZEILE für state:dokumente und state:conf2
-//  (Migration 20261103120600_kollision_lies_zeile.sql, src/lib/liesZeile.js).
+//  (Migration 20261103120800_kollision_lies_zeile.sql, src/lib/liesZeile.js).
 //
 //  BEFUND : geschrieben wird je Zeile (dokumente_zeilen_setzen, kv_zeilen_setzen :
 //  CAS je Fiche/Eintrag über `alt`), gelesen aber der GANZE Schlüssel ; jede
@@ -36,7 +36,7 @@ const B = "00000000-0000-4000-8000-0000000c0312";    // Disposition, Gerät B
 const EL = "00000000-0000-4000-8000-0000000c0313";   // Einsatzleitung
 const MA = "00000000-0000-4000-8000-0000000c0314";   // Mitarbeiterin Anna
 const DK = "state:dokumente", CK = "state:conf2", NK = "state:notifv2";
-const MIG = "20261103120600_kollision_lies_zeile.sql";
+const MIG = "20261103120800_kollision_lies_zeile.sql";
 const WORTLAUT = "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
 
 const roh = async (t, p) => (await G.db.query(t, p)).rows;
