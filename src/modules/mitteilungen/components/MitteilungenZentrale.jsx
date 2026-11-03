@@ -48,8 +48,8 @@ import {
 
 const BEREICH_SPEICHER = "app:mitteilungen:bereich";
 export const MZ_BEREICHE = [
-  { id: "anfragen", titel: "Anfragen der Mitarbeiter", unter: "Was ein Mitarbeiter von dir erwartet — nach Dringlichkeit, mit einem Klick erledigt.", segs: ["anfragen"] },
-  { id: "nachrichten", titel: "Nachrichten", unter: "Baustellen-Chat, Posteingang der Abteilung, Mitteilungen und Schwarzes Brett.", segs: ["nachrichten"] },
+  { id: "anfragen", icon: "inbox", titel: "Anfragen der Mitarbeiter", unter: "Was ein Mitarbeiter von dir erwartet — nach Dringlichkeit, mit einem Klick erledigt.", segs: ["anfragen"] },
+  { id: "nachrichten", icon: "chat", titel: "Nachrichten", unter: "Baustellen-Chat, Posteingang der Abteilung, Mitteilungen und Schwarzes Brett.", segs: ["nachrichten"] },
 ];
 const QUELLE_LABEL = { posteingang: "Posteingang", mitteilungen: "Mitteilungen", antraege: "Anträge", sonstige: "Tausch und Vorschuss", kraftstoff: "Kraftstoff", material: "Material", ln: "Leistungsnachweise", unterkunft: "Unterkunft", stellungnahmen: "Stellungnahmen" };
 const REITER_LABEL = { anfragen: "Eine Schlange für alles", nachrichten: "Chat · Posteingang · Brett" };

@@ -125,16 +125,16 @@ export const MODUL_PREMIUM_CSS = `
 .uk-bereich[data-uk-zentrale]{display:flex;flex-direction:column;gap:14px}
 .uk-bereich[data-uk-zentrale]>.mod-kopf{order:-2}
 .uk-bereich[data-uk-zentrale]>.mod-bereiche{order:-1}
-.uk-bereich[data-uk-gruppe="entscheiden"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="entscheiden"]),
-.uk-bereich[data-uk-gruppe="bestand"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="bestand"]),
-.uk-bereich[data-uk-gruppe="baustellen"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="baustellen"]),
-.uk-bereich[data-uk-gruppe="vertraege"]>.uk-reiter>button[data-gruppe]:not([data-gruppe="vertraege"]){display:none}
-.uk-bereich[data-uk-zentrale]>.uk-reiter{background:transparent;padding:0;gap:4px;border-radius:0;margin-bottom:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
-.uk-bereich[data-uk-zentrale]>.uk-reiter>button{background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
-.uk-bereich[data-uk-zentrale]>.uk-reiter>button:hover{color:var(--tinte)}
-.uk-bereich[data-uk-zentrale]>.uk-reiter>button.on{background:transparent;color:var(--tinte);border-bottom-color:var(--akzent);box-shadow:none}
+.uk-bereich[data-uk-gruppe="entscheiden"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="entscheiden"]),
+.uk-bereich[data-uk-gruppe="bestand"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="bestand"]),
+.uk-bereich[data-uk-gruppe="baustellen"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="baustellen"]),
+.uk-bereich[data-uk-gruppe="vertraege"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="vertraege"]){display:none}
+.uk-bereich[data-uk-zentrale]>[data-reiter="uk"]{background:transparent;padding:0;gap:4px;border-radius:0;margin-bottom:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+.uk-bereich[data-uk-zentrale]>[data-reiter="uk"]>button{background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.uk-bereich[data-uk-zentrale]>[data-reiter="uk"]>button:hover{color:var(--tinte)}
+.uk-bereich[data-uk-zentrale]>[data-reiter="uk"]>button.on{background:transparent;color:var(--tinte);border-bottom-color:var(--akzent);box-shadow:none}
 @media (max-width:640px){
-  .uk-bereich[data-uk-zentrale]>.uk-reiter>button{padding:9px 10px 11px}
+  .uk-bereich[data-uk-zentrale]>[data-reiter="uk"]>button{padding:9px 10px 11px}
 }
 /* — Dark mode : les cartes « Neue Anfragen / Rückgaben von Mitarbeitern » (lnp-*)
    portaient la couleur FIXE de la carte claire ; en sombre, la carte restait

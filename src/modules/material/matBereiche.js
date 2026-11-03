@@ -9,10 +9,10 @@
 // ============================================================
 
 export const MAT_BEREICHE = Object.freeze([
-  { id: "planung", titel: "Planung & Ausgabe", unter: "Material je Baustelle und Tag planen, ausgeben und zurücknehmen.", segs: ["woche", "ar"] },
-  { id: "lager", titel: "Lager & Bestand", unter: "Bestand, Radar und der Abgleich mit dem Lager.", segs: ["bestand", "abgleich"] },
-  { id: "analyse", titel: "Lage & Verbrauch", unter: "Wo das Material ist, was verbraucht wird, was es kostet.", segs: ["verbrauch", "lage"] },
-  { id: "verfolgung", titel: "QR-Verfolgung & Verlauf", unter: "Scans, Bewegungen und der Verlauf jeder Position.", segs: ["verfolgung", "verlauf"] },
+  { id: "planung", icon: "plan", titel: "Planung & Ausgabe", unter: "Material je Baustelle und Tag planen, ausgeben und zurücknehmen.", segs: ["woche", "ar"] },
+  { id: "lager", icon: "box", titel: "Lager & Bestand", unter: "Bestand, Radar und der Abgleich mit dem Lager.", segs: ["bestand", "abgleich"] },
+  { id: "analyse", icon: "chart", titel: "Lage & Verbrauch", unter: "Wo das Material ist, was verbraucht wird, was es kostet.", segs: ["verbrauch", "lage"] },
+  { id: "verfolgung", icon: "qr", titel: "QR-Verfolgung & Verlauf", unter: "Scans, Bewegungen und der Verlauf jeder Position.", segs: ["verfolgung", "verlauf"] },
 ]);
 
 export const MAT_REITER_LABEL = Object.freeze({
@@ -21,9 +21,9 @@ export const MAT_REITER_LABEL = Object.freeze({
 });
 
 export const MATQR_BEREICHE = Object.freeze([
-  { id: "ueberblick", titel: "Überblick", unter: "Material je Baustelle, Echtzeit, offene Rückgaben, der Bericht.", segs: ["uebersicht", "bericht"] },
-  { id: "pruefen", titel: "Prüfen & Entscheiden", unter: "Rückgaben prüfen, Vorschläge des Radars annehmen.", segs: ["pruefung", "vorschlaege"] },
-  { id: "archiv", titel: "Journal & Artikel", unter: "Jede Bewegung im Journal, die Artikel und ihre QR-Codes.", segs: ["journal", "artikel"] },
+  { id: "ueberblick", icon: "cockpit", titel: "Überblick", unter: "Material je Baustelle, Echtzeit, offene Rückgaben, der Bericht.", segs: ["uebersicht", "bericht"] },
+  { id: "pruefen", icon: "waage", titel: "Prüfen & Entscheiden", unter: "Rückgaben prüfen, Vorschläge des Radars annehmen.", segs: ["pruefung", "vorschlaege"] },
+  { id: "archiv", icon: "verlauf", titel: "Journal & Artikel", unter: "Jede Bewegung im Journal, die Artikel und ihre QR-Codes.", segs: ["journal", "artikel"] },
 ]);
 
 export const MATQR_REITER_LABEL = Object.freeze({

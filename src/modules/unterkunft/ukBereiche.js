@@ -8,10 +8,10 @@
 // ============================================================
 
 export const UK_BEREICHE = Object.freeze([
-  { id: "entscheiden", titel: "Entscheidung & Bedarf", unter: "Wer braucht ein Bett, und was wird entschieden.", segs: ["entscheidung", "bedarf"] },
-  { id: "bestand", titel: "Unterkünfte & Belegung", unter: "Die Häuser, ihre Kapazität, die Woche.", segs: ["uebersicht", "haeuser", "woche"] },
-  { id: "baustellen", titel: "Baustellen & Adressen", unter: "Zuordnungen je Baustelle und ihre Adressen.", segs: ["zuordnungen", "adressen"] },
-  { id: "vertraege", titel: "Verträge & Zahlungen", unter: "Mietverträge, Fälligkeiten, Zahlungen.", segs: ["vertraege"] },
+  { id: "entscheiden", icon: "bett", titel: "Entscheidung & Bedarf", unter: "Wer braucht ein Bett, und was wird entschieden.", segs: ["entscheidung", "bedarf"] },
+  { id: "bestand", icon: "haus", titel: "Unterkünfte & Belegung", unter: "Die Häuser, ihre Kapazität, die Woche.", segs: ["uebersicht", "haeuser", "woche"] },
+  { id: "baustellen", icon: "pin", titel: "Baustellen & Adressen", unter: "Zuordnungen je Baustelle und ihre Adressen.", segs: ["zuordnungen", "adressen"] },
+  { id: "vertraege", icon: "vertrag", titel: "Verträge & Zahlungen", unter: "Mietverträge, Fälligkeiten, Zahlungen.", segs: ["vertraege"] },
 ]);
 
 export const UK_REITER_LABEL = Object.freeze({

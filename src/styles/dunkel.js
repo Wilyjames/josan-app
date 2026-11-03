@@ -36,7 +36,6 @@ export const DUNKEL_CSS = `
 [data-theme=dark] .wm-mat,[data-theme=dark] .wm-mat span{color:var(--tx-muted)}
 [data-theme=dark] .geld-banner{background:var(--flaeche);color:var(--tx-body);border-color:var(--linie)}
 [data-theme=dark] .geld-banner .fns,[data-theme=dark] .geld-banner b{color:var(--tinte)}
-[data-theme=dark] .linkbtn{color:var(--akzent-tx)}
 [data-theme=dark] .linkbtn.del{color:var(--st-gefahr)}
 [data-theme=dark] td.r>b,[data-theme=dark] .drow>b,[data-theme=dark] .lnp-zahl,[data-theme=dark] .lnp-zahl b{color:var(--tinte)}
 [data-theme=dark] .sec-b>.fns,[data-theme=dark] .antrag-btns>.fns{color:var(--tx-muted)}

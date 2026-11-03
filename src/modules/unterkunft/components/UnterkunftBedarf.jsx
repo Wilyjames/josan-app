@@ -71,7 +71,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
   return (
     <section className="ukb-anfragen" data-anker="unterkunft.neue-anfragen" aria-label={tt("Neue Anfragen von Mitarbeitern")}>
       <div className="ukb-anfragen-kopf">
-        <span className="ukb-anfragen-titel">📨 {tt("Neue Anfragen von Mitarbeitern")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(n)})</span></span>
+        <span className="ukb-anfragen-titel">{tt("Neue Anfragen von Mitarbeitern")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(n)})</span></span>
         <span className="ukb-unter">{tt("Aus dem Plan : eingeplant, noch ohne Unterkunft — diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
       {n === 0 ? <div className="ukb-leer">✓ {tt("Keine offenen Anfragen.")}</div> : (
@@ -79,7 +79,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
         <div className="ukb-anfragen-liste">
           {gruppen.map((g) => (
             <div key={g.baustelle} className="ukb-anfrage-gruppe" data-baustelle={g.baustelle}>
-              <div className="ukb-anfrage-bau">🏗 {g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>
+              <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>
               {g.eintraege.map((p) => (
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
                   <span className="ukb-kw">{p.kwLabel.split(" · ")[0]}</span>

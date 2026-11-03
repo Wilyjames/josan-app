@@ -25,12 +25,12 @@ export const ZENTRALEN = Object.freeze([
   // travaille que dans `fuel` : sa Zentrale est À L'INTÉRIEUR du module
   // (KraftstoffLeitstand : Kopf + Bereiche de ses onglets) ; la bande ne
   // s'affiche donc pas (un seul module). Fahrten et Kfz-Kosten restent au Fuhrpark.
-  { id: "kraftstoff", ic: "⛽", titel: "Kraftstoff-Zentrale", eigner: "kraftstoff",
+  { id: "kraftstoff", ic: "⛽", linie: "fuel", titel: "Kraftstoff-Zentrale", eigner: "kraftstoff",
     satz: "Tankanfragen, Belege, Rückzahlungen, Verbrauch.",
     glieder: [
       { view: "fuel", unter: "Anfragen, Belege & Konten, Zuordnung, Rückzahlungen, Verbrauch, Bericht." },
     ] },
-  { id: "fuhrpark", ic: "🚐", titel: "Fuhrpark-Zentrale", eigner: "fuhrpark",
+  { id: "fuhrpark", ic: "🚐", linie: "truck", titel: "Fuhrpark-Zentrale", eigner: "fuhrpark",
     satz: "Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort.",
     glieder: [
       { view: "fzliste", unter: "Alle Fahrzeuge, Status und Stammdaten." },
@@ -48,12 +48,12 @@ export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : Unterkunft et Fahrgemeinschaft sont DEUX profils. Chacun
   // a sa Zentrale ; celle de l'Unterkunft est dans son module
   // (UnterkunftBereich : Kopf + Bereiche), la bande ne s'affiche pas.
-  { id: "unterkunft", ic: "🏠", titel: "Unterkunft-Zentrale", eigner: "unterkunft",
+  { id: "unterkunft", ic: "🏠", linie: "haus", titel: "Unterkunft-Zentrale", eigner: "unterkunft",
     satz: "Unterkünfte, Bedarf, Verträge und Zahlungen.",
     glieder: [
       { view: "unterkunft", unter: "Entscheidung, Unterkünfte, Baustellen, Verträge & Zahlungen, Bedarf." },
     ] },
-  { id: "fahrgemeinschaft", ic: "🚗", titel: "Fahrgemeinschaft-Zentrale", eigner: "fahrgemeinschaft",
+  { id: "fahrgemeinschaft", ic: "🚗", linie: "users", titel: "Fahrgemeinschaft-Zentrale", eigner: "fahrgemeinschaft",
     satz: "Wer fährt mit wem zur Baustelle.",
     glieder: [
       { view: "fahrgemeinschaft", unter: "Fahrgemeinschaften vorschlagen und bestätigen." },
@@ -61,7 +61,7 @@ export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : « voilà 2 nouvelles Zentralen » — PLANUNG et PROTOKOLL.
   // Les Leistungsnachweise restent hors de la Planung : c'est le module du
   // profil LN-Management (son écran d'accueil), une autre Zentrale.
-  { id: "planung", ic: "🗓", titel: "Planung-Zentrale", eigner: "einsatzleiter",
+  { id: "planung", ic: "🗓", linie: "plan", titel: "Planung-Zentrale", eigner: "einsatzleiter",
     satz: "Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation.",
     glieder: [
       { view: "plan", unter: "Die Woche planen: Baustellen, Teams, Schichten." },
@@ -71,19 +71,19 @@ export const ZENTRALEN = Object.freeze([
       { view: "datencenter", unter: "Alle Dateien und Nachweise der Baustellen." },
       { view: "notation", unter: "Notationen und Stellungnahmen." },
     ] },
-  { id: "protokoll", ic: "📜", titel: "Protokoll-Zentrale", eigner: "teamleiter",
+  { id: "protokoll", ic: "📜", linie: "verlauf", titel: "Protokoll-Zentrale", eigner: "teamleiter",
     satz: "Die Dokumentation jeder Abteilung und der Verlauf: wer hat was getan.",
     glieder: [
       { view: "dokumentation", unter: "Die Dokumentation zum Herunterladen." },
       { view: "verlauf", unter: "Wer hat was getan — die ganze App." },
     ] },
-  { id: "material", ic: "📦", titel: "Material-Zentrale", eigner: "material", band: false,
+  { id: "material", ic: "📦", linie: "box", titel: "Material-Zentrale", eigner: "material", band: false,
     satz: "Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung.",
     glieder: [
       { view: "material", unter: "Planung, Lager, Analyse, Verfolgung." },
       { view: "matverfolgung", unter: "Scannen, prüfen, Journal der QR-Codes." },
     ] },
-  { id: "lohn", ic: "💶", titel: "Lohn-Zentrale", eigner: "lohn",
+  { id: "lohn", ic: "💶", linie: "calc", titel: "Lohn-Zentrale", eigner: "lohn",
     satz: "Der Lohn von der automatischen Berechnung bis zur Abrechnung.",
     glieder: [
       { view: "lohnauto", unter: "Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen." },
@@ -91,7 +91,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "lohn", unter: "Die Lohnabrechnungen." },
       { view: "loehne", unter: "Stundenlöhne und Sätze." },
     ] },
-  { id: "statistik", ic: "📊", titel: "Statistik-Zentrale", eigner: "statistiker",
+  { id: "statistik", ic: "📊", linie: "chart", titel: "Statistik-Zentrale", eigner: "statistiker",
     satz: "Rentabilität, Kosten-Zuordnung, Kostenmodell und Wirtschaft — alle Zahlen beisammen.",
     glieder: [
       { view: "rentab", unter: "Erlös, Kosten und Gewinn je Baustelle." },
@@ -99,7 +99,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "statkosten", unter: "Das Kostenmodell." },
       { view: "defizit", unter: "Wirtschaft und Erlöse." },
     ] },
-  { id: "koordination", ic: "🧭", titel: "Koordination-Zentrale", eigner: "teamleiter",
+  { id: "koordination", ic: "🧭", linie: "cockpit", titel: "Koordination-Zentrale", eigner: "teamleiter",
     satz: "Koordination, alle Aufgaben, Ziele und Überwachung an einem Ort.",
     glieder: [
       { view: "koord", unter: "Die Koordination der Woche." },
@@ -107,7 +107,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "ziele", unter: "Ziele und ihr Stand." },
       { view: "ueberwachung", unter: "Was überwacht wird." },
     ] },
-  { id: "kommunikation", ic: "💬", titel: "Kommunikation-Zentrale", eigner: "einsatzleiter",
+  { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation-Zentrale", eigner: "einsatzleiter",
     satz: "Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
     glieder: [
       { view: "msgs", unter: "Chat, Posteingang, Schwarzes Brett." },
@@ -117,14 +117,14 @@ export const ZENTRALEN = Object.freeze([
       { view: "antr", unter: "Anträge der Mitarbeiter." },
       { view: "abwesenheiten", unter: "Urlaub, Krankheit, Abwesenheiten." },
     ] },
-  { id: "qualitaet", ic: "✅", titel: "Qualitätsmanagement-Zentrale", eigner: "qm",
+  { id: "qualitaet", ic: "✅", linie: "check", titel: "Qualitätsmanagement-Zentrale", eigner: "qm",
     satz: "QM-Übersicht, Abweichungen und Maßnahmen, Audit-Mappe.",
     glieder: [
       { view: "qmcockpit", unter: "Die QM-Übersicht." },
       { view: "abweichungen", unter: "Abweichungen erfassen, Maßnahmen verfolgen." },
       { view: "auditmappe", unter: "Die Mappe für das Audit." },
     ] },
-  { id: "personal", ic: "👷", titel: "Personal-Zentrale", eigner: "verwaltung",
+  { id: "personal", ic: "👷", linie: "users", titel: "Personal-Zentrale", eigner: "verwaltung",
     satz: "Dokumente, Schulungen, Urlaub, PSA und medizinische Unterlagen der Mitarbeiter.",
     glieder: [
       { view: "dokumente", unter: "Dokumente und Befähigungen." },
@@ -149,15 +149,23 @@ export function menueWorte(nav) {
   return w;
 }
 
+/** Die Ikonen des Menüs ({view: icon}) — dieselben Zeichen wie in der Leiste. */
+export function menueIkonen(nav) {
+  const w = {};
+  for (const [, items] of Array.isArray(nav) ? nav : []) for (const it of items || []) if (it && it[0]) w[it[0]] = it[2] || null;
+  return w;
+}
+
 /** Was die Bande zeigt : die Glieder, die der Profil sieht (im Menü steht).
  *  Unter zwei sichtbaren Gliedern gibt es nichts zu verbinden → null. */
 export function zentraleSicht(view, nav) {
   const z = zentraleVon(view);
   if (!z) return null;
   const worte = menueWorte(nav);
-  const glieder = z.glieder.filter((g) => worte[g.view]).map((g) => ({ ...g, label: worte[g.view], an: g.view === view }));
+  const ikonen = menueIkonen(nav);
+  const glieder = z.glieder.filter((g) => worte[g.view]).map((g) => ({ ...g, label: worte[g.view], ikone: ikonen[g.view] || null, an: g.view === view }));
   if (glieder.length < 2) return null;
-  return { id: z.id, ic: z.ic, titel: z.titel, satz: z.satz, glieder };
+  return { id: z.id, ic: z.ic, linie: z.linie, titel: z.titel, satz: z.satz, glieder };
 }
 
 /** Die Bande über dem Schirm — nicht für Zentralen, deren Modul seinen

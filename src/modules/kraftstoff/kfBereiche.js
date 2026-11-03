@@ -7,10 +7,10 @@
 // ============================================================
 
 export const KF_BEREICHE = Object.freeze([
-  { id: "eingang", titel: "Anfragen & Ausgabe", unter: "Neue Tankanfragen, Geld und Karte ausgeben, zurücknehmen.", segs: ["anfragen", "ar"] },
-  { id: "belege", titel: "Belege & Geld", unter: "Tankbelege prüfen, Baustellen zuordnen, Rückzahlungen.", segs: ["belege", "zuordnung", "rueck"] },
-  { id: "analyse", titel: "Verbrauch & Bericht", unter: "Verbrauch je Fahrzeug, Navigation, der Bericht.", segs: ["verbrauch", "navigation", "bericht"] },
-  { id: "einstellungen", titel: "Einstellungen", unter: "Preise, Schwellen, Regeln des Moduls.", segs: ["einstellungen"] },
+  { id: "eingang", icon: "fuel", titel: "Anfragen & Ausgabe", unter: "Neue Tankanfragen, Geld und Karte ausgeben, zurücknehmen.", segs: ["anfragen", "ar"] },
+  { id: "belege", icon: "beleg", titel: "Belege & Geld", unter: "Tankbelege prüfen, Baustellen zuordnen, Rückzahlungen.", segs: ["belege", "zuordnung", "rueck"] },
+  { id: "analyse", icon: "chart", titel: "Verbrauch & Bericht", unter: "Verbrauch je Fahrzeug, Navigation, der Bericht.", segs: ["verbrauch", "navigation", "bericht"] },
+  { id: "einstellungen", icon: "einstellungen", titel: "Einstellungen", unter: "Preise, Schwellen, Regeln des Moduls.", segs: ["einstellungen"] },
 ]);
 
 export const KF_REITER_LABEL = Object.freeze({
