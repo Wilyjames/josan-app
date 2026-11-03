@@ -13,8 +13,8 @@ export const LN_MODUL_CSS = `
 /* 03.11.2026 · LN — die fünf Bereiche (LnBereiche.jsx) über dem Reiterband ;
    das Band zeigt nur die Reiter des gewählten Bereichs. Farben : ln-card. */
 .ln-bereiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:4px 0 10px}
-.ln-bereich{font:inherit;color:inherit;text-align:left;cursor:pointer;gap:4px;transition:box-shadow .15s,border-color .15s,transform .15s}
-.ln-bereich:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
+.ln-bereich{font:inherit;color:inherit;text-align:left;cursor:pointer;gap:4px;transition:box-shadow .15s,border-color .15s}
+.ln-bereich:hover{box-shadow:var(--sh-2)}
 .ln-bereich:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .ln-bereich.an{box-shadow:var(--sh-2);background:var(--akzent-weich)}
 .ln-bereich-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
