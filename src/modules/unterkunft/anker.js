@@ -92,6 +92,7 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.kandidat-neu.anlegen",
   "unterkunft-entscheidung.leer",
   "unterkunft-entscheidung.liste",
+  "unterkunft-entscheidung.mehr",   // perf 03.11 : « Mehr anzeigen », la page suivante des cas
   "unterkunft-entscheidung.parameter",
   "unterkunft-entscheidung.parameter.bestaetigen",
   "unterkunft-entscheidung.parameter.bestaetigen.grund",
