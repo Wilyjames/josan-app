@@ -302,7 +302,9 @@ describe("⑧ die Hausregeln der Migration", () => {
     const abw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "supabase", "baseline",
       "manifest-abweichungen.json"), "utf8"));
     const ids = abw.ausstehend["20261031122000"];
-    expect(Array.isArray(ids), "Eintrag 20261031122000 fehlt").toBe(true);
+    // 03.11 : seit sie in der Produktion liegt, steht sie im Manifest der Produktion (und « ausstehend » ist geräumt)
+    const prod = fs.readFileSync(path.resolve(process.cwd(), "supabase", "baseline", "manifest-produktion.json"), "utf8");
+    if (!Array.isArray(ids)) { expect(prod, "weder ausstehend noch in der Produktion").toContain('"20261031122000"'); expect(prod).toMatch(/waechter_uhr_ticken\(\)/); expect(prod).toMatch(/waechter_uhr_stand\(\)/); return; }
     expect(ids).toContain("tabelle:waechter_uhr");
     expect(ids).toContain("funktion:waechter_uhr_ticken()");
     expect(ids).toContain("funktion:waechter_uhr_stand()");

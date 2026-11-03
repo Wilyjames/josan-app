@@ -269,10 +269,10 @@ describe("KOLLISION 03.11 · Lesen je Zeile (dokumente, conf2)", { timeout: 3000
       const kopie = JSON.parse(JSON.stringify(liste));   // z. B. aus dokument_lesen / einer Kette / kopfStand — keine Knoten aus sGet
       const geburt = dok(7);
       const e = await S.sSet(DK, [...kopie, geburt], { dok: geburt }).then(() => null, (x) => x);
-      expect(tueren(DK), "die Tür wird nicht gefragt (keine Basis)").toEqual([]);
-      expect(G.protokoll.some((p) => p.rpc === "dokument_setzen"), "dokument_setzen mit der Version des Schlüssels").toBe(true);
-      expect(e && e.kollision, "Geburt bei bewegter Version : Kollision, obwohl B eine ANDERE Fiche schrieb").toBe(true);
-      expect((await zeile(DK)).wert.map((d) => d.id)).toEqual(["dok-1", "dok-2", "dok-3", "dok-4"]);
+      expect(e && String(e.message || e), "0 Kollision (kollision/dokumente-tuer)").toBeNull();
+      expect(tueren(DK).map((p) => p.status), "durch die Tür").toEqual([200]);
+      expect(G.protokoll.some((p) => p.rpc === "dokument_setzen"), "kein dokument_setzen vom Client").toBe(false);
+      expect((await zeile(DK)).wert).toEqual([dok(1, { zustand: "abgelehnt" }), dok(2), dok(3), dok(4), geburt]);
     });
   });
 

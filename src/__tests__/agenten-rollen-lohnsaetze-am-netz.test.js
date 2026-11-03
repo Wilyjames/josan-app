@@ -307,7 +307,8 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
     expect(derniere).toMatch(/app_state_ist_lohn\(p_key\)\s*then\s+public\.authorize\('lohn\.select'\)/);
     expect(derniere).toMatch(/app_state_ist_personal\(p_key\)\s*then\s+public\.authorize\('personal\.select'\)/);
     expect(derniere).toMatch(/app_state_grundschluessel\(p_key\)/);
-    expect(derniere).toMatch(/else\s+true\s+end/);
+    // PERF 03.11 (20261103120000) : la branche générique « else true » devient « else coalesce(ma_lese_urteil, lese_urteil, true) » — même verdict, toujours APRÈS les branches nommées
+    expect(derniere).toMatch(/else\s+(true|coalesce\([\s\S]*?,\s*true\))\s+end/);
     // Elle nomme la clé des taux, et l'envoie sur SA permission.
     expect(korpus).toMatch(/'state:lohnsaetze'/);
     expect(korpus).toMatch(/'state:lohnsaetze'\s*\n?\s*then\s+public\.authorize\('lohnsatz\.select'\)/);
