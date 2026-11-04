@@ -133,9 +133,19 @@ const behandeln = async (req: Request): Promise<Response> => {
     // konfig/backfill ihr Recht, hat_recht_fuer). Kann der Schalter nicht
     // gelesen werden, gilt AUS : das Verhalten von heute. Vor Zähler und Aufruf.
     const { data: kiTuerZu } = await admin.rpc("c15_tuer_zu", { p_tuer: "e22_12" });
+    // Q5 (04.11.2026, décision du propriétaire, AUD-D01-G1-008) : « allumer
+    // l'assistant IA pour les MA ». Le Mitarbeiter n'a pas ansicht.assistent
+    // (un droit de MENU Dispo) et sa propre app pose la question à Josan
+    // (App.jsx, onglet « heute ») : EIN, il passe par son RÔLE (rollen_von,
+    // lu au serveur), les profils Dispo restent jugés par ansicht.assistent.
+    // Une erreur de lecture du rôle est un NON (rechtUrteil), comme le droit.
     if (kiTuerZu === true) {
-      const { data: darfKi, error: kiRechtFehler } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "ansicht.assistent" });
-      if (kiRechtFehler || darfKi !== true) return json({ error: "Keine Berechtigung" }, 403);
+      const [{ data: darfKi, error: kiRechtFehler }, { data: kiRollen, error: kiRollenFehler }] = await Promise.all([
+        admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "ansicht.assistent" }),
+        admin.rpc("rollen_von", { p_uid: u.user.id }),
+      ]);
+      const kiMitarbeiter = !kiRollenFehler && Array.isArray(kiRollen) && kiRollen.includes("mitarbeiter");
+      if (!kiMitarbeiter && (kiRechtFehler || darfKi !== true)) return json({ error: "Keine Berechtigung" }, 403);
     }
     // C15 · E22/38-12 Ende
 

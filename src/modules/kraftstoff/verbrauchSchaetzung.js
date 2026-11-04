@@ -222,6 +222,37 @@ function tagDerAnfrage(a) {
   return isNaN(d) ? "" : berlinTag(d);
 }
 
+// ------------------------------------------------------------
+//  Q13b (04.11.2026, décision du propriétaire · AUD-D11-411) — « AVERTIR À
+//  L'ANNAHME SI AUCUN VÉHICULE N'EST PLANIFIÉ (SANS BLOQUER) ».
+//  Mesuré en KW 45 : deux Tankgelder de Schicht versés, puis découverts dans
+//  le Verbrauch sous « AUSGEZAHLT (OHNE AUTO) · keine Fahrt im Plan ». La
+//  question se pose AVANT l'argent : ce Mitarbeiter a-t-il, CE jour-là, une
+//  Schicht dont la case « Auto » du Wochenplan est cochée ? C'est la MÊME
+//  donnée que la ventilation du Verbrauch (`mitAuto`, `e.auto`).
+//  @returns {{ geplant: true|false|null, datumIso: string }} — `null` quand on
+//  ne sait pas (plan non lu, semaine absente, jour illisible) : on ne crie
+//  pas sur une inconnue.
+// ------------------------------------------------------------
+export function fahrzeugGeplant(anfrage, weeks = []) {
+  const unbekannt = { geplant: null, datumIso: "" };
+  if (!anfrage || !Array.isArray(weeks) || !weeks.length) return unbekannt;
+  let datumIso = "";
+  const k = !anfrage.besonderheit ? schichtKoordinaten(anfrage.schichtId) : null;
+  if (k) {
+    const w = weeks.find((x) => x && x.tag === k.tag);
+    const d = w ? dayDate(w.monday, k.d) : null;
+    datumIso = d ? berlinTag(d) : "";
+  } else datumIso = tagDerAnfrage(anfrage);
+  if (!datumIso) return unbekannt;
+  const woche = weeks.find((w) => w && wochenTage(w).includes(datumIso));
+  if (!woche) return unbekannt;
+  const tag = wochenTage(woche).indexOf(datumIso);
+  const geplant = weekEinsaetze(woche).some((e) => e && e.tag === tag && e.auto
+    && (e.id === anfrage.schichtId || gleicheMa(anfrage, e.maId, e.name)));
+  return { geplant, datumIso };
+}
+
 /** Les sept jours ISO d une semaine du plan, ou [] si la semaine n a pas de lundi. */
 export function wochenTage(week) {
   const out = [];

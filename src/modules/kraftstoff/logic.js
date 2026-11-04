@@ -289,6 +289,56 @@ export function belegFehlt(anfrage, now = new Date()) {
   return !b || b.status === "fehlt";
 }
 
+// ============================================================
+//  Q13c (04.11.2026, décision du propriétaire) — « CHAQUE VIREMENT DOIT
+//  AVOIR OBLIGATOIREMENT SON TANKBELEG » (AUD-D11-404 / AUD-D11-408).
+//
+//  LE FLUX, LU DANS LE CODE : `annehmen` envoie l'argent (transaction +
+//  Tankbeleg « fehlt ») AVANT le plein — c'est un Vorschuss, le reçu suit.
+//  Exiger le Beleg avant la Freigabe casserait le flux ; la forme la plus
+//  stricte compatible est donc : un versement SANS Tankbeleg reste « ohne
+//  Beleg » tant que la pièce n'est pas là, ne compte jamais comme réglé, et
+//  se montre au Leitstand et au Bericht.
+//
+//  `belegFehlt` reste le juge des RELANCES (badge rouge, Mahnungen 3/7/14) :
+//  il se tait pour une Schicht à venir, un Belegverlust enregistré (cahier
+//  §7), une Rückforderung. `auszahlungOhneBeleg` est le juge de l'ARGENT :
+//  un Belegverlust ne fait pas d'un versement un versement justifié.
+//  Sort seulement ce qui n'est plus un versement à justifier :
+//   · 0,00 € versé (Freigabe à zéro voulue, n°108) ;
+//   · le Beleg est là (eingereicht ou geprüft) ;
+//   · l'argent est revenu (Rückzahlung erledigt) ou est devenu une dette au
+//     compte du Mitarbeiter (fehlendes Geld, Schicht annulée — cahier §7).
+// ============================================================
+export function auszahlungOhneBeleg(anfrage) {
+  if (!anfrage || !anfrage.transaktion) return false;
+  const gezahlt = anfrage.transaktion.betrag != null ? +anfrage.transaktion.betrag : anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : null;
+  if (gezahlt === 0) return false;
+  const b = anfrage.beleg;
+  if (b && b.status && b.status !== "fehlt") return false;
+  if (anfrage.rueckzahlungStatus === "erledigt" || anfrage.fehlendesGeld) return false;
+  return true;
+}
+
+/** Les versements sans Tankbeleg, comptés : nombre, somme (au cent), ce qui
+ *  n'est pas encore dû (Schicht à venir) et ce dont la relance ne court plus
+ *  (Belegverlust, Rückforderung offen). `undefined` tant que la liste n'est
+ *  pas lue. */
+export function auszahlungenOhneBeleg(anfragen, now = new Date()) {
+  if (!Array.isArray(anfragen)) return undefined;
+  const liste = anfragen.filter((a) => auszahlungOhneBeleg(a));
+  let ct = 0;
+  for (const a of liste) {
+    const t = a.transaktion && a.transaktion.betrag != null ? +a.transaktion.betrag : +a.betragFreigegeben;
+    if (Number.isFinite(t)) ct += Math.round(t * 100);
+  }
+  return {
+    liste, n: liste.length, betrag: ct / 100,
+    nichtFaellig: liste.filter((a) => belegNochNichtFaellig(a, now)).length,
+    ohneMahnung: liste.filter((a) => !belegNochNichtFaellig(a, now) && !belegFehlt(a, now)),
+  };
+}
+
 // ------------------------------------------------------------
 //  CLAUSE 305 — LES DEUX SOURCES QUE LE MENU LISAIT ET QUE PERSONNE NE
 //  PRODUISAIT.

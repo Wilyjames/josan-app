@@ -12,6 +12,8 @@
 //   - resetPassword  : envoie un e-mail de réinitialisation
 //   - setActive      : active/désactive un compte
 //   - delete         : supprime un compte (auth + profils)
+//   - kontoUmhaengen : relie un compte Mitarbeiter existant à une AUTRE fiche
+//                      (D9, 04.11.2026 — décision n°9 du Business-Audit)
 //
 // AUD-D01-G1-009 (04.11.2026) : chaque écriture réussie laisse sa trace CÔTÉ
 // SERVEUR (event_log, domaine « zugaenge ») — voir le bloc g1:kontoSpur. La
@@ -135,6 +137,7 @@ export const KONTO_SPUR_AKTIONEN: Record<string, string> = {
   resetPassword: "passwort_zurueckgesetzt",
   setActive: "zugang_aktiviert",
   delete: "zugang_geloescht",
+  kontoUmhaengen: "konto_umgehaengt",   // D9 (04.11.2026, décision n°9) : « Konto umhängen »
 };
 export function kontoSpurEintrag({ action, id, ts, userId, vorher, nachher, details }:
   { action: string; id: string; ts: string; userId: string; vorher?: unknown; nachher?: unknown;
@@ -774,6 +777,73 @@ const behandeln = async (req: Request): Promise<Response> => {
         nur_profil: !authVorher?.user, nur_auth: !profilVorher,
       });
       return json({ ok: true, spur: gespurt });
+    }
+
+    // ============================================================
+    //  D9 (04.11.2026) · DÉCISION n°9 DU BUSINESS-AUDIT — « KONTO UMHÄNGEN ».
+    //
+    //  Les comptes m01–m11 devaient passer sur des fiches neuves : l'écran ne
+    //  savait pas relier un compte EXISTANT à une autre fiche (une seconde
+    //  invitation répond 409 « konto_besteht »). Le propriétaire a tranché :
+    //  un écran, pas une écriture en base. Ce geste-ci :
+    //    · est celui de `setRole` : `isAdmin` seul (kontoTor — la porte
+    //      étroite de la Verwaltung ne l'ouvre pas, il n'est pas dans
+    //      EINLADE_AKTIONEN) ;
+    //    · ne touche QUE `mitarbeiter_id` d'un compte `mitarbeiter` : ni rôle,
+    //      ni droit, ni Auth. Le lien v2 (`mitarbeiter_uuid`) suit par le
+    //      déclencheur trg_06_mitarbeiter_link (profil_mitarbeiter_ziel) ;
+    //    · REFUSE une fiche cible qui a déjà un compte (409 « akte_hat_konto ») :
+    //      deux comptes sur une fiche, c'est le cas que P1 (27.10) a dû
+    //      trancher à la main ;
+    //    · refuse un état d'AVANT périmé (`vorher_mitarbeiter_id`) : la
+    //      confirmation a nommé l'ancienne fiche, c'est celle-là qu'on quitte ;
+    //    · se trace au Verlauf CÔTÉ SERVEUR, comme les autres (KONTO_SPUR_AKTIONEN).
+    // ============================================================
+    if (action === "kontoUmhaengen") {
+      const { userId } = body;
+      const ziel = String(body.mitarbeiter_id ?? "").trim();
+      if (!userId || !ziel) return json({ error: "userId und mitarbeiter_id erforderlich" }, 400);
+      const { data: konto, error: kontoFehler } = await admin.from("profiles")
+        .select("id,role,email,mitarbeiter_id,mitarbeiter_uuid").eq("id", userId).maybeSingle();
+      if (kontoFehler) return json({ error: kontoFehler.message }, 400);
+      if (!konto) return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
+      if (konto.role !== "mitarbeiter")
+        return json({ error: "Nur ein Mitarbeiter-Konto wird umgehängt — ein Dispositions-Zugang hängt an keiner Personalakte.",
+          grund: "kein_ma_konto" }, 409);
+      const vorher = String(konto.mitarbeiter_id ?? "").trim();
+      if (vorher === ziel) return json({ error: "Das Konto hängt bereits an dieser Personalakte.", grund: "gleiche_akte" }, 409);
+      if (body.vorher_mitarbeiter_id !== undefined && String(body.vorher_mitarbeiter_id ?? "").trim() !== vorher)
+        return json({ error: "Das Konto wurde inzwischen geändert — bitte die Liste neu laden.", grund: "veraltet" }, 409);
+      // La fiche cible a-t-elle déjà un compte ? Par son id KV, et par son
+      // uuid v2 quand la base la connaît (ma_von_source, service_role).
+      const { data: anderePerId, error: pidFehler } = await admin.from("profiles").select("id")
+        .eq("mitarbeiter_id", ziel).neq("id", userId);
+      if (pidFehler) return json({ error: pidFehler.message }, 400);
+      const { data: zielUuid } = await admin.rpc("ma_von_source", { p_key: ziel });
+      let anderePerUuid: unknown[] = [];
+      if (typeof zielUuid === "string" && zielUuid) {
+        const { data: d, error: puFehler } = await admin.from("profiles").select("id")
+          .eq("mitarbeiter_uuid", zielUuid).neq("id", userId);
+        if (puFehler) return json({ error: puFehler.message }, 400);
+        anderePerUuid = d || [];
+      }
+      if ((anderePerId || []).length || anderePerUuid.length)
+        return json({ error: "Diese Personalakte hat bereits ein Konto — erst jenes Konto lösen oder löschen.",
+          grund: "akte_hat_konto" }, 409);
+      const { data: geschrieben, error: schreibFehler } = await admin.from("profiles")
+        .update({ mitarbeiter_id: ziel }).eq("id", userId).select("id,mitarbeiter_uuid");
+      if (schreibFehler) return json({ error: schreibFehler.message }, 400);
+      if (!Array.isArray(geschrieben) || geschrieben.length === 0)
+        return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
+      const name = (v: unknown) => String(v ?? "").trim().slice(0, 120) || null;
+      const gespurt = await spur("kontoUmhaengen", userId, vorher || null, ziel, {
+        email: konto.email || "", akte_vorher: vorher || null, akte_nachher: ziel,
+        akte_vorher_name: name(body.vorher_name), akte_nachher_name: name(body.ziel_name),
+      });
+      // `verknuepft` : le lien v2 est posé (la fiche existe en base et n'a pas
+      // d'autre compte). Faux quand la fiche n'est pas encore en base : le
+      // déclencheur trg_96_profil_link la rattrapera à sa naissance.
+      return json({ ok: true, spur: gespurt, verknuepft: !!(geschrieben[0] as { mitarbeiter_uuid?: string | null }).mitarbeiter_uuid });
     }
 
     return json({ error: "Unbekannte Aktion" }, 400);
