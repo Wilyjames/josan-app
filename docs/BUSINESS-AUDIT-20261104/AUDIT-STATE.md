@@ -80,3 +80,4 @@
   ROLLBACK instantané S1 : update app_state_ma_schalter set lesen_scharf=false; update app_state_matrix_schalter set schreiben_scharf=false; update app_state_lesematrix set scharf=false where notiz like 'S1 %' or grundschluessel='state:eventlog*'.
   ROLLBACK blob : update app_config set value = value - 'dokumente:blob' where key='read_from'; select dokumente_blob_nachziehen(); select cron.unschedule('dokumente-blob-nachzug').
 - Plus aucune migration retenue. Train 5 + 6 entièrement en production.
+- 13:42 : TRAIN 7 en production (index-BhZfHict.js, ee62f61fb) : barre du haut téléphone (sélecteur de semaine sur 2e ligne), pied nav (Abmelden seul aligné à gauche), versionsWache (rechargement si un onglet tourne sur un ancien bundle) ; banc PWA A14⑰ suit MAX_ASSETS 140. 46 fichiers verts ; contrôle écran staging Lohn 1440 + 390 OK.
