@@ -236,8 +236,8 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   const rueckstaende = useMemo(() => unterkuenfte
     .map((u) => ({ u, stand: rueckstandOhneFaelligkeit(u, monat, zahlungen, vertraege) }))   // AUD-D12-009
     .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat, zahlungen, vertraege]);
-  // AUD-D12-001 : deux contrats sur le même mois — le plan réclame chacun,
-  // le Soll en compte un ; la différence est NOMMÉE ici.
+  // AUD-D12-001 : deux contrats sur le même mois — décision Q2 (04.11) : le
+  // Soll compte les deux, comme le plan ; ne reste NOMMÉ qu'un plan ≠ Soll.
   const ueberschneidungen = useMemo(() => vertragsUeberschneidungen(unterkuenfte, vertraege, zahlungen, monat),
     [unterkuenfte, vertraege, zahlungen, monat]);
   // AUD-D12-002 : une affectation posée deux fois ne compte qu'une fois ; la

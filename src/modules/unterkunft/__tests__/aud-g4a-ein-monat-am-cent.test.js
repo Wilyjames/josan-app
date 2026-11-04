@@ -10,8 +10,9 @@
 //    AUD-D17-009 · maison vide : Leerstand à l'écran, chantier en Statistik ;
 //    AUD-D12-002 · Zuordnung en double (168,75 € déplacés).
 //
-//  LA RÈGLE (une seule, celle de la simulation — UEBERGABE §7, s.164/177) :
-//  le coût d'un mois est UN loyer mensuel par maison (`sollKostenMonat`) ;
+//  LA RÈGLE (une seule) : le coût d'un mois est le loyer mensuel de la maison
+//  (`sollKostenMonat`) — et, décision propriétaire Q2 04.11, la SOMME des
+//  contrats quand deux touchent le même mois (ce qui est versé : 196 €) ;
 //  chaque Baustelle en reçoit la part de ses nuits-places (méthode
 //  « naechte ») ; le reste est « Leerstand <Haus> · <Monat> », Gemeinkosten.
 //
@@ -19,9 +20,9 @@
 //    · 2 places, novembre = 30 jours → 60 nuits-places possibles ;
 //    · Zuordnung SIM-C 11.11 → 13.11, 2 personnes : 2 × 3 = 6 nuits-places
 //      (naechteImMonat compte les jours, bornes incluses) ;
-//    · loyer du mois 98,00 € (le contrat le plus récent qui touche le mois) ;
-//    · SIM-C = 98 × 6/60 = 9,80 € ; Leerstand = 98 − 9,80 = 88,20 € ;
-//    · deux contrats à 98 € → deux échéances → 196,00 € versés.
+//    · deux contrats à 98 € → deux échéances → 196,00 € versés = le Soll
+//      du mois (décision propriétaire Q2 04.11 ; avant : 98,00 €, un loyer) ;
+//    · SIM-C = 196 × 6/60 = 19,60 € ; Leerstand = 196 − 19,60 = 176,40 €.
 //  Maison vide AUDIT-Leer, 98 € : Übersicht 98 € Leerstand ; la Statistik la
 //  pose sur son chantier de rattachement (Wortlaut 45) — l'écart est NOMMÉ des
 //  deux côtés, le montant ne bouge pas (règle unique : audit/vorschlag-g4a-leerstand).
@@ -83,31 +84,38 @@ const statistik = ({ unterkuenfte, vertraege, zuordnungen, zahlungen }, u) =>
     .filter((p) => p.quelleId === u.id && p.datum.startsWith(MONAT));
 
 describe("AUD-D12-001 · deux contrats, un mois — une règle, chiffrée partout", () => {
-  it("le Soll du mois est UN loyer (98,00 €) même quand aucun contrat ne couvre le 1er, le 15 ni le 30", async () => {
+  it("décision propriétaire Q2 04.11 : le Soll du mois est ce qui est versé — 2 × 98 = 196,00 €", async () => {
     const { pension } = await welt();
     const w = await lesen();
     const u = w.unterkuenfte.find((x) => x.id === pension.id);
-    expect(sollKostenMonat(u, w.vertraege, MONAT)).toBe(98);
+    expect(sollKostenMonat(u, w.vertraege, MONAT)).toBe(196);
   });
 
-  it("à la main = Übersicht = Statistik : SIM-C 9,80 € · Leerstand 88,20 € · total 98,00 €", async () => {
+  it("un seul contrat dans le mois : un loyer, inchangé (98,00 €)", async () => {
+    const { pension, v2 } = await welt();
+    const w = await lesen();
+    const u = w.unterkuenfte.find((x) => x.id === pension.id);
+    expect(sollKostenMonat(u, w.vertraege.filter((v) => v.id !== v2.id), MONAT)).toBe(98);
+  });
+
+  it("à la main = Übersicht = Statistik : SIM-C 19,60 € · Leerstand 176,40 € · total 196,00 € (Q2)", async () => {
     const { pension } = await welt();
     const w = await lesen();
     const u = w.unterkuenfte.find((x) => x.id === pension.id);
     const ue = uebersicht(w, u);
-    expect(cent(ue.betragMonat)).toBe(9800);
-    expect(ue.teile.map((t) => [t.baustelle, cent(t.betrag)])).toEqual([["AUDIT-SIM-C", 980]]);
-    expect(cent(ue.leerstand.betrag)).toBe(8820);
+    expect(cent(ue.betragMonat)).toBe(19600);
+    expect(ue.teile.map((t) => [t.baustelle, cent(t.betrag)])).toEqual([["AUDIT-SIM-C", 1960]]);
+    expect(cent(ue.leerstand.betrag)).toBe(17640);
     const st = statistik(w, u);
     const simC = st.filter((p) => p.baustelle === "AUDIT-SIM-C");
     const leer = st.filter((p) => p.leerstand);
-    expect(simC.map((p) => cent(p.betrag))).toEqual([980]);
+    expect(simC.map((p) => cent(p.betrag))).toEqual([1960]);
     expect(leer.map((p) => [p.bezeichnung, cent(p.betrag), p.wirkung])).toEqual(
-      [["Leerstand AUDIT-Pension Bahnblick · 2026-11", 8820, "nicht_umlegen"]]);
+      [["Leerstand AUDIT-Pension Bahnblick · 2026-11", 17640, "nicht_umlegen"]]);
     expect(cent(st.reduce((s, p) => s + p.betrag, 0))).toBe(cent(ue.betragMonat));
   });
 
-  it("le plan pose deux échéances (196,00 € versés) et l'écart est NOMMÉ, pas muet", async () => {
+  it("le plan pose deux échéances (196,00 € versés) = le Soll : plus d'écart à nommer (Q2)", async () => {
     const { pension, v1, v2 } = await welt();
     await unterkunftZahlungRepository.planErzeugen(v1.id, MONAT, AKTEUR);
     await unterkunftZahlungRepository.planErzeugen(v2.id, MONAT, AKTEUR);
@@ -116,12 +124,14 @@ describe("AUD-D12-001 · deux contrats, un mois — une règle, chiffrée partou
     const w = await lesen();
     const eigene = w.zahlungen.filter((z) => z.unterkunftId === pension.id && z.monat === MONAT);
     expect(eigene.map((z) => cent(z.betragIst))).toEqual([9800, 9800]);
-    const ue = vertragsUeberschneidungen(w.unterkuenfte, w.vertraege, w.zahlungen, MONAT);
-    expect(ue.map((x) => [x.unterkunftId, x.vertraege.length, cent(x.zahlplan), cent(x.bezahlt), cent(x.gezaehlt)]))
-      .toEqual([[pension.id, 2, 19600, 19600, 9800]]);
-    // La Statistik garde la règle : le Soll fait foi, le versement ne fait pas une 2e position.
+    // Décision propriétaire Q2 04.11 : plan = versé = Soll → l'alarme « Zwei Verträge » se tait.
+    expect(vertragsUeberschneidungen(w.unterkuenfte, w.vertraege, w.zahlungen, MONAT)).toEqual([]);
     const u = w.unterkuenfte.find((x) => x.id === pension.id);
-    expect(cent(statistik(w, u).reduce((s, p) => s + p.betrag, 0))).toBe(9800);
+    expect(cent(statistik(w, u).reduce((s, p) => s + p.betrag, 0))).toBe(19600);
+    // Une échéance réécrite à la main (plan ≠ Soll) reste NOMMÉE.
+    const fremd = w.zahlungen.map((z, i) => (i === 0 && z.unterkunftId === pension.id ? { ...z, betragSoll: 120 } : z));
+    expect(vertragsUeberschneidungen(w.unterkuenfte, w.vertraege, fremd, MONAT)
+      .map((x) => [x.unterkunftId, cent(x.zahlplan), cent(x.gezaehlt)])).toEqual([[pension.id, 21800, 19600]]);
   });
 
   it("le second bail dit à sa création qu'il chevauche le premier", async () => {
