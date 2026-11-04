@@ -125,7 +125,9 @@ await db.exec(`
 const M1 = await wert(`insert into public.mitarbeiter (name, funktionen) values ('Test MA', '{SIPO}') returning id`);
 const M2 = await wert(`insert into public.mitarbeiter (name) values ('Kollege') returning id`);
 await db.query(`update public.profiles set rolle = 'mitarbeiter', mitarbeiter_uuid = $1 where id = $2`, [M1, U_MA]);
-await db.query(`update public.profiles set rolle = 'einsatzplaner' where id = $1`, [U_PLANER]);
+// AUD-BACK-G6-034 (04.11.2026) : einsatzplaner trägt seit 20261031123700 kein
+// plan.write mehr — der Planer der Fumée ist ein teamleiter (plan.write + plan.anlegen).
+await db.query(`update public.profiles set rolle = 'teamleiter' where id = $1`, [U_PLANER]);
 
 const B1 = await wert(`insert into public.baustellen (name, adresse, kunde) values ('BS Nord', 'Musterweg 1', 'DB') returning id`);
 const S1 = await wert(
@@ -269,13 +271,17 @@ await erwarte(
   "450"
 );
 
-// Einsatzplaner : écriture complète du planning
-await als("einsatzplaner", U_PLANER);
+// Teamleiter : écriture complète du planning.
+// AUD-BACK-G6-034 (04.11.2026) : l'UPDATE qui touche 0 ligne (RLS) n'est plus un
+// ✓ — on lit affectedRows. Avant : « einsatzplaner » (sans plan.write depuis
+// 20261031123700) passait en silence, et les trois contrôles suivants rougissaient.
+await als("teamleiter", U_PLANER);
 try {
-  await db.query(`update public.schichten set von = time '08:00' where id = $1`, [S1]);
-  ok("einsatzplaner modifie l'uhrzeit (version++ -> coche saute)");
+  const r = await db.query(`update public.schichten set von = time '08:00' where id = $1`, [S1]);
+  if (r.affectedRows === 1) ok("teamleiter modifie l'uhrzeit (version++ -> coche saute)");
+  else ko("teamleiter modifie l'uhrzeit", new Error(`${r.affectedRows ?? 0} ligne(s) écrite(s), 1 attendue (RLS ?)`));
 } catch (e) {
-  ko("einsatzplaner modifie l'uhrzeit", e);
+  ko("teamleiter modifie l'uhrzeit", e);
 }
 await alsServer();
 await erwarte("après modif planer : version 3", `select version from public.schichten where id = $1`, [S1], "3");

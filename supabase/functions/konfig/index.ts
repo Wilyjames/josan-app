@@ -64,8 +64,15 @@ const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn"
 // pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
 const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
 
+// ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
+function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
+  return !antwort?.error && antwort?.data === true;
+}
+// ---- /s2:rechtUrteil
+
 const behandeln = async (req: Request): Promise<Response> => {
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  // AUD-BACK-G6-027 (04.11.2026) : die Antworten der Funktionen sind deutsch.
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
   try {
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } });
@@ -77,10 +84,10 @@ const behandeln = async (req: Request): Promise<Response> => {
     // A02 (26.10.2026) : meme garde qu'admin-accounts — un compte EXPLICITEMENT
     // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
     const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
-    const rollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
     // W4 · 27.10.2026 : droit nommé `sonder.vollzugriff` (role_permissions) ; la liste = repli sans migration W4.
-    const { data: recht, error: rechtFehler } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" });
-    const vollzugriff = rechtFehler ? rollen.some((r) => r === "master" || r === "chefin") : recht === true;
+    // AUD-BACK-G6-025 (04.11.2026) : UN ÉCHEC DE LA VÉRIFICATION EST UN NON —
+    // plus de repli sur la liste master/chefin (même règle qu'admin-accounts).
+    const vollzugriff = rechtUrteil(await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" }));
     if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
       return json({ error: "Keine Berechtigung" }, 403);
 
@@ -179,7 +186,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (!body?.trocken) {
         for (const z of plan) {
           const { error } = await admin.from("profiles").update({ rolle: z.nach }).eq("id", z.id);
-          if (error) return json({ error: "profiles.rolle: " + error.message, plan }, 500);
+          if (error) {   // AUD-BACK-G6-026 : der rohe Text bleibt im Server-Protokoll
+            console.error("konfig profiles.rolle:", error.message);
+            return json({ error: "Rolle konnte nicht gesetzt werden (Details im Server-Protokoll).", plan }, 500);
+          }
         }
       }
       return json({ ok: true, simulation: !!body?.trocken, geaendert: plan.length, plan });
@@ -200,12 +210,17 @@ const behandeln = async (req: Request): Promise<Response> => {
       const { error } = await admin.from("app_config")
         .upsert({ key: "read_from", value: neu, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
           { onConflict: "key" });
-      if (error) return json({ error: "app_config: " + error.message }, 500);
+      if (error) {   // AUD-BACK-G6-026
+        console.error("konfig app_config:", error.message);
+        return json({ error: "Schalter konnte nicht gespeichert werden (Details im Server-Protokoll)." }, 500);
+      }
       return json({ ok: true, read_from: neu });
     }
     return json({ ok: true, read_from: karte });
   } catch (e) {
-    return json({ error: String((e as Error)?.message || e) }, 500);
+    // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
+    console.error("konfig error:", e);
+    return json({ error: "Interner Fehler — Details im Server-Protokoll." }, 500);
   }
 };
 

@@ -21,9 +21,14 @@ export async function weltBisVor(praefix) {
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;
-  const rest = async () => { for (const f of dateien.slice(i)) await spielen(db, f); };
+  // AUD-BACK-G6-030 (04.11.2026) : « der Rest » endet mit der letzten Datei
+  // des LOTS S2. Die Lose danach (Audit 04.11 …) ändern Rechte mit Absicht
+  // und tragen ihre eigenen Bänke ; das Vorher/Nachher dieser Bank misst S2.
+  const letzteS2 = dateien.lastIndexOf(S2_DATEIEN[S2_DATEIEN.length - 1]);
+  const restListe = dateien.slice(i, Math.max(i, letzteS2 + 1));
+  const rest = async () => { for (const f of restListe) await spielen(db, f); };
   const eine = async (f) => spielen(db, f);
-  return { db, q, rest, eine, dateien, i };
+  return { db, q, rest, eine, dateien, i, restListe };
 }
 
 /** Als Konto `sub` (authenticated) ; danach zurück zum Eigentümer. */

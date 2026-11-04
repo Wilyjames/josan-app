@@ -12,11 +12,15 @@
 //   ⑤ 180370 : jede Funktion von public kennt ihren search_path (ausser
 //      den Funktionen der Lose A, B, C) ;
 //   ⑥ 180390 : eine Signatur der Push-Uhr gilt einmal ;
-//   ⑦ 180395 : idle_in_transaction_session_timeout = 60s für authenticated ;
+//   ⑦ 180395 : idle_in_transaction_session_timeout = 60s — ein VORSCHLAG,
+//      der auf die Zustimmung des Inhabers wartet : er liegt seit dem Audit
+//      04.11.2026 (AUD-BACK-G6-030) in supabase/vorschlaege/, NICHT in
+//      supabase/migrations/ (db push spielte ihn sonst ungefragt ein) ;
 //   ⑧ alles rejouiert : nichts ändert sich.
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { existsSync } from "node:fs";
 import { weltBisVor, als, uuid, konto } from "./_s2-welt.js";
 
 const AB = "20261103180330";
@@ -188,12 +192,14 @@ describe("S2 · ⑥ push_dispatch_tor : einmal", () => {
 });
 
 describe("S2 · ⑦ ⑧", () => {
-  it("authenticated : idle_in_transaction_session_timeout = 60s, statement_timeout unberührt", async () => {
+  it("⑦ der Vorschlag idle_in_transaction liegt in supabase/vorschlaege/, nicht in den Migrationen ; nichts setzt ihn", async () => {
+    expect(w.dateien.filter((f) => f.startsWith("20261103180395"))).toEqual([]);
+    expect(existsSync(new URL("../../../supabase/vorschlaege/20261103180395_s2_idle_in_transaction_timeout.sql", import.meta.url))).toBe(true);
     const r = await q(`select array_to_string(s.setconfig, ',') c from pg_db_role_setting s join pg_roles r on r.oid = s.setrole where r.rolname = 'authenticated'`);
-    expect(r.map((x) => x.c).join(",")).toContain("idle_in_transaction_session_timeout=60s");
+    expect(r.map((x) => x.c).join(",")).not.toContain("idle_in_transaction_session_timeout");
   });
   it("rejouiert : die Rechte bleiben, kein Auslöser doppelt", async () => {
-    for (const f of w.dateien.slice(w.i)) await w.eine(f);
+    for (const f of w.restListe) await w.eine(f);
     const wieder = await rechteBild();
     expect(unterschiede(NACH.tische, wieder.tische, (z) => `${z.t}/${z.r}`)).toEqual([]);
     expect(unterschiede(NACH.pol, wieder.pol, (z) => `${z.t}/${z.polname}`)).toEqual([]);

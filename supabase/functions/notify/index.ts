@@ -234,7 +234,7 @@ function maBrauchtTeilnehmer(an: string, ich: { id: string; mitarbeiter_id?: str
 // ---- /s2:notifyRegeln
 
 const behandeln = async (req: Request): Promise<Response> => {
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);   // AUD-BACK-G6-027 (04.11.2026) : deutsch
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -284,7 +284,10 @@ const behandeln = async (req: Request): Promise<Response> => {
         qz = qz.or(`empfaenger_id.eq.${absender.id},absender_id.eq.${absender.id}`);
       }
       const { data: weg, error: wErr } = await qz.select("id");
-      if (wErr) return json({ error: "zurueckziehen: " + wErr.message }, 500);
+      if (wErr) {   // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll
+        console.error("notify zurueckziehen:", wErr.message);
+        return json({ error: "Zurückziehen fehlgeschlagen (Details im Server-Protokoll)." }, 500);
+      }
       return json({ ok: true, zurueckgezogen: (weg || []).length });
     }
 
@@ -366,7 +369,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       return json({ error: "an: unbekanntes Format" }, 400);
     }
     const { data: empfaenger, error: eErr } = await q;
-    if (eErr) return json({ error: "profiles: " + eErr.message }, 500);
+    if (eErr) {   // AUD-BACK-G6-026
+      console.error("notify profiles:", eErr.message);
+      return json({ error: "Empfänger konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
+    }
 
     let n = 0;
     for (const p of empfaenger || []) {
@@ -395,7 +401,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     }
     return json({ ok: true, empfaenger: n });
   } catch (e) {
-    return json({ error: String((e as Error)?.message || e) }, 500);
+    // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
+    console.error("notify error:", e);
+    return json({ error: "Interner Fehler — Details im Server-Protokoll." }, 500);
   }
 };
 
