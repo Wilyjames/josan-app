@@ -89,7 +89,7 @@ import {
 } from "./vertrauen.js";
 // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ est celle du PDF tiré,
 // pesée UNE fois au moment où on le range, jamais un second hachage ailleurs.
-import { sha256VonDatenUrl } from "./empreinte.js";
+import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTag } from "../dates.js"; import { ereignisKennungNeu } from "./kundenmodus.js";
 // 01.10.2026 — LE GABARIT SE RECONSTRUIT DEPUIS LE DOCUMENT, et c est ce qui
 // permet à `freigeben` de garder la signature que l agent L3 lui avait donnée
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
@@ -99,6 +99,7 @@ import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument 
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
+import { istAbgeleiteteSid } from "../schichtId.js";   // AUD-D08-407 (04.11.2026)
 
 /** Wortlaut 263 ⑥ : le « Leistungsnachweis-Manager » n'est pas un profil —
  *  ce sont les comptes dont le MENU porte cette vue. Le nom de la vue est
@@ -168,6 +169,30 @@ const wache = torWache(DOKUMENTE_BEREICH, {
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" },
 });
+
+// ------------------------------------------------------------
+//  04.11.2026 · AUD-D08-407 (Business-Audit) — 64 Schichten « couvertes » par
+//  2 à 7 LNW. La chaîne d'un LN se reconnaissait par la clé du Kasten
+//  (`<semaine>|<index du bloc>`), une POSITION ; quand un bloc changeait
+//  d'index, une nouvelle racine naissait à côté de l'ancienne. Le concept
+//  (§6.1) : « la position d'une ligne du plan ne devient pas un identifiant de
+//  document » ; le LN garde « les identifiants persistants des Schichten ».
+//  Deux pièces de même modèle et même Leistungszeitraum qui portent au moins
+//  une même Schicht PERSISTANTE (sid `s1-…`, jamais le pont positionnel
+//  `s0-…`, schichtId.js) sont la même chaîne.
+// ------------------------------------------------------------
+export function gleicheSchichten(a, b, zrA = undefined, zrB = undefined) {
+  if (!Array.isArray(a) || !Array.isArray(b) || !a.length || !b.length) return false;
+  // Deux périodes qui ne se recouvrent pas sont deux Nachweise, même si une Schicht y figurait par erreur.
+  const spanne = (z) => {
+    const von = z && typeof z === "object" ? String(z.von || "").slice(0, 10) : "";
+    return von ? { von, bis: String(z.bis || "").slice(0, 10) || von } : null;
+  };
+  const sa = spanne(zrA), sb = spanne(zrB);
+  if (sa && sb && (sa.bis < sb.von || sb.bis < sa.von)) return false;
+  const echt = new Set(a.map((x) => String(x || "").trim()).filter((x) => x && !istAbgeleiteteSid(x)));
+  return b.some((x) => echt.has(String(x || "").trim()));
+}
 
 /** La liste du magasin, toujours une LISTE (le magasin est un tableau de
  *  fiches). Un magasin jamais écrit rend `[]` — et c'est la vérité : il n'y a
@@ -623,7 +648,7 @@ const _ablageRoh = {
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
     const kandidaten = liste
-      .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+      .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407 (04.11.2026) : l'identité suit les Schichten, pas la position du Kasten
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
       .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
     const letzte = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null;   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
@@ -657,7 +682,8 @@ const _ablageRoh = {
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
-    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
+    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null,
+      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) };   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
@@ -1519,6 +1545,16 @@ const _ablageRoh = {
     }
     const hatPapier = !!(dok.rueckgabe && String(dok.rueckgabe.dateiId || "").trim());
     if (!dok.unterschriften.length && !hatPapier) return { refus: refus("nichts_zu_pruefen") };
+    // 04.11.2026 · AUD-D08-402 (Business-Audit) — UN LN SANS BAUSTELLE NI
+    // LEISTUNGSZEITRAUM S'ACCEPTAIT. Mesuré sur Staging : un Papier-LN déposé
+    // sans Zuordnung (baustelle, zeitraum, sids nuls) portait « angenommen ».
+    // Le concept (§3, §5) : un scan déposé = « reçu, à vérifier » ; le manager
+    // contrôle avant d'accepter, et un scan sans Zuordnung « bleibt nicht
+    // zugeordnet ». On n'accepte pas pour la suite du traitement (facturation,
+    // couverture) une pièce qu'aucun chantier ni aucune période ne porte.
+    if (!String(dok.baustelle || "").trim() || !(dok.zeitraum && String(dok.zeitraum.von || "").trim())) {
+      return { refus: refus("zuordnung_fehlt", { baustelle: dok.baustelle || null, zeitraum: dok.zeitraum || null }) };
+    }
     const letzte = dok.entscheidungen.filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)
       .sort((a, b) => String(a.am).localeCompare(String(b.am))).pop() || null;
     if (letzte && letzte.art === D_ANGENOMMEN && letzte.version === dok.version) {
@@ -1542,6 +1578,31 @@ const _ablageRoh = {
       beweise: eintrag.beweise.join(", "),
     });
     return { dokument: neu, annahme: eintrag };
+  },
+
+
+  /**
+   *  04.11.2026 · AUD-D08-403 (Business-Audit) — « ANNAHME ZURÜCKNEHMEN ».
+   *  L'acceptation se reprend avec un motif (LnManagementView : « Die
+   *  Entscheidung kann später mit einem Grund zurückgenommen werden ») ; dans
+   *  le flux document le seul chemin était « Korrektur anfordern », qui dit
+   *  autre chose. Cette porte écrit la MÊME décision (D_KORREKTUR, qui rouvre
+   *  le contrôle, Q-B1), sous son propre code de motif
+   *  (`annahme_zurueckgenommen`) : aucun lecteur nouveau, et le Verlauf dit
+   *  « Annahme zurückgenommen ». Refusée sans acceptation en vigueur.
+   *  @rueckweg akzeptieren
+   */
+  async akzeptanzZuruecknehmen(id, { von = null, grund = "" } = {}) {
+    const nein = wache("akzeptanzZuruecknehmen");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel", { art: "annahme_zurueck" }) };
+    const liste = await liesFuer(id);
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const letzte = (dok.entscheidungen || []).filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)
+      .sort((a, b) => String(a.am).localeCompare(String(b.am))).pop() || null;
+    if (!letzte || letzte.art !== D_ANGENOMMEN || letzte.version !== dok.version) return { refus: refus("nicht_angenommen", { id: dok.id }) };
+    return this.korrekturAnfordern(id, { von, grund: `Annahme zurückgenommen: ${String(grund).trim()}`, grundCode: "annahme_zurueckgenommen" });
   },
 
 
@@ -2014,14 +2075,42 @@ const _ablageRoh = {
     // endormi ; les confondre ferait d'une heure de confort une preuve. Aucune
     // des deux n'est présentée comme un horodatage certifié.
     const empfangAm = new Date().toISOString();
+    // ------------------------------------------------------------
+    //  04.11.2026 · AUD-D08-420 (Business-Audit) — DES SIGNATURES SANS PREUVE.
+    //  Mesuré sur Staging : deux signatures LNW sans `ereignisId` ni
+    //  `inhaltEmpreinte`, et une signée sept jours AVANT le premier jour du
+    //  Leistungszeitraum. Le concept §6.2 : chaque signature garde l'heure de
+    //  réception, l'identifiant de l'événement et l'empreinte du contenu
+    //  présenté. Trois règles de la porte :
+    //   ① sans PDF libéré ni tirage, l'empreinte est celle du CONTENU de la
+    //     version (`inhalt-sha256:` + felder/tabellen/zeitraum/version), nommée
+    //     comme telle — jamais confondue avec celle d'un PDF ;
+    //   ② un appelant sans identifiant d'événement (hors mode client, qui
+    //     l'exige lui-même) reçoit un identifiant de la porte (`srv-…`) : la
+    //     trace existe, l'idempotence reste celle des appelants qui en passent ;
+    //   ③ un Leistungsnachweis ne se signe pas avant le premier jour de sa
+    //     prestation (refus « vor_der_leistung »).
+    // ------------------------------------------------------------
+    const gesteZeit = String(zeit || "").trim() || empfangAm;
+    const ab = dok.zeitraum && typeof dok.zeitraum === "object" ? String(dok.zeitraum.von || "").slice(0, 10) : "";
+    if (istLeistungsnachweisVorlage(dok.vorlage) && /^\d{4}-\d{2}-\d{2}$/.test(ab) && berlinTag(gesteZeit) && berlinTag(gesteZeit) < ab) {
+      return { refus: refus("vor_der_leistung", { ab, am: gesteZeit }) };
+    }
+    const kennungDerPorte = String(ereignisId || "").trim() || (kundenModus ? "" : "srv-" + String(ereignisKennungNeu()).replace(/^kmo-/, ""));
+    let empreinteDesInhalts = praesentierteEmpreinte(dok);
+    if (!empreinteDesInhalts) {
+      try {
+        empreinteDesInhalts = "inhalt-sha256:" + await sha256Hex(new TextEncoder().encode(JSON.stringify([dok.id, dok.version || 1, dok.zeitraum || null, dok.felder || null, dok.tabellen || null])));
+      } catch { empreinteDesInhalts = null; }
+    }
     // Wortlaut 510 : les zones de ligne du document, avec celles du gabarit.
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit, dok), {
       zone, person, bild, kundenName, einsaetze,
-      zeit: String(zeit || "").trim() || empfangAm,
-      ereignisId, empfangAm, angaben, kundenModus,
+      zeit: gesteZeit,
+      ereignisId: kennungDerPorte, empfangAm, angaben, kundenModus,
       // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
-      // libéré, à défaut celle du dernier tirage rangé. Pas un second hachage.
-      inhaltEmpreinte: praesentierteEmpreinte(dok),
+      // libéré, à défaut celle du dernier tirage rangé ; à défaut (AUD-D08-420), celle du contenu.
+      inhaltEmpreinte: empreinteDesInhalts,
       papier: papierPflichten(gabarit, dok),
     });
     if (r.refus) return r;
@@ -2169,14 +2258,14 @@ export const KATALOG_STAND = Symbol.for("josan.dokumentAblage.katalogStand");
 
 /** `{ art: "unveraendert", dokument }` quand `nachfuehren` ne changerait
  *  rien sur `liste` (liste NORMALISÉE, celle de `lies`), sinon `null`. Pur. */
-export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null } = {}) {
+export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null } = {}) {
   if (!vorlage || !Array.isArray(liste)) return null;
   const nummer = String(akte || "").trim();
   const nr = String(anr || "").trim().toLowerCase();
   const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
     .map((k) => String(k || "").trim()).filter(Boolean));
   const letzte = liste
-    .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+    .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407
       && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum))
     .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
     .pop() || null;
@@ -2203,7 +2292,7 @@ async function nachfuehrenAbgleich() {
     },
   };
 }
-Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], zeitraum = null } = {}) { /* train-r35 · 28.10.2026 : même filtre que `nachfuehren`, Zeitraum compris (R35, une chaîne par Zeitraum) */ if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return liste.filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
+Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null } = {}) { /* train-r35 · 28.10.2026 : même filtre que `nachfuehren`, Zeitraum compris (R35, une chaîne par Zeitraum) */ if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return liste.filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
 // W4 · 27.10.2026 — smoke Staging des 16 rôles : le planFolger tourne pour
 // chaque session ; chez un lecteur, chaque brouillon frappait la porte, qui
 // refusait ET inscrivait « zugriff_verweigert » au Verlauf (Postfach). Le

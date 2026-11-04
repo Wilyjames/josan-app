@@ -25,7 +25,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js";
 // S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
-import { LN_STATUS_META, sakraZeitraum } from "../logic.js";
+import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
 import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
 import SakraKanal from "./SakraKanal.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -162,6 +162,9 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               : tt("Alles erledigt — keine offenen Leistungsnachweise.")}
           </span>
         </div>
+        {/* 04.11.2026 · AUD-D08-422 : la règle d'unité, dite comme au LN-Management — un Nachweis peut couvrir
+            plusieurs Schichten (son Zeitraum ci-dessous) ; seules les Schichten passées ou du jour sont demandées. */}
+        <p className="kf-saldo-h" data-anker="ln-sakra.einheit">{tt(LN_EINHEIT_REGEL)}</p>
       </div>
 
       <div className="kf-liste">

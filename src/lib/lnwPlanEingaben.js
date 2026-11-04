@@ -28,6 +28,7 @@ import { isoDay, dayDate } from "./dates.js";
 import { sidFuer } from "./schichtId.js";
 import { schichtInhalt, schichtHatInhalt } from "./planStand.js";
 import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "./nachweis.js";
+import { befundKarte } from "../modules/zeitbefund/leser.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const clean = txt;
@@ -93,6 +94,59 @@ export function einsaetzeIso(bund) {
   }));
 }
 
+
+// ------------------------------------------------------------
+//  04.11.2026 · AUD-D08-406 (S1, Business-Audit) — UNE PERSONNE ABSENTE
+//  FIGURAIT SUR LE NACHWEIS. Mesuré sur Staging : un LNW à faire signer par
+//  le client listait « 07:00–15:30, 30 min » pour un homme en Urlaub
+//  genehmigt et enregistré « abwesend » à la Präsenz. La ligne naissait du
+//  plan seul : aucune lecture de l'absence dans la dérivation. Or le Nachweis
+//  atteste la prestation FOURNIE (KONZEPT-LN-DIGITAL-SIGNATUR §6.1).
+//  Désormais la dérivation lit, par l'autorité unique du Zeitbefund
+//  (`befundKarte`), le constat de présence (`state:anwesen`, st=abwesend) et
+//  l'absence approuvée qui recouvre le jour (`state:antraege`, Urlaub/Krank
+//  in Kraft) ; une Schicht ainsi absente n'entre ni dans les lignes, ni dans
+//  les Empfänger. Le changement de contenu fait passer la pièce rangée à
+//  « veraltet » (même comparatif que la signature) : la Nachführung l'annonce.
+//  Les magasins viennent de `data.anwesen` / `data.antraege` quand l'appelant
+//  les passe, sinon de la source que l'hôte a enregistrée
+//  (`lnwAbwesenheitQuelleSetzen`) ; ni l'un ni l'autre = non mesuré, rien
+//  n'est retiré (on n'invente pas une absence).
+// ------------------------------------------------------------
+let ABWESENHEIT_QUELLE = null;
+const ABWESEND_ARTEN = new Set(["urlaub", "krank", "abwesend"]);
+/** L'hôte (LN-Management, planFolger) enregistre ce qu'il a lu. */
+export function lnwAbwesenheitQuelleSetzen(q) {
+  ABWESENHEIT_QUELLE = q && (q.anwesen != null || q.antraege != null)
+    ? { anwesen: q.anwesen != null ? q.anwesen : null, antraege: Array.isArray(q.antraege) ? q.antraege : null } : null;
+}
+function abwesenheitMagazine(data) {
+  const hatA = data && data.anwesen != null, hatB = data && Array.isArray(data.antraege);
+  if (hatA || hatB) return { anwesen: hatA ? data.anwesen : (ABWESENHEIT_QUELLE && ABWESENHEIT_QUELLE.anwesen), antraege: hatB ? data.antraege : (ABWESENHEIT_QUELLE && ABWESENHEIT_QUELLE.antraege) };
+  return ABWESENHEIT_QUELLE;
+}
+/** Sépare les Einsätze présents des absents : `{ einsaetze, abwesende }`.
+ *  `abwesende` : `[{ name, datum, grund }]` (grund : « Urlaub », « Krank »,
+ *  « abwesend »). Sans magasin lu, tout reste (non mesuré). Pur. */
+export function lnwOhneAbwesende(einsaetze, magazine) {
+  const liste = Array.isArray(einsaetze) ? einsaetze : [];
+  if (!magazine || (magazine.anwesen == null && magazine.antraege == null)) return { einsaetze: liste, abwesende: [] };
+  const karte = befundKarte({ anwesen: magazine.anwesen || null, antraege: magazine.antraege || null });
+  const drin = [], abwesende = [];
+  for (const e of liste) {
+    let grund = null;
+    try {
+      const p = e && e.name ? karte.praesenzFuer(e) : null;
+      const a = e && e.name ? karte.abwesenheitFuer(e) : null;
+      // Comme `buildAbsences` (woche.js) : seuls Urlaub, Krank et « abwesend » (la part d'un collègue) retirent la journée.
+      if (a && ABWESEND_ARTEN.has(txt(a.art).toLowerCase())) grund = txt(a.art);
+      else if (p && p.status === "abwesend") grund = txt(p.grund) || "abwesend";
+    } catch { grund = null; }
+    if (grund) abwesende.push({ name: e.name, datum: e.datum, grund });
+    else drin.push(e);
+  }
+  return { einsaetze: drin, abwesende };
+}
 
 const LEER = Object.freeze({ material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null, kopfKasten: null, planStaende: null });
 
@@ -234,7 +288,7 @@ export function lnwPlanGrundlage(data, gruppe) {
   const roh = Object.prototype.hasOwnProperty.call(gruppe, "kunde") ? gruppe.kunde : bund.kunde;
   const kundeName = txt(roh) === OHNE_KUNDE ? "" : txt(roh);
   const kp = kundeFuerPlan(sd, kundeName);
-  const einsaetze = einsaetzeIso(bund);
+  const { einsaetze, abwesende } = lnwOhneAbwesende(einsaetzeIso(bund), abwesenheitMagazine(data));   // AUD-D08-406 (04.11.2026)
   const eingaben = lnwPlanEingaben(weeks, gruppe);
   const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp.kunde, kundeName, baustelle: gruppe.baustelle, anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
   const offen = kp.offen.slice();
@@ -243,7 +297,7 @@ export function lnwPlanGrundlage(data, gruppe) {
     offen.push(zuErgaenzenEintrag({ feld: "sakra", label: PLANFOLGER_OFFEN.sakra, pflicht: true, grund: PLANFOLGER_OFFEN.sakraGrund }));
   }
   return {
-    bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, eingaben,
+    bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, abwesende, eingaben,
     personalnummern: lnwPersonalnummern(sd), kopf, offen, sd, // LN-ZUSCHLAG : les règles de Zuschlag de l'App, jusqu'à la ligne
   };
 }
