@@ -88,3 +88,4 @@
 - Lot B (audit/lot-rest-backend 14f35ca67) fusionné dans audit/integration-20261104 → 48ec402f7. Migrations 20261104120000→120600 à appliquer (staging puis prod) au train 8. db-test 825/825, m02 vert. Aucune Edge.
 - VORSCHLAG lot B à trancher : staging 2026-08 « geschlossen » hors KV ; admin-accounts --verify-jwt ; miroir stammdaten staging ; CHECK statuts ; alimentation zuweisungen ; D12-006 partie 2 ; aktueller_mitarbeiter_id fahrzeuge.
 - Lots A (9 commits) et C (en cours) attendus.
+- 15:1x : lot A (audit/lot-rest-appjsx f1abfd206) fusionné → 6d7b2e751. Propriétaire : « allume l'interrupteur schreib_zeile.plan_week, staging d'abord » → constat : déjà "ein" sur staging ET prod (migration 20261103170000, ligne 152), planung=tables. Rien à changer ; lot A2 (audit/lot-rest-perf) prouve par banc l'écriture unique (D04-G2-002) et traite les perfs restantes (D05-G2-006, D06-G2-005, D10-307, D11-410, X-002, D07-G2-008 kontrolle.js).
