@@ -35,7 +35,7 @@ const BUILD = "__BUILD__";
 //  dont l'onglet tourne encore sur le build précédent garde ainsi ses
 //  fichiers ; c'est le build d'il y a trois semaines qui part.
 // ---------------------------------------------------------------------------
-const MAX_ASSETS = 120;
+const MAX_ASSETS = 140; // 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
 function zuVielAssets(urls, max) {
