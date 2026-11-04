@@ -7,3 +7,9 @@
 - **Lots** : fix/zug5-kollision (collision S1×C/S2 : 4 bancs rouges MA écritures) en cours ; lot/g2-spiegel repris.
 - **Secrets** : JOSAN_STAGING_KONTEN absent → remplacé par les 30 comptes de campagne du harnais (`scripts/v10/lauf4/ecran/`, mot de passe `JOSAN_V10_KAMPAGNE_PASSWORT` présent). SUPABASE_ACCESS_TOKEN présent. VITE_SUPABASE_*_STAGING présents. Déploiement staging : wrangler opérationnel (déploiement 01:23 réussi).
 - **Prochaine action** : suite zug5 verte → migrations train 5 sur STAGING seulement → `npm run deploy:staging` → phases 1–5 sur le nouveau staging.
+
+## Point 02:56 Berlin
+- Redémarrage du conteneur vers 02:50 : 8 agents repris depuis leur transcript (G1–G6, collision zug5, lot G2) ; suite zug5 interrompue (sera relancée après fix/zug5-kollision).
+- Constats déjà écrits : G2 (fichier objet), G4 18, G5 11 ; G1, G3, G6 en cours.
+- Harnais : fuite du mot de passe corrigée (2ab65fef3). Préparation simulation terminée (sim6/PLAN.md, 215 étapes, jeu aux vraies dates 09.11–01.12).
+- Prochaine action : collision corrigée → suite zug5 → staging (migrations + deploy:staging) → prod si vert (décision 6) ; constats G1–G6 → lots de correction (phase 6).
