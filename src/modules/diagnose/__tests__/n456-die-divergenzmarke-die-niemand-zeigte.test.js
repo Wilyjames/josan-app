@@ -100,7 +100,8 @@ describe("n°456 ③ — le contrôle montre, il ne répare pas", () => {
 
   it("il est un constat, et il nomme la date et le motif", () => {
     expect(b.schwere).toBe("warnung");
-    expect(b.text).toContain("2026-09-12");
+    // AUD-D19-G1-005 (04.11.2026) : la date s'écrit TT.MM.JJJJ dans la phrase.
+    expect(b.text).toContain("seit 12.09.2026");
     expect(b.text).toContain("n'atteignent aucune table");
   });
 
