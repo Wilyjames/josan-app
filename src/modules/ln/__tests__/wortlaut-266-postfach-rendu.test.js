@@ -143,6 +143,9 @@ const ANDERE_LESUNG = new Set([
   // 08.10.2026 · Wortlaut 448 et 451 — les signatures de la version, et la
   // pièce du système écartée : un monde qui les porte est rendu plus bas.
   "ln-postfach.unterschriften", "ln-postfach.unterschrift", "ln-postfach.ausser-kategorie",
+  // 04.11.2026 · AUD-D08-403/405 — la Herkunft d'un dépôt papier et « Annahme zurücknehmen » d'une pièce
+  // acceptée : le monde de ce banc n'a ni l'un ni l'autre (banc aud-d08-402-403-404-405-411).
+  "ln-postfach.herkunft", "ln-postfach.annahme-zurueck",
 ]);
 
 describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
@@ -198,6 +201,9 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
       rendre({ schichten: [{ sid: "s-m-9", datum: "2026-09-27", baustelleKey: "27.09-03.10.26|1",
         baustelle: "Baustelle Beispiel B", storniert: false, durchgefuehrt: true }],
       lnState: { "27.09-03.10.26|1|0": { st: "whatsapp", fileId: "f-m", ts: "2026-09-30T07:00:00.000Z" } } }),
+      // AUD-D08-403/405 (04.11.2026) : un dépôt papier qui dit sa Herkunft, accepté (« Annahme zurücknehmen »).
+      rendre({ sichtAnfang: "zeitraum" }, [{ ...DOK, eingang: { am: "2026-09-30T06:00:00.000Z", quelle: "Post Muster" },
+        entscheidungen: [{ art: "angenommen", am: "2026-09-30T10:00:00.000Z", von: "Muster Manager", version: 1, grund: "", beweise: ["rueckgabe:dokr-r1"] }] }]),
     ];
     const nichtGemessen = [...ANDERE_LESUNG].filter(
       (a) => !welten.some((h) => h.includes(`data-anker="${a}"`)));

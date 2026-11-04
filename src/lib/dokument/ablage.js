@@ -1519,6 +1519,16 @@ const _ablageRoh = {
     }
     const hatPapier = !!(dok.rueckgabe && String(dok.rueckgabe.dateiId || "").trim());
     if (!dok.unterschriften.length && !hatPapier) return { refus: refus("nichts_zu_pruefen") };
+    // 04.11.2026 · AUD-D08-402 (Business-Audit) — UN LN SANS BAUSTELLE NI
+    // LEISTUNGSZEITRAUM S'ACCEPTAIT. Mesuré sur Staging : un Papier-LN déposé
+    // sans Zuordnung (baustelle, zeitraum, sids nuls) portait « angenommen ».
+    // Le concept (§3, §5) : un scan déposé = « reçu, à vérifier » ; le manager
+    // contrôle avant d'accepter, et un scan sans Zuordnung « bleibt nicht
+    // zugeordnet ». On n'accepte pas pour la suite du traitement (facturation,
+    // couverture) une pièce qu'aucun chantier ni aucune période ne porte.
+    if (!String(dok.baustelle || "").trim() || !(dok.zeitraum && String(dok.zeitraum.von || "").trim())) {
+      return { refus: refus("zuordnung_fehlt", { baustelle: dok.baustelle || null, zeitraum: dok.zeitraum || null }) };
+    }
     const letzte = dok.entscheidungen.filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)
       .sort((a, b) => String(a.am).localeCompare(String(b.am))).pop() || null;
     if (letzte && letzte.art === D_ANGENOMMEN && letzte.version === dok.version) {
@@ -1542,6 +1552,31 @@ const _ablageRoh = {
       beweise: eintrag.beweise.join(", "),
     });
     return { dokument: neu, annahme: eintrag };
+  },
+
+
+  /**
+   *  04.11.2026 · AUD-D08-403 (Business-Audit) — « ANNAHME ZURÜCKNEHMEN ».
+   *  L'acceptation se reprend avec un motif (LnManagementView : « Die
+   *  Entscheidung kann später mit einem Grund zurückgenommen werden ») ; dans
+   *  le flux document le seul chemin était « Korrektur anfordern », qui dit
+   *  autre chose. Cette porte écrit la MÊME décision (D_KORREKTUR, qui rouvre
+   *  le contrôle, Q-B1), sous son propre code de motif
+   *  (`annahme_zurueckgenommen`) : aucun lecteur nouveau, et le Verlauf dit
+   *  « Annahme zurückgenommen ». Refusée sans acceptation en vigueur.
+   *  @rueckweg akzeptieren
+   */
+  async akzeptanzZuruecknehmen(id, { von = null, grund = "" } = {}) {
+    const nein = wache("akzeptanzZuruecknehmen");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel", { art: "annahme_zurueck" }) };
+    const liste = await liesFuer(id);
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const letzte = (dok.entscheidungen || []).filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)
+      .sort((a, b) => String(a.am).localeCompare(String(b.am))).pop() || null;
+    if (!letzte || letzte.art !== D_ANGENOMMEN || letzte.version !== dok.version) return { refus: refus("nicht_angenommen", { id: dok.id }) };
+    return this.korrekturAnfordern(id, { von, grund: `Annahme zurückgenommen: ${String(grund).trim()}`, grundCode: "annahme_zurueckgenommen" });
   },
 
 

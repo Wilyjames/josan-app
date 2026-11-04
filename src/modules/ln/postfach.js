@@ -1338,6 +1338,21 @@ export function kwSchliessbar(deckungsStand) {
 //  `lib/entscheidungen.js` sait lire, une par règle. `null` quand la lecture
 //  n'a pas eu lieu — la file écrira « nicht gemessen », jamais zéro.
 // ------------------------------------------------------------
+// 04.11.2026 · AUD-D08-411 / AUD-D08-405 (Business-Audit) — aucun identifiant technique à l'écran
+// (« dok-80lxlfl ») : sans Baustelle ni A-Nummer, le dossier se nomme par sa pièce, sa Herkunft
+// (le seul repère d'un scan sans Zuordnung), ou « Papier-LN vom <Datum> ».
+export function dossierHerkunft(d) {
+  const q = d && d.eingang && typeof d.eingang === "object" ? txt(d.eingang.quelle) : "";
+  return q || null;
+}
+export function dossierName(d) {
+  if (!d) return "";
+  const rueck = d.nachweise && d.nachweise.rueckgabe && txt(d.nachweise.rueckgabe.name);
+  const datum = txt(d.empfangAm).slice(0, 10);
+  const tag = /^\d{4}-\d{2}-\d{2}$/.test(datum) ? `${datum.slice(8, 10)}.${datum.slice(5, 7)}.${datum.slice(0, 4)}` : "";
+  return txt(d.baustelle) || txt(d.anr) || txt(rueck) || dossierHerkunft(d)
+    || (tag ? `Papier-LN vom ${tag}` : "Leistungsnachweis ohne Zuordnung");
+}
 export function postfachQuellen(lesung, deckungsStand = null) {
   if (!lesung || !Array.isArray(lesung.dossiers)) {
     return {
@@ -1355,8 +1370,8 @@ export function postfachQuellen(lesung, deckungsStand = null) {
   // d'échéance sont un arbitrage restant (§15) ; tant qu'il n'est pas rendu,
   // la file écrit « Keine Frist bekannt » (Kompass), et le Postfach aussi.
   const kurz = (d) => ({
-    id: d.id, name: d.baustelle || d.anr || d.id, baustelle: d.baustelle || null,
-    sid: "", titel: d.baustelle || d.id,
+    id: d.id, name: dossierName(d), baustelle: d.baustelle || null,
+    sid: "", titel: d.baustelle || dossierName(d),
     frist: null,
     zeit: d.empfangAm || null, autor: null,
     grund: d.aktion.grund || null,

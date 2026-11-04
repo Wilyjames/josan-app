@@ -249,6 +249,10 @@ export const DOKUMENT_REFUS = {
     "Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.",
   nichts_zu_pruefen:
     "Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.",
+  zuordnung_fehlt:   // AUD-D08-402 (04.11.2026)
+    "Ohne bestätigte Baustelle und bestätigten Leistungszeitraum wird nichts angenommen — bitte zuerst zuordnen.",
+  nicht_angenommen:   // AUD-D08-403 (04.11.2026)
+    "Diese Fassung ist nicht angenommen — es gibt keine Annahme zurückzunehmen.",
   ohne_genannten_mangel:
     "Ohne genannten Mangel wird keine Korrektur angefordert.",
   keine_kalenderwoche:
