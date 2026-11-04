@@ -42,8 +42,9 @@ import { gleicherName } from "../format.js";
 import { kombiAusText } from "../funktionen.js";
 import {
   normDokument, offenePflicht, refus, letzteFreigabe,
-  Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, UNTERSCHRIFT_MODUS_KUNDE,
+  Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, Z_GESENDET, Z_ZURUECK, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
+import { istLnwVorlage } from "../lnwVordruck.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -301,7 +302,8 @@ export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, 
  *    einsaetze les Einsätze des Schichten du document (weekEinsaetze)
  *    kundenName le nom tapé du client, pour la zone « kunde »
  */
-export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], { kundenName = "" } = {}) {
+export const LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN = false;   // AUD-D08-401 (04.11.2026) : VORSCHLAG, voir la garde plus bas
+export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], { kundenName = "", nurFreigegeben = LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN } = {}) {
   const d = normDokument(dokument);
   if (!d) return refus("unbekanntes_dokument");
   if (!zone || !txt(zone.id)) return refus("zone_unbekannt");
@@ -341,6 +343,21 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // coup perd la sienne (ablage.js), et le blocage revient.
   const offen = offenePflicht(d);
   if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
+  // 04.11.2026 · AUD-D08-401 (Business-Audit) — UN ENTWURF SE SIGNAIT. Mesuré
+  // sur Staging : deux LNW « Entwurf », jamais libérés ni envoyés, portaient la
+  // signature de la Sakra (anomalie « LNW — versions » de la simulation). Le
+  // concept (§5, flowchart ; §6.1) veut Préparer → Contrôler → LIBÉRER →
+  // Envoyer → Signer ; mais la décision écrite du 02.10 (ci-dessus) et
+  // Wortlaut 516 (planFolger.js : « un brouillon complet se signe sans
+  // elle ») la contredisent. Deux sources écrites opposées sur un parcours de
+  // signature en production : la garde existe, nommée et mesurée
+  // (`nicht_freigegeben`), et s'allume par UN mot
+  // (`LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN`), à trancher par le propriétaire.
+  // Allumée, un Leistungsnachweis ne se signe que libéré (`letzteFreigabe`) ou
+  // parti (`gesendet`, `zurück erhalten`) ; Checkliste et Kontrolle jamais.
+  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {
+    return refus("nicht_freigegeben", { zustand: d.zustand });
+  }
   const name = txt(person && person.name);
   if (!name) return refus("ohne_person");
   const r = zone.recht || {};

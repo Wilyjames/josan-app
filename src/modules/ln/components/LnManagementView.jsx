@@ -59,7 +59,7 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
-import LnwTab from "./LnwTab.jsx";
+import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.
@@ -119,6 +119,8 @@ export default function LnManagementView(props) {
   //  Les hooks se declarent AVANT le premier `return` conditionnel de l ecran
   //  (« Keine Woche vorhanden »), et dans le meme ordre a chaque rendu.
   const ansicht = useDateiAnsicht({ toast: props.toast });
+  // 04.11.2026 · AUD-D08-406 : les absences lues par l'hôte valent pour toute dérivation du LN de cette session (fassungStand, Postfach).
+  useEffect(() => { lnwAbwesenheitQuelleSetzen({ anwesen: props.anwesen, antraege: props.antraege }); }, [props.anwesen, props.antraege]);
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null,
     // 30.09.2026 · E3 (update 11, Wortlaut 219) — L'ÉCRAN DU LN-DOSSIER, PASSÉ
@@ -1267,7 +1269,7 @@ export default function LnManagementView(props) {
               le formulaire l'imprime « zu ergänzen » alors que la maison le
               sait. `null` tant que la lecture n'a pas eu lieu : un registre
               non lu n'est pas un registre vide. */}
-          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur}
+          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur} anwesen={props.anwesen != null ? props.anwesen : undefined} antraege={Array.isArray(props.antraege) ? props.antraege : undefined}
             aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
             projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
             darfSchreiben={darfSchreiben("dateien", drole)}
