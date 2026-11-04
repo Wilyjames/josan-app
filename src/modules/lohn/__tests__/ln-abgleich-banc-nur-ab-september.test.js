@@ -43,7 +43,7 @@ for (let t = Date.UTC(2026, 5, 1); t <= Date.UTC(2026, 10, 30); t += 86400000) {
   KEYS["state:buero"].push({ id: "b-" + t, maId: BEA.id, datum: d.toISOString().slice(0, 10), von: "08:00", bis: "16:30", stunden: 8, geprueft: true });
 }
 const MONATE = ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"];
-const ERG = lnAbgleichVergleich({ keys: KEYS, monate: MONATE });
+const ERG = lnAbgleichVergleich({ keys: KEYS, monate: MONATE, bezahltAlt: [] });   // ohne « bezahlt alt » (der Standard folgt der App : Sep. + Okt.)
 const zeile = (monat, name) => ERG.zeilen.find((z) => z.monat === monat && z.name === name);
 const FELDER = ["stunden", "grundlohn", "zuschlaege", "abwesenheiten", "aufstockung", "azk", "brutto", "vma"];
 
@@ -89,6 +89,38 @@ describe("LN-ABGLEICH · Banc — September, Oktober, November : nach den Regeln
     const alt = sdOhneAbgleich({ zuschlaege: { regeln: [{ id: "ln-z-uez", herkunft: "ln-abgleich" }, { id: "z-nacht" }] } });
     expect(alt.lnAbgleichAb).toBe("aus"); expect(alt.azkFolgemonatAb).toBe("aus");
     expect(alt.zuschlaege.regeln.map((r) => r.id)).toEqual(["z-nacht"]);
+  });
+});
+
+describe("LN-ABGLEICH · Banc — Sep. + Okt. alt ausgezahlt (Standard der App, ohne Photo) : bereits ausgezahlt = Brutto alt, JEDE Zeile", () => {
+  const S = lnAbgleichVergleich({ keys: KEYS, monate: MONATE });   // ohne Angabe : LN_BEREITS_AUSGEZAHLT_ALT
+  const ct = (x) => Math.round((+x || 0) * 100);
+  const zs = (monat, name) => S.zeilen.find((z) => z.monat === monat && z.name === name);
+  it("die Liste ist die der App ; « aus » und [] schalten sie ab", () => {
+    expect(S.bezahltAlt).toEqual(["2026-09", "2026-10"]);
+    expect(lnAbgleichVergleich({ keys: KEYS, monate: MONATE, bezahltAlt: "aus" }).bezahltAlt).toEqual([]);
+  });
+  it("Befund prod (Okt. Brutto alt ≠ bereits ausgezahlt) : jede Zeile — Baustelle UND Büro, mit und ohne Bewegung — trägt bereits ausgezahlt = Brutto alt ; die Summen sind gleich", () => {
+    for (const m of ["2026-09", "2026-10"]) {
+      const zeilen = S.zeilen.filter((z) => z.monat === m);
+      expect(zeilen.some((z) => z.bereich === "buero")).toBe(true);
+      for (const z of zeilen) expect(z.bereitsAusgezahlt, `${m} ${z.name}`).toBe(z.bruttoAlt);
+      expect(S.summe[m].bereitsAusgezahlt, m).toBe(S.summe[m].bruttoAlt);
+    }
+    for (const m of ["2026-06", "2026-07", "2026-08", "2026-11"]) for (const z of S.zeilen.filter((x) => x.monat === m)) expect(z.bereitsAusgezahlt, `${m} ${z.name}`).toBe("");
+  });
+  it("die Kette : ausgezahlt Sep. alt + Okt. alt + Nov. = Sep. + Okt. + Nov. neu (jeder für sich) + Ausgleich offen, je Person", () => {
+    for (const name of ["LN-Vera", "LN-Nino"]) {
+      const gezahlt = ct(zs("2026-09", name).bruttoAlt) + ct(zs("2026-10", name).bruttoAlt) + ct(zs("2026-11", name).bruttoNeu);
+      const geschuldet = ct(zeile("2026-09", name).bruttoNeu) + ct(zeile("2026-10", name).bruttoNeu) + ct(zeile("2026-11", name).bruttoNeu);
+      expect(gezahlt, name).toBe(geschuldet + ct(zs("2026-11", name).ausgleichOffen));
+      expect(zs("2026-10", name).ausgleichAusVormonat, name).toBe(zs("2026-09", name).ausgleichFolgemonat);   // der September kommt im (gerechneten) Oktober an …
+      expect(zs("2026-11", name).ausgleichAusVormonat + zs("2026-11", name).ausgleichOffen, name).toBeCloseTo(zs("2026-10", name).ausgleichFolgemonat, 2);   // … und mit ihm im November
+    }
+    expect(S.summe["2026-11"].ausgleichOffen).toBe(S.zeilen.filter((z) => z.monat === "2026-11").reduce((s, z) => s + z.ausgleichOffen, 0));
+  });
+  it("Brutto neu nie < 0", () => {
+    for (const z of S.zeilen) expect(z.bruttoNeu, `${z.monat} ${z.name}`).toBeGreaterThanOrEqual(0);
   });
 });
 

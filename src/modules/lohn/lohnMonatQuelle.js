@@ -36,7 +36,10 @@ import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sGet } from "../../lib/storage.js";
 import { kategorienAusDaten } from "./nachweis.js";
 import { normLohnKonfig, statusMapAlle, berechneLohnMonat } from "./logic.js";
-import { ausgleichFuer as ausgleichKette } from "./lohnAusgleich.js";
+import { ausgleichFuer as ausgleichKette, naechsterMonat } from "./lohnAusgleich.js";
+import { azkAuszahlungBauer } from "./azkAuszahlungMonat.js";
+import { netMinutes, mitPausenregelAb } from "../../lib/lohn.js";
+import { bereitsAusgezahltAltMonate, sdOhneAbgleich } from "../../lib/lnAbgleich.js";
 import { useLohnKonfig, useLohnSonderfaelle } from "./hooks.js";
 import { useAzkAuszahlung } from "./useAzkAuszahlung.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
@@ -93,17 +96,55 @@ export function lohnMonatArgumente({ einsaetze = [], sd, konfig, ist = {}, monat
   };
 }
 
+/** LN-ABGLEICH — die Einsätze nach der ALTEN Pausenregel : nur das Netto einer Schicht, deren Netto das des Plans
+ *  ist (eine Ist-/Durchführungs-Korrektur bleibt, sie rechnet `berechneLohnMonat` selbst unter derselben Regel). */
+export function einsaetzeAlteRegel(einsaetze, sdAlt) {
+  const neuNetto = (einsaetze || []).map((e) => (e && e.von && e.bis ? netMinutes(e.von, e.bis, e.date || null) : null));
+  return mitPausenregelAb(sdAlt, () => (einsaetze || []).map((e, i) => {
+    if (neuNetto[i] == null || e.net !== neuNetto[i]) return e;
+    const alt = netMinutes(e.von, e.bis, e.date || null);
+    return alt === e.net ? e : { ...e, net: alt };
+  }));
+}
+
+/** LN-ABGLEICH — ein Monat nach der ALTEN Regel (LN-ABGLEICH aus), mit denselben Quellen wie der Schirm.
+ *  `quellen` : { antraege, verwaltung, azkEinstellungen, merk, azkKorrekturen } (dieselben Lesungen wie
+ *  kategorienJeMaBauer / useAzkAuszahlung). Rend `(monat) => berechneLohnMonat(...)`. Rein, synchron. */
+export function lohnMonatAltRechner({ einsaetze = [], sd, quellen = {}, ...argumente } = {}) {
+  const sdAlt = sdOhneAbgleich(sd);
+  let eAlt = null; const jeMonat = new Map();
+  return (monat) => {
+    if (jeMonat.has(monat)) return jeMonat.get(monat);
+    if (!eAlt) eAlt = einsaetzeAlteRegel(einsaetze, sdAlt);
+    const res = mitPausenregelAb(sdAlt, () => {
+      const kat = kategorienJeMaBauer({ antraege: quellen.antraege || null, verwaltung: quellen.verwaltung || null, sd: sdAlt, einsaetze: eAlt });
+      const azk = azkAuszahlungBauer({ sd: sdAlt, einsaetze: eAlt, kategorienJeMaFuer: kat, ist: argumente.ist || {}, befund: argumente.befund || null,
+        azkEinstellungen: quellen.azkEinstellungen || [], merk: quellen.merk || {}, azkKorrekturen: quellen.azkKorrekturen || [] });
+      return berechneLohnMonat(lohnMonatArgumente({ ...argumente, einsaetze: eAlt, sd: sdAlt, monat, kategorienJeMaFuer: kat, azkAuszahlungFuer: azk, ausgleichFuer: null }));
+    });
+    jeMonat.set(monat, res);
+    return res;
+  };
+}
+
 /** LN-ABGLEICH 04.11.2026 (Inhaber « B ») — der Ausgleich je Monat, mit DENSELBEN Argumenten wie der Schirm :
- *  `abschluesse` = state:monatsabschluss (alle Monate). Rend `(monat) => lohnAusgleich(...) | null` — für
- *  `lohnMonatArgumente({ …, ausgleichFuer })` und für die Anzeige (bereits ausgezahlt · neu · Ausgleich). */
-export function lohnAusgleichBauer({ abschluesse = null, ...argumente } = {}) {
+ *  `abschluesse` = state:monatsabschluss (alle Monate) ; ohne Photo zählen auch die Monate « nach der alten Regel
+ *  ausgezahlt » (`bezahltAlt`, Standard : bereitsAusgezahltAltMonate(sd) — lib/lnAbgleich.js), gerechnet mit
+ *  `altQuellen` (lohnMonatAltRechner). Rend `(monat) => lohnAusgleich(...) | null` — für
+ *  `lohnMonatArgumente({ …, ausgleichFuer })` und für die Anzeige (bereits ausgezahlt · neu · Ausgleich) ;
+ *  `fuer.eigen(monat)` : der Stand DES Monats selbst (sein Ausgleich, der im Folgemonat ankommt), `fuer.bezahltAlt`. */
+export function lohnAusgleichBauer({ abschluesse = null, bezahltAlt = undefined, altQuellen = null, ...argumente } = {}) {
   const jeMonat = new Map();
+  const liste = Array.isArray(bezahltAlt) ? bezahltAlt : bereitsAusgezahltAltMonate(argumente.sd);
+  const rechneAlt = liste.length && altQuellen ? lohnMonatAltRechner({ ...argumente, quellen: altQuellen }) : null;
   const fuer = (monat) => {
-    if (!abschluesse || !monat) return null;
-    if (!jeMonat.has(monat)) jeMonat.set(monat, ausgleichKette({ monat, abschluesse,
+    if (!monat || !abschluesse) return null;   // die Abschlüsse noch nicht gelesen : keine Ausgleich-Zahl, die eine Photo gleich widerlegen könnte
+    if (!jeMonat.has(monat)) jeMonat.set(monat, ausgleichKette({ monat, abschluesse, rechneAlt, bezahltAlt: liste,
       rechne: (m, ausgleichJeMa) => berechneLohnMonat({ ...lohnMonatArgumente({ ...argumente, monat: m }), ...(ausgleichJeMa ? { ausgleichJeMa } : {}) }) }));
     return jeMonat.get(monat);
   };
+  fuer.eigen = (monat) => fuer(naechsterMonat(monat));
+  fuer.bezahltAlt = liste;
   return fuer;
 }
 

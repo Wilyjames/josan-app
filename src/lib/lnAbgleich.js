@@ -62,3 +62,37 @@ export function lnAbgleichGilt(sd, feld, datum) {
   const t = lnTag(datum);
   return !t || t >= lnAbgleichAb(sd, feld);
 }
+
+// ============================================================
+//  04.11.2026 · LN-ABGLEICH — MONATE, DIE SCHON NACH DER ALTEN REGEL AUSGEZAHLT SIND.
+//
+//  Befund der Koordination (prod, nur gelesen) : September und Oktober 2026 sind nach der ALTEN Regel
+//  ausgezahlt, aber in der App OFFEN, ohne Abschluss-Photo. Ohne diese Liste rechnete die App sie neu, und
+//  der November zahlte den nach der neuen Regel « einbehaltenen » AZK-Aufbau des Oktobers (1008) noch einmal.
+//  Für einen Monat dieser Liste ist « bereits ausgezahlt » das Brutto je Person nach der ALTEN Regel
+//  (LN-ABGLEICH aus, wie `--bezahlt-alt` der Vergleichstafel) ; der erste nicht ausgezahlte Monat danach
+//  trägt den Ausgleich (1012/1013, modules/lohn/lohnAusgleich.js). Eine Abschluss-Photo geht vor.
+//  Stammdaten `bereitsAusgezahltAlt` : Liste « YYYY-MM » (ersetzt die Konstante) oder « aus » (keine).
+// ============================================================
+export const LN_BEREITS_AUSGEZAHLT_ALT = Object.freeze(["2026-09", "2026-10"]);
+const MONAT = /^\d{4}-\d{2}$/;
+/** Die Monate « nach der alten Regel ausgezahlt » : `sd.bereitsAusgezahltAlt` (Liste oder « a,b »), « aus » = keine,
+ *  sonst die Konstante. Ist jede Regel des Abgleichs « aus », ändert die alte Regel nichts : keine. */
+export function bereitsAusgezahltAltMonate(sd) {
+  const roh = sd ? sd.bereitsAusgezahltAlt : undefined;
+  if (typeof roh === "string" && clean(roh).toLowerCase() === "aus") return [];
+  const liste = Array.isArray(roh) ? roh : (typeof roh === "string" && clean(roh) ? clean(roh).split(/[,;\s]+/) : LN_BEREITS_AUSGEZAHLT_ALT);
+  if (liste.some((m) => String(m).toLowerCase() === "aus")) return [];
+  if (LN_ABGLEICH_FELDER.every((f) => lnAbgleichAb(sd, f) === LN_AUS)) return [];
+  return [...new Set(liste.map((m) => clean(m == null ? "" : m)).filter((m) => MONAT.test(m)))].sort();
+}
+
+/** Die Stammdaten der Rechnung « alt » : jeder Stichtag des Abgleichs auf « aus » (Vergleichstafel und « bereits ausgezahlt »). */
+export function sdOhneAbgleich(sdRoh) {
+  const aus = { lnAbgleichAb: "aus", lnAbgleichRegeln: "aus" };
+  for (const f of LN_ABGLEICH_FELDER) aus[f] = "aus";
+  // die eingespielten Versionen (falls schon gespeichert) gehören nicht zur alten Rechnung
+  const z = sdRoh && sdRoh.zuschlaege;
+  const regeln = z && Array.isArray(z.regeln) ? z.regeln.filter((r) => !(r && r.herkunft === "ln-abgleich")) : undefined;
+  return { ...(sdRoh || {}), ...aus, ...(z ? { zuschlaege: { ...z, ...(regeln ? { regeln } : {}) } } : {}) };
+}

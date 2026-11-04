@@ -875,6 +875,9 @@ let PAUSE_HAUS=true; let PAUSENREGEL_SD=null;
 /** Der Stichtag der Pausenregel aus den Stammdaten (`normSd`) ; ohne Feld : der Standard des Abgleichs. */
 export function setPausenregelAb(sd){const f=sd&&(sd.pausenregelAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pausenregelAb"):null;PAUSENREGEL_SD=f;einsatzWeltGeaendert("pausenregelAb",String(f));}
 export const pausenregelAb=()=>PAUSENREGEL_SD||lnAbgleichStandard();
+/** LN-ABGLEICH « bereits ausgezahlt (alte Regel) » (modules/lohn/lohnAusgleich.js) : `fn` läuft SYNCHRON mit dem
+ *  Pausen-Stichtag aus `sd` (z. B. der Rechnung « alt », alles « aus ») ; danach gilt wieder der vorige Stichtag. */
+export function mitPausenregelAb(sd,fn){const vorher=PAUSENREGEL_SD;setPausenregelAb(sd);try{return fn();}finally{PAUSENREGEL_SD=vorher;einsatzWeltGeaendert("pausenregelAb",String(vorher));}}
 const pauseNeuAm=(datum)=>{if(!PAUSE_HAUS||datum==null||datum==="")return false;const d=typeof datum==="string"?regelStichtag(datum):revDate(datum);const t=d?isoDay(d):"";return !!t&&t>=pausenregelAb();};
 export function pauseMinFor(grossMin,datum){let p=0;const gh=grossMin/60;const neu=pauseNeuAm(datum);for(const r of PAUSENREGEL){if(neu&&r.h===9?gh>9:gh>=r.h)p=r.min;}return p;}
 // Wortlaut 04.08 : les clés par fonction (barèmes, PSA, listes de fonctions

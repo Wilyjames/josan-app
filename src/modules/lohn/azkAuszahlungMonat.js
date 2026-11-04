@@ -115,11 +115,13 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
  *  gerechnet. Für den Lohn-Monat : nur das Baustellen-Personal (EXT-15). */
 export function azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist = {}, befund = null, azkEinstellungen = [], azkKorrekturen = [], merk = {} }) {
   const jeMonat = new Map();
-  return (monat) => {
+  const fuer = (monat) => {
     if (!jeMonat.has(monat)) jeMonat.set(monat, azkAuszahlungJeMa({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund,
       azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal((sd && sd.mitarbeiter) || []) }));
     return jeMonat.get(monat);
   };
+  fuer.quellen = { azkEinstellungen, azkKorrekturen, merk };   // LN-ABGLEICH : dieselben Lesungen für die Rechnung « alte Regel » (lohnMonatQuelle.js#lohnMonatAltRechner)
+  return fuer;
 }
 
 /*  31.10.2026 · B-13 Folge (r363.6) — DIESELBE ZAHL FÜR LOHN › BÜRO UND DIE
