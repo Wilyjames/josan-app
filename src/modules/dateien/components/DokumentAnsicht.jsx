@@ -1583,14 +1583,14 @@ export default function DokumentAnsicht({
               pourquoi (règle du 09.08), elle ne se grise pas en silence. ---- */}
       {stand.gesamt > 0 &&
         <section className="dka-block" data-anker="dokument.unterschriften">
-          <h4>{tt("Unterschriften")}{` · ${stand.unterschrieben} / ${stand.imApp}`}</h4>
+          <h4>{tt("Unterschriften")}{` · ${tt("digital")} ${stand.unterschrieben} / ${stand.imApp}`}{stand.zonen.some((z) => z.papier) ? ` · ${tt("Papier")}: ${stand.zonen.filter((z) => z.papier).length}` : ""}{stand.zonen.some((z) => z.zeile) ? ` · ${tt("Zeilen")}: ${stand.zonen.filter((z) => z.zeile).length}` : ""}</h4>{/* AUD-D08-413 (04.11.2026) : le compteur dit ce qu'il compte (KONZEPT §4 : total digital ≠ papier) */}
           <ul className="dka-liste">
             {stand.zonen.map((z) => {
               const { kunde, nein, kann, kannModus } = zoneLage(z);
               const hier = zeichnen && zeichnen.zone === z.id;
               return (
                 <li key={z.id} className="dka-zone" data-anker="dokument.unterschrift-zone" data-zone={z.id}>
-                  <span className="dka-e-label">{tt(z.label)}</span>
+                  <span className="dka-e-label">{tt(z.label)}</span><span className="wchip slate">{tt(z.papier ? "Papier" : z.zeile ? "Zeile" : "digital")}</span>
                   {z.unterschrift
                     ? <span className="wchip green">{tt("unterschrieben")}</span>
                     : <span className="wchip amber">{tt("offen")}</span>}

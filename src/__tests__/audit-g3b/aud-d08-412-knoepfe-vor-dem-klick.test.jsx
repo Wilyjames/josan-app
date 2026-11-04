@@ -44,3 +44,15 @@ describe("AUD-D08-412 · grisés avec leur motif avant le clic", () => {
     expect(knopf(html, 'data-anker="dokument.pdf-ansicht.unterschreiben"')).not.toContain('disabled=""');
   });
 });
+
+// 04.11.2026 · AUD-D08-413 — « Unterschriften · 0 / 2 » au-dessus de 7 zones sans distinction visible.
+describe("AUD-D08-413 · le compteur des signatures dit ce qu'il compte", () => {
+  it("le titre nomme le total digital, puis les zones papier ; chaque zone porte sa nature", () => {
+    const html = rendern(dok({ zuErgaenzen: [], zustand: "Entwurf" }));
+    const h4 = (html.match(/<h4>Unterschriften[^<]*<\/h4>/) || [""])[0];
+    expect(h4).toMatch(/Unterschriften · digital 0 \/ \d+/);
+    expect(h4).toMatch(/Papier: \d+/);
+    expect(html).toContain('class="wchip slate">Papier<');
+    expect(html).toContain('class="wchip slate">digital<');
+  });
+});
