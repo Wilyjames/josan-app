@@ -33,6 +33,12 @@ ${ALARM}>.fns{white-space:nowrap;justify-self:end}
 }
 .content .sec-b:has(>.drow){scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);-webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
 @media print{.content .sec-b:has(>.drow){-webkit-mask-image:none;mask-image:none}}
+/* ⑤ UN BOUTON N'EST JAMAIS VOILÉ (Inhaber, capture du tiroir « Dein Assistent
+   für das System » sur le Wochenplan : le 3ᵉ « Erledigen » à moitié gris sous
+   le voile de fin). Une liste qui porte des boutons d'action défile sans
+   masque ; un liseré bas dit qu'elle continue. */
+.content .sec-b:has(>.drow):has(button),:is(.jt,.jd-band) .jd-liste:has(button){-webkit-mask-image:none;mask-image:none}
+:is(.jt,.jd-band) .jd-liste:has(button){box-shadow:inset 0 -1px 0 var(--linie)}
 @media (max-width:620px){
  .app-bg .mainbar-t{white-space:normal;text-overflow:clip;overflow-wrap:normal;hyphens:manual;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;font-size:var(--fs-md);line-height:var(--lh-eng)}
 }
