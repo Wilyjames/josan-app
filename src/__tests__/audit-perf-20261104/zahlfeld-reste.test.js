@@ -77,3 +77,13 @@ describe("AUD-D09-304 · le « ⏳ » d'un nouveau geste retire le message du ge
     expect(APP).toContain('    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>[...t,{id,msg:toastText(msg),type}]);');
   });
 });
+
+describe("AUD-D08-418 · l'App MA passe les Anträge à lnFehltFuerMa", () => {
+  it("les deux appels et la carte de la grande alerte reçoivent `antraege`", () => {
+    expect(APP).toContain("lnFehltFuerMa({weeks:(data&&data.weeks)||[],name,antraege}),[data,name,antraege]);");
+    expect(APP).toContain("lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name,antraege}):null}");
+    expect(APP).toContain("function MaGrosseWarnung({data,name,me,kompakt=false,onLn=null,onBeleg=null,antraege=null}){");
+    expect(APP.split("<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}").length - 1).toBe(2);
+    expect(APP).not.toMatch(/lnFehltFuerMa\(\{weeks:[^}]*name\}\)/);
+  });
+});

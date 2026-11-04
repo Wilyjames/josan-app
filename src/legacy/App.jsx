@@ -19507,14 +19507,14 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
 //  Schichten (Sakra/BÜP) n'est pas bearbeitet, et tant qu'un Tankbeleg
 //  reste dû après une Auszahlung, ça CRIE en tête de son plan.
 // ============================================================
-function MaGrosseWarnung({data,name,me,kompakt=false,onLn=null,onBeleg=null}){   // r363.7 · MA-PLAN : `kompakt` = dieselbe Auskunft als EINE Zeile (Plan-Reiter, maPlanSchirm.jsx MaLnZeile)
+function MaGrosseWarnung({data,name,me,kompakt=false,onLn=null,onBeleg=null,antraege=null}){   // r363.7 · MA-PLAN : `kompakt` = dieselbe Auskunft als EINE Zeile (Plan-Reiter, maPlanSchirm.jsx MaLnZeile)
   // Racine « kraftstoff » : ce warnung LIT state:fuelreq, donc il doit se
   // rafraîchir quand le Kraftstoff écrit. Sous sa propre racine « ma-warnung »,
   // aucune invalidation ne l'atteignait : le gros Warnung du n°110 (« elle ne
   // s'éteint que quand le LN est bearbeitet ») restait allumé jusqu'au
   // balayage des 15 s après le dépôt du Tankbeleg.
   const fq=useQuery({queryKey:["kraftstoff","ma-warnung"],queryFn:()=>sGet(FUELREQ_KEY,{})});
-  const lnFehlt=useMemo(()=>lnFehltFuerMa({weeks:(data&&data.weeks)||[],name}),[data,name]);
+  const lnFehlt=useMemo(()=>lnFehltFuerMa({weeks:(data&&data.weeks)||[],name,antraege}),[data,name,antraege]);   // 04.11.2026 · AUD-D08-418 : un jour d'absence approuvée ne « manque » pas (Anträge déjà chargés)
   const belege=useMemo(()=>((fq.data&&fq.data.anfragen)||[])
     .filter(a=>((a.maId&&me&&a.maId===me.id)||clean(a.name||"")===clean(name||""))&&belegFehlt(a)),
     [fq.data,me,name]);
@@ -19958,7 +19958,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           Schichten, sans doubler ce que la Mappe montre Schicht par Schicht.
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
-      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name}):null}
+      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name,antraege}):null}
         lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
@@ -20001,8 +20001,8 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           nurLesen={nurLesen} toast={toast} onAbmelden={viewAs?null:onHome} unterwegs={maAnzeige}
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
-      {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}
-      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("antr");setAntrOeffne({bereich:"kraftstoff",t:Date.now()});}}/>}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
+      {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}/>}
+      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("antr");setAntrOeffne({bereich:"kraftstoff",t:Date.now()});}}/>}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
         wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
