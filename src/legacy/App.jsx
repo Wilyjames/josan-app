@@ -165,7 +165,7 @@ import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleE
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
 //  Les portes ne faiblissent pas : elles refusent exactement ce qu'elles
 //  refusaient, seulement plus tard et une fois.
-import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */
+import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx";   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
 import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js";
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
@@ -19358,7 +19358,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                 title={tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
               {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>Reset</button>}
-              {isAdmin&&a&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
+              {isAdmin&&a&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}{isAdmin&&a&&<KontoUmhaengen konto={a} von={m} mitarbeiter={sd.mitarbeiter} konten={konten} callAdmin={callAdmin} frage={frage} toast={toast} nachher={loadKonten} gesperrt={busyK===a.email||!!sammelLauf}/>}</span>);})()}</td>}
           {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
               il répond de LUI, et une réponse posée loin de sa question oblige
               à se souvenir de qui on parlait. Un seul tiroir à la fois. */}

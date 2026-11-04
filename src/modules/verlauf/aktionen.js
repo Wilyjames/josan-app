@@ -995,6 +995,7 @@ export const AKTION_LABEL = {
   zugang_deaktiviert: "Zugang deaktiviert",
   zugang_eingeladen: "Zugang eingeladen",
   einladung_erneut_gesendet: "Einladung erneut gesendet",   // AUD-D01-G1-009 (04.11.2026) : la trace serveur du renvoi (admin-accounts reinvite)
+  konto_umgehaengt: "Konto umgehängt",   // D9 (04.11.2026, décision n°9) : la trace serveur de « Konto umhängen » (admin-accounts kontoUmhaengen)
   zugang_geloescht: "Zugang gelöscht",
   zuordnung_angelegt: "Zuordnung angelegt",
   zuordnung_nach_protokoll_offen: "Zuordnung nach Protokoll offen",
