@@ -1,6 +1,6 @@
 -- =============================================================================
 -- LOT g4a (Business-Audit 04.11.2026) — AUD-D12-008 : DIE TOTEN RELATIONALEN
--- KOPIEN WERDEN BENANNT (nur COMMENT — keine Rechte geändert).
+-- KOPIEN WERDEN BENANNT UND FÜR DIE APP UNLESBAR.
 -- =============================================================================
 -- BEFUND (Staging, lesend, 04.11.2026) : die relationalen Tabellen der Module
 --  Unterkunft, Fahrgemeinschaft, Projekte und Statistik werden von KEINEM Weg
@@ -17,18 +17,22 @@
 --  .from(...) auf diese Namen) — aber `authenticated` DARF sie lesen : jeder
 --  künftige Leser bekäme eine falsche Kopie, ohne dass etwas ihn warnt.
 --
--- WAS (additiv, wiederholbar) : COMMENT ON TABLE / VIEW
---  « OBSOLET … Wahrheit: <KV-Schlüssel> ». Jede Tabelle wird nur angefasst,
---  wenn sie existiert (to_regclass).
---  Das Entziehen der Rechte (REVOKE anon/authenticated) ist ein VORSCHLAG auf
---  der Branche audit/vorschlag-g4a-tote-tabellen (Weisung der Nacht : kein
---  Zugriffsrecht wird geändert).
+-- WAS (additiv, wiederholbar) :
+--  ① COMMENT ON TABLE / VIEW : « OBSOLET … Wahrheit: <KV-Schlüssel> ».
+--  ② REVOKE SELECT, INSERT, UPDATE, DELETE von anon und authenticated : die
+--     App kann die falsche Kopie weder lesen noch weiter beschreiben.
+--     service_role und postgres behalten alles ; die SECURITY-DEFINER-RPCs
+--     (kosten_zuordnung_*) laufen als Eigentümer und bleiben unberührt.
+--  Jede Tabelle wird nur angefasst, wenn sie existiert (to_regclass).
 --
--- NICHT GEÄNDERT : keine Zeile, keine Tabelle, keine Spalte, kein Trigger,
---  keine Policy, keine Funktion, KEIN GRANT/REVOKE.
+-- NICHT GEÄNDERT : keine Zeile gelöscht, keine Tabelle gelöscht, keine
+--  Spalte, kein Trigger, keine Policy, keine Funktion.
 --
--- ROLLBACK : pro Tabelle  comment on table public.<t> is null;
---  (stats_rentabilitaet_baustelle : comment on view … is null;)
+-- ROLLBACK : pro Tabelle
+--   grant select, insert, update, delete on public.<t> to authenticated;   -- wie vorher (s. Ursprungsmigration)
+--   comment on table public.<t> is null;
+--  (stats_rentabilitaet_baustelle, kosten_zuordnungen, rechnung_register_zeilen :
+--   vorher nur « grant select … to authenticated ».)
 -- Bank : src/modules/unterkunft/__tests__/aud-g4a-tote-tabellen-pglite.test.js
 -- =============================================================================
 
@@ -60,6 +64,12 @@ begin
     else
       execute format('comment on table public.%I is %L', r.tabelle,
         'OBSOLET (AUD-D12-008, 04.11.2026): nicht gespiegelt, weicht vom KV ab — nicht lesen. Wahrheit: ' || r.wahrheit);
+    end if;
+    if exists (select 1 from pg_roles where rolname = 'anon') then
+      execute format('revoke select, insert, update, delete on public.%I from anon', r.tabelle);
+    end if;
+    if exists (select 1 from pg_roles where rolname = 'authenticated') then
+      execute format('revoke select, insert, update, delete on public.%I from authenticated', r.tabelle);
     end if;
   end loop;
 end $$;
