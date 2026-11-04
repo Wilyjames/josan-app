@@ -15,19 +15,56 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { kurzLinkAufloesen, startErlaubt, anfrageUrlLesen, MAX_ANFRAGE } from "./regeln.js";
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
+//  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
+//  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
+//  (josan-cockpit.de, www), Staging (workers.dev), die iOS-Schale
+//  (capacitor://localhost, https://localhost) und die Entwicklung
+//  (http://localhost / 127.0.0.1, jeder Port). Ein anderer Ursprung erhält
+//  keinen Allow-Origin-Kopf (der Browser gibt die Antwort nicht heraus), seine
+//  Vorab-Anfrage (OPTIONS) ein 403. Aufrufe ohne Origin (Server, Skripte)
+//  bleiben, wie sie waren : der JWT entscheidet.
+//  Dieser Block steht wortgleich in jeder Funktion, die der Browser ruft
+//  (der Deploy lädt nur index.ts hoch) ; die Bank src/__tests__/s2/s2-edge-funktionen vergleicht sie.
+const CORS_URSPRUENGE = [
+  "https://josan-cockpit.de",
+  "https://www.josan-cockpit.de",
+  "https://josan-app-staging.josan-cockpit.workers.dev",
+  "capacitor://localhost",
+  "https://localhost",
+];
+function ursprungErlaubt(origin: string | null): boolean {
+  const o = String(origin || "");
+  return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
+}
+function corsKoepfe(origin: string | null): Record<string, string> {
+  const k: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
+  return k;
+}
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
+      { status: ursprungErlaubt(origin) ? 200 : 403, headers: corsKoepfe(origin) });
+  }
+  const antwort = await behandeln(req);
+  const h = new Headers(antwort.headers);
+  for (const [k, v] of Object.entries(corsKoepfe(origin))) h.set(k, v);
+  return new Response(antwort.body, { status: antwort.status, statusText: antwort.statusText, headers: h });
+}
+// ---- /s2:cors
 const json = (obj: unknown, status = 200) =>
-  new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+  new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
 const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 30;
 const zaehler = new Map<string, number[]>();
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+const behandeln = async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
   try {
     const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
@@ -54,4 +91,6 @@ Deno.serve(async (req) => {
   } catch {
     return json({ punkt: null, grund: "server" }, 500);
   }
-});
+};
+
+Deno.serve((req) => mitCors(req, behandeln));

@@ -9,6 +9,10 @@
 //      elle ne connait aucun secret partage. Le secret est ne dans Vault et
 //      n en sort pas ; l horloge envoie un horodatage et son HMAC-SHA256,
 //      valables deux minutes. (L ancien PUSH_DISPATCH_SECRET n est plus lu.)
+//      LOT S2 (03.11.2026) : UNE SIGNATURE NE SERT QU UNE FOIS. La base la
+//      consomme (public.push_dispatch_verbraucht, migration
+//      20261103180390) : un appel rejoue dans les deux minutes rend 401.
+//      Rien ne change ici — la porte reste push_dispatch_tor.
 //   ② PREND ce qui est du (rpc push_faellige_beanspruchen : SKIP LOCKED et
 //      reservation de trois minutes) : deux tours ne prennent jamais la meme
 //      ligne ;
