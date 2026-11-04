@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
-  genehmigteDesMonats, korrekturBrauchtHand } from "../logic.js";
+  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
@@ -39,6 +39,7 @@ import { gleicherName } from "../../../lib/format.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
 import NachfassMarke, { useNachfassRegarde } from "../../audit/components/NachfassMarke.jsx";
 import { antwortLage } from "../../../lib/antwortzeit.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -74,7 +75,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const offen = a.status === "eingereicht";
   // R3.4 · F1 — darf er überhaupt fahren ? Avertir, ne pas bloquer : libérer
   // malgré l'avertissement demande une courte note (`hinweisGrund`).
-  const hinweise = offen && fahrerDaten ? fahrerHinweise(a, { ...fahrerDaten, fahrzeuge }) : [];
+  const hinweise = offen && fahrerDaten ? fahrerHinweise(a, { ...fahrerDaten, fahrzeuge }) : []; const schonFrei = offen ? schichtBereitsFreigegeben(alleAnfragen, a) : null;   // AUD-D11-401 (04.11.2026) : cette Schicht a-t-elle déjà son Tankgeld ?
   const [hinweisGrund, setHinweisGrund] = useState("");
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
   // 02 h 40). `offen` commandait TOUT le bloc d'actions : un refus, une fois
@@ -122,7 +123,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     : (a.schichtInfo
       ? [a.schichtInfo.baustelle, tt(a.schichtInfo.tagLabel || ""), a.schichtInfo.datum]
         .filter(Boolean).join(" · ")
-      : tt("Schicht"));
+      : tt("Schicht")); const doppelGrundFragen = async () => { const d = await frage({ titel: tt("Für diese Schicht ist schon Tankgeld freigegeben"), text: `${wer} · ${schichtLabel} · ${tt("bereits")} ${euro((schonFrei && schonFrei.betragFreigegeben) ?? 0)}`, details: tt("Eine zweite Freigabe für dieselbe Schicht nur mit Grund — er steht mit deinem Namen im Verlauf."), gefahr: true, eingabe: { label: tt("Grund für die zweite Freigabe (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Trotzdem ein zweites Mal freigeben") }); return d && d.ok && clean(d.text) ? clean(d.text) : null; };   // AUD-D11-401 (04.11.2026)
 
   const tuAnnehmen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
     if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
@@ -130,7 +131,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
     if (ukFehlt) { toast && toast(tt(ukFehlt), "warn"); return; }
-    if (hinweise.length && !clean(hinweisGrund)) { toast && toast(tt("Trotz Hinweis freigeben: kurze Begründung ist Pflicht"), "warn"); return; }
+    if (hinweise.length && !clean(hinweisGrund)) { toast && toast(tt("Trotz Hinweis freigeben: kurze Begründung ist Pflicht"), "warn"); return; } let doppelGrund = null; if (schonFrei) { doppelGrund = await doppelGrundFragen(); if (!doppelGrund) return; }   // AUD-D11-401 (04.11.2026) : le motif d'une SECONDE Freigabe (ce n'est pas la Notiz redemandée)
     // La trace du contrôle voyage DANS la Notiz : elle entre au Verlauf avec
     // le nom de celui qui libère, par la porte qui existe déjà.
     const notizMitPruefung = hinweisNotiz(ukMussPruefen ? pruefungNotiz(ukErgebnis, notiz) : notiz, hinweise, hinweisGrund);   // R3.4 F1 : la note « trotz Hinweis » entre au Verlauf avec la Notiz
@@ -177,7 +178,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       setModus(null); setBusy(false);
     };
     try {
-      fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
+      fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung, doppelGrund,
         freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
     if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
@@ -320,7 +321,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       </div>
       <div className="kf-item-z">
         <span>{fahrzeugLabel(a, fahrzeuge)}</span>
-        {tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}
+        {tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}{schonFrei && <span className="kf-chip rot" data-anker="kraftstoff.schicht-schon-freigegeben">⚠ {tt("Schicht schon bezahlt")}: {euro(schonFrei.betragFreigegeben ?? 0)}</span>}
         {a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
           : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
@@ -402,7 +403,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         <div className="kf-lt-b frei">
           <span className="kf-k">{tt("Freigegeben")}</span>
           {offen
-            ? <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+            ? <ZahlFeld className="inp kf-betrag" min="0" geld
                 value={betrag} placeholder={tt("Betrag €")}
                 onChange={(e) => setBetrag(e.target.value)} />
             : <b>{a.betragFreigegeben != null ? euro(a.betragFreigegeben) : "—"}</b>}
@@ -441,7 +442,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           {modus === "revision" && <div className="kf-lt-form">
             {a.status === "angenommen" && <>
               <label className="lbl">{tt("Freigegeben")}</label>
-              <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+              <ZahlFeld className="inp kf-betrag" min="0" geld
                 value={revBetrag} placeholder={tt("Betrag €")}
                 onChange={(e) => setRevBetrag(e.target.value)} />
             </>}
@@ -738,7 +739,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   // DEFAUT n267 : la population est ce que le mois a ENGAGÉ — le Tankbeleg
   // qui rentre ne fait pas rentrer l'argent parti (voir logic.js).
   const monatAnfragen = genehmigteDesMonats(sortiert, monatBerlin);
-  const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat });
+  // AUD-D11-301 / AUD-D11-302 (04.11.2026) : « bisher » s'arrête à aujourd'hui (Berlin),
+  // et le véhicule le plus cher se nomme par son Kennzeichen, pas par son id.
+  const fzName = (id) => { const f = (fahrzeuge || []).find((x) => x.id === id); return f ? f.kennzeichen + (f.name ? " · " + f.name : "") : tt("Fahrzeug (nicht mehr im Fuhrpark)"); };
+  const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat, heute: berlinHeute, fahrzeugName: fzName });
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
@@ -755,13 +759,16 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
           </div>
         </div>}
       {/* §4.3 — la prévision du mois. Une extrapolation, jamais une facture. */}
-      {prognose.hochrechnung != null && prognose.bisher > 0 &&
+      {prognose.hochrechnung != null && (prognose.bisher > 0 || prognose.vorab > 0) &&
         <div className="sec-b">
           <div className="kf-zahlen">
             <div className="kf-zahl"><b className="tnum">{euro(prognose.bisher)}</b>
               <span>{tt("bisher diesen Monat")}</span></div>
             <div className="kf-zahl"><b className="tnum">{euro(prognose.hochrechnung)}</b>
               <span>{tt("hochgerechnet auf den Monat")}</span></div>
+            {prognose.vorab > 0 &&
+              <div className="kf-zahl" data-anker="kraftstoff.prognose-vorab"><b className="tnum">{euro(prognose.vorab)}</b>
+                <span>{tt("bereits freigegeben für kommende Schichten")} ({prognose.vorabAnzahl})</span></div>}
             {prognose.fgPotenzial > 0 &&
               <div className="kf-zahl"><b className="tnum green">{euro(prognose.fgPotenzial)}</b>
                 <span>{tt("mit Fahrgemeinschaft vermeidbar")}</span></div>}

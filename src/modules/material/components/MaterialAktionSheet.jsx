@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung } from "../logic.js";
+/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
@@ -186,7 +186,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
           && onPlanMengeAendern && Number(menge) !== Number(vorgabe.menge))
         onPlanMengeAendern(vorgabe, einheitNr ? 1 : Number(menge));
       if (onGebucht) await onGebucht({ typ, baustelle, menge: einheitNr ? 1 : Number(menge) });
-      toast && toast("✓ " + (typ === "ausgabe" ? tt("Ausgegeben an") + " " + baustelle : tt("Zurück ins Lager")) + " · " + menge);
+      toast && toast("✓ " + (typ === "ausgabe" ? tt("Ausgegeben an") + " " + baustelle : tt("Zurück ins Lager")) + " · " + zahlAnzeige(menge));
       // Buchung fertig → le sheet SE FERME (Wortlaut 23.07 : un écran resté
       // ouvert après une Ausgabe/Rückgabe terminée provoque des double-saisies).
       if (onClose) { onClose(); return; }
@@ -279,7 +279,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 </JosanWahl>
               </label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr}
+                <ZahlFeld className="inp" min="0" value={menge} readOnly={!!einheitNr}
                   placeholder={"max " + stand.imLager} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Übergabeart")}
                 <JosanWahl className="inp" value={uebergabeArt} onChange={(e)=>setUebergabeArt(e.target.value)}>
@@ -356,7 +356,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   {draussenListe.map(([b, m]) => <option key={b} value={b}>{b} ({m})</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr}
+                <ZahlFeld className="inp" min="0" value={menge} readOnly={!!einheitNr}
                   placeholder={"max " + rueckgabeMoeglich} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Rückgabe")} *
                 <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>

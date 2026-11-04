@@ -30,7 +30,7 @@ import { unterkunftRepository,
   // appartiennent au dépôt (même leçon que le n°318). Cet écran ne compose
   // aucune chaîne : il APPELLE l'autorité et balaie ce qu'elle nomme.
   nachfassGlocken, UK_NACHFASS_PRAEFIX, UK_NACHFASS_TYP } from "../repository.js";
-import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
+import { verschwendung, doppelBelegungen, unterkunftImpakt,
   kapazitaetsBilanz, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, unterkunftStatus,
   // Konzept Optimierung 08.08 §4.4 — les trois services d'optimisation.
@@ -44,7 +44,10 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   nachfassLage, NACHFASS_STUNDEN,
   // 24.09.2026 · n°453 — le titre de la cloche de contrat : il dit la DATE,
   // jamais un compte à rebours. La règle vit dans le module, pas dans ce JSX.
-  vertragGlockeTitel } from "../logic.js";
+  vertragGlockeTitel,
+  // 04.11.2026 · AUD-D12-001/002/005/009 — une dette par ligne, deux baux et
+  // les affectations en double nommés, les dates en allemand.
+  rueckstandOhneFaelligkeit, vertragsUeberschneidungen, zuordnungDoppel, datumDe, leerstandStatistikAbweichung } from "../logic.js";
 
 // ============================================================
 //  n°316 — LA MARQUE DE CET ÉMETTEUR : le préfixe de ses ids et les types
@@ -231,8 +234,19 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   const doppel = useMemo(() => doppelBelegungen(unterkuenfte, tag, { bis: monatsEnde }),
     [unterkuenfte, tag, monatsEnde]);
   const rueckstaende = useMemo(() => unterkuenfte
-    .map((u) => ({ u, stand: zahlungsStand(u, monat, zahlungen, vertraege) }))
+    .map((u) => ({ u, stand: rueckstandOhneFaelligkeit(u, monat, zahlungen, vertraege) }))   // AUD-D12-009
     .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat, zahlungen, vertraege]);
+  // AUD-D12-001 : deux contrats sur le même mois — le plan réclame chacun,
+  // le Soll en compte un ; la différence est NOMMÉE ici.
+  const ueberschneidungen = useMemo(() => vertragsUeberschneidungen(unterkuenfte, vertraege, zahlungen, monat),
+    [unterkuenfte, vertraege, zahlungen, monat]);
+  // AUD-D12-002 : une affectation posée deux fois ne compte qu'une fois ; la
+  // copie se montre pour être terminée.
+  const zuordnungKopien = useMemo(() => zuordnungDoppel(zuordnungen || []), [zuordnungen]);
+  // AUD-D17-009 : la maison vide ici est imputée à un chantier par la
+  // Statistik (Wortlaut 45) — l'écart se DIT, le montant ne change pas.
+  const statistikAbweichung = useMemo(() => leerstandStatistikAbweichung(unterkuenfte, zuordnungen, vertraege, monat),
+    [unterkuenfte, zuordnungen, vertraege, monat]);
 
   // ============================================================
   //  05.09.2026 · S98 — LA RELANCE 168 h, LÀ OÙ LE SCÉNARIO LA LIT.
@@ -411,7 +425,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           typ: status === "Überfällig" ? "unterkunft_zahlung_ueberfaellig" : "unterkunft_zahlung_faellig",
           prioritaet: status === "Überfällig" ? "wichtig" : "info",
           titel: `${tt("Miete")} ${tt(status)}: ${haus ? haus.name : z.monat}`,
-          text: `${z.monat || z.faelligAm} · ${euro(zahlungDifferenz(z))} ${tt("offen")}`,
+          text: `${datumDe(z.monat || z.faelligAm)} · ${euro(zahlungDifferenz(z))} ${tt("offen")}`,
           ziel: { view: "unterkunft" } });
       }
     }
@@ -666,18 +680,42 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         </section>}
 
       {/* ---------- Ce qui coûte pour rien + les échéances ---------- */}
-      {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0) &&
+      {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length > 0 || zuordnungKopien.length > 0 || statistikAbweichung.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
-            <span className="sec-t" data-anker="unterkunft.uebersicht.verluste">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length})</span></div>
+            <span className="sec-t" data-anker="unterkunft.uebersicht.verluste">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length + ueberschneidungen.length + zuordnungKopien.length + statistikAbweichung.length})</span></div>
           <div className="sec-b">
+            {statistikAbweichung.map((x) => (
+              <div key={"sa" + x.unterkunftId} data-anker="unterkunft.uebersicht.alarm" {...drowProps(x.unterkunftId)}>
+                <span className="w150"><span className="wchip amber">{tt("Statistik ≠ Leerstand")}</span></span>
+                <span className="grow"><b>{x.name}</b>{" "}
+                  <span className="fns">{datumDe(x.monat)} · {tt("hier 100 % Leerstand")} · {x.statistikBaustelle
+                    ? `${tt("die Statistik bucht die Miete auf")} ${x.statistikBaustelle}`
+                    : tt("die Statistik verteilt die Miete pauschal auf alle Baustellen")}</span></span>
+                <span className="mono b">{euro(x.betrag)}</span>
+              </div>))}
+            {ueberschneidungen.map((x) => (
+              <div key={"ue" + x.unterkunftId} data-anker="unterkunft.uebersicht.alarm" {...drowProps(x.unterkunftId)}>
+                <span className="w150"><span className="wchip amber">{tt("Zwei Verträge")}</span></span>
+                <span className="grow"><b>{x.name}</b>{" "}
+                  <span className="fns">{datumDe(x.monat)} · {x.vertraege.length} {tt("Verträge")} · {tt("Zahlungsplan")} {euro(x.zahlplan)} · {tt("bezahlt")} {euro(x.bezahlt)} · {tt("als Monatskosten gezählt")} {euro(x.gezaehlt)}</span></span>
+              </div>))}
+            {zuordnungKopien.map(({ original, doppel: kopie }) => {
+              const haus = unterkuenfte.find((u) => u.id === kopie.unterkunftId);
+              return (
+                <div key={"zd" + kopie.id} data-anker="unterkunft.uebersicht.alarm" {...drowProps(kopie.unterkunftId)}>
+                  <span className="w150"><span className="wchip red">{tt("Zuordnung doppelt")}</span></span>
+                  <span className="grow"><b>{haus ? haus.name : "—"}</b>{" "}
+                    <span className="fns">{original.baustelle} · {datumDe(original.von)} → {original.bis ? datumDe(original.bis) : tt("offen")} · {tt("zählt einmal — die Kopie bitte beenden")}</span></span>
+                </div>);
+            })}
             {faelligkeiten.map(({ z, status }) => {
               const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
               return (
                 <div key={"z" + z.id} data-anker="unterkunft.uebersicht.alarm" {...drowProps(z.unterkunftId)}>
                   <span className="w150"><span className={"wchip " + (status === "Überfällig" ? "red" : status === "In Klärung" ? "amber" : "blue")}>{tt(status)}</span></span>
                   <span className="grow"><b>{haus ? haus.name : "—"}</b>{" "}
-                    <span className="fns">{z.monat || z.faelligAm}</span></span>
+                    <span className="fns">{datumDe(z.monat || z.faelligAm)}</span></span>
                   <span className="mono b">{euro(zahlungDifferenz(z))} {tt("offen")}</span>
                 </div>);
             })}
@@ -687,15 +725,15 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                   {a.art === "ablauf" ? tt("Vertrag endet") : tt("Kündigungsfrist")}</span></span>
                 <span className="grow"><b>{a.haus ? a.haus.name : a.v.unterkunftId}</b>{" "}
                   <span className="fns">{a.art === "ablauf"
-                    ? `${tt("endet in")} ${a.tage} ${tt("Tagen")} (${a.v.bis})`
-                    : `${tt("kündbar bis")} ${a.deadline}`}</span></span>
+                    ? `${tt("endet in")} ${a.tage} ${tt("Tagen")} (${datumDe(a.v.bis)})`
+                    : `${tt("kündbar bis")} ${datumDe(a.deadline)}`}</span></span>
                 <span className="mono b">{a.tage} {tt("Tage")}</span>
               </div>))}
             {rueckstaende.map(({ u, stand }) => (
               <div key={"r" + u.id} data-anker="unterkunft.uebersicht.alarm" {...drowProps(u.id)}>
                 <span className="w150"><span className="wchip red">{tt("Miete offen")}</span></span>
                 <span className="grow"><b>{u.name}</b>{" "}
-                  <span className="fns">{stand.zeilen.filter((z) => z.status !== "bezahlt").map((z) => z.monat).join(" · ")}</span></span>
+                  <span className="fns">{stand.zeilen.filter((z) => z.status !== "bezahlt").map((z) => datumDe(z.monat)).join(" · ")}</span></span>
                 <span className="mono b">{euro(stand.summeOffen)} {tt("offen")}</span>
               </div>))}
             {funde.map((f, i) => (
@@ -719,7 +757,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                   {d.kuenftig ? tt("doppelt geplant") : tt("doppelt")}</span></span>
                 <span className="grow"><b>{d.ma}</b>{" "}
                   <span className="fns">{d.orte.join(" · ")}
-                    {d.von ? " · " + d.von + "–" + (d.bis || tt("offen")) : ""}
+                    {d.von ? " · " + datumDe(d.von) + "–" + (d.bis ? datumDe(d.bis) : tt("offen")) : ""}
                     {" "}— {tt("zweimal Miete für denselben Kopf")}</span></span>
               </div>))}
           </div>
@@ -760,9 +798,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     <span className="w150"><span className={"wchip " + (z.faellig ? "amber" : "blue")}>
                       {z.faellig ? tt("fällig") : tt("scharf")}</span></span>
                     <span className="grow"><b>{u.name}</b>{" "}
-                      <span className="fns">{z.bett || tt("ohne Bett")} · {z.wer} · {z.von} → {z.bis || tt("offen")}</span></span>
+                      <span className="fns">{z.bett || tt("ohne Bett")} · {z.wer} · {datumDe(z.von)} → {z.bis ? datumDe(z.bis) : tt("offen")}</span></span>
                     <span className="mono b">{z.faellig
-                      ? `${tt("seit")} ${z.faelligAm}`
+                      ? `${tt("seit")} ${datumDe(z.faelligAm)}`
                       : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
                     <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
                       disabled={nachfassLaeuft === z.belegungId}

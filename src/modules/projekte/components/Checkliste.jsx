@@ -74,7 +74,7 @@ import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 // déjà « ✓ geprüft · tsLabel(...) » avec celui-là).
 import { tsLabel, clean } from "../../../lib/format.js";
 import {
-  CHECKLISTE_VORLAGE_VERSION,
+  CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, checklisteVorlageAnzeige,
   KEIN_MATERIAL_GEPLANT, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
   postfachDerGruppe, checklisteEntwurf, checklisteAbgleich, gabaritDatum, verbrauchIndexFuer,
   abgleichProjektText, zeitraumUeberlappungen,
@@ -411,7 +411,8 @@ export default function Checkliste({
             {entwurf.anr ? ` · ${entwurf.anr}` : ""}
             {" · "}
             {/* LA VERSION SUIVIE, en toutes lettres. */}
-            {tt("Vorlage")} {CHECKLISTE_VORLAGE_VERSION}
+            {/* AUD-D18-005 (04.11.2026) : la référence du formulaire, pas « TEMPLATE_LEER » ; la source suivie reste dite (info-bulle). */}
+            <span title={`${CHECKLISTE_VORLAGE_VERSION} · ${CHECKLISTE_QUELLE}`}>{tt("Vorlage")} {checklisteVorlageAnzeige()}</span>
           </div>
         </div>
         {onSchliessen && (

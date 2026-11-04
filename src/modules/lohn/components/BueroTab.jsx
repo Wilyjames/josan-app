@@ -12,7 +12,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "..
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { euro } from "../../../lib/format.js";
+import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 // 30.09.2026 : un jour se lit « 28.09.2026 », comme ailleurs dans le Lohn
 // (KonditionenGueltigAb) — jamais « 2026-09-28 », la clé brute du magasin.
 import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/dates.js";
@@ -553,7 +553,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           <MonatFeld className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} aria-label={tt("Monat")} />
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div><BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />
+          <div className="hint">{tt("Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div><BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />
 
           {/* ---------- Bloc 15 : Konditionen je Büro-Mitarbeiter ---------- */}
           {darfBuchen &&

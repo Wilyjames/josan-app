@@ -26,7 +26,7 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { tt, ttFor } from "../../../i18n.js";
+import { tt, ttFor } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
@@ -205,7 +205,7 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
                 title={tt("Falsch verstanden? Hier ändern.")}
                 onClick={() => { setOffen(i); setWert(String(x.text || "")); }}>
                 <span className="ja-vst-wort">{tt(FELD_WORT[x.feld] || x.feld)}</span>
-                {": "}{String(x.text || "")}
+                {": "}{x.feld === "zeit" ? anzeigeTag(String(x.text || "")) : String(x.text || "")}
               </button>
             )}
           </span>

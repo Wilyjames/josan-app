@@ -33,9 +33,10 @@ export const TABELLE_LESE_MAX = 5000;
 /** La fenêtre vive (verlaufListe) couvre ces jours ; plus vieux = archive. */
 export const LIVE_TAGE = 14;
 
+let SB = null;   // 04.11.2026 · AUD-D04-G2-004 : un seul import() du client en vol (repris s'il tombe)
 async function sb() {
-  const m = await import("../supabase.js");
-  return m.supabase;
+  if (!SB) SB = import("../supabase.js").then((m) => m.supabase, (e) => { SB = null; throw e; });
+  return SB;
 }
 
 /** ZUG5-KOLLISION (04.11.2026) : ce compte écrit-il le KV du journal ? S1 (20261103180000/180290 EIN) le
@@ -134,9 +135,11 @@ export async function tabelleZuRefs(refs = []) {
 
 /** Écrit des entrées dans la table. Lève sur refus : l'appelant décide du repli. */
 export async function tabelleAnhaengen(eintraege) {
+  LESEN_IM_FLUG.clear();   // AUD-D04-G2-004 : une lecture partie avant cette écriture ne sert personne après (dès l'appel, et encore à la réponse)
   const liste = (Array.isArray(eintraege) ? eintraege : [eintraege]).map(zeileAusEintrag);
   const supabase = await sb();
   const { data, error } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
+  LESEN_IM_FLUG.clear();
   if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error });
   for (const fn of TABELLE_HORCHER) { try { fn(liste); } catch { /* un lecteur ne bloque pas l'écriture */ } }
   if (data && Number(data.konflikt) > 0) console.warn("[verlauf] " + data.konflikt + " Eintrag/Einträge mit schon vergebener id und anderem Inhalt : als Konflikt abgelegt, nichts verworfen (K1-UMZUG-U1)");
@@ -145,7 +148,27 @@ export async function tabelleAnhaengen(eintraege) {
 
 /** Lit la table, page après page, jusqu'à `max` entrées. Rend
  *  `{ eintraege, abgeschnitten }`, le plus récent d'abord. */
-export async function tabelleLesen({ domaene = null, von = null, bis = null, ref = null, max = TABELLE_LESE_MAX } = {}) {
+// 04.11.2026 · AUD-D04-G2-004 (lot perf-transverse) — au chargement du
+// Wochenplan, `verlauf_seite` partait TROIS fois avec les mêmes paramètres
+// (plusieurs lecteurs du Verlauf montés au même instant). Une lecture en vol
+// est partagée (même domaine, période, ref, max) ; chaque appelant reçoit sa
+// copie ; une écriture de cet onglet (`tabelleAnhaengen`) oublie les lectures
+// en vol. Rien n'est gardé après la réponse : ce n'est pas un cache.
+const LESEN_IM_FLUG = new Map();
+export function tabelleLesen(arg = {}) {
+  const { domaene = null, von = null, bis = null, ref = null, max = TABELLE_LESE_MAX } = arg || {};
+  const k = JSON.stringify([domaene, von, bis, ref, max]);
+  let p = LESEN_IM_FLUG.get(k);
+  if (!p) {
+    p = tabelleLesenRoh({ domaene, von, bis, ref, max });
+    LESEN_IM_FLUG.set(k, p);
+    const weg = () => { if (LESEN_IM_FLUG.get(k) === p) LESEN_IM_FLUG.delete(k); };
+    p.then(weg, weg);
+  }
+  return p.then((r) => ({ eintraege: r.eintraege.map((e) => ({ ...e })), abgeschnitten: r.abgeschnitten }));
+}
+
+async function tabelleLesenRoh({ domaene, von, bis, ref, max }) {
   const supabase = await sb();
   const out = [];
   let vorAm = null, vorId = null;

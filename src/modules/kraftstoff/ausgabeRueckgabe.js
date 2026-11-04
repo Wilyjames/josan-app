@@ -78,6 +78,19 @@ export const BELEG_MARKE = Object.freeze({
   geprueft: { text: "Beleg geprüft", ton: "green" },
 });
 
+/** AUD-D11-305 (04.11.2026) — le titre du tiroir dit CE QU'IL CONTIENT.
+ *  L'en-tête disait « 9 neue Anfragen » et le tiroir « Neue Anfragen von
+ *  Mitarbeitern (16) » : 9 Anfragen + 7 Belege à prüfen. Le titre les sépare. */
+export function kraftstoffMaEingangTitel(maAnfragen = []) {
+  const liste = Array.isArray(maAnfragen) ? maAnfragen : [];
+  const anf = liste.filter((z) => String(z && z.id).startsWith("ma:")).length;
+  const bel = liste.length - anf;
+  const teile = [];
+  if (anf) teile.push(`${anf} ${anf === 1 ? "Anfrage" : "Anfragen"}`);
+  if (bel) teile.push(`${bel} ${bel === 1 ? "Beleg" : "Belege"}`);
+  return teile.length ? `Neu von Mitarbeitern: ${teile.join(" · ")}` : "Neu von Mitarbeitern";
+}
+
 /** Ausgabe-, Rückgabe- und MA-Liste. `undefined`, solange nicht gelesen. */
 export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
   if (!Array.isArray(anfragen)) return undefined;

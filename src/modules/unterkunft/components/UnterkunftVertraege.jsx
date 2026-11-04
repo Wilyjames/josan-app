@@ -15,7 +15,7 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
 import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, zahlungBetragZahl, vertragStorniert, kuendigungsDeadline,
-  vertragBezeichnung, VERTRAG_ZYKLEN } from "../logic.js";
+  vertragBezeichnung, VERTRAG_ZYKLEN, vertragStatusAm, datumDe } from "../logic.js";   // 04.11.2026 · AUD-D12-005/010
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -26,7 +26,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
 import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js";
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
 const Z_FARBE = { Bezahlt: "green", Teilbezahlt: "amber", Überfällig: "red",
@@ -65,10 +65,15 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
 
   const anlegen = async () => {
     try {
-      await unterkunftVertragRepository.anlegen({ ...form, clientRequestId: neuRuf() }, akteur);
+      const v = await unterkunftVertragRepository.anlegen({ ...form, clientRequestId: neuRuf() }, akteur);
       neuRufRef.current = null;
       setForm({ ...FORM_LEER, von: heute() });
       toast && toast(tt("Vertrag angelegt ✓"));
+      // 04.11.2026 · AUD-D12-001 : un second bail sur les mêmes mois se DIT —
+      // deux échéances au plan, un seul loyer compté comme Kosten.
+      const ueber = (v && v.ueberschneidung) || [];
+      if (ueber.length && toast)
+        toast(`${tt("Achtung: diese Unterkunft hat im selben Zeitraum schon einen Vertrag")} (${ueber.map((x) => `${datumDe(x.von)} → ${x.bis ? datumDe(x.bis) : tt("offen")}`).join(" · ")}). ${tt("Der Zahlungsplan legt je Vertrag eine Fälligkeit an; als Monatskosten zählt eine Miete je Monat.")}`, "err");
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const beenden = async (v) => {
@@ -280,14 +285,14 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                       deux façons de nommer la même chose finissent par
                       diverger, et c'est alors la porte qui ment. */}
                   <b className="uk-name">📄 {vertragBezeichnung(v, haus)}</b>
-                  <span className={"wchip " + (beendet ? "slate" : "green")}>{tt(v.status || "Aktiv")}</span>
+                  <span className={"wchip " + (beendet ? "slate" : vertragStatusAm(v, heute()) === "Abgelaufen" ? "amber" : "green")}>{tt(vertragStatusAm(v, heute()))}</span>
                   <span className="wchip blue">{euro((+v.betrag || 0) + (+v.nebenkosten || 0))}/{tt("Monat")}</span>
                   {deadline && !beendet && <span className={"wchip " + (deadline <= heute() ? "red" : "amber")}
                     title={tt("Kündigungsfrist") + `: ${v.kuendigungsfristTage} ${tt("Tage")}`}>
-                    ✂ {tt("kündbar bis")} {deadline}</span>}
+                    ✂ {tt("kündbar bis")} {datumDe(deadline)}</span>}
                 </div>
                 <div className="uk-fakten">
-                  <span>📆 {v.von} → {v.bis || tt("offen")}</span>
+                  <span>📆 {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt("offen")}</span>
                   {+v.nebenkosten > 0 && <span>💡 {tt("Nebenkosten")}: {euro(+v.nebenkosten)}</span>}
                   {+v.kaution > 0 && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
                   {v.zyklus && v.zyklus !== "monatlich" && <span>🔁 {tt(ZYKLUS_WORT[v.zyklus] || v.zyklus)}</span>}
@@ -310,7 +315,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                         const status = zahlungStatus(z, heute());
                         return (
                           <tr key={z.id}>
-                            <td className="tnum" data-label={tt("Monat")}>{z.monat || z.faelligAm}</td>
+                            <td className="tnum" data-label={tt("Monat")}>{datumDe(z.monat || z.faelligAm)}</td>
                             <td className="r tnum" data-label={tt("Soll")}>{euro(+z.betragSoll || 0)}</td>
                             <td className="r tnum" data-label={tt("Ist")}>{+z.betragIst ? euro(+z.betragIst) : "—"}</td>
                             <td className="r tnum" data-label={tt("Differenz")}>{zahlungDifferenz(z) !== 0 ? euro(zahlungDifferenz(z)) : "—"}</td>
@@ -394,11 +399,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               <label>{tt("bis (leer = offen)")}
                 <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label>{tt("Miete €/Monat")}
-                <input className="inp" type="number" step="0.01" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label>{tt("Nebenkosten €")}
-                <input className="inp" type="number" step="0.01" value={form.nebenkosten} onChange={(e) => setForm({ ...form, nebenkosten: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.nebenkosten} onChange={(e) => setForm({ ...form, nebenkosten: e.target.value })} /></label>
               <label>{tt("Kaution €")}
-                <input className="inp" type="number" step="0.01" value={form.kaution} onChange={(e) => setForm({ ...form, kaution: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.kaution} onChange={(e) => setForm({ ...form, kaution: e.target.value })} /></label>
               <label>{tt("Zyklus")}
                 <JosanWahl className="inp" value={form.zyklus} onChange={(e) => setForm({ ...form, zyklus: e.target.value })}>
                   {VERTRAG_ZYKLEN.map((z) => <option key={z} value={z}>{tt(ZYKLUS_WORT[z] || z)}</option>)}
@@ -438,7 +443,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                     <option value="mittel">{tt("mittel (schon Nachbarort)")}</option>
                   </JosanWahl></label>
                 <label>{tt("Warnung unterbelegt unter (0–1)")}
-                  <input className="inp" type="number" step="0.05" min="0.05" max="1" value={regelForm.warnAuslastung}
+                  <ZahlFeld className="inp" min="0.05" max="1" value={regelForm.warnAuslastung}
                     onChange={(e) => setRegelForm({ ...regelForm, warnAuslastung: +e.target.value })} /></label>
                 <label>{tt("Vertragswarnung Tage vorher")}
                   <input className="inp" type="number" min="1" value={regelForm.vertragWarnTage}

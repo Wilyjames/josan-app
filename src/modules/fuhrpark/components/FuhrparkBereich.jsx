@@ -38,7 +38,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import {
-  FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
+  verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
   // n°330 : la carte lit désormais la période DU CONDUCTEUR COURANT, pas
   // n'importe laquelle couvrant le jour.
@@ -75,7 +75,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
 import { periodeGrundKlaeren } from "../periodeGrund.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
@@ -104,7 +104,7 @@ const zahl = (s) => {
   const t = clean(String(s));
   if (t === "") return null;
   return parseFloat((t.includes(",") ? t.replace(/\./g, "") : t).replace(",", "."));
-};
+}; /* AUD-D10-302 (04.11.2026) — au-delà du seuil (logic.js), la boîte RÉPÈTE le chiffre lu (75 l/100 km, 38 050 € partaient avec « ✓ Gespeichert ») ; « Korrigieren » rend le formulaire intact. Sur la même ligne : FuhrparkBereich est cité par numéro de ligne (k3-fuhrpark-mittel-09). */ const plausibelBestaetigt = async (frageText) => !frageText || frage({ titel: tt("Bitte Wert prüfen"), text: tt(frageText), okLabel: tt("Ja, so speichern"), abbrechenLabel: tt("Korrigieren") });
 
 const LEERES_FORMULAR = {
   id: null, kennzeichen: "", name: "", typ: "auto",
@@ -127,7 +127,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   const [auto, setAuto] = useState(einstellungen.verbrauchAuto == null ? "" : String(einstellungen.verbrauchAuto));
   const [bus, setBus] = useState(einstellungen.verbrauchBus == null ? "" : String(einstellungen.verbrauchBus));
   const [busy, setBusy] = useState(false);
-  const tuSpeichern = async () => {
+  const tuSpeichern = async () => { if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) return;
     setBusy(true);
     try {
       await speichern({ verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus) });
@@ -145,10 +145,10 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
       <div className="sec-b">
       <div className="fp-einst" data-anker="fuhrpark-verbrauch-einstellungen">
         <label className="lbl">{tt("Auto l/100 km")}
-          <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
+          <ZahlFeld className="inp" min="0" nachkomma={2}
             value={auto} placeholder="8" onChange={(e) => setAuto(e.target.value)} /></label>
         <label className="lbl">{tt("Bus l/100 km")}
-          <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
+          <ZahlFeld className="inp" min="0" nachkomma={2}
             value={bus} placeholder="12" onChange={(e) => setBus(e.target.value)} /></label>
         {/* 05.09.2026, S73 — n°145 : LE BOUTON NOMME SA TÂCHE. Cet écran
             portait DEUX boutons au mot identique « Speichern » : celui-ci, qui
@@ -307,7 +307,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const wartUhr = useRef(null);
   useEffect(() => () => { if (wartUhr.current) clearTimeout(wartUhr.current); }, []);
   const patch = (p) => { setFehler(""); setF((x) => ({ ...x, ...p })); };
-  const tuSpeichern = async () => {
+  const tuSpeichern = async () => { if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) return;
     setBusy(true);
     setFehler("");
     setWartet(false);
@@ -366,7 +366,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           </div>
         </div>
         <label className="lbl">{tt("Eigener Verbrauch l/100 km (leer = Einstellung/Standard)")}
-          <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
+          <ZahlFeld className="inp" min="0" nachkomma={2}
             value={f.verbrauch == null ? "" : f.verbrauch}
             onChange={(e) => patch({ verbrauch: e.target.value })} /></label>
         <label className="lbl">{tt("TÜV bis")}
@@ -485,7 +485,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   const effizienzMonat = monthKey(new Date());
   const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
     fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
-    zuordnungen: fp.zuordnungen, monat: effizienzMonat }),
+    zuordnungen: fp.zuordnungen, monat: effizienzMonat, heute: heuteIso() }), // AUD-D10-304 : jours observés
   [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen, effizienzMonat]);
   // Lot G du 455 (OPTIMIERUNG §4.1) : le SCORE de chaque véhicule, lu ici et
   // nulle part ailleurs auparavant. Ce que le Fuhrpark ne mesure pas (km,
@@ -1687,7 +1687,7 @@ function EreignisseTab({ fp, toast }) {
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
-  const speichern = async () => {
+  const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.kosten)))) return;
     try {
       await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Ereignis gespeichert"));
@@ -1767,9 +1767,9 @@ function EreignisseTab({ fp, toast }) {
   };
   // La phrase est celle que la maison dit deja ailleurs (`i18n.js` :
   // « Bitte Betrag angeben. ») — aucune clef neuve hors du lot L02.
-  const panneSchaetzen = (e) => {
+  const panneSchaetzen = async (e) => {
     const k = zahl(schaetzung[e.id]);
-    if (!Number.isFinite(k) || k < 0) { toast && toast(tt("Bitte Betrag angeben."), "err"); return; }
+    if (!Number.isFinite(k) || k < 0) { toast && toast(tt("Bitte Betrag angeben."), "err"); return; } if (!await plausibelBestaetigt(kostenPlausibelFrage(k))) return;
     return panneAktion(e.id, { panneStatus: "geschaetzt", kosten: k });
   };
   const rechnungAnhaengen = async (e) => {
@@ -1800,7 +1800,7 @@ function EreignisseTab({ fp, toast }) {
       </div>
       <div className="sec-b">
         <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
-          {tt("Kosten gesamt")}: {euro(summe)} · {tt("Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik")}
+          {tt("Kosten gesamt")}: {euro(summe)} · {tt("Eine Reparatur, die unter Kfz-Kosten diesem Ereignis zugeordnet ist, zählt in der Statistik nur einmal")}{/* AUD-D10-308 (04.11.2026) : « zusätzlich » annonçait le double comptage */}
         </div>
         <div style={{ marginBottom: 10 }}>
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
@@ -1824,7 +1824,7 @@ function EreignisseTab({ fp, toast }) {
               <label className="lbl">{tt("Datum")} *
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
+                <ZahlFeld className="inp" min="0" geld value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")} *
                 <textarea className="inp ta" rows={2} value={form.beschreibung} onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} /></label>
             </div>
@@ -1861,7 +1861,7 @@ function EreignisseTab({ fp, toast }) {
                 {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
                     Reparaturkosten → Rechnung an die LEITUNG → erledigt. */}
                 {e.typ === "panne" && e.panneStatus && (() => {
-                  const ps = panneStatusInfo(e.panneStatus);
+                  const ps = panneStatusInfo(e.panneStatus, e); // AUD-D10-305
                   return (<div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
                     <span className={"kf-chip " + ps.farbe}>🛠 {tt(ps.label)}</span>
                     {e.meldungVon && <span className="fns">👤 {e.meldungVon}</span>}
@@ -1870,7 +1870,7 @@ function EreignisseTab({ fp, toast }) {
                           largeur de 110 px réinventée, sans étiquette. La
                           maison a `.inp.w-betrag` (R8) et `.lbl`. */}
                       <label className="lbl">{tt("Kosten €")}
-                        <input className="inp w-betrag" type="number" min="0" step="0.01" placeholder={tt("Kosten €")}
+                        <ZahlFeld className="inp w-betrag" min="0" geld placeholder={tt("Kosten €")}
                           value={schaetzung[e.id] ?? ""} onChange={(ev) => setSchaetzung({ ...schaetzung, [e.id]: ev.target.value })} />
                       </label>
                       <button className="btn-ghost sm" data-anker="fuhrpark-panne-schaetzen" data-id={e.id} onClick={() => panneSchaetzen(e)}>
@@ -2022,7 +2022,7 @@ function VersicherungTab({ fp, toast }) {
   const vsRufRef=useRef(null);
   const vsRuf=()=>(vsRufRef.current=vsRufRef.current
     ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
-  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
+  const speichern=async()=>{if(!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.beitrag))||kostenPlausibelFrage(zahl(form.beitragBisJanuar))))return;try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
   // 04.09.2026 (règle 1) — audit A2-15 : `titel` seul pour un CONTRAT qui porte
   // des cotisations. La boîte nomme le véhicule, le numéro et le montant.
   const loeschen=async(v)=>{
@@ -2054,8 +2054,8 @@ function VersicherungTab({ fp, toast }) {
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
-        <label className="lbl">{tt("Beitrag (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
-        <label className="lbl">{tt("Beitrag bis Januar (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag bis Januar (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
         <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
       </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}
       {!rows.length&&<div className="hint" style={{marginTop:10}}>{tt("Noch keine Versicherungsverträge.")}</div>}
@@ -2087,7 +2087,7 @@ function KfzKostenTab({ fp, toast }) {
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
-  const speichern = async () => {
+  const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.betrag)))) return;
     try {
       await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));
@@ -2154,9 +2154,9 @@ function KfzKostenTab({ fp, toast }) {
                   {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Bezeichnung")}
-                <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
+                <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>{/* AUD-D10-308 (04.11.2026) : la Reparatur d'une panne se RELIE à son Ereignis — sinon le même coût comptait deux fois (Ereignisse 5 260 € + Kfz-Kosten 5 503,40 €) */}{fp.ereignisse.some((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0) && <label className="lbl">{tt("Gehört zu Ereignis (Panne/Unfall)")}<JosanWahl className="inp" value={form.ereignisId || ""} onChange={(e) => { const ev = fp.ereignisse.find((x) => x.id === e.target.value); setForm({ ...form, ereignisId: e.target.value || null, ...(ev && !clean(form.betrag) ? { betrag: String(ev.kosten) } : {}) }); }}><option value="">{tt("— keinem Ereignis zugeordnet —")}</option>{fp.ereignisse.filter((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0).map((e) => <option key={e.id} value={e.id}>{tagLbl(e.datum)} · {tt(ereignisTypLabel(e.typ))} · {euro(e.kosten)}</option>)}</JosanWahl><span className="fns">{tt("Zugeordnet: der Betrag zählt nur hier, nicht zusätzlich beim Ereignis.")}</span></label>}
               <label className="lbl">{tt("Betrag (€)")} *
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp" min="0" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
             </div>

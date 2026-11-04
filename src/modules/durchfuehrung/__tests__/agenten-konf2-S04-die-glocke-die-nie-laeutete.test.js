@@ -144,7 +144,9 @@ describe("S04 · KONF2 — la saisie d'Ist-Zeit n'arrivait nulle part", () => {
     expect(glocke).toContain("id:`ist-abweichung:${e.id}`");
     // Elle ne sonne QUE hors tolérance : `st` reste la règle d'avant, et elle
     // n'est pas recopiée dans la porte pure.
-    expect(src).toMatch(/if\(st!=="ok"\)notificationsRepository\.sende/);
+    // 04.11.2026 · AUD-D07-G2-005 : `st` ne vaut plus « ok » sous la tolérance (le salarié ne libère
+    // pas) ; la cloche sonne toujours hors tolérance seulement.
+    expect(src).toMatch(/if\(st!=="ok"&&!imToleranz\)notificationsRepository\.sende/);
     expect(readFileSync(new URL("../differenz.js", import.meta.url), "utf8"))
       .not.toContain("toleranz");
   });

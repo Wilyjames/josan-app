@@ -257,7 +257,8 @@ describe("S34 · ④ CE QUE LA CORRECTION NE FAIT PAS — aucun euro n'entre", (
     const ligneListe = APP.slice(APP.indexOf("const list=all.filter(e=>monthKey(e.date)===mk")).split("\n")[0];
     expect(ligneListe, "la liste agrégée se retrouve").toContain("nurOk");
     expect(ligneListe, "la ligne muette n'entre pas dans la liste agrégée").not.toContain("stumm");
-    const appel = APP.slice(APP.indexOf("const einheit=useMemo(()=>lohnMonatEinheitlich({"),
+    // 04.11.2026 · AUD-D16-G5-012 : l'appel passe par `lohnMonatArgumente` (les entrées du module).
+    const appel = APP.slice(APP.indexOf("const einheit=useMemo(()=>lohnMonatEinheitlich(lohnMonatArgumente({"),
       APP.indexOf("const rows=einheit.karte;"));
     expect(appel.length, "l'appel de l'agrégateur se retrouve").toBeGreaterThan(80);
     expect(appel, "la ligne muette n'entre pas dans l'appel de l'agrégateur")

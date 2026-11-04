@@ -666,3 +666,18 @@ function minutenSeitBasisRoh(basis, tage, minuten) {
   const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
   return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
 }
+// ============================================================
+//  AUD-D19-G1-007/008/009/015 · AUD-D02-G1-002 (04.11.2026) — LE JOUR TEL QU'ON LE LIT.
+//  Les cartes du Kompass, la Lage, l'assistant, le Verlauf et la liste des
+//  Konditionen montraient le jour machine (« 2026-11-06 ») et, pour une
+//  Aufgabe, l'instant UTC brut (« 2026-09-25T00:00:00.000Z »). `anzeigeTag`
+//  rend « TT.MM.JJJJ » (jour de BERLIN pour un instant) ; ce qui n'est pas une
+//  date passe tel quel (un nom de chantier n'est pas reformaté).
+//  `isoTageLesbar` fait de même pour les jours ISO pris DANS un texte.
+// ============================================================
+const ISO_TAG_RE=/^\d{4}-\d{2}-\d{2}$/,ISO_ZEIT_RE=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+export function anzeigeTag(x){if(x instanceof Date)return isNaN(x)?"":berlinDatum(x);const s=x==null?"":String(x).trim();
+  if(ISO_TAG_RE.test(s)){const[j,m,t]=s.split("-");return `${t}.${m}.${j}`;}
+  if(ISO_ZEIT_RE.test(s)){const d=revDate(s);return d?berlinDatum(d):s;}
+  return s;}
+export function isoTageLesbar(text){return String(text==null?"":text).replace(/\b(\d{4})-(\d{2})-(\d{2})(T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?\b/g,(m,j,mo,t,zeit)=>zeit?anzeigeTag(m):`${t}.${mo}.${j}`);}

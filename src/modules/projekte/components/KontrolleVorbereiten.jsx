@@ -326,7 +326,7 @@ export default function KontrolleVorbereiten({
         </div>
         <div className="kvb-meta">
           <span>{KONTROLLE_VORLAGE_ID}</span>
-          {akte && <span>{clean(akte)}</span>}
+          {akte && <span>{clean(akte && typeof akte === "object" ? akte.nummer : akte)}</span>}{/* AUD-D15-010 (04.11.2026) */}
           {week && week.tag && <span>{tt("KW")} {clean(week.tag)}</span>}
         </div>
         {onSchliessen &&

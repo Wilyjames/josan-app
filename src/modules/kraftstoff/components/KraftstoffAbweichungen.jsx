@@ -57,7 +57,7 @@ export default function KraftstoffAbweichungen() {
                       <span className="kf-item-d">{x.datum ? tsLabel(x.datum) : ""}</span>
                     </div>
                     <div className="kf-lt-betraege">
-                      <div className="kf-lt-b"><span className="kf-k">{tt("Vorschlag")}</span><b>{euro(x.vorschlag)}</b></div>
+                      <div className="kf-lt-b"><span className="kf-k">{tt("Vorschlag")}</span><b>{x.ohneVorschlag ? tt("ohne Vorschlag") : euro(x.vorschlag)}</b>{/* AUD-D11-402 (04.11.2026) */}</div>
                       <div className="kf-lt-b frei"><span className="kf-k">{tt("Gesendet")}</span><b>{euro(x.freigegeben)}</b></div>
                       <div className="kf-lt-b"><span className="kf-k">{tt("Differenz")}</span>
                         <b className={rot ? "neg" : ""}>{x.differenz > 0 ? "+" : ""}{euro(x.differenz)}</b></div>

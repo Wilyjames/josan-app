@@ -19,6 +19,7 @@
 //  (depuis EXT-17 elle lit le même stand, `- 'liste'`).
 // ============================================================
 import { kopfStandLesen } from "./kopfStand.js";
+import { imFlugLesen } from "../imFlug.js";
 
 const RPC = Object.freeze({ offenePflicht: "dokumente_offene_pflicht_zaehlen" });
 let tuerFehlt = false;
@@ -37,6 +38,16 @@ export async function serverZaehlen(name, { rpc = standardRpc, version, nurZahl 
     const s = await kopfStandLesen({ rpc, version });
     if (s !== undefined) return s ? s.n : null;
   }
+  // 04.11.2026 · AUD-D10-307 (lot perf-transverse) : deux sondages du menu au
+  // même instant faisaient deux `dokumente_offene_pflicht_zaehlen` — ils
+  // partagent désormais la lecture en vol (lib/imFlug.js, oubliée à toute écriture).
+  return imFlugLesen("serverZaehlen:" + fn + ":" + rpcKennung(rpc), () => zaehlenRpc(fn, rpc));
+}
+
+const RPC_IDS = new WeakMap(); let rpcN = 0;
+const rpcKennung = (rpc) => { if (!RPC_IDS.has(rpc)) RPC_IDS.set(rpc, ++rpcN); return RPC_IDS.get(rpc); };   // un client = une file (les bancs en passent plusieurs)
+
+async function zaehlenRpc(fn, rpc) {
   try {
     const { data, error, status } = await rpc(fn);
     if (error) {

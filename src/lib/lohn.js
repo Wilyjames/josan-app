@@ -164,7 +164,7 @@ export const referenzStundenVon=(r)=>{const n=Number(String((r&&r.referenzStunde
 //  %-Wert der Regel : keine bestehende Abrechnung ändert sich. Versionen « ab
 //  Datum » und der geschlossene Monat : wie beim % (gleicher Name = Version).
 // ============================================================
-export const ZUSCHLAG_EINHEIT={proz:"% vom Grundlohn",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;
+export const ZUSCHLAG_EINHEIT={proz:"% vom Stundensatz (Grundlohn + Funktionszusatz)",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;   // 04.11.2026 · AUD-D16-G5-011 : le libellé dit ce que `zuschlaegeFuer` calcule (base = `rate` de `rateFor`, Funktionszusatz compris) ; la BASE elle-même attend la décision du propriétaire (proposition : branche audit/vorschlag-d16-zuschlag-basis)
 export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=String(r.eurProStunde??"").trim().replace(",",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)&&n>=0&&n<=EUR_PRO_STUNDE_MAX?Math.round(n*100)/100:null;};
 /** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
 export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};
@@ -803,7 +803,7 @@ export function istEinsatz(e,istRec,datum){
     if(n>0)return{e:{...e,von:istRec.von,bis:istRec.bis,net:n},ist:true};}
   return{e,ist:false};}
 export const KONSTAT_PFLICHT_AB="2026-10-01"; export const KONSTAT_OFFEN={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Durchführung nicht konstatiert · Entscheidung offen"}; export function konstatOffen(e,istRec,date){const w=e&&(e.wirk||statusWirkung(e.status));if(!e||e.konstatOffen!==true||!w||!w.zuschl)return false;const d=regelStichtag(date);const t=d?isoDay(d):"";if(!t||t<KONSTAT_PFLICHT_AB||t>=berlinTag(new Date()))return false;return !istEinsatz(e,istRec).ist;}   // D2, 26.10.2026 — décision de Wilfrid : une Schicht PASSÉE (à partir du 01.10, dernier mois payé septembre), confirmée, sans constat de Durchführung NI pointage, n'est pas payée tant que ce n'est pas tranché ; un pointage suffit. Seules les Schichten marquées `konstatOffen` par `weekEinsaetze` (état de Durchführung chargé) sont jugées.
-export function lohnVoll(sd,e,date,istRec){ const w=konstatOffen(e,istRec,date)?KONSTAT_OFFEN:(e.wirk||statusWirkung(e.status));
+export function lohnVoll(sd,e,date,istRec,opts=null){ const w=(!(opts&&opts.schaetzung)&&konstatOffen(e,istRec,date))?KONSTAT_OFFEN:(e.wirk||statusWirkung(e.status));   // 04.11.2026 · AUD-D04-G2-006 : `opts.schaetzung` — une ESTIMATION (bandeau « Lohn ≈ » du Wochenplan) dit ce que la semaine va coûter : la porte D2 (constat de Durchführung en attente) retient la PAIE, pas le devis — mesuré « 118:30 h geplant · Lohn ≈ 0,00 € »
   // S15 : la paie regarde EN ARRIÈRE — elle lit `lohnStamm`, qui connaît
   // aussi celui qui vient de partir. Un mois travaillé se paie même quand
   // la fiche n'est plus là ; c'est la seule différence avec `maByName`.

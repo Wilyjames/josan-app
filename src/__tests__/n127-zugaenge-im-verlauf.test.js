@@ -28,6 +28,21 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+// 04.11.2026 · AUD-D01-G1-009 — LA TRACE EST DEVENUE SERVEUR. Le navigateur
+// écrivait la sienne, le serveur (admin-accounts → verlauf_anhaengen) aussi :
+// chaque geste apparaissait 2× au Verlauf, et un appel direct à l'API n'en
+// laissait aucune. Le FAIT gardé par ce banc ne bouge pas (chaque acte lourd
+// laisse sa trace, après l'acceptation, sans le secret) ; il se lit
+// désormais là où la trace est écrite.
+const SRV = readFileSync(new URL("../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
+const zweig = (action) => {
+  const i = SRV.indexOf(`if (action === "${action}")`);
+  return i < 0 ? "" : SRV.slice(i, SRV.indexOf("\n    if (action === ", i + 10));
+};
+const ohneClientSpur = (b) => {
+  expect(b, "la trace client en double est retirée").not.toMatch(/logEreignis\(\{domaene:"zugaenge"/);
+  expect(b).toContain("AUD-D01-G1-009");
+};
 const bloc = (nom, n = 900) => {
   const i = APP.indexOf(`const ${nom}=async`);
   return i < 0 ? "" : APP.slice(i, i + n);
@@ -36,54 +51,52 @@ const bloc = (nom, n = 900) => {
 describe("n°127 · les actes sur les comptes passent par le Verlauf", () => {
   it("① désactiver un accès laisse une trace", () => {
     const b = bloc("toggleActive");
-    expect(b, "le geste le plus lourd de l'app").toMatch(/logEreignis\(\{/);
-    expect(b).toMatch(/zugang_deaktiviert/);
+    expect(b).toMatch(/callAdmin\(\{action:"setActive"/);
+    ohneClientSpur(b);
+    expect(zweig("setActive"), "le geste le plus lourd de l'app").toMatch(/await spur\("setActive"/);
+    expect(SRV).toMatch(/action === "setActive" && nachher === "inaktiv"\) aktion = "zugang_deaktiviert"/);
   });
 
   it("② …et réactiver aussi — les deux sens comptent", () => {
-    expect(bloc("toggleActive")).toMatch(/zugang_aktiviert/);
+    expect(SRV).toMatch(/setActive: "zugang_aktiviert"/);
+    expect(zweig("setActive")).toMatch(/aktiv \? "aktiv" : "inaktiv"/);
   });
 
   it("③ supprimer un accès laisse une trace", () => {
     const b = bloc("deleteAcc");
-    expect(b).toMatch(/logEreignis\(\{/);
-    expect(b).toMatch(/zugang_geloescht/);
+    expect(b).toMatch(/callAdmin\(\{action:"delete"/);
+    ohneClientSpur(b);
+    expect(zweig("delete")).toMatch(/await spur\("delete"/);
+    expect(SRV).toMatch(/delete: "zugang_geloescht"/);
   });
 
   it("④ réinitialiser un mot de passe laisse une trace", () => {
-    expect(bloc("resetPw", 1400)).toMatch(/passwort_zurueckgesetzt/);
+    ohneClientSpur(bloc("resetPw", 1400));
+    expect(SRV).toMatch(/resetPassword: "passwort_zurueckgesetzt"/);
+    expect([...zweig("resetPassword").matchAll(/await spur\("resetPassword"/g)].length, "les deux chemins").toBe(2);
   });
 
   it("⑤ MAIS LE MOT DE PASSE N'Y ENTRE JAMAIS", () => {
-    // On isole l'APPEL à logEreignis — `temp` vit légitimement deux lignes
-    // plus haut, dans `callAdmin({newPassword:temp})`. Ma première version du
-    // banc prenait une fenêtre trop large et accusait le voisin.
-    // 16.10.2026 · BUGS-947 · L01 — L'ANCRE CHERCHAIT « await logEreignis({ »,
-    // et le `await` est parti : le journal ne doit JAMAIS retenir le geste
-    // (un magasin indisponible empecherait de rendre un acces a quelqu'un).
-    // L'appel est desormais lance sans attendre, avec son `.catch`. Le FAIT
-    // garde par ce cas — le mot de passe n'entre pas au Verlauf — n'a pas
-    // bouge d'un pouce. On DERIVE donc l'appel par son aktion, qui est son
-    // identite, au lieu de la forme de son appel.
-    const b = bloc("resetPw", 1400);
-    const d = b.indexOf("logEreignis({");
-    expect(d, "l'appel doit exister").toBeGreaterThan(-1);
-    const appel = b.slice(d, b.indexOf("})", d) + 2);
-    expect(appel, "l'appel doit exister").toContain("passwort_zurueckgesetzt");
-    expect(appel, "on trace le geste, pas le secret").not.toMatch(/temp/);
+    // On isole les APPELS de trace du serveur : `newPassword` vit légitimement
+    // dans l'appel Auth juste au-dessus.
+    const appels = [...zweig("resetPassword").matchAll(/await spur\("resetPassword"[^\n]*/g)].map((m) => m[0]);
+    expect(appels.length, "l'appel doit exister").toBe(2);
+    for (const a of appels) expect(a, "on trace le geste, pas le secret").not.toMatch(/\bnewPassword\b|\btemp\b/);
   });
 
   it("⑥ la trace NOMME la personne concernée", () => {
-    for (const n of ["toggleActive", "deleteAcc"])
-      expect(bloc(n), n).toMatch(/email:\s*(p|acc)\.email/);
+    expect(zweig("setActive"), "setActive").toMatch(/email: vorKonto\?\.email/);
+    expect(zweig("delete"), "delete").toMatch(/email: weg/);
+    expect(SRV).toMatch(/ref: JSON\.stringify\(\{ userId \}\)/);
   });
 
   it("⑦ la trace ne part QU'APRÈS que le serveur a accepté", () => {
-    // Journaliser avant l'appel écrirait un acte qui n'a peut-être pas eu
+    // Journaliser avant l'écriture écrirait un acte qui n'a peut-être pas eu
     // lieu — c'est la faute du n°119 (« l'effet partait avant la décision »).
-    const b = bloc("toggleActive");
-    expect(b.indexOf("callAdmin"), "callAdmin doit précéder logEreignis")
-      .toBeLessThan(b.indexOf("logEreignis"));
+    const b = zweig("setActive");
+    expect(b.indexOf(".update({ aktiv"), "l'écriture doit précéder la trace")
+      .toBeLessThan(b.indexOf('await spur("setActive"'));
+    expect(b.indexOf("if (error) return"), "un refus ne trace rien").toBeLessThan(b.indexOf('await spur("setActive"'));
   });
 
   it("⑧ et l'écran le dit — un acte muet ne se vérifie pas", () => {

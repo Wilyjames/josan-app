@@ -86,7 +86,8 @@ import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js"; import { kurzAtmen } from "../leerlauf.js";
-import { sKopf, DEMO, istTeamModus } from "../storage.js";
+import { sKopf, sGetViele, DEMO, istTeamModus } from "../storage.js";
+import { lnwAbwesenheitQuelleSetzen } from "../lnwPlanEingaben.js";
 import { hatRecht, rechteGeladen, rechteAbonnieren } from "../rechte.js";
 import { rechtOderStandard } from "../rechteSpeicher.js";
 import { SCHREIB_BEREICHE } from "../roles.js";
@@ -426,8 +427,18 @@ function planFolgerDiag(art) {
 export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS } = {}) {
   if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) { planFolgerDiag("ohneRechte"); return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true }; }
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
+  // 04.11.2026 · AUD-D08-406 — l'hôte (App.jsx) ne passe que le plan et les Stammdaten : les absences
+  // (Präsenz « abwesend », Urlaub/Krank genehmigt) se lisent ici, pour que la dérivation ne mette pas une
+  // personne absente sur le Nachweis. Lecture tombée = non mesuré (rien n'est retiré, lnwPlanEingaben.js).
+  if (data && data.anwesen === undefined && data.antraege === undefined) {
+    const m = await ruhigAsync(() => sGetViele(["state:anwesen", "state:antraege"], null));
+    if (m && (m["state:anwesen"] != null || Array.isArray(m["state:antraege"]))) {
+      data = { ...data, anwesen: m["state:anwesen"] != null ? m["state:anwesen"] : null, antraege: Array.isArray(m["state:antraege"]) ? m["state:antraege"] : null };
+      lnwAbwesenheitQuelleSetzen({ anwesen: data.anwesen, antraege: data.antraege });
+    }
+  }
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
-  const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;
+  const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null, (data && data.anwesen) || null, (data && data.antraege) || null]))) : null;
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
   const vorher = kopfMarke(await ruhigAsync(kopf));
   const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;

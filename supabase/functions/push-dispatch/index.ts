@@ -130,7 +130,7 @@ const ZEIT_RE = /^[0-9]{10}$/;
 const SIG_RE = /^[0-9a-f]{64}$/;
 
 Deno.serve(async (req) => {
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);   // AUD-BACK-G6-027 (04.11.2026) : deutsch
 
   const zeit = req.headers.get("x-push-zeit") || "";
   const sig = req.headers.get("x-push-sig") || "";

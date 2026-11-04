@@ -44,6 +44,7 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
+import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
@@ -68,8 +69,12 @@ const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
 // ------------------------------------------------------------
 const OFFENE_RUFE = new Map();
 
-export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast }) {
+export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast, antraege = [] }) {
   const ub = useUnbestaetigt(week, { waState });
+  // 04.11.2026 · AUD-D05-G2-008 — une Schicht couverte par une absence ACCORDÉE
+  // (AU bestätigt, Urlaub freigegeben) n'attend plus de réponse : on ne relance
+  // pas « bitte bestätigen » un homme malade ou en congé (deckung.js).
+  const abwesend = useAbwesenheitsPruefer(antraege, { monday: week && week.monday });
   const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
   const [grund, setGrund] = useState("");
   const [nurUnbest, setNurUnbest] = useState(false); // A16 — « pointer ce qui traîne »
@@ -172,8 +177,20 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     const abgelehnt = new Set(week ? weekEinsaetze(week)
       .filter((e) => ((ub.statusMap && ub.statusMap.get(e.id)) || {}).st === "abgelehnt")
       .map((e) => namensSchluessel(e.name)) : []);
+    // 04.11.2026 · AUD-D05-G2-005 — « verfügbar: » proposait les six PREMIERS
+    // noms des Stammdaten, toujours les mêmes, quelle que soit la Schicht. Le
+    // remplaçant doit pouvoir TENIR la Funktion de la Schicht à remplacer, ne
+    // pas être déjà planifié ce jour-là, ni absent (absence accordée).
+    const ziel = [...(z.abgelehnt || []), ...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])][0] || null;
+    const code = ziel ? String(ziel.funktion || "").trim().split(/\s+/)[0] : "";
+    const amTag = new Set(ziel && week ? weekEinsaetze(week).filter((e) => e.tag === ziel.tag)
+      .map((e) => namensSchluessel(e.name)) : []);
+    const kann = (m) => !code || !Array.isArray(m.funktionen) || !m.funktionen.length
+      || m.funktionen.some((f) => String(f || "").trim().split(/\s+/)[0] === code);
     return ((sd && sd.mitarbeiter) || [])
-      .map((m) => m.name).filter(Boolean)
+      .filter((m) => m && m.name && kann(m) && !amTag.has(namensSchluessel(m.name))
+        && !(ziel && abwesend({ name: m.name, maId: m.id, tag: ziel.tag })))
+      .map((m) => m.name)
       .filter((n) => !gleicherName(n, z.name) && !busyNamen.has(namensSchluessel(n))
         && !abgelehnt.has(namensSchluessel(n)))
       .slice(0, 6);
@@ -237,15 +254,18 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  (`planErinnerung` = en-tête de rappel + corps du plan), dans la langue de
   //  SA fiche, et il NOMME les jours qui attendent encore sa réponse.
   // ------------------------------------------------------------
+  // AUD-D05-G2-008 : les jours qui attendent ENCORE une réponse — sans ceux
+  // qu'une absence accordée couvre (le « pendeln » posé par le conflit AU en fait partie).
+  const nochWartend = (z) => [...z.offen, ...z.pendeln, ...z.geaendert].filter((e) => !abwesend(e));
   const erinnerText = (z) => planErinnerung({
     name: z.name, week, eins: planEins, wi, hinweise, sd,
-    wartend: [...z.offen, ...z.pendeln, ...z.geaendert],
+    wartend: nochWartend(z),
     stufe: z.stufe, sprache: spracheVon(sd, z.name), wochen: (data && data.weeks) || null,
   });
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
   // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
-  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
+  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0 && nochWartend(z).length > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
   const alleErinnern = async () => {
     if (!zuErinnern.length || busy) return;
     // Un envoi groupé : la boîte NOMME qui va recevoir la relance.
@@ -808,7 +828,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 onClick={() => nimmZurueck(r)}>↩ {tt("Rückgängig")}</button></>}
             </div>);
           })}
-        </div> : <div className="hint">{tt("Noch nichts entschieden.")}</div>}
+        </div> : <div className="hint">{/* AUD-D05-G2-004 (04.11.2026) : « Noch nichts entschieden » sous « Bestätigt: 1 · Abgelehnt: 2 » — les réponses ne sont pas des décisions de l'Einsatzleitung : on le dit */}{stand.bestaetigt.length + stand.abgelehnt.length
+          ? tt("Die Einsatzleitung hat noch nichts entschieden — oben stehen die Antworten der Mitarbeiter.") : tt("Noch nichts entschieden.")}</div>}
       </div>
     </section>
 

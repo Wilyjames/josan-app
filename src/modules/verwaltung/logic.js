@@ -1397,10 +1397,10 @@ export function kostenFehler(k) {
   if (!KOSTEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";
   if (x.kategorie === "frei" && !clean(x.kategorieFrei)) return "Freie Kategorie: Bezeichnung ist Pflicht";
   if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
-  if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
+  if (+x.betrag < 0) return "Betrag darf nicht negativ sein"; if (x.kategorie === "verpflegung" && !(+x.betrag > 0)) return "Verpflegung: Betrag muss größer als 0 € sein";   // 04.11.2026 · AUD-D17-002 : une Verpflegung à 0,00 € n'est pas un coût (elle s'enregistrait, `betrag >= 0`)
   if (x.verteilungsregel && !KOSTEN_VERTEILUNG.includes(x.verteilungsregel)) return "Unbekannte Verteilungsregel";
   return null;
-}
+} /** 04.11.2026 · AUD-D17-002 — la Verpflegung porte le JOUR DE LA PRESTATION : le panneau posait `datum: heuteIso()`, une Verpflegung de la KW 46 saisie le 16.11 tombait en KW 47 (simulation, ANOMALIEN « Kosten »). Le jour se choisit ; sans lui, rien ne s'enregistre. Tient sur une ligne existante : trois bancs voisins épinglent le compte de lignes de ce fichier. */ export function verpflegungFehler({ betrag, datum } = {}) { if (!(Number(betrag) > 0)) return "Betrag angeben (größer als 0 €)"; if (!/^\d{4}-\d{2}-\d{2}$/.test(String(datum || ""))) return "Datum der Verpflegung angeben (Tag der Leistung)"; return null; }
 export function kostenSumme(positionen) {
   return (positionen || []).reduce((s, x) => s + (+x.betrag || 0), 0);
 }

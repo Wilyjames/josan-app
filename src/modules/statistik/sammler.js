@@ -615,6 +615,12 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     }
     // Sans Zuordnung ni Belegung : le regard historique — une position par mois,
     // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
+    // 04.11.2026 · AUD-D17-009 — L'ÉCART EST DIT, LE MONTANT NE BOUGE PAS.
+    // L'Übersicht chiffre cette maison 100 % Leerstand (`aufteilungJeBaustelle`,
+    // `leerstand.anteil = 1`) ; ici le Wortlaut 45 (« Zuordnung au chantier de
+    // rattachement ») garde la main. `leerstandLautUebersicht` le nomme sur la
+    // position ; la règle unique (simulation vs Wortlaut 45) est une
+    // proposition à part (branche audit/vorschlag-g4a-leerstand).
     out.push({
       id: `${vorsatz}${u.id}:${monat}`,
       kategorie: "unterkunft",
@@ -622,6 +628,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
       betrag: r2(betrag),
       datum: monat + "-01", monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       baustelle: clean(u.baustelle) || null,
+      leerstandLautUebersicht: teilung.leerstand.anteil === 1,
       quelle: "unterkunft", quelleId: u.id,
       erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
     });
