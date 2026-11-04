@@ -28,11 +28,10 @@ const GERAET_A = "00000000-0000-4000-8000-0000d9a00001";
 const GERAET_B = "00000000-0000-4000-8000-0000d9a00002";
 const KONTO_MA = "00000000-0000-4000-8000-0000d9a000a1";   // Mitarbeiter : plan:week:* en part
 const KONTO_EL = "00000000-0000-4000-8000-0000d9a000a2";   // Einsatzleiter ohne lohn.betraege_lesen : Büro/Monatsabschluss en part
-let G, A, B;
+let G, A;
 const adapter = {};
 const lsMaps = { A: new Map(), B: new Map(), M: new Map(), E: new Map(), M2: new Map(), E2: new Map(), _: new Map() };
 const ls = () => lsMaps[ALS.getStore() || "_"];
-const klon = (x) => JSON.parse(JSON.stringify(x));
 const EIN = { planung: "tables", "schreib_zeile.plan_week": "ein" };
 const AUS = { planung: "tables" };
 
