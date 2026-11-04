@@ -43,6 +43,21 @@
       "spalte:audit_b_konv_woche_tag_alt.id",
       "spalte:audit_b_konv_woche_tag_alt.neu",
       "tabelle:audit_b_konv_woche_tag_alt"
+    ],
+    "20261104120200": [
+      "constraint:audit_b_ueberhang.audit_b_ueberhang_massnahme_check",
+      "constraint:audit_b_ueberhang.audit_b_ueberhang_pkey",
+      "index:audit_b_ueberhang_pkey",
+      "recht:audit_b_ueberhang anon",
+      "recht:audit_b_ueberhang authenticated",
+      "recht:audit_b_ueberhang service_role",
+      "spalte:audit_b_ueberhang.am",
+      "spalte:audit_b_ueberhang.grund",
+      "spalte:audit_b_ueberhang.massnahme",
+      "spalte:audit_b_ueberhang.tabelle",
+      "spalte:audit_b_ueberhang.zeile",
+      "spalte:audit_b_ueberhang.zeilen_id",
+      "tabelle:audit_b_ueberhang"
     ]
   }
 }
