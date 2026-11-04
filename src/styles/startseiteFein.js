@@ -22,6 +22,12 @@ export const STARTSEITE_FEIN_CSS = `
 @media (max-width:620px){
  .app-bg .mainbar{flex-wrap:nowrap;row-gap:0}
  .app-bg .mainbar-t{min-width:0;flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ /* 04.11 — trägt die Kopfleiste den Wochenwähler, bekommt er die 2. Zeile ganz : Titel + Knöpfe oben, Woche darunter */
+ .app-bg .mainbar:has(>.wp){flex-wrap:wrap;row-gap:var(--sp-2)}
+ .app-bg .mainbar:has(>.wp)>.mainbar-t{flex:1 1 0}
+ .app-bg .mainbar>.wp{order:5;flex:1 1 100%;min-width:0}
+ .app-bg .mainbar>.wp .jw{flex:1 1 auto;min-width:0}
+ .app-bg .mainbar>.wp .jw-knopf{width:100%;min-width:0}
 }
 
 /* ② die Begrüßung : ruhig, hell, edel */

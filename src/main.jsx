@@ -151,14 +151,14 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // chunks qui n'existent plus (mesuré le 22.08 : 45 erreurs, écran mort
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
-import { installiereChunkNeuladung } from "./lib/neuladung.js";
+import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
 import { nachDerEingabe } from "./lib/updateOhneKlick.js";
 import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
 // 16.10.2026 (ordre de Wilfrid) : la main qui travaille retient le
 // rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
 aktivitaetBewachen();
 
-if (import.meta.env.PROD) installiereChunkNeuladung();
+if (import.meta.env.PROD) installiereChunkNeuladung(); if (import.meta.env.PROD) installiereVersionswache();
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.
 // Import dynamique : rien ne s ajoute au demarrage.
 import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNachfuehrerStarten({ weeksLesen: () => [], von: null }));
