@@ -85,6 +85,6 @@ describe("l'Ist-Zeit : une porte, la règle des écrans", () => {
   it("Cockpit : sur un mois clos, bestätigen et ablehnen disent pourquoi au lieu de se taire", () => {
     const app = lies("src/legacy/App.jsx");
     expect(app).toMatch(/if\(mkB&&await abschlussRepository\.istGeschlossen\(mkB\)\)\{await frage\(\{titel:tt\("Monat abgeschlossen: keine Änderung mehr möglich\."\)/);
-    expect(app).toMatch(/<button className="linkbtn gefahr" onClick=\{async\(\)=>\{const mkA=e&&e\.date\?monthKey\(e\.date\):null;if\(mkA&&await abschlussRepository\.istGeschlossen\(mkA\)\)\{await frage\(/);
+    expect(app).toMatch(/<button className="linkbtn gefahr" onClick=\{async\(\)=>\{const dA=e\?dayDate\(e\.monday,e\.tag\):null;const mkA=dA\?monthKey\(dA\):null;if\(mkA&&await abschlussRepository\.istGeschlossen\(mkA\)\)\{await frage\(/);
   });
 });

@@ -184,7 +184,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
         <span className="sec-t">{tt("EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT")} ({offen.length})</span>
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.")}</div>
+        <div className="hint">{/* AUD-D06-G2-003 (04.11.2026) : le texte nommait la Verwaltung même quand le Teamleiter avait approuvé */}{tt("Der Urlaub ist genehmigt (Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.")}</div>
         {!offen.length && <div className="hint">{tt("Nichts offen — alle Konflikte sind entschieden.")}</div>}
         {offen.map((f) => (
           <div key={f.antragId} className="kf-item orange" style={{ marginTop: 8 }}>

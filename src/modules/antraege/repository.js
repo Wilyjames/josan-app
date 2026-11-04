@@ -46,6 +46,22 @@ import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
 // pour la décision, son motif et ce qu'elle ne dit volontairement pas.
 import { schichtTorFehler, schichtOrt, schichtLage } from "../../data/schichtTor.js";
+import { deckendeAbwesenheit, einsatzIso } from "../abwesenheit/deckung.js";
+export const CHECKIN_ABWESEND = "Für diesen Tag ist eine Abwesenheit genehmigt — kein Check-in";
+/** AUD-D07-G2-009 — le refus « absence accordée ce jour », ou null. */
+export async function checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId) {
+  if (!zuweisungRef || !mitarbeiterId) return null;
+  try {
+    const lage = await schichtLage(zuweisungRef);
+    if (!lage || !lage.week || !lage.ort) return null;
+    const tag = einsatzIso({ tag: lage.ort.tag }, lage.week.monday);
+    const antraege = await sGet("state:antraege", []);
+    let freigaben = null;
+    try { const v = await sGet("state:verwaltung", null); freigaben = (v && v.urlaubFreigaben) || null; } catch { freigaben = null; }
+    return deckendeAbwesenheit({ antraege: Array.isArray(antraege) ? antraege : [], freigaben,
+      maId: mitarbeiterId, iso: tag }) ? CHECKIN_ABWESEND : null;
+  } catch { return null; }
+}
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -1546,6 +1562,12 @@ const kv = {
     // en euros. Sa seule serrure ne peut pas être une condition d'affichage.
     const torFehler = await schichtTorFehler(zuweisungRef);
     if (torFehler) throw new Error(torFehler);
+    // 04.11.2026 · AUD-D07-G2-009 — UN HOMME EN CONGÉ NE POINTE PAS. Mesuré :
+    // un Urlaub genehmigt et freigegeben, et le « vor Ort » s'écrivait quand
+    // même (présence = base du LN). La porte relit les absences accordées ;
+    // le doute ne refuse jamais (lecture ratée → on laisse passer).
+    const abwFehler = await checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId);
+    if (abwFehler) throw new Error(abwFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
     // « Le check-in n'est pas idempotent, et la note double avec lui » —
     // 02.09.2026, agents (R18/A6). La garde existait dans le même module —
@@ -1592,7 +1614,7 @@ const kv = {
     // tard, doit lire de QUEL pointage il s'agit — un « −5, à décider » sans
     // chantier ni date ne se tranche pas, il se reporte. Best-effort inchangé :
     // une note muette n'annule pas un pointage déjà écrit.
-    if (mitarbeiterId) {
+    if (mitarbeiterId && p.stufe !== "zu_frueh") {   // AUD-D07-G2-009 : trop tôt n'est pas « pünktlich +1 »
       try {
         await notationRepository.puenktlichkeitBuchen({
           mitarbeiterId, minutenVerspaetung: p.minuten, refId: neu.id,

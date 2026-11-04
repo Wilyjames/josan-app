@@ -589,11 +589,16 @@ export function berlinWandMs(tag, stunde = 0, minute = 0) {
 
 /** Retard d'un check-in vs début planifié : { minuten, stufe }. minuten<0 =
  *  en avance. stufe : puenktlich (≤5) / knapp (≤15) / spaet. */
+// 04.11.2026 · AUD-D07-G2-009 — un « vor Ort » 3 h 44 avant le début
+// (−224 min) recevait « pünktlich » et une proposition de note +1. Plus tôt
+// que la fenêtre d'arrivée, ce n'est pas de la ponctualité : stufe
+// « zu_frueh », sans note (le check-in reste écrit, il ne se refuse pas).
+export const CHECKIN_FRUEH_MIN = 60;
 export function puenktlichkeit(checkinIso, startIso) {
   const c = new Date(checkinIso), s = new Date(startIso);
   if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "puenktlich" };
   const minuten = Math.round((c.getTime() - s.getTime()) / 60000);
-  const stufe = minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
+  const stufe = minuten < -CHECKIN_FRUEH_MIN ? "zu_frueh" : minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
   return { minuten, stufe };
 }
 
@@ -601,6 +606,7 @@ export function puenktlichkeitInfo(stufe) {
   switch (stufe) {
     case "spaet": return { label: "verspätet", farbe: "rot", ic: "🔴" };
     case "knapp": return { label: "knapp", farbe: "orange", ic: "🟠" };
+    case "zu_frueh": return { label: "zu früh", farbe: "grau", ic: "⚪" };   // AUD-D07-G2-009
     case "puenktlich":
     default:      return { label: "pünktlich", farbe: "gruen", ic: "🟢" };
   }
