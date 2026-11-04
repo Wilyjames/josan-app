@@ -147,6 +147,7 @@ export const PHASEC_SCHIRME_ANKER = [
       // ============================================================
       zone("akte.audit-kette", "la chaîne de l Audit-Probe, montée dans l AKTE qui porte son objet"),
       zone("akte.verbunden-schirm", "la section « Verbunden » : tout ce qui est relié à ce chantier"),
+      geste("akte.verbunden-mehr", "lit AU CLIC les Unterkünfte et les Lektionen du volet Verbunden (AUD-D18-003, 04.11.2026)"),
       zone("akte.neuer-auftrag-schirm", "la section « Neue Baustelle aus dem Auftrag » et sa chaîne"),
     ],
     rezept: [

@@ -23,7 +23,9 @@ describe("AUD-D18-004 · l'Akte ne lit plus au montage ce que seule la probe lit
     }
   });
   it("les lectures du montage : 7 (6 + le LN de AUD-D18-003, une clé légère), plus les 3 de la probe", () => {
-    const sofort = abfragen.filter((a) => !/enabled: probeBedarf/.test(a));
+    // 04.11.2026 · AUD-D18-003 (lot C) : Unterkünfte et Lektionen du volet Verbunden se lisent AU CLIC
+    // (`enabled: mehrQuellen`) — elles ne comptent pas au montage, qui reste à 7.
+    const sofort = abfragen.filter((a) => !/enabled: (probeBedarf|mehrQuellen)/.test(a));
     expect(sofort.length).toBe(7);
   });
   it("la Audit-Probe et le Paket attendent leurs sources (probeDaten), jamais un « pas lu » fabriqué", () => {
