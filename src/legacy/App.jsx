@@ -47,7 +47,7 @@ import { schichtStatusSpur } from "../lib/planspur.js";
 // non). La DÉCISION — quel code, quel avant/après, une seule ligne par nom
 // posé et non une par frappe — vit dans son module, où un banc la joue
 // vraiment ; ici il ne reste que le branchement. Voir baustellenName.js.
-import { namensWaechter } from "../modules/verlauf/baustellenName.js"; import { MaTon, ChatLeer } from "../modules/mitteilungen/components/MitteilungenChatTeile.jsx"; import { sortiereChatListe } from "../modules/mitteilungen/chatListe.js";   // Inhaber 04.11 : Mitteilungen-Chat neu gestaltet
+import { namensWaechter } from "../modules/verlauf/baustellenName.js"; import { MaTon, ChatLeer } from "../modules/mitteilungen/components/MitteilungenChatTeile.jsx"; import { sortiereChatListe } from "../modules/mitteilungen/chatListe.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // Inhaber 04.11 : Mitteilungen-Chat neu gestaltet
 // 06.09.2026 (nuit) · S03 KONF2 — MÊME FAMILLE, UN CRAN PLUS BAS : l'heure du
 // jour. Le champ Uhrzeit émet AUSSI à chaque frappe, et la cloche partait donc
 // au premier caractère (« 06:00-16:00 → 1 »), une seule fois, pendant que le
@@ -4331,8 +4331,8 @@ function Dispo(props){
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);   // W4 · 27.10.2026 : `lesen.thema.<t>` (role_permissions)
-  const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement
-  const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
+  const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement
+  const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))&&!vorStichtag(m.ts)).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
   // jours Storniert (508/509 : un jour storniert n'exige aucun Nachweis).
@@ -4575,7 +4575,7 @@ function Dispo(props){
   });const menueWelt=useMemo(()=>menueWeltBau(),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
     anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,pflichtMenue,fzVorschau,matVorschau,lohnVorschau,
     koSchale.gelesen,koSchale.entscheidungen,minuteTick]);
-  menueTaktFrage.current=()=>{const sig=(w)=>JSON.stringify([zaehlerFuerMenue(drole,w),zaehlerUnvollstaendig(drole,w),entscheidungenFuer(drole,w).map(x=>x&&x.id)]);return sig(menueWelt)!==sig(menueWeltBau(new Date().toISOString()));};  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt);if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
+  menueTaktFrage.current=()=>{const sig=(w)=>JSON.stringify([zaehlerFuerMenue(drole,w),zaehlerUnvollstaendig(drole,w),entscheidungenFuer(drole,w).map(x=>x&&x.id)]);return sig(menueWelt)!==sig(menueWeltBau(new Date().toISOString()));};  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt,{abStichtag:true});if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // ============================================================
   // 08.10.2026 · Wortlaut 455, lot C — CE QUE LA LAGE ET LE TIROIR LISENT EN PLUS.
