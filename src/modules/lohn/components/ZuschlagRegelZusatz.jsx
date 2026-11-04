@@ -29,7 +29,7 @@ import { EINHEIT_EUR, EINHEIT_PROZ, UEZ_FALSCH, UEZ_UMWANDELN, uezFalschAngelegt
 export function ZuschlagEinheitWahl({ r, onEinheit }) {
   const wert = r && r.einheit === EINHEIT_EUR ? EINHEIT_EUR : EINHEIT_PROZ;
   return (
-    <JosanWahl className="inp cell" value={wert} aria-label={tt("Einheit: % vom Stundensatz (Grundlohn + Funktionszusatz) oder € pro Stunde")} title={tt(wert === EINHEIT_EUR ? "€ pro Stunde" : "% vom Stundensatz (Grundlohn + Funktionszusatz)")} data-testid="zr-einheit"
+    <JosanWahl className="inp cell" value={wert} aria-label={tt("Einheit: % vom Grundlohn oder € pro Stunde")} title={tt(wert === EINHEIT_EUR ? "€ pro Stunde" : "% vom Grundlohn")} data-testid="zr-einheit"
       onChange={(e) => onEinheit(e.target.value === EINHEIT_EUR ? EINHEIT_EUR : EINHEIT_PROZ)}>
       <option value={EINHEIT_PROZ}>%</option>
       <option value={EINHEIT_EUR}>€/h</option>

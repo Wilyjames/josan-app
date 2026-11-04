@@ -16017,7 +16017,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30
     setStammdaten({...sd,zuschlaege:{...Z,feiertage:(Z.feiertage||[]).filter(x=>x!==d)}});};
   return(<div>
     <Sec n="%" t="ZUSCHLAG-REGELN — BEGINN, ENDE, PROZENT: ALLES EINSTELLBAR"
-      sub="Jede Regel: Satz in % vom Stundensatz (Grundlohn + Funktionszusatz) oder in € pro Stunde (Einheit je Regel wählbar), minutengenau. Überstunden = erst nach X h je Einsatz (Standard 8 h). Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
+      sub="Jede Regel: Satz in % vom Grundlohn oder in € pro Stunde (Einheit je Regel wählbar), minutengenau. Überstunden = erst nach X h je Einsatz (Standard 8 h). Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
       <div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">{/* K1-LOHN-ZUSCHLAG (Foto 1) : ohne waagerechtes Scrollen bei 1440 px, gestapelte Karten bei 390 px */}
         <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">{tt("Satz")}</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th>{tt("gültig ab")}</th><th className="r">{tt("Lohnart")}</th><th/></tr></thead>
         {/* 03.09 (16 h) : les cinq `spur(…)` de cette ligne portaient encore

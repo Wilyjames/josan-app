@@ -90,8 +90,8 @@ describe("AUD-D16-G5-005 / -006 · libellés", () => {
 
 describe("AUD-D16-G5-011 · le libellé dit la base réelle des Zuschläge", () => {
   it("« % vom Stundensatz (Grundlohn + Funktionszusatz) »", () => {
-    expect(src("src/lib/lohn.js")).toContain('proz:"% vom Stundensatz (Grundlohn + Funktionszusatz)"');
-    expect(src("src/modules/lohn/components/ZuschlagSaetze.jsx")).not.toContain('"% vom Grundlohn"');
+    expect(src("src/lib/lohn.js")).toContain('proz:"% vom Grundlohn"');   // VORSCHLAG : Basis = Grundlohn, der Text bleibt wahr
+    expect(src("src/modules/lohn/components/ZuschlagSaetze.jsx")).toContain('"% vom Grundlohn"');
   });
 });
 

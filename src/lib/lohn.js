@@ -164,7 +164,7 @@ export const referenzStundenVon=(r)=>{const n=Number(String((r&&r.referenzStunde
 //  %-Wert der Regel : keine bestehende Abrechnung ändert sich. Versionen « ab
 //  Datum » und der geschlossene Monat : wie beim % (gleicher Name = Version).
 // ============================================================
-export const ZUSCHLAG_EINHEIT={proz:"% vom Stundensatz (Grundlohn + Funktionszusatz)",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;   // 04.11.2026 · AUD-D16-G5-011 : le libellé dit ce que `zuschlaegeFuer` calcule (base = `rate` de `rateFor`, Funktionszusatz compris) ; la BASE elle-même attend la décision du propriétaire (proposition : branche audit/vorschlag-d16-zuschlag-basis)
+export const ZUSCHLAG_EINHEIT={proz:"% vom Grundlohn",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;   // 04.11.2026 · AUD-D16-G5-011 : le libellé dit ce que `zuschlaegeFuer` calcule (base = `rate` de `rateFor`, Funktionszusatz compris) ; la BASE elle-même attend la décision du propriétaire (proposition : branche audit/vorschlag-d16-zuschlag-basis)
 export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=String(r.eurProStunde??"").trim().replace(",",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)&&n>=0&&n<=EUR_PRO_STUNDE_MAX?Math.round(n*100)/100:null;};
 /** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
 export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};
@@ -823,12 +823,14 @@ export function lohnVoll(sd,e,date,istRec,opts=null){ const w=(!(opts&&opts.scha
   // n°233 : `w.zuschl` seul répondait NON à tout Ausfall bezahlt, quelle que
   // soit la case des Konditionen. La question passe par `zuschlagPflicht`, qui
   // est la MÊME pour la paie, le Nachweis, le DATEV et le bandeau du plan.
-  const zu=(zuschlagPflicht(w,date)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
+  // VORSCHLAG 04.11.2026 · AUD-D16-G5-011 (NICHT GEMERGT — Entscheidung des Inhabers) : die %-Zuschläge auf den GRUNDLOHN (`grundlohnAm`), wie die Oberfläche sagt, nicht auf den Satz mit Funktionszusatz ; ohne Grundlohn bleibt der Satz.
+  const zuBasis=id?(grundlohnAm(st.sd,id,date)||rate):0;
+  const zu=(zuschlagPflicht(w,date)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,zuBasis):{list:[],sum:0};
   // n°195 : `net` seul ne suffisait pas aux ecrans de paie. Ils affichent une
   // PLAGE a cote du montant ; en ne rendant que les minutes, `lohnVoll` les
   // obligeait a reprendre `e.uhrzeit` — le PLAN — a cote d un euro calcule sur
   // le REEL. On rend donc aussi la plage effectivement retenue.
-  return{rate,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst,von:eff.von,bis:eff.bis};}
+  return{rate,zuBasis,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst,von:eff.von,bis:eff.bis};}
 // Pausenregel (konfigurierbar in Stammdaten): frei wählbare Stufen "ab X Std Arbeit -> Y Min Pause"
 export let PAUSENREGEL=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
 export const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
