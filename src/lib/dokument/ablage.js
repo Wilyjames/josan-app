@@ -89,7 +89,7 @@ import {
 } from "./vertrauen.js";
 // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ est celle du PDF tiré,
 // pesée UNE fois au moment où on le range, jamais un second hachage ailleurs.
-import { sha256VonDatenUrl } from "./empreinte.js";
+import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTag } from "../dates.js"; import { ereignisKennungNeu } from "./kundenmodus.js";
 // 01.10.2026 — LE GABARIT SE RECONSTRUIT DEPUIS LE DOCUMENT, et c est ce qui
 // permet à `freigeben` de garder la signature que l agent L3 lui avait donnée
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
@@ -2075,14 +2075,42 @@ const _ablageRoh = {
     // endormi ; les confondre ferait d'une heure de confort une preuve. Aucune
     // des deux n'est présentée comme un horodatage certifié.
     const empfangAm = new Date().toISOString();
+    // ------------------------------------------------------------
+    //  04.11.2026 · AUD-D08-420 (Business-Audit) — DES SIGNATURES SANS PREUVE.
+    //  Mesuré sur Staging : deux signatures LNW sans `ereignisId` ni
+    //  `inhaltEmpreinte`, et une signée sept jours AVANT le premier jour du
+    //  Leistungszeitraum. Le concept §6.2 : chaque signature garde l'heure de
+    //  réception, l'identifiant de l'événement et l'empreinte du contenu
+    //  présenté. Trois règles de la porte :
+    //   ① sans PDF libéré ni tirage, l'empreinte est celle du CONTENU de la
+    //     version (`inhalt-sha256:` + felder/tabellen/zeitraum/version), nommée
+    //     comme telle — jamais confondue avec celle d'un PDF ;
+    //   ② un appelant sans identifiant d'événement (hors mode client, qui
+    //     l'exige lui-même) reçoit un identifiant de la porte (`srv-…`) : la
+    //     trace existe, l'idempotence reste celle des appelants qui en passent ;
+    //   ③ un Leistungsnachweis ne se signe pas avant le premier jour de sa
+    //     prestation (refus « vor_der_leistung »).
+    // ------------------------------------------------------------
+    const gesteZeit = String(zeit || "").trim() || empfangAm;
+    const ab = dok.zeitraum && typeof dok.zeitraum === "object" ? String(dok.zeitraum.von || "").slice(0, 10) : "";
+    if (istLeistungsnachweisVorlage(dok.vorlage) && /^\d{4}-\d{2}-\d{2}$/.test(ab) && berlinTag(gesteZeit) && berlinTag(gesteZeit) < ab) {
+      return { refus: refus("vor_der_leistung", { ab, am: gesteZeit }) };
+    }
+    const kennungDerPorte = String(ereignisId || "").trim() || (kundenModus ? "" : "srv-" + String(ereignisKennungNeu()).replace(/^kmo-/, ""));
+    let empreinteDesInhalts = praesentierteEmpreinte(dok);
+    if (!empreinteDesInhalts) {
+      try {
+        empreinteDesInhalts = "inhalt-sha256:" + await sha256Hex(new TextEncoder().encode(JSON.stringify([dok.id, dok.version || 1, dok.zeitraum || null, dok.felder || null, dok.tabellen || null])));
+      } catch { empreinteDesInhalts = null; }
+    }
     // Wortlaut 510 : les zones de ligne du document, avec celles du gabarit.
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit, dok), {
       zone, person, bild, kundenName, einsaetze,
-      zeit: String(zeit || "").trim() || empfangAm,
-      ereignisId, empfangAm, angaben, kundenModus,
+      zeit: gesteZeit,
+      ereignisId: kennungDerPorte, empfangAm, angaben, kundenModus,
       // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
-      // libéré, à défaut celle du dernier tirage rangé. Pas un second hachage.
-      inhaltEmpreinte: praesentierteEmpreinte(dok),
+      // libéré, à défaut celle du dernier tirage rangé ; à défaut (AUD-D08-420), celle du contenu.
+      inhaltEmpreinte: empreinteDesInhalts,
       papier: papierPflichten(gabarit, dok),
     });
     if (r.refus) return r;
