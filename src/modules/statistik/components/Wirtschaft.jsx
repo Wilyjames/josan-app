@@ -48,6 +48,7 @@ import {
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
   ursacheArt, befundFehler, doppelVerdacht, nennerWert, DEFIZIT_SEL, startBaustelle, kostenBewegungen,
+  erloesBewegungen,   // 04.11.2026 · AUD-D17-005
 } from "../wirtschaft.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
@@ -259,27 +260,19 @@ function WirtschaftInhalt({ ctx }) {
     //  absente de la série. La réparation complète demande le registre
     //  entier, qui est hors du périmètre de ce lot — signalé au rapport.
     // ============================================================
-    for (const f of forderungen) {
-      if (clean(f.baustelle) !== clean(selEff) || !f.von) continue;
-      const datum = String(f.von).slice(0, 10);
-      const fakturiert = f.netto != null ? +f.netto
-        : (f.betrag != null ? +f.betrag : +f.offen || 0);
-      if (fakturiert > 0)
-        bew.push({ datum, art: "erloes_fakturiert",
-          betrag: Math.round(fakturiert * 100) / 100, id: f.nr,
-          quelle: "rechnungsregister" });
-      const eingegangen = +f.eingNetto || 0;
-      if (eingegangen > 0)
-        bew.push({ datum, art: "erloes_eingegangen",
-          betrag: Math.round(eingegangen * 100) / 100, id: f.nr,
-          quelle: "rechnungsregister" });
-    }
+    // 04.11.2026 · AUD-D17-005 — LA RÉPARATION COMPLÈTE. Staging, VT2609-B04 :
+    // « fakturiert 18500,00 € » au total, 0,00 € chaque mois — la série ne
+    // lisait que les créances OUVERTES, datées par `von` (souvent vide).
+    // `geld.rechnungen` porte le registre ENTIER, payé ou non, avec la part
+    // de chaque Baustelle (`anteile`, la même affectation que l'Erlös de la
+    // Rentabilité) : le mois est celui de la facture (datum, sinon von).
+    bew.push(...erloesBewegungen(geld, forderungen, selEff));
     // R3.4 S1 : TOUTES les Kosten de la ligne, au jour où le moteur les a
     // rangées — Σ des mois (+ « ohne Datum ») = Kosten de la ligne. Avant :
     // les seules Kosten-Positionen directes (1,26 € sur 431,45 €, test d'écran).
     bew.push(...kostenBewegungen(zeile));
     return reihen({ bewegungen: bew, achse });
-  }, [forderungen, zeile, selEff, achse]);
+  }, [geld, forderungen, zeile, selEff, achse]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
@@ -419,6 +412,9 @@ function WirtschaftInhalt({ ctx }) {
           <StufenKarte summe={stufen.eingegangen} ton="zwei" anker="wirtschaft.erloes.eingegangen" />
           <StufenKarte summe={stufen.erbrachtOffen} ton="drei" anker="wirtschaft.erloes.erbracht" />
           <StufenKarte summe={stufen.forderung} ton="eins" anker="wirtschaft.erloes.forderung" />
+          {/* 04.11.2026 · AUD-D17-001 : la facture que le Rechnungsabgleich ne rapproche pas se NOMME. */}
+          {stufen.nichtZugeordnet && stufen.nichtZugeordnet.teile.length > 0 &&
+            <StufenKarte summe={stufen.nichtZugeordnet} ton="drei" anker="wirtschaft.erloes.nicht-zugeordnet" />}
         </div>
         <div className="wis-gegen" data-anker="wirtschaft.kosten">
           <span>{tt("Kosten")}</span><b>{euro(zeile.kosten)}</b>
@@ -519,12 +515,19 @@ function WirtschaftInhalt({ ctx }) {
               <tbody>
                 {serie.punkte.map((p) => (
                   <tr key={p.key} data-anker="wirtschaft.reihen.punkt" data-punkt={p.key}>
-                    <td>{p.key}</td>
+                    <td>{/^\d{4}-\d{2}$/.test(p.key) ? `${p.key.slice(5)}.${p.key.slice(0, 4)}` : p.key}</td>
                     <td className="num">{p.fakturiert.fest ? euro(p.fakturiert.wert) : tt("nicht gemessen")}</td>
                     <td className="num">{p.kosten.fest ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
                     <td className="num">{p.ergebnis == null ? tt("nicht berechenbar") : euro(p.ergebnis)}</td>
                   </tr>
                 ))}
+                {serie.ohneDatum > 0 && serie.ohneDatumSumme &&
+                  <tr data-anker="wirtschaft.reihen.ohne-tagesbezug">
+                    <td>{tt("ohne Tagesbezug")}</td>
+                    <td className="num">{euro(serie.ohneDatumSumme.fakturiert)}</td>
+                    <td className="num">{euro(serie.ohneDatumSumme.kosten)}</td>
+                    <td className="num">—</td>
+                  </tr>}
               </tbody>
             </table>
           </div>}
