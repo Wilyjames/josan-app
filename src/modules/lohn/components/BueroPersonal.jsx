@@ -25,7 +25,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIk
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
-import { euro, uid } from "../../../lib/format.js";
+import { euroTausend as euro, uid } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { berlinDatum, heuteIso } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -211,7 +211,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
                 : std > 0 ? `${tt("Stundenlohn")} ${euro(+std)}/h${giltAb(stdAb, heute)}` : "—";
               return (<tr key={z.key} data-buero-key={z.key}>
                 <td data-lbl={tt("Name")}><b>{z.name}</b>{z.profil && <span className="fns"> · {tt("Konto")}</span>}
-                  {!z.fiche && <span className="fns"> · {tt("Fiche noch leer")}</span>}
+                  {!z.fiche && <span className="fns"> · {tt("Stammblatt noch leer")}</span>}
                   {z.fiche && istAusgetreten(z.fiche, heute) && <span className="fns"> · {tt("ausgetreten")}</span>}
                   {z.geloescht && <span className="fns" data-anker="lohn.buero-personal.geloescht"> · {tt("gelöscht")} {tag(z.fiche.geloescht.am)} · {z.fiche.geloescht.grund}</span>}</td>
                 <td data-lbl={tt("Funktion")}>{z.funktion || "—"}</td>

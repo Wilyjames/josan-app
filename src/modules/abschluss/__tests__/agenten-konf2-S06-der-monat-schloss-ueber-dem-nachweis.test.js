@@ -263,7 +263,12 @@ describe("KONF2 · S06 ⑤ la source : une seule définition, et le lecteur qui 
     // sert toujours. On lit donc les deux adresses, chacune chez elle, ET on
     // NOMME la source dans les deux cas : la garantie ne faiblit pas, elle
     // cesse d'exiger une cohabitation que la maison a defaite.
-    expect(LOHN_CODE, "l'import de la porte").toMatch(/import \{ allEinsaetze, blockDays \} from "\.\.\/\.\.\/\.\.\/lib\/woche\.js"/);
+    // 04.11.2026 · AUD-D16-G5-012 : les Einsätze de la paie viennent de
+    // `lohnEinsaetzeAus` (lohn/lohnMonatQuelle.js, lue aussi par la sous-vue de
+    // l'App) ; `allEinsaetze` y est importé de la MÊME porte, `blockDays` reste ici.
+    expect(LOHN_CODE, "l'import de la porte").toMatch(/import \{ blockDays \} from "\.\.\/\.\.\/\.\.\/lib\/woche\.js"/);
+    expect(sansCommentaires("modules/lohn/lohnMonatQuelle.js"), "allEinsaetze vient de la MEME porte")
+      .toMatch(/import \{ allEinsaetze \} from "\.\.\/\.\.\/lib\/woche\.js"/);
     expect(MATRIX_CODE, "`FUNKTIONEN` vient de la MEME porte, dans la matrice")
       .toMatch(/import \{ FUNKTIONEN \} from "\.\.\/\.\.\/\.\.\/lib\/woche\.js"/);
     // 31.10.2026 (auflage A1 du verificateur) — NOMMER LA PORTE NE SUFFIT PAS.

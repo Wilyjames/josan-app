@@ -136,6 +136,10 @@ export default function SchichtDetail({
   // LIT au lieu de le redemander : le matériel planifié (lignes de commande
   // de `materialAusPlan`, `null` = non câblé), le Kunde et l'A-Nummer du jour.
   planMaterial = null, planKunde = "", planAnr = "", planOrt = "",
+  // 04.11.2026 · AUD-D04-G2-009 — l'Ansprechpartner saisi dans la ligne du
+  // plan (`day.ap`) : « Noch kein Kontakt hinterlegt » se lisait sous une
+  // Schicht qui en portait un. Il se montre ici, en lecture, avec sa source.
+  planAp = "",
   // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». La
   // porte du jour : l'A-Nummer saisie ici s'écrit dans `day.anr`.
   onAnrAendern, onKundeAendern, kundenNamen = [],
@@ -334,7 +338,14 @@ export default function SchichtDetail({
       {/* ---------------- KONTAKTE ---------------- */}
       <div className="sd-sek" data-anker="schicht-detail.kontakte">
         <h4 className="sd-sek-h">{tt("Kontakte")}{kontakte.length ? <span className="sd-zahl">{kontakte.length}</span> : null}</h4>
-        {kontakte.length === 0 && (
+        {String(planAp || "").trim() && (
+          <div className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.plan-ap">
+            <span className="wchip slate">{tt("Ansprechpartner")}</span>
+            <span className="sd-wert">{String(planAp).trim()}</span>
+            <span className="fns">{tt("Quelle")}: {tt("Wochenplan")}</span>
+          </div>
+        )}
+        {kontakte.length === 0 && !String(planAp || "").trim() && (
           <div className="empty sd-leer" data-anker="schicht-detail.kontakte.leer">
             {tt("Noch kein Kontakt hinterlegt — weder die Dispo-Mappe noch eine Hand hat hier einen eingetragen.")}
           </div>

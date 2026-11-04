@@ -38,6 +38,7 @@ import { wKey } from "../bestaetigung/logic.js";
 import { berlinTag, heuteIso } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { sGet } from "../../lib/storage.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -191,14 +192,22 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  avis : quarante hommes, quarante allers-retours en série. `sendeAlle`
   //  pose le lot en une seule photo. `melde` reste injectable (un avis à la
   //  fois) pour les bancs qui regardent la porte une par une.
-  meldeAlle = (liste) => notificationsRepository.sendeAlle(liste) }) {
+  meldeAlle = (liste) => notificationsRepository.sendeAlle(liste),
+  //  04.11.2026 · AUD-D05-G2-008 — les absences ACCORDÉES et les libérations
+  //  de l'Einsatzleitung. Injectables pour le banc ; sinon la porte les relit
+  //  juste avant d'envoyer (une lecture ratée n'enlève personne).
+  antraege = undefined, freigaben = undefined }) {
   //  26.10.2026 — UN SECOND CLIC PENDANT L'ENVOI NE RENVOIE RIEN : la semaine
   //  est tenue jusqu'à ce que le premier envoi ait fini (réussi ou non).
   const sperre = String((week && week.tag) || "");
   if (LAUFEND.has(sperre)) return false;
   LAUFEND.add(sperre);
   try {
-  const einsaetze = eins || planSendenEinsaetze(week);
+  //  AUD-D05-G2-008 : une Schicht couverte par une AU bestätigt ou un Urlaub
+  //  freigegeben ne part plus (« 6 eingeplante Mitarbeiter » comptait le malade
+  //  et le congé) : ni dans la liste, ni dans le texte, ni dans la cloche.
+  const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday });
+  const einsaetze = (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e));
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
     : planEmpfaenger(einsaetze);
@@ -236,6 +245,16 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   }
   return true;
   } finally { LAUFEND.delete(sperre); }
+}
+/** 04.11.2026 · AUD-D05-G2-008 — le prédicat « couvert par une absence
+ *  accordée » ; relit les deux magasins quand l'appelant ne les donne pas. */
+export async function abwesenheitsLeser({ antraege = undefined, freigaben = undefined, monday = null } = {}) {
+  let a = antraege, f = freigaben;
+  if (a === undefined) { try { a = await sGet("state:antraege", []); } catch { a = []; } }
+  if (f === undefined) {
+    try { const v = await sGet("state:verwaltung", null); f = (v && v.urlaubFreigaben) || null; } catch { f = null; }
+  }
+  return abwesenheitsPruefer({ antraege: Array.isArray(a) ? a : [], freigaben: f, monday });
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();

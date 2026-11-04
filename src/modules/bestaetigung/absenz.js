@@ -36,15 +36,21 @@ export function abwesenheitsKonflikte(week, statusMap, istAbwesend, maId) {
   return out;
 }
 
+// 04.11.2026 · AUD-D05-G2-007 — le texte exposait le code interne « pendeln »
+// et la date ISO (« am 2026-11-04 ») : le mot de l'écran (« noch unsicher »,
+// ANTWORT_LABEL de notifications/ereignisse.js) et TT.MM.JJJJ.
+const tagDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || ""))
+  ? `${String(iso).slice(8, 10)}.${String(iso).slice(5, 7)}.${String(iso).slice(0, 4)}` : "?");
+
 /** Beschreibung du planungs_fall (documentation Admin/GF/Teamleiter/Einsatzleiter). */
 export const abwesenheitFallText = (k) =>
-  `${k.name} ist am ${k.tagIso || "?"} abwesend (${k.grund}), war aber für ` +
-  `${k.baustelle} bestätigt eingeplant. Die Zuweisung wurde auf „pendeln" gesetzt — ` +
+  `${k.name} ist am ${tagDe(k.tagIso)} abwesend (${k.grund}), war aber für ` +
+  `${k.baustelle} bestätigt eingeplant. Die Zuweisung steht jetzt auf „noch unsicher“ — ` +
   `Ersatz prüfen oder Einsatz anpassen.`;
 
 /** Motif inscrit dans l'entrée conf2 repassée en pendeln. */
 export const abwesenheitPendelnGrund = (k) =>
-  `Abwesenheit (${k.grund}) am ${k.tagIso || "?"} — Zuweisung erneut prüfen`;
+  `Abwesenheit (${k.grund}) am ${tagDe(k.tagIso)} — Zuweisung erneut prüfen`;
 
 /** Notification à l'Einsatzleiter (routage strict — SEUL ce profil). */
 export function abwesenheitNotif(k) {
@@ -53,8 +59,23 @@ export function abwesenheitNotif(k) {
     typ: "abwesenheit_konflikt",
     prioritaet: "wichtig",
     titel: "Abwesenheit kollidiert mit Zuweisung",
-    text: `${k.name}: Abwesenheit (${k.grund}) am ${k.tagIso || "?"} trotz bestätigter ` +
-      `Zuweisung (${k.baustelle}). Zuweisung steht jetzt auf „pendeln".`,
+    text: `${k.name}: Abwesenheit (${k.grund}) am ${tagDe(k.tagIso)} trotz bestätigter ` +
+      `Zuweisung (${k.baustelle}). Zuweisung steht jetzt auf „noch unsicher“.`,
     ziel: { view: "unbest" },
+  };
+}
+
+/** AUD-D05-G2-007 — le salarié apprend que sa Zusage est levée par le système
+ *  (sa réponse passait en silence de « bestätigt » à « noch unsicher »). */
+export function abwesenheitMaNotif(k) {
+  if (!k || !k.maId) return null;
+  return {
+    an: "ma:" + k.maId,
+    typ: "abwesenheit_konflikt",
+    id: `abwesenheit-konflikt-ma:${k.tag}:${k.schichtKey}`,
+    prioritaet: "normal",
+    titel: "Deine Zusage ist aufgehoben",
+    text: `${k.baustelle} · ${tagDe(k.tagIso)}: Abwesenheit (${k.grund}) — du musst diese Schicht nicht antreten. Die Einsatzleitung plant neu.`,
+    ziel: { view: "plan" },
   };
 }

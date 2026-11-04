@@ -139,6 +139,19 @@
       "trigger:push_subscriptions.trg_99_audit",
       "trigger:push_subscriptions.trg_99_audit_aenderung",
       "trigger:rechte_katalog.trg_99_audit"
+    ],
+    "20261103176500": [
+      "funktion:bestaetigungen_abweichende_gruppen(p_conf jsonb, p_conf2 jsonb)",
+      "funktion:kv_lese_form_berechnen(p_domaene text, p_spec jsonb, p_j jsonb)",
+      "funktion:kv_spiegel_teile(p_text text, p_spec jsonb)",
+      "funktion:uebernahme_bestaetigungen_aenderungen()",
+      "koerper:bestaetigungen_abweichende_gruppen(p_conf jsonb, p_conf2 jsonb)",
+      "koerper:kv4_spiegeln(p_domaene text, p_tabelle text, p_spec jsonb, p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kv_lese_form_berechnen(p_domaene text, p_spec jsonb, p_j jsonb)",
+      "koerper:kv_lese_form_trg()",
+      "koerper:kv_spiegel_teile(p_text text, p_spec jsonb)",
+      "koerper:kvs_bestaetigungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:uebernahme_bestaetigungen_aenderungen()"
     ]
   }
 }

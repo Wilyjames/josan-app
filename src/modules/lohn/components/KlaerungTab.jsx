@@ -33,7 +33,7 @@ import {
 
 // La clé Schicht d'un candidat = son futur libellé de cas : un cas déjà
 // ouvert ne se repropose pas.
-const schichtLabel = (k) => `${k.baustelle || "—"} · ${k.datum}`;
+const schichtLabel = (k) => `${k.baustelle || "—"} · ${k.datum}`;   // la CLÉ garde l'ISO (cas déjà ouverts) ; l'AFFICHAGE dit TT.MM.JJJJ (04.11.2026 · AUD-D16-G5-007)
 
 // 06.09.2026 — LE JETON D'UN STATUT PORTAIT UNE COULEUR QUI N'EXISTE PAS.
 // La feuille connaît `.wchip.red`, `.amber`, `.blue`, `.green`, `.gold` et
@@ -233,7 +233,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length})</div>
               {kandidaten.map((k, i) => (
                 <div key={i} className="rowbtns klr-kandidat">
-                  <span className="fns"><b>{k.name}</b> · {k.datum}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
+                  <span className="fns"><b>{k.name}</b> · {k.datumUnlesbar ? k.datum : berlinDatum(k.datum)}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
                   <span className="grow" />
                   {darfSchreibenLohn && <button className="btn-mini" onClick={() =>
                     anlegen({ name: k.name, schicht: schichtLabel(k), grund: k.grund })}>

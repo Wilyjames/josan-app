@@ -51,7 +51,7 @@ export function useMinutenTakt() {
   return minute;
 }
 
-export function useBestaetigung(week, name, { onLegacy } = {}) {
+export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
   const tag = (week && week.tag) || null;
   const minute = useMinutenTakt();
   const q = useQuery({
@@ -65,6 +65,11 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
   // du DERNIER rendu, même si le useMemo ci-dessous n'est pas recréé.
   const onLegacyRef = useRef(onLegacy);
   useEffect(() => { onLegacyRef.current = onLegacy; });
+  // 04.11.2026 · AUD-D06-G2-007 — une Schicht couverte par une absence ACCORDÉE
+  // (Urlaub, Krank) n'est plus « fällig » : « 1 Schicht wartet auf deine
+  // Bestätigung » ne se dit pas à un homme en congé. `ausser(e)` vient de
+  // l'écran (le jour d'absence qu'il montre déjà).
+  const faelligOhne = (liste) => (typeof ausser === "function" ? liste.filter((e) => !ausser(e)) : liste);
 
   const statusMap = useMemo(
     () => wochenStatus(week, daten.conf, daten.conf2),
@@ -104,7 +109,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       if (!name || !tag) return 0;
       // Le même juge que le compteur du bouton (`faellige` ci-dessous) : sans
       // ça la barre annonce (2) et l'acte n'en confirme aucune.
-      const faellige = faelligeVon(week, name, statusMap)
+      const faellige = faelligOhne(faelligeVon(week, name, statusMap))
         // 477 : l'identifiant effectif voyage, pour solder les cloches.
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
       if (!faellige.length) return 0;
@@ -128,7 +133,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
       // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
       // i18n, et la langue peut changer sans invalider ce useMemo.
-      faellige: name ? faelligeVon(week, name, statusMap) : [],
+      faellige: name ? faelligOhne(faelligeVon(week, name, statusMap)) : [],
       nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],

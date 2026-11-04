@@ -59,6 +59,13 @@ export function liesZeileFuer(key) {
   try { return d && liesZeile(d) ? d : null; } catch { return null; }
 }
 
+// 04.11.2026 · AUD-D20-G5-002 (Business-Audit) — « nicht_angemeldet » et « aus » sont des réponses de DOMAINE (migration
+// 20261101570000 l.217-218 : elles ne dépendent pas de la clef). Relevé staging : la porte était redemandée pour CHAQUE clef
+// `chat:konv:…` (26 allers au premier ouvert du Chat), chacun suivi du blob. Le domaine refusé se repose LIES_ZEILE_RUHE_MS :
+// ses clefs lisent le blob directement (le chemin d'aujourd'hui), puis la porte est redemandée. Les réponses de CLEF (fehlt,
+// form, verweigert, abweichung, demo) ne font rien reposer.
+export const LIES_ZEILE_RUHE_MS = 5 * 60 * 1000;
+const DOMAENE_GRUENDE = new Set(["nicht_angemeldet", "aus"]);
 const TUER_FEHLT = (e) => { const c = String((e && e.code) || ""); return c === "PGRST202" || c === "42883"; };
 const abgebrochen = (sig) => !!(sig && sig.aborted);
 
@@ -70,7 +77,9 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
   const get0 = speicher.get, viele0 = speicher.getViele;
   const messung = { tuer: 0, zeilen: 0, blob: 0, fehler: 0, gruende: {} };
   let tuerFehlt = false;
-  const kandidat = (k) => !tuerFehlt && typeof k === "string" && !eigen(k) && !!liesZeileFuer(k);
+  const ruht = new Map();   // AUD-D20-G5-002 : domaine → instant du refus de domaine
+  const ruhtNoch = (d) => { const ab = ruht.get(d); if (ab == null) return false; if (Date.now() - ab <= LIES_ZEILE_RUHE_MS) return true; ruht.delete(d); return false; };
+  const kandidat = (k) => { if (tuerFehlt || typeof k !== "string" || eigen(k)) return false; const d = liesZeileFuer(k); return !!d && !ruhtNoch(d); };
   async function lesen(keys, sig) {
     messung.tuer += 1;
     let q = rpc("kv_zeilen_lesen", { p_keys: keys });
@@ -90,6 +99,7 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
       } else {
         messung.blob += 1;
         const g = String(z.grund || "blob");
+        if (DOMAENE_GRUENDE.has(g)) { const d = liesZeileDomaene(z.key); if (d) ruht.set(d, Date.now()); }
         messung.gruende[g] = (messung.gruende[g] || 0) + 1;
       }
     }

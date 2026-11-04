@@ -163,10 +163,11 @@ describe("format · Unterkunft ▸ Übersicht — (d) ni px ni couleur dans le J
 });
 
 describe("format · Unterkunft ▸ Übersicht — (e) une ligne d'alerte, trois colonnes", () => {
+  // 04.11.2026 · AUD-D12-005 : le mois de l'échéance s'affiche MM.JJJJ (PROMPT §5.3).
   it("chip en colonne fixe · nom en gras · détail qui replie · valeur à droite", () => {
     const html = schirm();
     expect(html, "la ligne d'échéance n'a pas ses trois colonnes").toMatch(
-      /<span class="w150"><span class="wchip red">Überfällig<\/span><\/span><span class="grow"><b>FORMAT-HAUS-EINS<\/b> <span class="fns">2026-08<\/span><\/span><span class="mono b">2300,00 € offen<\/span>/);
+      /<span class="w150"><span class="wchip red">Überfällig<\/span><\/span><span class="grow"><b>FORMAT-HAUS-EINS<\/b> <span class="fns">08.2026<\/span><\/span><span class="mono b">2300,00 € offen<\/span>/);
   });
 
   it("l'économie quitte la phrase et devient la valeur de droite, en tabular", () => {

@@ -1483,7 +1483,7 @@ export function maFgStatusAm({ fahrgemeinschaften = [], vorschlaege = [],
 //  §19.4 — LA STATISTIK du module : proposées, validées, véhicules évités,
 //  km/L/€ estimés ET confirmés, occupation moyenne, refus par motif.
 // ------------------------------------------------------------
-export function fgStatistik(fahrgemeinschaften = [], vorschlaege = []) {
+export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = null) {
   const R2_ = (x) => Math.round((x || 0) * 100) / 100;
   const st = { vorgeschlagen: (vorschlaege || []).length
       + (fahrgemeinschaften || []).filter((f) => f && f.quelleVorschlagId).length,
@@ -1522,7 +1522,41 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = []) {
     if (fg.status === "Problem") st.problem++;
   }
   st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
+  // ============================================================
+  //  04.11.2026 · AUD-D13-003 — LES LITRES DE L'ÉCRAN SUIVENT LA RÈGLE DE
+  //  L'ÉCRAN. `liter`/`betrag` sont figés à la création de chaque trajet avec
+  //  la règle DU MOMENT ; la tuile additionnait ces valeurs figées sous la
+  //  règle COURANTE affichée juste dessous (« 383 km · 26,1 L » sous
+  //  « Verbrauch: 8,5 L/100 » : 32,6 L attendus). Avec `regeln`, la somme se
+  //  recompose depuis les km et la règle affichée, ARRONDIE UNE FOIS (le Q25
+  //  « l'écran se recompose toujours ») ; sans elle, la lecture d'avant.
+  // ============================================================
+  if (regeln) {
+    const R = fgRegelnMitStandard(regeln);
+    for (const t of [st.geschaetzt, st.bestaetigtReal]) {
+      t.liter = R1(t.km * (+R.verbrauchL100 || 0) / 100);
+      t.betrag = R2(t.liter * (+R.kraftstoffPreis || 0));
+    }
+  }
   return st;
+}
+
+/** 04.11.2026 · AUD-D13-002 — la période que la Statistik regarde : le « Tag »
+ *  choisi (défaut), sa semaine ISO (lundi → dimanche) ou « gesamt ». La tuile
+ *  affichait « TAG Mi., 04.11.2026 » et additionnait TOUS les jours. */
+export const FG_ZEITRAEUME = ["tag", "woche", "gesamt"];
+export function fgImZeitraum(liste = [], datum = "", zeitraum = "tag") {
+  const arr = (liste || []).filter(Boolean);
+  const t = String(datum || "").slice(0, 10);
+  if (zeitraum === "gesamt" || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return arr;
+  if (zeitraum === "woche") {
+    const d = new Date(`${t}T12:00:00Z`);
+    const mo = new Date(d); mo.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    const so = new Date(mo); so.setUTCDate(mo.getUTCDate() + 6);
+    const von = mo.toISOString().slice(0, 10), bis = so.toISOString().slice(0, 10);
+    return arr.filter((x) => { const k = String(x.datum || "").slice(0, 10); return k >= von && k <= bis; });
+  }
+  return arr.filter((x) => String(x.datum || "").slice(0, 10) === t);
 }
 
 // ------------------------------------------------------------
@@ -1613,4 +1647,14 @@ export function planEintraegeAm(weeks, datumIso) {
     out.push({ name: e.name, maId: e.maId || null, baustelle: e.baustelle || "", status: e.status || "" });
   }
   return out;
+}
+
+/** 04.11.2026 · AUD-D13-001 — « durchgeführt » se constate le jour même ou
+ *  après (Europe/Berlin), jamais avant : une Fahrt future n'a pas eu lieu.
+ *  `heute` : le jour de Berlin (AAAA-MM-JJ). Rend le motif, ou null. */
+export function fgDurchfuehrungFehler(fg, heute) {
+  const d = String((fg && fg.datum) || "").slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d) && /^\d{4}-\d{2}-\d{2}$/.test(String(heute || "")) && d > heute)
+    return "Eine Fahrt in der Zukunft kann nicht als durchgeführt markiert werden.";
+  return null;
 }

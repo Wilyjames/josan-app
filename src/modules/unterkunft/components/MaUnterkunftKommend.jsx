@@ -12,7 +12,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../repository.js";
-import { maUnterkunftAm, kommendeAufenthalte } from "../logic.js";
+import { maUnterkunftAm, kommendeAufenthalte, datumDe } from "../logic.js";   // 04.11.2026 · AUD-D12-012 : TT.MM.JJJJ côté salarié
 
 const lies = () => unterkunftRepository.liste();
 
@@ -45,7 +45,7 @@ export function MaUnterkunftKommendListe({ unterkuenfte = [], maId = "", name = 
       {liste.map(({ unterkunft: u, belegung: b }) => (
         <div key={`${u.id}:${b.id || b.von}`} className="uk-fakten" data-anker="ma-unterkunft-kommend.eintrag">
           <span>🏠 {u.name}</span>
-          <span>📆 {b.von} → {b.bis || tt("offen")}</span>
+          <span>📆 {datumDe(b.von)} → {b.bis ? datumDe(b.bis) : tt("offen")}</span>
           {u.adresse ? <span>📍 {u.adresse}</span> : null}
           {u.kontakt ? <span>☎ {u.kontakt}</span> : null}
         </div>))}

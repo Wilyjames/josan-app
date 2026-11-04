@@ -67,7 +67,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   const tage = new Set(tageDerPeriode(periode, anker));
   const drin = (iso) => tage.has(String(iso || "").slice(0, 10));
   const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
-  const ganzeMonate = periode === "monat" || periode === "jahr";
+  const ganzeMonate = periode === "monat" || periode === "quartal" || periode === "jahr";   // 04.11.2026 · AUD-D17-004
 
   const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker) }).summe) : 0;
 

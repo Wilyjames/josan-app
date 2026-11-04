@@ -173,6 +173,14 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       abwesend: abwesendTage.length > 0,
       abwesendTage,
       schichten,
+      // 04.11.2026 · AUD-D16-G5-015 : une absence du mois que la grille ne paie
+      // PAS (katJe.bezahlt === false) chez un homme SANS Vertragsart. Mesuré au
+      // staging : « 🤒 1 KRANK · 0,00 € », sans un mot. Le montant ne change pas
+      // (vertrag.js#absenzBezahlt : sans contrat, Krank n'est pas payé — Wortlaut
+      // 64) ; ce qui manque, c'est de DIRE que la fiche n'a pas de contrat.
+      vertragFehlt: !String(ma.vertrag || "").trim(),
+      unbezahlteAbwesenheit: Object.values(r.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0)
+        .map((k) => k.kuerzel || ""),
     };
   });
 }
@@ -342,6 +350,14 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
         // fait que constater qu'elle n'est pas arrivée.
         { view: "fuel" });
 
+    // AUD-D16-G5-015 (04.11.2026) — Vertragsart fehlt : Krank/UP restent
+    // impayés par la grille, et l'écran ne le disait pas. « mittel » : se lit,
+    // ne bloque pas la clôture (aucun euro n'est faux selon la règle en vigueur).
+    if (z.vertragFehlt && (z.unbezahlteAbwesenheit || []).length)
+      add(z, "vertrag_fehlt", "mittel",
+        `Vertragsart fehlt — ${[...new Set(z.unbezahlteAbwesenheit)].join(", ")} unbezahlt (kein Vertrag hinterlegt)`,
+        { view: "loehne", name: clean(z.name), grund: "vertrag" });   // la Vertragsart se règle aux Stundenlöhne (Bloc 12), comme ⑨
+
     // ⑨ dépassement du contrat
     if (+z.vertragStunden > 0 && +z.stunden > +z.vertragStunden)
       add(z, "vertrag_ueberschritten", "mittel",
@@ -481,6 +497,7 @@ export const PRUEF_URSACHE = Object.freeze({
   zuschlag_ungewoehnlich: { satz: "Zuschläge ungewöhnlich hoch", verantwortlich: ["lohn"] },
   azk_abweichung: { satz: "AZK weicht deutlich ab", verantwortlich: ["lohn", "verwaltung"] },
   vertrag_ueberschritten: { satz: "Über dem Vertrag", verantwortlich: ["lohn", "chefin"] },
+  vertrag_fehlt: { satz: "Vertragsart fehlt — Abwesenheit unbezahlt", verantwortlich: ["verwaltung", "lohn"] },   // AUD-D16-G5-015
   vorschuss_offen: { satz: "Vorschuss noch offen", verantwortlich: ["lohn"] },
   kraftstoff_abzug_offen: { satz: "Kraftstoff-Abzug wartet auf Entscheidung", verantwortlich: ["kraftstoff", "lohn"] },
   // Clause 419 ④ (07.10.2026) : la semaine payee au-dela du seuil sur son

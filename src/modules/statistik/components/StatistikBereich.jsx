@@ -216,6 +216,7 @@ function verschiebe(anker, periode, richtung) {
     // ============================================================
     d.setDate(1);
     d.setMonth(d.getMonth() + richtung);
+  } else if (periode === "quartal") { d.setDate(1); d.setMonth(d.getMonth() + 3 * richtung);   // 04.11.2026 · AUD-D17-004 : un pas de Quartal = trois mois, même garde du 31
   } else {
     // Même piège, un cran plus haut : le 29 février d'une année bissextile
     // devient le 1er mars l'année suivante. L'ancre ne nomme qu'une année.
@@ -446,7 +447,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
       // Même fonction, même autorité — mais elle vit désormais des DEUX côtés.
       const { auswirkungen, ergebnis } = await kostenZuordnen({
         kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole, datum: kp.datum,
-        kategorie: kp.kategorie || null });
+        kategorie: kp.kategorie || null, vorschlagBaustelle: (kp.vorschlag && kp.vorschlag.baustelle) || null });   // AUD-D17-003
       const r = auswirkungen.find((a) => a.was === "rentabilitaet");
       // Le `Zurücksetzen` n'a pas de RPC serveur : sous bascule tables, le
       // serveur garde la décision que l'app vient de défaire. On le DIT à
@@ -1175,6 +1176,7 @@ export function RentabilitaetTab({ ctx, goto }) {
     if (periode === "woche") { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
       const s = new Date(m); s.setDate(m.getDate() + 6); return { von: iso(m), bis: iso(s) }; }
     if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
+    if (periode === "quartal") { const q0 = Math.floor(d.getMonth() / 3) * 3; return { von: iso(new Date(d.getFullYear(), q0, 1)), bis: iso(new Date(d.getFullYear(), q0 + 3, 0)) }; }   // AUD-D17-004
     return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
   };
   // 27.10.2026 — Inhaber-QCM « Verdienst € je Person nur master / chefin /
@@ -1763,7 +1765,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                     const w = wirkungFuer(k, modell);
                     const m = wirkungMeta(w);
                     if (w === "aufteilen" && Array.isArray(k.aufteilung) && k.aufteilung.length)
-                      return <span>{m.ic} {k.aufteilung.map((a) => `${a.baustelle} ${a.prozent}%`).join(" · ")}</span>;
+                      return <span>{m.ic} {k.aufteilung.map((a) => `${a.baustelle} ${prozent(a.prozent)}`).join(" · ")}</span>;   /* 04.11.2026 · AUD-D17-006 : « 18,9 % », plus « 18.8867% » */
                     if (w === "direkt") return <span>🎯 {k.baustelle || k.zielAnr || tt("Baustelle fehlt")}</span>;
                     return <span>{m.ic} {tt(m.label)}</span>;
                   })()}

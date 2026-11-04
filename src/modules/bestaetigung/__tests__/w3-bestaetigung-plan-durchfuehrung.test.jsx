@@ -103,7 +103,8 @@ describe("W3 · Disposition — le board ne compte que des salariés, et ne rela
   it("⑥ la semaine à venir non envoyée n'est pas « freigegeben » ; le board relance par ce juge", () => {
     const w = { tag: "02.11-08.11.26", monday: "2026-11-01T23:00:00.000Z" };
     expect(schichtFreigegeben({ ...w, name: "Anna Muster", waState: {}, heute: "2026-10-27" })).toBe(false);
-    expect(BOARD).toMatch(/const zuErinnern = ub\.zeilen\.filter\(\(z\) => z\.wartend > 0 && frei\(z\.name\)\)/);
+    // 04.11.2026 · AUD-D05-G2-008 : le même juge, plus « une absence accordée n'attend pas de réponse ».
+    expect(BOARD).toMatch(/const zuErinnern = ub\.zeilen\.filter\(\(z\) => z\.wartend > 0 && nochWartend\(z\)\.length > 0 && frei\(z\.name\)\)/);
     expect(BOARD).toMatch(/\{z\.wartend > 0 && \(!frei\(z\.name\) \? <span[^>]*ub-erst-senden/);
   });
   it("⑦ une semaine sans Schicht ne se dit pas « tout confirmé »", () => {

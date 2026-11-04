@@ -11,7 +11,7 @@ import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecI
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
-import { euro, euroOderStrich } from "../../../lib/format.js";
+import { euroTausend as euro, euroOderStrich } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { C } from "../../../styles.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
 // très important, on doit demander si elle est sûre ET dire que c'est
@@ -26,7 +26,7 @@ import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stunden
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
   geschlosseneMonate } from "../logic.js";
-import { monthLabel } from "../../../lib/dates.js";
+import { monthLabel, heuteIso, berlinDatum } from "../../../lib/dates.js"; import { monatLaeuftNoch, abschliessbarAb } from "../logic.js";   // AUD-D16-G5-002
 
 // 16.10.2026 · BUGS-947 S089-2 — le format des heures vit en logique pure
 // (`stundenText`) : il se trompait d'une heure entiere dans le negatif, et un
@@ -172,6 +172,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   //  ouverts. Sans `eingabe`, `frage()` rend un BOOLÉEN — d'où `if (!ja)`.
   // ============================================================
   const schliessen = async (erzwungen) => {
+    if (monatLaeuftNoch(monat, heuteIso())) { toast && toast(`${tt("Monat schließen")} — ${tt("erst nach dem Monatsende möglich")}`, "err"); return; }   // AUD-D16-G5-002 : la porte du geste, pas seulement le bouton
     const offen = (pruefung && pruefung.offenGesamt) || 0;
     const ja = await frage({
       titel: `${tt("Monat")} ${monatLabel} ${tt("endgültig schließen?")}`,
@@ -310,7 +311,15 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 </div>
               );
             })}
-            {darfSchliessen && !nurZustand && (
+            {/* 04.11.2026 · AUD-D16-G5-002 — Wortlaut (156) : la clôture suit le mois
+                calendaire. Avant son dernier jour, ni « Monat schließen » ni « Trotzdem
+                schließen » : on dit à partir de quand. */}
+            {darfSchliessen && !nurZustand && monatLaeuftNoch(monat, heuteIso()) && (
+              <div className="hint" data-anker="lohn-abschluss-monatsende" style={{ marginTop: 10 }}>
+                🔒 {tt("Monat schließen")} — {tt("erst nach dem Monatsende möglich")} ({tt("ab")} {berlinDatum(abschliessbarAb(monat))})
+              </div>
+            )}
+            {darfSchliessen && !nurZustand && !monatLaeuftNoch(monat, heuteIso()) && (
               <div className="kf-beleg-row" style={{ marginTop: 10 }}>
                 {pruefung && pruefung.bereit
                   ? <button className="btn-prim" disabled={busy} data-anker="lohn-abschluss-schliessen" onClick={() => schliessen(false)}>
