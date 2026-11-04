@@ -27,6 +27,22 @@
       "koerper:audit_b_plan_woche_eine_spalte(p_tag text, p_woche jsonb, p_gelesen jsonb)",
       "koerper:audit_b_plan_woche_familie_fehlt(p_vor jsonb, p_nach jsonb)",
       "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)"
+    ],
+    "20261104120100": [
+      "constraint:audit_b_konv_woche_tag_alt.audit_b_konv_woche_tag_alt_pkey",
+      "constraint:konversationen.konversationen_woche_tag_form",
+      "funktion:audit_b_woche_tag_aus_slug(p text)",
+      "index:audit_b_konv_woche_tag_alt_pkey",
+      "koerper:audit_b_woche_tag_aus_slug(p text)",
+      "koerper:uebernahme_chat_notif_dateien()",
+      "recht:audit_b_konv_woche_tag_alt anon",
+      "recht:audit_b_konv_woche_tag_alt authenticated",
+      "recht:audit_b_konv_woche_tag_alt service_role",
+      "spalte:audit_b_konv_woche_tag_alt.alt",
+      "spalte:audit_b_konv_woche_tag_alt.am",
+      "spalte:audit_b_konv_woche_tag_alt.id",
+      "spalte:audit_b_konv_woche_tag_alt.neu",
+      "tabelle:audit_b_konv_woche_tag_alt"
     ]
   }
 }
