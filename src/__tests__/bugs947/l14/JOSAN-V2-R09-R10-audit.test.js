@@ -39,9 +39,17 @@ const erfassen = () => REG.erfassen({
   titel: "GSM-R-Gerat fehlte bei der Kontrolle", jetzt: T(1),
 });
 
+// AUD-D15-002 (04.11.2026) : la clôture attend les étapes R13 (Bewertung, Sofortmaßnahme, cinq Warum) —
+// les dossiers que ce banc mène à la clôture les portent ; ce qu'il mesure (réouverture, refus) ne change pas.
+async function sechsSchritte(id, jetzt) {
+  await REG.bewerten({ id, schwere: "gering", wesentlich: false, jetzt });
+  await REG.sofortmassnahme({ id, text: "Sofort gesichert", jetzt });
+  await REG.ursacheFesthalten({ id, warum: ["W1", "W2", "W3", "W4", "W5"], ergebnis: "Ursache", jetzt });
+}
 /** Un dossier mene jusqu'a la cloture. */
 async function bisGeschlossen() {
   const { nichtkonformitaet: n } = await erfassen();
+  await sechsSchritte(n.id, T(1));
   const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "Gerat nachgeliefert",
     verantwortlich: "Theo Muster", frist: "2026-10-10", jetzt: T(2) });
   await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(3) });
@@ -192,6 +200,7 @@ describe("S040-1 — un dossier CLOS ne se laisse plus modifier", () => {
 
   it("la correction declaree est refusee", async () => {
     const { nichtkonformitaet: n } = await erfassen();
+    await sechsSchritte(n.id, T(1));
     const m1 = await REG.massnahmeHinzufuegen({ id: n.id, text: "Eins",
       verantwortlich: "Theo Muster", frist: "2026-10-10", jetzt: T(2) });
     const m2 = await REG.massnahmeHinzufuegen({ id: n.id, text: "Zwei",
