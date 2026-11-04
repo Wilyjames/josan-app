@@ -1289,7 +1289,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       if (!beweisTraegtSeinGeste(c.beweis)) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     }
     expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
-  });
+  }, 120000);   // train 5 : relit chaque preuve du LAUF 4 à sa ligne, > 20 s sous la suite
 
   it("GARDE — vérifier un vert ne RELIT pas son fichier : le coût suit les fichiers, pas les cellules", () => {
     // 13.10.2026, K12 — LE DÉFAUT QUE CE GARDE EMPÊCHE DE ROUVRIR. L'essai
