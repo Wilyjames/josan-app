@@ -75,9 +75,6 @@ const quelle = (q) => (q ? tt(QUELLE_WORT[q] || QUELLE_WORT.plan) : tt(QUELLE_UN
  *  @param {((code:string)=>void)|null} p.onSchrittAusfuehren
  *  @param {((code:string)=>void)|null} p.onSchrittZurueckziehen
  */
-// AUD-D06-G2-006 (04.11.2026) : la date du dossier est ISO (clef de la chaîne) ; l'écran la dit en allemand.
-const datumAnzeige = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; };
-
 export default function ErsatzVorbereiten({
   kontext = null, vorschau = null, kandidaten = null, kette = null, dossier = null,
   onErsatzWaehlen = null, onStart = null, onJa = null,
@@ -345,3 +342,5 @@ export default function ErsatzVorbereiten({
         </div>)}
     </div>);
 }
+// AUD-D06-G2-006 (04.11.2026) : la date du dossier est ISO (clef de la chaîne) ; l'écran la dit en allemand. EN FIN DE FICHIER : les lignes du haut sont citées par numéro (ANKER-LECTEUR-KONTROLLE, :193).
+function datumAnzeige(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; }

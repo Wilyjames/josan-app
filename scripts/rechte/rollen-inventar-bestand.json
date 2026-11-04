@@ -6,7 +6,7 @@
   "tor": 45,
   "admin_fest": 14,
   "empfaenger": 61,
-  "kein_recht": 20,
+  "kein_recht": 21,
   "standardliste": 29,
   "zuordnung": 19
  },
@@ -2193,6 +2193,16 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "Werteliste der Abteilungen (Empfänger wählbar), kein Zugang"
+  },
+  {
+   "sig": "sql:funktion:audit_b_plan_woche_familie_fehlt#v_fam := v_fam || array['material'];#1",
+   "art": "sql",
+   "ort": "sql:funktion:audit_b_plan_woche_familie_fehlt(p_vor jsonb, p_nach jsonb):25",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "notiz": "AUD-BACK-G6-002 suite (20261104120000) : « material » est ici une FAMILLE de colonnes du plan (plan_spalten_rechte), pas un rôle ; le droit vient de plan_spalten_rechte / trg_00_spalten_check"
   }
  ],
  "nachtraege": [
@@ -2207,6 +2217,12 @@
    "basis": "ext/train-r363.4s @ deea68a79",
    "stellen": 3,
    "grund": "K3-TRAIN-2 6536781030, ENTSCHIEDEN Leitstand-3 6536798706 (Adressierung → Bestand, nichts gelockert)"
+  },
+  {
+   "am": "2026-11-04",
+   "basis": "audit/integration-20261104 (train 8)",
+   "stellen": 1,
+   "grund": "AUD-BACK-G6-002 : famille de colonnes « material » dans audit_b_plan_woche_familie_fehlt — pas une Berechtigung (kein_recht)"
   }
  ]
 }
