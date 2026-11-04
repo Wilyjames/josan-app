@@ -14,7 +14,7 @@
 // ============================================================
 export const SCROLL_FEIN_CSS = `
 .content .sec-b:has(>.kf-item){max-height:none;overflow:visible}
-.pa2-koerper>.pa2-filter,.pa2-koerper .pa2-filter{position:sticky;top:0;z-index:1;margin:0;padding:var(--sp-1) 0 var(--sp-2);background:var(--flaeche)}
+.pa2-koerper .pa2-filter,.pa2-koerper [data-anker="planung.tag-vorschlagen"]{position:sticky;top:0;z-index:1;margin:0;padding:var(--sp-2) 0;background:var(--flaeche);box-shadow:0 1px 0 var(--linie)}
 .kf-liste>.linkbtn{display:flex;align-items:center;gap:var(--sp-1);width:100%;justify-content:flex-start;text-align:left;padding:var(--sp-2) var(--sp-2);border-radius:var(--r-s)}
 .kf-liste>.linkbtn:hover{background:var(--akzent-weich)}
 
