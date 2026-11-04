@@ -192,9 +192,12 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect((await alsMa("select public.app_state_lesbar('state:material') as l"))[0].l, "die Projektion ist wieder da").toBe(false);
   });
 
-  it("⑧ 20261031127000 : chat:konv:* liest der MA auch ohne Beteiligung (C1.b, wie am 27.10.)", async () => {
+  it("⑧ 20261031127000 : chat:konv:* nicht mehr verborgen (C1.b) — unter S1 EIN liest der MA nur seine Fäden", async () => {
     expect((await alsMa("select public.app_state_ma_verborgen('chat:konv:fremd_k1r27') as v"))[0].v).toBe(false);
-    expect((await alsMa("select public.app_state_lesbar('chat:konv:fremd_k1r27') as l"))[0].l).toBe(true);
+    // S1 (03.11.2026, 20261103180290 EIN, brief S1 validé par le coordinateur) : 127000 ne cache plus le fil
+    // (ma_verborgen = false, ci-dessus), mais la liste blanche du MA exige la participation — un fil
+    // EXISTANT d'autrui est refusé (un fil neuf, absent, reste ouvert).
+    expect((await alsMa("select public.app_state_lesbar('chat:konv:fremd_k1r27') as l"))[0].l).toBe(false);
   });
 
   it("⑨ nach dem Lauf eine Zeile weniger geändert als gezählt → Exit 2 mit dem Rückweg ; der Rückweg gibt genau heute", async () => {

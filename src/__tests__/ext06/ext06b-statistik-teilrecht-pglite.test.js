@@ -137,7 +137,9 @@ describe("state:statistik — les gestes réels, les seize profils", () => {
     for (const g of GESTEN.filter((x) => x.einstellungen)) {
       expect(SECHZEHN.filter((p) => urteil.neu[g.name][p].ok), g.name).toEqual(KOSTEN);
       for (const p of SECHZEHN.filter((x) => !KOSTEN.includes(x)))
-        expect(urteil.neu[g.name][p], `${g.name} · ${p}`).toEqual({ ok: false, code: "42501" });
+        // S1 (03.11.2026, 20261103180290 EIN) : le Mitarbeiter ne LIT plus la clé (hors liste blanche) — son
+        // UPDATE ne trouve aucune ligne (0ROWS) au lieu d'être refusé par la policy : refus dans les deux cas.
+        expect(urteil.neu[g.name][p], `${g.name} · ${p}`).toEqual({ ok: false, code: p === "anna" ? expect.stringMatching(/^(42501|0ROWS)$/) : "42501" });
     }
   });
   it("③ ROUGE sans les lignes Teilrecht : qm, lohn et verwaltung réécrivent les réglages", () => {

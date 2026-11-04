@@ -236,10 +236,13 @@ describe("r35 · MA nur eigene Zeilen — Lesen", () => {
   // K1-RECHTE-27 (30.10.2026) : C1.b « retire » (Inhaber, QCM 30.10. ; Koordinator #43 6527959803) —
   // 20261031127000 nimmt die Beteiligungs-Prüfung zurück : chat:konv:* liest der MA wie am 27.10.
   // (KONV nennt weiter, wo er beteiligt ist ; gelesen wird jetzt jeder Faden).
-  it("④ chat:konv : seit C1.b (20261031127000) lesbar wie am 27.10., auch ohne Beteiligung", async () => {
-    for (const k of Object.keys(KONV)) {
+  // S1 (03.11.2026, 20261103180290 EIN, Auftrag Inhaber) : la session MA ne lit plus que les fils
+  // dont elle est participante — C1.b (lecture sans participation) ne vaut plus que sans EIN.
+  it("④ chat:konv : sans S1 EIN lisible comme le 27.10. (C1.b) ; avec EIN seulement les siens", async () => {
+    const ein = (await A.q("select lesen_scharf from public.app_state_ma_schalter"))[0]?.lesen_scharf === true;
+    for (const [k, beteiligt] of Object.entries(KONV)) {
       const n = await A.als(MA1, () => A.q("select count(*)::int n from public.app_state where key = $1", [k]));
-      expect([k, n[0].n]).toEqual([k, 1]);
+      expect([k, n[0].n]).toEqual([k, !ein || beteiligt ? 1 : 0]);
     }
   });
 

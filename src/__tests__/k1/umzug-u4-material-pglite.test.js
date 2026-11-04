@@ -165,6 +165,9 @@ beforeAll(async () => {
     [t({ mitarbeiter: [{ id: "ma-berta", name: "Berta Muster", email: "berta@u4.test" }] })]);
   await admin("insert into public.app_config (key, value) values ('kv_spiegel', '{\"material\":\"an\"}'::jsonb) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value");
   await admin("insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing");
+  // S1 (03.11.2026, 20261103180290 EIN) : le journal comme en PRODUCTION (read_from.verlauf = 'tables', porte
+  // verlauf_anhaengen) — sous EIN le KV state:eventlog n'est plus lisible, donc plus écrivable, sans le menu Verlauf.
+  await admin(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"verlauf":"tables"}'::jsonb where key = 'read_from'`);
   await admin("insert into public.app_state (key, value, version) values ($1, $2, 7) on conflict (key) do update set value = excluded.value, version = 7", [KEY, t(START())]);
   await admin("insert into public.app_state (key, value, version) values ($1, $2, 3) on conflict (key) do update set value = excluded.value, version = 3", [ANDERE, t(NOTATION())]);
   const { sqlFuer } = await import("../../../scripts/w4/lese-schalter.mjs");
@@ -299,9 +302,9 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
   /** Zwei Lager-Geräte, beide lesen denselben Stand ; danach schreibt erst A, dann B auf SEINEM alten Stand. */
   async function zweiGeraete() {
     lsMaps.clear();
-    const B = await lena(); B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    const B = await lena(); B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables", verlauf: "tables" });
     await B.S.sGet(KEY, null);
-    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables", verlauf: "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
     return { A, B };
@@ -343,7 +346,7 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
     const alt = START(); delete alt.verbrauch; delete alt.nichtErhalten; delete alt.qrEinzelKategorien;
     await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [t(alt), KEY]);
     lsMaps.clear();
-    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables", verlauf: "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
     await A.M.qrEinzelKategorieSetzen("Signale", true, "Mona Lager");
@@ -423,7 +426,7 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
 
   it("(i) Entfernen (bewegungLoeschen, Regel-Teil) : der heutige Weg, die Einheit ist am Server weg", async () => {
     await zuruecksetzen(); lsMaps.clear();
-    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables", verlauf: "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
     const r = await versuch(() => A.M.bewegungLoeschen("b-berta-sh2", "Mona Lager", "Fehlbuchung (Bank)"));
@@ -436,7 +439,7 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
   it("(j) MA-Konto (Teilsicht) bei EIN : die Rückgabe geht wie heute über die enge Tür, nie über kv_zeilen_setzen ; sie steht in der Prüfung", async () => {
     await zuruecksetzen(); lsMaps.clear();
     const B = await geraet(BERTA_U, { name: "Berta Muster", drole: "mitarbeiter" });
-    B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables", verlauf: "tables" });
     await B.S.sGet(KEY, null);
     G.protokoll.length = 0;
     let fehler = null, neu = null;

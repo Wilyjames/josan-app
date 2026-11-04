@@ -246,11 +246,17 @@ describe("R3.5.5 B1 · ③ sonde de mutation", () => {
       ohne = { mitarbeiter: {} };
       for (const [art, key] of Object.entries(ARTEN)) ohne.mitarbeiter[art] = await urteil(KONTO.mitarbeiter, key);
     } finally { await spielen(db, NEU); }
+    // S1 (03.11.2026, 20261103180290 EIN) : les fichiers d'AUTRUI ne sont plus lisibles par la
+    // session MA (liste blanche : « eigene_datei »), donc plus inscriptibles — app_state_schreibbar
+    // ferme déjà normal/demo.aendern ; restent à la garde propre du bucket (kv_dateien_ma_urteil)
+    // les photos (foto:*, lisibles par tous) et SA fiche de paie (lisible, pas inscriptible).
+    // Sans EIN : les 7 cases de B1.
+    const ein = (await db.query("select lesen_scharf from public.app_state_ma_schalter")).rows[0]?.lesen_scharf === true;
     expect(abweichungen(ohne, "mitarbeiter")).toEqual([
-      "normal.aendern: kv=0 objekt=1", "lohn.aendern: kv=0 objekt=1",
+      ...(ein ? [] : ["normal.aendern: kv=0 objekt=1"]), "lohn.aendern: kv=0 objekt=1",
       "foto.einfuegen: kv=0 objekt=1", "foto.aendern: kv=0 objekt=1",
       "foto_d.einfuegen: kv=0 objekt=1", "foto_d.aendern: kv=0 objekt=1",
-      "demo.aendern: kv=0 objekt=1",
+      ...(ein ? [] : ["demo.aendern: kv=0 objekt=1"]),
     ]);
   });
   // la migration rejouée : la règle est revenue, les 16 rôles concordent de nouveau

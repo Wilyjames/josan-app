@@ -591,7 +591,10 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     expect(zu.length, "mindestens eine Quelle ist dem MA verborgen").toBeGreaterThan(0);
     for (const d of zu) expect(sicht[d].n, d + " : MA liest KEINE Zeile").toBe(0);
     const offen = Object.entries(sicht).filter(([, x]) => x.kv).map(([d]) => d);
-    expect(offen, "eine Quelle, die der MA lesen darf (showroom)").toContain("showroom");
+    // S1 (03.11.2026, 20261103180290 EIN) : le Showroom est le fil de la Disposition (menu TEAM) — hors liste
+    // blanche du MA, fermé ; abschluss (MaMonat) et app:ui restent ouverts.
+    expect(offen, "eine Quelle, die der MA lesen darf (abschluss)").toContain("abschluss");
+    expect(zu, "S1 : showroom dem MA verborgen").toContain("showroom");
     for (const d of offen) expect(sicht[d].n, d + " : MA liest die Zeilen").toBe(sicht[d].alle);
     expect(luecken(sicht)).toEqual([]);
     console.log("[UMZUG-D9] N4 MA-Sicht " + JSON.stringify(sicht));

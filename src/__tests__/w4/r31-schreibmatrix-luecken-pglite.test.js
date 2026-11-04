@@ -89,7 +89,7 @@ beforeAll(async () => {
   }
   for (const k of Object.keys(LUECKEN))
     await db.query("insert into public.app_state (key, value) values ($1, '{}') on conflict (key) do nothing", [k]);
-});
+}, 300000);   // S1 03.11 : toute la chaîne rejouée dépasse les 20 s par défaut sous charge
 
 describe("R3.1 · Schreibmatrix-Lücken", () => {
   it("① 16 rôles × clés des lacunes : écrit exactement qui porte l'un des domaines", async () => {
@@ -162,7 +162,7 @@ describe("R3.1 · Schreibmatrix-Lücken", () => {
       "une lacune entrée dans la matrice").toEqual([]);
     for (const k of IN_DER_MATRIX)
       expect(aus.paare.filter(([x]) => x === k).map(([, b]) => b).sort(), k).toEqual([...LUECKEN[k]].sort());
-  });
+  }, 120000);
 
   it("la migration pose exactement la table des lacunes de ce banc", async () => {
     for (const [key, bs] of Object.entries(LUECKEN)) {

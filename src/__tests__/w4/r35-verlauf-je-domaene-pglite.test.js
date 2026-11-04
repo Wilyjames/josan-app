@@ -75,7 +75,9 @@ afterAll(async () => { if (db) await db.close(); });
 describe("r35 · Verlauf je Domäne nach Menü", () => {
   it("die Lesezeile kommt UNSCHARF und verlangt das Menü", async () => {
     const z = (await q("select permission, scharf from public.app_state_lesematrix where grundschluessel = 'state:eventlog*'"))[0];
-    expect(z).toEqual({ permission: "ansicht.verlauf", scharf: false });
+    // S1 (03.11.2026) : 20261103180290 (EIN) arme la ligne — la chaîne entière la rend scharf.
+    const ein = (await q("select lesen_scharf from public.app_state_ma_schalter"))[0]?.lesen_scharf === true;
+    expect(z).toEqual({ permission: "ansicht.verlauf", scharf: ein });
   });
 
   it("① unscharf : jedes Dispo-Profil liest den Verlauf wie heute ganz", async () => {

@@ -38,6 +38,10 @@ const FUEL = {
 
 const ok = (r) => expect(r, r.message).toMatchObject({ ok: true });
 const nein = (r) => { expect(r.ok, "hätte abgelehnt werden müssen").toBe(false); expect(r.code).toBe("42501"); };
+// S1 (03.11.2026, 20261103180290 EIN) : une ligne hors liste blanche est CACHÉE au MA — l'update
+// REST ne touche aucune ligne (0ROWS) avant même la garde (42501). Refusé dans les deux cas.
+const verweigert = (r) => { expect(r.ok, "hätte abgelehnt werden müssen").toBe(false); expect(["42501", "0ROWS"]).toContain(r.code); };
+const s1Ein = async () => (await db.query("select lesen_scharf from public.app_state_ma_schalter")).rows[0]?.lesen_scharf === true;
 
 beforeAll(async () => {
   db = await baseAufbauen();
@@ -230,7 +234,7 @@ describe("écran MA historique", () => {
     await setzen(db, "file:fremd", { name: "Vertrag.pdf", data: "x" });
     ok(await schreiben(db, "anna", "file:neu-a", { name: "ln.pdf", data: "y" }));
     ok(await schreiben(db, "anna", "file:neu-a", null));
-    nein(await schreiben(db, "anna", "file:fremd", null));
+    verweigert(await schreiben(db, "anna", "file:fremd", null));
     // un fichier déposé avant la migration, désigné par SON LN : il peut le vider (App.jsx:21078)
     await setzen(db, "file:f-ln", { name: "alt.pdf", data: "z" });
     ok(await schreiben(db, "anna", "file:f-ln", null));
@@ -253,6 +257,11 @@ describe("cloche, journal, chat", () => {
   });
   it("state:eventlog : ajouter ; pas réécrire ni retirer au milieu", async () => {
     await setzen(db, "state:eventlog", [{ id: "e1", ts: "2026-10-26" }, { id: "e2", ts: "2026-10-27" }]);
+    if (await s1Ein()) {
+      // S1 : verlauf = tables — le MA écrit le journal par verlauf_anhaengen ; le KV du journal lui est fermé.
+      verweigert(await aendern(db, "anna", "state:eventlog", (l) => [...l, { id: "e3", ts: "2026-10-27", akteur: "Anna Arndt" }]));
+      return;
+    }
     ok(await aendern(db, "anna", "state:eventlog", (l) => [...l, { id: "e3", ts: "2026-10-27", akteur: "Anna Arndt" }]));
     ok(await aendern(db, "anna", "state:eventlog", (l) => l.slice(1)));   // rotation : la plus ancienne part
     nein(await aendern(db, "anna", "state:eventlog", (l) => l.filter((e) => e.id !== "e3")));

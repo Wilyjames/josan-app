@@ -182,9 +182,12 @@ describe("W4 · montants par personne", () => {
       expect(await liest(DU[d], "file:lohn-a"), d).toBe(false);
       expect(await liest(DU[d], "file:doku-lb"), d).toBe(false);
     }
+    // S1 (03.11.2026, 20261103180290 EIN) : les pièces de la Dokumentation Dispo ne sont pas au
+    // Mitarbeiter — sa session ne les lit plus (C1) ; la Dispo, comme avant.
+    const ein = (await q("select lesen_scharf from public.app_state_ma_schalter"))[0]?.lesen_scharf === true;
     for (const k of ["file:doku-tl", "file:doku-fp", "file:bild-x"]) {
       expect(await liest(DU.teamleiter, k), k).toBe(true);
-      expect(await liest(MA1, k), k).toBe(true);
+      expect(await liest(MA1, k), k).toBe(!ein);
     }
   });
 
