@@ -17,7 +17,7 @@
 import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
+import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 // 16.10.2026 · BUGS-947 R1-8 / R1-9 — les deux portes du monde « tables »
 // vivent dans `ln/repository.js` : la résolution de l'uuid depuis la clé v1 et
@@ -1475,7 +1475,7 @@ async function seedVerlaufEinmal() {
     // 12.10.2026 · n°484 — LA GARDE « DÉJÀ SEMÉ » SE DEMANDE À LA FENÊTRE, pas
     // à la clef : celle-ci ne porte plus que le jour en cours, et un semis de
     // la veille se relirait comme absent, donc se referait chaque jour.
-    const fenster = await verlaufListe();
+    const fenster = await verlaufListeGezielt({ aktionen: DEMO_LN_AKTIONEN });   // AUD-X-002 (04.11.2026) : la fenêtre ciblée sur les aktions du semis, plus le journal entier
     if (fenster.some((e) => e && e.demo && e.domaene === "ln")) return; // déjà semé
     const cur = await sGet(EVENTLOG_KEY, []);
     const t = (minAgo) => new Date(Date.now() - minAgo * 60000).toISOString();
@@ -1552,3 +1552,8 @@ async function zuordnungAendern(belegId, fn) {
 //  `lnMonatVerriegelt` ne garde plus que « RE setzen ✓ » (hooks.js), qui
 //  touche la facture.
 // ------------------------------------------------------------
+
+// AUD-X-002 (04.11.2026) — les aktions du semis de démo du Verlauf LN
+// (seedVerlaufEinmal) : la garde « déjà semé » ne relit qu'elles. En fin de
+// fichier : managementRepository.js est cité par numéro de ligne.
+const DEMO_LN_AKTIONEN = ["ln_akzeptiert", "ln_abgelehnt", "ln_neu_zugeordnet", "rechnung_zugeordnet", "rechnung_manuell_zugeordnet"];
