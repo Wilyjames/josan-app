@@ -183,10 +183,12 @@ describe("SOLL-X18 ④ la proposition du système passe le jour à netMinutes", 
     expect(vorschlagVon({ tag: JOUR_ORDINAIRE, ist }).minuten).toBe(450);
   });
 
-  it("ROUGE — la nuit du 24 au 25.10.2026 propose 495 minutes nettes, pas 450", () => {
-    // 540 brutes - 45 de pause (règle de la maison au-delà de 9 h) = 495.
+  it("ROUGE — la nuit du 24 au 25.10.2026 propose 510 minutes nettes, pas 450 (les minutes ÉCOULÉES décident)", () => {
+    // 540 brutes écoulées (heure d'hiver : une heure de plus que l'heure murale) — c'est bien la durée réelle qui
+    // décide du palier. 04.11.2026 · LN-ABGLEICH (Lohnnachweise de la maison, ab 01.09.2026) : 45 min seulement
+    // AU-DELÀ de 9 h brutes ; 9 h pile = 30 min → 540 - 30 = 510 (avant le 01.09 : 45 min dès 9 h → 495).
     const v = vorschlagVon({ tag: NUIT_LONGUE, ist });
-    expect(v.minuten).toBe(495);
+    expect(v.minuten).toBe(510);
     expect(v.herkunft).toBe("ist");
   });
 
