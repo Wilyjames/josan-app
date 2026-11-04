@@ -168,7 +168,9 @@ describe("S2 · la forme réelle : une Belegung legacy, sans Baustelle (« + ein
       periode: "jahr", ankerIso: ANKER });
     expect(zeile(r, "ECRAN-TEST").unterkunft).toBe(10);
     expect(zeile(r, "ANDERE").unterkunft, "X n'habite pas la maison").toBe(0);
-    expect(r.pauschal.nichtUmgelegt, "le Leerstand reste visible, non réparti").toBe(590);
+    // 04.11.2026 · AUD-D17-009 : octobre (aucun occupant, 600 €) est lui aussi
+    // Leerstand — il n'est plus réparti en pauschal : 590 + 600.
+    expect(r.pauschal.nichtUmgelegt, "le Leerstand reste visible, non réparti").toBe(1190);
   });
 });
 

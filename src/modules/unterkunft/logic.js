@@ -1516,25 +1516,6 @@ export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zah
   return out;
 }
 
-/** 04.11.2026 · AUD-D17-009 — DEUX LECTURES DE LA MÊME MAISON VIDE, DITES.
- *  Sans Zuordnung ni Belegung dans le mois, l'Übersicht compte le loyer 100 %
- *  Leerstand ; la Statistik (Wortlaut 45, « regard historique ») le pose sur le
- *  chantier de rattachement, ou en pauschal sans chantier. Le montant ne bouge
- *  pas ici : chaque maison concernée est NOMMÉE, avec ce que la Statistik en
- *  fait. La règle unique est une proposition à part (vorschlag-g4a-leerstand). */
-export function leerstandStatistikAbweichung(unterkuenfte = [], zuordnungen = [], vertraege = [], monat) {
-  const out = [];
-  if (!monat) return out;
-  for (const u of unterkuenfte || []) {
-    if (!u || !u.id) continue;
-    const t = aufteilungJeBaustelle({ unterkunft: u, zuordnungen, monat, vertraege });
-    if (!(t.betragMonat > 0) || t.teile.length || t.naechtePlaetze) continue;
-    out.push({ unterkunftId: u.id, name: u.name, monat, betrag: t.betragMonat,
-      statistikBaustelle: clean(u.baustelle) || null });
-  }
-  return out;
-}
-
 /** 04.11.2026 · AUD-D12-003/010 — le statut d'un contrat À UNE DATE. Le
  *  statut stocké reste « Aktiv » après `bis` ; l'Übersicht, elle, compte ce
  *  contrat « ABGELAUFEN ». Un seul mot pour les deux écrans. */
