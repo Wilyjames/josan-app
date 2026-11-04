@@ -1076,6 +1076,22 @@ async function eigeneId() {
 let tabellenStand = 0;
 const laufendeLesungen = new Map();
 const tabelleGeaendert = () => { tabellenStand += 1; };
+// AUD-D19-G1-012 (04.11.2026) — le lot de lecture de la cloche (tabelleMeldungen)
+// et les questions « unverändert » en vol (tabelleUnveraendert).
+let MELDUNGEN_LOT = null;
+const UNVERAENDERT_IM_FLUG = new Map();
+async function meldungenLotLesen(lot) {
+  if (MELDUNGEN_LOT === lot) MELDUNGEN_LOT = null;
+  try {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("glocke_meldungen", { p_typen: lot.alle ? null : [...lot.typen] });
+    if (error) throw new Error("glocke_meldungen: " + error.message);
+    const alle = (Array.isArray(data) ? data : []).map(zeileAlsMeldung);
+    for (const w of lot.warten) w.resolve((w.t ? alle.filter((m) => m && w.t.includes(m.typ)) : alle).map((m) => (m ? { ...m } : m)));   // chaque appelant SA copie
+  } catch (e) {
+    for (const w of lot.warten) w.reject(e);
+  }
+}
 // r33 · Inhaber-Entscheid — DER LESESTAND GILT JE PROFIL (Migration
 // 20261029130200). Fehlt sie auf dem Server (RPC/Beziehung unbekannt), fällt
 // der Client EINMAL auf das alte gelesen_am der Zeile zurück — nie stumm auf
@@ -1466,22 +1482,48 @@ const tables = {
    *  qu'un envoi n'écrirait chez AUCUN destinataire. `null` = la porte manque
    *  (base d'avant). Un autre échec JETTE ; l'appelant envoie alors comme avant. */
   async tabelleUnveraendert(liste) {
-    const supabase = await sb();
-    const { data, error } = await supabase.rpc("glocke_unveraendert_lesen", { p_liste: liste });
-    if (error) {
-      if (error.code === "PGRST202" || error.code === "42883" || error.status === 404) return null;
-      throw new Error("glocke_unveraendert_lesen: " + error.message);
-    }
-    return data && typeof data === "object" ? data : {};
+    // AUD-D19-G1-012 (04.11.2026) : la MÊME question (même lot, même état
+    // local de la table) posée deux fois en rafale partait deux fois
+    // (mesuré : glocke_unveraendert_lesen ×2 à 1,3 s). Une question en vol
+    // se partage ; rien n'est gardé après la réponse.
+    const schluessel = tabellenStand + "|" + JSON.stringify(liste || null);
+    const imFlug = UNVERAENDERT_IM_FLUG.get(schluessel);
+    if (imFlug) return imFlug;
+    const lauf = (async () => {
+      const supabase = await sb();
+      const { data, error } = await supabase.rpc("glocke_unveraendert_lesen", { p_liste: liste });
+      if (error) {
+        if (error.code === "PGRST202" || error.code === "42883" || error.status === 404) return null;
+        throw new Error("glocke_unveraendert_lesen: " + error.message);
+      }
+      return data && typeof data === "object" ? data : {};
+    })();
+    UNVERAENDERT_IM_FLUG.set(schluessel, lauf);
+    lauf.then(() => UNVERAENDERT_IM_FLUG.delete(schluessel), () => UNVERAENDERT_IM_FLUG.delete(schluessel));
+    return lauf;
   },
   /** Plan KV, étape 3 — la relecture de l'ÉMETTEUR sans `state:notifv2` :
    *  un avis par quelle_id, non retiré, sous la règle de lecture de la clé
    *  (migration 20261026230400). Un échec JETTE. */
   async tabelleMeldungen(typen) {
-    const supabase = await sb();
-    const { data, error } = await supabase.rpc("glocke_meldungen", { p_typen: Array.isArray(typen) && typen.length ? typen : null });
-    if (error) throw new Error("glocke_meldungen: " + error.message);
-    return (Array.isArray(data) ? data : []).map(zeileAlsMeldung);
+    // AUD-D19-G1-012 / AUD-D02-G1-001 (04.11.2026) : à l'ouverture d'une vue,
+    // quatre sentinelles relisaient la table CHACUNE pour son type
+    // (glocke_meldungen ×4, 5,3–5,4 s chacune sur Stammdaten). Les questions
+    // posées dans le même tour se regroupent : UNE lecture pour l'union des
+    // types (ou tous, si l'une demande tout), puis chaque appelant reçoit SES
+    // types — exactement ce que `p_typen` lui aurait rendu (filtre `typ = any`).
+    // Une écriture locale (tabelleGeaendert) ouvre un nouveau lot.
+    const t = Array.isArray(typen) && typen.length ? typen.map(String) : null;
+    return new Promise((resolve, reject) => {
+      let lot = MELDUNGEN_LOT;
+      if (!lot || lot.stand !== tabellenStand) {
+        lot = { stand: tabellenStand, alle: false, typen: new Set(), warten: [] };
+        MELDUNGEN_LOT = lot;
+        setTimeout(() => meldungenLotLesen(lot), 0);
+      }
+      if (!t) lot.alle = true; else for (const x of t) lot.typen.add(x);
+      lot.warten.push({ t, resolve, reject });
+    });
   },
   async tabelleZurueckziehen(ids) {
     const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String);
