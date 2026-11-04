@@ -33,3 +33,8 @@
 - Q14d : laissé à la coordination → tables LN/Kraftstoff déclarées inutilisées (COMMENT OBSOLET + REVOKE client, comme Q7).
 - Q12 (précisé 04.11 ~12:30) : la « Photo » est l'instantané de base de staging du 24.09 (be_schluss_photo_kopie, 205 tables), pas des photos de chantier — la question initiale était mal formulée. Propriétaire, après explication : « garde la purge ». Cron mensuel staging conservé ; première suppression possible 03.04.2027.
 - Rattrapage AUD-BACK-G6-003 (attribution des lignes de plan) — propriétaire 04.11 ~12:35 : « lance et corrige tout ». Vérifié avant : mois 2026-09 (7) et 2026-10 (31), aucun mois clôturé (monatsabschluesse vide pour ces mois) ; attribution par kv_id de la ligne. Sauvegarde public.audit_g6_nz_sicherung_20261104 (id + anciens gemeldet/abgerechnet_mitarbeiter_id, sans droit client). Exécuté staging (58 gemeldet / 20 abgerechnet) puis prod (37 / 38) ; relance à sec = 0. Retour arrière : update schicht_zeilen depuis la table de sauvegarde.
+
+## 04.11.2026 ~18:15 — paie (train 9)
+- Q4 RÉVISÉE (propriétaire : « selon les documents ») : les Zuschläge en % (ÜZ/NZ/SZ/FZ) se calculent sur le GRUNDLOHN SEUL, comme dans les 93 classeurs de Lohnnachweise (commit serene 39bb95018). Remplace la réponse Q4 du matin.
+- Date d'effet de toutes les nouvelles règles de paie : 01.09.2026 (« toutes les règles c'est ab 01.09 »).
+- Mois déjà payés septembre / octobre 2026 : « On corrige partout staging et prod » → corriger ces mois sur staging puis prod (pas seulement une correction sur un mois suivant). Exigence de mise en œuvre : sauvegarde avant, différence avant/après par personne et par mois produite et montrée, trace Verlauf, staging d'abord.
