@@ -323,7 +323,8 @@ describe("FORMAT · BAUSTELLEN-CHAT ③ — la source respecte l'échelle", () =
 describe("FORMAT · BAUSTELLEN-CHAT ④ — la logique est intacte", () => {
   it("les mêmes hooks, la même clé de fil", () => {
     expect(QUELLE).toContain("wochenFaeden(week, heute)");
-    expect(QUELLE).toContain("useSchichtUnread(konvIds, michId)");
+    // AUD-D05-G2-006 (04.11.2026) : même hook, même clé — avec l'interrupteur `aktiv` (lu à l'ouverture des Nachrichten).
+    expect(QUELLE).toMatch(/useSchichtUnread\(konvIds, michId(, \{ aktiv: [^}]+\})?\)/);
     expect(QUELLE).toContain("useKonversation(faden.id, michId, { michName })");
   });
 
