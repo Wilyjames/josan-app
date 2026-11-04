@@ -256,8 +256,28 @@ export function statusInfo(status) {
 
 /** Le Beleg de la transaction manque-t-il encore ? (badge rouge « Tankbeleg fehlt »).
  *  Rappels SANS blocage (§2.3) : le badge n'empêche aucune nouvelle Anfrage. */
-export function belegFehlt(anfrage) {
+// AUD-D11-307 (04.11.2026) — UN BELEG NE « MANQUE » PAS AVANT LA FAHRT.
+// Mesuré : « Fr 06.11.26 … ✓ FREIGEGEBEN 23,05 € · 🧾 BELEG FEHLT » en rouge
+// le 04.11, et « 1 Beleg(e) fehlen ». Le plein d'une Schicht à venir n'a pas
+// encore eu lieu : la pièce est ATTENDUE, pas manquante. Le jour de la Schicht
+// (ISO ou « 06.11.26 ») est comparé au jour de Berlin ; sans jour lisible,
+// rien ne change.
+function schichtTagDerAnfrage(a) {
+  const roh = String((a && a.schichtInfo && a.schichtInfo.datum) || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(roh)) return roh.slice(0, 10);
+  const m = roh.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+  if (!m) return "";
+  return `${m[3].length === 2 ? 2000 + +m[3] : m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+/** Vrai si la Schicht de la demande est APRÈS aujourd'hui (Berlin). */
+export function belegNochNichtFaellig(anfrage, now = new Date()) {
+  const t = schichtTagDerAnfrage(anfrage);
+  const heute = berlinTag(now);
+  return !!t && !!heute && t > heute;
+}
+export function belegFehlt(anfrage, now = new Date()) {
   if (!anfrage || !anfrage.transaktion) return false;
+  if (belegNochNichtFaellig(anfrage, now)) return false;
   // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
   // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
   if (anfrage.belegVerlust || anfrage.fehlendesGeld || anfrage.rueckzahlungStatus === "offen" || anfrage.rueckzahlungStatus === "erledigt") return false; // 27.10.2026 (audit, défaut 4) : l'argent réclamé (Rückzahlung ouverte ou soldée) ou posé en fehlendes Geld clôt la chasse de la même façon
@@ -1197,7 +1217,8 @@ export function anfragenImZeitraum(anfragen, periode, key) {
  *  Tankbeleg — « chaque anfrage accepter doit avoir son tankbeleg »).
  *  fahrten : [{ schichtId, name, datumIso, baustelle, uhrzeit, funktion,
  *  auto, zaehlt }] — anfragen : liste jointe du leitstand. */
-export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso }) {
+export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso, jetzt = new Date() }) {
+  const heuteBerlin = berlinTag(jetzt);   // AUD-D11-307 (04.11.2026)
   const key = periodenKey(ankerIso, periode);
   const jeSchicht = new Map();
   for (const a of anfragen || []) {
@@ -1219,8 +1240,11 @@ export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso })
       const anfrage = (f && f.schichtId && jeSchicht.get(f.schichtId)) || null;
       return { ...f, anfrage,
         ausAnfrage: !!(anfrage && istGenehmigt(anfrage.status) && !(f && f.auto)),
+        // AUD-D11-307 (04.11.2026) : une Schicht À VENIR n'a pas encore son plein —
+        // le Beleg y est attendu, pas manquant (« BELEG FEHLT » rouge le 04.11 pour le 06.11).
         belegFehlt: !!(anfrage && istGenehmigt(anfrage.status)
-          && (!anfrage.beleg || anfrage.beleg.status === "fehlt")) };
+          && (!anfrage.beleg || anfrage.beleg.status === "fehlt")
+          && !(f && f.datumIso && heuteBerlin && String(f.datumIso).slice(0, 10) > heuteBerlin)) };
     })
     .filter((f) => f && (f.auto || f.ausAnfrage) && f.zaehlt !== false && f.datumIso
       && key != null && periodenKey(f.datumIso, "tag") != null

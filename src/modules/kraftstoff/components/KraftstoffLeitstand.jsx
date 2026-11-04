@@ -27,7 +27,7 @@ import KraftstoffNavigationsListe from "./KraftstoffNavigationsListe.jsx";
 import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
 // La tête commune des quatre modules (K1-NAVI) porte l'état : recherche,
 // filtres, regroupement, KW — gardés par module sur cet appareil.
-import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { kraftstoffAusgabeRueckgabe, kraftstoffArWorte, KRAFTSTOFF_AR_STAND } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { kraftstoffAusgabeRueckgabe, kraftstoffArWorte, KRAFTSTOFF_AR_STAND, kraftstoffMaEingangTitel as maEingangTitel } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
@@ -105,18 +105,23 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {(() => {
         const ohneBeleg = lt.anfragen.filter((a) => belegFehlt(a));
         if (!ohneBeleg.length) return null;
+        // AUD-D11-304 (04.11.2026) : « 3 Tankbeleg-Plural-e FEHLEN » avec le même nom deux fois —
+        // une personne par nom, avec son nombre, et le singulier pour UN.
+        const jePerson = new Map();
+        for (const a of ohneBeleg) { const n = a.name || a.maName || "?"; jePerson.set(n, (jePerson.get(n) || 0) + 1); }
+        const personen = [...jePerson.entries()].map(([n, k]) => (k > 1 ? `${n} (${k})` : n));
         return (
           <div className="warn-gross" role="alert">
-            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt("Tankbeleg(e) FEHLEN — Geld ist ausgezahlt:")} {" "}
-            {ohneBeleg.slice(0, 4).map((a) => a.name || a.maName || "?").join(", ")}
-            {ohneBeleg.length > 4 ? " …" : ""}
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Geld ist ausgezahlt:" : "Tankbelege FEHLEN — Geld ist ausgezahlt:")} {" "}
+            {personen.slice(0, 4).join(", ")}
+            {personen.length > 4 ? " …" : ""}
             <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>
           </div>);
       })()}
       {/* Clause 419 ④ : au-dela du seuil, la Kraftstoff-Leitung le lit ici,
           en tete, sans ouvrir le volet. Rien n est bloque. */}
       <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
-        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && <MaAnfragen nav={arNav} anfragen={ar.maAnfragen} titel="Neue Anfragen von Mitarbeitern" leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
+        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && <MaAnfragen nav={arNav} anfragen={ar.maAnfragen} titel={maEingangTitel(ar.maAnfragen)} leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
       <div className="seg2 wide no-print kf-reiter" role="tablist"> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>
         <button className={seg === "anfragen" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>

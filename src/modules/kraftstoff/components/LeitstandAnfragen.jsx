@@ -739,7 +739,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   // DEFAUT n267 : la population est ce que le mois a ENGAGÉ — le Tankbeleg
   // qui rentre ne fait pas rentrer l'argent parti (voir logic.js).
   const monatAnfragen = genehmigteDesMonats(sortiert, monatBerlin);
-  const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat });
+  // AUD-D11-301 / AUD-D11-302 (04.11.2026) : « bisher » s'arrête à aujourd'hui (Berlin),
+  // et le véhicule le plus cher se nomme par son Kennzeichen, pas par son id.
+  const fzName = (id) => { const f = (fahrzeuge || []).find((x) => x.id === id); return f ? f.kennzeichen + (f.name ? " · " + f.name : "") : tt("Fahrzeug (nicht mehr im Fuhrpark)"); };
+  const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat, heute: berlinHeute, fahrzeugName: fzName });
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
@@ -756,13 +759,16 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
           </div>
         </div>}
       {/* §4.3 — la prévision du mois. Une extrapolation, jamais une facture. */}
-      {prognose.hochrechnung != null && prognose.bisher > 0 &&
+      {prognose.hochrechnung != null && (prognose.bisher > 0 || prognose.vorab > 0) &&
         <div className="sec-b">
           <div className="kf-zahlen">
             <div className="kf-zahl"><b className="tnum">{euro(prognose.bisher)}</b>
               <span>{tt("bisher diesen Monat")}</span></div>
             <div className="kf-zahl"><b className="tnum">{euro(prognose.hochrechnung)}</b>
               <span>{tt("hochgerechnet auf den Monat")}</span></div>
+            {prognose.vorab > 0 &&
+              <div className="kf-zahl" data-anker="kraftstoff.prognose-vorab"><b className="tnum">{euro(prognose.vorab)}</b>
+                <span>{tt("bereits freigegeben für kommende Schichten")} ({prognose.vorabAnzahl})</span></div>}
             {prognose.fgPotenzial > 0 &&
               <div className="kf-zahl"><b className="tnum green">{euro(prognose.fgPotenzial)}</b>
                 <span>{tt("mit Fahrgemeinschaft vermeidbar")}</span></div>}

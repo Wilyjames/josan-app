@@ -281,6 +281,24 @@ export function kostenPlausibelFrage(v) {
   return `${plausibelZahl(n)} € ist ein ungewöhnlich hoher Betrag (mehr als ${plausibelZahl(KOSTEN_PLAUSIBEL_MAX)} €). Wirklich so speichern?`;
 }
 
+// ---------- AUD-D10-303 (04.11.2026) — « nicht gesendet » ----------
+//  Mesuré : l'Übernahme signée s'affichait (« ZULETZT EINGETRAGEN: 12500 KM ·
+//  ÜBERNAHME ») alors qu'aucun PATCH state:fuhrpark n'était parti — l'écriture
+//  attendait dans la file de l'appareil, et l'écran ne le disait pas.
+//  `eintraege` est ce que `ausstehendeSchreibungen()` rend ; `vorher` l'instantané
+//  `{clef: ts}` pris avant le geste. Rend vrai si CE geste attend encore l'envoi
+//  (entrée nouvelle ou horodatage bougé), quel qu'en soit le motif (netz inclus).
+export const NICHT_GESENDET_PROTOKOLL = "Nicht gesendet — das Protokoll liegt nur auf diesem Gerät und wird automatisch nachgesendet, sobald die Verbindung steht.";
+export function fuhrparkStempel(eintraege, key) {
+  const e = (eintraege || []).find((x) => x && x.key === key);
+  return e ? e.ts || "?" : null;
+}
+export function fuhrparkNichtGesendet(eintraege, key, vorher = null) {
+  const e = (eintraege || []).find((x) => x && x.key === key);
+  if (!e) return false;
+  return vorher == null || (e.ts || "?") !== vorher;
+}
+
 // ---------- Validation du formulaire véhicule ----------
 export const kennzeichenNorm = (s) => clean(s).toUpperCase();
 
@@ -1162,7 +1180,12 @@ export function tuevMeldungStufen(fahrzeug, now = new Date()) {
 //  Rechnung an die Leitung. Statuts du cycle sur l'Ereignis (typ panne).
 // ============================================================
 export const PANNE_STATUS = ["gemeldet", "geschaetzt", "an_leitung", "erledigt"];
-export function panneStatusInfo(s) {
+// AUD-D10-305 (04.11.2026) : une panne SAISIE PAR LE FUHRPARK (ni meldungVon
+// ni meldungMaId) s'affichait « vom Mitarbeiter gemeldet ». Le second
+// argument (l'Ereignis) dit qui l'a portée ; sans lui, la lecture d'hier.
+export function panneStatusInfo(s, ereignis = null) {
+  if ((s === "gemeldet" || !s) && ereignis && !ereignis.meldungMaId && !ereignis.meldungVon)
+    return { label: "vom Fuhrpark erfasst", farbe: "rot" };
   switch (s) {
     case "geschaetzt": return { label: "Kosten geschätzt", farbe: "blau" };
     case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" };

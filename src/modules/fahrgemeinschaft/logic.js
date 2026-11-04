@@ -1402,7 +1402,8 @@ export function kraftstoffKonflikte(fahrgemeinschaften = [], anfragen = []) {
       out.push({ datum: g.datum, baustelle: g.baustelle,
         fahrzeuge: g.fgs.length, anfragen: passend.length,
         maIds: passend.map((a) => a.maId).filter(Boolean),
-        text: `${g.baustelle} am ${g.datum}: Fahrgemeinschaft mit ${g.fgs.length} Fahrzeug(en) bestätigt — aber ${passend.length} getrennte Kraftstoff-Anfragen` });
+        // AUD-D11-303 (04.11.2026) : « am 2026-09-24 » et « 1 Fahrzeug(en) » — le jour se lit à l'allemande, le nombre accorde son nom.
+        text: `${g.baustelle} am ${/^\d{4}-\d{2}-\d{2}$/.test(String(g.datum)) ? String(g.datum).split("-").reverse().join(".") : g.datum}: Fahrgemeinschaft mit ${g.fgs.length} ${g.fgs.length === 1 ? "Fahrzeug" : "Fahrzeugen"} bestätigt — aber ${passend.length} getrennte Kraftstoff-Anfragen` });
   }
   return out;
 }

@@ -38,8 +38,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import {
-  verbrauchPlausibelFrage, kostenPlausibelFrage, // AUD-D10-302 (04.11.2026)
-  FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
+  verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
   // n°330 : la carte lit désormais la période DU CONDUCTEUR COURANT, pas
   // n'importe laquelle couvrant le jour.
@@ -105,15 +104,7 @@ const zahl = (s) => {
   const t = clean(String(s));
   if (t === "") return null;
   return parseFloat((t.includes(",") ? t.replace(/\./g, "") : t).replace(",", "."));
-};
-
-// AUD-D10-302 (04.11.2026) — LA CONFIRMATION D'UN CHIFFRE INVRAISEMBLABLE.
-// 75 l/100 km et une panne à 38 050 € partaient avec un « ✓ Gespeichert ».
-// Au-delà du seuil (logic.js), la boîte RÉPÈTE le chiffre lu ; « Abbrechen »
-// rend la main au formulaire, qui garde la saisie.
-const plausibelBestaetigt = async (frageText) => !frageText || frage({
-  titel: tt("Bitte Wert prüfen"), text: tt(frageText), okLabel: tt("Ja, so speichern"), abbrechenLabel: tt("Korrigieren"),
-});
+}; /* AUD-D10-302 (04.11.2026) — au-delà du seuil (logic.js), la boîte RÉPÈTE le chiffre lu (75 l/100 km, 38 050 € partaient avec « ✓ Gespeichert ») ; « Korrigieren » rend le formulaire intact. Sur la même ligne : FuhrparkBereich est cité par numéro de ligne (k3-fuhrpark-mittel-09). */ const plausibelBestaetigt = async (frageText) => !frageText || frage({ titel: tt("Bitte Wert prüfen"), text: tt(frageText), okLabel: tt("Ja, so speichern"), abbrechenLabel: tt("Korrigieren") });
 
 const LEERES_FORMULAR = {
   id: null, kennzeichen: "", name: "", typ: "auto",
@@ -136,8 +127,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   const [auto, setAuto] = useState(einstellungen.verbrauchAuto == null ? "" : String(einstellungen.verbrauchAuto));
   const [bus, setBus] = useState(einstellungen.verbrauchBus == null ? "" : String(einstellungen.verbrauchBus));
   const [busy, setBusy] = useState(false);
-  const tuSpeichern = async () => {
-    if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) return;
+  const tuSpeichern = async () => { if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) return;
     setBusy(true);
     try {
       await speichern({ verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus) });
@@ -317,8 +307,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const wartUhr = useRef(null);
   useEffect(() => () => { if (wartUhr.current) clearTimeout(wartUhr.current); }, []);
   const patch = (p) => { setFehler(""); setF((x) => ({ ...x, ...p })); };
-  const tuSpeichern = async () => {
-    if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) return;
+  const tuSpeichern = async () => { if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) return;
     setBusy(true);
     setFehler("");
     setWartet(false);
@@ -496,7 +485,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   const effizienzMonat = monthKey(new Date());
   const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
     fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
-    zuordnungen: fp.zuordnungen, monat: effizienzMonat }),
+    zuordnungen: fp.zuordnungen, monat: effizienzMonat, heute: heuteIso() }), // AUD-D10-304 : jours observés
   [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen, effizienzMonat]);
   // Lot G du 455 (OPTIMIERUNG §4.1) : le SCORE de chaque véhicule, lu ici et
   // nulle part ailleurs auparavant. Ce que le Fuhrpark ne mesure pas (km,
@@ -1698,8 +1687,7 @@ function EreignisseTab({ fp, toast }) {
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
-  const speichern = async () => {
-    if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.kosten)))) return;
+  const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.kosten)))) return;
     try {
       await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Ereignis gespeichert"));
@@ -1781,8 +1769,7 @@ function EreignisseTab({ fp, toast }) {
   // « Bitte Betrag angeben. ») — aucune clef neuve hors du lot L02.
   const panneSchaetzen = async (e) => {
     const k = zahl(schaetzung[e.id]);
-    if (!Number.isFinite(k) || k < 0) { toast && toast(tt("Bitte Betrag angeben."), "err"); return; }
-    if (!await plausibelBestaetigt(kostenPlausibelFrage(k))) return;
+    if (!Number.isFinite(k) || k < 0) { toast && toast(tt("Bitte Betrag angeben."), "err"); return; } if (!await plausibelBestaetigt(kostenPlausibelFrage(k))) return;
     return panneAktion(e.id, { panneStatus: "geschaetzt", kosten: k });
   };
   const rechnungAnhaengen = async (e) => {
@@ -1874,7 +1861,7 @@ function EreignisseTab({ fp, toast }) {
                 {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
                     Reparaturkosten → Rechnung an die LEITUNG → erledigt. */}
                 {e.typ === "panne" && e.panneStatus && (() => {
-                  const ps = panneStatusInfo(e.panneStatus);
+                  const ps = panneStatusInfo(e.panneStatus, e); // AUD-D10-305
                   return (<div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
                     <span className={"kf-chip " + ps.farbe}>🛠 {tt(ps.label)}</span>
                     {e.meldungVon && <span className="fns">👤 {e.meldungVon}</span>}
@@ -2100,8 +2087,7 @@ function KfzKostenTab({ fp, toast }) {
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
-  const speichern = async () => {
-    if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.betrag)))) return;
+  const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.betrag)))) return;
     try {
       await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));

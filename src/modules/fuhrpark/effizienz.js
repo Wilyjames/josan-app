@@ -25,6 +25,8 @@ export const EFFIZIENZ_REGELN_STANDARD = {
   verbrauchAbweichung: 0.25,  // +25 % au-dessus de sa norme : à vérifier
   kostenProKmHoch: 1.2,       // 1,20 €/km : cher
   pannenViel: 2,              // 2 pannes ou plus sur la période
+  // AUD-D10-304 (04.11.2026) : sous 7 jours observés, aucun verdict.
+  mindestTage: 7,
 };
 export const effizienzRegelnMitStandard = (r) => ({ ...EFFIZIENZ_REGELN_STANDARD, ...(r || {}) });
 
@@ -97,6 +99,15 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
     add(-15, `${anzahlText(stillstand, "Tag", "Tage")} stillgelegt oder in der Werkstatt`);
 
   const summe = punkte.reduce((s, x) => s + x.p, 0);
+  // AUD-D10-304 (04.11.2026) — UN VÉHICULE CRÉÉ À L'INSTANT N'EST PAS
+  // « UNWIRTSCHAFTLICH ». Mesuré : « −25 Punkte · kaum genutzt (0 % der Tage) »
+  // sur la carte d'une voiture saisie une minute plus tôt. Sous `mindestTage`
+  // jours observés (création → aujourd'hui), le score n'a pas de quoi juger :
+  // il le dit (« Noch keine Bewertung ») au lieu de condamner.
+  if (periodeTage > 0 && periodeTage < R.mindestTage)
+    return { fahrzeugId: fahrzeug && fahrzeug.id, kennzeichen: (fahrzeug && fahrzeug.kennzeichen) || "",
+      punkte: [{ p: 0, grund: `erst ${anzahlText(periodeTage, "Tag", "Tage")} im Bestand` }], summe: 0, stufe: "neu",
+      auslastung: null, kmProTag: null, verbrauchEcht: null, kostenProKm: null, sitzQuote: null };
   const stufe = summe >= 40 ? "wirtschaftlich" : summe >= 10 ? "in_ordnung"
     : summe >= -20 ? "pruefen" : "unwirtschaftlich";
   return { fahrzeugId: fahrzeug && fahrzeug.id, kennzeichen: (fahrzeug && fahrzeug.kennzeichen) || "",
@@ -106,6 +117,7 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
 export const EFFIZIENZ_WORT = {
   wirtschaftlich: "Wirtschaftlich", in_ordnung: "In Ordnung",
   pruefen: "Prüfen", unwirtschaftlich: "Unwirtschaftlich",
+  neu: "Noch keine Bewertung",   // AUD-D10-304 (04.11.2026)
 };
 
 /**
@@ -249,7 +261,9 @@ export function fahrzeugEmpfehlung(fahrzeuge = [], bedarf = {}, { sperreFn = nul
 /** Les criteres que le Fuhrpark ne mesure pas : le mot que l ecran affiche. */
 export const EFFIZIENZ_LUECKEN = Object.freeze({
   km: "Kilometer",
-  liter: "Verbrauch",
+  // AUD-D10-304 (04.11.2026) : « Verbrauch » nicht gemessen à côté d'un Verbrauch saisi —
+  // ce qui manque, ce sont les LITRES réellement tankés, pas la norme de la fiche.
+  liter: "getankte Liter",
   personenSchnitt: "besetzte Plätze",
   stillstandTage: "Stillstand",
 });
@@ -317,9 +331,23 @@ export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) 
  *  @returns {Object<string, {periodeTage, einsatzTage, kostenMonat, pannen}>}
  */
 export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzKosten = [],
-  zuordnungen = [], monat = "", periodeTage = 30 } = {}) {
+  zuordnungen = [], monat = "", periodeTage = 30, heute = "" } = {}) {
   const daten = {};
   const tageImMonat = monatsTage(monat);
+  // AUD-D10-304 (04.11.2026) — LES JOURS OBSERVÉS, PAS LE MOIS ENTIER. La
+  // période va du 1er (ou du jour de création du véhicule, s'il tombe dans le
+  // mois) jusqu'à aujourd'hui (`heute`, ISO de Berlin) quand le mois est en
+  // cours. Sans `heute`, le mois entier (lecture d'hier).
+  const beobachtet = (f) => {
+    if (!tageImMonat) return null;
+    let von = 1, bis = tageImMonat;
+    const heuteMonat = String(heute || "").slice(0, 7);
+    if (heuteMonat === monat) bis = Math.min(bis, +String(heute).slice(8, 10) || bis);
+    const ab = String((f && f.createdAt) || "").slice(0, 10);
+    if (ab.slice(0, 7) === monat) von = Math.max(von, +ab.slice(8, 10) || 1);
+    else if (ab && ab.slice(0, 7) > monat) return 0;
+    return Math.max(0, bis - von + 1);
+  };
   for (const f of fahrzeuge || []) {
     const eig = (ereignisse || []).filter((e) => e.fahrzeugId === f.id
       && String(e.datum || "").slice(0, 7) === monat);
@@ -329,7 +357,7 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
       + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
     const pannen = eig.filter((e) => e.typ === "panne").length;
     daten[f.id] = tageImMonat
-      ? { periodeTage: tageImMonat,
+      ? { periodeTage: beobachtet(f),
         einsatzTage: einsatzTageImMonat(zuordnungen, f.id, monat, tageImMonat),
         kostenMonat, pannen }
       // Sans mois lisible on ne sait rien des jours : le repli d avant.

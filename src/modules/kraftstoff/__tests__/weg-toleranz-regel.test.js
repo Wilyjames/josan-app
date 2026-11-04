@@ -299,7 +299,10 @@ describe("⑧ le Vorschlag ne se fabrique pas avant que sa règle soit lue", () 
       regeln: { schwelleProzent: 20, wegToleranzProzent: 5, wegToleranzVon: null, gesetztVon: null, gesetztAm: null },
     }));
     expect(html).toMatch(/id="kf-einst-weg-toleranz-feld"/);
-    expect(html).toMatch(/step="0\.1"/);
+    // AUD-D10-301 (04.11.2026) : le champ est un ZahlFeld (texte, clavier décimal) — le dixième est
+    // offert par `nachkomma={1}` (« 2,5 » se lit 2.5 ; le champ numérique d'hier en faisait 25).
+    expect(html).toMatch(/id="kf-einst-weg-toleranz-feld"[^>]*inputMode="decimal"/);
+    expect(readFileSync(new URL("../components/WegToleranzEinstellung.jsx", import.meta.url), "utf8")).toMatch(/nachkomma=\{1\}/);
   });
   it("(c) la porte accepte bien ce dixième et le garde", async () => {
     await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: "2,5", rolle: "kraftstoff" });
