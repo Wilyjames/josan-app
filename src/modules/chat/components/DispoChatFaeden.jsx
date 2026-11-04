@@ -71,6 +71,8 @@ import { wochenFaeden, darfDispoChatSchreiben,
 import { activeLocale } from "../../../i18n.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import ChatAnhang from "./ChatAnhang.jsx";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { teamRufnamen } from "../teamRufnamen.js";
 
 export default function DispoChatFaeden({ data, week, drole = null, schreibRechte = null,
   me = null, tt = (s) => s, toast, nurLesen = false,
@@ -135,10 +137,29 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
   );
 }
 
-/** La liste des fils de la semaine — un par Baustelle. */
+/** La liste des fils de la semaine — un par Baustelle.
+ *
+ *  04.11.2026 · Inhaber 04.11 (profil LN) : « ce n'est pas beau du tout cette
+ *  fenêtre, ça doit être optimisé et hyper méga mieux designé ». Mesuré à
+ *  l'écran : la liste était un `.kf-liste.chat-schichtliste` bornée à 60 vh
+ *  DANS une page qui défile — deux barres, flèches ▲▼, et la première carte
+ *  coupée sous un bandeau « Nur Lesen » lourd. Désormais :
+ *    · UN SEUL défilement, celui de la page (`.bc-liste` n'est pas bornée) ;
+ *      la page reste courte parce que les fils ARCHIVÉS sont repliés sous
+ *      « Archiv (n) » — les actifs d'abord, toujours ;
+ *    · « Nur Lesen » est une ligne discrète, un cadenas et un texte atténué ;
+ *    · plus d'emoji : les icônes au trait de la maison (LinienIcon) ;
+ *    · plus de liseré vert épais : un point d'état ;
+ *    · les prénoms en casse normale, distincts entre homonymes
+ *      (`teamRufnamen`), « +n » au-delà de huit. */
 function Fadenliste({ faeden, unread, darf, tt, oeffnen }) {
+  const aktive = faeden.filter((f) => !f.archiviert);
+  const archiv = faeden.filter((f) => f.archiviert);
+  const karte = (f) => (
+    <FadenKarte key={f.id} faden={f} ungelesen={unread[f.id] || 0} tt={tt} onOeffnen={oeffnen} />
+  );
   return (
-    <section className="sec chatwrap dispo-chat">
+    <section className="sec chatwrap dispo-chat bc-schirm">
       <div className="sec-h"><span className="sec-n">{secIkone("💬")}</span>
         <span className="sec-t">{tt("BAUSTELLEN-CHAT")}</span></div>
       <div className="sec-sub">
@@ -146,32 +167,28 @@ function Fadenliste({ faeden, unread, darf, tt, oeffnen }) {
       </div>
       <div className="sec-b">
         {!darf && (
-          <div className="hint">
-            {tt("Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.")}
-          </div>
+          <p className="bc-nurlesen">
+            <LinienIcon name="schloss" size={14} className="bc-ic" />
+            <span>{tt("Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.")}</span>
+          </p>
         )}
         {faeden.length === 0 ? (
           <div className="hint">{tt("Diese Woche ist niemand eingeplant — es gibt noch keinen Faden.")}</div>
         ) : (
-          <div className="kf-liste chat-schichtliste">
-          {/* 25.10.2026, D2 — « ici par exemple c'est énorme » (Wilfrid, capture
-              de cet écran). La liste portait `ganz`, et `.ganz` ANNULE
-              nommément la borne de la maison (styles.js l.3533) : elle avait
-              été posée le 04.09 pour les Stellungnahmen et la Noten-Übersicht
-              — « jamais dans une lucarne de 60 vh ». Cette liste-ci n'est ni
-              une Stellungnahme ni une note : elle porte UNE CARTE PAR
-              BAUSTELLE DE LA SEMAINE, donc quarante cartes la semaine où il y
-              a quarante chantiers. Sans `ganz`, elle reprend la borne de
-              `.kf-liste`, qui EST la taille standard d'un bloc d'info ;
-              `.chat-schichtliste` porte la même borne pour les deux autres
-              écrans de fils (== ANKER-D2-LANGE-LISTEN ==). L'ORDRE NE CHANGE
-              PAS : `wochenFaeden` traverse `archivierteNachUnten` en dernier
-              (logic.js l.397), les archivés restent tous en bas. */}
-            {faeden.map((f) => (
-              <FadenKarte key={f.id} faden={f} ungelesen={unread[f.id] || 0}
-                tt={tt} onOeffnen={oeffnen} />
-            ))}
-          </div>
+          <>
+            {aktive.length > 0 && <div className="bc-liste">{aktive.map(karte)}</div>}
+            {archiv.length > 0 && (
+              // Replié par défaut ; ouvert seulement quand il n'y a RIEN
+              // d'actif (une semaine passée) — sinon l'écran serait vide.
+              <details className="bc-archiv" open={aktive.length === 0}>
+                <summary className="bc-archiv-sum">
+                  <span>{tt("Archiv")}</span>
+                  <span className="bc-zahl">{archiv.length}</span>
+                </summary>
+                <div className="bc-liste">{archiv.map(karte)}</div>
+              </details>
+            )}
+          </>
         )}
       </div>
     </section>
@@ -179,14 +196,11 @@ function Fadenliste({ faeden, unread, darf, tt, oeffnen }) {
 }
 
 // ------------------------------------------------------------
-//  UNE CARTE DE FIL — la ligne que Wilfrid a lue de travers.
-//
-//  Le `.kf-item` de la maison porte déjà le liseré de gauche, le thème sombre
-//  et le survol ; `.klickbar` porte le curseur, le focus visible et la loi du
-//  pouce (44 px, styles.js l.3897). La ligne méta est un `.kf-item-z` : chaque
-//  information y est un ÉLÉMENT, pas un morceau de phrase — c'est la seule
-//  façon d'empêcher « · Mo · P · » de se recoller.
+//  UNE CARTE DE FIL. Le rôle de bouton, le focus au clavier et la loi du pouce
+//  restent ; la forme est celle de la feuille `baustellenChat.js`.
 // ------------------------------------------------------------
+const TEAM_SICHTBAR = 8;
+
 function FadenKarte({ faden, ungelesen, tt, onOeffnen }) {
   const oeffne = () => onOeffnen(faden);
   const tasten = (e) => {
@@ -195,35 +209,42 @@ function FadenKarte({ faden, ungelesen, tt, onOeffnen }) {
       onOeffnen(faden);
     }
   };
+  const team = faden.team || [];
+  const rufnamen = teamRufnamen(team.map((m) => (m && m.name) || ""));
+  const sichtbar = rufnamen.slice(0, TEAM_SICHTBAR);
+  const rest = rufnamen.slice(TEAM_SICHTBAR);
   return (
-    <div className={"kf-item klickbar" + (faden.archiviert ? "" : " gruen")}
+    <div className={"bc-karte" + (faden.archiviert ? " ist-archiv" : "")}
       role="button" tabIndex={0} onClick={oeffne} onKeyDown={tasten}>
-      <div className="kf-item-h">
-        <span className="kf-item-n" aria-hidden>🏗</span>
-        <span className="kf-item-t b">{faden.baustelle}</span>
-        <span className="grow" />
-        {faden.archiviert
-          ? <span className="kf-chip grau">{tt("archiviert")}</span>
-          : <span className="kf-chip gruen">{tt("aktiv")}</span>}
-        {ungelesen > 0 && <span className="kf-chip rot">{ungelesen} {tt("neu")}</span>}
+      <div className="bc-kopf">
+        <span className="bc-titel">{faden.baustelle}</span>
+        {ungelesen > 0 && <span className="bc-neu">{ungelesen} {tt("neu")}</span>}
+        <FadenStatus faden={faden} tt={tt} />
       </div>
       <FadenMeta faden={faden} tt={tt} />
-      <div className="csk-team">
-        {faden.team.length
-          ? faden.team.map((m) => (
-              <span key={m.name} className="wchip slate">{m.name.split(" ")[0]}</span>
-            ))
-          : <span className="fns">{tt("Niemand auf dieser Baustelle eingeplant.")}</span>}
-      </div>
+      {team.length ? (
+        <ul className="bc-team">
+          {sichtbar.map((n, i) => <li key={i + ":" + n} className="bc-chip">{n}</li>)}
+          {rest.length > 0 && <li className="bc-chip bc-chip-mehr" title={rest.join(", ")}>+{rest.length}</li>}
+        </ul>
+      ) : <span className="fns">{tt("Niemand auf dieser Baustelle eingeplant.")}</span>}
     </div>
   );
 }
 
+/** Le point d'état et son mot — pour la carte et pour le fil ouvert. */
+function FadenStatus({ faden, tt }) {
+  return faden.archiviert
+    ? <span className="bc-status ist-archiv"><span className="bc-punkt" aria-hidden />{tt("archiviert")}</span>
+    : <span className="bc-status ist-aktiv"><span className="bc-punkt" aria-hidden />{tt("aktiv")}</span>;
+}
+
 // ------------------------------------------------------------
 //  LA LIGNE MÉTA, une fois pour les deux écrans (la carte et le fil ouvert) :
-//  date, horaire, jours, taille de l'équipe. `zeitraumLabel` vient de logic.js
-//  (« 31.08. », « 31.08. – 04.09. ») : le format allemand est déjà le sien, on
-//  ne le refabrique pas ici.
+//  date, horaire, jours, taille de l'équipe — chacun dans SON élément (la faute
+//  « · Mo · P · » du 04.09 ne revient pas), une icône au trait devant la date,
+//  l'horaire et l'équipe (Inhaber 04.11 : plus d'emoji).
+//  `zeitraumLabel` vient de logic.js (« 31.08. », « 31.08. – 04.09. »).
 // ------------------------------------------------------------
 function FadenMeta({ faden, tt }) {
   // BUGS-947 S099-3 — UN FIL SANS SEMAINE FAISAIT TOMBER L'ECRAN. `wochenFaeden`
@@ -236,12 +257,12 @@ function FadenMeta({ faden, tt }) {
   const wochentage = faden.wochentage || [];
   const team = faden.team || [];
   return (
-    <div className="kf-item-z">
-      {faden.zeitraumLabel && <span className="mono">📅 {faden.zeitraumLabel}</span>}
-      {faden.uhrzeit && <span className="mono">⏰ {faden.uhrzeit}</span>}
-      {faden.anzahlTage > 1 && <span className="fns">{faden.anzahlTage} {tt("Tage")}</span>}
-      {wochentage.length > 0 && <span className="fns">{wochentage.join(" · ")}</span>}
-      <span className="fns">👥 {team.length} {tt("Mitarbeiter")}</span>
+    <div className="bc-meta">
+      {faden.zeitraumLabel && <span className="bc-meta-teil"><LinienIcon name="plan" size={14} className="bc-ic" /><span className="mono">{faden.zeitraumLabel}</span></span>}
+      {faden.uhrzeit && <span className="bc-meta-teil"><LinienIcon name="clock" size={14} className="bc-ic" /><span className="mono">{faden.uhrzeit}</span></span>}
+      {wochentage.length > 0 && <span className="bc-meta-teil">{wochentage.join(" · ")}</span>}
+      {faden.anzahlTage > 1 && <span className="bc-meta-teil">{faden.anzahlTage} {tt("Tage")}</span>}
+      <span className="bc-meta-teil"><LinienIcon name="users" size={14} className="bc-ic" /><span>{team.length} {tt("Mitarbeiter")}</span></span>
     </div>
   );
 }

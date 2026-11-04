@@ -177,11 +177,23 @@ describe("D2 · le defilement standard des longues listes", () => {
 //  L ECRAN MITTEILUNGEN : LA LISTE DES FILS N EST PLUS « GANZ ».
 // ============================================================
 describe("D2 · la liste des fils du Baustellen-Chat est bornee", () => {
-  it("la liste des fils ne porte plus le modificateur qui annule la borne", () => {
-    const m = CHAT_QUELLE.match(/className="kf-liste[^"]*"/);
-    expect(m, "la liste des fils n'est plus un .kf-liste : banc a reecrire").toBeTruthy();
-    expect(m[0], "`ganz` annule la borne de la maison (styles.js l.3533) : la liste des fils n'est ni une Stellungnahme ni une note")
-      .not.toMatch(/\bganz\b/);
+  // ------------------------------------------------------------
+  //  Inhaber 04.11 (profil LN, capture de cet écran) : « ce n'est pas beau
+  //  du tout cette fenêtre, ça doit être optimisé et hyper méga mieux
+  //  designé ». La borne du 25.10 avait produit un DOUBLE défilement : une
+  //  lucarne de 60 vh avec sa barre et ses flèches DANS la page qui défile,
+  //  et une carte coupée en haut sous le bandeau « Nur Lesen ». L'ordre du
+  //  04.11 retient UN seul défilement, celui de la page. Ce qui tenait la
+  //  page courte (« quarante cartes ») est tenu autrement : les fils
+  //  ARCHIVÉS sont repliés sous « Archiv (n) ». L'épingle dit donc
+  //  maintenant : pas de lucarne sur la liste des fils, archives repliées.
+  // ------------------------------------------------------------
+  it("la liste des fils n'est plus une lucarne : un seul defilement, les archives repliees", () => {
+    expect(CHAT_QUELLE, "la liste des fils redevient une lucarne bornee").not.toMatch(/className="kf-liste[^"]*"/);
+    expect(CHAT_QUELLE).not.toMatch(/className="[^"]*chat-schichtliste[^"]*"/);
+    expect(CHAT_QUELLE, "la liste des fils").toContain('className="bc-liste"');
+    expect(CHAT_QUELLE, "les archives sont dans un depliant")
+      .toContain('<details className="bc-archiv" open={aktive.length === 0}>');
   });
 
   it("et la classe qui la nomme recoit AUSSI la borne, pour les deux autres ecrans de fils", () => {
@@ -325,8 +337,10 @@ describe("D2 · « les messages archivés doivent être en bas » — a l ecran"
     const html = renderToStaticMarkup(
       <DispoChatFaeden data={data} week={woche} me={{ id: "s", name: "Sabine" }}
         tt={(s) => s} drole="einsatzleiter" />);
-    // l ordre RENDU, lu sur les chips de la carte
-    const suite = [...html.matchAll(/kf-chip (grau|gruen)">(archiviert|aktiv)</g)].map((m) => m[2]);
+    // l ordre RENDU, lu sur le point d etat de la carte (Inhaber 04.11 : le
+    // chip d etat est devenu un point `.bc-status`, et les archives sont
+    // repliees sous « Archiv (n) », APRES les vivants)
+    const suite = [...html.matchAll(/bc-status ist-(?:archiv|aktiv)"><span class="bc-punkt" aria-hidden="true"><\/span>(archiviert|aktiv)</g)].map((m) => m[1]);
     expect(suite.length, "l'ecran n'a rendu aucune carte de fil").toBeGreaterThan(3);
     expect(suite, "la semaine d'essai ne melange pas les deux etats").toContain("aktiv");
     expect(suite, "la semaine d'essai ne melange pas les deux etats").toContain("archiviert");
