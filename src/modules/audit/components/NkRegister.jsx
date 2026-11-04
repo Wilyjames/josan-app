@@ -672,11 +672,11 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
         </Feld>
         <Feld label="Verantwortlich" anker="nk.panel.verantwortlich">
-          <input className="nk-inp" type="text" list="nk-ma" value={verantwortlich}
-            onChange={(e) => setVerantwortlich(e.target.value)} />
-          <datalist id="nk-ma">
-            {(mitarbeiter || []).map((m) => <option key={m.id || m.name} value={m.name} />)}
-          </datalist>
+          {(mitarbeiter || []).length ? <JosanWahl className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>   {/* 04.11.2026 · AUD-D15-007 : une PERSONNE de l'annuaire, plus un texte libre */}
+            <option value="">{tt("— Person wählen —")}</option>
+            {(mitarbeiter || []).filter((m) => m && m.name).map((m) => <option key={m.id || m.name} value={m.name}>{m.name}</option>)}
+          </JosanWahl> : <input className="nk-inp" type="text" value={verantwortlich}
+            onChange={(e) => setVerantwortlich(e.target.value)} />}   {/* annuaire non lu : la saisie reste possible */}
         </Feld>
         <Feld label="Frist" anker="nk.panel.frist">
           {/* 01.10.2026 · QM3 — LA DATE PASSE PAR LE CHAMP DE LA MAISON.
