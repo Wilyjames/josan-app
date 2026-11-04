@@ -507,6 +507,7 @@
   "20261103171000",
   "20261103171100",
   "20261103171200",
+  "20261103171300",
   "20261103171500",
   "20261103172000",
   "20261103172100",
@@ -518,6 +519,7 @@
   "20261103177500",
   "20261103177600",
   "20261103180000",
+  "20261103180290",
   "20261103180300",
   "20261103180310",
   "20261103180320",
@@ -544,7 +546,8 @@
   "20261104100000",
   "20261104100100",
   "20261104100200",
-  "20261104100300"
+  "20261104100300",
+  "20261104100500"
  ],
  "schema": {
   "constraint": {
@@ -5460,6 +5463,9 @@
    "audit_g3b_versionen_zukunft_backup anon": "-",
    "audit_g3b_versionen_zukunft_backup authenticated": "-",
    "audit_g3b_versionen_zukunft_backup service_role": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE",
+   "audit_g6_nz_sicherung_20261104 anon": "-",
+   "audit_g6_nz_sicherung_20261104 authenticated": "-",
+   "audit_g6_nz_sicherung_20261104 service_role": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE",
    "audit_q14c_laeufe anon": "-",
    "audit_q14c_laeufe authenticated": "-",
    "audit_q14c_laeufe service_role": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE",
@@ -6553,6 +6559,10 @@
    "audit_g3b_versionen_zukunft_backup.gesichert_am": "timestamp with time zone not null",
    "audit_g3b_versionen_zukunft_backup.id": "text not null",
    "audit_g3b_versionen_zukunft_backup.key": "text not null",
+   "audit_g6_nz_sicherung_20261104.abgerechnet_mitarbeiter_id": "uuid",
+   "audit_g6_nz_sicherung_20261104.gemeldet_mitarbeiter_id": "uuid",
+   "audit_g6_nz_sicherung_20261104.gesichert_am": "timestamp with time zone",
+   "audit_g6_nz_sicherung_20261104.id": "uuid",
    "audit_q14c_laeufe.am": "timestamp with time zone not null",
    "audit_q14c_laeufe.ergebnis": "jsonb",
    "audit_q14c_laeufe.key": "text not null",
@@ -10162,6 +10172,7 @@
    "app_state_signal": "r rls=true force=false opt=",
    "app_state_teilrecht": "r rls=true force=false opt=",
    "audit_g3b_versionen_zukunft_backup": "r rls=true force=false opt=",
+   "audit_g6_nz_sicherung_20261104": "r rls=true force=false opt=",
    "audit_q14c_laeufe": "r rls=true force=false opt=",
    "audit_q14c_sicherung": "r rls=true force=false opt=",
    "ausgangsdokumente": "r rls=true force=false opt=",
@@ -10934,5 +10945,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-04T11:13:50.172Z"
+ "gelesen_am": "2026-11-04T12:05:25.967Z"
 }
