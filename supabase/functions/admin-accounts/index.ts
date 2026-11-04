@@ -12,6 +12,15 @@
 //   - resetPassword  : envoie un e-mail de réinitialisation
 //   - setActive      : active/désactive un compte
 //   - delete         : supprime un compte (auth + profils)
+//
+// AUD-D01-G1-009 (04.11.2026) : chaque écriture réussie laisse sa trace CÔTÉ
+// SERVEUR (event_log, domaine « zugaenge ») — voir le bloc g1:kontoSpur. La
+// trace écrite jusque-là par le navigateur (logEreignis dans legacy/App.jsx)
+// ne couvrait ni setRole/setDroles ni un appel direct à l'API.
+//
+// verify_jwt=false (déployée ainsi) : la fonction valide ELLE-MÊME le jeton —
+// `admin.auth.getUser(jwt)` interroge le service Auth (signature, expiration,
+// session) avant tout geste ; sans jeton valide, 401. Vérifié le 04.11.2026.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -112,8 +121,60 @@ function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
 }
 // ---- /s2:rechtUrteil
 
+// ---- g1:kontoSpur — AUD-D01-G1-009 (04.11.2026) : LA TRACE SERVEUR D'UN
+//  CHANGEMENT DE COMPTE. Pure (sans réseau) : le banc
+//  src/__tests__/audit-g1/g1-admin-accounts.test.js la lit dans ce fichier.
+//  L'entrée suit la forme que `verlauf_anhaengen` (event_log) exige : id
+//  [A-Za-z0-9_-]{4,64}, aktion [A-Za-z0-9_.:-], vorher/nachher en texte. Le
+//  mot de passe temporaire n'y entre JAMAIS (seul le geste est tracé).
+export const KONTO_SPUR_AKTIONEN: Record<string, string> = {
+  invite: "zugang_eingeladen",
+  reinvite: "einladung_erneut_gesendet",
+  setRole: "rollen_geaendert",
+  setDroles: "rollen_geaendert",
+  resetPassword: "passwort_zurueckgesetzt",
+  setActive: "zugang_aktiviert",
+  delete: "zugang_geloescht",
+};
+export function kontoSpurEintrag({ action, id, ts, userId, vorher, nachher, details }:
+  { action: string; id: string; ts: string; userId: string; vorher?: unknown; nachher?: unknown;
+    details?: Record<string, unknown> }) {
+  let aktion = KONTO_SPUR_AKTIONEN[action];
+  if (!aktion) return null;
+  if (action === "setActive" && nachher === "inaktiv") aktion = "zugang_deaktiviert";
+  const text = (v: unknown) => (v === undefined || v === null || v === "" ? null
+    : String(Array.isArray(v) ? v.join(", ") : v).slice(0, 4000));
+  return {
+    id: String(id).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64),
+    ts, domaene: "zugaenge", aktion,
+    ref: JSON.stringify({ userId }),
+    vorher: text(vorher), nachher: text(nachher),
+    details: { ...(details || {}), quelle: "server", aktion_api: action },
+  };
+}
+// ---- /g1:kontoSpur
+
+// ---- g1:listeSpalten — AUD-D01-G1-010/011 (04.11.2026) : la liste ne lit
+//  plus `select *` (einstellungen, avatar_*, zuletzt_gesehen_am, dispo_seit
+//  de chaque compte partaient vers la Verwaltung). Les colonnes ci-dessous
+//  sont celles que lisent l'écran Konten (legacy/App.jsx), la Diagnose
+//  (sammler.js rollenFuerDiagnose, gueltigeZieleFuerDiagnose) et kontoDerAdresse.
+//  `last_sign_in_at` (Auth) n'est rendu qu'à l'administration.
+export const LISTE_SPALTEN = "id,email,role,drole,droles,rolle,aktiv,name,mitarbeiter_id,mitarbeiter_uuid,created_at";
+export const AUTH_CACHE_MS = 60_000;
+// ---- /g1:listeSpalten
+
+// AUD-D01-G1-010 : la pagination complète d'Auth (alleAuthKonten) coûtait
+// 0,5–1 s à CHAQUE ouverture de « Mein Konto » / Diagnose. Elle est gardée
+// 60 s dans l'instance (et vidée par toute écriture de compte de la même
+// instance). Le seul champ qu'elle nourrit est `confirmed` / last_sign_in_at :
+// 60 s de retard sur « invité → actif » est sans conséquence de droit.
+let authCache: { am: number; konten: Array<Record<string, unknown>> } | null = null;
+function authCacheLeeren() { authCache = null; }
+
 const behandeln = async (req: Request): Promise<Response> => {
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  // AUD-D01-G1-007 (04.11.2026) : le refus était en français (« POST attendu »).
+  if (req.method !== "POST") return json({ error: "Nur POST erlaubt" }, 405);
 
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -121,7 +182,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
 
     // 1) Authentifier l'appelant à partir de son jeton
-    const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
+    const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
@@ -157,8 +218,22 @@ const behandeln = async (req: Request): Promise<Response> => {
     // entscheidet aber nichts mehr : rechtUrteil.
     const rechtFuer = async (recht: string, _alteListe: boolean) =>
       rechtUrteil(await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: recht }));
-    const isAdmin = ichBinAktiv && prof?.role === "disposition"
-      && await rechtFuer("sonder.vollzugriff", meineRollen.some((r) => r === "master" || r === "chefin"));
+    // AUD-D01-G1-010 (04.11.2026) : les trois questions de droit partaient
+    // L'UNE APRÈS L'AUTRE (3 allers-retours de 150–400 ms avant le premier
+    // geste). Elles sont indépendantes : on les pose ensemble (body lu d'abord,
+    // sa valeur décide lesquelles sont posées). Chaque réponse garde son sens.
+    const body = await req.json().catch(() => ({}));
+    const action = body.action as string;
+    const istDispo = prof?.role === "disposition";
+    const EINLADE_AKTIONEN = ["list", "invite", "reinvite"];
+    const EINLADE_ROLLEN = ["master", "chefin", "verwaltung"];
+    const [rechtVoll, rechtEinladen, rechtDiagnose] = await Promise.all([
+      ichBinAktiv && istDispo ? rechtFuer("sonder.vollzugriff", meineRollen.some((r) => r === "master" || r === "chefin")) : false,
+      istDispo && EINLADE_AKTIONEN.includes(action)
+        ? rechtFuer("sonder.mitarbeiter_einladen", meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r))) : false,
+      LESE_AKTIONEN.includes(action) && istDispo ? rechtFuer("ansicht.diagnose", meineRollen.some((r) => r === "master")) : false,
+    ]);
+    const isAdmin = ichBinAktiv && rechtVoll;
 
     // ============================================================
     //  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER
@@ -188,14 +263,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  STANDARD du domaine `verwaltung`, et le banc
     //  `admin-accounts-rollen-liste` les compare.
     // ============================================================
-    const body = await req.json().catch(() => ({}));
-    const action = body.action as string;
-
-    const EINLADE_AKTIONEN = ["list", "invite", "reinvite"];
-    const EINLADE_ROLLEN = ["master", "chefin", "verwaltung"];
-    const darfEinladen = prof?.role === "disposition"
-      && EINLADE_AKTIONEN.includes(action)
-      && await rechtFuer("sonder.mitarbeiter_einladen", meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r)));
+    // (body, action, EINLADE_AKTIONEN et EINLADE_ROLLEN sont lus plus haut :
+    //  AUD-D01-G1-010, les questions de droit partent ensemble.)
+    const darfEinladen = istDispo && EINLADE_AKTIONEN.includes(action) && rechtEinladen;
     // n°2 : la porte etroite de la Verwaltung juge la meme chose — un compte
     // desactive n'invite pas davantage qu'il n'administre.
     if (!ichBinAktiv) return json({ error: "Dieses Konto ist deaktiviert." }, 403);
@@ -205,10 +275,14 @@ const behandeln = async (req: Request): Promise<Response> => {
     // Aktion öffnet sich über das bestehende Recht `ansicht.diagnose`
     // (Administrator, QM) — NICHT über `ansicht.konto`, das jedes Dispo-Profil
     // trägt. Jede schreibende Aktion bleibt bei isAdmin / der Verwaltungs-Tür.
-    const darfLesen = LESE_AKTIONEN.includes(action) && prof?.role === "disposition"
-      && await rechtFuer("ansicht.diagnose", meineRollen.some((r) => r === "master"));
-    if (kontoTor({ action, isAdmin, darfEinladen, darfLesen }) !== "ok")
-      return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
+    const darfLesen = LESE_AKTIONEN.includes(action) && istDispo && rechtDiagnose;
+    // AUD-D01-G1-004 (04.11.2026) : le refus RENDAIT au client le rôle, le
+    // drole et l'UUID Auth de l'appelant. Ils restent au journal du serveur
+    // (pour qui cherche) ; la réponse nomme le motif, pas la personne.
+    if (kontoTor({ action, isAdmin, darfEinladen, darfLesen }) !== "ok") {
+      console.warn("admin-accounts: verweigert", { action, role: prof?.role ?? null, drole: prof?.drole ?? null, uid: u.user.id });
+      return json({ error: "Keine Berechtigung", grund: "rolle" }, 403);
+    }
     // Ce profil-là n'invite QUE des Mitarbeiter. Le refus NOMME la limite —
     // un 403 nu se lit comme une panne de session.
     if (!isAdmin && action === "invite" && body.role !== "mitarbeiter")
@@ -259,19 +333,54 @@ const behandeln = async (req: Request): Promise<Response> => {
       "qm",
     ];
 
+    // AUD-D01-G1-009 (04.11.2026) — LA TRACE SERVEUR. `verlauf_anhaengen` lit
+    // l'auteur dans `auth.uid()` : on l'appelle donc AU NOM de l'appelant
+    // (clé publique + SON jeton), jamais en service_role (qui n'a pas d'uid et
+    // signerait « personne »). Le geste est déjà fait quand la trace part :
+    // un échec de trace ne le défait pas, mais il se DIT (journal serveur +
+    // `spur: false` dans la réponse), au lieu de se taire.
+    const spuren = async (eintrag: ReturnType<typeof kontoSpurEintrag>): Promise<boolean> => {
+      authCacheLeeren();
+      if (!eintrag) return false;
+      try {
+        const alsAufrufer = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_ANON_KEY")!, {
+          auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${jwt}` } },
+        });
+        const { error } = await alsAufrufer.rpc("verlauf_anhaengen", { p_eintraege: [eintrag] });
+        if (error) { console.error("admin-accounts: Spur fehlgeschlagen", { aktion: eintrag.aktion, fehler: error.message }); return false; }
+        return true;
+      } catch (e) {
+        console.error("admin-accounts: Spur fehlgeschlagen", { aktion: eintrag.aktion, fehler: String((e as Error)?.message || e) });
+        return false;
+      }
+    };
+    const spur = (action: string, userId: string, vorher?: unknown, nachher?: unknown, details?: Record<string, unknown>) =>
+      spuren(kontoSpurEintrag({ action, id: "srv-" + crypto.randomUUID(), ts: new Date().toISOString(), userId, vorher, nachher, details }));
+
     // --- LISTE ---
     if (action === "list") {
-      const { data, error } = await admin.from("profiles").select("*").order("created_at", { ascending: true });
+      // AUD-D01-G1-010/011 (04.11.2026) : colonnes nommées (LISTE_SPALTEN) et
+      // les deux lectures EN MÊME TEMPS (profiles ‖ Auth, celle-ci gardée 60 s).
+      const authLesen = (async () => {
+        if (authCache && Date.now() - authCache.am < AUTH_CACHE_MS) return authCache.konten;
+        const konten = await alleAuthKonten(admin);
+        authCache = { am: Date.now(), konten };
+        return konten;
+      })();
+      authLesen.catch(() => {});   // l'échec est lu plus bas ; pas de rejet orphelin
+      const { data, error } = await admin.from("profiles").select(LISTE_SPALTEN).order("created_at", { ascending: true });
       if (error) return json({ error: error.message }, 400);
       // Statut de confirmation (invité / actif) — résilient si listUsers échoue
       let byId = new Map();
       let authUnvollstaendig = false;
       try {
-        byId = new Map((await alleAuthKonten(admin)).map((x) => [x.id, x]));
+        byId = new Map((await authLesen).map((x) => [x.id, x]));
       } catch (_) { authUnvollstaendig = true; /* on renvoie quand même les comptes */ }
       const rows = (data || []).map((p) => {
         const au = byId.get(p.id);
-        return { ...p, confirmed: !!au?.email_confirmed_at, last_sign_in_at: au?.last_sign_in_at || null };
+        const zeile: Record<string, unknown> = { ...p, confirmed: !!au?.email_confirmed_at };
+        if (isAdmin) zeile.last_sign_in_at = au?.last_sign_in_at || null;
+        return zeile;
       });
       // S207-3 : si la lecture Auth a echoue, `confirmed: false` est une
       // SUPPOSITION, pas un fait. L'ecran doit pouvoir le savoir plutot que
@@ -428,8 +537,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       }
       const recipientDomain = email.split("@")[1];
       console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id, ersetzt });
+      const gespurt = await spur("invite", inv!.user.id, null, role === "disposition" ? drole : role,
+        { email, rolle: role, drole: drole || null, mitarbeiter_id: mitarbeiter_id || null, ersetzt });
       return json({
-        ok: true,
+        ok: true, spur: gespurt,
         userId: inv!.user.id,
         email,
         recipientDomain,
@@ -486,7 +597,8 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: roh, grund: "unbekannt", roh }, 400);
       }
       console.info("Re-invitation handed to Supabase Auth", { recipientDomain: email.split("@")[1], userId: vorhanden.id });
-      return json({ ok: true, userId: vorhanden.id, email, delivery: "smtp_accepted", art: "passwort_link" });
+      const gespurt = await spur("reinvite", String(vorhanden.id), null, null, { email });
+      return json({ ok: true, spur: gespurt, userId: vorhanden.id, email, delivery: "smtp_accepted", art: "passwort_link" });
     }
 
     // --- ATTRIBUER / CHANGER LE RÔLE (drole) D'UN COMPTE DISPOSITION ---
@@ -514,7 +626,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       //  maison a une porte pour cela, `invite`, et elle a ses propres gardes.
       // ============================================================
       const { data: ziel, error: zielFehler } = await admin.from("profiles")
-        .select("role,mitarbeiter_id").eq("id", userId).maybeSingle();
+        .select("role,mitarbeiter_id,drole,droles,email").eq("id", userId).maybeSingle();
       if (zielFehler) return json({ error: zielFehler.message }, 400);
       if (!ziel) return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
       if (ziel.role !== "disposition")
@@ -523,7 +635,9 @@ const behandeln = async (req: Request): Promise<Response> => {
       // On aligne aussi droles sur le rôle unique (cohérence multi-profils).
       const { error } = await admin.from("profiles").update({ role: "disposition", drole, droles: [drole] }).eq("id", userId);
       if (error) return json({ error: error.message }, 400);
-      return json({ ok: true });
+      const gespurt = await spur("setRole", userId,
+        Array.isArray(ziel.droles) && ziel.droles.length ? ziel.droles : ziel.drole, [drole], { email: ziel.email || "" });
+      return json({ ok: true, spur: gespurt });
     }
 
     // --- MULTI-PROFILS : plusieurs rôles pour UN compte (Wortlaut 18.07) ---
@@ -542,10 +656,16 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (userId === u.user.id && !uniq.some((r) => r === "master" || r === "chefin"))
         return json({ error: "Du kannst dir selbst die Admin-Rolle (Administrator/Geschäftsführung) nicht entziehen." }, 400);
       const primary = uniq[0];
+      // AUD-D01-G1-009 : l'état d'AVANT est lu pour la trace (et un id inconnu
+      // répond 404 comme setRole, au lieu d'un « ok » sur zéro ligne).
+      const { data: vorZiel } = await admin.from("profiles").select("drole,droles,email").eq("id", userId).maybeSingle();
+      if (!vorZiel) return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
       const { error } = await admin.from("profiles")
         .update({ role: "disposition", drole: primary, droles: uniq }).eq("id", userId);
       if (error) return json({ error: error.message }, 400);
-      return json({ ok: true });
+      const gespurt = await spur("setDroles", userId,
+        Array.isArray(vorZiel.droles) && vorZiel.droles.length ? vorZiel.droles : vorZiel.drole, uniq, { email: vorZiel.email || "" });
+      return json({ ok: true, spur: gespurt });
     }
 
     // --- RÉINITIALISATION MOT DE PASSE ---
@@ -561,14 +681,17 @@ const behandeln = async (req: Request): Promise<Response> => {
           email_confirm: true,
         });
         if (error) return json({ error: error.message }, 400);
-        return json({ ok: true, loginReady: true });
+        // Le GESTE est tracé, jamais le mot de passe.
+        const gespurt = await spur("resetPassword", userId, null, null, { art: "temporaeres_passwort" });
+        return json({ ok: true, loginReady: true, spur: gespurt });
       }
       const normalizedEmail = normalizeEmail(email);
       if (!normalizedEmail) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
       if (!isValidEmail(normalizedEmail)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
       const { error } = await admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined);
       if (error) return json({ error: error.message }, 400);
-      return json({ ok: true, email: normalizedEmail, delivery: "smtp_accepted" });
+      const gespurt = await spur("resetPassword", "", null, null, { art: "passwort_link", email: normalizedEmail });
+      return json({ ok: true, email: normalizedEmail, delivery: "smtp_accepted", spur: gespurt });
     }
 
     // --- ACTIVER / DÉSACTIVER ---
@@ -589,9 +712,17 @@ const behandeln = async (req: Request): Promise<Response> => {
       // ============================================================
       if (userId === u.user.id)
         return json({ error: "Das eigene Konto kann hier nicht deaktiviert werden." }, 400);
-      const { error } = await admin.from("profiles").update({ aktiv: !!aktiv }).eq("id", userId);
+      // AUD-D01-G1-005 (04.11.2026) : un id inconnu répondait 200 {ok:true}
+      // (update sur zéro ligne) et l'écran annonçait un succès. On rend les
+      // lignes écrites ; aucune → 404, comme setRole.
+      const { data: vorKonto } = await admin.from("profiles").select("aktiv,email").eq("id", userId).maybeSingle();
+      const { data: geschrieben, error } = await admin.from("profiles").update({ aktiv: !!aktiv }).eq("id", userId).select("id");
       if (error) return json({ error: error.message }, 400);
-      return json({ ok: true });
+      if (!Array.isArray(geschrieben) || geschrieben.length === 0)
+        return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
+      const gespurt = await spur("setActive", userId, vorKonto?.aktiv === false ? "inaktiv" : "aktiv",
+        aktiv ? "aktiv" : "inaktiv", { email: vorKonto?.email || "" });
+      return json({ ok: true, spur: gespurt });
     }
 
     // --- SUPPRESSION ---
@@ -604,21 +735,45 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (userId === u.user.id)
         return json({ error: "Das eigene Konto kann hier nicht gelöscht werden." }, 400);
       // BUGS-947 · S207-4 — LES DEUX ERREURS ETAIENT JETEES, ET LA REPONSE
-      // DISAIT « ok ». Un compte dont la suppression echoue (une contrainte
-      // sur `profiles`, un id inconnu d'Auth) etait rapporte comme supprime :
-      // l'ecran retirait la ligne, et l'acces restait ouvert. C'est le pire
-      // sens possible pour un geste de securite.
+      // DISAIT « ok ». Un compte dont la suppression echoue etait rapporte
+      // comme supprime : l'ecran retirait la ligne, et l'acces restait ouvert.
       //
-      // L'ORDRE EST GARDE : `profiles` d'abord, Auth ensuite. Si Auth echoue
-      // apres que le profil est parti, on le DIT au lieu de se taire — le
-      // compte n'a plus de profil, donc plus de role ni de vue, mais il peut
-      // encore s'authentifier, et c'est precisement ce qu'il faut savoir.
+      // AUD-D01-G1-006 (04.11.2026) — L'ORDRE EST RETOURNÉ, ET LE MESSAGE EST
+      // ALLEMAND. Avant : `profiles` d'abord, Auth ensuite ; quand Auth
+      // échouait (id inconnu), la réponse était 400 « User not found »
+      // (anglais) avec « profilEntfernt: true » même s'il n'y avait AUCUN
+      // profil — et un compte Auth réel pouvait rester sans profil, capable
+      // de s'authentifier. Maintenant :
+      //   ① on LIT les deux (profil ‖ Auth) : ni l'un ni l'autre → 404 ;
+      //   ② Auth est supprimé EN PREMIER (profiles.id → auth.users ON DELETE
+      //      CASCADE : le profil part avec lui) ; s'il échoue, rien n'a bougé
+      //      (profilEntfernt: false) et on le dit en allemand ;
+      //   ③ le profil est ensuite supprimé explicitement (idempotent) ; un
+      //      échec ici se dit (grund « profil_rest »).
+      const [{ data: profilVorher, error: profilLeseFehler }, { data: authVorher }] = await Promise.all([
+        admin.from("profiles").select("id,email,role,drole,droles").eq("id", userId).maybeSingle(),
+        admin.auth.admin.getUserById(userId),
+      ]);
+      if (profilLeseFehler) return json({ error: profilLeseFehler.message }, 400);
+      if (!profilVorher && !authVorher?.user)
+        return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
+      if (authVorher?.user) {
+        const { error: authFehler } = await admin.auth.admin.deleteUser(userId);
+        if (authFehler)
+          return json({ error: "Das Konto konnte im Anmeldedienst nicht gelöscht werden — es bleibt unverändert.",
+            grund: "auth_abgelehnt", roh: authFehler.message, profilEntfernt: false }, 400);
+      }
       const { error: profilFehler } = await admin.from("profiles").delete().eq("id", userId);
-      if (profilFehler) return json({ error: profilFehler.message }, 400);
-      const { error: authFehler } = await admin.auth.admin.deleteUser(userId);
-      if (authFehler)
-        return json({ error: authFehler.message, grund: "auth_rest", profilEntfernt: true }, 400);
-      return json({ ok: true });
+      if (profilFehler)
+        return json({ error: "Das Anmeldekonto ist gelöscht, die Profilzeile aber nicht — bitte erneut löschen.",
+          grund: "profil_rest", roh: profilFehler.message, authEntfernt: !!authVorher?.user }, 400);
+      const weg = profilVorher?.email || String(authVorher?.user?.email || "");
+      const gespurt = await spur("delete", userId, weg, null, {
+        email: weg,
+        rollen: [profilVorher?.drole, ...(Array.isArray(profilVorher?.droles) ? profilVorher.droles : [])].filter(Boolean).join(", "),
+        nur_profil: !authVorher?.user, nur_auth: !profilVorher,
+      });
+      return json({ ok: true, spur: gespurt });
     }
 
     return json({ error: "Unbekannte Aktion" }, 400);
