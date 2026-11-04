@@ -30,3 +30,9 @@
 - Fusionné dans audit/integration-20261104 : audit/lot-d20-ma (eb999df0c, 4 constats corrigés ; 3 en file App.jsx : scratchpad/audit-befunde/APPJSX-WARTESCHLANGE.md).
 - Collision zug5 : cause corrigée (ac8e132d8 : Verlauf d'une session S1 → verlauf_anhaengen), 4 bancs rouges désormais verts ; l'agent finit d'autres bancs (rechteKatalog, 171000) avant de pousser.
 - En cours : 9 lots (d16-lohn, backend-g6, g3 (+ Kraftstoff de G3b), g1, g4a, g4b, g2, g3b-ln, lot/g2-spiegel).
+
+## Point 04.11 ~04:00 (Berlin)
+- Fusionnés dans audit/integration-20261104 : d20-ma, g1, d16-lohn (HEAD b6cfc73d9). Invariants de lignes OK.
+- Lancé : audit/lot-appjsx-queue (file APPJSX-WARTESCHLANGE : D20-003/006/008, D09-301, D19-G1-014, D01-G1-009, D01-G1-012).
+- En cours : fix/zug5-kollision, lot/g2-spiegel, backend-g6, g3, g4a, g4b, g2, g3b-ln.
+- Prochain : collision verte → suite complète → migrations train 5 staging puis prod → déploiement staging puis prod.
