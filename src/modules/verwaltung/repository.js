@@ -2381,7 +2381,7 @@ const kv = {
           text: `${zeitraumDe(alt.von, alt.bis)} · ${(alt.schichten || []).length} Schicht(en)`
             + (status === "freigegeben" ? " — du musst diese Schichten nicht bestätigen." : " — bitte melde dich bei der Einsatzleitung.")
             + (neu.grund ? ` ${neu.grund}` : ""),
-          ziel: { view: "antraege" } });
+          ziel: { tab: "antr" } });   // cloche du Mitarbeiter (ma:<id>) : onglet « antr » (aucune vue Dispo « antraege »)
       } catch (err) { console.warn("[verwaltung] Glocke Freigabe an Mitarbeiter", err); }
     }
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }

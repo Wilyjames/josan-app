@@ -227,7 +227,7 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
       notificationsRepository.sende({ an: "ma:" + msg.maId, typ: "antrag_entschieden",
         prioritaet: nachher && nachher.status === "abgelehnt" ? "wichtig" : "normal",
         id: msg.id, titel: msg.text.split(" · ")[0], text: msg.text,
-        ziel: { view: "antraege" } }).catch(() => {});
+        ziel: { tab: "antr" } }).catch(() => {});   // la cloche va au Mitarbeiter (ma:<id>) : son onglet « antr », pas une vue Dispo inexistante
     }
   }
   return out;
