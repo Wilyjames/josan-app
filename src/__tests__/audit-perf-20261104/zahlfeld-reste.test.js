@@ -71,3 +71,9 @@ describe("restes du lot g3 (Kraftstoff-Liste)", () => {
     expect(APP).toContain('{tt("Anteil auf")} {pauschal.anzahlBaustellen} {tt("Baustellenkästen")}');
   });
 });
+
+describe("AUD-D09-304 · le « ⏳ » d'un nouveau geste retire le message du geste d'avant", () => {
+  it("toast : un message « ⏳ » remplace la pile", () => {
+    expect(APP).toContain('    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>[...t,{id,msg:toastText(msg),type}]);');
+  });
+});
