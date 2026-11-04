@@ -236,7 +236,10 @@ const REGEL_GEAENDERT = {
       + "garde de second clic A LA CONDITION que la recherche et la suppression se nomment par la "
       + "meme liste et la meme clef (harteLoeschung, conditions a/b/c). Sans cette phrase, une "
       + "cellule juste se lirait comme une entorse et servirait de precedent aux gardes d'existence "
-      + "tolerees qu'elle n'est pas",
+      + "tolerees qu'elle n'est pas. "
+      + "04.11 (frischeLesung) : `&& !frischGelesen(…)` se retire d'une condition avant de la juger — "
+      + "la garde de la lecture tombee (speicher_stumm, S061-5) est une garde d'absence ; les trois "
+      + "portes de lehren citent desormais leur vraie garde de second clic",
   },
   "IDEMPOTENCE": {
     wort: "kennungStabil",

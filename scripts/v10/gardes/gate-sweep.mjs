@@ -1634,7 +1634,16 @@ export function kontrollenVon(tor) {
    */
   function zweiterKlick(korpus, i, von) {
     for (let j = i; j >= von && j >= 0; j--) {
-      const c = korpus[j].code;
+      // 04.11.2026 · `frischeLesung` — LA LECTURE TOMBÉE N'EST PAS UN ÉTAT.
+      // `if (roh == null && !frischGelesen(KEY)) return …speicher_stumm`
+      // (S061-5) refuse un magasin qu'on n'a PAS PU LIRE : au second clic la
+      // lecture aboutit, et cette garde laisse passer. Le second terme ne dit
+      // rien du premier clic — il qualifie l'absence. On le retire avant de
+      // juger : reste `if (roh == null)`, une garde d'absence. Mesure : les
+      // trois portes de `lehren` citaient cette ligne comme preuve ⑦ ; elles
+      // citent desormais leur vraie garde (`if (da) return`,
+      // `schon_geschlossen`, `nicht_geschlossen`).
+      const c = korpus[j].code.replace(/\s*&&\s*!\s*frischGelesen\s*\([^()]*\)/g, "");
       if (!/\bif\s*\(/.test(c)) continue;
       if (!(IDIOM.abwesenheitsGarde.test(c) && !IDIOM.zustandsGarde.test(c))) return true;
       // ============================================================
@@ -2971,7 +2980,14 @@ export const KRITERIEN = JSON.stringify({
     //    devenus `ohne` : MISSING REASON x5, NOTIFICATION x1, IDEMPOTENCE x1
     //    (DOUBLE CLICK d'akten et de nachfassen : verts sur leur PROPRE garde).
     //    Registre : 714 portes, verts 4432, rouges 14, ohne 3408.
-    "einzeilerEigen"],
+    "einzeilerEigen",
+    //  · `frischeLesung` (04.11) — ⑦ retire `&& !frischGelesen(…)` d'une
+    //    condition avant de la juger : la garde de la lecture tombee (S061-5)
+    //    est une garde d'ABSENCE, pas une garde de second clic. Mesure : trois
+    //    preuves ⑦ fausses (lehreSchreiben, lehreSchliessen, lehreWiederoeffnen,
+    //    toutes a « speicher_stumm ») remplacees par la vraie garde de chaque
+    //    porte ; aucun vert perdu, aucune autre cellule ne bouge.
+    "frischeLesung"],
 });
 
 // ------------------------------------------------------------
