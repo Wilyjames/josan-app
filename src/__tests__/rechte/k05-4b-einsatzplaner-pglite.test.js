@@ -76,7 +76,7 @@ beforeAll(async () => {
   vorher.tl = await rechteVon("teamleiter");
 
   await spielen(db, NEU);
-});
+}, 300000);   // train 5 : décor PGlite (toutes les migrations), > 20 s sous la suite
 afterAll(async () => { if (db) await db.close(); });
 
 describe("K05.4b · l'ancien rôle serveur einsatzplaner", () => {

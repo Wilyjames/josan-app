@@ -16,12 +16,12 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from "../logic.js";
+import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from "../logic.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
 import TransaktionsChat from "./TransaktionsChat.jsx";
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : « 23,05 » restait 2305 dans un champ numérique */ 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
@@ -197,11 +197,11 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
             (R8) à la place d'un maxWidth de 160 px, et un vrai label.
             L'alignement à droite en chiffres tabulaires vient de R1. */}
         <label className="lbl">{tt("km-Stand")}
-          <input className="inp w-menge" type="number" inputMode="numeric" value={kmStand}
+          <ZahlFeld className="inp w-menge" nachkomma={0} value={kmStand}
             placeholder={tt("km-Stand (Tacho)")} onChange={(e) => setKmStand(e.target.value)} /></label>
       </div>
       <div className="kf-beleg-row">
-        <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+        <ZahlFeld className="inp kf-betrag" min="0" geld
           value={betrag} placeholder={tt("Betrag €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
@@ -367,7 +367,7 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
         <input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={fotoWaehlen} />
       </div>
       <div className="kf-beleg-row">
-        <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+        <ZahlFeld className="inp kf-betrag" min="0" geld
           value={betrag} placeholder={tt("Betrag des Nachtrags €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
@@ -428,7 +428,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       {(lohnabzuege || []).map((l) => (
         <div key={l.id} className={"kf-abzug " + (l.status === "bestaetigt" ? "ok" : "warn")}>
           {l.status === "bestaetigt"
-            ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({l.monat})
+            ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({monatDe(l.monat)})
               {l.bestaetigtVon ? <span className="kf-bew-n"> — {tt("bestätigt von")} {l.bestaetigtVon}</span> : null}
               {l.bestaetigtAm ? <span className="kf-bew-d"> {tsLabel(l.bestaetigtAm)}</span> : null}</>
             : l.status === "abgelehnt"
@@ -438,7 +438,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             ? <>↩ <b>{euro(l.betrag)}</b> — {tt("Storno")}: {l.stornoGrund || l.grund}
               {l.storniertVon ? <span className="kf-bew-n"> — {l.storniertVon}</span> : null}
               {l.storniertAm ? <span className="kf-bew-d"> {tsLabel(l.storniertAm)}</span> : null}</>
-            : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({l.monat}) — {tt("die Lohnbuchhaltung prüft noch.")}
+            : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({monatDe(l.monat)}) — {tt("die Lohnbuchhaltung prüft noch.")}
               {l.grund ? <span className="kf-bew-n"> {l.grund}</span> : null}</>}
         </div>
       ))}

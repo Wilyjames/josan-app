@@ -3,7 +3,7 @@
 // vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
-import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js";
+import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js";   // AUD-X-003 (04.11.2026)
 import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
@@ -225,7 +225,7 @@ const spiegelStandLesen=(k)=>{
 //  Les comptes, invitations et préférences d'interface restent réels.
 // ============================================================
 let GLOBAL_DEMO=false;
-export function setGlobalDemo(v){GLOBAL_DEMO=!!v;}
+export function setGlobalDemo(v){GLOBAL_DEMO=!!v;}   /* 04.11.2026 · AUD-X-003 (lot perf-transverse) — lib/rohLesung.js : les lectures d'un même instant partent groupées, une clef en vol n'est pas relue ; allumé par main.jsx (`lesenBuendeln(true)`), éteint par défaut */ let lesenGebuendelt=false,ROH_BUENDEL=null; export function lesenBuendeln(an=true){lesenGebuendelt=!!an;if(!an)ROH_BUENDEL=null;} export function leseImFlugVergessen(rohKey){if(ROH_BUENDEL)ROH_BUENDEL.vergessen(typeof rohKey==="string"&&rohKey?echteKey(rohKey):null);} function rohBuendel(){if(!ROH_BUENDEL)ROH_BUENDEL=rohLeseBuendel({einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k),viele:(ks)=>mitLeseFrist((signal)=>window.storage.getViele(ks,{signal}),ks[0]+"…"),max:Number(window.storage.VIELE_MAX)||60,geschriebenSeit:(k,t)=>seitherGeschrieben(k,t)});return ROH_BUENDEL;}
 export function istGlobalDemo(){return GLOBAL_DEMO;}
 const GLOBAL_DEMO_PREFIX="demo:";
 // Bloc 27c (audit 06.08) : `foto:` MANQUAIT — une photo de profil changée
@@ -464,7 +464,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
     if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
     if(abwesendGilt(key))return repliKopie(fb);   // LOT H : absente, attestée par la Echtzeit — aucun aller-retour
     const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
-    try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
+    try{const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
       if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
@@ -2686,7 +2686,7 @@ export async function sChatBilanz(rohGruppen,mich=null,dedup=true){if(DEMO||!ist
 //  (P2/P3, H1). H3 (Koordinator) : quitter un compte CONNU (A → B, A → personne)
 //  oublie aussi `MEM` et le miroir — le repli hors ligne de B n'est pas A.
 let werteKonto=null,kontoGen=0;
-export function kontoWerteVergessen(){kontoGen++;geprueftWerte.clear();abwesend.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
+export function kontoWerteVergessen(){kontoGen++;if(ROH_BUENDEL)ROH_BUENDEL.vergessen();geprueftWerte.clear();abwesend.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
 function werteKontoAngleichen(){const id=kontoJetzt();if(id===werteKonto)return;const vorher=werteKonto;werteKonto=id;kontoWerteVergessen();if(vorher!==null){for(const k of Object.keys(MEM))delete MEM[k];memVersion.clear();memUnsicher.clear();spiegelVergessen();}}
 // ============================================================
 //  30.10.2026 · K4-TEIL-ABGELEHNT (r363.1, Koordinator #43 6522210824 /

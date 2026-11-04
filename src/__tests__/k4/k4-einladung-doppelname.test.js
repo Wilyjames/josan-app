@@ -119,11 +119,13 @@ async function kontoGesten({ invoke, liste = () => [], listeHaengt = false }) {
   const koerperInvite = schnitt("const inviteMA=async(m)=>{", "\n  // ====");
   const fabrik = new Function("supabase", "demoOn", "demoAdmin", "sd", "adminAntwortFehler", "adminMitFrist", "setKonten", "setKontenFehler",
     "toast", "tt", "useEffect", "isAdmin", "darfEinladen", "setBusyK", "logEreignis", "verlaufAkteur", "location",
+    "drole", "kontenMerken", "kontenCacheBinden", "kontenAusCache",   // 04.11.2026 · AUD-D01-G1-012 : la liste gardée 60 s
     `${koerperAdmin};\n${koerperInvite};\nreturn { callAdmin, inviteMA, loadKonten };`);
   const g = fabrik({ functions: { invoke: (name, { body }) => { if (body.action === "list") { stand.listen++; if (listeHaengt) return new Promise(() => {}); return Promise.resolve({ data: { profiles: liste() } }); } return invoke(body); } } },
     false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = k; }, (f) => { stand.fehler = f; },
     (t, art) => stand.toasts.push([t, art]), (s) => s, () => {}, true, true, (b) => stand.busy.push(b),
-    () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" });
+    () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" },
+    "master", (_k, l) => l, () => {}, () => null);
   return { ...g, stand };
 }
 const MA = { id: "k1", name: "Kai Kettenprobe", email: "kai@k4p.test" };

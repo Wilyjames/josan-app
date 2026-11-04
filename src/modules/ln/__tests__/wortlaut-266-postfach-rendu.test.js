@@ -143,6 +143,11 @@ const ANDERE_LESUNG = new Set([
   // 08.10.2026 · Wortlaut 448 et 451 — les signatures de la version, et la
   // pièce du système écartée : un monde qui les porte est rendu plus bas.
   "ln-postfach.unterschriften", "ln-postfach.unterschrift", "ln-postfach.ausser-kategorie",
+  // 04.11.2026 · AUD-D08-403/405 — la Herkunft d'un dépôt papier et « Annahme zurücknehmen » d'une pièce
+  // acceptée : le monde de ce banc n'a ni l'un ni l'autre (banc aud-d08-402-403-404-405-411).
+  "ln-postfach.herkunft", "ln-postfach.annahme-zurueck",
+  // AUD-D08-408 : les deux compteurs neufs de « Deckung » (rendus par le monde « Deckung » plus bas).
+  "ln-postfach.deckung-bestaetigt", "ln-postfach.deckung-unbestaetigt",
 ]);
 
 describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
@@ -198,6 +203,9 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
       rendre({ schichten: [{ sid: "s-m-9", datum: "2026-09-27", baustelleKey: "27.09-03.10.26|1",
         baustelle: "Baustelle Beispiel B", storniert: false, durchgefuehrt: true }],
       lnState: { "27.09-03.10.26|1|0": { st: "whatsapp", fileId: "f-m", ts: "2026-09-30T07:00:00.000Z" } } }),
+      // AUD-D08-403/405 (04.11.2026) : un dépôt papier qui dit sa Herkunft, accepté (« Annahme zurücknehmen »).
+      rendre({ sichtAnfang: "zeitraum" }, [{ ...DOK, eingang: { am: "2026-09-30T06:00:00.000Z", quelle: "Post Muster" },
+        entscheidungen: [{ art: "angenommen", am: "2026-09-30T10:00:00.000Z", von: "Muster Manager", version: 1, grund: "", beweise: ["rueckgabe:dokr-r1"] }] }]),
     ];
     const nichtGemessen = [...ANDERE_LESUNG].filter(
       (a) => !welten.some((h) => h.includes(`data-anker="${a}"`)));
@@ -593,7 +601,9 @@ describe("RENDU · Wortlaut 266 — Deckung : ce qui devait être documenté", (
   it("le TAUX reste « nicht gemessen », et la phrase dit pourquoi — jamais un pourcentage", () => {
     const html = deckung({ schichten: [SCHICHT("s-muster-4", "2026-09-28", true)] });
     expect(html).toContain('data-anker="ln-postfach.deckung-quote"');
-    expect(html).toContain("Die Einheit des Leistungsnachweises je Kunde und Vorlage ist noch nicht festgelegt — ein Prozentsatz wäre hier eine Erfindung.");
+    // AUD-D08-422 (04.11.2026) : la règle d'unité (Periodizität du client) se dit, le pourcentage reste non formé
+    expect(html).toContain("Ein Leistungsnachweis je Baustelle und Leistungszeitraum");
+    expect(html).toContain("Ein Deckungsgrad in Prozent wird hier nicht gebildet.");
     // Aucun pourcentage nulle part dans cette lecture.
     expect(html).not.toMatch(/\d+(?:[.,]\d+)?\s*%/);
   });

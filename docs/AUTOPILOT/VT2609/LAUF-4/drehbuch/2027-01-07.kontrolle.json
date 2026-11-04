@@ -510,9 +510,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1621)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1622)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1621",
+   "torOrt": "src/modules/fuhrpark/repository.js:1622",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer"

@@ -141,5 +141,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       }
     } finally { await browser.close().catch(() => {}); }
     process.exit(fehler ? 1 : 0);
-  } catch (e) { console.error(`ANMELDEN : ${e.message}`); process.exit(2); }
+  } catch (e) { const g = process.env.JOSAN_V10_KAMPAGNE_PASSWORT; const m = String((e && e.message) || e).split(/\n\s*Call log:/i)[0]; console.error(`ANMELDEN : ${(g ? m.split(g).join("•••") : m).slice(0, 200)}`); process.exit(2); }   // 04.11 : jamais le secret ni le Call log
 }

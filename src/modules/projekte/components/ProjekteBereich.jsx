@@ -16,13 +16,13 @@ import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
 import { euro, prozent, stunden } from "../../../lib/format.js";
-import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { FUNKTIONEN } from "../../../lib/woche.js";
+import { berlinDatum } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe } from "../logic.js";
+} from "../logic.js"; import { zahlDe, projektIstRand } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx";
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -221,22 +221,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // §9.3 — deux faits que `projektIst` ne rend pas : jusqu'à QUAND on a
   // réellement travaillé, et COMBIEN de personnes distinctes. Sans eux,
   // « prolongation » et « personnel en plus » resteraient muets.
-  const istRand = useMemo(() => {
-    if (!projekt) return { bisDatum: "", personen: 0 };
-    const orte = new Set((projekt.baustellen || []).map((b) => String(b).toLowerCase()));
-    const leute = new Set();
-    let bis = "";
-    for (const w of weeks) {
-      for (const e of weekEinsaetze(w) || []) {
-        if (!e || (orte.size && !orte.has(String(e.baustelle || "").toLowerCase()))) continue;
-        if (e.name) leute.add(e.name);
-        const d = dayDate(w.monday, e.tag);
-        const iso = d ? isoDay(d) : "";
-        if (iso && iso > bis) bis = iso;
-      }
-    }
-    return { bisDatum: bis, personen: leute.size };
-  }, [weeks, projekt]);
+  // AUD-D14-007 (04.11.2026) : la règle d'appartenance de `projektIst` (logic.js projektIstRand) —
+  // un projet sans Baustelle ne ramasse plus TOUT le plan.
+  const istRand = useMemo(() => projektIstRand({ weeks, projekt }), [weeks, projekt]);
   const registerGefiltert = useMemo(() => {
     const s = registerSuche.trim().toLowerCase();
     if (!s) return register;
@@ -336,7 +323,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       // dit qu'on gardera la TRACE de l'acte, pas la Maßnahme.
       details: `${projektNachtraege.length} ${tt("Nachtrag/Nachträge")} · `
         + `${(projekt.baustellen || []).length} ${tt("zugeordnete Baustelle(n) bleiben bestehen")}\n\n`
-        + tt("Dieser Schritt ist unwiderruflich: das Projekt und seine Nachträge kommen nicht in den Papierkorb.") + "\n"
+        // AUD-D14-006 (04.11.2026) : le retrait est annoncé, le serveur dépose projet et Nachträge au Papierkorb (20261104070000).
+        + tt("Das Projekt und seine Nachträge kommen in den Papierkorb — Administrator und Geschäftsführung können sie wiederherstellen.") + "\n"
         + tt("Die Löschung wird im Verlauf protokolliert."),
       wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Testdaten") },
@@ -476,7 +464,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <label>{tt("bis")}
               <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
             <label>{tt("Budget (€, vom Kunden)")}
-              <input className="inp" type="number" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
+              <ZahlFeld className="inp" geld value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
               <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
               <button className="btn-dark" onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
@@ -545,7 +533,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
                   {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
-                  <ZahlBlock gross={euro(pStand.verbraucht)}
+                  {/* AUD-D14-002 (04.11.2026) : « Kein Preis hinterlegt · 0,00 € » — sans prix, le verbrauch
+                      n'est pas mesuré : « — », pas un montant que l'on lit comme un fait. */}
+                  <ZahlBlock gross={pStand.ohnePreis && !(pStand.verbraucht > 0) ? "—" : euro(pStand.verbraucht)}
                     klein={`${pIst.schichten} ${tt("Schichten")} · ${stunden(pIst.gesamtStunden)}`}
                     titel={tt("Verbraucht")} />
                 </div>
@@ -709,7 +699,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             {projekt.sap && <span>{tt("🗂 SAP:")} {projekt.sap}</span>}
             {(projekt.anrs || []).length > 0 && <span>{tt("A-Nr:")} {projekt.anrs.join(", ")}</span>}
             {(projekt.zeitraum && (projekt.zeitraum.von || projekt.zeitraum.bis)) &&
-              <span>📆 {projekt.zeitraum.von || "…"} → {projekt.zeitraum.bis || "…"}</span>}
+              /* AUD-D14-009 (04.11.2026) : TT.MM.JJJJ, pas l'ISO du magasin. */
+              <span>📆 {projekt.zeitraum.von ? berlinDatum(projekt.zeitraum.von) : "…"} → {projekt.zeitraum.bis ? berlinDatum(projekt.zeitraum.bis) : "…"}</span>}
           </div>
           {/* Le budget en toutes lettres AVANT sa jauge : quatre cases —
               Budget · Soll · Ist · Abweichung — étiquette en petites
@@ -758,8 +749,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               /* `.kf-item-z` replie déjà ses jetons (flex-wrap dans la feuille) —
                  le `style` ne faisait que le redire, avec une marge en pixels. */
               <div className="kf-item-z pj-abstand">
-                <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
-                  {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>
+                {f.erloesFehlt
+                  /* AUD-D14-003 (04.11.2026) : sans Erlös, une marge négative n'est pas un fait. */
+                  ? <span className="kf-chip grau" data-anker="projekte.marge.nicht-messbar">
+                    {tt("Marge nicht messbar — kein Erlös erfasst")}</span>
+                  : <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
+                    {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>}
                 {f.erloesMoeglichCt > 0 &&
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
@@ -840,7 +835,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         <div className="sec-b">
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
-              <input className="inp" type="number" defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfSchreiben}
+              <ZahlFeld className="inp" geld defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfSchreiben}
                 onBlur={(e) => { const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
             <label>{tt("Personal (Soll, frei)")}
               <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfSchreiben}
@@ -1041,11 +1036,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <label className="f2">{tt("Betreff")}
                   <input className="inp" value={frei.betreff} onChange={(e) => setFrei({ ...frei, betreff: e.target.value })} /></label>
                 <label>{tt("Menge")}
-                  <input className="inp w-menge" type="number" step="0.5" value={frei.menge} onChange={(e) => setFrei({ ...frei, menge: e.target.value })} /></label>
+                  <ZahlFeld className="inp w-menge" value={frei.menge} onChange={(e) => setFrei({ ...frei, menge: e.target.value })} /></label>
                 <label>{tt("Einheit")}
                   <input className="inp w-kurz" value={frei.einheit} onChange={(e) => setFrei({ ...frei, einheit: e.target.value })} /></label>
                 <label>{tt("Betrag €")}
-                  <input className="inp w-betrag" type="number" step="0.01" value={frei.betrag} onChange={(e) => setFrei({ ...frei, betrag: e.target.value })} /></label>
+                  <ZahlFeld className="inp w-betrag" geld value={frei.betrag} onChange={(e) => setFrei({ ...frei, betrag: e.target.value })} /></label>
                 <label className="f2">{tt("Begründung (kommt ins Dokument)")}
                   <input className="inp" value={frei.begruendung} onChange={(e) => setFrei({ ...frei, begruendung: e.target.value })} /></label>
                 <div className="fakt">

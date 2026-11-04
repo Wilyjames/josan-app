@@ -11,8 +11,12 @@ export const G = { db: null, sub: null, protokoll: [] };
 // ------------------------------------------------------------
 // UNE requête à la fois : la session (claims + rôle) ne se mélange jamais
 // entre deux appels qui courent en même temps (cloches, Verlauf).
+// ZUG5-ROT (04.11.2026) : la file est CELLE DE G, partagée avec tout aufsatz qui parle à la même base
+// (k4/_glocke-rest.js) — deux files sur une PGlite mêlaient leurs sessions : le set_config de l'une
+// tombait entre le set_config et la requête de l'autre (la cloche de A jugée sous les claims de L).
 let kette = Promise.resolve();
-const reihe = (fn) => { const r = kette.then(fn, fn); kette = r.then(() => {}, () => {}); return r; };
+export const reihe = (fn) => { const r = kette.then(fn, fn); kette = r.then(() => {}, () => {}); return r; };
+G.reihe = reihe;
 function sql(text, params) {
   const sub = G.sub;
   // R3.4 : `G.latenz` (ms) — l'aller-retour du Staging, simulé AVANT la file

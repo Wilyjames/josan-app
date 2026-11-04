@@ -118,5 +118,5 @@ describe("aucun texte blanc dans un en-tête de section devenu clair", () => {
     expect([...new Set(fehler)],
       "blanc sur en-tête clair : le texte est là, il ne se voit plus")
       .toEqual([]);
-  });
+  }, 120000);   // train 5 : balaie tout src/**/*.jsx contre la feuille entière (≈ 15 s seul), > 20 s sous la suite
 });

@@ -24,7 +24,11 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/
 import { torWache } from "../../lib/torwache.js";
 import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js";
 import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
-import { isoWeek } from "../../lib/dates.js";
+import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js";
+// AUD-D05-G2-002 (04.11.2026) : le jour de la Schicht, lisible (« Mi 04.11.26 »), pour l'avis de réponse.
+const SCHICHT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const schichtDatumText = (weekTag, tag) => { const d = dayDate(montagVonWeekTag(weekTag), tag);
+  return d ? `${SCHICHT_TAGE[Number(tag)] || ""} ${dateLabel(d)}`.trim() : ""; };
 import { clean, gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -33,11 +37,11 @@ import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
+import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
  *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
@@ -362,7 +366,7 @@ const _bestaetigungRepositoryRoh = {
       // plus bas pour solder la cloche — il ne manquait qu'au keyage.
       melde(zuweisungStatusNotif({ name: args.name, maId: args.maId || null,
         status: args.status, baustelle: args.baustelle,
-        tag: args.tag, schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
+        tag: args.tag, datum: schichtDatumText(args.tag, args.ziel && args.ziel.tag), schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
     // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
     // le chemin (carte du plan, cloche, procuration). Best-effort.
     if (args && args.status && args.maId && args.ziel)
@@ -897,6 +901,11 @@ const _rueckRepositoryRoh = {
   async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date() }) {
     if (!week || !week.tag || typeof istAbwesend !== "function")
       return { faelle: [], notifs: [] };
+    // AUD-D19-G1-004 (04.11.2026) : le rapprochement automatique écrivait
+    // state:conf2 et state:planungsfaelle AVANT tout geste (l'écran le lance en
+    // s'ouvrant). Il attend le premier geste ou la fin du chargement, PUIS lit :
+    // idempotent, il ne perd rien à partir quelques secondes plus tard.
+    await nachLadefenster();
     const [conf, conf2, bestand] = await Promise.all([
       sGet(CONF_KEY, {}), sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]);
     const statusMap = wochenStatus(week, conf, conf2);
@@ -941,6 +950,7 @@ const _rueckRepositoryRoh = {
         quelle: "abwesenheit", created_at: ts,
       });
       notifs.push(abwesenheitNotif(k));
+      { const maN = abwesenheitMaNotif(k); if (maN) notifs.push(maN); }   // AUD-D05-G2-007
     }
     if (!neueFaelle.length) return { faelle: [], notifs: [] };
     await sSet(CONF2_KEY, neuConf2);

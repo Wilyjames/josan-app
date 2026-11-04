@@ -246,3 +246,23 @@ export function menueZentrale(id, nav) {
   if (!glieder.length) return null;
   return { id: z.id, titel: z.titel, ic: z.ic, linie: z.linie, glieder, kopf: glieder[0] === id };
 }
+
+/** MEIN KONTO TRÄGT SEINE ZENTRALE (Inhaber 04.11 : « Mein Konto doit avoir
+ *  sa Zentrale également »). Ein einziger Schirm — die Karten der Bande sind
+ *  hier seine ABSCHNITTE, nicht andere Schirme : ein Klick führt zum
+ *  Abschnitt. Es erscheint nur, was der Schirm diesem Profil ohnehin zeigt
+ *  (dieselben Bedingungen wie in KontoView) ; kein Recht ändert sich.
+ *  `titel` ist der Titel des Abschnitts, wie er im Schirm steht (Sprungziel). */
+export const KONTO_ABSCHNITTE = Object.freeze([
+  { key: "zugang", label: "Mein Zugang", titel: "Mein Zugang", linie: "person", unter: "Name, Foto, Telefon, Passwort und Profil." },
+  { key: "benachrichtigungen", label: "Benachrichtigungen", titel: "BENACHRICHTIGUNGEN", linie: "glocke", unter: "Mitteilungen auf diesem Gerät.", wenn: "benachrichtigungen" },
+  { key: "anzeige", label: "Anzeige", titel: "ANZEIGE — STANDARD FÜR ALLE", linie: "einstellungen", unter: "Schrift und Größe als Standard für alle.", wenn: "anzeige" },
+  { key: "team", label: "Team & Rollen", titel: "TEAM & ROLLEN", linie: "users", unter: "Zugänge, Rollen und Einladungen.", wenn: "team" },
+]);
+
+/** Die Bande von « Mein Konto » für diese Sicht ({benachrichtigungen, anzeige, team}). */
+export function kontoBand(sicht = {}) {
+  const z = ZENTRALEN.find((x) => x.id === "team");
+  const glieder = KONTO_ABSCHNITTE.filter((a) => !a.wenn || sicht[a.wenn]).map((a) => ({ ...a, view: a.key, an: false }));
+  return { id: "konto", ic: z.ic, linie: z.linie, titel: z.titel, satz: "Dein Zugang, deine Benachrichtigungen und — wo du es darfst — Team und Rollen.", glieder, wort: "Bereiche" };
+}

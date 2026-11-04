@@ -113,7 +113,10 @@ beforeAll(async () => {
   const O = await import("../../lib/dokument/objekt.js");
   const KU = await import("../../lib/kunden.js");
   const LNW = await import("../../lib/lnw.js");
-  const r = LNW.lnwEntwurf({ kunde: KU.normKunde({ name: "DB InfraGO AG", lnwTyp: KU.LNW_INFRAGO }),
+  // AUD-D08-402 (04.11.2026) : akzeptieren verweigert einen LN ohne Zuordnung (Baustelle + Leistungszeitraum).
+  // Ein in der App erzeugter LN trägt sie immer (lnw.js : lnwVorbereiten → lnwEntwurf mit baustelleKey) ; der Banc
+  // gab bisher nur den Kopftext « Musterstadt » mit, nicht den Schlüssel → dok.baustelle war null.
+  const r = LNW.lnwEntwurf({ kunde: KU.normKunde({ name: "DB InfraGO AG", lnwTyp: KU.LNW_INFRAGO }), baustelleKey: "bs-musterstadt",
     periode: LNW.lnwPerioden({ von: "2026-10-05", bis: "2026-10-05" })[0], einsaetze: EINS(), kopf: { baustelle: "Musterstadt", anr: "A-SIG-1" } });
   gabarit = r.gabarit;
   dok = (id) => ({ ...O.neuesDokument({ id, ...r.entwurf, jetzt: "2026-10-05T06:00:00.000Z" }), zustand: "gesendet" });

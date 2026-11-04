@@ -322,7 +322,7 @@ export default function LnwVorbereitung({
         {empfaenger.refus
           ? <span className="lnwv-fehlt">{tt(empfaenger.refus.text)}</span>
           : <span>
-            {empfaenger.ziele.join(", ")}
+            {empfaenger.ziele.join(", ")}{" · "}{/* AUD-D08-414 (04.11.2026) : « Oliver GrantSakra der Schicht » collait */}
             <span className="lnwv-quelle">
               {/* Wortlaut 255 : trois provenances, et chacune se dit. Une
                   équipe entière prévenue parce que la Schicht n'a pas de

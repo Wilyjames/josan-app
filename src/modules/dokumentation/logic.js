@@ -334,6 +334,12 @@ export const empfaengerVon = (id) => EMPFAENGER.find((e) => e.id === id) || null
 //  fichier dit par quelle porte il est sorti »).
 //    Josan_Dokumentation_Einsatzleitung_Tag_2026-09-11.pdf
 // ------------------------------------------------------------
+// AUD-D18-001 (04.11.2026) — « Josan_Dokumentation_Qualit-tsmanagement_… » :
+// `[^\w.-]` coupait chaque Umlaut en « - » (Geschäftsführung → Gesch-ftsf-hrung).
+// Translittération d'abord, comme « ohne-Betraege » plus bas l'écrit déjà.
+const UMLAUT = { ä: "ae", ö: "oe", ü: "ue", Ä: "Ae", Ö: "Oe", Ü: "Ue", ß: "ss" };
+export const dateiTeil = (s) => String(s || "").replace(/[äöüÄÖÜß]/g, (c) => UMLAUT[c]).replace(/[^\w.-]+/g, "-");
+
 export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = "", fokus = "" } = {}) {
   const ab = abteilungVon(abteilungId);
   const teile = ["Josan", "Dokumentation", (ab && ab.label) || abteilungId || "Abteilung",
@@ -346,7 +352,7 @@ export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = 
   else if (variante === "ohneBetraege") teile.push("ohne-Betraege");
   else if (variante) teile.push(String(variante));
   if (fokus) teile.push("Fokus-" + String(fokus).slice(0, 40));
-  return teile.filter(Boolean).join("_").replace(/[^\w.-]+/g, "-") + "." + endung;
+  return dateiTeil(teile.filter(Boolean).join("_")) + "." + endung;
 }
 
 // ------------------------------------------------------------
@@ -888,7 +894,7 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
       t.block,
     ],
     dateiname: (istDoku ? "Josan_Dokumentation_" : `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`)
-      .concat(clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier", ".pdf"),
+      .concat(dateiTeil(clean(titel)) || "Dossier", ".pdf"),   // AUD-D18-001
   });
 }
 

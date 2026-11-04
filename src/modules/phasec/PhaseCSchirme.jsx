@@ -77,6 +77,7 @@ import {
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx"; import { kontrolleErfassungSpeichern } from "../projekte/kontrolleErfassungSpeichern.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { saveFile } from "../../lib/files.js";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
+import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map();   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait)
 
 /**
  *  `ziel` ARRIVE EN PROP, il n'est pas écouté ici — et c'est délibéré.
@@ -778,8 +779,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         if (!d || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
         const veraltet = fassungUeberholt(d, weeks, data ? data.stammdaten : undefined);
         if (veraltet) return { refus: veraltet };
+        const { ereignisId, zeit } = eigeneGesteKennung(PHASEC_GESTEN, { dokId: id, zone, bild });   // AUD-D08-420 (04.11.2026) : la preuve du geste, comme MaDokument (Audit 13-M3)
         const r = await dokumentAblage.unterschreiben(id, gab, {
-          zone, bild, person: unterzeichner, kundenName, einsaetze: einsaetzeVon(d) || [],
+          zone, bild, person: unterzeichner, kundenName, einsaetze: einsaetzeVon(d) || [], ereignisId, zeit,
         });
         frisch();
         return r;
@@ -975,7 +977,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         /* Le numéro d'AKTE, quand le registre en connaît un — et `null`
            quand il n'en connaît pas. Jamais un numéro fabriqué : le
            formulaire imprimerait un dossier qui n'existe pas. */
-        akte={kontrollAkte}
+        akte={kontrollAkte ? kontrollAkte.nummer : null} /* AUD-D15-010 (04.11.2026) : le NUMÉRO — l'objet de l'Aktenregister s'écrivait « [object Object] » dans l'en-tête et dans `akte` du bogen */
         dokumente={alleDok} akteur={akteur} darfSchreiben={kannSchreiben} darfVorbereiten={kannKontrolleVorbereiten}
         /* ============================================================
            30.09.2026 · P5 (clauses 236 et 248 ; Nachtrag de P2, point 1) —

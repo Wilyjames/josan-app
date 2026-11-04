@@ -42,7 +42,7 @@ import { normCodes } from "../../lib/funktionsliste.js"; import { hausScheineNac
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
 // est déjà importé plus bas dans ce même fichier — une seconde déclaration
 // du même nom casse le module entier ; corrigé le 05.09 pendant S22.)
-import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisFuerJeden, schwesternRaeumen, schulungKonflikteLesen, sdLesen } from "./schulungPose.js"; // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose. T6-G : la Gruppenschulung s eclate en avis nominatifs (chacun sa langue), `melde` les envoie, et le menage retire les soeurs perimees — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
+import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisFuerJeden, schwesternRaeumen, schulungKonflikteLesen, sdLesen, angekuendigtZurueckziehen } from "./schulungPose.js"; /* AUD-D03-G1-004 (04.11.2026) : l annulation retire l annonce */ // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose. T6-G : la Gruppenschulung s eclate en avis nominatifs (chacun sa langue), `melde` les envoie, et le menage retire les soeurs perimees — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
@@ -318,7 +318,7 @@ async function monatsWache(datum) {
 const kategorieOderSonstiges = (k) =>
   (DOKUMENT_KATEGORIEN.includes(k) ? k : "sonstiges");
 
-export const VERWALTUNG_KEY = "state:verwaltung";
+export const VERWALTUNG_KEY = "state:verwaltung"; const zeitraumDe = (von, bis) => { const a = von ? berlinDatum(String(von).slice(0, 10)) : "?"; const b = bis ? berlinDatum(String(bis).slice(0, 10)) : a; return a === b ? a : `${a} – ${b}`; };   // 04.11.2026 · AUD-D05-G2-001 — un texte de cloche dit la date comme l'écran (TT.MM.JJJJ, Berlin), jamais l'ISO du magasin ; un seul jour se dit une fois. (Une seule ligne : ce fichier est cité par numéro de ligne.)
 // n°403 (K-0166, 29.08 ; décision de Wilfrid du 02.09) — LA PORTE ÉCRAN N'EST
 // PAS LA PORTE RÉSEAU. Un rôle kraftstoff lisait et écrivait state:verwaltung
 // par REST alors que le menu lui cache « Dokumente & Scheine » et « Medizin.
@@ -1889,7 +1889,7 @@ const kv = {
     // nomme. `vorher/nachher` portent alors le STATUT, la seule chose qui
     // change ce jour-là.
     const wirdBezahlt = !!alt && alt.bezahlt !== neu.bezahlt && neu.bezahlt === "bezahlt";
-    await spure({ aktion: !alt ? "schulung_angelegt" : wirdBezahlt ? "schulung_bezahlt" : "schulung_geaendert",
+    const spurLauf = spure({ aktion: !alt ? "schulung_angelegt" : wirdBezahlt ? "schulung_bezahlt" : "schulung_geaendert",   // AUD-D03-G1-003 : lancée ici, attendue avec sdLesen (ligne de l avis)
       ref: neu.id,
       vorher: !alt ? null : wirdBezahlt ? (alt.bezahlt || "offen") : alt.thema,
       nachher: wirdBezahlt ? neu.bezahlt : neu.thema,
@@ -1908,8 +1908,8 @@ const kv = {
     // d'origine quand rien du message n'a bougé — passer la fiche à
     // « bezahlt » ne refait donc sonner personne, tandis qu'une période
     // DÉPLACÉE, elle, prévient à nouveau : c'est le même fait, changé.
-    const sdPose = await sdLesen(); const avisBasis = schulungAngekuendigtMitOrt(neu); const avisLot = await avisFuerJeden(avisBasis, sdPose); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); // T6-G : un groupe s eclate en avis nominatifs, chacun sa langue. T5 #8 : le titre (celui du push) dans la langue de SA fiche. 23.10 : `schulungAngekuendigtNotif` n est pas reecrite — elle est ENVELOPPEE pour y ajouter le lieu (schulungAvis.js)
-    return { ...neu, avis, konflikte: await schulungKonflikteLesen(neu, sdPose) }; // T5 #8 : les Schichten DEJA planifiees sur la periode, nommees a qui pose — rien n'est bloque ; `null` = plan illisible. 23.10 : l emetteur voit si l avis est parti (ou pourquoi pas). `felder` etant un litteral explicite, ce champ ne retourne JAMAIS au magasin.
+    const [sdPose] = await Promise.all([sdLesen(), spurLauf]); const avisBasis = schulungAngekuendigtMitOrt(neu); const [avis, konflikte] = await Promise.all([(async () => { const avisLot = await avisFuerJeden(avisBasis, sdPose); const a = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, a); return a; })(), schulungKonflikteLesen(neu, sdPose)]); /* AUD-D03-G1-003 (04.11.2026) : 5,3 s mesurés jusqu a la ligne — la trace, la fiche, l avis et la lecture du plan partaient L UN APRES L AUTRE ; la trace et la fiche, puis l avis et le plan, partent ensemble (la trace reste due AVANT l avis : un echec de trace leve comme avant) */ // T6-G : un groupe s eclate en avis nominatifs, chacun sa langue. T5 #8 : le titre (celui du push) dans la langue de SA fiche. 23.10 : `schulungAngekuendigtNotif` n est pas reecrite — elle est ENVELOPPEE pour y ajouter le lieu (schulungAvis.js)
+    return { ...neu, avis, konflikte }; // T5 #8 : les Schichten DEJA planifiees sur la periode, nommees a qui pose — rien n'est bloque ; `null` = plan illisible. 23.10 : l emetteur voit si l avis est parti (ou pourquoi pas). `felder` etant un litteral explicite, ce champ ne retourne JAMAIS au magasin.
   },
 
   // ------------------------------------------------------------
@@ -1955,7 +1955,7 @@ const kv = {
       vorher: alt ? alt.thema : null, nachher: null, grund: g,
       details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten,
         papierkorb: true } : null });
-    const avisBasis = schulungAbgesagtNotif(alt, g); const avisLot = await avisFuerJeden(avisBasis, await sdLesen()); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { id, avis }; // T6-G : groupe eclate, chacun sa langue. T5 #8 : dans sa langue. // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
+    const avisBasis = schulungAbgesagtNotif(alt, g); const [sdWeg] = await Promise.all([sdLesen(), angekuendigtZurueckziehen(id)]); const avisLot = await avisFuerJeden(avisBasis, sdWeg); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { id, avis }; /* AUD-D03-G1-004 (04.11.2026) : « Schulung angelegt » restait dans la cloche a cote de « Schulung abgesagt » — l annonce (et ses soeurs de groupe) est retiree */ // T6-G : groupe eclate, chacun sa langue. T5 #8 : dans sa langue. // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
   },
 
   /** 04.09.2026, ronde 7 — LE RETOUR DE LA SCHULUNG (et de son coût).
@@ -2297,7 +2297,7 @@ const kv = {
       await melde({ an: "dispo:einsatzleiter", typ: "einsatz_freigabe_angefordert",
         id: `einsatz-freigabe:${antragId}`, prioritaet: "wichtig",
         titel: "Einsatz-Freigabe angefordert",
-        text: `${offen[antragId].maName || "—"} · ${offen[antragId].von || "?"} → ${offen[antragId].bis || "?"}`
+        text: `${offen[antragId].maName || "—"} · ${zeitraumDe(offen[antragId].von, offen[antragId].bis)}`
           + ` — ${(schichten || []).length} Schicht(en) betroffen.`,
         ziel: { view: "abwesenheiten" } });
     }
@@ -2356,9 +2356,9 @@ const kv = {
       id: `einsatz-freigabe:${antragId}`,
       prioritaet: status === "abgelehnt" ? "wichtig" : "info",
       titel: status === "freigegeben" ? "Einsatz-Freigabe erteilt" : "Einsatz-Freigabe abgelehnt",
-      text: `${alt.maName || "—"} · ${alt.von || "?"} → ${alt.bis || "?"}`
+      text: `${alt.maName || "—"} · ${zeitraumDe(alt.von, alt.bis)}`
         + (neu.grund ? ` — ${neu.grund}` : ""),
-      ziel: { view: "abwesenheiten" } });
+      ziel: { view: "abwesenheiten" } }); if (alt.maId) { try { await melde({ an: "ma:" + alt.maId, typ: "einsatz_freigabe_" + status, id: `einsatzfreigabe-ma:${antragId}`, prioritaet: status === "abgelehnt" ? "wichtig" : "normal", titel: status === "freigegeben" ? "Urlaub: du bist aus deinen Schichten freigegeben" : "Urlaub: deine Schichten bleiben bestehen", text: `${zeitraumDe(alt.von, alt.bis)} · ${(alt.schichten || []).length} Schicht(en)` + (status === "freigegeben" ? " — du musst diese Schichten nicht bestätigen." : " — bitte melde dich bei der Einsatzleitung.") + (neu.grund ? ` ${neu.grund}` : ""), ziel: { tab: "antr" } }); } catch (err) { console.warn("[verwaltung] Glocke Freigabe an Mitarbeiter", err); } }   // 04.11.2026 · AUD-D06-G2-002 — la boîte promettait « Der Mitarbeiter und die Verwaltung werden benachrichtigt » (AbwesenheitenView.jsx) : seule la Verwaltung l'était. Le salarié apprend ici s'il sort de ses Schichten (« freigegeben » : deckung.js les couvre) ou s'il y reste (« abgelehnt ») ; même identifiant que la cloche de retour, une seule par affaire ; best-effort, la décision est déjà écrite et tracée ; cloche ma:<id> → onglet « antr ». (Une seule ligne : ce fichier est cité par numéro de ligne.)
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },

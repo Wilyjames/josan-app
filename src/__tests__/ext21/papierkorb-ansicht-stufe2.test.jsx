@@ -34,7 +34,10 @@ describe("① la domaine de chaque ligne", () => {
   // (20261030340000) ; la liste attendue suit le serveur, elle n'est pas affaiblie.
   it("les domaines du serveur ont un libellé", () => {
     expect(Object.keys(DOMAENE_LABEL).sort()).toEqual(["akten", "antraege", "dokumente", "dokumentregister", "dokumentregister_zeiger",
-      "lnanfragen", "ln", "sonstige_antraege", "zeitbefunde", "plan"].sort());
+      "lnanfragen", "ln", "sonstige_antraege", "zeitbefunde", "plan",
+      // AUD-D14-006 (04.11.2026) : migration 20261104070000 — la contrainte
+      // papierkorb_domaene admet 'projekte' et 'nachtraege' (Listen-Wache).
+      "projekte", "nachtraege"].sort());
   });
   it("chefin : colonne Domäne, libellés et teil", () => {
     const html = zeige("chefin");

@@ -141,6 +141,9 @@ beforeAll(async () => {
   await supabaseTischrechte(db);
   await q("insert into auth.users (id, email) values ($1, 'kern@umzug.test')", [UID]);
   await q("insert into public.profiles (id, email, role, drole, name) values ($1, 'kern@umzug.test', 'dispo', 'einsatzleiter', 'Kern Prüferin')", [UID]);
+  // ZUG5 (04.11.2026) : S1 E1 (20261103180000 + 180290 EIN, banc s1-rls-fermer « zz:unbekannt » : DROLES) — un profil Dispo
+  // n'écrit plus une clé sans ligne de matrice / lacune / Ergänzung. state:u1kern est inventée : elle reçoit sa ligne d'Ergänzung.
+  await q("insert into public.app_state_schreibmatrix_ergaenzung (muster, recht, notiz) values ('state:u1kern', 'schreiben.plan', 'banc kern-schreib-zeile') on conflict (muster) do nothing");
   await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: UID, role: "authenticated" })]);
   // Die Anmeldung der Probe-Domäne, wie ein U-Los sie in seiner Migration setzt.
   try { await q(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('u1kern', '^state:u1kern$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'U1-Bank')`); }

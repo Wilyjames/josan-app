@@ -101,8 +101,11 @@ describe("C-10 · les cinq alertes financières de l'Übersicht mènent à la ma
     // Vertragsalarm, Rückstand, Verschwendung, doppelte Miete.
     const restants = UEBERSICHT.match(/className="drow"/g) || [];
     expect(restants, "une ligne d'alerte est restée muette").toEqual([]);
+    // 04.11.2026 · AUD-D12-001/002/D17-009 : trois familles de plus, qui MÈNENT
+    // aussi à la maison — « Zwei Verträge », « Zuordnung doppelt » et
+    // « Statistik ≠ Leerstand ».
     expect((UEBERSICHT.match(/\{\.\.\.drowProps\(/g) || []).length,
-      "huit familles de lignes attendues").toBe(8);
+      "onze familles de lignes attendues").toBe(11);
     // 05.09.2026 · S98 — LA NEUVIÈME FAMILLE, ET POURQUOI ELLE N'EST PAS UNE
     // PORTE. La relance 168 h ajoute deux lignes qui ne MÈNENT nulle part :
     // elles portent leur propre geste (« ⏰ Noch aktuell ») ou ne disent qu'un

@@ -399,8 +399,16 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
     expect(iSt, "la tolerance ne decide plus du statut Ist").toBeGreaterThan(0);
     const ligneSt = APP.slice(APP.lastIndexOf("\n", iSt) + 1, APP.indexOf("\n", iSt));
     expect(ligneSt).toMatch(/\bconst st=/);
-    expect(ligneSt, "la tolerance ne rend plus ok/offen pour une mesure neuve")
-      .toContain('Math.abs(istN-e.net)<=tol?"ok":"offen"');
+    // 04.11.2026 · AUD-D07-G2-005 (S1) — le Mitarbeiter ne se confirme PLUS
+    // lui-même : une mesure neuve reste « offen » même dans la tolérance
+    // (`imToleranz` est seulement lu), et seule une décision déjà prise, sur
+    // une valeur inchangée, garde son statut. La garde serveur
+    // app_state_ist_pruefung_garde refuse le « ok » posé par une session MA.
+    // La semence de ce lot exige donc « offen » a fortiori.
+    expect(ligneSt).toContain("const imToleranz=Math.abs(istN-e.net)<=tol;");
+    expect(ligneSt, "une mesure neuve du Mitarbeiter reste offen")
+      .toContain('const st=(entschieden&&!neuerWert)?vorherIst.st:"offen";');
+    expect(ligneSt).not.toContain('<=tol?"ok"');
   });
 
   it("l ecart de deux heures reste au-dessus de la tolerance par defaut (15) quel que soit le palier franchi", () => {

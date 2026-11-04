@@ -9,7 +9,7 @@
 //  reconstituées depuis l'Einsatzplanung + les Anfragen Kraftstoff
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euroTausend } from "../../lib/format.js";
 import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
@@ -256,6 +256,47 @@ export function einstellungenFehler({ verbrauchAuto, verbrauchBus } = {}) {
   for (const v of [verbrauchAuto, verbrauchBus])
     if (v != null && !(+v > 0)) return "Verbrauch muss größer 0 sein";
   return null;
+}
+
+// ---------- AUD-D10-302 (04.11.2026) — plausibilité avant d'écrire ----------
+//  Mesuré à l'audit : 75 l/100 km et une panne à 38 050 € acceptés avec un
+//  « ✓ Gespeichert » — c'était « 7,5 » et « 380,50 » qu'un champ numérique
+//  avait lus de travers. La saisie n'est PAS refusée (un engin de chantier ou
+//  un moteur neuf existent) : au-delà de ces seuils, l'écran demande une
+//  confirmation explicite qui RÉPÈTE le chiffre lu.
+//  Seuils : un bus de neuf places consomme ~12 l/100 km (VERBRAUCH_STANDARD) ;
+//  30 en est plus du double. 5 000 € est le prix d'un moteur d'occasion.
+export const VERBRAUCH_PLAUSIBEL_MAX = 30;
+export const KOSTEN_PLAUSIBEL_MAX = 5000;
+const plausibelZahl = (n) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 }).format(n);
+/** Rend la question à poser (texte allemand) ou "" si la valeur est plausible. */
+export function verbrauchPlausibelFrage(v) {
+  const n = v == null || v === "" ? NaN : +v;
+  if (!(n > VERBRAUCH_PLAUSIBEL_MAX)) return "";
+  return `${plausibelZahl(n)} l/100 km ist ungewöhnlich hoch (mehr als ${VERBRAUCH_PLAUSIBEL_MAX}). Wirklich so speichern? Gemeint war vielleicht ${plausibelZahl(n / 10)} l/100 km.`;
+}
+export function kostenPlausibelFrage(v) {
+  const n = v == null || v === "" ? NaN : +v;
+  if (!(n > KOSTEN_PLAUSIBEL_MAX)) return "";
+  return `${euroTausend(n)} ist ein ungewöhnlich hoher Betrag (mehr als ${euroTausend(KOSTEN_PLAUSIBEL_MAX)}). Wirklich so speichern?`;   // n°91 : l'euro passe par la maison (euroTausend)
+}
+
+// ---------- AUD-D10-303 (04.11.2026) — « nicht gesendet » ----------
+//  Mesuré : l'Übernahme signée s'affichait (« ZULETZT EINGETRAGEN: 12500 KM ·
+//  ÜBERNAHME ») alors qu'aucun PATCH state:fuhrpark n'était parti — l'écriture
+//  attendait dans la file de l'appareil, et l'écran ne le disait pas.
+//  `eintraege` est ce que `ausstehendeSchreibungen()` rend ; `vorher` l'instantané
+//  `{clef: ts}` pris avant le geste. Rend vrai si CE geste attend encore l'envoi
+//  (entrée nouvelle ou horodatage bougé), quel qu'en soit le motif (netz inclus).
+export const NICHT_GESENDET_PROTOKOLL = "Nicht gesendet — das Protokoll liegt nur auf diesem Gerät und wird automatisch nachgesendet, sobald die Verbindung steht.";
+export function fuhrparkStempel(eintraege, key) {
+  const e = (eintraege || []).find((x) => x && x.key === key);
+  return e ? e.ts || "?" : null;
+}
+export function fuhrparkNichtGesendet(eintraege, key, vorher = null) {
+  const e = (eintraege || []).find((x) => x && x.key === key);
+  if (!e) return false;
+  return vorher == null || (e.ts || "?") !== vorher;
 }
 
 // ---------- Validation du formulaire véhicule ----------
@@ -1139,7 +1180,12 @@ export function tuevMeldungStufen(fahrzeug, now = new Date()) {
 //  Rechnung an die Leitung. Statuts du cycle sur l'Ereignis (typ panne).
 // ============================================================
 export const PANNE_STATUS = ["gemeldet", "geschaetzt", "an_leitung", "erledigt"];
-export function panneStatusInfo(s) {
+// AUD-D10-305 (04.11.2026) : une panne SAISIE PAR LE FUHRPARK (ni meldungVon
+// ni meldungMaId) s'affichait « vom Mitarbeiter gemeldet ». Le second
+// argument (l'Ereignis) dit qui l'a portée ; sans lui, la lecture d'hier.
+export function panneStatusInfo(s, ereignis = null) {
+  if ((s === "gemeldet" || !s) && ereignis && !ereignis.meldungMaId && !ereignis.meldungVon)
+    return { label: "vom Fuhrpark erfasst", farbe: "rot" };
   switch (s) {
     case "geschaetzt": return { label: "Kosten geschätzt", farbe: "blau" };
     case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" };
@@ -1359,12 +1405,20 @@ export function meineFahrzeugProtokolle(bestand, wer) {
 // ============================================================
 /** M2 · Der TÜV-Chip auf der MA-Karte « MEIN FAHRZEUG » (dieselbe Skala wie
  *  `tuevInfo`, derselbe Berliner Tag). `null` ohne lesbares TÜV-Datum. */
+// 04.11.2026 · AUD-D20-G5-007 (Business-Audit) — « TÜV BIS » et « gültig bis » SANS DATE chez le Mitarbeiter : l'écran
+// (legacy/App.jsx:20438, :20374) formate par `dateLabel`, qui ne lit qu'un objet Date et rend "" pour la chaîne ISO du
+// magasin. Le jour (Berlin) devient une Date à midi — lisible par tout formateur de jour, sans glissement de fuseau.
+function tagAlsDatum(x) {
+  const t = berlinTag(x);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || "");
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : null;
+}
 export function maTuevChip(fahrzeug, now = new Date()) {
   const t = tuevInfo(fahrzeug && fahrzeug.tuevBis, now);
   if (!t) return null;
   const abgelaufen = t.stufe === "abgelaufen";
   return {
-    farbe: t.farbe, tage: t.tage, abgelaufen, datum: fahrzeug.tuevBis,
+    farbe: t.farbe, tage: t.tage, abgelaufen, datum: tagAlsDatum(fahrzeug.tuevBis) || fahrzeug.tuevBis, datumIso: berlinTag(fahrzeug.tuevBis) || null,   // AUD-D20-G5-007
     text: abgelaufen ? "TÜV abgelaufen — Fahrzeug nicht nutzen, Fuhrpark anrufen"
       : t.stufe === "ok" ? "TÜV bis" : "TÜV läuft bald ab",
   };
@@ -1381,7 +1435,11 @@ export function maAdacZeile(fahrzeug) {
 export function maAdacText(fahrzeug, fmtDatum = (d) => d) {
   const a = maAdacZeile(fahrzeug);
   if (!a) return null;
-  return `🛟 ADAC${a.nummer ? "-Nr. " + a.nummer : ""}${a.bis ? " · gültig bis " + fmtDatum(a.bis) : ""}`;
+  // AUD-D20-G5-007 : la chaîne d'abord (formateur d'hier), sinon le jour en Date (dateLabel de l'écran) ; aucune date
+  // écrite → pas de « gültig bis » orphelin.
+  const lesbar = (v) => { try { const r = v == null ? "" : fmtDatum(v); return r == null ? "" : clean(String(r)); } catch { return ""; } };
+  const bis = a.bis ? (lesbar(a.bis) || lesbar(tagAlsDatum(a.bis))) : "";
+  return `🛟 ADAC${a.nummer ? "-Nr. " + a.nummer : ""}${bis ? " · gültig bis " + bis : ""}`;
 }
 
 /** M5 · Das neue TÜV-Datum aus der Eingabe : « TT.MM.JJJJ » oder

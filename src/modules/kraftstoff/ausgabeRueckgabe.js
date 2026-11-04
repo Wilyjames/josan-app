@@ -16,9 +16,11 @@
 //  6542285729 ③) : die Ordnungsleiste legt EINEN Stand-Filter auf beide
 //  Spalten. Jede Zeile trägt deshalb den Stand IHRES Paars, aus demselben
 //  Wortschatz `standDerAnfrage` :
-//    offen     — noch nichts zurück (kein Beleg, kein Geld, kein Belegverlust) ;
+//    offen     — noch nichts zurück (kein Beleg, kein Geld zurück ; auch ein erfasster Belegverlust) ;
 //    zurueck   — der Beleg ist zurück und liegt zur Prüfung (« eingereicht ») ;
-//    erledigt  — Beleg geprüft, Geld zurückgezahlt oder Belegverlust erfasst.
+//    erledigt  — Beleg geprüft oder Geld zurückgezahlt. (Q13c, 04.11.2026 : ein
+//                erfasster Belegverlust bleibt « offen » — jede Auszahlung braucht
+//                ihren Tankbeleg.)
 //  So zeigt jede Stellung auf beiden Seiten dieselben Paare : bei « zurück »
 //  steht links die Ausgabe und rechts ihr Beleg, nie « kein Beleg ».
 //  `offen` ist NICHT `belegFehlt` : dessen Gardes (keine `transaktion`,
@@ -49,7 +51,10 @@ function grundzeile(a, z) {
 export function standDerAnfrage(a) {
   if (!a) return "offen";
   if (a.beleg && a.beleg.status !== "fehlt") return a.beleg.status === "eingereicht" ? "zurueck" : "erledigt";
-  if (a.rueckzahlungStatus === "erledigt" || a.belegVerlust) return "erledigt";
+  // Q13c (04.11.2026, décision du propriétaire) : « chaque virement doit avoir son Tankbeleg » —
+  // un Belegverlust enregistré arrête la relance (cahier §7), il ne JUSTIFIE pas le versement :
+  // la paire reste « offen », jamais « erledigt ». L'argent revenu, lui, solde la paire.
+  if (a.rueckzahlungStatus === "erledigt") return "erledigt";
   return "offen";
 }
 
@@ -78,6 +83,19 @@ export const BELEG_MARKE = Object.freeze({
   geprueft: { text: "Beleg geprüft", ton: "green" },
 });
 
+/** AUD-D11-305 (04.11.2026) — le titre du tiroir dit CE QU'IL CONTIENT.
+ *  L'en-tête disait « 9 neue Anfragen » et le tiroir « Neue Anfragen von
+ *  Mitarbeitern (16) » : 9 Anfragen + 7 Belege à prüfen. Le titre les sépare. */
+export function kraftstoffMaEingangTitel(maAnfragen = []) {
+  const liste = Array.isArray(maAnfragen) ? maAnfragen : [];
+  const anf = liste.filter((z) => String(z && z.id).startsWith("ma:")).length;
+  const bel = liste.length - anf;
+  const teile = [];
+  if (anf) teile.push(`${anf} ${anf === 1 ? "Anfrage" : "Anfragen"}`);
+  if (bel) teile.push(`${bel} ${bel === 1 ? "Beleg" : "Belege"}`);
+  return teile.length ? `Neu von Mitarbeitern: ${teile.join(" · ")}` : "Neu von Mitarbeitern";
+}
+
 /** Ausgabe-, Rückgabe- und MA-Liste. `undefined`, solange nicht gelesen. */
 export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
   if (!Array.isArray(anfragen)) return undefined;
@@ -95,7 +113,7 @@ export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
       const marke = belegZurueck ? { text: "Beleg zurück", ton: "green" }
         : geldZurueck ? { text: "Geld zurückgezahlt", ton: "green" }
         : fehlt ? { text: "Beleg fehlt", ton: "red" }
-        : a.belegVerlust ? { text: "Belegverlust erfasst", ton: "gold" }
+        : a.belegVerlust ? { text: "Belegverlust erfasst — kein Tankbeleg", ton: "red" }   // Q13c (04.11.2026)
         : { text: "Beleg offen", ton: "amber" };
       ausgabe.push({ ...g, id: `a:${a.id}`, meta: [euro(betrag), kmText(z.km), a.transaktion ? "ausgezahlt" : "freigegeben"].filter(Boolean),
         marke, offen: stand === "offen", status: stand });

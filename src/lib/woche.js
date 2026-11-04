@@ -930,13 +930,17 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
   // laisse tomber l'effet de bord : elle exclut Storniert et les Ausfall
   // (`zusagePflicht` exige `basis.zaehlt`, donc une annulée ne reçoit jamais
   // `unbestaetigt`) et garde ce qui est encore à venir.
-  const E=E0.filter(opts&&opts.basis==="geplant"?geplanteSchicht:(e)=>e.wirk.zaehlt);
+  // 04.11.2026 · AUD-D04-G2-008 — `opts.ausser(e)` : une Schicht couverte par
+  // une absence ACCORDÉE (modules/abwesenheit/deckung.js) n'a rien produit —
+  // la Wochenbilanz comptait 8:00 nettes pour un homme en AU ou en congé.
+  const basisFilter=opts&&opts.basis==="geplant"?geplanteSchicht:(e)=>e.wirk.zaehlt;const ausser=opts&&typeof opts.ausser==="function"?opts.ausser:null;
+  const E=E0.filter(e=>basisFilter(e)&&!(ausser&&ausser(e)));
   // n°321 — LA CLÉ DE `perMA` EST UN NOM, DONC ELLE SE NORMALISE. Elle est
   // posée ici avec le nom de la CELLULE (déjà `clean`é par weekEinsaetze) et
   // demandée ailleurs avec le nom des STAMMDATEN, qui, lui, ne l'est pas
   // (`App.jsx` l. 9351). Une espace finale aux Stammdaten, et les onze semaines
   // du Verlauf tombaient à zéro. On pose la clé sous l'autorité unique.
-  E.forEach(e=>{const n=namensSchluessel(nm(e));perMA[n]=perMA[n]||{count:0,net:0,fns:new Set()};perMA[n].count++;perMA[n].net+=e.net;
+  E.forEach(e=>{const n=namensSchluessel(nm(e));perMA[n]=perMA[n]||{count:0,net:0,fns:new Set(),name:clean(nm(e))};perMA[n].count++;perMA[n].net+=e.net;
     if(e.funktion){perMA[n].fns.add(e.funktion);perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0};perFn[e.funktion].count++;perFn[e.funktion].net+=e.net;}});
   BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});
   // Doppelschicht : se juge sur le PLAN (une double réservation doit se voir

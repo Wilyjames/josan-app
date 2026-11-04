@@ -74,13 +74,18 @@ describe("conf2 : Vergangenes bestätigt nur die Einsatzleitung", () => {
   it("offline rechtzeitig beantwortet, später angekommen : geht (gemessen am ts der Antwort)", async () => {
     await basis({});
     const vorEnde = new Date(Date.now() - 2 * 3600e3).toISOString();   // Schicht endete vor 1 h, Antwort vor 2 h
-    const d = new Date(Date.now() - 864e5 * 0).toISOString().slice(0, 10);
+    // ZUG5-ROT (04.11.2026) : le banc datait la Schicht du jour UTC et l'heurait à Berlin. Entre 0 h et 5 h
+    // (Berlin), « 21:00-01:00 » au jour UTC finissait (serveur, correctement : conf2_schicht_ende, le
+    // lendemain) DEMAIN — pas encore vorbei → rouge, et le premier cas était sauté. La Schicht porte
+    // désormais le jour BERLINOIS de son début : sa fin, au serveur, est exactement `ende` (1 h avant), à toute heure.
     const ende = new Date(Date.now() - 3600e3);
-    const hm = (x) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(x);
-    const u = `${hm(new Date(ende.getTime() - 4 * 3600e3))}-${hm(ende)}`;
-    if (new Date(ende.getTime() - 4 * 3600e3).toISOString().slice(0, 10) === d) {   // nicht über Mitternacht der Bank
-      expect(await setze(MA, { "b4:t1:p1": eintrag(d, u, "bestaetigt", vorEnde) })).toBeNull();
-    }
+    const beginn = new Date(ende.getTime() - 4 * 3600e3);
+    const hm = (x) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(x);
+    const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(beginn);
+    const u = `${hm(beginn)}-${hm(ende)}`;
+    const amServer = (await roh("select public.conf2_schicht_ende($1::jsonb)::text e", [JSON.stringify({ d, u })]))[0].e;
+    expect(Math.abs(new Date(amServer).getTime() - ende.getTime()), `Ende ${d} ${u}`).toBeLessThan(60e3);
+    expect(await setze(MA, { "b4:t1:p1": eintrag(d, u, "bestaetigt", vorEnde) })).toBeNull();
     expect(await setze(MA, { "b4:t1:p1": eintrag(d, u, "abgelehnt", new Date(Date.now() + 864e5).toISOString()) }), "ein ts in der Zukunft zählt als jetzt").toMatch(/vorbei/);
   });
 

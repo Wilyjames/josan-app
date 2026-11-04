@@ -108,7 +108,9 @@ describe("C15 · E18 · Voraussetzungen der Probe", () => {
   });
   it("heute (ohne die Migration) gehen die Lücken auf: Lohn schreibt den Plan, kürzt das Journal, EL ändert Ziele", () => {
     expect(heute["plan-ohne-recht"]).toBe("ok");
-    expect(heute["audit-kuerzen"]).toBe("ok");
+    // ZUG5 (04.11.2026) : S1 EIN (20261103180000 + 180290, banc s1-rls-fermer VERLUST_ERWARTET « state:admin_reset_audit » : lohn)
+    // ferme déjà ce trou-là sans E18 — Lohn n'écrit plus le journal des effacements (ni ne le lit).
+    expect(heute["audit-kuerzen"]).toBe("fehler 42501");
     expect(heute["ziele-ohne-recht"]).toBe("ok");
   });
 });

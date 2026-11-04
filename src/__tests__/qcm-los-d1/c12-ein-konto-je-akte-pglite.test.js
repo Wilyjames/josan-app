@@ -41,7 +41,7 @@ const scharf = (q, an) => q("update public.app_state_c12_schalter set scharf = $
 
 describe("QCM C12 · ein Konto je Mitarbeiter-Akte, vom Server geprüft", () => {
   let db, q;
-  beforeAll(async () => { db = await baseAufbauen(); q = (sql, p) => db.query(sql, p).then((r) => r.rows); });
+  beforeAll(async () => { db = await baseAufbauen(); q = (sql, p) => db.query(sql, p).then((r) => r.rows); }, 300000);   // train 5 : le décor rejoue toutes les migrations, > 20 s sous la suite
   afterAll(async () => { await db?.close?.(); });
 
   it("① der Schalter ist gesetzt und steht auf AUS", async () => {
@@ -105,7 +105,7 @@ describe("QCM C12 · ein Konto je Mitarbeiter-Akte, vom Server geprüft", () => 
 
 describe("QCM C12 · ROT ohne die Migration", () => {
   let db, q;
-  beforeAll(async () => { db = await baseAufbauen({ ohne: [C12] }); q = (sql, p) => db.query(sql, p).then((r) => r.rows); });
+  beforeAll(async () => { db = await baseAufbauen({ ohne: [C12] }); q = (sql, p) => db.query(sql, p).then((r) => r.rows); }, 300000);   // train 5 : le décor rejoue toutes les migrations, > 20 s sous la suite
   afterAll(async () => { await db?.close?.(); });
 
   it("⑦ ohne 20261031123800 gibt es weder Schalter noch Liste noch Kontrolle", async () => {

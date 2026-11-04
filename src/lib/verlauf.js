@@ -26,7 +26,7 @@
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
-import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben } from "./verlaufTabelle.js";
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
 import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
@@ -429,7 +429,18 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   const eid = id || rid();
   const ets = ts || new Date().toISOString();
   const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets };
-  const kvLauf = () => logEreignisKv(e);
+  // ZUG5-KOLLISION (04.11.2026) : S1 (20261103180000/180290) ferme le journal au KV à la session qui ne le
+  // lit pas (MA : leseliste « state:eventlog* = zu » ; profils sans ansicht.verlauf : Lesematrix armée) —
+  // app_state_schreibbar suit app_state_lesbar, l'écriture KV est refusée (42501). Son entrée À ELLE n'est
+  // pas perdue pour autant ni le geste en échec : elle part à la porte de la table (verlauf_anhaengen, la
+  // table fait foi, jugée par domaine, idempotente par l'id). Tout autre refus, et un refus de la table : comme avant.
+  const kvLauf = () => logEreignisKv(e).catch(async (err) => {
+    if (!kvJournalVerweigert(err)) throw err;
+    const ev = eintragBauen(e);
+    try { await zurTabelle(ev); } catch { throw err; }
+    try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+    return ev;
+  });
   const zurTabelle = (ev) => tabelleAnhaengen(ev);
   const dualLauf = async () => {
     const ev = await kvLauf();
@@ -475,6 +486,15 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   return verlaufGemerkt(e, wegFuer(modusJetzt));
 }
 
+/** ZUG5-KOLLISION : une doublure de verlaufTabelle sans cette porte = le chemin d'avant. */
+async function kvJournalOffenSicher() { try { return await kvJournalOffen(); } catch { return true; } }
+
+/** ZUG5-KOLLISION : le KV du journal refuse CETTE session (droit, pas réseau ni collision). */
+function kvJournalVerweigert(err) {
+  const c = String((err && err.code) || (err && err.cause && err.cause.code) || "");
+  return c === "42501" || /row-level security/i.test(String((err && err.message) || ""));
+}
+
 /** perf-0311 : une lecture de la carte est lancée et rien n'est encore là (un module simulé sans cette porte = non). */
 function karteAussteht() { try { return !!konfigAusstehend(); } catch { return false; } }
 function letzteKarte() { try { const k = konfigZuletzt(); return k && typeof k === "object" ? k : null; } catch { return null; } }
@@ -500,6 +520,10 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
   vorher = null, nachher = null, grund = null, dateien = null, demo = false }) {
   return sSeriell(EVENTLOG_KEY, async () => {
     const log = await sGet(EVENTLOG_KEY, []);
+    // ZUG5-KOLLISION : lu ABSENT — le KV du journal est-il fermé à ce compte (S1) ? Alors pas d'écriture
+    // aveugle (refus 42501) : l'entrée part à la table (kvLauf, plus haut).
+    if (!DEMO && istTeamModus() && Array.isArray(log) && !log.length && frischGelesen(EVENTLOG_KEY) && !(await kvJournalOffenSicher()))
+      throw Object.assign(new Error("journal KV fermé à ce compte (S1)"), { code: "42501" });
     // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
     // remplace pas — il rejoint `rolle`, sa vraie colonne (eintragBauen).
     const ev = eintragBauen({ aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo,

@@ -1,5 +1,5 @@
 import { clean, slug } from "./format.js";
-import { sGet, sSet, istKollision, istVerweigert } from "./storage.js";
+import { sGet, sGetViele, sSet, istKollision, istVerweigert } from "./storage.js";
 import { verlaufAkteur } from "./verlauf.js";
 import { istProfil } from "./roles.js";
 
@@ -261,6 +261,25 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
 
 /** Le geocodage, contrat inchange : le point, ou `null`. */
 export async function geocode(q){return (await geocodeMitGrund(q)).punkt;}
+
+// ============================================================
+//  04.11.2026 · AUD-D12-007 — LE CACHE SE LIT D'UN COUP.
+//  Mesuré à l'ouverture de Fahrgemeinschaft (staging, 7,0–10,0 s) : chaque
+//  adresse en jeu (chantier, domiciles, maisons) partait par SON `sGet` de
+//  cache `geo:<empreinte>` — une requête app_state par adresse, à la file,
+//  avant même de savoir si le point était connu. `geoCacheVorladen` lit TOUTES
+//  les empreintes en un aller-retour (`sGetViele`, la porte de lecture groupée
+//  de la maison) et remplit `GEO` : `geocodeMitGrund` répond ensuite depuis la
+//  mémoire, sans requête, pour chaque adresse déjà connue. Rend le nombre
+//  d'adresses trouvées au cache.
+// ============================================================
+export async function geoCacheVorladen(adressen){
+  const qs=[...new Set((adressen||[]).map((a)=>clean(a)).filter(Boolean))];
+  const keys=[];for(const q of qs){const k=await cacheSchluessel("geo:",slug(q));if(GEO[k]===undefined)keys.push(k);}
+  if(!keys.length)return 0;
+  let werte;try{werte=(await sGetViele(keys,undefined))||{};}catch{return 0;}
+  let n=0;for(const k of keys){const v=werte[k];if(v!==undefined&&v!==null){GEO[k]=v;n++;}}
+  return n;}
 
 // ============================================================
 //  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple

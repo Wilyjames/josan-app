@@ -62,6 +62,9 @@ beforeAll(async () => {
   await supabaseTischrechte(G.db);
   await roh("insert into auth.users (id, email) values ($1, 'master@r33.test')", [MASTER]);
   await roh("insert into public.profiles (id, email, role, drole) values ($1, 'master@r33.test', 'disposition', 'master')", [MASTER]);
+  // ZUG5 (04.11.2026) : S1 E1 (20261103180000 + 180290 EIN, banc s1-rls-fermer « zz:unbekannt » : DROLES) — master
+  // n'écrit plus une clé sans ligne de matrice / lacune / Ergänzung. state:anderes est inventée : sa ligne d'Ergänzung.
+  await roh("insert into public.app_state_schreibmatrix_ergaenzung (muster, recht, notiz) values ('state:anderes', 'config.write', 'banc r33') on conflict (muster) do nothing");
   await roh("insert into public.app_state (key, value, version) values ($1, $2, 1), ('state:anderes', '[]', 1)", [KEY, JSON.stringify([dok(1), dok(2), dok(3)])]);
   G.sub = MASTER;
   const ls = new Map();

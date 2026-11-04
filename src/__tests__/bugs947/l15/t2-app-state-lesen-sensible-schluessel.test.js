@@ -85,7 +85,7 @@ beforeAll(async () => {
 
   await spielen(db, NEU);
   for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
-});
+}, 300000);   // ZUG5 (04.11.2026) : toutes les migrations (+ 9 lots) dépassent les 20 s du hookTimeout du projet — même borne de mise en place que les autres bancs PGlite
 
 describe("T2 — la lecture des cles sensibles de app_state", () => {
   it("AVANT la migration, un Mitarbeiter lisait les pin, les tel et les recettes", () => {
@@ -108,7 +108,10 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     // desarmer rend exactement l'etat d'avant, et le verdict se tait
     await db.exec("update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:finanzen'");
     try {
-      expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(1);
+      // ZUG5 (04.11.2026) : S1 EIN (20261103180000 + 180290, C1) — derrière la Lesematrix, la liste blanche du
+      // Mitarbeiter juge encore : state:finanzen n'y est pas. Désarmer la ligne T2 ne la lui rouvre donc plus ;
+      // le verdict de la Lesematrix, lui, se tait (ci-dessous).
+      expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(0);
       const u = await als("mitarbeiter", MA, () => q("select public.app_state_lese_urteil('state:finanzen') as u"));
       expect(u[0].u).toBe(null);
     } finally {

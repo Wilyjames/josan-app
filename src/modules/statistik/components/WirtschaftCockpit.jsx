@@ -37,7 +37,7 @@ import { notificationsRepository } from "../../notifications/repository.js"; imp
 import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 /* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
  * plus des hexadecimaux poses en ligne. Un fond ecrit dans le JSX ignore le
  * theme sombre : la pastille « Rot » gardait son #A2332F sur fond noir, et le
@@ -123,7 +123,7 @@ export default function WirtschaftCockpit({ ctx }) {
     //  repli décidait quand même) valait 1/30 de mois, soit un jour : on
     //  nomme les quatre cas, et le repli reste le jour.
     // ============================================================
-    const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "monat" ? 1
+    const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "quartal" ? 3 : ctx.periode === "monat" ? 1   // AUD-D17-004
       : ctx.periode === "woche" ? 12 / 52 : 1 / 30;
     // Regel 3 : des Verwaltungskosten RÉELS déjà saisis font taire la Pauschale.
     const echte = (ctx.st.alleKosten || []).some((k) => k && k.kategorie === "verwaltung" && !k.pauschalisiert);
@@ -465,10 +465,10 @@ export default function WirtschaftCockpit({ ctx }) {
               </div>
             : <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
                 <label>{tt("Grün ab Marge (%)")}
-                  <input className="inp" type="number" step="0.5" value={regelForm.margeGruen}
+                  <ZahlFeld className="inp" value={regelForm.margeGruen}
                     onChange={(e) => setRegelForm({ ...regelForm, margeGruen: +e.target.value })} /></label>
                 <label>{tt("Orange ab Marge (%)")}
-                  <input className="inp" type="number" step="0.5" value={regelForm.margeOrange}
+                  <ZahlFeld className="inp" value={regelForm.margeOrange}
                     onChange={(e) => setRegelForm({ ...regelForm, margeOrange: +e.target.value })} /></label>
                 <label>{tt("Qualitäts-Schwelle (%)")}
                   <input className="inp" type="number" min="0" max="100" value={regelForm.qualitaetMin}
@@ -482,7 +482,7 @@ export default function WirtschaftCockpit({ ctx }) {
                     <option value="je_monat">{tt("Betrag im Monat")}</option>
                   </JosanWahl></label>
                 <label>{tt("Verwaltungs-Wert")}
-                  <input className="inp" type="number" step="0.5" min="0" value={regelForm.verwaltungWert}
+                  <ZahlFeld className="inp" min="0" value={regelForm.verwaltungWert}
                     onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: +e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
@@ -858,13 +858,13 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                     <option key={b} value={b}>{b}</option>)}
                 </JosanWahl></label>
               <label>{tt("Ersparnis-Potenzial €/Monat")}
-                <input className="inp" type="number" value={neuForm.potenzialKosten}
+                <ZahlFeld className="inp" geld value={neuForm.potenzialKosten}
                   onChange={(e) => setNeuForm({ ...neuForm, potenzialKosten: e.target.value })} /></label>
               <label>{tt("Mehrerlös-Potenzial €")}
-                <input className="inp" type="number" value={neuForm.potenzialErloes}
+                <ZahlFeld className="inp" geld value={neuForm.potenzialErloes}
                   onChange={(e) => setNeuForm({ ...neuForm, potenzialErloes: e.target.value })} /></label>
               <label>{tt("Aktuelle Kosten des Problems €")}
-                <input className="inp" type="number" value={neuForm.kostenAktuell}
+                <ZahlFeld className="inp" geld value={neuForm.kostenAktuell}
                   onChange={(e) => setNeuForm({ ...neuForm, kostenAktuell: e.target.value })} /></label>
               <label>{tt("Vertrauen")}
                 <JosanWahl className="inp" value={neuForm.vertrauen}
@@ -903,7 +903,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <input className="inp w-kurz" placeholder={tt("Maßnahme (z. B. ein Fahrzeug weniger)")}
                 value={simForm.label} onChange={(e) => setSimForm({ ...simForm, label: e.target.value })} /></label>
             <label className="lbl">{tt("Betrag")} (€)
-              <input className="inp w-betrag" type="number" placeholder="€"
+              <ZahlFeld className="inp w-betrag" geld placeholder="€"
                 value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} /></label>
             <JosanWahl className="inp w-kurz" value={simForm.art}
               onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>

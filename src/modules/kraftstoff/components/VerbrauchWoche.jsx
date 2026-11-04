@@ -32,7 +32,7 @@ import {
 const zahl = (x, n = 1) => (x == null ? "" : String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ","));
 const wocheVon = (w) => {
   const t = wochenTage(w);
-  return t.length ? `${w.tag} · ${dateLabel(revDate(t[0]))}` : String((w && w.tag) || "");
+  return t.length ? (String((w && w.tag) || "").includes(dateLabel(revDate(t[0])).slice(0, 5)) ? String(w.tag) : `${w.tag} · ${dateLabel(revDate(t[0]))}`) : String((w && w.tag) || "");   // AUD-D11-409 (04.11.2026) : « 02.11-08.11.26 · 02.11.26 » répétait le lundi ; le libellé de la semaine le porte déjà.
 };
 const sortiertNachLundi = (weeks) => [...(weeks || [])]
   .filter((w) => w && wochenTage(w).length)

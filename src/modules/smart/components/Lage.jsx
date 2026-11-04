@@ -40,7 +40,7 @@
 import { useState } from "react";
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js";
 import StartIcon from "./StartIcon.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
 import Kompass from "../../../components/Kompass.jsx";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
@@ -258,7 +258,8 @@ export default function Lage({
               {gruppen.map((g) => {
                 const ton = SCHWERE_TON[g.schwere] || "info";
                 const e = g.erste;
-                const namen = [...new Set([e.baustelle, e.tag, e.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean))].join(" · ");
+                // AUD-D19-G1-015 (04.11.2026) : le jour en TT.MM.JJJJ, plus « 2026-11-03 ».
+                const namen = [...new Set([e.baustelle, e.tag ? anzeigeTag(e.tag) : "", e.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean))].join(" · ");
                 const inhalt = (<>
                   <span className={"sx-tun-ic sx-ton-" + ton}><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
@@ -276,6 +277,14 @@ export default function Lage({
               })}
             </ul>
           ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt("Keine offenen Aufgaben.")}</p>}
+        {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
+            disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
+            du Kompass replié (où elle était seule à se dire). */}
+        {k && k.gelesen && Array.isArray(k.stumm) && k.stumm.length ? (
+          <p className="sx-leer sm-stumm" data-anker="start.aufgaben.stumm">
+            <span className="sm-stumm-t">{tt("Nicht gemessen")}</span>{" "}
+            {[...new Set(k.stumm.map((a) => tt(a.text)))].join(" · ")}
+          </p>) : null}
         {/* LE KOMPASS ENTIER, INCHANGÉ, REPLIÉ : toutes ses tâches et tous ses
             gestes (Öffnen, Vertagen, Mit Grund ablehnen) restent dans le DOM. */}
         <details className="start-alle sx-alle" data-anker="start.alle" open={alleAuf}

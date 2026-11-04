@@ -42,7 +42,7 @@ export function boxArt(box, lnState = {}) {
 /** Die Menüs, in Reihenfolge. `wer` liest die `boxArt`. */
 export const LN_ZENTRALE_MENUES = Object.freeze([
   { id: "ausgabe", ic: "📤", titel: "Ausgabe an Mitarbeiter",
-    unter: "Was an Sakra/Mitarbeiter ausgegeben ist — ein LN je Baustelle und Woche.",
+    unter: "Was an Sakra/Mitarbeiter ausgegeben ist — ein LN je Baustelle und Leistungszeitraum (Periodizität des Kunden).",   // AUD-D08-422 (04.11.2026) : UNE règle d'unité, dite pareil partout
     teile: [
       { id: "ausgabe-alle", label: "Alle ausgegeben", wer: () => true },
       { id: "ausgabe-app", label: "Vorbereitet (App)", wer: (a) => a.vorbereitet },

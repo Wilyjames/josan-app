@@ -35,7 +35,7 @@ const BUILD = "__BUILD__";
 //  dont l'onglet tourne encore sur le build précédent garde ainsi ses
 //  fichiers ; c'est le build d'il y a trois semaines qui part.
 // ---------------------------------------------------------------------------
-const MAX_ASSETS = 120;
+const MAX_ASSETS = 140; // 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
 function zuVielAssets(urls, max) {
@@ -93,6 +93,22 @@ const KERN = ["/", "/index.html", "/manifest.webmanifest", "/logo.png", "/icon-1
 // `/favicon.svg` laissait ZÉRO entrée en cache — ni `/`, ni `/index.html`, ni
 // le manifeste — et le `.catch(() => {})` rendait l'échec muet. On pose donc
 // les fichiers UN PAR UN : ce qui répond entre, ce qui manque est NOMMÉ.
+// 04.11.2026 · AUD-D20-G5-004 (Business-Audit) — LE DÉMARRAGE HORS LIGNE RENDAIT UNE PAGE BLANCHE (net::ERR_FAILED).
+// Cloudflare répond à « /index.html » par 307 → « / » (assets.html_handling = auto-trailing-slash, défaut ; staging vérifié
+// le 04.11). `fetch` suit la redirection et rend une réponse `redirected = true` ; elle entrait au cache telle quelle, et
+// c'est ELLE que `ausCache` sert à toute page. Une navigation a le mode de redirection « manual » : le navigateur rejette
+// une réponse redirigée venue du worker comme une erreur réseau — la coquille hors ligne n'arrivait jamais.
+// `sauber` en refait une réponse simple (même corps, même statut, mêmes en-têtes) : à l'écriture ET à la lecture, pour
+// guérir les caches qu'un worker précédent a déjà remplis. (`ablegen` n'en reçoit jamais : une navigation suit les
+// redirections en mode « manual », sa réponse redirigée est opaque, non `ok`, donc refusée par la garde `abgelehnt`.)
+async function sauber(res) {
+  if (!res || !res.redirected) return res;
+  try {
+    const koerper = await res.blob();
+    return new Response(koerper, { status: res.status, statusText: res.statusText, headers: res.headers });
+  } catch { return res; }
+}
+
 async function kernVorladen() {
   const fehlt = [];
   try {
@@ -100,7 +116,7 @@ async function kernVorladen() {
     for (const u of KERN) {
       try {
         const res = await fetch(u);
-        if (res && res.ok) await c.put(u, res);
+        if (res && res.ok) await c.put(u, await sauber(res));   // AUD-D20-G5-004 : jamais une copie redirigée
         else fehlt.push(u + " (" + (res && res.status) + ")");
       } catch { fehlt.push(u + " (Netz)"); }
     }
@@ -341,8 +357,8 @@ self.addEventListener("fetch", (e) => {
     return res;
   };
   const vomNetz = () => fetch(req).then(ablegen);
-  const ausCache = () => (istDatei ? caches.match(req) : caches.match("/index.html").then((r) => r || caches.match(req))).then((r) => {   // 03.11. : Seiten aus der EINEN frischen Kopie
-    if (r) return r;
+  const ausCache = () => (istDatei ? caches.match(req) : caches.match("/index.html").then((r) => r || caches.match(req)).then((r) => r || caches.match("/"))).then((r) => {   // 03.11. : Seiten aus der EINEN frischen Kopie · AUD-D20-G5-004 : sonst die Schale « / » aus KERN
+    if (r) return istDatei ? r : sauber(r);   // AUD-D20-G5-004 : eine Seite nie als umgeleitete Antwort (Navigation = ERR_FAILED)
     // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
     // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
     // import de module échouer avec un message lisible — plutôt qu'un

@@ -55,7 +55,7 @@ describe("R3.4 · lohnkosten_ablage", () => {
 describe("R3.4 · wochenbild", () => {
   it("② App.jsx fragt je Kalenderwoche, nur mit Recht, nur ohne Foto", () => {
     const src = readFileSync("src/legacy/App.jsx", "utf8");
-    const i = src.indexOf("const bilanzGefragt=useRef");
+    const i = src.indexOf("const bilanzGefragt=BILANZ_GEFRAGT");   // 04.11.2026 · AUD-D04-G2-005 : la garde vit au niveau module
     const block = src.slice(i, i + 1400);
     expect(block).toMatch(/const schluessel=\(wocheVon\(jetztIso\)\|\|\{\}\)\.woche/);
     expect(block).not.toMatch(/jetztIso\.slice\(0,10\)\+drole/);

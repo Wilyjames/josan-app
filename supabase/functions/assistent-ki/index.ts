@@ -71,6 +71,23 @@ const json = (obj: unknown, status = 200) =>
 const MAX_FRAGE = 400, MAX_SATZ = 240, MAX_BEISPIELE = 40;
 const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 40;
 const zaehler = new Map<string, number[]>();
+
+// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
+//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
+//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
+async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
+  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
+  try {
+    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
+      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
+    if (!error && typeof data === "boolean") return data;
+  } catch { /* Netz : lokale Drossel */ }
+  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
+  if (spur.length >= plafond) return false;
+  spur.push(jetzt); lokal.set(uid, spur);
+  return true;
+}
+// ---- /g6:drossel
 const JETON = /⟦[A-Z]\d{1,3}⟧/g;
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
@@ -97,7 +114,7 @@ const SYSTEM = [
 ].join(" ");
 
 const behandeln = async (req: Request): Promise<Response> => {
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);   // AUD-BACK-G6-027 (04.11.2026) : deutsch
   const KEY = Deno.env.get("CLOUDFLARE_AI_TOKEN");
   const KONTO = (Deno.env.get("CLOUDFLARE_ACCOUNT_ID") || "").trim();
   if (!KEY || !/^[0-9a-f]{32}$/i.test(KONTO)) return json({ error: "KI nicht eingerichtet" }, 503);
@@ -116,16 +133,25 @@ const behandeln = async (req: Request): Promise<Response> => {
     // konfig/backfill ihr Recht, hat_recht_fuer). Kann der Schalter nicht
     // gelesen werden, gilt AUS : das Verhalten von heute. Vor Zähler und Aufruf.
     const { data: kiTuerZu } = await admin.rpc("c15_tuer_zu", { p_tuer: "e22_12" });
+    // Q5 (04.11.2026, décision du propriétaire, AUD-D01-G1-008) : « allumer
+    // l'assistant IA pour les MA ». Le Mitarbeiter n'a pas ansicht.assistent
+    // (un droit de MENU Dispo) et sa propre app pose la question à Josan
+    // (App.jsx, onglet « heute ») : EIN, il passe par son RÔLE (rollen_von,
+    // lu au serveur), les profils Dispo restent jugés par ansicht.assistent.
+    // Une erreur de lecture du rôle est un NON (rechtUrteil), comme le droit.
     if (kiTuerZu === true) {
-      const { data: darfKi, error: kiRechtFehler } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "ansicht.assistent" });
-      if (kiRechtFehler || darfKi !== true) return json({ error: "Keine Berechtigung" }, 403);
+      const [{ data: darfKi, error: kiRechtFehler }, { data: kiRollen, error: kiRollenFehler }] = await Promise.all([
+        admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "ansicht.assistent" }),
+        admin.rpc("rollen_von", { p_uid: u.user.id }),
+      ]);
+      const kiMitarbeiter = !kiRollenFehler && Array.isArray(kiRollen) && kiRollen.includes("mitarbeiter");
+      if (!kiMitarbeiter && (kiRechtFehler || darfKi !== true)) return json({ error: "Keine Berechtigung" }, 403);
     }
     // C15 · E22/38-12 Ende
 
     const jetzt = Date.now();
-    const spur = (zaehler.get(u.user.id) || []).filter((t) => jetzt - t < FENSTER_MS);
-    if (spur.length >= PLAFOND) return json({ error: "Zu viele Fragen — bitte kurz warten" }, 429);
-    spur.push(jetzt); zaehler.set(u.user.id, spur);
+    if (!(await drosselErlaubt(admin, u.user.id, "assistent_ki", PLAFOND, zaehler, jetzt, FENSTER_MS)))
+      return json({ error: "Zu viele Fragen — bitte kurz warten" }, 429);
 
     const body = await req.json().catch(() => ({}));
     const frage = String(body?.frage ?? "").trim().slice(0, MAX_FRAGE);

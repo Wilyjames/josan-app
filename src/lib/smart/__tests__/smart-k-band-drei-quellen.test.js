@@ -160,7 +160,7 @@ describe("④ la bande du Mitarbeiter, à la forme de JosanBand", () => {
     const a = b.saetze.find((s) => s.text === BEIFAHRER_TEXT.ANTRAG_OFFEN);
     expect(a).toBeTruthy();
     expect(a.aktion.view).toBe("antr");
-    expect(a.namen).toContain("urlaub");
+    expect(a.namen).toContain("Urlaub");   // 04.11.2026 · AUD-D06-G2-011 : le nom du type, jamais le code
   });
 
   it("le mot du silence est celui de la bande", () => {

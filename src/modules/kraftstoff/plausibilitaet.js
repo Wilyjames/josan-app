@@ -244,11 +244,23 @@ export function belegverlustPruefung({ maId, monat, verlauf = [], istTankManager
  *  anfragen : [{ datum, betragFreigegeben|betragVorschlag, fahrzeugId?, schichtInfo? }]
  */
 export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
-  tageImMonat = 30 } = {}) {
+  tageImMonat = 30, heute = "", fahrzeugName = null } = {}) {
   // Q26 : « bisher diesen Monat » ne dit que l'argent réellement accordé —
   // un zéro accordé vaut zéro, exactement comme pour `betragDerAnfrage`.
   const wert = (a) => betragDerAnfrage(a);
-  const liste = (anfragen || []).filter(Boolean);
+  // AUD-D11-301 (04.11.2026) — « BISHER » NE COMPTE PAS DEMAIN. Mesuré :
+  // 108,58 € « bisher diesen Monat » dont 1,48×3 (Schicht du 26.11) et 23,05
+  // (Schicht du 06.11) pour un audit du 04.11 — puis 108,58 / (4/30) = 814,35 €
+  // « hochgerechnet » : l'argent des Schichten À VENIR était multiplié par 7,5.
+  // Avec `heute` (jour de Berlin, ISO), une Anfrage dont la Schicht est après
+  // aujourd'hui sort de « bisher » et de la projection ; elle est rendue à
+  // part (`vorab`, « bereits freigegeben für kommende Schichten »). Sans
+  // `heute`, rien ne change (bancs historiques).
+  const tagDer = (a) => tagIso((a && a.schichtInfo && a.schichtInfo.datum) || (a && a.datum) || "");
+  const alle = (anfragen || []).filter(Boolean);
+  const kommend = heute ? alle.filter((a) => { const t = tagDer(a); return !!t && t > heute; }) : [];
+  const liste = heute ? alle.filter((a) => !kommend.includes(a)) : alle;
+  const vorab = R2(kommend.reduce((s, a) => s + wert(a), 0));
   const bisher = R2(liste.reduce((s, a) => s + wert(a), 0));
   const anteil = tagImMonat > 0 && tageImMonat > 0 ? Math.min(1, tagImMonat / tageImMonat) : 0;
   const hochrechnung = anteil > 0 ? R2(bisher / anteil) : null;
@@ -277,7 +289,12 @@ export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
     bisher, hochrechnung, budget: R2(budget),
     ueberschreitung: budget > 0 && hochrechnung != null ? R2(hochrechnung - budget) : null,
     ueberBudget: budget > 0 && hochrechnung != null && hochrechnung > budget,
-    teuersteFahrzeuge: summeJe((a) => a.fahrzeugId || (a.schichtInfo || {}).fahrzeugId),
+    // AUD-D11-302 (04.11.2026) : la clé reste l'id (deux véhicules homonymes ne
+    // se fondent pas), le NOM affiché vient de `fahrzeugName` — l'écran
+    // montrait « vt2609-fz-08 », un identifiant technique.
+    teuersteFahrzeuge: summeJe((a) => a.fahrzeugId || (a.schichtInfo || {}).fahrzeugId)
+      .map((x) => (fahrzeugName ? { ...x, id: x.name, name: fahrzeugName(x.name) || x.name } : x)),
+    vorab, vorabAnzahl: kommend.length,
     teuersteBaustellen: summeJe((a) => (a.schichtInfo || {}).baustelle || a.baustelle),
     fgPotenzial, fgGruppen: gruppen.length,
     art: "geschaetzt",

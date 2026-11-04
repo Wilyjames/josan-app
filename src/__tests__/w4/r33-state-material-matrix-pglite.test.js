@@ -64,7 +64,7 @@ beforeAll(async () => {
       [uid(i), `${p}33m@test`, p]);
   }
   await db.query("insert into public.app_state (key, value) values ($1, '{}') on conflict (key) do nothing", [KEY]);
-});
+}, 300000);   // train 5 : décor PGlite (toutes les migrations), > 20 s sous la suite
 
 describe("R33 · state:material in der Schreibmatrix", () => {
   it("① die Matrix nennt material, plan, verwaltung — und ihr Urteil spricht", async () => {

@@ -68,9 +68,11 @@ describe("R3.5.5 · Geo-Cache erst mit Geste", () => {
     const F = readFileSync("supabase/functions/admin-accounts/index.ts", "utf8");
     const i = F.indexOf('if (action === "list") {');
     const zweig = F.slice(i, F.indexOf("// --- INVITATION ---", i));
-    expect(zweig).toContain('admin.from("profiles").select("*")');
+    // AUD-D01-G1-011 (04.11.2026) : colonnes nommées, plus `select *`.
+    expect(zweig).toContain('admin.from("profiles").select(LISTE_SPALTEN)');
+    expect(zweig).not.toContain('select("*")');
     expect(zweig).not.toMatch(/\.(insert|update|upsert|delete)\(|\.rpc\(|inviteUserByEmail|createUser|updateUserById|deleteUser/);
     const App = readFileSync("src/legacy/App.jsx", "utf8");
-    expect(App).toContain('const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});');
+    expect(App).toContain('const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});');   // + AUD-D01-G1-012 (cache 60 s)
   });
 });

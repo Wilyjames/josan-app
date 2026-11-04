@@ -124,8 +124,15 @@ const schichtStatusEnum = (s: string) => ({
   "Storniert": "storniert",
 } as Record<string, string>)[clean(s)] || "geplant";
 
+// ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
+function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
+  return !antwort?.error && antwort?.data === true;
+}
+// ---- /s2:rechtUrteil
+
 const behandeln = async (req: Request): Promise<Response> => {
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  // AUD-BACK-G6-027 (04.11.2026) : die Antworten der Funktionen sind deutsch.
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -139,10 +146,11 @@ const behandeln = async (req: Request): Promise<Response> => {
     // A02 (26.10.2026) : meme garde qu'admin-accounts — un compte EXPLICITEMENT
     // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
     const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
-    const rollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
-    // W4 · 27.10.2026 : droit nommé `sonder.vollzugriff` (role_permissions) ; la liste = repli sans migration W4.
-    const { data: recht, error: rechtFehler } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" });
-    const vollzugriff = rechtFehler ? rollen.some((r) => r === "master" || r === "chefin") : recht === true;
+    // W4 · 27.10.2026 : droit nommé `sonder.vollzugriff` (role_permissions).
+    // AUD-BACK-G6-025 (04.11.2026) : UN ÉCHEC DE LA VÉRIFICATION EST UN NON. Le
+    // repli sur la liste écrite (master/chefin) ouvrait le backfill quand la RPC
+    // échouait — même règle qu'admin-accounts (LOT S2, rechtUrteil).
+    const vollzugriff = rechtUrteil(await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" }));
     if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
       return json({ error: "Keine Berechtigung" }, 403);
 
@@ -179,8 +187,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (p1) {
       const { data: rf1, error: rf1Fehler } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
       if (rf1Fehler) {
-        return json({ error: "Phase 1 verweigert: app_config.read_from ist nicht lesbar (" + String(rf1Fehler.message).slice(0, 120)
-          + "). Der Schalter wird gelesen, nie angenommen. Nichts wurde geschrieben." }, 409);
+        console.error("backfill read_from:", rf1Fehler.message);   // AUD-BACK-G6-026 : der rohe Text nicht an den Browser
+        return json({ error: "Phase 1 verweigert: app_config.read_from ist nicht lesbar"
+          + ". Der Schalter wird gelesen, nie angenommen. Nichts wurde geschrieben." }, 409);
       }
       const karte1 = rf1 && rf1.value;
       const planungQuelle = karte1 == null ? "tables"
@@ -216,10 +225,26 @@ const behandeln = async (req: Request): Promise<Response> => {
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
+    // AUD-BACK-G6-001 (04.11.2026) — LE BACKFILL VIDAIT LES FONCTIONS DE CHAQUE
+    // FICHE. La fiche porte `funktionen: string[]` (src/data/repositories/
+    // stammdatenTabellen.js MA_SPALTEN, miroir serveur kvs_stammdaten :
+    // sd_liste(f, 'funktionen')) ; la ligne lisait `m.funktion` (champ absent)
+    // → `funktionen = []`. Et l'upsert `onConflict: source_key` RÉÉCRIVAIT
+    // toutes les colonnes d'une fiche existante (Staging, 29.10 22:00 : 544
+    // mises à jour sans acteur, 117 fiches vidées), alors que la table est
+    // tenue par le miroir kvs_stammdaten (KV) ou est elle-même la source
+    // (read_from.verwaltung = "tables"). Désormais : ① les fonctions viennent
+    // de `funktionen` (repli : l'ancien champ unique `funktion`) ; ② une fiche
+    // déjà dans la table N'EST PLUS RÉÉCRITE (ignoreDuplicates) — le backfill
+    // n'a besoin que du mapping id KV → uuid ; il crée seulement ce qui manque.
+    const funktionenDer = (m: any): string[] => {
+      const liste: unknown[] = Array.isArray(m.funktionen) ? m.funktionen : [m.funktion];
+      return [...new Set(liste.map(clean).filter(Boolean))];
+    };
     const maRows = maListe.filter((m: any) => m && m.id && clean(m.name)).map((m: any) => ({
       source_key: m.id, name: clean(m.name), tel: oderNull(m.tel), email: oderNull(m.email),
       start_adresse: oderNull(m.start || m.adresse),
-      funktionen: [clean(m.funktion)].filter(Boolean),
+      funktionen: funktionenDer(m),
       aktiv: m.aktiv !== false, quelle: "migration",
     }));
     stats.mitarbeiter = 0;
@@ -227,8 +252,12 @@ const behandeln = async (req: Request): Promise<Response> => {
     // lit dans la table telle qu'elle est).
     if (trocken) stats.mitarbeiterNichtGeschrieben = maRows.length;
     for (let i = 0; !trocken && i < maRows.length; i += 100) {
-      const { error } = await admin.from("mitarbeiter").upsert(maRows.slice(i, i + 100), { onConflict: "source_key" });
-      if (error) return json({ error: "mitarbeiter: " + error.message, stats }, 500);
+      const { error } = await admin.from("mitarbeiter")
+        .upsert(maRows.slice(i, i + 100), { onConflict: "source_key", ignoreDuplicates: true });
+      if (error) {
+        console.error("backfill mitarbeiter:", error.message);
+        return json({ error: "Mitarbeiter konnten nicht angelegt werden (Details im Server-Protokoll).", stats }, 500);
+      }
       stats.mitarbeiter = (stats.mitarbeiter as number) + Math.min(100, maRows.length - i);
     }
     const { data: maDb } = await admin.from("mitarbeiter").select("id,source_key,name");
@@ -1105,7 +1134,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (Object.keys(fehler).length) stats.fehler = fehler;
     return json({ ok: true, stats });
   } catch (e) {
-    return json({ error: String((e as Error)?.message || e) }, 500);
+    // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
+    console.error("backfill error:", e);
+    return json({ error: "Interner Fehler — Details im Server-Protokoll." }, 500);
   }
 };
 

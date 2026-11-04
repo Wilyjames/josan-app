@@ -304,11 +304,17 @@ export const kostenZuordnen = befehlDefinieren("kostenZuordnen", {
   // règle vit dans `lib/lohn.js#lohnMonatSperrtKosten`.
   schreiben: ({ kostenId, status, baustelle, akteur, datum, drole, kategorie }) =>
     statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur, datum, drole, kategorie }),
-  auswirkungen: ({ baustelle }) => [
-    { was: "rentabilitaet", baustelle: baustelle || null,
-      text: baustelle ? `Die Rentabilität von ${baustelle} ändert sich`
-        : "Die Position verlässt die Rentabilität dieser Baustelle" },
-  ],
+  // 04.11.2026 · AUD-D17-003 — « Vorschlag annehmen » ne transporte que
+  // kostenId/status : sans Baustelle, le message disait « verlässt die
+  // Rentabilität » alors que la position Y ENTRAIT (simulation s.185). La
+  // Baustelle du Vorschlag voyage désormais (`vorschlagBaustelle`) ; seul un
+  // refus (pauschal) ou un Vorschlag sans chantier fait quitter la position.
+  auswirkungen: ({ baustelle, status, vorschlagBaustelle }) => {
+    const ziel = baustelle || (status !== "abgelehnt" ? vorschlagBaustelle : null) || null;
+    return [{ was: "rentabilitaet", baustelle: ziel,
+      text: ziel ? `Die Rentabilität von ${ziel} ändert sich`
+        : "Die Position verlässt die Rentabilität dieser Baustelle" }];
+  },
   verlauf: OHNE("écrit par le repository, avec l'affectation avant/après"),
   meldungen: OHNE("aucune : une affectation de coût n'attend personne"),
   invalidieren: () => [["statistik"]],

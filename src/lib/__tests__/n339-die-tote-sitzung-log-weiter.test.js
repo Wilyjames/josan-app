@@ -410,7 +410,11 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // `istSitzungTot(f)` avant toute autre chose.
     // 28.10.2026, EXT-19 (3.5.2) : `dokumenteNachspielen` (le rejeu de state:dokumente fiche par
     // fiche) relit la clé ; il n'attrape rien, son erreur remonte au rejeu (`istSitzungTot(e)` d'abord).
-    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(7);
+    // 04.11.2026, AUD-X-003 : `rohBuendel` (lectures groupées) porte l'appel
+    // seul `einzeln:(k)=>…window.storage.get(k,…)` — il n'attrape rien : son
+    // erreur remonte au `try` de `sGet`, qui lit le fait comme avant.
+    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(8);
+    expect(ST).toContain("einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k)");
     // 26.10.2026, PERF WP3 : `sGetViele` (lecture groupée) est un quatrième
     // attrapeur, et il lit le fait comme les trois autres avant de retomber
     // sur `sGet` clef par clef.

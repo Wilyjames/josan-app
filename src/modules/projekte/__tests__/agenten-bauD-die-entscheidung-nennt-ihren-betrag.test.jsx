@@ -150,8 +150,12 @@ describe("Décision de la session · « Bist du sicher ? » avant genehmigt / ab
 describe("A2-37 · la suppression d'un Projekt dit enfin que rien ne revient", () => {
   const fn = bloc("const projektLoeschen = async", "const erfassen = async");
 
+  // AUD-D14-006 (04.11.2026) : le projet et ses Nachträge passent désormais par le Papierkorb
+  // (migration 20261104070000, retrait annoncé par repository.loeschen). La phrase due reste
+  // celle qui dit si l'objet REVIENT — leçon n°125 : on ne promet pas une perte qui n'a pas lieu.
   it("la phrase manquante est là", () => {
-    expect(fn).toMatch(UNWIDERRUFLICH);
+    expect(fn).toMatch(/Papierkorb[^"]*wiederherstellen/);
+    expect(fn, "une perte annoncée qui n'a plus lieu").not.toMatch(UNWIDERRUFLICH);
   });
 
   it("ce qui était déjà tenu ne se perd pas : rouge, mot, motif, acte nommé", () => {

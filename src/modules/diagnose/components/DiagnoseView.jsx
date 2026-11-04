@@ -239,7 +239,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
               className={"kf-item " + (b.schwere === "fehler" ? "rot"
                 : b.schwere === "warnung" ? "orange" : "gruen")}>
               <div className="kf-item-h">
-                <b className="kf-item-t">{SCHWERE_ICON[b.schwere]} {tt(b.text)}</b>
+                <b className="kf-item-t" title={b.herkunft || undefined}>{SCHWERE_ICON[b.schwere]} {tt(b.text)}</b>
                 <span className="grow" />
                 {b.reparatur !== "keine" && (
                   <span className={"kf-chip " + (b.reparatur === "technisch" ? "blau" : "orange")}>

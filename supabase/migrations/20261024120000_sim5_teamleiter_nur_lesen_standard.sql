@@ -31,6 +31,14 @@
 --  durchfuehrung et zeitbefund clause 226, antraege decision S30) et ceux du
 --  socle commun des quinze profils. La LECTURE ne bouge pas d un octet :
 --  elle vit dans les vues (DISPO_ALLOW), pas dans cette table.
+--
+--  ROLLBACK (ajouté par l'audit du 04.11.2026, AUD-BACK-G6-032 — commentaire
+--  seul, le SQL de ce fichier ne change pas) : les six lignes retirées,
+--    insert into public.app_state_bereich_standard (drole, bereich)
+--    select 'teamleiter', b from unnest(array['plan', 'material', 'nachtrag',
+--      'abwesenheit', 'notation', 'projekte']) b
+--    on conflict do nothing;
+--  (la surcharge app_state_bereich_override n'a pas été touchée : rien à rendre.)
 -- ============================================================
 delete from public.app_state_bereich_standard
  where drole = 'teamleiter'

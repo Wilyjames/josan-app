@@ -49,7 +49,7 @@ const GABARIT = {
   unterschriften: [{ label: "Ort, Datum" }],
 };
 const entwurf = (extra = {}) => dokumentAblage.entwurfAnlegen({
-  vorlage: GABARIT.id, vorlageVersion: GABARIT.version, akte: "AKTE-B1B", baustelle: "28.09-04.10.26|0",
+  vorlage: GABARIT.id, vorlageVersion: GABARIT.version, akte: "AKTE-B1B", baustelle: "28.09-04.10.26|0", zeitraum: { von: "2026-09-28", bis: "2026-10-04" },   // AUD-D08-402 (04.11.2026) : on n'accepte qu'un LN zugeordnet
   felder: { akte: { wert: "AKTE-B1B", schicht: "plan", herkunft: "Aktenregister" },
     leistung_soll: { wert: "100 m", schicht: "plan", herkunft: "Wochenplan" } },
   von: "Anna Muster", ...extra,
@@ -134,7 +134,8 @@ describe("③ korrekturAnfordern — une demande identique encore ouverte", () =
     expect((await journal()).filter((x) => x === "ausgangsdokument_korrektur_angefordert")).toHaveLength(1);
   });
   it("un autre motif est une autre demande ; après l'acceptation, la même demande se repose", async () => {
-    const p = await dokumentAblage.papierLnAnlegen({ datei: SCAN_A, von: "Anna Muster" });
+    // AUD-D08-402 (04.11.2026) : on n'accepte qu'un LN zugeordnet (Baustelle + Leistungszeitraum)
+    const p = await dokumentAblage.papierLnAnlegen({ datei: SCAN_A, von: "Anna Muster", zuordnung: { baustelle: "28.09-04.10.26|0", zeitraum: { von: "2026-09-28", bis: "2026-10-04" } } });
     await anfrage(p.dokument.id);
     expect((await anfrage(p.dokument.id, { grund: "P-Datum stimmt nicht" })).wiederholung).toBe(false);
     expect((await dokumentAblage.akzeptieren(p.dokument.id, { von: "Anna Muster" })).refus).toBeUndefined();

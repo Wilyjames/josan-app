@@ -239,6 +239,10 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
     erloesSicherCt, erloesMoeglichCt,
     nachtragGenehmigtCt, nachtragOffenCt,
     margeSicherCt, margeMoeglichCt,
+    // AUD-D14-003 (04.11.2026) : sans AUCUN Erlös acquis, la « Marge gesichert » vaut − Kosten et se
+    // lisait comme un fait. Le drapeau le dit ; l'écran écrit « nicht messbar » (même règle que la
+    // Rentabilität « UNVOLLSTÄNDIG », StatistikBereich). Le nombre reste rendu, pour les bancs et le PDF.
+    erloesFehlt: erloesSicherCt === 0,
     // la phrase qui empêche de confondre les deux
     text: `${euro(R2(margeSicherCt / 100))} Marge gesichert`
       + (erloesMoeglichCt

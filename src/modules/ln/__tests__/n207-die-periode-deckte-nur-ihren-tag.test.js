@@ -37,6 +37,8 @@ import { lnManagementListe } from "../management.js";
 const TAG = "28.12-03.01.27";
 const MONDAY = new Date(2026, 11, 28);            // lundi 28.12.2026
 const jour = (d) => new Date(2026, 11, 28 + d);   // d = index du jour (0 = lundi)
+// AUD-D08-418 (04.11.2026) : un LN n'est demandé que pour une Schicht passée — le banc se lit après sa semaine.
+const NACH_DER_WOCHE = new Date(2027, 0, 10);
 
 const nachweis = (zvon, zbis, st = "hochgeladen") => ({
   st, quelle: "sakra", fileId: "f1", fname: "LN.png", wer: "MA-1",
@@ -134,14 +136,14 @@ describe("n207 · KETTE — l'écran du Sakra et celui du Management s'accordent
 
   it("SANS période, le vendredi reste dû — c'est l'état d'avant", () => {
     const etat = { [lnKey(TAG, 0, 2)]: { st: "hochgeladen", fileId: "f", ts: "x" } };
-    const e = lnEintraege(daten(), "MA-1", etat).find((x) => x.d === 4);
+    const e = lnEintraege(daten(), "MA-1", etat, { heute: NACH_DER_WOCHE }).find((x) => x.d === 4);
     expect(e, "sans entree le test ne mesurerait rien").toBeTruthy();
     expect(e.status).toBe("angefordert");
   });
 
   it("AVEC la période, le vendredi n'est plus réclamé — et il dit par quoi", () => {
     const etat = { [lnKey(TAG, 0, 2)]: nachweis("2026-12-30", "2027-01-01") };
-    const e = lnEintraege(daten(), "MA-1", etat).find((x) => x.d === 4);
+    const e = lnEintraege(daten(), "MA-1", etat, { heute: NACH_DER_WOCHE }).find((x) => x.d === 4);
     expect(e, "sans entree le test ne mesurerait rien").toBeTruthy();
     expect(e.status, "il etait `angefordert` avant le correctif").toBe("eingereicht");
     expect(e.gedecktVon, "sans cela il croit a un oubli de l app").toBe(lnKey(TAG, 0, 2));

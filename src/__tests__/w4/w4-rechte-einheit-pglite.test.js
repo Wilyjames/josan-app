@@ -88,7 +88,7 @@ beforeAll(async () => {
     q("select 'lohn' = any(public.app_state_bereich_droles('verwaltung')) as d")))[0].d;
   await spielen(db, NEU);
   vorher.nachW4 = await q("select rolle::text as rolle, permission from public.role_permissions");
-});
+}, 300000);   // train 5 : décor PGlite (toutes les migrations), > 20 s sous la suite
 afterAll(() => setRechteZeilen([]));
 
 const hatZeile = (rows, d, recht) => rows.some((r) => r.rolle === DROLE_ZU_ROLLE[d] && r.permission === recht);

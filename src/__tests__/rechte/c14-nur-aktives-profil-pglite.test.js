@@ -118,7 +118,7 @@ beforeAll(async () => {
   vorher.acl = await acl();
 
   await spielen(db, NEU);
-});
+}, 300000);   // train 5 : décor PGlite (toutes les migrations), > 20 s sous la suite
 afterAll(async () => { if (db) await db.close(); });
 
 describe("C14 · das aktive Profil entscheidet", () => {

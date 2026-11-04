@@ -176,7 +176,10 @@ describe("ABW-PERSISTANCE SOURCE — une file bornee, une file sans borne", () =
     );
     // Le correctif, en toutes lettres : la lecture reseau est bornee.
     // W2 S03 (26.10.2026) : la lecture reçoit désormais le signal de la borne.
-    expect(sGet).toMatch(/await mitLeseFrist\(\(signal\)=>window\.storage\.get\(key,true,\{signal\}\),key\)/);
+    // AUD-X-003 (04.11.2026, lectures groupées) : la lecture est soit groupée
+    // (`rohBuendel().lies(key)`), soit seule — les DEUX passent par la borne.
+    expect(sGet).toMatch(/await \(lesenGebuendelt&&typeof window\.storage\.getViele==="function"\?mitLeseFrist\(\(\)=>rohBuendel\(\)\.lies\(key\),key\):mitLeseFrist\(\(signal\)=>window\.storage\.get\(key,true,\{signal\}\),key\)\)/);
+    expect(STORAGE_QUELLE).toContain("einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k),viele:(ks)=>mitLeseFrist((signal)=>window.storage.getViele(ks,{signal}),ks[0]+\"…\")");
     // Et elle emprunte LE MEME chiffre que l'ecriture — un seul nombre dans la maison.
     const frist = STORAGE_QUELLE.slice(STORAGE_QUELLE.indexOf("function mitLeseFrist(lauf,key){"));
     expect(frist).toContain("SCHREIB_FRIST_MS");

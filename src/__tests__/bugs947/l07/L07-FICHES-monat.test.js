@@ -57,7 +57,7 @@
 //
 //  Je n avais pas vu ④ en ecrivant les fiches. Je l ai vu en les jouant.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -147,6 +147,14 @@ describe("le monde du banc est bien celui de la fiche", () => {
 
 describe("fiche ① durchgefuehrtSetzen", () => {
   const F = FICHES["fahrgemeinschaftenRepository.durchgefuehrtSetzen"].monat;
+  // 04.11.2026 · AUD-D13-001 — « durchgeführt » ne se pose plus sur une Fahrt
+  // FUTURE (garde de date, avant §15 et avant le mois). La Fahrt de la fiche
+  // est du 27.11 : sans horloge, le banc mesurait la garde de date dès que
+  // « aujourd hui » précède le 27.11. L horloge est donc posée au 04.12.2026,
+  // dans la fenêtre du Drehbuch (novembre clos le 03.12) — le jour où le geste
+  // de la fiche se joue vraiment. On ne fige que `Date` (piège ①).
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-04T10:00:00")); });
+  afterEach(() => { vi.useRealTimers(); });
 
   it("rend le motif de la fiche, caractere pour caractere", async () => {
     const fg = await fahrgemeinschaftenRepository.bestaetigen(fgDaten(TAG), AKTEUR);

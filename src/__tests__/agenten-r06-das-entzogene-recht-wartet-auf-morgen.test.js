@@ -175,9 +175,13 @@ describe("R06 · garde-fou du banc — on lit bien le vrai panneau des rôles", 
     expect(SAVE_ROLLEN).toContain('action:"setDroles"');
   });
   it("SAIN — le changement de rôle est tracé, avec l'avant et l'après", () => {
-    expect(SAVE_ROLLEN).toContain('aktion:"rollen_geaendert"');
-    expect(SAVE_ROLLEN).toContain("vorher:alt");
-    expect(SAVE_ROLLEN).toContain("nachher:rollenSel.join");
+    // 04.11.2026 · AUD-D01-G1-009 : la trace est écrite par le SERVEUR
+    // (admin-accounts → verlauf_anhaengen) ; la trace client doublait la sienne.
+    const SRV = readFileSync(new URL("../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
+    expect(SAVE_ROLLEN).not.toContain('logEreignis({domaene:"zugaenge"');
+    expect(SAVE_ROLLEN).toContain("AUD-D01-G1-009");
+    expect(SRV).toContain('setDroles: "rollen_geaendert"');
+    expect(SRV).toMatch(/await spur\("setDroles", userId,\s*Array\.isArray\(vorZiel\.droles\)[^\n]*vorZiel\.drole, uniq/);
   });
   it("SAIN — on ne se retire pas à soi-même l'accès administrateur", () => {
     expect(SAVE_ROLLEN).toContain('mine(rollenEdit)&&!rollenSel.some(r=>r==="master"||r==="chefin")');
@@ -479,21 +483,21 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
     //     plus au moment de le comparer.
     expect(SAVE_ROLLEN).toContain("const entzogen=altListe.filter(d=>!rollenSel.includes(d));");
     expect(SAVE_ROLLEN).toContain("const altListe=droleListe(rollenEdit);");
-    // …et `alt`, la capture que le banc n°169 ⑥ épingle, n'a pas bougé d'un
-    // mot : ce banc-là découpe le handler au DERNIER `const ` avant l'appel
-    // admin, donc la ligne neuve se range AVANT elle, jamais entre elle et
-    // `callAdmin`. Deux gardes qui se croisent sans se gêner, et on le mesure.
-    expect(SAVE_ROLLEN).toContain('const ziel=rollenEdit, alt=droleListe(rollenEdit).join(", ");');
+    // …et `ziel`, la ligne que le banc n°169 ⑥ épingle : ce banc-là découpe
+    // le handler au DERNIER `const ` avant l'appel admin, donc la ligne neuve
+    // se range AVANT elle. (04.11.2026 · AUD-D01-G1-009 : `alt` est parti avec
+    // la trace client ; l'avant/après est tracé par le serveur.)
+    expect(SAVE_ROLLEN).toContain("const ziel=rollenEdit;");
     expect(SAVE_ROLLEN.indexOf("const altListe=droleListe(rollenEdit);"))
-      .toBeLessThan(SAVE_ROLLEN.indexOf("const ziel=rollenEdit, alt="));
+      .toBeLessThan(SAVE_ROLLEN.indexOf("const ziel=rollenEdit;"));
     expect(SAVE_ROLLEN.indexOf("const altListe=droleListe(rollenEdit);"))
       .toBeLessThan(SAVE_ROLLEN.indexOf('callAdmin({action:"setDroles"'));
     // (4) le domaine d'écriture n'est nommé que s'il est VRAIMENT perdu — un
     //     profil restant peut encore l'ouvrir.
     expect(SAVE_ROLLEN).toContain("darfSchreiben(b,d,srMatrix)&&!rollenSel.some(r=>darfSchreiben(b,r,srMatrix))");
-    // (5) après l'écriture ET après la trace n158 : une cloche perdue se
-    //     rattrape, un enregistrement annulé par une cloche, non.
-    expect(SAVE_ROLLEN.indexOf('aktion:"rollen_geaendert"'))
+    // (5) après l'écriture (dont la trace serveur fait partie, AUD-D01-G1-009) :
+    //     une cloche perdue se rattrape, un enregistrement annulé par une cloche, non.
+    expect(SAVE_ROLLEN.indexOf('callAdmin({action:"setDroles"'))
       .toBeLessThan(SAVE_ROLLEN.indexOf("rechtEntzogenNotif({"));
     expect(SAVE_ROLLEN).toContain('.catch(e=>console.warn("[rollen] notification",e))');
   });

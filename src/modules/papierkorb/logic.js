@@ -77,6 +77,9 @@ export const DOMAENE_LABEL = {
   antraege: "Anträge",
   sonstige_antraege: "Sonstige Anträge",
   plan: "Wochenplan",
+  // AUD-D14-006 (04.11.2026) : le projet supprimé et ses Nachträge passent par le Papierkorb (20261104070000).
+  projekte: "Projekte",
+  nachtraege: "Nachträge",
 };
 
 /** « wer » : les rôles du serveur (`administrator,…`) en libellés de la maison. */

@@ -63,7 +63,7 @@ import { sGet, sSet, DEMO, istTeamModus, istVerweigert } from "../../lib/storage
 import { rechteGeladen, rechteAbonnieren, liveRollen } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { sortiereRentabilitaet } from "./logic.js";
+import { sortiereRentabilitaet } from "./logic.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
 export const LOHNKOSTEN_QK = ["lohnkosten"];
@@ -176,6 +176,10 @@ const _lohnkostenRepositoryRoh = {
   async hinterlegen(periodeKey, agregat) {
     const p = clean(periodeKey);
     if (!p) return { geschrieben: false, grund: "keine Periode" };
+    // AUD-D19-G1-004 (04.11.2026) : le dépôt d'ouverture partait AVANT tout
+    // geste (Sentinelle, famille i : « state:lohnkosten »). Il attend le premier
+    // geste ou la fin du chargement — puis relit, et n'écrit que s'il a changé.
+    await nachLadefenster();
     const alt = await this.liste();
     if (gleich(alt[p], agregat)) return { geschrieben: false, grund: "unverändert" };
     await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } }, { ohneGeste: true });   // R3.5.4 (EXT-25, Zusatz B) : dépôt d'ouverture — refusé, il ne va pas en file (storage.js sSet)

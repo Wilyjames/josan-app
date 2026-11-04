@@ -189,7 +189,9 @@ describe("Q-B1 ⑦ — dokumentAblage, porte par porte", () => {
     return c.stand === "gruen" ? (k === "RÜCKWEG" ? c.beleg : "gruen") : c.grund;
   };
   it("vingt-six portes, vingt écritures, et le seul rouge est celui qui se mesure", () => {
-    expect(ablage).toHaveLength(26);
+    // AUD-D08-403 (04.11.2026) : + `akzeptanzZuruecknehmen`, qui délègue à
+    // `korrekturAnfordern` (l'écrivante) — vingt-sept portes, toujours vingt écritures.
+    expect(ablage).toHaveLength(27);
     expect(ablage.filter((t) => t.schreibend)).toHaveLength(20);
     const rot = ablage.flatMap((t) => Object.entries(t.kontrollen).filter(([, c]) => c.stand === "rot").map(([k]) => t.porte + " · " + k));
     // ============================================================

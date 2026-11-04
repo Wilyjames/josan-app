@@ -34,6 +34,8 @@ import { ABZUG_LOHNARTEN } from "./lohnarten.js";
 // R3637A (Urteil R36) : der Merker aus dem Modul OHNE Seiteneffekt — nie maSchlank.js
 // (liest beim Laden import.meta.env, unter nacktem node undefiniert : kontrollen.mjs stürzte).
 import { letzteRolleLesen } from "./letzteRolle.js";
+// AUD-D19-G1-004 : le jour de Berlin d un instant (même technique que meldePlanbarkeit ; pas de dates.js dans le chunk d entrée).
+const berlinTagVon = (x) => { try { const d = x instanceof Date ? x : new Date(x); return isNaN(d) ? "" : d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); } catch { return ""; } };
 
 export const SENTINELLE_KEY = "state:sentinelle";
 const JOURNAL_MAX = 200;
@@ -80,6 +82,16 @@ export async function konstatiere(art, schluessel, details = {}) {
     try {
       const s = await sGet(SENTINELLE_KEY, {});
       const konstate = Array.isArray(s.konstate) ? s.konstate : [];
+      // AUD-D19-G1-004 (04.11.2026) : LE MÊME FAIT, LE MÊME JOUR, UNE FOIS.
+      // La marque `dejaKonstatiert` ne vit que dans la session : 42 recharges
+      // dans la même demi-heure écrivaient 42 fois « Planungstür: niemand mehr
+      // planbar » (même clé planungstuer|jour) et le journal (200 places) se
+      // remplissait de doublons au lieu de faits. Un constat de même art, même
+      // clé et même jour de Berlin déjà au journal n'est pas réécrit.
+      const heute = berlinTagVon(new Date());
+      const schon = konstate.find((k) => k && k.art === art && String(k.schluessel) === String(schluessel)
+        && berlinTagVon(k.am) === heute);
+      if (schon) return schon;
       const eintrag = { art, schluessel, am: new Date().toISOString(), ...details };
       const neu = [...konstate, eintrag].slice(-JOURNAL_MAX);
       await sSet(SENTINELLE_KEY, { ...s, konstate: neu });
@@ -119,16 +131,52 @@ export function istLadeSchreiben({ key, gestartetUm, jetzt, ersteGeste }) {
 let fenster = null;
 export function bewaffneLadewache(dokument = (typeof document !== "undefined" ? document : null)) {
   try {
-    fenster = { gestartetUm: Date.now(), ersteGeste: false, aufGeste: dokument ? [] : null };
+    fenster = { gestartetUm: Date.now(), ersteGeste: false, aufGeste: dokument ? [] : null, wartende: [] };
     if (dokument) {
       // R3.4 (28.10.2026, Perf : MA ~12 s, POST state:sentinelle sans geste) : le témoin d'une
       // écriture au chargement NE S'ÉCRIT PAS lui-même au chargement — il attend le premier geste.
-      const geste = () => { if (fenster) { fenster.ersteGeste = true; const l = fenster.aufGeste.splice(0); for (const k of l) konstatiere(...k); } };
+      const geste = () => { if (fenster) { fenster.ersteGeste = true; ladefensterLoesen(); const l = fenster.aufGeste.splice(0); for (const k of l) konstatiere(...k); } };
       dokument.addEventListener("pointerdown", geste, { once: true, capture: true });
       dokument.addEventListener("keydown", geste, { once: true, capture: true });
     }
     return fenster;
   } catch { return null; }
+}
+
+// ============================================================
+//  AUD-D19-G1-004 (04.11.2026) — LES ÉCRITURES NÉES DU CHARGEMENT ATTENDENT.
+//  La Sentinelle avait constaté 158 écritures parties avant tout geste :
+//  `state:lohnkosten` (le dépôt d'agrégat que la Statistik pose en s'ouvrant),
+//  `plan:praesenz:<Woche>` (la pastille « je planifie ce Kasten », reposée
+//  par le Wochenplan qui rouvre le Kasten de la dernière fois) et
+//  `state:planungsfaelle` / `state:conf2` (le rapprochement automatique
+//  absence ↔ confirmation). Aucune n'est un geste de la personne ; les
+//  trois peuvent attendre quelques secondes sans rien perdre (un agrégat
+//  recalculable, une présence éphémère, un rapprochement idempotent).
+//
+//  `nachLadefenster()` rend une promesse résolue AU PREMIER GESTE ou à la
+//  FIN de la fenêtre de chargement (LADEFENSTER_MS), le premier des deux ;
+//  sans fenêtre armée (bancs, serveur) ou une fois la fenêtre close, elle est
+//  résolue tout de suite. L'écriture garde ainsi tout son sens — elle part
+//  simplement après le chargement, ce que la règle de la famille i demande.
+// ============================================================
+function ladefensterLoesen() {
+  if (!fenster || !Array.isArray(fenster.wartende)) return;
+  if (fenster.uhr) { try { clearTimeout(fenster.uhr); } catch { /* */ } fenster.uhr = null; }
+  const l = fenster.wartende.splice(0);
+  for (const r of l) { try { r(); } catch { /* */ } }
+}
+export function nachLadefenster() {
+  try {
+    // Sans document (bancs, serveur), aucun geste ne viendra : pas d attente.
+    if (!fenster || fenster.ersteGeste || !Array.isArray(fenster.wartende) || !Array.isArray(fenster.aufGeste)) return Promise.resolve();
+    const rest = LADEFENSTER_MS - (Date.now() - fenster.gestartetUm);
+    if (rest <= 0) return Promise.resolve();
+    return new Promise((resolve) => {
+      fenster.wartende.push(resolve);
+      if (!fenster.uhr) fenster.uhr = setTimeout(ladefensterLoesen, rest + 25);
+    });
+  } catch { return Promise.resolve(); }
 }
 
 /** Le crochet que le storage appelle à CHAQUE écriture (sans importer
@@ -139,7 +187,8 @@ export function beobachteSchreiben(key) {
     if (!fenster) return;
     if (!istLadeSchreiben({ key, gestartetUm: fenster.gestartetUm, jetzt: Date.now(), ersteGeste: fenster.ersteGeste })) return;
     const k = ["schreiben_beim_laden", String(key), {
-      was: "une écriture de base est partie avant le premier geste de l'utilisateur (famille i)",
+      // AUD-D19-G1-003 (04.11.2026) : le texte montré à l'écran était français.
+      was: "Basis-Schreiben vor der ersten Geste des Nutzers (Familie i)",
     }];
     if (Array.isArray(fenster.aufGeste) && !fenster.aufGeste.some((x) => x[1] === k[1])) fenster.aufGeste.push(k);
     else if (!Array.isArray(fenster.aufGeste)) konstatiere(...k);
@@ -163,7 +212,7 @@ export function meldePlanbarkeit({ gesperrt, gesamt, quelle = "" }) {
     // 23:30 sous le meme jour. Le fuseau est NOMME, jamais celui de la machine.
     const tag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
     konstatiere("alle_gesperrt", `planungstuer|${tag}`, {
-      was: `la porte du planning bloque ${gesperrt} sur ${gesamt} — plus personne de planifiable`,
+      was: `Die Planungstür sperrt ${gesperrt} von ${gesamt} — niemand ist mehr planbar`,   // AUD-D19-G1-003
       gesperrt, gesamt, quelle,
     });
   } catch { /* témoin */ }
@@ -230,7 +279,7 @@ export function meldeLohnDivergenz({ name, monat, brutto, summeZeilen, zeilen, q
     const summe = Array.isArray(zeilen) ? summeBruttoZeilen(zeilen) : (+summeZeilen || 0);
     if (!pruefeLohnCent({ brutto, summeZeilen: summe })) return;
     konstatiere("lohn_cent", `${monat}|${String(name).toLowerCase()}`, {
-      was: "la somme des Lohnarten BRUTES diverge du Brutto — le centime du n°230 (Q6 : 2000/2001 hors somme)",
+      was: "Die Summe der BRUTTO-Lohnarten weicht vom Brutto ab — der Cent aus n°230 (Q6: 2000/2001 außerhalb der Summe)",   // AUD-D19-G1-003
       name: String(name), monat, brutto: +brutto, summeZeilen: summe,
       diff: Math.round(((+brutto || 0) - summe) * 100) / 100, quelle,
     });
