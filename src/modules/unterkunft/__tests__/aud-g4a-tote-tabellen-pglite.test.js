@@ -4,8 +4,9 @@
 //  Projekte / Statistik ne sont alimentées par aucun chemin et divergent du
 //  KV (staging : unterkunft_vertraege 0 vs 11, fahrgemeinschaften 3 vs 50…).
 //  La migration les NOMME obsolètes (COMMENT) — sans supprimer une ligne et
-//  SANS toucher un droit (consigne de la nuit) ; le REVOKE est une proposition
-//  à part (audit/vorschlag-g4a-tote-tabellen).
+//  SANS toucher un droit (consigne de la nuit) ; le REVOKE, décidé par le
+//  propriétaire (Q7, 04.11), est la migration additive 20261104100000
+//  (banc src/__tests__/audit-entscheid-20261104/q7-q14d-tote-tabellen-pglite.test.js).
 //  RIEN N'EST RECOPIÉ : le SQL est lu dans supabase/migrations/.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";

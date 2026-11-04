@@ -70,10 +70,10 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       setForm({ ...FORM_LEER, von: heute() });
       toast && toast(tt("Vertrag angelegt ✓"));
       // 04.11.2026 · AUD-D12-001 : un second bail sur les mêmes mois se DIT —
-      // deux échéances au plan, un seul loyer compté comme Kosten.
+      // décision Q2 (04.11) : deux échéances au plan, deux loyers comptés.
       const ueber = (v && v.ueberschneidung) || [];
       if (ueber.length && toast)
-        toast(`${tt("Achtung: diese Unterkunft hat im selben Zeitraum schon einen Vertrag")} (${ueber.map((x) => `${datumDe(x.von)} → ${x.bis ? datumDe(x.bis) : tt("offen")}`).join(" · ")}). ${tt("Der Zahlungsplan legt je Vertrag eine Fälligkeit an; als Monatskosten zählt eine Miete je Monat.")}`, "err");
+        toast(`${tt("Achtung: diese Unterkunft hat im selben Zeitraum schon einen Vertrag")} (${ueber.map((x) => `${datumDe(x.von)} → ${x.bis ? datumDe(x.bis) : tt("offen")}`).join(" · ")}). ${tt("Der Zahlungsplan legt je Vertrag eine Fälligkeit an; beide Mieten zählen als Monatskosten.")}`, "err");
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const beenden = async (v) => {

@@ -1465,6 +1465,22 @@ export function sollKostenMonat(u, vertraege = [], monat) {
   //  centime et par la même porte.
   // ============================================================
   if (!monat) return monatsKostenAm(u, vertraege, new Date());
+  // ============================================================
+  //  04.11.2026 · AUD-D12-001 / Q2 — DÉCISION DU PROPRIÉTAIRE (04.11, ~06:10) :
+  //  « compter ce qui est versé (196 € pour deux contrats sur le mois) ».
+  //  Deux contrats (non stornés) de la même maison qui touchent le même mois
+  //  — une prolongation, un second bail — sont DEUX loyers : le plan pose une
+  //  échéance par contrat (repository.planErzeugen, betrag + nebenkosten) et
+  //  le bailleur encaisse les deux. Le Soll du mois est donc leur SOMME, la
+  //  même que le plan ; Übersicht (aufteilungJeBaustelle), Statistik
+  //  (sammler.kostenAusUnterkunft) et monatsTore lisent tous cette porte.
+  //  Un seul contrat dans le mois : la règle d'avant, inchangée au centime.
+  // ============================================================
+  if (u && u.id) {
+    const imMonat = vertraegeImZeitraum(vertraege, u.id, `${monat}-01`, monatsEnde(monat));
+    if (imMonat.length > 1)
+      return R2(imMonat.reduce((s, v) => s + (+v.betrag || 0) + (+v.nebenkosten || 0), 0));
+  }
   const mitte = monatsKostenAm(u, vertraege, `${monat}-15`);
   if (mitte > 0) return mitte;
   for (const tagImMonat of [`${monat}-01`, monatsEnde(monat)]) {
@@ -1480,8 +1496,7 @@ export function sollKostenMonat(u, vertraege = [], monat) {
   //  et 12.–13.11, 98 €) n'est active à AUCUNE des trois : le mois retombait
   //  sur la fiche legacy, sinon sur 0, pendant que les échéances du plan
   //  réclamaient 2 × 98 €. On lit donc enfin la période entière — le contrat
-  //  le plus récent qui la touche, UN loyer par mois et par maison (la règle
-  //  de la simulation, UEBERGABE §7 : 98 € comptés pour novembre).
+  //  qui la touche (s'il y en a deux, la somme plus haut : décision Q2).
   // ============================================================
   if (u && u.id) {
     const v = vertraegeImZeitraum(vertraege, u.id, `${monat}-01`, monatsEnde(monat))[0];
@@ -1490,14 +1505,12 @@ export function sollKostenMonat(u, vertraege = [], monat) {
   return mitte;
 }
 
-/** 04.11.2026 · AUD-D12-001 — DEUX CONTRATS, UN LOYER : LE DIRE.
- *  Le Soll du mois (Übersicht, Statistik) compte UN loyer par maison
- *  (`sollKostenMonat`, règle de la simulation) ; le plan d'échéances, lui,
- *  pose une échéance par contrat — c'est ce que le bailleur facture. Quand
- *  deux contrats touchent le même mois, l'écart entre les deux n'est plus
- *  muet : chaque maison et mois concernés sortent ici, avec ce que le plan
- *  réclame (`zahlplan`), ce qui est versé (`bezahlt`) et ce qui est compté
- *  comme coût (`gezaehlt`). Rien n'est recalculé ailleurs. */
+/** 04.11.2026 · AUD-D12-001 — DEUX CONTRATS SUR UN MOIS : L'ÉCART QUI RESTE.
+ *  Décision Q2 (04.11) : le Soll du mois est la SOMME des contrats du mois,
+ *  comme le plan d'échéances. L'écart « plan 2 loyers / Soll 1 » n'existe
+ *  donc plus ; ne sort ici qu'une maison dont le plan posé (`zahlplan`,
+ *  échéances modifiées à la main…) diffère encore de ce qui est compté
+ *  comme coût (`gezaehlt`), avec ce qui est versé (`bezahlt`). */
 export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zahlungen = [], monat) {
   const out = [];
   if (!monat) return out;
@@ -1508,10 +1521,12 @@ export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zah
     const ids = new Set(im.map((v) => v.id));
     const eigene = (zahlungen || []).filter((z) => z && z.unterkunftId === u.id && z.monat === monat
       && (!z.vertragId || ids.has(z.vertragId)));
-    out.push({ unterkunftId: u.id, name: u.name, monat, vertraege: im,
+    const zeile = { unterkunftId: u.id, name: u.name, monat, vertraege: im,
       zahlplan: R2(eigene.reduce((s, z) => s + (+z.betragSoll || 0), 0)),
       bezahlt: R2(eigene.reduce((s, z) => s + (+z.betragIst || 0), 0)),
-      gezaehlt: sollKostenMonat(u, vertraege, monat) });
+      gezaehlt: sollKostenMonat(u, vertraege, monat) };
+    // Q2 : plan = Soll → plus rien à dire (sans plan posé non plus).
+    if (eigene.length && Math.round(zeile.zahlplan * 100) !== Math.round(zeile.gezaehlt * 100)) out.push(zeile);
   }
   return out;
 }
