@@ -31,7 +31,7 @@ export const KATALOG_KEY = "state:kundenkataloge";
 // §9.3 (08.08.2026) : « Entwurf → Prüfung → Eingereicht → décision GF ».
 // L'étape « pruefung » manquait — on soumettait au client ce que personne
 // n'avait relu. Elle s'insère ici, dans la SEULE liste de statuts du module.
-export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet"];
+export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet", "storniert"];   // AUD-D14-005 (04.11.2026) : le retrait d'un Nachtrag saisi par erreur
 export const NACHTRAG_TYP = {
   stunden: "Stunden über Soll",
   funktion_fremd: "Funktion außerhalb des Solls",
@@ -133,7 +133,12 @@ const imZeitraum = (iso, zeitraum) => {
 
 /** LE IST — tout ce que le plan sait du projet, classé par période.
  *  Zéro double saisie : weekEinsaetze est la seule source. */
-export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
+// 04.11.2026 · AUD-D14-004 — `heute` (« YYYY-MM-DD », jour de Berlin) BORNE L'IST : une Schicht ou
+// un matériel d'un jour à venir n'est pas LIVRÉ (doctrine 08.08 ci-dessous) et ne va ni au budget
+// consommé ni au PDF client ; il se compte à part, dans `vorschau`. Sans `heute`, aucune borne.
+export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = null } = {}) {
+  const bis = heute ? String(heute).slice(0, 10) : null;
+  const vorschau = { schichten: 0, stunden: 0, betrag: 0 };
   const stunden = {};            // code -> h (prestations comptées)
   const material = {};           // name -> menge (du plan, blocs du projet)
   const ausfaelle = [];          // « ça coupe toujours » — chaque Ausfall, candidat
@@ -184,6 +189,11 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
       // de Nachtrag (plan contre ist) ratait les Mehrstunden : la prestation
       // partait en cadeau, sans qu'aucun chiffre rouge ne l'annonce.
       if (!e.wirk || !(e.wirk.zaehlt || e.unbestaetigt)) continue;
+      if (bis && iso && iso > bis) {   // AUD-D14-004 : prévu, pas encore livré
+        vorschau.schichten++; vorschau.stunden = R2(vorschau.stunden + h);
+        vorschau.betrag = R2(vorschau.betrag + h * preisVon(projekt, katalogKunde, code));
+        continue;
+      }
 
       schichten++;
       gesamtStunden = R2(gesamtStunden + h);
@@ -238,6 +248,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         // et c'est le jugement qui était incomplet.
         const tagStatus = clean((b.days && b.days[m.tag ?? 0] && b.days[m.tag ?? 0].status) || "");
         if (keinMaterialAusgang(tagStatus)) continue;
+        if (bis) { const md = dayDate(w.monday, m.tag ?? 0); if (md && isoDay(md) > bis) continue; }   // AUD-D14-004 : pas encore sorti
         // JOSAN-P1-030 — l'unité était ignorée : 400 Meter + 2 Rolle donnaient
         // « 402 » sous une étiquette « Stück » codée en dur, dans un PDF envoyé
         // au client. On agrège désormais par nom ET unité — additionner des
@@ -260,7 +271,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   const fertig = (map) => [...map.values()]
     .map((p) => ({ ...p, baustellen: [...p.baustellen.values()] }))
     .sort((a, b) => String(a.ordnung || a.key).localeCompare(String(b.ordnung || b.key)));
-  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden,
+  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden, vorschau,
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
 }
 
