@@ -120,6 +120,7 @@ export function qualitaetsbuch(welt = {}, { spanne, fokus = "", aktionName = (c)
     ])];
     // EXT-03 : LES MESURES, comme l'écran les liste (une mesure retirée n'en
     // est plus une). Un dossier d'écart sans ses mesures n'est pas un dossier.
+    // AUD-D15-004 (04.11.2026) : l'écran écrit la Frist TT.MM.JJJJ — le livre aussi.
     const massnahmen = nkSichtbareMassnahmen(n);
     if (massnahmen.length) {
       bloecke.push(tabelle(buch, {
@@ -127,7 +128,7 @@ export function qualitaetsbuch(welt = {}, { spanne, fokus = "", aktionName = (c)
         spalten: [["Art", "art"], ["Maßnahme", "text"], ["Verantwortlich", "verantwortlich"], ["Frist", "frist"], ["Stand", "stand"]],
         objekte: massnahmen.map((m) => ({
           art: NK_ART_WORT[m.art] || m.art || "", text: clean(m.text), verantwortlich: clean(m.verantwortlich),
-          frist: clean(m.frist).slice(0, 10), stand: m.gemeldetAm ? "Erledigt gemeldet" : "Offen",
+          frist: tagLabel(tagVon(m.frist)), stand: m.gemeldetAm ? "Erledigt gemeldet" : "Offen",
         })),
       }));
     }

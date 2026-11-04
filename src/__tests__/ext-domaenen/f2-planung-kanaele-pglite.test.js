@@ -103,7 +103,7 @@ describe("K3-F2-PLANUNG · Plan F2 Planung/Koordination + Kanäle", () => {
     }
     const text = logs.join("\n");
     for (const verboten of ["Bäcker", "Übergabe", "Köln", "Sakra Jürgen", "820.5", "@f2pl.test", "konv-2"]) expect(text, verboten).not.toContain(verboten);
-  });
+  }, 120000);   // train 5 : trois passes du décor PGlite, > 20 s sous la suite
 
   it("② Mutationsprobe : eine verfälschte Zeile → tables ROT für genau die Leser, Parität ROT ; angeglichen → grün", async () => {
     await alle("tables");
