@@ -59,6 +59,8 @@
 --    dokument_ma_setzen (Köpfe der Zeilen), dokumente_entfernen und
 --    dokument_version_archivieren (erst nachziehen).
 --
+-- ZUG5-KOLLISION (04.11.2026) : les refus de ce lot portent PT409 (HTTP 409), jamais 40001 — 40001 fait rejouer
+-- PostgREST sans fin (incident CPU 14.–21.10, 20261021225500 ; banc wortlaut-532 ⑪).
 -- NICHT GEÄNDERT : die Wachen (ihre Funktionen urteilen, auf der Zeile UND auf
 --  der Probe), die RLS, die Rechte der Clients (neu : execute auf der Tür und
 --  ihren Helfern, insert/update/delete auf der Probe NUR eigene Zeilen), der
@@ -121,7 +123,7 @@ revoke all on table public.dokumente_blob_stand from public, anon, authenticated
 -- Die Wachen-Probe : eine Welt aus den Fiches der Schreibung, auf der die Wachen von
 -- app_state (Auslöser BEFORE UPDATE, dieselben Funktionen, dieselben WHEN) urteilen.
 -- UNLOGGED : kein WAL ; jede Zeile lebt nur innerhalb der Tür (eingefügt, geprüft, gelöscht).
-create unlogged table if not exists public.dokumente_wache_probe (
+create table if not exists public.dokumente_wache_probe (
   pid        bigint generated always as identity primary key,
   key        text not null,
   value      text,
@@ -129,6 +131,9 @@ create unlogged table if not exists public.dokumente_wache_probe (
   version    bigint default 0,
   wer        uuid default auth.uid()
 );
+-- ZUG5-KOLLISION (04.11.2026) : « create table » puis « set unlogged » — même table, et le catalogue des classes
+-- (wache1, _katalog-aus-den-migrationen) la voit créée.
+alter table public.dokumente_wache_probe set unlogged;
 comment on table public.dokumente_wache_probe is
   'LOT B 03.11.2026 : Probe der Wachen fuer die Tuer dokumente_fiches_direkt (eine Zeile je Schreibung, sofort geloescht) ; die Ausloeser sind die BEFORE-UPDATE-Ausloeser von app_state (dokumente_probe_wachen_angleichen).';
 alter table public.dokumente_wache_probe enable row level security;
@@ -345,7 +350,7 @@ begin
     raise exception 'dokumente_fiches_folgen : nur innerhalb der Tür' using errcode = '42501';
   end if;
   perform 1 from public.app_state a where a.key = p_key and a.version = p_version and a.updated_at is not distinct from p_am;
-  if not found then raise exception 'dokumente_fiches_folgen : die Zeile trägt nicht diese Version' using errcode = '40001'; end if;
+  if not found then raise exception 'dokumente_fiches_folgen : die Zeile trägt nicht diese Version' using errcode = 'PT409'; end if;
   select * into v_dom from public.kv_zeilen_domaenen d where d.domaene = 'dokumente';
   v_teil := coalesce(v_dom.spec -> 0 ->> 'teil', '');
   select f.form into v_form from public.kv_zeilen_form f where f.schluessel = p_key for update;
@@ -366,16 +371,16 @@ begin
     perform set_config('josan.dokument_teil_beweis', '', true);
     v_kv := public.kvs_dokumente('[]', '[' || p_texte[i] || ']', p_version, p_key);
     if coalesce((v_kv ->> 'fehler')::int, 0) > 0 or not coalesce((v_kv ->> 'teil')::boolean, false) then
-      raise exception 'dokumente_fiches_folgen : Spiegel nicht nachgeführt (%)', v_kv using errcode = '40001';
+      raise exception 'dokumente_fiches_folgen : Spiegel nicht nachgeführt (%)', v_kv using errcode = 'PT409';
     end if;
     -- der Kopf
     if not public.dokumente_kopf_zeile_setzen(p_key, v_d, v_a is not null) then
-      raise exception 'dokumente_fiches_folgen : Kopf-Stand nicht nachführbar (%)', p_ids[i] using errcode = '40001';
+      raise exception 'dokumente_fiches_folgen : Kopf-Stand nicht nachführbar (%)', p_ids[i] using errcode = 'PT409';
     end if;
     -- die Form
     v_form := public.dokumente_form_fiche(v_form, v_teil, p_ids[i], v_a, v_d);
     if v_form is null then
-      raise exception 'dokumente_fiches_folgen : Form nicht nachführbar (%)', p_ids[i] using errcode = '40001';
+      raise exception 'dokumente_fiches_folgen : Form nicht nachführbar (%)', p_ids[i] using errcode = 'PT409';
     end if;
   end loop;
   perform set_config('josan.dokument_teil', '', true);
@@ -457,7 +462,7 @@ begin
   select array_agg(t.e::text order by t.o), array_agg(t.e ->> 'id' order by t.o) into v_tx, v_gids
     from json_array_elements(v_ges::json) with ordinality t(e, o);
   if v_gids is distinct from p_ids then
-    raise exception 'dokumente_fiches_direkt : die Wache hat die Liste der Fiches verändert' using errcode = '40001';
+    raise exception 'dokumente_fiches_direkt : die Wache hat die Liste der Fiches verändert' using errcode = 'PT409';
   end if;
 
   -- ② die Version der KV-Zeile (ihr Text bleibt)
@@ -509,7 +514,7 @@ begin
   if not coalesce(v_veraltet, false) then return new; end if;
   if new.value is not distinct from old.value then return new; end if;
   if new.value is null or old.value is null then
-    raise exception 'state:dokumente : der Text liegt hinter den Zeilen — erst dokumente_blob_nachziehen' using errcode = '40001';
+    raise exception 'state:dokumente : der Text liegt hinter den Zeilen — erst dokumente_blob_nachziehen' using errcode = 'PT409';
   end if;
   begin
     v_entf := array(select json_array_elements_text(nullif(current_setting('josan.dokumente_entfernen', true), '')::json));
@@ -534,7 +539,7 @@ begin
     if coalesce(current_setting('request.jwt.claims', true), '') = ''
        or coalesce(current_setting('request.jwt.claims', true)::jsonb ->> 'role', '') = 'service_role' then
       raise exception 'state:dokumente : Kollision an % — der Text liegt hinter den Zeilen (erst dokumente_blob_nachziehen)', v_konf
-        using errcode = '40001';
+        using errcode = 'PT409';
     end if;
     raise warning 'state:dokumente : Kollision an % (Text veraltet, die Zeile ist neuer) — nichts geschrieben', v_konf;
     return null;
@@ -1250,6 +1255,15 @@ grant execute on function public.dokumente_entfernen(text, text[], bigint, text)
 
 
 -- dokument_version_archivieren : Körper aus 20261101568000_r3638_ln_rueckgabe_datei.sql
+-- ZUG5-KOLLISION (04.11.2026) : comme 20261101568000 — seulement dans une base qui porte dokumente_versionen
+-- (20261031124000) ; sinon la porte naîtrait sans sa table (banc w4/k3-dokumente-vorversionen ①).
+do $do$
+begin
+  if to_regclass('public.dokumente_versionen') is null then
+    raise notice 'LOT B : dokumente_versionen fehlt in dieser Welt, dokument_version_archivieren unveraendert';
+    return;
+  end if;
+  execute $fn$
 create or replace function public.dokument_version_archivieren(p_key text, p_id text, p_version bigint)
 returns jsonb
 language plpgsql
@@ -1332,7 +1346,10 @@ begin
   return jsonb_build_object('ok', true, 'id', v_id, 'wurzel', p.wurzel,
     'version', v_ver, 'archiviert', 1);
 end;
-$body$;
+$body$
+$fn$;
+end
+$do$;
 
 -- die Probe trägt die Wachen von heute
 select public.dokumente_probe_wachen_angleichen();

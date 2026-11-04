@@ -152,7 +152,9 @@ describe("perf-0311 · ③ ④ le journal en tables seules, aucun événement pe
   });
   it("read_from.verlauf = tables, le reste de la carte intact", async () => {
     const c = (await q(`select value from public.app_config where key = 'read_from'`))[0].value;
-    expect(c).toEqual({ verlauf: "tables", "verlauf:kv": "aus", chat: "kv" });
+    // ZUG5 (04.11.2026) : LOT A (20261103170000 / 170100, joués après 120500) pose lui-même ses deux portes
+    // schreib_zeile.plan_week / plan_index = ein ; le reste de la carte reste intact.
+    expect(c).toEqual({ verlauf: "tables", "verlauf:kv": "aus", chat: "kv", "schreib_zeile.plan_week": "ein", "schreib_zeile.plan_index": "ein" });
   });
   it("rejouée : aucun doublon, la carte inchangée", async () => {
     const n0 = (await q(`select count(*)::int n from public.event_log`))[0].n;

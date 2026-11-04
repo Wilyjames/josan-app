@@ -66,6 +66,10 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
+  // ZUG5 (04.11.2026) : S1 EIN (20261103180290) arme la ligne state:eventlog* de la Lesematrix (ansicht.verlauf) —
+  // les profils sans le menu lisent alors LEURS domaines (banc s1-rls-fermer). Ce banc mesure la reprise du journal
+  // « unscharf » (son en-tête, ② et ⑤) : il désarme cette seule ligne, comme avant 180290.
+  await db.exec("update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:eventlog*'");
   await q(`insert into public.mitarbeiter (name, source_key) values ('Zora Muster', 'z-ma')`);
   for (const r of ROLLEN) {
     await q("insert into auth.users (id, email) values ($1, $2)", [SUB[r], r + "@zvl.test"]);

@@ -26,7 +26,7 @@
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
-import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben } from "./verlaufTabelle.js";
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
 import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
@@ -486,6 +486,9 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   return verlaufGemerkt(e, wegFuer(modusJetzt));
 }
 
+/** ZUG5-KOLLISION : une doublure de verlaufTabelle sans cette porte = le chemin d'avant. */
+async function kvJournalOffenSicher() { try { return await kvJournalOffen(); } catch { return true; } }
+
 /** ZUG5-KOLLISION : le KV du journal refuse CETTE session (droit, pas réseau ni collision). */
 function kvJournalVerweigert(err) {
   const c = String((err && err.code) || (err && err.cause && err.cause.code) || "");
@@ -517,6 +520,10 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
   vorher = null, nachher = null, grund = null, dateien = null, demo = false }) {
   return sSeriell(EVENTLOG_KEY, async () => {
     const log = await sGet(EVENTLOG_KEY, []);
+    // ZUG5-KOLLISION : lu ABSENT — le KV du journal est-il fermé à ce compte (S1) ? Alors pas d'écriture
+    // aveugle (refus 42501) : l'entrée part à la table (kvLauf, plus haut).
+    if (!DEMO && istTeamModus() && Array.isArray(log) && !log.length && frischGelesen(EVENTLOG_KEY) && !(await kvJournalOffenSicher()))
+      throw Object.assign(new Error("journal KV fermé à ce compte (S1)"), { code: "42501" });
     // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
     // remplace pas — il rejoint `rolle`, sa vraie colonne (eintragBauen).
     const ev = eintragBauen({ aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo,

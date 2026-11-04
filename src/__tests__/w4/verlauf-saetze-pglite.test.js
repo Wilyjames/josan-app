@@ -67,10 +67,14 @@ describe("W4 · Verlauf sans montants, taux nommés", () => {
 
   it("① verlauf_seite : les € pour lohn.betraege_lesen ; les minutes pour tous", async () => {
     for (const d of ["master", "chefin", "lohn"]) expect((await details(DU[d])), d).toMatchObject({ abweichungCent: 900, satzCentProStunde: 1800 });
-    for (const d of ["teamleiter", "kraftstoff"]) {
+    for (const d of ["teamleiter"]) {
       const x = await details(DU[d]);
       expect(x, d).toEqual({ abweichungMinuten: 30 });
     }
+    // ZUG5 (04.11.2026) : S1 EIN (20261103180290, banc s1-rls-fermer « les profils sans le menu lisent le Verlauf par
+    // verlauf_seite (leurs domaines) ») — kraftstoff n'a pas ansicht.verlauf : l'entrée du domaine lohn ne lui est
+    // plus rendue du tout, ni montant ni minutes.
+    expect(await details(DU.kraftstoff), "kraftstoff").toBeUndefined();
   });
 
   it("② les taux : les lecteurs d'aujourd'hui lisent ; retirer lohn.saetze_lesen au qm les ferme", async () => {
