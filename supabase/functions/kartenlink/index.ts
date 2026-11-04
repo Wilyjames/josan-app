@@ -64,6 +64,23 @@ const json = (obj: unknown, status = 200) =>
 const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 30;
 const zaehler = new Map<string, number[]>();
 
+// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
+//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
+//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
+async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
+  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
+  try {
+    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
+      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
+    if (!error && typeof data === "boolean") return data;
+  } catch { /* Netz : lokale Drossel */ }
+  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
+  if (spur.length >= plafond) return false;
+  spur.push(jetzt); lokal.set(uid, spur);
+  return true;
+}
+// ---- /g6:drossel
+
 const behandeln = async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
   try {
@@ -74,10 +91,11 @@ const behandeln = async (req: Request): Promise<Response> => {
     const { data: u, error: uErr } = await anon.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
 
+    const dienst = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const admin = dienst ? createClient(Deno.env.get("SUPABASE_URL")!, dienst, { auth: { persistSession: false } }) : null;
     const jetzt = Date.now();
-    const spur = (zaehler.get(u.user.id) || []).filter((t) => jetzt - t < FENSTER_MS);
-    if (spur.length >= PLAFOND) return json({ punkt: null, grund: "zu_viele_anfragen" }, 429);
-    spur.push(jetzt); zaehler.set(u.user.id, spur);
+    if (!(await drosselErlaubt(admin, u.user.id, "kartenlink", PLAFOND, zaehler, jetzt, FENSTER_MS)))
+      return json({ punkt: null, grund: "zu_viele_anfragen" }, 429);
 
     // Folge-Delta C : Groessengrenze — erst die angesagte Laenge, dann die gelesene.
     const angesagt = Number(req.headers.get("content-length") || 0);
