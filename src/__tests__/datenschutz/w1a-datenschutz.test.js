@@ -72,7 +72,9 @@ describe("19-H1 · Prod-Sicherungen bleiben lokal", () => {
     const verfolgt = new Set(execFileSync("git", ["ls-files", "docs/AUTOPILOT"], { cwd: ROOT, encoding: "utf8" }).split("\n"));
     // Nichts wurde gelöscht: Über den Altbestand entscheidet der Inhaber.
     for (const p of ALTBESTAND) expect(verfolgt.has(p), p).toBe(true);
-  });
+  // 04.11.2026 (train 5) : `git grep` sur le dépôt entier (≈ 8 s seul) dépasse
+  // les 20 s sous la suite — relevé : aucune sauvegarde hors Altbestand. Délai.
+  }, 120000);
 
   it("③ `git add -f` und fremder Name werden abgewiesen, auch über den pre-commit-Hook", async () => {
     const { pruefeIndex } = await lade();

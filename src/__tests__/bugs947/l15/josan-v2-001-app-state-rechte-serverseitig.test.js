@@ -105,7 +105,10 @@ beforeAll(async () => {
 
   await spielen(db, NEU);
   for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
-});
+  // 04.11.2026 (train 5) : le décor rejoue TOUTES les migrations (≈ 40 s seul,
+  // davantage sous la suite) — le délai de 20 s de vite.config ne suffit plus.
+  // Même délai que les autres décors PGlite de la maison ; aucune clause changée.
+}, 300000);
 
 describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () => {
   it("AVANT la migration, un profil kraftstoff ecrivait le materiel et les logements", () => {
