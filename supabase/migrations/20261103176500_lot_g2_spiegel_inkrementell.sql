@@ -77,11 +77,16 @@
 --  die Domänen mit eigener Differenz (kv_aenderungen : zeitbefunde, ist …).
 --  Keine Policy, kein GRANT an Rollen, keine Tabelle, keine Daten.
 --
--- GEMESSEN (PGlite, Bank lot-g2, Mediane je Schreibung, Auslöser von app_state gesamt, vorher → nachher) :
---  state:conf2 166 → 49 ms (kv_spiegel_trg 120 → 20, kv_lese_form_trg 17 → 3 ; der Rest :
---  kv_zeilen_form_trg 18 + kv_zeilen_blob_nachziehen 7 = Lot G) ; state:conf 108 → 18 ;
---  msgs 198 → 62 ; material 153 → 18 ; fuhrpark 172 → 22 ; unterkunft_entscheidungen 114 → 21 ;
---  personalakte 66 → 17 ; fuelreq 66 → 17 ; koordination 27 → 5.
+-- GEMESSEN (PGlite, Bank lot-g2, Basis = origin/zug5 mit 176000, N=100 je Schlüssel,
+--  1700 Schritte ; Mediane je Schreibung, ganze UPDATE-Anweisung, vorher → nachher ;
+--  WAL = pg_wal_lsn_diff je Schreibung) :
+--  state:conf2 382 → 141 ms (kv_spiegel_trg 276 → 60, kv_lese_form_trg 33 → 6 ; der Rest :
+--  kv_zeilen_form_trg 45 + kv_zeilen_blob_nachziehen 8 = Lot G) ; state:conf 285 → 75 ;
+--  msgs 347 → 149 ; material 346 → 48 ; fuhrpark 319 → 65 ; unterkunft_entscheidungen 217 → 52 ;
+--  personalakte 159 → 40 ; fuelreq 144 → 56 ; koordination 62 → 25 ; verwaltung 107 → 84 ;
+--  app:stammdaten 40 → 43 (Rauschen, kein kv4-Teil berührt). Maschine geteilt (Last ≈ 30) :
+--  absolute Zeiten hoch, das Verhältnis zählt. WAL : gleich (±6 Byte) — schon vorher schrieb
+--  « where distinct » keine unveränderte Zeile ; der Gewinn ist Rechenzeit (Sperrdauer).
 --
 -- WELTEN : jeder Schritt nur, wenn die Basis die Prod-Fassung trägt
 -- (md5(prosrc) wie Prod 03.11.) oder schon diese (Marke « LOT G2 ») — sonst

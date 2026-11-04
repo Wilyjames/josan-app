@@ -380,7 +380,8 @@ beforeAll(async () => {
   }
   // ④ Zeit, gezielt : abwechselnd, Mediane, Auslöser-Funktionen
   const MESS = (process.env.LOTG2_MESS || "state:conf2,state:conf,state:koordination,state:msgs,state:material,state:fuhrpark,state:fuelreq,app:stammdaten,state:verwaltung,state:unterkunft_entscheidungen,state:personalakte").split(",");
-  // frische Kopien (die Folge hat die Werte verändert)
+  // frische Kopien (die Folge hat die Werte verändert) ; die der Folge zu (Speicher), danach neu für ⓪
+  for (const d of Object.values(DBS)) await d.close();
   const mw = { vorher: await welt(abbild), nachher: await welt(abbild) };
   await spielen(mw.nachher, NEU);
   const roh = { vorher: {}, nachher: {} };
@@ -392,6 +393,10 @@ beforeAll(async () => {
         if (rd) (roh[seite][key] ||= []).push(m);
       }
   for (const d of Object.values(mw)) await d.close();
+  DBS.vorher = await welt(abbild);
+  DBS.nachher = await welt(abbild);
+  await spielen(DBS.nachher, NEU);
+  await spielen(DBS.nachher, NEU);
   ZEIT = {};
   for (const key of MESS) {
     const z = (s) => ({ ms: +median(roh[s][key].map((x) => x.ms)).toFixed(1), ausloeser_ms: +median(roh[s][key].map((x) => x.ausloeser)).toFixed(1), wal_bytes: Math.round(median(roh[s][key].map((x) => x.wal))),
@@ -518,9 +523,8 @@ describe("LOT G2 · ④ Zeit je Schreibung", () => {
     }
     expect(ZEIT["state:conf2"].nachher.je.kv_lese_form_trg || 0).toBeLessThan((ZEIT["state:conf2"].vorher.je.kv_lese_form_trg || 0) * 0.3);
   });
-  it("WAL je Schreibung : nachher nie mehr als vorher (state:conf2 / state:conf weniger)", () => {
+  it("WAL je Schreibung : nachher nicht mehr als vorher (dieselben Zeilen geschrieben ; der Gewinn ist Rechenzeit)", () => {
     for (const k of Object.keys(ZEIT)) expect(ZEIT[k].nachher.wal_bytes, k).toBeLessThanOrEqual(ZEIT[k].vorher.wal_bytes * 1.02 + 64);
-    for (const k of ["state:conf2", "state:conf"]) expect(ZEIT[k].nachher.wal_bytes, k).toBeLessThan(ZEIT[k].vorher.wal_bytes);
   });
   it("die Lese-Form der schweren Schlüssel unter 0,3 × vorher", () => {
     for (const k of ["state:msgs", "state:material", "state:fuhrpark", "state:fuelreq", "state:koordination"])
