@@ -10,3 +10,12 @@
 | Q6 | AUD-D20-G5-009 | Liste « Meine Unterschriften » dans l'app MA ? | Rien construit (aucune source). |
 | Q7 | AUD-D12-008 | Retirer l'accès client (REVOKE) aux 11 tables relationnelles mortes ? | Proposition sur `audit/vorschlag-g4a-tote-tabellen` (aucun droit modifié cette nuit). |
 | Q8 | Secret | Changer le mot de passe de campagne (fuite locale corrigée, voir DECISIONS n°7). | À faire au réveil. |
+
+## Q11 — Droit « Nachtrag entscheiden » pour l'Einsatzleiter (AUD-D14-001)
+Sur staging, einsatzleiter a schreiben.nachtrag_entscheiden ; le catalogue le réserve à Master et Chefin. La nouvelle garde serveur suit role_permissions, donc l'Einsatzleiter pourra toujours décider. Retirer ce droit ? (rien modifié)
+
+## Q12 — Purge automatique des photos de fin de chantier > 6 mois (AUD-BACK-G6-031, staging seulement)
+Préparée (supabase/nur-staging/20261104030800), non appliquée : la première suppression tomberait le 03.04.2027. On l'active ?
+
+## Q13 — Seconde Freigabe Kraftstoff pour la même Schicht (AUD-D11-401) / avertissement « kein Fahrzeug eingeplant » (D11-411) / référence de virement (D11-408)
+Actuellement : seconde Freigabe refusée sauf motif écrit. Faut-il un droit dédié ? Avertir si aucun véhicule n'est planifié ? Exiger une référence de virement ?
