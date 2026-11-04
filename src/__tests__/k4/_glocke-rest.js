@@ -13,16 +13,19 @@
 const GLOCKEN_TABELLEN = new Set(["notifications", "notification_gelesen"]);
 
 export function glockeKlient(basis, G) {
+  // ZUG5-ROT (04.11.2026) : LA file du doppelgänger commun (G.reihe, w4/_pglite-rest.js), pas une seconde :
+  // deux files sur la même PGlite entrelaçaient set_config / set role / requête de deux sessions — mesuré :
+  // « A ablehnen » jugé sous les claims de L (dont le Verlauf courait encore) → 0 ligne → « Bereits bestätigt ».
   let kette = Promise.resolve();
-  const reihe = (fn) => { const r = kette.then(fn, fn); kette = r.then(() => {}, () => {}); return r; };
-  const sql = (text, params) => reihe(async () => {
+  const reihe = G.reihe || ((fn) => { const r = kette.then(fn, fn); kette = r.then(() => {}, () => {}); return r; });
+  const sql = (text, params) => { const sub = G.sub; return reihe(async () => {
     const db = G.db;
-    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: G.sub, role: "authenticated" })]);
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub, role: "authenticated" })]);
     await db.exec("set role authenticated");
     try { return { rows: (await db.query(text, params)).rows, error: null }; }
     catch (e) { return { rows: null, error: { code: e.code || "XX000", message: String(e.message || e) } }; }
     finally { await db.exec("reset role"); }
-  });
+  }); };
   const ident = (c) => '"' + String(c).replace(/"/g, "") + '"';
   const teile = (s) => { const out = []; let t = "", tiefe = 0; for (const ch of String(s)) { if (ch === "(") tiefe++; if (ch === ")") tiefe--; if (ch === "," && !tiefe) { out.push(t.trim()); t = ""; } else t += ch; } if (t.trim()) out.push(t.trim()); return out; };
   const fkCache = new Map();
