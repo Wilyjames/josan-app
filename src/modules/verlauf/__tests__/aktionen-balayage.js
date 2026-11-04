@@ -230,6 +230,27 @@ export function aktionenBalayen(wurzel) {
       }
     }
   }
+  // 04.11.2026 · AUD-D01-G1-009 — LA PORTE SERVEUR : `admin-accounts`.
+  // Les gestes de compte (domaine `zugaenge`) ne sont plus tracés par le
+  // client : l'Edge Function `supabase/functions/admin-accounts/index.ts` pose
+  // l'entrée elle-même (`kontoSpurEintrag`), hors de `src/`. Sans cette porte,
+  // le balayage déclarait MORTS huit codes vivants (dont `konto_umgehaengt`,
+  // D9) et chaque banc « morts === AKTION_HISTORISCH » rougissait — ou exigeait
+  // de mentir en les déclarant historiques. Lecture ÉTROITE, nommée en dur :
+  // les valeurs de la table `KONTO_SPUR_AKTIONEN` et les réaffectations
+  // `aktion = "…"` de `kontoSpurEintrag` — pas toute chaîne du fichier.
+  const edge = path.resolve(wurzel, "../supabase/functions/admin-accounts/index.ts");
+  if (fs.existsSync(edge)) {
+    const e = ohneKommentare(fs.readFileSync(edge, "utf8"));
+    const tafel = /export const KONTO_SPUR_AKTIONEN[^=]*=\s*\{([\s\S]*?)\};/.exec(e);
+    const rein = (w) => {
+      if (!codes.has(w)) codes.set(w, new Set());
+      codes.get(w).add("supabase/functions/admin-accounts/index.ts");
+    };
+    for (const m of (tafel ? tafel[1] : "").matchAll(/:\s*["']([^"']+)["']/g)) rein(m[1]);
+    const fn = /export function kontoSpurEintrag[\s\S]*?\n\}/.exec(e);
+    for (const m of (fn ? fn[0] : "").matchAll(/\baktion\s*=\s*["']([^"']+)["']/g)) rein(m[1]);
+  }
   return {
     codes: [...codes.keys()].sort(),
     praefixe: [...praefixe.keys()].sort(),
