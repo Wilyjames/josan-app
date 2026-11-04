@@ -237,7 +237,7 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
       // de nuit / dimanche se comptaient donc sur des heures qui n'ont pas eu
       // lieu. La plage et la durée viennent désormais du MÊME endroit que la
       // paie et le Stundenzettel : `lib/lohn.js#istEinsatz`.
-      zuschlaege = zuschlaegeFuer(sd, istEinsatz(e, istRec).e, e.date, base.rate);
+      zuschlaege = zuschlaegeFuer(sd, istEinsatz(e, istRec).e, e.date, base.zuBasis != null ? base.zuBasis : base.rate);   // LN-ABGLEICH 04.11.2026 : la même base que `lohnVoll` — le Grundlohn
     }
   }
   const brutto = base.grund + zuschlaege.sum;

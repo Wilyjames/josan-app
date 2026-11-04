@@ -29,7 +29,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP } from "../../lib/lohn.js";
+import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
@@ -548,15 +548,15 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // n°224 : les lignes par catégorie viennent du MÊME moteur (`katLohn.je`) —
   // heures documentées même quand la catégorie n'est pas payée (n°104).
   lohnkosten.kategorien = katLohn.je;
-  // Zuschläge : le taux horaire de référence d'une heure majorée est celui de
-  // la ligne qui l'a produite (Grundlohn + Zusatz du code exercé ce jour-là), et
+  // Zuschläge : le taux horaire de référence d'une heure majorée est le
+  // GRUNDLOHN du jour de la ligne (LN-ABGLEICH 04.11.2026 — jamais le Zusatz), et
   // son POURCENTAGE celui de la version en vigueur LE JOUR de cette Schicht
   // (BEFUND LNS-N02). Un mois à cheval sur deux versions garde donc les deux,
   // chacune avec ses heures et son euro — `versionen` ci-dessous.
   const zuschlagVersionen = { uez: new Map(), nz: new Map(), sz: new Map(), fz: new Map() };
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
-    const satz = ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz;
+    const satz = ma.id ? zuschlagBasisAm(sd, ma.id, z.datum, rateFor(sd, ma.id, z.als, z.datum)) : grundsatz;   // LN-ABGLEICH 04.11.2026 : la base d'une heure majorée est le GRUNDLOHN du jour (Lohnnachweise de la maison : NZ 25 % de 16 € = 4 €, quel que soit le code), la même que la paie (`lib/lohn.js#zuschlagBasisAm`)
     for (const t of z.zuTeile || []) {
       const eurH = t.eurProStunde != null ? t.eurProStunde : null, schluessel = eurH != null ? `eur:${eurH}` : t.prozent;   // K1-LOHN-ZUSCHLAG 30.10.2026 : une règle en € par heure paie h × montant (lib/lohn.js#zuschlagEuro) — une version €/h est une ligne à part
       const v = zuschlagVersionen[t.spalte].get(schluessel) || { prozent: t.prozent, stunden: 0, eur: 0, ...(eurH != null ? { eurProStunde: eurH } : {}) };

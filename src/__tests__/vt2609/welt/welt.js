@@ -136,7 +136,7 @@ export function stammdatenBauen() {
       }))),
     kunden: [...new Set(DATENSATZ.baustellen.map((b) => b.kunde))],
     loehne,
-    funktionsZusaetze: { ...DATENSATZ.funktionsZusaetze },
+    funktionsZusaetze: { ...DATENSATZ.funktionsZusaetze }, zuschlagBasisAb: "2099-01-01",   // 04.11.2026 · LN-ABGLEICH : ce monde est calibré (oracle dérivé, cahier au centime) sur la base d'AVANT — Satz avec Funktionszusatz ; il garde ce réglage, comme une maison qui n'a pas encore basculé (lib/lohn.js#zuschlagBasisAm)
     zuschlaege: {
       regeln: DATENSATZ.zuschlaege.regeln.map((r) => ({ ...r })),
       feiertage: [...DATENSATZ.zuschlaege.feiertage],

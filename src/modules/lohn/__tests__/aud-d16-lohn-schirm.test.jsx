@@ -89,9 +89,10 @@ describe("AUD-D16-G5-005 / -006 · libellés", () => {
 });
 
 describe("AUD-D16-G5-011 · le libellé dit la base réelle des Zuschläge", () => {
-  it("« % vom Stundensatz (Grundlohn + Funktionszusatz) »", () => {
-    expect(src("src/lib/lohn.js")).toContain('proz:"% vom Stundensatz (Grundlohn + Funktionszusatz)"');
-    expect(src("src/modules/lohn/components/ZuschlagSaetze.jsx")).not.toContain('"% vom Grundlohn"');
+  it("« % vom Grundlohn » (LN-ABGLEICH 04.11.2026 : la base EST le Grundlohn)", () => {
+    expect(src("src/lib/lohn.js")).toContain('proz:"% vom Grundlohn"');
+    expect(src("src/modules/lohn/components/ZuschlagSaetze.jsx")).toContain('"% vom Grundlohn"');
+    expect(src("src/modules/lohn/components/ZuschlagSaetze.jsx")).not.toContain("Grundlohn + Funktionszusatz");
   });
 });
 
