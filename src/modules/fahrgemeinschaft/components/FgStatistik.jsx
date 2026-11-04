@@ -18,8 +18,7 @@ import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
 import { fgStatistik, fgRegelnMitStandard } from "../logic.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75)
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 // ============================================================
 //  04.09.2026, ronde « formatage » — LES CHIFFRES DE CE MODULE PARLAIENT
 //  ANGLAIS. `fgStatistik` arrondit au centième (`R2_`, logic.js:1221) et

@@ -21,8 +21,7 @@ import RevisionKnopf from "./RevisionKnopf.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
 // (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
 import TransaktionsChat from "./TransaktionsChat.jsx";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",

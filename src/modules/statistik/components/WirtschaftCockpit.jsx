@@ -37,8 +37,7 @@ import { notificationsRepository } from "../../notifications/repository.js"; imp
 import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75)
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 /* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
  * plus des hexadecimaux poses en ligne. Un fond ecrit dans le JSX ignore le
  * theme sombre : la pastille « Rot » gardait son #A2332F sur fond noir, et le

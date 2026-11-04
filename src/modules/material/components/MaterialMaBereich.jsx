@@ -15,8 +15,7 @@ import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D09-301 (04.11.2026)
-import { matDeepLink } from "../../../lib/qr.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2026) */ import { matDeepLink } from "../../../lib/qr.js";
 // n°310 : le motif du verrou vient de SON autorité, pas d'un littéral
 // recopié. `MA_ANSICHT_SPERRWORT` existe « pour que le motif ne
 // vieillisse pas en six endroits différents » (roles.js l. 400-402) —

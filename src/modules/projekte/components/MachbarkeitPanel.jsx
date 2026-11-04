@@ -33,8 +33,7 @@ import { useMaterial } from "../../material/hooks.js";
 import { unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
 import { projekteRepository } from "../repository.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75)
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 export { MACHBARKEIT_WIRT_ANKER };
 
 /** La phrase du panneau quand la fiche du projet n'est pas lue. */

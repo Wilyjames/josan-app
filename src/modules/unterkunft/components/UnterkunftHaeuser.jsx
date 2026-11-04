@@ -77,8 +77,7 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   // 05.09.2026 · S54 — le RESTE du mois et l'échéance qui le tient : la
   // boîte d'encaissement de la carte ne fait plus d'arithmétique à elle.
   restMieteFuerMonat, faelligkeitFuerMonat } from "../logic.js";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75)
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
 
@@ -133,7 +132,7 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
       <label>{tt("Plätze")}
         <input className="inp" type="number" value={werte.plaetze} onChange={f("plaetze")} /></label>
       <label>{tt("€/Monat")}
-        <ZahlFeld className="inp" geld value={werte.kostenMonat} onChange={f("kostenMonat")} {...gesperrt} /></label>
+        <ZahlFeld className="inp" value={werte.kostenMonat} onChange={f("kostenMonat")} {...gesperrt} /></label>
       <label>{tt("Vertrag von")}
         <DatumFeld className="inp" value={werte.vertragsBeginn} onChange={f("vertragsBeginn")} {...gesperrt} /></label>
       <label>{tt("bis")}
