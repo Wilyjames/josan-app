@@ -13764,7 +13764,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
         lecture. Repli sur le rôle uniquement hors session. */}
     <SchwarzesBrett leser={(()=>{const a=verlaufAkteur();const n=(a&&a.name)||"";const dl=dispoLeser({email:(a&&a.email)||"",name:n,drole},{dispoProfile:dispoProfiles});/* R3.3 Signatur je Person : d:E-Mail, alte d:Vorname nur wenn eindeutig */
       return {istDispo:true,drole,id:dl.id,frueher:dl.frueher,
-        name:n||DROLE_LABEL[drole]||"Disposition",
+        name:(n&&!/\S+@\S+/.test(n)?n:"")||DROLE_LABEL[drole]||"Disposition",/* AUD-D07-G2-008 : jamais l'adresse de connexion comme auteur */
         // S72 : les surcharges voyagent avec le lecteur — la porte du module
         // pose la MÊME question que cette ligne, avec les mêmes réglages.
         schreibRechte:brettRechte};})()}
