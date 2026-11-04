@@ -16,3 +16,9 @@ Staging et prod sont toutes deux à 20261103160400 (lu en lecture seule 08:25).
 
 ## Rollback
 Client : redéployer c13c34fc9 (bundle index-CkGyJDSK.js). Migrations : en-têtes ROLLBACK de chaque fichier.
+
+## État au 04.11.2026 13:50 (après les trains 5, 6 et 7)
+- Train 5 en production ~12:20 (`index-RMSZ7Uir.js`), train 6 ~12:50 (`index-Czu2skMf.js`), interrupteurs 171300/180290 à 13:04, train 7 à 13:42 (`index-BhZfHict.js`, `ee62f61fb`).
+- Les 47 migrations 20261103170000 → 20261104100500 sont appliquées staging puis prod ; plus aucune n'est retenue (détail : `MIGRATIONS.md`).
+- Étapes 5 et 6 ci-dessus : faites, sauf le nettoyage staging (`NETTOYAGE.md` : `dok-oc2oel9` et objets `AUDIT-` encore présents).
+- Prochain train (8) : lots A/B/C (`PLAN-LOTS.md` §3), même ordre — suite verte, migrations staging → contrôle écran → prod, puis `TZ=Europe/Berlin npm run deploy:beide`.

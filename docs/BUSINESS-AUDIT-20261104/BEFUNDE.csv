@@ -1,0 +1,243 @@
+id,groupe,domaine,couche,gravite,titre,statut,commit,lot_restant,note_statut
+AUD-D01-G1-001,g1,D01,RLS,S1,"Un Mitarbeiter sans droit lit par REST ≈ 48 Mo d'état métier d'autrui : tous les file:* (PDF Lohnbuchhaltung/Bestätigungen/Durchführung du mois, signatures, Tankbelege, AU-Bescheinigung), tout le journal (state:eventlog*, archive 16 Mo), statistik, unterkunft*, nachtraege, rechnreg, nichtkonformitaeten, admin_reset_audit, baustelle_delete_audit",CORRIGE,,,"train 6 (13:04) : 20261103180000 + interrupteur 20261103180290 (S1, lecture MA en liste blanche) en production"
+AUD-D01-G1-002,g1,D01,MIGRATION,S2,"28 migrations d'origin/zug5 absentes de staging (20261103170000 … 20261103180395), dont la fermeture RLS S1, le masquage des PIN, l'Aufbewahrung, les index du journal et le search_path",CORRIGE,,,train 5 : 44 migrations appliquées staging puis prod ; 171300/180290 au train 6
+AUD-D01-G1-003,g1,D01,BACK-FN,S3,"Les 4 Edge Functions de staging répondent « Access-Control-Allow-Origin: * » à n'importe quelle origine (https://evil.example) : la restriction CORS du dépôt (7dfa83b28, 03.11) n'est pas déployée",CORRIGE,,,"train 5 : Edge Functions (lot S2, CORS fermé) déployées staging puis prod"
+AUD-D01-G1-004,g1,D01,BACK-FN,S4,"Le refus 403 d'admin-accounts renvoie au client le rôle, le drole et l'UUID auth de l'appelant (« Keine Berechtigung (role=mitarbeiter, drole=null, uid=…) »)",CORRIGE,4ee8841f6,,
+AUD-D01-G1-005,g1,D01,BACK-FN,S3,setActive sur un userId inexistant répond 200 {ok:true} : l'écran affiche un succès alors qu'aucun compte n'a changé,CORRIGE,4ee8841f6,,
+AUD-D01-G1-006,g1,D01,BACK-FN,S3,"delete supprime la ligne profiles AVANT le compte auth ; si deleteUser échoue, le compte auth reste sans profil, et la réponse 400 anglaise « User not found » annonce « profilEntfernt: true » même quand il n'y avait aucun profil",CORRIGE,4ee8841f6,,
+AUD-D01-G1-007,g1,D01,BACK-FN,S4,Texte français « POST attendu » renvoyé par les 6 Edge Functions sur GET,CORRIGE,4ee8841f6,,
+AUD-D01-G1-008,g1,D01,BACK-FN,S3,"Le Josan-Assistent KI répond à un compte Mitarbeiter (200) : le contrôle du droit ansicht.assistent n'est actif que si l'interrupteur e22_12 est EIN, et il est AUS",CORRIGE,9325bd889 ae8092211,,
+AUD-D01-G1-009,g1,D01,BACK-FN,S2,"Les actions de comptes (setRole, setDroles, setActive, resetPassword, delete, invite) ne laissent aucune trace côté serveur ; la seule trace est écrite par le navigateur (logEreignis) — un appel direct à l'API ne laisse rien, et staging ne porte aucun « rollen_geaendert »/« zugang_aktiviert »",CORRIGE,e88b4ba7d 211e12495 49e1111a7 d7e97854d 4ee8841f6,,
+AUD-D01-G1-010,g1,D01,PERF,S3,"admin-accounts list met 1,4–2,5 s (51 profils), toutes les autres actions 0,6–1,6 s",CORRIGE,4ee8841f6,,
+AUD-D01-G1-011,g1,D01,BACK-FN,S3,"admin-accounts list renvoie à la Verwaltung toutes les colonnes de profiles (select *) dont einstellungen, avatar_*, dispo_seit, zuletzt_gesehen_am, last_sign_in_at de chaque compte",CORRIGE,4ee8841f6,,
+AUD-D02-G1-001,g1,D02,PERF,S2,"Stammdaten s'ouvre en 17,0 s pour la Verwaltung (24 requêtes, 440 Ko) ; kv_tabellen_lesen_versioniert 6,2 s, glocke_meldungen ×4 à 5,3–5,4 s",CORRIGE,f00aabe04,,
+AUD-D02-G1-002,g1,D02,FRONT,S4,Date ISO dans la liste des taux personnels surchargés : « Std.: 20 → 22 (gültig ab 2026-11-04) »,CORRIGE,b6cfc73d9,,
+AUD-D02-G1-003,g1,D02,BACK-DB,S3,"Fiches Mitarbeiter actives incomplètes sans alerte : 20/137 sans Funktion, 120/137 sans Personalnr (DATEV-PNR), 127/137 sans Eintritt",OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D03-G1-001,g1,D03,FRONT,S3,"L'Urlaubskonto affiche un « ÜBERTRAG » (1–2 j) qui n'entre plus dans « REST » parce qu'il est verfallen au 01.04.2026, sans le dire : Anspruch + Übertrag − Genommen ≠ Rest sur 3 lignes",CORRIGE,337cea2bc,,
+AUD-D03-G1-002,g1,D03,FRONT,S3,37 des 137 lignes de l'Urlaubskonto sont vides (« — » en Anspruch et Rest) sans raison affichée,CORRIGE,337cea2bc,,
+AUD-D03-G1-003,g1,D03,FRONT,S3,"Une Schulung enregistrée n'apparaît dans le tableau qu'après 5,3 s, et la suppression ne retire la ligne qu'après 3,9 s ; pas de toast de succès à l'enregistrement",CORRIGE,337cea2bc,,
+AUD-D03-G1-004,g1,D03,FRONT,S3,"Après suppression d'une Schulung, la cloche « Schulung angelegt » reste chez le salarié à côté de « Schulung abgesagt »",CORRIGE,337cea2bc,,
+AUD-D03-G1-005,g1,D03,PERF,S3,"« Dokumente & Befähigungen » s'ouvre en 4,3–4,5 s",OUVERT,,,correctif zug5 (lot B Dokumente) en production ; re-mesure écran à faire
+AUD-D19-G1-001,g1,D19,PERF,S2,"Le Verlauf met 10–25 s à s'ouvrir (64–66 requêtes, ≈ 0,9–1 Mo, 53–64 requêtes > 1 s)",OUVERT,,,correctifs H2 (177500/177600) en production ; re-mesure écran à faire
+AUD-D19-G1-002,g1,D19,PERF,S2,"La Diagnose met 7,6–21 s à s'ouvrir (76–80 requêtes, ≈ 0,95 Mo, 71–74 requêtes > 1 s)",OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D19-G1-003,g1,D19,FRONT,S4,"Textes français dans la Diagnose : « une écriture de base est partie avant le premier geste de l'utilisateur (famille i) », « la porte … », « La cascade … »",CORRIGE,932a0bc33,,
+AUD-D19-G1-004,g1,D19,FRONT,S2,"La Sentinelle a constaté 158 écritures parties au chargement, avant tout geste (state:lohnkosten, plan:praesenz:*, state:planungsfaelle) et 42 « Planungstür: niemand mehr planbar » (125/125)",CORRIGE,12933fcdd 932a0bc33,,
+AUD-D19-G1-005,g1,D19,FRONT,S4,"La Diagnose montre des références de développement à l'utilisateur : « 7 erklärt befreit (src/__tests__/gate-sweep.test.js, 2026-11-03) » et des clés techniques plan:praesenz:02… ; date ISO",CORRIGE,a403dae46 932a0bc33,,
+AUD-D19-G1-006,g1,D19,FRONT,S4,"La Lage salue par l'adresse e-mail quand le profil n'a pas de nom : « Schöne Nacht, <compte>@josan-test.invalid »",CORRIGE,3009be452,,
+AUD-D19-G1-007,g1,D19,FRONT,S4,"Échéances et dates en ISO dans les cartes de décision : « FRIST 2026-11-06 », « Baustelle · 2026-11-26 · <MA> », et, pour une Aufgabe, l'horodatage UTC brut « FRIST 2026-09-25T00:00:00.000Z »",CORRIGE,3009be452,,
+AUD-D19-G1-008,g1,D19,FRONT,S4,La pastille « ZEIT » de la ligne Verstanden affiche la date ISO « 2026-11-04 »,CORRIGE,3009be452,,
+AUD-D19-G1-009,g1,D19,FRONT,S4,"Le Verlauf affiche les détails techniques bruts « bi: 6 · tag: 3 · datum: 2026-11-26 · weekTag: 23.11-29 » et des clés « zuweisung:m04:23 », « material-rg-faellig:vt2609-art-absperr:…:2026-09-24:ma:m03 »",CORRIGE,932a0bc33,,
+AUD-D19-G1-010,g1,D19,BACK-DB,S4,Créer un Ziel écrit state:koordination puis la trace « ziel_angelegt » ; la première saisie a été suivie d'une fusion automatique « ausstand_automatisch_zusammengefuehrt » au rechargement (écriture en attente rejouée),OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D19-G1-011,g1,D19,PERF,S2,"Le démarrage à froid de la Dispo jusqu'au menu prend 6,5–19,6 s (TTFB 0,2–1,0 s)",OUVERT,,,lot C en production ; re-mesure à froid à faire
+AUD-D19-G1-012,g1,D19,PERF,S3,"glocke_meldungen et glocke_unveraendert_lesen sont appelées 4× en rafale à chaque changement de vue (doublons), jusqu'à 5,4 s chacune",CORRIGE,f00aabe04,,
+AUD-D19-G1-013,g1,D19,PERF,S3,Le moteur de rendu Chromium s'est arrêté (« Target crashed ») pendant la mesure à chaud de la Dispo master après Verlauf/Diagnose,OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D19-G1-014,g1,D19,FRONT,S2,Les décisions « 🛡 Pflicht nicht gedeckt vor dem Einsatz » dont la Verwaltung est VERANTWORTLICH (visibles au Cockpit GF) n'apparaissent pas dans la Lage de la Verwaltung,CORRIGE,49e1111a7 3009be452,,
+AUD-D19-G1-015,g1,D19,FRONT,S4,Date ISO dans les tuiles de la Lage : « Unterkunft nicht gebucht · RETEST35 Bestätigung · 2026-11-03 · <MA> · +1 »,CORRIGE,3009be452,,
+AUD-D01-G1-012,g1,D01,PERF,S3,"« Mein Konto » met 2,0–3,0 s à chaud (et 4,2–5,4 s au premier accès, 45 requêtes / 377 Ko, 37 > 1 s) pour le master",CORRIGE,8b0a7cc11 c1983db4e 49e1111a7,,
+AUD-D06-G2-001,g2,D06,FRONT,S2,« ⚠ Auswirkungen » ne s’affiche jamais avant la décision : la date des Schichten n’est jamais calculée,CORRIGE,62d76fa71,,
+AUD-D07-G2-001,g2,D07,FRONT,S1,Le verrou « Monat abgeschlossen » des boutons Ist-Zeiten du Cockpit ne se déclenche jamais (même champ `e.date` inexistant),CORRIGE,62d76fa71,,
+AUD-D07-G2-002,g2,D07,FRONT,S3,"Formats non conformes dans la ligne Ist du Cockpit : horodatage `toLocaleString()` (« 4.11.2026, 02:47:00 ») et jour sans date",CORRIGE,62d76fa71,,
+AUD-D06-G2-002,g2,D06,FRONT,S2,"« ✓ Freigeben — er geht aus der Schicht » ne retire pas le salarié du plan et ne le prévient pas, contrairement à la boîte de confirmation",CORRIGE,62d76fa71,,
+AUD-D06-G2-003,g2,D06,FRONT,S4,"L’en-tête dit « Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen) » alors que le Teamleiter a approuvé",CORRIGE,62d76fa71,,
+AUD-D06-G2-004,g2,D06,BACK-FN,S3,"La décision sur l’Urlaub arrive au salarié seulement comme message de chat, sans cloche ni push, et l’expéditeur est un identifiant de connexion",CORRIGE,62d76fa71,,
+AUD-D05-G2-001,g2,D05,BACK-FN,S4,Deux cloches pour le même conflit Urlaub↔Schicht (urlaub_freigabe puis einsatz_freigabe_angefordert) et textes en dates ISO,CORRIGE,62d76fa71,,
+AUD-D05-G2-002,g2,D05,BACK-FN,S4,Texte allemand faux « Oliver Grant hat noch unsicher. » et semaine au lieu du jour,CORRIGE,62d76fa71,,
+AUD-D05-G2-003,g2,D05,FRONT,S3,"Après ✓ Bestätigen ou ✕ Ablehnen, la pastille de la carte reste « NICHT BESTÄTIGT » jusqu’au rechargement",CORRIGE,62d76fa71,,
+AUD-D07-G2-003,g2,D07,FRONT,S3,"Une Schicht refusée garde « unterwegs / vor Ort / feierabend », « Team melden (Sakra) » et le rôle Sakra",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D05-G2-004,g2,D05,FRONT,S3,« ENTSCHIEDEN (0) » et « Noch nichts entschieden. » alors que la même section liste « ✓ Bestätigt: 1 … ✕ Abgelehnt: 2 »,CORRIGE,62d76fa71,,
+AUD-D05-G2-005,g2,D05,FRONT,S3,"Les mêmes trois premiers noms alphabétiques sont proposés comme « verfügbar » pour toute Schicht, sans regard à la Funktion",CORRIGE,62d76fa71,,
+AUD-D04-G2-001,g2,D04,FRONT,S3,"Après un refus « ⛔ … kann nicht eingeplant werden … nicht planbar als SI », changer la Funktion laisse « Name fehlt » alors que le nom est affiché, et le message garde « als SI »",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D04-G2-002,g2,D04,FRONT,S3,"Un clic sur « Baustelle » écrit immédiatement un Kasten vide dans la semaine partagée (sans nom, sans confirmation) et par deux voies",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D04-G2-003,g2,D04,PERF,S2,"Wochenplan : ouverture à froid médiane 5,3 s, p95 8,7 s ; à chaud 2,3 s",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D04-G2-004,g2,D04,FRONT,S3,"Au chargement du Wochenplan, verlauf_seite part 3 fois et kv_tabellen_lesen 2 fois (lectures en double)",CORRIGE,fe9409220,,
+AUD-D05-G2-006,g2,D05,PERF,S2,"Mitteilungen : ouverture à froid médiane 4,1 s, p95 7,0 s",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D06-G2-005,g2,D06,PERF,S2,"Anträge : ouverture à froid médiane 3,4 s, p95 8,2 s, 27 requêtes / 90 Ko avec de nombreux doublons",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D07-G2-004,g2,D07,PERF,S3,"Cockpit : p95 à chaud 3,5 s, 23 requêtes / 116 Ko, app_state_eigen_lesen ×4 et 5 lectures app_state ~1,2 s",CORRIGE,0bbbc5de8,,
+AUD-D06-G2-006,g2,D06,FRONT,S2,"La chaîne « Ersatz vorbereiten » affiche « NICHT BEWERTET — Quelle nicht gelesen: hier steht keine Aussage » pour chaque candidat, sans filtre de Funktion",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D07-G2-005,g2,D07,BACK-FN,S1,"Le salarié valide lui-même ses Ist-Zeiten (« bestätigt », st:""ok"") quand l’écart est sous la tolérance, sans profil de libération",CORRIGE,c0265369a 7809029ad 62d76fa71,,
+AUD-D07-G2-006,g2,D07,BACK-DB,S2,La projection ist_zeiten d’une saisie MA n’a ni mitarbeiter_id ni ma_name,CORRIGE,62d76fa71,,
+AUD-D06-G2-007,g2,D06,FRONT,S2,"Pendant un Urlaub genehmigt et freigegeben, l’app MA annonce toujours la Schicht comme « nächste Schicht » et demande de la confirmer",CORRIGE,62d76fa71,,
+AUD-D06-G2-008,g2,D06,FRONT,S4,Dates en ISO dans la liste des Anträge du salarié (« 2026-11-04→2026-11-04 »),CORRIGE,62d76fa71,,
+AUD-D04-G2-005,g2,D04,FRONT,S3,"[hors domaine G2 — à transférer au groupe SMART] La « photo de la semaine » state:smart-bilanz est retentée à chaque changement de vue après un refus, malgré la règle « un essai par semaine et par page »",CORRIGE,62d76fa71,,
+AUD-D06-G2-009,g2,D06,FRONT,S1,Une AU confirmée pour un jour où le salarié a déjà des Ist-Zeiten « bestätigt » et « vor Ort » ne déclenche aucun conflit : le jour compte à la fois comme maladie et comme travail payé,CORRIGE,62d76fa71,,
+AUD-D06-G2-010,g2,D06,FRONT,S3,"« Bestätigen » d’une Krankmeldung s’applique en un clic, sans boîte de confirmation ni Auswirkungen, et le statut affiché devient « GENEHMIGT » (libellé différent du bouton)",CORRIGE,62d76fa71,,
+AUD-D05-G2-007,g2,D05,BACK-FN,S3,"Le conflit Krank↔Zuweisung expose le statut interne « pendeln » et une date ISO, et rétrograde la réponse du salarié sans le prévenir",CORRIGE,62d76fa71,,
+AUD-D05-G2-008,g2,D05,FRONT,S2,"Les relances et l’envoi du plan visent aussi des salariés en absence approuvée (Urlaub freigegeben, AU bestätigt) et un salarié qui a refusé",OUVERT,62d76fa71,Lot A,"OFFEN.md, en cours de correction (lot A) ; correction partielle déjà livrée"
+AUD-D07-G2-007,g2,D07,FRONT,S2,"« Situation bestätigen » s’enregistre en un clic avant le début de la Schicht, avec une personne non contrôlée et une contradiction (AU genehmigt + VORORT), sans aucune vérification",CORRIGE,62d76fa71,,
+AUD-D07-G2-008,g2,D07,FRONT,S4,L’acteur affiché et enregistré est l’adresse de connexion du compte au lieu du nom de la personne,OUVERT,62d76fa71,Lot A,"OFFEN.md, en cours de correction (lot A) ; correction partielle déjà livrée"
+AUD-D04-G2-006,g2,D04,FRONT,S2,"L’estimation du coût de la semaine affiche « Lohn ≈ 0,00 € » pour 118:30 h planifiées",CORRIGE,6f0a15447,,
+AUD-D04-G2-007,g2,D04,FRONT,S4,La section 03 affiche les noms en minuscules (clé interne) au lieu du nom,OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D04-G2-008,g2,D04,FRONT,S2,"La Wochenbilanz compte comme heures nettes les Schichten d’un salarié en AU confirmée, en Urlaub freigegeben et d’un salarié qui a refusé",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D04-G2-009,g2,D04,FRONT,S3,Le panneau Schicht-Details dit « Noch kein Kontakt hinterlegt » alors que la Schicht porte un Ansprechpartner,CORRIGE,62d76fa71,,
+AUD-D07-G2-009,g2,D07,FRONT,S2,"Un salarié en Urlaub approuvé peut faire son Check-in 3 h 44 avant le début, sans retour à l’écran, et reçoit une proposition de note « pünktlich +1 »",CORRIGE,47d2ebcb9 62d76fa71,,
+AUD-D06-G2-011,g2,D06,FRONT,S3,Le bandeau MA affiche le code brut « krank » et annonce une Krankmeldung en attente alors que la liste des Anträge la montre GENEHMIGT,CORRIGE,0739adf9f,,
+AUD-D10-301,g3,D10,FRONT,S1,"Saisie décimale à virgule : « 7,5 » devient 75, « 380,50 » devient 38050 — sans avertissement",CORRIGE,4810b75f2 990fffbac,,
+AUD-D09-301,g3,D09,FRONT,S1,"Wert € / Einheit « 7,50 » enregistré 750 € — Lagerwert gonflé ×100",CORRIGE,49e1111a7 990fffbac,,
+AUD-D10-302,g3,D10,FRONT,S2,Aucune garde de plausibilité : 75 l/100 km et une panne à 38 050 € acceptés sans confirmation,CORRIGE,a64c7fd92 195566ae2,,
+AUD-D10-303,g3,D10,FRONT,S3,"Übernahme signée sans protocole en base : écriture mise en attente, l’écran l’affiche comme faite sans dire « nicht gesendet » (cause première probablement le harnais)",CORRIGE,15c94ae42,,
+AUD-D10-304,g3,D10,FRONT,S3,Un véhicule créé à l’instant est jugé « UNWIRTSCHAFTLICH −25 Punkte »,CORRIGE,15c94ae42,,
+AUD-D10-305,g3,D10,FRONT,S4,Panne saisie par le Fuhrpark affichée « VOM MITARBEITER GEMELDET »,OUVERT,15c94ae42,Lot C,"OFFEN.md, en cours de correction (lot C) ; correction partielle déjà livrée"
+AUD-D10-306,g3,D10,BACK-DB,S3,"Table fahrzeuge : 42 lignes « fantômes » invisibles à l’écran, et aktueller_mitarbeiter_id jamais tenu",OUVERT,,Lot B,"OFFEN.md, en cours de correction (lot B)"
+AUD-D10-307,g3,D10,PERF,S3,Gestes d’écriture > 2 s et requêtes en double après chaque enregistrement,OUVERT,15c94ae42,Lot A,"OFFEN.md, en cours de correction (lot A) ; correction partielle déjà livrée"
+AUD-D17-301,g3,D17,FRONT,S4,"Montants sans séparateur de milliers : « 42930,00 € », « 23325,00 € »",OUVERT,,Lot C,"OFFEN.md, en cours de correction (lot C)"
+AUD-D10-308,g3,D10,FRONT,S3,Deux « Kosten gesamt » différents et risque de double comptage panne + Reparatur,CORRIGE,b373129cd,,
+AUD-D10-309,g3,D10,FRONT,S3,Le protocole ne reprend pas le conducteur affecté : nom en texte libre,CORRIGE,15c94ae42,,
+AUD-D09-302,g3,D09,BACK-DB,S3,"Retours supérieurs aux sorties sur 3 couples article/Baustelle, et « 72 Stück draußen » non rapprochable",CORRIGE,b373129cd,,
+AUD-D09-303,g3,D09,FRONT,S4,Trois comptes de Baustellen différents sur le même écran,CORRIGE,b373129cd,,
+AUD-D09-304,g3,D09,FRONT,S3,"Après un refus, la sortie suivante est enregistrée mais l’écran garde « 0 Ausgabe(n) gebucht · 1 abgelehnt »",OUVERT,d1a1a274e b373129cd,Lot A,"OFFEN.md, en cours de correction (lot A) ; correction partielle déjà livrée"
+AUD-D20-301,g3,D20,FRONT,S3,Rückgabe non transmise : le formulaire se ferme sans message et l’écran affiche « 1 in Prüfung »,CORRIGE,b373129cd,,
+AUD-D09-305,g3,D09,FRONT,S3,Article dont la Rückgabe attend la Prüfung affiché « ZUGEWIESEN »,CORRIGE,b373129cd,,
+AUD-D11-301,g3,D11,FRONT,S3,"« bisher diesen Monat » compte des Schichten futures et la projection les multiplie par 7,5",CORRIGE,15c94ae42,,
+AUD-D11-302,g3,D11,FRONT,S4,« teuerstes Fahrzeug » affiche l’id technique « vt2609-fz-08 »,CORRIGE,15c94ae42,,
+AUD-D11-303,g3,D11,FRONT,S4,Date ISO « am 2026-09-24 » dans l’alerte,CORRIGE,15c94ae42,,
+AUD-D11-304,g3,D11,FRONT,S4,Alerte « Tankbeleg(e) FEHLEN » : noms répétés et pluriel « (e) »,CORRIGE,15c94ae42,,
+AUD-D11-305,g3,D11,FRONT,S4,« Neue Anfragen von Mitarbeitern (16) » à côté de « 9 neue Anfragen »,CORRIGE,15c94ae42,,
+AUD-D11-306,g3,D11,FRONT,S4,"Litres affichés avec un point décimal (« 38.0 », « Summe 621.2 49.7 ») à côté de km à virgule",CORRIGE,fa331703d,,
+AUD-D11-307,g3,D11,FRONT,S3,« BELEG FEHLT » en rouge pour une Schicht future,CORRIGE,15c94ae42,,
+AUD-D11-308,g3,D11,PERF,S3,"Ouverture de « Belege & Geld » : 2 181 ms, 8 requêtes",OUVERT,,Lot C,"OFFEN.md, en cours de correction (lot C)"
+AUD-D08-401,g3b,D08,FRONT+BACK-DB,S2,ENTWURF signable : une version jamais libérée ni envoyée porte la signature du Sakra (anomalie connue CONFIRMÉE),DECISION,145d87740,,Q14a : signer aussi un brouillon complet ; interrupteur LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN laissé à false
+AUD-D08-402,g3b,D08,FRONT,S2,"LN accepté sans signature, sans Baustelle ni Leistungszeitraum (anomalie connue CONFIRMÉE)",CORRIGE,ab06cda3a f8145e19c,,
+AUD-D08-403,g3b,D08,FRONT,S3,Impasse : un scan papier déposé par erreur (sans Zeitraum) ne peut être ni archivé ni retiré,CORRIGE,931f30488 f8145e19c,,
+AUD-D08-404,g3b,D08,FRONT,S3,Bouton « Bereit zur Unterschrift » actif sur un LN papier ; le clic répond « Diese Vorlage ist kein Leistungsnachweis »,CORRIGE,f8145e19c,,
+AUD-D08-405,g3b,D08,FRONT,S4,La « Herkunft » saisie à l’enregistrement d’un LN papier n’apparaît nulle part sur la carte,CORRIGE,f8145e19c,,
+AUD-D08-406,g3b,D08,FRONT+BACK-DB,S1,Le LNW destiné à la signature du client liste une personne enregistrée « abwesend » (Urlaub genehmigt) avec 07:00–15:30 et 30 min de pause,CORRIGE,145d87740,,
+AUD-D08-407,g3b,D08,BACK-DB+FRONT,S2,"Une même Schicht est « couverte » par jusqu’à 7 LNW distincts : 64 recouvrements, documents identifiés par la position du bloc (« 26.10-01.11.26|15 »)",CORRIGE,bf30c0a1b a23b5f095,,
+AUD-D08-408,g3b,D08,FRONT,S3,"Deckung : compteurs faux et liste hors période (« 0 gedeckt · 1 noch offen » au-dessus de 348 lignes dont 184 « kein Leistungsnachweis », 23.09→21.12 sous KW 45)",CORRIGE,ea3456bed,,
+AUD-D08-409,g3b,D08,FRONT,S3,"Le même LN a trois statuts selon l’écran (AKZEPTIERT / ZU PRÜFEN / EINGEREICHT) et une carte dit à la fois « akzeptiert » et « prüfen, dann annehmen »",DECISION,,,"Q14b : un contrôle classique « geprüft » reste « zu prüfen » (Wortlaut 266), inchangé"
+AUD-D08-410,g3b,D08,FRONT,S3,Trois compteurs « zu prüfen » différents sur le même écran (4 / 1 / 2) et deux « komplett » (0/10 et 0/37),OUVERT,d8d54c4bb,Lot C,"OFFEN.md, en cours de correction (lot C) ; correction partielle déjà livrée"
+AUD-D08-411,g3b,D08,FRONT,S4,Identifiant technique « dok-80lxlfl » affiché comme nom du LN,CORRIGE,f8145e19c,,
+AUD-D08-412,g3b,D08,FRONT,S3,Boutons actifs qui échouent : « Als gesendet markieren » et « In der App unterschreiben » alors que des Pflichtangaben sont ouvertes,CORRIGE,1004bd2ac,,
+AUD-D08-413,g3b,D08,FRONT,S4,« Unterschriften · 0 / 2 » au-dessus de 7 zones dont 3 lignes Mitarbeiter ; « Senden an · 2 » pour 3 personnes sur le tableau,CORRIGE,81b05a544,,
+AUD-D08-414,g3b,D08,FRONT,S4,"Libellé collé : « Camille Perrin, Oliver GrantSakra der Schicht »",CORRIGE,81b05a544,,
+AUD-D08-415,g3b,D08,BACK-DB,S3,Explosion des versions LNW (jusqu’à 58 versions d’un même document) et numéros de version manquants,CORRIGE,bf30c0a1b,,
+AUD-D08-416,g3b,D08,BACK-DB,S3,"Versions LNW et Checklisten datées dans le futur (25.11, 26.11, 30.11.2026) sur Staging au 04.11",CORRIGE,a23b5f095,,
+AUD-D08-417,g3b,D08,BACK-DB,S3,"Tables relationnelles LN et Kraftstoff vides ou figées : la vérité vit dans les blobs KV (state:dokumente 1,19 Mo, state:fuelreq)",CORRIGE,83a9e57ed,,
+AUD-D08-418,g3b,D08,FRONT,S3,"Côté salarié : 5 LN manquants sur Heute contre 17 dans Anträge ; LN « angefordert » pour des Schichten futures (06.11, 26.11) et pour un jour de Krankmeldung genehmigt",OUVERT,cefe396fc 36fe76d40 84495e686,Lot C,"OFFEN.md, en cours de correction (lot C) ; correction partielle déjà livrée"
+AUD-D08-419,g3b,D08,FRONT,S4,Messages épinglés affichés deux fois et rôle doublé « LN-Management · LN-Management »,CORRIGE,81b05a544,,
+AUD-D08-420,g3b,D08,FRONT+BACK-DB,S3,"Signatures LNW sans preuves serveur (ereignisId, inhaltEmpreinte nulles) et signature datée avant la prestation",CORRIGE,bf4b7c6e2 fc1df6c89,,
+AUD-D08-421,g3b,D08,PERF,S3,"Postfach LENT (médiane 3,5 s, 11 requêtes en double) ; ouverture LN p95 11,1 s ; choix de Baustelle = 20 × rpc/verlauf_seite (≈ 1 Mo) ; un dépôt papier = 42 requêtes dont 3 × dokumente_koepfe_stand_lesen (78 Ko)",OUVERT,,Lot B,"OFFEN.md, en cours de correction (lot B)"
+AUD-D08-422,g3b,D08,FRONT,S3,"Périodicité : « un Nachweis par chantier et période » CONFIRMÉ, mais trois règles d’unité différentes affichées (par Baustelle & Woche, par Leistungszeitraum, unité « noch nicht festgelegt »)",CORRIGE,84495e686,,
+AUD-D11-401,g3b,D11,FRONT+BACK-DB,S1,"Tankgeld versé trois fois pour la même Schicht (3 × 1,48 €), et 4 Schichten déjà payées (200–500 €) ont une seconde Anfrage ouverte",CORRIGE,bb1e2d527,,
+AUD-D11-402,g3b,D11,FRONT,S2,"Un versement de 300 € sans Vorschlag n’apparaît pas dans les Abweichungen : « Summe Abweichung +8210,33 € » au lieu de +8510,33 €",CORRIGE,bb1e2d527,,
+AUD-D11-403,g3b,D11,FRONT,S3,« 4 nicht zuordenbare Tankbelege — verteilt auf 285 Baustellen » alors que la base compte 108 Baustellen,CORRIGE,fa331703d bb1e2d527,,
+AUD-D11-404,g3b,D11,FRONT,S3,"Relances « BELEG FEHLT SEIT 27 TAGEN » pour des versements de 0,00 € et pour une Schicht future ; un Beleg présent (0,00 €) classé « fehlt » ; bandeau 3 vs section 4",CORRIGE,a344644d9 bb1e2d527,,
+AUD-D11-405,g3b,D11,FRONT,S4,"« BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO (0) » au-dessus de six différences listées (290,00 €)",CORRIGE,bb1e2d527,,
+AUD-D11-406,g3b,D11,FRONT,S2,"Saisie « 7,5 » devient 75 % ; valeurs hors bornes (−5, 0, 1000) laissent « Speichern » actif",CORRIGE,bb1e2d527,,
+AUD-D11-407,g3b,D11,FRONT,S2,« Schwelle gespeichert » affiché alors que l’écriture a échoué ; la valeur part dans une file locale de 139 Ko (copie complète de state:fuelreq) sans « nicht gesendet »,OUVERT,bb1e2d527,Lot B,"OFFEN.md, en cours de correction (lot B) ; correction partielle déjà livrée"
+AUD-D11-408,g3b,D11,FRONT,S4,Anomalie « Kein Feld für Überweisungsreferenz » CONFIRMÉE (aucun champ référence / montant versé) — QUESTION : aucune source ne l’exige ; l’écran affirme pourtant « Geld ist ausgezahlt »,CORRIGE,a344644d9 bb1e2d527,,
+AUD-D11-409,g3b,D11,FRONT,S4,"Formats : « Sonntag 04/10/26 » (barres obliques), sélecteur « 02.11-08.11.26 · 02.11.26 ▾ », OCR « 2026-10-28 », mois « (2026-09) » côté MA",CORRIGE,bb1e2d527,,
+AUD-D11-410,g3b,D11,PERF,S3,"Kraftstoff LENT : ouverture après chargement médiane 2,2 s (p95 3,8 s), « Verbrauch & Bericht » médiane 2,5 s ; boot de la session Kraftstoff 9,3 s",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D11-411,g3b,D11,FRONT,S4,"QUESTION : Tankgeld lié à une Schicht classé « AUSGEZAHLT (OHNE AUTO) » et « keine Fahrt im Plan » (Andrei 24,31 € = 23,05 + 1,26 ; Kamil 79,83 €)",CORRIGE,ad53bd650,,
+AUD-D12-001,g4,D12,FRONT,S1,"Deux contrats actifs sur un même mois : le plan de paiement réclame deux loyers, Übersicht et Statistik n’en comptent qu’un",CORRIGE,f3e8c5482 328bc6f8e,,
+AUD-D12-002,g4,D12,BACK-DB,S1,"Zuordnungen en double (même maison, même Baustelle, mêmes dates) : têtes comptées deux fois",CORRIGE,328bc6f8e,,
+AUD-D12-003,g4,D12,BACK-DB,S3,Trois contrats identiques de 444 € (2026-10-01→2026-10-01) actifs sur la même maison,CORRIGE,328bc6f8e,,
+AUD-D12-004,g4,D12,FRONT,S2,"Les « nuits » sont comptées en JOURS inclus : un séjour de 2 nuits compte 3, le coût par nuit et la part du chantier sont faussés",DECISION,,,"Q3 : jours bornes incluses, inchangé"
+AUD-D12-005,g4,D12,FRONT,S4,"Dates affichées au format ISO (2026-11-30, 2026-08) au lieu de TT.MM.JJJJ",CORRIGE,328bc6f8e,,
+AUD-X-001,g4,D12,FRONT,S4,"Montants sans séparateur de milliers (« 4950,00 € » au lieu de « 4.950,00 € »)",OUVERT,,Lot C,"même défaut que AUD-D10-305b/D17-301 (euro() sans séparateur de milliers), repris par le lot C"
+AUD-D12-006,g4,D12,FRONT,S3,Les alertes loyer/contrat (cloches) ne naissent qu’à l’OUVERTURE de l’Übersicht par quelqu’un — écriture glocke_senden à chaque lecture,OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D13-001,g4,D13,FRONT,S3,Aucune garde de date : un trajet futur peut être marqué « durchgeführt » (économie réelle fictive),CORRIGE,6affc15ba d62337179,,
+AUD-D13-002,g4,D13,FRONT,S3,"La Statistik affiche « TAG Mi., 04.11.2026 » mais additionne TOUTES les Fahrgemeinschaften de tous les jours",CORRIGE,d62337179,,
+AUD-D13-003,g4,D13,BACK-DB,S3,"Litres stockés incohérents avec la règle affichée (8,5 L/100) : 383 km ⇒ 32,56 L attendus, 26,1 L affichés",CORRIGE,d62337179,,
+AUD-D14-001,g4,D14,RLS,S1,La décision « genehmigt/abgelehnt » d’un Nachtrag n’est gardée que dans le navigateur ; le serveur laisse tout porteur de schreiben.projekte écrire le statut,CORRIGE,88b029e0e ac85258c1,,
+AUD-D14-002,g4,D14,FRONT,S3,"« Kein Preis hinterlegt — 0,00 € » sur les 7 projets VT2609 qui portent pourtant un Budget et 300+ h d’Ist",CORRIGE,ecd2d667b,,
+AUD-D14-003,g4,D14,FRONT,S3,"« Marge gesichert » négative tant qu’aucun Erlös n’est saisi (coûts comptés, recette absente)",CORRIGE,ecd2d667b,,
+AUD-D15-001,g4,D15,FRONT,S2,« Wirksamkeit prüfen » absent tant que la KORREKTUR automatique (portée par un salarié) est « Offen »,CORRIGE,c13489d34,,
+AUD-D15-002,g4,D15,FRONT,S2,Un dossier se ferme malgré « Sofortmaßnahme fehlt » / « Ursachenanalyse unvollständig »,CORRIGE,c13489d34,,
+AUD-D17-001,g4,D17,FRONT,S1,"Deux autorités de l’Erlös : Rentabilität 0,00 € (facture non rapprochée d’un Kasten) pendant que Wirtschaft affiche « Erlöse fakturiert » du registre",CORRIGE,fe7c5f2b9,,
+AUD-D17-002,g4,D17,FRONT,S1,"La Verpflegung est datée du jour de SAISIE, pas de la semaine affichée : le coût change de KW",CORRIGE,faca26896,,
+AUD-D17-003,g4,D17,FRONT,S3,Le message d’acceptation dit « Die Position verlässt die Rentabilität dieser Baustelle » alors qu’elle Y est affectée,CORRIGE,fe7c5f2b9,,
+AUD-D17-004,g4,D17,FRONT,S2,Pas de période « Quartal » : Rentabilität ne propose que Tag/Woche/Monat/Jahr (pas de Quartalsbilanz),CORRIGE,fe7c5f2b9,,
+AUD-D17-005,g4,D17,FRONT,S2,"La série mensuelle montre « Erlöse fakturiert 0,00 € » chaque mois alors que le total de la période vaut 18500,00 € ; la somme des coûts mensuels ≠ Kosten",CORRIGE,cd18135b9 fe7c5f2b9,,
+AUD-D17-006,g4,D17,FRONT,S4,Pourcentages de répartition au format anglais et à 4 décimales (« 18.8867% »),CORRIGE,fe7c5f2b9,,
+AUD-D17-007,g4,D17,FRONT,S4,"Heures au format anglais « 8.0 h », « 7.5 h », « 16.5 h »",OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D17-008,g4,D17,PERF,S2,"Ouverture de l’application du Statistiker : 15,2 s jusqu’à l’état stable (59 requêtes, 792 Ko) — BLOQUANT (> 5 s)",CORRIGE,0bbbc5de8,,
+AUD-X-002,g4,D18,PERF,S3,"Le journal est lu jusqu’à 5 000 lignes à l’ouverture de vues (Disposition, Unterkunft) puis tronqué en silence",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-X-003,g4,D12,PERF,S3,Requêtes identiques en double à l’ouverture (jusqu’à 6×),CORRIGE,6bc190f49 0bbbc5de8,,
+AUD-D12-007,g4,D12,PERF,S2,"Unterkunft s’ouvre en 7,0–8,7 s, Fahrgemeinschaft en 7,5–10,0 s (BLOQUANT > 5 s)",CORRIGE,d62337179,,
+AUD-D15-003,g4,D15,FRONT,S3,Deux règles QM ne sont jamais alimentées : « Einweisung fehlt vor Schicht » et « Kontrolle zu vervollständigen » restent « nicht gemessen »,OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D15-004,g4,D15,FRONT,S4,Le registre montre l’adresse e-mail du compte comme auteur et des dates ISO,CORRIGE,c39d37bfe e6cc25bd5,,
+AUD-D15-005,g4,D15,RLS,S3,"QUESTION — le QM voit « diagnose » (Health/Diagnose), réservé à l’Administrator par le Wortlaut 161",OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-D14-004,g4,D14,FRONT,S2,L’Ist du projet compte toute Schicht planifiée sans borne de date (futures comprises) — va dans le PDF client,OUVERT,,Lot C,"OFFEN.md, en cours de correction (lot C)"
+AUD-D14-005,g4,D14,FRONT,S2,Un Nachtrag ne peut être ni modifié ni storniert (pas de statut storniert),OUVERT,,Lot C,"OFFEN.md, en cours de correction (lot C)"
+AUD-D14-006,g4,D14,FRONT,S1,Supprimer un projet efface ses Nachträge genehmigt/abgerechnet sans corbeille,CORRIGE,419dc3c05 105bf4d13 ac85258c1,,
+AUD-D12-008,g4,D12,BACK-DB,S3,Tables relationnelles mortes et divergentes de la vérité KV,CORRIGE,83a9e57ed a2fe3c537 328bc6f8e,,
+AUD-D15-006,g4,D15,FRONT,S3,Notenpunkt « Pünktlichkeit (Check-in) −5 · +1568′ » : 26 h de retard calculées pour un check-in,CORRIGE,47d2ebcb9 9115795e1,,
+AUD-D12-009,g4,D12,FRONT,S1,Une maison à deux contrats affiche TROIS loyers ouverts de 98 € pour le même mois (294 € au lieu de 196 €),CORRIGE,328bc6f8e,,
+AUD-D12-010,g4,D12,FRONT,S3,Un contrat dont « bis » est passé reste affiché « AKTIV » (et l’échéance « ÜBERFÄLLIG » ne bouge pas),CORRIGE,328bc6f8e,,
+AUD-D12-011,g4,D12,PERF,S3,"Gestes d’écriture lents : « Anlegen » maison 5,0 s, contrat 3,2 s, Zahlungsplan 2,9–3,9 s (seuil geste 1,5 s)",OUVERT,,Lot C,"OFFEN.md, en cours de correction (lot C)"
+AUD-D14-007,g4,D14,FRONT,S2,Projet sans Baustelle rattachée : candidats faux « Verlängerung 20 Tag(e) … bis 2026-11-26 statt 2026-11-06 » calculés sur TOUT le plan,CORRIGE,a73dbf75d,,
+AUD-D14-008,g4,D14,FRONT,S3,Le PDF client écrit « Status: eingereicht » (clé technique en minuscules) et affirme « Automatisch erkannt und von Hand geprüft » pour un Nachtrag saisi à la main,CORRIGE,ecd2d667b,,
+AUD-D14-009,g4,D14,FRONT,S4,Période du projet affichée en ISO (« 📆 2026-11-02 → 2026-11-06 ») ,CORRIGE,e6cc25bd5,,
+AUD-D14-010,g4,D14,PERF,S3,"Gestes Projekte lents : Projekt anlegen 3,1 s, Nachtrag erfassen 3,0 s, zur Prüfung 2,8 s, einreichen 3,5 s",CORRIGE,b4467176b,,
+AUD-D17-009,g4,D17,FRONT,S1,"Maison vide : l’Übersicht la compte 100 % Leerstand, la Statistik impute le loyer entier au chantier de la fiche ou le répartit « pauschal » sur tous les chantiers",DECISION,a2fe3c537 328bc6f8e,,"Q1 : Wortlaut 45 gardé (chantier de rattachement), écart rendu visible ; audit/vorschlag-g4a-leerstand non fusionné"
+AUD-D15-007,g4,D15,FRONT,S3,« Verantwortlich » est un texte libre (aucune personne réelle requise) et n’importe quel porteur du droit peut « Erledigt melden » à la place du Verantwortlich,OUVERT,,Lot C,"OFFEN.md, en cours de correction (lot C)"
+AUD-D15-008,g4,D15,PERF,S3,"Chaque geste du registre prend 4,2–4,5 s (19 requêtes, cloches envoyées 3×)",CORRIGE,b4467176b,,
+AUD-D18-001,g4,D18,FRONT,S4,Nom de fichier mutilé : « Josan_Dokumentation_Qualit-tsmanagement_Tag_2026-11-04.pdf » (le « ä » devient « - »),OUVERT,105bf4d13,Lot C,"OFFEN.md, en cours de correction (lot C) ; correction partielle déjà livrée"
+AUD-D18-002,g4,D18,FRONT,S4,L’auteur d’un document est affiché par son adresse e-mail de compte (« <compte>@josan-test.invalid »),CORRIGE,e6cc25bd5,,
+AUD-D15-009,g4,D15,PERF,S2,"Audit-Mappe s’ouvre en 8,5 s (34 requêtes) — BLOQUANT ; la Nachweiskette est presque entièrement « nicht gemessen »",OUVERT,3ac620b46,Lot C,"OFFEN.md, en cours de correction (lot C) ; correction partielle déjà livrée"
+AUD-D12-012,g4,D12,FRONT,S4,"Propagation OK (5,5 s sans rechargement) mais le salarié lit « 📆 2026-11-05 → 2026-11-06 » (ISO) et la Verwaltung reçoit le toast « Belegt ✓ » en double",CORRIGE,328bc6f8e,,
+AUD-D18-003,g4,D18,FRONT,S3,La fiche Akte ne lit que 3 des 11 groupes « Verbunden » : « Leistungsnachweise je KW · nicht gelesen — Diese Quelle wurde dem Schirm nicht mitgegeben »,OUVERT,06c20f4f8,Lot C,"OFFEN.md, en cours de correction (lot C) ; correction partielle déjà livrée"
+AUD-D18-004,g4,D18,PERF,S2,"Ouverture de l’Akte : 6,9 s (BLOQUANT)",CORRIGE,06c20f4f8,,
+AUD-D18-005,g4,D18,FRONT,S4,En-tête de la Checkliste : clé technique « Vorlage V1.0 · TEMPLATE_LEER » affichée,CORRIGE,105bf4d13,,
+AUD-D15-010,g4,D15,FRONT,S3,QUESTION — « [object Object] » dans l’en-tête du Kontrollbogen (anomalie connue) non reproduit : la Vorlage n’est pas libérée sur staging,CORRIGE,105bf4d13,,
+AUD-D16-G5-001,g5,D16,FRONT,S1,"Monat geschlossen, dessen Brutto sich nach dem Abschluss um +25.306,32 € verändert hat (Einsätze 01.–07.10 nach dem Abschluss in den geschlossenen Monat eingeflossen)",CORRIGE,6f0a15447,,
+AUD-D16-G5-002,g5,D16,FRONT,S2,"« 🔒 Trotzdem schließen » für den laufenden Monat (04.11.) angeboten — Oktober wurde am 08.10., September am 04.10. (erzwungen) geschlossen",CORRIGE,37f2ad64d 6f0a15447,,
+AUD-D16-G5-003,g5,D16,FRONT,S3,Aufstockung 8 h nicht als Spalte/Chip: Grundlohn + Zuschläge + Abw. bez. ≠ Brutto,CORRIGE,6f0a15447,,
+AUD-D16-G5-004,g5,D16,FRONT,S4,"Beträge ohne Tausenderpunkt (« 2556,80 € », « 35203,92 € », « 3100,00 € », « 1437,00 € ») neben « 2.556,80 € » im Kopf",CORRIGE,6f0a15447,,
+AUD-D16-G5-005,g5,D16,FRONT,S4,Französischer Text « Fiche noch leer » in der deutschen Oberfläche ; E-Mail-Adressen echter Konten als Name,CORRIGE,6f0a15447,,
+AUD-D16-G5-006,g5,D16,FRONT,S4,Interne Referenzen « Cahier §6 + Bloc 15 » im Hinweistext für den Anwender,CORRIGE,6f0a15447,,
+AUD-D16-G5-007,g5,D16,FRONT,S4,"Datumsangaben im ISO-Format (« 2026-11-15 », « 2026-10 », « 2026-11-01 ») statt TT.MM.JJJJ",CORRIGE,6f0a15447,,
+AUD-D16-G5-008,g5,D16,FRONT,S3,Plan-Bemerkung « Kein Bestellung » als Mitarbeiter-Kandidat (« Fall anlegen » möglich),CORRIGE,6f0a15447,,
+AUD-D16-G5-009,g5,D16,FRONT,S3,"Zähler zählt auch gesperrte Mitarbeiter (Dokumente fehlen, Klärung) und erscheint in geschlossenen Monaten",CORRIGE,6f0a15447,,
+AUD-D16-G5-010,g5,D16,FRONT,S2,"Schicht vom 06.11.2026 (nach heute, 04.11.) zählt im Brutto (348,00 € + 23,20 € Aufstockung) und in der « voraussichtlichen Auszahlung »",CORRIGE,6f0a15447,,
+AUD-D16-G5-011,g5,D16,FRONT,S1,"QUESTION: Zuschläge werden auf den Satz MIT Funktionszusatz gerechnet, die Oberfläche sagt « % vom Grundlohn »",DECISION,6f0a15447,,"Q4 : Zuschläge sur Grundlohn + Funktionszusatz, inchangé ; seul le libellé suit ; audit/vorschlag-d16-zuschlag-basis non fusionné"
+AUD-D16-G5-012,g5,D16,FRONT,S1,"Zwei Lohn-Monat-Schirme rechnen denselben Monat verschieden: November 3.357,60 € (Lohn-Grundlage) gegen 2.556,80 € (automatisch)",CORRIGE,6f0a15447,,
+AUD-D16-G5-013,g5,D16,FRONT,S3,Plan-Bemerkung « Kein Bestellung » erscheint als Mitarbeiterzeile « 1× NICHT BESTÄTIGT · 7:30 » in « Schichten nicht bestätigt — Lohn vorläufig »,CORRIGE,6f0a15447,,
+AUD-D16-G5-014,g5,D16,BACK-DB,S3,"Vorschussantrag Jonas Weber (m01) 300,00 € mit « Beantragt am 26.11.2026 06:00 » — Datum in der Zukunft (heute 04.11.2026)",CORRIGE,6f0a15447,,
+AUD-D16-G5-015,g5,D16,FRONT,S3,"Mitarbeiter ohne Vertragsart: Krank-Tag wird still mit 0,00 € gezählt, ohne Hinweis « kein Vertrag »",CORRIGE,6f0a15447,,
+AUD-D16-G5-016,g5,D16,PERF,S3,"Lenteurs: Nachweis-Tab 3,4 s (15 Req., 45,9 kB) ; Monatswechsel ‹ Oktober 2,8 s ; Anmeldung Lohn-Konto bis Startseite 19,9 s (erste) / 5,3–10,6 s (mit Sitzung)",OUVERT,6f0a15447,Lot C,"changement de mois Lohn 2,8 s repris par le lot C (lohnMonatQuelle)"
+AUD-D20-G5-001,g5,D20,RLS,S1,"Die Mitarbeiter-Sitzung erhält Daten ANDERER Mitarbeiter und Firmendaten: Ist-Zeiten aller, Durchführung aller, Bestätigungen, Qualifikationen, Verfügbarkeit, Stunden der Monatsabschluss-Schnappschüsse, Rechnungsregister (Brutto, Kunde)",CORRIGE,,,train 6 (13:04) : interrupteur S1 20261103180290 en production (lesen_scharf)
+AUD-D20-G5-002,g5,D20,PERF,S2,"Chat-Tab: 9,0–9,7 s und 65–66 Anfragen beim ersten Öffnen (N+1: je Gespräch kv_zeilen_lesen UND kv_tabellen_lesen, plan:week je Faden doppelt)",CORRIGE,eb999df0c,,
+AUD-D20-G5-003,g5,D20,PERF,S2,"Boot MA > 5 s: « Heute » sichtbar Median 5,6 s / p95 7,8 s (412 px), 6,4 s (390 px) ; stabil 7,8 s / 9,7 s ; 1,94 MB JS in 15 Dateien",OUVERT,,Lot A,"OFFEN.md, en cours de correction (lot A)"
+AUD-D20-G5-004,g5,D20,FRONT,S2,"Offline-Kaltstart (Service Worker aktiv, Cache josan-cockpit-v2) liefert keine Seite: net::ERR_FAILED, leerer Bildschirm",CORRIGE,eb999df0c,,
+AUD-D20-G5-005,g5,D20,FRONT,S3,"« Ein Antrag von dir wartet noch auf eine Antwort — krank +1 », obwohl beide Anträge « GENEHMIGT » sind",CORRIGE,0739adf9f eb999df0c,,
+AUD-D20-G5-006,g5,D20,FRONT,S4,"Formate: « ⏱ 100.3 Stunden gesamt » (Dezimalpunkt, Stunden-Tab sagt 100:15 h) ; ISO-Daten « 2026-10-05→2026-10-05 », « Krank 2026-09-30 », Unterweisung « 2026-10-01 » ; Krank mit Urlaubs-Symbol 🏖",CORRIGE,49e1111a7 6f0a15447,,
+AUD-D20-G5-007,g5,D20,FRONT,S4,"Leere Felder mit Bezeichnung: « TÜV BIS » ohne Wert, « ADAC-Nr. … · gültig bis » ohne Datum",CORRIGE,eb999df0c,,
+AUD-D20-G5-008,g5,D20,FRONT,S3,"QUESTION: « Vertrag 38,8 h/Woche × 3 Wochen · 12 abgeschlossene Wochen » — Soll über 3 Wochen bei 12 abgeschlossenen Wochen, Saldo −0:37 h",CORRIGE,49e1111a7,,
+AUD-D20-G5-009,g5,D20,FRONT,S3,"Kein eigener Einstieg « Unterschriften » (LN-/Übergabe-Unterschriften des MA) ; Lohn, Fahrzeug, Unterkunft nur als Blöcke im Profil",CORRIGE,0c25b40f6,,
+AUD-BACK-G6-001,g6,BACK,BACK-FN,S1,"backfill leert mitarbeiter.funktionen bei JEDEM Lauf (liest m.funktion statt m.funktionen) — 117 Fiches am 29.10 22:00 geleert, Zeilen ≠ KV seitdem",CORRIGE,3b7a4b69b,,
+AUD-BACK-G6-002,g6,BACK,RLS,S1,"Rollen « eine Spalte » (kraftstoff, fuhrpark, materialwirtschaft, ln_manager) dürfen über plan.write JEDE Spalte von schicht_zeilen ändern (abgerechnet_name = wem die Stunden bezahlt werden) ; kraftstoff löscht wochen_bestaetigungen",OUVERT,33b1b58f7,Lot B,"OFFEN.md, en cours de correction (lot B) ; correction partielle déjà livrée"
+AUD-BACK-G6-003,g6,BACK,BACK-DB,S1,"Planzeilen zeigen auf die AUSGETRETENE Namensgleiche statt auf die aktive Fiche (Auflösung nur über Namen, kv_id ignoriert) — Stunden/Lohn der falschen Person",CORRIGE,b1d53580a,,
+AUD-BACK-G6-004,g6,BACK,BACK-DB,S2,"Gleiche Person zur gleichen Zeit auf zwei Schichten (9 Überschneidungen, 13 Person×Tag doppelt) ohne Sperre oder Warnung in der Base",CORRIGE,369856ed9,,
+AUD-BACK-G6-005,g6,BACK,BACK-DB,S3,"Typisierte Zeitspalten fast leer: 1692 von 2009 Schichten ohne von/bis — Serverrechnung (Überschneidung, Agg, Lohn) kann keine Zeit lesen",CORRIGE,da9bd36b4,,
+AUD-BACK-G6-006,g6,BACK,BACK-DB,S3,"zuweisungen praktisch leer (1 Zeile bei 2702 Planzeilen) — Policies, Realtime und Trigger, die auf zuweisungen bauen, sehen nichts",OUVERT,,Lot B,"OFFEN.md, en cours de correction (lot B)"
+AUD-BACK-G6-007,g6,BACK,BACK-DB,S3,21 Spiegel-Fehler state:kaskade_journal (23505 kaskaden_offen_unik) seit 29.10 unbehandelt ; Tabelle kaskaden 36 Zeilen bei 21 im KV,OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-BACK-G6-008,g6,BACK,BACK-DB,S3,plan:index ohne Spiegel: fehlt 12/12,CORRIGE,,,train 5 : 20261103170100 (porte plan_index_setzen) en production ; parité plan_index à relire
+AUD-BACK-G6-009,g6,BACK,BACK-DB,S4,Spiegel monatsabschluss: Tabelle 4 Zeilen bei 2 Monaten im KV (2 Zeilen aus Übernahme L.8 ohne daten),OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-BACK-G6-010,g6,BACK,BACK-DB,S2,"Aktive Logins von ausgetretenen Mitarbeitern (3) und verwaiste Verweise (profiles 2, konversationen 6, nachrichten 5)",CORRIGE,369856ed9,,
+AUD-BACK-G6-011,g6,BACK,BACK-DB,S2,Zwei AKTIVE Fiches mit gleichem Namen (Dublette) und 64 inaktive Fiches ohne Austrittsdatum,CORRIGE,369856ed9,,
+AUD-BACK-G6-012,g6,BACK,BACK-DB,S3,"Datums-, Wochen- und Monatswerte als text ohne Formatprüfung ; konversationen.woche_tag in fremdem Format",OUVERT,,Lot B,"OFFEN.md, en cours de correction (lot B)"
+AUD-BACK-G6-013,g6,BACK,BACK-DB,S3,"Status- und Typwerte frei: NULL-Status, Großschreibung gemischt, Fremdzeilen in antraege_kv_eintraege",OUVERT,,Lot B,"OFFEN.md, en cours de correction (lot B)"
+AUD-BACK-G6-014,g6,BACK,BACK-DB,S3,"Beträge als numeric ohne (p,2): kosten_positionen.betrag, kraftstoff_wochen.preis_eur_l, material_inventar.preis, material_katalog.preis, schulungen.kosten, sonstige_antraege.betrag",OUVERT,,Lot B,"OFFEN.md, en cours de correction (lot B)"
+AUD-BACK-G6-015,g6,BACK,PERF,S3,"260 FKs ohne passenden Index (Sperren/Seq-Scans bei Löschen der Elternzeile, Kaskaden)",CORRIGE,369856ed9,,
+AUD-BACK-G6-016,g6,BACK,PERF,S3,"224 Tabellen nie analysiert (reltuples = -1), schicht_zeilen trotz 2702 Zeilen nie analysiert (n_live_tup 182) — falsche Pläne",CORRIGE,369856ed9,,
+AUD-BACK-G6-017,g6,BACK,PERF,S2,"app_state_eigen_viele_lesen: Ø 235 ms, max 7,07 s (Timeout 8 s) bei 2336 Aufrufen — nicht in zug5 behandelt",CORRIGE,369856ed9,,
+AUD-BACK-G6-018,g6,BACK,PERF,S2,"kv_tabellen_lesen 8973 Aufrufe Ø 52 ms max 7,17 s ; versioniert 6450 Ø 38 ms max 1,8 s",CORRIGE,369856ed9,,
+AUD-BACK-G6-019,g6,BACK,PERF,S2,"Bestätigt auf Staging: chat_faden_bilanz Ø 1,72 s ; dokumente_wahlkoepfe_lesen Ø 506 ms max 7,3 s (173 439 temp blocks) ; dokument_setzen Ø 1,62 s max 3,8 s ; dokumente_ketten_lesen Ø 432 ms ; plan_wochen_lesen Ø 229 ms ; app_state_eigen_lesen Ø 214 ms (5938×) ; dokumente_koepfe_stand_lesen Ø 177 ms",OUVERT,,,zug5 en production ; re-mesure pg_stat_statements à faire
+AUD-BACK-G6-020,g6,BACK,PERF,S3,"app_state_datei_meta Ø 1,92 s: parst den GANZEN Datei-Wert (base64) als jsonb, um Name/Typ/Größe zu lesen ; 251 Dateien = 36 MB in app_state",CORRIGE,722faaa92,,
+AUD-BACK-G6-021,g6,BACK,PERF,S4,"Ad-hoc-SQL mit chat_faden_bilanz (Ø 6,27 s, 7×) als authenticated — nicht im Quellcode (src/supabase.js:979 ruft nur rpc chat_faden_bilanz) : vermutlich Mess-/Prüfskript eines Lots",OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-BACK-G6-022,g6,BACK,PERF,S3,"Realtime-Abfrage der WAL kostet so viel wie die teuerste RPC (82 802 Aufrufe, 1 273 s gesamt, max 6,9 s) — 13 Tabellen in supabase_realtime, darunter role_permissions, schichten, zuweisungen",VORSCHLAG,1470ee1bb,,supabase/vorschlaege/20261104030500 (retirer des tables de la publication Realtime) : non appliqué
+AUD-BACK-G6-023,g6,BACK,PERF,S4,"95 Schema-Neuladungen (pg_timezone_names 120 ms, base_types 136 ms je Neuladung) seit 30.10",OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-BACK-G6-024,g6,BACK,BACK-FN,S2,"CORS offen: OPTIONS von fremdem Origin → 200 mit Access-Control-Allow-Origin: * (admin-accounts, assistent-ki, backfill, konfig, notify, kartenlink)",CORRIGE,,,"train 5 : Edge Functions (lot S2, CORS fermé) déployées staging puis prod"
+AUD-BACK-G6-025,g6,BACK,BACK-FN,S3,Bei Fehler der Rechteprüfung fallen backfill und konfig auf die geschriebene Rollenliste zurück (master/chefin) — gegen Regel « ein Fehler der Prüfung ist ein NEIN »,CORRIGE,3b7a4b69b,,
+AUD-BACK-G6-026,g6,BACK,BACK-FN,S4,Rohe Datenbank-Fehlertexte und interne IDs gehen an den Browser,CORRIGE,3b7a4b69b,,
+AUD-BACK-G6-027,g6,BACK,BACK-FN,S4,Nicht deutsche Antworttexte: « POST attendu » (405) in 6 Funktionen,CORRIGE,3b7a4b69b,,
+AUD-BACK-G6-028,g6,BACK,BACK-FN,S3,Drossel (40 bzw. 30 Anfragen/10 min) nur im Speicher der Instanz — mehrere Instanzen/Kaltstarts heben sie auf,CORRIGE,3b4c9c854,,
+AUD-BACK-G6-029,g6,BACK,BACK-FN,S4,admin-accounts mit verify_jwt=false deployt (Gateway prüft das JWT nicht ; nur die Funktion selbst),OUVERT,,,non repris dans OFFEN.md ni dans un commit : à affecter à un lot
+AUD-BACK-G6-030,g6,BACK,MIGRATION,S2,"Als « VORSCHLAG : nicht anwenden, solange der Inhaber nicht zugestimmt hat » markiert, liegt aber im Migrationsordner — db push spielt sie automatisch ein",CORRIGE,39f6eef12,,
+AUD-BACK-G6-031,g6,BACK,MIGRATION,S3,"205 Kopien von Tabellen (Photo A vom 24.09, echte Personendaten) liegen dauerhaft auf Staging ; die Aufbewahrung 6 Monate (S2) erfasst dieses Schema nicht",CORRIGE,369856ed9,,
+AUD-BACK-G6-032,g6,BACK,MIGRATION,S4,delete aus app_state_bereich_standard ohne ROLLBACK-Hinweis und ohne Sicherung,CORRIGE,da9bd36b4,,
+AUD-BACK-G6-033,g6,BACK,MIGRATION,S4,"Partitionen nur bis 2027-06 angelegt, kein Job legt neue an — ab 01.07.2027 landet alles in event_log_default (die Aufbewahrung löscht dort nur zeilenweise)",CORRIGE,369856ed9,,
+AUD-BACK-G6-034,g6,BACK,MIGRATION,S4,"Bank db-apply rot auf zug5 (3 Asserts) — veraltet: einsatzplaner hat kein plan.write mehr (20261031123700), das UPDATE trifft still 0 Zeilen und wird als ✓ gemeldet",CORRIGE,1470ee1bb,,
+AUD-BACK-G6-035,g6,BACK,MIGRATION,S4,Audit-Skript mit festem Windows-Pfad — läuft im Cloud-Container nicht ohne Umschreiben,CORRIGE,1470ee1bb,,
+AUD-BACK-G6-036,g6,BACK,RLS,S3,"Jeder angemeldete Nutzer (auch Mitarbeiter-App) liest app_config, role_permissions, rechte_katalog, fahrzeuge, profilbilder, plan_spalten_rechte u. a. vollständig",OUVERT,,Lot B,"OFFEN.md, en cours de correction (lot B)"
