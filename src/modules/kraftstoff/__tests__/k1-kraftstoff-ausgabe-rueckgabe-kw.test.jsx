@@ -39,10 +39,12 @@ describe("① Ausgabe = freigegeben/ausgezahlt", () => {
   it("fünf Ausgaben ; die offene und die abgelehnte Anfrage sind keine", () => {
     expect(L.ausgabe.map(idv)).toEqual(["1", "2", "3", "4", "5"]);
   });
-  it("offen nur, solange nichts zurück ist ; Belegverlust und Rückzahlung schließen", () => {
-    expect(Object.fromEntries(L.ausgabe.map((e) => [idv(e), e.offen]))).toEqual({ 1: false, 2: true, 3: false, 4: false, 5: false });
+  // Q13c (04.11.2026, décision du propriétaire) : « chaque virement doit avoir son Tankbeleg » —
+  // le Belegverlust (4) ne ferme plus la paire ; seule la Rückzahlung (5) la ferme (avant : 4 → false, « Belegverlust erfasst »).
+  it("offen nur, solange nichts zurück ist ; die Rückzahlung schließt, der Belegverlust nicht (Q13c)", () => {
+    expect(Object.fromEntries(L.ausgabe.map((e) => [idv(e), e.offen]))).toEqual({ 1: false, 2: true, 3: false, 4: true, 5: false });
     expect(L.ausgabe.find((e) => idv(e) === "2").marke.text).toBe("Beleg fehlt");
-    expect(L.ausgabe.find((e) => idv(e) === "4").marke.text).toBe("Belegverlust erfasst");
+    expect(L.ausgabe.find((e) => idv(e) === "4").marke.text).toBe("Belegverlust erfasst — kein Tankbeleg");
   });
 });
 

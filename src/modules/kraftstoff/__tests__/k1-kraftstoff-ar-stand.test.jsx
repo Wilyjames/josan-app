@@ -108,7 +108,9 @@ describe("⑤ offen/status der Ausgabe je Garde von belegFehlt", () => {
     ["fehlendesGeld", { transaktion: tx, beleg: null, fehlendesGeld: true }, true, "offen"],
     ["rueckzahlungStatus offen (Geld verlangt, nicht zurück)", { transaktion: tx, beleg: null, rueckzahlungStatus: "offen" }, true, "offen"],
     ["rueckzahlungStatus erledigt", { transaktion: tx, beleg: null, rueckzahlungStatus: "erledigt" }, false, "erledigt"],
-    ["belegVerlust erfasst", { transaktion: tx, beleg: null, belegVerlust: true }, false, "erledigt"],
+    // Q13c (04.11.2026, décision du propriétaire) : « chaque virement doit avoir son Tankbeleg » —
+    // un Belegverlust arrête la relance, il ne solde plus la paire (avant : false, "erledigt").
+    ["belegVerlust erfasst", { transaktion: tx, beleg: null, belegVerlust: true }, true, "offen"],
     ["Beleg fehlt (rote Mahnung)", { transaktion: tx, beleg: { status: "fehlt" } }, true, "offen"],
     ["Beleg eingereicht", { transaktion: tx, beleg: { status: "eingereicht", createdAt: "2026-10-28T10:00:00Z" } }, false, "zurueck"],
     ["Beleg geprüft", { transaktion: tx, beleg: { status: "geprueft", createdAt: "2026-10-28T10:00:00Z" } }, false, "erledigt"],
@@ -121,6 +123,6 @@ describe("⑤ offen/status der Ausgabe je Garde von belegFehlt", () => {
   }
   it("eine offene Ausgabe zählt im Chip « noch nicht zurück »", () => {
     const l = AR.kraftstoffAusgabeRueckgabe(FAELLE.map(([, extra], i) => ({ id: String(i), ...basis, ...extra })));
-    expect(ausgabeRueckgabe(l, { kw: KW44 }).ausgabe.offen).toBe(4);
+    expect(ausgabeRueckgabe(l, { kw: KW44 }).ausgabe.offen).toBe(5);   // Q13c (04.11.2026) : + le Belegverlust (avant : 4)
   });
 });
