@@ -560,7 +560,7 @@ export default function DokumentAnsicht({
   //  01.10.2026 · palier 2 — TOUT CE QUI SUIT EST LU, PAS CALCULÉ ICI.
   // ------------------------------------------------------------
   const dimensionen = dokumentDimensionen(d, G, einsaetze, { kette });
-  const freigabe = freigabeStand(d);
+  const freigabe = freigabeStand(d); const signSperre = pflicht.length !== 0 && !freigabe ? `${tt(DOKUMENT_REFUS.pflicht_vor_unterschrift)} — ${pflicht.map((o) => tt(o.label)).join(", ")}` : "";   // AUD-D08-412 (04.11.2026) : le refus « pflicht_vor_unterschrift » se dit AVANT le clic (S38)
   const umlauf = umlaufStand(d);
   const anfragen = korrekturAnfragen(d);
   // Les écarts que le TERRAIN a signalés : ils entrent dans la synthèse à
@@ -1055,8 +1055,8 @@ export default function DokumentAnsicht({
       {(typeof onUnterschreiben === "function" || kundenDirekt) &&
         <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
           {typeof onUnterschreiben === "function" &&
-            <button className="btn-prim" disabled={laeuft} onClick={inDerAppUnterschreiben}
-              title={tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
+            <button className="btn-prim" disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
+              title={signSperre || tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
               data-anker="dokument.pdf-ansicht.unterschreiben">✍ {tt("In der App unterschreiben")}</button>}
           {kundenDirekt &&
             <button className="btn-prim dka-bauue" disabled={laeuft} onClick={bauueberwacherLassen}
@@ -1149,8 +1149,8 @@ export default function DokumentAnsicht({
               : tt("Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.")}>
             ↩ {tt("An den LN-Manager zurück")}</button>}
         {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
-          <button className="btn-ghost" disabled={laeuft} data-anker="dokument.versenden" data-testid="dka-senden"
-            title={tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
+          <button className="btn-ghost" disabled={laeuft || !!sperre} data-anker="dokument.versenden" data-testid="dka-senden"
+            title={sperre ? sperreText : tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
             ✉ {tt("Als gesendet markieren")}</button>}
         {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&
