@@ -176,7 +176,7 @@ describe("⑤ Feuille und Hôte", () => {
   });
   it("App.jsx : die Tatsachen kommen auf derselben Zeile ; 22520 Zeilen", () => {
     const appMa = fs.readFileSync(path.join(SRC, "legacy", "App.jsx"), "utf8").split("\n").find((z) => z.includes("<LageMitarbeiter dimensionen={DIMENSIONEN}"));
-    expect(appMa).toContain("zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name}):null}");
+    expect(appMa).toContain("zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name,antraege}):null}");   // AUD-D08-418 (04.11.2026) : les Anträge chargés passent aussi (absence approuvée ≠ LN manquant)
     const app = fs.readFileSync(path.join(SRC, "legacy", "App.jsx"), "utf8");
     const zeile = app.split("\n").find((z) => z.includes("<LageSchirm drole={drole}"));
     expect(zeile).toContain('heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null}');
