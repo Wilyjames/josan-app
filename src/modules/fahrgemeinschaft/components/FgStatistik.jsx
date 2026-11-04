@@ -17,7 +17,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
-import { fgStatistik, fgRegelnMitStandard } from "../logic.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03
+import { fgStatistik, fgRegelnMitStandard, fgImZeitraum, FG_ZEITRAEUME } from "../logic.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03
 
 // ============================================================
 //  04.09.2026, ronde « formatage » — LES CHIFFRES DE CE MODULE PARLAIENT
@@ -54,9 +54,15 @@ const kv = (s) => "kv" + (String(s).length > 9 ? " long" : "");
 // `fgRegelnMitStandard` existe exactement pour ça — le repository l'applique
 // déjà à la lecture ; l'écran, qui peut recevoir moins, doit l'appliquer
 // aussi. Un seuil non réglé se lit à sa valeur STANDARD, jamais « undefined ».
-export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur, drole = "", schreibRechte = null }) { const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
-  const st = useMemo(() => fgStatistik(fahrgemeinschaften, vorschlaege), [fahrgemeinschaften, vorschlaege]);
+export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur, drole = "", schreibRechte = null, datum = "" }) { const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
   const regeln = useMemo(() => fgRegelnMitStandard(regelnRoh), [regelnRoh]);
+  // 04.11.2026 · AUD-D13-002/003 — la période dite (Tag · Woche · Gesamt), et
+  // les litres/euros recomposés par la règle affichée plus bas.
+  const [zeitraum, setZeitraum] = useState(datum ? "tag" : "gesamt");
+  const st = useMemo(() => fgStatistik(fgImZeitraum(fahrgemeinschaften, datum, zeitraum),
+    fgImZeitraum(vorschlaege, datum, zeitraum), regeln), [fahrgemeinschaften, vorschlaege, datum, zeitraum, regeln]);
+  const zeitraumWort = { tag: "Tag", woche: "Woche", gesamt: "Gesamt" };
+  const tagDe = /^\d{4}-\d{2}-\d{2}$/.test(String(datum)) ? `${datum.slice(8, 10)}.${datum.slice(5, 7)}.${datum.slice(0, 4)}` : "";
   const [form, setForm] = useState(null);
 
   const speichern = async () => {
@@ -89,6 +95,12 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
           (`.ka`) prend une variante NOMMÉE au lieu de trois hexadécimaux
           écrits à la main — donc le thème sombre, aussi.
           ============================================================ */}
+      <div className="seg2 no-print" role="group" aria-label={tt("Zeitraum der Statistik")} data-anker="fg.statistik.zeitraum">
+        {FG_ZEITRAEUME.map((z) => (
+          <button key={z} type="button" className={zeitraum === z ? "on" : ""} aria-pressed={zeitraum === z}
+            disabled={z !== "gesamt" && !tagDe} onClick={() => setZeitraum(z)}>{tt(zeitraumWort[z])}</button>))}
+        <span className="fns">{zeitraum === "gesamt" ? tt("alle Tage") : zeitraum === "woche" ? `${tt("Woche mit")} ${tagDe}` : tagDe}</span>
+      </div>
       <div className="kpis" style={{ marginBottom: 14 }}>
         <div className="kpi fg-kpi"><div className="ka blau" />
           <div className="kl">{tt("Bestätigt")}</div>

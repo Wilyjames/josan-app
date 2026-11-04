@@ -98,7 +98,8 @@ describe("A2 — rueckRepository.abwesenheitAbgleichen", () => {
 
     // planungs_fall persisté et documenté
     expect(MEM[FAELLE_KEY]).toHaveLength(2);
-    expect(MEM[FAELLE_KEY][0].beschreibung).toContain("pendeln");
+    // 04.11.2026 · AUD-D05-G2-007 : le mot de l'écran (« noch unsicher »), plus le code interne.
+    expect(MEM[FAELLE_KEY][0].beschreibung).toContain("noch unsicher");
 
     // notification livrée au SEUL Einsatzleiter
     const fuerEL = await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" });
@@ -137,6 +138,8 @@ describe("A2 — helpers de documentation/notification", () => {
       ziel: { view: "unbest" },
     });
     expect(abwesenheitFallText(k)).toContain("Dorian Hellmann");
-    expect(abwesenheitFallText(k)).toContain("pendeln");
+    // 04.11.2026 · AUD-D05-G2-007 : « noch unsicher » et TT.MM.JJJJ, plus « pendeln » ni l'ISO.
+    expect(abwesenheitFallText(k)).toContain("noch unsicher");
+    expect(abwesenheitFallText(k)).toContain("13.07.2026");
   });
 });

@@ -19,7 +19,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso, anzeigeTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D02-G1-002 : « gültig ab » en TT.MM.JJJJ
 import { FUNKTIONEN } from "../../../lib/woche.js";
 import { lohnRepository, LOHN_KONDITIONEN_QK } from "../repository.js";
 import { konditionenAngewandt } from "../konditionen.js";
@@ -71,7 +71,7 @@ export function StundensatzAbweichungen({ sd, datum = null }) {
   const bleibt = liste.filter((a) => a.art === "bleibt");
   const zeile = (a) => (
     <li key={`${a.art}|${a.maId}|${a.funktion}`}>{a.name} · {a.funktion}: <span className="mono">{zahl(a.alt)} → {zahl(a.neu)}</span>
-      {a.gueltigAb ? <small> ({tt("gültig ab")} {a.gueltigAb})</small> : null}</li>);
+      {a.gueltigAb ? <small> ({tt("gültig ab")} {anzeigeTag(a.gueltigAb)})</small> : null}</li>);
   return (
     <div className="hint satz-abweichungen" role="note" data-testid="kond-saetze-abweichungen">
       <b>{tt("Abweichungen alte Matrix ↔ „Stundenlöhne“")}</b> — {tt("nur lesen, nichts wird geändert")}

@@ -567,7 +567,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId } from "./glocken.js";
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson } from "./logic.js";
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js";
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -1217,6 +1217,12 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    // 04.11.2026 · AUD-D13-001 — UNE FAHRT FUTURE N'A PAS EU LIEU. La garde
+    // vérifiait la Schicht et le mois clos, jamais la DATE : un trajet de
+    // vendredi se marquait « durchgeführt » le mercredi, et son économie
+    // passait en « BESTÄTIGT REAL » (simulation s.174 ACHTUNG). Même règle que
+    // Check-in/Ist : le jour même (Europe/Berlin) ou après.
+    if (ja) { const fehler = fgDurchfuehrungFehler(fg, berlinTag(new Date())); if (fehler) throw new Error(fehler); }
     // §15 / règle 16 : une Ausfallschicht ou un Storno ne produit JAMAIS
     // d'économie réelle — l'écran fournit le statut de la Schicht.
     if (ja && schichtStatus != null && !fgWirksam({ ...fg, status: "Bestätigt" }, schichtStatus))

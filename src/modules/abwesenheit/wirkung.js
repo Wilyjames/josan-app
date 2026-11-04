@@ -24,13 +24,14 @@ import { verwaltungRepository } from "../verwaltung/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { einsaetzeImZeitraum } from "../../lib/woche.js";
 import { feiertageFuerJahr, maByName } from "../../lib/lohn.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
 
 const stumm = () => {};
 const tag = (x) => String(x || "").slice(0, 10);
+const tagDe = (x) => (tag(x) ? berlinDatum(tag(x)) : "?");   // AUD-D05-G2-001
 
 /** Le Mitarbeiter d'un Antrag : par `maId` d'abord, par le nom sinon. */
 export function maVonAntrag(a, sd) {
@@ -85,10 +86,15 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
   if (betroffen.length) {
     verwaltungRepository.einsatzFreigabeAnfordern({ antragId: a.id, maId: m.id, maName: a.name,
       von: a.von, bis, schichten: betroffen }).catch((e) => console.warn("[urlaub] Freigabe", e));
+    // 04.11.2026 · AUD-D05-G2-001 — DEUX CLOCHES POUR UNE AFFAIRE : celle-ci
+    // (`urlaub-frei:`) puis celle de la saisine (`einsatz-freigabe:`,
+    // verwaltung/repository.js) sonnaient à deux secondes d'écart chez
+    // l'Einsatzleitung. Même identifiant que la saisine : la seconde remplace
+    // la première (« une cloche par affaire »). Dates TT.MM.JJJJ, comme l'écran.
     notificationsRepository.sende({ an: "dispo:einsatzleiter", typ: "urlaub_freigabe",
-      prioritaet: "wichtig", id: "urlaub-frei:" + a.id,
+      prioritaet: "wichtig", id: "einsatz-freigabe:" + a.id,
       titel: tt("Urlaub genehmigt — Einsatz freigeben?"),
-      text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${bis}).`,
+      text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${tagDe(a.von)} – ${tagDe(bis)}).`,
       ziel: { view: "abwesenheiten" } }).catch(() => {});
     sage(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`, "warn");
   }
@@ -160,8 +166,13 @@ export function maNachricht(a, status, { sd = null, von = "Disposition", herkunf
   }
   if (herkunft === "zeiterfassung" && status !== "genehmigt" && status !== "eingereicht")
     text = "↩ " + ttFor(L, lbl) + " — " + ttFor(L, "storniert") + (grund ? " · " + grund : "");
+  // 04.11.2026 · AUD-D07-G2-008 / AUD-D06-G2-004 — l'expéditeur est une
+  // fonction ou une personne, jamais l'adresse de connexion du compte (donnée
+  // de compte, pas un nom) ; et le message dit QUELS jours (TT.MM.JJJJ).
+  const absender = /@/.test(String(von || "")) ? "Disposition" : (von || "Disposition");
+  const zeitraum = a.von ? ` · ${tagDe(a.von)}${tag(a.bis) && tag(a.bis) !== tag(a.von) ? " – " + tagDe(a.bis) : ""}` : "";
   return { id: `abw:${a.id}:${schluessel || status}`, maId: m ? m.id : a.name, name: a.name, from: "dispo",
-    von, topic: "allgemein", text, ts: jetzt || new Date().toISOString(), rd: false, rm: false };
+    von: absender, topic: "allgemein", text: text + zeitraum, ts: jetzt || new Date().toISOString(), rd: false, rm: false };
 }
 
 /** Pose le message s'il n'y est pas déjà — même clef, même message. */
@@ -208,6 +219,16 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     const msg = maNachricht(a, nachher ? nachher.status : "storniert",
       { sd: data && data.stammdaten, von: akteur || "Disposition", herkunft, grund, label, schluessel });
     if (msg) setMsgs((alt) => nachrichtEinfuegen(alt, msg));
+    // AUD-D06-G2-004 — la décision arrivait SEULEMENT dans le chat : ni
+    // cloche ni push chez le demandeur. La cloche part vers `ma:<id>` (l'adresse
+    // de la maison), une par Antrag et par statut (id déterministe : un second
+    // passage ne double rien). Best-effort : le message est déjà posé.
+    if (msg && herkunft === "entscheidung" && msg.maId && msg.maId !== a.name) {
+      notificationsRepository.sende({ an: "ma:" + msg.maId, typ: "antrag_entschieden",
+        prioritaet: nachher && nachher.status === "abgelehnt" ? "wichtig" : "normal",
+        id: msg.id, titel: msg.text.split(" · ")[0], text: msg.text,
+        ziel: { view: "antraege" } }).catch(() => {});
+    }
   }
   return out;
 }

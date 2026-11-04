@@ -57,7 +57,9 @@ describe("S029-1 · le bouton confirmait un releve d heures qui n avait pas d he
   it("le mois clos est demande avant d ecrire dans le Lohn", () => {
     const i=APP.indexOf('disabled={!(r.von&&r.bis)}');
     const l=APP.slice(i,APP.indexOf("\n",i));
-    expect(l).toContain("const mkB=e&&e.date?monthKey(e.date):null;");
+    // 04.11.2026 · AUD-D07-G2-001 : `e.date` n'existe pas sur allEinsaetze — la
+    // garde ne se déclenchait JAMAIS. Le mois se lit sur la date construite.
+    expect(l).toContain("const dB=e?dayDate(e.monday,e.tag):null;const mkB=dB?monthKey(dB):null;");
     expect(l).toContain("if(mkB&&await abschlussRepository.istGeschlossen(mkB)){await frage(");   // 27.10.2026 : le refus dit pourquoi (ist-eine-regel-drei-schirme), il est toujours demandé AVANT l'écriture
   });
 

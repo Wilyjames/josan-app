@@ -59,6 +59,12 @@ export const KONSTAT_WORT = {
   alle_gesperrt: "Planungstür: niemand mehr planbar",
   schreiben_beim_laden: "Schreiben schon beim Laden (vor der ersten Geste)",
 };
+/** AUD-D19-G1-003 (04.11.2026) : la phrase allemande de chaque art de constat. */
+export const KONSTAT_WAS = {
+  lohn_cent: "Die Summe der BRUTTO-Lohnarten weicht vom Brutto ab (Q6: 2000/2001 außerhalb der Summe).",
+  alle_gesperrt: "Die Planungstür sperrt alle — niemand ist mehr planbar.",
+  schreiben_beim_laden: "Basis-Schreiben vor der ersten Geste des Nutzers (Familie i).",
+};
 
 function LupeSec({ n, t, sub, stufe, children }) {
   return (
@@ -116,7 +122,10 @@ export function SentinelleKonstate({ konstate = null }) {
                 {k.art === "lohn_cent" && <span>{tt("Summe DATEV")}: {Number(k.summeZeilen || 0).toFixed(2)} €</span>}
                 {k.art === "alle_gesperrt" && <span>{k.gesperrt} / {k.gesamt}</span>}
               </div>
-              {k.was && <div className="kf-item-g fns">{k.was}</div>}
+              {/* AUD-D19-G1-003 (04.11.2026) : les constats DÉJÀ écrits portent la
+                  phrase française d'avant ; l'écran dit la phrase allemande de
+                  leur art (KONSTAT_WAS), la phrase stockée ne sert qu'en repli. */}
+              {(KONSTAT_WAS[k.art] || k.was) && <div className="kf-item-g fns">{KONSTAT_WAS[k.art] ? tt(KONSTAT_WAS[k.art]) : k.was}</div>}
             </div>
           ))}
           {u.neueste.length > 50 && <div className="fns">… {u.neueste.length - 50} {tt("weitere")}</div>}

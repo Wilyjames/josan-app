@@ -1964,7 +1964,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
         //  le `catch` juste en dessous l avale, par conception (« la marque est
         //  un appui »). Deux silences l un sur l autre.
         p_geste: "kaskade", p_wer: wer || "Kaskade",
-        p_grund: "La cascade n a pas atteint les tables : " + String((e && e.message) || e),
+        p_grund: "Die Kaskade hat die Tabellen nicht erreicht: " + String((e && e.message) || e),
         // T11 — LA MARQUE NOMME QUI L'A POSEE. Sans cette source, la branche
         //  ne peut pas lever SA marque a son prochain succes : la seule porte
         //  disponible leverait tout, y compris la marque d une restauration

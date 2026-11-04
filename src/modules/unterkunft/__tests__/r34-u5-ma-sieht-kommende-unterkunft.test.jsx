@@ -37,7 +37,7 @@ describe("R34 · U5 — le logement à venir chez le Mitarbeiter", () => {
   it("le profil liste « Meine Unterkünfte (kommend) »", () => {
     const html = renderToStaticMarkup(<MaUnterkunftKommendListe unterkuenfte={[HAUS]} maId="p-vt2609-m06" name="Andrei Popescu" heute="2026-10-28" />);
     expect(html).toContain("Meine Unterkünfte (kommend)");
-    expect(html).toContain("2026-11-02 → 2026-11-06");
+    expect(html).toContain("02.11.2026 → 06.11.2026");   // 04.11.2026 · AUD-D12-012 : TT.MM.JJJJ côté salarié
     expect(html).not.toMatch(/€|600/);
   });
 

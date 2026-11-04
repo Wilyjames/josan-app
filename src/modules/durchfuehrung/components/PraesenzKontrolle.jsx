@@ -38,7 +38,9 @@ import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
 // n'a pas tenu (collision de file comprise) ; on n'en ecrit pas un second.
-import { schreibFehlerText } from "../../../lib/storage.js";
+import { schreibFehlerText, sGet } from "../../../lib/storage.js";
+import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
 
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",
@@ -84,6 +86,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   const darf = rechteDienst.darf("durchfuehrung", drole, schreibRechte);
   // Qui décide : l'acteur de session (Bloc 2) — nom + rôle vont dans la trace.
   const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
+  // 04.11.2026 · AUD-D07-G2-008 — ce que l'écran AFFICHE et inscrit comme
+  // « bestätigt von » : une personne ou une fonction, jamais l'adresse de
+  // connexion du compte (la trace du Verlauf garde, elle, son acteur).
+  const akteurAnzeige = akteur && !/@/.test(akteur) ? akteur : (DROLE_LABEL[drole] || akteur || null);
   const [klaerungen, setKlaerungen] = useState([]);
   const [elk, setElk] = useState({});
   const [abschluesse, setAbschluesse] = useState({});
@@ -192,6 +198,25 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           return;
         }
       }
+      // 04.11.2026 · AUD-D07-G2-007 — « bestätigt » se juge aussi : pas avant
+      // le début de la Schicht ; et la boîte nomme qui n'est pas contrôlé et
+      // qui est présent malgré une absence ACCORDÉE (relue avant de juger).
+      if (status === "bestaetigt") {
+        const antraege = await sGet("state:antraege", []).catch(() => []);
+        const proId = new Map(wocheEinsaetzeG2(week).map((e) => [e.id, e]));
+        const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], monday: week.monday });
+        const pr = bestaetigenPruefung({ g, datumIso: gruppenDatum(g),
+          abwesend: (p) => abw(proId.get(p.id) || { name: p.name, tag: g.tag }) });
+        if (pr.fehler) { toast && toast("⛔ " + tt(pr.fehler), "err"); return; }
+        if (pr.ungeprueft.length || pr.widerspruch.length) {
+          const ja = await frage({ titel: tt("Situation trotzdem bestätigen?"), gefahr: true,
+            text: `${g.baustelle || "—"} · ${gruppenDatum(g) ? dateLabel(dayDate(week.monday, g.tag)) : ""}`,
+            details: [pr.ungeprueft.length ? `${tt("noch nicht geprüft")}: ${pr.ungeprueft.join(", ")}` : "",
+              ...pr.widerspruch.map((w) => `${w.name}: ${tt("vor Ort")} — ${tt("genehmigt")} ${w.typ}`)].filter(Boolean).join("\n"),
+            okLabel: tt("Trotzdem bestätigen") });
+          if (!ja) return;
+        }
+      }
       const dd = dayDate(week.monday, g.tag);
       const schichtDatum = gruppenDatum(g);
       const wann = dd ? dateLabel(dd) : (g.datum || "");
@@ -247,7 +272,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         bemerkung = a.text.trim() || null;
       }
       await kontrolleRepository.setzen({ tag: week.tag, bi: g.bi, d: g.tag, status,
-        wer: akteur || null, bemerkung, baustelle: g.baustelle,
+        wer: akteurAnzeige || null, bemerkung, baustelle: g.baustelle,
         // §5.2 : sans la DATE la commande ne sait pas si le mois est clos,
         // sans le PROFIL elle ne sait pas qui écrit.
         schichtDatum, rolle: drole });
