@@ -441,9 +441,9 @@ export function hilfsFunktionen(zeilen, nz) {
       if (auf) begonnen = true;
       bis = j;
       if (begonnen && tiefe <= 0) break;
-      if (!begonnen && /;\s*$/.test(nz[j]) && j > i) break;   // une constante d'une ligne
+      if (!begonnen && /;\s*$/.test(nz[j]) && j >= i) break;   // une constante d'une ligne — 04.11.2026 · AUD-GATE-SWEEP (`einzeilerEigen`, voir KRITERIEN) : `j > i` la laissait courir 220 lignes dans le corps du VOISIN
     }
-    if (bis > i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
+    if (bis >= i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
   }
   return raus;
 }
@@ -2955,7 +2955,23 @@ export const KRITERIEN = JSON.stringify({
     //    et rueckgabeNeuEntscheiden sous leurs voisines) ; et « neuEntscheiden »
     //    entre dans selbstUmkehr (R2), une porte qui re-decide se defait
     //    d'elle-meme, comme la Schuldfrage.
-    "rueckwegGrenze"],
+    "rueckwegGrenze",
+    //  · `einzeilerEigen` (04.11.2026, Business-Audit, AUD-GATE-SWEEP) — une
+    //    fonction d'appui d'UNE ligne s'arrete a sa ligne (`hilfsFunktionen`,
+    //    `j >= i`) au lieu d'emprunter le corps de la fonction qui la suit :
+    //    `j > i` laissait `const laden = async () => …;` courir sur les 220
+    //    lignes suivantes et preter a la porte la cloche de `varianteAnnehmen`,
+    //    le motif de `lehreSchliessen`, le compteur d'`akteZaehlerSchreiben`.
+    //    Elle COMPTE pour une ligne (`bis >= i`) : son texte est sa definition
+    //    entiere (`findeL = (l, id) => l.find(…)`, `laden = () => sGet(…)`).
+    //    Mesure contre le registre ee62f61fb : TROIS vrais rouges reveles et
+    //    corriges dans le code (nachfassen D1, aktenRepository.setzen D1 ;
+    //    lehreSchreiben I1 n'en etait un que si la ligne unique ne comptait
+    //    pas — `findeL` la porte), puis SEPT verts herites retires, tous
+    //    devenus `ohne` : MISSING REASON x5, NOTIFICATION x1, IDEMPOTENCE x1
+    //    (DOUBLE CLICK d'akten et de nachfassen : verts sur leur PROPRE garde).
+    //    Registre : 714 portes, verts 4432, rouges 14, ohne 3408.
+    "einzeilerEigen"],
 });
 
 // ------------------------------------------------------------

@@ -125,37 +125,23 @@ const LESEND_GEWORDEN = {
 //  04.11.2026 (train 5, Business-Audit) — DEUX VERTS HÉRITÉS, PAS MESURÉS.
 //  `projekteRepository.anlegen` et `.nachtragErfassen` portaient au registre
 //  une NOTIFICATION verte dont la preuve était la cloche de `varianteAnnehmen`
-//  (« machbarkeit_angenommen ») : les deux portes appellent la constante d'une
-//  ligne `frischGeschrieben`, et `hilfsFunktionen` (gate-sweep.mjs, borne de
-//  220 lignes) lui prêtait le corps de l'objet repository qui la suit — la
-//  cloche voisine y tombait tant qu'elle restait sous la borne. AUD-D14-006 a
-//  ajouté onze lignes à `loeschen` : la cloche voisine est sortie de la
-//  fenêtre, et la mesure dit enfin le vrai (N0 : ni l'une ni l'autre n'est
-//  une décision qui attend un lecteur). Ce n'est pas une surveillance qui
-//  tombe. La garde ne l'admet que NOMMÉMENT, et VÉRIFIE : la preuve du vert
-//  doit se lire dans le corps de la porte voisine nommée, et nulle part dans
-//  le corps propre de la porte qui la perd.
+//  (« machbarkeit_angenommen ») : `hilfsFunktionen` prêtait à la constante
+//  d'une ligne `frischGeschrieben` le corps de l'objet qui la suit. Le train 5
+//  les avait admis NOMMÉMENT (VERT_HERITE) en attendant la mesure juste.
+//  04.11.2026 (lot C, AUD-GATE-SWEEP) — LA MESURE EST JUSTE (`einzeilerEigen`,
+//  gate-sweep.mjs `hilfsFunktionen`) et le registre est régénéré : il ne porte
+//  plus ces verts, l'exception n'a plus d'objet et elle est RETIRÉE. La garde
+//  qui la vérifiait devient la garde de la mesure : la preuve d'un vert se lit
+//  dans le corps de la porte ou de ses appuis, jamais chez la voisine.
 // ============================================================
-const VERT_HERITE = {
-  "projekteRepository.anlegen · NOTIFICATION": { voisine: "varianteAnnehmen", datei: "src/modules/projekte/repository.js" },
-  "projekteRepository.nachtragErfassen · NOTIFICATION": { voisine: "varianteAnnehmen", datei: "src/modules/projekte/repository.js" },
-};
 /** Le corps propre d'une méthode `async <nom>(` du fichier, jusqu'à la suivante. */
 function methodenKoerper(datei, nom) {
   const z = readFileSync(join(RACINE_PROJEKT, datei), "utf8").split("\n");
   const i = z.findIndex((l) => new RegExp(`^  async ${nom}\\(`).test(l));
   if (i < 0) return null;
   let j = i + 1;
-  while (j < z.length && !/^  (?:async )?[A-Za-z_$][\w$]*\(/.test(z[j])) j++;
+  while (j < z.length && !/^ {2}(?:async )?[A-Za-z_$][\w$]*\(/.test(z[j])) j++;
   return z.slice(i, j).join("\n");
-}
-function vertHerite(porte, k, beleg) {
-  const d = VERT_HERITE[`${porte} · ${k}`];
-  if (!d || !beleg) return false;
-  const eigen = methodenKoerper(d.datei, porte.split(".").pop());
-  const nachbar = methodenKoerper(d.datei, d.voisine);
-  const kern = String(beleg).trim().slice(0, 60);
-  return !!eigen && !!nachbar && nachbar.includes(kern) && !eigen.includes(kern);
 }
 
 /** Les contrôles qui étaient VERTS et ne le sont plus — une ligne par
@@ -177,7 +163,6 @@ function verlusteVon(alt, neu, lesendGeworden = LESEND_GEWORDEN) {
       const avant = ((a.kontrollen || {})[k] || {}).stand;
       const apres = ((n.kontrollen || {})[k] || {}).stand;
       if (avant !== "gruen" || apres === "gruen") continue;
-      if (vertHerite(a.porte, k, ((a.kontrollen || {})[k] || {}).beleg)) continue;   // 04.11 : nommé et vérifié
       raus.push({
         porte: a.porte, kontrolle: k, vorher: avant, nachher: apres || "absent",
         text: `${a.porte} · ${k} : ${avant} → ${apres || "absent"}`,
@@ -274,7 +259,28 @@ const REGEL_GEAENDERT = {
       + "le journal et meurt avec l appel ; et la GARDE DE VACUITE devant une remise a zero (sortie "
       + "sur !store.champ.length AVANT la pile, ecriture qui pose : [] ou : {}) vaut garde de rejeu — "
       + "un tableau deja vide ne se vide pas deux fois. Les pieges tiennent : une liste fraiche posee "
-      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse",
+      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse. "
+      + "04.11.2026 (AUD-GATE-SWEEP, einzeilerEigen) : aktenRepository.setzen citait le compteur "
+      + "d'akteZaehlerSchreiben (l.102), herite d'une constante d'une ligne ; il ecrit le registre ENTIER (ohne I0)",
+  },
+  // 04.11.2026 · AUD-GATE-SWEEP (lot C) — `einzeilerEigen` : une constante
+  // d'une ligne ne prête plus à la porte le corps de la fonction qui la suit.
+  // Les verts perdus ici citaient une ligne de la VOISINE (le motif de
+  // `lehreSchliessen` l.183 pour `lehreSchreiben`, la levée de `loeschen`
+  // l.424 pour `anlegen` et `nachtragErfassen`, la cloche de `lehreSchliessen`
+  // l.203) : des verts hérités, aucun mesuré. Les vrais rouges révélés par
+  // la même mesure sont corrigés dans le CODE (nachfassen, aktenRepository).
+  "MISSING REASON": {
+    wort: "einzeilerEigen",
+    motif: "04.11 (AUD-GATE-SWEEP) : une constante d'une ligne s'arrete a sa ligne dans hilfsFunktionen ; "
+      + "cinq portes (lehreSchreiben, erloesSchicht.zuordnen, projekte.anlegen, nachtragErfassen, "
+      + "befundAnlegen) citaient le refus sans motif d'une porte VOISINE, et passent a ohne G0",
+  },
+  "NOTIFICATION": {
+    wort: "einzeilerEigen",
+    motif: "04.11 (AUD-GATE-SWEEP) : meme mesure — la cloche citee pour lehreSchreiben est celle de "
+      + "lehreSchliessen (glocke geschlossen, l.203) : un vert herite, ohne N0 sous la mesure juste ; "
+      + "anlegen et nachtragErfassen (VERT_HERITE du train 5, retire) ne le portaient deja plus",
   },
   // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
   // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
@@ -1155,14 +1161,27 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
     expect(verlusteVon(gedaechtnis, TORE, { [echt.porte]: {} }), "declaree, elle sort").toEqual([]);
   });
 
-  it("GARDE — VERT_HERITE : la preuve se lit chez la voisine nommée, jamais dans le corps propre", () => {
+  it("GARDE — VERT_HERITE retiré : la cloche de la voisine ne peint plus anlegen ni nachtragErfassen", () => {
+    // 04.11.2026 · AUD-GATE-SWEEP — la preuve que l'exception est devenue
+    // inutile, mesurée et non crue : sous la mesure juste, ni la porte ni la
+    // mémoire ne portent ce vert, et la cloche citée vit bien chez la voisine.
     const beleg = 'melde({ an: "dispo:teamleiter", typ: "machbarkeit_angenommen", prioritaet: "wichtig",';
-    for (const porte of ["projekteRepository.anlegen", "projekteRepository.nachtragErfassen"])
-      expect(vertHerite(porte, "NOTIFICATION", beleg), porte).toBe(true);
-    // Le témoin : une preuve du corps PROPRE n'est jamais un héritage.
-    expect(vertHerite("projekteRepository.anlegen", "NOTIFICATION", 'throw new Error("Titel oder Projekt-Nr angeben");')).toBe(false);
-    // Et une porte non nommée ne s'absout pas.
-    expect(vertHerite("projekteRepository.aendern", "NOTIFICATION", beleg)).toBe(false);
+    const datei = "src/modules/projekte/repository.js";
+    const nachbar = methodenKoerper(datei, "varianteAnnehmen");
+    expect(nachbar && nachbar.includes(beleg.slice(0, 60)), "la cloche témoin a quitté varianteAnnehmen").toBe(true);
+    for (const porte of ["projekteRepository.anlegen", "projekteRepository.nachtragErfassen"]) {
+      const eigen = methodenKoerper(datei, porte.split(".").pop());
+      expect(eigen && !eigen.includes(beleg.slice(0, 60)), `${porte} porte la cloche dans son corps`).toBe(true);
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, porte).toBeTruthy();
+      const n = t.kontrollen.NOTIFICATION;
+      expect(n.stand === "gruen" && String(n.beleg || "").includes("machbarkeit_angenommen"),
+        `${porte} : la mesure prête encore la cloche de la voisine`).toBe(false);
+    }
+    // Le témoin de l'instrument : une constante d'une ligne s'arrête à sa ligne.
+    const z = ["const frischGeschrieben = (k) => istFrisch(k);", "export const repo = {", "  async a() {", "    melde({});", "  },", "};"];
+    const h = hilfsFunktionen(z, z);
+    expect(h.get("frischGeschrieben"), "la constante d'une ligne emprunte le corps qui la suit").toEqual({ zeile: 1, bis: 1 });
   });
 
   it("le registre est écrit dans src/diagnose/gate-sweep.json, pour l'écran du Master", () => {

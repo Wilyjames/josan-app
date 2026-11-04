@@ -19072,7 +19072,7 @@
      "porte": "azkEinstellungenRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azkEinstellungen.js:79",
+     "zeile": "src/modules/lohn/azkEinstellungen.js:77",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -28078,7 +28078,7 @@
    ]
   },
   {
-   "id": "2026-11-26|projektmanager|ohne-grund|projekteRepository.nachtragErfassen#kontrolle",
+   "id": "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:05",
    "akteur": {
@@ -28093,26 +28093,16 @@
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
     "typ": "frei",
-    "betreff": "Stunden über Soll + zusätzliches Fahrzeug",
+    "betreff": "Zusatzfahrzeug",
     "menge": 1,
     "einheit": "Fahrzeug",
-    "betrag": 2600,
+    "betrag": 900,
     "begruendung": "",
     "dateien": [],
-    "akteur": "Ruben Alt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nachtraege"
-     }
-    }
+    "akteur": "Ruben Alt"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-    "quelle": null
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -28129,12 +28119,11 @@
     {
      "porte": "projekteRepository.nachtragErfassen",
      "kontrolle": "MISSING REASON",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:424",
-     "erwartung": "sans motif : refus avec sa phrase",
-     "ergebnis": "refus",
-     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-     "quelle": null
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : la saisie sans begruendung passe (seuls le projet et l'objet sont exigés) ; l'avenant est créé"
     }
    ],
    "deckt": [
@@ -28147,7 +28136,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ruben Alt tente projekteRepository.nachtragErfassen sans motif : refus (un Nachtrag (avenant) au statut « erfasst » dans state:nachtraege, numéroté N-nnn par projet, saisi depuis un candidat de la machine ou librement)",
+   "text": "MISSING REASON (G0) de projekteRepository.nachtragErfassen : G0 : la saisie sans begruendung passe (seuls le projet et l'objet sont exigés) ; l'avenant est créé",
    "rezept": {
     "schirm": "projekte",
     "ankerVorschlag": [
@@ -28258,7 +28247,7 @@
      "porte": "projekteRepository.nachtragErfassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:379",
+     "zeile": "src/modules/projekte/repository.js:631",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même saisie rejouée tant que l'avenant est « erfasst » rend l'avenant existant ; dès qu'il a avancé (Prüfung et au-delà), une nouvelle saisie est un acte neuf",
@@ -28311,7 +28300,7 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|ohne-grund|projekteRepository.nachtragErfassen#kontrolle",
+    "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle",
     "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
@@ -48253,7 +48242,7 @@
      "porte": "azkEinstellungenRepository.zuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azkEinstellungen.js:117",
+     "zeile": "src/modules/lohn/azkEinstellungen.js:115",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
