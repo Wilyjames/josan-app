@@ -42,7 +42,7 @@
 --   Signaturen, RETURNS, STABLE SECURITY DEFINER, search_path, Rechte ;
 --   keine Policy, keine Zeile von role_permissions ; keine Daten. Der Admin-Weg
 --   von verlauf_zu_refs (194 ms) bleibt : er liegt nicht an der Leseregel.
--- GARDE : verlauf_richtigstellungen (md5 7d21c004…), verlauf_zu_refs
+-- GARDE : verlauf_richtigstellungen (md5 7d21c004… oder die Fassung LOT H 20261103177200), verlauf_zu_refs
 --   (7e2b57b7…), verlauf_lesbare_domaenen (3b81bf7b…) = Prod = Staging oder
 --   schon diese Fassung ; verlauf_lese_schluessel und event_log_verlauf_lese_idx
 --   da (20261103177500) — sonst Abbruch, nichts geändert.
@@ -64,7 +64,8 @@ begin
       ('public.verlauf_lesbare_domaenen()',                       '3b81bf7b6660bae3e24f10c8e783fa1f')) v(sig, m)
   loop
     if not exists (select 1 from pg_proc where oid = to_regprocedure(r.sig)
-                     and (md5(prosrc) = r.m or prosrc like '%h2_verlauf_tueren%')) then
+                     and (md5(prosrc) = r.m or prosrc like '%h2_verlauf_tueren%'
+                          or (r.sig like 'public.verlauf_richtigstellungen%' and prosrc like '%LOT H : sans cible%'))) then
       v_fehl := v_fehl || r.sig;
     end if;
   end loop;
@@ -151,6 +152,37 @@ begin
            where r.quelle_key = 'verlauf' and r.aktion = p_aktion and r.ref_text is not null) s
    where z is not null and z <> '';
   v_ziele := v_ziele || coalesce((p_ziele)[1:500], '{}'::text[]);
+  -- Zug 5 (04.11.2026) : LOT H 20261103177200 bleibt erhalten — ohne Ziele trägt event_log_aktion_idx.
+  -- LOT H : sans cible, `= any('{}')` est faux — la seule condition est l'action, que l'index
+  -- event_log_aktion_idx porte (avant : le OR faisait parcourir toute la partition verlauf).
+  if cardinality(v_ziele) = 0 then
+    return query
+      select l.id, coalesce(l.payload ->> 'id', 'ev-' || l.id), l.am,
+             coalesce(l.payload ->> 'domaene_roh', l.domaene), l.aktion, l.akteur_name,
+             l.rolle, l.ref_text,
+             case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+                  else public.verlauf_ohne_fixgehalt(l.vorher) end,
+             case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+                  else public.verlauf_ohne_fixgehalt(l.nachher) end,
+             l.grund,
+             case when v_euro or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
+                  else public.verlauf_ohne_betraege(l.payload -> 'details') end,
+             l.payload -> 'dateien', l.demo
+        from public.event_log l
+       where l.quelle_key = 'verlauf'
+         and l.aktion = p_aktion
+         and (v_alle
+              or coalesce(l.payload ->> 'domaene_roh', l.domaene) = any(v_dom)
+              or l.akteur = auth.uid()
+              or l.ref_text = any(v_refs)
+              or exists (select 1 from unnest(array['maId', 'mitarbeiterId', 'mitarbeiter', 'ma', 'name', 'person',
+                                                    'wer', 'empfaenger', 'fahrer']) f
+                          where (l.payload -> 'details' ->> f) = any(v_ids)
+                             or (v_name is not null and lower(btrim(l.payload -> 'details' ->> f)) = v_name)))
+       order by l.am desc, l.id desc
+       limit least(greatest(coalesce(p_limit, 5000), 1), 5000);
+      return;
+  end if;
   if v_alle then
   return query
     select l.id, coalesce(l.payload ->> 'id', 'ev-' || l.id), l.am,
