@@ -99,6 +99,7 @@ import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument 
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
+import { istAbgeleiteteSid } from "../schichtId.js";   // AUD-D08-407 (04.11.2026)
 
 /** Wortlaut 263 ⑥ : le « Leistungsnachweis-Manager » n'est pas un profil —
  *  ce sont les comptes dont le MENU porte cette vue. Le nom de la vue est
@@ -168,6 +169,30 @@ const wache = torWache(DOKUMENTE_BEREICH, {
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" },
 });
+
+// ------------------------------------------------------------
+//  04.11.2026 · AUD-D08-407 (Business-Audit) — 64 Schichten « couvertes » par
+//  2 à 7 LNW. La chaîne d'un LN se reconnaissait par la clé du Kasten
+//  (`<semaine>|<index du bloc>`), une POSITION ; quand un bloc changeait
+//  d'index, une nouvelle racine naissait à côté de l'ancienne. Le concept
+//  (§6.1) : « la position d'une ligne du plan ne devient pas un identifiant de
+//  document » ; le LN garde « les identifiants persistants des Schichten ».
+//  Deux pièces de même modèle et même Leistungszeitraum qui portent au moins
+//  une même Schicht PERSISTANTE (sid `s1-…`, jamais le pont positionnel
+//  `s0-…`, schichtId.js) sont la même chaîne.
+// ------------------------------------------------------------
+export function gleicheSchichten(a, b, zrA = undefined, zrB = undefined) {
+  if (!Array.isArray(a) || !Array.isArray(b) || !a.length || !b.length) return false;
+  // Deux périodes qui ne se recouvrent pas sont deux Nachweise, même si une Schicht y figurait par erreur.
+  const spanne = (z) => {
+    const von = z && typeof z === "object" ? String(z.von || "").slice(0, 10) : "";
+    return von ? { von, bis: String(z.bis || "").slice(0, 10) || von } : null;
+  };
+  const sa = spanne(zrA), sb = spanne(zrB);
+  if (sa && sb && (sa.bis < sb.von || sb.bis < sa.von)) return false;
+  const echt = new Set(a.map((x) => String(x || "").trim()).filter((x) => x && !istAbgeleiteteSid(x)));
+  return b.some((x) => echt.has(String(x || "").trim()));
+}
 
 /** La liste du magasin, toujours une LISTE (le magasin est un tableau de
  *  fiches). Un magasin jamais écrit rend `[]` — et c'est la vérité : il n'y a
@@ -623,7 +648,7 @@ const _ablageRoh = {
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
     const kandidaten = liste
-      .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+      .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407 (04.11.2026) : l'identité suit les Schichten, pas la position du Kasten
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
       .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
     const letzte = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null;   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
@@ -657,7 +682,8 @@ const _ablageRoh = {
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
-    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
+    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null,
+      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) };   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
@@ -2204,14 +2230,14 @@ export const KATALOG_STAND = Symbol.for("josan.dokumentAblage.katalogStand");
 
 /** `{ art: "unveraendert", dokument }` quand `nachfuehren` ne changerait
  *  rien sur `liste` (liste NORMALISÉE, celle de `lies`), sinon `null`. Pur. */
-export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null } = {}) {
+export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null } = {}) {
   if (!vorlage || !Array.isArray(liste)) return null;
   const nummer = String(akte || "").trim();
   const nr = String(anr || "").trim().toLowerCase();
   const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
     .map((k) => String(k || "").trim()).filter(Boolean));
   const letzte = liste
-    .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+    .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407
       && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum))
     .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
     .pop() || null;
@@ -2238,7 +2264,7 @@ async function nachfuehrenAbgleich() {
     },
   };
 }
-Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], zeitraum = null } = {}) { /* train-r35 · 28.10.2026 : même filtre que `nachfuehren`, Zeitraum compris (R35, une chaîne par Zeitraum) */ if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return liste.filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
+Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null } = {}) { /* train-r35 · 28.10.2026 : même filtre que `nachfuehren`, Zeitraum compris (R35, une chaîne par Zeitraum) */ if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return liste.filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
 // W4 · 27.10.2026 — smoke Staging des 16 rôles : le planFolger tourne pour
 // chaque session ; chez un lecteur, chaque brouillon frappait la porte, qui
 // refusait ET inscrivait « zugriff_verweigert » au Verlauf (Postfach). Le
