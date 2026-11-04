@@ -27,7 +27,7 @@
 //  nulle part : `null`. Le silence est une phrase du concept.
 // ============================================================
 import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 
@@ -53,7 +53,7 @@ export function JosanSatz({ s, onGehZu = null, onSpaeter = null, onDossier = nul
 
 function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
   const d = dimension(s.dimension);
-  const namen = [...s.namen];
+  const namen = s.namen.map((n) => anzeigeTag(n));
   if (s.wochentag && !s.namen.length) namen.push(tt(s.wochentag));
   return (
     <li className={"jd-satz jd-" + (s.schwere || "info")} data-anker="josan-satz"
@@ -132,7 +132,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   if (kompakt && (!b.gelesen || (b.saetze && b.saetze.length))) {
     const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? b.saetze.length - 1 + (b.weitere || 0) : 0;
     const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
-    const arten = s0 && s0.namen && s0.namen.length ? s0.namen : [];
+    const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)) : [];
     return (
       <section className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
