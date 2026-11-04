@@ -424,6 +424,22 @@ function versionAusLesung(key,r,losAm,losZ){
 // ============================================================
 const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2","state:dokumente","state:material","app:stammdaten","state:personalakte","state:lohnsaetze"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas) · K3-FIX-W1C-VERSIONEN (30.10.2026, Audit « Muster A ») : + dokumente (4,4–11,9 Mo, relu à chaque signature), material, stammdaten, personalakte — `dokument_setzen` et `dokumente_entfernen` montent version et heure
 const geprueftWerte=new Map();
+// LOT H (03.11.2026) — LA CLÉ ABSENTE NE SE RELIT PAS À CHAQUE PASSE. Prod : 26 % des GET app_state visaient une clé qui
+// n'existe pas (368/1 396). Une clé lue ABSENTE (lecture fraîche, ligne inexistante) est rendue absente sans aller-retour
+// seulement si TOUT tient : même compte, moins de ABWESEND_MS depuis le départ de cette lecture, la version connue est
+// TOUJOURS celle de la lecture (aucune écriture d'ici, aucune collision, aucun oubli depuis), rien en file ni en vol, et
+// l'hôte atteste (`window.storage.abwesendStillSeit`) que son canal temps réel est vivant depuis AVANT la lecture sans
+// aucun signal de la clé depuis — un autre qui la crée pose un signal (app_state_signal, même garde de lecture que la
+// valeur) : la lecture suivante repart au serveur. Hôte sans attestation (démo, poste seul, doublure, canal fermé) :
+// chaque lecture part, comme avant. Ni disque, ni miroir : la mémoire de l'onglet seulement.
+const ABWESEND_MS=120000,abwesend=new Map();
+function abwesendMerken(key,stand,frisch,ab){if(frisch&&stand&&stand.da===false&&Number.isFinite(ab))abwesend.set(key,{stand,ab,konto:kontoJetzt()});else abwesend.delete(key);}
+function abwesendGilt(key){const a=abwesend.get(key);if(!a)return false;let ok=false;
+  try{const s=typeof window!=="undefined"?window.storage:null;
+    ok=Date.now()-a.ab<=ABWESEND_MS&&a.konto===kontoJetzt()&&versionen.get(key)===a.stand&&ausstandWert(key)==null&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key)
+      &&!!s&&typeof s.abwesendStillSeit==="function"&&s.abwesendStillSeit(key,a.ab)===true;}catch{ok=false;}
+  if(!ok)abwesend.delete(key);return ok;}
+export function _abwesendFuerBank(){return{ABWESEND_MS,n:abwesend.size,hat:(k)=>abwesend.has(k)};}
 function versionWertMerken(key,r,stand,ab){
   if(!VERSIONS_GEPRUEFT.has(key))return;   // PERF-0311 ② (03.11) : + `ab` (départ de la lecture) et le compte — la copie sert sans aller-retour tant que la Echtzeit n'a rien dit de la clé (gleicheVersion) ; sans `am` (part du MA, porte des tables) elle ne sert QUE par ce chemin
   if(r&&typeof r.value==="string"&&stand&&stand.da&&stand.v!=null&&stand.v===r.version)geprueftWerte.set(key,{v:stand.v,am:r.am||null,raw:r.value,ab:Number.isFinite(ab)?ab:0,konto:kontoJetzt(),nurFrisch:!r.am});else geprueftWerte.delete(key);}
@@ -446,6 +462,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
     if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
+    if(abwesendGilt(key))return repliKopie(fb);   // LOT H : absente, attestée par la Echtzeit — aucun aller-retour
     const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
     try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
@@ -465,8 +482,8 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
       const wartend=ausstandWert(key);
       if(wartend!=null)return zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);
-      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
-      geprueftWerte.delete(key);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
+      if(r&&r.value!=null){abwesend.delete(key);spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
+      geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant · LOT H : retenue absente (abwesendGilt)
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
@@ -504,9 +521,10 @@ export async function sGetViele(rohKeys,fb){
   spiegelAltlastenEntfernen();
   // EGRESS-NOTIF-2 (29.10.2026) : une clef de VERSIONS_GEPRUEFT déjà gardée demande sa tête (`gleicheVersion`, comme `sGet`)
   // PENDANT que le reste part groupé ; version et heure inchangées → la valeur gardée ; sinon elle repart, groupée, avec les autres.
-  const gardees=roh.filter(k=>geprueftWerte.has(echteKey(k)));
+  const offen=[];for(const k of roh){if(abwesendGilt(echteKey(k)))aus[k]=repliKopie(fb);else offen.push(k);}   // LOT H : les absentes attestées ne repartent pas
+  const gardees=offen.filter(k=>geprueftWerte.has(echteKey(k)));
   const proben=Promise.all(gardees.map(async k=>[k,await gleicheVersion(echteKey(k))]));
-  await gruppenLesen(roh.filter(k=>!gardees.includes(k)));
+  await gruppenLesen(offen.filter(k=>!gardees.includes(k)));
   const nochmal=[];for(const [k,g] of await proben){if(g!==undefined)aus[k]=withFallback(g,fb);else nochmal.push(k);}
   await gruppenLesen(nochmal);
   return aus;
@@ -525,8 +543,8 @@ export async function sGetViele(rohKeys,fb){
       if(frisch)nachKollision.delete(key);
       const wartend=ausstandWert(key);
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
-      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
-      geprueftWerte.delete(key);aus[k]=repliKopie(fb);});
+      if(z&&z.value!=null){abwesend.delete(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
+      geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);aus[k]=repliKopie(fb);});
   }}}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
 // ============================================================
 //  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
@@ -624,7 +642,7 @@ export function istEigeneSchreibung(key,fensterMs=4000){
 }
 
 function meldeSchreiben(key){
-  eigeneSchreibungen.set(key,Date.now());
+  eigeneSchreibungen.set(key,Date.now());abwesend.delete(key);   // LOT H
   if(eigeneSchreibungen.size>200){ // borne mémoire : on purge les plus vieilles
     const grenze=Date.now()-30000;
     for(const [k,t] of eigeneSchreibungen)if(t<grenze)eigeneSchreibungen.delete(k);
@@ -767,7 +785,7 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;if(zb&&typeof zb==="object"){const k=new Error("Kollision (mehrdeutig): "+key+" — Eintrag "+zb.mehrdeutig+" wurde gerade von jemand anderem geändert, nichts wurde überschrieben");k.kollision=true;k.mehrdeutig=zb.mehrdeutig;k.zeilenKonflikt={teil:"",id:zb.mehrdeutig};throw k;}const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.delete(key);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;if(zb&&typeof zb==="object"){const k=new Error("Kollision (mehrdeutig): "+key+" — Eintrag "+zb.mehrdeutig+" wurde gerade von jemand anderem geändert, nichts wurde überschrieben");k.kollision=true;k.mehrdeutig=zb.mehrdeutig;k.zeilenKonflikt={teil:"",id:zb.mehrdeutig};throw k;}const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
      // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
@@ -2668,7 +2686,7 @@ export async function sChatBilanz(rohGruppen,mich=null,dedup=true){if(DEMO||!ist
 //  (P2/P3, H1). H3 (Koordinator) : quitter un compte CONNU (A → B, A → personne)
 //  oublie aussi `MEM` et le miroir — le repli hors ligne de B n'est pas A.
 let werteKonto=null,kontoGen=0;
-export function kontoWerteVergessen(){kontoGen++;geprueftWerte.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
+export function kontoWerteVergessen(){kontoGen++;geprueftWerte.clear();abwesend.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
 function werteKontoAngleichen(){const id=kontoJetzt();if(id===werteKonto)return;const vorher=werteKonto;werteKonto=id;kontoWerteVergessen();if(vorher!==null){for(const k of Object.keys(MEM))delete MEM[k];memVersion.clear();memUnsicher.clear();spiegelVergessen();}}
 // ============================================================
 //  30.10.2026 · K4-TEIL-ABGELEHNT (r363.1, Koordinator #43 6522210824 /
