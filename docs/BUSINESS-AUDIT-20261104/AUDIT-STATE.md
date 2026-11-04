@@ -76,3 +76,7 @@
 - 20261104100500 (IA pour les MA, e22_12 EIN) appliquée en prod après observation staging.
 - Rattrapage G6-003 exécuté (voir DECISIONS).
 - Restent retenus : 20261103171300 et 20261103180290 (interrupteurs du train 5, observation staging à faire).
+- 13:05 : interrupteurs 20261103171300 (Nachzug blob Dokumente, cron 1/min) et 20261103180290 (S1 : MA liste blanche, écriture Dispo par matrice, Lesematrix armée) — propriétaire « active aussi les interrupteurs en prod ». Staging d'abord : contrôle écran m01 (Plan, Material, Anträge, Stunden), Lohn, Kraftstoff, Verwaltung, Einsatzleiter (Disposition), Master (Lohn, Material) → 0 erreur JS, 0 réponse ≥400 ; cron staging « succeeded ». Puis prod 13:04 ; cron prod « succeeded ». Manifest régénéré (547), m02 vert.
+  ROLLBACK instantané S1 : update app_state_ma_schalter set lesen_scharf=false; update app_state_matrix_schalter set schreiben_scharf=false; update app_state_lesematrix set scharf=false where notiz like 'S1 %' or grundschluessel='state:eventlog*'.
+  ROLLBACK blob : update app_config set value = value - 'dokumente:blob' where key='read_from'; select dokumente_blob_nachziehen(); select cron.unschedule('dokumente-blob-nachzug').
+- Plus aucune migration retenue. Train 5 + 6 entièrement en production.
