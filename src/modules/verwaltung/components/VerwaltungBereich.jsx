@@ -62,7 +62,7 @@ import {
   schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
-  kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
+  kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch, verpflegungFehler,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
@@ -2179,7 +2179,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
 export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = "", darfRueckweg = false }) {
   const fp = useFuhrpark(); const wacheFehler = useSchreibWache("verwaltung", "kostenSpeichern");
   const [form, setForm] = useState(null); const belegRef = useRef(null); const [belegLaeuft, setBelegLaeuft] = useState(false); const belegAnsicht = useDateiAnsicht({ toast }); const belegWaehlen = () => belegRef.current && belegRef.current.click(); const onBeleg = async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !form) return; setBelegLaeuft(true); try { const prep = await prepFile(f); const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); await saveFile(dateiId, prep); setForm((f0) => (f0 ? { ...f0, dateiId, fname: prep.name } : f0)); toast && toast("\u2713 " + tt("Datei angeh\u00e4ngt") + ": " + prep.name); } catch (err) { toast && toast(tt(err.message), "err"); } setBelegLaeuft(false); }; const belegOeffnen = async (p0) => { if (p0 && p0.dateiId) await belegAnsicht.oeffnen(p0.dateiId, p0.fname || tt("Beleg")); }; /* 30.10.2026 · FEHLER 29 (QCM K19.8b = a) — LE JUSTIFICATIF D'UNE DEPENSE AJOUTEE A LA MAIN : POSSIBLE, PAS OBLIGATOIRE. Mesure au navigateur (Cockpit K19, staging r363, 1440 px) : ce formulaire n'avait ni champ de piece ni champ de fichier, donc un justificatif n'etait pas facultatif, il etait IMPOSSIBLE. Le geste est celui de la maison, pas un neuf : `prepFile` + `saveFile` comme la piece medicale (section 5) et le formulaire d'Urlaub (section 2), la lecture par `useDateiAnsicht`, qui MONTRE le fichier au lieu de le laisser tomber dans les telechargements. La mise a jour part de l'etat COURANT (lecon S39, section 5) : entre le clic et la fin de `saveFile`, l'homme continue de saisir, et recopier le formulaire d'avant effacerait ce qu'il vient d'ecrire. TOUT TIENT SUR DES LIGNES EXISTANTES, et c'est voulu : TROIS bancs voisins epinglent le compte de lignes de ce fichier (t6p clause 6, sim5-schulung-avis, sim5-schulung-trois-portes) ; le correctif ne le fait pas bouger d'une ligne, et aucune epingle n'est recalee. */
-  const [vpf, setVpf] = useState({}); // Verpflegung je Baustelle : { baustelle: betrag }
+  const [vpf, setVpf] = useState({}); const [vpfDatum, setVpfDatum] = useState(""); // Verpflegung je Baustelle : { baustelle: betrag } — et le JOUR de la prestation (04.11.2026 · AUD-D17-002 : plus `heuteIso()`)
   // Verpflegung déjà saisie par chantier (kategorie verpflegung, direkt).
   const vpfSumme = useMemo(() => {
     const m = {};
@@ -2202,10 +2202,10 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
     || neuerRuf());
   const vpfSpeichern = async (b) => {
     const betrag = zahl(vpf[b]);
-    if (!(betrag >= 0)) { toast && toast(tt("Betrag angeben")); return; }
+    const vpfFehler = verpflegungFehler({ betrag, datum: vpfDatum }); if (vpfFehler) { toast && toast(tt(vpfFehler), "err"); return; }   // AUD-D17-002 : 0 € refusé, jour de la prestation obligatoire
     try {
       await vw.kostenSpeichern({ kategorie: "verpflegung", kategorieFrei: "", bezeichnung: "Verpflegung " + b,
-        betrag, datum: heuteIso(), baustelle: b, fahrzeugId: "", mitarbeiterId: "",
+        betrag, datum: vpfDatum, baustelle: b, fahrzeugId: "", mitarbeiterId: "",
         verteilungsregel: "direkt", clientRequestId: vpfRuf(b) });
       delete vpfRufRef.current[b];
       setVpf((x) => ({ ...x, [b]: "" }));
@@ -2292,7 +2292,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
         {baustellen.length > 0 && (
           <div className="kf-item">
             <div className="kf-item-h"><b className="kf-item-t">🍽 {tt("VERPFLEGUNG JE BAUSTELLE")}</b>
-              <span className="grow" /><span className="fns">{tt("direkt der Baustelle zugeordnet")}</span></div>
+              <span className="grow" /><label className="fns">{tt("Datum der Leistung")} <DatumFeld className="inp" aria-label={tt("Datum der Verpflegung")} value={vpfDatum} onChange={(e) => setVpfDatum(e.target.value)} /></label><span className="fns">{tt("direkt der Baustelle zugeordnet")}</span></div>
             <div className="kf-liste kos-vpf-liste">
               {baustellen.map((b) => (
                 <div key={b} className="kos-vpf-z">
