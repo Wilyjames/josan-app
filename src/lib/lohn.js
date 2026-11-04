@@ -164,7 +164,7 @@ export const referenzStundenVon=(r)=>{const n=Number(String((r&&r.referenzStunde
 //  %-Wert der Regel : keine bestehende Abrechnung ändert sich. Versionen « ab
 //  Datum » und der geschlossene Monat : wie beim % (gleicher Name = Version).
 // ============================================================
-export const ZUSCHLAG_EINHEIT={proz:"% vom Stundensatz (Grundlohn + Funktionszusatz)",eur:"€ pro Stunde"};   // 04.11.2026 · AUD-D16-G5-011 : le libellé dit ce que `zuschlaegeFuer` calcule (base = `rate` de `rateFor`, Funktionszusatz compris) ; la BASE elle-même attend la décision du propriétaire (proposition : branche audit/vorschlag-d16-zuschlag-basis) export const EUR_PRO_STUNDE_MAX=100;
+export const ZUSCHLAG_EINHEIT={proz:"% vom Stundensatz (Grundlohn + Funktionszusatz)",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;   // 04.11.2026 · AUD-D16-G5-011 : le libellé dit ce que `zuschlaegeFuer` calcule (base = `rate` de `rateFor`, Funktionszusatz compris) ; la BASE elle-même attend la décision du propriétaire (proposition : branche audit/vorschlag-d16-zuschlag-basis)
 export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=String(r.eurProStunde??"").trim().replace(",",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)&&n>=0&&n<=EUR_PRO_STUNDE_MAX?Math.round(n*100)/100:null;};
 /** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
 export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};

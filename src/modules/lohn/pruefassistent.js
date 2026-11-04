@@ -356,7 +356,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     if (z.vertragFehlt && (z.unbezahlteAbwesenheit || []).length)
       add(z, "vertrag_fehlt", "mittel",
         `Vertragsart fehlt — ${[...new Set(z.unbezahlteAbwesenheit)].join(", ")} unbezahlt (kein Vertrag hinterlegt)`,
-        { view: "loehne", name: clean(z.name) });   // la Vertragsart se règle aux Stundenlöhne (Bloc 12), comme ⑨
+        { view: "loehne", name: clean(z.name), grund: "vertrag" });   // la Vertragsart se règle aux Stundenlöhne (Bloc 12), comme ⑨
 
     // ⑨ dépassement du contrat
     if (+z.vertragStunden > 0 && +z.stunden > +z.vertragStunden)

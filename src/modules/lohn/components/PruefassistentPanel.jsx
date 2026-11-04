@@ -135,7 +135,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             : kopf.abschliessbar
             ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span>
             : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
-              {tt("Der Monat ist ohne diese Punkte nur erzwungen abschließbar:")}{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit */}
+              {tt("Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“):")}{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit */}
               {kopf.punkte.map((p) => (
                 <span key={p.typ} className="pa-punkt">
                   <span className="kf-chip rot">{p.anzahl}</span> {tt(p.satz)}

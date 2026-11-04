@@ -49,6 +49,11 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     queryKey: ["nachweis", "quellen"],
     // R3.4 Lohn-Perf : les six lectures partent ENSEMBLE (en file : 6 allers-retours, 1,9 s à RTT 250).
     // 04.11.2026 · AUD-D16-G5-016 : les cinq clés nues en UNE lecture groupée (../nachweisQuellen.js) — 7 allers-retours → 3.
+    // Mesuré au staging : l'onglet 3,4 s, 15 requêtes au clic ; sept de ces
+    // lectures partaient d'ici, en parallèle, au-delà des 6 connexions par
+    // hôte. `nachweisQuellenLesen` rend LA MÊME forme qu'avant (mêmes défauts :
+    // [] et {}), et le dépôt Büro garde sa porte. Les autres requêtes du clic
+    // (AZK, Konfig) sont des clés de cache partagées avec Lohn-Monat.
     queryFn: nachweisQuellenLesen,
   });
   const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [] }, [q.data]);

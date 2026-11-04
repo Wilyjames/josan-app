@@ -16,13 +16,7 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euroTausend as euro, tsLabel, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { monthLabel, berlinDatum } from "../../../lib/dates.js";
-// 04.11.2026 · AUD-D16-G5-007 — l'écran disait « 2026-11-15 », « ✂ abgezogen ·
-// 2026-10 » : les clés du magasin, pas des dates. Un mois s'écrit par son nom
-// (« Oktober 2026 »), un jour en TT.MM.JJJJ ; ce qui n'est ni l'un ni l'autre
-// reste tel quel (on ne fabrique pas une date).
-const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };
+import { euroTausend as euro, tsLabel, clean, gleicherName } from "../../../lib/format.js"; import { monthLabel, berlinDatum } from "../../../lib/dates.js"; const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers · AUD-D16-G5-007 : « 2026-11-15 », « ✂ abgezogen · 2026-10 » étaient des clés du magasin — un mois s'écrit par son nom, un jour en TT.MM.JJJJ, le reste tel quel
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
 // n°115 : et la COUPE au salaire du 15.

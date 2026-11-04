@@ -53,7 +53,7 @@ describe("AUD-D16-G5-002 · un mois se ferme après son dernier jour (Wortlaut 1
     const m = src("src/modules/abschluss/components/MonatsAbschluss.jsx");
     expect(m).toContain("!monatLaeuftNoch(monat, heuteIso()) && (");
     expect(m).toMatch(/const schliessen = async \(erzwungen\) => \{\n\s+if \(monatLaeuftNoch\(monat, heuteIso\(\)\)\)/);
-    expect(src("src/modules/lohn/components/PruefassistentPanel.jsx")).toContain("ohne diese Punkte nur erzwungen abschließbar");
+    expect(src("src/modules/lohn/components/PruefassistentPanel.jsx")).toContain("nicht abschließbar — nur erzwungen („Trotzdem schließen“)");
   });
 });
 
