@@ -127,8 +127,8 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   const [auto, setAuto] = useState(einstellungen.verbrauchAuto == null ? "" : String(einstellungen.verbrauchAuto));
   const [bus, setBus] = useState(einstellungen.verbrauchBus == null ? "" : String(einstellungen.verbrauchBus));
   const [busy, setBusy] = useState(false);
-  const tuSpeichern = async () => { if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) return;
-    setBusy(true);
+  const tuSpeichern = async () => { // busy VOR dem ersten await (K4-PLUS ①) : die Rückfrage AUD-D10-302 wartet, der zweite Klick trifft einen gesperrten Knopf
+    setBusy(true); if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) { setBusy(false); return; }
     try {
       await speichern({ verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus) });
       toast && toast("✓ " + tt("Einstellungen gespeichert"));
@@ -307,8 +307,8 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const wartUhr = useRef(null);
   useEffect(() => () => { if (wartUhr.current) clearTimeout(wartUhr.current); }, []);
   const patch = (p) => { setFehler(""); setF((x) => ({ ...x, ...p })); };
-  const tuSpeichern = async () => { if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) return;
-    setBusy(true);
+  const tuSpeichern = async () => {
+    setBusy(true); if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) { setBusy(false); return; } // K4-PLUS ① : busy VOR dem ersten await, auch vor der Rückfrage AUD-D10-302
     setFehler("");
     setWartet(false);
     if (wartUhr.current) clearTimeout(wartUhr.current);

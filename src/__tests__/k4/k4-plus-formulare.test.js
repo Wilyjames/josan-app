@@ -56,13 +56,20 @@ describe("K4-PLUS ① Muster busy : « Fahrzeug speichern » (FuhrparkBereich.js
     expect(knopf, "der Knopf ist an busy gebunden").toMatch(/disabled=\{busy\}[^>]*onClick=\{tuSpeichern\}/);
     let busy = false; let aufrufe = 0; let antworte;
     const tuSpeichern = new Function("setBusy", "setFehler", "setWartet", "wartUhr", "ANTWORT_FRIST_MS", "speichern", "f", "clean", "zahl", "verlassen", "toast", "tt", "schliessen",
+      // AUD-D10-302 : la Rückfrage (Modul-Helfer `plausibelBestaetigt`, FuhrparkBereich.jsx:107) ist ein await mehr —
+      // busy muss trotzdem VOR ihr stehen ; ein plausibler Wert (keine Frage) antwortet sofort « ja ».
+      "plausibelBestaetigt", "verbrauchPlausibelFrage",
       `${koerper};\nreturn tuSpeichern;`)(
       (b) => { busy = b; }, () => {}, () => {}, { current: null }, 60000,
       () => { aufrufe++; return new Promise((r) => { antworte = r; }); }, { kennzeichen: "K4-P 1", name: "Probe" },
-      (x) => String(x || "").trim(), (v) => Number(v) || null, { current: false }, () => {}, (x) => x, () => {});
+      (x) => String(x || "").trim(), (v) => Number(v) || null, { current: false }, () => {}, (x) => x, () => {},
+      async (frageText) => !frageText, () => null);
     // Ein Klick auf einen gesperrten Knopf erreicht den Handler nicht (React).
     const klick = () => { if (!busy) tuSpeichern(); };
     klick(); klick();
+    expect(busy, "gesperrt schon während der Rückfrage").toBe(true);
+    await new Promise((r) => setTimeout(r, 0)); // die Rückfrage (AUD-D10-302) antwortet, erst dann geht der Ruf ab
+    klick();
     expect(aufrufe).toBe(1);
     antworte({ ok: true }); await new Promise((r) => setTimeout(r, 0));
     expect(busy, "nach der Antwort ist der Knopf wieder frei").toBe(false);
@@ -75,10 +82,11 @@ describe("K4-PLUS ② Muster clientRequestId : « Kfz-Kosten » (FuhrparkBereich
     const koerper = schnitt(FP, "  const rufRef = useRef(null);\n  const ruf = () => (rufRef.current = rufRef.current", "\n  // 04.09.2026 (règle 1) — audit A2-16", FP.indexOf("function KfzKostenTab("));
     const schluessel = [];
     const fp = { kfzKostenSpeichern: (k) => { schluessel.push(k.clientRequestId); return fuhrparkRepository.kfzKostenSpeichern(k); } };
-    const speichern = new Function("useRef", "fp", "form", "zahl", "toast", "tt", "setForm",
+    // AUD-D10-302 : `speichern` fragt vorher `plausibelBestaetigt(kostenPlausibelFrage(betrag))` (120 € : keine Frage → « ja »).
+    const speichern = new Function("useRef", "fp", "form", "zahl", "toast", "tt", "setForm", "plausibelBestaetigt", "kostenPlausibelFrage",
       `${koerper};\nreturn speichern;`)((v) => ({ current: v }), fp,
       { art: "kfz_steuer", fahrzeugId: "", bezeichnung: "Kfz-Steuer Probe", betrag: "120", datum: "2026-10-20" },
-      (v) => Number(String(v).replace(",", ".")) || null, () => {}, (s) => s, () => {});
+      (v) => Number(String(v).replace(",", ".")) || null, () => {}, (s) => s, () => {}, async (frageText) => !frageText, () => null);
     await Promise.all([speichern(), speichern()]);
     expect(new Set(schluessel).size).toBe(1);
     const fp2 = await sGet("state:fuhrpark", null) || {};
