@@ -9,23 +9,12 @@
 //  navigateur) : tout de suite, comme avant.
 // ============================================================
 import { useEffect, useRef } from "react";
-
-/** La règle, sans React (banc) : `onSicht()` une fois à l'entrée en vue ; rend le nettoyage. */
-export function sichtBeobachten(el, onSicht, { marge = "300px", IO = typeof IntersectionObserver === "function" ? IntersectionObserver : null } = {}) {
-  let fertig = false;
-  const los = () => { if (fertig) return; fertig = true; try { if (onSicht) onSicht(); } catch (e) { console.warn("[SichtAnker]", e); } };
-  if (!el || !IO) { los(); return () => {}; }
-  const io = new IO((eintraege) => {
-    if (eintraege.some((e) => e.isIntersecting)) { los(); io.disconnect(); }
-  }, { rootMargin: marge });
-  io.observe(el);
-  return () => io.disconnect();
-}
+import { sichtBeobachten } from "../lib/sichtBeobachten.js";
 
 export default function SichtAnker({ onSicht, marge = "300px" }) {
   const ref = useRef(null);
   const fn = useRef(onSicht);
-  fn.current = onSicht;
+  useEffect(() => { fn.current = onSicht; }, [onSicht]);
   useEffect(() => sichtBeobachten(ref.current, () => fn.current && fn.current(), { marge }), [marge]);
   return <span ref={ref} aria-hidden="true" data-sicht-anker="" style={{ display: "block", height: 0 }} />;
 }

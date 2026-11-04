@@ -21,7 +21,7 @@ describe("AUD-D01-G1-012 · comptes lus à l'entrée en vue de TEAM & ROLLEN", (
   });
   it("l'ancre n'appelle qu'à l'entrée en vue, une seule fois ; sans observateur, tout de suite", async () => {
     expect(existsSync(ANKER)).toBe(true);
-    const { sichtBeobachten } = await import("../../components/SichtAnker.jsx");
+    const { sichtBeobachten } = await import("../../lib/sichtBeobachten.js");
     let rueck = null, getrennt = 0, n = 0;
     class FakeIO { constructor(f) { rueck = f; } observe() {} disconnect() { getrennt++; } }
     const stop = sichtBeobachten({}, () => n++, { IO: FakeIO });
