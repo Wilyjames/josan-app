@@ -70,6 +70,10 @@
       "spalte:material_katalog.preis",
       "spalte:schulungen.kosten",
       "spalte:sonstige_antraege.betrag"
+    ],
+    "20261104120500": [
+      "funktion:verlauf_gezielt(p_aktionen text[], p_ids text[], p_von timestamp with time zone, p_bis timestamp with time zone, p_max integer)",
+      "koerper:verlauf_gezielt(p_aktionen text[], p_ids text[], p_von timestamp with time zone, p_bis timestamp with time zone, p_max integer)"
     ]
   }
 }

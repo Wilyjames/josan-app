@@ -262,3 +262,27 @@ export function verlaufZeileSchreiben() {
   if (modus !== "dual") return false;
   try { return schreibZeile("eventlog") && verlaufKvAus(); } catch { return false; }   // v2 (Deploy-Review ③) : wie der Server (eventlog_schreib_zeile_an) — auch verlauf:kv = aus
 }
+
+/** 04.11.2026 · AUD-D08-421 (Lot B, migration 20261104120500) — LA LECTURE
+ *  CIBLÉE DE LA TABLE. L'encart « Erfahrung » du LN lisait toute la fenêtre
+ *  vive (≈ 20 × `verlauf_seite`, ≈ 1 Mo) pour n'en garder que des codes
+ *  d'action fermés et les ids cités par les leçons. `verlauf_gezielt` feuillette
+ *  `verlauf_seite` CÔTÉ SERVEUR (même règle de lecture, c'est elle) et ne rend
+ *  que ces lignes : une requête. Porte absente (base plus ancienne que le
+ *  client) : la lecture d'hier, filtrée de même — plus chère, jamais fausse.
+ *  Rend `{ eintraege, abgeschnitten }` comme `tabelleLesen`. */
+export async function tabelleGezielt({ aktionen = [], ids = [], von = null, bis = null, max = TABELLE_LESE_MAX } = {}) {
+  const akt = [...new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String))];
+  const idl = [...new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String))];
+  if (!akt.length && !idl.length) return { eintraege: [], abgeschnitten: false };
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("verlauf_gezielt", { p_aktionen: akt, p_ids: idl, p_von: von, p_bis: bis, p_max: max });
+  if (error && (error.code === "PGRST202" || error.code === "42883")) {
+    const a = new Set(akt), i = new Set(idl);
+    const r = await tabelleLesen({ von, bis, max });
+    return { eintraege: r.eintraege.filter((e) => a.has(e.aktion) || (e.id != null && i.has(String(e.id)))), abgeschnitten: r.abgeschnitten };
+  }
+  if (error) throw Object.assign(new Error("verlauf_gezielt : " + (error.message || error.code)), { cause: error });
+  const zeilen = data && Array.isArray(data.zeilen) ? data.zeilen : [];
+  return { eintraege: zeilen.map(eintragAusZeile), abgeschnitten: !!(data && data.abgeschnitten) };
+}
