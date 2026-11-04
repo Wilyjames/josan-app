@@ -23,9 +23,19 @@ export function useFuhrpark() {
   return useMemo(() => {
     // SIM5 ABW-FUHRPARK-01 — LA RELECTURE EST ATTENDUE : l ecran se repeint au
     // RETOUR de l action ; un refus de relecture ne fait pas echouer l ecriture.
-    const refresh = () => Promise.all([["fuhrpark"], ["kraftstoff"], ["statistik"]]
-      .map((queryKey) => queryClient.invalidateQueries({ queryKey })))
-      .then(() => {}, (e) => console.warn("[fuhrpark] Auffrischung", e));
+    // AUD-D10-307 (04.11.2026) — L'ÉCRAN N'ATTEND QUE SA PROPRE RELECTURE.
+    // Mesuré : « Mit Grund speichern » 4 988 ms, « Ereignis speichern » 3 666 ms —
+    // le geste attendait la relecture du Fuhrpark ET celle du Kraftstoff
+    // (kv_tabellen_lesen_versioniert, 31 Ko) ET de la Statistik. Le Fuhrpark se
+    // repeint au retour (ABW-FUHRPARK-01, inchangé) ; Kraftstoff et Statistik
+    // sont invalidés dans la même foulée mais NON attendus : ils se relisent
+    // en arrière-plan, et un échec n'y fait pas échouer l'écriture.
+    const refresh = () => {
+      for (const queryKey of [["kraftstoff"], ["statistik"]])
+        Promise.resolve(queryClient.invalidateQueries({ queryKey })).catch((e) => console.warn("[fuhrpark] Auffrischung", e));
+      return Promise.resolve(queryClient.invalidateQueries({ queryKey: ["fuhrpark"] }))
+        .then(() => {}, (e) => console.warn("[fuhrpark] Auffrischung", e));
+    };
     const aktion = (fn) => async (args) => {
       const r = await fn(args);
       await refresh();

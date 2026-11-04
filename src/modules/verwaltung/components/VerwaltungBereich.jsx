@@ -67,7 +67,7 @@ import {
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
 } from "../logic.js";
-// n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
 // `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
@@ -1603,12 +1603,12 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   une matinée ou la journée. Vide = la durée du contrat,
                   comme avant ; saisi = ce que la formation dure vraiment. */}
               <label className="lbl">{tt("Stunden/Tag")}
-                <input className="inp w-menge" type="number" step="0.5" min="0" max="24" inputMode="decimal"
+                <ZahlFeld className="inp w-menge" min="0" max="24"
                   placeholder={tt("aus dem Vertrag")}
                   value={form.stundenProTag ?? ""}
                   onChange={(e) => setForm({ ...form, stundenProTag: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld min="0" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               {/* S23 — QUI PAIE LA FORMATION. Vide = coût général (le cas de
                   la Gruppenschulung du scénario) ; nommé = ce chantier porte
                   les euros. Un chantier disparu se dit, il ne se maquille pas
@@ -2303,7 +2303,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
                   {vpfSumme[b] > 0 && <span className="kf-chip gruen tnum">{euro(vpfSumme[b])}</span>}
                   {/* audit des champs (R1 + R8) : un montant € s'aligne à droite
                       en chiffres tabulaires et porte la largeur nommée. */}
-                  <input className="inp w-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+                  <ZahlFeld className="inp w-betrag" geld min="0"
                     aria-label={tt("Betrag (€)")} title={tt("Betrag (€)")}
                     value={vpf[b] || ""} placeholder="€" onChange={(e) => setVpf((x) => ({ ...x, [b]: e.target.value }))} />
                   {!wacheFehler && <button className="btn-ghost sm" title={tt("Speichern")} onClick={() => vpfSpeichern(b)}>＋</button>}
@@ -2328,7 +2328,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
               <label className="lbl">{tt("Betrag (€)")} *
-                <input className="inp w-betrag kos-betrag" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp w-betrag kos-betrag" geld min="0" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Verteilung")}
@@ -2879,7 +2879,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                 <label className="lbl">{tt("Lieferant")}
                   <input className="inp" value={bestForm.lieferant || ""} onChange={(e) => setBestForm({ ...bestForm, lieferant: e.target.value })} /></label>
                 <label className="lbl">{tt("Betrag (€)")}
-                  <input className="inp" type="number" min="0" step="0.01" value={bestForm.betrag} onChange={(e) => setBestForm({ ...bestForm, betrag: e.target.value })} /></label>
+                  <ZahlFeld className="inp" geld min="0" value={bestForm.betrag} onChange={(e) => setBestForm({ ...bestForm, betrag: e.target.value })} /></label>
                 <label className="lbl">{tt("Datum")}
                   <DatumFeld className="inp" value={bestForm.datum || ""} onChange={(e) => setBestForm({ ...bestForm, datum: e.target.value })} /></label>
                 <label className="lbl">{tt("Status")}

@@ -172,7 +172,8 @@ describe("règle 3 · les champs du parc sont à la mesure de ce qu'on y écrit"
 
   it("⑪ l'estimation de coût d'une panne porte son nom et une largeur de la maison", () => {
     const bloc = entre(BEREICH, 'placeholder={tt("Kosten €")}', "Kosten schätzen");
-    expect(BEREICH).toMatch(/<label className="lbl">\{tt\("Kosten €"\)\}\s*\n\s*<input className="inp w-betrag"/);
+    // AUD-D10-301 (04.11.2026) : le champ est un ZahlFeld (la virgule ne tombe plus) — même étiquette, même largeur.
+    expect(BEREICH).toMatch(/<label className="lbl">\{tt\("Kosten €"\)\}\s*\n\s*<ZahlFeld className="inp w-betrag"/);
     expect(bloc, "plus de largeur en px réinventée").not.toMatch(/width: 110/);
   });
 });
