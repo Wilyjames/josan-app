@@ -19,3 +19,9 @@ Préparée (supabase/nur-staging/20261104030800), non appliquée : la première 
 
 ## Q13 — Seconde Freigabe Kraftstoff pour la même Schicht (AUD-D11-401) / avertissement « kein Fahrzeug eingeplant » (D11-411) / référence de virement (D11-408)
 Actuellement : seconde Freigabe refusée sauf motif écrit. Faut-il un droit dédié ? Avertir si aucun véhicule n'est planifié ? Exiger une référence de virement ?
+
+## Q14 — Leistungsnachweise
+a) Signer un LNW seulement après Freigabe (concept §5/§6.1, simulation) ou aussi un brouillon complet (décision 02.10, Wortlaut 516) ? Interrupteur prêt, laissé éteint.
+b) Un contrôle « classique » geprüft compte-t-il comme « angenommen » (contre Wortlaut 266) ?
+c) Archiver les 64 racines LNW en double et les versions identiques consécutives (après sauvegarde) ?
+d) Tables relationnelles LN/Kraftstoff non alimentées : les alimenter ou les déclarer inutilisées ?
