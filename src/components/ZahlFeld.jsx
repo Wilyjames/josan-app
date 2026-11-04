@@ -22,18 +22,19 @@
 //  Props : celles d'un `input` (value/defaultValue, onChange, onBlur…), plus
 //  `nachkomma` (2), `geld` (deux décimales à l'affichage), `min`/`max`
 //  (bornes jugées, pas des attributs HTML), `onWert(n|null)`, `onGueltig(bool)`.
-//  `type`, `step`, `inputMode` d'hier sont ignorés.
+//  `type`, `step`, `inputMode` d'hier sont ignorés. `punktIstDezimal` (04.11.2026,
+//  lot perf-transverse) : « . » est aussi la décimale (« 1.789 » €/l = 1,789).
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { zahlAnzeige, zahlEingabeLesen, zahlAusWert } from "../lib/zahlEingabe.js";
 
 export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlur, onWert, onGueltig, nachkomma = 2, geld = false,
-  min, max, className = "", ...rest }) {
+  punktIstDezimal = false, min, max, className = "", ...rest }) {
   delete rest.type; delete rest.step; delete rest.inputMode;
-  const opt = { nachkomma, min: min === "" || min == null ? null : Number(min), max: max === "" || max == null ? null : Number(max) };
+  const opt = { nachkomma, punktIstDezimal, min: min === "" || min == null ? null : Number(min), max: max === "" || max == null ? null : Number(max) };
   const kontrolliert = value !== undefined;
-  const extern = zahlAnzeige(kontrolliert ? value : defaultValue, { nachkomma, geld });
+  const extern = zahlAnzeige(kontrolliert ? value : defaultValue, { nachkomma, geld, punktIstDezimal });
   const [lokal, setLokal] = useState(extern);
   const [fehler, setFehler] = useState("");
   const fokus = useRef(false);
@@ -68,7 +69,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
             return;
           }
           setFehler("");
-          setLokal(kontrolliert ? extern : zahlAnzeige(r.p, { nachkomma, geld }));
+          setLokal(kontrolliert ? extern : zahlAnzeige(r.p, { nachkomma, geld, punktIstDezimal }));
           if (onBlur) onBlur(ereignis(e, r.p));
         }} />
       {fehler && <span className="hint rot zahl-feld-fehler" role="alert">{tt(fehler)}</span>}

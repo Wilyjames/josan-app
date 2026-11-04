@@ -107,7 +107,7 @@ import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from
 import { bedarfsprognose } from "../lib/bedarfsprognose.js";
 import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js";
-import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
+import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
@@ -11102,7 +11102,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               {pauschalAnteil>0&&<div className="k2-fuelsum" title={tt("Anteil der pauschalisierten Besondere-Fahrten-Tankbelege (auf alle Baustellen verteilt)")}>
                 <span className="k2-fuelsum-l">Σ {tt("Pauschal (Besondere Fahrten)")}</span>
                 <b>{euro(pauschalAnteil)}</b>
-                <em className="fns">{tt("Anteil auf")} {pauschal.anzahlBaustellen} {tt("Baustellen")}</em>
+                <em className="fns">{tt("Anteil auf")} {pauschal.anzahlBaustellen} {tt("Baustellenkästen")}</em>
               </div>}
               {!!tbs.length&&<ul className="k2-tblist">
                 {tbs.map(t=>(<li key={t.belegId}>
@@ -12465,12 +12465,12 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
     {canParam&&<div className="fuel-params no-print">
-      <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauch}
+      <label className="lbl">{tt("Verbrauch l/100 km")}<ZahlFeld className="inp" punktIstDezimal min="0" value={sd.verbrauch}
         onChange={e=>setStammdaten({...sd,verbrauch:e.target.value===""?"":+e.target.value})}/></label>
-      <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
+      <label className="lbl">{tt("Verbrauch Bus l/100 km")}<ZahlFeld className="inp" punktIstDezimal min="0" value={sd.verbrauchBus??12}
         onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
-      <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis}
-        onChange={e=>setStammdaten({...sd,preis:e.target.value===""?"":+e.target.value})}/></label>
+      <label className="lbl">{tt("Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal nachkomma={3} min="0" value={sd.preis}
+        onChange={e=>setStammdaten({...sd,preis:e.target.value===""?"":+e.target.value})}/></label>{/* 04.11.2026 · lot perf-transverse : Verbrauch et €/l à la virgule ET au point (« 1.789 » €/l = 1,789) — type=number lisait « 7,5 » 75 */}
     </div>}
     {zeilen.length?<><div className="table-scroll"><table className="tbl">
       <thead><tr><th>{tt("Tag")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Start")}</th><th>{tt("Ziel")}</th><th className="r">{tt("km H+R")}</th><th className="r">{tt("Liter")}</th><th className="r">{tt("Kosten")}</th></tr></thead>
@@ -12488,14 +12488,14 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
           <td className="fns">{a?a.zielAdresse:endOf(e)}</td>
           <td className="r">{a?<span className="kmwrap"><b>{km!=null?String(km).replace(".",","):"–"}</b><i className="kmauto">⛽ {tt("aus Anfrage")}</i></span>
             :<span className="kmwrap">
-            <input className="km" type="number" value={man[k]??(akm[k]!=null?Math.round(akm[k]*2*10)/10:"")} placeholder={run&&akm[k]==null?"…":"km"}
+            <ZahlFeld className="km" nachkomma={1} value={man[k]??(akm[k]!=null?Math.round(akm[k]*2*10)/10:"")} placeholder={run&&akm[k]==null?"…":"km"}
               onChange={ev=>setMan({...man,[k]:ev.target.value})}/>
             {man[k]==null&&akm[k]!=null&&<i className="kmauto">{tt("auto ↔")}</i>}</span>}</td>
-          <td className="r">{l!=null?l.toFixed(1):"–"}</td>
+          <td className="r">{l!=null?zahlAnzeige(l,{nachkomma:1}):"–"}</td>
           <td className="r pet">{kosten!=null?euro(kosten):"–"}</td></tr>);})}
       <tr className="totrow2"><td colSpan="4" className="b">{tt("Summe (Hin & Rück)")}</td>
-        <td className="r b">{tot.km?tot.km.toFixed(1):"–"}</td>
-        <td className="r b">{tot.km?tot.l.toFixed(1):"–"}</td>
+        <td className="r b">{tot.km?zahlAnzeige(tot.km,{nachkomma:1}):"–"}</td>
+        <td className="r b">{tot.km?zahlAnzeige(tot.l,{nachkomma:1}):"–"}</td>
         <td className="r pet">{tot.c?euro(tot.c):"–"}</td></tr></tbody></table></div>
       {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} {tt("Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).")}</div>}
       </>
@@ -16030,7 +16030,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30
             journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"aktiv"},r.aktiv?"an":"aus",e.target.checked?"an":"aus");
             upd(i,"aktiv",e.target.checked);}}/></label></td>
           <td className="zr-name" data-lbl={tt("Name")}><input className="inp cell w-monat" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/><UezHinweis sd={sd} regeln={Z.regeln} i={i} drole={drole} setStammdaten={setStammdaten} journal={journal}/></td>
-          <td className="r zr-satz" data-lbl={tt("Satz")}>{r.einheit==="eur"?<input className="inp cell lohn" type="number" step="0.01" min="0" aria-label={tt("€ pro Stunde")} value={r.eurProStunde??""} {...spur(`zr|${r.id||i}|eur`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"€ pro Stunde"})} onChange={e=>upd(i,"eurProStunde",e.target.value===""?"":+e.target.value)}/>:<input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/>}<ZuschlagEinheitWahl r={r} onEinheit={v=>{journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"Einheit"},r.einheit==="eur"?"€/h":"%",v==="eur"?"€/h":"%");upd(i,"einheit",v);}}/></td>
+          <td className="r zr-satz" data-lbl={tt("Satz")}>{r.einheit==="eur"?<ZahlFeld className="inp cell lohn" punktIstDezimal min="0" aria-label={tt("€ pro Stunde")} value={r.eurProStunde??""} {...spur(`zr|${r.id||i}|eur`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"€ pro Stunde"})} onChange={e=>upd(i,"eurProStunde",e.target.value===""?"":+e.target.value)}/>:<ZahlFeld className="inp cell lohn" punktIstDezimal value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/>}<ZuschlagEinheitWahl r={r} onEinheit={v=>{journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"Einheit"},r.einheit==="eur"?"€/h":"%",v==="eur"?"€/h":"%");upd(i,"einheit",v);}}/></td>
           <td className="zr-art" data-lbl={tt("Art")}><JosanWahl className="inp cell" value={r.typ} onChange={e=>{
             journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"art"},ZUSCHLAG_TYP[r.typ]||r.typ,ZUSCHLAG_TYP[e.target.value]||e.target.value);
             upd(i,"typ",e.target.value);}}>
@@ -17625,7 +17625,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       <div className="fin-form" style={{marginTop:10}}>
         <label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<input className="inp" type="number" style={{width:90}} value={F.margeZiel??20}
           onChange={e=>setFin({...F,margeZiel:e.target.value===""?"":+e.target.value})}/></label>
-        <label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.05" style={{width:120}}
+        <label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal nachkomma={3} min="0" style={{width:120}}
           placeholder={String(sd.preis)} value={scen} onChange={e=>setScen(e.target.value)}/></label>
       </div>
     </Sec>
@@ -18986,7 +18986,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           Le balayage lit désormais `spur`/`pauseSpur`. */}
       {(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]).map((r,i,arr)=>(<div key={i} className="pause-row">
         <span className="pause-lbl">{tt("ab")}</span>
-        <input className="inp pause-in" type="number" step="0.5" min="0" value={r.h} {...pauseSpur(`p|${i}|h`,"pausenregel_geaendert",{stufe:String(i+1),feld:"ab Std."})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
+        <ZahlFeld className="inp pause-in" punktIstDezimal min="0" value={r.h} {...pauseSpur(`p|${i}|h`,"pausenregel_geaendert",{stufe:String(i+1),feld:"ab Std."})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
         <span className="pause-lbl">{tt("Std →")}</span>
         <input className="inp pause-in" type="number" step="5" min="0" value={r.min} {...pauseSpur(`p|${i}|min`,"pausenregel_geaendert",{stufe:String(i+1),feld:"Pause (Min.)"})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,min:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
         <span className="pause-lbl">{tt("Min")} {tt("Pause")}</span>

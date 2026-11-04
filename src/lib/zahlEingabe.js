@@ -42,8 +42,14 @@ export function zahlAusWert(v) {
 /** Le texte tapé → { wert, fehler }.
  *  wert : nombre, "" (vide) ou null (illisible) ; fehler : "" ou le motif. */
 export function zahlEingabeLesen(text, opt = {}) {
-  const { nachkomma = 2, min = null, max = null } = opt;
-  const t = String(text == null ? "" : text).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013]/g, "-");
+  const { nachkomma = 2, min = null, max = null, punktIstDezimal = false } = opt;
+  let t = String(text == null ? "" : text).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013]/g, "-");
+  // 04.11.2026 · Business-Audit (lot perf-transverse, décision coordination) —
+  // `punktIstDezimal` : pour les petites grandeurs (l/100 km, €/l, €/h, heures),
+  // « , » ET « . » sont la décimale, aucun millier n'y est attendu : « 1.789 » €/l
+  // = 1,789 (et non 1789). Un seul point, sans virgule, devient la virgule ;
+  // tout le reste suit la règle de la maison. Sans l'option : inchangé.
+  if (punktIstDezimal && !t.includes(",") && (t.match(/\./g) || []).length === 1) t = t.replace(".", ",");
   if (!t) return { wert: "", fehler: "" };
   const n = deZahl(t);
   if (!Number.isFinite(n)) return { wert: null, fehler: "Keine gültige Zahl (z. B. 7,5 oder 1.234,56)" };
@@ -64,13 +70,13 @@ export function zahlEingabeLesen(text, opt = {}) {
 /** Nombre → texte allemand : 1234.56 → « 1.234,56 », 7.5 → « 7,5 ».
  *  `geld` : toujours deux décimales (« 380,50 »). Vide reste vide. */
 export function zahlAnzeige(v, opt = {}) {
-  const { nachkomma = 2, geld = false } = opt;
+  const { nachkomma = 2, geld = false, punktIstDezimal = false } = opt;
   const n = zahlAusWert(v);
   if (n == null) return "";
   return new Intl.NumberFormat("de-DE", {
     minimumFractionDigits: geld ? Math.min(2, nachkomma) : 0,
     maximumFractionDigits: nachkomma,
-    useGrouping: true,
+    useGrouping: !punktIstDezimal,   // `punktIstDezimal` : sans millier affiché, le texte relu au focus reste sans ambiguïté
   }).format(n);
 }
 
