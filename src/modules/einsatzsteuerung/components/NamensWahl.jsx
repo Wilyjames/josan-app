@@ -32,7 +32,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { uebernehmen } from "../../../lib/feldEcho.js";
 import {
-  WAHL_LEER, WIRKUNG, lageArt, listenLage, sichtbareVorschlaege, wahlSchritt, eintragDerZelle,
+  WAHL_LEER, WIRKUNG, lageArt, listenLage, sichtbareVorschlaege, wahlSchritt, eintragDerZelle, refusNeuBewerten,
 } from "../namenKern.js";
 
 const LISTEN_HOEHE = 280;
@@ -87,6 +87,9 @@ export default function NamensWahl({
   // attributs de donnée qui désignent SA cellule ; ils se posent à côté de
   // l'ancre, jamais dedans, et le joueur vise les deux ensemble.
   kennung = null,
+  // AUD-D04-G2-001 (04.11.2026) : le contexte de la LIGNE qui décide de la porte (fonction, paire).
+  // Quand il change, un refus en cours se rejuge (namenKern.js#refusNeuBewerten) au lieu de rester figé.
+  kontext = "",
 }) {
   const extern = wert == null ? "" : String(wert);
   const [z, setZ] = useState({ ...WAHL_LEER, text: extern });
@@ -150,9 +153,25 @@ export default function NamensWahl({
     return () => { window.removeEventListener("scroll", auf, true); window.removeEventListener("resize", auf); };
   }, [z.offen, messen]);
 
+  const abgelehnt = useRef(null);   // AUD-D04-G2-001 : le choix que la porte vient de refuser
+  const kontextVorher = useRef(kontext);
+  useEffect(() => {
+    if (kontextVorher.current === kontext) return;
+    kontextVorher.current = kontext;
+    const { zustand, wirkung } = refusNeuBewerten(z, abgelehnt.current, ctx);
+    if (wirkung.art === WIRKUNG.KEINE) return;
+    setZ(zustand);
+    if (wirkung.art === WIRKUNG.SETZEN) {
+      abgelehnt.current = null;
+      letzteEmission.current = wirkung.wert;
+      if (onWahl) onWahl({ wert: wirkung.wert, name: wirkung.name, maId: wirkung.maId });
+    }
+  }, [kontext, z, ctx, onWahl]);
+
   const anwenden = useCallback((geste) => {
     const { zustand, wirkung } = wahlSchritt(z, geste, ctx);
     setZ(zustand);
+    abgelehnt.current = wirkung.art === WIRKUNG.VERWEIGERT ? { wert: wirkung.wert, maId: wirkung.maId } : (zustand.refus === WIRKUNG.VERWEIGERT ? abgelehnt.current : null);
     // Une mesure périmée ne survit pas à la fermeture : sans cela, la
     // réouverture peindrait la liste, le temps d'une trame, à la place
     // qu'elle occupait avant le défilement.
