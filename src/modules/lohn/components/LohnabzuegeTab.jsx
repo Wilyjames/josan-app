@@ -16,7 +16,13 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, tsLabel, clean, gleicherName } from "../../../lib/format.js";
+import { euroTausend as euro, tsLabel, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
+import { monthLabel, berlinDatum } from "../../../lib/dates.js";
+// 04.11.2026 · AUD-D16-G5-007 — l'écran disait « 2026-11-15 », « ✂ abgezogen ·
+// 2026-10 » : les clés du magasin, pas des dates. Un mois s'écrit par son nom
+// (« Oktober 2026 »), un jour en TT.MM.JJJJ ; ce qui n'est ni l'un ni l'autre
+// reste tel quel (on ne fabrique pas une date).
+const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
 // n°115 : et la COUPE au salaire du 15.
@@ -127,7 +133,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     <div className="kf-saldozeile" data-anker="chefin-lohn-abzuege" data-id={l.id}>
       <b className="kf-saldozeile-n">{l.maName || l.maId}</b>
       <b className="kf-bew-b neg">{euro(l.betrag)}</b>
-      <span className="fns">{l.monat}</span>
+      <span className="fns">{anzeigeDatum(l.monat)}</span>
       <span className="fns">{l.grund}</span>
       <span className={"kf-chip " + chip.klasse}>{chip.ic} {tt(chip.label)}</span>
 
@@ -491,13 +497,13 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                     <td className="tnum fns" data-lbl={tt("Beantragt am")}>{tsLabel(a.createdAt)}</td>
                     <td className="tnum fns" data-lbl={tt("Genehmigt am")}>{a.entschiedenAm ? tsLabel(a.entschiedenAm) : a.status === "genehmigt" ? tsLabel(a.updatedAt) : "—"}</td>
                     <td className="tnum" data-lbl={tt("Abzug fällig (15.)")}>{st.faellig
-                      ? <b style={st.stufe === "ueberfaellig" ? { color: "#A2332F" } : undefined}>{st.faellig}</b>
+                      ? <b style={st.stufe === "ueberfaellig" ? { color: "#A2332F" } : undefined}>{anzeigeDatum(st.faellig)}</b>
                       : "—"}</td>
                     <td className="fns" data-lbl={tt("Grund")}>{a.grund || "—"}</td>
                     <td className="fns" data-lbl={tt("Entschieden von")}>{a.bearbeitetVon || "—"}</td>
                     <td data-lbl={tt("Status")}>
                       {a.status === "abgezogen"
-                        ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + a.abzugMonat : ""}</span>
+                        ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + anzeigeDatum(a.abzugMonat) : ""}</span>
                         : a.status === "abgelehnt" ? <span className="kf-chip rot">✕ {tt("abgelehnt")}</span>
                         : a.status === "genehmigt"
                           ? <>
@@ -595,7 +601,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                             ? <button className="btn-ghost sm" disabled={busyId === a.id}
                                 title={tt("Der Abzug wird zurückgenommen — die Schuld steht wieder offen.")}
                                 onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }} data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i}>
-                                ↩ {euro(z.betrag)}{z.monat ? " · " + z.monat : ""}</button>
+                                ↩ {euro(z.betrag)}{z.monat ? " · " + anzeigeDatum(z.monat) : ""}</button>
                             : <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
                                 {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
                                 <label className="lbl grow" style={{ minWidth: 0 }}>

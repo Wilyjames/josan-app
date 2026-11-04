@@ -75,6 +75,12 @@ export function normLohnKonfig(k) {
     nurBestaetigt: x.nurBestaetigt !== false,
     rundung,
     zielStundenWoche: Number.isFinite(+x.zielStundenWoche) && +x.zielStundenWoche > 0 ? +x.zielStundenWoche : 40,
+    // 04.11.2026 · AUD-D16-G5-010 — `bisTag` (AAAA-MM-JJ, heure de Berlin) : le
+    // dernier jour PAYABLE. Posé par les écrans (`heuteIso()`), jamais stocké :
+    // une Schicht postérieure n'a pas eu lieu, elle n'a ni Durchführung ni Ist
+    // (UEBERGABE §7 « une Schicht n'est payée que si Durchgeführt constaté ou
+    // Ist freigegeben »). Absent = pas de borne (calculs purs, bancs, imports).
+    ...(typeof x.bisTag === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.bisTag) ? { bisTag: x.bisTag } : {}),
   };
 }
 
@@ -179,6 +185,11 @@ export function zaehltMit(e, konfig, statusMap) {
   const w = (e && e.wirk) || statusWirkung(e && e.status);
   if (!w.lohn) return false;
   const K = normLohnKonfig(konfig);
+  // AUD-D16-G5-010 (04.11.2026) : mesuré au staging le 04.11, la Schicht du
+  // 06.11 entrait au Brutto (348,00 € + 23,20 € d'Aufstockung) et à la
+  // « voraussichtliche Auszahlung » — le Prüfassistent la dénonçait lui-même
+  // (« Schicht nach heute schon gezählt », hoch). Après `bisTag`, rien ne compte.
+  if (K.bisTag && e && e.date && (e.date instanceof Date ? isoDay(e.date) : String(e.date).slice(0, 10)) > K.bisTag) return false;
   // `bestandGeschuetzt` : la Schicht est antérieure au Stichtag — la porte de
   // la source (woche.js) l'a déjà laissée passer, et re-juger ici retirait de
   // la paie des heures que le Stichtag protège. Mesuré en production le 09.08 :

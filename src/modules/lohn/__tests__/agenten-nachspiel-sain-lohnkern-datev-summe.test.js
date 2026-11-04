@@ -244,13 +244,17 @@ describe("NACHSPIEL DATEV ①② · la journée de bureau, saisie et validée pa
     // (le Vormonat paraissait trop bas, et l'ecart annoncait un faux saut).
     // Ce qui est mesure ici ne change pas d'un iota : la porte du Lohn passe
     // par `kategorienAusDaten` et n'a AUCUNE source `buero`.
-    const debut = lb.indexOf("export function kategorienJeMaBauer(");
-    const carteLohn = lb.slice(debut, lb.indexOf("berechneLohnMonat({", debut));
+    // 04.11.2026 · AUD-D16-G5-012 : la carte vit dans lohn/lohnMonatQuelle.js (ré-exportée par LohnBereich).
+    expect(lb).toContain("export { kategorienJeMaBauer }");
+    const lq = readFileSync("src/modules/lohn/lohnMonatQuelle.js", "utf8");
+    const debut = lq.indexOf("export function kategorienJeMaBauer(");
+    const carteLohn = lq.slice(debut, lq.indexOf("export function lohnMonatArgumente(", debut));
     expect(carteLohn).toContain("kategorienAusDaten(");
     expect(carteLohn, "la porte du Lohn n'a pas de source Büro").not.toContain("buero");
     // ② la porte de l'écran legacy — même carte, même moteur.
-    const carteApp = app.slice(app.indexOf("const kats=kategorienAusDaten("));
-    expect(carteApp.slice(0, 300)).not.toContain("buero");
+    const carteApp = app.slice(app.indexOf("const lmq=useLohnMonatQuellen("));
+    expect(carteApp.slice(0, 600)).toContain("kategorienJeMaFuer:lmq.kategorienJeMaFuer");
+    expect(carteApp.slice(0, 600)).not.toContain("buero");
 
     // …et les quatre appelants qui, EUX, passent `buero` : tous documentaires.
     /** Les appels de `kategorienAusDaten` qui reçoivent une source `buero`.

@@ -151,6 +151,18 @@ export const schluesselKarteNormalisieren=(karte)=>{
 };
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
+// 04.11.2026 · AUD-D16-G5-004 — LE MÊME EURO, AVEC SON POINT DE MILLIERS.
+// Mesuré au Lohn-Monat (staging) : la KPI disait « 2.556,80 € », la ligne
+// Summe juste dessous « 2556,80 € » ; « 35203,92 € » à l'écart de clôture,
+// « Fixgehalt 3100,00 € » au Büro. `euroTausend` rend EXACTEMENT `euro` (même
+// arrondi `toFixed`, même signe, même « 0,00 € » pour l'illisible) et ne fait
+// que grouper les entiers par trois. `euro` lui-même reste tel quel : 101
+// fichiers de toute l'app le lisent et 23 bancs d'autres domaines figent sa
+// forme (format.test.js : « 1234,50 € ») — le changer d'un coup est une
+// décision de la maison entière (branche audit/vorschlag-d16-euro-tausend),
+// pas d'un lot Lohn. Les écrans Lohn passent par celui-ci. Jamais pour un
+// fichier CSV/DATEV : ceux-là ont leurs propres formats (lib/export/brand.js).
+export const euroTausend=(n)=>euro(n).replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."));
 // ============================================================
 //  20.08 · DÉFAUT n°286 — LE MODULE LN ARRONDISSAIT L'EURO À L'ENTIER.
 //
