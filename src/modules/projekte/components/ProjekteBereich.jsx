@@ -336,7 +336,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       // dit qu'on gardera la TRACE de l'acte, pas la Maßnahme.
       details: `${projektNachtraege.length} ${tt("Nachtrag/Nachträge")} · `
         + `${(projekt.baustellen || []).length} ${tt("zugeordnete Baustelle(n) bleiben bestehen")}\n\n`
-        + tt("Dieser Schritt ist unwiderruflich: das Projekt und seine Nachträge kommen nicht in den Papierkorb.") + "\n"
+        // AUD-D14-006 (04.11.2026) : le retrait est annoncé, le serveur dépose projet et Nachträge au Papierkorb (20261104070000).
+        + tt("Das Projekt und seine Nachträge kommen in den Papierkorb — Administrator und Geschäftsführung können sie wiederherstellen.") + "\n"
         + tt("Die Löschung wird im Verlauf protokolliert."),
       wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Testdaten") },
