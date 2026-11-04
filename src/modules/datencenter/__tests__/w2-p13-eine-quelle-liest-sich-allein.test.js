@@ -6,7 +6,7 @@
 //  relit tout, comme avant. Et le suivi (`state:dateien_status`) rafraîchit
 //  sa propre requête au lieu des seize sources.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
 import { QueryObserver } from "@tanstack/react-query";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -22,6 +22,15 @@ function zaehleLesungen(key) {
 }
 
 let ab = null;
+// AUD (04.11.2026) — le rouge du soir n'était PAS lié à l'heure (ni Stichtag,
+// ni minuit, ni `geplant`/`kette`) : la première lecture de `state:dokumente`
+// passe par `import("lib/dokument/listenLeser.js")`, dont la transformation à
+// froid par vite prenait ~1,1 s sur une machine chargée — au-delà du délai par
+// défaut (1 s) de `vi.waitFor` dans `zentrumOffen`. On chauffe ce module avant
+// le banc : la garantie reste entière (`dok.n` compte les LECTURES de
+// MEM["state:dokumente"], pas les imports), seul le temps de compilation sort
+// du chronomètre.
+beforeAll(async () => { await import("../../../lib/dokument/listenLeser.js"); }, 30000);
 beforeEach(() => {
   setDemo(true);
   Object.keys(MEM).forEach((k) => delete MEM[k]);
