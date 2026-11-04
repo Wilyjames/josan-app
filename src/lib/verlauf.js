@@ -429,7 +429,18 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   const eid = id || rid();
   const ets = ts || new Date().toISOString();
   const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets };
-  const kvLauf = () => logEreignisKv(e);
+  // ZUG5-KOLLISION (04.11.2026) : S1 (20261103180000/180290) ferme le journal au KV à la session qui ne le
+  // lit pas (MA : leseliste « state:eventlog* = zu » ; profils sans ansicht.verlauf : Lesematrix armée) —
+  // app_state_schreibbar suit app_state_lesbar, l'écriture KV est refusée (42501). Son entrée À ELLE n'est
+  // pas perdue pour autant ni le geste en échec : elle part à la porte de la table (verlauf_anhaengen, la
+  // table fait foi, jugée par domaine, idempotente par l'id). Tout autre refus, et un refus de la table : comme avant.
+  const kvLauf = () => logEreignisKv(e).catch(async (err) => {
+    if (!kvJournalVerweigert(err)) throw err;
+    const ev = eintragBauen(e);
+    try { await zurTabelle(ev); } catch { throw err; }
+    try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+    return ev;
+  });
   const zurTabelle = (ev) => tabelleAnhaengen(ev);
   const dualLauf = async () => {
     const ev = await kvLauf();
@@ -473,6 +484,12 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     return verlaufGemerkt(e, tabelleLauf(m === "tables"));
   }
   return verlaufGemerkt(e, wegFuer(modusJetzt));
+}
+
+/** ZUG5-KOLLISION : le KV du journal refuse CETTE session (droit, pas réseau ni collision). */
+function kvJournalVerweigert(err) {
+  const c = String((err && err.code) || (err && err.cause && err.cause.code) || "");
+  return c === "42501" || /row-level security/i.test(String((err && err.message) || ""));
 }
 
 /** perf-0311 : une lecture de la carte est lancée et rien n'est encore là (un module simulé sans cette porte = non). */

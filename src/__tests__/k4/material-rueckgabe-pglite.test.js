@@ -191,8 +191,12 @@ for (const MODUS of ["kv", "tables"]) describe(`K4-MATERIAL-RUECKGABE · MA-Mate
     // Glocke « Rückgabe fällig » : für Sh2 auf der Baustelle ist nur noch Doras Menge offen (vorher 6, jetzt 2)
     const offenSh2 = M.L.offeneRueckgaben(s.inventar, s.bewegungen, [], new Date(), s.rueckgaben).find((r) => r.artikelId === "art-sh2");
     expect(offenSh2 && offenSh2.menge, "Glocke : Bertas 4 Sh2 sind nicht mehr fällig").toBe(2);
+    // ZUG5 (04.11.2026) : S1 EIN (20261103180000 + 180290, banc s1-rls-fermer « ils n'écrivent plus le KV du journal ») —
+    // un profil sans ansicht.verlauf (material) ne lit plus state:eventlog ; son entrée part à la table (verlauf_anhaengen).
+    // Le Verlauf = KV ∪ table (verlaufTabelle.vereinigen) : l'entrée doit être dans l'un des deux.
     const ev = (await admin("select value from public.app_state where key = 'state:eventlog'"))[0];
-    expect(ev && JSON.parse(ev.value).some((e) => e && e.aktion === "rueckgabe_freigegeben" && e.ref === ganzId), "Verlauf").toBe(true);
+    const inTabelle = (await admin("select 1 from public.event_log where aktion = 'rueckgabe_freigegeben' and ref_text = $1", [ganzId])).length > 0;
+    expect(inTabelle || !!(ev && JSON.parse(ev.value).some((e) => e && e.aktion === "rueckgabe_freigegeben" && e.ref === ganzId)), "Verlauf").toBe(true);
   }, 180000);
 
   let teilId;

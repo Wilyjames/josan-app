@@ -43,6 +43,10 @@ beforeAll(async () => {
   await roh("insert into auth.users (id, email) values ($1, 'master@r33.test')", [MASTER]);
   await roh("insert into public.profiles (id, email, role, drole) values ($1, 'master@r33.test', 'disposition', 'master')", [MASTER]);
   await roh("insert into public.app_state (key, value, version) values ($1, $2, 1), ($3, '[1]', 1)", [GROSS, JSON.stringify(gross(0)), KLEIN]);
+  // ZUG5 (04.11.2026) : S1 E1 (20261103180000 + 180290 EIN, banc s1-rls-fermer « zz:unbekannt » : DROLES) — un profil
+  // Dispo, master compris, n'écrit plus une clé sans ligne de matrice / lacune / Ergänzung. Les deux clés du banc sont
+  // inventées : elles reçoivent leur ligne d'Ergänzung, comme une clé qu'un écran écrit (le banc mesure le tampon de lecture).
+  await roh("insert into public.app_state_schreibmatrix_ergaenzung (muster, recht, notiz) values ('state:p5a-*', 'config.write', 'banc r33') on conflict (muster) do nothing");
   G.sub = MASTER;
   const ls = new Map();
   vi.stubGlobal("localStorage", {
