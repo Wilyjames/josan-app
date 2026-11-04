@@ -278,6 +278,10 @@ export function belegNochNichtFaellig(anfrage, now = new Date()) {
 export function belegFehlt(anfrage, now = new Date()) {
   if (!anfrage || !anfrage.transaktion) return false;
   if (belegNochNichtFaellig(anfrage, now)) return false;
+  // AUD-D11-404 (04.11.2026) : « BELEG FEHLT SEIT 27 TAGEN » pour un versement de 0,00 € —
+  // sans argent parti (Freigabe à zéro voulue, n°108 Fahrgemeinschaft), aucun plein à justifier.
+  const gezahlt = anfrage.transaktion.betrag != null ? +anfrage.transaktion.betrag : anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : null;
+  if (gezahlt === 0) return false;   // un montant INCONNU n'est pas zéro : la chasse continue
   // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
   // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
   if (anfrage.belegVerlust || anfrage.fehlendesGeld || anfrage.rueckzahlungStatus === "offen" || anfrage.rueckzahlungStatus === "erledigt") return false; // 27.10.2026 (audit, défaut 4) : l'argent réclamé (Rückzahlung ouverte ou soldée) ou posé en fehlendes Geld clôt la chasse de la même façon
@@ -1077,6 +1081,43 @@ export function berichtAggregat(anfragen, periode = "woche") {
 export const GENEHMIGT_STATUS = ["angenommen", "ausgezahlt", "beleg_erhalten", "abgeschlossen"];
 export const istGenehmigt = (status) => GENEHMIGT_STATUS.includes(status);
 
+// ============================================================
+//  AUD-D11-401 (04.11.2026, S1) — UNE SCHICHT, UN TANKGELD.
+//  Mesuré sur staging : 3 × 1,48 € versés pour la MÊME Schicht du même
+//  Mitarbeiter, et quatre Schichten déjà payées (200–500 €) portaient une
+//  seconde Anfrage ouverte. `annehmen` contrôlait statut, Notiz, montant et
+//  mois — jamais « cette Schicht a-t-elle déjà son argent ? ».
+//  Rend l'AUTRE Anfrage déjà genehmigt pour (Mitarbeiter, schichtId), ou null.
+//  Une Besonderheit (schichtId absent) n'est jamais un doublon.
+// ============================================================
+export function schichtBereitsFreigegeben(anfragen = [], anfrage) {
+  const sid = anfrage && clean(anfrage.schichtId);
+  if (!sid) return null;
+  const wer = (x) => clean(x && (x.maId || x.name || x.maName)).toLowerCase();
+  const ich = wer(anfrage);
+  return (anfragen || []).find((x) => x && x.id !== anfrage.id && clean(x.schichtId) === sid
+    && wer(x) === ich && istGenehmigt(x.status)) || null;
+}
+// AUD-D11-409 (04.11.2026) — LE JOUR ET LE MOIS À L'ALLEMANDE. L'écran montrait
+// « Sonntag 04/10/26 » (barres obliques d'un `schichtInfo.datum` écrit dans une
+// autre locale), l'OCR « 2026-10-28 » brut, et « (2026-09) » côté MA.
+// « 2026-10-28 » → « 28.10.2026 » ; « 04/10/26 » → « 04.10.26 » ; le reste inchangé.
+export function datumDe(s) {
+  const t = String(s == null ? "" : s).trim();
+  const iso = t.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T)/);
+  if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
+  const sl = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+  if (sl) return `${sl[1].padStart(2, "0")}.${sl[2].padStart(2, "0")}.${sl[3]}`;
+  return t;
+}
+/** « 2026-09 » → « September 2026 » ; le reste inchangé. */
+export function monatDe(s) {
+  const m = String(s == null ? "" : s).trim().match(/^(\d{4})-(\d{2})$/);
+  if (!m || +m[2] < 1 || +m[2] > 12) return String(s == null ? "" : s);
+  return new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(+m[1], +m[2] - 1, 15)));
+}
+export const DOPPEL_FREIGABE_FEHLER = "Für diese Schicht wurde bereits Tankgeld freigegeben — eine zweite Freigabe braucht einen Grund";
+
 // ------------------------------------------------------------
 //  DEFAUT n267 — LE MOIS MAIGRISSAIT QUAND LES JUSTIFICATIFS RENTRAIENT.
 //
@@ -1304,7 +1345,11 @@ export function freigabeAbweichungen(anfragen) {
   const out = [];
   for (const a of anfragen || []) {
     if (!a || !GENEHMIGT_STATUS.includes(a.status)) continue;
-    const diff = freigabeAbweichung(a);
+    // AUD-D11-402 (04.11.2026) : un versement SANS Vorschlag (300 € mesurés) sortait de la
+    // liste — `freigabeAbweichung` rend null — et la « Summe Abweichung » perdait 300 €.
+    // Sans Vorschlag, l'écart EST le montant versé ; la ligne le dit (`ohneVorschlag`).
+    const ohneVorschlag = a.betragVorschlag == null && a.betragFreigegeben != null;
+    const diff = ohneVorschlag ? rund2(+a.betragFreigegeben || 0) : freigabeAbweichung(a);
     if (diff == null || Math.abs(diff) < 0.005) continue; // aucun écart
     out.push({
       id: a.id, name: a.name || a.maId,
@@ -1312,7 +1357,7 @@ export function freigabeAbweichungen(anfragen) {
         || (a.besonderheit ? ("⭐ " + (a.besonderheitGrund || "Besonderheit")) : (a.zielAdresse || "—")),
       vorschlag: +a.betragVorschlag || 0,
       freigegeben: +a.betragFreigegeben || 0,
-      differenz: diff,
+      differenz: diff, ohneVorschlag,
       notiz: a.bearbeitungNotiz || "",
       bearbeiter: a.bearbeiter || "",
       datum: (a.transaktion && a.transaktion.gesendetAm) || a.updatedAt || a.createdAt || null,

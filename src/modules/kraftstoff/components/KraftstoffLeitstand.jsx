@@ -112,7 +112,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         const personen = [...jePerson.entries()].map(([n, k]) => (k > 1 ? `${n} (${k})` : n));
         return (
           <div className="warn-gross" role="alert">
-            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Geld ist ausgezahlt:" : "Tankbelege FEHLEN — Geld ist ausgezahlt:")} {" "}
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):" : "Tankbelege FEHLEN — Tankgeld freigegeben (Auszahlung außerhalb der App):")} {" "}
             {personen.slice(0, 4).join(", ")}
             {personen.length > 4 ? " …" : ""}
             <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>

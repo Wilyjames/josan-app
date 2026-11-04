@@ -189,8 +189,8 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <div className="kf-vt">Σ {tt("Pauschale Besondere Fahrten")}</div>
       <div className="kf-vv">{euro(pausch.summe)}</div>
       <div className="kf-vh">
-        {pausch.anzahl
-          ? `${pausch.anzahl} ${tt("nicht zuordenbare Tankbelege")} — ${tt("verteilt auf")} ${pausch.anzahlBaustellen} ${tt("Baustellen")} = ${euro(pausch.proBaustelle)} ${tt("je Baustelle")}`
+        {/* AUD-D11-403 (04.11.2026) : « verteilt auf 285 Baustellen » — 285 sont des Kästen (Baustelle × Woche × Block), la base compte 108 Baustellen. Le texte dit ce que le calcul fait ; le dénominateur (Wortlaut 18.07 « sur TOUS les Baustellenkästen ») reste la règle écrite. */}{pausch.anzahl
+          ? `${pausch.anzahl} ${tt("nicht zuordenbare Tankbelege")} — ${tt("verteilt auf")} ${pausch.anzahlBaustellen} ${tt(pausch.anzahlBaustellen === 1 ? "Baustellenkasten" : "Baustellenkästen")} (${tt("Baustelle je Woche und Block")}) = ${euro(pausch.proBaustelle)} ${tt("je Kasten")}`
           : tt("Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar.")}
       </div>
     </div>

@@ -21,14 +21,14 @@
 //
 //  Props : celles d'un `input` (value/defaultValue, onChange, onBlur…), plus
 //  `nachkomma` (2), `geld` (deux décimales à l'affichage), `min`/`max`
-//  (bornes jugées, pas des attributs HTML), `onWert(n|null)`.
+//  (bornes jugées, pas des attributs HTML), `onWert(n|null)`, `onGueltig(bool)`.
 //  `type`, `step`, `inputMode` d'hier sont ignorés.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { zahlAnzeige, zahlEingabeLesen, zahlAusWert } from "../lib/zahlEingabe.js";
 
-export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlur, onWert, nachkomma = 2, geld = false,
+export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlur, onWert, onGueltig, nachkomma = 2, geld = false,
   min, max, className = "", ...rest }) {
   delete rest.type; delete rest.step; delete rest.inputMode;
   const opt = { nachkomma, min: min === "" || min == null ? null : Number(min), max: max === "" || max == null ? null : Number(max) };
@@ -52,6 +52,9 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
           const r = punkt(t);
           // « 7, » est une frappe en cours, pas une erreur : on ne crie pas, on n'émet pas.
           setFehler(r.p === null && !/[.,]$/.test(t.trim()) ? r.fehler : "");
+          // AUD-D11-406 : l'écran apprend qu'une frappe est HORS BORNES ou illisible (Speichern grisé),
+          // au lieu de garder sans le savoir le dernier préfixe lisible (« 100 » de « 1000 »).
+          if (onGueltig) onGueltig(r.p !== null);
           if (r.p !== null) { if (onChange) onChange(ereignis(e, r.p)); if (onWert) onWert(r.p === "" ? null : r.wert); }
         }}
         onBlur={(e) => {

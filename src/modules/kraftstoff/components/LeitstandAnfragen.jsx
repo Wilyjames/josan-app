@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
-  genehmigteDesMonats, korrekturBrauchtHand } from "../logic.js";
+  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
@@ -75,7 +75,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const offen = a.status === "eingereicht";
   // R3.4 · F1 — darf er überhaupt fahren ? Avertir, ne pas bloquer : libérer
   // malgré l'avertissement demande une courte note (`hinweisGrund`).
-  const hinweise = offen && fahrerDaten ? fahrerHinweise(a, { ...fahrerDaten, fahrzeuge }) : [];
+  const hinweise = offen && fahrerDaten ? fahrerHinweise(a, { ...fahrerDaten, fahrzeuge }) : []; const schonFrei = offen ? schichtBereitsFreigegeben(alleAnfragen, a) : null;   // AUD-D11-401 (04.11.2026) : cette Schicht a-t-elle déjà son Tankgeld ?
   const [hinweisGrund, setHinweisGrund] = useState("");
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
   // 02 h 40). `offen` commandait TOUT le bloc d'actions : un refus, une fois
@@ -123,7 +123,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     : (a.schichtInfo
       ? [a.schichtInfo.baustelle, tt(a.schichtInfo.tagLabel || ""), a.schichtInfo.datum]
         .filter(Boolean).join(" · ")
-      : tt("Schicht"));
+      : tt("Schicht")); const doppelGrundFragen = async () => { const d = await frage({ titel: tt("Für diese Schicht ist schon Tankgeld freigegeben"), text: `${wer} · ${schichtLabel} · ${tt("bereits")} ${euro((schonFrei && schonFrei.betragFreigegeben) ?? 0)}`, details: tt("Eine zweite Freigabe für dieselbe Schicht nur mit Grund — er steht mit deinem Namen im Verlauf."), gefahr: true, eingabe: { label: tt("Grund für die zweite Freigabe (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Trotzdem ein zweites Mal freigeben") }); return d && d.ok && clean(d.text) ? clean(d.text) : null; };   // AUD-D11-401 (04.11.2026)
 
   const tuAnnehmen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
     if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
@@ -131,7 +131,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
     if (ukFehlt) { toast && toast(tt(ukFehlt), "warn"); return; }
-    if (hinweise.length && !clean(hinweisGrund)) { toast && toast(tt("Trotz Hinweis freigeben: kurze Begründung ist Pflicht"), "warn"); return; }
+    if (hinweise.length && !clean(hinweisGrund)) { toast && toast(tt("Trotz Hinweis freigeben: kurze Begründung ist Pflicht"), "warn"); return; } let doppelGrund = null; if (schonFrei) { doppelGrund = await doppelGrundFragen(); if (!doppelGrund) return; }   // AUD-D11-401 (04.11.2026) : le motif d'une SECONDE Freigabe (ce n'est pas la Notiz redemandée)
     // La trace du contrôle voyage DANS la Notiz : elle entre au Verlauf avec
     // le nom de celui qui libère, par la porte qui existe déjà.
     const notizMitPruefung = hinweisNotiz(ukMussPruefen ? pruefungNotiz(ukErgebnis, notiz) : notiz, hinweise, hinweisGrund);   // R3.4 F1 : la note « trotz Hinweis » entre au Verlauf avec la Notiz
@@ -178,7 +178,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       setModus(null); setBusy(false);
     };
     try {
-      fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
+      fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung, doppelGrund,
         freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
     if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
@@ -321,7 +321,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       </div>
       <div className="kf-item-z">
         <span>{fahrzeugLabel(a, fahrzeuge)}</span>
-        {tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}
+        {tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}{schonFrei && <span className="kf-chip rot" data-anker="kraftstoff.schicht-schon-freigegeben">⚠ {tt("Schicht schon bezahlt")}: {euro(schonFrei.betragFreigegeben ?? 0)}</span>}
         {a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
           : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}

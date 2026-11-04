@@ -22,21 +22,24 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { kraftstoffRepository } from "../repository.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : « 2,5 » % restait 25
+import { FUELREQ_KEY } from "../repository.js"; import { stempel, nichtGesendet, NICHT_GESENDET_GERAET } from "../../../lib/nichtGesendet.js";   // AUD-D11-407
 
 export default function WegToleranzEinstellung({ regeln, drole, schreibRechte, wer, toast }) {
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
   const [wert, setWert] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [gueltig, setGueltig] = useState(true);   // AUD-D11-406 (04.11.2026)
   const jetzt = regeln && regeln.wegToleranzProzent != null ? regeln.wegToleranzProzent : null;
 
   const speichern = async () => {
     setBusy(true);
     try {
+      const vorher = stempel(FUELREQ_KEY);
       const r = await kraftstoffRepository.wegToleranzSpeichern({
         wegToleranzProzent: String(wert).trim() === "" ? jetzt : wert,
         akteur: wer, rolle: drole, schreibRechte });
       queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
-      toast && toast(r && r.unveraendert ? tt("Weg-Toleranz unverändert") : tt("Weg-Toleranz gespeichert"));
+      if (!(r && r.unveraendert) && nichtGesendet(FUELREQ_KEY, vorher)) toast && toast("⚠ " + tt("Weg-Toleranz") + ": " + tt(NICHT_GESENDET_GERAET), "warn");
+      else toast && toast(r && r.unveraendert ? tt("Weg-Toleranz unverändert") : tt("Weg-Toleranz gespeichert"));
       setWert("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -53,12 +56,12 @@ export default function WegToleranzEinstellung({ regeln, drole, schreibRechte, w
         {/* REVUE DU 24.10 (relève KW44) : la porte arrondit au DIXIÈME
             (`Math.round(wert * 10) / 10`) et son refus annonce « 0 et 100 » ;
             `step="1"` mettait 2,5 % hors d'atteinte depuis cet écran. */}
-        <ZahlFeld id="kf-einst-weg-toleranz-feld" className="inp kf-einst-toleranz-feld" min="0" max="100" nachkomma={1}
+        <ZahlFeld id="kf-einst-weg-toleranz-feld" className="inp kf-einst-toleranz-feld" min="0" max="100" nachkomma={1} onGueltig={setGueltig}
           inputMode="decimal" disabled={!darf || busy} value={wert}
           placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>
         <button type="button" className="btn-ghost sm" data-anker="kraftstoff.einstellungen-weg-toleranz-speichern"
-          disabled={!darf || busy || !String(wert).trim()} onClick={speichern}
+          disabled={!darf || busy || !String(wert).trim() || !gueltig} onClick={speichern}
           title={!darf ? tt("Keine Berechtigung") : busy ? tt("Wird geladen …") : !String(wert).trim() ? tt("Nicht verfügbar") : ""}>{tt("Speichern")}</button>
       </div>
       <div className="fns">

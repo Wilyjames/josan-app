@@ -86,7 +86,7 @@ describe("AUD-D11-304 / 305 · les compteurs disent ce qu'ils comptent", () => {
   it("l'alerte Tankbeleg regroupe par personne et accorde le nombre", () => {
     const s = readFileSync(join(__dirname, "../../modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "utf8");
     expect(s).not.toContain("Tankbeleg(e) FEHLEN");
-    expect(s).toContain("Tankbeleg FEHLT — Geld ist ausgezahlt:");
+    expect(s).toContain("Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):"); // AUD-D11-408 : la phrase ne prétend plus un versement que l'app ne voit pas
     expect(s).toMatch(/jePerson\.set\(n, \(jePerson\.get\(n\) \|\| 0\) \+ 1\)/);
   });
 });

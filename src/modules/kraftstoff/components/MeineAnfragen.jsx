@@ -16,7 +16,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from "../logic.js";
+import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from "../logic.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
@@ -429,7 +429,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       {(lohnabzuege || []).map((l) => (
         <div key={l.id} className={"kf-abzug " + (l.status === "bestaetigt" ? "ok" : "warn")}>
           {l.status === "bestaetigt"
-            ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({l.monat})
+            ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({monatDe(l.monat)})
               {l.bestaetigtVon ? <span className="kf-bew-n"> — {tt("bestätigt von")} {l.bestaetigtVon}</span> : null}
               {l.bestaetigtAm ? <span className="kf-bew-d"> {tsLabel(l.bestaetigtAm)}</span> : null}</>
             : l.status === "abgelehnt"
@@ -439,7 +439,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             ? <>↩ <b>{euro(l.betrag)}</b> — {tt("Storno")}: {l.stornoGrund || l.grund}
               {l.storniertVon ? <span className="kf-bew-n"> — {l.storniertVon}</span> : null}
               {l.storniertAm ? <span className="kf-bew-d"> {tsLabel(l.storniertAm)}</span> : null}</>
-            : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({l.monat}) — {tt("die Lohnbuchhaltung prüft noch.")}
+            : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({monatDe(l.monat)}) — {tt("die Lohnbuchhaltung prüft noch.")}
               {l.grund ? <span className="kf-bew-n"> {l.grund}</span> : null}</>}
         </div>
       ))}

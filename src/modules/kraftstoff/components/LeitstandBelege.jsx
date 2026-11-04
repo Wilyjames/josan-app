@@ -9,7 +9,7 @@
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
-import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
+import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
 import { doppelSignal } from "../doppelbeleg.js";
 import DateiLink from "./DateiLink.jsx";
@@ -99,7 +99,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
       const r = await belegPruefen({ belegId: b.id, ...args, ...recht });
       toast && toast(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}`
         + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : ""));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
 
@@ -130,7 +130,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
            saisie du Mitarbeiter fait foi. */}
       {luecken.dateien.length > 0 && (
         <span className="kf-ocr warn">
-          ⚠️ {luecken.dateien.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}
+          ⚠️ {luecken.dateien.length} {tt(luecken.dateien.length === 1 ? "Datei ohne lesbaren Betrag" : "Dateien ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}
           {": "}{luecken.dateien
             .map((d) => d.datei + (d.ticket ? "" : ` (${tt("nichts erkannt")})`)).join(" · ")}
         </span>)}
@@ -177,7 +177,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
         <div className="fns" style={{ marginTop: 4 }}>
           {b.ocrTickets.map((t, i) => (
             <div key={i}>🎫 {t.datei}{t.seite ? ` · S.${t.seite}` : ""} — {[
-              t.betrag != null && euro(t.betrag), t.datum, t.station, t.kraftstoff,
+              t.betrag != null && euro(t.betrag), datumDe(t.datum), t.station, t.kraftstoff,
               t.menge != null && `${String(t.menge).replace(".", ",")} L`,
               t.ticketNr && `Nr. ${t.ticketNr}`, t.fahrzeug, t.waehrung,
             ].filter(Boolean).join(" · ") || tt("nichts erkannt")}
@@ -257,7 +257,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         akteur: wer || "Kraftstoff", rolle: drole });
       setVerlustAn(false); setVerlustGrund("");
       toast && toast("🚫 " + tt("Belegverlust erfasst — die Beleg-Verfolgung ist beendet."));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
   const erinnere = async () => {
@@ -272,7 +272,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       // pendant que le bouton, à trois centimètres, disait « 1× erinnert ».
       // Deux compteurs pour la même chose, deux nombres différents.
       toast && toast(`🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`);
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
 
@@ -288,7 +288,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         <span className="kf-item-g" style={{ margin: 0 }} data-beleg-schicht={schichtAngabe.art}>
           {schichtAngabe.art === "schicht"
             ? "🛠 " + [schichtAngabe.baustelle,
-                [schichtAngabe.tagLabel ? tt(schichtAngabe.tagLabel) : "", schichtAngabe.datum || ""].filter(Boolean).join(" "),
+                [schichtAngabe.tagLabel ? tt(schichtAngabe.tagLabel) : "", datumDe(schichtAngabe.datum || "")].filter(Boolean).join(" "),
                 schichtAngabe.uhrzeit].filter(Boolean).join(" · ")
             : schichtAngabe.art === "schicht_ohne_angaben"
               ? "🛠 " + tt("Schicht") + " · " + tt("Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert")
@@ -408,7 +408,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
 
 const PHASEN_UI = [
   ["eingereicht", "⏳", "NOCH NICHT FREIGEGEBEN"],
-  ["freigegeben", "🧾", "FREIGEGEBEN — BELEG FEHLT"],
+  ["freigegeben", "🧾", "FREIGEGEBEN — BELEG NOCH NICHT DA"],   // AUD-D11-404 (04.11.2026) : la section contient aussi les Schichten à venir et les Freigaben à 0 € ; « fehlt » se dit au badge rouge (`belegFehlt`), comme au bandeau
   ["beleg_erhalten", "🔍", "BELEG ERHALTEN — PRÜFUNG"],
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
@@ -550,10 +550,10 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                       ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</span>}
                   {z.verworfen > 0 &&
                     <span className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.")}>
-                      ⚠ {z.verworfen} {tt("Abschnitt(e) verworfen — km-Stand prüfen")}</span>}
+                      ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</span>}
                   <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
                     {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
-                  <span className="kf-bew-d">{z.messungen} {tt("Messung(en)")}</span>
+                  <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}</span>
                 </div>
               );
             })}

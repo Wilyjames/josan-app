@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -1201,7 +1201,7 @@ const kv = {
    *  le gestionnaire (les DEUX montants restent stockés), transaction +
    *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
   async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null,
-                   rolle = null, schreibRechte = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {
+                   rolle = null, schreibRechte = null, geschrieben: geschriebenArg = null, doppelGrund = null }, { geschrieben = geschriebenArg } = {}) {
     // S71 (05.09.2026) — le droit AVANT le magasin : un rôle à qui la maison
     // vient de retirer `kraftstoff` ne libère plus rien, sur sa session vivante.
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
@@ -1211,6 +1211,12 @@ const kv = {
     if (!a) throw new Error("Anfrage nicht gefunden");
     if (a.status !== "eingereicht") throw new Error("Anfrage bereits bearbeitet (Status " + a.status + ")");
     if (!clean(notiz)) throw new Error("Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)");
+    // AUD-D11-401 (04.11.2026) : une Schicht déjà payée ne se paie pas une seconde fois
+    // en silence — la seconde Freigabe exige un motif, qui entre dans la Notiz (Verlauf).
+    const schonFrei = schichtBereitsFreigegeben(S.anfragen, a);
+    if (schonFrei && !clean(doppelGrund))
+      throw new Error(`${DOPPEL_FREIGABE_FEHLER} (${rund2(schonFrei.betragFreigegeben ?? 0).toFixed(2).replace(".", ",")} €)`);
+    if (schonFrei) notiz = `${clean(notiz)} · Zweite Freigabe für dieselbe Schicht: ${clean(doppelGrund)}`;
     // 03.09.2026 · R15/A7 — « FEHLT » NE TOMBAIT PAS DANS SA PROPRE GARDE.
     // `rund2(null)` vaut 0 et `0 >= 0` passe : un montant ABSENT (formulaire
     // coupé, rejeu d'outbox tronqué, appel hors écran) devenait une Freigabe
