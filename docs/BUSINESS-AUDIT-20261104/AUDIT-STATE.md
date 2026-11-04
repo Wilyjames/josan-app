@@ -18,3 +18,9 @@
 - Disque plein (création de worktree impossible) : 3 worktrees de lots livrés (S1, B2, C) + g6-wt supprimés (branches poussées, vérifié) → 15 Go libres.
 - Audit terminé : G5 (25 constats : S1 4 · S2 5 · S3 10 · S4 6), G6 (36 : S1 3 · S2 8 · S3 15 · S4 10). En cours : G1, G2, G3, G4.
 - Phase 6 lancée : audit/lot-d16-lohn (jeton App.jsx), audit/lot-d20-ma, audit/lot-backend-g6. En attente de la collision : lot serveur « fuite MA app_state » (G5 S1 n°1, prolonge S1).
+
+## Point 03:35 Berlin
+- Audit terminé : G1 35 · G2 37 · G3 24 · G4 52 · G5 25 · G6 36 = **209 constats** (G3b LN + Kraftstoff restant en cours).
+- Disque : saturé deux fois. Worktrees allégés par sparse-checkout (sans docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-*.json 1,3 Go ni docs/handbuch/bilder) : 2,4 → 1,1 Go chacun. 8,3 Go libres.
+- Lots de correction en cours (8) : d16-lohn (jeton App.jsx zone Lohn), d20-ma, backend-g6, g3, g1 (seul sur admin-accounts), g4a, g4b, g2 (App.jsx zones 6436/6445/13553/20585, ligne-neutre). + fix/zug5-kollision, lot/g2-spiegel.
+- Pour la coordination : 72 notifications et state:eventlog_archiv* datées du 26.11.2026 sur staging (écrivain en temps décalé, à identifier).
