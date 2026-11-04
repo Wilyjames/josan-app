@@ -113,6 +113,8 @@ export const NK_REFUS = {
   ohne_nachweis: "Ohne Nachweis: eine geprüfte Wirksamkeit ohne Beleg ist eine Behauptung.",
   wirksamkeit_offen: "Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts.",
   wirksamkeit_fehlgeschlagen: "Die geprüfte Maßnahme war nicht wirksam: das Dossier bleibt offen, bis eine neue Maßnahme wirkt.",
+  // AUD-D15-002 (04.11.2026) : R13 exige les six étapes (concept DB, Erklärung M6/M7) — la clôture les attend, ou une Ausnahme motivée.
+  schritte_offen: "Es fehlen Schritte des Dossiers (Bewertung, Sofortmaßnahme oder die fünf Warum): geschlossen wird erst, wenn sie festgehalten sind — oder mit begründeter Ausnahme.",
   schon_geschlossen: "Dieses Dossier ist bereits geschlossen.",
   ohne_grund: "Ohne Grund: warum wird das Dossier wieder geöffnet?",
   // S040-2 (BUGS-947) : `wirksamkeitPruefen` rendait `ohne_wesentlich` quand
@@ -268,6 +270,13 @@ export function nkStatus(n) {
 /** Les étapes de R13 qui manquent encore, nommées. L'écran les montre, et le
  *  bordereau du Nachweis-Paket les reprend : un dossier à moitié rempli ne se
  *  lit pas comme un dossier traité. */
+/** AUD-D15-002 (04.11.2026) : les étapes R13 que la clôture attend — celles de
+ *  nkFehlendeSchritte AVANT les mesures (Bewertung, Sofortmaßnahme, les cinq Warum). */
+const NK_VOR_ABSCHLUSS = ["bewertung", "sofortmassnahme", "ursache", "ursache_unvollstaendig"];
+export function nkSchritteVorAbschluss(n) {
+  return nkFehlendeSchritte(n).filter((k) => NK_VOR_ABSCHLUSS.includes(k));
+}
+
 export function nkFehlendeSchritte(n) {
   const fehlt = [];
   if (!n || typeof n !== "object") return fehlt;
@@ -493,12 +502,16 @@ export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm", "einsat
  *  lui-même, et le lecteur voit le dossier dont on lui parle. */
 export const NK_ZIEL_VIEW = "abweichungen";
 
+// AUD-D15-008 (04.11.2026) — UN GESTE, TROIS LOTS DE CLOCHES : une
+// `sende` par destinataire, en série (glocke_unveraendert_lesen + glocke_senden
+// chacune, 4,2–4,5 s par geste). Un seul lot (`sendeAlle`) : mêmes avis, mêmes
+// ids, un aller-retour. Un refus du lot reste un avertissement, jamais un échec du geste.
 async function melde(n, rolle) {
-  for (const an of NK_MELDEN_AN) {
-    if (an === rolle) continue;
-    try { await notificationsRepository.sende({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }); }
-    catch (e) { console.warn("[nichtkonformitaet] notification", e); }
-  }
+  const lot = NK_MELDEN_AN.filter((an) => an !== rolle)
+    .map((an) => ({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }));
+  if (!lot.length) return;
+  try { await notificationsRepository.sendeAlle(lot); }
+  catch (e) { console.warn("[nichtkonformitaet] notification", e); }
 }
 
 const _nkRoh = {
@@ -997,7 +1010,7 @@ const _nkRoh = {
 
   /** LA CLÔTURE. Refusée tant que l'efficacité n'est pas vérifiée ET
    *  confirmée : c'est le point que la lettre de la DB regarde. */
-  async schliessen({ id, text = "", von = null, drole = null, jetzt = null } = {}) {
+  async schliessen({ id, text = "", ausnahme = "", von = null, drole = null, jetzt = null } = {}) {
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
       // R10 : une verification perimee (une mesure declaree faite APRES un NON)
@@ -1005,9 +1018,20 @@ const _nkRoh = {
       //  dit avec le mot juste (« offen », non « fehlgeschlagen »).
       if (!n.wirksamkeit || nkWirksamkeitVeraltet(n)) return { refus: nkRefus("wirksamkeit_offen").refus };
       if (n.wirksamkeit.wirksam !== true) return { refus: nkRefus("wirksamkeit_fehlgeschlagen").refus };
+      // AUD-D15-002 (04.11.2026) — LE DOSSIER SE FERMAIT MALGRÉ « Sofortmaßnahme
+      //  fehlt / Ursachenanalyse unvollständig » : seule la Wirksamkeit était
+      //  lue. R13 (concept DB, en-tête de ce fichier) : « les six étapes, sinon
+      //  il ne vaut rien ». Les étapes que l'écran déclare manquantes
+      //  (nkFehlendeSchritte, NK_FEHLT_WORT) bloquent la clôture ; une
+      //  Ausnahme MOTIVÉE la permet et se trace (l'humain décide, son choix
+      //  se lit dans le dossier et le Verlauf).
+      const offen = nkSchritteVorAbschluss(n);
+      if (offen.length && !txt(ausnahme)) return { refus: nkRefus("schritte_offen", { fehlt: offen }).refus };
+      const ausn = offen.length ? { fehlt: offen, grund: txt(ausnahme) } : null;
       return {
-        neu: { ...n, abschluss: { am, von: person, text: txt(text) || null } },
-        spur: { aktion: "nichtkonformitaet_geschlossen", vorher: "offen", nachher: "geschlossen", grund: txt(text) || null },
+        neu: { ...n, abschluss: { am, von: person, text: txt(text) || null, ...(ausn ? { ausnahme: ausn } : {}) } },
+        spur: { aktion: "nichtkonformitaet_geschlossen", vorher: "offen", nachher: "geschlossen", grund: txt(text) || null,
+          ...(ausn ? { details: { ausnahme: ausn } } : {}) },
         art: "geschlossen", rolleDesAktes: rolle,
       };
     });

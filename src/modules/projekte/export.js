@@ -7,6 +7,7 @@
 import { tt } from "../../i18n.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { exEuro, exZahl, dateiName } from "../../lib/export/brand.js";
+import { NACHTRAG_STATUS_WORT } from "./nachtrag.js";
 
 const oder = (x) => (x && String(x).trim()) || "—";
 // R34 (27.10.2026) : un document remis au Kunde parle allemand — « 01.10.2026 »
@@ -27,7 +28,8 @@ export function nachtragDokument({ projekt, nachtrag }) {
       ...(p.sap ? [["SAP-Nr.", p.sap]] : []),
       [tt("A-Nummern"), oder((p.anrs || []).join(", "))],
       [tt("Zeitraum"), `${tagDe(p.zeitraum && p.zeitraum.von)} – ${tagDe(p.zeitraum && p.zeitraum.bis)}`],
-      [tt("Status"), oder(n.status)],
+      // AUD-D14-008 (04.11.2026) : « Status: eingereicht » — la clé technique ; le PDF client dit le mot.
+      [tt("Status"), NACHTRAG_STATUS_WORT[n.status] ? tt(NACHTRAG_STATUS_WORT[n.status]) : oder(n.status)],
     ],
     dateiname: dateiName("Nachtrag", "pdf", `${oder(p.pnr)}-${n.nr || ""}`),
     bloecke: [
@@ -45,7 +47,10 @@ export function nachtragDokument({ projekt, nachtrag }) {
         summe: [tt("Summe"), "", "", exEuro(n.betrag || 0)],
       }),
       textBlock((tt("Begründung") + ": " + oder(n.begruendung)), "hinweis"),
-      textBlock(tt("Automatisch erkannt und von Hand geprüft — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos."), "hinweis"),
+      // AUD-D14-008 : « automatisch erkannt » n'est vrai que pour un candidat de la machine (typ ≠ frei).
+      textBlock(n.typ === "frei" || !n.typ
+        ? tt("Von Hand erfasst — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos.")
+        : tt("Automatisch erkannt und von Hand geprüft — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos."), "hinweis"),
     ],
   });
 }

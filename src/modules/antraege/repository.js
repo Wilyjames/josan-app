@@ -1614,7 +1614,7 @@ const kv = {
     // tard, doit lire de QUEL pointage il s'agit — un « −5, à décider » sans
     // chantier ni date ne se tranche pas, il se reporte. Best-effort inchangé :
     // une note muette n'annule pas un pointage déjà écrit.
-    if (mitarbeiterId && p.stufe !== "zu_frueh") {   // AUD-D07-G2-009 : trop tôt n'est pas « pünktlich +1 »
+    if (mitarbeiterId && p.stufe !== "zu_frueh" && p.stufe !== "andere_schicht") {   // AUD-D07-G2-009 : trop tôt n'est pas « pünktlich +1 » ; AUD-D15-006 : un pointage d'un autre jour ne propose aucun Notenpunkt
       try {
         await notationRepository.puenktlichkeitBuchen({
           mitarbeiterId, minutenVerspaetung: p.minuten, refId: neu.id,
@@ -1713,7 +1713,7 @@ const kv = {
       try {
         const r = await notationRepository.puenktlichkeitStornieren(checkinId);
         punkteZurueck = (r && r.punkte) || 0;
-        await notationRepository.puenktlichkeitBuchen({
+        if (p.stufe !== "andere_schicht" && p.stufe !== "zu_frueh") await notationRepository.puenktlichkeitBuchen({   // AUD-D15-006 (+ AUD-D07-G2-009 à la correction)
           mitarbeiterId: c.mitarbeiterId, minutenVerspaetung: p.minuten, refId: checkinId,
           baustelle: c.baustelle, am: neuIso,
         });

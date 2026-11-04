@@ -435,19 +435,30 @@ const _projekteRepositoryRoh = {
       // tout fait — projet ET avenants ; le second n'a rien à ajouter.
       if (!p) { schonWeg = true; return; }
       titel = p.titel || p.pnr || id;
-      await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id));
+      // AUD-D14-006 (04.11.2026) — LE PROJET ET SES AVENANTS PARTAIENT SANS
+      // PAPIERKORB : un Nachtrag genehmigt/abgerechnet, sa somme, ne revenaient
+      // plus. Le retrait est désormais ANNONCÉ (Listen-Wache, migration
+      // 20261104070000) : le serveur dépose le projet et chaque Nachtrag au
+      // Papierkorb (trg_93), d'où master/chefin les rendent. n°126 tient
+      // toujours : ils quittent la liste vive avec leur projet.
+      await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id), { entfernen: [id], grund: clean(grund) });
     });
     if (schonWeg) return;
     let weg = 0;
+    const entschieden = [];
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
       const bleiben = alle.filter((n) => !n || n.projektId !== id);
+      const ids = alle.filter((n) => n && n.projektId === id).map((n) => n.id).filter(Boolean);
+      for (const n of alle) if (n && n.projektId === id && ["genehmigt", "abgerechnet"].includes(n.status))
+        entschieden.push({ nr: n.nr, status: n.status, betrag: n.betrag });
       weg = alle.length - bleiben.length;
-      if (weg) await sSet(NACHTRAG_KEY, bleiben);
+      if (weg) await sSet(NACHTRAG_KEY, bleiben, { entfernen: ids, grund: clean(grund) });
     });
+    // AUD-D14-006 : le Verlauf nomme les avenants DÉCIDÉS qui partent (nr, statut, somme), plus seulement leur nombre.
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
-      details: { nachtraege: weg } });
+      details: { nachtraege: weg, entschieden, papierkorb: true } });
     invalidiere();
   },
 
@@ -667,6 +678,10 @@ const _projekteRepositoryRoh = {
     // du Statistiker (§9.4). Il n'allait qu'a la GF. Et `nachtrag_abrechenbar`
     // n'allait qu'au LN-Management, alors que c'est le Projektmanager qui suit
     // le cycle de SON Nachtrag jusqu'au bout.
+    // AUD-D14-010 (04.11.2026) : les cloches d'un pas partent en UN lot (`sendeAlle`) —
+    // une `sende` par destinataire faisait 2× glocke_unveraendert_lesen + 2× glocke_senden.
+    const glocken = [];
+    const melde = (g) => glocken.push(g);
     if (status === "eingereicht")
       for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",
@@ -688,6 +703,7 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
+    if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {});
     invalidiere();
     return n;
   },

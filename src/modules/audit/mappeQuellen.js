@@ -197,6 +197,8 @@ export function mitMessHinweisen(befunde, gemessen = {}) {
   return out;
 }
 
+/** AUD-D15-009 : semaines lues en parallèle, au plus six à la fois (le navigateur en tient six par hôte). */
+export const MAPPE_PARALLEL = 6;
 /** Le chargeur des sources — LECTURE SEULE (`sGet`, `readWeek`), une source
  *  illisible rend `null` et son maillon reste « nicht gemessen ». */
 export async function mappeQuellenLaden() {
@@ -207,17 +209,27 @@ export async function mappeQuellenLaden() {
   const { KONTROLLE_KEY } = await import("../durchfuehrung/kontrolle.js");
   const { NK_KEY } = await import("../../lib/audit/nichtkonformitaeten.js");
   const sicher = async (fn) => { try { return await fn(); } catch { return null; } };
-  const weeks = await sicher(async () => {
+  // AUD-D15-009 (04.11.2026) — LA MAPPE S'OUVRAIT EN 8,5 s (34 requêtes) : les
+  // semaines se lisaient UNE PAR UNE (`for … await readWeek`), et les quatre
+  // magasins attendaient la dernière semaine pour partir. Les semaines se lisent
+  // par lots de MAPPE_PARALLEL (l'ordre de la liste reste celui de listWeeks),
+  // et les magasins partent en même temps qu'elles. Mêmes lectures, même résultat.
+  const wochenLaden = sicher(async () => {
     const tags = await planungRepository.listWeeks();
     if (!Array.isArray(tags)) return null;
-    const out = [];
-    for (const tag of tags) {
-      const w = await sicher(() => planungRepository.readWeek(tag, { basis: false }));
-      if (w) out.push(w);
-    }
-    return out;
+    const out = new Array(tags.length).fill(null);
+    let i = 0;
+    const arbeiter = async () => {
+      while (i < tags.length) {
+        const k = i++;
+        out[k] = await sicher(() => planungRepository.readWeek(tags[k], { basis: false }));
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
+    return out.filter(Boolean);
   });
-  const [lnState, durchfuehrung, elkontrolle, nks] = await Promise.all([
+  const [weeks, lnState, durchfuehrung, elkontrolle, nks] = await Promise.all([
+    wochenLaden,
     sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
     sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
   ]);

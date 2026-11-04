@@ -29,5 +29,9 @@ export const ROLLEN_WORTE = new Set(Object.values(DROLE_LABEL).map((l) => String
 export function werWort(v) {
   const s = String(v == null ? "" : v).trim();
   if (!s) return "—";
+  // AUD-D18-002 (04.11.2026) : « p-rolle-fuhrpark@josan-test.invalid » dans la colonne « Von » —
+  // l'adresse du COMPTE n'est pas un nom (minimisation DSGVO) ; aucun annuaire de noms n'est
+  // lu ici : la colonne dit « Konto », la personne se lit à la fiche du compte.
+  if (/^[^\s@]+@[^\s@]+$/.test(s)) return tt("Konto");
   return ROLLEN_WORTE.has(s) ? tt(s) : s;
 }

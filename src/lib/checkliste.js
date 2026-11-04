@@ -134,6 +134,11 @@ export const CHECKLISTE_VORLAGE = "baustellen-checkliste";
 /** La version SUIVIE, et elle est dite : le PDF vierge, pas le DOCX. */
 export const CHECKLISTE_VORLAGE_VERSION = "V1.0 · TEMPLATE_LEER";
 export const CHECKLISTE_QUELLE = "Josan_Baustellen_Checkliste_TEMPLATE_LEER.pdf";
+/** AUD-D18-005 (04.11.2026) : l'écran disait « Vorlage V1.0 · TEMPLATE_LEER » — le nom
+ *  interne du fichier source. La référence du formulaire, elle, est imprimée sur l'original
+ *  (dokument/original/checkliste.js) : c'est elle que l'écran montre ; la source passe en info-bulle. */
+export const CHECKLISTE_FORMULAR_NR = "JOS-QM-CL-BAU-001";
+export const checklisteVorlageAnzeige = () => `${CHECKLISTE_FORMULAR_NR} ${String(CHECKLISTE_VORLAGE_VERSION).split(" · ")[0]}`;
 /** Le conflit de version, écrit une fois et montré par l'écran — il ne se
  *  tait pas, et il ne se tranche pas ici (D3 §6, point 8). */
 export const CHECKLISTE_VERSIONSKONFLIKT =

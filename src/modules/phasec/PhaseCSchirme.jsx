@@ -975,7 +975,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         /* Le numéro d'AKTE, quand le registre en connaît un — et `null`
            quand il n'en connaît pas. Jamais un numéro fabriqué : le
            formulaire imprimerait un dossier qui n'existe pas. */
-        akte={kontrollAkte}
+        akte={kontrollAkte ? kontrollAkte.nummer : null} /* AUD-D15-010 (04.11.2026) : le NUMÉRO — l'objet de l'Aktenregister s'écrivait « [object Object] » dans l'en-tête et dans `akte` du bogen */
         dokumente={alleDok} akteur={akteur} darfSchreiben={kannSchreiben} darfVorbereiten={kannKontrolleVorbereiten}
         /* ============================================================
            30.09.2026 · P5 (clauses 236 et 248 ; Nachtrag de P2, point 1) —

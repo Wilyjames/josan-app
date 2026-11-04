@@ -540,7 +540,7 @@ export function kontrolleVorbereiten({
   };
 
   // ---- l'en-tête de la maison ----
-  const akteNr = clean(akte);
+  const akteNr = clean(akte && typeof akte === "object" ? akte.nummer : akte);   // AUD-D15-010 (04.11.2026) : un objet de l'Aktenregister ne devient plus « [object Object] »
   if (akteNr) felder.akte = feldWert(akteNr, "plan", "Aktenregister");
   felder.umfang = feldWert(
     umfang === UMFANG_SCHICHT ? UMFANG_WORT.schicht : `${UMFANG_WORT.besuch} (${tg.length})`,
