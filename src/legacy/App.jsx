@@ -7895,7 +7895,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // W5 (clause 241 ④) : `funktion` vient du FILTRE du panneau quand il est
   // posé, de la première fonction ouverte sinon. Sans cela le filtre ne
   // toucherait que les cartes et pas le classement (⑦ du rapport W4).
-  const befundJeRender=new Map();const befundFor=(bi,d,bAddr,fnFest="")=>{const fn=clean(fnFest)||clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d);/* AUD-D06-G2-006 : l'Ersatz cherche pour la Funktion de la ligne absente */const k=`${d}|${fn}|${clean(bAddr)}`;if(!befundJeRender.has(k))befundJeRender.set(k,kandidatenBefund(week,d,   // 27.10.2026 : un calcul par (jour, fonction, adresse) et par rendu — l'en-tête du jour et le Kasten ouvert le demandaient chacun
+  const sakraAbgesagtZeile=(bi,pi,d)=>{const pd=week&&week.blocks[bi]&&week.blocks[bi].pers[pi]&&week.blocks[bi].pers[pi].perDay[d];return !!(pd&&isSakraFn(pd.funktion)&&effektiveZelle(pd).name&&(best.statusVon({id:`${week.tag}_${bi}_${d}_${pi}`})||{}).st==="abgelehnt");};/* AUD-D07-G2-003 (04.11.2026) : le Sakra de la ligne a refusé sa Schicht (conf2) */const befundJeRender=new Map();const befundFor=(bi,d,bAddr,fnFest="")=>{const fn=clean(fnFest)||clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d);/* AUD-D06-G2-006 : l'Ersatz cherche pour la Funktion de la ligne absente */const k=`${d}|${fn}|${clean(bAddr)}`;if(!befundJeRender.has(k))befundJeRender.set(k,kandidatenBefund(week,d,   // 27.10.2026 : un calcul par (jour, fonction, adresse) et par rendu — l'en-tête du jour et le Kasten ouvert le demandaient chacun
     assistCtx(dayDate(week.monday,d)),{funktion:fn,adresse:bAddr,gewichte}));return befundJeRender.get(k);};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — LE STYLE DE LA MAISON, MÉMOÏSÉ.
@@ -10371,7 +10371,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             const team=b.pers.filter(p=>{const pd=p.perDay[d];return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
             // n°341 : un Sakra malade ne tient plus le poste — `teamHatSakra`
             // consulte les absences, que cette fonction connaît déjà (`abs`).
-            const hatSakra=teamHatSakra(team,d,{abs,datum:dd});
+            const hatSakra=teamHatSakra(team.filter(p=>!sakraAbgesagtZeile(bi,b.pers.indexOf(p),d)),d,{abs,datum:dd});/* AUD-D07-G2-003 : un Sakra qui a refusé ne tient pas le poste */
             const autos=team.filter(p=>isX(p.perDay[d].auto)).length;const besetzt=team.filter(p=>!zeileUnvollstaendig(p.perDay[d])).length;   // r35 B3 : une ligne sans nom ne compte pas
             // U0.1 : le coût de l'équipe se calcule par IDENTIFIANT quand la cellule
             // en porte un. Au passage, la personne retenue devient celle de la
@@ -10842,7 +10842,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                      Puis : « tout le reste, absence, Schein expiré… c'est toujours sur abgerechnet als ».
                      Tout se calculait déjà sur le nom effectif (`effektiveZelle`, `nmC`) ; l'affichage
                      suit maintenant : sous « Gemeldet als » il ne reste que le Doppel. */
-                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
+                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
