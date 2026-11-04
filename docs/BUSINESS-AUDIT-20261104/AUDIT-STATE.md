@@ -83,3 +83,8 @@
 - 13:42 : TRAIN 7 en production (index-BhZfHict.js, ee62f61fb) : barre du haut téléphone (sélecteur de semaine sur 2e ligne), pied nav (Abmelden seul aligné à gauche), versionsWache (rechargement si un onglet tourne sur un ancien bundle) ; banc PWA A14⑰ suit MAX_ASSETS 140. 46 fichiers verts ; contrôle écran staging Lohn 1440 + 390 OK.
 - 13:50 : propriétaire « corrige tout ce qui reste ouvert » → OFFEN.md ; 3 lots lancés depuis ee62f61fb : audit/lot-rest-appjsx (A), audit/lot-rest-backend (B), audit/lot-rest-module (C). Ensuite : fusion, suite reprenable, train 8 staging → prod.
 - 14:30 : nettoyage staging — dok-oc2oel9 (AUDIT-G3B-Papier-LN-1) archivé À L'ÉCRAN (Master, LN › Eingang & Prüfung › Postfach › Archivieren, motif « AUDIT-G3B : dépôt de test ») ; zustand = archiviert, rien supprimé. Livrables finaux poussés (RAPPORT, ECARTS, BEFUNDE.json/csv : 242 constats — 180 CORRIGE, 56 OUVERT, 5 DECISION, 1 VORSCHLAG). 13 constats non affectés répartis : lot B (G6-007/009/021/023/029, D12-006), lot C (D02-G1-003, D19-G1-002/010/013, D17-007), lot A (D04-G2-007, « 8.0 h » d'App.jsx) ; D15-005 = DECISION (source trouvée, état gardé).
+
+## 04.11.2026 14:52 — train 8 (en cours)
+- Lot B (audit/lot-rest-backend 14f35ca67) fusionné dans audit/integration-20261104 → 48ec402f7. Migrations 20261104120000→120600 à appliquer (staging puis prod) au train 8. db-test 825/825, m02 vert. Aucune Edge.
+- VORSCHLAG lot B à trancher : staging 2026-08 « geschlossen » hors KV ; admin-accounts --verify-jwt ; miroir stammdaten staging ; CHECK statuts ; alimentation zuweisungen ; D12-006 partie 2 ; aktueller_mitarbeiter_id fahrzeuge.
+- Lots A (9 commits) et C (en cours) attendus.
