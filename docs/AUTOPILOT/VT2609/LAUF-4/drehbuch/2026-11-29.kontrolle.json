@@ -22613,9 +22613,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:183)",
    "tor": "kontrolleRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:183",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -22656,7 +22656,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:218",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:230",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",

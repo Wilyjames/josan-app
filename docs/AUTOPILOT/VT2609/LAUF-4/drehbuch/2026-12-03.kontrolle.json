@@ -6734,9 +6734,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:183)",
    "tor": "kontrolleRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:183",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -6769,7 +6769,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:178",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:189",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
