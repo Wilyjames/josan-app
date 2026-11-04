@@ -36,3 +36,4 @@
 - Lancé : audit/lot-appjsx-queue (file APPJSX-WARTESCHLANGE : D20-003/006/008, D09-301, D19-G1-014, D01-G1-009, D01-G1-012).
 - En cours : fix/zug5-kollision, lot/g2-spiegel, backend-g6, g3, g4a, g4b, g2, g3b-ln.
 - Prochain : collision verte → suite complète → migrations train 5 staging puis prod → déploiement staging puis prod.
+- 04:30 : lot g2 fusionné (0739adf9f) : 25 corrigés, 1 VORSCHLAG (déjà couvert par lot Lohn, option schaetzung), 11 OUVERT (Wochenplan-éditeur D04-G2-001/002, Ersatz-Machbarkeit D06-G2-006, perf D04-G2-003/004, D05-G2-006, D06-G2-005, D07-G2-004) → à reprendre par lot perf transverse + lot éditeur après collision. Migration 20261104080000 (additive) en attente du train.
