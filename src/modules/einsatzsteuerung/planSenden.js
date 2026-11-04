@@ -31,7 +31,7 @@ import { uid, namensSchluessel } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
-import { wKey } from "../bestaetigung/logic.js";
+import { wKey, wochenStatus } from "../bestaetigung/logic.js";
 //  URGENCE KW44 (relève, 24.10) : le lundi d'une semaine et le jour
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
@@ -196,7 +196,11 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  04.11.2026 · AUD-D05-G2-008 — les absences ACCORDÉES et les libérations
   //  de l'Einsatzleitung. Injectables pour le banc ; sinon la porte les relit
   //  juste avant d'envoyer (une lecture ratée n'enlève personne).
-  antraege = undefined, freigaben = undefined }) {
+  antraege = undefined, freigaben = undefined,
+  //  04.11.2026 · AUD-D05-G2-008 (suite) — les REFUS : une Schicht que l'homme a
+  //  refusée (conf2 « abgelehnt », motif donné) ne lui est pas renvoyée comme
+  //  « à confirmer ». `statusMap` (Map id → { st }) injectable ; sinon relu.
+  statusMap = undefined }) {
   //  26.10.2026 — UN SECOND CLIC PENDANT L'ENVOI NE RENVOIE RIEN : la semaine
   //  est tenue jusqu'à ce que le premier envoi ait fini (réussi ou non).
   const sperre = String((week && week.tag) || "");
@@ -207,7 +211,8 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  freigegeben ne part plus (« 6 eingeplante Mitarbeiter » comptait le malade
   //  et le congé) : ni dans la liste, ni dans le texte, ni dans la cloche.
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday });
-  const einsaetze = (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e));
+  const abgelehnt = await abgelehntLeser({ week, statusMap });
+  const einsaetze = (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e));
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
     : planEmpfaenger(einsaetze);
@@ -255,6 +260,19 @@ export async function abwesenheitsLeser({ antraege = undefined, freigaben = unde
     try { const v = await sGet("state:verwaltung", null); f = (v && v.urlaubFreigaben) || null; } catch { f = null; }
   }
   return abwesenheitsPruefer({ antraege: Array.isArray(a) ? a : [], freigaben: f, monday });
+}
+/** AUD-D05-G2-008 : la Schicht a-t-elle été REFUSÉE par son homme ? (conf2 de la semaine ;
+ *  une lecture ratée n'enlève personne). */
+export async function abgelehntLeser({ week, statusMap = undefined, lesen = null } = {}) {
+  let m = statusMap;
+  if (m === undefined) {
+    try {
+      const l = lesen || (async (tag) => (await import("../bestaetigung/repository.js")).bestaetigungRepository.list(tag));
+      const d = week && week.tag ? await l(week.tag) : null;
+      m = d ? wochenStatus(week, d.conf || {}, d.conf2 || {}) : null;
+    } catch { m = null; }
+  }
+  return (e) => !!(m && e && typeof m.get === "function" && (m.get(e.id) || {}).st === "abgelehnt");
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();

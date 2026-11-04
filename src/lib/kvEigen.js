@@ -95,10 +95,11 @@ function teilAusAntwort(key, data) {
 // ============================================================
 export const EIGEN_VIELE_MAX = 64;
 let vieleFehlt = false;
-export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitStatus = (e) => e, einzeln = (k) => eigenLesen(client, k, { abbruch, mitStatus }) } = {}) {
+export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitStatus = (e) => e, einzeln = (k) => eigenLesen(client, k, { abbruch, mitStatus }), vorab = null } = {}) {
   const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && eigenSchluessel(k)))];
   const aus = {};
   if (!liste.length || !client || typeof client.rpc !== "function") return aus;
+  if (vorab) { const v = await vorab.nehmen(liste); if (v) return v; }   // AUD-D20-G5-003 : la part lue AVEC les lignes (lib/eigenVorab.js) ; non couverte ou en échec → ci-dessous, comme avant
   const alleEinzeln = async (l) => { await Promise.all(l.map(async (k) => { aus[k] = await einzeln(k); })); return aus; };
   if (vieleFehlt) return alleEinzeln(liste);
   const teile = [];
@@ -126,6 +127,21 @@ export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitSta
 }
 /** Pour les bancs. */
 export function _eigenVieleVergessen() { vieleFehlt = false; }
+
+// AUD-D20-G5-003 (04.11.2026) — la lecture ANTICIPÉE (lib/eigenVorab.js) : la réponse brute
+// d'UN appel, sans effet ; `null` = pas de réponse utilisable (erreur, porte absente) → le
+// chemin d'avant lit. L'évaluation (`teilAusAntwort`) n'a lieu que pour les clés prises.
+export async function eigenVieleRoh(client, keys, { abbruch = (q) => q } = {}) {
+  if (vieleFehlt || !client || typeof client.rpc !== "function") return null;
+  const { data, error } = await abbruch(client.rpc("app_state_eigen_viele_lesen", { p_keys: keys }));
+  if (error || !data || typeof data !== "object") return null;
+  return data;
+}
+export function eigenVieleRohAuswerten(keys, data) {
+  const aus = {};
+  for (const k of keys) aus[k] = teilAusAntwort(k, data[k]);
+  return aus;
+}
 
 /** Écrit sur la part. `json` = la valeur sérialisée que l'écran a construite.
  *  Version périmée (PT409) → l'erreur porte `kollision` (la file relit et rejoue) ;

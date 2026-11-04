@@ -33,6 +33,9 @@ export default function ErsatzKetteHost({
   // de la fin de chantier, inchangé.
   oeffnenLabel = "Abschluss vorbereiten",
   darfEingeplant = null, onWoche = null, onSchliessen = null, toast = null,
+  // AUD-D06-G2-006 (04.11.2026) : les déclarations de disponibilité que le Planungsassistent lit
+  // déjà (state:verf) — sans elles chaque candidat restait « nicht bewertet · Quelle nicht gelesen ».
+  verfuegbarGelesen = false, meldung = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
   const [kette, setKette] = useState(null);
@@ -40,10 +43,10 @@ export default function ErsatzKetteHost({
   const [fehler, setFehler] = useState("");
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
-  // La disponibilité déclarée n est pas lue ici : elle se dit non évaluée.
+  // La disponibilité déclarée vient de l hôte (AUD-D06-G2-006) ; sans elle, elle se dit non évaluée.
   const ende = ketteCode !== KETTE_ABWESENHEIT;
   // La fin de chantier n a pas de candidat : elle n en cherche aucun.
-  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund)), [ende, befund]);
+  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung })), [ende, befund, verfuegbarGelesen, meldung]);
 
   const sag = useCallback((r) => {
     const t = refusText(r);

@@ -6,6 +6,7 @@
 //  `darfVerwalten` : la personne peut créer/supprimer (direction) ; sinon vue
 //  lecture + accusé « gelesen ».
 // ============================================================
+import { autorAnzeige } from "../autorAnzeige.js";   // AUD-D07-G2-008 : jamais l'adresse comme auteur
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -387,7 +388,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                         dit, à côté du texte, et pas seulement au Verlauf. */}
                     {a.geaendertAm && (
                       <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
-                        {a.geaendertVon ? " · " + a.geaendertVon : ""}
+                        {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                         {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                         {/* ============================================================
                             05.09.2026, S72 — « GEÄNDERT AM … — BITTE ERNEUT LESEN ».
@@ -453,7 +454,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <button className="linkbtn" onClick={() => oeffnenDatei(a)}>📎 {a.dateiName}</button>
                     )}
                     <div className="an-item-f">
-                      <span className="fns">{a.von}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
+                      <span className="fns">{autorAnzeige(a.von, a.vonRolle)}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
                       <span className="grow" />
                       {/* n°54 : le ratio ne compte QUE les Mitarbeiter, comme
                           son total. Les lectures de la Disposition existent
