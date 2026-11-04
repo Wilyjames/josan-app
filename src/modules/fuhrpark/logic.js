@@ -258,6 +258,29 @@ export function einstellungenFehler({ verbrauchAuto, verbrauchBus } = {}) {
   return null;
 }
 
+// ---------- AUD-D10-302 (04.11.2026) — plausibilité avant d'écrire ----------
+//  Mesuré à l'audit : 75 l/100 km et une panne à 38 050 € acceptés avec un
+//  « ✓ Gespeichert » — c'était « 7,5 » et « 380,50 » qu'un champ numérique
+//  avait lus de travers. La saisie n'est PAS refusée (un engin de chantier ou
+//  un moteur neuf existent) : au-delà de ces seuils, l'écran demande une
+//  confirmation explicite qui RÉPÈTE le chiffre lu.
+//  Seuils : un bus de neuf places consomme ~12 l/100 km (VERBRAUCH_STANDARD) ;
+//  30 en est plus du double. 5 000 € est le prix d'un moteur d'occasion.
+export const VERBRAUCH_PLAUSIBEL_MAX = 30;
+export const KOSTEN_PLAUSIBEL_MAX = 5000;
+const plausibelZahl = (n) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 }).format(n);
+/** Rend la question à poser (texte allemand) ou "" si la valeur est plausible. */
+export function verbrauchPlausibelFrage(v) {
+  const n = v == null || v === "" ? NaN : +v;
+  if (!(n > VERBRAUCH_PLAUSIBEL_MAX)) return "";
+  return `${plausibelZahl(n)} l/100 km ist ungewöhnlich hoch (mehr als ${VERBRAUCH_PLAUSIBEL_MAX}). Wirklich so speichern? Gemeint war vielleicht ${plausibelZahl(n / 10)} l/100 km.`;
+}
+export function kostenPlausibelFrage(v) {
+  const n = v == null || v === "" ? NaN : +v;
+  if (!(n > KOSTEN_PLAUSIBEL_MAX)) return "";
+  return `${plausibelZahl(n)} € ist ein ungewöhnlich hoher Betrag (mehr als ${plausibelZahl(KOSTEN_PLAUSIBEL_MAX)} €). Wirklich so speichern?`;
+}
+
 // ---------- Validation du formulaire véhicule ----------
 export const kennzeichenNorm = (s) => clean(s).toUpperCase();
 

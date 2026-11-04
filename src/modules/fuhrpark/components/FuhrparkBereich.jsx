@@ -38,6 +38,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import {
+  verbrauchPlausibelFrage, kostenPlausibelFrage, // AUD-D10-302 (04.11.2026)
   FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
   // n°330 : la carte lit désormais la période DU CONDUCTEUR COURANT, pas
@@ -106,6 +107,14 @@ const zahl = (s) => {
   return parseFloat((t.includes(",") ? t.replace(/\./g, "") : t).replace(",", "."));
 };
 
+// AUD-D10-302 (04.11.2026) — LA CONFIRMATION D'UN CHIFFRE INVRAISEMBLABLE.
+// 75 l/100 km et une panne à 38 050 € partaient avec un « ✓ Gespeichert ».
+// Au-delà du seuil (logic.js), la boîte RÉPÈTE le chiffre lu ; « Abbrechen »
+// rend la main au formulaire, qui garde la saisie.
+const plausibelBestaetigt = async (frageText) => !frageText || frage({
+  titel: tt("Bitte Wert prüfen"), text: tt(frageText), okLabel: tt("Ja, so speichern"), abbrechenLabel: tt("Korrigieren"),
+});
+
 const LEERES_FORMULAR = {
   id: null, kennzeichen: "", name: "", typ: "auto",
   verbrauch: "", tuevBis: "", status: "verfuegbar", notiz: "",
@@ -128,6 +137,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   const [bus, setBus] = useState(einstellungen.verbrauchBus == null ? "" : String(einstellungen.verbrauchBus));
   const [busy, setBusy] = useState(false);
   const tuSpeichern = async () => {
+    if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) return;
     setBusy(true);
     try {
       await speichern({ verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus) });
@@ -308,6 +318,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   useEffect(() => () => { if (wartUhr.current) clearTimeout(wartUhr.current); }, []);
   const patch = (p) => { setFehler(""); setF((x) => ({ ...x, ...p })); };
   const tuSpeichern = async () => {
+    if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) return;
     setBusy(true);
     setFehler("");
     setWartet(false);
@@ -1688,6 +1699,7 @@ function EreignisseTab({ fp, toast }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
+    if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.kosten)))) return;
     try {
       await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Ereignis gespeichert"));
@@ -1767,9 +1779,10 @@ function EreignisseTab({ fp, toast }) {
   };
   // La phrase est celle que la maison dit deja ailleurs (`i18n.js` :
   // « Bitte Betrag angeben. ») — aucune clef neuve hors du lot L02.
-  const panneSchaetzen = (e) => {
+  const panneSchaetzen = async (e) => {
     const k = zahl(schaetzung[e.id]);
     if (!Number.isFinite(k) || k < 0) { toast && toast(tt("Bitte Betrag angeben."), "err"); return; }
+    if (!await plausibelBestaetigt(kostenPlausibelFrage(k))) return;
     return panneAktion(e.id, { panneStatus: "geschaetzt", kosten: k });
   };
   const rechnungAnhaengen = async (e) => {
@@ -2022,7 +2035,7 @@ function VersicherungTab({ fp, toast }) {
   const vsRufRef=useRef(null);
   const vsRuf=()=>(vsRufRef.current=vsRufRef.current
     ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
-  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
+  const speichern=async()=>{if(!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.beitrag))||kostenPlausibelFrage(zahl(form.beitragBisJanuar))))return;try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
   // 04.09.2026 (règle 1) — audit A2-15 : `titel` seul pour un CONTRAT qui porte
   // des cotisations. La boîte nomme le véhicule, le numéro et le montant.
   const loeschen=async(v)=>{
@@ -2088,6 +2101,7 @@ function KfzKostenTab({ fp, toast }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
+    if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.betrag)))) return;
     try {
       await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));
