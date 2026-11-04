@@ -385,7 +385,20 @@
       "tabelle:app_state_ma_leseliste",
       "tabelle:app_state_schreibmatrix_ergaenzung"
     ],
-    "20261104010000": [
+    "20261103176500": [
+      "funktion:bestaetigungen_abweichende_gruppen(p_conf jsonb, p_conf2 jsonb)",
+      "funktion:kv_lese_form_berechnen(p_domaene text, p_spec jsonb, p_j jsonb)",
+      "funktion:kv_spiegel_teile(p_text text, p_spec jsonb)",
+      "funktion:uebernahme_bestaetigungen_aenderungen()",
+      "koerper:bestaetigungen_abweichende_gruppen(p_conf jsonb, p_conf2 jsonb)",
+      "koerper:kv4_spiegeln(p_domaene text, p_tabelle text, p_spec jsonb, p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kv_lese_form_berechnen(p_domaene text, p_spec jsonb, p_j jsonb)",
+      "koerper:kv_lese_form_trg()",
+      "koerper:kv_spiegel_teile(p_text text, p_spec jsonb)",
+      "koerper:kvs_bestaetigungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:uebernahme_bestaetigungen_aenderungen()"
+    ],
+    "20261104095000": [
       "trigger:dokumente_wache_probe.probe_app_state_schreibrechte_garde_trg",
       "trigger:dokumente_wache_probe.probe_trg_10_dokumentregel_wache",
       "trigger:dokumente_wache_probe.probe_trg_10_tankbeleg_freigabe",
@@ -403,23 +416,111 @@
       "trigger:dokumente_wache_probe.probe_trg_17_c15_e18_schreibluecken",
       "trigger:dokumente_wache_probe.probe_trg_17_c15_e21_entscheiden",
       "trigger:dokumente_wache_probe.probe_trg_18_app_state_material_code",
+      "trigger:dokumente_wache_probe.probe_trg_18_app_state_nachtrag_entscheiden",
       "trigger:dokumente_wache_probe.probe_trg_19_app_state_dokumente_notbremse",
       "trigger:dokumente_wache_probe.probe_trg_19_app_state_listen_wache",
       "trigger:dokumente_wache_probe.probe_trg_20_lohnklaerung_nur_die_antwort",
       "trigger:dokumente_wache_probe.probe_trg_41_d5_regeln"
     ],
-    "20261103176500": [
-      "funktion:bestaetigungen_abweichende_gruppen(p_conf jsonb, p_conf2 jsonb)",
-      "funktion:kv_lese_form_berechnen(p_domaene text, p_spec jsonb, p_j jsonb)",
-      "funktion:kv_spiegel_teile(p_text text, p_spec jsonb)",
-      "funktion:uebernahme_bestaetigungen_aenderungen()",
-      "koerper:bestaetigungen_abweichende_gruppen(p_conf jsonb, p_conf2 jsonb)",
-      "koerper:kv4_spiegeln(p_domaene text, p_tabelle text, p_spec jsonb, p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kv_lese_form_berechnen(p_domaene text, p_spec jsonb, p_j jsonb)",
-      "koerper:kv_lese_form_trg()",
-      "koerper:kv_spiegel_teile(p_text text, p_spec jsonb)",
-      "koerper:kvs_bestaetigungen(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:uebernahme_bestaetigungen_aenderungen()"
+    "20261104090100": [
+      "constraint:audit_g3b_versionen_zukunft_backup.audit_g3b_versionen_zukunft_backup_pkey",
+      "funktion:dokumente_versionen_zeit_kappen()",
+      "index:audit_g3b_versionen_zukunft_backup_pkey",
+      "koerper:dokumente_versionen_zeit_kappen()",
+      "recht:audit_g3b_versionen_zukunft_backup anon",
+      "recht:audit_g3b_versionen_zukunft_backup authenticated",
+      "recht:audit_g3b_versionen_zukunft_backup service_role",
+      "spalte:audit_g3b_versionen_zukunft_backup.erstellt_am",
+      "spalte:audit_g3b_versionen_zukunft_backup.geaendert_am",
+      "spalte:audit_g3b_versionen_zukunft_backup.gesichert_am",
+      "spalte:audit_g3b_versionen_zukunft_backup.id",
+      "spalte:audit_g3b_versionen_zukunft_backup.key",
+      "tabelle:audit_g3b_versionen_zukunft_backup",
+      "trigger:dokumente_versionen.dokumente_versionen_zeit_kappen"
+    ],
+    "20261104031000": [
+      "constraint:edge_drossel.edge_drossel_bereich_check",
+      "funktion:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)",
+      "index:edge_drossel_konto_idx",
+      "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)",
+      "recht:edge_drossel anon",
+      "recht:edge_drossel authenticated",
+      "recht:edge_drossel service_role",
+      "spalte:edge_drossel.am",
+      "spalte:edge_drossel.bereich",
+      "spalte:edge_drossel.konto",
+      "tabelle:edge_drossel"
+    ],
+    "20261104070000": [
+      "constraint:papierkorb.papierkorb_domaene",
+      "funktion:app_state_nachtrag_entscheiden()",
+      "koerper:app_state_nachtrag_entscheiden()",
+      "trigger:app_state.trg_18_app_state_nachtrag_entscheiden"
+    ],
+    "20261104030600": [
+      "constraint:unterkunft_entscheidungen.unterkunft_entscheidungen_mitarbeiter_fk",
+      "constraint:unterkunft_kandidaten.unterkunft_kandidaten_mitarbeiter_fk",
+      "funktion:audit_g6_event_log_pflege(p_monate integer)",
+      "funktion:plan_ueberschneidungen(p_von date, p_bis date)",
+      "funktion:stammdaten_warnliste()",
+      "funktion:verwaiste_verweise()",
+      "index:g6_bestaetigung_erinnerungen_ma_idx",
+      "index:g6_bestaetigung_erinnerungen_woche_idx",
+      "index:g6_fahrzeuge_aktueller_ma_idx",
+      "index:g6_profiles_mitarbeiter_uuid_idx",
+      "index:g6_psa_quittungen_ma_idx",
+      "index:g6_whatsapp_rueckmeldungen_woche_idx",
+      "koerper:audit_g6_event_log_pflege(p_monate integer)",
+      "koerper:plan_ueberschneidungen(p_von date, p_bis date)",
+      "koerper:stammdaten_warnliste()",
+      "koerper:verwaiste_verweise()",
+      "tabelle:plan_bloecke",
+      "tabelle:schicht_zeilen",
+      "tabelle:schichten"
+    ],
+    "20261104030300": [
+      "funktion:audit_g6_datei_kopf(p_wert text, OUT wert jsonb, OUT laenge bigint)",
+      "koerper:app_state_datei_meta(p_keys text[])",
+      "koerper:audit_g6_datei_kopf(p_wert text, OUT wert jsonb, OUT laenge bigint)"
+    ],
+    "20261104030200": [
+      "funktion:audit_g6_funktionen_aus_spur(p_trocken boolean, p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "funktion:audit_g6_planzeilen_ma_nachziehen(p_trocken boolean, p_ab date)",
+      "koerper:audit_g6_funktionen_aus_spur(p_trocken boolean, p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "koerper:audit_g6_planzeilen_ma_nachziehen(p_trocken boolean, p_ab date)"
+    ],
+    "20261104030000": [
+      "funktion:audit_g6_plan_schreiber_urteil(p_tabelle text, p_op text, p_spalten text[], p_ns text, p_ma uuid)",
+      "funktion:audit_g6_plan_tabellen_wache()",
+      "koerper:audit_g6_plan_schreiber_urteil(p_tabelle text, p_op text, p_spalten text[], p_ns text, p_ma uuid)",
+      "koerper:audit_g6_plan_tabellen_wache()",
+      "trigger:baustellen_hinweise.trg_00_spalten_check",
+      "trigger:bestaetigung_erinnerungen.trg_00_spalten_check",
+      "trigger:plan_bloecke.trg_00_spalten_check",
+      "trigger:plan_wochen.trg_00_spalten_check",
+      "trigger:schicht_bestaetigungen.trg_00_spalten_check",
+      "trigger:schicht_zeilen.trg_00_spalten_check",
+      "trigger:whatsapp_rueckmeldungen.trg_00_spalten_check",
+      "trigger:wochen_bestaetigungen.trg_00_spalten_check"
+    ],
+    "20261104080000": [
+      "funktion:kvs_ist_person(p_eintrag text, p_e jsonb, OUT mid uuid, OUT mname text)",
+      "koerper:app_state_ist_pruefung_garde()",
+      "koerper:kvs_ist(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_ist_person(p_eintrag text, p_e jsonb, OUT mid uuid, OUT mname text)"
+    ],
+    "20261104030900": [
+      "funktion:plan_uhrzeit_teile(p_text text)",
+      "koerper:plan_uhrzeit_teile(p_text text)",
+      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:uebernahme_plan_woche(p_tag text)"
+    ],
+    "20261104030100": [
+      "funktion:plan_zeile_ma_aufloesen(p_kv_id text, p_name text)",
+      "koerper:plan_zeile_ma_aufloesen(p_kv_id text, p_name text)"
+    ],
+    "20261104030700": [
+      "koerper:app_state_eigen_viele_lesen(p_keys text[])"
     ]
   }
 }

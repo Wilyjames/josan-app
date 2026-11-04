@@ -16,7 +16,7 @@
 --     master/chefin, clé demo:retest:…) écrit une telle clé — refusé (42501),
 --     sur Staging comme au banc kollision/retest-spur.
 -- WAS :
---  ① select dokumente_probe_wachen_angleichen() (si la fonction existe).
+--  ① (dans 20261104095000) select dokumente_probe_wachen_angleichen().
 --  ② app_state_schreibmatrix_ergaenzung : 'retest:*' → config.write|sonder.vollzugriff
 --     (la clé de l'outil ; demo: est retiré par app_state_grundschluessel).
 -- NICHT GEÄNDERT : les déclencheurs de app_state, les urteile S1, les policies,
@@ -26,16 +26,8 @@
 --   (① n'a pas de retour : la probe suit les déclencheurs du moment.)
 -- =============================================================================
 
--- ① ---------------------------------------------------------------------------
-do $do$
-begin
-  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
-    perform public.dokumente_probe_wachen_angleichen();
-  else
-    raise notice 'ZUG5 : dokumente_probe_wachen_angleichen fehlt (Welt ohne LOT B)';
-  end if;
-end
-$do$;
+-- ① : déplacé dans 20261104095000_zug5_probe_wachen_nachziehen.sql (APRÈS les migrations d'audit du
+--     04.11, dont 20261104070000 pose un nouveau déclencheur BEFORE sur app_state).
 
 -- ② ---------------------------------------------------------------------------
 do $do$
