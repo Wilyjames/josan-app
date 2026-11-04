@@ -1065,9 +1065,17 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
   ausgebucht = Math.round(ausgebucht * 100) / 100;
   const bestand = Math.round(Math.max(0, bestandRoh - ausgebucht) * 100) / 100;
   const jeBaustelle = {}; let draussen = 0;
+  // AUD-D09-302 (04.11.2026) — UN SOLDE NÉGATIF EST UNE ANOMALIE, PAS UN ZÉRO.
+  // Plus de retours que de sorties sur un couple article/Baustelle (une
+  // Rückgabe sans Ausgabe, un transfert mal saisi) était ramené à 0 en silence
+  // par le `Math.max` ci-dessous. Le compteur « draußen » reste juste (une
+  // pièce n'est pas « dehors » en négatif), mais l'excédent est désormais
+  // RENDU, nommé, par Baustelle : `ruecklaufOhneAusgabe`.
+  const ruecklaufOhneAusgabe = {};
   for (const [k, v] of Object.entries(je)) {
     const out = Math.round(Math.max(0, v) * 100) / 100;
     if (out > 0) { jeBaustelle[k] = out; draussen += out; }
+    else if (v < -0.004) ruecklaufOhneAusgabe[k] = Math.round(-v * 100) / 100;
   }
   draussen = Math.round(draussen * 100) / 100;
   // ------------------------------------------------------------------
@@ -1106,7 +1114,7 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
       defekt += mengeZahl(b.menge) || 0; else if (b.typ === "defekt_erledigt") defekt -= mengeZahl(b.menge) || 0; // 27.10.2026 · audit n°12 — réparée ou mise au rebut (`defektErledigen`), elle quitte defekt
   }
   defekt = Math.round(Math.min(Math.max(0, defekt), bestand) * 100) / 100;
-  return { bestand, draussen, defekt,
+  return { bestand, draussen, defekt, ruecklaufOhneAusgabe,
     imLager: Math.round(Math.max(0, bestand - draussen - defekt) * 100) / 100, jeBaustelle,
     // DÉCISION 38 — ce que la règle a fait, lisible par l'écran : la valeur
     // renseignée (`null` = nicht angegeben), ce qui a été ausgebucht, et ce
@@ -1631,15 +1639,24 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
       // La notification « Rückgabe fällig » lit désormais la MÊME règle.
       const { anteile, rest } = traegerAnteile(bewegungen, { artikelId: a.id, baustelle: bs,
         menge: angekommen }, (b) => unterwegs.has(b));
+      // AUD-D09-305 (04.11.2026) — la pièce dont la Rückgabe attend la Prüfung
+      // n'est plus « ZUGEWIESEN » : le même écran comptait « 5 Rückgaben prüfen ».
+      // La part en Prüfung (par porteur, plafonnée à sa part) devient sa ligne.
+      const pruefRest = new Map();
       for (const t of anteile) {
         const b = t.bewegung;
         const bei = t.name;
-        rows.push({ material: a.name, menge: t.menge, standort: bei || bs,
-          baustelle: bs, empfaenger: bei || "—",
-          letzteBewegung: bewegungLabel(b), datum: b.ts || null,
-          // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
-          // sur le chantier = AUF BAUSTELLE ANGEKOMMEN.
-          status: "zugewiesen" });
+        const pk = clean(bei).toLowerCase();
+        if (!pruefRest.has(pk)) pruefRest.set(pk, bei ? offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle: bs, maName: bei }) : 0);
+        const inPruef = Math.min(t.menge, pruefRest.get(pk));
+        pruefRest.set(pk, Math.round((pruefRest.get(pk) - inPruef) * 100) / 100);
+        const basis = { material: a.name, standort: bei || bs, baustelle: bs, empfaenger: bei || "—",
+          letzteBewegung: bewegungLabel(b), datum: b.ts || null };
+        if (inPruef > 0) rows.push({ ...basis, menge: inPruef, status: "Rückgabe in Prüfung" });
+        const zu = Math.round((t.menge - inPruef) * 100) / 100;
+        // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
+        // sur le chantier = AUF BAUSTELLE ANGEKOMMEN.
+        if (zu > 0) rows.push({ ...basis, menge: zu, status: "zugewiesen" });
       }
       // Ce qu'aucun porteur ne réclame : arrivé sur le chantier, sans nom.
       if (rest > 0) {
@@ -2159,6 +2176,20 @@ export function empfaengerEntferntAuf(bewegungen, { artikelId = "", baustelle = 
     && !b.storniert && !b.fehlgeschlagen);
 }
 
+/** AUD-D09-302 (04.11.2026) — les couples article/Baustelle où il est revenu
+ *  PLUS qu'il n'est sorti : [{ artikelId, name, baustelle, menge }]. Vide quand
+ *  tout se rapproche. C'est l'anomalie que `artikelStand` masquait à 0. */
+export function rueckgabenOhneAusgabe(inventar = [], bewegungen = []) {
+  const out = [];
+  for (const a of inventar || []) {
+    if (!a) continue;
+    const s = artikelStand(a, bewegungen);
+    for (const [baustelle, menge] of Object.entries(s.ruecklaufOhneAusgabe || {}))
+      out.push({ artikelId: a.id, name: a.name || "", baustelle, menge });
+  }
+  return out;
+}
+
 /** Bilan global du suivi (KPIs). */
 export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
   const offen = offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben);
@@ -2168,6 +2199,8 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
     ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
     inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
+    // AUD-D09-302 (04.11.2026) : l'excédent de retours, compté à part (jamais soustrait de « draußen »).
+    ohneAusgabe: rueckgabenOhneAusgabe(inventar, bewegungen),
   };
 }
 

@@ -23,7 +23,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -95,7 +95,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const geparkt = useMemo(() => ausstandEintrag("state:material"), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- K1-MATERIAL-FIX : la file (et le Papierkorb) se relit avec le magasin
-  const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]); const ungesendet = useMemo(() => nichtGesendetIds(geparkt), [geparkt]); const hinweis = useMemo(() => nichtGesendetHinweisIds(geparkt), [geparkt, mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- K1-BAU-MAT3 (L3) : neu eingereicht → der Hinweis geht   // K1-MATERIAL-FIX-2 : la saisie mise au Papierkorb se VOIT, « nicht gesendet »
+  const wartendeRueckgabeIds = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } }; const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]); const ungesendet = useMemo(() => new Set([...nichtGesendetIds(geparkt), ...wartendeRueckgabeIds()]), [geparkt, mat.rueckgaben]); const hinweis = useMemo(() => new Set([...nichtGesendetHinweisIds(geparkt), ...wartendeRueckgabeIds()]), [geparkt, mat.rueckgaben]); /* AUD-D20-301 (04.11.2026) : une Rückgabe qui attend le réseau (file M2) n'est PAS « in Prüfung » — elle se dit « Nicht gesendet » */ // eslint-disable-line react-hooks/exhaustive-deps -- K1-BAU-MAT3 (L3) : neu eingereicht → der Hinweis geht   // K1-MATERIAL-FIX-2 : la saisie mise au Papierkorb se VOIT, « nicht gesendet »
   const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
   const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]); const { openId, bsAusgabe, setBsAusgabe, bsOeffnen } = useBaustellenQrDeep({ openIdRoh, laedt: mat.laedt, nurLesen, toast, onOpenConsumed, sperrwort: MA_ANSICHT_SPERRWORT });   // Meldung 11 : ?mat=bs.<jeton> ouvre la liste d'Ausgabe de la Baustelle
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
@@ -553,7 +553,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         await saveFile(fotoId, pf);
         const rg = await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
           fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
-        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⏳ " + tt("Ohne Netz — die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
+        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
       }
       onClose();
     } catch (e) { toast && toast(tt(e.message), "err"); }

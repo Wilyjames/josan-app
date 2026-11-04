@@ -334,6 +334,9 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
   zuordnungen = [], monat = "", periodeTage = 30, heute = "" } = {}) {
   const daten = {};
   const tageImMonat = monatsTage(monat);
+  // AUD-D10-308 (04.11.2026) : un Ereignis repris au ledger Kfz-Kosten (ereignisId)
+  // ne compte pas une seconde fois — même règle que la Statistik (sammler.js, VT10F-G4-002).
+  const imLedger = new Set((kfzKosten || []).map((k) => k && k.ereignisId).filter(Boolean));
   // AUD-D10-304 (04.11.2026) — LES JOURS OBSERVÉS, PAS LE MOIS ENTIER. La
   // période va du 1er (ou du jour de création du véhicule, s'il tombe dans le
   // mois) jusqu'à aujourd'hui (`heute`, ISO de Berlin) quand le mois est en
@@ -351,9 +354,10 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
   for (const f of fahrzeuge || []) {
     const eig = (ereignisse || []).filter((e) => e.fahrzeugId === f.id
       && String(e.datum || "").slice(0, 7) === monat);
+    const eigKosten = eig.filter((e) => !imLedger.has(e.id));
     const kfz = (kfzKosten || []).filter((k) => k.fahrzeugId === f.id
       && String(k.datum || "").slice(0, 7) === monat);
-    const kostenMonat = eig.reduce((s, e) => s + (+e.kosten || 0), 0)
+    const kostenMonat = eigKosten.reduce((s, e) => s + (+e.kosten || 0), 0)
       + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
     const pannen = eig.filter((e) => e.typ === "panne").length;
     daten[f.id] = tageImMonat

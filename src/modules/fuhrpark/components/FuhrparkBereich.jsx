@@ -1800,7 +1800,7 @@ function EreignisseTab({ fp, toast }) {
       </div>
       <div className="sec-b">
         <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
-          {tt("Kosten gesamt")}: {euro(summe)} · {tt("Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik")}
+          {tt("Kosten gesamt")}: {euro(summe)} · {tt("Eine Reparatur, die unter Kfz-Kosten diesem Ereignis zugeordnet ist, zählt in der Statistik nur einmal")}{/* AUD-D10-308 (04.11.2026) : « zusätzlich » annonçait le double comptage */}
         </div>
         <div style={{ marginBottom: 10 }}>
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
@@ -2154,7 +2154,7 @@ function KfzKostenTab({ fp, toast }) {
                   {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Bezeichnung")}
-                <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
+                <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>{/* AUD-D10-308 (04.11.2026) : la Reparatur d'une panne se RELIE à son Ereignis — sinon le même coût comptait deux fois (Ereignisse 5 260 € + Kfz-Kosten 5 503,40 €) */}{fp.ereignisse.some((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0) && <label className="lbl">{tt("Gehört zu Ereignis (Panne/Unfall)")}<JosanWahl className="inp" value={form.ereignisId || ""} onChange={(e) => { const ev = fp.ereignisse.find((x) => x.id === e.target.value); setForm({ ...form, ereignisId: e.target.value || null, ...(ev && !clean(form.betrag) ? { betrag: String(ev.kosten) } : {}) }); }}><option value="">{tt("— keinem Ereignis zugeordnet —")}</option>{fp.ereignisse.filter((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0).map((e) => <option key={e.id} value={e.id}>{tagLbl(e.datum)} · {tt(ereignisTypLabel(e.typ))} · {euro(e.kosten)}</option>)}</JosanWahl><span className="fns">{tt("Zugeordnet: der Betrag zählt nur hier, nicht zusätzlich beim Ereignis.")}</span></label>}
               <label className="lbl">{tt("Betrag (€)")} *
                 <ZahlFeld className="inp" min="0" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}

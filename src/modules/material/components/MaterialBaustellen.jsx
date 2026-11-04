@@ -100,8 +100,14 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     setModus(art ? { bs, art } : null); setAuf(normName(bs)); setRw({}); setAw({}); setEmpf({ name: "", grund: "" }); setFokus(null); setZusatz("");
   };
 
-  const ergebnisMelden = (r, wort) => {
+  // AUD-D09-304 (04.11.2026) : après un refus, la sortie suivante était en base mais seul le toast
+  // « 0 Ausgabe(n) gebucht · 1 abgelehnt » restait lisible pendant l'appel (> 2 s). Le nouveau geste
+  // s'annonce AUSSITÔT (« wird gebucht … »), et le résultat accorde son nombre (« 1 Ausgabe gebucht »).
+  const wortFuer = (wort, n) => (wort === "Ausgabe(n) gebucht" ? (n === 1 ? "Ausgabe gebucht" : "Ausgaben gebucht")
+    : wort === "Rückgabe(n) gebucht" ? (n === 1 ? "Rückgabe gebucht" : "Rückgaben gebucht") : wort);
+  const ergebnisMelden = (r, wortRoh) => {
     const n = r.gebucht.length, f = r.abgelehnt.length;
+    const wort = wortFuer(wortRoh, n);
     if (!toast) return;
     if (!f) toast("✓ " + n + " " + tt(wort));
     else toast("◐ " + n + " " + tt(wort) + " · " + f + " " + tt("abgelehnt") + ": "
@@ -118,7 +124,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     const plan = sammelRueckgabePlan({ ...g, positionen: [p] }, auswahl, { wer });
     if (plan.fehler.length) { toast && toast(plan.fehler.map((x) => tt(x)).join(" · "), "err"); return; }
     if (!plan.buchungen.length) { toast && toast(tt("Nichts zurückzubuchen"), "warn"); return; }
-    setBusy(true);
+    setBusy(true); toast && toast("⏳ " + tt("Rückgabe wird gebucht …"));
     try {
       const r = await sammelAusfuehren(mat, plan);
       ergebnisMelden(r, "Rückgabe(n) gebucht");
@@ -136,7 +142,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
       empfaengerGeplant: name ? geplant.some((n) => normName(n) === normName(name)) : null,
       abweichungGrund: empf.grund, gueltigeBaustellen: baustellen && baustellen.length ? baustellen : null, inventar });
     if (plan.fehler.length) { toast && toast(plan.fehler.map((x) => tt(x)).join(" · "), "err"); return; }
-    setBusy(true);
+    setBusy(true); toast && toast("⏳ " + tt("Ausgabe wird gebucht …"));
     try {
       const r = await sammelAusfuehren(mat, plan);
       ergebnisMelden(r, "Ausgabe(n) gebucht");
@@ -235,7 +241,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   return (
     <section className="sec" data-anker="material-je-baustelle" ref={selbstRef} tabIndex={-1}>
       <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span>
-        <span className="sec-t">{tt("MATERIAL JE BAUSTELLE")} ({gruppen.length})</span>
+        <span className="sec-t">{tt("MATERIAL JE BAUSTELLE")} ({gruppen.length}{(() => { const mit = gruppen.filter((g) => (g.mengeOffen || 0) > 0).length; return mit !== gruppen.length ? ` · ${mit} ${tt("mit Material draußen")}` : ""; })()})</span>{/* AUD-D09-303 (04.11.2026) : « 12 Baustellen mit Material » en tête, « (20) » ici — les 20 comptent aussi les Baustellen seulement planifiées ou soldées ; le titre dit désormais les deux */}
         <span className="grow" />
         <span className={"kf-chip " + (zaehler.positionenOffen ? "orange" : "gruen")} data-anker="material-offene-rueckgaben-zaehler">
           ↩ {zaehler.positionenOffen} {tt("offen")}</span>
