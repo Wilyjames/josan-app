@@ -102,6 +102,9 @@ as $$
                       from jsonb_each(p_kopf) f
                      where f.key in ('id', 'wurzel', 'version', 'zustand', 'vorlage', 'baustelle', 'anr', 'zeitraum')) end
 $$;
+-- ZUG5-KOLLISION (04.11.2026) : comme toute fonction de ce lot, pas pour anon (banc c15-38-10 ④).
+revoke all on function public.dokument_wahl_aus(jsonb) from public, anon;
+grant execute on function public.dokument_wahl_aus(jsonb) to authenticated, service_role;
 
 -- ② ---------------------------------------------------------------------------
 alter table public.dokumente_kopf_stand add column if not exists je_fiche boolean not null default false;
