@@ -195,7 +195,7 @@ export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufP
     await page.click("form input[type=email]", { clickCount: 3 });
     await page.type("form input[type=email]", karte.konto, { delay: 5 });
     await page.click("form input[type=password]", { clickCount: 3 });
-    await page.type("form input[type=password]", pw, { delay: 5 });
+    await page.fill("form input[type=password]", pw);   // 04.11.2026 : fill, pas type — le « Call log » de Playwright recopiait le texte tapé dans le message d'erreur
     // On compte les signes POSES, jamais leur contenu : un champ a zero signe
     // est un defaut d instrument (fenetre sans focus), pas un mauvais mot de
     // passe, et les deux se corrigent ailleurs.
@@ -203,6 +203,12 @@ export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufP
       mail: (document.querySelector("form input[type=email]") || {}).value.length || 0,
       pw: (document.querySelector("form input[type=password]") || {}).value.length || 0,
     }));
+  } catch (e) {
+    // 04.11.2026 FUITE : une erreur de frappe portait le mot de passe dans son « Call log ».
+    // Le message ne sort que purgé : jamais le secret, jamais le journal d'appels.
+    const roh = String((e && e.message) || e);
+    const rein = (pw ? roh.split(pw).join("•••") : roh).split(/\n\s*Call log:/i)[0].slice(0, 160);
+    throw new Error(`saisie du formulaire impossible : ${rein}`);
   } finally { pw = null; }
 
   if (!zeichen.mail || !zeichen.pw) {
