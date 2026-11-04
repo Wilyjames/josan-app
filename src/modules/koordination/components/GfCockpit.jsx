@@ -56,7 +56,7 @@ import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js";
 // K2 et K3 (01.10.2026) : la file de decision recoit ENFIN un producteur pour
 // `pflicht_vor_einsatz`, et la veille des incoherences du Datencenter.
-import { personenDeckungsLage, pflichtVorEinsatzAusLage } from "../../datencenter/deckungLage.js";
+import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
 import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
@@ -339,7 +339,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       // fait). `vorschauQuelle` rend `undefined` de lui-meme quand rien n a ete
       // lu : les deux gardes disent la meme chose, et aucune ne ment.
       nachweisLaeuftAb: Array.isArray(qualis) ? vorschauQuelle(vorschau) : undefined,
-      pflichtVorEinsatz: pflichtVorEinsatzAusLage(personenDeckungsLage({ verwaltung: vw, mitarbeiter, weeks: (data && Array.isArray(data.weeks)) ? data.weeks : null, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() })),
+      pflichtVorEinsatz: pflichtVorEinsatzFuerSchale({ verwaltung: vw, mitarbeiter, weeks: data && data.weeks, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() }),
       dokumentAuffaelligkeiten: dokVeille,
     });
 
