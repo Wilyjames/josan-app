@@ -589,10 +589,18 @@ export function berlinWandMs(tag, stunde = 0, minute = 0) {
 
 /** Retard d'un check-in vs début planifié : { minuten, stufe }. minuten<0 =
  *  en avance. stufe : puenktlich (≤5) / knapp (≤15) / spaet. */
+// AUD-D15-006 (04.11.2026) — « Pünktlichkeit (Check-in) −5 · +1568′ » : 26 h de
+// « retard » pour un pointage d'un autre jour que la Schicht. L'écart n'avait
+// aucune borne. Au-delà de 12 h (dans les deux sens), le pointage n'est pas un
+// retard de CETTE Schicht : il garde ses minutes (le Verlauf les dit), mais ne
+// propose aucun Notenpunkt (stufe « andere_schicht »). 12 h laisse passer la nuit
+// (Schicht 22:00, pointage 00:30 = 150′, retard réel).
+export const PUENKTLICH_GRENZE_MIN = 720;
 export function puenktlichkeit(checkinIso, startIso) {
   const c = new Date(checkinIso), s = new Date(startIso);
   if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "puenktlich" };
   const minuten = Math.round((c.getTime() - s.getTime()) / 60000);
+  if (Math.abs(minuten) > PUENKTLICH_GRENZE_MIN) return { minuten, stufe: "andere_schicht" };
   const stufe = minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
   return { minuten, stufe };
 }
@@ -601,6 +609,7 @@ export function puenktlichkeitInfo(stufe) {
   switch (stufe) {
     case "spaet": return { label: "verspätet", farbe: "rot", ic: "🔴" };
     case "knapp": return { label: "knapp", farbe: "orange", ic: "🟠" };
+    case "andere_schicht": return { label: "anderer Tag — nicht gewertet", farbe: "grau", ic: "⚪" };   // AUD-D15-006
     case "puenktlich":
     default:      return { label: "pünktlich", farbe: "gruen", ic: "🟢" };
   }
