@@ -17044,7 +17044,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    }
   },
   {

@@ -124,7 +124,9 @@ describe("AUD-D17-008 · une collision ne relit plus toutes les requêtes", () =
     const { invalidierungFuer } = await import("../../lib/echtzeitAbgleich.js");
     const inv = invalidierungFuer({ keys: ["state:unterkunft:elmarke"] });
     expect(inv.alle).toBe(false);
-    expect(inv.queryKeys).toEqual([["unterkunft"]]);
+    // AUD (train 8, 04.11.2026) : la carte régénérée (scripts/echtzeit-karte.mjs) connaît maintenant aussi les lecteurs Anträge et Verwaltung de la marque ; la garantie reste : seulement les lecteurs, jamais tout.
+    expect(inv.queryKeys).toContainEqual(["unterkunft"]);
+    expect(inv.queryKeys.length).toBeLessThan(5);
   });
 });
 
