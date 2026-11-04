@@ -882,10 +882,10 @@ export default function AuthGate() {
     // ----------------------------------------------------------
     try {
       sessionStorage.removeItem(DEMO_KEY);
-      sessionStorage.removeItem(AUFTRAG_KEY);
+      sessionStorage.removeItem(AUFTRAG_KEY); ankunftVergessen();   // 04.11 : Abmelden oublie aussi l'arrivée par lien
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
-    setProfile(undefined); setZustand("laedt"); setRecovery(false); ankunftVergessen();   // 04.11 : Abmelden oublie aussi l arrivée par lien
+    setProfile(undefined); setZustand("laedt"); setRecovery(false);
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
     // réapparaisse à la prochaine connexion (même onglet). Sans ça, sessionStorage
     // conserverait le rôle (josan_drole:<email>) et sauterait le sélecteur au re-login.
