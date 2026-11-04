@@ -12,3 +12,22 @@
 | 8 | 02:55 | Semaine métier (Schulung KW 46) : jouée **à ses vraies dates** (09.11–17.11 puis 01.12), recommandation de la préparation — le serveur suit l'horloge réelle (9 points de casse H1–H9 si on avance l'horloge du client). Cette nuit : lot L0 seulement (archivage des restes SIM à l'écran + création du monde) ; l'audit de la nuit joue ses gestes en données AUDIT- aux dates réelles. | §2 « exigence floue » → le code fait foi (horloge serveur). |
 | 9 | 02:55 | Lien comptes m01–m11 ↔ nouvelles fiches : l'écran ne sait pas relier un compte existant à une autre fiche (invitation 409). Décision : **constat S2 de l'audit** (écran manquant « Konto umhängen » pour l'Administrator) à corriger en phase 6 par un écran, pas par une écriture en base. | « Tout à l'écran » (propriétaire) + §7.7 écran manquant exigé par le jeu. |
 | 10 | 02:55 | Archivage des 10 vieux projets SIM : pas de bouton « Archivieren » ; « Löschen » définitif interdit → mention « ARCHIVIERT » dans le champ Anforderungen + lignes de plan au Papierkorb (30 jours, restaurable). Constat S3 : écran de projet sans archivage. | Décision propriétaire « archiver » + rien de destructif. |
+
+## Décisions du propriétaire, 04.11.2026 ~06:10 (QCM)
+- Q8 : mot de passe de campagne déjà changé.
+- Q7 : OUI, REVOKE anon/authenticated sur les 11 tables relationnelles mortes (audit/vorschlag-g4a-tote-tabellen, bancs à relancer).
+- Q11 : retirer schreiben.nachtrag_entscheiden à einsatzleiter (seuls Master et Chefin).
+- Q12 : OUI, activer la purge staging des photos be_schluss > 6 mois (supabase/nur-staging/20261104030800).
+- Q1 : chantier de rattachement (Wortlaut 45) — état actuel gardé, vorschlag-g4a-leerstand NON fusionné.
+- Q2 : compter ce qui est versé (196 € pour deux contrats sur le mois).
+- Q3 : jours bornes incluses — inchangé.
+- Q4 : Zuschläge sur Grundlohn + Funktionszusatz — inchangé, seul le libellé de l'écran suit ; vorschlag-d16-zuschlag-basis NON fusionné.
+- Q13a : seconde Freigabe Kraftstoff refusée sauf motif écrit — état actuel.
+- Q13b : avertir à l'Annahme si aucun véhicule n'est planifié (sans bloquer).
+- Q13c : « Chaque virement doit avoir obligatoirement son Tankbeleg » — Belegpflicht pour chaque Auszahlung.
+- Q14a : signer aussi un brouillon complet — interrupteur LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN reste false.
+- Q14b : classique geprüft reste « à prüfen » (Wortlaut 266) — inchangé.
+- Q14c : OUI, archiver les 64 racines LNW doubles et versions identiques consécutives, après sauvegarde, staging puis prod.
+- Q5 : allumer l'assistant IA pour les MA (e22_12).
+- Q6 : construire la liste « Meine Unterschriften » dans l'app MA.
+- Q14d : laissé à la coordination → tables LN/Kraftstoff déclarées inutilisées (COMMENT OBSOLET + REVOKE client, comme Q7).
