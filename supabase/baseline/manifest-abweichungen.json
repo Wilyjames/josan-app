@@ -58,6 +58,10 @@
       "spalte:audit_b_ueberhang.zeile",
       "spalte:audit_b_ueberhang.zeilen_id",
       "tabelle:audit_b_ueberhang"
+    ],
+    "20261104120300": [
+      "policy:divergenz_marken.audit_b_nur_dispo",
+      "policy:ln_ablehnungsgruende.audit_b_nur_dispo"
     ]
   }
 }
