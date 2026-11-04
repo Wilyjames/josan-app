@@ -88,6 +88,11 @@ create table if not exists public.audit_q14c_sicherung (
 );
 alter table public.audit_q14c_laeufe enable row level security;
 alter table public.audit_q14c_sicherung enable row level security;
+-- ZUG5-KOLLISION (04.11.2026) : leur classe, dans la migration qui les crée (garde wache1 ; comme backfill_sicherungen).
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
+  ('audit_q14c_laeufe', 'system', 'Audit Q14c 04.11.2026 : journal des passes d archivage des doublons LNW. Systeme, se garde.', null),
+  ('audit_q14c_sicherung', 'system', 'Audit Q14c 04.11.2026 : sauvegarde des fiches archivees (rollback de 20261104100300). Systeme, se garde.', null)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung, quelle_key = excluded.quelle_key;
 revoke all on table public.audit_q14c_laeufe from public, anon, authenticated;
 revoke all on table public.audit_q14c_sicherung from public, anon, authenticated;
 do $$ begin
