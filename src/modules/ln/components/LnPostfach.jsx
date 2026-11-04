@@ -92,7 +92,7 @@ import {
   AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund, dossierHerkunft,
 } from "../postfach.js";
 import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js";
-import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js";
+import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js"; import { LN_EINHEIT_REGEL } from "../logic.js";   // AUD-D08-422
 import {
   postfachAufgaben, zuordnungVorschlaege, pruefHinweise, anfrageEntwurf,
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
@@ -1049,7 +1049,7 @@ export default function LnPostfach({
                   <b>{tt(NICHT_GEMESSEN)}</b>{tt("Deckungsgrad")}
                 </span>
                 <span className="lnp-hinweis">
-                  {tt("Die Einheit des Leistungsnachweises je Kunde und Vorlage ist noch nicht festgelegt — ein Prozentsatz wäre hier eine Erfindung.")}
+                  {tt(LN_EINHEIT_REGEL)} {tt("Ein Deckungsgrad in Prozent wird hier nicht gebildet.")}{/* AUD-D08-422 (04.11.2026) : la règle d'unité existe (Periodizität du client) — ne plus la dire « nicht festgelegt » */}
                 </span>
               </div>
               {deck.ueberschneidungen.length > 0 && (

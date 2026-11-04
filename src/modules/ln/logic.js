@@ -20,7 +20,7 @@
 //    Aucun champ v1 n'est renommé : le LNView v1 et la vue MA v1 continuent de
 //    lire/écrire state:ln exactement comme avant.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
@@ -99,11 +99,13 @@ export const traegtLn = (funktion) => {
 };
 
 /** Les Schichten PASSÉES de CE Mitarbeiter (Sakra/BÜP) sans LN — sa bannière. */
-export function lnFehltFuerMa({ weeks = [], name, heute = new Date() } = {}) {
+export function lnFehltFuerMa({ weeks = [], name, heute = new Date(), antraege = null } = {}) {
   const heuteIso = isoDay(heute);
   const out = [];
+  const abs = Array.isArray(antraege) ? buildAbsences(antraege) : null;   // AUD-D08-418 (04.11.2026) : un jour d'absence approuvée ne « manque » pas
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     if (!gleicherName(e.name, name) || !traegtLn(e.funktion)) continue;   // n°320
+    if (abs && isAbsent(abs, e.name, dayDate(w.monday, e.tag))) continue;
     if (clean(e.status) === "Storniert") continue;   // n°55
     if (e.ln) continue;                              // haken = bearbeitet
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
@@ -440,8 +442,29 @@ export function sakraZeitraum(eintrag, eingabe = {}) {
  *  einen zweiten Nachweis neben den ersten. */
 export const sakraZielKey = (eintrag) => (eintrag && (eintrag.gedecktVon || eintrag.key)) || null;
 
-export function lnEintraege(data, name, lnState = {}) {
-  const eintraege = sakraSchichten(data, name).map((s) => {
+// 04.11.2026 · AUD-D08-418 (Business-Audit) — l'app du salarié DEMANDAIT un LN
+// pour des Schichten futures (06.11, 26.11 vus le 04.11) et pour un jour de
+// Krankmeldung genehmigt. Un Leistungsnachweis atteste une prestation faite
+// (sim s-t5 « ln-papier » : après la prestation) : une Schicht d'un jour À
+// VENIR (après aujourd'hui ; aujourd'hui reste, le LN se dépose le soir) ou
+// d'un jour d'absence approuvée (Urlaub/Krank, `buildAbsences`) n'est pas
+// demandée — sauf si une pièce y est déjà (elle reste visible et ouvrable).
+const lnSchichtFaellig = (s, rec, heuteIso, abs, name) => {
+  if (rec) return true;
+  const iso = s.dd ? isoDay(s.dd) : "";
+  if (iso && heuteIso && iso > heuteIso) return false;
+  return !(abs && s.dd && isAbsent(abs, name, s.dd));
+};
+/** 04.11.2026 · AUD-D08-422 (Business-Audit) — LA règle d'unité du LN, une
+ *  phrase, la même sur tous les écrans (LN-Management, Postfach, app du
+ *  salarié) : un Nachweis par chantier et par période ; la période suit la
+ *  Periodizität du client (lib/kunden.js, PERIODIZITAET_LABEL). Source : sim
+ *  s-t0t1 (Stammdaten › Periodizität), KORREKTUREN « Leistungsnachweise ». */
+export const LN_EINHEIT_REGEL = "Ein Leistungsnachweis je Baustelle und Leistungszeitraum — der Zeitraum folgt der Periodizität des Kunden (Standardregel des Hauses: 1 bis 7 Tage genau, danach je ISO-Woche).";
+export function lnEintraege(data, name, lnState = {}, { heute = new Date() } = {}) {
+  const heuteIso = heute ? isoDay(heute) : "";
+  const abs = data && Array.isArray(data.antraege) ? buildAbsences(data.antraege) : null;
+  const eintraege = sakraSchichten(data, name).filter((s) => lnSchichtFaellig(s, lnState[s.key] || deckenderLn(lnState, s), heuteIso, abs, name)).map((s) => {
     const eigen = lnState[s.key] || null;
     // Sa propre ligne d'abord ; à défaut, celle qui le couvre déjà.
     const deckung = eigen ? null : deckenderLn(lnState, s);

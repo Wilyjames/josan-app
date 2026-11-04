@@ -599,7 +599,9 @@ describe("RENDU · Wortlaut 266 — Deckung : ce qui devait être documenté", (
   it("le TAUX reste « nicht gemessen », et la phrase dit pourquoi — jamais un pourcentage", () => {
     const html = deckung({ schichten: [SCHICHT("s-muster-4", "2026-09-28", true)] });
     expect(html).toContain('data-anker="ln-postfach.deckung-quote"');
-    expect(html).toContain("Die Einheit des Leistungsnachweises je Kunde und Vorlage ist noch nicht festgelegt — ein Prozentsatz wäre hier eine Erfindung.");
+    // AUD-D08-422 (04.11.2026) : la règle d'unité (Periodizität du client) se dit, le pourcentage reste non formé
+    expect(html).toContain("Ein Leistungsnachweis je Baustelle und Leistungszeitraum");
+    expect(html).toContain("Ein Deckungsgrad in Prozent wird hier nicht gebildet.");
     // Aucun pourcentage nulle part dans cette lecture.
     expect(html).not.toMatch(/\d+(?:[.,]\d+)?\s*%/);
   });
