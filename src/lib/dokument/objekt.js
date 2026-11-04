@@ -187,6 +187,8 @@ export const DOKUMENT_REFUS = {
   kein_sakra_auf_den_schichten:
     "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
   pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
+  nicht_freigegeben:     "Diese Fassung ist noch nicht zur Unterschrift freigegeben.",   // AUD-D08-401 (04.11.2026)
+  vor_der_leistung:      "Vor dem ersten Tag des Leistungszeitraums wird der Leistungsnachweis nicht unterschrieben.",   // AUD-D08-420 (04.11.2026)
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
   inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.", nur_kopf: "Das Dokument ist nicht vollständig geladen — bitte erneut öffnen und dann speichern.",   // nur_kopf : K3-SCHALTER-D2, kopfWache.js
   // 01.10.2026 · Q-B1 ⑥ — UNE FASSUNG N'A QU'UNE SUITE. Deux versions neuves
@@ -248,6 +250,10 @@ export const DOKUMENT_REFUS = {
     "Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.",
   nichts_zu_pruefen:
     "Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.",
+  zuordnung_fehlt:   // AUD-D08-402 (04.11.2026)
+    "Ohne bestätigte Baustelle und bestätigten Leistungszeitraum wird nichts angenommen — bitte zuerst zuordnen.",
+  nicht_angenommen:   // AUD-D08-403 (04.11.2026)
+    "Diese Fassung ist nicht angenommen — es gibt keine Annahme zurückzunehmen.",
   ohne_genannten_mangel:
     "Ohne genannten Mangel wird keine Korrektur angefordert.",
   keine_kalenderwoche:

@@ -59,7 +59,7 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
-import LnwTab from "./LnwTab.jsx";
+import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.
@@ -119,6 +119,8 @@ export default function LnManagementView(props) {
   //  Les hooks se declarent AVANT le premier `return` conditionnel de l ecran
   //  (« Keine Woche vorhanden »), et dans le meme ordre a chaque rendu.
   const ansicht = useDateiAnsicht({ toast: props.toast });
+  // 04.11.2026 · AUD-D08-406 : les absences lues par l'hôte valent pour toute dérivation du LN de cette session (fassungStand, Postfach).
+  useEffect(() => { lnwAbwesenheitQuelleSetzen({ anwesen: props.anwesen, antraege: props.antraege }); }, [props.anwesen, props.antraege]);
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null,
     // 30.09.2026 · E3 (update 11, Wortlaut 219) — L'ÉCRAN DU LN-DOSSIER, PASSÉ
@@ -1190,7 +1192,7 @@ export default function LnManagementView(props) {
         <Kpi l="Ohne LN" v={bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
         <Kpi l="Ohne RE" v={bilanz.ohneRe} c={bilanz.ohneRe ? C.amber : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
         <Kpi l="Zu prüfen" v={bilanz.zuPruefen} c={bilanz.zuPruefen ? C.blue : C.slate} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
-        <Kpi l="Komplett (LN & RE)" v={`${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />
+        <Kpi l="Tage komplett (LN & RE)" v={`${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />{/* AUD-D08-410 (04.11.2026) : un mot = un ensemble (LnKopf.jsx) */}
       </div>
 
       {/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: ar.rueckgabe.filter((e) => e.status === "zurueck").length, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
@@ -1238,7 +1240,7 @@ export default function LnManagementView(props) {
         </div>
         {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
         {seg === "zeitraum" && <div className="conf-pill">{boxBilanz.komplett}/{boxBilanz.gesamt} {tt("Boxen komplett")}</div>}
-        {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("komplett")}</div>}
+        {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("Tage komplett")}</div>}
       </div> {/* ---------- K1-AUSGABE-RUECKGABE : Ausgabe ↔ Rückgabe, je Baustelle, nach KW ---------- */} {seg === "ar" && <Sec n="⇄" t={`LEISTUNGSNACHWEISE · AUSGABE · EINGANG · BEARBEITUNG · ZUORDNUNG · ${week.tag}`} anker="ln.ausgabe-rueckgabe" sub="Vier Menüs: was an die Mitarbeiter ausgegeben ist (vorbereitet in der App oder Papier), was zurückgekommen ist, die Bearbeitung (zu prüfen, angenommen, abgelehnt) und die Zuordnung zum Leistungszeitraum. Jede Zeile öffnet ihre Dateien und klappt alle Werkzeuge der Box auf."> {/* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) : die Werkzeuge sind BoxCard und EintragCard dieses Schirms, unverändert. */} <LnZentrale boxen={boxen} lnState={lnState} nav={arNav} onKw={arOnKw} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} boxKarte={(box) => BoxCard(box)} schichtKarten={(box) => (mgmt.liste || []).filter((e) => e.bi === box.bi && (["eingereicht", "abgelehnt"].includes(e.lnStatus) || (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)))).map((e) => EintragCard(e))} /> <details className="ln-done" style={{ marginTop: 12 }}><summary className="fns">{tt("Wochenübersicht Ausgabe ↔ Rückgabe (alle Baustellen, nach KW)")}</summary> <AusgabeRueckgabe nav={arNav} onKw={arOnKw} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Nachweis", "Nachweise"]} worte={lnArWorte(arNav.filter)} status={LN_AR_STAND} /> </details> </Sec>}
 
       {/* ---------- File par Baustellenbox : LN sur Leistungszeitraum (P4-Korr) ---------- */}
@@ -1267,7 +1269,7 @@ export default function LnManagementView(props) {
               le formulaire l'imprime « zu ergänzen » alors que la maison le
               sait. `null` tant que la lecture n'a pas eu lieu : un registre
               non lu n'est pas un registre vide. */}
-          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur}
+          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur} anwesen={props.anwesen != null ? props.anwesen : undefined} antraege={Array.isArray(props.antraege) ? props.antraege : undefined}
             aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
             projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
             darfSchreiben={darfSchreiben("dateien", drole)}
@@ -1285,7 +1287,7 @@ export default function LnManagementView(props) {
         <Sec n="266" t="LEISTUNGSNACHWEIS-POSTFACH" anker="ln.postfach"
           sub="Alle Leistungsnachweise an einem Ort, digital wie auf Papier: empfangen, öffnen, zuordnen und verfolgen — pro Tag, pro Woche, pro Monat oder pro Jahr. Dieselbe Ablage liest das Baustellen-Postfach: was hier zugeordnet wird, ist dort zugeordnet.">
           <LnPostfach
-            data={data} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
+            data={data} week={week} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
             /* `null` = le flux classique n'a PAS été lu. La valeur par défaut
                de la prop de cet écran est `{}` (une carte vide), ce qui se
                lirait « lu, aucune entrée » : la distinction se rétablit ici,

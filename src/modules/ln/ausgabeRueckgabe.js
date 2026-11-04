@@ -55,7 +55,7 @@ export const LN_AR_STAND = Object.freeze({ id: "status", label: "Stand", optione
 export function lnArWorte(filter = {}) {
   const gefiltert = !!(filter && (String(filter.status || "").trim() || String(filter.baustelle || "").trim()));
   return {
-    ausgabeUnter: "LN-Pflicht je Baustelle und Woche, an Sakra/MA ausgegeben.",
+    ausgabeUnter: "LN-Pflicht je Baustelle und Leistungszeitraum (Periodizität des Kunden), an Sakra/MA ausgegeben.",   // AUD-D08-422 (04.11.2026)
     rueckgabeUnter: "Ausgefüllt oder unterschrieben zurück: zu prüfen, angenommen, abgelehnt.",
     leerAusgabe: gefiltert ? "Kein ausgegebener LN passt zu dieser Auswahl." : "In dieser Woche ist kein LN ausgegeben.",
     leerRueckgabe: gefiltert ? "Kein zurückgekommener LN passt zu dieser Auswahl." : "In dieser Woche ist noch kein LN zurückgekommen.",

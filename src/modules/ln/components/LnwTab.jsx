@@ -92,7 +92,7 @@ export default function LnwTab({
   //  `bis`, `Pause` depuis le réel validé (`istEinsatz`), sinon le prévu
   //  MARQUÉ `geplant` » — les deux cas sont légitimes, les confondre ne
   //  l'est pas.
-  ist = null, befund = null, // 22.10, volet 1 : la carte des Befunds — le décompte du Lohn-Manager atteint la feuille LNW
+  ist = null, befund = null, anwesen = undefined, antraege = undefined, // AUD-D08-406 (04.11.2026) : les absences, pour qu'une personne absente n'entre pas au Nachweis · 22.10, volet 1 : la carte des Befunds — le décompte du Lohn-Manager atteint la feuille LNW
   // Le registre des dossiers, pour le numéro d'AKTE que le formulaire
   // imprime. `null` tant que personne ne l'a lu : sans lui la préparation
   // n'invente pas de numéro, elle dit « zu ergänzen ».
@@ -149,7 +149,7 @@ export default function LnwTab({
     () => (gewaehlt ? gruppeAusBaustelleKey(weeks, gewaehlt.key) : null),
     [weeks, gewaehlt]);
 
-  const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd }, gruppe) : null), [weeks, sd, gruppe]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
+  const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd, anwesen, antraege }, gruppe) : null), [weeks, sd, gruppe, anwesen, antraege]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
     () => (grundlage ? grundlage.bund : null),
     [grundlage]);
 
