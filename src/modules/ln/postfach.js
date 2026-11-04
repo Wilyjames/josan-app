@@ -1306,6 +1306,7 @@ export function deckung(erwartungen, dossiers, { ausnahmen = null, zeiger = null
     gemessen: true,
     erwartungen: ergebnis,
     gedeckt,
+    bestaetigt: bestaetigt.length, unbestaetigt: ergebnis.length - bestaetigt.length,   // AUD-D08-408 (04.11.2026)
     offen: bestaetigt.filter((e) => e.stand !== ERWARTUNG_STAND.GEDECKT
       && e.stand !== ERWARTUNG_STAND.AUSNAHME).length,
     ausnahmen: ausgenommen,

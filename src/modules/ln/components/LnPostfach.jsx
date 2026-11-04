@@ -69,7 +69,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { clean } from "../../../lib/format.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
-import { dateLabel, revDate } from "../../../lib/dates.js";
+import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
 import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — MEME le
 // SCAN d un Nachweis papier. La regle coute ici quelque chose, et Wilfrid l a
@@ -137,7 +137,7 @@ function LageChip({ teil }) {
 export default function LnPostfach({
   // `data` porte les semaines ; sans lui, les Kästen du plan ne sont pas lus,
   // et le Postfach le DIT plutôt que de montrer des chantiers sans nom.
-  data = null,
+  data = null, week = null,   // AUD-D08-408 (04.11.2026) : la KW de l'en-tête borne la Deckung quand von/bis sont vides
   // `null` = le flux classique n'a pas été lu. `{}` = lu, aucune entrée.
   lnState = null,
   // Les Schichten du radar, sous la forme de `schichtenAusWochen`
@@ -281,10 +281,10 @@ export default function LnPostfach({
   const erwartungen = useMemo(() => {
     const e = rechnung.erwartungen;
     if (!Array.isArray(e)) return null;
-    const k = clean(baustelleKey);
-    return e.filter((x) => (!k || clean(x.baustelleKey) === k)
+    const k = clean(baustelleKey); const kw = !clean(von) && !clean(bis) && week && week.monday ? kwSpanneVonTag(isoDay(new Date(week.monday))) : null;   // AUD-D08-408 : sans bornes, la semaine affichée (plus 23.09→21.12 sous « KW 45 »)
+    return e.filter((x) => (!k || clean(x.baustelleKey) === k) && (!kw || (x.datum >= kw.von && x.datum <= kw.bis))
       && (!clean(von) || x.datum >= clean(von)) && (!clean(bis) || x.datum <= clean(bis)));
-  }, [rechnung.erwartungen, baustelleKey, von, bis]);
+  }, [rechnung.erwartungen, baustelleKey, von, bis, week]);
   const deck = useMemo(() => deckung(erwartungen, gefiltert, {
     ausnahmen: stand ? stand.ausnahmen : null,
     zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
@@ -1043,8 +1043,8 @@ export default function LnPostfach({
             </div>
             : <>
               <div className="lnp-zahlen">
-                <span className="lnp-zahl"><b>{deck.gedeckt}</b>{tt("gedeckt und angenommen")}</span>
-                <span className="lnp-zahl"><b>{deck.offen}</b>{tt("noch offen")}</span>
+                <span className="lnp-zahl"><b>{deck.gedeckt}</b>{tt("gedeckt und angenommen")}</span><span className="lnp-zahl" data-anker="ln-postfach.deckung-bestaetigt"><b>{deck.bestaetigt}</b>{tt("bestätigte Leistungen")}</span>
+                <span className="lnp-zahl"><b>{deck.offen}</b>{tt("noch offen")}</span><span className="lnp-zahl" data-anker="ln-postfach.deckung-unbestaetigt"><b>{deck.unbestaetigt}</b>{tt("unbestätigt — nicht gezählt")}</span>{/* AUD-D08-408 (04.11.2026) : les compteurs résument la liste montrée */}
                 <span className="lnp-zahl" data-anker="ln-postfach.deckung-quote">
                   <b>{tt(NICHT_GEMESSEN)}</b>{tt("Deckungsgrad")}
                 </span>
@@ -1073,7 +1073,7 @@ export default function LnPostfach({
                     : ohneGrund ? tt("Ohne genannten Grund wird keine Erwartung bestätigt oder zurückgenommen.") : "");
                   return (
                     <div className="lnp-erwartung" key={e.sid} data-anker="ln-postfach.erwartung" data-id={e.sid}>
-                      <span className="mono">{e.datum}</span>
+                      <span className="mono">{dateLabel(revDate(e.datum))}</span>
                       <span className="fns">{clean(e.baustelle) || e.baustelleKey || tt("Ohne Baustelle")}</span>
                       <span className="wchip slate">{e.einheit}</span>
                       <span className={"wchip " + standFarbe(e.stand)}>{tt(STAND_WORT[e.stand])}</span>

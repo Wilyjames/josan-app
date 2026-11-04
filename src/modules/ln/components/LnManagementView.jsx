@@ -1287,7 +1287,7 @@ export default function LnManagementView(props) {
         <Sec n="266" t="LEISTUNGSNACHWEIS-POSTFACH" anker="ln.postfach"
           sub="Alle Leistungsnachweise an einem Ort, digital wie auf Papier: empfangen, öffnen, zuordnen und verfolgen — pro Tag, pro Woche, pro Monat oder pro Jahr. Dieselbe Ablage liest das Baustellen-Postfach: was hier zugeordnet wird, ist dort zugeordnet.">
           <LnPostfach
-            data={data} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
+            data={data} week={week} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
             /* `null` = le flux classique n'a PAS été lu. La valeur par défaut
                de la prop de cet écran est `{}` (une carte vide), ce qui se
                lirait « lu, aucune entrée » : la distinction se rétablit ici,

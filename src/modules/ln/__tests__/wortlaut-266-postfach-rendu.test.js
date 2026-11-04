@@ -146,6 +146,8 @@ const ANDERE_LESUNG = new Set([
   // 04.11.2026 · AUD-D08-403/405 — la Herkunft d'un dépôt papier et « Annahme zurücknehmen » d'une pièce
   // acceptée : le monde de ce banc n'a ni l'un ni l'autre (banc aud-d08-402-403-404-405-411).
   "ln-postfach.herkunft", "ln-postfach.annahme-zurueck",
+  // AUD-D08-408 : les deux compteurs neufs de « Deckung » (rendus par le monde « Deckung » plus bas).
+  "ln-postfach.deckung-bestaetigt", "ln-postfach.deckung-unbestaetigt",
 ]);
 
 describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
