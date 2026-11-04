@@ -81,3 +81,4 @@
   ROLLBACK blob : update app_config set value = value - 'dokumente:blob' where key='read_from'; select dokumente_blob_nachziehen(); select cron.unschedule('dokumente-blob-nachzug').
 - Plus aucune migration retenue. Train 5 + 6 entièrement en production.
 - 13:42 : TRAIN 7 en production (index-BhZfHict.js, ee62f61fb) : barre du haut téléphone (sélecteur de semaine sur 2e ligne), pied nav (Abmelden seul aligné à gauche), versionsWache (rechargement si un onglet tourne sur un ancien bundle) ; banc PWA A14⑰ suit MAX_ASSETS 140. 46 fichiers verts ; contrôle écran staging Lohn 1440 + 390 OK.
+- 13:50 : propriétaire « corrige tout ce qui reste ouvert » → OFFEN.md ; 3 lots lancés depuis ee62f61fb : audit/lot-rest-appjsx (A), audit/lot-rest-backend (B), audit/lot-rest-module (C). Ensuite : fusion, suite reprenable, train 8 staging → prod.
