@@ -19,7 +19,7 @@ import { C } from "../../../styles.js";
 // 05.09.2026 · S53 — `isoDay` borne la fenêtre du doublon à la fin du mois
 // affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
 import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; const UEBERSICHT_TOR = waechterTor();   // AUD-D12-006 (04.11.2026)
 import { unterkunftRepository,
   UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
   // n°318 — la liste des destinataires de l'avis de capacité : c'est
@@ -510,7 +510,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     //  même id : la question ne se repose qu'à la prochaine échéance.
     // ============================================================
     const nachfassLot = nachfassGlocken(unterkuenfte, tag);
-    (async () => {
+    UEBERSICHT_TOR.lauf(sollSignatur(lot, nachfassLot.lot, zahlungSoll, vertragSoll, kapSoll, nachfassLot.sollIds), async () => {   // AUD-D12-006 (04.11.2026, Lot B) : un SOLL inchangé ne se réécrit plus à chaque ouverture (glocke_senden + relecture de la cloche) ; porte au niveau du module, partagée par toutes les ouvertures de l'écran (waechterTor : rejoue après 15 min, après un échec, ou quand le soll change)
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       if (nachfassLot.lot.length) await notificationsRepository.sendeAlle(nachfassLot.lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Les deux
@@ -528,7 +528,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       // confirmée, maison partie) n'a plus d'id dans le soll et s'en va.
       await notificationsRepository.raeumeAuf({ praefix: UK_NACHFASS_PRAEFIX,
         typen: UK_NACHFASS_TYPEN, sollIds: nachfassLot.sollIds });
-    })().catch((e) => console.warn("[unterkunft] uebersicht", e));
+    }).catch((e) => console.warn("[unterkunft] uebersicht", e));
     // n°318 — `zuordnungen` entre dans les dépendances : le soll de capacité
     // les lit. Sans elles, une Zuordnung close ne réveillait le balayage que
     // par le rebond d'un autre champ.
