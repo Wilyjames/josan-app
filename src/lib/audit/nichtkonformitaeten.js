@@ -502,12 +502,16 @@ export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm", "einsat
  *  lui-même, et le lecteur voit le dossier dont on lui parle. */
 export const NK_ZIEL_VIEW = "abweichungen";
 
+// AUD-D15-008 (04.11.2026) — UN GESTE, TROIS LOTS DE CLOCHES : une
+// `sende` par destinataire, en série (glocke_unveraendert_lesen + glocke_senden
+// chacune, 4,2–4,5 s par geste). Un seul lot (`sendeAlle`) : mêmes avis, mêmes
+// ids, un aller-retour. Un refus du lot reste un avertissement, jamais un échec du geste.
 async function melde(n, rolle) {
-  for (const an of NK_MELDEN_AN) {
-    if (an === rolle) continue;
-    try { await notificationsRepository.sende({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }); }
-    catch (e) { console.warn("[nichtkonformitaet] notification", e); }
-  }
+  const lot = NK_MELDEN_AN.filter((an) => an !== rolle)
+    .map((an) => ({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }));
+  if (!lot.length) return;
+  try { await notificationsRepository.sendeAlle(lot); }
+  catch (e) { console.warn("[nichtkonformitaet] notification", e); }
 }
 
 const _nkRoh = {

@@ -678,6 +678,10 @@ const _projekteRepositoryRoh = {
     // du Statistiker (§9.4). Il n'allait qu'a la GF. Et `nachtrag_abrechenbar`
     // n'allait qu'au LN-Management, alors que c'est le Projektmanager qui suit
     // le cycle de SON Nachtrag jusqu'au bout.
+    // AUD-D14-010 (04.11.2026) : les cloches d'un pas partent en UN lot (`sendeAlle`) —
+    // une `sende` par destinataire faisait 2× glocke_unveraendert_lesen + 2× glocke_senden.
+    const glocken = [];
+    const melde = (g) => glocken.push(g);
     if (status === "eingereicht")
       for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",
@@ -699,6 +703,7 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
+    if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {});
     invalidiere();
     return n;
   },
