@@ -16,13 +16,13 @@ import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
 import { euro, prozent, stunden } from "../../../lib/format.js";
-import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { FUNKTIONEN } from "../../../lib/woche.js";
+// AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand).
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe } from "../logic.js";
+} from "../logic.js"; import { zahlDe, projektIstRand } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
@@ -221,22 +221,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // §9.3 — deux faits que `projektIst` ne rend pas : jusqu'à QUAND on a
   // réellement travaillé, et COMBIEN de personnes distinctes. Sans eux,
   // « prolongation » et « personnel en plus » resteraient muets.
-  const istRand = useMemo(() => {
-    if (!projekt) return { bisDatum: "", personen: 0 };
-    const orte = new Set((projekt.baustellen || []).map((b) => String(b).toLowerCase()));
-    const leute = new Set();
-    let bis = "";
-    for (const w of weeks) {
-      for (const e of weekEinsaetze(w) || []) {
-        if (!e || (orte.size && !orte.has(String(e.baustelle || "").toLowerCase()))) continue;
-        if (e.name) leute.add(e.name);
-        const d = dayDate(w.monday, e.tag);
-        const iso = d ? isoDay(d) : "";
-        if (iso && iso > bis) bis = iso;
-      }
-    }
-    return { bisDatum: bis, personen: leute.size };
-  }, [weeks, projekt]);
+  // AUD-D14-007 (04.11.2026) : la règle d'appartenance de `projektIst` (logic.js projektIstRand) —
+  // un projet sans Baustelle ne ramasse plus TOUT le plan.
+  const istRand = useMemo(() => projektIstRand({ weeks, projekt }), [weeks, projekt]);
   const registerGefiltert = useMemo(() => {
     const s = registerSuche.trim().toLowerCase();
     if (!s) return register;

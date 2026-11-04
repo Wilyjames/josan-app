@@ -82,6 +82,33 @@ export function gehoertZuProjekt(projekt, e) {
   return !!(namen.length && namen.includes(clean(e.baustelle).toLowerCase()));
 }
 
+/** §9.3 — jusqu'à QUAND on a réellement travaillé sur le projet, et COMBIEN
+ *  de personnes distinctes (« prolongation », « personnel en plus »).
+ *  AUD-D14-007 (04.11.2026) — l'écran le calculait avec ses propres règles :
+ *  `orte.size && !orte.has(...)` — un projet SANS Baustelle (ensemble vide)
+ *  laissait passer TOUS les Einsätze du plan, et la fiche d'un projet à
+ *  « 0 Schichten » proposait « Verlängerung 20 Tag(e) … bis 2026-11-26 ».
+ *  Une seule appartenance, celle de `projektIst` (gehoertZuProjekt : PNR,
+ *  A-Nr, Baustelle) et le même tri : storniert/gelöscht et Ausfall dehors. */
+export function projektIstRand({ weeks = [], projekt } = {}) {
+  if (!projekt) return { bisDatum: "", personen: 0 };
+  const leute = new Set();
+  let bis = "";
+  for (const w of weeks || []) {
+    if (!w || !w.blocks) continue;
+    for (const e of weekEinsaetze(w) || []) {
+      if (!gehoertZuProjekt(projekt, e)) continue;
+      if (/Ausfall/.test((e.wirk && e.wirk.label) || "")) continue;
+      if (!e.wirk || !(e.wirk.zaehlt || e.unbestaetigt)) continue;
+      if (e.name) leute.add(e.name);
+      const d = dayDate(w.monday, e.tag);
+      const iso = d ? isoDay(d) : "";
+      if (iso && iso > bis) bis = iso;
+    }
+  }
+  return { bisDatum: bis, personen: leute.size };
+}
+
 /** n°112 : les VORSCHLÄGE — les grappes du registre (même Kunde) qui
  *  n'appartiennent PAS encore au projet. « übernehmen » versera leurs
  *  numéros et leur nom dans le projet — jamais automatique (n°34). */
