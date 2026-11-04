@@ -33,3 +33,6 @@ export function ChatLeer({ anzahl = 0 }) {
     </div>
   );
 }
+
+// Le banc audit-schirm-rendu peint le composant par défaut de chaque fichier de composants.
+export default ChatLeer;

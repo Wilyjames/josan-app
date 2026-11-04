@@ -54,6 +54,7 @@ function gesten() {
 
 // Datei | Beschriftung → Schutz (mit Beleg). Stand 29.10.2026, Basis 3.5.5 + K4-PLUS.
 const INVENTAR = {
+  "modules/anschlaege/components/SchwarzesBrett.jsx | Aushang erstellen": "ZUSTAND — Inhaber 04.11 : le « + Aushang erstellen » de l'état vide compact ne crée rien, il DÉPLIE le formulaire ; la publication reste le bouton du formulaire (même porte, même darfVerwalten)",
   "legacy/App.jsx | Baustelle": "SPERRE — addB (« + Baustelle ») und addForDay (Wochenmatrix « ＋ Baustelle ») : doppelklick.frei/halten (K4-PLUS, k4-plus-doppelklick ①②)",
   "legacy/App.jsx | Neue Baustelle": "ZUSTAND — Kopfzeile der Wochenmatrix (kein Knopf) ; die Zellen darunter sind addForDay (SPERRE)",
   "legacy/App.jsx | Material": "SPERRE — « + Material » : doppelklick (K4-PLUS, k4-plus-doppelklick ③)",

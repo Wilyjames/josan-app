@@ -21,7 +21,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .bc-karte.ist-archiv{background:var(--flaeche-tief)}
 .bc-karte.ist-archiv .bc-titel{color:var(--tx-body)}
 .bc-kopf{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
-.bc-titel{flex:1 1 auto;min-width:0;font-size:var(--fs-md);font-weight:700;line-height:1.3;color:var(--tinte);overflow-wrap:anywhere}
+.bc-titel{flex:1 1 auto;min-width:0;font-size:var(--fs-md);font-weight:700;line-height:1.3;color:var(--tinte);overflow-wrap:break-word}
 .bc-status{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted);white-space:nowrap}
 .bc-punkt{display:inline-block;flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--st-neutral)}
 .bc-status.ist-aktiv{color:var(--tx-body)}
