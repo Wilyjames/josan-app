@@ -521,6 +521,61 @@
     ],
     "20261104030700": [
       "koerper:app_state_eigen_viele_lesen(p_keys text[])"
+    ],
+    "20261104100300": [
+      "constraint:audit_q14c_laeufe.audit_q14c_laeufe_pkey",
+      "constraint:audit_q14c_sicherung.audit_q14c_sicherung_pkey",
+      "constraint:audit_q14c_sicherung.audit_q14c_sicherung_quelle_check",
+      "funktion:audit_q14c_lnw_aufraeumen(p_key text, p_trocken boolean, p_lauf text, p_erwartet integer)",
+      "funktion:audit_q14c_lnw_plan(p_key text)",
+      "funktion:audit_q14c_lnw_rueckweg(p_lauf text)",
+      "index:audit_q14c_laeufe_pkey",
+      "index:audit_q14c_sicherung_pkey",
+      "koerper:audit_q14c_lnw_aufraeumen(p_key text, p_trocken boolean, p_lauf text, p_erwartet integer)",
+      "koerper:audit_q14c_lnw_plan(p_key text)",
+      "koerper:audit_q14c_lnw_rueckweg(p_lauf text)",
+      "recht:audit_q14c_laeufe anon",
+      "recht:audit_q14c_laeufe authenticated",
+      "recht:audit_q14c_laeufe service_role",
+      "recht:audit_q14c_sicherung anon",
+      "recht:audit_q14c_sicherung authenticated",
+      "recht:audit_q14c_sicherung service_role",
+      "spalte:audit_q14c_laeufe.am",
+      "spalte:audit_q14c_laeufe.ergebnis",
+      "spalte:audit_q14c_laeufe.key",
+      "spalte:audit_q14c_laeufe.kv_version",
+      "spalte:audit_q14c_laeufe.lauf",
+      "spalte:audit_q14c_laeufe.vorher_text",
+      "spalte:audit_q14c_sicherung.art",
+      "spalte:audit_q14c_sicherung.daten_text",
+      "spalte:audit_q14c_sicherung.gesichert_am",
+      "spalte:audit_q14c_sicherung.grund",
+      "spalte:audit_q14c_sicherung.id",
+      "spalte:audit_q14c_sicherung.key",
+      "spalte:audit_q14c_sicherung.lauf",
+      "spalte:audit_q14c_sicherung.quelle",
+      "spalte:audit_q14c_sicherung.wurzel",
+      "spalte:audit_q14c_sicherung.zustand_vorher",
+      "tabelle:audit_q14c_laeufe",
+      "tabelle:audit_q14c_sicherung"
+    ],
+    "20261104100000": [
+      "recht:fahrgemeinschaften authenticated",
+      "recht:kosten_zuordnungen authenticated",
+      "recht:projekte authenticated",
+      "recht:rechnung_register_zeilen authenticated",
+      "recht:statistik_eigene_kosten authenticated",
+      "recht:stats_rentabilitaet_baustelle authenticated",
+      "recht:unterkuenfte authenticated",
+      "recht:unterkunft_vertraege authenticated",
+      "recht:unterkunft_zahlungen authenticated",
+      "recht:unterkunft_zuordnungen authenticated"
+    ],
+    "20261104100100": [
+      "recht:kraftstoff_lohnabzuege authenticated",
+      "recht:ln_baustellen authenticated",
+      "recht:ln_entscheidungen authenticated",
+      "recht:ln_schichten authenticated"
     ]
   }
 }
