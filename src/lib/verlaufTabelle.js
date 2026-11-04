@@ -42,7 +42,7 @@ async function sb() {
 /** ZUG5-KOLLISION (04.11.2026) : ce compte écrit-il le KV du journal ? S1 (20261103180000/180290 EIN) le
  *  ferme à la session qui ne le lit pas (MA, profils sans ansicht.verlauf) — elle le voit alors ABSENT et
  *  l'écrirait en aveugle (refus 42501). Demandé au serveur (app_state_schreibbar, la policy elle-même), une
- *  fois par compte (à chaque fois si l'hôte ne nomme pas le compte) ; réponse illisible ou en erreur : oui (le chemin d'avant). */
+ *  fois par compte ; réponse illisible ou en erreur : oui (le chemin d'avant). */
 const kvJournalUrteil = new Map();
 export async function kvJournalOffen() {
   let konto = null;
@@ -51,9 +51,9 @@ export async function kvJournalOffen() {
     try { const { data, error } = await (await sb()).rpc("app_state_schreibbar", { p_key: "state:eventlog" }); return error || data !== false; }
     catch { return true; }
   };
-  if (!konto) return fragen();   // compte inconnu de l'hôte : on demande, sans retenir
-  if (!kvJournalUrteil.has(konto)) kvJournalUrteil.set(konto, fragen());
-  return kvJournalUrteil.get(konto);
+  const k = konto || "∅";   // hôte qui ne nomme pas le compte : retenu pour ce module (un compte change = modules relus)
+  if (!kvJournalUrteil.has(k)) kvJournalUrteil.set(k, fragen());
+  return kvJournalUrteil.get(k);
 }
 
 /** Le mode du journal pour CE poste : la table n'existe qu'en équipe. */
