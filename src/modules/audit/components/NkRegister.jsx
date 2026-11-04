@@ -36,7 +36,8 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
+import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles.js";
+import { berlinDatum } from "../../../lib/dates.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
@@ -94,7 +95,11 @@ const FILTER = Object.freeze([
 ]);
 
 const text = (v) => String(v == null ? "" : v).trim();
-const tag = (iso) => text(iso).slice(0, 10);
+// AUD-D15-004 (04.11.2026) : « 2026-10-30 · p-rolle-einsatzleiter@josan-test.invalid » — l'ISO
+// et l'adresse du compte. Le jour s'écrit TT.MM.JJJJ (Berlin) ; une adresse e-mail n'est pas un
+// nom : l'écran dit le PROFIL qui a agi (l'e-mail est une donnée personnelle hors de propos ici).
+const tag = (iso) => (text(iso) ? berlinDatum(text(iso)) : "");
+const wer = (person, rolle) => (/@/.test(text(person)) ? (DROLE_LABEL[text(rolle)] || tt("Konto")) : text(person));
 
 /** Une valeur absente s'ÉCRIT. Elle ne se devine pas et elle ne vaut pas zéro. */
 function Wert({ wert, anker = null }) {
@@ -325,7 +330,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         <span>{tt(NK_HERKUNFT[n.herkunft && n.herkunft.art] || "")}</span>
         {n.ziel && n.ziel.bezeichnung ? <span>{n.ziel.bezeichnung}</span> : null}
         <span>{tag(n.erfasstAm)}</span>
-        {n.erfasstVon ? <span>{n.erfasstVon}</span> : null}
+        {n.erfasstVon ? <span>{wer(n.erfasstVon, n.erfasstRolle)}</span> : null}
       </div>
 
       {n.beschreibung ? <p className="nk-d-grund">{n.beschreibung}</p> : null}

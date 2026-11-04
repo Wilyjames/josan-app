@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
 import { euro, prozent, stunden } from "../../../lib/format.js";
 import { FUNKTIONEN } from "../../../lib/woche.js";
-// AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand).
+import { berlinDatum } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
@@ -697,7 +697,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             {projekt.sap && <span>{tt("🗂 SAP:")} {projekt.sap}</span>}
             {(projekt.anrs || []).length > 0 && <span>{tt("A-Nr:")} {projekt.anrs.join(", ")}</span>}
             {(projekt.zeitraum && (projekt.zeitraum.von || projekt.zeitraum.bis)) &&
-              <span>📆 {projekt.zeitraum.von || "…"} → {projekt.zeitraum.bis || "…"}</span>}
+              /* AUD-D14-009 (04.11.2026) : TT.MM.JJJJ, pas l'ISO du magasin. */
+              <span>📆 {projekt.zeitraum.von ? berlinDatum(projekt.zeitraum.von) : "…"} → {projekt.zeitraum.bis ? berlinDatum(projekt.zeitraum.bis) : "…"}</span>}
           </div>
           {/* Le budget en toutes lettres AVANT sa jauge : quatre cases —
               Budget · Soll · Ist · Abweichung — étiquette en petites
