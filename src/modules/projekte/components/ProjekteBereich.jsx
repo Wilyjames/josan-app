@@ -533,7 +533,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
                   {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
-                  <ZahlBlock gross={euro(pStand.verbraucht)}
+                  {/* AUD-D14-002 (04.11.2026) : « Kein Preis hinterlegt · 0,00 € » — sans prix, le verbrauch
+                      n'est pas mesuré : « — », pas un montant que l'on lit comme un fait. */}
+                  <ZahlBlock gross={pStand.ohnePreis && !(pStand.verbraucht > 0) ? "—" : euro(pStand.verbraucht)}
                     klein={`${pIst.schichten} ${tt("Schichten")} · ${stunden(pIst.gesamtStunden)}`}
                     titel={tt("Verbraucht")} />
                 </div>
@@ -747,8 +749,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               /* `.kf-item-z` replie déjà ses jetons (flex-wrap dans la feuille) —
                  le `style` ne faisait que le redire, avec une marge en pixels. */
               <div className="kf-item-z pj-abstand">
-                <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
-                  {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>
+                {f.erloesFehlt
+                  /* AUD-D14-003 (04.11.2026) : sans Erlös, une marge négative n'est pas un fait. */
+                  ? <span className="kf-chip grau" data-anker="projekte.marge.nicht-messbar">
+                    {tt("Marge nicht messbar — kein Erlös erfasst")}</span>
+                  : <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
+                    {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>}
                 {f.erloesMoeglichCt > 0 &&
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
