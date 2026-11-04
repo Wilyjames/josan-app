@@ -613,15 +613,29 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         });
       return;
     }
-    // Sans Zuordnung ni Belegung : le regard historique — une position par mois,
-    // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
+    // ============================================================
+    //  04.11.2026 · AUD-D17-009 — LA MAISON VIDE ÉTAIT VIDE À L'ÉCRAN ET
+    //  HABITÉE DANS LES COMPTES.
+    //  Sans Zuordnung ni Belegung, `aufteilungJeBaustelle` (appelée deux
+    //  lignes plus haut, par l'Übersicht aussi) rend `leerstand.anteil = 1` :
+    //  l'Übersicht chiffre « leer — 98,00 €/Monat für niemanden » et ajoute
+    //  98 € au LEERSTAND. Cette branche, elle, posait le loyer ENTIER sur le
+    //  chantier de la fiche (staging : 650 € « Vorschlag: ECRAN-TEST
+    //  Mannheim »), ou en pauschal sans chantier. Une règle, celle de la
+    //  simulation (s.164/177) et du Konzept Statistik §B.4 : ce que personne
+    //  n'occupe est du Leerstand, classé Gemeinkosten, jamais réparti.
+    //  L'ID RESTE CELLE D'HIER (`unterkunft:<id>:<monat>`) : une décision de
+    //  Kosten-Zuordnung déjà prise sur cette position (« manuell → Speyer »)
+    //  se lit par cet id et garde donc son effet — seul le Vorschlag change.
+    // ============================================================
     out.push({
       id: `${vorsatz}${u.id}:${monat}`,
       kategorie: "unterkunft",
-      bezeichnung: `Unterkunft ${name} · ${monat}${zusatz}`,
-      betrag: r2(betrag),
+      bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+      betrag: r2(teilung.leerstand.betrag),
       datum: monat + "-01", monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
-      baustelle: clean(u.baustelle) || null,
+      baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
+      heimatBaustelle: clean(u.baustelle) || null,   // le chantier de rattachement, NOMMÉ (Wortlaut 45) — la Kosten-Zuordnung décide
       quelle: "unterkunft", quelleId: u.id,
       erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
     });

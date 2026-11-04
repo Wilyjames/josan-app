@@ -337,7 +337,10 @@ describe("kostenAusUnterkunft — le loyer de chaque mois de vie", () => {
       ["unterkunft:u1:2026-06", "unterkunft:u1:2026-07", "unterkunft:u1:2026-08"]);
     expect(k[0].betrag).toBe(1200);
     expect(k[0].kategorie).toBe("unterkunft");
-    expect(k[0].baustelle, "nommé -> direct par la règle du plus précis").toBe("Speyer Bf");
+    // 04.11.2026 · AUD-D17-009 : sans occupant connu, la maison est Leerstand
+    // (même règle que l'Übersicht) ; le chantier du logement reste nommé.
+    expect(k[0].baustelle, "Leerstand : aucun chantier").toBe(null);
+    expect(k[0].heimatBaustelle).toBe("Speyer Bf");
     expect(k[0].abgeleitet, "dérivée, jamais recopiée").toBe(true);
   });
 
