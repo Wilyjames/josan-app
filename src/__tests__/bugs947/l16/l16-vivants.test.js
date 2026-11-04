@@ -302,13 +302,18 @@ describe("L16 · II — reparations gardees dans admin-accounts", () => {
   it("A#23 — la suppression rend ses deux erreurs au lieu de repondre ok", () => {
     const loeschen = tranche(ADMIN, 'if (action === "delete")');
     expect(loeschen).toContain("const { error: profilFehler } = await admin.from(\"profiles\").delete().eq(\"id\", userId);");
-    expect(loeschen).toContain("if (profilFehler) return json({ error: profilFehler.message }, 400);");
-    expect(loeschen).toContain('grund: "auth_rest", profilEntfernt: true');
+    // AUD-D01-G1-006 (04.11.2026) : Auth d'abord ; un refus d'Auth laisse le
+    // profil (profilEntfernt: false), un refus du profil se dit (profil_rest).
+    expect(loeschen).toMatch(/if \(profilFehler\)\s*return json\(/);
+    expect(loeschen).toContain('grund: "auth_abgelehnt"');
+    expect(loeschen).toContain("profilEntfernt: false");
+    expect(loeschen).toContain('grund: "profil_rest"');
   });
 
   it("A#24 — setRole LIT le role actuel et refuse de faire naitre un acces Dispo", () => {
     const setRole = tranche(ADMIN, 'if (action === "setRole")', 'if (action === "setDroles")');
-    expect(setRole).toContain('.select("role,mitarbeiter_id").eq("id", userId)');
+    // AUD-D01-G1-009 (04.11.2026) : la lecture porte aussi drole/droles/email (état d'avant pour la trace).
+    expect(setRole).toMatch(/\.select\("role,mitarbeiter_id[^"]*"\)\.eq\("id", userId\)/);
     expect(setRole).toContain('if (ziel.role !== "disposition")');
     expect(setRole).toContain('grund: "kein_dispo_konto"');
   });

@@ -67,9 +67,12 @@ beforeEach(() => {
 describe("T5 #8 (a) · l'acquis tient : un avis aux trois portes, une seule fois", () => {
   it("① création, annulation, retour : chacun prévient l'homme", async () => {
     const s = await schulung();
-    await verwaltungRepository.schulungLoeschen(s.id, { grund: "Raum weg", akteur: "Julia" });
-    await verwaltungRepository.schulungWiederherstellen({ id: s.id, grund: "Raum da", akteur: "Julia", drole: "verwaltung" });
     expect((await avis(RO, "schulung_angekuendigt")).length).toBe(1);
+    await verwaltungRepository.schulungLoeschen(s.id, { grund: "Raum weg", akteur: "Julia" });
+    // AUD-D03-G1-004 (04.11.2026) : l'annonce d'une formation annulée est
+    // RETIRÉE (elle restait « Schulung angelegt » à côté de « abgesagt »).
+    expect((await avis(RO, "schulung_angekuendigt")).length).toBe(0);
+    await verwaltungRepository.schulungWiederherstellen({ id: s.id, grund: "Raum da", akteur: "Julia", drole: "verwaltung" });
     expect((await avis(RO, "schulung_abgesagt")).length).toBe(1);
     expect((await avis(RO, "schulung_wieder_angesetzt")).length).toBe(1);
   });

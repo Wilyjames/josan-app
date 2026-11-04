@@ -18,16 +18,16 @@
 //  heure de travail ou un euro tout seul ne répare rien : il efface la
 //  trace d'un problème que quelqu'un devait voir.
 // ============================================================
-import { clean, euro } from "../lib/format.js";
+import { clean, euro } from "../lib/format.js"; import { anzeigeTag } from "./dates.js";   // AUD-D19-G1-005
 
 const norm = (s) => clean(s).toLowerCase();
 
 export const BEFUND_SCHWERE = ["hinweis", "warnung", "fehler"];
 export const REPARATUR_ART = ["technisch", "fachlich", "keine"];
 
-const befund = (pruefung, schwere, text, { art = "keine", betroffen = [], aktion = "" } = {}) =>
+const befund = (pruefung, schwere, text, { art = "keine", betroffen = [], aktion = "", herkunft = undefined } = {}) =>
   ({ pruefung, schwere, text, reparatur: art, aktion, betroffen,
-    anzahl: betroffen.length || undefined });
+    anzahl: betroffen.length || undefined, ...(herkunft ? { herkunft } : {}) });
 
 /**
  * §13.2 — les DOUZE contrôles : les onze du concept du 08.08, plus la marque
@@ -163,7 +163,13 @@ export function diagnose(daten = {}) {
   //  verdict et sans dispense déclarée devient elle-même un constat — c'est
   //  le trou que cet ordre ferme, et il n'était visible nulle part.
   wenn("Aktionen", d.aktionen, () => {
-    const woher = clean(d.aktionenQuelle) ? ` (${clean(d.aktionenQuelle)})` : "";
+    // AUD-D19-G1-005 (04.11.2026) : la phrase montrait le CHEMIN DU BANC et la
+    // date ISO (« (src/__tests__/gate-sweep.test.js, 2026-11-03) »). La phrase
+    // garde le Stand (TT.MM.JJJJ) ; l'origine complète voyage en `herkunft`
+    // (rendue en title= par la Diagnose), sans disparaître.
+    const herkunft = clean(d.aktionenQuelle) || undefined;
+    const quelleTag = herkunft ? (herkunft.match(/\d{4}-\d{2}-\d{2}/) || [""])[0] : "";
+    const woher = herkunft ? (quelleTag ? ` (Stand ${anzeigeTag(quelleTag)})` : (/[\\/]|\.test\.|\.js\b/.test(herkunft) ? "" : ` (${herkunft})`)) : "";
     const ohne = d.aktionen.filter((a) => a && a.hatVerlauf === false);
     const befreit = d.aktionen.filter((a) => a && a.hatVerlauf !== true
       && a.hatVerlauf !== false && clean(a.befreit));
@@ -174,14 +180,14 @@ export function diagnose(daten = {}) {
       ? befund("aktionen_ohne_verlauf", "warnung",
         `${ohne.length} Vorgang/Vorgänge ohne Verlaufseintrag${nachsatz}`,
         { art: "technisch", betroffen: ohne.map((a) => `${a.typ}:${a.id}`),
-          aktion: "Verlauf nachtragen" })
+          aktion: "Verlauf nachtragen", herkunft })
       : befund("aktionen_ohne_verlauf", "hinweis",
-        `jede Aktion steht im Verlauf${nachsatz}`));
+        `jede Aktion steht im Verlauf${nachsatz}`, { herkunft }));
     // La porte que personne n'a jugée : ni verdict, ni dispense écrite.
     if (ungemessen.length)
       out.push(befund("tore_ohne_messung", "warnung",
         `${ungemessen.length} Tor(e) ohne Messung und ohne erklärte Befreiung${woher}`,
-        { art: "technisch", betroffen: ungemessen.map((a) => `${a.typ}:${a.id}`),
+        { art: "technisch", herkunft, betroffen: ungemessen.map((a) => `${a.typ}:${a.id}`),
           aktion: "messen oder die Befreiung schriftlich begründen" }));
   });
 
@@ -286,8 +292,12 @@ export function diagnose(daten = {}) {
   wenn("Divergenz", d.divergenz, () => {
     const m = d.divergenz;
     if (!m.offen) { out.push(befund("divergenz_offen", "hinweis", "keine offene Divergenz")); return; }
-    const seit = clean(m.seit);
-    const grund = clean(m.grund);
+    // AUD-D19-G1-003/005 (04.11.2026) : le jour en TT.MM.JJJJ, et le motif
+    // français que la cascade écrivait (« La cascade n a pas atteint les
+    // tables : … », baustelleCascade.js) se lit en allemand — les marques
+    // déjà posées le portent encore.
+    const seit = anzeigeTag(clean(m.seit));
+    const grund = clean(m.grund).replace(/^La cascade n.a pas atteint les tables\s*:\s*/i, "Die Kaskade hat die Tabellen nicht erreicht: ");
     const wer = clean(m.wer);
     const wieviele = +m.anzahl > 1 ? `${m.anzahl} offene Divergenzmarken, älteste ` : "Divergenz ";
     out.push(befund("divergenz_offen", "warnung",

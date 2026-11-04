@@ -280,3 +280,25 @@ export async function schwesternRaeumen(basis, lot, avis) {
     return weg.length;
   } catch (e) { console.warn("[verwaltung] Schulung-Avis aufräumen", e); return 0; }
 }
+
+// ============================================================
+//  AUD-D03-G1-004 (04.11.2026) — L'ANNONCE PART AVEC LA FORMATION.
+//  Après la suppression d'une Schulung, la cloche du salarié portait encore
+//  « Schulung angelegt » (non lue) à côté de « Schulung abgesagt » : deux
+//  vérités pour un fait. L'annonce `schulung-angekuendigt:<id>` et ses sœurs
+//  nominatives d'un groupe (`…:<id>:<maId>`) sont retirées par la porte des
+//  sentinelles (`zurueckziehenAlle`). Jamais bloquant : un échec se dit au
+//  journal et rend 0 — l'annulation, elle, part quand même.
+// ============================================================
+export async function angekuendigtZurueckziehen(schulungId) {
+  const id = clean(schulungId);
+  if (!id) return 0;
+  try {
+    const istSchwester = schwesterVon(SCHULUNG_ANGEKUENDIGT_PRAEFIX + id);
+    const weg = ((await notificationsRepository.meldungenVomTyp([SCHULUNG_ANGEKUENDIGT_TYP])) || [])
+      .map((x) => x && x.id).filter((x) => istSchwester(x));
+    if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
+    return weg.length;
+  } catch (e) { console.warn("[verwaltung] Schulung-Ankündigung zurückziehen", e); return 0; }
+}
+import { SCHULUNG_ANGEKUENDIGT_PRAEFIX, SCHULUNG_ANGEKUENDIGT_TYP } from "../notifications/ereignisse.js";   // AUD-D03-G1-004
