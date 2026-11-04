@@ -13661,9 +13661,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3559)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3534)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3559",
+   "torOrt": "src/modules/verwaltung/repository.js:3534",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -13725,7 +13725,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13733,7 +13733,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2203",
+     "zeile": "src/modules/verwaltung/repository.js:2196",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13743,21 +13743,21 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2206",
+     "zeile": "src/modules/verwaltung/repository.js:2199",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "idempotent par antragId : approuver ou rejouer deux fois ne décompte jamais deux fois, la porte rend tage:0 et schonGebucht:true sans écriture ni ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:2147"
+     "quelle": "src/modules/verwaltung/repository.js:2140"
     },
     {
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2211",
+     "zeile": "src/modules/verwaltung/repository.js:2204",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_verbucht",
-     "quelle": "src/modules/verwaltung/repository.js:2192"
+     "quelle": "src/modules/verwaltung/repository.js:2185"
     },
     {
      "porte": "verwaltungRepository.urlaubVerbuchen",
@@ -13814,9 +13814,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3559)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3534)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3559",
+   "torOrt": "src/modules/verwaltung/repository.js:3534",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -13853,7 +13853,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -13903,9 +13903,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3559)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3534)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3559",
+   "torOrt": "src/modules/verwaltung/repository.js:3534",
    "eingabe": {
     "maId": "m01",
     "antragId": "vt2609-urlaub-m01-2026-12-07",
@@ -13923,7 +13923,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2246"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2239"
      },
      {
       "was": "état final",
@@ -13953,14 +13953,14 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2210",
+     "zeile": "src/modules/verwaltung/repository.js:2203",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2246"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2239"
      },
      "endzustand": "les deux comptes sont décomptés (m15 de 6 à 7, m01 de 6 à 7) : la reprise relit le magasin frais et ajoute son compte sans toucher à celui du premier onglet, rien n'est perdu ; deux lignes urlaub_verbucht au Verlauf"
     }
@@ -15393,9 +15393,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3562)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3537)",
    "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3562",
+   "torOrt": "src/modules/verwaltung/repository.js:3537",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "maId": "m01",
@@ -15439,7 +15439,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -27541,9 +27541,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3569)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3544)",
    "tor": "verwaltungRepository.dokumentAblaufMelden",
-   "torOrt": "src/modules/verwaltung/repository.js:3569",
+   "torOrt": "src/modules/verwaltung/repository.js:3544",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
     "now": "2026-11-26T08:00:00+01:00"
@@ -27568,7 +27568,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -35018,9 +35018,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3560)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3535)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3560",
+   "torOrt": "src/modules/verwaltung/repository.js:3535",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -35038,7 +35038,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:2754"
+    "quelle": "src/modules/verwaltung/repository.js:2729"
    },
    "lesen": [
     {
@@ -35056,11 +35056,11 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2754",
+     "zeile": "src/modules/verwaltung/repository.js:2729",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:2754"
+     "quelle": "src/modules/verwaltung/repository.js:2729"
     }
    ],
    "deckt": [
@@ -35094,9 +35094,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3560)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3535)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3560",
+   "torOrt": "src/modules/verwaltung/repository.js:3535",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -35159,7 +35159,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -35167,7 +35167,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2763",
+     "zeile": "src/modules/verwaltung/repository.js:2738",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -35177,27 +35177,27 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2762",
+     "zeile": "src/modules/verwaltung/repository.js:2737",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même storno deux fois ne rend pas les jours deux fois : sans entrée au registre et sans demande de libération offen, la porte rend tage:0 et schon:true",
-     "quelle": "src/modules/verwaltung/repository.js:2724"
+     "quelle": "src/modules/verwaltung/repository.js:2699"
     },
     {
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2810",
+     "zeile": "src/modules/verwaltung/repository.js:2785",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_storniert",
-     "quelle": "src/modules/verwaltung/repository.js:2831"
+     "quelle": "src/modules/verwaltung/repository.js:2806"
     },
     {
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2805",
+     "zeile": "src/modules/verwaltung/repository.js:2780",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -35253,9 +35253,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3560)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3535)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3560",
+   "torOrt": "src/modules/verwaltung/repository.js:3535",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -35291,7 +35291,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -35341,9 +35341,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3560)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3535)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3560",
+   "torOrt": "src/modules/verwaltung/repository.js:3535",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -35360,7 +35360,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2865"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2840"
      },
      {
       "was": "état final",
@@ -35390,14 +35390,14 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2799",
+     "zeile": "src/modules/verwaltung/repository.js:2774",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2865"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2840"
      },
      "endzustand": "le jour est rendu une seule fois (genommen de m15 revient à 6) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus l'entrée et rend schon:true sans écrire"
     }
@@ -38251,9 +38251,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3560)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3535)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3560",
+   "torOrt": "src/modules/verwaltung/repository.js:3535",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -38545,9 +38545,78 @@
    ]
   },
   {
-   "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
+   "id": "2026-11-30|unterkunft|rueckweg|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T21:23",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1408)",
+   "tor": "unterkunftVertragRepository.beenden",
+   "torOrt": "src/modules/unterkunft/repository.js:1408",
+   "eingabe": {
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
+    "bis": "2026-11-30",
+    "akteur": "Rita Falk",
+    "grund": "LAUF 4, essai Rückweg : Vertrag irrtümlich angelegt — beendet am Anlagetag (règle 13 : pas de loeschen)"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-vertrag-anlegen",
+     "ort": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftVertragRepository.anlegen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "unterkunftVertragRepository.beenden"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftVertragRepository.anlegen|RÜCKWEG",
+    "tor:unterkunftVertragRepository.anlegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk défait unterkunftVertragRepository.anlegen par unterkunftVertragRepository.beenden : l'état d'avant revient",
+   "rezept": {
+    "schirm": "unterkunft",
+    "ankerVorschlag": [
+     "unterkunft-vertrag-anlegen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "funktion": [
+    "BE|unterkunft|unterkunft-vertrag-anlegen"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T21:24",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

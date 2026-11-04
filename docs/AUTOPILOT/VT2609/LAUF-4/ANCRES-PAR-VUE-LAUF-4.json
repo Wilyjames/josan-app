@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-04T09:25:22.279Z",
+ "erzeugtAm": "2026-11-04T10:28:25.321Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -19,7 +19,7 @@
   "avecCandidate": 226,
   "sansCandidate": 274,
   "lecturesConcernees": 1443,
-  "lecturesTotales": 13586
+  "lecturesTotales": 13587
  },
  "parVue": {
   "*dispo": [
@@ -29476,17 +29476,17 @@
    {
     "anker": "stammdaten.konto-umhaengen",
     "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
-    "zeile": 27
+    "zeile": 28
    },
    {
     "anker": "stammdaten.konto-umhaengen.ok",
     "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
-    "zeile": 37
+    "zeile": 38
    },
    {
     "anker": "stammdaten.konto-umhaengen.wahl",
     "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
-    "zeile": 30
+    "zeile": 31
    },
    {
     "anker": "stammdaten.kunden",

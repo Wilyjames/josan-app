@@ -446,10 +446,7 @@ export function zuweisungStatusNotif({ name, maId = null, status, baustelle, tag
     typ: "zuweisung_status",
     prioritaet: status === "bestaetigt" ? "info" : "wichtig",
     titel: `${name}: ${lbl}`,
-    // 04.11.2026 · AUD-D05-G2-002 — « Oliver Grant hat noch unsicher. » : la
-    // phrase se construit par statut (« ist noch unsicher »), et le jour de la
-    // Schicht passe avant la semaine quand l'appelant le donne.
-    text: `${baustelle || "—"}${datum ? " · " + datum : tag ? " · " + tag : ""} — ${name} ${status === "pendeln" ? "ist" : "hat"} ${lbl}${grund ? ` (${grund})` : ""}.`,
+    text: `${baustelle || "—"}${datum ? " · " + datum : tag ? " · " + tag : ""} — ${name} ${status === "pendeln" ? "ist" : "hat"} ${lbl}${grund ? ` (${grund})` : ""}.`,   // 04.11.2026 · AUD-D05-G2-002 — « Oliver Grant hat noch unsicher. » : la phrase se construit par statut (« ist noch unsicher »), et le jour de la Schicht passe avant la semaine quand l'appelant le donne. (Une seule ligne : ce fichier est cité par numéro de ligne.)
     ziel: { view: "plan", ...ziel },
   };
 }

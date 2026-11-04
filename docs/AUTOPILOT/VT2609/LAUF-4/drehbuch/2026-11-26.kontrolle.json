@@ -30857,9 +30857,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3569)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3544)",
    "tor": "verwaltungRepository.dokumentAblaufMelden",
-   "torOrt": "src/modules/verwaltung/repository.js:3569",
+   "torOrt": "src/modules/verwaltung/repository.js:3544",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
     "now": "2026-11-26T08:00:00+01:00"
@@ -30923,7 +30923,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30931,7 +30931,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2653",
+     "zeile": "src/modules/verwaltung/repository.js:2628",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30941,17 +30941,17 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2687",
+     "zeile": "src/modules/verwaltung/repository.js:2662",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'idempotence se lit chez le destinataire : l'identifiant de la cloche est déterministe (document + échéance + palier), la porte le relit dans la cloche de dispo:verwaltung et dans celle de chaque porteur avant d'émettre ; rejouée, elle ne sonne pas une seconde fois et ne rajeunit pas la cloche",
-     "quelle": "src/modules/verwaltung/repository.js:2589"
+     "quelle": "src/modules/verwaltung/repository.js:2564"
     },
     {
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2733",
+     "zeile": "src/modules/verwaltung/repository.js:2708",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -31015,9 +31015,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3569)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3544)",
    "tor": "verwaltungRepository.dokumentAblaufMelden",
-   "torOrt": "src/modules/verwaltung/repository.js:3569",
+   "torOrt": "src/modules/verwaltung/repository.js:3544",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
     "now": "2026-11-26T08:00:00+01:00"
@@ -31042,7 +31042,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -31094,9 +31094,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3569)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3544)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/verwaltung/repository.js:3569",
+   "torOrt": "src/modules/verwaltung/repository.js:3544",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
     "now": "2026-11-26T08:00:00+01:00"
@@ -31160,9 +31160,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3533)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3508)",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3533",
+   "torOrt": "src/modules/verwaltung/repository.js:3508",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -31172,7 +31172,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Motiv fehlt — warum ist das Dokument {status}?",
-    "quelle": "src/modules/verwaltung/repository.js:1287"
+    "quelle": "src/modules/verwaltung/repository.js:1280"
    },
    "lesen": [
     {
@@ -31194,7 +31194,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Motiv fehlt — warum ist das Dokument {status}?",
-     "quelle": "src/modules/verwaltung/repository.js:1287",
+     "quelle": "src/modules/verwaltung/repository.js:1280",
      "erwartung": "G0 contredit la source : un contrôle unklar sans note est refusé (le motif est exigé pour unklar et ungueltig, pas pour geprueft)"
     }
    ],
@@ -31229,9 +31229,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3533)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3508)",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3533",
+   "torOrt": "src/modules/verwaltung/repository.js:3508",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -31284,7 +31284,7 @@
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31292,7 +31292,7 @@
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1301",
+     "zeile": "src/modules/verwaltung/repository.js:1294",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -31302,27 +31302,27 @@
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1289",
+     "zeile": "src/modules/verwaltung/repository.js:1282",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même pièce, la porte réécrit le contrôle (statut, contrôleur, nouvelle date) sans créer de second document ; la cloche a un identifiant déterministe, elle est remplacée et non doublée ; sur une pièce archivée : « Dokument nicht gefunden »",
-     "quelle": "src/modules/verwaltung/repository.js:1226"
+     "quelle": "src/modules/verwaltung/repository.js:1219"
     },
     {
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1319",
+     "zeile": "src/modules/verwaltung/repository.js:1312",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokument_unklar",
-     "quelle": "src/modules/verwaltung/repository.js:1274"
+     "quelle": "src/modules/verwaltung/repository.js:1267"
     },
     {
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1314",
+     "zeile": "src/modules/verwaltung/repository.js:1307",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -31368,9 +31368,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3533)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3508)",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3533",
+   "torOrt": "src/modules/verwaltung/repository.js:3508",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -31398,7 +31398,7 @@
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -31448,9 +31448,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3533)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3508)",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3533",
+   "torOrt": "src/modules/verwaltung/repository.js:3508",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "geprueft",
@@ -31497,7 +31497,7 @@
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1304",
+     "zeile": "src/modules/verwaltung/repository.js:1297",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -31543,9 +31543,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3517)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3492)",
    "tor": "verwaltungRepository.dokumentSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3517",
+   "torOrt": "src/modules/verwaltung/repository.js:3492",
    "eingabe": {
     "mitarbeiterId": "m15",
     "typId": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
@@ -31604,7 +31604,7 @@
      "porte": "verwaltungRepository.dokumentSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31612,7 +31612,7 @@
      "porte": "verwaltungRepository.dokumentSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3519",
+     "zeile": "src/modules/verwaltung/repository.js:3494",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -31622,21 +31622,21 @@
      "porte": "verwaltungRepository.dokumentSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:801",
+     "zeile": "src/modules/verwaltung/repository.js:794",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec l'id du document créé, la porte relit la fiche (alt) et la remplace (ligne dokument_geaendert), un seul document ; sans id elle crée un nouveau document à chaque appel",
-     "quelle": "src/modules/verwaltung/repository.js:736"
+     "quelle": "src/modules/verwaltung/repository.js:729"
     },
     {
      "porte": "verwaltungRepository.dokumentSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:877",
+     "zeile": "src/modules/verwaltung/repository.js:870",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokument_erfasst",
-     "quelle": "src/modules/verwaltung/repository.js:819"
+     "quelle": "src/modules/verwaltung/repository.js:812"
     },
     {
      "porte": "verwaltungRepository.dokumentSpeichern",
@@ -31694,9 +31694,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3517)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3492)",
    "tor": "verwaltungRepository.dokumentSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3517",
+   "torOrt": "src/modules/verwaltung/repository.js:3492",
    "eingabe": {
     "mitarbeiterId": "m15",
     "typId": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
@@ -31730,7 +31730,7 @@
      "porte": "verwaltungRepository.dokumentSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -31781,9 +31781,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3517)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3492)",
    "tor": "verwaltungRepository.dokumentSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3517",
+   "torOrt": "src/modules/verwaltung/repository.js:3492",
    "eingabe": {
     "mitarbeiterId": "m14",
     "typId": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
@@ -31835,7 +31835,7 @@
      "porte": "verwaltungRepository.dokumentSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:855",
+     "zeile": "src/modules/verwaltung/repository.js:848",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -31882,9 +31882,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3539)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3514)",
    "tor": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
-   "torOrt": "src/modules/verwaltung/repository.js:3539",
+   "torOrt": "src/modules/verwaltung/repository.js:3514",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok",
@@ -31927,7 +31927,7 @@
      "porte": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1748",
+     "zeile": "src/modules/verwaltung/repository.js:1741",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31935,7 +31935,7 @@
      "porte": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1715",
+     "zeile": "src/modules/verwaltung/repository.js:1708",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -31945,21 +31945,21 @@
      "porte": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1746",
+     "zeile": "src/modules/verwaltung/repository.js:1739",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte lit dokumentTypenDublettenVersion >= 1 et rend zéro fusion : rien n'est écrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:1679"
+     "quelle": "src/modules/verwaltung/repository.js:1672"
     },
     {
      "porte": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1755",
+     "zeile": "src/modules/verwaltung/repository.js:1748",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumenttypen_dubletten_zusammengefuehrt",
-     "quelle": "src/modules/verwaltung/repository.js:1651"
+     "quelle": "src/modules/verwaltung/repository.js:1644"
     },
     {
      "porte": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
@@ -32020,9 +32020,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3539)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3514)",
    "tor": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
-   "torOrt": "src/modules/verwaltung/repository.js:3539",
+   "torOrt": "src/modules/verwaltung/repository.js:3514",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle"
@@ -32035,7 +32035,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1752"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1745"
      },
      {
       "was": "état final",
@@ -32052,14 +32052,14 @@
      "porte": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1752",
+     "zeile": "src/modules/verwaltung/repository.js:1745",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1752"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1745"
      },
      "endzustand": "la fusion est écrite une seule fois (version 1) ; la seconde, rejouée sur l'état frais après la collision, lit la version et ne fait rien"
     }
@@ -32092,9 +32092,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3539)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3514)",
    "tor": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
-   "torOrt": "src/modules/verwaltung/repository.js:3539",
+   "torOrt": "src/modules/verwaltung/repository.js:3514",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -32103,7 +32103,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1752"
+     "quelle": "src/modules/verwaltung/repository.js:1745"
     }
    },
    "erwartet": {
@@ -32152,9 +32152,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3496)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3471)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
-   "torOrt": "src/modules/verwaltung/repository.js:3496",
+   "torOrt": "src/modules/verwaltung/repository.js:3471",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -32213,7 +32213,7 @@
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -32221,7 +32221,7 @@
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3498",
+     "zeile": "src/modules/verwaltung/repository.js:3473",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -32231,21 +32231,21 @@
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:672",
+     "zeile": "src/modules/verwaltung/repository.js:665",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la porte bascule, elle ne pose pas une valeur : répétée, elle rebascule sur l'état lu au moment de l'écriture ; aucune fiche en double ; sur un id inconnu : « Dokumenttyp nicht gefunden »",
-     "quelle": "src/modules/verwaltung/repository.js:647"
+     "quelle": "src/modules/verwaltung/repository.js:640"
     },
     {
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:646",
+     "zeile": "src/modules/verwaltung/repository.js:639",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumenttyp_pflicht_geaendert",
-     "quelle": "src/modules/verwaltung/repository.js:624"
+     "quelle": "src/modules/verwaltung/repository.js:617"
     },
     {
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
@@ -32302,9 +32302,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3496)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3471)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
-   "torOrt": "src/modules/verwaltung/repository.js:3496",
+   "torOrt": "src/modules/verwaltung/repository.js:3471",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Qualitätsmanagement",
@@ -32338,7 +32338,7 @@
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -32388,9 +32388,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3496)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3471)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
-   "torOrt": "src/modules/verwaltung/repository.js:3496",
+   "torOrt": "src/modules/verwaltung/repository.js:3471",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Bettina Rau",
@@ -32435,7 +32435,7 @@
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:629",
+     "zeile": "src/modules/verwaltung/repository.js:622",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -32481,9 +32481,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3464)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3439)",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3464",
+   "torOrt": "src/modules/verwaltung/repository.js:3439",
    "eingabe": {
     "name": "LAUF 4 Essai-Typ A",
     "kategorie": "sonstiges",
@@ -32545,7 +32545,7 @@
      "porte": "verwaltungRepository.dokumentTypSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -32553,7 +32553,7 @@
      "porte": "verwaltungRepository.dokumentTypSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3466",
+     "zeile": "src/modules/verwaltung/repository.js:3441",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -32568,21 +32568,21 @@
      "porte": "verwaltungRepository.dokumentTypSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:627",
+     "zeile": "src/modules/verwaltung/repository.js:620",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec l'id du type, la porte remplace la fiche existante (alt) : aucune fiche en double, ligne dokumenttyp_geaendert ; sans id, le même nom est refusé (« Dokumenttyp bereits vorhanden »)",
-     "quelle": "src/modules/verwaltung/repository.js:604"
+     "quelle": "src/modules/verwaltung/repository.js:597"
     },
     {
      "porte": "verwaltungRepository.dokumentTypSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:646",
+     "zeile": "src/modules/verwaltung/repository.js:639",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumenttyp_angelegt",
-     "quelle": "src/modules/verwaltung/repository.js:624"
+     "quelle": "src/modules/verwaltung/repository.js:617"
     },
     {
      "porte": "verwaltungRepository.dokumentTypSpeichern",
@@ -32640,9 +32640,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3464)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3439)",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3464",
+   "torOrt": "src/modules/verwaltung/repository.js:3439",
    "eingabe": {
     "name": "LAUF 4 Essai-Typ A",
     "kategorie": "sonstiges",
@@ -32679,7 +32679,7 @@
      "porte": "verwaltungRepository.dokumentTypSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -32730,9 +32730,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3464)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3439)",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3464",
+   "torOrt": "src/modules/verwaltung/repository.js:3439",
    "eingabe": {
     "name": "LAUF 4 Essai-Typ B",
     "kategorie": "sonstiges",
@@ -32750,7 +32750,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:629"
+      "clefQuelle": "src/modules/verwaltung/repository.js:622"
      },
      {
       "was": "état final",
@@ -32780,14 +32780,14 @@
      "porte": "verwaltungRepository.dokumentTypSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:629",
+     "zeile": "src/modules/verwaltung/repository.js:622",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:629"
+      "clefQuelle": "src/modules/verwaltung/repository.js:622"
      },
      "endzustand": "les deux types figurent au registre, deux lignes dokumenttyp_angelegt, rien de perdu"
     }
@@ -32827,9 +32827,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3562)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3537)",
    "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3562",
+   "torOrt": "src/modules/verwaltung/repository.js:3537",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "maId": "m01",
@@ -32898,7 +32898,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -32906,7 +32906,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2274",
+     "zeile": "src/modules/verwaltung/repository.js:2267",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -32916,27 +32916,27 @@
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2278",
+     "zeile": "src/modules/verwaltung/repository.js:2271",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même demande encore offen, la porte la réécrit sans seconde ligne de Verlauf ni seconde cloche (schonOffen) ; rejouée sur une demande déjà décidée, elle la rend telle quelle sans rien écrire",
-     "quelle": "src/modules/verwaltung/repository.js:2117"
+     "quelle": "src/modules/verwaltung/repository.js:2110"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2294",
+     "zeile": "src/modules/verwaltung/repository.js:2287",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "einsatz_freigabe_angefordert",
-     "quelle": "src/modules/verwaltung/repository.js:2254"
+     "quelle": "src/modules/verwaltung/repository.js:2247"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2304",
+     "zeile": "src/modules/verwaltung/repository.js:2297",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -32989,9 +32989,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3562)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3537)",
    "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3562",
+   "torOrt": "src/modules/verwaltung/repository.js:3537",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "maId": "m01",
@@ -33035,7 +33035,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -33085,9 +33085,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3562)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3537)",
    "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3562",
+   "torOrt": "src/modules/verwaltung/repository.js:3537",
    "eingabe": {
     "antragId": "{antrag:Urlaub m02 du 2026-12-01}",
     "maId": "m02",
@@ -33112,7 +33112,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2283"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2276"
      },
      {
       "was": "état final",
@@ -33142,14 +33142,14 @@
      "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2283",
+     "zeile": "src/modules/verwaltung/repository.js:2276",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2283"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2276"
      },
      "endzustand": "les deux demandes sont offen dans urlaubFreigaben, deux lignes einsatz_freigabe_angefordert, deux cloches chez dispo:einsatzleiter, rien de perdu"
     }
@@ -33188,9 +33188,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3591)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3566)",
    "tor": "verwaltungRepository.funktionenSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3591",
+   "torOrt": "src/modules/verwaltung/repository.js:3566",
    "eingabe": {
     "maId": "m03",
     "funktionen": [
@@ -33256,7 +33256,7 @@
      "porte": "verwaltungRepository.funktionenSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33264,7 +33264,7 @@
      "porte": "verwaltungRepository.funktionenSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3068",
+     "zeile": "src/modules/verwaltung/repository.js:3043",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33274,21 +33274,21 @@
      "porte": "verwaltungRepository.funktionenSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3055",
+     "zeile": "src/modules/verwaltung/repository.js:3030",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même liste n'est pas une décision : la porte la rend sans écriture, sans ligne de Verlauf, et planbar ne bouge pas",
-     "quelle": "src/modules/verwaltung/repository.js:2856"
+     "quelle": "src/modules/verwaltung/repository.js:2831"
     },
     {
      "porte": "verwaltungRepository.funktionenSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3082",
+     "zeile": "src/modules/verwaltung/repository.js:3057",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "funktionen_gesetzt",
-     "quelle": "src/modules/verwaltung/repository.js:2867"
+     "quelle": "src/modules/verwaltung/repository.js:2842"
     },
     {
      "porte": "verwaltungRepository.funktionenSetzen",
@@ -33345,9 +33345,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3591)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3566)",
    "tor": "verwaltungRepository.funktionenSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3591",
+   "torOrt": "src/modules/verwaltung/repository.js:3566",
    "eingabe": {
     "maId": "m03",
     "funktionen": [
@@ -33388,7 +33388,7 @@
      "porte": "verwaltungRepository.funktionenSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -33438,9 +33438,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3591)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3566)",
    "tor": "verwaltungRepository.funktionenSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3591",
+   "torOrt": "src/modules/verwaltung/repository.js:3566",
    "eingabe": {
     "maId": "m14",
     "funktionen": [
@@ -33462,7 +33462,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3072"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3047"
      },
      {
       "was": "état final",
@@ -33492,14 +33492,14 @@
      "porte": "verwaltungRepository.funktionenSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3072",
+     "zeile": "src/modules/verwaltung/repository.js:3047",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3072"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3047"
      },
      "endzustand": "les listes de m03 et de m14 sont toutes deux écrites dans maFunktionen, deux lignes funktionen_gesetzt, rien de perdu"
     }
@@ -33538,9 +33538,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3594)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3569)",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3594",
+   "torOrt": "src/modules/verwaltung/repository.js:3569",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "name": "VT2609 Warnweste",
@@ -33603,7 +33603,7 @@
      "porte": "verwaltungRepository.psaArtikelSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33611,7 +33611,7 @@
      "porte": "verwaltungRepository.psaArtikelSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3097",
+     "zeile": "src/modules/verwaltung/repository.js:3072",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33621,21 +33621,21 @@
      "porte": "verwaltungRepository.psaArtikelSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3127",
+     "zeile": "src/modules/verwaltung/repository.js:3102",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec le même id, l'article est remplacé sur place (une seule entrée) mais chaque répétition écrit une ligne psa_artikel_geaendert ; sans id, chaque appel crée un nouvel article",
-     "quelle": "src/modules/verwaltung/repository.js:3049"
+     "quelle": "src/modules/verwaltung/repository.js:3024"
     },
     {
      "porte": "verwaltungRepository.psaArtikelSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3138",
+     "zeile": "src/modules/verwaltung/repository.js:3113",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_artikel_angelegt",
-     "quelle": "src/modules/verwaltung/repository.js:3060"
+     "quelle": "src/modules/verwaltung/repository.js:3035"
     },
     {
      "porte": "verwaltungRepository.psaArtikelSpeichern",
@@ -33692,9 +33692,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3594)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3569)",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3594",
+   "torOrt": "src/modules/verwaltung/repository.js:3569",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "name": "VT2609 Warnweste",
@@ -33732,7 +33732,7 @@
      "porte": "verwaltungRepository.psaArtikelSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -33782,9 +33782,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3594)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3569)",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3594",
+   "torOrt": "src/modules/verwaltung/repository.js:3569",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "name": "VT2609 Warnweste",
@@ -33803,7 +33803,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3129"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3104"
      },
      {
       "was": "état final",
@@ -33833,14 +33833,14 @@
      "porte": "verwaltungRepository.psaArtikelSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3129",
+     "zeile": "src/modules/verwaltung/repository.js:3104",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3129"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3104"
      },
      "endzustand": "un seul article, qui porte les valeurs du second onglet (taille XL, seuil 8) car la porte réécrit les cinq champs ; deux lignes de Verlauf (psa_artikel_angelegt puis psa_artikel_geaendert), rien d'autre de perdu"
     }
@@ -33879,9 +33879,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3598)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3573)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
-   "torOrt": "src/modules/verwaltung/repository.js:3598",
+   "torOrt": "src/modules/verwaltung/repository.js:3573",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "basis": {
@@ -33939,7 +33939,7 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33947,7 +33947,7 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3600",
+     "zeile": "src/modules/verwaltung/repository.js:3575",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33957,21 +33957,21 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3248",
+     "zeile": "src/modules/verwaltung/repository.js:3223",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "sans effet si déjà livrée : la porte rend la Bestellung telle quelle, sans seconde Kostenposition, sans second relèvement du stock, sans seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:3027"
+     "quelle": "src/modules/verwaltung/repository.js:3002"
     },
     {
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3270",
+     "zeile": "src/modules/verwaltung/repository.js:3245",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_bestellung_geliefert",
-     "quelle": "src/modules/verwaltung/repository.js:3047"
+     "quelle": "src/modules/verwaltung/repository.js:3022"
     },
     {
      "porte": "verwaltungRepository.psaBestellungLiefern",
@@ -34028,9 +34028,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3598)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3573)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
-   "torOrt": "src/modules/verwaltung/repository.js:3598",
+   "torOrt": "src/modules/verwaltung/repository.js:3573",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "basis": {
@@ -34063,7 +34063,7 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -34113,9 +34113,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3598)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3573)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
-   "torOrt": "src/modules/verwaltung/repository.js:3598",
+   "torOrt": "src/modules/verwaltung/repository.js:3573",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "_zweitesOnglet": {
@@ -34129,7 +34129,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3269"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3244"
      },
      {
       "was": "état final",
@@ -34159,14 +34159,14 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3269",
+     "zeile": "src/modules/verwaltung/repository.js:3244",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3269"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3244"
      },
      "endzustand": "la Bestellung est livrée une seule fois : une Kostenposition, un relèvement du stock ; la seconde écriture, rejouée sur l'état frais, voit le statut geliefert et ne fait rien"
     }
@@ -34205,9 +34205,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3597)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3572)",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3597",
+   "torOrt": "src/modules/verwaltung/repository.js:3572",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "artikelId": "vt2609-psa-art-weste",
@@ -34271,7 +34271,7 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34279,7 +34279,7 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3208",
+     "zeile": "src/modules/verwaltung/repository.js:3183",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34289,21 +34289,21 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3211",
+     "zeile": "src/modules/verwaltung/repository.js:3186",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec le même id, la Bestellung est remplacée sur place (une seule entrée) mais chaque répétition écrit une ligne psa_bestellung_geaendert ; une Bestellung déjà geliefert refuse toute réécriture",
-     "quelle": "src/modules/verwaltung/repository.js:3003"
+     "quelle": "src/modules/verwaltung/repository.js:2978"
     },
     {
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3237",
+     "zeile": "src/modules/verwaltung/repository.js:3212",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_bestellung_angelegt",
-     "quelle": "src/modules/verwaltung/repository.js:3177"
+     "quelle": "src/modules/verwaltung/repository.js:3152"
     },
     {
      "porte": "verwaltungRepository.psaBestellungSpeichern",
@@ -34360,9 +34360,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3597)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3572)",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3597",
+   "torOrt": "src/modules/verwaltung/repository.js:3572",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "artikelId": "vt2609-psa-art-weste",
@@ -34401,7 +34401,7 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -34451,9 +34451,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3597)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3572)",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3597",
+   "torOrt": "src/modules/verwaltung/repository.js:3572",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "artikelId": "vt2609-psa-art-weste",
@@ -34473,7 +34473,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3233"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3208"
      },
      {
       "was": "état final",
@@ -34503,14 +34503,14 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3233",
+     "zeile": "src/modules/verwaltung/repository.js:3208",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3233"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3208"
      },
      "endzustand": "une seule Bestellung, qui porte les valeurs du second onglet (quantité 12, montant 240) car la porte réécrit tous les champs ; deux lignes de Verlauf (psa_bestellung_angelegt puis psa_bestellung_geaendert)"
     }
@@ -34549,9 +34549,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3538)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3513)",
    "tor": "verwaltungRepository.standardTypenSicherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3538",
+   "torOrt": "src/modules/verwaltung/repository.js:3513",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok",
@@ -34594,7 +34594,7 @@
      "porte": "verwaltungRepository.standardTypenSicherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1416",
+     "zeile": "src/modules/verwaltung/repository.js:1409",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34602,7 +34602,7 @@
      "porte": "verwaltungRepository.standardTypenSicherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1413",
+     "zeile": "src/modules/verwaltung/repository.js:1406",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34612,21 +34612,21 @@
      "porte": "verwaltungRepository.standardTypenSicherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1470",
+     "zeile": "src/modules/verwaltung/repository.js:1463",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un catalogue déjà à la version courante, la porte rend angelegt:0 sans écrire ni tracer (sauf renommage de sigle encore dû)",
-     "quelle": "src/modules/verwaltung/repository.js:1320"
+     "quelle": "src/modules/verwaltung/repository.js:1313"
     },
     {
      "porte": "verwaltungRepository.standardTypenSicherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1416",
+     "zeile": "src/modules/verwaltung/repository.js:1409",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumenttypen_pruefungsscheine_je_funktion",
-     "quelle": "src/modules/verwaltung/repository.js:1640"
+     "quelle": "src/modules/verwaltung/repository.js:1633"
     },
     {
      "porte": "verwaltungRepository.standardTypenSicherstellen",
@@ -34687,9 +34687,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3538)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3513)",
    "tor": "verwaltungRepository.standardTypenSicherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3538",
+   "torOrt": "src/modules/verwaltung/repository.js:3513",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.standardTypenSicherstellen#kontrolle"
@@ -34702,7 +34702,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1672"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1665"
      },
      {
       "was": "état final",
@@ -34719,14 +34719,14 @@
      "porte": "verwaltungRepository.standardTypenSicherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1415",
+     "zeile": "src/modules/verwaltung/repository.js:1408",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1672"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1665"
      },
      "endzustand": "le catalogue est semé une seule fois, la marque de version est posée par la première écriture ; la seconde, rejouée sur l'état frais, rend angelegt:0"
     }
@@ -34759,9 +34759,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3538)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3513)",
    "tor": "verwaltungRepository.standardTypenSicherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3538",
+   "torOrt": "src/modules/verwaltung/repository.js:3513",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -34770,7 +34770,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1672"
+     "quelle": "src/modules/verwaltung/repository.js:1665"
     }
    },
    "erwartet": {
@@ -34819,9 +34819,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3573)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3548)",
    "tor": "verwaltungRepository.uebertragVerfallBuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3573",
+   "torOrt": "src/modules/verwaltung/repository.js:3548",
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
@@ -34897,7 +34897,7 @@
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34905,7 +34905,7 @@
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2539",
+     "zeile": "src/modules/verwaltung/repository.js:2514",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34915,21 +34915,21 @@
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2540",
+     "zeile": "src/modules/verwaltung/repository.js:2515",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée pour la même année, la porte trouve la marque anti-double et rend schonGebucht:true : aucune seconde marque, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:2495"
+     "quelle": "src/modules/verwaltung/repository.js:2470"
     },
     {
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2541",
+     "zeile": "src/modules/verwaltung/repository.js:2516",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_uebertrag_verfallen",
-     "quelle": "src/modules/verwaltung/repository.js:2497"
+     "quelle": "src/modules/verwaltung/repository.js:2472"
     },
     {
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
@@ -34980,9 +34980,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3573)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3548)",
    "tor": "verwaltungRepository.uebertragVerfallBuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3573",
+   "torOrt": "src/modules/verwaltung/repository.js:3548",
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
@@ -35037,7 +35037,7 @@
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -35081,9 +35081,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3573)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3548)",
    "tor": "verwaltungRepository.uebertragVerfallBuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3573",
+   "torOrt": "src/modules/verwaltung/repository.js:3548",
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
@@ -35101,7 +35101,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2540"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2515"
      },
      {
       "was": "état final",
@@ -35131,14 +35131,14 @@
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2540",
+     "zeile": "src/modules/verwaltung/repository.js:2515",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2540"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2515"
      },
      "endzustand": "la marque de 2026 est posée une seule fois, avec l'horodatage du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la marque et rend schonGebucht:true"
     }
@@ -35171,9 +35171,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3557)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3532)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-   "torOrt": "src/modules/verwaltung/repository.js:3557",
+   "torOrt": "src/modules/verwaltung/repository.js:3532",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -35233,7 +35233,7 @@
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -35241,7 +35241,7 @@
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2158",
+     "zeile": "src/modules/verwaltung/repository.js:2151",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -35251,21 +35251,21 @@
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2161",
+     "zeile": "src/modules/verwaltung/repository.js:2154",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "appelée cent fois, elle n'écrit qu'une fois : sans poche pour l'année visée elle rend uebernommen:0 sans écriture ni ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:2118"
+     "quelle": "src/modules/verwaltung/repository.js:2111"
     },
     {
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2162",
+     "zeile": "src/modules/verwaltung/repository.js:2155",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_jahreswechsel",
-     "quelle": "src/modules/verwaltung/repository.js:2122"
+     "quelle": "src/modules/verwaltung/repository.js:2115"
     },
     {
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
@@ -35316,9 +35316,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3557)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3532)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-   "torOrt": "src/modules/verwaltung/repository.js:3557",
+   "torOrt": "src/modules/verwaltung/repository.js:3532",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -35353,7 +35353,7 @@
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Urlaubskonten (Anspruch, Übertrag)“ nicht schreiben",
@@ -35397,9 +35397,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3557)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3532)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-   "torOrt": "src/modules/verwaltung/repository.js:3557",
+   "torOrt": "src/modules/verwaltung/repository.js:3532",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -35415,7 +35415,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2161"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2154"
      },
      {
       "was": "état final",
@@ -35445,14 +35445,14 @@
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2161",
+     "zeile": "src/modules/verwaltung/repository.js:2154",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2161"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2154"
      },
      "endzustand": "le compte de m03 passe à 2027 une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de poche pour 2027 et rend uebernommen:0"
     }
@@ -37126,9 +37126,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3539)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3514)",
    "tor": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
-   "torOrt": "src/modules/verwaltung/repository.js:3539",
+   "torOrt": "src/modules/verwaltung/repository.js:3514",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -37137,7 +37137,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1752"
+     "quelle": "src/modules/verwaltung/repository.js:1745"
     }
    },
    "erwartet": {
@@ -37191,9 +37191,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3538)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3513)",
    "tor": "verwaltungRepository.standardTypenSicherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3538",
+   "torOrt": "src/modules/verwaltung/repository.js:3513",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -37202,7 +37202,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1672"
+     "quelle": "src/modules/verwaltung/repository.js:1665"
     }
    },
    "erwartet": {
@@ -56762,9 +56762,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3527)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3502)",
    "tor": "verwaltungRepository.dokumentLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3527",
+   "torOrt": "src/modules/verwaltung/repository.js:3502",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -56781,7 +56781,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:914"
+    "quelle": "src/modules/verwaltung/repository.js:907"
    },
    "lesen": [
     {
@@ -56799,11 +56799,11 @@
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:914",
+     "zeile": "src/modules/verwaltung/repository.js:907",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:914"
+     "quelle": "src/modules/verwaltung/repository.js:907"
     }
    ],
    "deckt": [
@@ -56838,9 +56838,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3527)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3502)",
    "tor": "verwaltungRepository.dokumentLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3527",
+   "torOrt": "src/modules/verwaltung/repository.js:3502",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -56901,7 +56901,7 @@
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -56909,7 +56909,7 @@
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:914",
+     "zeile": "src/modules/verwaltung/repository.js:907",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -56919,27 +56919,27 @@
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:911",
+     "zeile": "src/modules/verwaltung/repository.js:904",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la pièce déjà archivée, la porte rend { schon: true, dokument } sans seconde écriture, sans seconde ligne de Verlauf, sans seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:890"
+     "quelle": "src/modules/verwaltung/repository.js:883"
     },
     {
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:931",
+     "zeile": "src/modules/verwaltung/repository.js:924",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokument_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:899"
+     "quelle": "src/modules/verwaltung/repository.js:892"
     },
     {
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:939",
+     "zeile": "src/modules/verwaltung/repository.js:932",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -57011,9 +57011,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3527)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3502)",
    "tor": "verwaltungRepository.dokumentLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3527",
+   "torOrt": "src/modules/verwaltung/repository.js:3502",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Qualitätsmanagement",
@@ -57048,7 +57048,7 @@
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -57099,9 +57099,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3527)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3502)",
    "tor": "verwaltungRepository.dokumentLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3527",
+   "torOrt": "src/modules/verwaltung/repository.js:3502",
    "eingabe": {
     "id": "{dokument:m14/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Bettina Rau",
@@ -57117,7 +57117,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:927"
+      "clefQuelle": "src/modules/verwaltung/repository.js:920"
      },
      {
       "was": "état final",
@@ -57147,14 +57147,14 @@
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:927",
+     "zeile": "src/modules/verwaltung/repository.js:920",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:927"
+      "clefQuelle": "src/modules/verwaltung/repository.js:920"
      },
      "endzustand": "les deux pièces sont archivées (deletedAt), deux lignes dokument_geloescht, deux cloches (m15 et m14), rien de perdu"
     }
@@ -57194,9 +57194,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3480)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3455)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3480",
+   "torOrt": "src/modules/verwaltung/repository.js:3455",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "name": "LAUF 4 Essai-Typ A",
@@ -57214,7 +57214,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:694"
+    "quelle": "src/modules/verwaltung/repository.js:687"
    },
    "lesen": [
     {
@@ -57232,11 +57232,11 @@
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:694",
+     "zeile": "src/modules/verwaltung/repository.js:687",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:694"
+     "quelle": "src/modules/verwaltung/repository.js:687"
     }
    ],
    "deckt": [
@@ -57270,9 +57270,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3480)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3455)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3480",
+   "torOrt": "src/modules/verwaltung/repository.js:3455",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "name": "LAUF 4 Essai-Typ A",
@@ -57333,7 +57333,7 @@
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -57341,14 +57341,14 @@
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3482",
+     "zeile": "src/modules/verwaltung/repository.js:3457",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dokumenttyp nicht gefunden",
-      "quelle": "src/modules/verwaltung/repository.js:673"
+      "quelle": "src/modules/verwaltung/repository.js:666"
      },
      "gelesen": "un seul exemplaire au Papierkorb, une seule ligne dokumenttyp_geloescht ; le second clic ne trouve plus le type au registre"
     },
@@ -57356,21 +57356,21 @@
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:685",
+     "zeile": "src/modules/verwaltung/repository.js:678",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un type déjà retiré, la porte ne le trouve plus au registre (« Dokumenttyp nicht gefunden ») : rien n'est écrit, aucun second exemplaire au Papierkorb, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:621"
+     "quelle": "src/modules/verwaltung/repository.js:614"
     },
     {
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:710",
+     "zeile": "src/modules/verwaltung/repository.js:703",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumenttyp_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:645"
+     "quelle": "src/modules/verwaltung/repository.js:638"
     },
     {
      "porte": "verwaltungRepository.dokumentTypLoeschen",
@@ -57445,9 +57445,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3480)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3455)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3480",
+   "torOrt": "src/modules/verwaltung/repository.js:3455",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "name": "LAUF 4 Essai-Typ A",
@@ -57483,7 +57483,7 @@
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -57533,9 +57533,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3480)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3455)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3480",
+   "torOrt": "src/modules/verwaltung/repository.js:3455",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ B}",
     "name": "LAUF 4 Essai-Typ B",
@@ -57552,7 +57552,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:705"
+      "clefQuelle": "src/modules/verwaltung/repository.js:698"
      },
      {
       "was": "état final",
@@ -57582,14 +57582,14 @@
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:705",
+     "zeile": "src/modules/verwaltung/repository.js:698",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:705"
+      "clefQuelle": "src/modules/verwaltung/repository.js:698"
      },
      "endzustand": "les deux types sont au Papierkorb et absents du registre, deux lignes dokumenttyp_geloescht, rien de perdu"
     }
@@ -57628,9 +57628,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3516)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltungRepository.personalakteTrennen",
-   "torOrt": "src/modules/verwaltung/repository.js:3516",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok",
@@ -57672,7 +57672,7 @@
      "porte": "verwaltungRepository.personalakteTrennen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:564",
+     "zeile": "src/modules/verwaltung/repository.js:557",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -57680,7 +57680,7 @@
      "porte": "verwaltungRepository.personalakteTrennen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:550",
+     "zeile": "src/modules/verwaltung/repository.js:543",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -57690,21 +57690,21 @@
      "porte": "verwaltungRepository.personalakteTrennen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:555",
+     "zeile": "src/modules/verwaltung/repository.js:548",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un état déjà séparé, la porte ne trouve ni document sensible ni accès médical et rend verschoben:0 : aucune écriture, aucune ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:546"
+     "quelle": "src/modules/verwaltung/repository.js:539"
     },
     {
      "porte": "verwaltungRepository.personalakteTrennen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:564",
+     "zeile": "src/modules/verwaltung/repository.js:557",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "personalakte_getrennt",
-     "quelle": "src/modules/verwaltung/repository.js:560"
+     "quelle": "src/modules/verwaltung/repository.js:553"
     },
     {
      "porte": "verwaltungRepository.personalakteTrennen",
@@ -57764,9 +57764,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3595)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3570)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3595",
+   "torOrt": "src/modules/verwaltung/repository.js:3570",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "",
@@ -57783,7 +57783,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:3155"
+    "quelle": "src/modules/verwaltung/repository.js:3130"
    },
    "lesen": [
     {
@@ -57801,11 +57801,11 @@
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3155",
+     "zeile": "src/modules/verwaltung/repository.js:3130",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:3155"
+     "quelle": "src/modules/verwaltung/repository.js:3130"
     }
    ],
    "deckt": [
@@ -57839,9 +57839,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3595)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3570)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3595",
+   "torOrt": "src/modules/verwaltung/repository.js:3570",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
@@ -57901,7 +57901,7 @@
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -57909,7 +57909,7 @@
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3155",
+     "zeile": "src/modules/verwaltung/repository.js:3130",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -57919,21 +57919,21 @@
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3152",
+     "zeile": "src/modules/verwaltung/repository.js:3127",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée, la porte ne trouve plus l'article et rend schon:true : aucune seconde entrée au Papierkorb, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:3078"
+     "quelle": "src/modules/verwaltung/repository.js:3053"
     },
     {
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3166",
+     "zeile": "src/modules/verwaltung/repository.js:3141",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_artikel_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:3088"
+     "quelle": "src/modules/verwaltung/repository.js:3063"
     },
     {
      "porte": "verwaltungRepository.psaArtikelLoeschen",
@@ -57993,9 +57993,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3595)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3570)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3595",
+   "torOrt": "src/modules/verwaltung/repository.js:3570",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
@@ -58030,7 +58030,7 @@
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -58080,9 +58080,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3595)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3570)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3595",
+   "torOrt": "src/modules/verwaltung/repository.js:3570",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "second onglet, même article",
@@ -58098,7 +58098,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3159"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3134"
      },
      {
       "was": "état final",
@@ -58128,14 +58128,14 @@
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3159",
+     "zeile": "src/modules/verwaltung/repository.js:3134",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3159"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3134"
      },
      "endzustand": "l'article est au Papierkorb une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus et rend schon:true sans écrire"
     }
@@ -58174,9 +58174,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3609)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3584)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3609",
+   "torOrt": "src/modules/verwaltung/repository.js:3584",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "",
@@ -58193,7 +58193,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:3329"
+    "quelle": "src/modules/verwaltung/repository.js:3304"
    },
    "lesen": [
     {
@@ -58211,11 +58211,11 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3329",
+     "zeile": "src/modules/verwaltung/repository.js:3304",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:3329"
+     "quelle": "src/modules/verwaltung/repository.js:3304"
     }
    ],
    "deckt": [
@@ -58249,9 +58249,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3609)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3584)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3609",
+   "torOrt": "src/modules/verwaltung/repository.js:3584",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
@@ -58311,7 +58311,7 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -58319,7 +58319,7 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3329",
+     "zeile": "src/modules/verwaltung/repository.js:3304",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -58329,21 +58329,21 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3326",
+     "zeile": "src/modules/verwaltung/repository.js:3301",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée, la porte ne trouve plus la Bestellung et rend schon:true : aucune seconde entrée au Papierkorb, aucun second retrait de stock, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:3255"
+     "quelle": "src/modules/verwaltung/repository.js:3230"
     },
     {
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3372",
+     "zeile": "src/modules/verwaltung/repository.js:3347",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_bestellung_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:3316"
+     "quelle": "src/modules/verwaltung/repository.js:3291"
     },
     {
      "porte": "verwaltungRepository.psaBestellungLoeschen",
@@ -58403,9 +58403,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3609)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3584)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3609",
+   "torOrt": "src/modules/verwaltung/repository.js:3584",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
@@ -58440,7 +58440,7 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -58490,9 +58490,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3609)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3584)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3609",
+   "torOrt": "src/modules/verwaltung/repository.js:3584",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "second onglet, même Bestellung",
@@ -58508,7 +58508,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3361"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3336"
      },
      {
       "was": "état final",
@@ -58538,14 +58538,14 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3361",
+     "zeile": "src/modules/verwaltung/repository.js:3336",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3361"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3336"
      },
      "endzustand": "la Bestellung est au Papierkorb une seule fois, le stock n'est repris qu'une fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true"
     }
@@ -58584,9 +58584,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3612)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3612",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "",
@@ -58622,7 +58622,7 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3290",
+     "zeile": "src/modules/verwaltung/repository.js:3265",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
@@ -58660,9 +58660,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3612)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3612",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
@@ -58722,7 +58722,7 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -58730,14 +58730,14 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3294",
+     "zeile": "src/modules/verwaltung/repository.js:3269",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nicht geliefert — nichts zurückzunehmen",
-      "quelle": "src/modules/verwaltung/repository.js:3294"
+      "quelle": "src/modules/verwaltung/repository.js:3269"
      },
      "gelesen": "un seul retrait de stock, une seule Kostenposition retirée, une seule ligne psa_lieferung_storniert ; le second appel trouve la Bestellung déjà revenue à bestellt"
     },
@@ -58745,27 +58745,27 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3292",
+     "zeile": "src/modules/verwaltung/repository.js:3267",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée, la Bestellung n'est plus geliefert : la porte refuse, aucun second retrait de stock, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:3071"
+     "quelle": "src/modules/verwaltung/repository.js:3046"
     },
     {
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3308",
+     "zeile": "src/modules/verwaltung/repository.js:3283",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_lieferung_storniert",
-     "quelle": "src/modules/verwaltung/repository.js:3085"
+     "quelle": "src/modules/verwaltung/repository.js:3060"
     },
     {
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3314",
+     "zeile": "src/modules/verwaltung/repository.js:3289",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -58812,9 +58812,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3612)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3612",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
@@ -58850,7 +58850,7 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -58900,9 +58900,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3612)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3612",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "second onglet, même Lieferung",
@@ -58915,13 +58915,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nicht geliefert — nichts zurückzunehmen",
-    "quelle": "src/modules/verwaltung/repository.js:3294",
+    "quelle": "src/modules/verwaltung/repository.js:3269",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3306"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
      },
      {
       "was": "état final",
@@ -58951,16 +58951,16 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3306",
+     "zeile": "src/modules/verwaltung/repository.js:3281",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nicht geliefert — nichts zurückzunehmen",
-     "quelle": "src/modules/verwaltung/repository.js:3294",
+     "quelle": "src/modules/verwaltung/repository.js:3269",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3306"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
      },
      "endzustand": "la livraison est défaite une seule fois, le stock n'est repris qu'une fois ; la seconde écriture, rejouée sur l'état frais, voit la Bestellung à bestellt et est refusée par le contrôle d'état de la porte"
     }
@@ -58999,9 +58999,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3575)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3550)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
-   "torOrt": "src/modules/verwaltung/repository.js:3575",
+   "torOrt": "src/modules/verwaltung/repository.js:3550",
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
@@ -59058,7 +59058,7 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -59066,14 +59066,14 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2567",
+     "zeile": "src/modules/verwaltung/repository.js:2542",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für dieses Jahr ist kein Verfall gebucht",
-      "quelle": "src/modules/verwaltung/repository.js:2567"
+      "quelle": "src/modules/verwaltung/repository.js:2542"
      },
      "gelesen": "une seule marque retirée et une seule ligne urlaub_uebertrag_verfall_aufgehoben ; le second appel ne trouve plus de marque pour 2026"
     },
@@ -59081,17 +59081,17 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2573",
+     "zeile": "src/modules/verwaltung/repository.js:2548",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_uebertrag_verfall_aufgehoben",
-     "quelle": "src/modules/verwaltung/repository.js:2412"
+     "quelle": "src/modules/verwaltung/repository.js:2387"
     },
     {
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2577",
+     "zeile": "src/modules/verwaltung/repository.js:2552",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -61829,9 +61829,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3529)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3504)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3529",
+   "torOrt": "src/modules/verwaltung/repository.js:3504",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -61894,7 +61894,7 @@
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -61902,14 +61902,14 @@
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:980",
+     "zeile": "src/modules/verwaltung/repository.js:973",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dokument nicht gefunden",
-      "quelle": "src/modules/verwaltung/repository.js:972"
+      "quelle": "src/modules/verwaltung/repository.js:965"
      },
      "gelesen": "une seule purge, une seule ligne dokument_endgueltig_geloescht, une seule cloche au porteur ; le second clic ne trouve plus la pièce et ne peut pas emporter sa voisine"
     },
@@ -61917,27 +61917,27 @@
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:979",
+     "zeile": "src/modules/verwaltung/repository.js:972",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la pièce déjà purgée, la porte ne la trouve plus (« Dokument nicht gefunden ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:955"
+     "quelle": "src/modules/verwaltung/repository.js:948"
     },
     {
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1006",
+     "zeile": "src/modules/verwaltung/repository.js:999",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokument_endgueltig_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:1049"
+     "quelle": "src/modules/verwaltung/repository.js:1042"
     },
     {
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1017",
+     "zeile": "src/modules/verwaltung/repository.js:1010",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -61996,9 +61996,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3490)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3465)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3490",
+   "torOrt": "src/modules/verwaltung/repository.js:3465",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -62035,7 +62035,7 @@
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:760",
+     "zeile": "src/modules/verwaltung/repository.js:753",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
@@ -62073,9 +62073,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3490)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3465)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3490",
+   "torOrt": "src/modules/verwaltung/repository.js:3465",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -62137,7 +62137,7 @@
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -62145,14 +62145,14 @@
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3492",
+     "zeile": "src/modules/verwaltung/repository.js:3467",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dokumenttyp nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:731"
+      "quelle": "src/modules/verwaltung/repository.js:724"
      },
      "gelesen": "une seule purge, une seule ligne dokumenttyp_endgueltig_geloescht ; le second clic ne trouve plus le type au Papierkorb"
     },
@@ -62160,21 +62160,21 @@
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:763",
+     "zeile": "src/modules/verwaltung/repository.js:756",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un type déjà purgé, la porte ne le trouve plus au Papierkorb (« Dokumenttyp nicht im Papierkorb ») : rien n'est écrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:699"
+     "quelle": "src/modules/verwaltung/repository.js:692"
     },
     {
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:772",
+     "zeile": "src/modules/verwaltung/repository.js:765",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumenttyp_endgueltig_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:747"
+     "quelle": "src/modules/verwaltung/repository.js:740"
     },
     {
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
@@ -62239,9 +62239,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3490)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3465)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3490",
+   "torOrt": "src/modules/verwaltung/repository.js:3465",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -62278,7 +62278,7 @@
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -62328,9 +62328,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3490)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3465)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3490",
+   "torOrt": "src/modules/verwaltung/repository.js:3465",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ B, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ B",
@@ -62348,7 +62348,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:770"
+      "clefQuelle": "src/modules/verwaltung/repository.js:763"
      },
      {
       "was": "état final",
@@ -62378,14 +62378,14 @@
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:770",
+     "zeile": "src/modules/verwaltung/repository.js:763",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:770"
+      "clefQuelle": "src/modules/verwaltung/repository.js:763"
      },
      "endzustand": "les deux types sont purgés du Papierkorb, deux lignes dokumenttyp_endgueltig_geloescht, rien de perdu"
     }
@@ -62424,9 +62424,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3485)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3460)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3485",
+   "torOrt": "src/modules/verwaltung/repository.js:3460",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -62463,7 +62463,7 @@
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:727",
+     "zeile": "src/modules/verwaltung/repository.js:720",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -62501,9 +62501,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3485)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3460)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3485",
+   "torOrt": "src/modules/verwaltung/repository.js:3460",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -62565,7 +62565,7 @@
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -62573,14 +62573,14 @@
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3487",
+     "zeile": "src/modules/verwaltung/repository.js:3462",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dokumenttyp nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:731"
+      "quelle": "src/modules/verwaltung/repository.js:724"
      },
      "gelesen": "un seul type remis au registre, une seule ligne dokumenttyp_wiederhergestellt, une seule cloche chez dispo:verwaltung ; le second clic ne trouve plus le type au Papierkorb"
     },
@@ -62588,27 +62588,27 @@
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:730",
+     "zeile": "src/modules/verwaltung/repository.js:723",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un type déjà remis, la porte ne le trouve plus au Papierkorb (« Dokumenttyp nicht im Papierkorb ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:706"
+     "quelle": "src/modules/verwaltung/repository.js:699"
     },
     {
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:740",
+     "zeile": "src/modules/verwaltung/repository.js:733",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumenttyp_wiederhergestellt",
-     "quelle": "src/modules/verwaltung/repository.js:715"
+     "quelle": "src/modules/verwaltung/repository.js:708"
     },
     {
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:745",
+     "zeile": "src/modules/verwaltung/repository.js:738",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -62670,9 +62670,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3485)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3460)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3485",
+   "torOrt": "src/modules/verwaltung/repository.js:3460",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -62709,7 +62709,7 @@
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -62759,9 +62759,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3485)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3460)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3485",
+   "torOrt": "src/modules/verwaltung/repository.js:3460",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ B, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ B",
@@ -62779,7 +62779,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:737"
+      "clefQuelle": "src/modules/verwaltung/repository.js:730"
      },
      {
       "was": "état final",
@@ -62809,14 +62809,14 @@
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:737",
+     "zeile": "src/modules/verwaltung/repository.js:730",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:737"
+      "clefQuelle": "src/modules/verwaltung/repository.js:730"
      },
      "endzustand": "les deux types sont revenus au registre et absents du Papierkorb, deux lignes dokumenttyp_wiederhergestellt, rien de perdu"
     }
@@ -62855,9 +62855,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3531)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3506)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3531",
+   "torOrt": "src/modules/verwaltung/repository.js:3506",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -62896,7 +62896,7 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1057",
+     "zeile": "src/modules/verwaltung/repository.js:1050",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -62934,9 +62934,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3531)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3506)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3531",
+   "torOrt": "src/modules/verwaltung/repository.js:3506",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -63000,7 +63000,7 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -63008,14 +63008,14 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1061",
+     "zeile": "src/modules/verwaltung/repository.js:1054",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dokument ist nicht entfernt — nichts wiederherzustellen",
-      "quelle": "src/modules/verwaltung/repository.js:1061"
+      "quelle": "src/modules/verwaltung/repository.js:1054"
      },
      "gelesen": "une seule remise au dossier, une seule ligne dokument_wiederhergestellt, une seule cloche chez dispo:verwaltung ; le second clic trouve la pièce déjà vivante"
     },
@@ -63023,27 +63023,27 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1059",
+     "zeile": "src/modules/verwaltung/repository.js:1052",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une pièce déjà remise, la porte la trouve vivante (« Dokument ist nicht entfernt, nichts wiederherzustellen ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:1036"
+     "quelle": "src/modules/verwaltung/repository.js:1029"
     },
     {
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1069",
+     "zeile": "src/modules/verwaltung/repository.js:1062",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokument_wiederhergestellt",
-     "quelle": "src/modules/verwaltung/repository.js:1044"
+     "quelle": "src/modules/verwaltung/repository.js:1037"
     },
     {
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1074",
+     "zeile": "src/modules/verwaltung/repository.js:1067",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -63105,9 +63105,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3531)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3506)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3531",
+   "torOrt": "src/modules/verwaltung/repository.js:3506",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -63146,7 +63146,7 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -63196,9 +63196,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3531)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3506)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3531",
+   "torOrt": "src/modules/verwaltung/repository.js:3506",
    "eingabe": {
     "id": "{dokument:m14/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -63218,7 +63218,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1067"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1060"
      },
      {
       "was": "état final",
@@ -63248,14 +63248,14 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1067",
+     "zeile": "src/modules/verwaltung/repository.js:1060",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1067"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1060"
      },
      "endzustand": "les deux pièces sont revenues au dossier (deletedAt levé), deux lignes dokument_wiederhergestellt, rien de perdu"
     }
@@ -63294,9 +63294,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3596)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3571)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3596",
+   "torOrt": "src/modules/verwaltung/repository.js:3571",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "",
@@ -63332,7 +63332,7 @@
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3176",
+     "zeile": "src/modules/verwaltung/repository.js:3151",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -63370,9 +63370,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3596)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3571)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3596",
+   "torOrt": "src/modules/verwaltung/repository.js:3571",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -63432,7 +63432,7 @@
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -63440,14 +63440,14 @@
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3180",
+     "zeile": "src/modules/verwaltung/repository.js:3155",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "PSA-Artikel nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:3180"
+      "quelle": "src/modules/verwaltung/repository.js:3155"
      },
      "gelesen": "un seul article revenu dans psaArtikel et une seule ligne psa_artikel_wiederhergestellt ; le second appel ne trouve plus l'article au Papierkorb"
     },
@@ -63455,27 +63455,27 @@
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3179",
+     "zeile": "src/modules/verwaltung/repository.js:3154",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée, l'article n'est plus au Papierkorb : la porte refuse, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:3124"
+     "quelle": "src/modules/verwaltung/repository.js:3099"
     },
     {
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3189",
+     "zeile": "src/modules/verwaltung/repository.js:3164",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_artikel_wiederhergestellt",
-     "quelle": "src/modules/verwaltung/repository.js:3133"
+     "quelle": "src/modules/verwaltung/repository.js:3108"
     },
     {
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3194",
+     "zeile": "src/modules/verwaltung/repository.js:3169",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -63522,9 +63522,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3596)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3571)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3596",
+   "torOrt": "src/modules/verwaltung/repository.js:3571",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -63560,7 +63560,7 @@
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -63610,9 +63610,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3596)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3571)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3596",
+   "torOrt": "src/modules/verwaltung/repository.js:3571",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "second onglet, même article",
@@ -63625,13 +63625,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "PSA-Artikel nicht im Papierkorb",
-    "quelle": "src/modules/verwaltung/repository.js:3180",
+    "quelle": "src/modules/verwaltung/repository.js:3155",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3186"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3161"
      },
      {
       "was": "état final",
@@ -63661,16 +63661,16 @@
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3186",
+     "zeile": "src/modules/verwaltung/repository.js:3161",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "PSA-Artikel nicht im Papierkorb",
-     "quelle": "src/modules/verwaltung/repository.js:3180",
+     "quelle": "src/modules/verwaltung/repository.js:3155",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3186"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3161"
      },
      "endzustand": "l'article est revenu une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus au Papierkorb et est refusée par le contrôle d'état de la porte"
     }
@@ -63709,9 +63709,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3610)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3585)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3610",
+   "torOrt": "src/modules/verwaltung/repository.js:3585",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "",
@@ -63747,7 +63747,7 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3388",
+     "zeile": "src/modules/verwaltung/repository.js:3363",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -63785,9 +63785,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3610)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3585)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3610",
+   "torOrt": "src/modules/verwaltung/repository.js:3585",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",
@@ -63847,7 +63847,7 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -63855,14 +63855,14 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3392",
+     "zeile": "src/modules/verwaltung/repository.js:3367",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Bestellung nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:3392"
+      "quelle": "src/modules/verwaltung/repository.js:3367"
      },
      "gelesen": "une seule Bestellung revenue dans psaBestellungen, un seul relèvement du stock, une seule ligne psa_bestellung_wiederhergestellt ; le second appel ne trouve plus la Bestellung au Papierkorb"
     },
@@ -63870,27 +63870,27 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3391",
+     "zeile": "src/modules/verwaltung/repository.js:3366",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée, la Bestellung n'est plus au Papierkorb : la porte refuse, aucune seconde Kostenposition, aucun second relèvement du stock, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:3169"
+     "quelle": "src/modules/verwaltung/repository.js:3144"
     },
     {
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3410",
+     "zeile": "src/modules/verwaltung/repository.js:3385",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_bestellung_wiederhergestellt",
-     "quelle": "src/modules/verwaltung/repository.js:3187"
+     "quelle": "src/modules/verwaltung/repository.js:3162"
     },
     {
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3417",
+     "zeile": "src/modules/verwaltung/repository.js:3392",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -63937,9 +63937,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3610)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3585)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3610",
+   "torOrt": "src/modules/verwaltung/repository.js:3585",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",
@@ -63975,7 +63975,7 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3632",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -64025,9 +64025,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3610)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3585)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3610",
+   "torOrt": "src/modules/verwaltung/repository.js:3585",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "second onglet, même Bestellung",
@@ -64040,13 +64040,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bestellung nicht im Papierkorb",
-    "quelle": "src/modules/verwaltung/repository.js:3392",
+    "quelle": "src/modules/verwaltung/repository.js:3367",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3407"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3382"
      },
      {
       "was": "état final",
@@ -64076,16 +64076,16 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3407",
+     "zeile": "src/modules/verwaltung/repository.js:3382",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Bestellung nicht im Papierkorb",
-     "quelle": "src/modules/verwaltung/repository.js:3392",
+     "quelle": "src/modules/verwaltung/repository.js:3367",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3407"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3382"
      },
      "endzustand": "la Bestellung est revenue une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus au Papierkorb et est refusée par le contrôle d'état de la porte"
     }
@@ -67274,9 +67274,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3533)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3508)",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3533",
+   "torOrt": "src/modules/verwaltung/repository.js:3508",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -67353,9 +67353,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3496)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3471)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
-   "torOrt": "src/modules/verwaltung/repository.js:3496",
+   "torOrt": "src/modules/verwaltung/repository.js:3471",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -67432,9 +67432,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3562)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3537)",
    "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3562",
+   "torOrt": "src/modules/verwaltung/repository.js:3537",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "maId": "m01",
@@ -67521,9 +67521,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3591)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3566)",
    "tor": "verwaltungRepository.funktionenSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3591",
+   "torOrt": "src/modules/verwaltung/repository.js:3566",
    "eingabe": {
     "maId": "m03",
     "funktionen": [
@@ -67617,9 +67617,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3557)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3532)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-   "torOrt": "src/modules/verwaltung/repository.js:3557",
+   "torOrt": "src/modules/verwaltung/repository.js:3532",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -68344,9 +68344,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3516)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltungRepository.personalakteTrennen",
-   "torOrt": "src/modules/verwaltung/repository.js:3516",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
@@ -68403,9 +68403,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3595)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3570)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3595",
+   "torOrt": "src/modules/verwaltung/repository.js:3570",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
@@ -68484,9 +68484,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3609)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3584)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3609",
+   "torOrt": "src/modules/verwaltung/repository.js:3584",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
@@ -68565,9 +68565,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3612)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3612",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
@@ -68647,9 +68647,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3575)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3550)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
-   "torOrt": "src/modules/verwaltung/repository.js:3575",
+   "torOrt": "src/modules/verwaltung/repository.js:3550",
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
@@ -68809,9 +68809,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3596)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3571)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3596",
+   "torOrt": "src/modules/verwaltung/repository.js:3571",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -68891,9 +68891,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3610)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3585)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3610",
+   "torOrt": "src/modules/verwaltung/repository.js:3585",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",
@@ -69867,9 +69867,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3569)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3544)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3569",
+   "torOrt": "src/modules/verwaltung/repository.js:3544",
    "eingabe": {
     "id": "dok-ablauf:{dokumentId de M06}:2026-12-02:7"
    },
@@ -69932,9 +69932,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3598)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3573)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3598",
+   "torOrt": "src/modules/verwaltung/repository.js:3573",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung irrtümlich gebucht",

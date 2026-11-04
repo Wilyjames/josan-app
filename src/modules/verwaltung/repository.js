@@ -318,14 +318,7 @@ async function monatsWache(datum) {
 const kategorieOderSonstiges = (k) =>
   (DOKUMENT_KATEGORIEN.includes(k) ? k : "sonstiges");
 
-export const VERWALTUNG_KEY = "state:verwaltung";
-// 04.11.2026 · AUD-D05-G2-001 — un texte de cloche dit la date comme l'écran
-// (TT.MM.JJJJ, Berlin), jamais l'ISO du magasin. Un seul jour se dit une fois.
-const zeitraumDe = (von, bis) => {
-  const a = von ? berlinDatum(String(von).slice(0, 10)) : "?";
-  const b = bis ? berlinDatum(String(bis).slice(0, 10)) : a;
-  return a === b ? a : `${a} – ${b}`;
-};
+export const VERWALTUNG_KEY = "state:verwaltung"; const zeitraumDe = (von, bis) => { const a = von ? berlinDatum(String(von).slice(0, 10)) : "?"; const b = bis ? berlinDatum(String(bis).slice(0, 10)) : a; return a === b ? a : `${a} – ${b}`; };   // 04.11.2026 · AUD-D05-G2-001 — un texte de cloche dit la date comme l'écran (TT.MM.JJJJ, Berlin), jamais l'ISO du magasin ; un seul jour se dit une fois. (Une seule ligne : ce fichier est cité par numéro de ligne.)
 // n°403 (K-0166, 29.08 ; décision de Wilfrid du 02.09) — LA PORTE ÉCRAN N'EST
 // PAS LA PORTE RÉSEAU. Un rôle kraftstoff lisait et écrivait state:verwaltung
 // par REST alors que le menu lui cache « Dokumente & Scheine » et « Medizin.
@@ -2365,25 +2358,7 @@ const kv = {
       titel: status === "freigegeben" ? "Einsatz-Freigabe erteilt" : "Einsatz-Freigabe abgelehnt",
       text: `${alt.maName || "—"} · ${zeitraumDe(alt.von, alt.bis)}`
         + (neu.grund ? ` — ${neu.grund}` : ""),
-      ziel: { view: "abwesenheiten" } });
-    // 04.11.2026 · AUD-D06-G2-002 — LA BOÎTE PROMETTAIT « Der Mitarbeiter und
-    // die Verwaltung werden benachrichtigt » (AbwesenheitenView.jsx) : seule la
-    // Verwaltung l'était. Le salarié apprend ici s'il sort de ses Schichten
-    // (« freigegeben » : elles ne l'attendent plus, deckung.js les couvre) ou
-    // s'il y reste (« abgelehnt »). Même identifiant que la cloche de retour
-    // (`einsatzfreigabe-…-<antragId>`) : une seule par affaire chez lui.
-    // Best-effort : la décision est déjà écrite et tracée.
-    if (alt.maId) {
-      try {
-        await melde({ an: "ma:" + alt.maId, typ: "einsatz_freigabe_" + status,
-          id: `einsatzfreigabe-ma:${antragId}`, prioritaet: status === "abgelehnt" ? "wichtig" : "normal",
-          titel: status === "freigegeben" ? "Urlaub: du bist aus deinen Schichten freigegeben" : "Urlaub: deine Schichten bleiben bestehen",
-          text: `${zeitraumDe(alt.von, alt.bis)} · ${(alt.schichten || []).length} Schicht(en)`
-            + (status === "freigegeben" ? " — du musst diese Schichten nicht bestätigen." : " — bitte melde dich bei der Einsatzleitung.")
-            + (neu.grund ? ` ${neu.grund}` : ""),
-          ziel: { tab: "antr" } });   // cloche du Mitarbeiter (ma:<id>) : onglet « antr » (aucune vue Dispo « antraege »)
-      } catch (err) { console.warn("[verwaltung] Glocke Freigabe an Mitarbeiter", err); }
-    }
+      ziel: { view: "abwesenheiten" } }); if (alt.maId) { try { await melde({ an: "ma:" + alt.maId, typ: "einsatz_freigabe_" + status, id: `einsatzfreigabe-ma:${antragId}`, prioritaet: status === "abgelehnt" ? "wichtig" : "normal", titel: status === "freigegeben" ? "Urlaub: du bist aus deinen Schichten freigegeben" : "Urlaub: deine Schichten bleiben bestehen", text: `${zeitraumDe(alt.von, alt.bis)} · ${(alt.schichten || []).length} Schicht(en)` + (status === "freigegeben" ? " — du musst diese Schichten nicht bestätigen." : " — bitte melde dich bei der Einsatzleitung.") + (neu.grund ? ` ${neu.grund}` : ""), ziel: { tab: "antr" } }); } catch (err) { console.warn("[verwaltung] Glocke Freigabe an Mitarbeiter", err); } }   // 04.11.2026 · AUD-D06-G2-002 — la boîte promettait « Der Mitarbeiter und die Verwaltung werden benachrichtigt » (AbwesenheitenView.jsx) : seule la Verwaltung l'était. Le salarié apprend ici s'il sort de ses Schichten (« freigegeben » : deckung.js les couvre) ou s'il y reste (« abgelehnt ») ; même identifiant que la cloche de retour, une seule par affaire ; best-effort, la décision est déjà écrite et tracée ; cloche ma:<id> → onglet « antr ». (Une seule ligne : ce fichier est cité par numéro de ligne.)
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },
