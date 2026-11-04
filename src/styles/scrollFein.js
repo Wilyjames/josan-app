@@ -96,4 +96,7 @@ export const SCROLL_FEIN_VOILE_CSS = `
 /* 03.11.2026 · BESTÄTIGUNGEN › ENTSCHIEDEN : la liste « n/m · Name » de
    chacun défile dans la hauteur standard des longues listes (EXT-22). */
 .ub-personen{display:flex;flex-direction:column;gap:var(--sp-1);max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:auto;padding-right:var(--sp-1);scrollbar-gutter:stable}
+/* 04.11.2026 · MITTEILUNGEN › ANFRAGEN (Inhaber, capture : « on doit pouvoir scrollen ici ») :
+   la file « wartet seit … » défile dans la hauteur standard des longues listes (EXT-22). */
+.mz-schlange .mz-liste{max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:auto;padding-right:var(--sp-1);scrollbar-gutter:stable}
 `;
