@@ -24,7 +24,7 @@
 import { clean } from "../format.js";
 import { mappeKopf } from "../kompass.js";
 import { ABLAUF_STAND } from "../vorschauAblauf.js";
-import { antragOffen } from "../../modules/antraege/logic.js";
+import { antragOffen, antragWartetAufEntscheidung } from "../../modules/antraege/logic.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 const nk = (v) => txt(v).toLowerCase();
@@ -143,7 +143,8 @@ export function beifahrerMitarbeiter({
   if (antraege === null) {
     alle.push(satz("assistent", BEIFAHRER_TEXT.ANTRAEGE_NICHT_GELESEN, [], "antr"));
   } else {
-    for (const a of antraege) alle.push(satz("assistent", BEIFAHRER_TEXT.ANTRAG_OFFEN, [txt(a.typ)], "antr"));
+    // AUD-D20-G5-005 (04.11.2026) : la phrase dit « wartet noch auf eine Antwort » — une demande genehmigt a sa réponse.
+    for (const a of antraege) if (antragWartetAufEntscheidung(a.status)) alle.push(satz("assistent", BEIFAHRER_TEXT.ANTRAG_OFFEN, [txt(a.typ)], "antr"));
   }
 
   //  L'ONGLET AFFICHÉ D'ABORD, puis ce qui presse ailleurs : une personne qui

@@ -1052,6 +1052,10 @@ const _planungRepositoryRoh = {
   async praesenzSetzen(tag, kasten) {
     if (!String(kasten || "")) return planungRepository.praesenzVerlassen(tag); const sz = sitzungsKennung();   // R3.3 · Perf P2 : SANS KASTEN OUVERT, ON REGARDE — ni pastille ni trace (rundgang 3.1 : ouvrir la semaine écrivait la présence et « plan_kasten_uebernommen » sans Kasten) ; un Kasten refermé rend sa pastille, comme le départ
     const a = verlaufAkteur();
+    // AUD-D19-G1-004 (04.11.2026) : rouvrir le Kasten de la dernière fois au
+    // CHARGEMENT reposait la pastille avant tout geste (« plan:praesenz:… »).
+    // La présence attend le premier geste ou la fin du chargement.
+    await nachLadefenster();
     return sSeriell(praesenzKey(tag), async () => {
       const jetzt = Date.now();
       const alt = await sGet(praesenzKey(tag), {}) || {};
@@ -1718,3 +1722,4 @@ function _k0311OhneAenderung(args) {
 }
 /** Banc : oublie les semaines rendues. */
 export function _k0311FuerBank() { _k0311Woche.clear(); }
+import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004 — import en bas : les lignes du haut sont citées par numéro
