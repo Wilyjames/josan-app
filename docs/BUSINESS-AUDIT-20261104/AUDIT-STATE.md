@@ -57,3 +57,15 @@
 - 07:15 : collision train 5 rendue et fusionnée (intégration = f418abdd7) : cause S1 seul (journal KV refusé aux profils sans ansicht.verlauf → geste échoué) ; client écrit alors le journal via verlauf_anhaengen ; LOT B 40001→PT409 ; migrations 20261104010000 et 095000. Suite complète lancée sur f418abdd7. Lot fix/integration-rot lancé pour les rouges connus : k4-plus-formulare (ReferenceError plausibelBestaetigt FuhrparkBereich — vrai bug écran), signatur-speichern (zuordnung_fehlt g3b), k4-notif-kv-aus, spiegel-inkrementell (> 900 s), lotb2-koepfe-delta (seuil temps), conf2-vorbei (minuit).
 - 11:45 : suite complète finie (107 lots, 4254 fichiers, sur cad1971b0) : 47 fichiers rouges → tous traités sur fix/integration-rot (5ef9b49c4 ; régressions réelles corrigées : codes serveur au balayage, title des boutons qui refusent, JosanWahl, cloches MA vers onglet antr, couleur fz-prot-ungesendet, Frist QM-Buch, montants euroTausend, lignes repliées ; bancs figeant des formes changées adaptés ; délais sous charge). Lot UI fusionné (689c95af5). Intégration = 088487b17. Rerun ciblé (49 fichiers) en cours.
 - Suivi hors train : gate-sweep `hilfsFunktionen` (scripts/v10/gardes/gate-sweep.mjs l.444, j > i → j >= i) révèle 11 verts hérités dont 3 rouges réels (nachfassen D1, lehreSchreiben I1, akten.setzen D1).
+
+## 04.11 ~12:20 Berlin — TRAIN 5 EN PRODUCTION
+- Intégration d5ee9978c (client 5972c13a2, bundle index-RMSZ7Uir.js) servi par josan-cockpit.de ET staging (vérifié par curl).
+- test:db 825/825 (après adaptation Q7/Q14d : vue rentabilité et ln_schichten fermées au client, calcul vérifié côté serveur) ; audit-rls OK ; build : MAX_ASSETS sw.js 120→140 (121 fichiers).
+- Migrations : 44 appliquées staging PUIS prod (20261103170000 → 20261104100300) ; retenues : 171300, 180290 (interrupteurs), 100500 (e22_12 EIN : appliquée staging 12:15, prod après observation).
+- Edge : admin-accounts, assistent-ki, backfill, kartenlink, konfig, notify, push-dispatch déployées staging puis prod (CLI : --yes requis).
+- Contrôle écran staging (Master + m01) : QM, Assistenz/Lage, Mein Konto (Zentrale), Leistungsnachweise, Profil MA — 0 erreur JS, 0 réponse ≥400.
+- Q12 : purge photos be_schluss (6 mois, cron) appliquée staging seulement.
+- Q14c : staging 448 archivés (19 racines doubles + 428 versions) ; prod 50 archivés (25 racines + 17 versions) ; sauvegarde par la fonction, à sec ensuite = 0. Rückweg : audit_q14c_lnw_rueckweg('q14c-staging-1' / 'q14c-prod-1').
+- g6 : funktionen_aus_spur staging 117 fiches remises (prod 0 candidat) ; parité stammdaten staging abweichend=120 (prod 0) à surveiller. planzeilen_ma_nachziehen NON exécuté (staging 58/20, prod 37 gemeldet / 38 abgerechnet → change l'attribution d'heures, décision Lohn).
+- Manifest produktion régénéré, ausstehend vidé, m02 vert.
+- Rollback client : c13c34fc9 (index-CkGyJDSK.js).
