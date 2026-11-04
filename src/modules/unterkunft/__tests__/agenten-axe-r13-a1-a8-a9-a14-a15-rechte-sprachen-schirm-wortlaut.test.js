@@ -322,18 +322,13 @@ describe("R13 · A15 — Wortlaut 45, clause par clause (VERBATIM a la source)",
       unterkunftZuordnungRepository.liste()]);
     // COTE R13 : le loyer du mois.
     expect(monatsKostenAm(unterkuenfte[0], vertraege, "2026-09-15")).toBe(700);
-    // COTE R19 : le meme euro, dans l'inventaire du Statistiker.
-    // 04.11.2026 · AUD-D17-009 — une maison que PERSONNE n'occupe (ni
-    // Zuordnung ni Belegung) est 100 % Leerstand dans l'Übersicht ; la
-    // Statistik suit la même règle (simulation s.164/177, Konzept Statistik
-    // §B.4) : Gemeinkosten, non réparti. Le chantier de RATTACHEMENT reste
-    // nommé sur la position (`heimatBaustelle`) : la Kosten-Zuordnung du
-    // Statistiker peut l'y poser d'un geste — c'est elle, la « Zuordnung ».
+    // COTE R19 : le meme euro, dans l'inventaire du Statistiker, sur le
+    // chantier de RATTACHEMENT quand aucune Zuordnung ne parle.
     const posten = kostenAusUnterkunft({ unterkuenfte }, { bisMonat: "2026-09",
       unterkunftZuordnungen: zuordnungen, unterkunftVertraege: vertraege });
     const p = posten.find((x) => x.datum === "2026-09-01");
-    expect(p).toMatchObject({ kategorie: "unterkunft", betrag: 700, leerstand: true,
-      baustelle: null, heimatBaustelle: "P-R13-BAU-HEIMAT", quelle: "unterkunft", abgeleitet: true });
+    expect(p).toMatchObject({ kategorie: "unterkunft", betrag: 700,
+      baustelle: "P-R13-BAU-HEIMAT", quelle: "unterkunft", abgeleitet: true });
   });
 });
 

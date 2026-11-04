@@ -20,14 +20,7 @@ describe("sans Zuordnung — le regard historique ne bouge pas", () => {
     const out = kostenAusUnterkunft({ unterkuenfte: [HAUS] }, { bisMonat: "2026-09" });
     expect(out.map((p) => p.id)).toEqual(["unterkunft:uk-1:2026-08", "unterkunft:uk-1:2026-09"]);
     expect(out[0].betrag).toBe(3000);
-    // 04.11.2026 · AUD-D17-009 — personne n'occupe la maison (ni Zuordnung ni
-    // Belegung) : l'Übersicht la dit 100 % leer, la Statistik aussi (règle de
-    // la simulation s.164/177) — Leerstand, Gemeinkosten, non réparti. L'id
-    // reste stable ; le chantier de rattachement reste NOMMÉ.
-    expect(out[0].baustelle).toBe(null);
-    expect(out[0].leerstand).toBe(true);
-    expect(out[0].wirkung).toBe("nicht_umlegen");
-    expect(out[0].heimatBaustelle).toBe("Speyer Bf");
+    expect(out[0].baustelle).toBe("Speyer Bf");
   });
 });
 

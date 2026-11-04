@@ -47,7 +47,7 @@ import { verschwendung, doppelBelegungen, unterkunftImpakt,
   vertragGlockeTitel,
   // 04.11.2026 · AUD-D12-001/002/005/009 — une dette par ligne, deux baux et
   // les affectations en double nommés, les dates en allemand.
-  rueckstandOhneFaelligkeit, vertragsUeberschneidungen, zuordnungDoppel, datumDe } from "../logic.js";
+  rueckstandOhneFaelligkeit, vertragsUeberschneidungen, zuordnungDoppel, datumDe, leerstandStatistikAbweichung } from "../logic.js";
 
 // ============================================================
 //  n°316 — LA MARQUE DE CET ÉMETTEUR : le préfixe de ses ids et les types
@@ -243,6 +243,10 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // AUD-D12-002 : une affectation posée deux fois ne compte qu'une fois ; la
   // copie se montre pour être terminée.
   const zuordnungKopien = useMemo(() => zuordnungDoppel(zuordnungen || []), [zuordnungen]);
+  // AUD-D17-009 : la maison vide ici est imputée à un chantier par la
+  // Statistik (Wortlaut 45) — l'écart se DIT, le montant ne change pas.
+  const statistikAbweichung = useMemo(() => leerstandStatistikAbweichung(unterkuenfte, zuordnungen, vertraege, monat),
+    [unterkuenfte, zuordnungen, vertraege, monat]);
 
   // ============================================================
   //  05.09.2026 · S98 — LA RELANCE 168 h, LÀ OÙ LE SCÉNARIO LA LIT.
@@ -676,11 +680,20 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         </section>}
 
       {/* ---------- Ce qui coûte pour rien + les échéances ---------- */}
-      {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length > 0 || zuordnungKopien.length > 0) &&
+      {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length > 0 || zuordnungKopien.length > 0 || statistikAbweichung.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
-            <span className="sec-t" data-anker="unterkunft.uebersicht.verluste">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length + ueberschneidungen.length + zuordnungKopien.length})</span></div>
+            <span className="sec-t" data-anker="unterkunft.uebersicht.verluste">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length + ueberschneidungen.length + zuordnungKopien.length + statistikAbweichung.length})</span></div>
           <div className="sec-b">
+            {statistikAbweichung.map((x) => (
+              <div key={"sa" + x.unterkunftId} data-anker="unterkunft.uebersicht.alarm" {...drowProps(x.unterkunftId)}>
+                <span className="w150"><span className="wchip amber">{tt("Statistik ≠ Leerstand")}</span></span>
+                <span className="grow"><b>{x.name}</b>{" "}
+                  <span className="fns">{datumDe(x.monat)} · {tt("hier 100 % Leerstand")} · {x.statistikBaustelle
+                    ? `${tt("die Statistik bucht die Miete auf")} ${x.statistikBaustelle}`
+                    : tt("die Statistik verteilt die Miete pauschal auf alle Baustellen")}</span></span>
+                <span className="mono b">{euro(x.betrag)}</span>
+              </div>))}
             {ueberschneidungen.map((x) => (
               <div key={"ue" + x.unterkunftId} data-anker="unterkunft.uebersicht.alarm" {...drowProps(x.unterkunftId)}>
                 <span className="w150"><span className="wchip amber">{tt("Zwei Verträge")}</span></span>

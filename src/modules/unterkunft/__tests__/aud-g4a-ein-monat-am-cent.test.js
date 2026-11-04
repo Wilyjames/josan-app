@@ -22,7 +22,9 @@
 //    · loyer du mois 98,00 € (le contrat le plus récent qui touche le mois) ;
 //    · SIM-C = 98 × 6/60 = 9,80 € ; Leerstand = 98 − 9,80 = 88,20 € ;
 //    · deux contrats à 98 € → deux échéances → 196,00 € versés.
-//  Maison vide AUDIT-Leer, 98 € : 0 € sur les chantiers, 98 € Leerstand.
+//  Maison vide AUDIT-Leer, 98 € : Übersicht 98 € Leerstand ; la Statistik la
+//  pose sur son chantier de rattachement (Wortlaut 45) — l'écart est NOMMÉ des
+//  deux côtés, le montant ne bouge pas (règle unique : audit/vorschlag-g4a-leerstand).
 //  Maison AUDIT-Doppel, 450 €, 4 places, Zuordnung 5 têtes 01.11 → 15.11
 //  posée DEUX fois : 5 × 15 = 75 nuits-places sur 120 → 281,25 € au chantier,
 //  168,75 € Leerstand (et non 450 € / 0 €).
@@ -34,7 +36,7 @@ import { unterkunftRepository, unterkunftVertragRepository,
   unterkunftZuordnungRepository, unterkunftZahlungRepository, UNTERKUNFT_ZUORDNUNG_KEY } from "../repository.js";
 import { sollKostenMonat, aufteilungJeBaustelle, rueckstandOhneFaelligkeit,
   vertragsUeberschneidungen, zuordnungDoppel, kapazitaetsBilanz, zahlungStatus,
-  zahlungDifferenz } from "../logic.js";
+  zahlungDifferenz, leerstandStatistikAbweichung } from "../logic.js";
 import { kostenAusUnterkunft } from "../../statistik/sammler.js";
 
 const AKTEUR = "AUDIT-G4A-VERWALTUNG";
@@ -153,17 +155,21 @@ describe("AUD-D12-009 · une dette, une ligne : deux échéances = deux lignes, 
   });
 });
 
-describe("AUD-D17-009 · maison vide : 100 % Leerstand à l'écran ET dans la Statistik", () => {
-  it("98,00 € en « Leerstand AUDIT-Leer · 2026-11 », 0 € sur le chantier de la fiche", async () => {
+describe("AUD-D17-009 · maison vide : l'écart Übersicht ↔ Statistik est DIT, sans changer le montant", () => {
+  it("Übersicht 98,00 € Leerstand ; Statistik 98,00 € sur AUDIT-SIM-A, marquée ; l'Übersicht nomme l'écart", async () => {
     const { leer } = await welt();
     const w = await lesen();
     const u = w.unterkuenfte.find((x) => x.id === leer.id);
     const ue = uebersicht(w, u);
     expect(cent(ue.leerstand.betrag)).toBe(9800);
     const st = statistik(w, u);
-    expect(st.filter((p) => p.baustelle).map((p) => p.betrag)).toEqual([]);
-    expect(st.map((p) => [p.bezeichnung, cent(p.betrag), p.leerstand, p.wirkung])).toEqual(
-      [["Leerstand AUDIT-Leer · 2026-11", 9800, true, "nicht_umlegen"]]);
+    expect(st.map((p) => [p.baustelle, cent(p.betrag), p.leerstandLautUebersicht])).toEqual(
+      [["AUDIT-SIM-A", 9800, true]]);
+    expect(leerstandStatistikAbweichung(w.unterkuenfte, w.zuordnungen, w.vertraege, MONAT)
+      .map((x) => [x.name, cent(x.betrag), x.statistikBaustelle])).toEqual([["AUDIT-Leer", 9800, "AUDIT-SIM-A"]]);
+    // La Pension (occupée par une Zuordnung) n'est pas un écart.
+    const pension = w.unterkuenfte.find((x) => x.name === "AUDIT-Pension Bahnblick");
+    expect(statistik(w, pension).every((p) => !p.leerstandLautUebersicht)).toBe(true);
   });
 });
 
