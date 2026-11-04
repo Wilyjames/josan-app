@@ -1504,14 +1504,14 @@ const kv = {
     if (!offene.length) return [];
     // Une seule lecture du plan par case : deux demandes sur la même Schicht
     // ne font pas deux allers-retours.
-    const gesehen = new Map();
+    const gesehen = new Map(), wochen = new Map();   // AUD-D06-G2-005 (04.11.2026) : et une seule lecture par SEMAINE (trois Schichten d'une semaine = un aller, pas trois)
     const tote = new Set();
     for (const a of offene) {
       const schluessel = schichtSchluessel(a.schichtRef);
       if (!schluessel) continue;                   // référence illisible : on ne touche à rien
       if (!gesehen.has(schluessel)) {
         let lage = null;
-        try { lage = await schichtLage(a.schichtRef); }
+        try { lage = await schichtLage(a.schichtRef, { wochen }); }
         catch (e) { console.warn("[antraege] Plan nicht lesbar", e); }
         gesehen.set(schluessel, !!(lage && lage.gefunden && !lage.findetStatt));
       }
