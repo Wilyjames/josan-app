@@ -87,7 +87,7 @@ function rechne(keys, sdRoh, monate, heute) {
 /** Die Tabelle vorher/nachher. `keys` : `backup.keys` ; `monate` : « YYYY-MM » ; `heute` : der letzte
  *  bezahlbare Tag (Standard : ohne Grenze). Rend `{ zeilen, summe }`, eine Zeile je Person × Monat × Bereich. */
 export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10", "2026-11"], heute = null } = {}) {
-  const sdRoh = keys["app:stammdaten"] || {};
+  const sdRoh = { ...(keys["app:stammdaten"] || {}), ...(keys["state:lohnsaetze"] || {}) };   // comme les écrans de la paie (dokumentation/repository.js#stammdatenNorm) : les Stundenlöhne vivent dans state:lohnsaetze
   const alt = rechne(keys, sdOhneAbgleich(sdRoh), monate, heute);
   const neu = rechne(keys, sdRoh, monate, heute);
   normSd(sdRoh);   // der globale Zustand (Pausenregel) wieder auf « neu »
