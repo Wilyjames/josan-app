@@ -98,7 +98,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
       <div className="seg2 no-print" role="group" aria-label={tt("Zeitraum der Statistik")} data-anker="fg.statistik.zeitraum">
         {FG_ZEITRAEUME.map((z) => (
           <button key={z} type="button" className={zeitraum === z ? "on" : ""} aria-pressed={zeitraum === z}
-            disabled={z !== "gesamt" && !tagDe} onClick={() => setZeitraum(z)}>{tt(zeitraumWort[z])}</button>))}
+            disabled={z !== "gesamt" && !tagDe} title={z !== "gesamt" && !tagDe ? tt("Zuerst einen Tag wählen.") : ""} onClick={() => setZeitraum(z)}>{tt(zeitraumWort[z])}</button>))}
         <span className="fns">{zeitraum === "gesamt" ? tt("alle Tage") : zeitraum === "woche" ? `${tt("Woche mit")} ${tagDe}` : tagDe}</span>
       </div>
       <div className="kpis" style={{ marginBottom: 14 }}>

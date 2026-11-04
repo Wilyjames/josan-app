@@ -34,7 +34,7 @@ export default function KontoUmhaengen({ konto, von, mitarbeiter, konten, callAd
             {ziele.map((m) => <option key={m.id} value={m.id}>{nameDer(m)}</option>)}
           </select>
         : <span className="fns">{tt("Keine Personalakte ohne Konto vorhanden.")}</span>}
-      <button className="linkbtn" disabled={!ziel || busy} data-anker="stammdaten.konto-umhaengen.ok"
+      <button className="linkbtn" disabled={!ziel || busy} title={!ziel && !busy ? tt("Zuerst eine neue Personalakte wählen.") : ""} data-anker="stammdaten.konto-umhaengen.ok"
         onClick={async () => {
           setBusy(true);
           try { if (await kontoUmhaengenAusfuehren({ konto, von, ziel, callAdmin, frage, toast, nachher })) { setOffen(false); setWahl(""); } }
