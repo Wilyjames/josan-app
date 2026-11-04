@@ -97,7 +97,7 @@ const SYSTEM = [
 ].join(" ");
 
 const behandeln = async (req: Request): Promise<Response> => {
-  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);   // AUD-BACK-G6-027 (04.11.2026) : deutsch
   const KEY = Deno.env.get("CLOUDFLARE_AI_TOKEN");
   const KONTO = (Deno.env.get("CLOUDFLARE_ACCOUNT_ID") || "").trim();
   if (!KEY || !/^[0-9a-f]{32}$/i.test(KONTO)) return json({ error: "KI nicht eingerichtet" }, 503);
