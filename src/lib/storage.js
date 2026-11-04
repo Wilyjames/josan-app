@@ -2354,7 +2354,7 @@ async function serverStandHolen(key,eintrag){
 }
 async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   const h=serverStand?{stand:serverStand}:await serverStandHolen(key,eintrag);
-  let wert,json,r,konflikte=[],meinsGewinnt=true,basisJson;
+  let wert,json,r,konflikte=[],meinsGewinnt=true,basisJson,schonDa=false;   // 04.11.2026 · AUD-D19-G1-010 : `schonDa` = le serveur porte DÉJÀ exactement la saisie en file (page rechargée avant que la file ne l'efface) — ni renvoi, ni ligne « fusion »
   if(h.durch){wert=lies(eintrag.json);json=eintrag.json;r=h.r;}
   else{
     const stand=h.stand;const da=!!(stand&&stand.value!=null);
@@ -2373,7 +2373,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :gleichwertig(meins,server)?{wert:meins,konflikte:[]}
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
-    wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);
+    wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2396,15 +2396,15 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       imVerlauf=true;
     }
   }
-  if(!h.durch)r=await seriellSchreiben(key,async()=>await window.storage.set(key,json,
+  if(!h.durch&&!schonDa)r=await seriellSchreiben(key,async()=>await window.storage.set(key,json,
     {da:!!(h.stand&&h.stand.value!=null),v:h.stand&&h.stand.version!=null?h.stand.version:null}));
-  versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+  versionen.set(key,{da:true,v:r&&r.version!=null?r.version:(schonDa&&h.stand&&h.stand.version!=null?h.stand.version:null)});
   spiegelStandMerken(key,versionen.get(key));
   nachKollision.delete(key);MEM[key]=wert;memVersion.set(key,versionen.get(key).v);spiegel(key,json);
   sitzungWiederDa();
   ausstandErledigt(key,eintrag.json);basisVergessen(key);rejeuMelden(key,json);   // K1-OFFLINE G36 (Befund 4) : passée par l'envoi conditionnel (`h.durch`), la semaine rejoint AUSSI les tables
   meldeSchreiben(key);
-  if(!imVerlauf)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
+  if(!imVerlauf&&!schonDa)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";
 }
 // ============================================================
