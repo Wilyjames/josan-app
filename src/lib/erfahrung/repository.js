@@ -149,11 +149,14 @@ const _lehrenRoh = {
     if (rohAlt == null && !frischGelesen(LEHREN_KEY)) return lehreRefus("speicher_stumm");
     const alt = nurListe(rohAlt);
     const id = lehreId({ bereich, geltung, text });
-    const da = findeL(alt, id);
     // LE SECOND CLIC — la même leçon existe déjà : rien ne s'écrit, et le
     // geste se NOMME (doctrine K1690 : une écriture qui ne change rien se dit
-    // `unveraendert`, elle ne disparaît pas du récit).
-    if (da) return { neu: false, unveraendert: txt(da.text) === txt(text), lehre: gelesen(da) };
+    // `unveraendert`, elle ne disparaît pas du récit). 04.11.2026 : la
+    // recherche par l'adresse est écrite ICI, dans la porte qui empile, et non
+    // derrière `findeL` (une constante d'une ligne que le Gate Sweep ne suit
+    // pas) — la preuve d'idempotence se lit là où l'écriture a lieu.
+    const schon = alt.find((l) => l && l.id === txt(id)) || null;
+    if (schon) return { neu: false, unveraendert: txt(schon.text) === txt(text), lehre: gelesen(schon) };
     const { person, rolle } = handelnde(von, drole);
     const am = txt(jetzt) || new Date().toISOString();
     const lehre = {

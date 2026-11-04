@@ -30,6 +30,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
+import { berlinTag } from "../../lib/dates.js";
 import { QM_BEREICH } from "./rechte.js";
 import { nachfassId, nachfassMeldung, nachfassGlocken } from "./nachfassen.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -49,7 +50,11 @@ export const NACHFASSEN_KEY = "state:nachfassen";
 // adressée par `nachfassId` ; l'historique, lui, vit au Verlauf, qui est fait
 // pour ça. Une relance ne s'empile plus : elle remplace son propre regard.
 const leer = () => ({ eintraege: {} });
-const laden = async () => (await sGet(NACHFASSEN_KEY, leer())) || leer();
+// UNE FONCTION, ET NON UNE CONSTANTE D'UNE LIGNE : c'est la RELECTURE de la
+// porte, et le Gate Sweep ne lit une relecture que dans un corps qu'il voit.
+async function laden() {
+  return (await sGet(NACHFASSEN_KEY, leer())) || leer();
+}
 const clean = (x) => String(x == null ? "" : x).trim();
 
 /** Trace best-effort : un journal muet ne fait jamais échouer le geste —
@@ -110,8 +115,15 @@ const _roh = {
     // LE SECOND CLIC EST RECONNU ET RENDU, SANS RIEN ÉCRIRE. La garde teste
     // un CHAMP du regard relu, et non son absence : une absence ne stoppe
     // jamais un rejeu (c'est la polarité que la maison nomme).
+    // 04.11.2026 — LE JOUR, PAS LA MILLISECONDE. La garde comparait l'heure
+    // exacte : aucun écran ne passe `jetzt`, l'heure est donc celle de
+    // l'appel, et deux clics ne tombent jamais sur la même milliseconde — la
+    // garde ne gardait rien, et un double clic posait la relance n°2 et
+    // sonnait une seconde fois. Une demande déjà relancée AUJOURD'HUI (jour
+    // de Berlin) a sa cloche du jour : la relance suivante est celle d'un
+    // autre jour (r33 : le 20 puis le 22).
     const schon = eintraege[schluessel];
-    if (schon && clean(schon.ts) === clean(meldung.ts))
+    if (schon && berlinTag(schon.ts) === berlinTag(meldung.ts))
       return { meldung: { ...meldung, nummer: vorNummer || 1 }, nachgefasstAm: clean(schon.ts), wiederholung: true };
     const eintrag = { id: schluessel, art: a, refId: r, ts: meldung.ts, nummer: meldung.nummer,
       autor: meldung.autor, akteurRolle: (verlaufAkteur() || {}).drole || "", rollen: meldung.rollen };

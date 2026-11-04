@@ -441,7 +441,10 @@ export function hilfsFunktionen(zeilen, nz) {
       if (auf) begonnen = true;
       bis = j;
       if (begonnen && tiefe <= 0) break;
-      if (!begonnen && /;\s*$/.test(nz[j]) && j > i) break;   // une constante d'une ligne
+      // une constante d'une ligne — DES SA PROPRE LIGNE (04.11, `einzeilerGrenze`) :
+      // a `j > i`, la ligne de la declaration n'etait jamais lue, et la
+      // fenetre empruntait le corps de la porte suivante (verts herites).
+      if (!begonnen && /;\s*$/.test(nz[j]) && j >= i) break;
     }
     if (bis > i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
   }
@@ -2955,7 +2958,22 @@ export const KRITERIEN = JSON.stringify({
     //    et rueckgabeNeuEntscheiden sous leurs voisines) ; et « neuEntscheiden »
     //    entre dans selbstUmkehr (R2), une porte qui re-decide se defait
     //    d'elle-meme, comme la Schuldfrage.
-    "rueckwegGrenze"],
+    "rueckwegGrenze",
+    //  · `einzeilerGrenze` (04.11, audit d'integration) — une constante
+    //    d'une ligne (`const f = (x) => …;`) n'emprunte plus le corps de ce
+    //    qui la suit : `hilfsFunktionen` arretait la ligne seule a `j > i`,
+    //    jamais sur la ligne de la declaration elle-meme, et la fenetre de
+    //    220 lignes courait jusqu'a la premiere accolade fermee — l'objet
+    //    repository voisin y tombait. Mesure : ONZE verts herites retires
+    //    (`projekteRepository.anlegen` et `.nachtragErfassen` tenaient leur
+    //    NOTIFICATION de la cloche de varianteAnnehmen, via
+    //    `frischGeschrieben`), dont TROIS vrais rouges, corriges dans le code
+    //    le meme jour : `nachfassen` ⑦ (la garde comparait la milliseconde),
+    //    `lehreSchreiben` ⑧ (la recherche par l'adresse vivait derriere
+    //    `findeL`), `aktenRepository.setzen` ⑦ (le second clic reecrivait et
+    //    rejournalisait le registre). Les huit autres deviennent `ohne`
+    //    (G0, N0, I0) : sans objet, et non une surveillance qui tombe.
+    "einzeilerGrenze"],
 });
 
 // ------------------------------------------------------------

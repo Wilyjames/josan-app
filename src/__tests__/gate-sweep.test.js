@@ -121,43 +121,6 @@ const LESEND_GEWORDEN = {
   },
 };
 
-// ============================================================
-//  04.11.2026 (train 5, Business-Audit) — DEUX VERTS HÉRITÉS, PAS MESURÉS.
-//  `projekteRepository.anlegen` et `.nachtragErfassen` portaient au registre
-//  une NOTIFICATION verte dont la preuve était la cloche de `varianteAnnehmen`
-//  (« machbarkeit_angenommen ») : les deux portes appellent la constante d'une
-//  ligne `frischGeschrieben`, et `hilfsFunktionen` (gate-sweep.mjs, borne de
-//  220 lignes) lui prêtait le corps de l'objet repository qui la suit — la
-//  cloche voisine y tombait tant qu'elle restait sous la borne. AUD-D14-006 a
-//  ajouté onze lignes à `loeschen` : la cloche voisine est sortie de la
-//  fenêtre, et la mesure dit enfin le vrai (N0 : ni l'une ni l'autre n'est
-//  une décision qui attend un lecteur). Ce n'est pas une surveillance qui
-//  tombe. La garde ne l'admet que NOMMÉMENT, et VÉRIFIE : la preuve du vert
-//  doit se lire dans le corps de la porte voisine nommée, et nulle part dans
-//  le corps propre de la porte qui la perd.
-// ============================================================
-const VERT_HERITE = {
-  "projekteRepository.anlegen · NOTIFICATION": { voisine: "varianteAnnehmen", datei: "src/modules/projekte/repository.js" },
-  "projekteRepository.nachtragErfassen · NOTIFICATION": { voisine: "varianteAnnehmen", datei: "src/modules/projekte/repository.js" },
-};
-/** Le corps propre d'une méthode `async <nom>(` du fichier, jusqu'à la suivante. */
-function methodenKoerper(datei, nom) {
-  const z = readFileSync(join(RACINE_PROJEKT, datei), "utf8").split("\n");
-  const i = z.findIndex((l) => new RegExp(`^  async ${nom}\\(`).test(l));
-  if (i < 0) return null;
-  let j = i + 1;
-  while (j < z.length && !/^  (?:async )?[A-Za-z_$][\w$]*\(/.test(z[j])) j++;
-  return z.slice(i, j).join("\n");
-}
-function vertHerite(porte, k, beleg) {
-  const d = VERT_HERITE[`${porte} · ${k}`];
-  if (!d || !beleg) return false;
-  const eigen = methodenKoerper(d.datei, porte.split(".").pop());
-  const nachbar = methodenKoerper(d.datei, d.voisine);
-  const kern = String(beleg).trim().slice(0, 60);
-  return !!eigen && !!nachbar && nachbar.includes(kern) && !eigen.includes(kern);
-}
-
 /** Les contrôles qui étaient VERTS et ne le sont plus — une ligne par
  *  cellule, avec l'état qu'elle a PRIS : un `rot` dit que l'instrument juge
  *  encore et refuse, un `ohne` dit qu'il a cessé de juger. Les deux sont des
@@ -177,7 +140,6 @@ function verlusteVon(alt, neu, lesendGeworden = LESEND_GEWORDEN) {
       const avant = ((a.kontrollen || {})[k] || {}).stand;
       const apres = ((n.kontrollen || {})[k] || {}).stand;
       if (avant !== "gruen" || apres === "gruen") continue;
-      if (vertHerite(a.porte, k, ((a.kontrollen || {})[k] || {}).beleg)) continue;   // 04.11 : nommé et vérifié
       raus.push({
         porte: a.porte, kontrolle: k, vorher: avant, nachher: apres || "absent",
         text: `${a.porte} · ${k} : ${avant} → ${apres || "absent"}`,
@@ -274,7 +236,26 @@ const REGEL_GEAENDERT = {
       + "le journal et meurt avec l appel ; et la GARDE DE VACUITE devant une remise a zero (sortie "
       + "sur !store.champ.length AVANT la pile, ecriture qui pose : [] ou : {}) vaut garde de rejeu — "
       + "un tableau deja vide ne se vide pas deux fois. Les pieges tiennent : une liste fraiche posee "
-      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse",
+      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse. "
+      + "04.11 (einzeilerGrenze) : une constante d'une ligne n'emprunte plus le corps de la porte "
+      + "qui la suit — erloesSchichtRepository.entfernen et aktenRepository.setzen tenaient leur vert "
+      + "d'une voisine et sont mesurees ohne I0 (elles remplacent la cle entiere) ; lehreSchreiben, "
+      + "qui empile, porte desormais sa recherche par l'adresse dans son propre corps",
+  },
+  "MISSING REASON": {
+    wort: "einzeilerGrenze",
+    motif: "04.11 : `hilfsFunktionen` arrete une constante d'une ligne sur sa propre ligne — a `j > i`, "
+      + "la fenetre de 220 lignes empruntait le corps de la porte suivante, et sa demande de motif "
+      + "avec. Cinq verts herites retires (lehreSchreiben, erloesSchicht.zuordnen, projekte.anlegen, "
+      + "projekte.nachtragErfassen, befundAnlegen) : aucune de ces portes ne defait ni ne supprime, "
+      + "elles sont mesurees ohne G0 — un motif n'y est pas du",
+  },
+  "NOTIFICATION": {
+    wort: "einzeilerGrenze",
+    motif: "04.11 : meme borne. projekteRepository.anlegen et .nachtragErfassen tenaient leur cloche "
+      + "de varianteAnnehmen (« machbarkeit_angenommen ») par la constante `frischGeschrieben`, et "
+      + "lehreSchreiben celle de lehreSchliessen : trois verts herites, pas mesures. Aucune n'est une "
+      + "decision qui attend un lecteur — ohne N0. Les exceptions nominatives VERT_HERITE sont retirees",
   },
   // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
   // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
@@ -1153,16 +1134,6 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
       kontrollen: { "GOOD ACTOR": { stand: "gruen", zeile: 1, beleg: "témoin" } } }] };
     expect(verlusteVon(gedaechtnis, TORE, {}).map((v) => v.porte)).toEqual([echt.porte]);
     expect(verlusteVon(gedaechtnis, TORE, { [echt.porte]: {} }), "declaree, elle sort").toEqual([]);
-  });
-
-  it("GARDE — VERT_HERITE : la preuve se lit chez la voisine nommée, jamais dans le corps propre", () => {
-    const beleg = 'melde({ an: "dispo:teamleiter", typ: "machbarkeit_angenommen", prioritaet: "wichtig",';
-    for (const porte of ["projekteRepository.anlegen", "projekteRepository.nachtragErfassen"])
-      expect(vertHerite(porte, "NOTIFICATION", beleg), porte).toBe(true);
-    // Le témoin : une preuve du corps PROPRE n'est jamais un héritage.
-    expect(vertHerite("projekteRepository.anlegen", "NOTIFICATION", 'throw new Error("Titel oder Projekt-Nr angeben");')).toBe(false);
-    // Et une porte non nommée ne s'absout pas.
-    expect(vertHerite("projekteRepository.aendern", "NOTIFICATION", beleg)).toBe(false);
   });
 
   it("le registre est écrit dans src/diagnose/gate-sweep.json, pour l'écran du Master", () => {
