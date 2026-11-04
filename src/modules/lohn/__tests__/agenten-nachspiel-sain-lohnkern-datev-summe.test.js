@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  03.09.2026 · NACHSPIEL — LES TROIS « SAINS » DU BANC
 //  lohnkern-datev-summe, REJOUÉS PAR LES PORTES RÉELLES.

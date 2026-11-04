@@ -61,6 +61,7 @@
 //  Diese Datei ist rein : weder Magazin noch Netz.
 // ============================================================
 import { geldLinie } from "../../lib/lohn.js";
+import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
 
 export const AZK_AUSZAHLUNG_AB_STANDARD = "2026-11-01";
 export const AZK_ABBAU_BEZAHLT_STANDARD = true;   // B-13 Folge-3 : Inhaber 31.10. ~09:05Z « les interrupteurs AZK sur ON »
@@ -87,6 +88,7 @@ export function azkAuszahlungEinstellungen(sd) {
 export function azkAuszahlungGilt(sd, monat) {
   const m = /^\s*(\d{4})-(\d{2})/.exec(String(monat == null ? "" : monat));
   if (!m) return false;   // ohne Monat : nichts — das heutige Verhalten
+  if (lnAbgleichGilt(sd, "azkFolgemonatAb", `${m[1]}-${m[2]}`)) return false;   // LN-ABGLEICH 04.11.2026 : ab dem Stichtag rechnet das AZK der Lohnnachweise (azkFolgemonat.js) — B-13 tritt zurück
   return `${m[1]}-${m[2]}-01` >= azkAuszahlungEinstellungen(sd).ab;
 }
 

@@ -1,3 +1,4 @@
+import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  05.09.2026 · SZENARIO S20 — « DIE SCHICHT AUF DER MONATSGRENZE »
 //  (30.09 21:00 -> 01.10 05:00). LE BANC DES DEUX ROUGES REPARES,

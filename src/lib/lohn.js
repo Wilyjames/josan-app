@@ -7,6 +7,7 @@ import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
 // BEFUND LNS-005 : le numéro de la Lohnart VMA vit dans la table des Lohnarten
 // de la maison (lib/lohnarten.js), jamais dans la porte qui l'écrit — n°292.
 import { VMA_LOHNART } from "./lohnarten.js";
+import { LN_ABGLEICH_AB, LN_AUS, lnAbgleichAb, lnAbgleichGilt, lnAbgleichStandard } from "./lnAbgleich.js";   // 04.11.2026 · LN-ABGLEICH : der Stichtag der Regeln aus den Lohnnachweisen (« tte les regle c est ab 01.09 »)
 
 // ============================================================
 //  05.09.2026 · S59 — DEUX SERRURES QUI NE SE CONFONDENT PAS.
@@ -217,6 +218,7 @@ export function deutscheFeiertage(jahr){
     iso(Date.UTC(j,4,1)),      // Tag der Arbeit
     iso(o+39*TAG),             // Christi Himmelfahrt
     iso(o+50*TAG),             // Pfingstmontag
+    ...(iso(o+60*TAG)>=lnAbgleichStandard()?[iso(o+60*TAG)]:[]),   // Fronleichnam (Hessen) — LN-ABGLEICH 04.11.2026 : in den Lohnnachweisen ein Feiertag ; ab dem Stichtag (2026 lag er davor : die Liste 2026 bleibt)
     iso(Date.UTC(j,9,3)),      // Tag der Deutschen Einheit
     iso(Date.UTC(j,11,25)),    // 1. Weihnachtstag
     iso(Date.UTC(j,11,26)),    // 2. Weihnachtstag
@@ -398,6 +400,8 @@ export const VMA_DEF=Object.freeze({modus:"hinweis",satz:14,schwelle:8,gueltigAb
 /** Les deux seuls régimes. « hinweis » = imprimé, jamais versé ; « auszahlung »
  *  = une Lohnart de paie, steuerfrei, sans Zuschlag et sans AZK. */
 export const VMA_MODI=Object.freeze(["hinweis","auszahlung"]);
+/** 04.11.2026 · LN-ABGLEICH : der VMA der Lohnnachweise — 8,00 € je Tag ab 8 h netto, ausgezahlt. */
+export const LN_VMA=Object.freeze({satz:8,schwelle:8});
 /** Le régime EN VIGUEUR à une date (`Date`, « YYYY-MM » ou « YYYY-MM-DD » ;
  *  un mois est jugé à son premier jour, `regelStichtag`). Sans date :
  *  aujourd'hui.
@@ -429,6 +433,15 @@ export function vmaRegelAm(sd,datum=null){
   // Lohnmanager « ab Datum »). La version la plus récente EN VIGUEUR ce jour-là l'emporte ; avant la première, le
   // réglage d'avant — aucun mois déjà payé ne change.
   const ver=vmaVersionAm(roh,datum==null?new Date():datum);
+  // 04.11.2026 · LN-ABGLEICH : die Lohnnachweise zahlen 8,00 € je Baustellentag ab 8 h netto AUS (Zeile
+  // « Lohnkosten-VMA »). Ab `sd.vmaAb` (sonst sd.lnAbgleichAb, Standard 01.09.2026) ist das die Regel — wie eine
+  // gespeicherte Version « ab 01.09.2026 ». Eine eigene Version oder ein eigener Modus des Lohnmanagers, SPÄTER
+  // datiert, gewinnt weiter ; ein Monat davor behält seinen Regime.
+  const lnAb=lnAbgleichAb(sd,"vmaAb");
+  if(lnAbgleichGilt(sd,"vmaAb",datum==null?new Date():datum)&&!(ver&&gueltigAbVon(ver)>lnAb)&&!(gueltigAb&&gueltigAb>lnAb)){
+    return {modus:"auszahlung",satz:LN_VMA.satz,schwelle:LN_VMA.schwelle,abStunden:LN_VMA.schwelle,
+      gueltigAb:lnAb,modusGewuenscht:"auszahlung",inKraft:true,versionAb:lnAb,lnAbgleich:true,
+      lohnart:(+((sd&&sd.vma&&sd.vma.lohnart)??NaN)>0)?Math.trunc(+sd.vma.lohnart):VMA_LOHNART};}
   if(ver){const vs=+ver.satz,vw=+ver.schwelle;
     return {modus:inKraft?gewuenscht:VMA_DEF.modus,
       satz:Number.isFinite(vs)&&vs>=0?vs:(Number.isFinite(satz)?satz:VMA_DEF.satz),
@@ -676,6 +689,11 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // R3.3 : une Schicht du 31.12 vit aussi le 01.01 — l annee SUIVANTE compte.
   const fey=new Set([...feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null),...(base?feiertageFuerJahr(Z.feiertage,base.getFullYear()+1):[])]);
   const res=[];const gel=gelebteMinuten(base,a,b0,brut);const ratio=Math.min(1,e.net/(gel.length||brut));
+  // 04.11.2026 · LN-ABGLEICH (Entscheid 4) : in den Lohnnachweisen der Firma geht die GANZE Pause vom
+  // Nacht-, Sonntags- bzw. Feiertagsteil ab (22:00–06:00, 45 min Pause → NZ 23–06 = 7 h − 0,75 = 6,25 h),
+  // nicht anteilig. Ab `sd.pauseZuschlagAb` (sonst sd.lnAbgleichAb, Standard 01.09.2026) ; davor anteilig wie bisher.
+  const pauseGanz=lnAbgleichGilt(sd,"pauseZuschlagAb",base);const pauseMin=Math.max(0,(gel.length||brut)-(+e.net||0));
+  const stundenAus=(m)=>pauseGanz?Math.min(+e.net||0,Math.max(0,m-pauseMin))/60:m*ratio/60;
   const REGELN=Z.regeln||[];
   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
   // celle du jour où quelqu'un ouvre l'écran — et deux versions d'un même nom
@@ -709,7 +727,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit)m++;}
-    if(m>0)res.push(zuschlagPosten(r,ri,m*ratio/60,rate));}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
+    const h=m>0?stundenAus(m):0;if(h>0)res.push(zuschlagPosten(r,ri,h,rate));}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE
@@ -847,8 +865,18 @@ export const normPausen=(arr)=>{
     .map(r=>({h:+(r&&r.h)||0,min:Math.max(0,Math.round(+(r&&r.min)||0))}))
     .filter(r=>r.h>0);
   return o.length?o.sort((a,b)=>a.h-b.h):PAUSE_DEF();};
-export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);einsatzWeltGeaendert("pausenregel",JSON.stringify(PAUSENREGEL));}
-export function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
+export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);PAUSE_HAUS=JSON.stringify(PAUSENREGEL)===JSON.stringify(PAUSE_DEF());einsatzWeltGeaendert("pausenregel",JSON.stringify(PAUSENREGEL));}
+// 04.11.2026 · LN-ABGLEICH — DIE PAUSE DER LOHNNACHWEISE : 30 min BIS 9 h brutto, 45 min erst DARÜBER, 60 min ab 10 h.
+// Die Hausregel « ab 9 h → 45 » nahm einem 07:00–16:00-Tag (genau 9 h brutto) 45 min, die Nachweise 30 min.
+// Gilt nur, solange die Stufen der Hausregel unverändert sind (eine eigene Regel des Lohnmanagers bleibt seine),
+// und nur für eine Schicht MIT Datum ab `sd.pausenregelAb` (sonst sd.lnAbgleichAb, Standard 01.09.2026) ;
+// ohne Datum : die Regel wie bisher.
+let PAUSE_HAUS=true; let PAUSENREGEL_SD=null;
+/** Der Stichtag der Pausenregel aus den Stammdaten (`normSd`) ; ohne Feld : der Standard des Abgleichs. */
+export function setPausenregelAb(sd){const f=sd&&(sd.pausenregelAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pausenregelAb"):null;PAUSENREGEL_SD=f;einsatzWeltGeaendert("pausenregelAb",String(f));}
+export const pausenregelAb=()=>PAUSENREGEL_SD||lnAbgleichStandard();
+const pauseNeuAm=(datum)=>{if(!PAUSE_HAUS||datum==null||datum==="")return false;const d=typeof datum==="string"?regelStichtag(datum):revDate(datum);const t=d?isoDay(d):"";return !!t&&t>=pausenregelAb();};
+export function pauseMinFor(grossMin,datum){let p=0;const gh=grossMin/60;const neu=pauseNeuAm(datum);for(const r of PAUSENREGEL){if(neu&&r.h===9?gh>9:gh>=r.h)p=r.min;}return p;}
 // Wortlaut 04.08 : les clés par fonction (barèmes, PSA, listes de fonctions
 // d'un MA) se réécrivent en écriture officielle ; une clé sans code est
 // effacée — elle ne désignerait rien au moment de payer.
@@ -866,7 +894,7 @@ const normFnSchluessel=(obj)=>{const out={};for(const[k,v]of Object.entries(obj|
   return out;};
 const normMaFunktionen=(m)=>Array.isArray(m&&m.funktionen)
   ?{...m,funktionen:[...new Set(m.funktionen.map(normFunktion).filter(Boolean))]}:m;
-export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
+export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);setPausenregelAb(sd);
   // 14.09.2026 — LE CATALOGUE DES FONCTIONS ENTRE ICI, ET NULLE PART AILLEURS.
   // Même geste que la règle de pause juste au-dessus : le réglage de la maison
   // est posé AVANT `normMaFunktionen` et `normFnSchluessel` ci-dessous, sinon
@@ -936,7 +964,10 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   // n°292 : la liste normalisée porte TOUJOURS son numéro de Lohnart — une
   // config écrite avant le Wortlaut 159 le reçoit ici, par identité ou par
   // rang, et tous ses lecteurs voient le même numéro.
-  zuschlaege:{regeln:mitFestenLohnarten((sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln),
+  // 04.11.2026 · LN-ABGLEICH : die datierten Versionen « ab 01.09.2026 » der Lohnnachweise (NZ 23–06, FZ 100 %,
+  // SZ 0–24 h, ÜZ 25 % über 8 h) stellen sich HINTER die gespeicherten Regeln — ein Monat davor ändert sich nicht.
+  ...lnZuschlagFlag(sd),
+  zuschlaege:{regeln:lnZuschlagVersionen(mitFestenLohnarten((sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln),sd),
     feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
   // DEFAUT S074-3 — MEME FAUTE SUR TROIS REGLAGES OU ZERO SE CHOISIT.
   // `istToleranz: 0` veut dire « aucune tolerance, tout ecart se voit » et
@@ -945,6 +976,44 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   // conge. Trois reglages ou le zero est un choix, et ou `||` le niait.
   chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)??40,
   istToleranz:(sd&&sd.istToleranz)??15,urlaubTage:(sd&&sd.urlaubTage)??25,pausenregel:pr};};
+// ============================================================
+//  04.11.2026 · LN-ABGLEICH — DIE ZUSCHLAGSREGELN DER LOHNNACHWEISE, ALS DATIERTE VERSIONEN.
+//
+//  Inhaber : « Aligne tt les reglage selon le documents » · « tte les regle c est ab 01.09 ».
+//  Die Nachweise der Firma rechnen : NZ 23:00–06:00 · 25 % ; SZ 50 % auf jede Sonntagsstunde
+//  (0–24 h) ; FZ 100 % ; ÜZ 25 % auf die Nettostunden über 8 h am Tag (im Monat bezahlt).
+//  Die gespeicherten Regeln (`state:lohnsaetze`) können anders lauten (Standard bis heute :
+//  NZ 22–06, FZ 125 %, kein ÜZ). Ein neuer Standard im Code allein änderte daran nichts.
+//
+//  Darum : `normSd` hängt je Zuschlag eine VERSION gleichen Namens an, « gültig ab » dem Stichtag
+//  `sd.zuschlagRegelnAb` (sonst sd.lnAbgleichAb, Standard 01.09.2026) — die Versionsregel der
+//  Entscheidung 3 (`zuschlagAusserKraftAm`) tut den Rest : vor dem Stichtag gilt die gespeicherte
+//  Regel, unverändert ; danach die Version. Eine eigene, SPÄTER datierte Version des Lohnmanagers
+//  gewinnt wie immer. Nur wo die gespeicherte Regel von den Nachweisen abweicht, entsteht eine
+//  Version ; eine abgeschaltete oder gelöschte Regel bekommt keine (der Lohnmanager hat entschieden).
+//  Die Versionen stehen im Konditionen-Schirm wie jede andere Regel. Einmal gespeichert, trägt die
+//  Stammdaten-Zeile `lnAbgleichRegeln` : eine danach gelöschte Version kommt nicht wieder.
+// ============================================================
+export const LN_ZUSCHLAG_IDS=Object.freeze({nacht:"ln-z-nacht",sonntag:"ln-z-so",feiertag:"ln-z-fei",uez:"ln-z-uez"});
+export const LN_ZUSCHLAG_MARKE="eingespielt";
+const lnZuschlagFlag=(sd)=>(sd&&sd.lnAbgleichRegeln?{lnAbgleichRegeln:sd.lnAbgleichRegeln}:{});   // nur was gespeichert ist : normSd erfindet keinen Schlüssel (sonst schreibt die nächste Fiche den Lohnteil, K3-KOLL-LOHN)
+export function lnZuschlagVersionen(regeln,sd){
+  const alle=Array.isArray(regeln)?regeln.slice():[];
+  if((sd&&sd.lnAbgleichRegeln===LN_ZUSCHLAG_MARKE)||alle.some((r)=>r&&r.herkunft==="ln-abgleich"))return alle;   // schon eingespielt (und gespeichert) : was fehlt, ist gelöscht
+  if(sd&&sd.lnAbgleichRegeln==="aus")return alle;                         // ausdrücklich abgeschaltet
+  const ab=lnAbgleichAb(sd,"zuschlagRegelnAb");if(ab===LN_AUS)return alle;
+  const hat=(id)=>alle.some((r)=>r&&r.id===id);
+  const basis=(f)=>alle.find((r)=>r&&r.aktiv&&!gueltigAbVon(r)&&f(r));
+  const neu=(id,r,feld)=>{if(hat(id))return;alle.push({...r,...feld,id,gueltigAb:ab,aktiv:true,lohnart:lohnartFuerRegel(r,alle.indexOf(r)),herkunft:"ln-abgleich"});};
+  const nz=basis((r)=>r.typ==="nacht");
+  if(nz&&(clean(nz.von)!=="23:00"||clean(nz.bis)!=="06:00"||prozentSatz(nz.proz)!==25||eurProStundeVon(nz)!=null))neu(LN_ZUSCHLAG_IDS.nacht,nz,{von:"23:00",bis:"06:00",proz:25,einheit:"proz"});
+  const so=basis((r)=>r.typ==="tag"&&Array.isArray(r.tage)&&r.tage.includes(6));
+  if(so&&(clean(so.von)||clean(so.bis)||prozentSatz(so.proz)!==50||eurProStundeVon(so)!=null))neu(LN_ZUSCHLAG_IDS.sonntag,so,{von:"",bis:"",proz:50,einheit:"proz"});
+  const fz=basis((r)=>r.typ==="feiertag");
+  if(fz&&(clean(fz.von)||clean(fz.bis)||prozentSatz(fz.proz)!==100||eurProStundeVon(fz)!=null))neu(LN_ZUSCHLAG_IDS.feiertag,fz,{von:"",bis:"",proz:100,einheit:"proz"});
+  if(!alle.some((r)=>r&&r.typ===UEZ_TYP)&&!hat(LN_ZUSCHLAG_IDS.uez)){const la=naechsteFreieLohnart(alle);
+    alle.push({id:LN_ZUSCHLAG_IDS.uez,name:"Überstundenzuschlag",proz:25,typ:UEZ_TYP,referenzStunden:8,von:"",bis:"",tage:[],aktiv:true,lohnart:la,gueltigAb:ab,herkunft:"ln-abgleich"});}
+  return alle;}
 // Wortlaut 04.08 : le CODE fait foi, plus l'orthographe. 150/175 = le Sakra
 // de l'équipe (300 SAS se sécurise lui-même : il n'est pas le Sakra du chantier).
 export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="175";};
@@ -973,7 +1042,7 @@ const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
 export function netMinutes(von,bis,datum){const a=parseHM(von),b=parseHM(bis);
   if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
   let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
-  return Math.max(0,d-pauseMinFor(d));}
+  return Math.max(0,d-pauseMinFor(d,datum));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
 // DATEV et le calcul du mois) : les auteurs attendaient de cette fonction
 // qu'elle survive à des Stammdaten absentes. Elle ne le faisait pas, et
@@ -1226,9 +1295,9 @@ export function grundlohnAm(sd,maId,datum){
 //  « YYYY-MM-DD »). Davor : der Satz der Schicht, wie bisher. Ein Tag, der
 //  sich nicht lesen lässt, fällt unter die neue Regel (wie D1).
 // ============================================================
-export const ZUSCHLAG_BASIS_GRUNDLOHN_AB="2026-11-01";
+export const ZUSCHLAG_BASIS_GRUNDLOHN_AB=LN_ABGLEICH_AB;   // Inhaber 04.11.2026 : « tte les regle c est ab 01.09 » (vorher 01.11.2026)
 /** Der Tag, ab dem die %-Zuschläge auf den Grundlohn rechnen. */
-export const zuschlagBasisAb=(sd)=>{const s=clean(sd&&sd.zuschlagBasisAb);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:ZUSCHLAG_BASIS_GRUNDLOHN_AB;};
+export const zuschlagBasisAb=(sd)=>lnAbgleichAb(sd,"zuschlagBasisAb");   // eigenes Feld → sd.lnAbgleichAb → 01.09.2026
 /** Die Basis (€/h), auf die die %-Zuschläge einer Schicht rechnen. */
 export function zuschlagBasisAm(sd,maId,datum,satz){
   const d=regelStichtag(datum);const t=d?isoDay(d):"";

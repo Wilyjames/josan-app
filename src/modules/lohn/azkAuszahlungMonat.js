@@ -14,11 +14,12 @@
 //  Zeilennummern zitiert werden (sim5-stundenprotag ⑩) : dort wird ersetzt,
 //  nie eingefügt.
 // ============================================================
-import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten } from "./nachweis.js";
+import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js";
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
 import { namensSchluessel } from "../../lib/format.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
+import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -45,6 +46,16 @@ export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist 
   return azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, bereich, sollStunden, azkKorrekturen, azkEinstellungen });
 }
 
+/** LN-ABGLEICH 04.11.2026 — für den Nachweis-Schirm (nur Baustelle) : aus der Kette des Schirms der Aufbau
+ *  (Stunden) des Vormonats, der in `monat` ausgezahlt wird, und der bezahlbare Saldo davor. */
+export function azkKetteSchirm({ monat, ma, sd, einsaetze = [], ist = {}, merk = {}, azkEinstellungen = null, azkKorrekturen = null, antraege = [], schulungen = [], buero = [] } = {}) {
+  if (!ma) return { vormonatAufbau: 0, bezahlbar: 0 };
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd }).filter((k) => !istBueroKategorie(k));
+  const k = azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, bereich: "baustelle", azkKorrekturen, azkEinstellungen, mitAufbau: true });
+  return { vormonatAufbau: k.vormonatAufbau, bezahlbar: k.bezahlbar };
+}
+
 /** Map namensSchluessel(name) → { abbauStunden, abbauEuro, betrag }.
  *  `kategorienJeMaFuer(monat)` : die Karte des Schirms je Monat (Schlüssel →
  *  Kategorien) ; `merk` (state:nachweis) und `azkKorrekturen` (alle) für die
@@ -52,7 +63,12 @@ export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist 
 export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFuer = () => new Map(), ist = {}, befund = null,
   azkEinstellungen = null, azkKorrekturen = null, merk = {}, personal = null } = {}) {   // B-13 Folge-3 : `bueroSollVon` entfällt mit dem Büro-Teil (niemand reichte es)
   const out = new Map();
-  if (!monat || !azkAuszahlungGilt(sd, monat) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
+  // LN-ABGLEICH 04.11.2026 : ab `sd.azkFolgemonatAb` (Standard 01.09.2026) rechnet das AZK nach den Lohnnachweisen
+  // (Aufbau einbehalten, im Folgemonat ausgezahlt ; Abbau aus dem Saldo) — dieselbe Zahl wie der Nachweis
+  // (`azk.auszahlung`, art « folgemonat »), auch NEGATIV (einbehaltener Aufbau). Der Hauptschalter
+  // « AZK-Abbau wird bezahlt » (Standard EIN) bleibt die Tür.
+  const folge = !!monat && lnAbgleichGilt(sd, "azkFolgemonatAb", monat);
+  if (!monat || (!folge && !azkAuszahlungGilt(sd, monat)) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
   for (const ma of personal || (sd && sd.mitarbeiter) || []) {
     if (!ma || !ma.name) continue;
@@ -67,20 +83,30 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
       const ohneSoll = ohneEigenenSollFuer(t.bereich, t.soll);
       // Schnell : ohne Abbau im Monat gibt es nichts zu bezahlen — die Kette läuft nicht.
       const probe = nachweisMonat({ monat, name: ma.name, sd, einsaetze: t.einsaetze, kategorien: t.kategorien, ist, befund, sollStunden: t.soll, azkEinstellungen: ein, ohneEigenenSoll: ohneSoll });
-      if (!(probe.azk && probe.azk.abbau > 0)) continue;
+      const kor0 = (Array.isArray(azkKorrekturen) ? azkKorrekturen : []).filter((k) => k && String(k.maId) === String(ma.id) && ((k.bereich === "buero") === (t.bereich === "buero")));
+      const katsT = (m) => { const alle = katsVon(m, key); return t.bereich === "buero" ? (auf.nurBuero ? alle : alle.filter(istBueroKategorie)) : alle.filter((k) => !istBueroKategorie(k)); };
+      const vorAufbau = folge && !(probe.azk && (probe.azk.abbau > 0 || probe.azk.aufbau > 0))
+        ? azkVormonatAufbauFuer({ monat, name: ma.name, sd, einsaetze: t.einsaetze, kategorienVon: katsT, bereich: t.bereich, sollStunden: t.soll, ist, befund, azkKorrekturen: kor0, azkEinstellungen: ein }) : 0;
+      if (!(probe.azk && (probe.azk.abbau > 0 || (folge && (probe.azk.aufbau > 0 || vorAufbau > 0))))) continue;
       const kor = (Array.isArray(azkKorrekturen) ? azkKorrekturen : []).filter((k) => k && String(k.maId) === String(ma.id) && ((k.bereich === "buero") === (t.bereich === "buero")));
       const kategorienVon = (m) => { const alle = katsVon(m, key); return t.bereich === "buero" ? (auf.nurBuero ? alle : alle.filter(istBueroKategorie)) : alle.filter((k) => !istBueroKategorie(k)); };
       const quellen = { name: ma.name, sd, einsaetze: t.einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, bereich: t.bereich, sollStunden: t.soll, azkKorrekturen: kor, azkEinstellungen: ein };
-      const azkVormonat = azkVormonatAuto({ monat, ...quellen });
+      const kAuto = azkVormonatAuto({ monat, ...quellen, mitAufbau: true }); const azkVormonat = kAuto.vormonat;
       const azkGuthabenBezahlbar = azkGuthabenBezahlbarFuer({ monat, ...quellen });
-      const n = nachweisMonat({ monat, name: ma.name, sd, einsaetze: t.einsaetze, kategorien: t.kategorien, azkVormonat, azkGuthabenBezahlbar,
+      const n = nachweisMonat({ monat, name: ma.name, sd, einsaetze: t.einsaetze, kategorien: t.kategorien, azkVormonat, azkGuthabenBezahlbar, azkVormonatAufbau: kAuto.vormonatAufbau, azkBezahlbar: kAuto.bezahlbar,
         ist, befund, sollStunden: t.soll, azkKorrekturen: kor, azkEinstellungen: ein, ohneEigenenSoll: ohneSoll });
       const a = n.azk && n.azk.auszahlung;
-      if (!a || !(a.betrag > 0)) continue;
-      summe = summe || { abbauStunden: 0, abbauEuro: 0, betrag: 0 };
-      for (const k of Object.keys(summe)) summe[k] = R2(summe[k] + (+a[k] || 0));
+      if (!a) continue;
+      if (a.art === "folgemonat") {
+        if (!(a.aufbauEuro || a.abbauEuro || a.vormonatEuro)) continue;
+        summe = summe || { art: "folgemonat", abbauStunden: 0, abbauEuro: 0, aufbauStunden: 0, aufbauEuro: 0, vormonatStunden: 0, vormonatEuro: 0, betrag: 0 };
+      } else {
+        if (!(a.betrag > 0)) continue;
+        summe = summe || { abbauStunden: 0, abbauEuro: 0, betrag: 0 };
+      }
+      for (const k of Object.keys(summe)) if (k !== "art") summe[k] = R2(summe[k] + (+a[k] || 0));
     }
-    if (summe && summe.betrag) out.set(key, summe);
+    if (summe && (summe.betrag || summe.art === "folgemonat")) out.set(key, summe);
   }
   return out;
 }
@@ -126,7 +152,7 @@ export function azkAuszahlungSumme(fuer, monate = []) {
     const karte = typeof fuer === "function" ? fuer(m) : null;
     if (!(karte instanceof Map)) continue;
     let mct = 0;
-    for (const a of karte.values()) { if (!a || !(+a.betrag > 0)) continue; mct += Math.round((+a.abbauEuro || 0) * 100); st += +a.abbauStunden || 0; }
+    for (const a of karte.values()) { if (!a) continue; if (a.art === "folgemonat") { mct += Math.round((+a.betrag || 0) * 100); st += (+a.abbauStunden || 0) + (+a.vormonatStunden || 0) - (+a.aufbauStunden || 0); continue; } if (!(+a.betrag > 0)) continue; mct += Math.round((+a.abbauEuro || 0) * 100); st += +a.abbauStunden || 0; }   // LN-ABGLEICH : art « folgemonat » — das Saldo-Geld (−Aufbau +Abbau +Vormonats-Aufbau)
     if (mct) jeMonat[m] = mct / 100;
     ct += mct;
   }

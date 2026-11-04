@@ -1,3 +1,4 @@
+import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  LES 200 SCÉNARIOS — ⑤ LA FIN DE MOIS (136 à 170)
 //

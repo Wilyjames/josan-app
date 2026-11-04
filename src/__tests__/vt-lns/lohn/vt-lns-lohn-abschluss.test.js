@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  VT-LNS · LOHN ⑤ — LE MONATSABSCHLUSS (les deux clôtures, décision 29)
 //

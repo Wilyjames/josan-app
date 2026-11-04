@@ -553,7 +553,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           <MonatFeld className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} aria-label={tt("Monat")} />
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div><BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />
+          <div className="hint">{tt("Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div><div className="hint" data-testid="abrechnung-buero-regel">🏢 {tt("Abrechnung Büro (Code 999): 08:00–16:30, Pause 0:30 = 8 h je Tag · Urlaub und Feiertag 8 h zum Grundlohn (Minijob ohne Feiertag) · keine Zuschläge, kein VMA, kein AZK-Geld. Der Nachweis Büro (Excel, Vorlage der Firma) steht unter Lohn › Nachweis.")}</div><BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />
 
           {/* ---------- Bloc 15 : Konditionen je Büro-Mitarbeiter ---------- */}
           {darfBuchen &&

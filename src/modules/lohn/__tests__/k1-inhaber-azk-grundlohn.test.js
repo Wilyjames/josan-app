@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  30.10.2026 · K1-LOHN-AZK-CSS — INHABER-AUFTRAG 21:30 Paris (Foto 2), wörtlich :
 //  « le azk aufbau ou abbau doit prendre en compte le grundlohn du mitarbeiter ».

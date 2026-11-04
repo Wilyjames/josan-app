@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  S11 (scenarios terrain, 05.09.2026) — LE TANKBELEG QUI DEVIENT
 //  LA LOHNART 2000, ET LE VEHICULE QU'ON N'A PAS PU SEMER.

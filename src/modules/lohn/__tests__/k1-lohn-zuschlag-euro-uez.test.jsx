@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  K1-LOHN-ZUSCHLAG · 30.10.2026 — INHABER-AUFTRAG 20:30Z (Foto 1, #43 6532799236) :
 //  « le lohnmanager peut lui-même entrer les taux en euro de tous les zuschläge.

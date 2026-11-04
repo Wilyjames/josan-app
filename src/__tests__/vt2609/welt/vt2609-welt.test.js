@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  VT2609 · LE MONDE TIENT — le cahier V10 complet sur 14 jours, au banc
 //

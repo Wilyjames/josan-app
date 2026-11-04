@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  31.10.2026 · B-13 Folge (r363.6) `feat/azk-auszahlung-folge` — drei
 //  Punkte des Koordinators nach GRÜN R6 (#43 6540630853) :

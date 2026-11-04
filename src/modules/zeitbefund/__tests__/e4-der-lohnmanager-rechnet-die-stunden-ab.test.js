@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  Wortlaut 222 : « le lohn manager doit egalement avoir la possibilite de reajuster les heures de tout le monde. il doitavoir ce que le systeme propose et ce que lui il abrechnen aufinal..mais quand il s eloigne de ce que le systeme propose..il doit pouvoir s expliquer sous l oeil attentif du geschaftfuhrer , teamleiter et l admin »
 //  Wortlaut 223 : « parcek le lohnmanager peut avoir des infos sur le terrain qui ne sont pas erfass par le systeme..pour quelque raison que ce soit il peut ajouter ou retirer des heures,,aux mitarbeiter..mais ca doit etre streng geregelt..il doit obligatoirement s expliquer.. »

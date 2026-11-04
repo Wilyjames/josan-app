@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  VT-LNS · §4 · §5 · §6 — LES DOUZE NACHWEISE, ET CHAQUE CASE DU GABARIT
 //

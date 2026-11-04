@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  03.09.2026 · NACHSPIEL — LES « SAINS » DU BANC r02-grundlohn-rundung,
 //  REJOUÉS PAR LES PORTES RÉELLES DE L'APP.

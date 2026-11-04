@@ -88,20 +88,20 @@ describe("LN-ABGLEICH · Basis der %-Zuschläge = Grundlohn", () => {
     expect(R2(L.zu.sum)).toBe(15);
   });
 
-  it("datiert : vor dem Stichtag (01.11.2026) bleibt die Basis der Satz der Schicht — ein bezahlter Monat ändert sich nicht", () => {
-    expect(ZUSCHLAG_BASIS_GRUNDLOHN_AB).toBe("2026-11-01");
-    const okt = new Date(2026, 9, 19);
-    expect(zuschlagBasisAm(SD, MA.id, okt, 18)).toBe(18);
-    expect(zuschlagBasisAm(SD, MA.id, "2026-10-31", 18)).toBe(18);
-    expect(zuschlagBasisAm(SD, MA.id, "2026-11-01", 18)).toBe(16);
-    const L = lohnVoll(SD, LANG, okt, null);
+  it("datiert : vor dem Stichtag (01.09.2026, Inhaber « tte les regle c est ab 01.09 ») bleibt die Basis der Satz der Schicht — August ändert sich nicht", () => {
+    expect(ZUSCHLAG_BASIS_GRUNDLOHN_AB).toBe("2026-09-01");
+    const aug = new Date(2026, 7, 19);
+    expect(zuschlagBasisAm(SD, MA.id, aug, 18)).toBe(18);
+    expect(zuschlagBasisAm(SD, MA.id, "2026-08-31", 18)).toBe(18);
+    expect(zuschlagBasisAm(SD, MA.id, "2026-09-01", 18)).toBe(16);
+    const L = lohnVoll(SD, LANG, aug, null);
     expect(R2(L.zu.list.find((z) => z.typ === "ueberstunden").eur)).toBe(13.5);   // 3 h × 18 € × 25 %
   });
 
   it("der Lohnmanager kann den Stichtag setzen (sd.zuschlagBasisAb)", () => {
     const sdFrueh = { ...SD, zuschlagBasisAb: "2026-01-01" };
     expect(zuschlagBasisAb(sdFrueh)).toBe("2026-01-01");
-    expect(zuschlagBasisAm(sdFrueh, MA.id, new Date(2026, 9, 19), 18)).toBe(16);
+    expect(zuschlagBasisAm(sdFrueh, MA.id, new Date(2026, 7, 19), 18)).toBe(16);
     expect(zuschlagBasisAb({ zuschlagBasisAb: "irgendwann" })).toBe(ZUSCHLAG_BASIS_GRUNDLOHN_AB);
   });
 });

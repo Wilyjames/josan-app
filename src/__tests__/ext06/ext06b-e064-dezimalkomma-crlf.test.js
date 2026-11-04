@@ -1,3 +1,4 @@
+import "../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  EXT-06b · E06-4 · 28.10.2026 — DEZIMALKOMMA UND CRLF IN DEN DATEIEN DER
 //  PAIE (Inhaber-Entscheid E06-4, Koordinator #10 : « gilt für alle Lohn-,

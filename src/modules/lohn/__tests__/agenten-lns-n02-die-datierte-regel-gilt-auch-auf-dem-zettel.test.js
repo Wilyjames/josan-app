@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  BEFUND LNS-N02 (kritisch) — LE NACHWEIS NE CONNAISSAIT PAS LA DATE D'UNE
 //  RÈGLE DE ZUSCHLAG. Banc de non-régression, 05.09.2026.

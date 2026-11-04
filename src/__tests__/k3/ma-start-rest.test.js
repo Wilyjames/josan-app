@@ -1,3 +1,4 @@
+import "../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  30.10.2026 · K3-FIX-W1G-NOTFALL, Leerlauf-Paket `fix/k3-ma-start-rest`
 //  (Audit 01-B9, 01-B11, 01-B12 ; 01-B4 als FRAGE im RENDU).

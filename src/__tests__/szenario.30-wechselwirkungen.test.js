@@ -1,3 +1,4 @@
+import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  LES CHAÎNES ENTRE MODULES (06.08) — « test egalement l impact des
 //  urlaub, lohnsteur, etc..test tout les autres modules et fonction et

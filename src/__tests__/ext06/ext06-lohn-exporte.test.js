@@ -1,3 +1,4 @@
+import "../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  EXT-06 · 28.10.2026 — LES FICHIERS DE PAIE, LUS OCTET PAR OCTET SUR LE
 //  MONDE VT2609 (15 Mitarbeiter, novembre et décembre 2026).

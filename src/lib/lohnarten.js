@@ -55,3 +55,10 @@ export const MINDEST_BEZEICHNUNG = "Mindestverguetung 8 h (Aufstockung)";
 // ============================================================
 export const AZK_ABBAU_LOHNART = 1007;
 export const AZK_ABBAU_BEZEICHNUNG = "AZK-Abbau (bezahlt, Grundlohn)";
+// 04.11.2026 · LN-ABGLEICH (Inhaber : « les azk sont payer le mois suivant ») — ab dem Stichtag
+// `azkFolgemonatAb` : der Aufbau wird im Monat EINBEHALTEN (negative Linie, wie « AZK Aufbau (-) »
+// der Lohnnachweise) und im Folgemonat AUSGEZAHLT. Die nächsten freien Nummern nach 1007.
+export const AZK_AUFBAU_VORMONAT_LOHNART = 1008;
+export const AZK_AUFBAU_VORMONAT_BEZEICHNUNG = "AZK-Aufbau Vormonat (ausgezahlt, Grundlohn)";
+export const AZK_AUFBAU_EINBEHALT_LOHNART = 1009;
+export const AZK_AUFBAU_EINBEHALT_BEZEICHNUNG = "AZK-Aufbau (einbehalten, Grundlohn)";

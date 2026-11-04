@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  R35 · 27.10.2026 (Staging 3.3.1, G1) — « Grundlohn 30,9 h × 44,40 =
 //  1 371,96 € » portait déjà les 8 h d'Urlaub, et « Urlaub 8 × 44,40 =
