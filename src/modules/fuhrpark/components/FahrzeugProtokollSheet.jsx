@@ -15,7 +15,7 @@ import { fzDeepLink } from "../../../lib/qr.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
-import ZahlFeld from "../../../components/ZahlFeld.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { C } from "../../../styles.js";   // la marque « nicht gesendet » se colore sur place (design.klassen-existieren)
 import { heuteIso } from "../../../lib/dates.js";
 import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { FUHRPARK_KEY } from "../repository.js";
@@ -167,7 +167,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               {letzte && Number(letzte.km) >= 0 && (
                 <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}
                   {(() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return false; } })()
-                    && <b className="fz-prot-ungesendet" role="status"> · ⚠ {tt("nicht gesendet")}</b>}</span>
+                    && <b className="fz-prot-ungesendet" style={{ color: C.red }} role="status"> · ⚠ {tt("nicht gesendet")}</b>}</span>
               )}</label>
             <label className="lbl">{tt("Tankstand")}
               <JosanWahl className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
