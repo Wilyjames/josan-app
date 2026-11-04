@@ -250,6 +250,11 @@ begin
   end if;
   v_def := pg_get_functiondef('public.plan_woche_schreiben(text,jsonb,jsonb)'::regprocedure);
   if position('aud_b_eine_spalte' in v_def) > 0 then return; end if;   -- rejouée
+  if position(v_alt in v_def) = 0 and position('papierkorb' in v_def) = 0 then
+    -- eine Welt ohne die Hülle (Bank ohne 20261030340000) : nichts zu umhüllen
+    raise notice 'AUD-BACK-G6-002 Lot B : plan_woche_schreiben ohne Papierkorb-Hülle — übersprungen';
+    return;
+  end if;
   if position(v_alt in v_def) = 0 then
     raise exception 'AUD-BACK-G6-002 Lot B : der Anfang von plan_woche_schreiben hat nicht die erwartete Form — nichts geändert';
   end if;

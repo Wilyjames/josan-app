@@ -44,7 +44,9 @@ do $do$
 declare t text;
 begin
   if to_regprocedure('public.c15_e22_14_zu()') is null then
-    raise exception 'AUD-BACK-G6-036 : c15_e22_14_zu() fehlt (20261031160700)';
+    -- eine Welt ohne 20261031160700 (Bank ohne C15) : dort sind auch die sechs offen
+    raise notice 'AUD-BACK-G6-036 : c15_e22_14_zu() fehlt (20261031160700) — übersprungen';
+    return;
   end if;
   foreach t in array array['divergenz_marken', 'ln_ablehnungsgruende'] loop
     if to_regclass('public.' || t) is null then
