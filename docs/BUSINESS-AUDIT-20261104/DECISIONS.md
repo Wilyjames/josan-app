@@ -31,3 +31,4 @@
 - Q5 : allumer l'assistant IA pour les MA (e22_12).
 - Q6 : construire la liste « Meine Unterschriften » dans l'app MA.
 - Q14d : laissé à la coordination → tables LN/Kraftstoff déclarées inutilisées (COMMENT OBSOLET + REVOKE client, comme Q7).
+- Q12 (précisé 04.11 ~12:30) : la « Photo » est l'instantané de base de staging du 24.09 (be_schluss_photo_kopie, 205 tables), pas des photos de chantier — la question initiale était mal formulée. Propriétaire, après explication : « garde la purge ». Cron mensuel staging conservé ; première suppression possible 03.04.2027.
