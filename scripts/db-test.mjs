@@ -1998,10 +1998,12 @@ await erwarte("… la Schicht hors Zeitraum (17.10) reste non cochée", `select 
 
 // --- 6) Comptage global + RLS de ln_schichten -------------------------------
 await erwarte("2 LN de Zeitraum au total (schicht_id NULL, von_datum posé)", `select count(*) from public.leistungsnachweise where schicht_id is null and von_datum is not null`, [], 2);
+// 04.11.2026 · décision du propriétaire Q14d (migration 20261104100100) : ln_schichten n'est lue par aucun chemin client → fermée au client (REVOKE) ; les liaisons restent calculées côté serveur.
+await erwarte("les liaisons ln_schichten existent côté serveur (≥ 4)", `select count(*) >= 4 from public.ln_schichten`, [], "true");
 await als("ln_manager", U.lnman);
-await erwarte("le LN-Manager lit les liaisons ln_schichten", `select count(*) >= 4 from public.ln_schichten`, [], "true");
+await erwarteFehler("Q14d : le LN-Manager ne lit plus ln_schichten en direct (REVOKE)", `select count(*) from public.ln_schichten`, [], "permission denied");
 await als("mitarbeiter", U.ma1);
-await erwarte("un MA non concerné ne voit aucune liaison ln_schichten (LN sans Sakra)", `select count(*) from public.ln_schichten`, [], 0);
+await erwarteFehler("Q14d : un MA ne lit pas ln_schichten (REVOKE)", `select count(*) from public.ln_schichten`, [], "permission denied");
 await alsServer();
 
 // ===========================================================================
@@ -2552,6 +2554,9 @@ await erwarte("Rechnung confirmée par le LN-Manager → Erlös du chantier (200
   `select erloes from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7], "2000.00");
 
 // (8) Vue rentabilité : plus/minus + Pauschal-Umlage cohérents (§20/§64).
+// 04.11.2026 · décision du propriétaire Q7 (migration 20261104100000) : la vue n'est lue par aucun chemin client (la Statistik calcule dans statistik/logic.js) → fermée au client. La vue filtre selon le profil : pour vérifier son CALCUL, le banc rend le droit de lecture le temps de ces cinq lectures, puis le retire (le refus est vérifié en (9)).
+await alsServer();
+await db.query(`grant select on public.stats_rentabilitaet_baustelle to authenticated`);
 await als("statistiker", U.stat);
 await erwarte("Statistiker lit la rentabilité de BP7 (Lohn 1000)",
   `select lohn from public.stats_rentabilitaet_baustelle where baustelle_id = $1`, [BP7], "1000.00");
@@ -2564,12 +2569,17 @@ await erwarte("… BP7 rentable (Erlös 2000 > Kosten)",
 await erwarte("Pauschal-Umlage (Besondere Fahrten) redistribuée & traçable (≥ 0)",
   `select pauschal_umlage >= 0 from public.stats_rentabilitaet_baustelle where baustelle_id = $1`, [BP7], "true");
 
+await alsServer();
+await db.query(`revoke all on public.stats_rentabilitaet_baustelle from authenticated`);
 // (9) RLS & droits.
+await als("statistiker", U.stat);
+await erwarteFehler("Q7 : le Statistiker ne lit plus la vue de rentabilité en direct (REVOKE)",
+  `select count(*) from public.stats_rentabilitaet_baustelle`, [], "permission denied");
 await als("mitarbeiter", U.ma1);
-await erwarte("le MA ne lit PAS la rentabilité (0 ligne)",
-  `select count(*) from public.stats_rentabilitaet_baustelle`, [], "0");
-await erwarte("le MA ne lit PAS la file de Zuordnung (0 ligne)",
-  `select count(*) from public.kosten_zuordnungen`, [], "0");
+await erwarteFehler("le MA ne lit PAS la rentabilité (Q7 : REVOKE)",
+  `select count(*) from public.stats_rentabilitaet_baustelle`, [], "permission denied");
+await erwarteFehler("le MA ne lit PAS la file de Zuordnung (Q7 : REVOKE)",
+  `select count(*) from public.kosten_zuordnungen`, [], "permission denied");
 await als("kraftstoff", U.kraft);
 await erwarteFehler("un rôle non habilité ne peut pas zuordnen (42501)",
   `select public.kosten_zuordnung_bestaetigen('${ZUa}', 'req-x')`, [], "kosten.zuordnen");
