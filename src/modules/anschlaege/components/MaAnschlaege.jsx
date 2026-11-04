@@ -3,6 +3,7 @@
 //  (mobile-first). Affiche les annonces qui ciblent ce Mitarbeiter (Zielgruppe
 //  + validité), avec accusé de lecture « gelesen & verstanden ✓ ».
 // ============================================================
+import { autorAnzeige } from "../autorAnzeige.js";   // AUD-D07-G2-008 : jamais l'adresse comme auteur
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getFile } from "../../../lib/files.js";
@@ -97,7 +98,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                 ============================================================ */}
             {a.geaendertAm && (
               <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
-                {a.geaendertVon ? " · " + a.geaendertVon : ""}
+                {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                 {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                 {/* Le texte a-t-il bougé APRÈS ma signature ? La marque le dit
                     sans une phrase neuve (qui serait sans ses cinq traductions,
@@ -119,7 +120,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
             )}
             {a.dateiName && <button className="linkbtn" onClick={() => oeffnen(a)}>📎 {a.dateiName}</button>}
             <div className="ma-an-f">
-              <span className="fns">{a.von}</span>
+              <span className="fns">{autorAnzeige(a.von, a.vonRolle)}</span>
               <span className="grow" />
               {gelesen
                 ? <>

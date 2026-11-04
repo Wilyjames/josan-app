@@ -75,7 +75,7 @@ export function useKonversation(konvId, michId, { michName } = {}) {
 }
 
 /** Badges non-lus par fil de Schicht (une lecture par konvId, dédiée au badge). */
-export function useSchichtUnread(konvIds, michId) {
+export function useSchichtUnread(konvIds, michId, { aktiv = true } = {}) {   // AUD-D05-G2-006 (04.11.2026) : `aktiv:false` = l'écran n'est pas regardé, rien n'est lu
   const key = (konvIds || []).join(",");
   const q = useQuery({
     queryKey: ["chat-unread", michId || "?", key],
@@ -86,7 +86,7 @@ export function useSchichtUnread(konvIds, michId) {
         : (await chatRepository.bilanz(id, michId)).ungelesen])); // tables : le compte serveur (curseur `letzte_lesung_am`), inchangé
       return Object.fromEntries(paare);
     },
-    enabled: !!(konvIds && konvIds.length),
+    enabled: aktiv !== false && !!(konvIds && konvIds.length),
   });
   return q.data || {};
 }

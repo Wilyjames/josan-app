@@ -192,13 +192,15 @@ describe("les rapports WhatsApp partent dans la langue de qui les lit", () => {
   it("le rapport de semaine garde EXACTEMENT son format — seuls les mots changent", () => {
     // Les destinataires copient ce texte tel quel : memes sauts de ligne,
     // memes puces, memes emojis, memes chiffres aux memes decimales.
-    expect(APP).toContain('return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\\n_${wt}_\\n\\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\\n↔ ${rec.km.toFixed(1)} km (${tt("Hin & Rück")})\\n⛽ ${rec.l.toFixed(1)} l · 💶 ${euro(rec.eur)}\\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`');
+    // AUD-D17-007 (04.11.2026) : mêmes décimales (une), virgule allemande — « 12,5 km », plus « 12.5 km ».
+    expect(APP).toContain('return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\\n_${wt}_\\n\\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\\n↔ ${String(rec.km.toFixed(1)).replace(".",",")} km (${tt("Hin & Rück")})\\n⛽ ${String(rec.l.toFixed(1)).replace(".",",")} l · 💶 ${euro(rec.eur)}\\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`');
     expect(APP).toContain('(cmp!=null?`\\n${tt("Vergleich Vorwoche")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`:"")');
     expect(APP).toContain('(rec.fails?`\\n⚠ ${rec.fails} ${tt("Strecke(n) ohne Route — km ggf. unvollständig")}`:"")');
   });
 
   it("le rapport de mois aussi — la Summe, le budget, la comparaison", () => {
-    expect(APP).toContain('t+=`\\n*${tt("Summe")}: ${s.km.toFixed(1)} km · ${s.l.toFixed(1)} l · ${euro(s.eur)}*`;');
+    // AUD-D17-007 (04.11.2026) : mêmes décimales, virgule allemande.
+    expect(APP).toContain('t+=`\\n*${tt("Summe")}: ${String(s.km.toFixed(1)).replace(".",",")} km · ${String(s.l.toFixed(1)).replace(".",",")} l · ${euro(s.eur)}*`;');
     expect(APP).toContain('if(budget)t+=`\\n${tt("Budget")} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;');
     expect(APP).toContain('if(cmp!=null)t+=`\\n${tt("Vergleich Vormonat")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;');
   });

@@ -82,7 +82,7 @@
 //  (`roles.js`, jamais une seconde) et les trois couches de vérité
 //  (`herkunft.js`, F2).
 // ============================================================
-import { ansichtenVon, istProfil } from "./roles.js";
+import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
@@ -1346,12 +1346,12 @@ export function brauchtQuelle(profil, quellen) {
 //  `zaehlerUnvollstaendig` nomme les modules dont le chiffre est incomplet :
 //  un compteur juste à moitié se dit, il ne se tait pas.
 // ------------------------------------------------------------
-export function zaehlerFuerMenue(profil, welt) {
+export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
   const liste = entscheidungenFuer(profil, welt);
   const zahl = new Map();
   const stumm = new Map();
   for (const e of liste) {
-    if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; }
+    if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; } if (abStichtag && vorStichtag(e.tag || e.frist)) continue;   // 04.11. (Inhaber, « commencer à zéro ») : ein Fall von vor dem 01.11. zählt in der Pastille nicht mehr — er bleibt im Modul sichtbar
     // 01.10.2026 · Wortlaut 294 · Wilfrid : « les notifications sur les menus ne fonctionnent
     // plus ». LA PASTILLE COMPTE DES CAS, PAS DES LIGNES. Une source qui ne
     // rend qu'un compte (`bestaetigungOffen: 7`) fait UNE entrée qui porte

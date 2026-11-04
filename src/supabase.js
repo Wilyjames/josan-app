@@ -9,7 +9,7 @@ import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./li
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
-import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { sitzungErzwungen } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15)
+import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { sitzungErzwungen } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
 
 // ------------------------------------------------------------
 //  UN SEUL BUILD, DEUX MONDES (10.09.2026).
@@ -277,7 +277,7 @@ const SUPABASE_SPEICHER = {
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
     const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
-    if (versionSpalteDa !== false) {
+    if (versionSpalteDa !== false) { const vorab = eigenVorab(supabase, liste, { abbruch: (q) => mitAbbruch(q, sig), mitStatus });   // AUD-D20-G5-003 (04.11.2026) : profil Mitarbeiter → la part démarre AVEC les lignes, prise seulement pour les lignes absentes (lib/eigenVorab.js)
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("key,value,version,updated_at").in("key", liste), sig);
       if (!error) {
@@ -285,7 +285,7 @@ const SUPABASE_SPEICHER = {
         for (const z of Array.isArray(data) ? data : []) {
           if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, am: z.updated_at || null, da: true };   // EGRESS-NOTIF-2 : `am` comme dans `get` — `sGetViele` garde notifv2/conf2 (VERSIONS_GEPRUEFT) avec version ET heure
         }
-        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus }); for (const k of offen) { const t = teile[k]; if (t) { eigenGelesen.merken(aktuellesKonto, k); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
+        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, vorab }); for (const k of offen) { const t = teile[k]; if (t) { eigenGelesen.merken(aktuellesKonto, k); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
         return aus;
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);

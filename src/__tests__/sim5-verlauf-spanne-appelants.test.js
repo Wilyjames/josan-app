@@ -164,8 +164,12 @@ describe("SIM5 · T10 — la spanne et les trois appelants nommés", () => {
   describe("③ verlauf/repository.js:199 — la garde cherche un geste de n'importe quand", () => {
     it("le site ne tient AUCUNE date : la relecture est nue, et c'est sa fonction", () => {
       const src = lies("../modules/verlauf/repository.js");
-      expect(ligne(src, 199), "la ligne 199 relit le journal sans un argument")
-        .toMatch(/const log = await verlaufListe\(\);/);
+      // AUD-X-002 (04.11.2026) : la relecture reste SANS DATE (aucune spanne,
+      // même fenêtre que verlaufListe) ; elle est seulement CIBLÉE sur l'aktion
+      // que la garde cherche (verlaufListeGezielt → verlauf_gezielt).
+      expect(ligne(src, 199), "la ligne 199 relit le journal sans aucune date")
+        .toMatch(/const log = await (verlaufListe\(\)|verlaufListeGezielt\(\{ aktionen: \["eintrag_richtiggestellt"\] \}\));/);
+      expect(ligne(src, 199)).not.toMatch(/spanne|von:|bis:/);
       // La garde se cherche elle-même dans le passé : le commentaire de la
       // porte le dit mot pour mot, et c'est la raison pour laquelle aucune
       // borne ne lui convient.

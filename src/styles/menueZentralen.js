@@ -36,6 +36,7 @@ export const MENUE_ZENTRALEN_CSS = `
 .side .side-foot .lang-sel .jw-pfeil{color:var(--nacht-dunst)}
 .side .side-foot .side-out.side-out{min-height:40px;padding:0 6px;gap:6px;border:0;border-radius:10px;background:transparent;color:var(--nacht-dunst);font-size:var(--fs-xs);font-weight:600;letter-spacing:0;white-space:nowrap;justify-content:flex-start;box-shadow:none}
 .side .side-foot .side-out.side-out:not(.side-wechsel){justify-content:flex-end}
+.side .side-foot:not(:has(.side-wechsel))>.side-out.side-out{grid-column:1/-1;justify-content:flex-start}   /* 04.11 — Abmelden allein (Profil ohne « Profil wechseln ») : bündig links, nie schief */
 .side .side-foot .side-out.side-out:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent);color:var(--nacht-elfenbein)}
 .side .side-foot .side-out svg{width:17px;height:17px;flex:0 0 auto}
 .side .side-foot .side-out span{overflow:hidden;text-overflow:ellipsis}

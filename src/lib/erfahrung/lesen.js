@@ -23,7 +23,7 @@
 // ============================================================
 import { clean, slug } from "../format.js";
 import { sGet, frischGelesen } from "../storage.js";
-import { verlaufListe, verlaufArchivGezielt } from "../verlauf.js";
+import { verlaufListeGezielt, verlaufArchivGezielt } from "../verlauf.js";   // AUD-D08-421 (04.11.2026) : la fenêtre vive, ciblée comme l'archive
 import { kundeEntscheidung } from "../kunden.js";
 import { LNW_VORLAGE_ID } from "../lnwVordruck.js";
 import { lnWarteschlange } from "../../modules/ln/dossier.js";
@@ -66,7 +66,7 @@ export async function erfahrungsQuellenLesen({ mitLn = false, mitArchiv = true }
   try { lehren = await lehrenRepository.liste(); }
   catch (e) { console.warn("[erfahrung] Lehren nicht gelesen", e); }
   try {
-    const [vive, archiv] = await Promise.all([verlaufListe(), mitArchiv ? verlaufArchivGezielt(archivBedarf(lehren)) : null]);   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
+    const [vive, archiv] = await Promise.all([verlaufListeGezielt(archivBedarf(lehren)), mitArchiv ? verlaufArchivGezielt(archivBedarf(lehren)) : null]);   // AUD-D08-421 (04.11.2026, Lot B) : la fenêtre vive CIBLÉE elle aussi (verlauf_gezielt, une requête) — ses lecteurs n'en prennent que ARCHIV_AKTIONEN et les ids des leçons   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
     verlauf = mitArchiv ? [...nurListe(vive), ...nurListe(archiv)] : nurListe(vive);
   } catch (e) { console.warn("[erfahrung] Verlauf nicht gelesen", e); }
   if (mitLn) {

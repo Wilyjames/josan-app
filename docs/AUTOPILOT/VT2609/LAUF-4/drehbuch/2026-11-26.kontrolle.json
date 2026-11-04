@@ -636,7 +636,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:293 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -714,7 +714,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:293 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -824,7 +824,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:293 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -8245,9 +8245,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:183)",
    "tor": "kontrolleRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:183",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -8316,9 +8316,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:183)",
    "tor": "kontrolleRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:183",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -8383,7 +8383,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:218",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:230",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8391,7 +8391,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:185",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:197",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -8401,7 +8401,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:181",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:192",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la décision est écrite comme un tout sous la clé tag|bi|d : répéter la remplace (même status, nouvel ts) et n'ajoute aucune entrée ; chaque appel laisse pourtant sa ligne de Verlauf",
@@ -8411,7 +8411,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:189",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:201",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kontrolle_bestaetigt",
@@ -8466,9 +8466,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:183)",
    "tor": "kontrolleRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:183",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -8509,7 +8509,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:218",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:230",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -8560,9 +8560,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:183)",
    "tor": "kontrolleRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:183",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 1,
@@ -8584,7 +8584,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:elkontrolle",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/durchfuehrung/kontrolle.js:187"
+      "clefQuelle": "src/modules/durchfuehrung/kontrolle.js:199"
      },
      {
       "was": "état final",
@@ -8614,14 +8614,14 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:187",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:199",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:elkontrolle",
-      "clefQuelle": "src/modules/durchfuehrung/kontrolle.js:187"
+      "clefQuelle": "src/modules/durchfuehrung/kontrolle.js:199"
      },
      "endzustand": "state:elkontrolle porte les deux décisions (23.11-29.11.26|0|3 et 23.11-29.11.26|1|3) : la seconde écriture, rejouée sur l'état frais, relit le magasin avant de poser la sienne, rien n'est perdu"
     }
@@ -37444,7 +37444,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:293 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -64260,7 +64260,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:293 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -65525,9 +65525,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+   "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:183)",
    "tor": "kontrolleRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:183",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,

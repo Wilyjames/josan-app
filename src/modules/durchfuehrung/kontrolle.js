@@ -21,6 +21,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { korrekturKontext } from "./repository.js";
+import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
 
 export const KONTROLLE_KEY = "state:elkontrolle";
 export const KONTROLLE_QK = ["elkontrolle"];
@@ -130,12 +131,22 @@ export function unbesetzteSchichten(week) {
   return out;
 }
 
+// AUD-D07-G2-008 (04.11.2026) — une décision écrite AVANT ce correctif peut
+// porter l'adresse de connexion dans `wer` : la lecture la montre sous le nom du
+// profil (`rolle` si l'entrée le porte, sinon « Disposition »), sans réécrire
+// le magasin. Copie : l'objet stocké n'est jamais modifié.
+function mitAutor(v) {
+  if (!v || typeof v !== "object" || !v.wer) return v;
+  const wer = autorAnzeige(v.wer, v.rolle || null);
+  return wer === v.wer ? v : { ...v, wer };
+}
+
 const _roh = {
   async liste(tag = null) {
     const S = await sGet(KONTROLLE_KEY, {});
-    if (!tag) return S || {};
+    if (!tag) return Object.fromEntries(Object.entries(S || {}).map(([k, v]) => [k, mitAutor(v)]));   // AUD-D07-G2-008 : voir mitAutor
     const out = {};
-    for (const [k, v] of Object.entries(S || {})) if (k.startsWith(tag + "|")) out[k] = v;
+    for (const [k, v] of Object.entries(S || {})) if (k.startsWith(tag + "|")) out[k] = mitAutor(v);
     return out;
   },
 
@@ -182,8 +193,9 @@ const _roh = {
     const alt = (S || {})[k] || null;
     const neu = { ...(S || {}) };
     const ts = new Date().toISOString();
+    const werName = autorAnzeige(clean(wer), rolle) || null;   // AUD-D07-G2-008 (04.11.2026) : le nom ou le profil, jamais l'adresse de connexion
     if (status === "offen") delete neu[k];
-    else neu[k] = { status, wer: clean(wer) || null, ts, bemerkung: clean(bemerkung) || null };
+    else neu[k] = { status, wer: werName, ts, bemerkung: clean(bemerkung) || null, ...(rolle ? { rolle } : {}) };
     await sSet(KONTROLLE_KEY, neu);
     try {
       await logEreignis({
@@ -193,7 +205,7 @@ const _roh = {
         // de tous les jours, et le renommer noierait la distinction qu'on
         // cherche justement à rendre lisible.
         aktion: korrektur ? "korrektur_" + korrektur.art : "kontrolle_" + status,
-        akteur: wer || null,
+        akteur: werName,
         vorher: (alt && alt.status) || "offen", nachher: status,
         grund: clean(bemerkung) || null,
         ref: { tag, bi, d, schichtDatum: clean(schichtDatum) || null,

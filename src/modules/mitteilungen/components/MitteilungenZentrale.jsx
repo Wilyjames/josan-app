@@ -45,8 +45,8 @@ import {
   ARTEN, anfragenWarteschlange, filtereWarteschlange, warteschlangeZahlen,
   wartetSeitText, initialen,
 } from "../warteschlange.js";
+import { BEREICH_SPEICHER, leseBereich, mzBereichMelden } from "../bereichSignal.js";   // AUD-D05-G2-006 : le Chat se lit à l'ouverture des Nachrichten
 
-const BEREICH_SPEICHER = "josan-mitteilungen-bereich";
 export const MZ_BEREICHE = [
   { id: "anfragen", icon: "inbox", titel: "Anfragen der Mitarbeiter", unter: "Was ein Mitarbeiter von dir erwartet — nach Dringlichkeit, mit einem Klick erledigt.", segs: ["anfragen"] },
   { id: "nachrichten", icon: "chat", titel: "Nachrichten", unter: "Baustellen-Chat, Posteingang der Abteilung, Mitteilungen und Schwarzes Brett.", segs: ["nachrichten"] },
@@ -54,10 +54,6 @@ export const MZ_BEREICHE = [
 const QUELLE_LABEL = { posteingang: "Posteingang", mitteilungen: "Mitteilungen", antraege: "Anträge", sonstige: "Tausch und Vorschuss", kraftstoff: "Kraftstoff", material: "Material", ln: "Leistungsnachweise", unterkunft: "Unterkunft", stellungnahmen: "Stellungnahmen" };
 const REITER_LABEL = { anfragen: "Eine Schlange für alles", nachrichten: "Chat · Posteingang · Brett" };
 
-const leseBereich = () => {
-  try { const v = globalThis.localStorage && globalThis.localStorage.getItem(BEREICH_SPEICHER); return v === "nachrichten" ? v : "anfragen"; }
-  catch { return "anfragen"; }
-};
 const merkeBereich = (v) => { try { globalThis.localStorage && globalThis.localStorage.setItem(BEREICH_SPEICHER, v); } catch { /* gerätelokal */ } };
 
 /** `undefined` solange nicht gelesen (n°450 : nie « nichts offen » vortäuschen). */
@@ -172,6 +168,8 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
   const laedt = schlange.ungelesen.length > 0 && schlange.zeilen.length === 0;
 
   useEffect(() => { if (bereich !== "anfragen") setOffen(null); }, [bereich]);
+  useEffect(() => { mzBereichMelden(bereich); }, [bereich]);   // AUD-D05-G2-006 (04.11.2026) : voir bereichSignal.js
+  useEffect(() => () => mzBereichMelden(null), []);
 
   const auffrischen = () => { setMarke((m) => m + 1); queryClient.invalidateQueries({ queryKey: ["chat-abt-buero"] }); };
   const zuNachrichten = () => {

@@ -490,7 +490,7 @@ export const PLAN_TABELLEN_REFUS = Object.freeze({
   kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Beim nächsten Speichern wird zusammengeführt.",
   struktur_geaendert: "Die Woche wurde gerade umgebaut (Kasten hinzugefügt, entfernt oder verschoben). Beim nächsten Speichern wird zusammengeführt.",
   erst_lesen: "Die Woche muss zuerst neu geladen werden.",
-  woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",
+  woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",  spalten_recht: "Keine Berechtigung für diese Spalte des Wochenplans — nur die eigene Spalte (plan_spalten_rechte). Die Woche wurde nicht übernommen.",   // 04.11.2026 · AUD-BACK-G6-002 (Lot B, 20261104120000) : la RPC refuse au rôle « une colonne » un champ hors de sa famille ; « Keine Berechtigung » → istRechtRefus, pas de rejeu
 });
 
 /** 14.10.2026 · URGENCE — LE MITARBEITER N'AVAIT PLUS AUCUNE SCHICHT.
@@ -1360,7 +1360,7 @@ export function planGeschriebenAbonnieren(f) {
 //  aux tables — seulement si elle en diffère, jamais une copie plus pauvre
 //  (KASTEN-01). C'est le geste de la personne qui arrive, pas une réparation.
 // ============================================================
-import { aufRejeu } from "../../lib/storage.js";
+import { aufRejeu, aufSchreiben } from "../../lib/storage.js";
 export async function rejeuInDieTabellen(key, json) {
   const k = String(key || "");
   if (!k.startsWith("plan:week:")) return false;
@@ -1723,3 +1723,40 @@ function _k0311OhneAenderung(args) {
 /** Banc : oublie les semaines rendues. */
 export function _k0311FuerBank() { _k0311Woche.clear(); }
 import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004 — import en bas : les lignes du haut sont citées par numéro
+
+// ============================================================
+//  AUDIT 04.11.2026 · AUD-D11-410 / AUD-D06-G2-005 (Lot A2 perf) — LA LECTURE
+//  DE FOND D'UNE SEMAINE SE PARTAGE PENDANT QU'ELLE EST EN VOL.
+//  Mesure (g2/g3b, staging) : plan_woche_lesen ×3 à l'ouverture des Anträge,
+//  ×13 sur cinq cycles Kraftstoff — des lecteurs de fond (`{ basis: false }` :
+//  Kraftstoff, porte des Schichten, cascades) demandaient la MÊME semaine au
+//  même moment, chacun avec sa RPC et sa copie KV. Ils partagent désormais la
+//  lecture EN COURS (jamais un résultat terminé), chacun recevant SA copie
+//  (prise à l'arrivée, avant que quiconque ne la touche). Une écriture locale
+//  de la semaine (planGeschriebenMelden, ou une écriture plan:week:*) ouvre une
+//  nouvelle génération : une lecture partie AVANT n'est jamais rendue à un
+//  appelant venu APRÈS. `basis: true` (l'écran qui adopte la semaine) : inchangé.
+//  En fin de fichier : planung.js est cité par numéro de ligne.
+//  Banc : src/__tests__/audit-a2perf/aud-d11-410-plan-lecture-en-vol.test.js
+// ============================================================
+const _a2ImFlug = new Map();
+let _a2Generation = 0;
+planGeschriebenAbonnieren(() => { _a2Generation += 1; });
+try { aufSchreiben((k) => { if (String(k || "").startsWith("plan:week:")) _a2Generation += 1; }); } catch { /* bancs avec storage.js doublé : la génération suit les écritures du plan seules */ }
+const _a2Klon = (w) => (w && typeof w === "object" ? structuredClone(w) : w);
+const _a2ReadWeek = planungRepository.readWeek;
+planungRepository.readWeek = function readWeek(tag, optionen) {
+  if (!optionen || optionen.basis !== false || !tag) return _a2ReadWeek.call(this, tag, optionen);
+  const k = String(tag) + "|" + _a2Generation;
+  let lauf = _a2ImFlug.get(k);
+  if (!lauf) {
+    const roh = _a2ReadWeek.call(this, tag, optionen);
+    lauf = Promise.resolve(roh).then(_a2Klon);   // la copie de référence, prise à l'arrivée
+    _a2ImFlug.set(k, lauf);
+    const weg = () => { if (_a2ImFlug.get(k) === lauf) _a2ImFlug.delete(k); };
+    lauf.then(weg, weg);
+  }
+  return lauf.then(_a2Klon);   // chaque appelant SA copie
+};
+/** Banc : oublie les lectures en vol. */
+export function _a2PlanImFlugFuerBank() { _a2ImFlug.clear(); }

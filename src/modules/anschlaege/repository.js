@@ -255,7 +255,7 @@ const _anschlaegeRepositoryRoh = {
       dateiName: dateiName === undefined ? (alt.dateiName || null) : (dateiName || null),
       dateiId: dateiId === undefined ? (alt.dateiId || null) : (dateiId || null),
       geaendertAm: jetzt,
-      geaendertVon: von || null,
+      geaendertVon: von || null, geaendertVonRolle: vonRolle || null,   // AUD-D07-G2-008 : le profil, pour dire « Einsatzleitung » si le nom manque
       geaendertGrund: clean(grund),
       inhaltGeaendertAm: inhaltGeaendert ? jetzt : (alt.inhaltGeaendertAm || null),
     };

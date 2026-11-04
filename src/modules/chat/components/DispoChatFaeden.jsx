@@ -72,7 +72,7 @@ import { activeLocale } from "../../../i18n.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import ChatAnhang from "./ChatAnhang.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { teamRufnamen } from "../teamRufnamen.js";
+import { teamRufnamen } from "../teamRufnamen.js"; import { useNachrichtenOffen } from "../../mitteilungen/bereichSignal.js";   // AUD-D05-G2-006
 
 export default function DispoChatFaeden({ data, week, drole = null, schreibRechte = null,
   me = null, tt = (s) => s, toast, nurLesen = false,
@@ -82,7 +82,7 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
   // personne CHERCHER son chantier dans la liste — un deep-link à moitié, le
   // même tort que le S-077 avait payé côté Kasten. `onFokusVerbraucht` rend la
   // main à l'hôte : sans cela, revenir à la liste rouvrirait le fil en boucle.
-  fokusKonvId = null, onFokusVerbraucht = null }) {
+  fokusKonvId = null, onFokusVerbraucht = null, imZentrum = false }) {
   // BUGS-947 S099-1 — « HEUTE » ETAIT CELUI DU MONTAGE. `useMemo(..., [])` ne
   // se recalcule jamais : un onglet laisse ouvert passe minuit classait encore
   // ses fils (« heute », « vergangen ») selon la journee de son ouverture,
@@ -95,7 +95,8 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
   const faeden = useMemo(() => wochenFaeden(week, heute), [week, heuteKey]); // eslint-disable-line react-hooks/exhaustive-deps -- `heute` est une Date NEUVE a chaque rendu : c'est `heuteKey`, son instant, qui dit si la journee a change.
   const michId = (me && me.id) || null;
   const konvIds = useMemo(() => faeden.map((f) => f.id), [faeden]);
-  const unread = useSchichtUnread(konvIds, michId);
+  const sichtbar = useNachrichtenOffen(!!imZentrum);   // AUD-D05-G2-006 (04.11.2026) : sous la Zentrale, les badges se lisent à l'ouverture des Nachrichten (bereichSignal.js)
+  const unread = useSchichtUnread(konvIds, michId, { aktiv: sichtbar || !!fokusKonvId });
   const [aktiv, setAktiv] = useState(null);
 
   const darf = darfDispoChatSchreiben(drole, schreibRechte) && !nurLesen;
