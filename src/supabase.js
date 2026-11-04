@@ -209,7 +209,7 @@ async function sitzungsKonto() {
 }
 async function eigenTeil(key, sig) {
   if (!eigenSchluessel(key)) return null;
-  const t = await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus });
+  const t = await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto });   // LOT C : gleiche Part, gleiches Konto, schon unterwegs → dieselbe Antwort
   if (t) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key);
   return t;
 }
