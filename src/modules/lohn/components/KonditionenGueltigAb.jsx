@@ -46,7 +46,7 @@ import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { clean, euro } from "../../../lib/format.js";
+import { clean, euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { berlinDatum } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";

@@ -70,7 +70,7 @@ import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMit
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js";   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
-import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js";   /* R35 Cockpit : l heure se lit d une seule graphie */
+import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js";   /* R35 Cockpit : l heure se lit d une seule graphie */
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben } from "../modules/einsatzsteuerung/planSenden.js"; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
@@ -529,7 +529,7 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; import VertragsWochenstunden from "../modules/lohn/components/VertragsWochenstunden.jsx"; import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
-import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js";
+import { KATEGORIE_LOHNART, NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js";
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -541,8 +541,8 @@ import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE, mindestJeTag } from
 //  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
-import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js";
-import { useLohnKonfig, useLohnSonderfaelle } from "../modules/lohn/hooks.js";
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
+import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
 import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js";
@@ -11195,7 +11195,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // ce que la semaine va coûter : il ne peut pas rester sur la proposition
       // pendant que la paie verse autre chose.
       const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,
-        {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),befundKarteHier.istFuer(x)).total,0);
+        {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),befundKarteHier.istFuer(x),{schaetzung:true}).total,0);   // AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas
       const anrs=new Set(EV.map(x=>clean(x.anr)).filter(Boolean));
       const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});
       const fu=(fuelwk&&fuelwk[week.tag])?fuelwk[week.tag].eur:0;
@@ -16017,7 +16017,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30
     setStammdaten({...sd,zuschlaege:{...Z,feiertage:(Z.feiertage||[]).filter(x=>x!==d)}});};
   return(<div>
     <Sec n="%" t="ZUSCHLAG-REGELN — BEGINN, ENDE, PROZENT: ALLES EINSTELLBAR"
-      sub="Jede Regel: Satz in % vom Grundlohn der Funktion oder in € pro Stunde (Einheit je Regel wählbar), minutengenau. Überstunden = erst nach X h je Einsatz (Standard 8 h). Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
+      sub="Jede Regel: Satz in % vom Stundensatz (Grundlohn + Funktionszusatz) oder in € pro Stunde (Einheit je Regel wählbar), minutengenau. Überstunden = erst nach X h je Einsatz (Standard 8 h). Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
       <div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">{/* K1-LOHN-ZUSCHLAG (Foto 1) : ohne waagerechtes Scrollen bei 1440 px, gestapelte Karten bei 390 px */}
         <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">{tt("Satz")}</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th>{tt("gültig ab")}</th><th className="r">{tt("Lohnart")}</th><th/></tr></thead>
         {/* 03.09 (16 h) : les cinq `spur(…)` de cette ligne portaient encore
@@ -16240,7 +16240,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
   // §10 : « Son salaire ne doit pas non plus pouvoir être libéré ou payé tant
   // que la Verwaltung n'a pas validé la situation. » (voir JOSAN-P1-047)
-  const vwLohn=useVerwaltung();
+  const vwLohn=useVerwaltung();const euro=euroTausend;   // 04.11.2026 · AUD-D16-G5-004 : la Summe disait « 2556,80 € » sous la KPI « 2.556,80 € » — l'euro de cette vue porte son point de milliers
   const sd=data.stammdaten;
   // Un export de paie nomme chaque homme, son Brutto, sa Steuerklasse. La
   // barre gardée du Lohn-Bereich consulte `lohn_export` depuis le 04.09 ;
@@ -16278,7 +16278,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //  liste des mois s appuie desormais sur ce qui est PLANIFIE.
   // ============================================================
   const monatsQuelle=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)}))
-    .filter(e=>e.date&&geplanteSchicht(e)),[data]);
+    .filter(e=>e.date&&geplanteSchicht(e)&&!istKeinName(e.name)),[data]);   // AUD-D16-G5-013 : « Kein Bestellung » est une remarque de la Dispo, pas un homme
   // S49 (05.09) — LE MOIS OU L ON VIT DOIT S OUVRIR, ICI AUSSI. Decision du
   //  02.09 (K-1417), deja tenue par MonatView : mesure a l ecran du 05.09,
   //  role Lohnbuchhaltung, la barre atterrissait sur « Februar 2027 » et
@@ -16401,10 +16401,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //    coché la case : l'écart du n°233 (63,29 € sur UNE Schicht) se serait
   //    rouvert, dans l'autre sens. Elle vient du MÊME hook que l'entrée
   //    « Lohn (automatisch) » (`useLohnKonfig`), donc du même magasin.
-  //  · `statusMap:null` EST VOULU. `zaehltMit` ne gate sur « bestätigt » que
-  //    s'il REÇOIT une statusMap ; cette vue applique déjà son propre filtre
-  //    (`nurOk`, l. 13196) en construisant `list`. Lui passer une seconde
-  //    porte aurait retiré des heures que la première laisse passer.
+  //  · 04.11.2026 (AUD-D16-G5-012) — LA statusMap EST CELLE DU MODULE. L'ancien
+  //    `statusMap` nul retirait la porte « nur bestätigt » : 388,00 € d'une
+  //    Schicht non confirmée payés ici, pas à l'entrée « automatisch ». Toutes
+  //    les entrées viennent de `useLohnMonatQuellen` (lohn/lohnMonatQuelle.js).
   //  · `befund` DESCEND. `berechneLohnMonat` fait `karteOder(befund,{ist})` :
   //    sans lui, l'agrégateur relirait `state:ist` tout seul et la paie
   //    remontrerait la PROPOSITION du système au lieu du décompte du
@@ -16423,21 +16423,21 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //  `namensSchluessel`, comme `LohnBereich.jsx:346` — le n°321 veut la clé
   //  des deux côtés du pont.
   // ============================================================
-  const kf=useLohnKonfig();const sfall=useLohnSonderfaelle(); // 22.10 : la carte des Sonderfaelle du plancher de 8 h, lue par la porte
-  const kfg=useMemo(()=>normLohnKonfig(kf.konfig),[kf.konfig]);
-  const katsJeMa=useMemo(()=>{
-    const map=new Map();
-    for(const ma of baustellenPersonal(sd.mitarbeiter||[])){   // EXT-15 : Urlaub/Krank/Feiertag des Büro-Personals laufen über Lohn › Büro, nie über den Baustellen-Lohn
-      if(!ma||!ma.name)continue;
-      const kats=kategorienAusDaten({monat:mk,ma,antraege:antraege||[],
-        schulungen:(vwLohn&&vwLohn.schulungen)||[],
-        feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all,sd});
-      if(kats.length)map.set(namensSchluessel(ma.name),kats);}
-    return map;
-  },[sd,mk,antraege,vwLohn,all]);
-  const einheit=useMemo(()=>lohnMonatEinheitlich({einsaetze:list,sd,konfig:kfg,ist,
-    monat:mk,statusMap:null,kategorienJeMa:katsJeMa,befund,sonderfaelle:sfall.karte}),
-    [list,sd,kfg,ist,mk,katsJeMa,befund,sfall.karte]);
+  const sfall=useLohnSonderfaelle(); // 22.10 : la carte des Sonderfaelle du plancher de 8 h, lue par la porte (la Konfig, elle, vient de `lmq` ci-dessous)
+  // ============================================================
+  //  04.11.2026 · AUD-D16-G5-012 — LA SOUS-VUE NE FABRIQUE PLUS SES ENTRÉES.
+  //  Mesuré au staging, novembre 2026 : ici 3.357,60 €, à « Lohn (automatisch) »
+  //  2.556,80 €. Même agrégateur, deux jeux d'arguments (statusMap nul, Einsätze
+  //  pré-filtrés, catégories lues ailleurs, pas d'AZK-Geld, pas de borne du jour).
+  //  `useLohnMonatQuellen` rend CEUX de LohnBereich (mêmes clés de cache) et
+  //  `lohnMonatArgumente` les assemble pour les deux écrans. `nurOk` reste un
+  //  filtre d'affichage sur les Einsätze, comme avant ; il ne paie rien de plus.
+  // ============================================================
+  const lmq=useLohnMonatQuellen({data,ist,befund});const kfg=lmq.konfig;
+  const lmqEins=useMemo(()=>lmq.einsaetze.filter(e=>!nurOk||statusWirkung(e.status).lohn),[lmq.einsaetze,nurOk]);
+  const einheit=useMemo(()=>lohnMonatEinheitlich(lohnMonatArgumente({einsaetze:lmqEins,sd,konfig:kfg,ist,
+    monat:mk,statusMap:lmq.statusMap,kategorienJeMaFuer:lmq.kategorienJeMaFuer,befund,sonderfaelle:lmq.sonderfaelle,azkAuszahlungFuer:lmq.azkAuszahlungFuer})),
+    [lmqEins,sd,kfg,ist,mk,lmq.statusMap,lmq.kategorienJeMaFuer,befund,lmq.sonderfaelle,lmq.azkAuszahlungFuer]);
   const rows=einheit.karte;
   // 01.10.2026 · I1 (update 10) — LE TOTAL EST LU, PLUS RECOMPOSÉ. Il venait
   // d'un `reduce` sur la carte : une seconde addition des mêmes lignes, qui
@@ -21741,7 +21741,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           <div className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
             ⏱ {a.stunden.wert==null
               ? tt("Stunden unbekannt")
-              : `${a.stunden.wert} ${tt("Stunden gesamt")}`}
+              : `${Number.isFinite(+a.stunden.wert)?(+a.stunden.wert).toLocaleString("de-DE",{maximumFractionDigits:2}):a.stunden.wert} ${tt("Stunden gesamt")}`}   {/* 04.11.2026 · AUD-D20-G5-006 : « 100.3 » → « 100,3 » (Dezimalkomma) */}
           </div>
         </div>);
       })()}

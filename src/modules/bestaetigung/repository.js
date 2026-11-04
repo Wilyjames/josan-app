@@ -41,7 +41,7 @@ import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, ab
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
  *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
@@ -901,6 +901,11 @@ const _rueckRepositoryRoh = {
   async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date() }) {
     if (!week || !week.tag || typeof istAbwesend !== "function")
       return { faelle: [], notifs: [] };
+    // AUD-D19-G1-004 (04.11.2026) : le rapprochement automatique écrivait
+    // state:conf2 et state:planungsfaelle AVANT tout geste (l'écran le lance en
+    // s'ouvrant). Il attend le premier geste ou la fin du chargement, PUIS lit :
+    // idempotent, il ne perd rien à partir quelques secondes plus tard.
+    await nachLadefenster();
     const [conf, conf2, bestand] = await Promise.all([
       sGet(CONF_KEY, {}), sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]);
     const statusMap = wochenStatus(week, conf, conf2);

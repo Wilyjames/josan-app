@@ -4,7 +4,7 @@
 //  Rein (keine Komponente), damit die Bank sie lesen kann.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { monthLabel } from "../../../lib/dates.js";
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);

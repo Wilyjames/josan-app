@@ -294,6 +294,27 @@ export function pflichtVorEinsatzAusLage(lage) {
   }));
 }
 
+/** AUD-D19-G1-014 (04.11.2026) — LA SOURCE `pflichtVorEinsatz` À PARTIR DE CE
+ *  QUE L'HÔTE TIENT DÉJÀ (state:verwaltung, app:stammdaten, le plan).
+ *
+ *  CE QUI MANQUAIT, MESURÉ À L'ÉCRAN. Le Cockpit GF montrait « 🛡 Pflicht nicht
+ *  gedeckt vor dem Einsatz » avec la Verwaltung pour VERANTWORTLICH ; la Lage
+ *  de la Verwaltung n'en disait rien. La règle est juste et la Verwaltung
+ *  atteint son écran (`dokumente`) : c'est le monde de la COQUE
+ *  (`menueWeltBau`, legacy/App.jsx) qui ne portait pas la source — seul
+ *  GfCockpit la bâtissait. La file rendait donc la règle « nicht gemessen »
+ *  pour tous les profils qui ne passent pas par le cockpit GF.
+ *
+ *  UN SEUL BÂTISSEUR : GfCockpit et la coque appellent cette fonction, avec
+ *  les mêmes trois sources ; un fait, un identifiant, quel que soit l'écran.
+ *  `undefined` tant qu'une source manque (la file dit « nicht gemessen »). */
+export function pflichtVorEinsatzFuerSchale({ verwaltung = null, stammdaten = null, weeks = null, mitarbeiter, jetzt = new Date() } = {}) {
+  const ma = mitarbeiter !== undefined ? mitarbeiter
+    : (stammdaten && Array.isArray(stammdaten.mitarbeiter) ? stammdaten.mitarbeiter : null);
+  return pflichtVorEinsatzAusLage(personenDeckungsLage({ verwaltung, mitarbeiter: ma,
+    weeks: Array.isArray(weeks) ? weeks : null, stammdaten: stammdaten || null, jetzt }));
+}
+
 /** LE RADAR « NICHT PLANBAR » POUR AUJOURD'HUI, lu dans la même lage : les
  *  hommes dont une exigence BLOQUANTE n'est pas couverte pour une vacation
  *  d'aujourd'hui. `null` quand la lage n'est pas mesurée. */

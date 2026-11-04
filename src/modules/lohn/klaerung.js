@@ -25,7 +25,7 @@ import { queryClient } from "../../data/queryClient.js";
 // toutes celles de la maison : `zugriffVerweigert` (lib/verlauf.js).
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 // 04.09.2026 — LE RETOUR : voir le bloc « TOUTE DÉCISION TRANCHÉE RESTE
 // REVISABLE » plus bas. La reprise d'une Freigabe est jugée comme la clôture
 // du mois qu'elle débloque : même domaine « abschluss », même surcharge lue.
@@ -296,7 +296,7 @@ export function klaerungsKandidaten(einsaetze = [], monat = null) {
   const out = [];
   const unlesbar = [];
   for (const e of einsaetze || []) {
-    if (!e || !clean(e.name)) continue;
+    if (!e || !clean(e.name) || istKeinName(e.name)) continue;   // 04.11.2026 · AUD-D16-G5-008 : « Kein Bestellung » est une remarque de la Dispo (lib/dispo/wocheErsetzenPlan.js), pas un homme à clarifier — même garde que bestaetigung/rueck.js:47
     const iso = isoTag(e);
     if (!iso) {
       // Q1 — le mois n'est pas connu : ni filtre de mois, ni date affichable.

@@ -13,7 +13,7 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
@@ -288,10 +288,15 @@ async function fragmenteVon(konvId) {
     const idx = (await imFlugLesen("plan:index", () => sGet("plan:index", []))) || []; // W2 P11 (26.10.2026) : les badges de N fils du chantier partagent CETTE lecture en vol
     const tag = idx.find((t) => slug(t) === m[1]);
     if (!tag) return [];
-    const roh = await imFlugLesen("plan:week:" + tag, () => sGet("plan:week:" + tag, null)); // … et celle de la semaine (un blob entier par badge, avant)
-    if (!roh) return [];
+    // 04.11.2026 · AUD-D20-G5-002 — la semaine que l'écran du plan a DÉJÀ lue au serveur (planBasis : la base de fusion,
+    // tenue fraîche par la lecture et le temps réel) ne repart pas : au premier ouvert du Chat, chaque `plan:week:*` partait
+    // deux fois (le plan, puis ce fil). Base inconnue (écran du plan jamais monté, démo) : la lecture d'avant.
+    let basis = null;
+    try { basis = (await import("../../data/repositories/planung.js")).planBasis(tag); } catch { basis = null; }
+    const roh = basis ? null : await imFlugLesen("plan:week:" + tag, () => sGet("plan:week:" + tag, null)); // … et celle de la semaine (un blob entier par badge, avant)
+    if (!basis && !roh) return [];
     const { unpackWeek } = await import("../../lib/woche.js");
-    const w = { ...unpackWeek(roh), tag };
+    const w = { ...(basis || unpackWeek(roh)), tag };
     return baustelleFragmentIds(w, konvId);
   } catch (e) {
     console.warn("[chat] fils du même chantier non cherchés", e);
@@ -327,8 +332,56 @@ function zusammenLegen(speicher) {
   return { messages };
 }
 
+// ============================================================
+//  04.11.2026 · AUD-D20-G5-002 (Business-Audit) — LE PREMIER OUVERT DU CHAT LIT
+//  LES FILS PAR LOT, PLUS UN PAR UN.
+//
+//  Relevé staging (m09) : 9,3–9,7 s et 66 requêtes au premier ouvert de
+//  l'onglet — le badge relisait CHAQUE fil de Schicht par son `sGet`
+//  (deux RPC par fil : porte des lignes, puis blob). `chatNachrichtenVorlesen`
+//  lit les magasins de N fils (fragments de chantier compris) en UN
+//  `sGetViele` — mêmes versions (CAS), même miroir, même saisie en file que
+//  `sGet` — et les pose sur une étagère que `kv.nachrichten` prend UNE fois.
+//  L'étagère n'est pas un cache : elle se vide à toute écriture locale
+//  (`aufSchreiben`), au bout de VORRAT_MS, et chaque fil n'y est pris qu'une
+//  fois ; tout le reste (écran du fil, rafraîchissements) relit comme avant.
+//  La lecture groupée tombe : rien n'est posé, chaque fil relit par `sGet`.
+// ============================================================
+const VORRAT_MS = 5000;
+const konvVorrat = new Map();   // konvId → { p: Promise<[{id, store}]|null>, ab }
+let vorratHorcht = false;
+function vorratHorchen() {
+  if (vorratHorcht) return;
+  try { aufSchreiben(() => konvVorrat.clear()); vorratHorcht = true; } catch { /* banc sans bus : l'étagère vit VORRAT_MS au plus */ }
+}
+function vorratNehmen(konvId) {
+  const v = konvVorrat.get(konvId);
+  if (!v) return null;
+  konvVorrat.delete(konvId);
+  return Date.now() - v.ab <= VORRAT_MS ? v.p : null;
+}
+/** Lit d'un coup les magasins des fils `konvIds` (KV seulement) pour leur premier `nachrichten`. */
+export async function chatNachrichtenVorlesen(konvIds) {
+  if (chatBackend() !== "kv") return;
+  vorratHorchen();
+  const ids = [...new Set((konvIds || []).filter(Boolean))].filter((id) => !konvVorrat.has(id));
+  if (!ids.length) return;
+  const ab = Date.now();
+  const alle = (async () => {
+    const gruppen = await Promise.all(ids.map((id) => fadenIds(id)));
+    const schluessel = [...new Set(gruppen.flat().map(CHAT_KONV_KEY))];
+    const werte = await sGetViele(schluessel, null);
+    return gruppen.map((g) => g.map((id) => ({ id, store: werte[CHAT_KONV_KEY(id)] || { messages: [] } })));
+  })().catch(() => null);
+  ids.forEach((id, i) => konvVorrat.set(id, { p: alle.then((g) => (g ? g[i] : null)), ab }));
+  await alle;
+}
+
 const kv = {
   async nachrichten(konvId) {
+    const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
+    const schonGelesen = vorrat ? await vorrat : null;
+    if (schonGelesen) return sortNachrichten(zusammenLegen(schonGelesen));
     const speicher = [];
     for (const id of await fadenIds(konvId)) {
       speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
@@ -1369,18 +1422,24 @@ const _chatRepositoryRoh = {
     // autre. Une lecture de plus, la ou le tour en fait deja une par
     // Abteilung ; si le registre ne se lit pas, on ne pretend rien.
     let meinKonflikt = null;
+    // 04.11.2026 · AUD-D20-G5-002 — les dix fils d'Abteilung se lisaient par `sGet` EN SÉRIE (dix allers, deux RPC chacun)
+    // derrière le registre : ils partent en UN `sGetViele`, en même temps que le registre. Lecture groupée tombée : `sGetViele`
+    // relit chaque clef par `sGet` (même repli qu'avant).
+    const ids = CHAT_ABTEILUNGEN.map((a) => abteilungKonvId(a.id, wer));
+    const [sd, magazine] = await Promise.all([
+      sGet(STAMMDATEN_KEY, null).catch(() => null),
+      sGetViele(ids.filter(Boolean).map(CHAT_KONV_KEY), null).catch(() => ({})),
+    ]);
     try {
-      const sd = await sGet(STAMMDATEN_KEY, null);
       meinKonflikt = abteilungNamensKonflikte((sd && sd.mitarbeiter) || []).get(slug(wer)) || null;
     } catch { /* registre illisible : on ne pretend rien */ }
     const out = [];
-    for (const a of CHAT_ABTEILUNGEN) {
-      const konvId = abteilungKonvId(a.id, wer);
+    for (const [i, a] of CHAT_ABTEILUNGEN.entries()) {
+      const konvId = ids[i];
       // BUGS-947 S099-5 — idem : sans slug de personne, l'id serait la boite
       // commune de tous les noms illisibles. On n'en ouvre aucune.
       if (!konvId) continue;
-      let store;
-      try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
+      const store = (magazine && magazine[CHAT_KONV_KEY(konvId)]) || null;
       const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
       const letzte = messages.length ? messages[messages.length - 1] : null;
       const bilanz = messages.length ? chatBilanz({ messages }, michId) : null;

@@ -17,10 +17,18 @@ import { lohnSammelRepository, freigabeFehler } from "../sammelfreigabe.js";
 import { sammelRueckfrage } from "./sammelRueckfrage.jsx";
 
 export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, lohnRes = null, freigaben = {},
-  darf = false, drole = null, schreibRechte = null, maIdVon, toast = null, hinweisVon = null }) {
+  darf = false, drole = null, schreibRechte = null, maIdVon, toast = null, hinweisVon = null,
+  // 04.11.2026 · AUD-D16-G5-009 — mesuré au staging : « Alle prüfbaren freigeben (8) »
+  // pour 8 lignes dont 3 🔒 (Dokumente), et « (16) » sur un octobre « 🔒 geschlossen ».
+  // Le chiffre comptait ce qui n'est pas freigegeben, pas ce qui est PRÜFBAR.
+  // `gesperrt(A)` : la même lecture que le jeton 🔒 de la ligne (Dokumente,
+  // Klärung, taux manquant) ; `monatZu` : le mois clos ne propose aucune Freigabe.
+  // La porte (`sammelPruefen`) reste le juge au clic ; ceci n'est que le compte honnête.
+  gesperrt = null, monatZu = false }) {
   const [laeuft, setLaeuft] = useState(false);
-  if (!darf) return null;
-  const kandidaten = (zeilen || []).map((A) => ({ name: A.name, mitarbeiterId: maIdVon(A.name), auszahlung: A.auszahlung,
+  if (!darf || monatZu) return null;
+  const kandidaten = (zeilen || []).filter((A) => !(gesperrt && gesperrt(A)))
+    .map((A) => ({ name: A.name, mitarbeiterId: maIdVon(A.name), auszahlung: A.auszahlung,
     hinweis: hinweisVon ? hinweisVon(A.name) || null : null }))
     .filter((k) => !istFreigegeben(freigaben, monat, k.mitarbeiterId));
   if (kandidaten.length < 2) return null;
