@@ -9436,9 +9436,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:103)",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
    "tor": "nachfassenRepository.nachfassen",
-   "torOrt": "src/modules/audit/nachfassenRepository.js:103",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
    "eingabe": {
     "art": "tankanfrage",
     "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
@@ -21076,9 +21076,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:263)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:253)",
    "tor": "aktenRepository.konsolidieren",
-   "torOrt": "src/modules/projekte/repository.js:263",
+   "torOrt": "src/modules/projekte/repository.js:253",
    "eingabe": {
     "gruppe": {
      "baustelle": "VT2609-B01 Frankfurt",
@@ -21155,9 +21155,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:214)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
    "tor": "aktenRepository.punktGeprueft",
-   "torOrt": "src/modules/projekte/repository.js:214",
+   "torOrt": "src/modules/projekte/repository.js:204",
    "eingabe": {
     "akteNr": "AKTE-2026-0001",
     "punkt": "A.2.1",
@@ -21287,9 +21287,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:384)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:374)",
    "tor": "projekteRepository.aendern",
-   "torOrt": "src/modules/projekte/repository.js:384",
+   "torOrt": "src/modules/projekte/repository.js:374",
    "eingabe": {
     "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
@@ -21366,9 +21366,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:331)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:321)",
    "tor": "projekteRepository.anlegen",
-   "torOrt": "src/modules/projekte/repository.js:331",
+   "torOrt": "src/modules/projekte/repository.js:321",
    "eingabe": {
     "felder": {
      "titel": "VT2609-B10 LAUF 4 Essai M2",
@@ -21439,9 +21439,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:601)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:591)",
    "tor": "projekteRepository.katalogSetzen",
-   "torOrt": "src/modules/projekte/repository.js:601",
+   "torOrt": "src/modules/projekte/repository.js:591",
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "250",
@@ -21512,9 +21512,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:619)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:609)",
    "tor": "projekteRepository.nachtragErfassen",
-   "torOrt": "src/modules/projekte/repository.js:619",
+   "torOrt": "src/modules/projekte/repository.js:609",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
@@ -21595,9 +21595,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:667)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:657)",
    "tor": "projekteRepository.nachtragStatus",
-   "torOrt": "src/modules/projekte/repository.js:667",
+   "torOrt": "src/modules/projekte/repository.js:657",
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
@@ -21678,9 +21678,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteAnnehmen (src/modules/projekte/repository.js:528)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteAnnehmen (src/modules/projekte/repository.js:518)",
    "tor": "projekteRepository.varianteAnnehmen",
-   "torOrt": "src/modules/projekte/repository.js:528",
+   "torOrt": "src/modules/projekte/repository.js:518",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
@@ -21764,9 +21764,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:494)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:484)",
    "tor": "projekteRepository.varianteSpeichern",
-   "torOrt": "src/modules/projekte/repository.js:494",
+   "torOrt": "src/modules/projekte/repository.js:484",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
@@ -28641,9 +28641,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:433)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:423)",
    "tor": "projekteRepository.loeschen",
-   "torOrt": "src/modules/projekte/repository.js:433",
+   "torOrt": "src/modules/projekte/repository.js:423",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
@@ -28710,9 +28710,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteVerwerfen (src/modules/projekte/repository.js:565)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteVerwerfen (src/modules/projekte/repository.js:555)",
    "tor": "projekteRepository.varianteVerwerfen",
-   "torOrt": "src/modules/projekte/repository.js:565",
+   "torOrt": "src/modules/projekte/repository.js:555",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",

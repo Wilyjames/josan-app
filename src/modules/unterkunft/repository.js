@@ -4,7 +4,7 @@
 //  Chaque opération passe par la trace universelle (cahier §1) : quoi,
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -78,16 +78,16 @@ const rid = () =>
     ? crypto.randomUUID()
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const invalidiere = () => {
-  try {
-    // La racine LITTÉRALE — le banc interaktion.invalidation-clefs vérifie le
-    // contrat lecture↔invalidation sur les littéraux (n°39 : « immédiatement »).
-    queryClient.invalidateQueries({ queryKey: ["unterkunft"] });
-    // Konzept 07.08, pas ⑥ : la Statistik lit les loyers, Zuordnungen et
-    // Verträge — une écriture ici doit s'y refléter sans attendre.
-    queryClient.invalidateQueries({ queryKey: ["statistik"] });
-  } catch { /* hors React */ }
-};
+// 04.11.2026 · AUD-D12-011 — « Anlegen » 5,0 s : le PRÉFIXE relisait les neuf lectures du module pour UNE clé écrite. La porte relit la clé ÉCRITE (bus `aufSchreiben`) ;
+// sans trace de ce qui a été écrit, elle retombe sur la racine LITTÉRALE ["unterkunft"] (contrat du banc interaktion.invalidation-clefs, n°39 : « immédiatement »).
+const UK_GESCHRIEBEN = new Set(); try { aufSchreiben((k) => { if (typeof k === "string" && k.includes("state:unterkunft")) UK_GESCHRIEBEN.add(k.slice(k.indexOf("state:unterkunft"))); }); } catch { /* banc sans bus */ }
+const ukQks = (k) => ({ "state:unterkunft": [UNTERKUNFT_QK], "state:unterkunft_zuordnungen": [["unterkunft", "zuordnungen"]], "state:unterkunft_vertraege": [["unterkunft", "vertraege"]], "state:unterkunft_zahlungen": [["unterkunft", "zahlungen"]], "state:unterkunft_regeln": [["unterkunft", "regeln"]], "state:unterkunft_entscheidungen": [["unterkunft", "entscheidungen"], ["unterkunft", "entscheidung-kandidaten"]], "state:unterkunft_entscheidung_regeln": [["unterkunft", "entscheidung-regeln"]], "state:unterkunft:elmarke": [["unterkunft", "el-marke"]] })[k] || null;
+const invalidiere = () => { try {
+    const je = [...UK_GESCHRIEBEN].map(ukQks); UK_GESCHRIEBEN.clear();
+    if (!je.length || je.some((q) => !q)) queryClient.invalidateQueries({ queryKey: ["unterkunft"] });
+    else for (const qk of je.flat()) queryClient.invalidateQueries({ queryKey: qk, exact: true });
+    queryClient.invalidateQueries({ queryKey: ["statistik"] });   // Konzept 07.08, pas ⑥ : la Statistik lit loyers, Zuordnungen et Verträge
+  } catch { /* hors React */ } };
 
 const _roh = {
   async liste() {

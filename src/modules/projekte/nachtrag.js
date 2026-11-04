@@ -137,17 +137,17 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
 // Deux listes de statuts pour le même objet finissent toujours par diverger.
 export const NACHTRAG_STATUS_WORT = {
   erfasst: "Erfasst", pruefung: "In Prüfung", eingereicht: "Eingereicht",
-  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet",
+  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet", storniert: "Storniert",
 };
 /** Le chemin autorisé : on ne soumet pas au client ce que personne n'a relu,
  *  et on ne facture pas ce que le client n'a pas accepté. */
 export const NACHTRAG_UEBERGANG = {
-  erfasst: ["pruefung"],
-  pruefung: ["eingereicht", "erfasst"],
+  erfasst: ["pruefung", "storniert"],   // AUD-D14-005 (04.11.2026) : saisi par erreur → storniert, avec son motif ; il ne repart nulle part
+  pruefung: ["eingereicht", "erfasst", "storniert"],
   eingereicht: ["genehmigt", "abgelehnt", "pruefung"],
   genehmigt: ["abgerechnet"],
   abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas
-  abgerechnet: [],
+  abgerechnet: [], storniert: [],
 };
 
 /** null = le pas est permis, sinon le refus. */
@@ -214,7 +214,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
 
   const nachtragGenehmigtCt = (nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0);
   const nachtragOffenCt = (nachtraege || [])
-    .filter((n) => n && n.status !== "abgelehnt" && !nachtragErloesCt(n))
+    .filter((n) => n && n.status !== "abgelehnt" && n.status !== "storniert" && !nachtragErloesCt(n))
     .reduce((s, n) => s + betragCtVon(n), 0);   // n°114(b) : euros OU centimes
 
   // ce qui est ACQUIS, et rien d'autre
@@ -275,7 +275,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     zaehler[n.status] += 1;
     const erloes = nachtragErloesCt(n);
     if (erloes) genehmigtCt += erloes;
-    else if (n.status !== "abgelehnt") offenCt += betragCtVon(n);
+    else if (n.status !== "abgelehnt" && n.status !== "storniert") offenCt += betragCtVon(n);   // AUD-D14-005 : un storno n'est plus une créance
     // Test final 10.08 · S-099 — LE OUI DU CLIENT NE SE FACTURAIT PAS TOUT SEUL.
     //
     // Ne dormaient officiellement que `erfasst` et `pruefung` — des brouillons.

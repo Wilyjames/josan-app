@@ -180,7 +180,7 @@ describe("② die Gutschrift — B05 Darmstadt : RE-VT2609-9005 21.000 €, Guts
       ["30.11-06.12.26|1", "vorschlag", NR.b05], ["30.11-06.12.26|13", "vorschlag", NR.b05]]);
     b05.forEach((e) => {
       expect(e.erloes.gutschriften).toEqual([{ nr: NR.gs, bezug: [NR.b05], minderung: 1000, schonAbgezogen: 0 }]);
-      expect(erloesZeile(e.erloes, e.vorschlag.nr)).toContain(`Gutschrift ${NR.gs} mindert ${NR.b05} um 1000,00 €`);
+      expect(erloesZeile(e.erloes, e.vorschlag.nr)).toContain(`Gutschrift ${NR.gs} mindert ${NR.b05} um 1.000,00 €`);
     });
     expect(b05.reduce((s, e) => s + ct(e.erloes.betrag), 0)).toBe(2000000);
   });
@@ -252,3 +252,8 @@ describe("⑤ der schnelle Weg des Abgleichs", () => {
     expect(nur.lohnBy).toBeUndefined();
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

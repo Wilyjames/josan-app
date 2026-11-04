@@ -38,7 +38,7 @@
 //  vaut ici plus qu'ailleurs : un document qui rend « — » partout a l'air
 //  complet, et il est vide.
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, dateiSicher } from "../../lib/format.js";
 import { isoDay, isoWeek, monthLabel, revDate, berlinTag, BERLIN_TZ } from "../../lib/dates.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { DROLE_LABEL, istProfil, schreibRollen } from "../../lib/roles.js";
@@ -337,8 +337,8 @@ export const empfaengerVon = (id) => EMPFAENGER.find((e) => e.id === id) || null
 // AUD-D18-001 (04.11.2026) — « Josan_Dokumentation_Qualit-tsmanagement_… » :
 // `[^\w.-]` coupait chaque Umlaut en « - » (Geschäftsführung → Gesch-ftsf-hrung).
 // Translittération d'abord, comme « ohne-Betraege » plus bas l'écrit déjà.
-const UMLAUT = { ä: "ae", ö: "oe", ü: "ue", Ä: "Ae", Ö: "Oe", Ü: "Ue", ß: "ss" };
-export const dateiTeil = (s) => String(s || "").replace(/[äöüÄÖÜß]/g, (c) => UMLAUT[c]).replace(/[^\w.-]+/g, "-");
+// 04.11.2026 (lot C) : la règle vit désormais dans lib/format.js (`dateiSicher`), une pour toutes les fabriques.
+export const dateiTeil = (s) => dateiSicher(s || "");
 
 export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = "", fokus = "" } = {}) {
   const ab = abteilungVon(abteilungId);

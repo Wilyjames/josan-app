@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
 import { euro, prozent, stunden } from "../../../lib/format.js";
 import { FUNKTIONEN } from "../../../lib/woche.js";
-import { berlinDatum } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
+import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
@@ -40,8 +40,8 @@ const CODES = FUNKTIONEN.map(fnCode);
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
 const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   // R3.4 P1
-const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau" };
-const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
+const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau", storniert: "grau" };
+const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben", storniert: "stornieren" };   // AUD-D14-005 (04.11.2026)
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
 // ============================================================
@@ -185,7 +185,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
-  const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog }) : null,
+  const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog, heute: berlinTag(new Date()) }) : null,
     [weeks, projekt, katalog]);
   // n°109 : le plan propose, la réalité corrige — tout ce qui chiffre
   // (budget, candidats, en-têtes) suit la valeur CORRIGÉE.
@@ -373,12 +373,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     //  qu'on voie partir ce qu'on a écrit, et la commande refuse toujours
     //  une Ablehnung sans lui (n°115).
     // ============================================================
-    if (status === "genehmigt" || status === "abgelehnt" || status === "abgerechnet") {
+    if (status === "genehmigt" || status === "abgelehnt" || status === "abgerechnet" || status === "storniert") {
       const wirkung = status === "genehmigt"
         ? tt("Der Betrag zählt danach zum Erlös des Projekts — Budget-Rahmen und Rentabilität ändern sich.")
         : status === "abgelehnt"
           ? tt("Der Betrag zählt nicht zum Erlös. Ein abgelehnter Nachtrag lässt sich später wieder zur Prüfung geben.")
-          : tt("Dieser Schritt ist endgültig: ein abgerechneter Nachtrag hat keinen weiteren Schritt mehr.");
+          : status === "storniert" ? tt("Der Nachtrag wird storniert: er zählt nicht mehr als Forderung und hat keinen weiteren Schritt. Der Grund steht im Verlauf.") : tt("Dieser Schritt ist endgültig: ein abgerechneter Nachtrag hat keinen weiteren Schritt mehr.");
       const sicher = await frage({
         titel: tt("Bist du sicher?"),
         text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
@@ -491,7 +491,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             // l'Ist à la main, ouvrait le projet — 100 % — puis revenait à la
             // liste et lisait 83 %. Deux chiffres pour le même projet, selon
             // l'écran. La correction s'applique désormais aux deux endroits.
-            const pIstRoh = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} });
+            const pIstRoh = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) });   // AUD-D14-004 : l'Ist s'arrête à aujourd'hui
             const pIst = mitIstKorrektur(pIstRoh, p, kataloge[p.kunde] || {});
             // n°114 : la LISTE lit le même cadre que la vue ouverte — la leçon
             // du n°109(b) juste au-dessus vaut aussi pour les avenants.
@@ -1106,7 +1106,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     commande du client a sa place ici. Le texte rejoint le
                     `verlauf` du Nachtrag et l'événement, et il part au
                     Projektmanager avec la notification. */}
-                {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt") && (
+                {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt" || s === "storniert") && (   /* AUD-D14-005 : le storno demande son motif */
                   <label className="lbl pj-abstand">
                     {tt("Grund der Entscheidung (Pflicht bei Ablehnung)")}
                     {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,

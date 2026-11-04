@@ -631,9 +631,9 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
   it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, Kosten 130 830, Gewinn 58 470", async () => {
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "jahr", datum: "2026", drole: "statistiker", akteur: "Stat", jetzt: new Date() });
     const k = Object.fromEntries(st.buch.kennzahlen.map((x) => [x.label, x.wert]));
-    expect(k["Erlös"]).toBe("189300,00 €");
-    expect(k["Kosten"]).toBe("130830,00 €");
-    expect(k["Gewinn"]).toBe("58470,00 €");
+    expect(k["Erlös"]).toBe("189.300,00 €");
+    expect(k["Kosten"]).toBe("130.830,00 €");
+    expect(k["Gewinn"]).toBe("58.470,00 €");
     expect(st.buch.objekte.filter((o) => o.art === "baustelle").length).toBe(7);
   }, 120000);
 
@@ -660,3 +660,8 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     expect(chronikZeilen(fp.buch)).toBeGreaterThan(0);
   }, 120000);
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

@@ -12,9 +12,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:185)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:185",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "",
@@ -50,7 +50,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:186",
+     "zeile": "src/lib/erfahrung/repository.js:183",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -88,9 +88,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:185)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:185",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -150,7 +150,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -158,7 +158,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:196",
+     "zeile": "src/lib/erfahrung/repository.js:193",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -173,27 +173,27 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:202",
+     "zeile": "src/lib/erfahrung/repository.js:199",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une leçon déjà close, la porte refuse schon_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/lib/erfahrung/repository.js:196"
+     "quelle": "src/lib/erfahrung/repository.js:193"
     },
     {
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:203",
+     "zeile": "src/lib/erfahrung/repository.js:200",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lehre_geschlossen",
-     "quelle": "src/lib/erfahrung/repository.js:203"
+     "quelle": "src/lib/erfahrung/repository.js:200"
     },
     {
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:206",
+     "zeile": "src/lib/erfahrung/repository.js:203",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -239,9 +239,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:185)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:185",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -277,7 +277,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -327,9 +327,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:185)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:185",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : second onglet, même clôture",
@@ -348,7 +348,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/erfahrung/repository.js:202"
+      "clefQuelle": "src/lib/erfahrung/repository.js:199"
      },
      {
       "was": "état final",
@@ -378,7 +378,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:202",
+     "zeile": "src/lib/erfahrung/repository.js:199",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lehre ist schon geschlossen.",
@@ -387,7 +387,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:202"
+      "clefQuelle": "src/lib/erfahrung/repository.js:199"
      },
      "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
     }
@@ -498,7 +498,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -506,7 +506,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:159",
+     "zeile": "src/lib/erfahrung/repository.js:156",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -516,21 +516,21 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:158",
+     "zeile": "src/lib/erfahrung/repository.js:48",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'identifiant d'une leçon est déterministe (écran, portée, texte) : rejouer « Lehre festhalten » rend la même leçon (neu false, unveraendert true), sans seconde ligne au magasin ni au Verlauf",
-     "quelle": "src/lib/erfahrung/repository.js:159"
+     "quelle": "src/lib/erfahrung/repository.js:156"
     },
     {
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:171",
+     "zeile": "src/lib/erfahrung/repository.js:168",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lehre_festgehalten",
-     "quelle": "src/lib/erfahrung/repository.js:171"
+     "quelle": "src/lib/erfahrung/repository.js:168"
     },
     {
      "porte": "lehrenRepository.lehreSchreiben",
@@ -634,7 +634,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -712,7 +712,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/erfahrung/repository.js:170"
+      "clefQuelle": "src/lib/erfahrung/repository.js:167"
      },
      {
       "was": "état final",
@@ -742,14 +742,14 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:170",
+     "zeile": "src/lib/erfahrung/repository.js:167",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:170"
+      "clefQuelle": "src/lib/erfahrung/repository.js:167"
      },
      "endzustand": "state:lehren porte les deux leçons, celle du premier onglet et celle du second : la porte relit la liste fraîche à la reprise et y ajoute sa leçon, rien n'est perdu"
     }
@@ -1136,9 +1136,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:185)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:185",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -1174,7 +1174,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1269,7 +1269,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1317,9 +1317,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:215)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:215",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -1355,7 +1355,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -3617,9 +3617,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:185)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:185",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai M2 : Clôture le 04.12",
@@ -3819,9 +3819,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:215)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:215",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai M2 : Réouverture le 04.12",
@@ -3946,9 +3946,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:215)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:215",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "",
@@ -3984,7 +3984,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:216",
+     "zeile": "src/lib/erfahrung/repository.js:213",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -4022,9 +4022,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:215)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:215",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -4085,7 +4085,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4093,7 +4093,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:226",
+     "zeile": "src/lib/erfahrung/repository.js:223",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4108,27 +4108,27 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:232",
+     "zeile": "src/lib/erfahrung/repository.js:229",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une leçon déjà rouverte, la porte refuse nicht_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/lib/erfahrung/repository.js:226"
+     "quelle": "src/lib/erfahrung/repository.js:223"
     },
     {
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:233",
+     "zeile": "src/lib/erfahrung/repository.js:230",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lehre_wiedergeoeffnet",
-     "quelle": "src/lib/erfahrung/repository.js:233"
+     "quelle": "src/lib/erfahrung/repository.js:230"
     },
     {
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:236",
+     "zeile": "src/lib/erfahrung/repository.js:233",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -4185,9 +4185,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:215)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:215",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -4223,7 +4223,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:249",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -4273,9 +4273,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:215)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:215",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : second onglet, même réouverture",
@@ -4294,7 +4294,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/erfahrung/repository.js:232"
+      "clefQuelle": "src/lib/erfahrung/repository.js:229"
      },
      {
       "was": "état final",
@@ -4324,7 +4324,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:232",
+     "zeile": "src/lib/erfahrung/repository.js:229",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
@@ -4333,7 +4333,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:232"
+      "clefQuelle": "src/lib/erfahrung/repository.js:229"
      },
      "endzustand": "la leçon porte un seul événement wiedergeoeffnet, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà active et refuse"
     }
@@ -4826,9 +4826,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:215)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:215",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",

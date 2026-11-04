@@ -162,7 +162,7 @@ describe("SPUR · fuhrpark — l'argent (Q7 : le montant part avec la decision)"
       datum: "2026-08-14", beschreibung: "P-Bank-Unfall A9", kosten: 1200 });
     const a = await spur("fahrzeug_ereignis_angelegt");
     form(a, "fahrzeug_ereignis_angelegt", ev.id);
-    expect(a.details.kosten, "Q7 : le montant, en euro()").toBe("1200,00 €");
+    expect(a.details.kosten, "Q7 : le montant, en euro()").toBe("1.200,00 €");
     expect(a.nachher).toContain("unfall");
 
     await fuhrparkRepository.ereignisSpeichern({ id: ev.id, fahrzeugId: "F1", typ: "unfall",
@@ -170,8 +170,8 @@ describe("SPUR · fuhrpark — l'argent (Q7 : le montant part avec la decision)"
     const chg = await spur("fahrzeug_ereignis_geaendert");
     form(chg, "fahrzeug_ereignis_geaendert", ev.id);
     // Reviser un cout apres coup sans laisser l'ancien, c'est le faire disparaitre.
-    expect(chg.vorher, "le montant d'avant manque").toContain("1200,00 €");
-    expect(chg.nachher).toContain("2400,00 €");
+    expect(chg.vorher, "le montant d'avant manque").toContain("1.200,00 €");
+    expect(chg.nachher).toContain("2.400,00 €");
   });
 
   it("⑦ kfzKostenSpeichern : la SAISIE d'une position se lit, comme sa suppression (A10)", async () => {
@@ -271,7 +271,7 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
     form(e, "panne_status_gesetzt", p.id);
     expect(e.vorher, "l'etape d'ou l'on vient").toContain("gemeldet");
     expect(e.nachher).toContain("geschaetzt");
-    expect(e.details.kosten, "Q7 : l'estimation qui partira a la direction").toBe("1850,00 €");
+    expect(e.details.kosten, "Q7 : l'estimation qui partira a la direction").toBe("1.850,00 €");
     // Une panne SANS chiffrage n'est pas une panne a zero euro (n°34) :
     // le journal ne doit pas inventer « 0,00 € » la ou rien n'etait saisi.
     expect(e.details.kostenVorher, "un cout absent reste absent").toBeNull();
@@ -287,3 +287,8 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
         `${aktion} ecrite deux fois`).toBe(1);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

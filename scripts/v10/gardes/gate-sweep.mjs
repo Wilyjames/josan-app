@@ -171,7 +171,7 @@ export const IDIOM = {
   // rien relire du tout. On accepte donc aussi `await <objet>.<lecture>(` —
   // et seulement une LECTURE : `await autreRepository.schreiben()` n'est pas
   // une relecture, c'est une écriture de plus.
-  // R3.3 perf P1 (27.10.2026) : `sGetViele` est la relecture groupée de `sGet` — même lecture d'état.
+  // R3.3 perf P1 (27.10.2026) : `sGetViele` est la relecture groupée de `sGet` — même lecture d'état. AUD-X-002 (04.11.2026) : `verlaufListeGezielt` est la relecture ciblée de `verlaufListe` (RPC verlauf_gezielt) — même lecture du journal.
   liestZustand: /\b(await\s+verlaufListe(?:Gezielt)?\s*\(|await\s+Promise\s*\.\s*all\s*\(\s*\[\s*(?:sGet\s*\(|$)|await\s+sGet\s*\(|await\s+sGetViele\s*\(|await\s+(?:kv|_roh|this|_[A-Za-z]*Roh)\s*\.|await\s+[a-zA-Z]+(?:Repository|Tor)\s*\.|await\s+[A-Za-z_$][\w$]*\s*\.\s*(?:list|liste|listen|lesen|uebersicht|einstellungen|holen|laden|read|find|zaehle)[A-Za-z]*\s*\()/,
   refus: /(throw\s+new\s+Error\s*\(|return\s+\{\s*ok\s*:\s*false)/,
   // ET LE REFUS QUI NE LÈVE PAS. Le second clic le plus souvent ne lève
@@ -441,12 +441,9 @@ export function hilfsFunktionen(zeilen, nz) {
       if (auf) begonnen = true;
       bis = j;
       if (begonnen && tiefe <= 0) break;
-      // une constante d'une ligne — DES SA PROPRE LIGNE (04.11, `einzeilerGrenze`) :
-      // a `j > i`, la ligne de la declaration n'etait jamais lue, et la
-      // fenetre empruntait le corps de la porte suivante (verts herites).
-      if (!begonnen && /;\s*$/.test(nz[j]) && j >= i) break;
+      if (!begonnen && /;\s*$/.test(nz[j]) && j >= i) break;   // une constante d'une ligne — 04.11.2026 · AUD-GATE-SWEEP (`einzeilerEigen`, voir KRITERIEN) : `j > i` la laissait courir 220 lignes dans le corps du VOISIN
     }
-    if (bis > i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
+    if (bis >= i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
   }
   return raus;
 }
@@ -1644,7 +1641,7 @@ export function kontrollenVon(tor) {
       // rien du premier clic — il qualifie l'absence. On le retire avant de
       // juger : reste `if (roh == null)`, une garde d'absence. Mesure : les
       // trois portes de `lehren` citaient cette ligne comme preuve ⑦ ; elles
-      // citent desormais leur vraie garde (`if (schon) return`,
+      // citent desormais leur vraie garde (`if (da) return`,
       // `schon_geschlossen`, `nicht_geschlossen`).
       const c = korpus[j].code.replace(/\s*&&\s*!\s*frischGelesen\s*\([^()]*\)/g, "");
       if (!/\bif\s*\(/.test(c)) continue;
@@ -2968,27 +2965,28 @@ export const KRITERIEN = JSON.stringify({
     //    entre dans selbstUmkehr (R2), une porte qui re-decide se defait
     //    d'elle-meme, comme la Schuldfrage.
     "rueckwegGrenze",
-    //  · `einzeilerGrenze` (04.11, audit d'integration) — une constante
-    //    d'une ligne (`const f = (x) => …;`) n'emprunte plus le corps de ce
-    //    qui la suit : `hilfsFunktionen` arretait la ligne seule a `j > i`,
-    //    jamais sur la ligne de la declaration elle-meme, et la fenetre de
-    //    220 lignes courait jusqu'a la premiere accolade fermee — l'objet
-    //    repository voisin y tombait. Mesure : ONZE verts herites retires
-    //    (`projekteRepository.anlegen` et `.nachtragErfassen` tenaient leur
-    //    NOTIFICATION de la cloche de varianteAnnehmen, via
-    //    `frischGeschrieben`), dont TROIS vrais rouges, corriges dans le code
-    //    le meme jour : `nachfassen` ⑦ (la garde comparait la milliseconde),
-    //    `lehreSchreiben` ⑧ (la recherche par l'adresse vivait derriere
-    //    `findeL`), `aktenRepository.setzen` ⑦ (le second clic reecrivait et
-    //    rejournalisait le registre). Les huit autres deviennent `ohne`
-    //    (G0, N0, I0) : sans objet, et non une surveillance qui tombe.
-    "einzeilerGrenze",
-    //  · `frischeLesung` (04.11, meme jour) — ⑦ retire `&& !frischGelesen(…)`
-    //    d'une condition avant de la juger : la garde de la lecture tombee
-    //    (S061-5) est une garde d'ABSENCE, pas une garde de second clic.
-    //    Mesure : trois preuves ⑦ fausses (lehreSchreiben, lehreSchliessen,
-    //    lehreWiederoeffnen, toutes a « speicher_stumm ») remplacees par la
-    //    vraie garde de chaque porte ; aucun vert perdu.
+    //  · `einzeilerEigen` (04.11.2026, Business-Audit, AUD-GATE-SWEEP) — une
+    //    fonction d'appui d'UNE ligne s'arrete a sa ligne (`hilfsFunktionen`,
+    //    `j >= i`) au lieu d'emprunter le corps de la fonction qui la suit :
+    //    `j > i` laissait `const laden = async () => …;` courir sur les 220
+    //    lignes suivantes et preter a la porte la cloche de `varianteAnnehmen`,
+    //    le motif de `lehreSchliessen`, le compteur d'`akteZaehlerSchreiben`.
+    //    Elle COMPTE pour une ligne (`bis >= i`) : son texte est sa definition
+    //    entiere (`findeL = (l, id) => l.find(…)`, `laden = () => sGet(…)`).
+    //    Mesure contre le registre ee62f61fb : TROIS vrais rouges reveles et
+    //    corriges dans le code (nachfassen D1, aktenRepository.setzen D1 ;
+    //    lehreSchreiben I1 n'en etait un que si la ligne unique ne comptait
+    //    pas — `findeL` la porte), puis SEPT verts herites retires, tous
+    //    devenus `ohne` : MISSING REASON x5, NOTIFICATION x1, IDEMPOTENCE x1
+    //    (DOUBLE CLICK d'akten et de nachfassen : verts sur leur PROPRE garde).
+    //    Registre : 714 portes, verts 4432, rouges 14, ohne 3408.
+    "einzeilerEigen",
+    //  · `frischeLesung` (04.11) — ⑦ retire `&& !frischGelesen(…)` d'une
+    //    condition avant de la juger : la garde de la lecture tombee (S061-5)
+    //    est une garde d'ABSENCE, pas une garde de second clic. Mesure : trois
+    //    preuves ⑦ fausses (lehreSchreiben, lehreSchliessen, lehreWiederoeffnen,
+    //    toutes a « speicher_stumm ») remplacees par la vraie garde de chaque
+    //    porte ; aucun vert perdu, aucune autre cellule ne bouge.
     "frischeLesung"],
 });
 

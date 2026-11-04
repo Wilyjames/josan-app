@@ -21,6 +21,9 @@ describe("AUD-D18-003 · le groupe LN de « Verbunden » est lu sur l'Akte", () 
     expect(JSON.stringify(mit)).not.toContain("quelle_fehlt");
   });
   it("AkteAnsicht passe lnState à la welt de Verbunden", () => {
-    expect(SRC).toMatch(/w\.lnState = lnQ\.data/);
+    // AUD-D18-003 (lot C, 04.11.2026) : le monde du volet est construit par akteVerbundenWelt (fonction pure) ; AkteAnsicht lui passe lnQ.data et la fonction le pose sur la welt.
+    expect(SRC).toMatch(/akteVerbundenWelt\(\{[\s\S]*?lnState:\s*lnQ\.data/);
+    const WELT = readFileSync(new URL("../../modules/projekte/akteVerbundenWelt.js", import.meta.url), "utf8");
+    expect(WELT).toMatch(/w\.lnState = lnState/);
   });
 });

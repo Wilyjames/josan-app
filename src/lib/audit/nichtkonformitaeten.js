@@ -53,7 +53,7 @@
 import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { clean } from "../format.js";
+import { clean, gleicherName } from "../format.js";
 import { berlinTag } from "../dates.js";
 import { DROLE_LABEL, darfSchreiben } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -805,16 +805,16 @@ const _nkRoh = {
       if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
       if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
       if (m.gemeldetAm) return { refus: nkRefus("schon_gemeldet").refus };
-      return {
+      const stellvertretend = !!(txt(m.verantwortlich) && person && !gleicherName(person, m.verantwortlich)); return { // AUD-D15-007 — déclaré pour autrui : le fait se nomme (signaler, pas imposer)
         neu: {
           ...n,
           massnahmen: liste(n.massnahmen).map((x) => (x.id === mid
-            ? { ...x, gemeldetAm: am, gemeldetVon: person, gemeldetText: txt(text) || null } : x)),
+            ? { ...x, gemeldetAm: am, gemeldetVon: person, gemeldetText: txt(text) || null, gemeldetStellvertretend: stellvertretend } : x)),
         },
         spur: {
           aktion: "nichtkonformitaet_korrektur_gemeldet",
-          vorher: "offen", nachher: "Korrektur gemeldet, Wirksamkeit noch nicht geprüft",
-          details: { massnahme: mid },
+          vorher: "offen", nachher: stellvertretend ? `Korrektur gemeldet (stellvertretend für ${txt(m.verantwortlich)}), Wirksamkeit noch nicht geprüft` : "Korrektur gemeldet, Wirksamkeit noch nicht geprüft",
+          details: { massnahme: mid, stellvertretend, verantwortlich: txt(m.verantwortlich) || null },
         },
         art: "korrektur_gemeldet", rolleDesAktes: rolle,
         // ------------------------------------------------------------

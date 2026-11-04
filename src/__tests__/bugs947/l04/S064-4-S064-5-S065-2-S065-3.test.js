@@ -65,11 +65,11 @@ import { describe, it, expect } from "vitest";
 import { euro, parseHM, rund2 } from "../../../lib/format.js";
 
 describe("BUGS-947 L04 · S064-4 / S065-3 · REFUS — `euro` est fixe au caractere", () => {
-  it("① le montant est juste ; seul le separateur de milliers manque", () => {
-    expect(euro(1750), "ce que quatre bancs epinglent").toBe("1750,00 €");
-    expect(euro(1234.5)).toBe("1234,50 €");
-    expect(euro(1599.75)).toBe("1599,75 €");
-    expect(euro(1200), "celui-la est ECRIT AU JOURNAL, pas affiche").toBe("1200,00 €");
+  it("① le montant est juste, et depuis AUD-D17-301 (04.11.2026) le separateur de milliers est la", () => {
+    expect(euro(1750), "ce que quatre bancs epinglent").toBe("1.750,00 €");
+    expect(euro(1234.5)).toBe("1.234,50 €");
+    expect(euro(1599.75)).toBe("1.599,75 €");
+    expect(euro(1200), "celui-la est ECRIT AU JOURNAL, pas affiche").toBe("1.200,00 €");
   });
 
   it("② et ce que la maison promet par ailleurs tient : zero, vide et negatif", () => {
@@ -112,3 +112,8 @@ describe("BUGS-947 L04 · S065-2 · REFUS — `rund2` est l arrondi de tout l ar
     expect(rund2(null), "et `null` ne devient pas un montant").toBe(0);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

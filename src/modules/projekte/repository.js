@@ -155,20 +155,10 @@ export const aktenRepository = {
   async setzen(register, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
     const wer = aktenRolle(drole);
     if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw aktenRechtFehlt(wer);
-    const { alt, neu, schon } = await sSeriell(AKTEN_KEY, async () => {
-      const vorher = await sGet(AKTEN_KEY, null); const bleibt = new Set(normAktenRegister(register).eintraege.map((e) => e.nummer)), weg = normAktenRegister(vorher).eintraege.map((e) => e.nummer).filter((n) => n && !bleibt.has(n));   // EXT-19 · 3.5.4 (Listen-Wache) : les dossiers que le registre ENTIER retire s'annoncent (geste) ; aucune autre perte ne passe
-      // 04.11.2026 — LE SECOND CLIC TROUVE LE REGISTRE DÉJÀ POSÉ. Relu dans la
-      // file : mêmes entrées, et aucun compteur « akte|… » qui monterait. Rien
-      // ne s'écrit et rien ne se journalise — la sœur `punktGeprueft` fait de
-      // même : deux clics qui se croisent ne font pas deux lignes de journal.
-      const da = aktenRegisterAus(vorher, await sGet(DOKUMENTATIONEN_KEY, null));
-      const soll = aktenRegisterAus(register, { zaehler: normAktenRegister(register).zaehler });
-      const gleich = JSON.stringify(soll.eintraege) === JSON.stringify(da.eintraege)
-        && Object.entries(soll.zaehler).every(([k, v]) => (Number(v) || 0) <= (Number(da.zaehler[k]) || 0));
-      if (gleich) return { schon: true, alt: vorher, neu: da };
-      return { schon: false, alt: vorher, neu: await aktenRegisterSchreiben(register, weg.length ? { entfernen: weg, grund: clean(grund) || null } : undefined) };
-    });
-    if (schon) return neu;
+    const { alt, neu, unveraendert } = await sSeriell(AKTEN_KEY, async () => { const vorher = await sGet(AKTEN_KEY, null);
+      const stand = aktenRegisterAus(vorher, await sGet(DOKUMENTATIONEN_KEY, null)), soll = normAktenRegister(register);   // 04.11.2026 · AUD-GATE-SWEEP — LE SECOND CLIC NE RÉÉCRIT PLUS LE REGISTRE : le vert DOUBLE CLICK était HÉRITÉ (akteZaehlerSchreiben, l.102) ; mêmes entrées et aucun compteur qui monte → rien ne s'écrit, rien ne se journalise
+      if (JSON.stringify(stand.eintraege) === JSON.stringify(soll.eintraege) && Object.entries(soll.zaehler).every(([k, v]) => (Number(v) || 0) <= (Number(stand.zaehler[k]) || 0))) return { alt: vorher, neu: stand, unveraendert: true };
+      const bleibt = new Set(normAktenRegister(register).eintraege.map((e) => e.nummer)), weg = normAktenRegister(vorher).eintraege.map((e) => e.nummer).filter((n) => n && !bleibt.has(n)); return { alt: vorher, neu: await aktenRegisterSchreiben(register, weg.length ? { entfernen: weg, grund: clean(grund) || null } : undefined) }; }); if (unveraendert) return neu;   // EXT-19 · 3.5.4 (Listen-Wache) : les dossiers que le registre ENTIER retire s'annoncent (geste) ; aucune autre perte ne passe
     await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
       grund: clean(grund), vorher: String(zaehlEintraege(alt)), nachher: String(neu.eintraege.length) });
     try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }

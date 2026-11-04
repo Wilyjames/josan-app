@@ -1,15 +1,17 @@
 // ============================================================
-//  04.11.2026 — `einzeilerGrenze` : LES TROIS VRAIS ROUGES, MESURÉS AU GESTE.
+//  04.11.2026 — LES TROIS PORTES DU CORRECTIF `einzeilerEigen`, JOUÉES AU GESTE.
 //
 //  `hilfsFunktionen` (scripts/v10/gardes/gate-sweep.mjs) prêtait à une
-//  constante d'une ligne le corps de la porte suivante (`j > i` au lieu de
-//  `j >= i`). La borne corrigée a retiré onze verts hérités ; trois étaient
-//  de vrais trous, corrigés dans le code. Ce banc les joue pour de vrai :
-//   · nachfassen ⑦ — deux clics à quelques millisecondes : une seule relance,
-//     le second rend `wiederholung` et ne sonne pas ;
+//  constante d'une ligne le corps de la porte suivante. La borne corrigée
+//  (AUD-GATE-SWEEP) a fait tomber des verts hérités ; ce banc joue pour de
+//  vrai le second clic des trois portes concernées, au même endroit :
+//   · nachfassen ⑦ — deux clics à quelques millisecondes (sans `jetzt`, comme
+//     les écrans) : une seule relance, le second rend `wiederholung` et ne
+//     sonne pas (fenêtre NACHFASS_DOPPELKLICK_MS) ;
 //   · lehreSchreiben ⑧ — la même leçon deux fois : une seule au magasin ;
 //   · aktenRepository.setzen ⑦ — le même registre deux fois : une seule
-//     ligne de journal, aucune seconde écriture.
+//     ligne de journal, aucune seconde écriture ; un registre qui change
+//     s'écrit toujours.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
@@ -31,11 +33,11 @@ beforeEach(() => {
 afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); setDemo(false); });
 
 describe("einzeilerGrenze · le second clic, joué", () => {
-  it("nachfassen ⑦ : deux clics le même jour (sans `jetzt`, comme les écrans) = une relance, une cloche", async () => {
+  it("nachfassen ⑦ : deux clics coup sur coup (sans `jetzt`, comme les écrans) = une relance, une cloche", async () => {
     setVerlaufAkteur({ name: "Gerda Muster", rolle: "Qualitätsmanagement", drole: "qm" });
     const r1 = await nachfassenRepository.nachfassen({ art: "tankanfrage", refId: "T-EZ", werkstunden: 50 });
     expect(await nachfassGlockeLaeuten(r1)).toBe(true);
-    await new Promise((ok) => setTimeout(ok, 5));      // une autre milliseconde : l'ancienne garde laissait passer
+    await new Promise((ok) => setTimeout(ok, 5));      // une autre milliseconde : la garde à l'égalité exacte laissait passer
     const r2 = await nachfassenRepository.nachfassen({ art: "tankanfrage", refId: "T-EZ", werkstunden: 50 });
     expect(r2.wiederholung, "le second clic est reconnu").toBe(true);
     expect(await nachfassGlockeLaeuten(r2), "il ne sonne pas").toBe(false);

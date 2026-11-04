@@ -241,8 +241,8 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     //  ICI, dans la commande, et pas seulement dans le formulaire : un
     //  garde-fou que l'écran est seul à tenir n'en est pas un (S-098).
     // ============================================================
-    if (status === "abgelehnt" && !String(notiz || "").trim())
-      return "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
+    if ((status === "abgelehnt" || status === "storniert") && !String(notiz || "").trim())   // AUD-D14-005 (04.11.2026) : un storno porte son motif, comme un refus
+      return status === "storniert" ? "Eine Stornierung braucht ihren Grund — er steht im Verlauf des Nachtrags" : "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
     return nachtragUebergangFehler(nachtrag.status, status,
       { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) });
   },
