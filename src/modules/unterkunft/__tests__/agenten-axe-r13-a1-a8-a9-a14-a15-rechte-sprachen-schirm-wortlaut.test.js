@@ -171,7 +171,7 @@ describe("R13 · A9 — ce que la carte imprime vraiment", () => {
       { maId: "P-R13-MA-1", name: "P-R13-Bewohner", von: "2026-01-01", bis: "" }, AKTEUR);
     const html = await schirmHaeuser("verwaltung");
     expect(html).toContain("P-R13-A9-KARTE");
-    expect(html).toContain("1300,00 €");                         // 1234,50 + 65,50, virgule DE
+    expect(html).toContain("1.300,00 €");                         // 1234,50 + 65,50, virgule DE
     expect(html).not.toContain(u.id);                            // n328 : pas d'identifiant a l'ecran
     // Un montant ne s'imprime jamais en notation brute.
     expect(html).not.toMatch(/1300\.0*\s*€/);
@@ -404,3 +404,8 @@ describe("R13 · T-frontieres — chaque frontiere nommee, prouvee des DEUX cote
     expect(belegungAm(h, "2026-09-14")).toHaveLength(1);         // la veille reste
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

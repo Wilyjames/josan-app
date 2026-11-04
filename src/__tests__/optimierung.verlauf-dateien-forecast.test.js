@@ -196,8 +196,8 @@ describe("§9.4 — le Forecast sépare l'acquis de l'espoir", () => {
     expect(f.kostenGesamtCt).toBe(6000000);
     expect(f.margeSicherCt).toBe(1000000);
     expect(f.margeMoeglichCt).toBe(2500000);
-    expect(f.text).toContain("10000,00 € Marge gesichert");
-    expect(f.text).toContain("bis 25000,00 €");
+    expect(f.text).toContain("10.000,00 € Marge gesichert");
+    expect(f.text).toContain("bis 25.000,00 €");
   });
   it("UN NACHTRAG NON ACCORDÉ N'EST PAS DE LA RECETTE", () => {
     const f = forecast({ erloesGesichertCt: 100000, nachtraege: [
@@ -213,7 +213,7 @@ describe("§9.4 — le Forecast sépare l'acquis de l'espoir", () => {
     const f = forecast({ budgetCt: 500000, istKostenCt: 600000 });
     expect(f.ueberBudget).toBe(true);
     expect(f.budgetQuote).toBe(120);
-    expect(f.text).toContain("Budget um 1000,00 € überschritten");
+    expect(f.text).toContain("Budget um 1.000,00 € überschritten");
   });
   it("sans budget, on ne juge pas d'un dépassement", () => {
     const f = forecast({ istKostenCt: 600000 });
@@ -225,3 +225,8 @@ describe("§9.4 — le Forecast sépare l'acquis de l'espoir", () => {
     expect(forecast({}).hinweis).toBe("");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

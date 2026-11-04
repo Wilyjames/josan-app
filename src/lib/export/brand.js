@@ -13,7 +13,7 @@
 import { LOGO, LOGO_GOLD } from "../logo.js";
 
 import { activeLocale } from "../../i18n.js";
-import { heuteIso } from "../dates.js";
+import { heuteIso } from "../dates.js"; import { dateiSicher } from "../format.js";
 export { LOGO, LOGO_GOLD };
 
 // ---------- Farbpalette (Hex, ohne #) — gespiegelt aus styles.js C.* ----------
@@ -93,7 +93,7 @@ export function exJetzt() {
 /** Standard-Dateiname: Josan_<Bereich>_<ISO-Datum>.<ext>. */
 export function dateiName(bereich, ext, suffix) {
   const iso = heuteIso();
-  const teil = [bereich, suffix].filter(Boolean).join("_").replace(/[^\w.-]+/g, "-");
+  const teil = dateiSicher([bereich, suffix].filter(Boolean).join("_"));   // AUD-D18-001 : ä/ö/ü/ß translittérés
   return `Josan_${teil}_${iso}.${ext}`;
 }
 
@@ -145,8 +145,8 @@ export const LOHN_PORTEN = ["monat", "grundlage", "buero", "gesamt"]; export con
  *  `erstellt` (« YYYY-MM-DD ») est OBLIGATOIRE pour la porte `gesamt` — un
  *  fichier qui se dit daté sans date serait le nom du n°241 rejoué. */
 export function lohnDateiname(art, porte, monat, erstellt = null) {
-  const m = String(monat || "").replace(/[^\w.-]+/g, "-");
-  const a = String(art || "").replace(/[^\w.-]+/g, "-");
+  const m = dateiSicher(monat || "");
+  const a = dateiSicher(art || "");   // AUD-D18-001 : « Hans-Mueller », jamais « Hans-M-ller »
   switch (porte) {
     case "monat":     return `Josan_${a}_${m}.csv`;
     case "grundlage": return `Josan_${a}-Grundlage_${m}.csv`;

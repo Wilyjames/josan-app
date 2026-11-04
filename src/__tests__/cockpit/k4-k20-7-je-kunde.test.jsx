@@ -172,8 +172,8 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     const iM = teil.indexOf(">Muster AG<");
     expect(iM).toBeGreaterThan(-1);
     const zeileM = teil.slice(iM, teil.indexOf("</tr>", iM));
-    expect(zeileM).toContain("3000,30 €");
-    expect(zeileM).toContain("1486,27 €");
+    expect(zeileM).toContain("3.000,30 €");
+    expect(zeileM).toContain("1.486,27 €");
     expect(teil).toContain(">ohne Kunde<");
     // Gewinn-Sortierung : Defizit zuerst.
     const reihe = (h) => ["Beispiel GmbH", "ohne Kunde", "Muster AG", "Alpha Bau"]
@@ -276,8 +276,8 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     expect(zelle(zMuster, "Lohn"), "unbekannt, nicht null — und sagt warum (Inhaber C4)").toBe(LOHN_NICHT_SICHTBAR);
     expect(zelle(zMuster, "Lohn")).not.toContain("€");
     expect(zelle(zMuster, "Kosten"), "die Kosten sagen, dass etwas fehlt").toContain("*");
-    expect(zelle(zMuster, "Kosten")).toContain("1514,03 €");
-    expect(zelle(zMuster, "Erlös"), "der Erlös bleibt, er hängt nicht am Lohn").toBe("3000,30 €");
+    expect(zelle(zMuster, "Kosten")).toContain("1.514,03 €");
+    expect(zelle(zMuster, "Erlös"), "der Erlös bleibt, er hängt nicht am Lohn").toBe("3.000,30 €");
     //  Auch « ohne Kunde » schweigt — die Regel gilt für jede Zeile.
     expect(zelle(zeileVon(stumm, "ohne Kunde"), "Lohn")).toBe(LOHN_NICHT_SICHTBAR);
     //  Und der Schirm sagt WARUM, einmal und groß.
@@ -285,12 +285,12 @@ describe("K20.7 · Auswertung nach Kunde", () => {
 
     //  (2) EIN AGGREGAT GELESEN : der Wert ist da, also steht er da.
     const ausAgregat = rendern(ctxMit({ lohnDatenFehlen: true, ausAgregat: true }));
-    expect(zelle(zeileVon(ausAgregat, "Muster AG"), "Lohn"), "aus dem Aggregat gelesen").toBe("1300,30 €");
+    expect(zelle(zeileVon(ausAgregat, "Muster AG"), "Lohn"), "aus dem Aggregat gelesen").toBe("1.300,30 €");
     expect(zelle(zeileVon(ausAgregat, "Muster AG"), "Kosten")).not.toContain("*");
 
     //  (3) SELBST GERECHNET : nichts zu sagen.
     const selbst = rendern(ctxMit({ lohnDatenFehlen: false, ausAgregat: false }));
-    expect(zelle(zeileVon(selbst, "Muster AG"), "Lohn")).toBe("1300,30 €");
+    expect(zelle(zeileVon(selbst, "Muster AG"), "Lohn")).toBe("1.300,30 €");
     expect(zelle(zeileVon(selbst, "Muster AG"), "Kosten")).not.toContain("*");
     expect(selbst, "kein Hinweis, wenn nichts fehlt").not.toContain('data-testid="renta-ohne-lohn"');
 
@@ -300,3 +300,8 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     expect(zelle(jeBaustelle, "Lohn"), "auch je Baustelle dasselbe Wort").toBe(zelle(zMuster, "Lohn"));
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

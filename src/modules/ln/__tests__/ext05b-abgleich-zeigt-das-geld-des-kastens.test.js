@@ -119,7 +119,7 @@ describe("⑥ die Zeile am Schirm", () => {
     const { erloesZeile } = await import("../rechnung.js");
     const e = zeile("Mannheim Hbf");
     expect(erloesZeile(e.erloes, e.rechnr)).toBe(
-      "Erlös dieses Kastens (Woche): 1300,30 € — RE-1 800,10 € · RE-2 500,20 € (weitere Rechnung) · Gutschrift GS-1 mindert RE-1 um 200,00 €");
+      "Erlös dieses Kastens (Woche): 1.300,30 € — RE-1 800,10 € · RE-2 500,20 € (weitere Rechnung) · Gutschrift GS-1 mindert RE-1 um 200,00 €");
     expect(erloesZeile({ betrag: 5, quellen: [{ nr: "RE-9", betrag: 5 }], weitere: [], gutschriften: [] }, "RE-9")).toBe("");
   });
 
@@ -130,3 +130,8 @@ describe("⑥ die Zeile am Schirm", () => {
     expect(jsx).toMatch(/e\.erloes\.quellen\.map/);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

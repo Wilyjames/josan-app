@@ -370,7 +370,7 @@ describe("F2 · UNIT — la recette écrite du concept, mot pour mot", () => {
     // le retour à la fin » : le logement garde UN aller-retour (2 × 400 km ×
     // 0,30 € = 240 €). L'ancienne formule l'oubliait et flattait l'Unterkunft.
     expect(d.anAbreise.betrag).toBe(240);
-    expect(d.ersparnis.formel).toContain("1200,00 € Fahrten − (315,00 € Unterkunft + 240,00 € Hin- und Rückfahrt) = 645,00 €");
+    expect(d.ersparnis.formel).toContain("1.200,00 € Fahrten − (315,00 € Unterkunft + 240,00 € Hin- und Rückfahrt) = 645,00 €");
     expect(d.ersparnis.ersparnisEuro).toBe(645);
     expect(d.dringlichkeit.entscheidenBis).toBe("2026-10-02");
   });
@@ -607,3 +607,8 @@ describe("F2 · KETTE — les paramètres de la clause 224 se règlent par leur 
       .toBe("kein_deckel");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

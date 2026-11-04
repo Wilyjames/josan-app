@@ -104,7 +104,7 @@ describe("§9.3 — repérer ce qui a été fait au-delà du convenu", () => {
     expect(u.genehmigtCt).toBe(300000);
     expect(u.offenCt, "le refusé ne compte nulle part").toBe(300000);
     expect(u.liegenGeblieben[0].id, "erfasst depuis 38 jours").toBe("c");
-    expect(u.text).toContain("3000,00 € genehmigt");
+    expect(u.text).toContain("3.000,00 € genehmigt");
   });
 });
 
@@ -138,7 +138,7 @@ describe("§11.1 — dix cloches deviennent une phrase", () => {
     const p = meldungPrioritaet({ betragCt: 120000, schichtInStunden: 6, blockiert: true,
       faelligAm: "2026-08-05", createdAt: "2026-07-20" }, { heute: "2026-08-08" });
     expect(p.stufe).toBe("kritisch");
-    expect(p.gruende.join(" ")).toContain("1200,00 €");
+    expect(p.gruende.join(" ")).toContain("1.200,00 €");
     expect(p.gruende.join(" ")).toContain("Schicht in 6 h");
     expect(p.gruende.join(" ")).toContain("blockiert");
     expect(p.gruende.join(" ")).toContain("überfällig");
@@ -272,7 +272,7 @@ describe("§13.2 — les auto-contrôles, et la ligne technique/métier", () => 
     const d = diagnose({ kosten: [{ id: "k1", betragCt: 120000, baustelle: "" }] });
     const b = d.befunde.find((x) => x.pruefung === "kosten_ohne_zuordnung");
     expect(b.reparatur).toBe("fachlich");
-    expect(b.text).toContain("1200,00 €");
+    expect(b.text).toContain("1.200,00 €");
     expect(d.brauchtEntscheidung).toHaveLength(1);
   });
   it("le même homme à deux endroits à la même heure", () => {
@@ -340,3 +340,8 @@ describe("§13.2 — les auto-contrôles, et la ligne technique/métier", () => 
     expect(p.text).toContain("1 technisch reparierbar");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.
