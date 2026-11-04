@@ -490,7 +490,7 @@ export const PLAN_TABELLEN_REFUS = Object.freeze({
   kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Beim nächsten Speichern wird zusammengeführt.",
   struktur_geaendert: "Die Woche wurde gerade umgebaut (Kasten hinzugefügt, entfernt oder verschoben). Beim nächsten Speichern wird zusammengeführt.",
   erst_lesen: "Die Woche muss zuerst neu geladen werden.",
-  woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",
+  woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",  spalten_recht: "Keine Berechtigung für diese Spalte des Wochenplans — nur die eigene Spalte (plan_spalten_rechte). Die Woche wurde nicht übernommen.",   // 04.11.2026 · AUD-BACK-G6-002 (Lot B, 20261104120000) : la RPC refuse au rôle « une colonne » un champ hors de sa famille ; « Keine Berechtigung » → istRechtRefus, pas de rejeu
 });
 
 /** 14.10.2026 · URGENCE — LE MITARBEITER N'AVAIT PLUS AUCUNE SCHICHT.

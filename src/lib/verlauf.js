@@ -26,7 +26,7 @@
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
-import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
 import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
@@ -1713,3 +1713,24 @@ function archivOhneVollLesung(e) {
 }
 /** Banc : la porte comme au premier appel. */
 export function _torPauseFuerBank() { torGefallenAm = 0; }
+
+/** 04.11.2026 · AUD-D08-421 (Lot B) — LA FENÊTRE VIVE, CIBLÉE : les entrées
+ *  que `verlaufListe()` rendrait, filtrées sur `aktionen` ou `ids` (même
+ *  filtre que `verlaufArchivGezielt`). En 'tables', une requête
+ *  (`verlauf_gezielt`, voir verlaufTabelle.js) au lieu de feuilleter toute la
+ *  fenêtre ; ailleurs, la lecture d'hier filtrée. Tableau, jamais null ; une
+ *  lecture incomplète le dit (`unvollstaendig`). */
+export async function verlaufListeGezielt({ aktionen = [], ids = [] } = {}) {
+  const akt = new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String));
+  const idSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+  if (!akt.size && !idSet.size) return [];
+  const passt = (e) => !!e && (akt.has(e.aktion) || (e.id != null && idSet.has(String(e.id))));
+  if (verlaufModus() !== "tables") { const alle = await verlaufListe(); return verlaufMarkiert((alle || []).filter(passt), !!(alle && alle.unvollstaendig)); }
+  try {
+    const { eintraege, abgeschnitten } = await tabelleGezielt({ aktionen: [...akt], ids: [...idSet], von: liveGrenze() });
+    return verlaufMarkiert(eintraege, abgeschnitten);
+  } catch (e) {
+    console.warn("[verlauf] table du journal non lue (ciblée) — Quelle fehlt", e);
+    return verlaufMarkiert([], true);
+  }
+}
