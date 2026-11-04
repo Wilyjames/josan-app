@@ -228,7 +228,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
       std[m.id] = {};
       const reihe = nachweisReihe({ name: ma.name, sd: W.sd, einsaetze: W.einsaetze, maId: m.id, monate: MONATE, ist: W.ist, merk: W.merk,
-        kategorienVon: (monat) => kategorienAusDaten({ monat, ma, antraege: W.antraege, schulungen: W.schulungen, buero: W.buero, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage }) });
+        kategorienVon: (monat) => kategorienAusDaten({ monat, ma, antraege: W.antraege, schulungen: W.schulungen, buero: W.buero, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage, sd: W.sd }) });
       for (const n of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[n.kopf.monat].rows.find((x) => x.maId === m.id);
         std[m.id][n.kopf.monat] = E2(n.lohnkosten.stdUndZulagen);

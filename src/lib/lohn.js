@@ -206,7 +206,7 @@ function osterSonntagUtc(jahr){
 /** Les neuf jours feries nationaux allemands d une annee, en « AAAA-MM-JJ ».
  *  Le tableau de `ZUSCHLAG_DEF.feiertage` pour 2026 en sort a l identique —
  *  c est la verification que porte le banc. */
-export function deutscheFeiertage(jahr){
+export function deutscheFeiertage(jahr,sd){   // `sd` : der Stichtag des Abgleichs (Fronleichnam) aus den Stammdaten — ohne sd der Standard
   const j=Number(jahr);
   if(!Number.isInteger(j)||j<1900||j>2200)return[];
   const TAG=86400000,o=osterSonntagUtc(j);
@@ -218,7 +218,7 @@ export function deutscheFeiertage(jahr){
     iso(Date.UTC(j,4,1)),      // Tag der Arbeit
     iso(o+39*TAG),             // Christi Himmelfahrt
     iso(o+50*TAG),             // Pfingstmontag
-    ...(iso(o+60*TAG)>=lnAbgleichStandard()?[iso(o+60*TAG)]:[]),   // Fronleichnam (Hessen) — LN-ABGLEICH 04.11.2026 : in den Lohnnachweisen ein Feiertag ; ab dem Stichtag (2026 lag er davor : die Liste 2026 bleibt)
+    ...(iso(o+60*TAG)>=lnAbgleichAb(sd)?[iso(o+60*TAG)]:[]),   // Fronleichnam (Hessen) — LN-ABGLEICH 04.11.2026 : in den Lohnnachweisen ein Feiertag ; ab dem Stichtag (2026 lag er davor : die Liste 2026 bleibt). Der Stichtag der STAMMDATEN (sd.lnAbgleichAb, « aus » = nie), nicht nur der globale Standard
     iso(Date.UTC(j,9,3)),      // Tag der Deutschen Einheit
     iso(Date.UTC(j,11,25)),    // 1. Weihnachtstag
     iso(Date.UTC(j,11,26)),    // 2. Weihnachtstag
@@ -226,12 +226,12 @@ export function deutscheFeiertage(jahr){
 }
 /** Les jours feries a retenir pour UNE annee : ceux que la maison a ecrits
  *  quand elle en a ecrit, le calcul sinon. */
-export function feiertageFuerJahr(liste,jahr){
+export function feiertageFuerJahr(liste,jahr,sd){
   const j=Number(jahr);
   const eigene=(Array.isArray(liste)?liste:[]).map(x=>String(x==null?"":x).trim()).filter(Boolean);
   if(!Number.isInteger(j))return eigene;
   const praefix=`${String(j).padStart(4,"0")}-`;
-  return eigene.some(x=>x.startsWith(praefix))?eigene:eigene.concat(deutscheFeiertage(j));
+  return eigene.some(x=>x.startsWith(praefix))?eigene:eigene.concat(deutscheFeiertage(j,sd));
 }
 // ============================================================
 //  05.09.2026 · DÉCISION 3 (les 26 du matin) — UNE RÈGLE DE ZUSCHLAG PORTE
@@ -687,7 +687,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // S073-3 : les jours feries de l ANNEE DE LA SCHICHT, pas d un tableau
   // arrete a 2026.
   // R3.3 : une Schicht du 31.12 vit aussi le 01.01 — l annee SUIVANTE compte.
-  const fey=new Set([...feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null),...(base?feiertageFuerJahr(Z.feiertage,base.getFullYear()+1):[])]);
+  const fey=new Set([...feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null,sd),...(base?feiertageFuerJahr(Z.feiertage,base.getFullYear()+1,sd):[])]);
   const res=[];const gel=gelebteMinuten(base,a,b0,brut);const ratio=Math.min(1,e.net/(gel.length||brut));
   // 04.11.2026 · LN-ABGLEICH (Entscheid 4) : in den Lohnnachweisen der Firma geht die GANZE Pause vom
   // Nacht-, Sonntags- bzw. Feiertagsteil ab (22:00–06:00, 45 min Pause → NZ 23–06 = 7 h − 0,75 = 6,25 h),

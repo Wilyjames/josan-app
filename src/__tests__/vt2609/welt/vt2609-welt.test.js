@@ -350,7 +350,7 @@ describe("§3 E · trente Nachweise, delta 0,00", () => {
     for (const m of DATENSATZ.mitarbeiter) {
       const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
       const reihe = nachweisReihe({ name: ma.name, sd: W.sd, einsaetze: W.einsaetze, maId: m.id, monate: MONATE, ist: W.ist, merk: W.merk,
-        kategorienVon: (monat) => kategorienAusDaten({ monat, ma, antraege: W.antraege, schulungen: W.schulungen, buero: W.buero, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage }) });
+        kategorienVon: (monat) => kategorienAusDaten({ monat, ma, antraege: W.antraege, schulungen: W.schulungen, buero: W.buero, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage, sd: W.sd }) });
       for (const d of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[d.kopf.monat].rows.find((x) => x.maId === m.id);
         expect(E2(d.lohnkosten.stdUndZulagen), `${m.testRolle} ${d.kopf.monat}`).toBe(ORAKEL.nachweis.stdUndZulagen[m.id][d.kopf.monat]);

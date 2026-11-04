@@ -108,7 +108,7 @@ export async function lohnMonat(W, monat) {
     const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
     kats.set(ma.name, kategorienAusDaten({ monat, ma, antraege: W.antraege,
       schulungen: W.schulungen, einsaetze: W.einsaetze,
-      feiertage: W.sd.zuschlaege.feiertage }));
+      feiertage: W.sd.zuschlaege.feiertage, sd: W.sd }));   // 04.11.2026 · LN-ABGLEICH : MIT den Stammdaten der Welt (lnAbgleichAb « aus ») — ohne sd las der Feiertag (25.12.) den Standard 01.09.2026, wie keine Tür der App
   }
   const res = berechneLohnMonat({ einsaetze: W.einsaetze, sd: W.sd, konfig: W.konfig,
     ist: W.ist, monat, kategorienJeMa: kats });
@@ -1232,7 +1232,7 @@ export async function winterGesteMessen(W) {
   const m01 = DATENSATZ.mitarbeiter[0];
   const ma01 = W.sd.mitarbeiter.find((x) => x.id === m01.id);
   const kats = (monat) => kategorienAusDaten({ monat, ma: ma01, antraege: W.antraege,
-    schulungen: W.schulungen, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage });
+    schulungen: W.schulungen, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage, sd: W.sd });
 
   const o = { _: "Ce que les moteurs répondent aux neuf gestes des sept jours d'hiver (K8). Le monde ne porte AUCUN Feiertag : la règle FZ reste active à 125 % et ne mord sur rien, ce qui est le fait du calendrier. Les jours des gestes sont hors fenêtre : aucun euro de chantier n'y entre." };
 

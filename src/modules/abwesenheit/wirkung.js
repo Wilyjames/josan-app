@@ -49,7 +49,7 @@ export function feiertageZeitraum(sd, von, bis) {
   const eigene = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   const out = new Set();
   for (let j = j0; j <= j1 && j - j0 < 5; j++)
-    for (const f of feiertageFuerJahr(eigene, j)) {
+    for (const f of feiertageFuerJahr(eigene, j, sd)) {
       const t = tag(f);
       if (t >= v && t <= b) out.add(t);
     }
