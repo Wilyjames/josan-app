@@ -650,12 +650,12 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // férié auto-généré n'en est pas une) ne meut PAS le compte — il traverse.
   const gefuehrt = zeilen.some((z) =>
     z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag")); const stdRef = !vertrag && !ohneEigenenSoll && grundsatz > 0 ? azkStandardReferenz(sd, monat) : null, azkSoll = vertrag || (stdRef ? { label: "Standard-Referenz", stunden: stdRef.sollMonat, sollQuelle: "standard-referenz" } : null);   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : sans Vertragsart mais AVEC Grundlohn, le compte calcule contre la Standard-Referenz (8 h × 5 jours, réglable : règle ÜZ, AZK-Einstellung « Standard ») au lieu de se taire ; sans Grundlohn ou au Büro (n°63), le silence d'hier
-  const azk = azkSoll && gefuehrt
+  const azkSollBekannt = !!azkSoll && Number.isFinite(+azkSoll.stunden) && +azkSoll.stunden > 0; const azk = azkSollBekannt && gefuehrt   // 04.11.2026 · AZK-AUFBAU > GEARBEITET : ohne bekanntes Soll (0, leer, keine Zahl) KEIN Aufbau — `azkMonat` machte aus Soll 0 das ganze Ist zum Aufbau, und das LN-ABGLEICH behielt es vom Lohn ein. Das Konto steht still, `ohneSoll` sagt es.
     ? azkMonat({ soll: azkSoll.stunden, ist: azkIstStunden, vormonat: azkVormonat })
     : azkSoll
     ? { soll: azkSoll.stunden, ist: azkIstStunden, vormonat: +azkVormonat || 0,
       aufbau: 0, abbau: 0, neu: +azkVormonat || 0,
-      unterdeckung: (+azkVormonat || 0) < 0, nichtGefuehrt: true }
+      unterdeckung: (+azkVormonat || 0) < 0, nichtGefuehrt: true, ...(azkSollBekannt ? {} : { ohneSoll: true }) }
     // n°63 : deux silences — « aucun contrat » vs « pas de Soll pour CE document » ; l'écran nomme la bonne cause.
     : { soll: 0, ist: azkIstStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0,
       neu: +azkVormonat || 0, unterdeckung: false,

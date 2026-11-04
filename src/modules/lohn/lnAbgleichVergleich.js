@@ -22,7 +22,7 @@
 import { normSd } from "../../lib/lohn.js";
 import { unpackWeek } from "../../lib/woche.js";
 import { lohnEinsaetzeAus, lohnMonatKonfig } from "./lohnMonatQuelle.js";
-import { berechneLohnMonat, statusMapAlle } from "./logic.js";
+import { berechneLohnMonat, statusMapAlle, zaehltMit } from "./logic.js";
 import { kategorienAusDaten } from "./nachweis.js";
 import { azkAuszahlungJeMa } from "./azkAuszahlungMonat.js";
 import { bueroLohnMonat, bueroKategorienJeMa } from "./buero.js";
@@ -50,6 +50,13 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null) {
   const vw = keys["state:verwaltung"] || {};
   const schulungen = (vw && vw.schulungen) || [];
   const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  // 04.11.2026 · AZK-AUFBAU > GEARBEITET (Befund Koordination, prod Okt. 2026 : 151 h Aufbau bei 136 h, 35,25 h bei
+  // 24,5 h). Diese Tafel läuft OHNE die Bestätigungs-Tür der App (lib/woche.js#setBestaetigungsTor, in der App gesetzt :
+  // eine unbestätigte Schicht trägt dort `wirk.zaehlt = false`). Der Lohn (berechneLohnMonat) prüft « nur bestätigt »
+  // selbst über `statusMap` ; das AZK (azkAuszahlungJeMa → nachweisMonat) und die Kategorien lasen die ROHEN Einsätze :
+  // das Ist zählte jede geplante, unbestätigte Schicht, und der « Aufbau » wurde vom Brutto der bezahlten Stunden
+  // einbehalten. Das AZK sieht hier dieselben Schichten wie der Lohn (`zaehltMit`, dieselbe Frage, dieselbe Konfig).
+  const gezaehlt = einsaetze.filter((e) => zaehltMit(e, konfig, statusMap));
   const merk = keys["state:nachweis"] || {};
   const azkKorrekturen = keys["state:azkkorrektur"] || [];
   const azkEinstellungen = keys["state:azkeinstellungen"] || [];
@@ -60,14 +67,14 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null) {
     if (katCache.has(m)) return katCache.get(m);
     const map = new Map();
     for (const ma of baustellenPersonal(sd.mitarbeiter || [])) {
-      const k = kategorienAusDaten({ monat: m, ma, antraege, schulungen, feiertage, einsaetze, sd });
+      const k = kategorienAusDaten({ monat: m, ma, antraege, schulungen, feiertage, einsaetze: gezaehlt, sd });
       if (k.length) map.set(namensSchluessel(ma.name), k);
     }
     katCache.set(m, map); return map;
   };
   const out = {}; const resJe = {}; const ausgleichJe = {};
   for (const monat of [...monate].sort()) {
-    const azk = azkAuszahlungJeMa({ monat, sd, einsaetze, kategorienJeMaFuer, ist, azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal(sd.mitarbeiter || []) });
+    const azk = azkAuszahlungJeMa({ monat, sd, einsaetze: gezaehlt, kategorienJeMaFuer, ist, azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal(sd.mitarbeiter || []) });
     const vm = monatDavor(monat), stand = standFuer && resJe[vm] ? standFuer(vm) : null;
     const aus = stand ? lohnAusgleich({ monat: vm, abschluss: stand, res: resJe[vm] }) : null;   // der Vormonat, als würde er wieder geöffnet
     if (aus) ausgleichJe[vm] = aus;
@@ -79,7 +86,7 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null) {
         grundlohn: R2(A.grund), zuschlaege: R2(A.zuschlagSum), abwesenheiten: R2(A.katBetrag), aufstockung: R2(A.mindest),
         azk: R2(A.azkAuszahlung), brutto: R2(A.brutto), vma: R2(A.vma), ausgleichAusVormonat: R2(A.ausgleich), ausgleichOffen: R2(A.ausgleichOffen) };
     }
-    const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze });
+    const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze: gezaehlt });
     const bl = bueroLohnMonat(buero, sd, monat, bkonfig, bk);
     for (const [maId, b] of Object.entries(bl || {})) {
       const ma = (sd.mitarbeiter || []).find((m) => m && m.id === maId);
