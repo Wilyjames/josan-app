@@ -656,7 +656,7 @@ export const AKTION_LABEL = {
   // (modules/dateien/lohnexport.js). DEUX codes, parce que ce sont deux faits :
   // la pièce qui entre, et celle qu'un second export du même mois et du même
   // type remplace — cette dernière passe « archiviert », jamais détruite.
-  lohn_export_abgelegt: "Lohn-Export abgelegt",
+  lohn_ausgleich_vorgemerkt: "Lohn-Ausgleich für den Folgemonat vorgemerkt", lohn_export_abgelegt: "Lohn-Export abgelegt",
   lohn_export_ersetzt: "Lohn-Export ersetzt",
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",

@@ -35,7 +35,8 @@ import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sGet } from "../../lib/storage.js";
 import { kategorienAusDaten } from "./nachweis.js";
-import { normLohnKonfig, statusMapAlle } from "./logic.js";
+import { normLohnKonfig, statusMapAlle, berechneLohnMonat } from "./logic.js";
+import { ausgleichFuer as ausgleichKette } from "./lohnAusgleich.js";
 import { useLohnKonfig, useLohnSonderfaelle } from "./hooks.js";
 import { useAzkAuszahlung } from "./useAzkAuszahlung.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
@@ -81,13 +82,29 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
  *  écrans. `kategorienJeMaFuer` et `azkAuszahlungFuer` sont des fonctions du
  *  mois (le Prüfassistent demande aussi les mois d'avant). */
 export function lohnMonatArgumente({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null,
-  kategorienJeMaFuer = null, befund = null, sonderfaelle = undefined, azkAuszahlungFuer = null } = {}) {
+  kategorienJeMaFuer = null, befund = null, sonderfaelle = undefined, azkAuszahlungFuer = null, ausgleichFuer = null } = {}) {
+  const ausgleich = typeof ausgleichFuer === "function" ? ausgleichFuer(monat) : null;   // LN-ABGLEICH : der Ausgleich eines wieder geöffneten Vormonats (lohnAusgleich.js)
   return {
     einsaetze, sd, konfig, ist, monat, statusMap,
     kategorienJeMa: typeof kategorienJeMaFuer === "function" ? kategorienJeMaFuer(monat) : null,
     befund, sonderfaelle,
     azkAuszahlungJeMa: typeof azkAuszahlungFuer === "function" ? azkAuszahlungFuer(monat) : null,
+    ...(ausgleich && ausgleich.jeMa ? { ausgleichJeMa: ausgleich.jeMa } : {}),
   };
+}
+
+/** LN-ABGLEICH 04.11.2026 (Inhaber « B ») — der Ausgleich je Monat, mit DENSELBEN Argumenten wie der Schirm :
+ *  `abschluesse` = state:monatsabschluss (alle Monate). Rend `(monat) => lohnAusgleich(...) | null` — für
+ *  `lohnMonatArgumente({ …, ausgleichFuer })` und für die Anzeige (bereits ausgezahlt · neu · Ausgleich). */
+export function lohnAusgleichBauer({ abschluesse = null, ...argumente } = {}) {
+  const jeMonat = new Map();
+  const fuer = (monat) => {
+    if (!abschluesse || !monat) return null;
+    if (!jeMonat.has(monat)) jeMonat.set(monat, ausgleichKette({ monat, abschluesse,
+      rechne: (m, ausgleichJeMa) => berechneLohnMonat({ ...lohnMonatArgumente({ ...argumente, monat: m }), ...(ausgleichJeMa ? { ausgleichJeMa } : {}) }) }));
+    return jeMonat.get(monat);
+  };
+  return fuer;
 }
 
 export const LOHN_CONFMAP_QK = ["lohn", "confmap"];

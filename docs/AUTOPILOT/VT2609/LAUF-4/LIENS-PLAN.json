@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-04T17:55:58.554Z",
+ "erzeugtAm": "2026-11-04T18:46:18.563Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13584,
-  "ancresIntrouvables": 500
+  "ancresIntrouvables": 499
  },
  "parJour": {
   "2026-11-26": {
@@ -115200,14 +115200,6 @@
   ],
   "mitarbeiter-wecker": [
    "2026-11-30|mitarbeiter|funktion|mitarbeiter-wecker#v3"
-  ],
-  "monat": [
-   "2026-11-26|k10-fuhrpark-monat#deckung",
-   "2026-11-26|k10-material-monat#deckung",
-   "2026-11-27|k10-fahrgemeinschaft-monat#deckung",
-   "2026-11-27|k10-verwaltung-refus-abschluss#deckung",
-   "2026-11-28|k10-statistiker-refus-abschluss#deckung",
-   "2026-11-28|k10-teamleiter-refus-abschluss#deckung"
   ],
   "nav-fav-zeile": [
    "2026-11-29|einsatzleiter|nav-favoriten|unbest#v3"

@@ -98,3 +98,33 @@ describe("LN-ABGLEICH · Banc — die Sicherung des Bancs (für scripts/ln-abgle
     if (process.env.LN_BANC_KEYS) (await import("node:fs")).writeFileSync(process.env.LN_BANC_KEYS, JSON.stringify({ typ: "backup", keys: KEYS }));
   });
 });
+
+describe("LN-ABGLEICH · Banc — Oktober alt ausgezahlt (« B ») : bereits ausgezahlt, Ausgleich November, Brutto nie < 0", () => {
+  const B = lnAbgleichVergleich({ keys: KEYS, monate: MONATE, bezahltAlt: ["2026-10"] });
+  const zb = (monat, name) => B.zeilen.find((z) => z.monat === monat && z.name === name);
+  const ct = (x) => Math.round((+x || 0) * 100);
+  it("Oktober : bereits ausgezahlt = alt, Ausgleich im Folgemonat = neu − alt ; der November trägt ihn im Brutto neu", () => {
+    for (const name of ["LN-Vera", "LN-Nino"]) {
+      const o = zb("2026-10", name), n = zb("2026-11", name);
+      expect(o.bereitsAusgezahlt, name).toBe(o.bruttoAlt);
+      expect(ct(o.ausgleichFolgemonat), name).toBe(ct(o.bruttoNeu) - ct(o.bruttoAlt));
+      expect(n.ausgleichAusVormonat, name).toBe(o.ausgleichFolgemonat);
+      // ausgezahlt Oktober (alt) + November (neu, mit Ausgleich) = Oktober neu + November neu, auf den Cent
+      expect(ct(o.bruttoAlt) + ct(n.bruttoNeu), name).toBe(ct(zeile("2026-10", name).bruttoNeu) + ct(zeile("2026-11", name).bruttoNeu));
+    }
+  });
+  it("Juni bis September : ohne Ausgleich, wie ohne « bezahlt alt »", () => {
+    for (const m of ["2026-06", "2026-07", "2026-08", "2026-09"]) for (const z of B.zeilen.filter((x) => x.monat === m)) {
+      expect(z.bruttoNeu).toBe(zeile(m, z.name).bruttoNeu); expect(z.ausgleichAusVormonat).toBe(0); expect(z.bereitsAusgezahlt).toBe("");
+    }
+  });
+  it("Brutto neu nie < 0, in keinem Monat", () => {
+    for (const z of B.zeilen) expect(z.bruttoNeu, `${z.monat} ${z.name}`).toBeGreaterThanOrEqual(0);
+  });
+  it("die CSV trägt die neuen Spalten am Ende (Semikolon, Komma)", () => {
+    const csv = lnAbgleichVergleichCsv(B);
+    expect(csv.split("\n")[0]).toMatch(/;differenzAuszahlungMitVma;bereitsAusgezahlt;ausgleichFolgemonat;azkBereitsAusgezahltStunden;ausgleichAusVormonat;ausgleichOffen$/);
+    const o = zb("2026-10", "LN-Vera");
+    expect(csv).toContain(`;${String(o.bereitsAusgezahlt).replace(".", ",")};${String(o.ausgleichFolgemonat).replace(".", ",")};`);
+  });
+});

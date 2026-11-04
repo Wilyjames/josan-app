@@ -11,9 +11,14 @@
 //  MODE D'EMPLOI
 //   1. In der App (staging, dann prod) : Sicherung herunterladen (Verwaltung › Sicherung) — vor jeder Korrektur.
 //   2. node scripts/ln-abgleich-vergleich.mjs <sicherung.json> [--monate 2026-09,2026-10,2026-11] [--csv aus.csv] [--bis 2026-11-30]
-//   3. Die CSV (Semikolon, deutsches Komma) dem Inhaber zeigen : je Person × Monat × Bereich Brutto alt/neu, Differenz, VMA.
+//        [--bezahlt-alt 2026-10]   (Monate, die nach der ALTEN Regel ausgezahlt sind, aber in der App keine Abschluss-Photo haben)
+//   3. Die CSV (Semikolon, deutsches Komma) dem Inhaber zeigen : je Person × Monat × Bereich Brutto alt/neu, Differenz, VMA,
+//      « bereitsAusgezahlt » (Abschluss-Photo, sonst « alt » für --bezahlt-alt), « ausgleichFolgemonat » (neu − bereits
+//      ausgezahlt, im Folgemonat verrechnet), « azkBereitsAusgezahltStunden », « ausgleichAusVormonat » (im Brutto neu
+//      enthalten), « ausgleichOffen » (nicht verrechnet, weil das Brutto nie < 0 wird).
 //   4. Erst nach seinem Ja : je betroffenem, geschlossenem Monat in der App « Monat wieder öffnen » (Grund Pflicht,
-//      Verlauf), Lohn-Monat prüfen, neu schließen ; offene Monate rechnen schon neu.
+//      Verlauf), Lohn-Monat prüfen, neu schließen (die Photo erbt « bereits ausgezahlt », der Verlauf nennt den
+//      Ausgleich) ; der Folgemonat zeigt und exportiert ihn (Lohnarten 1012/1013) ; offene Monate rechnen schon neu.
 //   5. Die Datei mit Personendaten danach löschen.
 // ============================================================
 import { readFileSync, writeFileSync } from "node:fs";
@@ -31,13 +36,16 @@ const keys = roh && roh.keys ? roh.keys : roh;
 const monate = String(opt("--monate", "2026-09,2026-10,2026-11")).split(",").map((s) => s.trim()).filter(Boolean);
 const csvDatei = opt("--csv", "ln-abgleich-vergleich.csv");
 const heute = opt("--bis", null);
+const bezahltAlt = String(opt("--bezahlt-alt", "")).split(",").map((s) => s.trim()).filter(Boolean);
 
-const erg = lnAbgleichVergleich({ keys, monate, heute });
+const erg = lnAbgleichVergleich({ keys, monate, heute, bezahltAlt });
 writeFileSync(csvDatei, "﻿" + lnAbgleichVergleichCsv(erg));
 const eur = (x) => (+x || 0).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 for (const m of monate) {
   const s = erg.summe[m];
   const bewegt = erg.zeilen.filter((z) => z.monat === m && (z.differenzBrutto || z.vmaNeu !== z.vmaAlt)).length;
-  console.log(`${m} : Brutto alt ${eur(s.bruttoAlt)} → neu ${eur(s.bruttoNeu)} (Δ ${eur(s.differenzBrutto)}) · VMA ${eur(s.vmaAlt)} → ${eur(s.vmaNeu)} · ${bewegt} Zeile(n) bewegt`);
+  console.log(`${m} : Brutto alt ${eur(s.bruttoAlt)} → neu ${eur(s.bruttoNeu)} (Δ ${eur(s.differenzBrutto)}) · VMA ${eur(s.vmaAlt)} → ${eur(s.vmaNeu)} · ${bewegt} Zeile(n) bewegt`
+    + (s.bereitsAusgezahlt != null ? ` · bereits ausgezahlt ${eur(s.bereitsAusgezahlt)} → Ausgleich im Folgemonat ${eur(s.ausgleichFolgemonat)} (davon AZK ${String(s.azkBereitsAusgezahltStunden).replace(".", ",")} h bereits ausgezahlt)` : "")
+    + (s.ausgleichAusVormonat ? ` · trägt Ausgleich aus dem Vormonat ${eur(s.ausgleichAusVormonat)} (im Brutto neu)` : ""));
 }
 console.log(`CSV : ${csvDatei} (${erg.zeilen.length} Zeilen)`);
