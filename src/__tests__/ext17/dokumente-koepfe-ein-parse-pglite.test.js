@@ -265,7 +265,8 @@ describe("③ coût : avant (deux portes) contre après (une porte), Prod et Sta
     }, 600000);
   }
   it("SABOTAGE : la porte unique remise sur le double calcul d'aujourd'hui → le relatif rougit", async () => {
-    const unsere = readFileSync(MIG + "20261030240100_ext17_dokumente_kopf_stand.sql", "utf8")
+    // LOT B 03.11.2026 : der Rückbau nimmt den Körper von heute (20261103171000, Kopf je Fiche)
+    const unsere = readFileSync(MIG + "20261103171000_lotb_dokumente_kopf_je_fiche.sql", "utf8")
       .match(/create or replace function public\.dokumente_koepfe_stand_lesen\(\)[\s\S]*?\n\$\$;/)[0];
     await db.exec(`create or replace function public.dokumente_koepfe_stand_lesen() returns jsonb language sql stable security invoker
       set search_path = public, pg_temp as $$
@@ -325,6 +326,15 @@ describe("③b le prix à l'écriture, par déclencheur", () => {
   }, 600000);
 });
 
+// LOT B 03.11.2026 (20261103171000) : bei eindeutigen Fiches steht der Kopf je Fiche in dokumente_kopf_zeile
+// (je_fiche) — die Marke sitzt dann auf dem ersten Kopf DORT ; sonst wie bisher in der Liste.
+const markeSetzen = async () => {
+  await q("update public.dokumente_kopf_stand set liste = jsonb_set(liste, '{0,marke}', '\"M\"') where key = $1 and not je_fiche", [KEY]);
+  await q("update public.dokumente_kopf_zeile set kopf = jsonb_set(kopf, '{marke}', '\"M\"') where key = $1 and pos = (select min(pos) from public.dokumente_kopf_zeile where key = $1)", [KEY]);
+};
+const markeLesen = async () => (await q(`select coalesce((select liste -> 0 ->> 'marke' from public.dokumente_kopf_stand where key = $1 and not je_fiche),
+  (select kopf ->> 'marke' from public.dokumente_kopf_zeile where key = $1 order by pos limit 1)) m`, [KEY]))[0].m;
+
 describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
   // Catalogue du MA : que des fiches-objets à id (la garde refuse sinon toute écriture du MA).
   const maKatalog = (n) => katalog(n + Math.ceil(n / 90)).filter((d) => d && typeof d === "object" && !Array.isArray(d)).slice(0, n);
@@ -336,11 +346,11 @@ describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
     await setzen(db, KEY, L);
     await db.exec("begin");
     try {
-      await q("update public.dokumente_kopf_stand set liste = jsonb_set(liste, '{0,marke}', '\"M\"') where key = $1", [KEY]);
+      await markeSetzen();
       const d = geste(L[5], 1);
       expect((await setzenAls("anna", d)).ok).toBe(true);
       expect(await umgeschrieben(L.map((x, i) => (i === 5 ? d : x))), "trg_15 réécrit").toBe(true);
-      expect((await q("select liste -> 0 ->> 'marke' m from public.dokumente_kopf_stand where key = $1", [KEY]))[0].m, "raccourci pris").toBe("M");
+      expect((await markeLesen()), "raccourci pris").toBe("M");
     } finally { await db.exec("rollback"); }
     // sans marque : la parité après plusieurs gestes (le drapeau aussi)
     for (const [i, k] of [[5, 2], [10, 3], [40, 4]]) {
@@ -354,7 +364,8 @@ describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
   it("ids doublés : la garde touche aussi l'autre fiche du même id → calcul entier, parité tenue ; SABOTAGE sans la condition → rouge", async () => {
     const L = maKatalog(30);
     L[20] = { ...L[3], umlauf: [], zuErgaenzen: [{ feld: "z", pflicht: true }] };   // même id que L[3]
-    const ma = readFileSync(MIG + "20261030240200_ext17_kopf_stand_ma_geste.sql", "utf8");
+    // LOT B 03.11.2026 : der Folger lebt heute in 20261103171000 (Kopf je Fiche) — Sabotage und Rückbau auf DIESEM Körper
+    const ma = readFileSync(MIG + "20261103171000_lotb_dokumente_kopf_je_fiche.sql", "utf8");
     const folgen = ma.match(/create or replace function public\.dokumente_kopf_stand_folgen\(\)[\s\S]*?\n\$\$;/)[0];
     const lauf = async () => {
       await setzen(db, KEY, L);
@@ -386,9 +397,9 @@ describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
       let schnell;
       await db.exec("begin");
       try {
-        await q("update public.dokumente_kopf_stand set liste = jsonb_set(liste, '{0,marke}', '\"M\"') where key = $1", [KEY]);
+        await markeSetzen();
         expect((await setzenAls("anna", versuch)).ok).toBe(true);
-        schnell = (await q("select liste -> 0 ->> 'marke' m from public.dokumente_kopf_stand where key = $1", [KEY]))[0].m === "M";
+        schnell = (await markeLesen()) === "M";
       } finally { await db.exec("rollback"); }
       // ② la parité, sans marque
       await setzen(db, KEY, L);
