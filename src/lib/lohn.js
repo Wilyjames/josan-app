@@ -164,7 +164,7 @@ export const referenzStundenVon=(r)=>{const n=Number(String((r&&r.referenzStunde
 //  %-Wert der Regel : keine bestehende Abrechnung ändert sich. Versionen « ab
 //  Datum » und der geschlossene Monat : wie beim % (gleicher Name = Version).
 // ============================================================
-export const ZUSCHLAG_EINHEIT={proz:"% vom Stundensatz (Grundlohn + Funktionszusatz)",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;   // 04.11.2026 · AUD-D16-G5-011 : le libellé dit ce que `zuschlaegeFuer` calcule (base = `rate` de `rateFor`, Funktionszusatz compris) ; la BASE elle-même attend la décision du propriétaire (proposition : branche audit/vorschlag-d16-zuschlag-basis)
+export const ZUSCHLAG_EINHEIT={proz:"% vom Grundlohn",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;   // 04.11.2026 · AUD-D16-G5-011 → LN-ABGLEICH : la base est le GRUNDLOHN (`zuschlagBasisAm`), comme dans les Lohnnachweise de la maison ; le libellé dit ce que la paie calcule
 export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=String(r.eurProStunde??"").trim().replace(",",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)&&n>=0&&n<=EUR_PRO_STUNDE_MAX?Math.round(n*100)/100:null;};
 /** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
 export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};
@@ -823,12 +823,16 @@ export function lohnVoll(sd,e,date,istRec,opts=null){ const w=(!(opts&&opts.scha
   // n°233 : `w.zuschl` seul répondait NON à tout Ausfall bezahlt, quelle que
   // soit la case des Konditionen. La question passe par `zuschlagPflicht`, qui
   // est la MÊME pour la paie, le Nachweis, le DATEV et le bandeau du plan.
-  const zu=(zuschlagPflicht(w,date)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
+  // 04.11.2026 · LN-ABGLEICH (AUD-D16-G5-011 entschieden durch die Lohnunterlagen der Firma) :
+  // die %-Zuschläge (ÜZ/NZ/SZ/FZ) rechnen auf den GRUNDLOHN, nie auf den Funktionszusatz —
+  // `zuschlagBasisAm`, dieselbe Basis für Paie, Nachweis und DATEV.
+  const zuBasis=id?zuschlagBasisAm(st.sd,id,date,rate):rate;
+  const zu=(zuschlagPflicht(w,date)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,zuBasis):{list:[],sum:0};
   // n°195 : `net` seul ne suffisait pas aux ecrans de paie. Ils affichent une
   // PLAGE a cote du montant ; en ne rendant que les minutes, `lohnVoll` les
   // obligeait a reprendre `e.uhrzeit` — le PLAN — a cote d un euro calcule sur
   // le REEL. On rend donc aussi la plage effectivement retenue.
-  return{rate,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst,von:eff.von,bis:eff.bis};}
+  return{rate,zuBasis,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst,von:eff.von,bis:eff.bis};}
 // Pausenregel (konfigurierbar in Stammdaten): frei wählbare Stufen "ab X Std Arbeit -> Y Min Pause"
 export let PAUSENREGEL=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
 export const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
@@ -1198,6 +1202,39 @@ export function grundlohnAm(sd,maId,datum){
   const s=sdZumTag(sd,datum);
   const l=s&&s.loehne&&maId?s.loehne[maId]:null;
   return Number((l&&l.std)||0);}
+// ============================================================
+//  04.11.2026 · LN-ABGLEICH — DIE BASIS DER %-ZUSCHLÄGE IST DER GRUNDLOHN.
+//
+//  Abgeleitet aus den Lohnnachweisen der Firma (Stundenzettel-Zusammenstellung,
+//  2025/2026, jeder Mitarbeiter, jeder Monat mit Lohnkosten-Block) : die Sätze
+//  der Zeilen « ÜZ - 25% · NZ - 25% · SZ - 50% · FZ - 100% » sind IMMER
+//  Grundlohn × Prozent (Grundlohn 16 € → ÜZ 4 € · NZ 4 € · SZ 8 € · FZ 16 €),
+//  gleich welcher Funktionscode die Stunde trägt ; der Funktionszusatz
+//  (z. B. « 150 - SA » +1 €) wird nur auf die Stunden seines Codes gezahlt,
+//  nie mit Prozent vervielfacht. Die Paie rechnete bisher mit dem Satz
+//  Grundlohn + Zusatz (AUD-D16-G5-011, offen) : 6,5 h NZ auf einem Code mit
+//  +2 € bei 16 € Grundlohn = 29,25 € statt 26,00 €.
+//
+//  Regel : Grundlohn des Tages ; ohne Grundlohn (nur ein fester Satz je
+//  Funktion) bleibt der Satz der Schicht die Basis — es gibt dann nichts anderes.
+//  Eine €/h-Regel (K1-LOHN-ZUSCHLAG) hängt von keiner Basis ab.
+//
+//  DATIERT, wie jede Geldregel der Maison (Entscheidung 3 : ein bezahlter Monat
+//  behält seine Werte) : gilt für Schichten AB `ZUSCHLAG_BASIS_GRUNDLOHN_AB`
+//  (Standard 01.11.2026, der erste noch nicht abgerechnete Monat) ; der
+//  Lohnmanager kann den Tag in den Stammdaten setzen (`sd.zuschlagBasisAb`,
+//  « YYYY-MM-DD »). Davor : der Satz der Schicht, wie bisher. Ein Tag, der
+//  sich nicht lesen lässt, fällt unter die neue Regel (wie D1).
+// ============================================================
+export const ZUSCHLAG_BASIS_GRUNDLOHN_AB="2026-11-01";
+/** Der Tag, ab dem die %-Zuschläge auf den Grundlohn rechnen. */
+export const zuschlagBasisAb=(sd)=>{const s=clean(sd&&sd.zuschlagBasisAb);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:ZUSCHLAG_BASIS_GRUNDLOHN_AB;};
+/** Die Basis (€/h), auf die die %-Zuschläge einer Schicht rechnen. */
+export function zuschlagBasisAm(sd,maId,datum,satz){
+  const d=regelStichtag(datum);const t=d?isoDay(d):"";
+  if(t&&t<zuschlagBasisAb(sd))return Number(satz)||0;
+  const g=maId?grundlohnAm(sd,maId,datum):0;
+  return g>0?g:(Number(satz)||0);}
 
 // ============================================================
 //  DÉFAUT n°282 — LE n°229 EST RÉTRACTÉ : `ueberzeitZuschlagFuer` A ÉTÉ

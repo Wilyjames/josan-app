@@ -60,7 +60,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
       <div className="sec-h"><span className="sec-n">%</span>
         <span className="sec-t">{tt("ZUSCHLAGSSÄTZE AB DATUM — NACHT · SONNTAG · FEIERTAG · ÜZ · VERPFLEGUNG")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Jeder Zuschlag in % vom Stundensatz (Grundlohn + Funktionszusatz) oder in € pro Stunde. Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid : je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
+        <div className="hint">{tt("Jeder Zuschlag in % vom Grundlohn (ab 01.11.2026 ; davor vom Stundensatz mit Funktionszusatz) oder in € pro Stunde. Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid : je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
         {!darf && <div className="hint" data-testid="zs-nur-lesen">{tt(ZS_NUR_LESEN)}</div>}
         {darf && <div className="kf-lt-akt no-print">
           <JosanWahl className="inp w-text" value={wahl} aria-label={tt("Art")} data-testid="zs-art"
@@ -75,7 +75,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
           </label>
           {mitEinheit && (
             <JosanWahl className="inp" value={einheit} aria-label={tt("Einheit")} data-testid="zs-einheit" onChange={(e) => setEinheit(e.target.value === EINHEIT_EUR ? EINHEIT_EUR : EINHEIT_PROZ)}>
-              <option value={EINHEIT_PROZ}>{tt("% vom Stundensatz (Grundlohn + Funktionszusatz)")}</option>
+              <option value={EINHEIT_PROZ}>{tt("% vom Grundlohn")}</option>
               <option value={EINHEIT_EUR}>{tt("€ pro Stunde")}</option>
             </JosanWahl>)}
           {gewaehlt && gewaehlt.art === ART_UEZ && (
