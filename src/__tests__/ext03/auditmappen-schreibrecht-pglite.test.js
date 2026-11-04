@@ -62,7 +62,9 @@ describe("state:auditmappen — seul le domaine audit_mappe écrit", () => {
 
 describe("ROUGE sans la migration", () => {
   it("sans 20261030030100, la Lohnbuchhaltung vide les Audit-Mappen", async () => {
-    const roh = await r32Base({ ohne: [MIGRATION] });
+    // S1 (03.11.2026) : avec 20261103180290 (EIN), une clé sans ligne de matrice est refusée au Dispo de toute
+    // façon — le rouge se montre interrupteur S1 éteint (ce que la ligne de matrice protège seule).
+    const roh = await r32Base({ ohne: [MIGRATION, "20261103180290_s1_schalter_ein.sql"] });
     try {
       await setzen(roh, "state:auditmappen", M());
       ok(await upsert(roh, "lohn", "state:auditmappen", []), "lohn");

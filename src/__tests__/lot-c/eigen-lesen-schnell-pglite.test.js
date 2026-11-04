@@ -1,0 +1,229 @@
+// ============================================================
+//  LOT C · 03.11.2026 — DIE PART (« eigen ») SCHNELL : DIESELBE PART.
+//  Migrationen 20261103172000–172999 (lot C).
+//
+//  Zwei Basen, dieselbe Welt (_lotc-welt.js, Prod-Größe, erfunden) :
+//  « vorher » = alle Migrationen OHNE die des Lots C, « nachher » = mit ihnen
+//  (zweimal eingespielt : rejouable).
+//   ① dieselbe Part : 16 Rollen + MA + zweiter MA + ohne Profil + deaktiviert
+//     × JEDER Schlüssel mit einer Zeile in app_state_eigen_spec (auch Demo,
+//     auch Präfix plan:week:*) — app_state_eigen_lesen (md5 der Antwort),
+//     app_state_eigen_viele_lesen (alle auf einmal), kv_tabellen_lesen und
+//     kv_tabellen_lesen_versioniert (jede Zeile) ; vorher = nachher ;
+//   ② keine fremde Part : die Part des MA trägt nie das Merkmal des
+//     Kollegen (GEHEIM_M2), auch nicht nach einem Wechsel des Kontos ;
+//   ③ Wechsel der Claims in DERSELBEN Transaktion (MA → MA2 → EL → MA) :
+//     jede Antwort = die Antwort des Kontos allein ;
+//   ④ Zeit je Part vorher/nachher (Serverzeit, EXPLAIN ANALYZE, Median) ;
+//     PERF_BERICHT=<datei.json> schreibt die Zahlen.
+//  Ohne die Migrationen : ① bis ③ grün (beide Basen gleich), ④ rot.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import process from "node:process";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { ROLLEN } from "../../../scripts/domaenen/retest-e.mjs";
+import { welt, MA_ID, MA_NAME, MA2_ID, MA2_NAME, GEHEIM_M2 } from "./_lotc-welt.js";
+
+const LOT_C = (f) => /^20261103172\d{3}_/.test(f);
+const BERICHT = process.env.PERF_BERICHT || "";
+const uid = (i) => `00000000-0000-4000-8000-00000c${String(i).padStart(6, "0")}`;
+const KONTEN = Object.fromEntries(ROLLEN.map((r, i) => [r, { sub: uid(i + 1), rolle: r }]));
+KONTEN.ma2 = { sub: uid(40), rolle: "mitarbeiter", ma: MA2_ID, name: MA2_NAME };
+KONTEN.ohne_profil = { sub: uid(41) };
+KONTEN.deaktiviert = { sub: uid(42), rolle: "mitarbeiter", ma: "m-003", name: "Carla Chef", aktiv: false };
+KONTEN.mitarbeiter.ma = MA_ID; KONTEN.mitarbeiter.name = MA_NAME;
+
+const { werte: WERTE } = welt();
+WERTE["state:dispoprofiles"]["einsatzleiter@lotc.test"] = { name: "EL", tel: "0", geburtstag: "1970-01-01" };
+
+const DBS = {};
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const claimsVon = (k) => JSON.stringify({ sub: k.sub, role: "authenticated" });
+async function als(k, fn) {
+  await db.query("select set_config('request.jwt.claims', $1, false)", [claimsVon(k)]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+
+async function basis(mitLotC) {
+  const d = new PGlite({ extensions: { pgcrypto } });
+  await d.exec(DECOR);
+  const liste = migrationsListe();
+  for (const f of liste) if (mitLotC || !LOT_C(f)) await spielen(d, f);
+  if (mitLotC) for (const f of liste.filter(LOT_C)) await spielen(d, f);   // rejouable
+  await d.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(d);
+  for (const [n, k] of Object.entries(KONTEN)) {
+    await d.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, `${n}@lotc.test`]);
+    if (!k.rolle) continue;
+    if (k.rolle === "mitarbeiter") {
+      await d.query("insert into public.mitarbeiter (name, source_key) values ($1, $2) on conflict do nothing", [k.name, k.ma]);
+      await d.query("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, $2, 'mitarbeiter', $3, $4, $5)",
+        [k.sub, `${n}@lotc.test`, k.ma, k.name, k.aktiv !== false]);
+    } else {
+      await d.query("insert into public.profiles (id, email, role, drole) values ($1, $2, 'dispo', $3)", [k.sub, `${n}@lotc.test`, k.rolle]);
+    }
+  }
+  let v = 500;
+  for (const [key, wert] of Object.entries(WERTE))
+    await d.query(`insert into public.app_state (key, value, version) values ($1, $2, $3)
+                   on conflict (key) do update set value = excluded.value, version = excluded.version`, [key, JSON.stringify(wert), (v += 1)]);
+  return d;
+}
+
+let SCHLUESSEL = [];
+beforeAll(async () => {
+  DBS.vorher = await basis(false);
+  DBS.nachher = await basis(true);
+  db = DBS.nachher;
+  const specs = (await q("select grundschluessel g from public.app_state_eigen_spec order by 1")).map((x) => x.g);
+  const keys = (await q("select key from public.app_state order by key")).map((x) => x.key);
+  const passt = (g, k) => { const b = k.replace(/^demo:/, ""); return g.endsWith("*") ? b.startsWith(g.slice(0, -1)) : b === g; };
+  for (const g of specs) expect(keys.some((k) => passt(g, k)), `Welt ohne Schlüssel für ${g}`).toBe(true);
+  SCHLUESSEL = keys.filter((k) => specs.some((g) => passt(g, k)));
+}, 600000);
+afterAll(async () => { for (const d of Object.values(DBS)) await d.close(); });
+
+const md5 = async (wert) => (await DBS.nachher.query("select md5($1) h", [wert == null ? "<null>" : JSON.stringify(wert)])).rows[0].h;
+async function parts(seite, konto) {
+  db = DBS[seite];
+  return als(KONTEN[konto], async () => {
+    const einzeln = {};
+    for (const k of SCHLUESSEL) einzeln[k] = (await q("select public.app_state_eigen_lesen($1)::text r", [k]))[0].r;
+    const viele = (await q("select public.app_state_eigen_viele_lesen($1)::text r", [SCHLUESSEL]))[0].r;
+    const tuer = (await q("select key, value, version, da, quelle, abweichung from public.kv_tabellen_lesen($1::text[]) order by key", [SCHLUESSEL.slice(0, 60)]));
+    const vers = (await q("select key, value, version, da, quelle, abweichung from public.kv_tabellen_lesen_versioniert($1::text[], $2::bigint[]) order by key",
+      [SCHLUESSEL.slice(0, 60), SCHLUESSEL.slice(0, 60).map((_, i) => (i % 2 ? 501 + i : null))]));
+    return { einzeln, viele, tuer, vers };
+  });
+}
+
+describe("LOT C · ① dieselbe Part, jede Rolle × jeder eigen-Schlüssel", () => {
+  for (const konto of Object.keys(KONTEN)) {
+    it(`${konto} : eigen_lesen, eigen_viele_lesen, kv_tabellen_lesen(_versioniert) vorher = nachher`, async () => {
+      const a = await parts("vorher", konto);
+      const b = await parts("nachher", konto);
+      for (const k of SCHLUESSEL) expect(await md5(b.einzeln[k]), `${konto} ${k}`).toBe(await md5(a.einzeln[k]));
+      expect(await md5(b.viele), `${konto} viele`).toBe(await md5(a.viele));
+      expect(b.tuer, `${konto} kv_tabellen_lesen`).toEqual(a.tuer);
+      expect(b.vers, `${konto} versioniert`).toEqual(a.vers);
+      // die Antwort von viele = die Einzelantworten
+      const v = JSON.parse(b.viele);
+      for (const k of SCHLUESSEL) expect(v[k] == null ? null : JSON.stringify(v[k]), `${konto} viele/${k}`).toBe(b.einzeln[k] == null ? null : JSON.stringify(JSON.parse(b.einzeln[k])));
+    }, 120000);
+  }
+  it("Schwelle 0 (der neue Weg auch für kleine Werte) : MA, MA2, EL, Lohn, Master, ohne Profil — vorher = nachher", async () => {
+    for (const konto of ["mitarbeiter", "ma2", "einsatzleiter", "lohn", "master", "ohne_profil", "fuhrpark", "kraftstoff"]) {
+      const a = await parts("vorher", konto);
+      await DBS.nachher.query("select set_config('josan.lotc_schwelle', '0', false)");
+      try {
+        const b = await parts("nachher", konto);
+        for (const k of SCHLUESSEL) expect(await md5(b.einzeln[k]), `${konto} ${k} (Schwelle 0)`).toBe(await md5(a.einzeln[k]));
+        expect(await md5(b.viele), `${konto} viele (Schwelle 0)`).toBe(await md5(a.viele));
+      } finally { await DBS.nachher.query("select set_config('josan.lotc_schwelle', '', false)"); }
+    }
+  }, 240000);
+  it("die Welt prüft etwas : Parts verschieden je Rolle, MA ≠ Dispo, ohne Profil ohne fremdes Merkmal", async () => {
+    const ma = await parts("nachher", "mitarbeiter");
+    const el = await parts("nachher", "einsatzleiter");
+    const lohn = await parts("nachher", "lohn");
+    const ohne = await parts("nachher", "ohne_profil");
+    const anders = SCHLUESSEL.filter((k) => ma.einzeln[k] !== el.einzeln[k]);
+    expect(anders.length, "MA und EL lesen verschiedene Parts").toBeGreaterThan(10);
+    expect(el.einzeln["state:zeitbefunde"], "EL ohne lohn.betraege_lesen : ohne Sätze").not.toEqual(lohn.einzeln["state:zeitbefunde"]);
+    expect(JSON.parse(el.einzeln["state:zeitbefunde"]).value).not.toContain("satzCentProStunde");
+    expect(JSON.parse(lohn.einzeln["state:zeitbefunde"]).value).toContain("satzCentProStunde");
+    expect(JSON.parse(el.einzeln["state:verwaltung"]).value).not.toContain("urlaubKonto");
+    // ohne Profil / deaktiviert : keine id, kein Name — nie das Merkmal eines anderen
+    for (const k of SCHLUESSEL) expect(ohne.einzeln[k] || "", `ohne Profil ${k}`).not.toContain(GEHEIM_M2);
+  }, 120000);
+});
+
+describe("LOT C · ② ③ keine fremde Part, auch nicht beim Wechsel in derselben Transaktion", () => {
+  it("die Part des MA trägt nie das Merkmal des Kollegen", async () => {
+    const ma = await parts("nachher", "mitarbeiter");
+    for (const k of SCHLUESSEL) expect(ma.einzeln[k] || "", `MA ${k}`).not.toContain(GEHEIM_M2);
+    expect(ma.viele).not.toContain(GEHEIM_M2);
+    for (const z of [...ma.tuer, ...ma.vers]) expect(z.value || "", `MA Tür ${z.key}`).not.toContain(GEHEIM_M2);
+    // ein Kontrollblick : der Kollege selbst sieht sein Merkmal (die Welt legt es wirklich hin)
+    const ma2 = await parts("nachher", "ma2");
+    expect(SCHLUESSEL.filter((k) => (ma2.einzeln[k] || "").includes(GEHEIM_M2)).length).toBeGreaterThan(5);
+  }, 120000);
+
+  it("MA → MA2 → EL → MA in EINER Transaktion : jede Antwort = die des Kontos allein", async () => {
+    const allein = {};
+    for (const k of ["mitarbeiter", "ma2", "einsatzleiter"]) allein[k] = (await parts("nachher", k)).einzeln;
+    db = DBS.nachher;
+    await db.exec("begin");
+    try {
+      await db.exec("set local role authenticated");
+      for (const konto of ["mitarbeiter", "ma2", "einsatzleiter", "mitarbeiter", "ma2"]) {
+        await db.query("select set_config('request.jwt.claims', $1, true)", [claimsVon(KONTEN[konto])]);
+        const viele = JSON.parse((await q("select public.app_state_eigen_viele_lesen($1)::text r", [SCHLUESSEL]))[0].r);
+        for (const k of SCHLUESSEL) {
+          const e = (await q("select public.app_state_eigen_lesen($1)::text r", [k]))[0].r;
+          expect(e, `${konto} ${k} (Transaktion)`).toBe(allein[konto][k]);
+          expect(viele[k] == null ? null : JSON.stringify(viele[k]), `${konto} viele ${k}`).toBe(e == null ? null : JSON.stringify(JSON.parse(e)));
+          if (konto === "mitarbeiter") expect(e || "").not.toContain(GEHEIM_M2);
+        }
+      }
+    } finally { await db.exec("rollback"); }
+  }, 240000);
+});
+
+const median = (l) => { const t = [...l].sort((a, b) => a - b); return t[Math.floor(t.length / 2)]; };
+async function serverzeit(sql, p) {
+  const plan = (await q(`explain (analyze, costs off) ${sql}`, p)).map((x) => x["QUERY PLAN"]);
+  return +plan.find((l) => /Execution Time/.test(l)).match(/([\d.]+) ms/)[1];
+}
+const MESS_KONTEN = ["mitarbeiter", "einsatzleiter", "lohn", "master"];
+const ZIEL_MA = ["state:msgs", "state:anwesen", "state:antraege", "app:stammdaten", "state:material", "state:psaq", "state:ln", "state:fuhrpark", "state:verwaltung", "state:zeitbefunde"];
+async function messDurchgang(seite) {
+  db = DBS[seite];
+  const m = {};
+  for (const konto of MESS_KONTEN) {
+    await als(KONTEN[konto], async () => {
+      for (const k of SCHLUESSEL.filter((x) => !x.startsWith("demo:") && !x.startsWith("plan:week:")))
+        m[`eigen_lesen ${k} / ${konto}`] = await serverzeit("select public.app_state_eigen_lesen($1)", [k]);
+      m[`eigen_viele_lesen (10 Schlüssel MA-Start) / ${konto}`] = await serverzeit("select public.app_state_eigen_viele_lesen($1)", [ZIEL_MA]);
+      m[`kv_tabellen_lesen (10 Schlüssel) / ${konto}`] = await serverzeit("select * from public.kv_tabellen_lesen($1::text[])", [ZIEL_MA]);
+    });
+  }
+  return m;
+}
+/** Abwechselnd vorher / nachher (nach einem nicht gezählten Durchgang) : Mediane. */
+async function messen(runden = 5) {
+  const roh = { vorher: [], nachher: [] };
+  for (let i = 0; i <= runden; i++)
+    for (const seite of ["vorher", "nachher"]) { const d = await messDurchgang(seite); if (i) roh[seite].push(d); }
+  const out = {};
+  for (const seite of ["vorher", "nachher"])
+    out[seite] = Object.fromEntries(Object.keys(roh[seite][0]).map((k) => [k, +median(roh[seite].map((x) => x[k])).toFixed(2)]));
+  return out;
+}
+
+describe("LOT C · ④ Zeit je Part, vorher / nachher (PGlite, Serverzeit)", () => {
+  it("die schweren Parts werden mehrfach schneller, keine wird langsamer", async () => {
+    const { vorher, nachher } = await messen();
+    const zeilen = Object.keys(vorher).map((k) => ({ messung: k, vorher: vorher[k], nachher: nachher[k], faktor: +(vorher[k] / Math.max(nachher[k], 0.01)).toFixed(1) }));
+    if (BERICHT) fs.writeFileSync(BERICHT, JSON.stringify(zeilen, null, 1));
+    console.table(zeilen.filter((z) => z.vorher > 3));
+    // die Maschine ist geteilt : grob je Messung (doppelt + 15 ms), streng in der Summe
+    for (const z of zeilen) expect(z.nachher, `${z.messung} nicht langsamer`).toBeLessThanOrEqual(z.vorher * 2 + 15);
+    const summe = (m, f) => Object.entries(m).filter(([k]) => f(k)).reduce((a, [, x]) => a + x, 0);
+    for (const konto of MESS_KONTEN) {
+      const f = (k) => k.startsWith("eigen_lesen ") && k.endsWith(`/ ${konto}`);
+      expect(summe(nachher, f), `Summe der Parts / ${konto}`).toBeLessThan(summe(vorher, f) * (konto === "master" ? 1.2 : 0.7));
+    }
+    for (const k of ["eigen_lesen state:zeitbefunde / einsatzleiter", "eigen_lesen state:verwaltung / einsatzleiter", "eigen_lesen app:stammdaten / einsatzleiter",
+      "eigen_lesen state:zeitbefunde / mitarbeiter", "eigen_viele_lesen (10 Schlüssel MA-Start) / einsatzleiter"])
+      expect(nachher[k] * 2.5, `${k} : ${vorher[k]} → ${nachher[k]} ms`).toBeLessThan(vorher[k]);
+  }, 900000);
+});

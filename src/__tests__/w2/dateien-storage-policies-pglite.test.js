@@ -71,6 +71,11 @@ beforeAll(async () => {
     await q("insert into public.app_state (key, value) values ($1, '\"x\"') on conflict (key) do nothing", [k]);
     await q("insert into storage.objects (bucket_id, name) values ('kv-dateien', $1)", [k]);
   }
+  // S1 (03.11.2026, 20261103180290 EIN) : la session MA ne lit (et donc n'écrit) que SES fichiers.
+  // Les pièces du banc sont les siennes (le dépôt réel les inscrit à app_state_ma_dateiautor).
+  for (const k of KEYS.filter((x) => /^(demo:)?file:/.test(x)))
+    await q("insert into public.app_state_ma_dateiautor (key, profil) values ($1, $2) on conflict do nothing", [k, MA]);
+  await q("insert into public.app_state_ma_dateiautor (key, profil) values ('file:geheim', $1) on conflict do nothing", [MA]);
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 

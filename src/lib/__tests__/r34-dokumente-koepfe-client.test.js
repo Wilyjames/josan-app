@@ -11,8 +11,9 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 // R3.4 contre un serveur d'AVANT (porte unique absente : 404, notée à part dans `rpcLog.einTuer`) ;
 // ses assertions sont inchangées. La porte unique : src/lib/__tests__/ext17-kopfstand-client.test.js.
 const rpcLog = vi.hoisted(() => ({ aufrufe: [], antwort: null, einTuer: 0 }));
+// LOT B2 03.11.2026 : ce banc tient le serveur SANS la porte delta (dokumente_koepfe_stand_seit absente, non comptée) — la porte d'EXT-17 comme avant.
 vi.mock("../../supabase.js", () => ({
-  supabase: { rpc: async (fn) => { if (fn === "dokumente_koepfe_stand_lesen") { rpcLog.einTuer++; return { data: null, error: { code: "PGRST202" }, status: 404 }; } rpcLog.aufrufe.push(fn); return rpcLog.antwort; } },
+  supabase: { rpc: async (fn) => { if (fn === "dokumente_koepfe_stand_seit") return { data: null, error: { code: "PGRST202" }, status: 404 }; if (fn === "dokumente_koepfe_stand_lesen") { rpcLog.einTuer++; return { data: null, error: { code: "PGRST202" }, status: 404 }; } rpcLog.aufrufe.push(fn); return rpcLog.antwort; } },
 }));
 vi.mock("../../modules/notifications/repository.js", () => ({
   notificationsRepository: { async sendeAlle(l) { return l; }, async sende(n) { return n; } },

@@ -823,15 +823,12 @@ const SH1 = await wert(
 );
 const ZH1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SH1, M1]);
 
+// QCM E2 30.10.2026 (20261031123601) : « l'app seule » — le serveur n'émet plus schicht_zuweisung,
+// schicht_geaendert ni zuweisung_status (l'app les écrit : ereignisse.js). Les relances restent au serveur.
 await erwarte(
-  "Zuweisung créée (offen) → notification au MA",
+  "Zuweisung créée (offen) → AUCUNE cloche serveur au MA (QCM E2 : l'app seule)",
   `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung' and ref_id = $2`,
-  [U.ma1, ZH1], 1
-);
-await erwarte(
-  "… prioritaet wichtig",
-  `select prioritaet from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung' and ref_id = $2`,
-  [U.ma1, ZH1], "wichtig"
+  [U.ma1, ZH1], 0
 );
 await erwarte(
   "… erinnerung bestaetigung créée (stufe 1, aktiv, empfänger = profil du MA)",
@@ -847,9 +844,9 @@ await erwarte(
 // Modification matérielle du Schicht → version++ → re-Bestätigung exigée
 await db.query(`update public.schichten set von = time '07:30' where id = $1`, [SH1]);
 await erwarte(
-  "Schicht modifié (version++) → notification « bitte neu bestätigen » au MA",
+  "Schicht modifié (version++) → AUCUNE cloche serveur « bitte neu bestätigen » (QCM E2 : l'app seule)",
   `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_geaendert' and ref_id = $2`,
-  [U.ma1, ZH1], 1
+  [U.ma1, ZH1], 0
 );
 await erwarte(
   "… deadline de Bestätigung repartie (~24 h, app_config)",
@@ -865,19 +862,9 @@ await erwarte(
 // Réponse du MA → notification Einsatzleiter ET Einsatzplaner (§19)
 await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 2, antwort_am = now() where id = $1`, [ZH1]);
 await erwarte(
-  "statut → bestaetigt : notification à l'Einsatzleiter",
-  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
-  [U.leiter, ZH1], 1
-);
-await erwarte(
-  "statut → bestaetigt : notification à l'Einsatzplaner",
-  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
-  [U.planer, ZH1], 1
-);
-await erwarte(
-  "… prioritaet info pour une Bestätigung",
-  `select prioritaet from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
-  [U.leiter, ZH1], "info"
+  "statut → bestaetigt : AUCUNE cloche serveur zuweisung_status (Einsatzleiter, Einsatzplaner — QCM E2 : l'app seule)",
+  `select count(*) from public.notifications where empfaenger_id = any($1::uuid[]) and typ = 'zuweisung_status' and ref_id = $2`,
+  [[U.leiter, U.planer], ZH1], 0
 );
 await erwarte(
   "réponse définitive → erinnerung désactivée",
@@ -889,9 +876,9 @@ await erwarte(
 const ZH2 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SH1, M2]);
 await db.query(`update public.zuweisungen set status = 'abgelehnt', antwort_am = now(), ablehnungsgrund = 'krank' where id = $1`, [ZH2]);
 await erwarte(
-  "statut → abgelehnt : notification wichtig à l'Einsatzleiter (motif inclus)",
-  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2 and prioritaet = 'wichtig' and text like '%krank%'`,
-  [U.leiter, ZH2], 1
+  "statut → abgelehnt : AUCUNE cloche serveur zuweisung_status (QCM E2 : l'app seule)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
+  [U.leiter, ZH2], 0
 );
 
 await db.query(`update public.schichten set status = 'storniert' where id = $1`, [SH1]);
@@ -919,9 +906,9 @@ await db.query(
 );
 await erwarte("presence genehmigt → la Zuweisung passe pendeln (P1)", `select status from public.zuweisungen where id = $1`, [ZH4], "pendeln");
 await erwarte(
-  "… et l'Einsatzleiter est notifié du pendeln (wichtig)",
-  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2 and prioritaet = 'wichtig'`,
-  [U.leiter, ZH4], 1
+  "… sans cloche serveur zuweisung_status (QCM E2 : l'app seule ; l'Einsatzleiter a le planungs_fall)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
+  [U.leiter, ZH4], 0
 );
 
 // ===========================================================================

@@ -110,10 +110,15 @@ describe("W4 · fichiers de santé", () => {
   });
 
   it("③ le reste ne bouge pas ; le bucket suit ; retirer la permission = une ligne", async () => {
+    // S1 (03.11.2026, 20261103180290 EIN) : la session MA ne lit que SES pièces — Anna lit son
+    // Urlaub-Beleg ; Bert ne lit plus ni celui d'Anna ni une pièce sans propriétaire (C1).
+    const ein = (await q("select lesen_scharf from public.app_state_ma_schalter"))[0]?.lesen_scharf === true;
     for (const k of ["file:urlaub-anna", "file:neu-ohne-zeiger"]) {
       expect(await liest(DU.teamleiter, k), k).toBe(true);
-      expect(await liest(MA2, k), k).toBe(true);
+      expect(await liest(MA2, k), k).toBe(!ein);
     }
+    expect(await liest(MA1, "file:urlaub-anna")).toBe(true);
+    expect(await liest(MA1, "file:file-fs-anna"), "sa pièce de Personalakte, non médicale").toBe(true);
     const bucket = (sub, k) => als(sub, async () => (await q("select public.kv_dateien_lesbar($1) b", [k]))[0].b);
     expect(await bucket(DU.qm, "file:au-anna")).toBe(false);
     expect(await bucket(DU.verwaltung, "file:au-anna")).toBe(true);

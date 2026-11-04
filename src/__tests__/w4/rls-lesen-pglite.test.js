@@ -346,11 +346,13 @@ describe("W4 · lecture des clés personnelles", () => {
   });
 
   it("⑧ state:eventlog* est posée désarmée ; les autres clés ne bougent pas", async () => {
-    expect(await liest(MA1, "state:eventlog")).toBe(true);
+    // S1 (03.11.2026) : 20261103180290 (EIN) arme la ligne et ferme le journal KV au MA (verlauf = tables).
+    const ein = (await q("select lesen_scharf from public.app_state_ma_schalter"))[0]?.lesen_scharf === true;
+    expect(await liest(MA1, "state:eventlog")).toBe(!ein);
     const z = (await q("select permission, scharf from public.app_state_lesematrix where grundschluessel = 'state:eventlog*'"))[0];
     // r35 (27.10.2026, 20261029180400) : la ligne exige le MENU (ansicht.verlauf) — verlauf.alle_lesen
     // est porté par les 15 profils Dispo (040150). Toujours désarmée (docs/BETRIEB-VERLAUF-TABELLE.md, étape 3).
-    expect(z).toEqual({ permission: "ansicht.verlauf", scharf: false });
+    expect(z).toEqual({ permission: "ansicht.verlauf", scharf: ein });
     expect((await q("select public.app_state_lese_urteil('state:material') u"))[0].u).toBeNull();
     expect((await q("select permission from public.app_state_lesematrix where grundschluessel = 'state:azkkorrektur'"))[0].permission).toBe("lohn.select");
   });

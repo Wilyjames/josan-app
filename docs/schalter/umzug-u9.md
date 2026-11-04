@@ -355,3 +355,12 @@ Dieselben Schritte wie oben (« Runbook je Domäne »), in dieser Reihenfolge:
 - Alter Client (fremd), Wächter-Tabelle und Tür, Teilsicht (`eigen`).
 
 `d9-pglite` › « WRITE-SKEW (umgestellt) »: Bis 01.11. bewies dieser Test, dass der Schalter wirkungslos ist. Jetzt beweist er die Regel über die Wächter-Zeile.
+
+## LOT A (03.11.2026) — plan_week und plan_index eingeschaltet
+
+- `20261103170000_lot_a_plan_week_server_kopie.sql` : Schalter `schreib_zeile.plan_week = ein` und Wache `trg_14_plan_week_kopie_wache` (BEFORE auf `app_state`, nur `plan:week:*`, nur Rolle `authenticated`). Schreibt ein alter Client eine Kopie, deren Kästen/Struktur von den Tabellen abweichen, setzt der Server die Woche der Tabellen ein ; der verdrängte Wert steht in `plan_week_kopie_ersetzt`. Eine gleiche Kopie bleibt Byte für Byte.
+- `20261103170100_lot_a_plan_index_spiegel_tuer.sql` : Nachzug `plan_kv_index` (nur INSERT … ON CONFLICT DO NOTHING), `kv_spiegel.plan_index = an`, `schreib_zeile.plan_index = ein`.
+- `20261103170200_lot_a_plan_wochen_lesen_schneller.sql` : `plan_wochen_lesen` — Recht einmal, eine Abfrage, `json`.
+- Prüfung : `select public.kvs_plan_paritaet(), public.kvs_plan_index_paritaet();` und `select count(*) from public.plan_week_kopie_ersetzt;`.
+- Rollback : je Migration im Kopf.
+- Bank : `src/__tests__/lot-a-planung/zwei-planer-pglite.test.js`.

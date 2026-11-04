@@ -3,7 +3,10 @@
 //   ① pour chaque rôle (master, statistiker sans droit plan, mitarbeiter),
 //     la réponse groupée = la réponse de plan_woche_lesen tag par tag ;
 //   ② doublons et NULL écartés, tag inconnu = « pas de semaine » ;
-//   ③ plafond 60 (22023) ; anon n'exécute pas ; SECURITY INVOKER.
+//   ③ plafond 60 (22023) ; anon n'exécute pas ; SECURITY INVOKER jusqu'au
+//     03.11.2026 — LOT A (20261103170200) : SECURITY DEFINER, le droit
+//     (plan.select/plan.write) vérifié UNE fois en tête, comme plan_woche_lesen
+//     (DEFINER aussi) ; ① et ② disent que rien n'est rendu de plus.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -65,7 +68,7 @@ describe("20261029160000 · plan_wochen_lesen", () => {
     expect((await als(U.master, "select public.plan_wochen_lesen(null) r"))[0].r).toEqual({});
   });
 
-  it("③ plafond, anon, invoker", async () => {
+  it("③ plafond, anon, definer (LOT A : le droit une fois, en tête)", async () => {
     const viele = Array.from({ length: 61 }, (_, i) => "t" + i);
     await expect(als(U.master, "select public.plan_wochen_lesen($1::text[])", [viele])).rejects.toThrow(/höchstens 60/);
     const anon = (await db.query("select has_function_privilege('anon', 'public.plan_wochen_lesen(text[])', 'execute') a")).rows[0].a;
@@ -73,6 +76,8 @@ describe("20261029160000 · plan_wochen_lesen", () => {
     const auth = (await db.query("select has_function_privilege('authenticated', 'public.plan_wochen_lesen(text[])', 'execute') a")).rows[0].a;
     expect(auth).toBe(true);
     const def = (await db.query("select prosecdef from pg_proc where proname = 'plan_wochen_lesen'")).rows[0].prosecdef;
-    expect(def, "SECURITY INVOKER").toBe(false);
+    expect(def, "LOT A 20261103170200 : SECURITY DEFINER (droit vérifié en tête, ① ② = plan_woche_lesen)").toBe(true);
+    const src = fs.readFileSync("supabase/migrations/20261103170200_lot_a_plan_wochen_lesen_schneller.sql", "utf8");
+    expect(src).toMatch(/if not \(public\.authorize\('plan\.select'\) or public\.authorize\('plan\.write'\)\) then/);
   });
 });

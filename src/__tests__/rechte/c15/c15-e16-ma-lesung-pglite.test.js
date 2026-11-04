@@ -18,7 +18,10 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../../bugs947/l15/_pglite-dekor.js";
 
 const NEU = "20261031160100_c15_e16_ma_lesung_dispo_interna.sql";
-const OHNE_ENV = (process.env.C15_OHNE || "").split(",").filter(Boolean);
+// S1 (03.11.2026) : 20261103180290 (EIN) ferme la lecture MA hors liste blanche — dispomsgs et
+// les dokp d'autrui y compris. La porte E16 se mesure donc dans le monde d'avant S1 EIN ; la
+// fermeture S1 de ces clés est prouvée par src/__tests__/s1/s1-rls-fermer-pglite.test.js.
+const OHNE_ENV = [...(process.env.C15_OHNE || "").split(",").filter(Boolean), "20261103180290_s1_schalter_ein.sql"];
 const MA = "00000000-0000-4000-8000-0000c15e1601";
 const DISPO = "00000000-0000-4000-8000-0000c15e1602";
 
