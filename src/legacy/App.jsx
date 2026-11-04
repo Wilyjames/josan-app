@@ -12352,7 +12352,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   // dû — il doit son LN et sa Rechnung, il reste donc listé).
   const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);
   const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));
-  return(<div>
+  return(<div className="wb-bilanz" data-anker="bilanz.schirm">
     {showSec("01")&&<Sec n="01" t="WOCHENÜBERSICHT"><div className="kpis big">
       <Kpi l="Baustellen-Tage" v={S.bstTage}/><Kpi l="Schichten" v={S.schichten}/>
       <Kpi l="Netto-Stunden" v={fmtH(S.net)} c={C.prim}/><Kpi l="Mitarbeiter" v={S.maCount}/>
@@ -17972,7 +17972,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div>
+  return(<div className="konto-schirm" data-anker="konto.schirm"><ZentraleBand konto={{benachrichtigungen:!demoOn,anzeige:rechtOderStandard("anzeige.write",drole,["master"]),team:isAdmin||kontenLesen}}/>
     {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a) · Q06/Q41) : LE COMPTE SANS
         PROFIL CONNU LE LIT ICI. `startAnsicht(KEIN_PROFIL)` l'amène sur
         « Mein Konto » — le seul écran qui ne montre les affaires de
