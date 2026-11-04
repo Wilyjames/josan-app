@@ -35,7 +35,7 @@ import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
@@ -107,7 +107,7 @@ import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from
 import { bedarfsprognose } from "../lib/bedarfsprognose.js";
 import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js";
-import Bestaetigen from "../components/Bestaetigen.jsx";
+import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
@@ -428,7 +428,7 @@ import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnM
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
-import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
+import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
@@ -4490,7 +4490,7 @@ function Dispo(props){
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenBaustellen});
   const vwSchale=useVerwaltung();
-  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});
+  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
@@ -4556,7 +4556,7 @@ function Dispo(props){
           return E.some(e=>e&&nm(e.name)===nm(a.name)&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
     ...lnMenue,
     ...nkMenue,
-    ...matMenue,
+    ...matMenue,pflichtVorEinsatz:pflichtMenue,
     ...fzVorschau,
     ...matVorschau,
     ...(lohnVorschau||{}),
@@ -4573,7 +4573,7 @@ function Dispo(props){
     // répondu, la clé reste absente : on ne ferme rien sur un inconnu.
     akten:koSchale.gelesen?koSchale.entscheidungen:undefined,
   });const menueWelt=useMemo(()=>menueWeltBau(),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau,
+    anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,pflichtMenue,fzVorschau,matVorschau,lohnVorschau,
     koSchale.gelesen,koSchale.entscheidungen,minuteTick]);
   menueTaktFrage.current=()=>{const sig=(w)=>JSON.stringify([zaehlerFuerMenue(drole,w),zaehlerUnvollstaendig(drole,w),entscheidungenFuer(drole,w).map(x=>x&&x.id)]);return sig(menueWelt)!==sig(menueWeltBau(new Date().toISOString()));};  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt);if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
@@ -15850,7 +15850,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           <label className="lbl">{tt("Mindestbestand")}
             <input className="inp" type="number" min="0" step="1" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
           <label className="lbl">{tt("Wert € / Einheit")}
-            <input className="inp" type="number" min="0" step="0.01" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>
+            <ZahlFeld className="inp" geld min="0" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>{/* 04.11.2026 · AUD-D09-301 : « 7,50 » était lu 750 (type=number en de-DE) */}
           <label className="lbl">{tt("Standort im Lager")}
             <input className="inp" value={invForm.standort||""} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
           <label className="lbl">{tt("Lager")}
@@ -17656,7 +17656,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
       </div>
     {list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
       return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
-        <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
+        <span className="mono">{q.ablauf?anzeigeTag(q.ablauf):tt("ohne Ablauf")}</span>
         {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`${tt("noch")} ${dl} ${tt("Tage")}`}</span>}
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");setZVorschau({...ff,name:ff.name||q.name});}}>👁 {tt("ansehen")}</button>}
@@ -17801,9 +17801,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(error)throw await adminAntwortFehler(error);
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
-  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
+  const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
-  useEffect(()=>{if(isAdmin||kontenLesen)loadKonten(); },[]);
+  useEffect(()=>{if(isAdmin||kontenLesen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   // 09.10.2026 : « la recherche même dans l'Einladung » — les Zugänge de la
   // Disposition se cherchent par e-mail ou par rôle, comme la liste des
@@ -17817,9 +17817,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     setBusyK("role");try{const result=await callAdmin({action:"invite",email:ziel,role:"disposition",drole:nrRole,redirectTo:location.origin});
       // n°169 — ACCORDER un accès est l'acte le plus lourd de toute l'app :
       // il crée un droit d'entrer, avec un rôle. Il ne laissait aucune trace.
-      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
-        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        vorher:"kein Zugang",nachher:nrRole,details:{email:ziel,rollen:nrRole}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace écrite ici par le navigateur doublait celle du serveur : chaque
+        geste de compte apparaissait 2× au Verlauf. */
       toast&&toast(result?.delivery==="smtp_accepted"
         ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
         : tt("Einladung gesendet"));
@@ -17856,10 +17856,10 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const toggleActive=async(p)=>{setBusyK(p.id);
     const an=p.aktiv===false;
     try{await callAdmin({action:"setActive",userId:p.id,aktiv:an});
-      logEreignis({domaene:"zugaenge",aktion:an?"zugang_aktiviert":"zugang_deaktiviert",
-        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        ref:{userId:p.id},vorher:an?"inaktiv":"aktiv",nachher:an?"aktiv":"inaktiv",
-        details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace écrite ici par le navigateur doublait celle du serveur : chaque
+        geste de compte apparaissait 2× au Verlauf.
+        Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
       toast&&toast(an?tt("Zugang aktiviert ✓"):tt("Zugang deaktiviert — im Verlauf dokumentiert"));
       if(!an)meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","deaktiviert");
       await loadKonten();}
@@ -17868,8 +17868,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(!await frage({titel:tt("Diesen Zugang endgültig löschen?"),text:p&&p.email,
       details:tt("Die Person kann sich danach nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
     setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});
-      logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",akteur:verlaufAkteur(),
-        ref:{userId:p.id},vorher:p.email||"",details:{email:p.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace client doublait celle du serveur (2× au Verlauf). */
       toast&&toast(tt("Zugang gelöscht"));
       meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
@@ -17885,8 +17885,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
       // n'entre pas au Verlauf.
-      logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
-        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace client doublait celle du serveur (2× au Verlauf). */
       // Le mot de passe est DÉJÀ posé sur le serveur quand cette ligne
       // s'exécute. L'`alert()` qui l'affichait se refermait d'un doigt, et
       // rien ne permettait de le retrouver : la personne restait dehors
@@ -17922,14 +17922,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     // ont été RETIRÉS (vorher moins nachher). Capturée ici, avant l'écriture —
     // après, `rollenSel` est le seul état que l'écran porte encore.
     const altListe=droleListe(rollenEdit);
-    const ziel=rollenEdit, alt=droleListe(rollenEdit).join(", ");
+    const ziel=rollenEdit;   // AUD-D01-G1-009 : l'avant/après est tracé par le serveur (setDroles lit vorZiel)
     try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel});
       // n°169 — changer les rôles de quelqu'un change ce qu'il peut VOIR et
       // ÉCRIRE dans toute l'app. L'ancien et le nouvel état, tous les deux.
-      logEreignis({domaene:"zugaenge",aktion:"rollen_geaendert",
-        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        ref:{userId:ziel.id},vorher:alt,nachher:rollenSel.join(", "),
-        details:{email:ziel.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace écrite ici par le navigateur doublait celle du serveur : chaque
+        geste de compte apparaissait 2× au Verlauf.
+        Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
       // ============================================================
       //  03.09.2026 — WILFRID TRANCHE (Q21) : L'INTÉRESSÉ APPREND SON RETRAIT
       //  DE SA CLOCHE, IL NE LE DÉCOUVRE PLUS AU HASARD D'UN ÉCRAN DISPARU.
@@ -18746,17 +18746,17 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     if(error)throw await adminAntwortFehler(error);
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
-  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
+  const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
-  useEffect(()=>{if(isAdmin||darfEinladen)loadKonten(); },[]);
+  useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);
   const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase())),m);   // r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
-      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
-        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        ref:{mitarbeiter:m.name||m.id},vorher:"kein Zugang",nachher:"mitarbeiter",
-        details:{email:m.email.trim(),rollen:"mitarbeiter"}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace écrite ici par le navigateur doublait celle du serveur : chaque
+        geste de compte apparaissait 2× au Verlauf.
+        Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
       toast&&toast(result?.delivery==="smtp_accepted"
         ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
         : "Einladung gesendet an "+m.email);
@@ -18797,10 +18797,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     setBusyK(m.id);
     try{
       await callAdmin({action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin});
-      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
-        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        ref:{mitarbeiter:m.name||m.id},vorher:"eingeladen, ohne Antwort",nachher:"erneut eingeladen",
-        details:{email:(m.email||"").trim(),rollen:"mitarbeiter",art:"passwort_link"}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace écrite ici par le navigateur doublait celle du serveur : chaque
+        geste de compte apparaissait 2× au Verlauf.
+        Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
       // On ne promet pas « une nouvelle invitation » : ce qui part est un lien
       // de mot de passe, et c'est ce que la personne va lire.
       toast&&toast("Link zum Passwort-Setzen an "+m.email+" gesendet · Bitte auch den Spam-Ordner prüfen.");
@@ -18862,14 +18862,14 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       const erneut=einladeStand(m).st==="erneut";
       try{
         await callAdmin(erneut
-          ?{action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin}
-          :{action:"invite",email:(m.email||"").trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
-        logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
-          akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-          ref:{mitarbeiter:m.name||m.id},
-          vorher:erneut?"eingeladen, ohne Antwort":"kein Zugang",
-          nachher:erneut?"erneut eingeladen":"mitarbeiter",
-          details:{email:(m.email||"").trim(),rollen:"mitarbeiter",sammel:true}}).catch(e=>console.warn("[zugaenge] journal",e));
+          ?{action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin,sammel:true}
+          :{action:"invite",email:(m.email||"").trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin,sammel:true});   // AUD-D01-G1-009 : la trace serveur dit « série »
+        /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+          La trace écrite ici par le navigateur doublait celle du serveur : chaque
+          geste de compte apparaissait 2× au Verlauf.
+          Le serveur trace aussi l'appel direct à l'API et setRole/setDroles.
+          Qui, quand, avant → après : lus par le serveur (auth.uid, profil).
+          Banc : src/__tests__/audit-appjsx-20261104/aud-appjsx-queue.test.js */
         geschafft.push(m.name||m.email);
       }catch(e){
         // La limite d'envoi ARRÊTE la série : continuer brûlerait les autres
@@ -18899,8 +18899,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
       // n'entre pas au Verlauf.
-      logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
-        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace client doublait celle du serveur (2× au Verlauf). */
       await frage({titel:tt("Neues Passwort"),gefahr:false,text:acc.email,
         geheimnis:{label:"Neues Passwort — jetzt notieren oder kopieren",wert:temp},
         details:tt("Bitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern“ selbst ändern.")});
@@ -18917,10 +18917,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});
       // n°169 — l'écran des Stammdaten supprime aussi des accès : la trace
       // ne peut pas dépendre de la porte par laquelle on est passé.
-      logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",
-        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        ref:{userId:acc.id},vorher:acc.email||"",nachher:"kein Zugang",
-        details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
+      /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
+        La trace écrite ici par le navigateur doublait celle du serveur : chaque
+        geste de compte apparaissait 2× au Verlauf.
+        Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
       toast&&toast(tt("Zugang gelöscht"));
       // Q21 — l'écran des Stammdaten supprime AUSSI un accès : la cloche ne
       // peut pas dépendre de la porte par laquelle on est passé (n°169).
@@ -21344,7 +21344,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         // SON propre écran quand aucun droit ne se dérive de son contrat. Un
         // solde négatif inventé se croit — surtout quand il vous concerne.
         const restA=urlaubRestAnzeige(konto,now,std,belegtU);const rest=restA.wert;
-        const ziel=+sd.zielStunden||40;const kontoNet=teil.konto.reduce((s,e)=>s+e.sp.echt,0);const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);const gs=stundenkontoGutschrift(sd,ma,teil.konto,abwesenheitsTage({ma,antraege:antraegeU,feiertage:feiertageZeitraum(sd,isoDay(zr.von),isoDay(zr.kontoBis))}),zr.kontoBis,ziel);const skLbl=(sk.fehlt?`${sk.wochen} ${tt("Wochen ×")} ${ziel} ${tt("h Ziel")}`:`${tt("Vertrag")} ${String(sk.von).replace(".",",")}${sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} ${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen")}`)+" · "+zr.kontoLabel;const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>;   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
+        const ziel=+sd.zielStunden||40;const kontoNet=teil.konto.reduce((s,e)=>s+e.sp.echt,0);const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);const gs=stundenkontoGutschrift(sd,ma,teil.konto,abwesenheitsTage({ma,antraege:antraegeU,feiertage:feiertageZeitraum(sd,isoDay(zr.von),isoDay(zr.kontoBis))}),zr.kontoBis,ziel);const skLbl=(sk.fehlt?`${sk.wochen} ${tt("Wochen mit Einsatz ×")} ${ziel} ${tt("h Ziel")}`:`${tt("Vertrag")} ${String(sk.von).replace(".",",")}${sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} ${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen mit Einsatz")}`)+" · "+zr.kontoLabel;/* 04.11.2026 · AUD-D20-G5-008 : le Soll compte les semaines SERVIES (stundenkontoSoll) — le dire */const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>;   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
         const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;   // Audit 03-M1 : Urlaub, Krank, Feiertag in einer geleisteten Woche werden gutgeschrieben (1/5 der Vertragswoche je Werktag ohne Schicht)
         return(<>
           <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
@@ -21722,12 +21722,12 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             </div>))}
           {a.scheine.map((sc,i)=>(
             <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:"var(--tx-muted)"}}>
-              🎓 {sc.name}{sc.ablauf?` · ${tt("gültig bis")} ${sc.ablauf}`:""}
+              🎓 {sc.name}{sc.ablauf?` · ${tt("gültig bis")} ${anzeigeTag(sc.ablauf)}`:""}{/* 04.11.2026 · AUD-D20-G5-006 : jours ISO → TT.MM.JJJJ */}
             </div>))}
           {/* U1.5 · ses absences validees — les SIENNES, jamais celles d un autre. */}
           {a.abwesenheiten.map((ab,i)=>(
             <div key={"a"+i} className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
-              🏖 {tt(ab.art)} · {ab.von}{ab.bis&&ab.bis!==ab.von?` – ${ab.bis}`:""}
+              {ab.art==="Krank"?"🤒":ab.art==="Abwesend"?"📅":"🏖"} {tt(ab.art)} · {anzeigeTag(ab.von)}{ab.bis&&ab.bis!==ab.von?` – ${anzeigeTag(ab.bis)}`:""}{/* AUD-D20-G5-006 : icône par art */}
             </div>))}
           {/* U1.5 · ses jours declares — le seul fait de cette liste qu il
               pilote lui-meme. On n en montre que les prochains. */}
@@ -21755,7 +21755,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
       {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
         return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
-          <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
+          <span className="mono">{q.ablauf?anzeigeTag(q.ablauf):tt("ohne Ablauf")}</span>
           {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} ${dl===1?"Tag":"Tage"}`}</span>}
           {q.fileId&&<button className="linkbtn" onClick={()=>maAnsehen(q.fileId,q.name)}>👁 {tt("ansehen")}</button>}
             {/* 23.10 · Wortlaut : « ansehen » montre la piece ; il la telechargeait */}

@@ -73,6 +73,6 @@ describe("R3.5.5 · Geo-Cache erst mit Geste", () => {
     expect(zweig).not.toContain('select("*")');
     expect(zweig).not.toMatch(/\.(insert|update|upsert|delete)\(|\.rpc\(|inviteUserByEmail|createUser|updateUserById|deleteUser/);
     const App = readFileSync("src/legacy/App.jsx", "utf8");
-    expect(App).toContain('const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});');
+    expect(App).toContain('const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});');   // + AUD-D01-G1-012 (cache 60 s)
   });
 });

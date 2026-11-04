@@ -70,7 +70,8 @@ describe("Mein Konto : QM sieht die Liste, aber keine Schreibknöpfe", () => {
   const LESE = '{kontenLesen&&<Sec n="🔐" t="TEAM & ROLLEN"';
   it("die Liste lädt für den Lesenden und hat eine eigene Sektion", () => {
     expect(APP).toContain("const kontenLesen=!isAdmin&&darfZugaengeLesen(drole);");
-    expect(APP).toContain("useEffect(()=>{if(isAdmin||kontenLesen)loadKonten(); },[]);");
+    // 04.11.2026 · AUD-D01-G1-012 : la même porte, la liste gardée 60 s (lib/kontenCache.js).
+    expect(APP).toContain("useEffect(()=>{if(isAdmin||kontenLesen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);");
     expect(APP).toContain(LESE);
   });
   it("die lesende Sektion trägt keinen Knopf und keinen Klick — nur E-Mail, Rolle, Status", () => {

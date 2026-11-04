@@ -538,7 +538,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       const recipientDomain = email.split("@")[1];
       console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id, ersetzt });
       const gespurt = await spur("invite", inv!.user.id, null, role === "disposition" ? drole : role,
-        { email, rolle: role, drole: drole || null, mitarbeiter_id: mitarbeiter_id || null, ersetzt });
+        { email, rolle: role, drole: drole || null, mitarbeiter_id: mitarbeiter_id || null, ersetzt, ...(body.sammel === true ? { sammel: true } : {}) });   // AUD-D01-G1-009 (04.11.2026, lot appjsx) : la série « Alle einladen » se dit au Verlauf, comme la trace client qu'elle remplace
       return json({
         ok: true, spur: gespurt,
         userId: inv!.user.id,
@@ -597,7 +597,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: roh, grund: "unbekannt", roh }, 400);
       }
       console.info("Re-invitation handed to Supabase Auth", { recipientDomain: email.split("@")[1], userId: vorhanden.id });
-      const gespurt = await spur("reinvite", String(vorhanden.id), null, null, { email });
+      const gespurt = await spur("reinvite", String(vorhanden.id), null, null, { email, ...(body.sammel === true ? { sammel: true } : {}) });
       return json({ ok: true, spur: gespurt, userId: vorhanden.id, email, delivery: "smtp_accepted", art: "passwort_link" });
     }
 
