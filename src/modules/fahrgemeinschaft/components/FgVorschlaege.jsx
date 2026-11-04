@@ -11,9 +11,9 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
 import { euro, gleicherName } from "../../../lib/format.js";
-import { geocode, hav } from "../../../lib/geo.js";
+import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert } from "../logic.js";
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -91,6 +91,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         if (m && m.start) adressen.add(m.start);
       }
       for (const u of unterkuenfte) if (u.adresse) adressen.add(u.adresse);
+      // 04.11.2026 · AUD-D12-007 : le cache de TOUTES les adresses en un aller-retour.
+      await geoCacheVorladen([...adressen].filter((a) => a && koords[a] === undefined)).catch(() => 0);
+      if (!aktiv) return;
       for (const a of adressen) {
         if (!a || koords[a] !== undefined) continue;
         const g = await geocode(a).catch(() => null);
@@ -553,7 +556,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       même carte obéirait à deux règles de droit.
                      ============================================================ */}
                   {darfIchSchreiben && f.status === "Bestätigt" && !f.durchgefuehrt &&
-                    <button className="btn-ghost sm" data-geste="durchgefuehrt" onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
+                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()))} title={fgDurchfuehrungFehler(f, berlinTag(new Date())) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()))) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
                         // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du

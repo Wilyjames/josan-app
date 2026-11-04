@@ -331,11 +331,30 @@ export function buildGeld(data,fin,opts){
   // de sa facture d'origine, jamais deux fois (voir `gutschriftenMindern`).
   // Elle n'est ni un Erlös ni une Forderung : la boucle la saute.
   const gut=gutschriftenMindern(reg);
+  // ------------------------------------------------------------
+  //  04.11.2026 · AUD-D17-001 / AUD-D17-005 — UNE SEULE AFFECTATION DE
+  //  L'ERLÖS. L'encaissé passait par le rapprochement ci-dessus (Nr. au
+  //  Kasten, A-Nummer, lien manuel, nom) ; la créance ouverte, elle, partait
+  //  telle quelle et Wirtschaft la rangeait par le TEXTE `baustelle` du
+  //  registre. Simulation SIM-B : Rentabilität « Erlös 0,00 € » (facture non
+  //  rapprochée) pendant que Wirtschaft affichait « fakturiert 3782,71 € ».
+  //  Chaque facture porte désormais `anteile` — la part de chaque Baustelle
+  //  selon la MÊME base (`basisVon`), ou `null` quand rien ne la rapproche
+  //  (« nicht zugeordnet — Rechnungsabgleich offen »). Et `rechnungen` liste
+  //  le registre ENTIER (payé ou non), pour la série mensuelle du facturé.
+  // ------------------------------------------------------------
+  const anteileVon=(base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return null;
+    const a={};base.forEach(e=>{a[e.baustelle]=(a[e.baustelle]||0)+e.net/tot;});return a;};
+  const rechnungen=[];
   reg.forEach(r=>{
     if(isRegStorno(r.status))return;
     if(istGutschrift(r))return;
     const base=basisVon(r);
-    if(r.offen>0.005)forderungen.push({...r,quelle:"register"});
+    const anteile=anteileVon(base);
+    if(r.offen>0.005)forderungen.push({...r,quelle:"register",anteile});
+    {const n=zahlOderNull(r.netto);rechnungen.push({nr:r.nr,datum:r.datum||null,von:r.von||null,bis:r.bis||null,
+      netto:n!=null?n:Math.round(((+r.eingNetto||0)+(+r.offen||0))*100)/100,eingNetto:+r.eingNetto||0,offen:+r.offen||0,
+      baustelle:r.baustelle||"",anteile,quelle:"register"});}
     const eff=r.eingNetto-(gut.jeZeile.get(r)||0)/100;
     if(r.eingNetto>0&&!alloc(eff,base,r.nr))unmatched.push({...r,quelle:"register",imBereich:imBereich(r.von,r.bis,r.baustelle)});});
   // Sans facture d'origine dans le registre, la Gutschrift mindert la Baustelle
@@ -359,6 +378,8 @@ export function buildGeld(data,fin,opts){
     const anrSet2=splitAnrs(r.anr);
     if(!base.length&&anrSet2.size)base=valid.filter(e=>e.anr&&anrSet2.has(clean(e.anr))&&inZ(e));
     if(!base.length&&r.baustelle)base=valid.filter(e=>e.baustelle===r.baustelle&&inZ(e));
+    rechnungen.push({nr:nrm||"manuell",datum:r.datum||null,von:r.von||null,bis:r.bis||null,netto:+r.betrag||0,
+      eingNetto:r.bezahlt?(+r.betrag||0):0,offen:r.bezahlt?0:(+r.betrag||0),baustelle:r.baustelle||"",anteile:anteileVon(base),quelle:"manuell"});   // AUD-D17-001/005
     if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base,nrm)){
       // 12.08 — POURQUOI elle n'a rien trouve. Sans ce motif, la facture non
       // rattachee ne dit que son absence ; avec lui, elle dit quoi corriger.
@@ -369,11 +390,11 @@ export function buildGeld(data,fin,opts){
       const grund=surBaustelle.length?"zeitraum":(clean(r.baustelle)?"baustelle_ohne_schichten":"kein_ziel");
       unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id,grund,
         von:r.von||null,bis:r.bis||null,imBereich:imBereich(r.von,r.bis,r.baustelle)});}}
-    else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id});});
+    else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id,anteile:anteileVon(base)});});
   // 28.10.2026 · EXT-05b — le Rechnungsabgleich ne lit que l'argent des
   // factures : il s'arrête ici, avant le carburant et le Lohn (le gros du coût).
   // Mêmes `erloes` et `erloesQuellen` que l'appel complet, au centime.
-  if(O.nurErloes)return{all,valid,erloes,erloesQuellen,unmatched,forderungen,F,rnOf,gutschriften:gut.liste};
+  if(O.nurErloes)return{all,valid,erloes,erloesQuellen,unmatched,forderungen,rechnungen,F,rnOf,gutschriften:gut.liste};
   // ------------------------------------------------------------
   //  03.09.2026 (Q23 bis) — LE CARBURANT DE LA SEMAINE SE RÉPARTIT PAR JOUR
   //  DÈS QUE LE JOUR EST CONNU.
@@ -479,7 +500,7 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen};}
+  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen};}
 
 // ------------------------------------------------------------
 //  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE

@@ -330,7 +330,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "statistik" &&
-        <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege}
+        <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} datum={datum}
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "fahrten" && <>

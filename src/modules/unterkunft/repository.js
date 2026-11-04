@@ -30,7 +30,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   hausKonflikte, hausWarnungText,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT } from "./logic.js";
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
@@ -1229,7 +1229,7 @@ const _zuordnungen = {
     // sont des pourcentages ABSOLUS du loyer, et une maison dont elles ne font
     // pas 100 % ne s'enregistre pas. Le calcul ne les étire plus ; sans ce
     // refus, la moitié d'un loyer resterait non imputée sans décision.
-    const anteilFehler = anteilSummeFehler(alt, z);
+    const gleich = zuordnungDoppel([...alt, z]).find((d) => d.doppel === z); if (gleich) throw new Error(`Diese Zuordnung besteht bereits (${gleich.original.baustelle || "—"}, ${gleich.original.von} → ${gleich.original.bis || "offen"}, ${+gleich.original.geplant || 0} geplant) — bitte die bestehende ändern statt eine zweite anzulegen.`); const anteilFehler = anteilSummeFehler(alt, z); // 04.11.2026 · AUD-D12-002 — la clef d'envoi ne couvre que le double clic ; deux envois DÉLIBÉRÉS de la même affectation (maison, Baustelle, von, bis) posaient deux clés de répartition sur les mêmes nuits (staging 49409da8… : 168,75 € de Leerstand passés au chantier). Garde métier : la copie est refusée, l'existante nommée. Sur une ligne existante : le compte de lignes de ce fichier est épinglé (sim5-t6u).
     if (anteilFehler) throw new Error(anteilFehler); for (const m of anlegenMonate({ von: z.von, bis: z.bis })) await monatSperrePruefen(m, "Zuordnung anlegen", ZEITRAUM_RAT); // TRAIN 5 · famille de la porte ⑨ : une affectation qui NAÎT pose la clé de répartition du loyer dans chacun de ses mois — ses jumelles beenden (l.1258) et wiederOeffnen (l.1306) demandent déjà ; derrière la forme ET Q24
     const neu = [...alt, z];
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
@@ -1439,11 +1439,11 @@ const _vertraege = {
       status: "Aktiv", notiz: daten.notiz || "",
       dateien: Array.isArray(daten.dateien) ? daten.dateien : [],
       ts: new Date().toISOString() };
-    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: [...(await _vertraege.liste()), v] });
+    const vorher = await _vertraege.liste(); await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: [...vorher, v] });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_angelegt", akteur, ref: v.id,
       details: { partner: v.partner, betrag: v.betrag, von: v.von, bis: v.bis || "offen" } });
     invalidiere();
-    return v;
+    Object.defineProperty(v, "ueberschneidung", { value: vertraegeImZeitraum(vorher, v.unterkunftId, v.von, v.bis || monatsEnde("9999-12")), enumerable: false }); return v; // 04.11.2026 · AUD-D12-001 — un second bail qui touche un mois déjà tenu par un autre contrat de la même maison : le plan posera DEUX échéances, le Soll du mois n'en compte qu'UN (sollKostenMonat, règle de la simulation). Le geste reste permis (la prolongation d'un séjour en est un, s.164) mais l'écran le DIT au moment où il se fait : `ueberschneidung` nomme les contrats touchés, comme `planErzeugen` nomme ses `uebersprungen`.
   },
 
   async aendern(id, patch, akteur) {

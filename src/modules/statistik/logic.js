@@ -56,7 +56,10 @@ export { rund2 };
 //  1) PeriodSwitch — Tag / Woche / Monat / Jahr (PLAN-V2 §1.6)
 //     Miroir des helpers du Bericht Kraftstoff (semaine ISO).
 // ============================================================
-export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+// 04.11.2026 · AUD-D17-004 — « Es gibt keine Quartalsbilanz » (business audit
+// 30.10, GESAMT-K4 G16) : le Quartal (clé AAAA-Qn, bornes locales du 1er jour du
+// trimestre au dernier) rejoint la barre, entre Monat et Jahr.
+export const PERIODEN = ["tag", "woche", "monat", "quartal", "jahr"];
 
 // 04.09.2026 · S76, bord (3) — LA PERIODE CHOISIE NE SURVIVAIT PAS A UN F5.
 // Le Statistiker basculait « Jahr » → « Woche », rechargeait l'ecran, et
@@ -95,6 +98,7 @@ export function periodeLabel(p) {
     case "tag":   return "Tag";
     case "woche": return "Woche";
     case "monat": return "Monat";
+    case "quartal": return "Quartal";
     case "jahr":  return "Jahr";
     default:      return p || "—";
   }
@@ -122,6 +126,7 @@ const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typ
     return `${kwJahr(d)}-W${p2(kw)}`;
   }
   if (periode === "monat") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
+  if (periode === "quartal") return `${d.getFullYear()}-Q${Math.floor(d.getMonth() / 3) + 1}`;
   return String(d.getFullYear());
 }
 
@@ -129,6 +134,7 @@ export function periodenTitel(key, periode) {
   if (!key) return "—";
   if (periode === "tag") { const [y, m, t] = key.split("-"); return `${t}.${m}.${y}`; }
   if (periode === "woche") { const [y, w] = key.split("-W"); return `KW ${w}/${y}`; }
+  if (periode === "quartal") { const [y, q] = key.split("-Q"); return `${q}. Quartal ${y}`; }
   if (periode === "monat") {
     const [y, m] = key.split("-").map(Number);
     return new Date(y, m - 1, 1).toLocaleDateString(activeLocale(), { month: "long", year: "numeric" });
@@ -148,6 +154,8 @@ export function periodenFenster(periode, ankerIso) {
     return { von: iso(m), bis: iso(s) };
   }
   if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1, 12)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12)) };
+  if (periode === "quartal") { const q0 = Math.floor(d.getMonth() / 3) * 3;
+    return { von: iso(new Date(d.getFullYear(), q0, 1, 12)), bis: iso(new Date(d.getFullYear(), q0 + 3, 0, 12)) }; }
   return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
 }
 

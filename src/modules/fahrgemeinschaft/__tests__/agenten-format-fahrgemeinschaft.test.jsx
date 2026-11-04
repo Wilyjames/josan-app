@@ -78,7 +78,9 @@ describe("① les décimales du module parlent allemand", () => {
 
   it("l'écran RENDU ne laisse plus un seul nombre à point décimal", () => {
     const h = statistik();
-    expect(h).toContain("101,4 km · 8,63 L");
+    // 04.11.2026 · AUD-D13-003 : les litres se recomposent depuis les km et la
+    // règle AFFICHÉE (8,5 L/100) — 101,4 × 8,5 / 100 = 8,619 → « 8,6 L ».
+    expect(h).toContain("101,4 km · 8,6 L");
     expect(h).not.toContain("101.4");
     expect(h).not.toContain("8.63");
     // Les seuils (§23) aussi : « Verbrauch: 8.5 L/100 » était la dernière
