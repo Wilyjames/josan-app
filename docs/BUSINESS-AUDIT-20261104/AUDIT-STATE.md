@@ -52,3 +52,5 @@
 - Intégration = 211e12495. Tous les lots de phase 6 sont rendus. Reste : collision train 5.
 - 06:45 : lot entscheid-ecrans fusionné (0c25b40f6) : D9 Konto umhängen (Edge admin-accounts action kontoUmhaengen), Q13b avertissement véhicule, Q13c Belegpflicht (Belegverlust ≠ erledigt ; tuile « Ausgezahlt ohne Tankbeleg »), Q6 Meine Unterschriften, Q5 assistent-ki (MA par rôle sous EIN).
   ORDRE DE DÉPLOIEMENT : Edge admin-accounts + assistent-ki AVANT le client ; migration 20261104100500 (e22_12 EIN) APRÈS assistent-ki, staging puis observation puis prod.
+- 06:55 : lot entscheid-daten fusionné (2744e2b50) : migrations 20261104100000 (Q7 REVOKE 11 tables), 100100 (Q14d : ln_entscheidungen, ln_baustellen, ln_schichten, kraftstoff_lohnabzuege ; leistungsnachweise/kraftstoff_anfragen/kraftstoff_transaktionen/akten restent ouvertes car utilisées), 100200 (Q11 : ligne einsatzleiter présente sur staging ET prod, lu en lecture seule), 100300 (outil Q14c, à exécuter après migration : à sec puis réel avec le nombre, staging puis prod). Q2 : Soll = somme des contrats du mois.
+- Intégration = 2744e2b50. Tous les lots rendus. Attente : collision train 5.
