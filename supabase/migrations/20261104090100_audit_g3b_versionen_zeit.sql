@@ -39,6 +39,11 @@ create table if not exists public.audit_g3b_versionen_zukunft_backup (
 );
 alter table public.audit_g3b_versionen_zukunft_backup enable row level security;
 revoke all on table public.audit_g3b_versionen_zukunft_backup from public, anon, authenticated;
+-- ZUG5-KOLLISION (04.11.2026) : sa classe, dans la migration qui la crée (garde wache1 ; comme backfill_sicherungen).
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
+  ('audit_g3b_versionen_zukunft_backup', 'system',
+   'Audit G3b 04.11.2026 : sauvegarde des heures futures corrigees (rollback de 20261104090100). Systeme, se garde.', null)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung, quelle_key = excluded.quelle_key;
 
 create or replace function public.dokumente_versionen_zeit_kappen()
 returns trigger
@@ -59,17 +64,27 @@ revoke all on function public.dokumente_versionen_zeit_kappen() from public, ano
 comment on function public.dokumente_versionen_zeit_kappen() is
   'AUDIT G3B 04.11.2026 (AUD-D08-416) : erstellt_am/geaendert_am einer Dokumentversion liegen nie nach now() + 5 min (Geräteuhr).';
 
-drop trigger if exists dokumente_versionen_zeit_kappen on public.dokumente_versionen;
-create trigger dokumente_versionen_zeit_kappen
-  before insert or update of erstellt_am, geaendert_am on public.dokumente_versionen
-  for each row execute function public.dokumente_versionen_zeit_kappen();
+-- ZUG5-KOLLISION (04.11.2026) : seulement dans une base qui porte dokumente_versionen (20261031124000) —
+-- comme 20261101568000 ; sinon la migration tombe (banc w4/k3-dokumente-vorversionen, base sans 124000).
+do $do$
+begin
+  if to_regclass('public.dokumente_versionen') is null then
+    raise notice 'AUDIT G3B : dokumente_versionen fehlt in dieser Welt — kein Ausloeser, keine Sicherung';
+    return;
+  end if;
+  drop trigger if exists dokumente_versionen_zeit_kappen on public.dokumente_versionen;
+  create trigger dokumente_versionen_zeit_kappen
+    before insert or update of erstellt_am, geaendert_am on public.dokumente_versionen
+    for each row execute function public.dokumente_versionen_zeit_kappen();
 
-insert into public.audit_g3b_versionen_zukunft_backup (key, id, erstellt_am, geaendert_am)
-select v.key, v.id, v.erstellt_am, v.geaendert_am
-  from public.dokumente_versionen v
- where v.erstellt_am > now() + interval '5 minutes' or v.geaendert_am > now() + interval '5 minutes'
-on conflict (key, id) do nothing;
+  insert into public.audit_g3b_versionen_zukunft_backup (key, id, erstellt_am, geaendert_am)
+  select v.key, v.id, v.erstellt_am, v.geaendert_am
+    from public.dokumente_versionen v
+   where v.erstellt_am > now() + interval '5 minutes' or v.geaendert_am > now() + interval '5 minutes'
+  on conflict (key, id) do nothing;
 
-update public.dokumente_versionen v
-   set erstellt_am = v.erstellt_am, geaendert_am = v.geaendert_am   -- le trigger borne
- where v.erstellt_am > now() + interval '5 minutes' or v.geaendert_am > now() + interval '5 minutes';
+  update public.dokumente_versionen v
+     set erstellt_am = v.erstellt_am, geaendert_am = v.geaendert_am   -- le trigger borne
+   where v.erstellt_am > now() + interval '5 minutes' or v.geaendert_am > now() + interval '5 minutes';
+end
+$do$;
