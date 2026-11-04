@@ -1215,7 +1215,7 @@ const kv = {
     // en silence — la seconde Freigabe exige un motif, qui entre dans la Notiz (Verlauf).
     const schonFrei = schichtBereitsFreigegeben(S.anfragen, a);
     if (schonFrei && !clean(doppelGrund))
-      throw new Error(`${DOPPEL_FREIGABE_FEHLER} (${rund2(schonFrei.betragFreigegeben ?? 0).toFixed(2).replace(".", ",")} €)`);
+      throw new Error(`${DOPPEL_FREIGABE_FEHLER} (${euro(rund2(schonFrei.betragFreigegeben ?? 0))})`);
     if (schonFrei) notiz = `${clean(notiz)} · Zweite Freigabe für dieselbe Schicht: ${clean(doppelGrund)}`;
     // 03.09.2026 · R15/A7 — « FEHLT » NE TOMBAIT PAS DANS SA PROPRE GARDE.
     // `rund2(null)` vaut 0 et `0 >= 0` passe : un montant ABSENT (formulaire

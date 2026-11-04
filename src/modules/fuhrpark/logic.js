@@ -9,7 +9,7 @@
 //  reconstituées depuis l'Einsatzplanung + les Anfragen Kraftstoff
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euroTausend } from "../../lib/format.js";
 import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
@@ -278,7 +278,7 @@ export function verbrauchPlausibelFrage(v) {
 export function kostenPlausibelFrage(v) {
   const n = v == null || v === "" ? NaN : +v;
   if (!(n > KOSTEN_PLAUSIBEL_MAX)) return "";
-  return `${plausibelZahl(n)} € ist ein ungewöhnlich hoher Betrag (mehr als ${plausibelZahl(KOSTEN_PLAUSIBEL_MAX)} €). Wirklich so speichern?`;
+  return `${euroTausend(n)} ist ein ungewöhnlich hoher Betrag (mehr als ${euroTausend(KOSTEN_PLAUSIBEL_MAX)}). Wirklich so speichern?`;   // n°91 : l'euro passe par la maison (euroTausend)
 }
 
 // ---------- AUD-D10-303 (04.11.2026) — « nicht gesendet » ----------

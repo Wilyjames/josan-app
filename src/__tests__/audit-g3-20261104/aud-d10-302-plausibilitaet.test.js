@@ -20,7 +20,7 @@ describe("AUD-D10-302 · seuils de plausibilité", () => {
     for (const v of [7.5, 12, 30, null, ""]) expect(L.verbrauchPlausibelFrage(v)).toBe("");
   });
   it("38 050 € demande confirmation ; 380,50 € non", () => {
-    expect(L.kostenPlausibelFrage(38050)).toMatch(/38\.050 €/);
+    expect(L.kostenPlausibelFrage(38050)).toMatch(/38\.050,00 €/);   // n°91 (train 5) : le montant passe par euroTausend
     expect(L.kostenPlausibelFrage(380.5)).toBe("");
     expect(L.kostenPlausibelFrage(L.KOSTEN_PLAUSIBEL_MAX)).toBe("");
   });

@@ -14,6 +14,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../i18n.js";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { txt, nameDer, umhaengZiele, kontoUmhaengenAusfuehren } from "./kontoUmhaengen.js";
 
 export default function KontoUmhaengen({ konto, von, mitarbeiter, konten, callAdmin, frage, toast, nachher, gesperrt = false }) {
@@ -29,10 +30,10 @@ export default function KontoUmhaengen({ konto, von, mitarbeiter, konten, callAd
   return (
     <span className="konto-umhaengen" data-anker="stammdaten.konto-umhaengen.wahl" style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
       {ziele.length
-        ? <select className="inp" aria-label={tt("Neue Personalakte")} value={wahl} onChange={(e) => setWahl(e.target.value)}>
+        ? <JosanWahl className="inp" aria-label={tt("Neue Personalakte")} value={wahl} onChange={(e) => setWahl(e.target.value)}>
             <option value="">{tt("Neue Personalakte wählen …")}</option>
             {ziele.map((m) => <option key={m.id} value={m.id}>{nameDer(m)}</option>)}
-          </select>
+          </JosanWahl>
         : <span className="fns">{tt("Keine Personalakte ohne Konto vorhanden.")}</span>}
       <button className="linkbtn" disabled={!ziel || busy} title={!ziel && !busy ? tt("Zuerst eine neue Personalakte wählen.") : ""} data-anker="stammdaten.konto-umhaengen.ok"
         onClick={async () => {
