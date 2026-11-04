@@ -47,7 +47,7 @@ import { schichtStatusSpur } from "../lib/planspur.js";
 // non). La DÉCISION — quel code, quel avant/après, une seule ligne par nom
 // posé et non une par frappe — vit dans son module, où un banc la joue
 // vraiment ; ici il ne reste que le branchement. Voir baustellenName.js.
-import { namensWaechter } from "../modules/verlauf/baustellenName.js";
+import { namensWaechter } from "../modules/verlauf/baustellenName.js"; import { MaTon, ChatLeer } from "../modules/mitteilungen/components/MitteilungenChatTeile.jsx"; import { sortiereChatListe } from "../modules/mitteilungen/chatListe.js";   // Inhaber 04.11 : Mitteilungen-Chat neu gestaltet
 // 06.09.2026 (nuit) · S03 KONF2 — MÊME FAMILLE, UN CRAN PLUS BAS : l'heure du
 // jour. Le champ Uhrzeit émet AUSSI à chaque frappe, et la cloche partait donc
 // au premier caractère (« 06:00-16:00 → 1 »), une seule fois, pendant que le
@@ -13673,18 +13673,18 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   const unreadOf=(id)=>msgs.filter(m=>m.maId===id&&m.from==="ma"&&!m.rd&&visF(m)).length;
   const unreadTopic=(t)=>msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)===t).length;
   const lastOf=(id)=>msgs.filter(x=>x.maId===id&&visF(x)).reduce((a,b)=>(!a||String(b.ts)>String(a.ts))?b:a,undefined);
-  const list=mas
+  const list=sortiereChatListe(mas
     .filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))
     .map(m=>({m,u:unreadOf(m.id),last:lastOf(m.id)}))
     .filter(x=>!fTopic||x.last)
-    .sort((a,b)=>(b.u-a.u)||String(b.last?.ts||"").localeCompare(String(a.last?.ts||""))||a.m.name.localeCompare(b.m.name));
+    );   // Inhaber 04.11 : wer Nachrichten hat, steht oben (chatListe.js)
   const thread=msgs.filter(m=>m.maId===sel&&vis(m)).sort((a,b)=>a.ts.localeCompare(b.ts));
   const selMa=mas.find(m=>m.id===sel);
   useEffect(()=>{if(!sel)return;if(mobV!=="thread"&&typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:820px)").matches)return;/* R33 · Etappe 3 : am Telefon zeigt die Listen-Ansicht keinen Faden — nichts als gelesen markieren, was nicht gezeigt wurde */
     if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
       setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
   },[sel,msgs,mobV]);
-  useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
+  useEffect(()=>{const b=endRef.current&&endRef.current.parentElement;if(b)b.scrollTop=b.scrollHeight;},[thread.length,sel]);   // Inhaber 04.11 : nur der Faden rollt ans Ende, nicht die ganze Seite (scrollIntoView zog die Seite mit)
   // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
   // notifications centrales quand ils reçoivent les messages ». Le même tort
   // vivait ici, dans l'autre sens : une Mitteilung écrite au Mitarbeiter
@@ -13734,9 +13734,9 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
   let lastDay="";
   return(<div>
-    {!allTopics&&<div className="hint" style={{marginBottom:10}}>
+    {!allTopics&&<div className="mc-themen">
       {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>tt(TOPICS[t])).join(" · ")}.</div>}
-    <div className="msg-toolbar no-print">
+    <div className="msg-toolbar mc-filter no-print">
       <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>{tt("Alle")}</button>
       {allowed.map(t=>{const u=unreadTopic(t);
         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
@@ -13785,24 +13785,24 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
         </div></div></div>
       : <>
     <div className={"msgs-layout m-"+mobV}>
-    <div className="msgs-list">
-      <input className="inp msearch" placeholder={tt("🔎 Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
+    <div className="msgs-list mc-liste">
+      <div className="mc-suche"><input className="inp msearch" type="search" aria-label={tt("Mitarbeiter suchen")} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/></div><div className="mc-leute">
       {list.map(({m,u,last})=>(
         <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} disabled={!!pultInhaber} title={pultInhaber?tt("Antwort geht in den Faden von")+" "+pultInhaber.name:undefined} onClick={()=>{setSel(m.id);setMobV("thread");}}>
-          <Avatar id={m.id} name={m.name} size={36}/>
+          <MaTon name={m.name}><Avatar id={m.id} name={m.name} size={36}/></MaTon>
           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
-            <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text:tt("— noch keine Nachrichten —")}</em></span>
+            {last&&<em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text:""}</em>}</span>
           <span className="mi-meta">
             {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
             {last&&<i className="mi-dot" style={{"--tc":TOPIC_C[msgTopic(last)]}}/>}
             {u>0&&<i className="badge">{u}</i>}</span>
         </button>))}
-      {!list.length&&<div className="hint" style={{padding:10}}>{tt("Keine Treffer.")}</div>}
-    </div>
-    <div className="msg-thread">
+      {!list.length&&<div className="hint mc-keine">{tt("Keine Treffer.")}</div>}
+    </div></div>
+    <div className={"msg-thread"+(!sel&&!pultInhaber?" mc-ohne-wahl":"")}>{!sel&&!pultInhaber?<ChatLeer anzahl={mas.length}/>:<>
       <div className="thread-head">
         <button className="msg-back" onClick={()=>setMobV("list")} aria-label={tt("Zurück zur Liste")}>‹</button>
-        {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={36}/>
+        {selMa&&<><MaTon name={selMa.name}><Avatar id={selMa.id} name={selMa.name} size={36}/></MaTon>
           <div className="th-info">
             <b className="th-name">{selMa.name}</b>
             <span className="th-meta">{selMa.tel?formatTel(selMa.tel):tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
@@ -13838,7 +13838,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
         </div>
       </div>
       {pultInhaber?<div className="chat-note" role="status">↪ {tt("Antwort geht in den Faden von")} {pultInhaber.name}</div>:(!sel?<div className="chat-note" role="status">{tt("Bitte MA wählen")}</div>:null)}<div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
-    </div>
+    </>}</div>
     </div>
     </>}
   </div>);

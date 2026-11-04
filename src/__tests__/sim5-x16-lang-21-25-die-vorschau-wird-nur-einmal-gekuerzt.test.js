@@ -74,8 +74,13 @@ describe("SIM5 · X16-LANG-21/25 — l'apercu du fil n'est coupe qu'une fois", (
       expect(APERCU).not.toBe("");
       expect(APERCU).toContain("title={last?last.text:undefined}");
     });
-    it("et la phrase du vide reste une PHRASE, pas une coupe", () => {
-      expect(APERCU).toContain('tt("— noch keine Nachrichten —")');
+    // Inhaber 04.11 (Profil LN) : « — noch keine Nachrichten — » stand in
+    // JEDER Zeile. Ohne Nachricht zeigt die Zeile jetzt nur den Namen (keine
+    // Unterzeile) — und nichts wird abgeschnitten : die Zeile ist leer, nicht
+    // gekürzt. Die Personen mit Nachrichten stehen oben (chatListe.js).
+    it("et le vide ne repete plus une phrase dans chaque ligne (Inhaber 04.11)", () => {
+      expect(APERCU).not.toContain("noch keine Nachrichten");
+      expect(APP).toContain("{last&&<em title={last?last.text:undefined}>");
     });
   });
 
