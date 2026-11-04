@@ -114,6 +114,14 @@ export const ANTRAG_ERLEDIGT = [
 /** Une demande attend-elle encore un geste ? */
 export const antragOffen = (status) => !ANTRAG_ERLEDIGT.includes(String(status || ""));
 
+// 04.11.2026 · AUD-D20-G5-005 (Business-Audit) — « OFFEN » N'EST PAS « WARTET AUF EINE ANTWORT ».
+// `antragOffen` dit qu'un geste reste dû À LA MAISON (n°69 : un Vorschuss genehmigt attend sa retenue, un Tausch genehmigt
+// son inscription). La bande du Mitarbeiter disait pourtant « Ein Antrag von dir wartet noch auf eine Antwort » de ses
+// demandes genehmigt (staging, m09 : krank et urlaub accordés). La réponse est donnée : seule une demande pas encore
+// DÉCIDÉE attend une réponse. Même doctrine que n°69 : on nomme ce qui est décidé, un état inconnu demain reste en attente.
+/** La demande attend-elle encore la décision (la « Antwort ») ? */
+export const antragWartetAufEntscheidung = (status) => antragOffen(status) && String(status || "") !== "genehmigt";
+
 // ------------------------------------------------------------
 //  « Le 15 tombe un jour trop tôt : l'échéance du Vorschuss se calcule sur
 //  le jour de Greenwich, pas sur celui de Berlin » — 02.09.2026, agents

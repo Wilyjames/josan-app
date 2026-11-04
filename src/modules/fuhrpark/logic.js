@@ -1359,12 +1359,20 @@ export function meineFahrzeugProtokolle(bestand, wer) {
 // ============================================================
 /** M2 · Der TÜV-Chip auf der MA-Karte « MEIN FAHRZEUG » (dieselbe Skala wie
  *  `tuevInfo`, derselbe Berliner Tag). `null` ohne lesbares TÜV-Datum. */
+// 04.11.2026 · AUD-D20-G5-007 (Business-Audit) — « TÜV BIS » et « gültig bis » SANS DATE chez le Mitarbeiter : l'écran
+// (legacy/App.jsx:20438, :20374) formate par `dateLabel`, qui ne lit qu'un objet Date et rend "" pour la chaîne ISO du
+// magasin. Le jour (Berlin) devient une Date à midi — lisible par tout formateur de jour, sans glissement de fuseau.
+function tagAlsDatum(x) {
+  const t = berlinTag(x);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || "");
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : null;
+}
 export function maTuevChip(fahrzeug, now = new Date()) {
   const t = tuevInfo(fahrzeug && fahrzeug.tuevBis, now);
   if (!t) return null;
   const abgelaufen = t.stufe === "abgelaufen";
   return {
-    farbe: t.farbe, tage: t.tage, abgelaufen, datum: fahrzeug.tuevBis,
+    farbe: t.farbe, tage: t.tage, abgelaufen, datum: tagAlsDatum(fahrzeug.tuevBis) || fahrzeug.tuevBis, datumIso: berlinTag(fahrzeug.tuevBis) || null,   // AUD-D20-G5-007
     text: abgelaufen ? "TÜV abgelaufen — Fahrzeug nicht nutzen, Fuhrpark anrufen"
       : t.stufe === "ok" ? "TÜV bis" : "TÜV läuft bald ab",
   };
@@ -1381,7 +1389,11 @@ export function maAdacZeile(fahrzeug) {
 export function maAdacText(fahrzeug, fmtDatum = (d) => d) {
   const a = maAdacZeile(fahrzeug);
   if (!a) return null;
-  return `🛟 ADAC${a.nummer ? "-Nr. " + a.nummer : ""}${a.bis ? " · gültig bis " + fmtDatum(a.bis) : ""}`;
+  // AUD-D20-G5-007 : la chaîne d'abord (formateur d'hier), sinon le jour en Date (dateLabel de l'écran) ; aucune date
+  // écrite → pas de « gültig bis » orphelin.
+  const lesbar = (v) => { try { const r = v == null ? "" : fmtDatum(v); return r == null ? "" : clean(String(r)); } catch { return ""; } };
+  const bis = a.bis ? (lesbar(a.bis) || lesbar(tagAlsDatum(a.bis))) : "";
+  return `🛟 ADAC${a.nummer ? "-Nr. " + a.nummer : ""}${bis ? " · gültig bis " + bis : ""}`;
 }
 
 /** M5 · Das neue TÜV-Datum aus der Eingabe : « TT.MM.JJJJ » oder
