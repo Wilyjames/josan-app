@@ -81,7 +81,10 @@ describe("C15 · E22/38-12 · der Block", () => {
 });
 
 describe("C15 · E22/38-12 · ① Schalter AUS = heute", () => {
-  it("die Zeile e22_12 steht auf AUS", async () => {
+  // Q5 (04.11.2026, décision du propriétaire) : 20261104100500 pose EIN ; la Tür
+  // naît AUS (20261031160400) — on la remet sur AUS pour juger le comportement AUS.
+  beforeAll(() => schalte(false));
+  it("die Zeile e22_12 steht auf AUS (nach dem Zurücklegen ; EIN nach allen Migrationen prüft q5-e22-12-ki-ein-pglite)", async () => {
     expect(await q("select scharf from public.app_state_c15_schalter where tuer = 'e22_12'")).toEqual([{ scharf: false }]);
   });
   it("MA, Dispo mit Recht, Dispo ohne Recht: alle kommen durch (der Block schweigt)", async () => {
@@ -92,9 +95,13 @@ describe("C15 · E22/38-12 · ① Schalter AUS = heute", () => {
 describe("C15 · E22/38-12 · ② Schalter EIN", () => {
   beforeAll(() => schalte(true));
   afterAll(() => schalte(false));
-  it("ohne ansicht.assistent: 403 Keine Berechtigung — der MA und Lohn (Recht im Editor genommen)", async () => {
-    expect(await ruf("ma")).toBe("403 Keine Berechtigung");
+  it("ohne ansicht.assistent: 403 Keine Berechtigung — Lohn (Recht im Editor genommen)", async () => {
     expect(await ruf("lohn")).toBe("403 Keine Berechtigung");
+  });
+  // Q5 (04.11.2026, décision du propriétaire : « allumer l'assistant IA pour les MA ») —
+  // le Mitarbeiter passe par son rôle (avant : « 403 Keine Berechtigung »).
+  it("Q5 · der MA (ohne ansicht.assistent) : durch, über seine Rolle", async () => {
+    expect(await ruf("ma")).toBe("durch");
   });
   it("mit ansicht.assistent (GF): durch", async () => {
     expect(await ruf("chefin")).toBe("durch");
