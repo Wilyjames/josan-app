@@ -74,7 +74,8 @@ describe("les écrans", () => {
   it("MaStunden : le Soll passe par stundenkontoSoll, le libellé dit le contrat", () => {
     expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");   // W1-i (03-H1/03-M4)
     expect(APP).toContain('`${tt("Vertrag")} ${String(sk.von).replace(".",",")}');
-    expect(APP).toContain('${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen")}`');
+    expect(APP).toContain('${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen mit Einsatz")}`');   // AUD-D20-G5-008 (04.11.2026)
+    expect(APP).toContain('${sk.wochen} ${tt("Wochen mit Einsatz ×")} ${ziel}');
     expect(APP).toContain('{tt("Stundenkonto —")} {skLbl}</span>');
     expect(APP).toContain('const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen');
     expect(APP).toContain("{skFehlt}");
