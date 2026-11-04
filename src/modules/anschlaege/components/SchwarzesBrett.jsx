@@ -272,6 +272,53 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  const formular = (
+      <div className="an-form no-print">
+        <input className="inp" placeholder={tt("Titel des Anschlags")} value={titel} onChange={(e) => setTitel(e.target.value)} />
+        <textarea className="inp" rows={3} placeholder={tt("Text der Ankündigung …")} value={text} onChange={(e) => setText(e.target.value)} />
+        <div className="an-form-row">
+          <label className="an-lbl">{tt("Zielgruppe")}
+            <JosanWahl className="inp" value={Array.isArray(zielgruppe) ? zielgruppe[0] : zielgruppe} onChange={(e) => setZielgruppe(e.target.value)}>
+              {ZIELGRUPPEN.map((z) => <option key={z.id} value={z.id}>{tt(z.label)}</option>)}
+            </JosanWahl>
+          </label>
+          <label className="an-lbl">{tt("Gültig bis")}
+            <DatumFeld className="inp" value={gueltigBis} onChange={(e) => setGueltigBis(e.target.value)} />
+          </label>
+          <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
+            📎 {dateiName ? dateiName : tt("Datei anhängen")}
+          </button>
+          <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
+          <span className="grow" />
+          <button className="btn-prim" data-anker="pm-aushang-veroeffentlichen" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
+        </div>
+      </div>
+  );
+  //  04.11.2026 · Inhaber 04.11 (Profil LN, Mitteilungen) — « ce n'est pas
+  //  beau du tout cette fenêtre ». Ein LEERES Brett nahm eine ganze Karte ein
+  //  (Kopf, Untertitel, offenes Formular, « Noch keine Anschläge. »). Leer
+  //  wird es EINE Zeile ; wer veröffentlichen darf (`darfVerwalten`, die
+  //  Matrix — unverändert), klappt das Formular mit « + Aushang erstellen »
+  //  auf. Das Formular bleibt im DOM (details), nur eingeklappt.
+  if (an.liste.length === 0) {
+    const zeile = (
+      <>
+        <span className="an-kompakt-ic" aria-hidden="true">📌</span>
+        <b className="an-kompakt-t">{tt("Schwarzes Brett")}</b>
+        <span className="an-kompakt-s">{tt("Noch keine Anschläge.")}</span>
+      </>
+    );
+    return (
+      <section className="sec anschlaege an-kompakt">
+        {darfVerwalten ? (
+          <details className="an-kompakt-d">
+            <summary className="an-kompakt-z">{zeile}<span className="an-kompakt-knopf no-print">＋ {tt("Aushang erstellen")}</span></summary>
+            <div className="an-kompakt-form">{formular}</div>
+          </details>
+        ) : <div className="an-kompakt-z">{zeile}</div>}
+      </section>
+    );
+  }
   return (
     <section className="sec anschlaege">
       {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
@@ -280,28 +327,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
       <div className="sec-sub">{tt("Aushänge & Ankündigungen für alle oder gezielte Gruppen — mit Lesebestätigung.")}</div>
       <div className="sec-b">
 
-        {darfVerwalten && (
-          <div className="an-form no-print">
-            <input className="inp" placeholder={tt("Titel des Anschlags")} value={titel} onChange={(e) => setTitel(e.target.value)} />
-            <textarea className="inp" rows={3} placeholder={tt("Text der Ankündigung …")} value={text} onChange={(e) => setText(e.target.value)} />
-            <div className="an-form-row">
-              <label className="an-lbl">{tt("Zielgruppe")}
-                <JosanWahl className="inp" value={Array.isArray(zielgruppe) ? zielgruppe[0] : zielgruppe} onChange={(e) => setZielgruppe(e.target.value)}>
-                  {ZIELGRUPPEN.map((z) => <option key={z.id} value={z.id}>{tt(z.label)}</option>)}
-                </JosanWahl>
-              </label>
-              <label className="an-lbl">{tt("Gültig bis")}
-                <DatumFeld className="inp" value={gueltigBis} onChange={(e) => setGueltigBis(e.target.value)} />
-              </label>
-              <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
-                📎 {dateiName ? dateiName : tt("Datei anhängen")}
-              </button>
-              <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
-              <span className="grow" />
-              <button className="btn-prim" data-anker="pm-aushang-veroeffentlichen" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
-            </div>
-          </div>
-        )}
+        {darfVerwalten && formular}
 
         <div className="an-liste">
           {an.liste.length === 0
