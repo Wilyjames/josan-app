@@ -223,7 +223,7 @@ describe("§P — les alertes mènent quelque part", () => {
     expect(typen).toContain("rot_ohne_entscheidung");
     expect(typen).toContain("erloes_offen");
     expect(typen).toContain("daten_unvollstaendig");
-    expect(a.find((x) => x.typ === "nicht_zugeordnet").text).toContain("18400");
+    expect(a.find((x) => x.typ === "nicht_zugeordnet").text).toContain("18.400");   // AUD-D17-301 (04.11.2026) : euro() de-DE « 18.400,00 € »
     expect(a.find((x) => x.typ === "stunden_ohne_ln").text).toContain("62 Stunden");
     expect(a[0].prio, "les wichtig d'abord").toBe("wichtig");
   });
