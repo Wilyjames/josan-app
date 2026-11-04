@@ -62,3 +62,11 @@ export const AZK_AUFBAU_VORMONAT_LOHNART = 1008;
 export const AZK_AUFBAU_VORMONAT_BEZEICHNUNG = "AZK-Aufbau Vormonat (ausgezahlt, Grundlohn)";
 export const AZK_AUFBAU_EINBEHALT_LOHNART = 1009;
 export const AZK_AUFBAU_EINBEHALT_BEZEICHNUNG = "AZK-Aufbau (einbehalten, Grundlohn)";
+// 04.11.2026 · LN-ABGLEICH — der AUSGLEICH eines wieder geöffneten Monats im Folgemonat
+// (modules/lohn/lohnAusgleich.js) : 1012 zieht den AZK-Aufbau ab, der nach der alten Regel
+// schon ausgezahlt war und den 1008 jetzt noch einmal auszahlen würde (keine Stunde zweimal) ;
+// 1013 ist der Rest « neu − bereits ausgezahlt ». 1010/1011 gehören dem Büro (buero.js).
+export const AUSGLEICH_AZK_LOHNART = 1012;
+export const AUSGLEICH_AZK_BEZEICHNUNG = "AZK-Aufbau Vormonat bereits ausgezahlt (Verrechnung)";
+export const AUSGLEICH_VORMONAT_LOHNART = 1013;
+export const AUSGLEICH_VORMONAT_BEZEICHNUNG = "Ausgleich Vormonat (Nachberechnung, bereits ausgezahlt verrechnet)";

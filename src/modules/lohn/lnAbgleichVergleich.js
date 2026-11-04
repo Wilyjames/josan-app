@@ -10,6 +10,13 @@
 //  Sie schreibt nichts, nirgends. Ein geschlossener Monat wird hier nur GEZEIGT ; korrigiert wird
 //  er in der App (Monatsabschluss öffnen, mit Grund — im Verlauf —, prüfen, neu schließen).
 //
+//  « BEREITS AUSGEZAHLT » UND AUSGLEICH (Entscheid « B », lohnAusgleich.js) : ein Monat, der eine
+//  Abschluss-Photo hat (state:monatsabschluss) — oder den `bezahltAlt` als « nach der alten Regel
+//  ausgezahlt » nennt (dann ist « bereits ausgezahlt » die Rechnung « alt ») —, wird so gezeigt, als
+//  würde er wieder geöffnet : seine Zeile trägt `bereitsAusgezahlt` und `ausgleichFolgemonat`
+//  (neu − bereits ausgezahlt), der Folgemonat `ausgleichAusVormonat` — und sein `bruttoNeu`
+//  ENTHÄLT ihn (wie der Schirm, Lohnarten 1012/1013). Brutto neu nie < 0 (azkFolgemonat.js ③).
+//
 //  Aufruf : scripts/ln-abgleich-vergleich.mjs (Mode d'emploi dort).
 // ============================================================
 import { normSd } from "../../lib/lohn.js";
@@ -22,6 +29,10 @@ import { bueroLohnMonat, bueroKategorienJeMa } from "./buero.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { namensSchluessel } from "../../lib/format.js";
 import { LN_ABGLEICH_FELDER } from "../../lib/lnAbgleich.js";
+import { lohnAusgleich } from "./lohnAusgleich.js";
+import { schnappschuss } from "../abschluss/logic.js";
+
+const monatDavor = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 1 ? `${+t[1] - 1}-12` : `${t[1]}-${String(+t[2] - 1).padStart(2, "0")}`; };
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -35,7 +46,7 @@ export function sdOhneAbgleich(sdRoh) {
   return { ...(sdRoh || {}), ...aus, ...(z ? { zuschlaege: { ...z, ...(regeln ? { regeln } : {}) } } : {}) };
 }
 
-function rechne(keys, sdRoh, monate, heute) {
+function rechne(keys, sdRoh, monate, heute, standFuer = null) {
   const sd = normSd(sdRoh);   // setzt auch die Pausenregel und ihren Stichtag (global) — vor dem Entpacken der Wochen
   const weeks = (keys["plan:index"] || []).map((t) => keys["plan:week:" + t]).filter(Boolean).map((w) => (w.blocks && w.blocks[0] && w.blocks[0].days ? w : unpackWeek(w)));
   const data = { weeks, stammdaten: sd };
@@ -62,15 +73,19 @@ function rechne(keys, sdRoh, monate, heute) {
     }
     katCache.set(m, map); return map;
   };
-  const out = {};
-  for (const monat of monate) {
+  const out = {}; const resJe = {}; const ausgleichJe = {};
+  for (const monat of [...monate].sort()) {
     const azk = azkAuszahlungJeMa({ monat, sd, einsaetze, kategorienJeMaFuer, ist, azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal(sd.mitarbeiter || []) });
-    const res = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, kategorienJeMa: kategorienJeMaFuer(monat), azkAuszahlungJeMa: azk });
+    const vm = monatDavor(monat), stand = standFuer && resJe[vm] ? standFuer(vm) : null;
+    const aus = stand ? lohnAusgleich({ monat: vm, abschluss: stand, res: resJe[vm] }) : null;   // der Vormonat, als würde er wieder geöffnet
+    if (aus) ausgleichJe[vm] = aus;
+    const res = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, kategorienJeMa: kategorienJeMaFuer(monat), azkAuszahlungJeMa: azk, ...(aus ? { ausgleichJeMa: aus.jeMa } : {}) });
+    resJe[monat] = res;
     const zeilen = {};
     for (const A of res.rows || []) {
       zeilen["baustelle|" + namensSchluessel(A.name)] = { bereich: "baustelle", name: A.name, stunden: R2((A.netMin || 0) / 60),
         grundlohn: R2(A.grund), zuschlaege: R2(A.zuschlagSum), abwesenheiten: R2(A.katBetrag), aufstockung: R2(A.mindest),
-        azk: R2(A.azkAuszahlung), brutto: R2(A.brutto), vma: R2(A.vma) };
+        azk: R2(A.azkAuszahlung), brutto: R2(A.brutto), vma: R2(A.vma), ausgleichAusVormonat: R2(A.ausgleich), ausgleichOffen: R2(A.ausgleichOffen) };
     }
     const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze });
     const bl = bueroLohnMonat(buero, sd, monat, bkonfig, bk);
@@ -81,15 +96,31 @@ function rechne(keys, sdRoh, monate, heute) {
     }
     out[monat] = zeilen;
   }
-  return out;
+  for (const [vm, aus] of Object.entries(ausgleichJe)) for (const z of aus.jeMa.values()) {
+    const k = "baustelle|" + namensSchluessel(z.name);
+    const ziel = out[vm] && (out[vm][k] || (out[vm][k] = { bereich: "baustelle", name: z.name }));
+    if (ziel) Object.assign(ziel, { bereitsAusgezahlt: z.bereitsAusgezahlt, ausgleichFolgemonat: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden });
+  }
+  return { zeilen: out, res: resJe, ausgleich: ausgleichJe };
 }
 
 /** Die Tabelle vorher/nachher. `keys` : `backup.keys` ; `monate` : « YYYY-MM » ; `heute` : der letzte
  *  bezahlbare Tag (Standard : ohne Grenze). Rend `{ zeilen, summe }`, eine Zeile je Person × Monat × Bereich. */
-export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10", "2026-11"], heute = null } = {}) {
+export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10", "2026-11"], heute = null, bezahltAlt = [] } = {}) {
   const sdRoh = { ...(keys["app:stammdaten"] || {}), ...(keys["state:lohnsaetze"] || {}) };   // comme les écrans de la paie (dokumentation/repository.js#stammdatenNorm) : les Stundenlöhne vivent dans state:lohnsaetze
-  const alt = rechne(keys, sdOhneAbgleich(sdRoh), monate, heute);
-  const neu = rechne(keys, sdRoh, monate, heute);
+  const altR = rechne(keys, sdOhneAbgleich(sdRoh), monate, heute);
+  // « bereits ausgezahlt » je Monat : die Abschluss-Photo (als wieder geöffnet gezeigt), sonst — für einen Monat aus
+  // `bezahltAlt` — die Rechnung « alt » als Photo. Ohne beides : kein Ausgleich (der Monat ist nicht ausgezahlt).
+  const abschluesse = keys["state:monatsabschluss"] || {};
+  const bezahlt = new Set(bezahltAlt || []);
+  const standFuer = (m) => {
+    const ab = abschluesse[m];
+    if (ab && ab.schnappschuss) return { ...ab, wiedergeoeffnetAm: ab.wiedergeoeffnetAm || "vergleich" };
+    if (bezahlt.has(m) && altR.res[m]) return { monat: m, wiedergeoeffnetAm: "vergleich", schnappschuss: schnappschuss({ monat: m, lohnRes: altR.res[m] }) };
+    return null;
+  };
+  const neuR = rechne(keys, sdRoh, monate, heute, standFuer);
+  const alt = altR.zeilen, neu = neuR.zeilen;
   normSd(sdRoh);   // der globale Zustand (Pausenregel) wieder auf « neu »
   const FELDER = ["stunden", "grundlohn", "zuschlaege", "abwesenheiten", "aufstockung", "azk", "brutto", "vma"];
   const zeilen = [];
@@ -99,6 +130,11 @@ export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10",
       const a = (alt[monat] || {})[k] || null, n = (neu[monat] || {})[k] || null;
       const z = { monat, bereich: (a || n).bereich, name: (a || n).name };
       for (const f of FELDER) { z[f + "Alt"] = a ? a[f] || 0 : 0; z[f + "Neu"] = n ? n[f] || 0 : 0; }
+      z.bereitsAusgezahlt = n && n.bereitsAusgezahlt != null ? n.bereitsAusgezahlt : "";   // leer : der Monat ist (noch) nicht ausgezahlt
+      z.ausgleichFolgemonat = n && n.ausgleichFolgemonat != null ? n.ausgleichFolgemonat : 0;
+      z.azkBereitsAusgezahltStunden = n && n.azkBereitsAusgezahltStunden ? n.azkBereitsAusgezahltStunden : 0;
+      z.ausgleichAusVormonat = n && n.ausgleichAusVormonat ? n.ausgleichAusVormonat : 0;
+      z.ausgleichOffen = n && n.ausgleichOffen ? n.ausgleichOffen : 0;
       z.differenzBrutto = R2(z.bruttoNeu - z.bruttoAlt);
       z.differenzAuszahlungMitVma = R2(z.bruttoNeu + z.vmaNeu - z.bruttoAlt - z.vmaAlt);
       zeilen.push(z);
@@ -108,7 +144,10 @@ export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10",
   for (const monat of monate) {
     const zs = zeilen.filter((z) => z.monat === monat);
     summe[monat] = { bruttoAlt: R2(zs.reduce((s, z) => s + z.bruttoAlt, 0)), bruttoNeu: R2(zs.reduce((s, z) => s + z.bruttoNeu, 0)),
-      vmaAlt: R2(zs.reduce((s, z) => s + z.vmaAlt, 0)), vmaNeu: R2(zs.reduce((s, z) => s + z.vmaNeu, 0)) };
+      vmaAlt: R2(zs.reduce((s, z) => s + z.vmaAlt, 0)), vmaNeu: R2(zs.reduce((s, z) => s + z.vmaNeu, 0)),
+      bereitsAusgezahlt: zs.some((z) => z.bereitsAusgezahlt !== "") ? R2(zs.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)) : null,
+      ausgleichFolgemonat: R2(zs.reduce((s, z) => s + z.ausgleichFolgemonat, 0)), ausgleichAusVormonat: R2(zs.reduce((s, z) => s + z.ausgleichAusVormonat, 0)),
+      azkBereitsAusgezahltStunden: R2(zs.reduce((s, z) => s + z.azkBereitsAusgezahltStunden, 0)) };
     summe[monat].differenzBrutto = R2(summe[monat].bruttoNeu - summe[monat].bruttoAlt);
   }
   return { zeilen, summe };
@@ -117,7 +156,8 @@ export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10",
 /** Dieselbe Tabelle als CSV (Semikolon, deutsches Komma) — für die Vorlage beim Inhaber. */
 export function lnAbgleichVergleichCsv(erg) {
   const K = ["monat", "bereich", "name", "stundenAlt", "stundenNeu", "grundlohnAlt", "grundlohnNeu", "zuschlaegeAlt", "zuschlaegeNeu",
-    "abwesenheitenAlt", "abwesenheitenNeu", "azkAlt", "azkNeu", "bruttoAlt", "bruttoNeu", "differenzBrutto", "vmaAlt", "vmaNeu", "differenzAuszahlungMitVma"];
+    "abwesenheitenAlt", "abwesenheitenNeu", "azkAlt", "azkNeu", "bruttoAlt", "bruttoNeu", "differenzBrutto", "vmaAlt", "vmaNeu", "differenzAuszahlungMitVma",
+    "bereitsAusgezahlt", "ausgleichFolgemonat", "azkBereitsAusgezahltStunden", "ausgleichAusVormonat", "ausgleichOffen"];   // LN-ABGLEICH « B » : am Ende, die Spalten davor bleiben, wo sie waren
   const zelle = (v) => (typeof v === "number" ? String(v).replace(".", ",") : `"${String(v == null ? "" : v).replace(/"/g, '""')}"`);
   return [K.join(";"), ...(erg.zeilen || []).map((z) => K.map((k) => zelle(z[k])).join(";"))].join("\n") + "\n";
 }

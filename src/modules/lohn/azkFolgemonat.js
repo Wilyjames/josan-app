@@ -21,6 +21,16 @@
 //  Bezahlbar (`bezahlbar`, Stunden) ist nur, was einbehalten wurde (Aufbau ab dem Stichtag) oder
 //  was ein Mensch gesetzt hat (Vormonat von Hand, Startsaldo, Korrekturzeile — wie B-13).
 //  Geld nur für das Baustellen-Personal (B-13 Folge-3) ; das Büro hat seinen festen Lohn.
+//
+//  ③ BRUTTO NIE < 0 (Koordination 04.11.2026, Befund in den echten Daten : ein Oktober mit
+//     585,29 € Brutto und 1.303,50 € Einbehalt → −721,87 €). Der Einbehalt des Monats ist
+//     GEDECKELT am Brutto des Monats OHNE den Einbehalt (`deckel` : Grundlohn + Zuschläge +
+//     Abwesenheiten + Aufstockung, + Abbau und Vormonats-Aufbau, die der Monat auszahlt).
+//     Einbehalten werden ganze Hundertstel-Stunden (`einbehalten`, h), deren Grundlohn den Deckel
+//     nicht übersteigt ; der Rest (`nichtEinbehalten`) bleibt mit dem Einsatzlohn DIESES Monats
+//     bezahlt — er wird in M+1 NICHT noch einmal ausgezahlt (nur `einbehalten` wandert als
+//     `vormonatAufbau` in die Kette), bleibt aber als Stunde im Konto (NEU unverändert), als
+//     « schon bezahlt » (nicht `bezahlbar`) — wie ein Saldo von vor dem Stichtag.
 //  Rein : weder Magazin noch Netz.
 // ============================================================
 import { geldLinie } from "../../lib/lohn.js";
@@ -29,7 +39,7 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 /** Das Konto des Monats nach den Entscheiden ① ② (Stunden). `azk` : aufbau/abbau/vormonat/korrektur.
  *  `bezahlbar` : der bezahlbare Teil des Saldos VOR dem Monat (null = nur der Aufbau des Vormonats). */
-export function azkFolgemonat(azk, { vormonatAufbau = 0, zahlt = true, bezahlbar = null } = {}) {
+export function azkFolgemonat(azk, { vormonatAufbau = 0, zahlt = true, bezahlbar = null, grundlohn = 0, deckel = null } = {}) {
   const korr = +(azk && azk.korrektur) || 0;
   const saldoVor = R2((+(azk && azk.vormonat) || 0) + korr);
   const roh = R2(+(azk && azk.abbau) || 0);
@@ -41,20 +51,37 @@ export function azkFolgemonat(azk, { vormonatAufbau = 0, zahlt = true, bezahlbar
   let neu = R2(saldoVor + (+(azk && azk.aufbau) || 0) - abbau - ausgezahlt);
   const ausgleich = neu < 0 ? R2(-neu) : 0;
   if (ausgleich) neu = 0;
-  const bezNeu = R2(Math.max(0, Math.min(neu, bezVor - abbauBezahlt - ausgezahlt + (+(azk && azk.aufbau) || 0))));
+  const aufbau = R2(Math.max(0, +(azk && azk.aufbau) || 0));
+  const einbehalten = zahlt ? azkEinbehaltGedeckelt(aufbau, grundlohn, deckel == null ? null : geldLinie(+deckel + geldLinie(abbauBezahlt * grundlohn) + geldLinie(ausgezahlt * grundlohn))) : aufbau;   // ③ Brutto nie < 0
+  const bezNeu = R2(Math.max(0, Math.min(neu, bezVor - abbauBezahlt - ausgezahlt + einbehalten)));
   return { abbau, abbauOhneSaldo: R2(roh - abbau), abbauBezahlt, abbauSchonBezahlt: R2(abbau - abbauBezahlt),
-    vormonatAufbau: auf, ausgezahlt, ausgleich, neu, bezahlbar: bezNeu, unterdeckung: false, folgemonat: true };
+    vormonatAufbau: auf, ausgezahlt, ausgleich, neu, bezahlbar: bezNeu, einbehalten, nichtEinbehalten: R2(aufbau - einbehalten), unterdeckung: false, folgemonat: true };
+}
+
+/** ③ Die einbehaltenen Stunden : der ganze Aufbau, außer sein Grundlohn überstiege `verfuegbar` (das Brutto
+ *  des Monats ohne den Einbehalt, €) — dann die meisten Hundertstel-Stunden, deren Grundlohn (eine Linie,
+ *  geldLinie) `verfuegbar` nicht übersteigt. `verfuegbar` null / kein Grundlohn : keine Deckelung. */
+export function azkEinbehaltGedeckelt(aufbau, grundlohn, verfuegbar) {
+  const h = R2(Math.max(0, +aufbau || 0)), g = +grundlohn > 0 ? +grundlohn : 0;
+  if (!h || !g || verfuegbar == null || !Number.isFinite(+verfuegbar)) return h;
+  const v = Math.max(0, +verfuegbar);
+  if (geldLinie(h * g) <= v) return h;
+  let x = Math.floor((v / g) * 100 + 1e-9) / 100;
+  while (x > 0 && geldLinie(x * g) > v) x = R2(x - 0.01);
+  return R2(Math.max(0, Math.min(h, x)));
 }
 
 /** Das Geld des Kontos (Baustelle) : − Aufbau (einbehalten) + Abbau (bezahlt) + Aufbau des
  *  Vormonats (ausgezahlt), je Stunden × Grundlohn ; jede Linie einmal gerundet (n°230). */
 export function azkFolgemonatGeld(azk, grundlohn) {
   const g = +grundlohn > 0 ? +grundlohn : 0;
-  const aufbauStunden = R2(azk && azk.aufbau), vormonatStunden = R2(azk && azk.ausgezahlt);
+  const aufbauStunden = R2(azk && (azk.einbehalten != null ? azk.einbehalten : azk.aufbau)), vormonatStunden = R2(azk && azk.ausgezahlt);   // ③ nur der einbehaltene Teil (gedeckelt)
   const abbauStunden = R2(azk && (azk.abbauBezahlt != null ? azk.abbauBezahlt : azk.abbau));
   const aufbauEuro = geldLinie(aufbauStunden * g), abbauEuro = geldLinie(abbauStunden * g), vormonatEuro = geldLinie(vormonatStunden * g);
   const ohne = R2(azk && azk.abbauSchonBezahlt);
   return { art: "folgemonat", grundlohn: g, aufbauStunden, aufbauEuro, abbauStunden, abbauEuro, vormonatStunden, vormonatEuro,
     abbauUnbezahlt: ohne, grund: ohne ? "Saldo aus Monaten vor dem Stichtag — dort schon mit dem Einsatzlohn bezahlt" : null,
-    aufbauNichtImKonto: 0, betrag: geldLinie(abbauEuro + vormonatEuro - aufbauEuro) };
+    aufbauNichtImKonto: 0, nichtEinbehaltenStunden: R2(azk && azk.nichtEinbehalten),
+    nichtEinbehaltenGrund: R2(azk && azk.nichtEinbehalten) ? "Einbehalt gedeckelt am Brutto des Monats (Brutto nie < 0) — diese Stunden sind mit dem Einsatzlohn des Monats bezahlt" : null,
+    betrag: geldLinie(abbauEuro + vormonatEuro - aufbauEuro) };
 }

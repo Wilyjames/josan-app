@@ -243,10 +243,10 @@ const monatVon = (d) => {
  *  On garde les totaux tels qu'ils étaient au moment de fermer : si quelqu'un
  *  corrige une Schicht le mois suivant, on peut MONTRER l'écart au lieu de le
  *  découvrir au contrôle. */
-export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null } = {}) {
+export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null, vorher = null } = {}) {   // LN-ABGLEICH 04.11.2026 : `vorher` = die Photo, die der Monat schon trug (Wieder-Schließen)
   const summe = (lohnRes && lohnRes.summe) || {};
   return {
-    monat,
+    monat, ...(vorher && (vorher.bereitsAusgezahlt || vorher.lohn) ? { bereitsAusgezahlt: bereitsAusgezahltAus(vorher) } : {}),   // LN-ABGLEICH (Inhaber « B ») : was die ERSTE Photo trug, ist ausgezahlt — beim Wieder-Schließen VERERBT, nie überschrieben (lohn/lohnAusgleich.js)
     erstelltAm: new Date().toISOString(),
     lohn: {
       mitarbeiter: summe.mitarbeiter || (lohnRes && lohnRes.rows ? lohnRes.rows.length : 0),
@@ -324,7 +324,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
         brutto: A && A.brutto != null ? r2(A.brutto)
           : (A && A.bruttoGerundet != null ? r2(A.bruttoGerundet) : null),
         abzuege: A && A.abzuege != null ? r2(A.abzuege) : null,
-        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null,
+        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null, ...(A && A.azkAufbauEuro != null ? { azkEinbehalten: r2(A.azkAufbauEuro), azkEinbehaltenStunden: r2(A.azkAufbauStunden) } : {}), ...(A && A.ausgleich ? { ausgleich: r2(A.ausgleich) } : {}),   // LN-ABGLEICH : der einbehaltene AZK-Aufbau und der Ausgleich des Vormonats, wie ausgezahlt
       })),
     },
     rentabilitaet: rentabilitaet && rentabilitaet.summe ? {
@@ -352,7 +352,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
 //     pose déjà pour les retenues quelques lignes plus haut. Un montant
 //     ABSENT, lui, garde le zéro qu'il a toujours eu — ce défaut-là (le brut
 //     à zéro d'un mois jamais calculé) est un autre fait, non tranché ici.
-const r2 = (x) => {
+/** LN-ABGLEICH : der Stand « bereits ausgezahlt » aus einer Photo (vererbt, sonst sie selbst). */ export const bereitsAusgezahltAus = (v) => v.bereitsAusgezahlt || { erstelltAm: v.erstelltAm || null, brutto: v.lohn.brutto != null ? v.lohn.brutto : null, jeMitarbeiter: (v.lohn.jeMitarbeiter || []).map((j) => ({ maId: j.maId || null, name: j.name || "", brutto: j.brutto != null ? j.brutto : null, ausgleich: +j.ausgleich || 0, azkEinbehalten: j.azkEinbehalten != null ? j.azkEinbehalten : null, azkEinbehaltenStunden: j.azkEinbehaltenStunden != null ? j.azkEinbehaltenStunden : null })) }; const r2 = (x) => {
   if (x == null || x === "") return 0;
   const n = +x;
   if (!Number.isFinite(n)) return null;
