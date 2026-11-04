@@ -62,6 +62,14 @@
     "20261104120300": [
       "policy:divergenz_marken.audit_b_nur_dispo",
       "policy:ln_ablehnungsgruende.audit_b_nur_dispo"
+    ],
+    "20261104120400": [
+      "spalte:kosten_positionen.betrag",
+      "spalte:kraftstoff_wochen.preis_eur_l",
+      "spalte:material_inventar.preis",
+      "spalte:material_katalog.preis",
+      "spalte:schulungen.kosten",
+      "spalte:sonstige_antraege.betrag"
     ]
   }
 }
