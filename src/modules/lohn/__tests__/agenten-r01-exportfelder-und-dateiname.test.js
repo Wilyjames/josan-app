@@ -114,7 +114,7 @@ describe("R01 · KETTE · le nom des fichiers de paie", () => {
     const aout = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-08");
     const sept = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-09");
     expect(aout).not.toBe(sept);
-    expect(aout).toBe("Josan_Verlauf_Hans-M-ller_2026-08.csv");
+    expect(aout).toBe("Josan_Verlauf_Hans-Mueller_2026-08.csv");   // AUD-D18-001 (04.11.2026) : ä/ö/ü/ß translittérés (lib/format.js dateiSicher), jamais « M-ller »
     // Le nom est nettoye : un « / » ou un « ; » n'entre plus dans le download.
     expect(lohnDateiname("Verlauf_A/B;C", "monat", "2026-08"))
       .toBe("Josan_Verlauf_A-B-C_2026-08.csv");

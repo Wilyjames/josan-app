@@ -104,7 +104,7 @@ describe("n°91 · aucun euro ne se compose à la main", () => {
   it("④ les alarmes portent le même format que les écrans", () => {
     const a = wirtschaftsAlarme({ rows: [], regeln: null, nichtZugeordnet: 1200 });
     const t = a.map((x) => x.text).join(" | ");
-    expect(t).toContain("1200,00 €");
+    expect(t).toContain("1.200,00 €");   // 04.11.2026 · AUD-D17-301 : point de milliers (de-DE)
     expect(t).not.toContain("1200 €");
   });
 

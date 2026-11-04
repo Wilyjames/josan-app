@@ -58,9 +58,9 @@ describe("JOSAN-V2-F13 · sans fokus, rien ne change : le total de la maison res
   const { buch } = wirtschaftsbuch(WELT(), { spanne: SPANNE, jetzt: JETZT });
 
   it("les quatre chiffres de tete viennent de rent.summe", () => {
-    expect(kennzahl(buch, "Erlös")).toBe("99000,00 €");
-    expect(kennzahl(buch, "Kosten")).toBe("70000,00 €");
-    expect(kennzahl(buch, "Gewinn")).toBe("29000,00 €");
+    expect(kennzahl(buch, "Erlös")).toBe("99.000,00 €");
+    expect(kennzahl(buch, "Kosten")).toBe("70.000,00 €");
+    expect(kennzahl(buch, "Gewinn")).toBe("29.000,00 €");
   });
 
   it("et les trois decisions sont comptees", () => {
@@ -83,9 +83,9 @@ describe("JOSAN-V2-F13 · avec un fokus, l'en-tete parle de CE chantier et de lu
   });
 
   it("② les chiffres de tete se refont sur les lignes retenues, pas sur le total maison", () => {
-    expect(kennzahl(buch, "Erlös"), "10000 €, pas 99000 €").toBe("10000,00 €");
-    expect(kennzahl(buch, "Kosten"), "6000 €, pas 70000 €").toBe("6000,00 €");
-    expect(kennzahl(buch, "Gewinn"), "4000 €, pas 29000 €").toBe("4000,00 €");
+    expect(kennzahl(buch, "Erlös"), "10000 €, pas 99000 €").toBe("10.000,00 €");
+    expect(kennzahl(buch, "Kosten"), "6000 €, pas 70000 €").toBe("6.000,00 €");
+    expect(kennzahl(buch, "Gewinn"), "4000 €, pas 29000 €").toBe("4.000,00 €");
   });
 
   it("la Marge se calcule alors sur les memes deux nombres, elle ne melange plus deux perimetres", () => {
@@ -102,7 +102,12 @@ describe("JOSAN-V2-F13 · un fokus sur l'autre chantier donne l'autre reponse", 
 
   it("deux decisions, et les chiffres de Sued", () => {
     expect(kennzahl(buch, "Entscheidungen offen")).toBe(2);
-    expect(kennzahl(buch, "Erlös")).toBe("5000,00 €");
-    expect(kennzahl(buch, "Gewinn")).toBe("1000,00 €");
+    expect(kennzahl(buch, "Erlös")).toBe("5.000,00 €");
+    expect(kennzahl(buch, "Gewinn")).toBe("1.000,00 €");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

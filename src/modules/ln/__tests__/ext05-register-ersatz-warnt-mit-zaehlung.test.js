@@ -111,7 +111,7 @@ describe("② die Frage vor dem Ersetzen", () => {
     expect(f.details).toContain("2 kommen neu hinzu");
     expect(f.details).toContain("2 fallen weg: RE-2, RE-4");
     expect(f.details).toMatch(/1 zugeordnete Rechnung fällt weg — der Kasten behält die Nummer, verliert aber den Betrag: RE-2 \(Worms Bf · 500,10 €\)/);
-    expect(f.details).toContain("Eingegangen netto: 1750,10 € → 1480,20 €");
+    expect(f.details).toContain("Eingegangen netto: 1.750,10 € → 1.480,20 €");
     expect(f.details).toContain("Die Zuordnungen an den Kästen bleiben erhalten.");
   });
 
@@ -173,3 +173,8 @@ describe("④ die Tür : FinanzenView fragt, BEVOR sie ersetzt", () => {
     expect(app).toMatch(/import \{ registerVergleich, registerErsatzFrage \} from "\.\.\/modules\/ln\/registerErsatz\.js";/);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

@@ -50,7 +50,7 @@ export const NACHFASSEN_KEY = "state:nachfassen";
 // pour ça. Une relance ne s'empile plus : elle remplace son propre regard.
 const leer = () => ({ eintraege: {} });
 const laden = async () => (await sGet(NACHFASSEN_KEY, leer())) || leer();
-const clean = (x) => String(x == null ? "" : x).trim();
+const clean = (x) => String(x == null ? "" : x).trim(), NACHFASS_DOPPELKLICK_MS = 60 * 1000;   // 04.11.2026 · AUD-GATE-SWEEP : fenêtre du second clic
 
 /** Trace best-effort : un journal muet ne fait jamais échouer le geste —
  *  c'est le mot pour mot de `notation/repository.js:160`. */
@@ -107,11 +107,11 @@ const _roh = {
     const meldung = nachfassMeldung({ art: a, refId: r, werkstunden, nummer: vorNummer + 1,
       autor: (verlaufAkteur() || {}).name || "", ts: jetzt || new Date().toISOString() });
     if (!meldung) throw new Error("Nachfassen: unbekannte Warteschlange „" + a + "“");
-    // LE SECOND CLIC EST RECONNU ET RENDU, SANS RIEN ÉCRIRE. La garde teste
-    // un CHAMP du regard relu, et non son absence : une absence ne stoppe
-    // jamais un rejeu (c'est la polarité que la maison nomme).
-    const schon = eintraege[schluessel];
-    if (schon && clean(schon.ts) === clean(meldung.ts))
+    // LE SECOND CLIC EST RECONNU ET RENDU, SANS RIEN ÉCRIRE. La garde teste un CHAMP du regard relu (son ts), et non son absence.
+    // 04.11.2026 · AUD-GATE-SWEEP — le ts égal ne tenait qu'avec une heure INJECTÉE ; à l'écran `jetzt` manque : un clic dans la minute est la même relance.
+    const schon = eintraege[schluessel], abstand = schon ? Date.parse(meldung.ts) - Date.parse(clean(schon.ts)) : NaN;
+    const zweiterKlick = schon && (clean(schon.ts) === clean(meldung.ts) || (abstand >= 0 && abstand < NACHFASS_DOPPELKLICK_MS));
+    if (zweiterKlick)
       return { meldung: { ...meldung, nummer: vorNummer || 1 }, nachgefasstAm: clean(schon.ts), wiederholung: true };
     const eintrag = { id: schluessel, art: a, refId: r, ts: meldung.ts, nummer: meldung.nummer,
       autor: meldung.autor, akteurRolle: (verlaufAkteur() || {}).drole || "", rollen: meldung.rollen };

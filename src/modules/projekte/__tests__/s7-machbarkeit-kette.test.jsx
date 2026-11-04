@@ -10,6 +10,7 @@
 //  aucun pixel, aucun clic réel. Un banc n'est pas un navigateur ; rien de
 //  vert ici n'est une preuve d'écran.
 // ============================================================
+import { euro } from "../../../lib/format.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -80,7 +81,8 @@ describe("① le panneau rendu : le tableau du §1, les options, le comparatif",
     const r = machbarkeit({ ...w, unterkuenfte: { ...w.unterkuenfte, regeln: {} } });
     const ergebnisse = [r.wirtschaft.spalten.pendeln.ergebnis, r.wirtschaft.spalten.unterkunft.ergebnis];
     expect(ergebnisse.every((x) => typeof x === "number")).toBe(true);
-    for (const e of ergebnisse) expect(html).toContain(`${e.toFixed(2).replace(".", ",")} €`);
+    // 04.11.2026 · AUD-D17-301 : le montant se lit sous la forme de la maison (`euro`, point de milliers de-DE).
+    for (const e of ergebnisse) expect(html).toContain(euro(e));
     expect(html).toContain(MACHBARKEIT_TEXT.FREMD_NICHT_ENTHALTEN);
     expect(html).toContain(MACHBARKEIT_TEXT.ANGEBOT_ZU_BESTAETIGEN);
     expect(html).toContain(MACHBARKEIT_TEXT.SIMULATION);

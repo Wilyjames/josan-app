@@ -151,8 +151,8 @@ describe("§E1 — les trois niveaux, et le libellé réparé", () => {
   it("les trois cartes sont là, et « fakturiert » n'est pas l'encaissé", () => {
     const html = rendre();
     // fakturiert = 9 000 encaissés + 2 500 ouverts ; eingegangen = 9 000.
-    expect(html).toContain("11500,00 €");
-    expect(html).toContain("9000,00 €");
+    expect(html).toContain("11.500,00 €");
+    expect(html).toContain("9.000,00 €");
     expect(html).toContain('data-anker="wirtschaft.erloes.fakturiert"');
     expect(html).toContain('data-anker="wirtschaft.erloes.eingegangen"');
   });
@@ -267,3 +267,8 @@ describe("§E1 — clause 228 et charte 4B : la feuille", () => {
     expect(bloc.includes(String.fromCharCode(96))).toBe(false);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

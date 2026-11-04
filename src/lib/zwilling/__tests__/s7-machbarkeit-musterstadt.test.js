@@ -152,7 +152,7 @@ describe("④ le comparatif trajets contre Unterkunft : deux résultats, leurs h
     expect(W.naechteFormel).toContain("Nachtschicht");
     expect(W.preisProNacht).toBe(50);
     expect(W.preisQuelle).toBe("angebot");
-    expect(W.vergleich.formel).toContain("1800,00 € Fahrten");
+    expect(W.vergleich.formel).toContain("1.800,00 € Fahrten");
     expect(W.vorbehalte).toEqual([MACHBARKEIT_TEXT.FREMD_NICHT_ENTHALTEN, MACHBARKEIT_TEXT.ANGEBOT_ZU_BESTAETIGEN]);
   });
   it("un coût non renseigné ne devient pas zéro : le résultat se tait et nomme ce qui manque", () => {
@@ -256,3 +256,8 @@ describe("⑧ la variante : ce que la porte exige", () => {
     expect(varianteSchnappschuss({ zeilen: null }, {})).toBeNull();
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

@@ -134,7 +134,7 @@ describe("② Rechnung erfassen — das neue Register, mit seiner Vorschau", () 
     expect([v.alt, v.neu, v.ersetzt, v.hinzu, v.wegfallend]).toEqual([5, 6, 5, 1, 0]);
     const f = registerErsatzFrage(v);
     expect(f.wort).toBeUndefined();
-    expect(f.details).toContain("Eingegangen netto: 147000,00 € → 168000,00 €");
+    expect(f.details).toContain("Eingegangen netto: 147.000,00 € → 168.000,00 €");
     await rechnungsregisterSchreiben([...A1, RE_B05]);
   });
 
@@ -197,3 +197,8 @@ describe("④ der Erlös : in der Rentabilität der Baustelle, auf den Cent, im 
     expect(E2(nov.erloes + dez.erloes)).toBe(21000);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

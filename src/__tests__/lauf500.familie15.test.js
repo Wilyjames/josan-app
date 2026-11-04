@@ -143,8 +143,10 @@ describe("S358/S359/S360 · Unterkunft, Fuhrpark et Material PARTAGÉS", () => {
 
 describe("S361→S365 · Nachtrag heures, prolongation, véhicule, Unterkunft, matériel", () => {
   it("les six états du circuit sont nommés, la liste est fermée", () => {
+    // 04.11.2026 · AUD-D14-005 : « storniert » — le retrait d'un Nachtrag saisi par erreur (erfasst/Prüfung,
+    // avec motif), annoncé par la porte (`@rueckweg nachtragStatus … (storniert)`). La liste reste fermée.
     expect(NACHTRAG_STATUS).toEqual(["erfasst", "pruefung", "eingereicht",
-      "genehmigt", "abgelehnt", "abgerechnet"]);
+      "genehmigt", "abgelehnt", "abgerechnet", "storniert"]);
   });
   it("chaque nature de Nachtrag porte son libellé", () => {
     expect(Object.keys(NACHTRAG_TYP).length).toBeGreaterThan(0);
@@ -292,7 +294,7 @@ describe("S368 · Nachtrag GENEHMIGT · S369 · ABGELEHNT", () => {
     const f = forecast({ budgetCt: 500000, istKostenCt: 600000, restKostenCt: 50000,
       erloesGesichertCt: 700000 });
     expect(f.ueberBudget).toBe(true);
-    expect(f.text).toMatch(/Budget um 1500,00 € überschritten/);
+    expect(f.text).toMatch(/Budget um 1\.500,00 € überschritten/);
   });
 });
 
@@ -335,3 +337,8 @@ describe("S375 · donnée LEGACY de projet sans nouveau champ", () => {
     expect(f.hinweis).toBe("");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

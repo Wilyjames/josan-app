@@ -200,6 +200,24 @@ const CONNUS = new Map(Object.entries({
   // Côté écran, 2026-12-16 : les DEUX SEULES preuves de ce côté.
   "2026-12-16|master|datencenter-nachweis-paket|dcnp-r2": "datencenter (côté écran)",
   "2026-12-16|master|datencenter-fiche|dcf-r1": "datencenter (côté écran)",
+  // 04.11.2026, Business-Audit lot C (AUD-GATE-SWEEP, `einzeilerEigen`) : ces quatre portes
+  // portaient un MISSING REASON VERT HÉRITÉ du refus sans motif d'une porte voisine (constante
+  // d'une ligne qui empruntait 220 lignes) ; sous la mesure juste la cellule est `ohne` G0 —
+  // la signature n'a aucun champ de motif — et le geste « ohne-grund » (BLOCKED, NICHT_SPIELBAR :
+  // « aucun champ de motif dans l'eingabe ») sort du générateur. Rien n'était scellé PASS.
+  "2026-11-26|projektmanager|ohne-grund|projekteRepository.nachtragErfassen#kontrolle": "projekte (lot C 04.11, vert hérité retiré)",
+  "2026-11-27|projektmanager|ohne-grund|projekteRepository.anlegen#kontrolle": "projekte (lot C 04.11, vert hérité retiré)",
+  "2026-11-30|statistiker|ohne-grund|befundRepository.befundAnlegen#kontrolle": "statistik (lot C 04.11, vert hérité retiré)",
+  "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchreiben#kontrolle": "erfahrung (lot C 04.11, vert hérité retiré)",
+  // 04.11.2026, Business-Audit lot C — DEUX SCEAUX DÉJÀ MORTS SUR LA BASE ee62f61fb (mesuré avant
+  // tout changement du lot, branche audit/integration-20261104) : la cellule a été COUVERTE par un lot
+  // antérieur et son geste « ohne-* » est sorti du générateur. kraftstoffRepository.annehmen ·
+  // MISSING REASON est `gruen` (garde `if (schonFrei && !clean(doppelGrund))`), le geste qui le
+  // remplace est « ohne-grund » du même jour ; unterkunftVertragRepository.anlegen · RÜCKWEG est
+  // `gruen`, remplacé par le geste « rueckweg ». Les lignes de preuve restent (aucune effacée) ;
+  // le joueur du banc rejoue les gestes de remplacement à la prochaine course.
+  "2026-11-26|kraftstoff|ohne-g0|kraftstoffRepository.annehmen#kontrolle": "kraftstoff (couvert avant ee62f61fb, remplacé : ohne-grund)",
+  "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.anlegen#kontrolle": "unterkunft (couvert avant ee62f61fb, remplacé : rueckweg)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit

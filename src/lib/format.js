@@ -150,19 +150,16 @@ export const schluesselKarteNormalisieren=(karte)=>{
   return geaendert?neu:karte;
 };
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
-export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
-// 04.11.2026 · AUD-D16-G5-004 — LE MÊME EURO, AVEC SON POINT DE MILLIERS.
-// Mesuré au Lohn-Monat (staging) : la KPI disait « 2.556,80 € », la ligne
-// Summe juste dessous « 2556,80 € » ; « 35203,92 € » à l'écart de clôture,
-// « Fixgehalt 3100,00 € » au Büro. `euroTausend` rend EXACTEMENT `euro` (même
-// arrondi `toFixed`, même signe, même « 0,00 € » pour l'illisible) et ne fait
-// que grouper les entiers par trois. `euro` lui-même reste tel quel : 101
-// fichiers de toute l'app le lisent et 23 bancs d'autres domaines figent sa
-// forme (format.test.js : « 1234,50 € ») — le changer d'un coup est une
-// décision de la maison entière (branche audit/vorschlag-d16-euro-tausend),
-// pas d'un lot Lohn. Les écrans Lohn passent par celui-ci. Jamais pour un
-// fichier CSV/DATEV : ceux-là ont leurs propres formats (lib/export/brand.js).
-export const euroTausend=(n)=>euro(n).replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."));
+// 04.11.2026 · AUD-D17-301 / AUD-D10-305b — LE FORMAT ALLEMAND, PARTOUT : « 42.930,00 € » et non
+// « 42930,00 € » (Fuhrpark Kosten gesamt, Material LAGERWERT, Lohn Summe à côté de sa KPI groupée).
+// Même arrondi `toFixed`, même signe, même « 0,00 € » pour l'illisible ; seuls les entiers se
+// groupent par trois. UNE fabrique : `euroTausend` (lot Lohn, AUD-D16-G5-004) devient son alias.
+// Jamais pour un CSV/DATEV : ceux-là écrivent `toFixed(2)` nu (lib/export/datev.js, lohn/logic.js).
+export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
+// 04.11.2026 · AUD-D16-G5-004 — « 2.556,80 € » à la KPI, « 2556,80 € » à la ligne Summe : le lot Lohn
+// avait posé `euroTausend` à côté d'`euro`. Depuis AUD-D17-301, `euro` groupe lui-même : ALIAS gardé
+// pour les écrans Lohn qui l'importent, une seule fabrique.
+export const euroTausend=(n)=>euro(n);
 // ============================================================
 //  20.08 · DÉFAUT n°286 — LE MODULE LN ARRONDISSAIT L'EURO À L'ENTIER.
 //
@@ -230,6 +227,11 @@ export const prozent=(n)=>{
 //  Abweichung négative se lit « -12,5 h ») ; ceux qui veulent un « + »
 //  devant un dépassement le posent chez eux, c'est un choix d'écran.
 // ============================================================
+// 04.11.2026 · AUD-D18-001 — UN NOM DE FICHIER TRANSLITTÈRE avant de nettoyer : « Qualitaetsmanagement »,
+// « Hans-Mueller », jamais « Qualit-tsmanagement ». Une règle pour toutes les fabriques de noms
+// (dokumentation/logic.js dateiTeil, lib/export/brand.js, verlauf/csv.js).
+const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
+export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
 export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}

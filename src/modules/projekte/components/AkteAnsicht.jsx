@@ -83,7 +83,9 @@ import { KETTE_BAUSTELLENENDE } from "../../../lib/ketten/baustellenende.js";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_NEUER_AUFTRAG, neuerAuftragAusVarianten } from "../../../lib/ketten/neuerAuftrag.js";
 import { KETTE_AUDIT_PROBE, auditProbeLage } from "../../../lib/ketten/auditProbe.js";
-import { unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
+import { unterkunftEntscheidungRegelnRepository, unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+import { lehrenRepository } from "../../../lib/erfahrung/repository.js";
+import { akteVerbundenWelt } from "../akteVerbundenWelt.js";   // AUD-D18-003 (04.11.2026) : le monde du volet, en fonction pure
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../../../lib/dokument/geraet.js";
 // S1 — le registre des obligations et la couverture, purs, écrits pour être
@@ -354,15 +356,20 @@ export default function AkteAnsicht({
   // `lnState`, sans lequel `lnDossiers` rend null. Il le lit (une clé, partagée
   // avec useSakraLn) ; tant qu'il n'a pas répondu, la clé reste ABSENTE.
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
-  const verbundenWelt = useMemo(() => {
-    const w = { jetzt: isoDay(new Date()) };
-    if (Array.isArray(weeks) && weeks.length) w.weeks = weeks;
-    if (lnQ.data !== undefined) w.lnState = lnQ.data || {};
-    if (nkQ.data !== undefined) w.nichtkonformitaeten = nkQ.data || [];
-    if (data && data.stammdaten) w.stammdaten = data.stammdaten;
-    if (probe) w.auditProbe = probe;
-    return w;
-  }, [weeks, nkQ.data, lnQ.data, data, probe]);
+  // AUD-D18-003 (suite, 04.11.2026) — Material et Auftrag se lisent sur ce que l'écran a DÉJÀ
+  // (plan, projets) ; Unterkünfte et Lektionen coûtent une lecture chacune et ne partent
+  // qu'au clic « Weitere Quellen lesen ». Voir akteVerbundenWelt.js.
+  const [mehrQuellen, setMehrQuellen] = useState(false);
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: mehrQuellen });
+  const lehrenQ = useQuery({ queryKey: ["lehren"], queryFn: () => lehrenRepository.liste(), enabled: mehrQuellen });
+  const verbundenWelt = useMemo(() => akteVerbundenWelt({
+    jetzt: isoDay(new Date()), weeks,
+    lnState: lnQ.data, nichtkonformitaeten: nkQ.data,
+    stammdaten: data && data.stammdaten, auditProbe: probe || null,
+    projekte: projekteQ.data,
+    unterkuenfte: mehrQuellen ? ukQ.data : undefined,
+    lehren: mehrQuellen ? lehrenQ.data : undefined,
+  }), [weeks, nkQ.data, lnQ.data, data, probe, projekteQ.data, mehrQuellen, ukQ.data, lehrenQ.data]);
 
   const verbunden = useMemo(
     () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt),
@@ -865,6 +872,8 @@ export default function AkteAnsicht({
       <section className="akt-sek" data-anker="akte.verbunden-schirm">
         <h4 className="akt-h4">{tt("Verbunden")}</h4>
         <VerbundenPanel ergebnis={verbunden} />
+        {!mehrQuellen && <button type="button" className="btn-ghost sm" data-anker="akte.verbunden-mehr"
+          onClick={() => setMehrQuellen(true)}>{tt("Weitere Quellen lesen (Unterkünfte, Lektionen)")}</button>}
       </section>
 
       <section className="akt-sek" data-anker="akte.abschluss-schirm">
