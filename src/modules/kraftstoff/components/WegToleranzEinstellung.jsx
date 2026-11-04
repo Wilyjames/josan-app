@@ -21,6 +21,7 @@ import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { kraftstoffRepository } from "../repository.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : « 2,5 » % restait 25
 
 export default function WegToleranzEinstellung({ regeln, drole, schreibRechte, wer, toast }) {
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
@@ -52,7 +53,7 @@ export default function WegToleranzEinstellung({ regeln, drole, schreibRechte, w
         {/* REVUE DU 24.10 (relève KW44) : la porte arrondit au DIXIÈME
             (`Math.round(wert * 10) / 10`) et son refus annonce « 0 et 100 » ;
             `step="1"` mettait 2,5 % hors d'atteinte depuis cet écran. */}
-        <input id="kf-einst-weg-toleranz-feld" className="inp kf-einst-toleranz-feld" type="number" min="0" max="100" step="0.1"
+        <ZahlFeld id="kf-einst-weg-toleranz-feld" className="inp kf-einst-toleranz-feld" min="0" max="100" nachkomma={1}
           inputMode="decimal" disabled={!darf || busy} value={wert}
           placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>

@@ -15,6 +15,7 @@ import { fzDeepLink } from "../../../lib/qr.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx";
 import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung } from "../logic.js";
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 // Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
@@ -144,7 +145,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 on signait au doigt, et le refus tombait après. Le PV révoqué
                 ne compte plus (letztesProtokoll). */}
             <label className="lbl">{tt("Kilometerstand")} *
-              <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} />
+              {/* AUD-D10-301 (04.11.2026) : « 12.500 » est douze mille cinq cents km, pas 12,5 */}<ZahlFeld className="inp" min="0" nachkomma={0} value={km} onChange={(e) => setKm(e.target.value)} />
               {letzte && Number(letzte.km) >= 0 && (
                 <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}</span>
               )}</label>

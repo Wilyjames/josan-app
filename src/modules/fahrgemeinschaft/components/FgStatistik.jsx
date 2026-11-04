@@ -18,6 +18,7 @@ import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
 import { fgStatistik, fgRegelnMitStandard } from "../logic.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75)
 
 // ============================================================
 //  04.09.2026, ronde « formatage » — LES CHIFFRES DE CE MODULE PARLAIENT
@@ -181,10 +182,10 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                   <input className="inp" type="number" min="1" value={form.startDistanzMaxKm}
                     onChange={(e) => setForm({ ...form, startDistanzMaxKm: +e.target.value })} /></label>
                 <label>{tt("Verbrauch (L/100 km)")}
-                  <input className="inp" type="number" step="0.1" min="1" value={form.verbrauchL100}
+                  <ZahlFeld className="inp" nachkomma={1} min="1" value={form.verbrauchL100}
                     onChange={(e) => setForm({ ...form, verbrauchL100: +e.target.value })} /></label>
                 <label>{tt("Kraftstoffpreis (€/L)")}
-                  <input className="inp" type="number" step="0.01" min="0" value={form.kraftstoffPreis}
+                  <ZahlFeld className="inp" nachkomma={3} min="0" value={form.kraftstoffPreis}
                     onChange={(e) => setForm({ ...form, kraftstoffPreis: +e.target.value })} /></label>
                 <label>{tt("Mindest-Mitfahrer")}
                   <input className="inp" type="number" min="1" value={form.minMitfahrer}

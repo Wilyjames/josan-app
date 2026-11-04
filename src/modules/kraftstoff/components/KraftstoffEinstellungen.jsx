@@ -28,6 +28,7 @@ import { kraftstoffRepository } from "../repository.js";
 // Ordre du 24.10 : la Weg-Toleranz du Vorschlag — même écran de réglages,
 // même `regeln` (VERBRAUCH_REGELN_QK), son propre bloc dans son propre fichier.
 import WegToleranzEinstellung from "./WegToleranzEinstellung.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
 export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, wer, toast }) {
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
@@ -55,7 +56,7 @@ export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, 
       </p>
       <div className="kf-einst-zeile">
         <label className="lbl" htmlFor="kf-einst-toleranz-feld">{tt("Toleranz")}</label>
-        <input id="kf-einst-toleranz-feld" className="inp kf-einst-toleranz-feld" type="number" min="1" max="500" step="1"
+        <ZahlFeld id="kf-einst-toleranz-feld" className="inp kf-einst-toleranz-feld" min="1" max="500" nachkomma={0}
           inputMode="decimal" disabled={!darf || busy} value={wert}
           placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>

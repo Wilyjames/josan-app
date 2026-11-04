@@ -26,6 +26,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
 import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75)
 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
@@ -394,11 +395,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               <label>{tt("bis (leer = offen)")}
                 <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label>{tt("Miete €/Monat")}
-                <input className="inp" type="number" step="0.01" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label>{tt("Nebenkosten €")}
-                <input className="inp" type="number" step="0.01" value={form.nebenkosten} onChange={(e) => setForm({ ...form, nebenkosten: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.nebenkosten} onChange={(e) => setForm({ ...form, nebenkosten: e.target.value })} /></label>
               <label>{tt("Kaution €")}
-                <input className="inp" type="number" step="0.01" value={form.kaution} onChange={(e) => setForm({ ...form, kaution: e.target.value })} /></label>
+                <ZahlFeld className="inp" geld value={form.kaution} onChange={(e) => setForm({ ...form, kaution: e.target.value })} /></label>
               <label>{tt("Zyklus")}
                 <JosanWahl className="inp" value={form.zyklus} onChange={(e) => setForm({ ...form, zyklus: e.target.value })}>
                   {VERTRAG_ZYKLEN.map((z) => <option key={z} value={z}>{tt(ZYKLUS_WORT[z] || z)}</option>)}
@@ -438,7 +439,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                     <option value="mittel">{tt("mittel (schon Nachbarort)")}</option>
                   </JosanWahl></label>
                 <label>{tt("Warnung unterbelegt unter (0–1)")}
-                  <input className="inp" type="number" step="0.05" min="0.05" max="1" value={regelForm.warnAuslastung}
+                  <ZahlFeld className="inp" min="0.05" max="1" value={regelForm.warnAuslastung}
                     onChange={(e) => setRegelForm({ ...regelForm, warnAuslastung: +e.target.value })} /></label>
                 <label>{tt("Vertragswarnung Tage vorher")}
                   <input className="inp" type="number" min="1" value={regelForm.vertragWarnTage}

@@ -39,6 +39,7 @@ import { gleicherName } from "../../../lib/format.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
 import NachfassMarke, { useNachfassRegarde } from "../../audit/components/NachfassMarke.jsx";
 import { antwortLage } from "../../../lib/antwortzeit.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -402,7 +403,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         <div className="kf-lt-b frei">
           <span className="kf-k">{tt("Freigegeben")}</span>
           {offen
-            ? <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+            ? <ZahlFeld className="inp kf-betrag" min="0" geld
                 value={betrag} placeholder={tt("Betrag €")}
                 onChange={(e) => setBetrag(e.target.value)} />
             : <b>{a.betragFreigegeben != null ? euro(a.betragFreigegeben) : "—"}</b>}
@@ -441,7 +442,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           {modus === "revision" && <div className="kf-lt-form">
             {a.status === "angenommen" && <>
               <label className="lbl">{tt("Freigegeben")}</label>
-              <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+              <ZahlFeld className="inp kf-betrag" min="0" geld
                 value={revBetrag} placeholder={tt("Betrag €")}
                 onChange={(e) => setRevBetrag(e.target.value)} />
             </>}

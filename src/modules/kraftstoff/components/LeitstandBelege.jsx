@@ -21,6 +21,7 @@ import RevisionKnopf from "./RevisionKnopf.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
 // (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
 import TransaktionsChat from "./TransaktionsChat.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -205,7 +206,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
         <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
           onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
         {korrOffen && <>
-          <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+          <ZahlFeld className="inp kf-betrag" min="0" geld
             value={korrektur} placeholder={tt("Betrag €")} onChange={(e) => setKorrektur(e.target.value)} />
           <button className="bst-ok" disabled={busy || !darf || !String(korrektur).trim()} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => {

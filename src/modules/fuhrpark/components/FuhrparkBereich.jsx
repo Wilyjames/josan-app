@@ -75,7 +75,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
 import { periodeGrundKlaeren } from "../periodeGrund.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
@@ -145,10 +145,10 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
       <div className="sec-b">
       <div className="fp-einst" data-anker="fuhrpark-verbrauch-einstellungen">
         <label className="lbl">{tt("Auto l/100 km")}
-          <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
+          <ZahlFeld className="inp" min="0" nachkomma={2}
             value={auto} placeholder="8" onChange={(e) => setAuto(e.target.value)} /></label>
         <label className="lbl">{tt("Bus l/100 km")}
-          <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
+          <ZahlFeld className="inp" min="0" nachkomma={2}
             value={bus} placeholder="12" onChange={(e) => setBus(e.target.value)} /></label>
         {/* 05.09.2026, S73 — n°145 : LE BOUTON NOMME SA TÂCHE. Cet écran
             portait DEUX boutons au mot identique « Speichern » : celui-ci, qui
@@ -366,7 +366,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           </div>
         </div>
         <label className="lbl">{tt("Eigener Verbrauch l/100 km (leer = Einstellung/Standard)")}
-          <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
+          <ZahlFeld className="inp" min="0" nachkomma={2}
             value={f.verbrauch == null ? "" : f.verbrauch}
             onChange={(e) => patch({ verbrauch: e.target.value })} /></label>
         <label className="lbl">{tt("TÜV bis")}
@@ -1824,7 +1824,7 @@ function EreignisseTab({ fp, toast }) {
               <label className="lbl">{tt("Datum")} *
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
+                <ZahlFeld className="inp" min="0" geld value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")} *
                 <textarea className="inp ta" rows={2} value={form.beschreibung} onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} /></label>
             </div>
@@ -1870,7 +1870,7 @@ function EreignisseTab({ fp, toast }) {
                           largeur de 110 px réinventée, sans étiquette. La
                           maison a `.inp.w-betrag` (R8) et `.lbl`. */}
                       <label className="lbl">{tt("Kosten €")}
-                        <input className="inp w-betrag" type="number" min="0" step="0.01" placeholder={tt("Kosten €")}
+                        <ZahlFeld className="inp w-betrag" min="0" geld placeholder={tt("Kosten €")}
                           value={schaetzung[e.id] ?? ""} onChange={(ev) => setSchaetzung({ ...schaetzung, [e.id]: ev.target.value })} />
                       </label>
                       <button className="btn-ghost sm" data-anker="fuhrpark-panne-schaetzen" data-id={e.id} onClick={() => panneSchaetzen(e)}>
@@ -2054,8 +2054,8 @@ function VersicherungTab({ fp, toast }) {
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
-        <label className="lbl">{tt("Beitrag (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
-        <label className="lbl">{tt("Beitrag bis Januar (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag bis Januar (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
         <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
       </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}
       {!rows.length&&<div className="hint" style={{marginTop:10}}>{tt("Noch keine Versicherungsverträge.")}</div>}
@@ -2156,7 +2156,7 @@ function KfzKostenTab({ fp, toast }) {
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
               <label className="lbl">{tt("Betrag (€)")} *
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp" min="0" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
             </div>

@@ -21,6 +21,7 @@ import { statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
 import TransaktionsChat from "./TransaktionsChat.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : « 23,05 » restait 2305 dans un champ numérique
 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -197,11 +198,11 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
             (R8) à la place d'un maxWidth de 160 px, et un vrai label.
             L'alignement à droite en chiffres tabulaires vient de R1. */}
         <label className="lbl">{tt("km-Stand")}
-          <input className="inp w-menge" type="number" inputMode="numeric" value={kmStand}
+          <ZahlFeld className="inp w-menge" nachkomma={0} value={kmStand}
             placeholder={tt("km-Stand (Tacho)")} onChange={(e) => setKmStand(e.target.value)} /></label>
       </div>
       <div className="kf-beleg-row">
-        <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+        <ZahlFeld className="inp kf-betrag" min="0" geld
           value={betrag} placeholder={tt("Betrag €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
@@ -367,7 +368,7 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
         <input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={fotoWaehlen} />
       </div>
       <div className="kf-beleg-row">
-        <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+        <ZahlFeld className="inp kf-betrag" min="0" geld
           value={betrag} placeholder={tt("Betrag des Nachtrags €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}

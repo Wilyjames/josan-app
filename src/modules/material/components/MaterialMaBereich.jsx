@@ -15,6 +15,7 @@ import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D09-301 (04.11.2026)
 import { matDeepLink } from "../../../lib/qr.js";
 // n°310 : le motif du verrou vient de SON autorité, pas d'un littéral
 // recopié. `MA_ANSICHT_SPERRWORT` existe « pour que le motif ne
@@ -622,7 +623,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 <input className="inp" list="ma-mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
                 <datalist id="ma-mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr} onChange={(e) => setMenge(e.target.value)} /></label>
+                <ZahlFeld className="inp" min="0" value={menge} readOnly={!!einheitNr} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Mitnahme")} *
                 <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></JosanWahl></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}<input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
@@ -647,7 +648,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                   {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge})</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
+                <ZahlFeld className="inp" min="0" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Foto des zurückgegebenen Materials")} *
                 <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e) => setFoto(e.target.files && e.target.files[0])} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand bei Rückgabe")} *

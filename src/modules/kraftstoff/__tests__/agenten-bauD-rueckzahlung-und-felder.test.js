@@ -73,7 +73,8 @@ describe("A1-6 · « Als fehlendes Geld » — on demande, et on écrit le vrai 
 describe("RÈGLE (3) · les trois champs du module reprennent l'échelle de la maison", () => {
   it("MeineAnfragen · le km-Stand quitte son maxWidth de 160 px pour `w-menge`", () => {
     expect(ANFRAGEN, "audit-felder l.209 : R8, largeur nommée en `ch`")
-      .toContain('<input className="inp w-menge" type="number" inputMode="numeric" value={kmStand}');
+      // AUD-D10-301 (04.11.2026) : ZahlFeld (« 12.500 » km = douze mille cinq cents) — même largeur nommée.
+      .toContain('<ZahlFeld className="inp w-menge" nachkomma={0} value={kmStand}');
     expect(ANFRAGEN).not.toContain("style={{ maxWidth: 160 }}");
   });
 
