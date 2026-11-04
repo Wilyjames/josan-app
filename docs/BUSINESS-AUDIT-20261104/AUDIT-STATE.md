@@ -69,3 +69,10 @@
 - g6 : funktionen_aus_spur staging 117 fiches remises (prod 0 candidat) ; parité stammdaten staging abweichend=120 (prod 0) à surveiller. planzeilen_ma_nachziehen NON exécuté (staging 58/20, prod 37 gemeldet / 38 abgerechnet → change l'attribution d'heures, décision Lohn).
 - Manifest produktion régénéré, ausstehend vidé, m02 vert.
 - Rollback client : c13c34fc9 (index-CkGyJDSK.js).
+
+## 04.11 ~12:50 Berlin — TRAIN 6 EN PRODUCTION
+- claude/serene-cray-0ys45e (e02b08f8d) fusionné en fast-forward ; correctif 0b8f9ed8b (BREITE_FEIN_CSS de nouveau en dernier) ; 47 fichiers ciblés verts.
+- Bundle index-Czu2skMf.js sur staging puis prod (curl sans cache) ; contrôle écran staging : Kommunikation/Mitteilungen (Master), Chat + Schwarzes Brett (m01) — 0 erreur.
+- 20261104100500 (IA pour les MA, e22_12 EIN) appliquée en prod après observation staging.
+- Rattrapage G6-003 exécuté (voir DECISIONS).
+- Restent retenus : 20261103171300 et 20261103180290 (interrupteurs du train 5, observation staging à faire).
