@@ -8,18 +8,29 @@
 //  keine Nummer, kein Emoji. Das geöffnete Modul ist die goldene Karte.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleBand, EIGENER_KOPF } from "./zentralen.js";
+import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js";
 import LinienIcon from "./LinienIcon.jsx";
 
-export default function ZentraleBand({ view, nav, go }) {
-  const z = zentraleBand(view, nav);
+/** Ein Abschnitt von « Mein Konto » : der Abschnitt, dessen Titel so heißt. */
+function zumAbschnitt(knopf, titel) {
+  const schirm = knopf && knopf.closest ? knopf.closest(".konto-schirm") : null;
+  const ziel = schirm && [...schirm.querySelectorAll(".sec")].find((s) => {
+    const t = s.querySelector(".sec-t");
+    return t && t.textContent.trim() === tt(titel);
+  });
+  if (ziel && ziel.scrollIntoView) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+export default function ZentraleBand({ view, nav, go, konto = null }) {
+  // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
+  const z = konto ? kontoBand(konto) : zentraleBand(view, nav);
   if (!z) return null;
   return (
     <section className="zentrale no-print" data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={EIGENER_KOPF.includes(view) ? "ja" : undefined}>
       <div className="zentrale-kopf">
         <span className="zentrale-ic" aria-hidden="true"><LinienIcon name={z.linie} size={24} /></span>
         <div className="zentrale-text">
-          <span className="zentrale-ueber">{tt("Ressort")} · {z.glieder.length} {tt("Module")}</span>
+          <span className="zentrale-ueber">{tt("Ressort")} · {z.glieder.length} {tt(z.wort || "Module")}</span>
           <h2 className="zentrale-titel">{tt(z.titel)}</h2>
           <p className="zentrale-satz">{tt(z.satz)}</p>
         </div>
@@ -27,8 +38,8 @@ export default function ZentraleBand({ view, nav, go }) {
       <nav className="zentrale-glieder" aria-label={tt("Module des Ressorts")}>
         {z.glieder.map((g) => (
           <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined}
-            data-anker={`zentrale.${z.id}.${g.view}`} onClick={() => { if (!g.an && typeof go === "function") go(g.view); }}>
-            <span className="zentrale-glied-ic" aria-hidden="true">{g.ikone}</span>
+            data-anker={`zentrale.${z.id}.${g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (!g.an && typeof go === "function") go(g.view); }}>
+            <span className="zentrale-glied-ic" aria-hidden="true">{g.ikone || (g.linie ? <LinienIcon name={g.linie} size={18} /> : null)}</span>
             <span className="zentrale-glied-text">
               <b className="zentrale-glied-t">{tt(g.label)}</b>
               <span className="zentrale-glied-u">{tt(g.unter)}</span>
