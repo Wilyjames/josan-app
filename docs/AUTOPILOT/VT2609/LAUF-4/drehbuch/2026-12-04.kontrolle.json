@@ -8975,7 +8975,7 @@
     "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
@@ -9047,7 +9047,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:293 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -17044,7 +17044,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    }
   },
   {
@@ -24986,7 +24986,7 @@
     "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
