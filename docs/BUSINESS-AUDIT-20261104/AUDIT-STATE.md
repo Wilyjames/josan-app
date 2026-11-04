@@ -24,3 +24,9 @@
 - Disque : saturé deux fois. Worktrees allégés par sparse-checkout (sans docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-*.json 1,3 Go ni docs/handbuch/bilder) : 2,4 → 1,1 Go chacun. 8,3 Go libres.
 - Lots de correction en cours (8) : d16-lohn (jeton App.jsx zone Lohn), d20-ma, backend-g6, g3, g1 (seul sur admin-accounts), g4a, g4b, g2 (App.jsx zones 6436/6445/13553/20585, ligne-neutre). + fix/zug5-kollision, lot/g2-spiegel.
 - Pour la coordination : 72 notifications et state:eventlog_archiv* datées du 26.11.2026 sur staging (écrivain en temps décalé, à identifier).
+
+## Point 03:58 Berlin
+- Audit complet : 242 constats (G3b : 33 de plus, LN + Kraftstoff).
+- Fusionné dans audit/integration-20261104 : audit/lot-d20-ma (eb999df0c, 4 constats corrigés ; 3 en file App.jsx : scratchpad/audit-befunde/APPJSX-WARTESCHLANGE.md).
+- Collision zug5 : cause corrigée (ac8e132d8 : Verlauf d'une session S1 → verlauf_anhaengen), 4 bancs rouges désormais verts ; l'agent finit d'autres bancs (rechteKatalog, 171000) avant de pousser.
+- En cours : 9 lots (d16-lohn, backend-g6, g3 (+ Kraftstoff de G3b), g1, g4a, g4b, g2, g3b-ln, lot/g2-spiegel).
