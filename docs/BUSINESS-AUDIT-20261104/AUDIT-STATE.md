@@ -13,3 +13,8 @@
 - Constats déjà écrits : G2 (fichier objet), G4 18, G5 11 ; G1, G3, G6 en cours.
 - Harnais : fuite du mot de passe corrigée (2ab65fef3). Préparation simulation terminée (sim6/PLAN.md, 215 étapes, jeu aux vraies dates 09.11–01.12).
 - Prochaine action : collision corrigée → suite zug5 → staging (migrations + deploy:staging) → prod si vert (décision 6) ; constats G1–G6 → lots de correction (phase 6).
+
+## Point 03:10 Berlin
+- Disque plein (création de worktree impossible) : 3 worktrees de lots livrés (S1, B2, C) + g6-wt supprimés (branches poussées, vérifié) → 15 Go libres.
+- Audit terminé : G5 (25 constats : S1 4 · S2 5 · S3 10 · S4 6), G6 (36 : S1 3 · S2 8 · S3 15 · S4 10). En cours : G1, G2, G3, G4.
+- Phase 6 lancée : audit/lot-d16-lohn (jeton App.jsx), audit/lot-d20-ma, audit/lot-backend-g6. En attente de la collision : lot serveur « fuite MA app_state » (G5 S1 n°1, prolonge S1).
