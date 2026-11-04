@@ -371,6 +371,11 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       //  condition vérifiée juste dessous — ce hook-là, et rien d'autre.
       // ------------------------------------------------------------
       "legacy/App.jsx",
+      // AUD-D18-003 (lot C, 04.11.2026) : le volet Verbunden de l'Akte lit les
+      // Lektionen AU CLIC (« Weitere Quellen lesen ») par la seule LECTURE
+      // `lehrenRepository.liste()` — affichage, aucune décision ; condition
+      // vérifiée juste dessous comme pour la coque.
+      "modules/projekte/components/AkteAnsicht.jsx",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
     const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
@@ -380,6 +385,12 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       .toEqual(["useErfahrungLageQuellen"]);
     expect(app, "et rien d'autre ne l'importe en bloc ni par défaut")
       .not.toMatch(/import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung/);
+    const akte = readFileSync(join(SRC, "modules", "projekte", "components", "AkteAnsicht.jsx"), "utf8");
+    const akteImporte = [...akte.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
+      .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
+    expect(akteImporte, "l'Akte n'importe que le dépôt des leçons").toEqual(["lehrenRepository"]);
+    expect([...akte.matchAll(/lehrenRepository\s*\.\s*(\w+)/g)].map((m) => m[1]), "et n'en appelle que la lecture")
+      .toEqual(["liste"]);
   });
   it("l'Erfahrungsgedächtnis n'importe aucune porte qui écrive le plan, la paie, les qualifications ou les droits", () => {
     const VERBOTEN = /planungRepository|lohnRepository|lohnabschluss|zeitbefundRepository|setSchreibRechte|rechteDienst|qualifikation|darfEingeplantWerden|planungsAssistent|abschlussRepository|verwaltungRepository/;
