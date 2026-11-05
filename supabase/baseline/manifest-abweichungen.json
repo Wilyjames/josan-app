@@ -25,6 +25,12 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261105090000": [
+      "constraint:dokumentationen.dokumentationen_art_liste",
+      "constraint:fahrgemeinschaft_probleme.fahrgemeinschaft_probleme_typ_liste",
+      "constraint:kaskaden.kaskaden_art_liste",
+      "constraint:lohn_exporte.lohn_exporte_art_liste"
     ]
   }
 }
