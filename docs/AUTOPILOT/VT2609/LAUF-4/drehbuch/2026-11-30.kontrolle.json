@@ -4288,7 +4288,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même patch, la porte compare à l'état relu, ne trouve aucun champ changé et n'écrit aucune ligne de Verlauf ; la valeur reste la même",
-     "quelle": "src/modules/lohn/repository.js:673"
+     "quelle": "src/modules/lohn/repository.js:683"
     },
     {
      "porte": "lohnRepository.konfigSetzen",
@@ -4298,7 +4298,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_konfig_geaendert",
-     "quelle": "src/modules/lohn/repository.js:673"
+     "quelle": "src/modules/lohn/repository.js:683"
     },
     {
      "porte": "lohnRepository.konfigSetzen",
@@ -4606,7 +4606,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachweis_erzeugt",
-     "quelle": "src/modules/lohn/repository.js:963"
+     "quelle": "src/modules/lohn/repository.js:973"
     },
     {
      "porte": "lohnRepository.nachweisErzeugt",
@@ -4930,7 +4930,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vma_regel_geaendert",
-     "quelle": "src/modules/lohn/repository.js:733"
+     "quelle": "src/modules/lohn/repository.js:743"
     },
     {
      "porte": "lohnRepository.vmaRegelSetzen",

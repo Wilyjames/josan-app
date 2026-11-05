@@ -2735,7 +2735,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-      "quelle": "src/modules/koordination/repository.js:1042"
+      "quelle": "src/modules/koordination/repository.js:1050"
      },
      "gelesen": "une seule Rückmeldung, une seule ligne ziel_gemeldet, une seule cloche ziel_rueckmeldung chez le Teamleiter : le second appel trouve le Ziel déjà gemeldet et refuse"
     },
@@ -2747,7 +2747,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit status gemeldet et refuse : gemeldetAm n'est pas redaté, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1042"
+     "quelle": "src/modules/koordination/repository.js:1050"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
@@ -2757,7 +2757,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_gemeldet",
-     "quelle": "src/modules/koordination/repository.js:1054"
+     "quelle": "src/modules/koordination/repository.js:1062"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
@@ -2835,7 +2835,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-    "quelle": "src/modules/koordination/repository.js:1037"
+    "quelle": "src/modules/koordination/repository.js:1045"
    },
    "lesen": [
     {
@@ -2857,7 +2857,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-     "quelle": "src/modules/koordination/repository.js:1037",
+     "quelle": "src/modules/koordination/repository.js:1045",
      "sieht": true,
      "garde": "eigen"
     }
@@ -2917,7 +2917,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-    "quelle": "src/modules/koordination/repository.js:1042",
+    "quelle": "src/modules/koordination/repository.js:1050",
     "werte": [
      {
       "was": "collision du magasin",
@@ -2957,7 +2957,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-     "quelle": "src/modules/koordination/repository.js:1042",
+     "quelle": "src/modules/koordination/repository.js:1050",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -3086,7 +3086,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même verdict elle ne refuse pas : elle réécrit le Ziel, redate entschiedenAm, ajoute une ligne de Verlauf ; la date de première atteinte erreichtAm ne bouge jamais (l.986-987)",
-     "quelle": "src/modules/koordination/repository.js:1143"
+     "quelle": "src/modules/koordination/repository.js:1151"
     },
     {
      "porte": "koordinationRepository.zielStatus",
@@ -3096,7 +3096,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_status_geaendert",
-     "quelle": "src/modules/koordination/repository.js:1165"
+     "quelle": "src/modules/koordination/repository.js:1173"
     },
     {
      "porte": "koordinationRepository.zielStatus",
@@ -3177,7 +3177,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-    "quelle": "src/modules/koordination/repository.js:1108"
+    "quelle": "src/modules/koordination/repository.js:1116"
    },
    "lesen": [
     {
@@ -3199,7 +3199,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-     "quelle": "src/modules/koordination/repository.js:1108",
+     "quelle": "src/modules/koordination/repository.js:1116",
      "sieht": false,
      "garde": "eigen"
     }
@@ -5605,7 +5605,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec la même kennung la fiche posée est retrouvée et rendue (wiederholung true) : rien n'est écrit, rien n'entre au journal ; sans kennung un second brouillon d'id neuf est posé et le résultat porte ohneKennung",
-     "quelle": "src/lib/dokument/ablage.js:545"
+     "quelle": "src/lib/dokument/ablage.js:549"
     },
     {
      "porte": "dokumentAblage.entwurfAnlegen",
@@ -5615,7 +5615,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_erzeugt",
-     "quelle": "src/lib/dokument/ablage.js:553"
+     "quelle": "src/lib/dokument/ablage.js:557"
     },
     {
      "porte": "dokumentAblage.entwurfAnlegen",
@@ -5918,7 +5918,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_geoeffnet",
-     "quelle": "src/lib/dokument/ablage.js:1108"
+     "quelle": "src/lib/dokument/ablage.js:1115"
     },
     {
      "porte": "dokumentAblage.geoeffnet",
@@ -6318,7 +6318,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même contenu, la porte retrouve la chaîne du dossier, compare le contenu sous sa forme normale et rend art unveraendert sans rien écrire",
-     "quelle": "src/lib/dokument/ablage.js:609"
+     "quelle": "src/lib/dokument/ablage.js:613"
     },
     {
      "porte": "dokumentAblage.nachfuehren",
@@ -6328,7 +6328,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_erzeugt",
-     "quelle": "src/lib/dokument/ablage.js:601"
+     "quelle": "src/lib/dokument/ablage.js:605"
     },
     {
      "porte": "dokumentAblage.nachfuehren",
@@ -6676,7 +6676,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même fiche, la porte remplace la fiche par id sans jamais en poser deux ; la libération déjà reprise ne l'est pas une seconde fois, donc aucune seconde ligne au Verlauf",
-     "quelle": "src/lib/dokument/ablage.js:657"
+     "quelle": "src/lib/dokument/ablage.js:661"
     },
     {
      "porte": "dokumentAblage.speichern",
@@ -6686,7 +6686,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_freigabe_zurueck",
-     "quelle": "src/lib/dokument/ablage.js:660"
+     "quelle": "src/lib/dokument/ablage.js:664"
     },
     {
      "porte": "dokumentAblage.speichern",
@@ -6995,7 +6995,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_unterschrieben",
-     "quelle": "src/lib/dokument/ablage.js:2113"
+     "quelle": "src/lib/dokument/ablage.js:2120"
     },
     {
      "porte": "dokumentAblage.unterschreiben",
@@ -17287,7 +17287,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:1215"
+    "quelle": "src/modules/koordination/repository.js:1223"
    },
    "lesen": [
     {
@@ -17309,7 +17309,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:1215"
+     "quelle": "src/modules/koordination/repository.js:1223"
     }
    ],
    "deckt": [

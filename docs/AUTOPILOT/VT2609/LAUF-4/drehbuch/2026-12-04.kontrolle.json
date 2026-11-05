@@ -102,7 +102,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le Zeiger déjà confirmé est rendu tel quel (geaendert: false) : ni seconde écriture, ni seconde ligne de Verlauf ; un Zeiger clos est refusé (zeiger_geschlossen)",
-     "quelle": "src/modules/datencenter/registerRepository.js:457"
+     "quelle": "src/modules/datencenter/registerRepository.js:464"
     },
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
@@ -112,7 +112,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_bestaetigt",
-     "quelle": "src/modules/datencenter/registerRepository.js:463"
+     "quelle": "src/modules/datencenter/registerRepository.js:470"
     },
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
@@ -508,7 +508,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_geschlossen",
-     "quelle": "src/modules/datencenter/registerRepository.js:402"
+     "quelle": "src/modules/datencenter/registerRepository.js:409"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
@@ -809,7 +809,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'identité du Zeiger se calcule (wurzel, objet, sens) : le même rattachement rejoué retrouve le sien et n'écrit rien ; un Zeiger clos ne se rouvre pas par un rejeu",
-     "quelle": "src/modules/datencenter/registerRepository.js:367"
+     "quelle": "src/modules/datencenter/registerRepository.js:374"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
@@ -819,7 +819,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_gesetzt",
-     "quelle": "src/modules/datencenter/registerRepository.js:375"
+     "quelle": "src/modules/datencenter/registerRepository.js:382"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
@@ -24725,7 +24725,8 @@
    },
    "erwartet": {
     "ergebnis": "ok",
-    "zaehlt": "Entscheid 40 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md ; zeitbefund/abrechnung.js:116-136) : le Nachtrag est la porte de rattrapage APRÈS la clôture, réservée à la Geschäftsführung ; il écrit dans le mois clos et se marque `nachtrag`"
+    "zaehlt": "Entscheid 40 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md ; zeitbefund/abrechnung.js:116-136) : le Nachtrag est la porte de rattrapage APRÈS la clôture, réservée à la Geschäftsführung ; il écrit dans le mois clos et se marque `nachtrag`",
+    "quelle": "src/modules/zeitbefund/abrechnung.js:128"
    },
    "lesen": [
     {
@@ -30199,7 +30200,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/datencenter/registerRepository.js:494"
+    "quelle": "src/modules/datencenter/registerRepository.js:501"
    },
    "lesen": [
     {
@@ -30221,7 +30222,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/datencenter/registerRepository.js:494"
+     "quelle": "src/modules/datencenter/registerRepository.js:501"
     }
    ],
    "deckt": [
@@ -30355,7 +30356,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_geschlossen",
-     "quelle": "src/modules/datencenter/registerRepository.js:402"
+     "quelle": "src/modules/datencenter/registerRepository.js:409"
     },
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
@@ -30766,7 +30767,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le Zeiger déjà ouvert est rendu tel quel (geaendert: false) : ni seconde écriture, ni seconde ligne de Verlauf, ni seconde cloche",
-     "quelle": "src/modules/datencenter/registerRepository.js:429"
+     "quelle": "src/modules/datencenter/registerRepository.js:436"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
@@ -30776,7 +30777,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_wieder_geoeffnet",
-     "quelle": "src/modules/datencenter/registerRepository.js:436"
+     "quelle": "src/modules/datencenter/registerRepository.js:443"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
