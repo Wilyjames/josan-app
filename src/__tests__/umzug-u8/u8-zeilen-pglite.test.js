@@ -38,7 +38,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 // ---- Muster-Entitäten (Mindestfelder der eigenen Spiegel-Tabellen) ----
 const FELDER = {
   bareme: () => ({ strategie: "ausgewogen", wer: "u8" }),
-  dokumentationen: (i) => ({ nummer: "DOK-U8-" + i, abteilungId: "a", art: "x", schluessel: "s" + i, erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
+  dokumentationen: (i) => ({ nummer: "DOK-U8-" + i, abteilungId: "a", art: "monat", schluessel: "s" + i, erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   dokumentregister: (i) => ({ kategorie: "k", typ: "t", name: "Register " + i, versionen: [], erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   dokumentregister_zeiger: (i) => ({ wurzel: "u8-dokumentregister-" + i, ziel: { art: "person", id: "p" + i }, rolle: "betrifft", gesetztAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   unterkunft_entscheidungen: (i) => ({ mitarbeiterRef: "ma" + i, baustelle: "BS-" + i, von: "2026-10-01", bis: "2026-10-05" }),

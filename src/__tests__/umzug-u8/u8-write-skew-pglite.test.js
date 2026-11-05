@@ -105,7 +105,7 @@ const REGELN = [
 // Geburt in eine LEERE Liste trägt keinen gelesenen Knoten und geht den heutigen Weg ; jede Liste der
 // Startwerte bekommt deshalb einen Saat-Eintrag ohne Bereich (wie im Betrieb : Listen sind selten leer).
 // Die Saat trägt die Pflichtfelder des Spiegels ihrer Domäne (kvs_dokumentationen : nummer, abteilung, art…).
-const SAAT_FELDER = { dokumentationen: { nummer: "SAAT-1", abteilungId: "a", art: "x", schluessel: "saat", erstelltAm: "2026-10-01T08:00:00.000Z" } };
+const SAAT_FELDER = { dokumentationen: { nummer: "SAAT-1", abteilungId: "a", art: "monat", schluessel: "saat", erstelltAm: "2026-10-01T08:00:00.000Z" } };
 const mitSaat = (d, w) => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, Array.isArray(v) ? [{ id: "saat-" + k, ...(SAAT_FELDER[d] || {}) }, ...v] : v]));
 for (const r of REGELN) r.start = mitSaat(r.d, r.start);
 
