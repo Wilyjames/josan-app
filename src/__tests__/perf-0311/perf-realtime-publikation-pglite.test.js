@@ -11,6 +11,12 @@
 //     (celles qui existent), et pas une de plus ;
 //   ③ rejouable : une seconde fois, rien ne bouge ; sans publication, rien ne
 //     casse ; aucune table écoutée n'est retirée.
+//  AUD-BACK-G6-022 (Lot E4, 05.11.2026, décision du propriétaire) : le canal
+//  tabellen_rt n'est plus allumé (branche retirée de src/supabase.js) et la
+//  migration 20261105030400 retire ses onze tables. KARTE ne compte donc comme
+//  « écouté » que si un fichier client IMPORTE realtimeTabellen.js ; la liste
+//  effective = celle de 120300 moins celle de 030400 (balises AUD-E4-G6-022-WEG),
+//  et ②③ jouent les deux migrations dans l'ordre.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -22,7 +28,9 @@ import { DECOR, MIG, migrationsListe, spielen, ohneSupabaseExtension } from "../
 import { KARTE } from "../../data/realtimeTabellenKarte.js";
 
 const DATEI = "20261103120300_perf_realtime_publikation.sql";
-const SQL = () => ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DATEI), "utf8"));
+const DATEI_E4 = "20261105030400_audit_e4_g6_022_realtime_publikation.sql";
+const SQL = () => ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DATEI), "utf8")) + "\n"
+  + ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DATEI_E4), "utf8"));
 const PROD_03_11 = ["akten", "anschlag_kv_eintraege", "antraege_kv_eintraege", "app_state_signal", "ausgangsdokumente", "baustellen",
   "baustellen_kv_hinweise", "bestaetigung_kv_eintraege", "bestaetigung_kv_rueckmeldungen", "chat_kv_nachrichten", "dateien_kv_bleibend",
   "dateien_kv_eintraege", "dispo_profile", "dokumentationen", "dossiers", "durchfuehrung_kv_eintraege", "fahrgemeinschaft_kv_eintraege",
@@ -59,14 +67,21 @@ function gehoerteTabellen() {
     }
   }
   expect(schleife, "tabellen_rt (boucle sur KARTE) trouvé").toBe(true);
-  for (const k of Object.keys(KARTE)) t.add(k);
+  // AUD-BACK-G6-022 : la boucle n'écoute que si quelqu'un importe le module
+  const importiert = clientDateien().some((f) => !/realtimeTabellen\.js$/.test(f)
+    && /realtimeTabellen\.js["']/.test(fs.readFileSync(f, "utf8").replace(/\/\/[^\n]*/g, "")));
+  if (importiert) for (const k of Object.keys(KARTE)) t.add(k);
   return [...t].sort();
 }
 
 function migrationsListeGehoert() {
   const s = fs.readFileSync(path.join(MIG, DATEI), "utf8");
   const block = s.slice(s.indexOf("PERF-0311-GEHOERT-ANFANG"), s.indexOf("PERF-0311-GEHOERT-ENDE"));
-  return [...block.replace(/--[^\n]*/g, "").matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]).sort();
+  const e4 = fs.readFileSync(path.join(MIG, DATEI_E4), "utf8");
+  const weg = new Set([...e4.slice(e4.indexOf("AUD-E4-G6-022-WEG-ANFANG"), e4.indexOf("AUD-E4-G6-022-WEG-ENDE"))
+    .replace(/--[^\n]*/g, "").matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]));
+  expect(weg.size, "AUD-BACK-G6-022 : les onze de KARTE").toBe(Object.keys(KARTE).length);
+  return [...block.replace(/--[^\n]*/g, "").matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]).filter((t) => !weg.has(t)).sort();
 }
 
 let db;
@@ -77,7 +92,7 @@ const publiziert = async () => (await q(
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe().filter((x) => x !== DATEI)) await spielen(db, f);
+  for (const f of migrationsListe().filter((x) => x !== DATEI && x !== DATEI_E4)) await spielen(db, f);
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 

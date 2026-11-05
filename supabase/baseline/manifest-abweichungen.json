@@ -61,6 +61,9 @@
       "trigger:app_state.trg_19_app_state_dokumente_notbremse",
       "trigger:app_state.trg_93_app_state_listen_papierkorb",
       "trigger:app_state.trg_93_dokumente_papierkorb"
+    ],
+    "20261105030300": [
+      "policy:app_config.audit_e4_app_config_weissliste"
     ]
   }
 }

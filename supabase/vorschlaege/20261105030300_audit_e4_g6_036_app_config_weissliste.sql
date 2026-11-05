@@ -1,4 +1,7 @@
 -- =============================================================================
+-- ÜBERNOMMEN (05.11.2026, Entscheid des Inhabers : JA) : aktiv als
+--   supabase/migrations/20261105030300_audit_e4_g6_036_app_config_weissliste.sql
+-- Diese Datei bleibt nur als Verweis ; NICHT mehr einspielen.
 -- AUDIT 05.11.2026 · LOT E4 · AUD-BACK-G6-036 (Rest) — VORSCHLAG (NICHT IN
 -- supabase/migrations/) : app_config FÜR NICHT-DISPO-SITZUNGEN NUR NOCH DIE
 -- VIER SCHLÜSSEL, DIE DER CLIENT JEDER SITZUNG LIEST.
