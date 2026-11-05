@@ -13,7 +13,7 @@
 // l'impression garde son papier blanc.
 
 const R61 = 'div:has(> [data-anker="lohn-zustaendig-loehne"])';
-const PORTEES = [".rf-lohn-monat", '[data-anker="lohnauto"]', ".rf-lohnabr"];
+const PORTEES = [".rf-lohn-monat", '[data-anker="lohnauto"]', ".rf-lohnabr", R61];
 
 // Préfixe chaque sélecteur de la liste par la portée, en clair ET sous [data-theme=dark]
 // (les couches sombres de styles.js portent [data-theme=dark] : la variante préfixée les dépasse).
@@ -139,6 +139,23 @@ ${k(".empty")}{background:transparent;border:1px dashed var(--linie-stark);borde
 `;
 })();
 
+// — 61 · Stundenlöhne : champs de cellule, notes, Konditionen mit Gültig-ab —
+const saetze = (() => {
+  const k = (sel) => pre(R61, sel);
+  return `
+${k(">.hint:not([data-anker])")}{border:1px dashed var(--linie-stark);border-radius:12px;padding:12px 14px;font-size:12.5px}
+${k(".tbl.loehne .inp.cell")}{border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);color:var(--tinte)}
+${k(".tbl.loehne .inp.cell:disabled")}{background:transparent;border-color:transparent}
+${k(".tbl.loehne .linkbtn")}{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);font-size:12px;font-weight:600}
+${k(".kge-neu.card,.kge-serie.card,.kge-ruecknahme.card")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:var(--sh-2)}
+${k(".kge-feld>span")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+${k(".kge-version")}{border-top-color:var(--linie-weich)}
+@media(max-width:390px){
+ ${k(".kge-stichtag")}{min-width:0}
+}
+`;
+})();
+
 // — le bandeau 🔒 « Beträge … » posé AU-DESSUS des quatre écrans (hors racine) : une mention discrète —
 const hinweis = `
 [data-anker="lohn.betrag_hinweis"],[data-theme=dark] [data-anker="lohn.betrag_hinweis"]{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:12.5px}
@@ -146,5 +163,5 @@ const hinweis = `
 
 export const REFONTE_LOHN_CSS = `
 @media screen{
-${PORTEES.map(bloc).join("")}${auto}${abr}${hinweis}}
+${PORTEES.map(bloc).join("")}${auto}${abr}${saetze}${hinweis}}
 `;
