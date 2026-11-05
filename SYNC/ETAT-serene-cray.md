@@ -1,9 +1,9 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 21:33 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 21:34 Berlin
 - branche : claude/serene-cray-0ys45e @ 38e64804d (poussé)
 
 ## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 21:33 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
-- 1 EN COURS : e09a1ad6e, 2e tour. Commits locaux refaits : a95712231 (banc des lecteurs) et 4b05032b8 (② : chaque ligne dans chaque mode, court même sur machine lente). 2e tour de contre-vérification en cours (3 vérificateurs). Ensuite : replacés sur 38e64804d, cherry-pick à blanc sur audit/train18 @ 6c1791349, hash pour le train 19.
-- 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349) ACCEPTÉE, 37 mutants. Suite des remarques mineures : **38e64804d** (poussé ; garde négative de F01 robuste, avec 11 mutants rouges ; F01 lit le code sans commentaires ; S07 cite s37 sans numéro de ligne). Cherry-pick propre sur 6c1791349. Laissé à dessein : « l.131 » périmé dans un commentaire d'App.jsx:3635, partagé avec K3.
+- 1 EN COURS : e09a1ad6e, 2e tour. Commits locaux refaits : a95712231 (banc des lecteurs) et 4b05032b8 (② : chaque ligne dans chaque mode, court même sur machine lente). 2e tour de contre-vérification en cours (3 vérificateurs). Ensuite : replacés sur 38e64804d, cherry-pick à blanc sur audit/train18 @ df662f08e, hash pour le train 19.
+- 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349) ACCEPTÉE, 37 mutants. Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18 ; garde négative de F01 robuste, avec 11 mutants rouges ; F01 lit le code sans commentaires ; S07 cite s37 sans numéro de ligne). Cherry-pick propre sur 6c1791349. Laissé à dessein : « l.131 » périmé dans un commentaire d'App.jsx:3635, partagé avec K3.
 - 3 EN COURS : vérification en lecture seule de refonte/k3-coque @ 57683a46a contre 4fcff129a. Verdict à venir ci-dessous, section « pour K3 ».
 - 4 PRÉPARÉ, en attente du staging de K3 : chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267). inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) », et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré. Commit sur la base de K3, dès son annonce de staging.
 - 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349. Chaque rouge est rejoué sur la prod 4fcff129a, puis corrigé en commit neuf et relu par un relecteur adverse.
