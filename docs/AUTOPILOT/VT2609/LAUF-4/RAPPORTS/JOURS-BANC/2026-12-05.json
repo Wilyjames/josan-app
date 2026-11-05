@@ -20,18 +20,18 @@
   },
   "gespielt": 212,
   "summe": {
-    "PASS": 143,
-    "FAIL": 38,
+    "PASS": 147,
+    "FAIL": 34,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 312,
-    "gesten_ms": 170553,
-    "gesamt_ms": 170865
+    "aufbau_ms": 381,
+    "gesten_ms": 217230,
+    "gesamt_ms": 217611
   },
   "klassen": {
-    "FAIL": 38,
+    "FAIL": 34,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
@@ -167,14 +167,14 @@
       "tor": "kraftstoffRepository.belegEinreichen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (2 au Leitstand)"
     },
     {
       "id": "2026-12-05|mitarbeiter|tankbeleg-hochladen|nr16#v3",
       "tor": "kraftstoffRepository.belegEinreichen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (2 au Leitstand)"
     },
     {
       "id": "2026-12-05|kraftstoff|leitstand-oeffnen|belege#stoerung",
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "175 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "457 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-gruppe-schreiben|M08#v3",
@@ -258,7 +258,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "175 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "457 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-bearbeiten|M08#v3",
@@ -286,21 +286,21 @@
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 19 » de Jonas Weber au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 19 » de Jonas Weber au monde (3 au Leitstand)"
     },
     {
       "id": "2026-12-05|kraftstoff|beleg-pruefen|nr22#v3",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 22 » de Kamil Nowak au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 22 » de Kamil Nowak au monde (3 au Leitstand)"
     },
     {
       "id": "2026-12-05|kraftstoff|beleg-pruefen|nr23#v3",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 23 » de Kamil Nowak au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 23 » de Kamil Nowak au monde (3 au Leitstand)"
     },
     {
       "id": "2026-12-05|kraftstoff|anfrage-freigeben|nr24#v3",
@@ -314,14 +314,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)"
+      "zitat": "5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht, beleg_erhalten)"
     },
     {
       "id": "2026-12-05|kraftstoff|schicht-pflicht-lesen|nr30#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)"
+      "zitat": "5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht, beleg_erhalten)"
     },
     {
       "id": "2026-12-05|k10-mitarbeiter-refus-material-planungrepository-writeweek#deckung",
@@ -349,7 +349,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au écran des absences, aucune ne porte « plus de relance »"
+      "zitat": "3 ligne(s) au écran des absences, aucune ne porte « plus de relance » (états vus : beantragt, genehmigt)"
     },
     {
       "id": "2026-12-05|lnb|sakra-anfordern|B05#v3",
@@ -398,7 +398,7 @@
       "tor": "chatRepository.abteilungPosteingang",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (191 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht))"
+      "zitat": "relecture en échec : verlauf (473 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht))"
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
@@ -415,25 +415,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht — die Schicht wird nicht vergütet und der Mitarbeiter wird informiert"
     },
     {
-      "id": "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "tor": "nichtkonformitaetenRepository.korrekturMelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
-    },
-    {
       "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
       "tor": "nichtkonformitaetenRepository.korrekturMelden",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
-    },
-    {
-      "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "tor": "nichtkonformitaetenRepository.korrekturMelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Diese Maßnahme ist bereits als erledigt gemeldet. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
     },
     {
       "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
@@ -482,14 +468,14 @@
       "tor": "nichtkonformitaetenRepository.korrekturMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme ist bereits als erledigt gemeldet. · schon_gemeldet"
     },
     {
       "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme ist bereits zurückgezogen. · schon_zurueckgezogen"
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
@@ -499,25 +485,11 @@
       "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
     },
     {
-      "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Diese Maßnahme ist bereits zurückgezogen. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
-      "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "tor": "nichtkonformitaetenRepository.korrekturMelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Diese Maßnahme ist bereits als erledigt gemeldet. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
-    },
-    {
       "id": "2026-12-05|einsatzleiter|samstag-lesen|durchfuehrung#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 » (montants vus : 11,00 €, 1,00 €, 554,40 €, 567,60 €, 594,00 €, 550,00 €)"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 » (montants vus : 11,00 €, 1,00 €, 554,40 €, 948,00 €, 567,60 €, 1.374,00 €)"
     }
   ],
   "injouables": {
@@ -542,12 +514,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 38,
+    "A": 34,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
     "M": 16,
-    "OFFEN": 161
+    "OFFEN": 165
   }
 }

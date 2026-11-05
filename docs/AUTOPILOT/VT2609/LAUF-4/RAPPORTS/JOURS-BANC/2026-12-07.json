@@ -21,20 +21,20 @@
   },
   "gespielt": 223,
   "summe": {
-    "PASS": 160,
-    "FAIL": 26,
-    "NICHT_SPIELBAR": 18,
-    "MONDE": 19
+    "PASS": 168,
+    "FAIL": 29,
+    "NICHT_SPIELBAR": 9,
+    "MONDE": 17
   },
   "dauer": {
-    "aufbau_ms": 440,
-    "gesten_ms": 172165,
-    "gesamt_ms": 172606
+    "aufbau_ms": 537,
+    "gesten_ms": 226530,
+    "gesamt_ms": 227067
   },
   "klassen": {
-    "FAIL": 26,
-    "NICHT_SPIELBAR": 18,
-    "MONDE": 19
+    "FAIL": 29,
+    "NICHT_SPIELBAR": 9,
+    "MONDE": 17
   },
   "ecarts": [
     {
@@ -63,14 +63,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Jonas Weber au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Jonas Weber au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Emre Kaya au registre des absences (12 en tout)"
+      "zitat": "relecture en échec : plan (Kasten) (aucune Schicht de Emre Kaya le 2026-12-07 au plan)"
     },
     {
       "id": "2026-12-07|kraftstoff|beleg-pruefen|nr24#v3",
@@ -84,42 +84,42 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « krank » de Oliver Grant au registre des absences (12 en tout)"
+      "zitat": "aucune demande « krank » de Oliver Grant au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Andrei Popescu au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Andrei Popescu au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Kamil Nowak au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Kamil Nowak au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Léa Martin au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Léa Martin au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Mehmet Yıldız au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Mehmet Yıldız au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
       "tor": "kraftstoffRepository.belegEinreichen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (3 au Leitstand)"
     },
     {
       "id": "2026-12-07|fuhrpark|ereignis|KL-VT2607#v3",
@@ -133,28 +133,28 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Tobias Reim au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Tobias Reim au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Sarah Collins au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Sarah Collins au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Ioana Dumitru au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Ioana Dumitru au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Piotr Zieliński au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Piotr Zieliński au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|fuhrpark|t10-7-nachuntersuchung|KL-VT2607#v3",
@@ -168,14 +168,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Stefan Huber au registre des absences (12 en tout)"
+      "zitat": "aucune demande « urlaub » de Stefan Huber au registre des absences (33 en tout)"
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (aucun montant sur ces lignes) ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel »"
+      "zitat": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel » (états vus : abgelehnt)"
     },
     {
       "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung|reifenwechsel#stoerung",
@@ -185,18 +185,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
     },
     {
-      "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
-      "tor": "fuhrparkRepository.kfzKostenSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : fzkosten (1 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (montants vus : 250,00 €))"
-    },
-    {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Defizit)"
+      "zitat": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » (états vus : abgelehnt) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-07|fuhrpark|kfzkosten-doppelklick|reifenwechsel#stoerung",
@@ -217,7 +210,7 @@
       "tor": "statistikRepository.zuordnungSetzen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune position de coûts « Bremsen hinten » au registre (0 en tout)"
+      "zitat": "aucune position de coûts « Bremsen hinten » au registre (13 en tout)"
     },
     {
       "id": "2026-12-07|k10-mitarbeiter-refus-material-materialrepository-rueckgabeeinreichen#deckung",
@@ -294,49 +287,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "444 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
-    },
-    {
-      "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
+      "zitat": "456 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (0 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
     },
     {
       "id": "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
+      "zitat": "refus attendu pour « „Nicht wieder“ braucht einen Grund. », obtenu « Diese Entscheidung wurde zurückgenommen. »"
     },
     {
       "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
-    },
-    {
-      "id": "2026-12-07|qm|falscher-akteur|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Entscheidung wurde zurückgenommen."
     },
     {
       "id": "2026-12-07|gf|veraltet|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Entscheidung wurde zurückgenommen."
     },
     {
       "id": "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -351,34 +330,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>"
-    },
-    {
-      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
-      "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision posée par entscheidungFesthalten>"
-    },
-    {
-      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
-      "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du candidat posé par kandidatHinzufuegen>"
-    },
-    {
-      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
-    },
-    {
-      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
-      "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungAendern#kontrolle",
@@ -465,18 +416,11 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-07|teamleiter|ohne-grund|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Ohne Grund: warum wird das Dossier wieder geöffnet? · ohne_grund »"
-    },
-    {
       "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Entscheidung wurde zurückgenommen."
     }
   ],
   "injouables": {
@@ -511,12 +455,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 26,
+    "A": 29,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 19,
-    "OFFEN": 193
+    "M": 17,
+    "OFFEN": 192
   }
 }

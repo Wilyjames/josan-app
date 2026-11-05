@@ -1352,38 +1352,14 @@ function zaehleStand(tore, seite, kontrolle) {
  * clos. L'ÉCRAN, lui, reste le juge de ce contrôle : hors banc ne veut pas
  * dire hors du test.
  */
-export const HORS_BANC = Object.freeze([Object.freeze({
-  seite: "banc",
-  kontrolle: "STALE VERSION/CAS",
-  grund: "le bac à sable du banc pose setDemo(true), et la garde de collision exige !DEMO : la version périmée ne rencontre aucune garde à éprouver",
-  quellen: Object.freeze([
-    "src/lib/storage.js:689",
-    "scripts/v10/lauf4/banc/sandkasten.mjs:69",
-  ]),
-  // ============================================================
-  //  16.10.2026 · BUGS-947 · L15 — UNE CITATION PAR NUMERO DE LIGNE POURRIT A
-  //  CHAQUE FUSION. `quellen` ci-dessus nomme deux lignes par leur NUMERO.
-  //  Mesure sur l'arbre d'integration des seize lots : un autre lot a insere
-  //  sept lignes au-dessus, `src/lib/storage.js:689` est devenue vide, la
-  //  garde de collision vit a :689, et le banc a rougi — alors que RIEN de ce
-  //  que cette declaration affirme n'avait change.
-  //
-  //  C'est la consigne de la campagne appliquee a l'instrument lui-meme :
-  //  « Localise toujours par le TEXTE, jamais par le numero. » Le TEXTE est
-  //  desormais la preuve ; le numero reste a cote, pour le lecteur et pour
-  //  l'ecran, et il ne fait plus rougir personne quand il a seulement glisse.
-  //  Ce que le banc exige, lui, ne faiblit pas : le texte doit etre la, dans
-  //  ce fichier-la, et une seule fois.
-  // ============================================================
-  texte: Object.freeze([
-    Object.freeze({ datei: "src/lib/storage.js",
-      text: "if(!DEMO&&istTeamModus()&&nachKollision.has(key)" }),
-    Object.freeze({ datei: "scripts/v10/lauf4/banc/sandkasten.mjs",
-      text: "setDemo(true)" }),
-  ]),
-  gemeldetVon: "M4 (classe D-STALE-VERSION-HORS-BANC, 189 lignes), fondement vérifié par A2 et par K12",
-  richter: "l'écran",
-})]);
+// 05.11.2026 (gate-sweep) — LA DÉCLARATION EST RETIRÉE, PARCE QUE LA MESURE
+// L'A DÉMENTIE. Le banc joue désormais STALE VERSION/CAS sur un SERVEUR À
+// VERSIONS (`scripts/v10/lauf4/banc/teamspeicher.mjs`) : le magasin de la
+// maison tourne en mode équipe (`setDemo(false)`), avec sa vraie garde de
+// collision et sa vraie reprise. Course 8 : des centaines de cellules STALE
+// rendent un verdict mesuré, PASS et FAIL (papierLnAnlegen, rueckgabe,
+// dokumentation.archivieren). « Hors banc » n'est plus vrai d'aucun côté.
+export const HORS_BANC = Object.freeze([]);
 
 /** Ce contrôle est-il hors de portée de ce côté-là, par construction ? */
 export function istHorsBanc(seite, kontrolle) {

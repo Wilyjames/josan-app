@@ -21,19 +21,19 @@
   "gespielt": 194,
   "summe": {
     "PASS": 99,
-    "FAIL": 53,
+    "FAIL": 55,
     "NICHT_SPIELBAR": 26,
-    "MONDE": 16
+    "MONDE": 14
   },
   "dauer": {
-    "aufbau_ms": 64,
-    "gesten_ms": 33934,
-    "gesamt_ms": 33998
+    "aufbau_ms": 66,
+    "gesten_ms": 30181,
+    "gesamt_ms": 30247
   },
   "klassen": {
-    "FAIL": 53,
+    "FAIL": 55,
     "NICHT_SPIELBAR": 26,
-    "MONDE": 16
+    "MONDE": 14
   },
   "ecarts": [
     {
@@ -139,7 +139,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "201 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+      "zitat": "205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 23 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung",
@@ -153,7 +153,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "relecture en échec : fuel (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
@@ -172,23 +172,23 @@
     {
       "id": "2026-12-02|material|glocke-zurueck-lesen|nicht-erhalten-B07#stoerung",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "21 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
+      "zitat": "relecture en échec : lage (statut lu « ungelesen », attendu « wichtig »)"
     },
     {
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "201 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+      "zitat": "205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "11 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe)"
+      "zitat": "27 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe, rueckgabe)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M01#v3",
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M06#v3",
@@ -251,7 +251,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : bestätigt) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : bestätigt) ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|qm|nk-bewerten|M08#v3",
@@ -277,9 +277,9 @@
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M02#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune demande de Emre Kaya au registre des absences (12 en tout)"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : bestätigt))"
     },
     {
       "id": "2026-12-02|qm|nk-schliessen-zu-frueh|M08#v3",
@@ -734,12 +734,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 53,
+    "A": 55,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 16,
+    "M": 14,
     "OFFEN": 137
   }
 }

@@ -22,19 +22,19 @@
   },
   "gespielt": 249,
   "summe": {
-    "PASS": 179,
+    "PASS": 178,
     "NICHT_SPIELBAR": 6,
-    "FAIL": 57,
+    "FAIL": 58,
     "MONDE": 7
   },
   "dauer": {
-    "aufbau_ms": 293,
-    "gesten_ms": 291929,
-    "gesamt_ms": 292222
+    "aufbau_ms": 346,
+    "gesten_ms": 331483,
+    "gesamt_ms": 331828
   },
   "klassen": {
     "NICHT_SPIELBAR": 6,
-    "FAIL": 57,
+    "FAIL": 58,
     "MONDE": 7
   },
   "ecarts": [
@@ -183,7 +183,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 500 € » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : fuel › Anfragen (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 500 € » (montants vus : 335,00 €, 300,00 €))"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M14#v3",
@@ -246,21 +246,21 @@
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (2 au Leitstand)"
     },
     {
       "id": "2026-12-06|kraftstoff|korrektur-lohnabzug-november|M03#v3",
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen oder den Abzug auf 2026-12 buchen », obtenu « Keine offene Differenz — nichts abzuziehen »"
+      "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen oder den Abzug auf 2026-12 buchen », obtenu « Lohnabzug bereits vorgeschlagen »"
     },
     {
       "id": "2026-12-06|kraftstoff|beleg-pruefen|nr16#v3",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (0 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (2 au Leitstand)"
     },
     {
       "id": "2026-12-06|statistiker|korrektur-rechnung-zeitraum|RE-VT2609-9002#v3",
@@ -295,7 +295,7 @@
       "tor": "abschlussRepository.oeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « offen »)"
+      "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (15 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « offen »)"
     },
     {
       "id": "2026-12-06|master|bueromonat-oeffnen|2026-11#v3",
@@ -382,6 +382,13 @@
       "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hodqcgk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
     },
     {
+      "id": "2026-12-06|gf|veraltet|dokumentationRepository.archivieren#kontrolle",
+      "tor": "dokumentationRepository.archivieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (mon écriture est refusée (Kollision : Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.), mais l'écriture de l'autre onglet n'est plus au serveur : state:fileindex)"
+    },
+    {
       "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle",
       "tor": "dokumentationRepository.erstellen",
       "verdict": "FAIL",
@@ -435,56 +442,56 @@
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen"
     },
     {
       "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
     },
     {
       "id": "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
       "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
       "tor": "nichtkonformitaetenRepository.korrekturMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Maßnahme ist bereits als erledigt gemeldet. · schon_gemeldet »"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Maßnahme ist bereits zurückgezogen. · schon_zurueckgezogen »"
     },
     {
       "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
       "tor": "nichtkonformitaetenRepository.sofortmassnahme",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-06|master|ohne-m2|dokumentationRepository.monatArchivieren#kontrolle",
@@ -498,14 +505,14 @@
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen"
     },
     {
       "id": "2026-12-06|qm|ohne-m2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
       "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
@@ -519,14 +526,14 @@
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
     },
     {
       "id": "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     }
   ],
   "injouables": {
@@ -564,9 +571,9 @@
     "A": 53,
     "B": 0,
     "C": 0,
-    "K": 4,
+    "K": 5,
     "I": 0,
     "M": 7,
-    "OFFEN": 202
+    "OFFEN": 201
   }
 }

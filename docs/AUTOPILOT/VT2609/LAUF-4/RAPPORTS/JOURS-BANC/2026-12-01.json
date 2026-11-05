@@ -30,9 +30,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 73,
-    "gesten_ms": 38158,
-    "gesamt_ms": 38231
+    "aufbau_ms": 70,
+    "gesten_ms": 35096,
+    "gesamt_ms": 35166
   },
   "klassen": {
     "NICHT_SPIELBAR": 43,
@@ -263,7 +263,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « Material-Rückgaben klären » au monde (3 au registre)"
+      "zitat": "aucune Aufgabe « Material-Rückgaben klären » au monde (4 au registre)"
     },
     {
       "id": "2026-12-01|verwaltung|dokument-anfordern|M06#v3",
@@ -361,7 +361,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : genehmigt, beantragt)"
+      "zitat": "20 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : beantragt, abgelehnt, genehmigt)"
     },
     {
       "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
@@ -438,7 +438,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 11,00 €, 1,00 €, 554,40 €, 0,00 €, 403,20 €, 412,80 €) ; 1 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 11,00 €, 1,00 €, 554,40 €, 0,00 €, 403,20 €, 412,80 €) ; 5 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-01|fuhrpark|panne-an-leitung|N-VT2606#v3",
@@ -718,7 +718,7 @@
       "tor": "unterkunftEntscheidungRepository.schrittSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Diese Entscheidung wurde zurückgenommen. »"
+      "zitat": "refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « Diese Entscheidung wurde zurückgenommen. »"
     },
     {
       "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",

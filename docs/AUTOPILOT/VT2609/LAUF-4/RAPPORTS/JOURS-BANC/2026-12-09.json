@@ -19,20 +19,20 @@
   },
   "gespielt": 220,
   "summe": {
-    "PASS": 174,
+    "PASS": 176,
     "FAIL": 36,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 9
+    "MONDE": 7
   },
   "dauer": {
-    "aufbau_ms": 438,
-    "gesten_ms": 280082,
-    "gesamt_ms": 280521
+    "aufbau_ms": 413,
+    "gesten_ms": 330939,
+    "gesamt_ms": 331352
   },
   "klassen": {
     "FAIL": 36,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 9
+    "MONDE": 7
   },
   "ecarts": [
     {
@@ -187,7 +187,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+      "zitat": "19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
     },
     {
       "id": "2026-12-09|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschkollege#deckung",
@@ -222,7 +222,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « novembre inchangé » (états vus : summe)"
+      "zitat": "2 ligne(s) au pilotage du Statistiker, aucune ne porte « novembre inchangé » (états vus : summe, kostenmodell)"
     },
     {
       "id": "2026-12-09|lohn|t11-6-dokumentation-chronique|2026-11#v3",
@@ -260,20 +260,6 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-09|mitarbeiter|material-rueckgabe|M11-werkzeugkoffer#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
-    },
-    {
-      "id": "2026-12-09|mitarbeiter|material-rueckgabe|M02-absperrmaterial#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
-    },
-    {
       "id": "2026-12-09|mitarbeiter|material-rueckgabe|M04-signalmittel#v3",
       "tor": "materialRepository.rueckgabeEinreichen",
       "verdict": "FAIL",
@@ -283,23 +269,23 @@
     {
       "id": "2026-12-09|material|rueckgabe-annehmen|M11-werkzeugkoffer#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Werkzeugkoffer » de Sarah Collins au registre (0 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
     },
     {
       "id": "2026-12-09|material|rueckgabe-annehmen|M02-absperrmaterial#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Absperrmaterial » de Emre Kaya au registre (0 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
     },
     {
       "id": "2026-12-09|material|rueckgabe-annehmen|M04-signalmittel#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Signalmittel » de Oliver Grant au registre (0 en tout)"
+      "zitat": "aucune Rückgabe de « VT2609 Signalmittel » de Oliver Grant au registre (8 en tout)"
     },
     {
       "id": "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
@@ -395,7 +381,7 @@
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 9,
-    "OFFEN": 190
+    "M": 7,
+    "OFFEN": 192
   }
 }

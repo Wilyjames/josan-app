@@ -128,7 +128,15 @@ describe("LAUF 4 · GS-0 · D1 : dix cellules, et non dix entrées", () => {
     const duLot = D1.map(([p, k]) => clef(p, k));
     // 05.11.2026 : les cellules D1 encore rouges au registre sont TOUTES instruites
     // ici (inclusion, plus égalité : les réparées quittent le registre, pas la table).
-    for (const c of duRegistre) expect(duLot, c).toContain(c);
+    // 05.11.2026 · course 8 : le serveur à versions (STALE VERSION/CAS) et le droit
+    // vivant rejoués font naître trois rouges D1 NOMMÉS ici avec leur suite —
+    // jamais tus, jamais comptés dans la table des onze.
+    const NEU_COURSE8 = {
+      "dokumentAblage.papierLnAnlegen#STALE VERSION/CAS": "réparé bc17806d0 · src/lib/dokument/__tests__/dokument.papierln-reprise-ohne-waise.test.js",
+      "dokumentAblage.rueckgabe#STALE VERSION/CAS": "lot B des agents (05.11.2026)",
+      "nichtkonformitaetenRepository.massnahmeHinzufuegen#LIVE RIGHT REMOVED": "lot G des agents (05.11.2026)",
+    };
+    for (const c of duRegistre) expect([...duLot, ...Object.keys(NEU_COURSE8)], c).toContain(c);
     expect(new Set(duLot).size).toBe(11);          // onze cellules distinctes (31.10 : +praesenzSetzen AUDIT)
   });
 

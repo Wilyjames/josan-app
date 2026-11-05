@@ -25,20 +25,20 @@
   },
   "gespielt": 506,
   "summe": {
-    "PASS": 306,
+    "PASS": 324,
     "NICHT_SPIELBAR": 73,
-    "FAIL": 96,
-    "MONDE": 31
+    "FAIL": 87,
+    "MONDE": 22
   },
   "dauer": {
-    "aufbau_ms": 31,
-    "gesten_ms": 54247,
-    "gesamt_ms": 54278
+    "aufbau_ms": 33,
+    "gesten_ms": 53395,
+    "gesamt_ms": 53429
   },
   "klassen": {
     "NICHT_SPIELBAR": 73,
-    "FAIL": 96,
-    "MONDE": 31
+    "FAIL": 87,
+    "MONDE": 22
   },
   "ecarts": [
     {
@@ -690,7 +690,7 @@
       "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Antrag nicht gefunden »"
+      "zitat": "refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « Antrag nicht gefunden »"
     },
     {
       "id": "2026-11-27|mitarbeiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
@@ -735,13 +735,6 @@
       "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_empfang » (états vus : ungelesen))"
     },
     {
-      "id": "2026-11-27|mitarbeiter|ohne-grund|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
-      "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht »"
-    },
-    {
       "id": "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle",
       "tor": "fuhrparkRepository.panneMelden",
       "verdict": "FAIL",
@@ -753,42 +746,21 @@
       "tor": "koordinationRepository.zielRueckmelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ziel nicht gefunden"
+      "zitat": "relecture en échec : glocke (28 ligne(s) au cloche, aucune ne porte « ziel_rueckmeldung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-27|lohn|falscher-akteur|koordinationRepository.zielRueckmelden#kontrolle",
       "tor": "koordinationRepository.zielRueckmelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Nur die betroffene Abteilung kann dieses Ziel melden », obtenu « Ziel nicht gefunden »"
-    },
-    {
-      "id": "2026-11-27|einsatzleiter|veraltet|koordinationRepository.zielRueckmelden#kontrolle",
-      "tor": "koordinationRepository.zielRueckmelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Rückmeldung liegt bereits vor — sie wartet auf Prüfung », obtenu « Ziel nicht gefunden »"
+      "zitat": "refus attendu pour « Nur die betroffene Abteilung kann dieses Ziel melden », obtenu « Rückmeldung liegt bereits vor — sie wartet auf Prüfung »"
     },
     {
       "id": "2026-11-27|teamleiter|passage|koordinationRepository.zielStatus#kontrolle",
       "tor": "koordinationRepository.zielStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ziel nicht gefunden"
-    },
-    {
-      "id": "2026-11-27|einsatzleiter|falscher-akteur|koordinationRepository.zielStatus#kontrolle",
-      "tor": "koordinationRepository.zielStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Nur wer das Ziel gesetzt hat, kann es prüfen », obtenu « Ziel nicht gefunden »"
-    },
-    {
-      "id": "2026-11-27|teamleiter|veraltet|koordinationRepository.zielStatus#kontrolle",
-      "tor": "koordinationRepository.zielStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ziel nicht gefunden"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur wer das Ziel gesetzt hat, kann es prüfen"
     },
     {
       "id": "2026-11-27|mitarbeiter|ln-lesen-unterschreiben|B01-M04#v3",
@@ -977,7 +949,7 @@
       "tor": "dokumentAblage.speichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (8 ligne(s) au journal, aucune ne porte « ausgangsdokument_freigabe_zurueck » (états vus : zugriff_verweigert, ausgangsdokument_geoeffnet, ausgangsdokument_erzeugt, dashboards_zurueckgesetzt))"
+      "zitat": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « ausgangsdokument_freigabe_zurueck » (états vus : zugriff_verweigert, ausgangsdokument_geoeffnet, ausgangsdokument_erzeugt, ziel_status_geaendert, durchfuehrung_durchgefuehrt, ziel_gemeldet))"
     },
     {
       "id": "2026-11-27|gf|veraltet|dokumentAblage.speichern#kontrolle",
@@ -1043,39 +1015,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diesen Eintrag gibt es nicht. · unbekannt"
     },
     {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr1#v3",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Anfrage « nr 1 » de Camille Perrin au monde (0 au Leitstand)"
-    },
-    {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr5#v3",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Anfrage « nr 5 » de Mehmet Yıldız au monde (0 au Leitstand)"
-    },
-    {
       "id": "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
       "tor": "entscheidungRepository.wirkungErfassen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Erreichter Betrag: Zahl ≥ 0 — leer ist keine Messung."
-    },
-    {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr8#v3",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Anfrage « nr 8 » de Tobias Reim au monde (0 au Leitstand)"
-    },
-    {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr9#v3",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Anfrage « nr 9 » de Sarah Collins au monde (0 au Leitstand)"
     },
     {
       "id": "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle",
@@ -1085,13 +1029,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Erreichter Betrag: Zahl ≥ 0 — leer ist keine Messung."
     },
     {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr13#v3",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Anfrage « nr 13 » de Piotr Zieliński au monde (0 au Leitstand)"
-    },
-    {
       "id": "2026-11-27|mitarbeiter|ohne-g0|unterkunft.problemMelden#kontrolle",
       "tor": "unterkunft.problemMelden",
       "verdict": "MONDE",
@@ -1099,25 +1036,11 @@
       "zitat": "Unterkunft : aucun logement « l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637) » au parc (3 en tout)"
     },
     {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr17#v3",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Anfrage « nr 17 » de Jonas Weber au monde (0 au Leitstand)"
-    },
-    {
       "id": "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle",
       "tor": "unterkunft.problemMelden",
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "Unterkunft : aucun logement « l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637) » au parc (3 en tout)"
-    },
-    {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr20#v3",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Anfrage « nr 20 » de Stefan Huber au monde (0 au Leitstand)"
     },
     {
       "id": "2026-11-27|mitarbeiter|falscher-akteur|unterkunft.problemMelden#kontrolle",
@@ -1148,13 +1071,6 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id d'une Belegung fällig dans vt2609-uk-01>"
     },
     {
-      "id": "2026-11-27|mitarbeiter|tankbeleg-lesen|nr1#v3",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 »"
-    },
-    {
       "id": "2026-11-27|gf|veraltet|unterkunftRepository.nachfassBestaetigen#kontrolle",
       "tor": "unterkunftRepository.nachfassBestaetigen",
       "verdict": "NICHT_SPIELBAR",
@@ -1166,7 +1082,7 @@
       "tor": "verwaltung.dokumentRegelSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « nicht_planbar » (états vus : ungelesen)) ; glocke (11 ligne(s) au cloche, aucune ne porte « nicht_planbar » (états vus : ungelesen))"
+      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « nicht_planbar » (états vus : ungelesen)) ; glocke (12 ligne(s) au cloche, aucune ne porte « nicht_planbar » (états vus : ungelesen))"
     },
     {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungSpeichern#kontrolle",
@@ -1222,7 +1138,7 @@
       "tor": "distanzRepository.entfernenWo",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (73 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ausgangsdokument_geoeffnet, zeitbefund_nach_plan, urlaubvorlage_hochgeladen, urlaubkonto_korrigiert, schulung_bezahlt))"
+      "zitat": "relecture en échec : verlauf (488 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ausgangsdokument_geoeffnet, zeitbefund_nach_plan, urlaubvorlage_hochgeladen, urlaubkonto_korrigiert, schulung_bezahlt))"
     },
     {
       "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
@@ -1260,32 +1176,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Beleg nicht gefunden"
     },
     {
-      "id": "2026-11-27|material|passage|materialRepository.verbrauchZuruecknehmen#kontrolle",
-      "tor": "materialRepository.verbrauchZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diesen Verbrauch gibt es nicht — er wurde bereits entfernt oder nie erfasst"
-    },
-    {
-      "id": "2026-11-27|gf|veraltet|materialRepository.verbrauchZuruecknehmen#kontrolle",
-      "tor": "materialRepository.verbrauchZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diesen Verbrauch gibt es nicht — er wurde bereits entfernt oder nie erfasst"
-    },
-    {
       "id": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle",
       "tor": "funktionenRepository.funktionenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (90 ligne(s) au journal, aucune ne porte « funktionen_zurueckgenommen » (états vus : zugriff_verweigert, woerterbuch_abgelehnt, projekt_geloescht, ziel_geloescht, problem_gemeldet, mitfahrt_abgesagt))"
-    },
-    {
-      "id": "2026-11-27|verwaltung|passage|verwaltungRepository.kostenLoeschen#kontrolle",
-      "tor": "verwaltungRepository.kostenLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : verlauf (93 ligne(s) au journal, aucune ne porte « kosten_geloescht » (états vus : funktionen_zurueckgenommen, funktionen_gesetzt, zugriff_verweigert, woerterbuch_abgelehnt, projekt_geloescht, ziel_geloescht))"
+      "zitat": "relecture en échec : verlauf (456 ligne(s) au journal, aucune ne porte « funktionen_zurueckgenommen » (états vus : zugriff_verweigert, woerterbuch_abgelehnt, projekt_geloescht, material_verbrauch_zurueckgenommen, ziel_geloescht, problem_gemeldet))"
     },
     {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungLoeschen#kontrolle",
@@ -1302,13 +1197,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte"
     },
     {
-      "id": "2026-11-27|verwaltung|ohne-grund|verwaltungRepository.kostenWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.kostenWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht — warum wird die Entscheidung zurückgenommen? »"
-    },
-    {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.kostenWiederherstellen#kontrolle",
       "tor": "verwaltungRepository.kostenWiederherstellen",
       "verdict": "FAIL",
@@ -1323,25 +1211,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kostenposition nicht im Papierkorb"
     },
     {
-      "id": "2026-11-27|verwaltung|ohne-grund|verwaltungRepository.schulungWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.schulungWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht — warum wird die Entscheidung zurückgenommen? »"
-    },
-    {
       "id": "2026-11-27|einsatzleiter|ohne-r2|koordinationRepository.zielRueckmelden#kontrolle",
       "tor": "koordinationRepository.zielRueckmelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ziel nicht gefunden"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieses Ziel ist bereits bewertet"
     },
     {
       "id": "2026-11-27|teamleiter|ohne-r2|koordinationRepository.zielStatus#kontrolle",
       "tor": "koordinationRepository.zielStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ziel nicht gefunden"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur wer das Ziel gesetzt hat, kann es prüfen"
     },
     {
       "id": "2026-11-27|projektmanager|ohne-r2|aktenRepository.punktGeprueft#kontrolle",
@@ -1370,13 +1251,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Beleg nicht gefunden"
-    },
-    {
-      "id": "2026-11-27|verwaltung|rueckweg|abwesenheitTor.erfassen#kontrolle",
-      "tor": "abwesenheitTor.entscheiden",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune demande « krank » de Tobias Reim au registre des absences (0 en tout)"
     },
     {
       "id": "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
@@ -1474,12 +1348,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 96,
+    "A": 87,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 31,
-    "OFFEN": 431
+    "M": 22,
+    "OFFEN": 449
   }
 }

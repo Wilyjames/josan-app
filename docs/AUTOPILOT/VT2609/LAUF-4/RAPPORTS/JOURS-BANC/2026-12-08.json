@@ -21,20 +21,20 @@
   },
   "gespielt": 206,
   "summe": {
-    "PASS": 139,
-    "FAIL": 40,
-    "NICHT_SPIELBAR": 6,
-    "MONDE": 21
+    "PASS": 142,
+    "FAIL": 38,
+    "NICHT_SPIELBAR": 7,
+    "MONDE": 19
   },
   "dauer": {
-    "aufbau_ms": 524,
-    "gesten_ms": 226198,
-    "gesamt_ms": 226722
+    "aufbau_ms": 540,
+    "gesten_ms": 251866,
+    "gesamt_ms": 252406
   },
   "klassen": {
-    "FAIL": 40,
-    "NICHT_SPIELBAR": 6,
-    "MONDE": 21
+    "FAIL": 38,
+    "NICHT_SPIELBAR": 7,
+    "MONDE": 19
   },
   "ecarts": [
     {
@@ -161,35 +161,35 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Camille Perrin au registre des absences (15 en tout)"
+      "zitat": "aucune demande « urlaub » de Camille Perrin au registre des absences (36 en tout)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M04-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Oliver Grant au registre des absences (15 en tout)"
+      "zitat": "aucune demande « urlaub » de Oliver Grant au registre des absences (36 en tout)"
     },
     {
       "id": "2026-12-08|kraftstoff|beleg-pruefen|nr12#v3",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)"
+      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (3 au Leitstand)"
     },
     {
       "id": "2026-12-08|teamleiter|aufgabe-unzureichend|aufgabe#v3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M05-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (15 en tout)"
+      "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (36 en tout)"
     },
     {
       "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
@@ -210,7 +210,7 @@
       "tor": "statistikRepository.zuordnungSetzen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune position de coûts « Innenreinigung » au registre (0 en tout)"
+      "zitat": "aucune position de coûts « Innenreinigung » au registre (13 en tout)"
     },
     {
       "id": "2026-12-08|verwaltung|psa-liefern|bestellung#v3",
@@ -238,7 +238,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|verwaltung|psa-liefern-erneut|bestellung#v3",
@@ -252,7 +252,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|teamleiter|bericht-entwurf|entwurf#v3",
@@ -322,14 +322,14 @@
       "tor": "rechnungRepository.zeitraumZuordnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : postfach (0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 · 2 600,00 € ») ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « RE-VT2609-9003-N1 » (états vus : summe))"
+      "zitat": "relecture en échec : postfach (0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 · 2 600,00 € ») ; finanzen (2 ligne(s) au pilotage du Statistiker, aucune ne porte « RE-VT2609-9003-N1 » (états vus : summe, kostenmodell))"
     },
     {
       "id": "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 » (états vus : offen)"
+      "zitat": "19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 » (états vus : offen)"
     },
     {
       "id": "2026-12-08|gf|glocke-lesen|RE-9003-N1#stoerung",
@@ -346,13 +346,6 @@
       "zitat": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 »"
     },
     {
-      "id": "2026-12-08|mitarbeiter|material-rueckgabe|M09-funkgeraet#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
-    },
-    {
       "id": "2026-12-08|mitarbeiter|material-rueckgabe|M14-warnmittel#v3",
       "tor": "materialRepository.rueckgabeEinreichen",
       "verdict": "FAIL",
@@ -364,42 +357,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (montants vus : -5.509,20 €, 0,00 €, 5.509,20 €, 3,00 €, -4.954,00 €, 4.954,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -5.509,20 €, 0,00 €, 5.509,20 €, 3,00 €, -4.954,00 €, 4.954,00 €)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (montants vus : 6.058,34 €, 11.130,47 €, 4.737,00 €, 0,00 €, 27,93 €, 5.072,13 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : 6.058,34 €, 11.130,47 €, 4.737,00 €, 0,00 €, 27,93 €, 5.072,13 €)"
     },
     {
       "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
       "tor": "rechnungRepository.zeitraumZuordnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003 · 28 000,00 € » (états vus : offen))"
+      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003 · 28 000,00 € » (états vus : offen))"
     },
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (montants vus : -28.891,84 €, 0,00 €, 28.891,84 €)"
+      "zitat": "2 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (montants vus : 90.324,01 €, 126.394,25 €, 29.790,24 €, 36.070,24 €)"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M09-funkgeraet#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Funkgerät » de Mehmet Yıldız au registre (0 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M14-warnmittel#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (0 en tout)"
-    },
-    {
-      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
-      "tor": "lehrenRepository.lehreSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht. · ohne_grund »"
+      "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (6 en tout)"
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
@@ -420,7 +406,7 @@
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (37 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -434,14 +420,14 @@
       "tor": "koordinationRepository.berichtGelesen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Bericht nicht gefunden »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
-      "tor": "koordinationRepository.todoStatus",
-      "verdict": "MONDE",
+      "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+      "tor": "koordinationRepository.todoLoeschen",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (0 au registre)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)>"
     },
     {
       "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -463,13 +449,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
-    },
-    {
-      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreWiederoeffnen#kontrolle",
-      "tor": "lehrenRepository.lehreWiederoeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht. · ohne_grund »"
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -504,7 +483,7 @@
       "tor": "lehrenRepository.lehreSchliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
+      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
     }
   ],
   "injouables": {
@@ -539,12 +518,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 40,
+    "A": 38,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 21,
-    "OFFEN": 160
+    "M": 19,
+    "OFFEN": 164
   }
 }

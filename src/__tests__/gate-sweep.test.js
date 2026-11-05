@@ -1746,7 +1746,14 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     // La phrase est donc tenue par ses DEUX bouts : les lignes de source qui
     // la fondent, et la mesure qui la confirme. Si l'un des deux change, ce
     // banc le dit, et `HORS_BANC` doit être relu — jamais l'inverse.
-    expect(HORS_BANC.length, "plus aucune déclaration hors banc : relire la mesure avant de la supprimer").toBeGreaterThan(0);
+    // 05.11.2026 (gate-sweep) : la mesure a démenti la seule déclaration. Le banc
+    // joue STALE VERSION/CAS sur un serveur à versions (banc/teamspeicher.mjs),
+    // et la colonne banc porte des verts ET des rouges mesurés. La garde se
+    // retourne : plus AUCUNE déclaration, et la mesure le confirme.
+    expect(HORS_BANC).toEqual([]);
+    const staleBanc = { PASS: 0, FAIL: 0 };
+    for (const t of JSON.parse(readFileSync(ZIEL, "utf8")).tore) { const c = t.kontrollen["STALE VERSION/CAS"]; if (c && c.banc && staleBanc[c.banc.stand] != null) staleBanc[c.banc.stand]++; }
+    expect(staleBanc.PASS, "STALE VERSION/CAS n'a aucun vert au banc : le serveur à versions ne joue plus").toBeGreaterThan(0);
     for (const h of HORS_BANC) {
       expect(SEITEN).toContain(h.seite);
       expect(KONTROLLEN).toContain(h.kontrolle);
