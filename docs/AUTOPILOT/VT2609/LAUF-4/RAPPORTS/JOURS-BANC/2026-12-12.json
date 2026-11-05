@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 4
   },
   "dauer": {
-    "aufbau_ms": 666,
-    "gesten_ms": 41716,
-    "gesamt_ms": 42382
+    "aufbau_ms": 470,
+    "gesten_ms": 45024,
+    "gesamt_ms": 45494
   },
   "klassen": {
     "MONDE": 18,
@@ -45,7 +45,7 @@
       "tor": "backupHerunterladen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (488 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (488 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
+      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (490 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (490 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
     },
     {
       "id": "2026-12-12|gf|digest|morgen#woche3",
@@ -66,7 +66,7 @@
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (490 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
@@ -339,7 +339,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "466 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 466 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 466 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
+      "zitat": "468 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 468 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 468 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
     }
   ],
   "injouables": {
@@ -348,10 +348,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 21,
+    "A": 22,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 18,
     "OFFEN": 40

@@ -26,9 +26,9 @@
     "PASS": 44
   },
   "dauer": {
-    "aufbau_ms": 545,
-    "gesten_ms": 57892,
-    "gesamt_ms": 58437
+    "aufbau_ms": 379,
+    "gesten_ms": 59964,
+    "gesamt_ms": 60343
   },
   "klassen": {
     "MONDE": 36,
@@ -160,7 +160,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "461 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 461 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "462 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 462 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -510,7 +510,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[4].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"einsatzleiter\",\"von\":\"offen\",\"wer\":\"VT2609 Einsatzl → [{\"nach\":\"erledigt\",\"rolle\":\"einsatzleiter\",\"von\":\"offen\",\"wer\":\"VT2609 Einsatzl)"
+      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « zu prüfen » (états vus : geprueft, offen, erledigt))"
     },
     {
       "id": "2026-12-15|einsatzleiter|aufgabe-pruefen-refus|M16-onboarding#woche3",
@@ -567,10 +567,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 32,
+    "A": 33,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 36,
     "OFFEN": 50

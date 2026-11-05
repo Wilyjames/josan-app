@@ -18,19 +18,19 @@
   "gespielt": 74,
   "summe": {
     "MONDE": 21,
-    "FAIL": 13,
+    "FAIL": 10,
     "PASS": 38,
-    "NICHT_SPIELBAR": 2
+    "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 547,
-    "gesten_ms": 23685,
-    "gesamt_ms": 24232
+    "aufbau_ms": 490,
+    "gesten_ms": 22927,
+    "gesamt_ms": 23417
   },
   "klassen": {
     "MONDE": 21,
-    "FAIL": 13,
-    "NICHT_SPIELBAR": 2
+    "FAIL": 10,
+    "NICHT_SPIELBAR": 5
   },
   "ecarts": [
     {
@@ -185,7 +185,7 @@
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (484 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (486 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
@@ -260,30 +260,30 @@
     {
       "id": "2026-12-13|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
       "tor": "dokumentAblage.nachfuehren",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+      "zitat": "Dokumentablage : le geste ne nomme ni l'Akte ni la Baustelle dont la chaîne se nachführt"
     },
     {
       "id": "2026-12-13|einsatzleiter|kontrolle-nochmal|B08#woche3",
       "tor": "dokumentAblage.nachfuehren",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+      "zitat": "Dokumentablage : le geste ne nomme ni l'Akte ni la Baustelle dont la chaîne se nachführt"
     },
     {
       "id": "2026-12-13|qm|kontrolle-refus|B08#woche3",
       "tor": "dokumentAblage.nachfuehren",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture » (états vus : offen)) ; plan › kontrolle-vorbereiten (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 » (états vus : offen))"
+      "zitat": "Dokumentablage : le geste ne nomme ni l'Akte ni la Baustelle dont la chaîne se nachführt"
     },
     {
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "487 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 487 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+      "zitat": "488 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : woche_bestaetigt, aufgabe_angelegt, zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 488 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : woche_bestaetigt, aufgabe_angelegt, zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
     }
   ],
   "injouables": {
@@ -292,12 +292,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 13,
+    "A": 10,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
     "M": 21,
-    "OFFEN": 40
+    "OFFEN": 43
   }
 }
