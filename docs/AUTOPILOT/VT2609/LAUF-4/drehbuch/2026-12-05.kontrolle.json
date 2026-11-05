@@ -893,7 +893,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -915,10 +915,10 @@
      "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
-     "bereich": "nichtkonformitaet"
+     "bereich": "nichtkonformitaet_massnahme"
     }
    ],
    "deckt": [
@@ -2435,9 +2435,461 @@
    ]
   },
   {
-   "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
+   "id": "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:27",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nichtkonformitaet_massnahme",
+    "rolle": "qm",
+    "an": false,
+    "zelle": "schreibrecht.nichtkonformitaet_massnahme.qm",
+    "vorher": "checked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht entzogen"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master retire le droit « Maßnahmen zu Nichtkonformitäten erfassen & melden » à Qualitätsmanagement pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:28",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:799)",
+   "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:799",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "massnahmeId": "NK-20261202-0001-M01",
+    "text": "PSA-Ausgabe erfolgt nun mit Unterschriftenliste.",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.korrekturMelden",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.korrekturMelden|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.korrekturMelden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.korrekturMelden : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:29",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:691)",
+   "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:691",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "art": "korrektur",
+    "text": "PSA-Ausgabe künftig mit Unterschriftenliste dokumentieren.",
+    "verantwortlich": "Tim Reuter",
+    "frist": "2026-12-10",
+    "aufgabeId": null,
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.massnahme",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.massnahmeHinzufuegen|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.massnahmeHinzufuegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeHinzufuegen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.massnahme"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:765)",
+   "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:765",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "massnahmeId": "NK-20261202-0001-M02",
+    "grund": "LAUF 4, essai : mesure ajoutée par erreur (doublon)",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.massnahmeZurueckziehen|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.massnahmeZurueckziehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.zuruecknehmen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:31",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:636)",
+   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:636",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.sofort",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.sofortmassnahme",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.sofortmassnahme|LIVE RIGHT REMOVED",
+    "tor:nichtkonformitaetenRepository.sofortmassnahme"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.sofortmassnahme : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.sofort"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_massnahme"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|master|rechte-rueckgabe|nichtkonformitaet_massnahme|qm#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:32",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nichtkonformitaet_massnahme",
+    "rolle": "qm",
+    "an": true,
+    "zelle": "schreibrecht.nichtkonformitaet_massnahme.qm",
+    "vorher": "unchecked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master rend le droit « Maßnahmen zu Nichtkonformitäten erfassen & melden » à Qualitätsmanagement",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+    "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:33",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2505,7 +2957,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:28",
+   "uhr": "2026-12-05T18:34",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2575,7 +3027,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:29",
+   "uhr": "2026-12-05T18:35",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2651,7 +3103,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:30",
+   "uhr": "2026-12-05T18:36",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2717,7 +3169,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:31",
+   "uhr": "2026-12-05T18:37",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2790,7 +3242,7 @@
   {
    "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:32",
+   "uhr": "2026-12-05T18:38",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2959,7 +3411,7 @@
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:33",
+   "uhr": "2026-12-05T18:39",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -3042,7 +3494,7 @@
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:34",
+   "uhr": "2026-12-05T18:40",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3130,7 +3582,7 @@
   {
    "id": "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:35",
+   "uhr": "2026-12-05T18:41",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3206,7 +3658,7 @@
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:36",
+   "uhr": "2026-12-05T18:42",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -3234,7 +3686,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -3256,10 +3708,10 @@
      "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
-     "bereich": "nichtkonformitaet"
+     "bereich": "nichtkonformitaet_massnahme"
     }
    ],
    "deckt": [
@@ -3294,7 +3746,7 @@
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:37",
+   "uhr": "2026-12-05T18:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3393,7 +3845,7 @@
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:38",
+   "uhr": "2026-12-05T18:44",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"

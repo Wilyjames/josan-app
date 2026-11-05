@@ -2735,7 +2735,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-      "quelle": "src/modules/koordination/repository.js:1049"
+      "quelle": "src/modules/koordination/repository.js:1055"
      },
      "gelesen": "une seule Rückmeldung, une seule ligne ziel_gemeldet, une seule cloche ziel_rueckmeldung chez le Teamleiter : le second appel trouve le Ziel déjà gemeldet et refuse"
     },
@@ -2747,7 +2747,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit status gemeldet et refuse : gemeldetAm n'est pas redaté, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1049"
+     "quelle": "src/modules/koordination/repository.js:1055"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
@@ -2757,7 +2757,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_gemeldet",
-     "quelle": "src/modules/koordination/repository.js:1061"
+     "quelle": "src/modules/koordination/repository.js:1067"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
@@ -2835,7 +2835,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-    "quelle": "src/modules/koordination/repository.js:1044"
+    "quelle": "src/modules/koordination/repository.js:1050"
    },
    "lesen": [
     {
@@ -2857,7 +2857,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-     "quelle": "src/modules/koordination/repository.js:1044",
+     "quelle": "src/modules/koordination/repository.js:1050",
      "sieht": true,
      "garde": "eigen"
     }
@@ -2917,13 +2917,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-    "quelle": "src/modules/koordination/repository.js:1049",
+    "quelle": "src/modules/koordination/repository.js:1055",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1058"
+      "clefQuelle": "src/modules/koordination/repository.js:1064"
      },
      {
       "was": "état final",
@@ -2957,12 +2957,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-     "quelle": "src/modules/koordination/repository.js:1049",
+     "quelle": "src/modules/koordination/repository.js:1055",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1058"
+      "clefQuelle": "src/modules/koordination/repository.js:1064"
      },
      "endzustand": "le Ziel est gemeldet une seule fois (note et auteur du premier) ; la seconde écriture, rejouée sur l'état frais, voit le Ziel déjà gemeldet et est refusée"
     }
@@ -3086,7 +3086,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même verdict elle ne refuse pas : elle réécrit le Ziel, redate entschiedenAm, ajoute une ligne de Verlauf ; la date de première atteinte erreichtAm ne bouge jamais (l.986-987)",
-     "quelle": "src/modules/koordination/repository.js:1150"
+     "quelle": "src/modules/koordination/repository.js:1156"
     },
     {
      "porte": "koordinationRepository.zielStatus",
@@ -3096,7 +3096,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_status_geaendert",
-     "quelle": "src/modules/koordination/repository.js:1172"
+     "quelle": "src/modules/koordination/repository.js:1178"
     },
     {
      "porte": "koordinationRepository.zielStatus",
@@ -3177,7 +3177,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-    "quelle": "src/modules/koordination/repository.js:1115"
+    "quelle": "src/modules/koordination/repository.js:1121"
    },
    "lesen": [
     {
@@ -3199,7 +3199,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-     "quelle": "src/modules/koordination/repository.js:1115",
+     "quelle": "src/modules/koordination/repository.js:1121",
      "sieht": false,
      "garde": "eigen"
     }
@@ -3266,7 +3266,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1158"
+      "clefQuelle": "src/modules/koordination/repository.js:1164"
      },
      {
       "was": "état final",
@@ -3303,7 +3303,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1158"
+      "clefQuelle": "src/modules/koordination/repository.js:1164"
      },
      "endzustand": "le dernier verdict l'emporte : statut final verfehlt (entschiedenAm/Von de la seconde), mais erreichtAm/erreichtVon de la première atteinte restent sur le Ziel (le passé ne se réécrit pas, S74) ; deux lignes de Verlauf (offen→erreicht, erreicht→verfehlt), une cloche ziel_bewertet remplacée par son id fixe"
     }
@@ -17287,7 +17287,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:1222"
+    "quelle": "src/modules/koordination/repository.js:1228"
    },
    "lesen": [
     {
@@ -17309,7 +17309,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:1222"
+     "quelle": "src/modules/koordination/repository.js:1228"
     }
    ],
    "deckt": [
@@ -17446,7 +17446,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1223"
+      "clefQuelle": "src/modules/koordination/repository.js:1229"
      },
      {
       "was": "état final",
@@ -17483,7 +17483,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1223"
+      "clefQuelle": "src/modules/koordination/repository.js:1229"
      },
      "endzustand": "le Ziel est supprimé une seule fois (motif du premier clic) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus le Ziel et ne laisse que la ligne {unbekannt: true} ; rien d'autre ne change"
     }
@@ -19616,7 +19616,14 @@
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
-     "tor": "verwaltungRepository.kostenSpeichern"
+     "tor": "verwaltungRepository.kostenWiederherstellen",
+     "eingabe": {
+      "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
+      "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
+      "grund": "LAUF 4, Rückweg : position remise au registre",
+      "akteur": "Petra Sommer",
+      "drole": "verwaltung"
+     }
     }
    }
   },
@@ -19633,7 +19640,7 @@
    "tor": "verwaltungRepository.kostenLoeschen",
    "torOrt": "src/modules/verwaltung/repository.js:3562",
    "eingabe": {
-    "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
+    "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
     "akteur": "Qualitätsmanagement"
    },
@@ -22063,8 +22070,8 @@
    "tor": "verwaltungRepository.kostenWiederherstellen",
    "torOrt": "src/modules/verwaltung/repository.js:3564",
    "eingabe": {
-    "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
-    "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
+    "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}",
+    "bezeichnung": "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai",
     "grund": "LAUF 4, essai : position remise",
     "akteur": "Qualitätsmanagement",
     "drole": "qm"
@@ -24575,12 +24582,12 @@
    ]
   },
   {
-   "id": "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
+   "id": "2026-11-27|fuhrpark|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T22:00",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1667)",
