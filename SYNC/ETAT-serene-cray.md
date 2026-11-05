@@ -1,6 +1,6 @@
-# ÉTAT serene-cray — 2026-11-05 10:00 UTC
-- branche : claude/serene-cray-0ys45e @ d19ba5723
-- fait : D19-G1 (47326f7dd) remis, part dans le train 14. G6-013 lot E9 (d19ba5723) : inventaire fini des 6 colonnes « probables » d'E7 (docs/BUSINESS-AUDIT-20261104-E9/README.md). Fermables après mesure : fahrgemeinschaft_probleme.typ (écrivain borné ici, FG_PROBLEM_TYPEN), kaskaden.art, lohn_exporte.art, dokumentationen.art. Défaut trouvé : bestaetigung_kv_rueckmeldungen.status lit daten->>'status' alors que les retours portent 'st', donc la colonne est NULL partout. dokumentregister.typ est ouverte par construction. Aucune migration. Tests fahrgemeinschaft 85/85 verts, chaîne LAUF 4 verte.
+# ÉTAT serene-cray — 2026-11-05 10:14 UTC
+- branche : claude/serene-cray-0ys45e @ 227b94524
+- fait : E9 préparée (12b521fe0), sur la base de l'intégration 246639b3f (fusionnée dans ma branche, sans rebase). Migration 20261105090000_audit_e9_status_check_4.sql : 4 CHECK NOT VALID, aucun VALIDATE, PAS POSÉE (fahrgemeinschaft_probleme.typ, kaskaden.art, lohn_exporte.art, dokumentationen.art). Inscrite « ausstehend » ; db-manifest vergleich = 0 écart. Script de mesure scripts/status-check-e9-trocken.mjs. Banc e9 PGlite (14). Bancs migrations/manifeste : 37 fichiers verts, E8 (31) vert. Proposition warueck (227b94524, à part) : docs/BUSINESS-AUDIT-20261104-E9/proposition-warueck.sql, PAS dans les migrations, banc (6) vert.
 - en cours : rien.
-- prochain : tutoriel dès qu'ETAT-refonte liste un écran livré. Sinon, sur ton go : préparer la migration E9 (CHECK NOT VALID ; redéfinir la colonne warueck) une fois la mesure faite.
-- besoin : (1) mesure en lecture seule (SQL dans le README E9, § Mesure) en staging puis en prod, par toi ; (2) décision de Wilfrid sur la redéfinition de bestaetigung_kv_rueckmeldungen.status ; (3) go pour fusionner d19ba5723 (code : fahrgemeinschaft/repository.js, longueur inchangée).
+- prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
+- besoin : go pour fusionner jusqu'à 12b521fe0 (E9 ; contient d19ba5723). 227b94524 (warueck) = NON fusionnable avant le mot de Wilfrid. Pose de 090000 : décision de la coordination, staging puis prod.
