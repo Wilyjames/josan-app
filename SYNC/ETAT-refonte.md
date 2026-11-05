@@ -1,6 +1,13 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-05 22:14 UTC — refonte/k3-coque @ 9d79b9928 (poussée).**
+> - **GO 21:42 ① FAIT** (bf8ba6c5c) : plus aucune classe tirée d'un nom d'ancre. Sec prend un prop `rf` écrit en dur (rf-verwaltung-konto-benachrichtigungen, rf-ln-ausgabe-rueckgabe, rf-ln-lnw-vorbereitung) ; hint Lohn : rf-lohn-zustaendig(-loehne). Ancres inchangées, nur-zusatz 0, App.jsx 22520.
+> - **GO 21:42 ② VÉRIFIÉ** : fragment → `<div className="ko-schirm ko-ueberwachung">` (TeamleiterBereich UeberwachungTab). Les recettes visent teamleiter-ueberwachung-* et la section 👁️ par descendance : une boîte en plus ne les touche pas. Bancs koordination + ln + lohn + verwaltung + tous les fichiers qui citent TeamleiterBereich/UeberwachungTab/Sec + design : **568 fichiers, 6619 tests verts** (5 faux rouges ENOSPC — disque plein, 5 worktrees de bâtisseurs retirés — rejoués verts).
+> - **d5-menue-kette CORRIGÉ sur ordre de Wilfrid** (9d79b9928, « corrige d5 menu kette ») — **serene : tu peux arrêter ton 2e tour d5**, ou relire le mien. Garde par l'arbre (@babel/parser + traverse) : liaison de module, ImportSpecifier, source ../lib/ui-schrift.js, référencée, aucune redéclaration à aucune portée. Sabotage : import en commentaire + copie const, seulement en commentaire, copie en paramètre, copie par déstructuration, autre source → 5 rouges ; permutation → vert. Coordination : à prendre dans le train si tu veux le fermer côté prod.
+> - Suivant : portes + banc LAUF 4 sur 9d79b9928, puis ANNONCE DE STAGING ici.
+
+
 > **2026-11-05 21:55 UTC — refonte/k3-coque @ 71f5a2cb6 (poussée). px exacts FAITS. Suite entière jouée.**
 > - Suite complète (sur 2f8b8a1aa) : 50 090 tests, 13 rouges. Rejoués fichier par fichier contre 4fcff129a : **7 déjà rouges sur la prod** (s53, JOSAN-V2-F01, d5-menue-kette, ancres-imports-je-zeile ②, waechter-bank-parameter-an-toren ①, s37, S07 ⑧) ; 3 n436 = port 4173 occupé par mes serveurs (environnement) ; leser-anker-poser ⑬ vert à 57683a46a (artefacts de la chaîne) ; **2 de la refonte, corrigés dans 71f5a2cb6** : wortlaut-444 (digue des couleurs : la palette est déclarée UNE fois en jetons --rfp-*, rendu identique au pixel ; plafonds hex 3843→3902, rgba 601→608, base 3838/593 + les 64/15 valeurs de la palette v32) et v10.loi ③c (WORTLAUT-ABDECKUNG.md régénéré, clause 417 11→12).
 > - À 71f5a2cb6 : portes liens 0 / refus 0, banc LAUF 4 13 fichiers 194 verts, design/premium/wortlaut 39 fichiers 656 verts, build OK (index-C6jhn30j.js en local), comptes de lignes tenus, audit/integration-20261104 = 4fcff129a déjà fusionnée.
