@@ -53,7 +53,7 @@ import { akteurAus, akteurVonDrole, alsSitzung, falscherProfil, ALLE_PROFILE } f
 import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs";
 import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
-import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie, kopieDerArgumente } from "./sandkasten.mjs";
+import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie, kopieDerArgumente, rechteVon } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
 // 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
 // AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
@@ -364,11 +364,13 @@ export const PRUEFER = {
     if (!bereich) return r("LIVE RIGHT REMOVED", NS, s.text, "domaine de la garde inconnu");
     if (unentziehbar(bereich).includes(a.drole) || a.drole === "master")
       return r("LIVE RIGHT REMOVED", NS, s.text, `« ${a.drole} » garde son droit dans « ${bereich} » (src/lib/roles.js, unentziehbar, Q9)`);
-    const rest = schreibRollen(bereich, null).filter((x) => x !== a.drole);
     await zustandSetzen(k.vor);
-    setSchreibRechteAktuell({ [bereich]: rest.length ? rest : ["master"] });
+    // 05.11.2026 : le retrait part de la surcharge EN VIGUEUR (le magasin), pas du standard
+    const geltend = rechteVon(k.vor.mem);
+    const rest = schreibRollen(bereich, geltend).filter((x) => x !== a.drole);
+    setSchreibRechteAktuell({ ...(geltend || {}), [bereich]: rest.length ? rest : ["master"] });
     const h = await rufen(k.tor, a, k.built);
-    setSchreibRechteAktuell(null);
+    setSchreibRechteAktuell(geltend);
     const nach = await zustandNehmen();
     const ab = abweichung(k.vor, nach, { mitMeldungen: false });
     await zustandSetzen(k.vor);
@@ -707,6 +709,13 @@ export const PRUEFER = {
     }
     const wer = k.param("AUDIT").akteur || k.akteur.name;
     const treffer = neu.filter((e) => personeDesLibelles(e.akteur, wer));
+    // 05.11.2026 — LA TRACE CONDITIONNELLE, comme l'avis conditionnel de
+    // NOTIFICATION : la fiche déclare quand la porte écrit au journal
+    // (`audit.wenn`). Un essai qui n'a pas joué la condition n'a rien éprouvé ;
+    // celui qui la joue (mesuré : 2026-12-09, une fusion réelle) est jugé.
+    const auditFakt = (FAKTEN[k.torName] || {}).audit;
+    if (!neu.length && auditFakt && auditFakt.wenn)
+      return r("AUDIT", NS, s.text, `la trace de cette porte est conditionnelle (${auditFakt.wenn}) : la condition n'est pas jouée par ce geste, rien d'éprouvé`, mesure);
     if (!neu.length) return r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure);
     if (!treffer.length) return r("AUDIT", FAIL, s.text, `aucune entrée au nom de « ${wer} » (vus : ${[...new Set(neu.map((e) => e.akteur))].join(", ")})`, mesure);
     const grund = (k.geste.eingabe || {}).grund;

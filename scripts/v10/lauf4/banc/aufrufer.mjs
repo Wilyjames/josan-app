@@ -1455,6 +1455,10 @@ function avisTor(eingabe, feld, estAvis) {
 }
 
 export const AUFRUFER = {
+  // 05.11.2026 · la case de la Rechte-Matrix (banc/rechte.mjs) : l'eingabe porte tout.
+  "rechte.schreibrechtSetzen": async (eingabe) => ({
+    args: [{ bereich: eingabe && eingabe.bereich, rolle: eingabe && eingabe.rolle, an: !!(eingabe && eingabe.an) }],
+    objekt: { bereich: eingabe && eingabe.bereich, rolle: eingabe && eingabe.rolle }, aufgeloest: "la case de la matrice" }),
   "planungRepository.writeWeekZusammengefuehrt": schichtSetzen,
   "planungRepository.writeWeek": schichtSetzen,
   // ------------------------------------------------------------

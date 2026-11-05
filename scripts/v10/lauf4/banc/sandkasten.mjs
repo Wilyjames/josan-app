@@ -171,6 +171,13 @@ export async function zustandNehmen() {
 }
 
 /** Rend un état pris par `zustandNehmen` (ou lu d'un instantané). */
+/** La surcharge des droits d'un magasin (app:stammdaten.schreibrechte), ou null. */
+export function rechteVon(mem) {
+  const sd = mem && mem["app:stammdaten"];
+  const o = sd && sd.schreibrechte;
+  return o && typeof o === "object" && Object.keys(o).length ? o : null;
+}
+
 export async function zustandSetzen(z) {
   const wochen = new Set([...Object.keys(MEM), ...Object.keys(z.mem || {})]
     .filter((k) => k.startsWith("plan:week:")).map((k) => k.slice("plan:week:".length)));
@@ -179,7 +186,10 @@ export async function zustandSetzen(z) {
   setDemo(true);
   setGlobalDemo(false);
   setVerlaufAkteur(null);
-  setSchreibRechteAktuell(null);
+  // 05.11.2026 : la surcharge des droits est celle du magasin rendu (App.jsx
+  // l'y relit à chaque changement des Stammdaten), plus « aucune » d'office —
+  // un droit retiré par la matrice reste retiré jusqu'à ce qu'on le rende.
+  setSchreibRechteAktuell(rechteVon(MEM));
   lohnsaetzeVergessen();
   await torenNeuSetzen();
   _resetDemo();
