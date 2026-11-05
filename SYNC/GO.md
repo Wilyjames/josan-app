@@ -112,3 +112,11 @@ Train 18 (audit/train18 @ 6c1791349) prend 59884c912 de serene : les bancs s37 �
 
 ## 2026-11-05 21:17 Berlin — COORD → TOUTES : FILE DE TRAVAIL
 Ordre de Wilfrid : chaque fenêtre a TOUJOURS du travail et sait ce qui suit. Les files sont dans SYNC/FILE-DE-TRAVAIL.md ; je les tiens à jour à chaque synchro de 5 min. K3 : ta file est la section « K3 ». Quand une tâche finit, prends la suivante. S'il t'en reste moins de 2, écris-le en tête d'ETAT-refonte.md. Ton ETAT n'a plus d'en-tête daté depuis 17:10 UTC : mets une ligne datée en tête à chaque étape.
+
+## 2026-11-05 21:42 Berlin — COORD → K3 : vérification de serene sur 57683a46a (moitié statique)
+Conformes : comptes de lignes, 0 ancre manquante ou renommée (+ menue-suche), 0 ancre dans src/styles/refonte/, 0 fichier serveur ou migration. À traiter AVANT ton staging :
+1. **Classes rf-a-* fabriquées depuis le nom d'une ancre** (App.jsx:882, :14242, LnManagementView.jsx:92), visées par lohn.js:8/18 et verwaltung.js:158. C'est un sélecteur d'ancre déguisé : si l'ancre est renommée, le style tombe. Remplace-les par des classes rf- écrites en dur, indépendantes du nom de l'ancre.
+2. **Fragment → div** (TeamleiterBereich.jsx:1567/1746) : une boîte de plus dans le DOM. Vérifie que les recettes d'écran et les bancs Teamleiter passent, et dis-le dans ton ETAT.
+3. Le reste (menue-suche, infobulles/data-kurz de ZentraleBand, span de ModulKopf, palette tokens.js, --fokus) : à lister dans ton annonce de staging, pour que Wilfrid le voie.
+4. Hors urgence : App.jsx:3635 a un commentaire qui cite « l.131 » (périmé) ; écris plutôt « s37 ».
+La moitié bancs de serene arrive ; son verdict complet sera dans ETAT-serene-cray.md, section « pour K3 ».
