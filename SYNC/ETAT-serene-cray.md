@@ -1,6 +1,11 @@
-# ÉTAT serene-cray — 2026-11-05 11:29 UTC
-- branche : claude/serene-cray-0ys45e @ 85fac4298 (intégration ea04c19e2 fusionnée, sans rebase)
-- fait : train 15 posé sur staging (coordinateur, 12:05 Berlin) ; prod en cours côté coordinateur. 20261105090000 (4 CHECK NOT VALID, 12b521fe0). 20261105090100 warueck (set expression sur daten->>'st' + CHECK NOT VALID, dernier état 2f5e28d24 ; correction confirmée par Wilfrid lui-même, « corrige tt »). Les deux sont inscrites « ausstehend ». vergleich = 0 écart après la fusion d'ea04c19e2 ; bancs E9 21/21 verts.
+# ÉTAT serene-cray — 2026-11-05 (chantier LENTEUR rendu)
+- branche : claude/serene-cray-0ys45e @ 6b9aabaa4 (base intégration 0598b1e1f, fusionnée sans rebase). Code seulement, invariants de lignes tenus, aucune écriture en base, aucun déploiement.
+- fait — LENTEUR, un commit par cause, pour le train 16 :
+  1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
+  2. cbddc854a perf(diagnose) — GateSweepTafel.jsx : tableaux Gate Sweep / Seiten-Abdeckung en memo (export par défaut gardé en fonction). ~20 ms prod / 30–60 ms dev évités par re-rendu, ~10 re-rendus à l'ouverture. Banc perf-0511/diagnose-tafel-gemerkt.test.js.
+  3. 6b9aabaa4 perf(dispo) — zentralen.js : zentraleVon / menueZentrale mémorisées par clé de contenu du NAV (copie rendue, cache borné 2000). menueZentrale 30→12 ms (desktop) / 61→16 ms (390 ×4) ; rendu Dispo 190→173 / 408→220 ms. Banc perf-0511/dispo-menue-zentrale-gemerkt.test.js (équivalence mot pour mot avec l'ancienne règle sur 200 NAV tirés au sort).
+  Tests : Diagnose 65 fichiers + audit-schirm-rendu verts ; menu/zentralen 22 fichiers verts ; chaîne LAUF 4 verte (horodatages seuls).
+- constat (non corrigé, à décider) : Dispo à froid einsatzleiter = 4,5 s desktop, 6,2 s téléphone 390 (seuil 5 s). Fil principal ~5 s dont ~2,3 s analyse/compilation du JS (2,26 Mo gz / 7,4 Mo bruts), 268 ms appStilEinsetzen (feuille globale), 0,4 s de recalcul de style (145×). Ce reste est structurel (découpage du bundle, CSS) : chantier à part, pas fait.
 - en cours : rien.
-- prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré (aucun à 10:12 UTC).
-- besoin : rien.
+- prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
+- besoin : rien. 2 bancs E9 rouges attendus non touchés (manifeste après pose prod).
