@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-05 21:45 UTC
+- TRAIN 18 POUSSÉ : claude/epic-hamilton-bfiuy1 @ e52e15b3e. Ordre de cherry-pick : fc00ae762, feee665bf, 378054533, 273240716, 6de8efaad, e52e15b3e (merge-tree propre sur df662f08e). a64f12fc4 RETIRÉ (il rougit 3 épingles gs0 sur le train). r363.6 ② : reprendre fa8c92f50.
+- TRAIN 19 : 6244bed39, e0a0911d3, 612aa70d6 (coquille LN ignorée par 7 lecteurs, relecture : tient). Jeton App.jsx (lecteurs LN, carte de Schicht : bouton de dépôt) en cours : tests de rendu, relecture, comparaison K3.
+- ÉCRAN : verlauf-archiv réfuté (l'archive reste dépliée d'un lecteur à l'autre) → correctif r4 + écriture jumelle plan_woche_schreiben_zeile, en cours. Puis rejeu du 26.11.
+- wt-gs 958c0eb90 : vague 5 intégrée ; suite lauf4 à relancer (pkill large d'un agent vers 22:00 Berlin : les lots W2–W6 relancent leurs tests).
+
 # ÉTAT gate-sweep — 2026-11-05 21:10 UTC
 - TRAIN 18 : tête ag-PUB 6de8efaad prête ; le commit neuf m4 senden (épingle conditionnée à la graine) est encore en rejeu ×5. Ensuite : cherry-pick, push, hash.
 - TRAIN 19 (item 5) : 6244bed39 (Unterkunft) et e0a0911d3 (Notifications démo) ; relecture adverse : tiennent. LN-Dossier : coquille GARDÉE (décision coord) ; adfc5a486 garé, hors train. Un lot vérifie si un lecteur montre la coquille ; s'il y en a un, correctif du LECTEUR.
