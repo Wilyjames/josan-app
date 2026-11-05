@@ -1,4 +1,4 @@
-# ÉTAT serene-cray — 2026-11-05 16:25 Berlin
+# ÉTAT serene-cray — 2026-11-05 16:55 Berlin
 - branche : claude/serene-cray-0ys45e @ e09a1ad6e (base audit/train17 217d54cc3)
 - fait — LENTEUR, un commit par cause, pour le train 16 :
   1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
@@ -16,6 +16,6 @@
 - fait : 2 FAIL écran 26.11 instruits (k10-unterkunft-refus-kosten, fuhrpark ohne-grund zuordnen) = RECETTES FAUTIVES, aucun défaut produit, aucun commit ; constat remis à gate-sweep (ancre de navigation prise pour une action ; R33 conditionnelle non lue par grundWo).
 - fait : course 8, korrekturAnfordern ×2, nachweisErzeugt CLOSED MONTH, unterkunftVertrag.anlegen ×2 instruits = aucun défaut produit (preuves périmées jouées sur l'ancienne fiche ou sans l'adaptateur ; relectures de recette et imputation du juge) ; constats remis à gate-sweep, aucun commit.
 - fait : e09a1ad6e perf(diagnose) — registres servis sans les champs jamais lus (plugin de build, sources intactes) : transfert −5,6 %, froid Fast 3G −130 à −174 ms ; rendu prouvé identique (Tafel complète, 715+767 détails, ⑥, Proxy 2 453 rendus) ; vérificateur : accepté. Mesure : ≈2,8 s à froid dominé par le transfert ; JSON.parse écarté (eval ×2,5). Piste déploiement : br q11 précompressé (≈ −115 Ko).
-- en cours : REFONTE aspect Lohn & Gehalt (58-61) + Leistungsnachweise (26-27), canvas v32 — fiches + harnais de captures, puis 2 implémenteurs (lohn.js / ln.js + classes), vérifiés ; commits poussés sur claude/serene-cray-0ys45e (option a du coordinateur), fichiers neufs + className seulement.
+- en cours : REFONTE aspect canvas v32 de 5 domaines — lohn (58-61 : 4 écrans commités en local, tests/vérif en cours), ln (26-27 : en cours), personal (51-57), verwaltung (70-74), qm (62-69) (fiches en cours). Commits = src/styles/refonte/<dom>.js (créé, constante exacte) + className seulement ; poussés sur claude/serene-cray-0ys45e domaine par domaine après vérification ; hash au coordinateur et à gate-sweep (diff d'ancres).
 - prochain : recâblage du tutoriel APRÈS la refonte (Wilfrid : les ancres du tuto seront refaites après) ; d'ici là, toutes les ancres restent intactes.
 - besoin : rien.
