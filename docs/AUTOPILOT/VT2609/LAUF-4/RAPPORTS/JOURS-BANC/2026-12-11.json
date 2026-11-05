@@ -18,19 +18,19 @@
   "gespielt": 129,
   "summe": {
     "MONDE": 42,
-    "FAIL": 38,
-    "PASS": 37,
+    "FAIL": 37,
+    "PASS": 38,
     "NICHT_SPIELBAR": 10,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 511,
-    "gesten_ms": 55515,
-    "gesamt_ms": 56026
+    "aufbau_ms": 500,
+    "gesten_ms": 65932,
+    "gesamt_ms": 66433
   },
   "klassen": {
     "MONDE": 42,
-    "FAIL": 38,
+    "FAIL": 37,
     "NICHT_SPIELBAR": 10,
     "FEHLER": 2
   },
@@ -89,7 +89,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+      "zitat": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember » (états vus : offen)) ; plan › akte (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B03 LN Dezember ») ; datencenter (0 ligne(s) au centre des documents, aucune ne porte « LN B03 noch nicht unterschrieben »)"
     },
     {
       "id": "2026-12-11|lnb|lnw-versenden|B03-dezember-M11#woche3",
@@ -131,7 +131,7 @@
       "tor": "verwaltungRepository.dokumentSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dokumenttyp wählen"
     },
     {
       "id": "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
@@ -236,7 +236,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
+      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « 5 Dokumente, Konto eingeladen » (états vus : geprueft, erledigt, offen)) ; status (lu \"Eintritt M16: Dokumente und Konto (Teamleiter, 10.12)\")"
     },
     {
       "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
@@ -369,7 +369,7 @@
       "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrzeug nicht gefunden"
     },
     {
       "id": "2026-12-11|master|nachweis-paket|B03#woche3",
@@ -467,7 +467,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:dokumente : [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"30.11-06.12.26|0\",\"eingan → [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"30.11-06.12.26|0\",\"eingan)"
+      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kontrollbogen B03 v1 ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Sicherungsaufsicht: keine eingeteilt ») ; plan › akte (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kontrollbogen B03 »)"
     },
     {
       "id": "2026-12-11|einsatzleiter|kontrollbogen-senden|B03-qm#woche3",
@@ -568,13 +568,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bericht nicht gefunden"
     },
     {
-      "id": "2026-12-11|teamleiter|aufgabe-pruefen|onboarding-M16#woche3",
-      "tor": "koordinationRepository.todoStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
-    },
-    {
       "id": "2026-12-11|teamleiter|wirkung-erfassen|B04#woche3",
       "tor": "entscheidungRepository.wirkungErfassen",
       "verdict": "FAIL",
@@ -642,7 +635,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "487 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 487 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 487 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
+      "zitat": "489 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 489 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 489 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",
@@ -686,12 +679,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 36,
+    "A": 37,
     "B": 0,
     "C": 0,
-    "K": 2,
+    "K": 0,
     "I": 2,
     "M": 42,
-    "OFFEN": 47
+    "OFFEN": 48
   }
 }
