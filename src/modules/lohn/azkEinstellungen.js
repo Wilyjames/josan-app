@@ -113,7 +113,12 @@ const _roh = {
     const alt = alle.find((e) => e && e.id === id);
     if (!alt) throw new Error(EIN_NICHT_GEFUNDEN);
     if (alt.zurueckgenommen) throw new Error(EIN_SCHON_ZURUECK);
-    const zu = await geschlossenAbOderNach(alt.ab);
+    // 05.11.2026 — une ligne de Monatsentscheid porte `monat`, pas `ab` : le
+    // verrou lisait `undefined` et la reprise passait dans un mois clos. Le
+    // Entscheid est gelé avec l'Abschluss de SON mois (voir `entscheiden`).
+    const zu = alt.art === AZK_ENTSCHEID_ART
+      ? ((((await abschlussRepository.list()) || {})[alt.monat] || {}).status === "geschlossen" ? alt.monat : null)
+      : await geschlossenAbOderNach(alt.ab);
     if (zu) throw new Error(`${tt("Der Monat")} ${zu} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`);
     const marke = { grund: clean(grund), akteur: akteurVon(akteur), ts: new Date().toISOString() };
     await sSet(AZK_EINSTELLUNGEN_KEY, alle.map((e) => (e && e.id === id ? { ...e, zurueckgenommen: marke } : e)));
