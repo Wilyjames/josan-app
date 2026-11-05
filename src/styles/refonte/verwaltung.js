@@ -109,7 +109,7 @@ fieldset.diagnose .sec>.sec-sub,
 }
 @media(max-width:640px){
  .rf-verwaltung-speicher .rf-verwaltung-speicher-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
- .rf-verwaltung-speicher .rf-verwaltung-speicher-kpis .kv{font-size:var(--fs-2xl);white-space:normal;overflow-wrap:anywhere}
+ .rf-verwaltung-speicher .rf-verwaltung-speicher-kpis .kv{font-size:var(--fs-2xl);white-space:normal;overflow-wrap:break-word}
  .rf-verwaltung-speicher .rf-verwaltung-speicher-wartung>.btn-ghost{flex:1 1 100%;white-space:normal}
 }
 
@@ -130,13 +130,13 @@ fieldset.diagnose .dg-card-t{font-size:var(--fs-lg);font-weight:650;letter-spaci
 fieldset.diagnose .dg-card-b{padding:12px 18px}
 fieldset.diagnose .dg-ampel{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--flaeche);font-size:var(--fs-xs);font-weight:600}
 fieldset.diagnose .dg-kv{padding:8px 0;border-top:1px solid var(--linie-weich);flex-wrap:wrap;min-width:0}
-fieldset.diagnose .dg-kv>b{min-width:0;overflow-wrap:anywhere}
+fieldset.diagnose .dg-kv>b{min-width:0;overflow-wrap:break-word}
 fieldset.diagnose .kf-item{background:var(--flaeche);border:0;border-top:1px solid var(--linie-weich);border-left:3px solid var(--st-neutral);border-radius:0;box-shadow:none;padding:12px 18px}
 fieldset.diagnose .kf-item.rot{border-left-color:var(--st-gefahr)}
 fieldset.diagnose .kf-item.orange{border-left-color:var(--st-warn)}
 fieldset.diagnose .kf-item.gruen{border-left-color:var(--st-ok)}
 fieldset.diagnose .kf-item-t{font-weight:650;color:var(--tinte)}
-fieldset.diagnose .kf-item-z{font-size:var(--fs-xs);color:var(--tx-muted);min-width:0;overflow-wrap:anywhere}
+fieldset.diagnose .kf-item-z{font-size:var(--fs-xs);color:var(--tx-muted);min-width:0;overflow-wrap:break-word}
 fieldset.diagnose .kf-chip{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:var(--r-voll);font-size:var(--fs-xs);font-weight:600}
 fieldset.diagnose .dg-mini{background:var(--flaeche);border-top:1px solid var(--linie);border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);border-radius:var(--r-s);min-width:0}
 fieldset.diagnose .dg-mini-v{font-weight:700}
@@ -146,7 +146,7 @@ fieldset.diagnose .dg-err-m{color:var(--tinte)}
 fieldset.diagnose .dg-kat{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-size:var(--fs-xs);font-weight:600}
 fieldset.diagnose .sec-b .btn-ghost.sm{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);font-weight:600;box-shadow:none}
 fieldset.diagnose .sec-b .hint:not(.orange){background:transparent;border:1px dashed var(--rf-vw-rahmen);border-radius:var(--r-s);color:var(--tx-muted)}
-fieldset.diagnose .dg-mono{overflow-wrap:anywhere;min-width:0}
+fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 
 /* ===== 73 · Mein Konto (.rf-verwaltung-konto) ===== */
 .rf-verwaltung-konto .sec{margin-bottom:var(--sp-4)}

@@ -21,6 +21,8 @@
 // --akzent #C9A44C, --st-* et --st-*-fl), sinon des jetons LOCAUX --rf-qm-* posés sur les
 // racines ci-dessus, chacun repris sous [data-theme=dark].
 // Tailles : l échelle --fs-* (24→3xl, 16→lg, 13,5→md, 12/12,5→sm, 11/11,5→xs, 10,5→xxs, 28→4xl).
+// Verlauf : la graisse, l interlettrage et les tailles de la ligne restent ceux de la maison
+// (banc agenten-form-verlauf-schrift : acte 600, heure 400, aucun interlettrage).
 // Téléphone : toute hauteur réduite vit au-dessus de 820 px ; en dessous, les 44 px de la maison.
 
 const S = ".shell ";
@@ -256,10 +258,9 @@ ${k(".vlf-liste", V)}{gap:0;margin-top:0}
 ${k(".vlf-e", V)}{background:transparent;border:0;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;padding:11px 18px}
 ${k(".vlf-liste>.vlf-e:first-child", V)}{border-top:0}
 ${k(".vlf-e:hover", V)}{background:var(--rf-qm-hell);box-shadow:none;border-color:var(--linie-weich)}
-${k(".vlf-zeit", V)}{font-size:var(--fs-md);font-weight:700;color:var(--tinte);font-variant-numeric:tabular-nums}
-${k(".vlf-dom", V)}{display:inline-flex;align-items:center;padding:2px 6px;border:0;border-radius:5px;background:var(--st-neutral-fl);color:var(--rf-qm-neu);font-size:var(--fs-xxs);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-${k(".vlf-akt", V)}{font-size:var(--fs-lg);font-weight:650;color:var(--tinte)}
-${k(".vlf-e-m", V)}{font-size:var(--fs-sm);color:var(--tx-muted)}
+${k(".vlf-dom", V)}{display:inline-flex;align-items:center;padding:2px 6px;border:0;border-radius:5px;background:var(--st-neutral-fl);color:var(--rf-qm-neu);font-size:var(--fs-xxs);font-weight:700;text-transform:uppercase}
+${k(".vlf-akt", V)}{font-weight:600;color:var(--tinte)}
+${k(".vlf-e-m", V)}{color:var(--tx-muted)}
 ${k(".vlf-e-m .kf-chip", V)}{min-height:22px;font-size:var(--fs-xs)}
 ${k(".vlf-korr-akt .linkbtn", V)}{color:var(--rf-qm-gold-tx);font-size:var(--fs-sm);font-weight:600}
 @media(max-width:640px){
