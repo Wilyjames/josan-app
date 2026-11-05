@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T05:09:39.093Z",
+ "erzeugtAm": "2026-11-05T06:50:04.332Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,12 +13,12 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2917,
+  "ancresDansLeCode": 2924,
   "vues": 77,
-  "ancresIntrouvables": 143,
+  "ancresIntrouvables": 260,
   "avecCandidate": 83,
-  "sansCandidate": 60,
-  "lecturesConcernees": 478,
+  "sansCandidate": 177,
+  "lecturesConcernees": 688,
   "lecturesTotales": 13601
  },
  "parVue": {
@@ -19333,6 +19333,11 @@
     "zeile": 93
    },
    {
+    "anker": "kraftstoff.besonderheit-ziel",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 805
+   },
+   {
     "anker": "kraftstoff.meine-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
     "zeile": 28
@@ -19358,6 +19363,11 @@
     "zeile": 29
    },
    {
+    "anker": "kraftstoff.schicht",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 743
+   },
+   {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
     "zeile": 724
@@ -19366,6 +19376,11 @@
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
     "zeile": 727
+   },
+   {
+    "anker": "kraftstoff.start-adresse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 826
    },
    {
     "anker": "kraftstoff.treffpunkt-keine-adresse",
@@ -19396,6 +19411,11 @@
     "anker": "kraftstoff.verbrauch-quelle",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
     "zeile": 47
+   },
+   {
+    "anker": "kraftstoff.ziel-adresse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 841
    },
    {
     "anker": "kraftstoff.ziel-aus-eingabe",
@@ -25154,6 +25174,11 @@
     "zeile": 183
    },
    {
+    "anker": "kasten-titel",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 9892
+   },
+   {
     "anker": "kasten.baustelle-loeschen",
     "datei": "src/legacy/App.jsx",
     "zeile": 9989
@@ -25184,6 +25209,11 @@
     "zeile": 10055
    },
    {
+    "anker": "kasten.mitarbeiter-plus",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10947
+   },
+   {
     "anker": "kasten.nur-tag",
     "datei": "src/legacy/App.jsx",
     "zeile": 10042
@@ -25212,6 +25242,11 @@
     "anker": "kasten.spur-",
     "datei": "src/legacy/App.jsx",
     "zeile": 10034
+   },
+   {
+    "anker": "kasten.tag",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10024
    },
    {
     "anker": "kasten.tag-duplizieren",
@@ -34286,6 +34321,1152 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-12:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M01-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:48\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M01-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:08\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M03-B01-1300#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M05-B01-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M04-B01-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-12:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-01|mitarbeiter|anwesenheit-feierabend|M10-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M06-B02-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M09-B02-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M06-B02-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M09-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:08\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M09-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:14\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M06-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:20\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M10-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M10-B02-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M06-B02-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M09-B02-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"22:00-06:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-02|mitarbeiter|anwesenheit-feierabend|M09-B02-2200#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-16:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:40\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:57\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M11-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M11-B03-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M10-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-18:20\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-02|mitarbeiter|anwesenheit-feierabend|M10-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M08-B03-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M11-B03-1300#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-feierabend|M10-B03-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-17:48\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M09-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-17:55\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M12-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M12-B04-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M13-B04-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M12-B04-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M13-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M12-B04-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M13-B04-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-16:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:38\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M01-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:46\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-feierabend|M01-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M01-B05-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M02-B05-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:38\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M14-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:52\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:58\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M15-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M14-B06-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-feierabend|M15-B06-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M14-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M07-B06-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M14-B06-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M15-B06-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-17:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M07-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-29|mitarbeiter|anwesenheit-feierabend|M05-B07-0600#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-feierabend|M04-B07-0600#v3",
+     "2026-12-02|mitarbeiter|anwesenheit-feierabend|M04-B07-0600#v3",
+     "2026-12-02|mitarbeiter|anwesenheit-feierabend|M07-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:14\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-feierabend|M05-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-feierabend|M04-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M04-B07-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-12:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:48\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:08\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M03-B01-1300#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M05-B01-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M04-B01-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-12:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M10-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M09-B02-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M09-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:08\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M09-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:14\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:20\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M10-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M10-B02-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M06-B02-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M09-B02-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"22:00-06:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M09-B02-2200#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-16:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:40\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:57\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M10-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-18:20\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M10-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M08-B03-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M11-B03-1300#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M10-B03-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-17:48\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M09-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-17:55\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M12-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M12-B04-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M13-B04-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M12-B04-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M13-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M12-B04-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M13-B04-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-16:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:38\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:46\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M01-B05-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M02-B05-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:38\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M14-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:52\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M07-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:58\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M15-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M07-B06-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M14-B06-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M15-B06-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M07-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M14-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M07-B06-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M14-B06-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M15-B06-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-17:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M07-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M05-B07-0600#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
+     "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
+     "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M07-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:14\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M05-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M04-B07-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-12:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M01-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:48\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M01-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M04-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:08\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M05-B01-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M03-B01-1300#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M05-B01-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M04-B01-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-12:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-01|mitarbeiter|anwesenheit-vorort|M10-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M06-B02-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M09-B02-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M06-B02-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M09-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:08\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M09-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:14\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M06-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:20\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M10-B02-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M10-B02-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M06-B02-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M09-B02-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"22:00-06:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-01|mitarbeiter|anwesenheit-vorort|M09-B02-2200#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-16:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:40\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:57\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M11-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M11-B03-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M10-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-18:20\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-12-02|mitarbeiter|anwesenheit-vorort|M10-B03-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M08-B03-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M11-B03-1300#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-vorort|M10-B03-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-17:48\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M09-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-17:55\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M12-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M12-B04-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M13-B04-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M12-B04-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M13-B04-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M12-B04-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M13-B04-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-16:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:38\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M01-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:46\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-vorort|M01-B05-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M01-B05-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M02-B05-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:38\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M14-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:52\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M07-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:58\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M15-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M07-B06-0600#v3",
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M14-B06-0600#v3",
+     "2026-11-28|mitarbeiter|anwesenheit-vorort|M15-B06-0600#v3",
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M07-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M14-B06-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M07-B06-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M14-B06-1300#v3",
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M15-B06-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-17:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M07-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-29|mitarbeiter|anwesenheit-vorort|M05-B07-0600#v3",
+     "2026-12-01|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3",
+     "2026-12-02|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3",
+     "2026-12-02|mitarbeiter|anwesenheit-vorort|M07-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:14\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-27|mitarbeiter|anwesenheit-vorort|M05-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"06:00-18:44\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-30|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B07 Kaiserslautern\"][data-uhrzeit=\"13:00-19:00\"].on": {
+   "ma-tab:plan": {
+    "gestes": [
+     "2026-11-26|mitarbeiter|anwesenheit-vorort|M04-B07-1300#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
   "assistent.antwort": {
    "assistent": {
     "gestes": [
@@ -35960,7 +37141,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 582,
+    "ancresDeLaVue": 585,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -36560,7 +37741,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 582,
+    "ancresDeLaVue": 585,
     "candidates": [
      {
       "anker": "kette.kandidaten",
