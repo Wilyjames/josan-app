@@ -1,6 +1,7 @@
-# ÉTAT gate-sweep — 2026-11-05 09:34 UTC
-- branche : claude/epic-hamilton-bfiuy1 @ 1565b1e75
-- fait : chaîne régénérée, toute à rc=0 (0b53f7936 ; une fiche réparée : la lecture « sans compte » de leseplan) ; tests lauf4 : 29 rouges au départ, 19 réparés (61f719645 et 1565b1e75 : épingles réécrites, 297 citations de source remappées après les correctifs produit). Aucun nouveau correctif produit.
-- en cours : course 5 du banc (28 jours), jour 9 sur 28, plus lente que prévu (~1 h 30 en tout).
-- prochain : installation de la course 5, puis les rouges qui en dépendent (gs0-d1 51/11·10·30, copie-du-rejeu ⑥, sceaux-morts, profile ⑦, M4 rejeu), puis les rouges encore ouverts (§4.4).
-- besoin : rien. Un déploiement staging ne gêne pas la course (elle tourne en local).
+# ÉTAT gate-sweep — 2026-11-05 10:19 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 57eb581e5
+- fait : course 5 (28 jours) finie et installée. Banc : 2959 PASS / 10 FAIL (49 avant), rot 0, ohne 3407. Les NS montent de 2892 à 2976 : ce sont les nouvelles règles du juge (Rückweg sans effet, Idempotence sous D3/D5), chacune avec son motif. Copie d'écran refaite sur f1739fac6 (index-xBlKk5UQ = prod = staging), pas encore servie.
+- correctifs produit à prendre (inchangés) : ff7670385, 56f21ad2a, af7328f98, 53ddac151, avec leurs tests mis à jour dans 1565b1e75.
+- en cours : les 10 FAIL restants (dokumentation* ×3 DOUBLE CLICK, unterkunftVertrag.anlegen ×2, korrekturAnfordern ×2, kraftstoff NOTIFICATION, lohn.freigeben NOTIFICATION, nachweisErzeugt CLOSED MONTH), puis les ~10 tests lauf4 encore rouges.
+- prochain : demande de go écran (point 5) quand le banc sera à 0 FAIL.
+- besoin : rien pour l'instant.
