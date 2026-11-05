@@ -306,7 +306,7 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
   if (a.deaktiviert) return { verweigert: true, art: "aktion-deaktiviert", motif: a.titel || "l'action est désactivée" };
   if (!befund.geklickt) return { verweigert: null, art: "aktion-da", motif: "l'action est offerte ; à blanc, elle n'est pas cliquée" };
   if (befund.meldung) {
-    const passt = !erwartetMotif || normMotif(befund.meldung).includes(normMotif(erwartetMotif));
+    const passt = !erwartetMotif || motifPasst(befund.meldung, erwartetMotif);
     return { verweigert: true, art: passt ? "meldung" : "meldung-anders", motif: befund.meldung };
   }
   // 05.11.2026 (gate-sweep, constat de serene sur k10-unterkunft-refus-kosten) —
@@ -358,7 +358,26 @@ export function torGeschrieben(fil, g) {
   return fil.some((x) => !istLeseAnfrage(x));
 }
 
-const normMotif = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+/**
+ * Le message lu porte-t-il le motif attendu ? Un motif relevé dans la source
+ * est parfois un GABARIT (« {wer} fährt bereits {kennzeichen} — … »,
+ * fuhrpark/logic.js:382 ; « bereits {schonImMonat}× in {monat} — … »,
+ * kraftstoff/plausibilitaet.js:232) : chaque `{nom}` y vaut « n'importe quel
+ * texte », le reste se compare mot pour mot (journal du 26.11 : un `includes`
+ * sur le gabarit brut ne pouvait jamais réussir).
+ */
+export function motifPasst(meldung, erwartet) {
+  const ist = normMotif(meldung), soll = normMotif(erwartet);
+  if (!/\{[a-z0-9_]+\}/i.test(soll)) return ist.includes(soll);
+  const teile = soll.split(/\{[a-z0-9_]+\}/i).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(teile.join(".+?")).test(ist);
+}
+
+// LES TIRETS SE RAMÈNENT À « - » : la règle 4 du plan interdit U+2014 dans le
+// Drehbuch, qui écrit donc « - » là où l'app écrit « — » (note de
+// 2026-11-26.stoerung.json : « le joueur compare le motif après avoir ramené
+// U+2014 à « - » »). Le joueur ne le faisait pas : journal du 26.11, M10.
+const normMotif = (s) => String(s || "").normalize("NFKC").replace(/[\u2010-\u2015\u2212]/g, "-").toLowerCase().replace(/\s+/g, " ").trim();
 
 /**
  * Le verdict de l'essai entier : vert seulement si les deux moitiés refusent

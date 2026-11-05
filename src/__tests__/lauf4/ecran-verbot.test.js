@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
-  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben,
+  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben, motifPasst,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
@@ -263,6 +263,19 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kraftstoff_anfrage_einreichen" }], { eingabe: { basis: { art: "rpc", rpc: "kraftstoff_anfrage_einreichen" } } })).toBe(true);
     expect(torGeschrieben(null, g)).toBe(undefined);
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], {})).toBe(true);
+  });
+  it("26.11 : le tiret long de l'app et le « - » du Drehbuch (règle 4 du plan) se comparent égaux", () => {
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen" },
+      "Ablehnungsgrund ist Pflicht - ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen");
+    expect(ui.art).toBe("meldung");
+  });
+  it("26.11 : un motif relevé comme GABARIT ({wer}, {kennzeichen}…) se lit avec des trous", () => {
+    const fz = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: "Camille Perrin fährt bereits KA-VT 101 — dort zuerst freigeben oder Grund angeben" },
+      "{wer} fährt bereits {kennzeichen} — dort zuerst freigeben oder Grund angeben");
+    expect(fz.art).toBe("meldung");
+    expect(motifPasst("bereits 2× in 2026-11 — Grenze 2/Monat", "bereits {schonImMonat}× in {monat} — Grenze {grenze}/Monat")).toBe(true);
+    expect(motifPasst("Keine Berechtigung", "{wer} fährt bereits {kennzeichen}")).toBe(false);
+    expect(motifPasst("x (a+b) y", "(a+b)")).toBe(true);
   });
 });
 
