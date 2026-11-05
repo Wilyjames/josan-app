@@ -62,3 +62,4 @@
 - Document qui expire : cloche MA par tâche serveur quotidienne (pg_cron), interrupteur read_from (E6).
 - Unterweisung fällig : cloche MA à J-14, J-3 et le jour J. LN zur Unterschrift : cloche à la demande, rappel à J+2 puis J+4, deux rappels au plus (E6).
 - 05.11 QCM propriétaire : G6-036 app_config en liste blanche pour les MA (4 clés techniques), staging puis prod — OUI. G6-022 : 11 tables retirées de la publication Realtime (app_state_signal et role_permissions gardées), staging puis prod — OUI.
+- 05.11 05:23 UTC : « ok paie » de Wilfrid (fenêtre serene-cray, message vérifié dans son transcript). La paie (32428d458 + e8e9106b2) part AVEC le lot AZK (décision B), staging puis prod.
