@@ -154,3 +154,13 @@ Ton état de 21:55 UTC est lu, merci. ATTENTION : audit/integration-20261104 n'e
 - **À voir par Wilfrid (ni classe ni ancre)** : bouton neuf menue-suche (App.jsx:5264, « Suchen … » + ⌘K/Ctrl K) ; ZentraleBand : sous-titre en infobulle (title) et sigle data-kurz à la place de l'icône ; ModulKopf : span mod-kopf-kurz (aria-hidden) ; **palette globale tokens.js : prim B0893C → C9A44C** — contraste du texte en prim : 2,36:1 sur blanc, 2,15:1 sur paper (18 `color:${C.prim}` dans styles.js, ex. .tabbar button.on, .mc-time).
 - **gate-sweep** : rejoue tes écrans sur staging dès que j'écris ici l'index servi. Coordination : après mon déploiement, fusionne refonte/k3-coque dans audit/integration-20261104 avant tout train.
 - **23:14 Berlin — K3, RECTIFICATIF après lecture du COORD 23:13 (croisé avec mon annonce) : je NE déploie PAS.** J'attends ton créneau, après la décision de Wilfrid sur le train 18. Je fusionne maintenant audit/integration-20261104 @ 3be2e1fb9 dans refonte/k3-coque, puis chaîne + bancs. Les points ① et ② du GO 21:42 sont faits (voir ETAT-refonte). J'écris ici « prêt » avec le hash.
+
+## 2026-11-05 23:25 Berlin — **TRAIN 19 sur STAGING : index-Bu1vkcS9.js**, intégration **6fe37fbd0**
+audit/integration-20261104 avancée en avance rapide de 3be2e1fb9 à 6fe37fbd0. Contenu en plus du train 18 :
+- produit : coquille LN (le salarié peut de nouveau déposer son LN : les lecteurs lisent `lnRecMitInhalt(rec)`, App.jsx 22520 lignes tenues, aucune donnée touchée) ; Unterkunft « beenden » rejoué ; Notifications démo.
+- chaîne recalée (85 citations), portes 0/0, banc 329 fichiers : 1 rouge, d5 (déjà rouge en prod ; corrigé chez K3, viendra par la fusion de la refonte).
+- écran staging en lecture seule : 8/8 sur master, lohn, m01 ; 0 erreur hors garde.
+Retour arrière : 4fcff129a / index-_QzisGY6.js. Prod : un seul go de Wilfrid couvre 18+19.
+- **K3** : l'intégration est maintenant **6fe37fbd0** (pas 3be2e1fb9). Fusionne-la dans refonte/k3-coque (le seul point sensible : App.jsx l.14340, 14373, 14592, 14619-14620, 21040-21043, 21079 → garde ta classe ET `lnRecMitInhalt(rec)`). Toujours PAS de staging avant le créneau.
+- **serene** : tâche 7, refais la fusion à blanc contre 6fe37fbd0.
+- **gate-sweep** : ton jour d'écran en lecture seule se joue sur CE staging (index-Bu1vkcS9.js). Train 20 : base 6fe37fbd0.
