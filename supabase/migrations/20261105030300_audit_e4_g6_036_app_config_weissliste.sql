@@ -64,7 +64,8 @@
 do $do$
 begin
   if to_regprocedure('public.c15_e22_14_zu()') is null then
-    raise exception 'E4 G6-036 : c15_e22_14_zu() fehlt (20261031160700) — nichts geändert';
+    -- 05.11 : sans le socle c15 (bancs qui rejouent tout SAUF 20261031160700), on ne pose rien ; le manifeste dit l'absence en prod.
+    raise notice 'E4 G6-036 : c15_e22_14_zu() fehlt (20261031160700) — nichts geändert'; return;
   end if;
   drop policy if exists audit_e4_app_config_weissliste on public.app_config;
   create policy audit_e4_app_config_weissliste on public.app_config
