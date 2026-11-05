@@ -22,18 +22,18 @@
   },
   "gespielt": 249,
   "summe": {
-    "FAIL": 110,
+    "FAIL": 109,
     "NICHT_SPIELBAR": 12,
     "MONDE": 8,
-    "PASS": 119
+    "PASS": 120
   },
   "dauer": {
-    "aufbau_ms": 423,
-    "gesten_ms": 288272,
-    "gesamt_ms": 288694
+    "aufbau_ms": 301,
+    "gesten_ms": 272339,
+    "gesamt_ms": 272639
   },
   "klassen": {
-    "FAIL": 110,
+    "FAIL": 109,
     "NICHT_SPIELBAR": 12,
     "MONDE": 8
   },
@@ -445,13 +445,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Büro-Monat 2026-11 ist nicht geschlossen."
     },
     {
-      "id": "2026-12-06|lohn|t8-8-freigabe-zuruecknehmen|M01#v3",
-      "tor": "lohnRepository.freigabeZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Lohn ist nicht freigegeben"
-    },
-    {
       "id": "2026-12-06|lohn|korrektur-quelle|M01#v3",
       "tor": "bueroRepository.bearbeiten",
       "verdict": "FAIL",
@@ -470,14 +463,14 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-06|master|t8-9-monat-schliessen|2026-11#v3",
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hiavqdv : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-qbekysg : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-akbwqcf : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-frdvhoo : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-06|lohn|t8-10-datev-november|2026-11#v3",
@@ -505,7 +498,7 @@
       "tor": "notationRepository.stellungnahmeSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Baustelle ist Pflicht"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — das Mitarbeiterkonto schreibt keine Bewertungen"
     },
     {
       "id": "2026-12-06|qm|t7-6-wirksamkeit|nk#v3",
@@ -981,12 +974,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 85,
+    "A": 83,
     "B": 0,
     "C": 0,
-    "K": 25,
+    "K": 26,
     "I": 0,
     "M": 8,
-    "OFFEN": 148
+    "OFFEN": 149
   }
 }

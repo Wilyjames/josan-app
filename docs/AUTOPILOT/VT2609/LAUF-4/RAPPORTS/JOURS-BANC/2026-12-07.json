@@ -4,35 +4,35 @@
   "gemessenAm": "2026-12-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json",
   "banc": {
-    "gesamt": 237,
-    "spielbar": 222,
+    "gesamt": 238,
+    "spielbar": 223,
     "ausgeschlossen": 15,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 187,
-    "ausgeschlossen": 8,
-    "fehlerhaft": 42,
+    "spielbar": 188,
+    "ausgeschlossen": 9,
+    "fehlerhaft": 41,
     "ursachen": {
       "aucune recette": 10,
-      "essai interdit sans ancre": 32
+      "essai interdit sans ancre": 31
     }
   },
-  "gespielt": 222,
+  "gespielt": 223,
   "summe": {
     "PASS": 87,
     "FAIL": 98,
-    "NICHT_SPIELBAR": 18,
+    "NICHT_SPIELBAR": 19,
     "MONDE": 19
   },
   "dauer": {
-    "aufbau_ms": 709,
-    "gesten_ms": 222398,
-    "gesamt_ms": 223107
+    "aufbau_ms": 608,
+    "gesten_ms": 180001,
+    "gesamt_ms": 180609
   },
   "klassen": {
     "FAIL": 98,
-    "NICHT_SPIELBAR": 18,
+    "NICHT_SPIELBAR": 19,
     "MONDE": 19
   },
   "ecarts": [
@@ -307,7 +307,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "440 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "458 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
@@ -392,6 +392,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+      "tor": "aufenthaltRepository.aufenthaltEntfernen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftElMarkeRepository.setzen#kontrolle",
@@ -555,6 +562,13 @@
       "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
     },
     {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.stornieren#kontrolle",
+      "tor": "unterkunftVertragRepository.stornieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Stornieren nur vor Vertragsbeginn — ein laufender Vertrag wird beendet. »"
+    },
+    {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftVertragRepository.wiederOeffnen",
       "verdict": "FAIL",
@@ -604,6 +618,13 @@
       "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
     },
     {
+      "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.protokollAnlegen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas"
+    },
+    {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.aendern#kontrolle",
       "tor": "unterkunftZuordnungRepository.aendern",
       "verdict": "NICHT_SPIELBAR",
@@ -615,14 +636,7 @@
       "tor": "unterkunftZuordnungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Zuordnung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-12-01 anlegen. »"
-    },
-    {
-      "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
-      "tor": "fuhrparkRepository.protokollAnlegen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Diese Zuordnung besteht bereits (VT2609-B07 Kaiserslautern, 2026-11-28 → 2026-12-09, 1 geplant) — bitte die bestehende ändern statt eine zweite anzulegen. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.beenden#kontrolle",
@@ -651,6 +665,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|bestaetigungNamenRepository.umhaengen#kontrolle",
+      "tor": "bestaetigungNamenRepository.umhaengen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenBestaetigen#kontrolle",
@@ -884,20 +905,6 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
-      "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
-      "tor": "verwaltungRepository.urlaubSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
       "tor": "verwaltungRepository.urlaubStornieren",
       "verdict": "FAIL",
@@ -1020,6 +1027,6 @@
     "K": 3,
     "I": 0,
     "M": 19,
-    "OFFEN": 120
+    "OFFEN": 121
   }
 }

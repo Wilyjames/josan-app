@@ -4,13 +4,13 @@
   "gemessenAm": "2026-12-08T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-07.json",
   "banc": {
-    "gesamt": 222,
-    "spielbar": 207,
+    "gesamt": 221,
+    "spielbar": 206,
     "ausgeschlossen": 15,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 193,
+    "spielbar": 192,
     "ausgeschlossen": 1,
     "fehlerhaft": 28,
     "ursachen": {
@@ -19,20 +19,20 @@
       "essai interdit sans ancre": 16
     }
   },
-  "gespielt": 207,
+  "gespielt": 206,
   "summe": {
-    "FAIL": 76,
+    "FAIL": 75,
     "PASS": 101,
     "NICHT_SPIELBAR": 10,
     "MONDE": 20
   },
   "dauer": {
-    "aufbau_ms": 646,
-    "gesten_ms": 250143,
-    "gesamt_ms": 250789
+    "aufbau_ms": 515,
+    "gesten_ms": 197423,
+    "gesamt_ms": 197938
   },
   "klassen": {
-    "FAIL": 76,
+    "FAIL": 75,
     "NICHT_SPIELBAR": 10,
     "MONDE": 20
   },
@@ -434,7 +434,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (montants vus : -1440,40 €, 0,00 €, 1440,40 €, 1,00 €, -1422,00 €, 1422,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -1440,40 €, 0,00 €, 1440,40 €, 1,00 €, -1422,00 €, 1422,00 €)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (montants vus : -1.440,40 €, 0,00 €, 1.440,40 €, 1,00 €, -1.422,00 €, 1.422,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -1.440,40 €, 0,00 €, 1.440,40 €, 1,00 €, -1.422,00 €, 1.422,00 €)"
     },
     {
       "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
@@ -448,7 +448,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (montants vus : -6020,20 €, 0,00 €, 6020,20 €)"
+      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (montants vus : -6.020,20 €, 0,00 €, 6.020,20 €)"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M09-funkgeraet#v3",
@@ -486,18 +486,11 @@
       "zitat": "refus attendu pour « Diese Lehre ist schon geschlossen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
     },
     {
-      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchreiben#kontrolle",
-      "tor": "lehrenRepository.lehreSchreiben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (33 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (33 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -812,7 +805,7 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 64,
+    "A": 63,
     "B": 0,
     "C": 0,
     "K": 12,
