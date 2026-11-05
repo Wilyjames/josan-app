@@ -3000,6 +3000,36 @@ export const AUFRUFER = {
   "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),
   "notificationsRepository.sendeAlle": async (eingabe) => avisTor(eingabe, "liste", Array.isArray),
 
+  // 05.11.2026 · LA LIVRAISON PSA ET SA REPRISE, DÉSIGNÉES COMME À L'ÉCRAN.
+  //  L'écran passe l'id de la ligne cliquée : `vw.psaBestellungLiefern(b.id)`
+  //  (VerwaltungBereich.jsx:2743) et `vw.psaLieferungStornieren({ id: b.id,
+  //  grund, akteur, drole: rolle })` (:2933). Les gestes de fiche portent
+  //  l'id, ils passent tels quels. Les gestes du Drehbuch v3 du 08.12
+  //  (« psa-liefern », « psa-lieferung-zuruecknehmen ») ne nomment que l'écran,
+  //  le montant et le mois : la ligne est celle que ces faits désignent dans
+  //  le magasin de la porte — une Bestellung « bestellt » de ce montant et de
+  //  ce mois pour livrer ; la dernière livrée pour reprendre. Aucune ligne
+  //  ne répond : `monde`, nommé, jamais une ligne au hasard.
+  "verwaltungRepository.psaBestellungLiefern": async (eingabe, ctx) => {
+    if (eingabe.id) return { args: [eingabe.id], objekt: { id: eingabe.id } };
+    const S = await ctx.tor.objekt.uebersicht();
+    const monat = eingabe.monat || String(ctx.tag || "").slice(0, 7);
+    const b = [...(S.psaBestellungen || [])].reverse().find((x) => x && x.status !== "geliefert"
+      && (eingabe.betrag == null || Math.round(+x.betrag * 100) === Math.round(+eingabe.betrag * 100))
+      && String(x.datum || "").slice(0, 7) === monat);
+    if (!b) return { monde: `aucune PSA-Bestellung non livrée de ${eingabe.betrag ?? "?"} € datée de ${monat} au magasin` };
+    return { args: [b.id], objekt: { id: b.id }, aufgeloest: `Bestellung non livrée de ${b.betrag} € du ${b.datum}` };
+  },
+  "verwaltungRepository.psaLieferungStornieren": async (eingabe, ctx) => {
+    const akteur = eingabe.akteur || (ctx.akteur && ctx.akteur.name) || null;
+    const drole = eingabe.drole || (ctx.akteur && ctx.akteur.drole) || null;
+    if (eingabe.id) return { args: [{ id: eingabe.id, grund: eingabe.grund, akteur, drole }], objekt: { id: eingabe.id } };
+    const S = await ctx.tor.objekt.uebersicht();
+    const b = (S.psaBestellungen || []).filter((x) => x && x.status === "geliefert")
+      .sort((x, y) => String(x.geliefertAm || "").localeCompare(String(y.geliefertAm || ""))).pop();
+    if (!b) return { monde: "aucune PSA-Bestellung livrée au magasin : rien à reprendre" };
+    return { args: [{ id: b.id, grund: eingabe.grund, akteur, drole }], objekt: { id: b.id }, aufgeloest: `dernière Bestellung livrée (${b.geliefertAm})` };
+  },
   "verwaltungRepository.dokumentAblaufMelden": async (eingabe, ctx) => {
     const jetzt = eingabe.now || eingabe.jetzt || (ctx.geste && ctx.geste.uhr) || null;
     const now = jetzt ? new Date(jetzt) : new Date();

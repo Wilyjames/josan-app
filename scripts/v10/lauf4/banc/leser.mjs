@@ -857,6 +857,28 @@ Object.assign(LESER, {
       };
     }, "comptes de congés");
   },
+  // 05.11.2026 — « PSA & Kleidung » : la table des Bestellungen telle que
+  // l'écran la montre (VerwaltungBereich.jsx:2902-2914 : Artikel, Menge,
+  // Lieferant, Datum, Betrag, Status) et le stock de l'article lié (la table
+  // des articles, colonne Bestand). La ligne est celle que le geste nomme
+  // (`id`) ; sans id, la liste. Ni horodatage ni clef de Kostenposition :
+  // l'écran ne les montre pas.
+  async psakleidung(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const artikel = new Map((u.psaArtikel || []).map((a) => [a.id, a]));
+    const liste = (u.psaBestellungen || []).filter((b) => b && (!z.id || b.id === z.id));
+    return zeileSuchen(liste, l.wert ?? l.zustand, (b) => {
+      const a = b.artikelId ? artikel.get(b.artikelId) : null;
+      return {
+        wert: b.status || null,
+        zustand: { code: b.status || "offen", label: b.status || "offen" },
+        felder: { id: b.id, artikel: b.artikelName || (a && a.name) || null, menge: b.menge ?? null,
+          lieferant: b.lieferant || null, datum: b.datum || null, betrag: b.betrag ?? null,
+          status: b.status || null, bestand: a ? (a.bestand ?? null) : null },
+      };
+    }, "tableau des PSA-Bestellungen");
+  },
   // Les formations (Schulungen) que la Verwaltung a posées.
   async schulungen(l, ctx) {
     const z = zielVon(l, ctx);
