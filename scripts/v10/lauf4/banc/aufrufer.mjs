@@ -3049,7 +3049,11 @@ async function listeDerTor(tor, feld = null) {
       //  lisait par sa liste la plus longue : `belegId` se cherchait parmi les
       //  demandes. Le champ (`anfrageId` → `anfragen`, `verlustId` →
       //  `belegverluste`) choisit sa liste quand elle existe.
-      const stamm = feld && feld !== "id" ? String(feld).replace(/Id$/, "").toLowerCase() : null;
+      // Le champ `id` ne nomme rien : c'est la MÉTHODE qui nomme sa liste
+      // (`todoNachricht` → todos, `berichtGelesen` → berichte, `zielStatus` →
+      // ziele), quand la porte en tient plusieurs.
+      const methStamm = tor && typeof tor.methode === "string" ? (tor.methode.match(/^[a-z]+/) || [])[0] : null;
+      const stamm = feld && feld !== "id" ? String(feld).replace(/Id$/, "").toLowerCase() : (methStamm && methStamm.length >= 3 ? methStamm : null);
       if (stamm) {
         const arr = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
         const formen = [stamm, stamm + "e", stamm + "en", stamm + "n", stamm + "s"];

@@ -28,6 +28,7 @@
 //  Ce module tourne sous vitest (il importe `vi` et des écrans .jsx) : c'est
 //  le banc src/__tests__/lauf4/banc-spielen.test.js qui l'appelle.
 // ============================================================
+import { DESTRUKTIV_ECRAN_FINAL_REIHE, DESTRUKTIV_ECRAN_FINAL_TAG } from "../kontrollen.mjs";
 import { vi } from "vitest";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -399,7 +400,20 @@ export async function tagSpielen({ tag, dirs = [], gesten: liste = null, aus, st
   const tStart = performance.now();
 
   const zeilen = [];
-  for (const g of ordnen(gesten.filter((x) => x.tag === tag))) zeilen.push(await gesteSpielen(g, { tag }));
+  for (const g of ordnen(gesten.filter((x) => x.tag === tag))) {
+    // 05.11.2026 — LE MONDE JETABLE, POUR DE VRAI. Les portes destructrices
+    //  (DESTRUKTIV_ECRAN_FINAL_REIHE : remise à zéro des tableaux de bord,
+    //  purge des journaux, départs…) sont jouées au banc à leur jour pour leurs
+    //  contrôles, « monde jetable » disait la fiche. Mais le monde du banc se
+    //  CHAÎNE : le 27.11, dashboardsZuruecksetzen vidait state:koordination, et
+    //  tous les gestes suivants de la coordination tombaient sur « nicht
+    //  gefunden ». Le geste destructeur est donc joué, jugé, relu — puis le
+    //  monde d'avant lui est rendu à la suite du jour.
+    const destruktiv = DESTRUKTIV_ECRAN_FINAL_REIHE.includes(g.tor) && g.tag !== DESTRUKTIV_ECRAN_FINAL_TAG;
+    const vorher = destruktiv ? await zustandNehmen() : null;
+    zeilen.push(await gesteSpielen(g, { tag }));
+    if (vorher) { await zustandSetzen(vorher); zeilen[zeilen.length - 1].weltZurueck = "porte destructrice : le monde d'avant le geste est rendu à la suite du jour"; }
+  }
   vi.setSystemTime(new Date(`${tag}T23:59`));
   const ende = await zustandNehmen();
   const summe = {};
