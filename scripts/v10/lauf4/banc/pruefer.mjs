@@ -668,6 +668,26 @@ export const PRUEFER = {
           ? r("MISSING REASON", NS, s.text, `G0 : ${leer}`, { geschrieben: abH.keys })
           : r("MISSING REASON", PASS, s.text, "G0 : l'écriture du geste, sans motif, est passée", { geschrieben: abH.keys });
       }
+      // 05.11.2026 — LE GESTE « ohne-grund » EST L'ESSAI LUI-MÊME. Il porte
+      //  son champ de motif VIDE (`grund: ""`) : l'appel principal a donc déjà
+      //  été joué sans motif, il n'y a rien à retirer. On le juge tel quel,
+      //  avec la même règle que la voie qui retire le motif : un refus qui
+      //  parle du motif est la règle tenue ; une écriture qui passe la dément ;
+      //  un refus qui ne parle pas du motif ne prouve rien.
+      const leer = MOTIF_FELDER.find((f) => Object.prototype.hasOwnProperty.call(e, f) && typeof e[f] === "string" && !e[f].trim());
+      if (leer) {
+        const mesureH = { feld: leer, ergebnis: k.haupt.ergebnis, motif: k.haupt.motif || null, vide: true };
+        if (k.haupt.ergebnis === "ok") {
+          const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
+          const leerH = passageOhneSchrift(abH.keys);
+          return leerH
+            ? r("MISSING REASON", NS, s.text, `sans « ${leer} », la porte rend ok mais n'écrit rien : ${leerH}`, mesureH)
+            : r("MISSING REASON", FAIL, s.text, `sans « ${leer} » (vide), l'écriture passe`, { ...mesureH, geschrieben: abH.keys });
+        }
+        return MOTIF_WORT.test(k.haupt.motif || "")
+          ? r("MISSING REASON", PASS, s.text, `sans « ${leer} » (vide), refus qui parle du motif : ${k.haupt.motif}`, mesureH)
+          : r("MISSING REASON", NS, s.text, `sans « ${leer} » (vide), refus qui ne parle pas du motif (${k.haupt.motif}) : la règle du motif n'a pas pu être éprouvée`, mesureH);
+      }
       return r("MISSING REASON", NS, s.text, "aucun champ de motif dans l'eingabe du geste");
     }
     await zustandSetzen(k.vor);
