@@ -87,7 +87,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_angelegt",
-      "quelle": "src/data/repositories/auditMappe.js:182"
+      "quelle": "src/data/repositories/auditMappe.js:185"
      },
      "gelesen": "une seule Mappe pour ce titre, une seule ligne auditmappe_angelegt au Verlauf ; le second appel rend le refus schon_angelegt avec l'id de la première"
     },
@@ -99,7 +99,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même titre, la porte rend le refus schon_angelegt et l'id de la Mappe existante : aucune seconde Mappe, aucune seconde ligne de Verlauf",
-     "quelle": "src/data/repositories/auditMappe.js:172"
+     "quelle": "src/data/repositories/auditMappe.js:175"
     },
     {
      "porte": "auditMappeRepository.anlegen",
@@ -109,7 +109,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_angelegt",
-     "quelle": "src/data/repositories/auditMappe.js:182"
+     "quelle": "src/data/repositories/auditMappe.js:185"
     },
     {
      "porte": "auditMappeRepository.anlegen",
@@ -267,7 +267,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:auditmappen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/data/repositories/auditMappe.js:190"
+      "clefQuelle": "src/data/repositories/auditMappe.js:193"
      },
      {
       "was": "état final",
@@ -304,7 +304,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:auditmappen",
-      "clefQuelle": "src/data/repositories/auditMappe.js:190"
+      "clefQuelle": "src/data/repositories/auditMappe.js:193"
      },
      "endzustand": "les deux Mappen sont dans state:auditmappen (AM-20261209-0001 et AM-20261209-0002) : la seconde, rejouée sur l'état frais, prend le rang suivant et s'ajoute après la première"
     }
@@ -335,745 +335,9 @@
    ]
   },
   {
-   "id": "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:03",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
-   "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:281",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 2,
-    "aNummer": "A9001001",
-    "glied": "psa",
-    "stand": "fehlt",
-    "hinweis": ""
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen",
-     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
-    }
-   ],
-   "kontrollen": [
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : le constat ne demande aucun motif (hinweis est facultatif) et l'écran n'a aucun champ obligatoire : le geste passe sans"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.befundSetzen|MISSING REASON",
-    "tor:auditMappeRepository.befundSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "MISSING REASON (G0) de auditMappeRepository.befundSetzen : G0 : le constat ne demande aucun motif (hinweis est facultatif) et l'écran n'a aucun champ obligatoire : le geste passe sans",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.glied.setzen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
-   }
-  },
-  {
-   "id": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:04",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
-   "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:281",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 2,
-    "aNummer": "A9001001",
-    "glied": "psa",
-    "stand": "fehlt",
-    "hinweis": "LAUF 4, essai : PSA non quittancée"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen",
-     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
-    },
-    {
-     "profil": "qm",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "auditmappe_befund"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:389",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:130",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "veraltet",
-      "quelle": "src/data/repositories/auditMappe.js:130"
-     },
-     "gelesen": "un seul constat : la Mappe monte à la version 3 une seule fois, une seule ligne auditmappe_befund ; le second clic porte la version 2 déjà dépassée"
-    },
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:292",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis il réécrit le même état (vorher et nachher identiques, une version de plus), aucune ligne en double dans hand",
-     "quelle": "src/data/repositories/auditMappe.js:130"
-    },
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:301",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "auditmappe_befund",
-     "quelle": "src/data/repositories/auditMappe.js:249"
-    },
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_befund du Verlauf)"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.befundSetzen|GOOD ACTOR",
-    "kontrolle:auditMappeRepository.befundSetzen|DOUBLE CLICK",
-    "kontrolle:auditMappeRepository.befundSetzen|IDEMPOTENCE",
-    "kontrolle:auditMappeRepository.befundSetzen|AUDIT",
-    "kontrolle:auditMappeRepository.befundSetzen|NOTIFICATION",
-    "tor:auditMappeRepository.befundSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement : un constat à la main sur un maillon de la chaîne de preuve d'un chantier du périmètre (hand[aNummer][glied] : stand, hinweis, auteur, heure) ; nicht_gemessen retire le constat (auditMappeRepository.befundSetzen), passage du geste",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.glied.setzen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
-   },
-   "nach": [
-    "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.befundSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:05",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
-   "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:281",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 2,
-    "aNummer": "A9001001",
-    "glied": "psa",
-    "stand": "fehlt",
-    "hinweis": "LAUF 4, essai : PSA non quittancée"
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen",
-     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:389",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
-     "bereich": "audit_mappe"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.befundSetzen|WRONG ACTOR",
-    "tor:auditMappeRepository.befundSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.befundSetzen : refus, l'action est absente de son écran",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.glied.setzen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:06",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
-   "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:281",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 2,
-    "aNummer": "A9001002",
-    "glied": "betra",
-    "stand": "vorhanden",
-    "hinweis": "LAUF 4, essai : second onglet",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "veraltet",
-    "quelle": "src/data/repositories/auditMappe.js:130",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:386",
-      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     {
-      "was": "état final",
-      "wert": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen",
-     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
-    },
-    {
-     "profil": "gf",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen",
-     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:148",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "refus",
-     "motif": "veraltet",
-     "quelle": "src/data/repositories/auditMappe.js:130",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: {key}",
-      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     "endzustand": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.befundSetzen|STALE VERSION/CAS",
-    "tor:auditMappeRepository.befundSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.befundSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.glied.setzen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:07",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
-   "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:309",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 3,
-    "aNummer": "A9001001",
-    "sicherungsplan": {
-     "erwartet": "V12",
-     "vorhanden": "V11"
-    },
-    "posten": [
-     {
-      "id": "p1",
-      "name": "Jonas Weber",
-      "funktion": "SAS",
-      "fortbildung": "2026-03-01",
-      "nachweisArt": "ELBA"
-     }
-    ]
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern",
-     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
-    },
-    {
-     "profil": "qm",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "auditmappe_gleis"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "MISSING REASON",
-    "NOTIFICATION"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:389",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:130",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "veraltet",
-      "quelle": "src/data/repositories/auditMappe.js:130"
-     },
-     "gelesen": "une seule Gleissicherung écrite : la Mappe monte à la version 4 une seule fois, une seule ligne auditmappe_gleis ; le second clic porte la version 3 déjà dépassée"
-    },
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis il réécrit la même fiche (un seul poste p1 par id, une version de plus)",
-     "quelle": "src/data/repositories/auditMappe.js:130"
-    },
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:344",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "auditmappe_gleis",
-     "quelle": "src/data/repositories/auditMappe.js:292"
-    },
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : la fiche ne demande aucun motif et l'écran n'a aucun champ de motif : le geste passe sans"
-    },
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_gleis du Verlauf)"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.gleisSetzen|GOOD ACTOR",
-    "kontrolle:auditMappeRepository.gleisSetzen|DOUBLE CLICK",
-    "kontrolle:auditMappeRepository.gleisSetzen|IDEMPOTENCE",
-    "kontrolle:auditMappeRepository.gleisSetzen|AUDIT",
-    "kontrolle:auditMappeRepository.gleisSetzen|MISSING REASON",
-    "kontrolle:auditMappeRepository.gleisSetzen|NOTIFICATION",
-    "tor:auditMappeRepository.gleisSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement : la Gleissicherung d'un chantier de la Mappe : forme du Sicherungsplan requise et au dossier, hommes en fonction de sécurité avec Fortbildung et preuve (gleis[aNummer]) (auditMappeRepository.gleisSetzen), passage du geste",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.gleis.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
-   }
-  },
-  {
-   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.gleisSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:08",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
-   "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:309",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 3,
-    "aNummer": "A9001001",
-    "sicherungsplan": {
-     "erwartet": "V12",
-     "vorhanden": "V11"
-    },
-    "posten": [
-     {
-      "id": "p1",
-      "name": "Jonas Weber",
-      "funktion": "SAS",
-      "fortbildung": "2026-03-01",
-      "nachweisArt": "ELBA"
-     }
-    ]
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern",
-     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:389",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
-     "bereich": "audit_mappe"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.gleisSetzen|WRONG ACTOR",
-    "tor:auditMappeRepository.gleisSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.gleisSetzen : refus, l'action est absente de son écran",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.gleis.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:09",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
-   "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:309",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 3,
-    "aNummer": "A9001002",
-    "sicherungsplan": {
-     "erwartet": "V10",
-     "vorhanden": "V10"
-    },
-    "posten": [
-     {
-      "id": "p1",
-      "name": "Jonas Weber",
-      "funktion": "SAS",
-      "fortbildung": "2026-03-01",
-      "nachweisArt": "ELBA"
-     }
-    ],
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "veraltet",
-    "quelle": "src/data/repositories/auditMappe.js:130",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:386",
-      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     {
-      "was": "état final",
-      "wert": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern",
-     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
-    },
-    {
-     "profil": "gf",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern",
-     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:148",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "refus",
-     "motif": "veraltet",
-     "quelle": "src/data/repositories/auditMappe.js:130",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: {key}",
-      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     "endzustand": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.gleisSetzen|STALE VERSION/CAS",
-    "tor:auditMappeRepository.gleisSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.gleisSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.gleis.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:10",
+   "uhr": "2026-12-09T18:03",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -1201,7 +465,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_umfang",
-     "quelle": "src/data/repositories/auditMappe.js:222"
+     "quelle": "src/data/repositories/auditMappe.js:225"
     },
     {
      "porte": "auditMappeRepository.umfangSetzen",
@@ -1252,7 +516,7 @@
   {
    "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.umfangSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:11",
+   "uhr": "2026-12-09T18:04",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -1362,7 +626,7 @@
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:12",
+   "uhr": "2026-12-09T18:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1472,6 +736,742 @@
    ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:06",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
+   "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:281",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 2,
+    "aNummer": "A9001001",
+    "glied": "psa",
+    "stand": "fehlt",
+    "hinweis": ""
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : le constat ne demande aucun motif (hinweis est facultatif) et l'écran n'a aucun champ obligatoire : le geste passe sans"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.befundSetzen|MISSING REASON",
+    "tor:auditMappeRepository.befundSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de auditMappeRepository.befundSetzen : G0 : le constat ne demande aucun motif (hinweis est facultatif) et l'écran n'a aucun champ obligatoire : le geste passe sans",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   }
+  },
+  {
+   "id": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:07",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
+   "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:281",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 2,
+    "aNummer": "A9001001",
+    "glied": "psa",
+    "stand": "fehlt",
+    "hinweis": "LAUF 4, essai : PSA non quittancée"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
+    },
+    {
+     "profil": "qm",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "auditmappe_befund"
+    },
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:389",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:130",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "veraltet",
+      "quelle": "src/data/repositories/auditMappe.js:130"
+     },
+     "gelesen": "un seul constat : la Mappe monte à la version 3 une seule fois, une seule ligne auditmappe_befund ; le second clic porte la version 2 déjà dépassée"
+    },
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:292",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis, le même constat reposé se rend unveraendert : aucune version de plus, aucune ligne au Verlauf, aucune ligne en double dans hand",
+     "quelle": "src/data/repositories/auditMappe.js:130"
+    },
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:301",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "auditmappe_befund",
+     "quelle": "src/data/repositories/auditMappe.js:252"
+    },
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_befund du Verlauf)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.befundSetzen|GOOD ACTOR",
+    "kontrolle:auditMappeRepository.befundSetzen|DOUBLE CLICK",
+    "kontrolle:auditMappeRepository.befundSetzen|IDEMPOTENCE",
+    "kontrolle:auditMappeRepository.befundSetzen|AUDIT",
+    "kontrolle:auditMappeRepository.befundSetzen|NOTIFICATION",
+    "tor:auditMappeRepository.befundSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement : un constat à la main sur un maillon de la chaîne de preuve d'un chantier du périmètre (hand[aNummer][glied] : stand, hinweis, auteur, heure) ; nicht_gemessen retire le constat (auditMappeRepository.befundSetzen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
+   "nach": [
+    "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.befundSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:08",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
+   "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:281",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 2,
+    "aNummer": "A9001001",
+    "glied": "psa",
+    "stand": "fehlt",
+    "hinweis": "LAUF 4, essai : PSA non quittancée"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:389",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "audit_mappe"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.befundSetzen|WRONG ACTOR",
+    "tor:auditMappeRepository.befundSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.befundSetzen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:09",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
+   "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:281",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 2,
+    "aNummer": "A9001002",
+    "glied": "betra",
+    "stand": "vorhanden",
+    "hinweis": "LAUF 4, essai : second onglet",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "veraltet",
+    "quelle": "src/data/repositories/auditMappe.js:130",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:148",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "veraltet",
+     "quelle": "src/data/repositories/auditMappe.js:130",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.befundSetzen|STALE VERSION/CAS",
+    "tor:auditMappeRepository.befundSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.befundSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:10",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
+   "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:309",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 3,
+    "aNummer": "A9001001",
+    "sicherungsplan": {
+     "erwartet": "V12",
+     "vorhanden": "V11"
+    },
+    "posten": [
+     {
+      "id": "p1",
+      "name": "Jonas Weber",
+      "funktion": "SAS",
+      "fortbildung": "2026-03-01",
+      "nachweisArt": "ELBA"
+     }
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
+    },
+    {
+     "profil": "qm",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "auditmappe_gleis"
+    },
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "MISSING REASON",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:389",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:130",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "veraltet",
+      "quelle": "src/data/repositories/auditMappe.js:130"
+     },
+     "gelesen": "une seule Gleissicherung écrite : la Mappe monte à la version 4 une seule fois, une seule ligne auditmappe_gleis ; le second clic porte la version 3 déjà dépassée"
+    },
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:337",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis, la même fiche reposée se rend unveraendert (aucune version de plus, aucune ligne au Verlauf, un seul poste p1 par id)",
+     "quelle": "src/data/repositories/auditMappe.js:130"
+    },
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:344",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "auditmappe_gleis",
+     "quelle": "src/data/repositories/auditMappe.js:300"
+    },
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : la fiche ne demande aucun motif et l'écran n'a aucun champ de motif : le geste passe sans"
+    },
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_gleis du Verlauf)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.gleisSetzen|GOOD ACTOR",
+    "kontrolle:auditMappeRepository.gleisSetzen|DOUBLE CLICK",
+    "kontrolle:auditMappeRepository.gleisSetzen|IDEMPOTENCE",
+    "kontrolle:auditMappeRepository.gleisSetzen|AUDIT",
+    "kontrolle:auditMappeRepository.gleisSetzen|MISSING REASON",
+    "kontrolle:auditMappeRepository.gleisSetzen|NOTIFICATION",
+    "tor:auditMappeRepository.gleisSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement : la Gleissicherung d'un chantier de la Mappe : forme du Sicherungsplan requise et au dossier, hommes en fonction de sécurité avec Fortbildung et preuve (gleis[aNummer]) (auditMappeRepository.gleisSetzen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   }
+  },
+  {
+   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.gleisSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:11",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
+   "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:309",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 3,
+    "aNummer": "A9001001",
+    "sicherungsplan": {
+     "erwartet": "V12",
+     "vorhanden": "V11"
+    },
+    "posten": [
+     {
+      "id": "p1",
+      "name": "Jonas Weber",
+      "funktion": "SAS",
+      "fortbildung": "2026-03-01",
+      "nachweisArt": "ELBA"
+     }
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:389",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "audit_mappe"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.gleisSetzen|WRONG ACTOR",
+    "tor:auditMappeRepository.gleisSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.gleisSetzen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:12",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
+   "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:309",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 3,
+    "aNummer": "A9001002",
+    "sicherungsplan": {
+     "erwartet": "V10",
+     "vorhanden": "V10"
+    },
+    "posten": [
+     {
+      "id": "p1",
+      "name": "Jonas Weber",
+      "funktion": "SAS",
+      "fortbildung": "2026-03-01",
+      "nachweisArt": "ELBA"
+     }
+    ],
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "veraltet",
+    "quelle": "src/data/repositories/auditMappe.js:130",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
+    },
+    {
+     "profil": "gf",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/data/repositories/auditMappe.js:148",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "veraltet",
+     "quelle": "src/data/repositories/auditMappe.js:130",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.gleisSetzen|STALE VERSION/CAS",
+    "tor:auditMappeRepository.gleisSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.gleisSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
    ]
   },
   {
@@ -2150,153 +2150,9 @@
    ]
   },
   {
-   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:22",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
-   "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:281",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 2,
-    "aNummer": "A9001001",
-    "glied": "psa",
-    "stand": "fehlt",
-    "hinweis": "LAUF 4, essai : PSA non quittancée"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen",
-     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
-    }
-   ],
-   "kontrollen": [
-    "CLOSED MONTH"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M2",
-     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
-     "ergebnis": "ok",
-     "erwartung": "M2 : le 09.12, après la clôture de novembre, un constat à la main passe encore ; la porte n'écrit ni date de paie ni mois (l'heure du constat est l'heure du geste)"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.befundSetzen|CLOSED MONTH",
-    "tor:auditMappeRepository.befundSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "CLOSED MONTH (M2) de auditMappeRepository.befundSetzen : M2 : le 09.12, après la clôture de novembre, un constat à la main passe encore ; la porte n'écrit ni date de paie ni mois (l'heure du constat est l'heure du geste)",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.glied.setzen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:23",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
-   "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:309",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 3,
-    "aNummer": "A9001001",
-    "sicherungsplan": {
-     "erwartet": "V12",
-     "vorhanden": "V11"
-    },
-    "posten": [
-     {
-      "id": "p1",
-      "name": "Jonas Weber",
-      "funktion": "SAS",
-      "fortbildung": "2026-03-01",
-      "nachweisArt": "ELBA"
-     }
-    ]
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern",
-     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
-    }
-   ],
-   "kontrollen": [
-    "CLOSED MONTH"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M2",
-     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
-     "ergebnis": "ok",
-     "erwartung": "M2 : le 09.12, après la clôture de novembre, la fiche Gleissicherung s'enregistre encore ; la porte n'écrit ni date de paie ni mois"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.gleisSetzen|CLOSED MONTH",
-    "tor:auditMappeRepository.gleisSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "CLOSED MONTH (M2) de auditMappeRepository.gleisSetzen : M2 : le 09.12, après la clôture de novembre, la fiche Gleissicherung s'enregistre encore ; la porte n'écrit ni date de paie ni mois",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.gleis.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:24",
+   "uhr": "2026-12-09T18:22",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2389,6 +2245,150 @@
    ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:23",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
+   "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:281",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 2,
+    "aNummer": "A9001001",
+    "glied": "psa",
+    "stand": "fehlt",
+    "hinweis": "LAUF 4, essai : PSA non quittancée"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 09.12, après la clôture de novembre, un constat à la main passe encore ; la porte n'écrit ni date de paie ni mois (l'heure du constat est l'heure du geste)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.befundSetzen|CLOSED MONTH",
+    "tor:auditMappeRepository.befundSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de auditMappeRepository.befundSetzen : M2 : le 09.12, après la clôture de novembre, un constat à la main passe encore ; la porte n'écrit ni date de paie ni mois (l'heure du constat est l'heure du geste)",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:24",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
+   "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:309",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 3,
+    "aNummer": "A9001001",
+    "sicherungsplan": {
+     "erwartet": "V12",
+     "vorhanden": "V11"
+    },
+    "posten": [
+     {
+      "id": "p1",
+      "name": "Jonas Weber",
+      "funktion": "SAS",
+      "fortbildung": "2026-03-01",
+      "nachweisArt": "ELBA"
+     }
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 09.12, après la clôture de novembre, la fiche Gleissicherung s'enregistre encore ; la porte n'écrit ni date de paie ni mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.gleisSetzen|CLOSED MONTH",
+    "tor:auditMappeRepository.gleisSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de auditMappeRepository.gleisSetzen : M2 : le 09.12, après la clôture de novembre, la fiche Gleissicherung s'enregistre encore ; la porte n'écrit ni date de paie ni mois",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
    ]
   },
   {
@@ -2532,7 +2532,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/data/repositories/auditMappe.js:357"
+    "quelle": "src/data/repositories/auditMappe.js:368"
    },
    "lesen": [
     {
@@ -2554,7 +2554,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/data/repositories/auditMappe.js:357"
+     "quelle": "src/data/repositories/auditMappe.js:368"
     }
    ],
    "deckt": [
@@ -2666,7 +2666,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis il est refusé « schon_zurueckgezogen » : un seul motif de retrait, une seule ligne de Verlauf",
-     "quelle": "src/data/repositories/auditMappe.js:309"
+     "quelle": "src/data/repositories/auditMappe.js:317"
     },
     {
      "porte": "auditMappeRepository.zurueckziehen",
@@ -2676,7 +2676,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_zurueckgezogen",
-     "quelle": "src/data/repositories/auditMappe.js:314"
+     "quelle": "src/data/repositories/auditMappe.js:322"
     },
     {
      "porte": "auditMappeRepository.zurueckziehen",
@@ -3001,7 +3001,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis il est refusé « nicht_zurueckgezogen » (la Mappe est déjà rétablie) : aucune seconde ligne de Verlauf",
-     "quelle": "src/data/repositories/auditMappe.js:323"
+     "quelle": "src/data/repositories/auditMappe.js:331"
     },
     {
      "porte": "auditMappeRepository.wiederherstellen",
@@ -3011,7 +3011,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_wiederhergestellt",
-     "quelle": "src/data/repositories/auditMappe.js:328"
+     "quelle": "src/data/repositories/auditMappe.js:336"
     },
     {
      "porte": "auditMappeRepository.wiederherstellen",
@@ -3241,181 +3241,9 @@
    ]
   },
   {
-   "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.befundSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:34",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
-   "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:281",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 2,
-    "aNummer": "A9001001",
-    "glied": "psa",
-    "stand": "fehlt",
-    "hinweis": "LAUF 4, essai : PSA non quittancée"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen",
-     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.befundSetzen",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
-     "ergebnis": "ok",
-     "erwartung": "R2 : poser le constat (psa fehlt), reposer l'ancienne valeur par la même porte (stand nicht_gemessen retire le constat), relire : la chaîne montre de nouveau « nicht gemessen » pour ce maillon"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.befundSetzen|RÜCKWEG",
-    "tor:auditMappeRepository.befundSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "RÜCKWEG (R2) de auditMappeRepository.befundSetzen : R2 : poser le constat (psa fehlt), reposer l'ancienne valeur par la même porte (stand nicht_gemessen retire le constat), relire : la chaîne montre de nouveau « nicht gemessen » pour ce maillon",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.glied.setzen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "auditMappeRepository.befundSetzen",
-     "eingabe": {
-      "id": "AM-20261209-0001",
-      "basis": 3,
-      "aNummer": "A9001001",
-      "glied": "psa",
-      "stand": "nicht_gemessen",
-      "hinweis": ""
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle",
-   "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:35",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
-   "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:309",
-   "eingabe": {
-    "id": "AM-20261209-0001",
-    "basis": 3,
-    "aNummer": "A9001001",
-    "sicherungsplan": {
-     "erwartet": "V12",
-     "vorhanden": "V11"
-    },
-    "posten": [
-     {
-      "id": "p1",
-      "name": "Jonas Weber",
-      "funktion": "SAS",
-      "fortbildung": "2026-03-01",
-      "nachweisArt": "ELBA"
-     }
-    ]
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern",
-     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "auditMappeRepository.gleisSetzen",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
-     "ergebnis": "ok",
-     "erwartung": "R2 : poser la fiche (V12 attendu, V11 au dossier), reposer l'ancienne valeur par la même porte (fiche vide : aucune forme, aucun poste), relire : le chantier ne montre plus de Gleissicherung renseignée"
-    }
-   ],
-   "deckt": [
-    "kontrolle:auditMappeRepository.gleisSetzen|RÜCKWEG",
-    "tor:auditMappeRepository.gleisSetzen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "RÜCKWEG (R2) de auditMappeRepository.gleisSetzen : R2 : poser la fiche (V12 attendu, V11 au dossier), reposer l'ancienne valeur par la même porte (fiche vide : aucune forme, aucun poste), relire : le chantier ne montre plus de Gleissicherung renseignée",
-   "rezept": {
-    "schirm": "auditmappe",
-    "anker": [
-     "auditmappe.gleis.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
-   },
-   "nach": [
-    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "auditMappeRepository.gleisSetzen",
-     "eingabe": {
-      "id": "AM-20261209-0001",
-      "basis": 4,
-      "aNummer": "A9001001",
-      "sicherungsplan": {
-       "erwartet": "",
-       "vorhanden": ""
-      },
-      "posten": []
-     }
-    }
-   }
-  },
-  {
    "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:36",
+   "uhr": "2026-12-09T18:34",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3544,6 +3372,178 @@
        "stichprobe": 0,
        "graine": ""
       }
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.befundSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:35",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:281)",
+   "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:281",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 2,
+    "aNummer": "A9001001",
+    "glied": "psa",
+    "stand": "fehlt",
+    "hinweis": "LAUF 4, essai : PSA non quittancée"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.befundSetzen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : poser le constat (psa fehlt), reposer l'ancienne valeur par la même porte (stand nicht_gemessen retire le constat), relire : la chaîne montre de nouveau « nicht gemessen » pour ce maillon"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.befundSetzen|RÜCKWEG",
+    "tor:auditMappeRepository.befundSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de auditMappeRepository.befundSetzen : R2 : poser le constat (psa fehlt), reposer l'ancienne valeur par la même porte (stand nicht_gemessen retire le constat), relire : la chaîne montre de nouveau « nicht gemessen » pour ce maillon",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "auditMappeRepository.befundSetzen",
+     "eingabe": {
+      "id": "AM-20261209-0001",
+      "basis": 3,
+      "aNummer": "A9001001",
+      "glied": "psa",
+      "stand": "nicht_gemessen",
+      "hinweis": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:36",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:309)",
+   "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:309",
+   "eingabe": {
+    "id": "AM-20261209-0001",
+    "basis": 3,
+    "aNummer": "A9001001",
+    "sicherungsplan": {
+     "erwartet": "V12",
+     "vorhanden": "V11"
+    },
+    "posten": [
+     {
+      "id": "p1",
+      "name": "Jonas Weber",
+      "funktion": "SAS",
+      "fortbildung": "2026-03-01",
+      "nachweisArt": "ELBA"
+     }
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "auditmappe",
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "auditMappeRepository.gleisSetzen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : poser la fiche (V12 attendu, V11 au dossier), reposer l'ancienne valeur par la même porte (fiche vide : aucune forme, aucun poste), relire : le chantier ne montre plus de Gleissicherung renseignée"
+    }
+   ],
+   "deckt": [
+    "kontrolle:auditMappeRepository.gleisSetzen|RÜCKWEG",
+    "tor:auditMappeRepository.gleisSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de auditMappeRepository.gleisSetzen : R2 : poser la fiche (V12 attendu, V11 au dossier), reposer l'ancienne valeur par la même porte (fiche vide : aucune forme, aucun poste), relire : le chantier ne montre plus de Gleissicherung renseignée",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:222 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   },
+   "nach": [
+    "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "auditMappeRepository.gleisSetzen",
+     "eingabe": {
+      "id": "AM-20261209-0001",
+      "basis": 4,
+      "aNummer": "A9001001",
+      "sicherungsplan": {
+       "erwartet": "",
+       "vorhanden": ""
+      },
+      "posten": []
      }
     }
    }

@@ -7318,7 +7318,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même dateiId (pièce non archivée), la porte rend le rapport tel quel : aucune seconde pièce, aucune ligne de Verlauf, aucune cloche ; une pièce archivée peut revenir",
-     "quelle": "src/modules/koordination/repository.js:1615"
+     "quelle": "src/modules/koordination/repository.js:1621"
     },
     {
      "porte": "koordinationRepository.berichtAnlageNachreichen",
@@ -7328,7 +7328,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_anlage_nachgereicht",
-     "quelle": "src/modules/koordination/repository.js:1629"
+     "quelle": "src/modules/koordination/repository.js:1635"
     },
     {
      "porte": "koordinationRepository.berichtAnlageNachreichen",
@@ -7507,7 +7507,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1628"
+      "clefQuelle": "src/modules/koordination/repository.js:1634"
      },
      {
       "was": "état final",
@@ -7544,7 +7544,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1628"
+      "clefQuelle": "src/modules/koordination/repository.js:1634"
      },
      "endzustand": "les deux pièces sont sur le rapport, datées et signées chacune par sa main (le second ajout, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, huit cloches, rien de perdu"
     }
@@ -7668,7 +7668,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même statut sur un rapport déjà lu, la porte le rend tel quel : aucune écriture, aucune seconde ligne dans bearbeitungsHistorie ni au Verlauf, aucune cloche",
-     "quelle": "src/modules/koordination/repository.js:1474"
+     "quelle": "src/modules/koordination/repository.js:1480"
     },
     {
      "porte": "koordinationRepository.berichtStatusSetzen",
@@ -7678,7 +7678,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_status",
-     "quelle": "src/modules/koordination/repository.js:1508"
+     "quelle": "src/modules/koordination/repository.js:1514"
     },
     {
      "porte": "koordinationRepository.berichtStatusSetzen",
@@ -7758,7 +7758,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1465"
+    "quelle": "src/modules/koordination/repository.js:1471"
    },
    "lesen": [
     {
@@ -7780,7 +7780,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1465",
+     "quelle": "src/modules/koordination/repository.js:1471",
      "sieht": false,
      "garde": "eigen"
     }
@@ -7846,7 +7846,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1507"
+      "clefQuelle": "src/modules/koordination/repository.js:1513"
      },
      {
       "was": "état final",
@@ -7883,7 +7883,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1507"
+      "clefQuelle": "src/modules/koordination/repository.js:1513"
      },
      "endzustand": "bearbeitungsHistorie porte neu→in_bearbeitung puis in_bearbeitung→erledigt (la seconde est rejouée sur l'état frais, son « von » est in_bearbeitung) ; statut final erledigt ; leseHistorie porte les deux lecteurs ; gelesenAm/gelesenVon du premier conservés ; une seule cloche bericht_gelesen"
     }
@@ -8007,7 +8007,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel ajoute une entrée au fil avec un id neuf ; seuls un texte vide (« Nachricht ist leer ») et une tâche disparue (« Aufgabe nicht gefunden ») sont refusés",
-     "quelle": "src/modules/koordination/repository.js:798"
+     "quelle": "src/modules/koordination/repository.js:804"
     },
     {
      "porte": "koordinationRepository.todoNachricht",
@@ -8017,7 +8017,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_nachricht_gesendet",
-     "quelle": "src/modules/koordination/repository.js:824"
+     "quelle": "src/modules/koordination/repository.js:830"
     },
     {
      "porte": "koordinationRepository.todoNachricht",
@@ -8181,7 +8181,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:813"
+      "clefQuelle": "src/modules/koordination/repository.js:819"
      },
      {
       "was": "état final",
@@ -8218,7 +8218,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:813"
+      "clefQuelle": "src/modules/koordination/repository.js:819"
      },
      "endzustand": "les deux messages sont dans le fil dans l'ordre d'écriture (le second, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, rien de perdu"
     }
@@ -10407,8 +10407,8 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-    "quelle": null
+    "motif": "ohne_genannten_mangel",
+    "quelle": "src/lib/dokument/ablage.js:1103"
    },
    "lesen": [
     {
@@ -10429,8 +10429,8 @@
      "zeile": "src/lib/dokument/ablage.js:1103",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
-     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-     "quelle": null
+     "motif": "ohne_genannten_mangel",
+     "quelle": "src/lib/dokument/ablage.js:1103"
     }
    ],
    "deckt": [
@@ -19991,7 +19991,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "deux accès au journal DSGVO (medizinischZugriffe) et deux lignes medizinisch_geoeffnet (compteur 0 → 1 puis 1 → 2) : chaque ouverture est un fait distinct, la porte ne refuse pas le second clic sur une pièce vivante"
+     "gelesen": "décision (GO coordinateur 05.11.2026 15:10, délégation Wilfrid) : UNE ligne de journal PAR ouverture, trace d'accès DSGVO Art. 9, sans dédoublonnage. Deux clics = deux accès au journal (medizinischZugriffe) et deux lignes medizinisch_geoeffnet ; le banc le compte en D3 (chaque sortie sa ligne), une ligne manquante reste un FAIL"
     },
     {
      "porte": "verwaltungRepository.medizinischOeffnen",
@@ -20000,7 +20000,7 @@
      "zeile": "src/modules/verwaltung/repository.js:1757",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "pas idempotente par choix : chaque ouverture ajoute un accès daté et une ligne de Verlauf ; la porte refuse seulement une pièce archivée ou inconnue (« Dokument nicht gefunden »)",
+     "gelesen": "pas idempotente PAR DÉCISION (GO coordinateur 05.11.2026 15:10, délégation Wilfrid) : chaque ouverture, même rejouée, ajoute un accès daté et une ligne de Verlauf medizinisch_geoeffnet (trace d'accès, pas de dédoublonnage) ; la porte refuse seulement une pièce archivée ou inconnue (« Dokument nicht gefunden »)",
      "quelle": "src/modules/verwaltung/repository.js:1721"
     },
     {
@@ -28950,8 +28950,8 @@
    "tor": "koordinationRepository.berichtAnlageEntfernen",
    "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
-    "id": "<id du Bericht « Tagesbericht 26.11. »>",
-    "anlageId": "file-vt2609-lage-b05",
+    "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "anlageId": "file-vt2609-tankbelege-kw48",
     "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "basis": {
@@ -29032,7 +29032,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une pièce déjà archivée, la porte rend le rapport tel quel : aucune écriture, aucune seconde ligne de Verlauf, archiviertAm inchangé",
-     "quelle": "src/modules/koordination/repository.js:1659"
+     "quelle": "src/modules/koordination/repository.js:1665"
     },
     {
      "porte": "koordinationRepository.berichtAnlageEntfernen",
@@ -29042,7 +29042,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_anlage_archiviert",
-     "quelle": "src/modules/koordination/repository.js:1665"
+     "quelle": "src/modules/koordination/repository.js:1671"
     },
     {
      "porte": "koordinationRepository.berichtAnlageEntfernen",
@@ -29069,7 +29069,7 @@
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
-     "erwartung": "R0 : la porte défait l'ajout de la pièce (berichtAnlageNachreichen ou dépôt) ; l'écran Meine Berichte relit la pièce comme archiviert, lisible avec sa date et sa main"
+     "erwartung": "R0 : la porte défait l'ajout de la pièce (berichtAnlageNachreichen ou dépôt) ; l'écran Meine Berichte relit la pièce comme archiviert, lisible avec sa date et sa main. 05.11.2026 : le retour se joue par la main qui avait déposé la pièce (le Teamleiter, berichtAnlageNachreichen, TeamleiterBereich.jsx:277), l'auteur n'a pas le droit berichte_lesen qui garde ce dépôt ; la pièce archivée revient (« une pièce ARCHIVÉE peut revenir », repository.js) ; recette dans `rueckweg`"
     },
     {
      "porte": "koordinationRepository.berichtAnlageNachreichen",
@@ -29098,7 +29098,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le retrait d'une pièce d'un Bericht par son auteur : la pièce est ARCHIVÉE (archiviert true, archiviertAm/Von), jamais détruite, tant que le rapport n'est pas lu. Suppose le Bericht vt2609-bericht-einsatzleiter-02 (abteilung einsatzleiter, autor Marek Wolf, status neu, jamais ouvert) avec la pièce file-vt2609-lage-b05 (koordinationRepository.berichtAnlageEntfernen), passage du geste",
+   "text": "Marek Wolf : le retrait d'une pièce d'un Bericht par son auteur : la pièce est ARCHIVÉE (archiviert true, archiviertAm/Von), jamais détruite, tant que le rapport n'est pas lu. Suppose le Bericht « Tageslage 26.11. Einsatzleitung » (abteilung einsatzleiter, autor Marek Wolf, status neu, jamais ouvert) avec la pièce file-vt2609-tankbelege-kw48 que berichtAnlageNachreichen y dépose le 29.11 à 18:33 (05.11.2026 : le « Tagesbericht 26.11. » visé avant est LU depuis le 26.11, berichtGelesen ; la porte refusait à bon droit, « Keine Berechtigung ») (koordinationRepository.berichtAnlageEntfernen), passage du geste",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -29112,7 +29112,21 @@
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
-     "tor": "koordinationRepository.berichtAnlageNachreichen"
+     "tor": "koordinationRepository.berichtAnlageNachreichen",
+     "eingabe": {
+      "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+      "anlage": {
+       "dateiId": "file-vt2609-tankbelege-kw48",
+       "name": "Tankbelege-KW48.pdf",
+       "size": 248000,
+       "type": "application/pdf"
+      },
+      "akteur": "Marco Lenz",
+      "rolle": "teamleiter"
+     },
+     "akteur": {
+      "profil": "teamleiter"
+     }
     }
    }
   },
@@ -29129,8 +29143,8 @@
    "tor": "koordinationRepository.berichtAnlageEntfernen",
    "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
-    "id": "<id du Bericht « Tagesbericht 26.11. »>",
-    "anlageId": "file-vt2609-lage-b05",
+    "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "anlageId": "file-vt2609-tankbelege-kw48",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
     "basis": {
@@ -29145,7 +29159,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1655"
+    "quelle": "src/modules/koordination/repository.js:1661"
    },
    "lesen": [
     {
@@ -29167,7 +29181,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1655",
+     "quelle": "src/modules/koordination/repository.js:1661",
      "sieht": true,
      "garde": "eigen"
     }
@@ -29218,8 +29232,8 @@
    "tor": "koordinationRepository.berichtAnlageEntfernen",
    "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
-    "id": "<id du Bericht « Tagesbericht 26.11. »>",
-    "anlageId": "file-vt2609-lage-b05",
+    "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "anlageId": "file-vt2609-tankbelege-kw48",
     "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "_zweitesOnglet": {
@@ -29233,7 +29247,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1664"
+      "clefQuelle": "src/modules/koordination/repository.js:1670"
      },
      {
       "was": "état final",
@@ -29270,7 +29284,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1664"
+      "clefQuelle": "src/modules/koordination/repository.js:1670"
      },
      "endzustand": "la pièce est archivée une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, retrouve la pièce déjà archivée et rend le rapport sans écrire : une ligne de Verlauf ; le binaire reste au Datencenter"
     }
@@ -29328,7 +29342,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:847"
+    "quelle": "src/modules/koordination/repository.js:853"
    },
    "lesen": [
     {
@@ -29350,7 +29364,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:847"
+     "quelle": "src/modules/koordination/repository.js:853"
     }
    ],
    "deckt": [
@@ -29485,13 +29499,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Aufgabe nicht gefunden",
-    "quelle": "src/modules/koordination/repository.js:841",
+    "quelle": "src/modules/koordination/repository.js:847",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:870"
+      "clefQuelle": "src/modules/koordination/repository.js:876"
      },
      {
       "was": "état final",
@@ -29525,12 +29539,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Aufgabe nicht gefunden",
-     "quelle": "src/modules/koordination/repository.js:841",
+     "quelle": "src/modules/koordination/repository.js:847",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:870"
+      "clefQuelle": "src/modules/koordination/repository.js:876"
      },
      "endzustand": "la tâche est supprimée une seule fois (motif du premier clic au Verlauf) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la tâche et est refusée"
     }

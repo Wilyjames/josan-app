@@ -1157,7 +1157,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même série, le même jour et le même taux, la porte rend la version existante avant toute écriture : aucune seconde ligne de Verlauf ; la cloche garde son id déterministe",
-     "quelle": "src/modules/lohn/repository.js:880"
+     "quelle": "src/modules/lohn/repository.js:884"
     },
     {
      "porte": "lohnRepository.konditionenSetzen",
@@ -1167,7 +1167,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_kondition_gesetzt",
-     "quelle": "src/modules/lohn/repository.js:864"
+     "quelle": "src/modules/lohn/repository.js:868"
     },
     {
      "porte": "lohnRepository.konditionenSetzen",
@@ -1334,7 +1334,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:865"
+      "clefQuelle": "src/modules/lohn/repository.js:869"
      },
      {
       "was": "état final",
@@ -1371,7 +1371,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:865"
+      "clefQuelle": "src/modules/lohn/repository.js:869"
      },
      "endzustand": "les deux versions (m03 à 48,00 et m08 à 44,40) sont là : la porte relit la liste fraîche avant d'écrire, rien de perdu"
     }
@@ -16817,7 +16817,7 @@
    "tor": "materialRepository.ausgabeStornieren",
    "torOrt": "src/modules/material/repository.js:2758",
    "eingabe": {
-    "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
+    "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : Ausgabe de novembre stornée après la clôture",
     "rolle": "material",
@@ -16872,6 +16872,9 @@
    "funktion": [
     "BE|material|material-storno-position",
     "BE|gf|chefin-material-admin"
+   ],
+   "nach": [
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
@@ -21102,7 +21105,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/repository.js:900"
+    "quelle": "src/modules/lohn/repository.js:904"
    },
    "lesen": [
     {
@@ -21124,7 +21127,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/repository.js:900"
+     "quelle": "src/modules/lohn/repository.js:904"
     }
    ],
    "deckt": [
@@ -21235,7 +21238,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Kondition ist bereits zurückgenommen",
-      "quelle": "src/modules/lohn/repository.js:904"
+      "quelle": "src/modules/lohn/repository.js:908"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_kondition_zurueckgenommen et une seule paire de cloches"
     },
@@ -21247,7 +21250,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_kondition_zurueckgenommen",
-     "quelle": "src/modules/lohn/repository.js:912"
+     "quelle": "src/modules/lohn/repository.js:916"
     },
     {
      "porte": "lohnRepository.konditionenZuruecknehmen",
@@ -21422,13 +21425,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Kondition ist bereits zurückgenommen",
-    "quelle": "src/modules/lohn/repository.js:904",
+    "quelle": "src/modules/lohn/repository.js:908",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:915"
+      "clefQuelle": "src/modules/lohn/repository.js:919"
      },
      {
       "was": "état final",
@@ -21462,12 +21465,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Kondition ist bereits zurückgenommen",
-     "quelle": "src/modules/lohn/repository.js:904",
+     "quelle": "src/modules/lohn/repository.js:908",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:915"
+      "clefQuelle": "src/modules/lohn/repository.js:919"
      },
      "endzustand": "la version est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la version déjà reprise"
     }
