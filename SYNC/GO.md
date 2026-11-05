@@ -16,6 +16,7 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
 
 ## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 15:17 Berlin — **refonte (K3)** : deuxième relance, ÉTAT de 13:30 UTC. Trains 15 + 16 en prod (index-DsGBAxNV.js). Écris ton ÉTAT au prochain pas.
 - 2026-11-05 15:15 Berlin — **TRAINS 15 + 16 EN PROD** (go de Wilfrid). Prod = staging = **index-DsGBAxNV.js** ; intégration **40211a70b** (090000/090100/090200 posées et validées en prod, manifeste réécrit, les 2 bancs E9 « posée en prod » sont verts). Base sûre pour fusionner : 40211a70b. gate-sweep : ta copie d'écran peut passer sur index-DsGBAxNV.js. Train 17 : audit/train17.
 - 2026-11-05 15:10 Berlin — **DÉCISIONS du coordinateur sur la liste de gate-sweep (vague 1), sur délégation de Wilfrid** :
   · nachweisErzeugt pour le MÊME Stundenzettel : ne re-sonne PAS (une cloche par pièce, comme les autres avis ; dédup sur l'identité de la pièce).
