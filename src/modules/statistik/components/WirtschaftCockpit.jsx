@@ -7,7 +7,7 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -610,7 +610,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
   //  `zahlAusDe` rend `null` sur ce qui n'est pas un nombre : un zéro inventé
   //  serait enregistré comme une mesure, et une absence n'est pas un zéro.
   // ============================================================
-  const zahlAus = (s) => zahlAusDe(s);
+  // (Lot 11b : `zahlAus` vit désormais dans `wirkungGeste`, bas du fichier.)
   /** 04.09.2026 (audit §6.6, « Wirkung mesurée — le chiffre ») — UNE MESURE
    *  FAUSSE SE RECTIFIE. La porte `wirkungErfassen` est ré-appelable depuis le
    *  premier jour (elle ne teste jamais le statut) ; c'est CET écran qui
@@ -648,31 +648,9 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
-  const wirkung = async (e, korrektur = false) => {
-    let grund = null;
-    if (korrektur) {
-      const g = await frage({ titel: tt("Grund der Korrektur? (Pflicht)"),
-        text: tt("Die gemessene Wirkung wird ersetzt. Der alte Wert bleibt im Verlauf."),
-        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Weiter") });
-      if (!g || !g.ok) return;
-      grund = g.text;
-    }
-    const a1 = await frage({ titel: tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"),
-      eingabe: { label: tt("Ersparnis €"), vorgabe: "0" }, okLabel: tt("Weiter") });
-    if (!a1 || !a1.ok) return;
-    const k = zahlAus(a1.text);
-    if (k == null) return;
-    const a2 = await frage({ titel: tt("Erreichter MEHRERLÖS in €?"),
-      eingabe: { label: tt("Mehrerlös €"), vorgabe: "0" }, okLabel: tt("Erfassen") });
-    if (!a2 || !a2.ok) return;
-    const er = zahlAus(a2.text);
-    if (er == null) return;
-    try {
-      const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, grund,
-        { erreichtKosten: k, erreichtErloes: er, clientRequestId: "r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36) });   // Lot 11 : la clef de CET envoi (un rejeu de la même mesure ne fait pas deux lignes)
-      toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
-    } catch (err) { toast && toast(err.message, "err"); }
-  };
+  // Lot 11b (05.11.2026) : le geste vit dans `wirkungGeste` (bas du fichier), pour que le banc le JOUE — même questions, même porte.
+  const wirkungRufe = useRef({});   // les clefs d'envoi EN COURS, par décision et par geste
+  const wirkung = (e, korrektur = false) => wirkungGeste({ e, korrektur, rufe: wirkungRufe.current, akteur, toast });
 
   return (
     <>
@@ -953,4 +931,43 @@ function nextStatus(status) {
   const folge = { "Vorgeschlagen": "In Prüfung", "In Prüfung": "Entschieden",
     "Entschieden": "In Umsetzung", "In Umsetzung": "Umgesetzt" };
   return folge[status] || "";
+}
+
+/** Lot 11b (05.11.2026) — le geste « 📏 Wirkung erfassen » / « ✏ Messung korrigieren »,
+ *  sorti du composant pour que le banc le joue avec le vrai `frage()` et la vraie porte. */
+export async function wirkungGeste({ e, korrektur = false, rufe = {}, akteur, toast }) {
+  // Lot 11b — LA CLEF EST FRAPPÉE AU CLIC, avant toute question, et gardée par
+  // décision et par geste dans `rufe` (la ref de BaustellenDetail, motif de
+  // ZuordnungKarte/pRufRef) : le second clic d'un double clic — dont `frage()`
+  // met la chaîne de questions en file sans dédoublonner — envoie la MÊME clef,
+  // et la porte rend le premier résultat au lieu d'une seconde ligne (ou d'un
+  // refus). Remise à zéro APRÈS succès seulement : un envoi refusé ou abandonné
+  // garde sa clef pour le nouvel essai du même geste.
+  const platz = String(e && e.id) + (korrektur ? "|korrektur" : "|erfassen");
+  const ruf = (rufe[platz] = rufe[platz] || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  const zahlAus = (s) => zahlAusDe(s);   // voir l'en-tête « LE CHIFFRE » dans BaustellenDetail
+  let grund = null;
+  if (korrektur) {
+    const g = await frage({ titel: tt("Grund der Korrektur? (Pflicht)"),
+      text: tt("Die gemessene Wirkung wird ersetzt. Der alte Wert bleibt im Verlauf."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Weiter") });
+    if (!g || !g.ok) return;
+    grund = g.text;
+  }
+  const a1 = await frage({ titel: tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"),
+    eingabe: { label: tt("Ersparnis €"), vorgabe: "0" }, okLabel: tt("Weiter") });
+  if (!a1 || !a1.ok) return;
+  const k = zahlAus(a1.text);
+  if (k == null) return;
+  const a2 = await frage({ titel: tt("Erreichter MEHRERLÖS in €?"),
+    eingabe: { label: tt("Mehrerlös €"), vorgabe: "0" }, okLabel: tt("Erfassen") });
+  if (!a2 || !a2.ok) return;
+  const er = zahlAus(a2.text);
+  if (er == null) return;
+  try {
+    const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, grund,
+      { erreichtKosten: k, erreichtErloes: er, clientRequestId: ruf });   // Lot 11 : la clef de CE geste (un double clic ou un rejeu de la même mesure ne fait pas deux lignes)
+    if (rufe[platz] === ruf) delete rufe[platz];   // succès : le prochain geste délibéré aura sa propre clef
+    toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
+  } catch (err) { toast && toast(err.message, "err"); }
 }
