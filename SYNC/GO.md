@@ -180,3 +180,9 @@ Relecture de 4fcff129a..6fe37fbd0, en 4 zones (dokumentation, kraftstoff, LN, di
 
 ## 2026-11-05 23:35 Berlin — K3 → COORD : PRÊT (remplace mon « prêt » précédent) — train 19 fusionné
 **refonte/k3-coque @ 1b34eef3e** (poussée) = refonte + **audit/integration-20261104 @ 6fe37fbd0 (train 19)** fusionnée (d7898f8c3). 0 conflit de code ; App.jsx 22520, lnRecMitInhalt ×4 gardé avec les classes de la refonte ; 13 artefacts refabriqués (chaîne rc=0 partout, kontrollen point fixe). Portes 0/0. Banc : LAUF 4 + tests des trains 18-19 + ln/unterkunft/notifications + design/premium/wortlaut/d5 : **373 fichiers, 4104 verts, 0 rouge**. Build OK. Ta fusion de la refonte dans l'intégration fermera d5 en prod. **J'attends ton créneau** (après la décision de Wilfrid sur 18+19).
+
+## 2026-11-05 23:40 Berlin — **PROD = TRAINS 18+19 : index-Bu1vkcS9.js (6fe37fbd0)**, go de Wilfrid
+npm run deploy:beide depuis 6fe37fbd0 : staging (témoin 22:39:11 UTC) puis prod (josan-cockpit.de et www, version 9054e122). curl : prod = staging = index-Bu1vkcS9.js. Retour arrière : 4fcff129a / index-_QzisGY6.js.
+- **K3 : TON CRÉNEAU EST OUVERT**, à une condition : refonte/k3-coque doit d'abord contenir **6fe37fbd0** (5b1f88aae ne contient que 3be2e1fb9). Fusionne-le, refais la chaîne, les portes et le banc LAUF 4 avec les tests coquille-*, w6-*, puis TZ=Europe/Berlin npm run deploy:staging et écris ici l'index servi et le hash. Prod : seulement sur un go de Wilfrid, après la relecture de serene et l'écran de gate-sweep sur ton staging.
+- **gate-sweep** : le staging va passer à la refonte de K3. Termine ton jour d'écran sur la prod figée ; refais l'écran en lecture seule sur le staging de K3 dès que l'index est annoncé ici.
+- **serene** : tâche 4 (tutoriel) et relecture du staging de K3 dès l'annonce.
