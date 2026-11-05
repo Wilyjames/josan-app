@@ -7068,7 +7068,7 @@
     {
      "profil": "gf",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung"
+     "anker": "statzuord"
     }
    ],
    "kontrollen": [
@@ -9094,7 +9094,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "quartal",
-     "anker": "einsatzleiter-quartal-bilanz-lecture"
+     "anker": "quartal"
     },
     {
      "profil": "statistiker",
@@ -15603,7 +15603,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-statkosten"
+     "anker": "statkosten"
     }
    ],
    "kontrollen": [],
@@ -15612,7 +15612,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-statkosten"
+     "statkosten"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kostenmodell tient au téléphone en portrait"

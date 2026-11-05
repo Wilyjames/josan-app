@@ -1653,10 +1653,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtArchivieren : refus",
    "rezept": {
     "schirm": "berichte",
-    "ankerVorschlag": [
+    "anker": [
      "chefin-bericht-archivieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren » ; ancre non trouvée dans le code : « chefin-bericht-archivieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:994 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-archivieren",
@@ -2088,10 +2088,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtWiederherstellen : refus",
    "rezept": {
     "schirm": "berichte",
-    "ankerVorschlag": [
+    "anker": [
      "chefin-bericht-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen » ; ancre non trouvée dans le code : « chefin-bericht-wiederherstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:1031 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-wiederherstellen",
@@ -2588,10 +2588,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoLoeschen : refus",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-aufgabe-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoLoeschen : ansicht « todosall », chemin « Alle Aufgaben › 🗑 (corbeille d'une tâche) » ; ancre non trouvée dans le code : « teamleiter-aufgabe-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoLoeschen : ansicht « todosall », chemin « Alle Aufgaben › 🗑 (corbeille d'une tâche) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-loeschen"
@@ -2840,10 +2840,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisationAkzeptieren : refus",
    "rezept": {
     "schirm": "ueberwachung",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-aufgabe-organisation"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationAkzeptieren : ansicht « ueberwachung », chemin « Überwachung › Organisation akzeptieren » ; ancre non trouvée dans le code : « teamleiter-aufgabe-organisation » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1731 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationAkzeptieren : ansicht « ueberwachung », chemin « Überwachung › Organisation akzeptieren »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-organisation"
@@ -2891,7 +2891,7 @@
     {
      "profil": "teamleiter",
      "schirm": "ueberwachung",
-     "anker": "chefin-organisation-zuruecknehmen",
+     "anker": "teamleiter-aufgabe-organisation-zurueck",
      "ort": "Überwachung › Organisation zurücknehmen"
     }
    ],
@@ -2925,10 +2925,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisationZurueckziehen : refus",
    "rezept": {
     "schirm": "ueberwachung",
-    "ankerVorschlag": [
-     "chefin-organisation-zuruecknehmen"
+    "anker": [
+     "teamleiter-aufgabe-organisation-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationZurueckziehen : ansicht « ueberwachung », chemin « Überwachung › Organisation zurücknehmen » ; ancre non trouvée dans le code : « chefin-organisation-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationZurueckziehen : ansicht « ueberwachung », chemin « Überwachung › Organisation zurücknehmen »"
    },
    "funktion": [
     "BE|gf|chefin-organisation-zuruecknehmen",
@@ -3106,10 +3106,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoSpeichern : refus",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-aufgabe-zuweisen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoSpeichern : ansicht « todosall », chemin « Alle Aufgaben › ＋ Aufgabe zuweisen » ; ancre non trouvée dans le code : « teamleiter-aufgabe-zuweisen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1021 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoSpeichern : ansicht « todosall », chemin « Alle Aufgaben › ＋ Aufgabe zuweisen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-zuweisen",
@@ -3366,10 +3366,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielStatus : refus",
    "rezept": {
     "schirm": "ziele",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-ziel-pruefung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielStatus : ansicht « ziele », chemin « Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung) » ; ancre non trouvée dans le code : « teamleiter-ziel-pruefung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielStatus : ansicht « ziele », chemin « Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-ziel-pruefung",

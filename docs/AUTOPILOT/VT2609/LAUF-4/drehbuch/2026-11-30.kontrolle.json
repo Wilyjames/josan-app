@@ -4665,10 +4665,10 @@
    "text": "Sabine Krug : le fait « Stundenzettel remis » : une ligne de Verlauf et une cloche au Mitarbeiter, sans état propre (lohnRepository.nachweisErzeugt), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-nachweis-pdf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis » ; ancre non trouvée dans le code : « lohn-nachweis-pdf » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/NachweisTab.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis »"
    },
    "funktion": [
     "BE|lohn|lohn-nachweis-pdf",
@@ -4738,10 +4738,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lohnRepository.nachweisErzeugt : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-nachweis-pdf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis » ; ancre non trouvée dans le code : « lohn-nachweis-pdf » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/NachweisTab.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis »"
    },
    "funktion": [
     "BE|lohn|lohn-nachweis-pdf",
@@ -4817,10 +4817,10 @@
    "text": "STALE VERSION/CAS (S3) de lohnRepository.nachweisErzeugt : S3 : la porte ne tient aucun état ; elle fait écrire le Verlauf et la cloche. Deux remises en vol pour deux hommes (m01 et m03) : la version est portée par la porte qui écrit vraiment la cloche, et les deux avis sont là",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-nachweis-pdf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis » ; ancre non trouvée dans le code : « lohn-nachweis-pdf » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/NachweisTab.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis »"
    },
    "funktion": [
     "BE|lohn|lohn-nachweis-pdf",
@@ -9461,10 +9461,10 @@
    "text": "Jonas Reuter : Décision individuelle de Zuordnung d'une position de coût à une Baustelle (bestätigt / manuell / abgelehnt / vorschlag) (statistikRepository.zuordnungSetzen), passage du geste",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:703 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -9538,10 +9538,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:703 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -9642,10 +9642,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit statistikRepository.zuordnungSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:703 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -14375,10 +14375,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente sonstigeAntraegeRepository.antragBearbeiten : refus",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "chefin-vorschuss"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen » ; ancre non trouvée dans le code : « chefin-vorschuss » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
    },
    "funktion": [
     "BE|gf|chefin-vorschuss",
@@ -14546,10 +14546,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente sonstigeAntraegeRepository.antragStellen : refus",
    "rezept": {
     "schirm": "ma:antr",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) » ; ancre non trouvée dans le code : « mitarbeiter-vorschuss » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -18440,10 +18440,10 @@
    "text": "Dennis Baum, droit retiré dans la même session, tente fuhrparkRepository.fahrzeugAnfrageStellen : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-anfrage-ma"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageStellen : ansicht « ma », chemin « Profil › Mein Fahrzeug › 🙋 Fahrzeug anfragen » ; ancre non trouvée dans le code : « fuhrpark-anfrage-ma » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageStellen : ansicht « ma », chemin « Profil › Mein Fahrzeug › 🙋 Fahrzeug anfragen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-ma",
@@ -19048,10 +19048,10 @@
    "text": "Dennis Baum, droit retiré dans la même session, tente fuhrparkRepository.panneMelden : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-panne-melden-ma"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneMelden : ansicht « ma », chemin « Profil › Mein Fahrzeug › ⚠ Panne melden » ; ancre non trouvée dans le code : « fuhrpark-panne-melden-ma » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20441 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneMelden : ansicht « ma », chemin « Profil › Mein Fahrzeug › ⚠ Panne melden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-melden-ma",
@@ -20701,10 +20701,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.eigeneKostenLoeschen : refus",
    "rezept": {
     "schirm": "statkosten",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1777 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -20793,10 +20793,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.eigeneKostenSpeichern : refus",
    "rezept": {
     "schirm": "statkosten",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1716 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -20880,10 +20880,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.eigeneKostenWiederherstellen : refus",
    "rezept": {
     "schirm": "statkosten",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-wiederherstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1814 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -21054,10 +21054,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.kostenmodellZuruecksetzen : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-kostenmodell-standard » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -21135,10 +21135,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.rechnungZeitraumSetzen : refus",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -21218,10 +21218,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.rechnungZeitraumZuruecksetzen : refus",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum-reset » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -21403,10 +21403,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.zuordnungenZuruecksetzen : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -21488,10 +21488,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.zuordnungSetzen : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:703 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -23562,10 +23562,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente lnRepository.einreichen : refus",
    "rezept": {
     "schirm": "ma:plan",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen » ; ancre non trouvée dans le code : « mitarbeiter-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -23647,10 +23647,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente lnRepository.entfernen : refus",
    "rezept": {
     "schirm": "ma:plan",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen » ; ancre non trouvée dans le code : « mitarbeiter-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -25768,10 +25768,10 @@
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.rueckgabeEinreichen : refus",
    "rezept": {
     "schirm": "ma:material",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-material-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen » ; ancre non trouvée dans le code : « mitarbeiter-material-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-zurueck",
@@ -26207,10 +26207,10 @@
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.uebergabeBestaetigen : refus",
    "rezept": {
     "schirm": "ma:material",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-material-uebergabe"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen » ; ancre non trouvée dans le code : « mitarbeiter-material-uebergabe » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:214 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-uebergabe",
@@ -32563,10 +32563,10 @@
    "text": "Jonas Reuter tente statistikRepository.zuordnungenZuruecksetzen sans motif : refus (Reprise en masse de décisions de Kosten-Zuordnung déjà prises, retour à l'état « Vorschlag »)",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -32726,10 +32726,10 @@
    "text": "Jonas Reuter : Reprise en masse de décisions de Kosten-Zuordnung déjà prises, retour à l'état « Vorschlag » (statistikRepository.zuordnungenZuruecksetzen), passage du geste",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -32817,10 +32817,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungenZuruecksetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -32930,10 +32930,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit statistikRepository.zuordnungenZuruecksetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -37300,10 +37300,10 @@
    "text": "RÜCKWEG (R2) de lohnRepository.nachweisErzeugt : R2 : la porte ne pose aucune valeur remplaçable ; elle date une remise. Rejouée, elle ne retire rien : la ligne nachweis_erzeugt et la cloche restent, rien n'est détruit",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-nachweis-pdf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis » ; ancre non trouvée dans le code : « lohn-nachweis-pdf » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/NachweisTab.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis »"
    },
    "funktion": [
     "BE|lohn|lohn-nachweis-pdf",
@@ -37650,10 +37650,10 @@
    "text": "RÜCKWEG (R2) de statistikRepository.zuordnungSetzen : R2 : poser status=« manuell » baustelle=« VT2609-B01 Frankfurt », puis reposer l'ancien statut « vorschlag » par la même porte zuordnungSetzen ; zuordnungen[kostenId] revient à l'état vorschlag (absent de la table)",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:703 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"

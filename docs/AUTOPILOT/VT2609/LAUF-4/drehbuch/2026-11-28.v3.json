@@ -9839,7 +9839,7 @@
    "rezept": {
     "familie": "be/gf-1.mjs",
     "anker": [
-     "chefin-organisation-zuruecknehmen"
+     "teamleiter-aufgabe-organisation-zurueck"
     ]
    },
    "text": "Koordination › Organisation d'une tâche — la retirer"
@@ -13019,7 +13019,7 @@
     {
      "profil": "teamleiter",
      "schirm": "ma-tab:plan",
-     "anker": "teamleiter-plan-kasten"
+     "anker": "einsatzleiter-plan-kasten-poser"
     },
     {
      "profil": "einsatzleiter",

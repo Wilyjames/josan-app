@@ -1500,10 +1500,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.dispoSenden : refus",
    "rezept": {
     "schirm": "msgs",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-msgs-envoyer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ » ; ancre non trouvée dans le code : « einsatzleiter-msgs-envoyer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-msgs-envoyer"

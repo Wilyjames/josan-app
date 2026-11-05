@@ -72,10 +72,12 @@ describe("LAUF 4 · le port des résolus de la table signée", () => {
     // ancres introuvables, preuve fichier:ligne) : statistiker-projekte-lecture
     // et pm-katalog-preis (préfixe projekte.preiskatalog.), chat-abt-karte
     // (classe .chat-abt-karte). Les cinq restants gardent leurs deux motifs.
-    expect(draussen.length).toBe(5);
+    // Puis CINQ → TROIS le même jour : mitarbeiter-vorschuss et chefin-vorschuss
+    // (préfixe antrag.) sont posés sous leur nom (SonstigeAntraegeBereich.jsx).
+    expect(draussen.length).toBe(3);
     const praefixe = draussen.filter((d) => istPraefix(d.anker));
     const selektoren = draussen.filter((d) => /^(?:classe|klasse)\s|^attribut\s/.test(d.anker));
-    expect(praefixe.length).toBe(3);
+    expect(praefixe.length).toBe(1);
     expect(selektoren.length).toBe(2);
     expect(praefixe.length + selektoren.length).toBe(draussen.length);
     for (const d of draussen) expect(String(d.grund).length, d.nom).toBeGreaterThan(20);

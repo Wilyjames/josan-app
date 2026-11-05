@@ -77,7 +77,7 @@ describe("r35 W3 · kein Büro-Monat schließt still auf ungeprüften Einträgen
 
   it("der Prüfassistent im Schirm sperrt « Monat schließen » und sagt warum", () => {
     expect(TAB).toContain("const offeneImMonat = useMemo(() => bueroOffeneEintraege(eintraege, monat).length");
-    expect(TAB).toMatch(/<button className="btn-mini" disabled=\{offeneImMonat > 0\}\s*title=\{offeneImMonat > 0 \? `\$\{offeneImMonat\} \$\{tt\(BUERO_OFFEN_TEXT\)\}`/);
+    expect(TAB).toMatch(/<button (?:data-anker="[^"]*" )?className="btn-mini" disabled=\{offeneImMonat > 0\}\s*title=\{offeneImMonat > 0 \? `\$\{offeneImMonat\} \$\{tt\(BUERO_OFFEN_TEXT\)\}`/);
     expect(BUERO_OFFEN_TEXT).toMatch(/noch nicht geprüft/);
   });
 

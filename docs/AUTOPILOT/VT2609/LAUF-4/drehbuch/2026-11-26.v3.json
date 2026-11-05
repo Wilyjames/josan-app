@@ -11768,7 +11768,7 @@
    "rezept": {
     "familie": "be/teamleiter-4.mjs",
     "anker": [
-     "teamleiter-plan-kasten"
+     "einsatzleiter-plan-kasten-poser"
     ]
    },
    "text": "Wochenplan (plan) — poser un Kasten (droit rarement exercé)"
@@ -12114,7 +12114,7 @@
     {
      "profil": "gf",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung"
+     "anker": "statzuord"
     }
    ],
    "kontrollen": [],

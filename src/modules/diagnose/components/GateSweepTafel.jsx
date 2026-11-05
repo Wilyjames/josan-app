@@ -134,9 +134,9 @@ function gespieltText(c) {
   return zustandZusatz(r);
 }
 
-function Sec({ n, t, sub, children, kopf }) {
+function Sec({ n, t, sub, children, kopf, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
         {kopf && <span className="sec-act">{kopf}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
@@ -203,7 +203,7 @@ function GateSweepInhalt({ gate, start = {} }) {
   const neu = (f) => (e) => { f(e.target.value); setDetail(null); };
 
   return (
-    <Sec n="🚪" t="GATE SWEEP · REPOSITORY-TORE"
+    <Sec anker="gate-sweep" n="🚪" t="GATE SWEEP · REPOSITORY-TORE"
       sub="Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an."
       kopf={<span className="fns">{tt("Erzeugt am")} {ts(gate.erzeugtAm)}</span>}>
       <div className="kf-item-z">

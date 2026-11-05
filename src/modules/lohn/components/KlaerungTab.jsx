@@ -399,7 +399,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                           }}>📨 {tt("Senden")}</button>
                           <button className="linkbtn" onClick={() => setFrageFuer(null)}>{tt("Abbrechen")}</button>
                         </>
-                      : <button className="btn-mini" onClick={() => { setFrageFuer(f.id); setFrageTxt(""); }}>
+                      : <button data-anker="lohn-klaerung-fragen" className="btn-mini" onClick={() => { setFrageFuer(f.id); setFrageTxt(""); }}>
                           📨 {tt("Frage an Einsatzleitung")}</button>)}
                   {/* 04.09.2026 — LE BOUTON QUI NE COÛTAIT AUCUNE PORTE.
                       `geklaert` (klaerung.js) n'a jamais eu de garde de statut :
@@ -445,7 +445,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       « zurücknehmen » plus bas) — mais la question, elle, est
                       obligatoire. Sans `eingabe`, `frage()` rend un BOOLÉEN. */}
                   {darfSchreibenLohn && f.status === "geklärt" &&
-                    <button className="btn-mini" onClick={async () => {
+                    <button data-anker="lohn-klaerung-freigeben" className="btn-mini" onClick={async () => {
                       const ja = await frage({
                         titel: tt("Diesen Fall für den Lohn freigeben?"),
                         text: `${f.name} · ${f.grund || "—"}`,
@@ -468,7 +468,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       de retenir le mois, et garde son dossier entier.
                       ============================================================ */}
                   {darfZuruecknehmen && verwerfFuer !== f.id &&
-                    <button className="linkbtn" onClick={() => { setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
+                    <button data-anker="lohn-klaerung-verwerfen" className="linkbtn" onClick={() => { setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
                       ✕ {tt("Fall verwerfen")}</button>}
                   {verwerfFuer === f.id && <>
                     {/* 04.09 — RÈGLE (3) : étiquette VISIBLE (un placeholder

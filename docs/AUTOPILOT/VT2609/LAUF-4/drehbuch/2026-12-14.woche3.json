@@ -233,7 +233,7 @@
     {
      "profil": "statistiker",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "wert": "estimation 180,00 €, sans Baustelle"
     },
     {
@@ -3890,7 +3890,7 @@
     {
      "profil": "gf",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "zustand": "même répartition"
     }
    ],

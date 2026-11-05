@@ -132,9 +132,15 @@ describe("LAUF 4 · la table des ancres de lecteur", () => {
   });
 
   it("⑤ un nom du tas sans décision rougit", () => {
+    // 05.11.2026 : le témoin était « statistiker-rentab-analysieren », un nom
+    // réel que la pose des ancres a sorti du tas (StatistikBereich.jsx). Règle
+    // de la maison (⑯) : un témoin sur un nom réel est l'otage de la prochaine
+    // pose. Le témoin est donc pris DANS le tas d'aujourd'hui, quel qu'il soit.
+    const nom = r.zeilen.map((z) => z.nom).find((n) => signe.decisions[n]);
+    expect(nom, "le tas est vide : la clause ne garderait rien").toBeTruthy();
     const fausse = JSON.parse(JSON.stringify(signe.decisions));
-    delete fausse["statistiker-rentab-analysieren"];
-    expect(pruefeTabelle(fausse).fehler.join(" ")).toContain("statistiker-rentab-analysieren");
+    delete fausse[nom];
+    expect(pruefeTabelle(fausse).fehler.join(" ")).toContain(nom);
   });
 });
 

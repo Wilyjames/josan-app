@@ -585,7 +585,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 <label className="f2">{tt("Zahlungskonditionen / Notiz")}
                   <input className="inp" value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} /></label>
                 <div className="fakt">
-                  <button className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
+                  <button data-anker="lohn-buero-konditionen" className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
                   {/* 24.09.2026 (VT2609, BE|lohn|lohn-buero-konditionen) — ne se
                       rend que si une condition existe déjà pour cet homme : la
                       question porte sur ce qui EST posé, jamais sur du vide. */}
@@ -658,7 +658,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   <input className="inp" value={form.notiz}
                     onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
                 <div className="fakt">
-                  <button className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
+                  <button data-anker="lohn-buero-eintragen" className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
                 </div>
               </div>
             </div>}
@@ -921,7 +921,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 <span className="wchip red" data-anker="lohn.buero.schliessen-offen">
                   {offeneImMonat} {tt(BUERO_OFFEN_TEXT)}</span>}
               {darfSchliessen &&
-              <button className="btn-mini" disabled={offeneImMonat > 0}
+              <button data-anker="lohn-buero-abschluss" className="btn-mini" disabled={offeneImMonat > 0}
                 title={offeneImMonat > 0 ? `${offeneImMonat} ${tt(BUERO_OFFEN_TEXT)}` : undefined} onClick={async () => {
                 // 03.09.2026, R05/A3 : l'en-tête disait « une clôture de mois ne
                 // se rouvre pas ». Elle se rouvre depuis le 02.09 — avec un

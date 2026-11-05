@@ -410,7 +410,7 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
   };
 
   return (
-    <section className="sec">
+    <section data-anker="einsatzleiter-antr-au-fehlt" className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("📎")}</span>
         <span className="sec-t">{tt("KRANKMELDUNG OHNE AU-BESCHEINIGUNG")} ({offen.length})</span></div>
       <div className="sec-b">

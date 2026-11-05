@@ -29,7 +29,7 @@ import { logEreignis, verlaufListe, richtigstellungenZu, setVerlaufAkteur } from
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "wilfried_r@yahoo.fr", rolle: "master" });
+  setVerlaufAkteur({ name: "Wilfried", rolle: "master" });
 });
 
 /** Le cas réel du 15.08, rejoué : une Schicht passée en Ausfall, puis démentie. */
@@ -54,7 +54,7 @@ describe("n°160 · UNIT — retrouver ce qui a été démenti sur un objet d'é
     const t = richtigstellungenZu(log, BEZUG);
     expect(t, "la marque ne trouverait rien").toHaveLength(1);
     expect(t[0].grund).toBe("die Schicht war NICHT ausgefallen");
-    expect(t[0].akteur).toBe("wilfried_r@yahoo.fr");
+    expect(t[0].akteur).toBe("Wilfried");
     expect(t[0].vorher).toBe("Erfolgreich");
     expect(t[0].nachher).toBe("Ausfallschicht unbezahlt");
     expect(t[0].korrigierteAktion).toBe("schicht_status_geaendert");

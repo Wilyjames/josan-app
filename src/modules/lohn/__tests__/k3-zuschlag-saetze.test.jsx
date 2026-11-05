@@ -199,7 +199,7 @@ describe("⑦ Recht : ohne Recht kein Schirm, die Tür schreibt nichts", () => {
   it("die alten Abschnitte : ohne Recht in einem fieldset disabled, nie ausgeblendet (App.jsx, KonditionenTab)", () => {
     const lb = readFileSync(path.join(process.cwd(), "src/modules/lohn/components/LohnBereich.jsx"), "utf8");
     const app = readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
-    expect(lb.match(/<fieldset className="zs-lesend" disabled=\{!darfZ\}/g).length).toBe(3);
+    expect(lb.match(/<fieldset (?:data-anker="[^"]*" )?className="zs-lesend" disabled=\{!darfZ\}/g).length).toBe(3);
     expect(lb).not.toMatch(/\{darfZ && </);
     expect(app).toContain('<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)}');
     expect(app).not.toContain('{darfZuschlaegeBearbeiten(drole)&&<button');

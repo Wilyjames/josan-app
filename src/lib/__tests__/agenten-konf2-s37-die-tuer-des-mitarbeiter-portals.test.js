@@ -165,7 +165,7 @@ describe("KONF2 · S37 ③④ — la porte qui existe, et le piege qui la fait r
   it("le groupe de menu « Mitarbeiter-Ansicht » est un groupe de nav ordinaire, offert a l'Administrator", () => {
     expect(APP).toMatch(/onViewAsMa&&istAdmin\(drole\)&&\(data\?\.stammdaten\?\.mitarbeiter\?\.length>0\)/);
     expect(APP).toMatch(/<MaViewSwitch list=\{data\.stammdaten\.mitarbeiter\} onPick=\{\(name\)=>\{onViewAsMa\(name\);/);
-    expect(APP).toMatch(/<button className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
+    expect(APP).toMatch(/<button (?:data-anker="[^"]*" )?className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
   });
 
   it("ses entrees sont des `.side-grp-items > button` portant le NOM du Mitarbeiter", () => {

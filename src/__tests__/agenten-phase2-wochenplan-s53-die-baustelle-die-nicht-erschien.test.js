@@ -84,7 +84,7 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
     expect(addBQuelle.indexOf("if(nurLesen)return;"))
       .toBeLessThan(addBQuelle.indexOf("addLaeuft.current"));
     // …et le bouton n'est même pas offert en lecture seule.
-    expect(APP).toContain("{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>");
+    expect(APP).toContain("{!nurLesen&&<button data-anker=\"einsatzleiter-plan-kasten-poser\" className=\"btn-dark\" onClick={addB}>");
   });
 
   // Wortlaut 374 (07.10.2026) : la mosaïque est devenue la grille en lignes ;

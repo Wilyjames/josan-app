@@ -817,7 +817,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   if (td.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
-    <div className="kf-lt">
+    <div data-anker="todos" className="kf-lt">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🗒️")}</span>
           <span className="sec-t">

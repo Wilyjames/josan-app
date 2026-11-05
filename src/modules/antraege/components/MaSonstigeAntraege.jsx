@@ -255,7 +255,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
             gesendet … ». Un écran qui reste offert alors qu'il travaille
             invite au second clic ; c'est ce clic-là qui a fait deux
             Vorschüsse de 300,00 € pour un seul loyer. */}
-        <button className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen || sendet}
+        <button data-anker="mitarbeiter-vorschuss" className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen || sendet}
           data-testid="antrag-senden"
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; stellen(); }}>

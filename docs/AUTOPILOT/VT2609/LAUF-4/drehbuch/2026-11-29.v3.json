@@ -10022,7 +10022,7 @@
    "rezept": {
     "familie": "be/gf-4.mjs",
     "anker": [
-     "chefin-kosten-zuordnung"
+     "statzuord"
     ]
    },
    "text": "Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition"
@@ -18144,7 +18144,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "quartal",
-     "anker": "einsatzleiter-quartal-bilanz-lecture"
+     "anker": "quartal"
     },
     {
      "profil": "statistiker",
@@ -18159,7 +18159,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-2.mjs",
     "anker": [
-     "einsatzleiter-quartal-bilanz-lecture"
+     "quartal"
     ]
    },
    "text": "Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf"

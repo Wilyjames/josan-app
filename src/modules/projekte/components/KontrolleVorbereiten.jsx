@@ -523,7 +523,7 @@ export default function KontrolleVorbereiten({
           </button>}
       </div>
       {!darfVorbereiten &&
-        <p className="kvb-leer" data-testid="kvb-ohne-recht">
+        <p data-anker="kvb-ohne-recht" className="kvb-leer" data-testid="kvb-ohne-recht">
           {tt("Zum Vorbereiten eines Kontrollbogens fehlt das Recht „Baustellenkontrolle vorbereiten“ (oder „Dateien & Postfach“).")}
         </p>}
 
