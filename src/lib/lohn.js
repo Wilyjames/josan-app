@@ -206,12 +206,12 @@ function osterSonntagUtc(jahr){
 /** Les neuf jours feries nationaux allemands d une annee, en « AAAA-MM-JJ ».
  *  Le tableau de `ZUSCHLAG_DEF.feiertage` pour 2026 en sort a l identique —
  *  c est la verification que porte le banc. */
-export function deutscheFeiertage(jahr,sd){   // `sd` : der Stichtag des Abgleichs (Fronleichnam) aus den Stammdaten — ohne sd der Standard
+export function deutscheFeiertage(jahr,sd){const mk=jahr+"|"+lnAbgleichAb(sd),gemerkt=FEIERTAG_MERK.get(mk);if(gemerkt)return gemerkt.slice();   // 05.11.2026 · D19-G1 : gemerkt je (Jahr, Stichtag) — `zuschlaegeFuer` fragt sie zweimal je Schicht ; immer eine NEUE Liste · `sd` : der Stichtag des Abgleichs (Fronleichnam) aus den Stammdaten — ohne sd der Standard
   const j=Number(jahr);
   if(!Number.isInteger(j)||j<1900||j>2200)return[];
   const TAG=86400000,o=osterSonntagUtc(j);
   const iso=(ms)=>new Date(ms).toISOString().slice(0,10);
-  return[
+  const liste=[
     iso(Date.UTC(j,0,1)),      // Neujahr
     iso(o-2*TAG),              // Karfreitag
     iso(o+1*TAG),              // Ostermontag
@@ -222,8 +222,8 @@ export function deutscheFeiertage(jahr,sd){   // `sd` : der Stichtag des Abgleic
     iso(Date.UTC(j,9,3)),      // Tag der Deutschen Einheit
     iso(Date.UTC(j,11,25)),    // 1. Weihnachtstag
     iso(Date.UTC(j,11,26)),    // 2. Weihnachtstag
-  ].sort();
-}
+  ].sort();if(FEIERTAG_MERK.size>=500)FEIERTAG_MERK.clear();FEIERTAG_MERK.set(mk,liste);return liste.slice();
+}const FEIERTAG_MERK=new Map();
 /** Les jours feries a retenir pour UNE annee : ceux que la maison a ecrits
  *  quand elle en a ecrit, le calcul sinon. */
 export function feiertageFuerJahr(liste,jahr,sd){
@@ -1377,18 +1377,18 @@ export function zuschlagBasisAm(sd,maId,datum,satz){
  *  pour chacune, son heure d'horloge `t` (minutes depuis le minuit local) et
  *  le jour `d` qui la porte. Sans `base` exploitable : la lecture d'horloge
  *  d'avant, sur `brut` minutes. */
-export function gelebteMinuten(base,a,b0,brut){
-  const out=[];
+export function gelebteMinuten(base,a,b0,brut){   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : gemerkt je (Instant, a, b0, brut) — die AZK-Kette fragt dieselbe Schicht dutzendfach ; `d` ist EIN Datum je Kalendertag (gelesen werden nur getDay/isoDay), nur gelesen, nie verändert
+  const k=base instanceof Date&&!isNaN(base)?base.getTime()+"|"+a+"|"+b0+"|"+brut:null;const alt=k!=null?GELEBT_MERK.get(k):undefined;if(alt)return alt;const out=[];const merk=()=>{if(k!=null){if(GELEBT_MERK.size>=2000)GELEBT_MERK.clear();GELEBT_MERK.set(k,out);}return out;};
   const von=base?minutenSeitBasis(base,0,a):null;
   const bis=base?minutenSeitBasis(base,b0<=a?1:0,b0):null;
-  if(von==null||bis==null||bis<=von){
-    for(let i=0;i<brut;i++)out.push({t:(a+i)%1440,
-      d:base?new Date(base.getFullYear(),base.getMonth(),base.getDate()+Math.floor((a+i)/1440)):null});
-    return out;}
-  const nullpunkt=new Date(base);nullpunkt.setHours(0,0,0,0);
-  for(let i=von;i<bis;i++){const p=new Date(nullpunkt.getTime()+i*60000);
-    out.push({t:p.getHours()*60+p.getMinutes(),d:p});}
-  return out;}
+  if(von==null||bis==null||bis<=von){let dk=null,dd=null;
+    for(let i=0;i<brut;i++){const tag=Math.floor((a+i)/1440);if(base&&tag!==dk){dk=tag;dd=new Date(base.getFullYear(),base.getMonth(),base.getDate()+tag);}
+      out.push({t:(a+i)%1440,d:base?dd:null});}
+    return merk();}
+  const nullpunkt=new Date(base);nullpunkt.setHours(0,0,0,0);const q=new Date(0);let dk=null,dd=null;
+  for(let i=von;i<bis;i++){q.setTime(nullpunkt.getTime()+i*60000);const tag=q.getDate();if(tag!==dk){dk=tag;dd=new Date(q.getTime());}
+    out.push({t:q.getHours()*60+q.getMinutes(),d:dd});}
+  return merk();}const GELEBT_MERK=new Map();
 // ============================================================
 //  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) — LE PLANCHER
 //  DE PAIE DE 8 HEURES. Ses mots : « on bezahlt tjr 8 stunden (pour toutes

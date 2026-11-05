@@ -57,6 +57,26 @@ export function azkKetteSchirm({ monat, ma, sd, einsaetze = [], ist = {}, merk =
   return { vormonatAufbau: k.vormonatAufbau, bezahlbar: k.bezahlbar };
 }
 
+// 05.11.2026 · D19-G1 — DER MONATSWECHSEL IM LOHN DAUERTE 2,8 s.
+//  Gemessen (Banc, 40 Mitarbeiter, 11.040 Einsätze) : `azkAuszahlungJeMa` ≈ 3,1–3,7 s je Monat, alles
+//  andere < 0,3 s. Die AZK-Kette (`azkVormonatAuto`, `azkJournalFuer`, `azkVormonatAufbauFuer`) ruft
+//  `nachweisMonat` einmal je Mitarbeiter UND je Monat der Kette — und jeder Aufruf lief über ALLE
+//  Einsätze des Hauses, um die des einen Mannes herauszufiltern (`gleicherName`). Die Kette liest
+//  `einsaetze` nirgends anders als durch diesen Namensfilter : sie bekommt jetzt nur die Einsätze des
+//  Mitarbeiters, einmal gruppiert (Schlüssel `namensSchluessel` = genau `gleicherName`), Reihenfolge
+//  unverändert. Kein Betrag ändert sich — nur die Zahl der übersprungenen Zeilen.
+export function einsaetzeJeName(einsaetze) {
+  const liste = Array.isArray(einsaetze) ? einsaetze : [];
+  const map = new Map();
+  for (const e of liste) {
+    if (!e) continue;
+    const k = namensSchluessel(e.name);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(e);
+  }
+  return map;
+}
+
 /** Map namensSchluessel(name) → { abbauStunden, abbauEuro, betrag }.
  *  `kategorienJeMaFuer(monat)` : die Karte des Schirms je Monat (Schlüssel →
  *  Kategorien) ; `merk` (state:nachweis) und `azkKorrekturen` (alle) für die
@@ -71,9 +91,11 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
   const folge = !!monat && lnAbgleichGilt(sd, "azkFolgemonatAb", monat);
   if (!monat || (!folge && !azkAuszahlungGilt(sd, monat)) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
+  const jeName = einsaetzeJeName(einsaetze);   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : die Kette bekommt nur die Einsätze DES Mitarbeiters
   for (const ma of personal || (sd && sd.mitarbeiter) || []) {
     if (!ma || !ma.name) continue;
     const key = namensSchluessel(ma.name);
+    const einsaetze = jeName.get(key) || [];   // dieselbe Auswahl wie `gleicherName(e.name, ma.name)` in nachweisMonat / azkStartMonat / azkJournalFuer — in derselben Reihenfolge
     const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
     const teile = [];
     if (!auf.nurBuero) teile.push({ bereich: "baustelle", einsaetze, kategorien: auf.baustelleKategorien, soll: null });
