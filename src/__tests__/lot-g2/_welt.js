@@ -39,6 +39,7 @@ export function werte(seed = 7) {
   const obj = (felder, n, i, pre) => Object.fromEntries(felder.map((f) => [f, f === "id" ? `${pre}${i}` : /Am$|ts$|At$/.test(f) ? ts() : txt(Math.max(3, Math.floor(n / felder.length)))]));
   const liste = (felder, anz, gr, pre) => Array.from({ length: anz }, (_, i) => obj(felder, gr, i, pre));
   const mitStatus = (l, wert) => l.map((e) => ({ ...e, status: wert }));   // n'appelle pas r() : le reste du monde ne bouge pas
+  const mitFeld = (l, feld, wert) => l.map((e, i) => ({ ...e, [feld]: typeof wert === "function" ? wert(i) : wert }));   // idem : pas de r()
   const conf2 = {};
   for (const w of WOCHEN) for (const m of NAMEN) {
     const schichten = {};
@@ -117,8 +118,11 @@ export function werte(seed = 7) {
       medizinischZugriffe: [],
     },
     "state:zeitbefunde": Object.fromEntries(Array.from({ length: 187 }, (_, i) => [`s:s1-${i}|p:mann${i % 26}`, { sid: "s1-" + i, tag: "2026-10-1" + (i % 9), person: { maId: "m-" + (i % 26), name: NAMEN[i % 26] }, ort: { weekTag: WOCHEN[i % 5], d: i % 7, bi: i % 4, pi: 0 }, befund: txt(160), korrekturen: [] }])),
-    "state:warueck": liste(["antwort", "empfangen_am", "erfasst_am", "grund", "id", "name", "quelle", "schichtKey", "st", "tag", "vorher"], 39, 620, "wr"),
-    "state:kaskade_journal": liste(["art", "begonnenAm", "details", "erledigt", "id", "offen", "wer", "ziele"], 20, 900, "kj"),
+    // 05.11 (train 15) : st = un état réel du retour WhatsApp (CHECK E9 bestaetigung_kv_rueckmeldungen_status_liste,
+    // colonne status = daten->>'st' ; rueck.js « offen », repository.js « validiert ») — Gestalt prod 05.11 : 3 offen, 36 validiert
+    "state:warueck": mitFeld(liste(["antwort", "empfangen_am", "erfasst_am", "grund", "id", "name", "quelle", "schichtKey", "st", "tag", "vorher"], 39, 620, "wr"), "st", (i) => i < 3 ? "offen" : "validiert"),
+    // 05.11 (train 15) : art = KASKADE_ART_BAUSTELLE (lib/baustelleCascade.js), seule valeur écrite (CHECK E9 kaskaden_art_liste)
+    "state:kaskade_journal": mitFeld(liste(["art", "begonnenAm", "details", "erledigt", "id", "offen", "wer", "ziele"], 20, 900, "kj"), "art", "baustelle_geloescht"),
     "state:ist": Object.fromEntries(Array.from({ length: 143 }, (_, i) => [`12.10-18.10.26_${i % 9}_${i % 5}_${i % 3}`, { von: "07:00", bis: "15:00", p: 30, n: txt(30), ok: true }])),
     "state:dossiers": liste(["abschluss", "angelegtAm", "fakt", "id", "nr", "stand", "verlauf", "version", "woche"], 3, 4800, "do"),
     "state:anwesen": Object.fromEntries(Array.from({ length: 179 }, (_, i) => [`02.11-08.11.26_${i % 9}_${i % 3}_${i % 4}`, { a: true, n: txt(40), t: ts() }])),
