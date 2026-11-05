@@ -59,6 +59,7 @@ import { LESER } from "./leser.mjs";
 // AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
 // table) ne s'exige pas d'un essai qui n'a pas joué la condition.
 import { FAKTEN } from "../kontrollen.mjs";
+import { lnMonatAusKey } from "../../../../src/modules/ln/logic.js";
 
 /** Ce que les lecteurs du geste relisent dans l'état courant (pour le Rückweg). */
 async function ablesen(lesen, ctx) {
@@ -297,7 +298,17 @@ function motifGefordert(torName) {
 }
 
 const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund"];
-const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
+// 05.11.2026 : le mois que l'essai ferme est celui de l'ACTE. Une porte qui
+// prend son mois en paramètre (`monat`) ou dans une clé LN (« 23.11-29.11.26|0|4 »)
+// parle de CE mois ; fermer celui du jour joué (le 03.12 → décembre) éprouvait
+// un verrou que l'acte ne touche pas.
+const monatDes = (k) => {
+  const e = k.geste.eingabe || {};
+  if (e.datum) return String(e.datum).slice(0, 7);
+  if (/^\d{4}-\d{2}$/.test(String(e.monat || ""))) return e.monat;
+  const ausKey = typeof e.key === "string" ? lnMonatAusKey(e.key) : null;
+  return ausKey || String(k.tag).slice(0, 7);
+};
 const folgeMonat3 = (monat) => { const [y, m] = monat.split("-").map(Number); return new Date(y, m, 3, 9, 0); };
 const MASTER = () => akteurVonDrole("master");
 
@@ -402,7 +413,20 @@ export const PRUEFER = {
   },
 
   async "CLOSED MONTH"(k) {
-    const s = standVon(k, "CLOSED MONTH");
+    // 05.11.2026 — UNE DÉCISION ÉCRITE PASSE AVANT L'IDIOME. Le registre dit
+    //  « gruen » dès que le corps de la porte LIT la clôture
+    //  (`lnLohnMonatZu`, `abschlussRepository.istGeschlossen`). Mais onze
+    //  portes LN et Rechnung ne refusent plus : l'Inhaber-Entscheid du 28.10
+    //  (L-B1-neu, L-B1-rück, EXT-05b) veut que l'écriture PASSE après la
+    //  clôture et se NOTE (lohnVermerk, nachAbschluss). Leur fait le dit sous
+    //  `monat` : ergebnis « ok », la décision citée dans `zaehlt`. Jugées
+    //  comme un verrou, elles rougissaient d'obéir à la décision ; elles sont
+    //  jugées en M2, « elle écrit encore après la clôture », ce que la
+    //  décision a voulu. Sans décision citée, rien ne change.
+    const entscheid = (FAKTEN[k.torName] || {}).monat;
+    const s0 = standVon(k, "CLOSED MONTH");
+    const s = s0.gruen && entscheid && entscheid.ergebnis === "ok" && /Entscheid/.test(String(entscheid.zaehlt || ""))
+      ? { text: "entscheid:M2", code: "M2", gruen: false } : s0;
     if (["M0", "M3"].includes(s.code)) return r("CLOSED MONTH", NS, s.text, `code ${s.code} : la porte est le verrou, ou le verrou appartient à la porte qui l'appelle`);
     const monat = k.param("CLOSED MONTH").monat || monatDes(k);
     await zustandSetzen(k.vor);
