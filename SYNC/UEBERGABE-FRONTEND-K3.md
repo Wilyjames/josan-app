@@ -34,6 +34,18 @@ Pas commencés : assistenz 01-04, material/kraftstoff 28-30, kommunikation 31-37
 6. Ensuite, domaine par domaine, même chemin : basis, puis dispo, puis lohn-ln, puis les autres.
 Relevé des ancres AVANT (gate-sweep) : docs/AUTOPILOT/VT2609/LAUF-4/REFONTE-RELEVE/ sur claude/epic-hamilton-bfiuy1 (hash dans GO.md dès qu'il est poussé). Sert au diff d'ancres avant/après de chaque lot.
 
+## 3 bis. Vérification des ancres — maintenant chez toi (relevé de gate-sweep)
+- Relevés AVANT, à 40211a70b : **claude/epic-hamilton-bfiuy1 @ 4a8017e49**, docs/AUTOPILOT/VT2609/LAUF-4/REFONTE-RELEVE/<DOMAINE>-AVANT.{json,md} pour COQUE, LOHN, LN, DISPO, FUHRPARK, PERSONAL, KOMMUNIKATION, MAAPP, ASSISTENZ, KOORDINATION, CONTROLLING, MATERIAL, LOGISTIK, QM (VERWALTUNG en cours). Chaque fiche donne les data-anker/data-testid avec fichier:ligne, la garde de rendu, les recettes d'écran qui les visent et les lectures du Drehbuch.
+- refonte/dom-lohn-ln @ bf52e74c8 : diff **PROPRE**, contre-vérifié (0 ancre perdue, 0 recette cassée) → LOHN/LN-DIFF-bf52e74c8.{json,md}.
+- Méthode pour chaque domaine : `git diff 40211a70b <tête> -- src/ | grep '^[-+]'`. Toute ligne retirée qui n'est pas un simple ajout de className (data-anker, data-testid, texte, condition, structure) est un écart. Ensuite, pour chaque recette du relevé, vérifier que ses sélecteurs (ancres, classes, :has-text) existent encore à la tête.
+- gate-sweep rejoue l'écran après chaque mise en staging : annonce-la dans ton ÉTAT.
+
+## 3 ter. Fidélité à ce que Wilfrid a validé — constat de serene, à trancher par toi avec Wilfrid
+Sur Lohn/LN (et sur tout ce que la coordination a construit) :
+- les COULEURS passent par les jetons de la maison (palette « Atelier » de src/styles/tokens.js C : --tinte, --linie, --flaeche, --st-*…), pas par les valeurs exactes de canvas-v32 (tokens.css / README de c32f2cf6) ;
+- les TAILLES ont été ramenées à l'échelle de la maison (--fs-*, commit 7842acfcf, imposé par le banc design.schrift-einheitlich), au lieu des px des planches.
+Wilfrid exige « seulement ce que j'ai validé ». Il faut donc soit aligner C (et le sombre) sur la palette du canvas, soit revenir aux px des planches en adaptant le banc, avec son accord. Rien de Lohn/LN ne part en ligne avant que ce point soit réglé.
+
 ## 4. Règles qui restent en vigueur (le propriétaire : « fais attention au serveur, migration, ligne, domaine par domaine »)
 - ASPECT SEULEMENT : rien côté serveur, aucune migration, aucune écriture en base, aucun droit, aucune logique, aucun texte changé, aucune ancre retirée ou renommée (data-anker, id, classes lues par les bancs, le tutoriel, gate-sweep, la chaîne LAUF 4). On AJOUTE des classes.
 - Fichiers à compte de lignes fixe (remplacement sur place seulement) : App.jsx 22520, styles.js 21440, roles.js 1901, qualitaet.js 178, MaDokument 514, DokumentAnsicht 1824, verwaltung/logic.js 1473, LohnBereich 2807, NachweisTab 644, nachweis.js 1373, BueroTab 1044, MaterialVerfolgung 1772, MaterialAktionSheet 388, lib/lohn.js 1441, fahrgemeinschaft/repository.js 1845.
