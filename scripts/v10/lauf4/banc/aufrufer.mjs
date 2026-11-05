@@ -2241,6 +2241,34 @@ export const AUFRUFER = {
   // fabriqué par le banc, compté contre `unterkunftRepository.belegen` au
   // Rückweg. La Belegung se retrouve par ce que la phrase nomme (l'homme), dans
   // les Belegungen de la maison que le geste désigne.
+  // 05.11.2026 — `belegungWiederOeffnen(id, belegungId, grund, akteur)`
+  // (unterkunft/repository.js:729), cliqué sur la ligne du séjour CLOS de la
+  // maison (UnterkunftHaeuser.jsx:601). La phrase « <id de la Belegung de m11
+  // close par freigeben> » se résolvait sur la plus longue liste du module,
+  // hors de la maison : « Belegung nicht gefunden » pour 18 cases. Le banc la
+  // choisit donc DANS la maison, parmi les séjours de l'homme nommé, le
+  // dernier clos d'abord (c'est le seul que la porte peut rouvrir).
+  "unterkunftRepository.belegungWiederOeffnen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const h = await hausDes(e, "Unterkunft");
+    if (h.monde || h.unspielbar) return h;
+    const belegungen = Array.isArray(h.u.belegungen) ? h.u.belegungen : [];
+    const phrase = beschreibungVon(roh.belegungId);
+    let id = !phrase && typeof e.belegungId === "string" && belegungen.some((b) => b.id === e.belegungId) ? e.belegungId : null;
+    let aufgeloest = h.aufgeloest || null;
+    if (!id) {
+      const mNom = (phrase || "").match(/\bm(\d{2})\b/i);
+      const ma = personVon(e.mitarbeiter ?? e.maId ?? (mNom ? `M${mNom[1]}` : null));
+      const kandidaten = ma ? belegungen.filter((b) => b.maId === ma.id) : belegungen;
+      const satz = [...kandidaten.filter((b) => b.bis)].pop() || [...kandidaten].pop();
+      if (!satz || !satz.id) return { monde: `Unterkunft : « ${h.u.name} » ne porte aucun séjour${ma ? ` de ${ma.name}` : ""} à rouvrir (${belegungen.length} en tout)` };
+      id = satz.id;
+      aufgeloest = [aufgeloest, `le séjour ${satz.bis ? "clos" : "ouvert"}${ma ? ` de ${ma.name}` : ""} de « ${h.u.name} »`].filter(Boolean).join(" ; ");
+    }
+    return { args: [h.u.id, id, e.grund ?? null, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { id: h.u.id, belegungId: id }, ...(aufgeloest ? { aufgeloest } : {}) };
+  },
   "unterkunftRepository.freigeben": async (eingabe, ctx) => {
     const e = eingabe || {};
     const h = await hausDes(e, "Unterkunft");
