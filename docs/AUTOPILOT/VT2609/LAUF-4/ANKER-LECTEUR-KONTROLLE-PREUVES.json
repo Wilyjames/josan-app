@@ -1,9 +1,9 @@
 {
- "erzeugtAm": "2026-11-05T20:06:18.532Z",
+ "erzeugtAm": "2026-11-05T22:17:44.755Z",
  "lots": [
   "kontrolle"
  ],
- "gesten": 7488,
+ "gesten": 7487,
  "releve": 3374,
  "noms": 154,
  "citations": 1310,
@@ -26025,7 +26025,9 @@
    "lots": [
     "kontrolle"
    ],
-   "valeurs": [],
+   "valeurs": [
+    "2× erinnert"
+   ],
    "zustands": [],
    "estFiche": true,
    "fiche": {
@@ -26178,12 +26180,13 @@
      "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
     },
     {
-     "geste": "2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle",
+     "geste": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
-     "profil": "kraftstoff",
+     "profil": "gf",
      "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)",
+     "wert": "2× erinnert"
     },
     {
      "geste": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle",

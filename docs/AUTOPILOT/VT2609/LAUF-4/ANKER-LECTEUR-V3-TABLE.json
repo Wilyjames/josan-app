@@ -6970,8 +6970,8 @@
    "vocabulaire": "nom-du-code"
   }
  },
- "erzeugtAm": "2026-11-05T20:06:14.167Z",
- "gesten": 7488,
+ "erzeugtAm": "2026-11-05T22:17:40.502Z",
+ "gesten": 7487,
  "releve": 3374,
  "noms": 481,
  "citations": 2557,
@@ -33836,18 +33836,24 @@
      "wurzeln": [
       "src/legacy/App.jsx#LohnSaetzeView",
       "src/legacy/App.jsx#LohnBetragHinweis",
-      "src/legacy/App.jsx#LohnSaetzeView"
+      "src/legacy/App.jsx#LohnSaetzeView",
+      "src/legacy/App.jsx#LohnZustaendig",
+      "src/legacy/App.jsx#LohnSaetze",
+      "src/legacy/App.jsx#SichtbarBlock",
+      "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/legacy/App.jsx#Empty"
      ],
      "fichiers": [
       "src/legacy/App.jsx",
-      "src/components/SichtbarBlock.jsx",
       "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/components/SichtbarBlock.jsx",
       "src/components/TarifFeld.jsx",
       "src/modules/lohn/components/VertragsWochenstunden.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/lohn/components/DatevPnrFeld.jsx",
       "src/components/DatumFeld.jsx",
       "src/components/GeduldigesFeld.jsx",
+      "src/components/LeseFehler.jsx",
       "src/modules/lohn/components/DatevPnrUebernahme.jsx",
       "src/modules/gemeinsam/LinienIcon.jsx"
      ],
@@ -44228,18 +44234,24 @@
      "wurzeln": [
       "src/legacy/App.jsx#LohnSaetzeView",
       "src/legacy/App.jsx#LohnBetragHinweis",
-      "src/legacy/App.jsx#LohnSaetzeView"
+      "src/legacy/App.jsx#LohnSaetzeView",
+      "src/legacy/App.jsx#LohnZustaendig",
+      "src/legacy/App.jsx#LohnSaetze",
+      "src/legacy/App.jsx#SichtbarBlock",
+      "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/legacy/App.jsx#Empty"
      ],
      "fichiers": [
       "src/legacy/App.jsx",
-      "src/components/SichtbarBlock.jsx",
       "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/components/SichtbarBlock.jsx",
       "src/components/TarifFeld.jsx",
       "src/modules/lohn/components/VertragsWochenstunden.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/lohn/components/DatevPnrFeld.jsx",
       "src/components/DatumFeld.jsx",
       "src/components/GeduldigesFeld.jsx",
+      "src/components/LeseFehler.jsx",
       "src/modules/lohn/components/DatevPnrUebernahme.jsx",
       "src/modules/gemeinsam/LinienIcon.jsx"
      ],
@@ -44308,18 +44320,24 @@
      "wurzeln": [
       "src/legacy/App.jsx#LohnSaetzeView",
       "src/legacy/App.jsx#LohnBetragHinweis",
-      "src/legacy/App.jsx#LohnSaetzeView"
+      "src/legacy/App.jsx#LohnSaetzeView",
+      "src/legacy/App.jsx#LohnZustaendig",
+      "src/legacy/App.jsx#LohnSaetze",
+      "src/legacy/App.jsx#SichtbarBlock",
+      "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/legacy/App.jsx#Empty"
      ],
      "fichiers": [
       "src/legacy/App.jsx",
-      "src/components/SichtbarBlock.jsx",
       "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/components/SichtbarBlock.jsx",
       "src/components/TarifFeld.jsx",
       "src/modules/lohn/components/VertragsWochenstunden.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/lohn/components/DatevPnrFeld.jsx",
       "src/components/DatumFeld.jsx",
       "src/components/GeduldigesFeld.jsx",
+      "src/components/LeseFehler.jsx",
       "src/modules/lohn/components/DatevPnrUebernahme.jsx",
       "src/modules/gemeinsam/LinienIcon.jsx"
      ],
@@ -56315,18 +56333,24 @@
      "wurzeln": [
       "src/legacy/App.jsx#LohnSaetzeView",
       "src/legacy/App.jsx#LohnBetragHinweis",
-      "src/legacy/App.jsx#LohnSaetzeView"
+      "src/legacy/App.jsx#LohnSaetzeView",
+      "src/legacy/App.jsx#LohnZustaendig",
+      "src/legacy/App.jsx#LohnSaetze",
+      "src/legacy/App.jsx#SichtbarBlock",
+      "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/legacy/App.jsx#Empty"
      ],
      "fichiers": [
       "src/legacy/App.jsx",
-      "src/components/SichtbarBlock.jsx",
       "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/components/SichtbarBlock.jsx",
       "src/components/TarifFeld.jsx",
       "src/modules/lohn/components/VertragsWochenstunden.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/lohn/components/DatevPnrFeld.jsx",
       "src/components/DatumFeld.jsx",
       "src/components/GeduldigesFeld.jsx",
+      "src/components/LeseFehler.jsx",
       "src/modules/lohn/components/DatevPnrUebernahme.jsx",
       "src/modules/gemeinsam/LinienIcon.jsx"
      ],
