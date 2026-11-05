@@ -27,9 +27,9 @@
     "MONDE": 19
   },
   "dauer": {
-    "aufbau_ms": 496,
-    "gesten_ms": 157527,
-    "gesamt_ms": 158023
+    "aufbau_ms": 440,
+    "gesten_ms": 172165,
+    "gesamt_ms": 172606
   },
   "klassen": {
     "FAIL": 26,
@@ -294,7 +294,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "443 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "444 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
@@ -343,7 +343,7 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : glocke (valeur lue \"Neue Schicht zugewiesen · Dein Wochenplan wurde aktualisiert — bitte bestätigen.\", attendue \"*\")"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
@@ -511,10 +511,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 25,
+    "A": 26,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 19,
     "OFFEN": 193

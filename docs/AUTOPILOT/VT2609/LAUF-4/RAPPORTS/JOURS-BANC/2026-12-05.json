@@ -20,18 +20,18 @@
   },
   "gespielt": 212,
   "summe": {
-    "PASS": 138,
-    "FAIL": 43,
+    "PASS": 143,
+    "FAIL": 38,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 307,
-    "gesten_ms": 144201,
-    "gesamt_ms": 144508
+    "aufbau_ms": 312,
+    "gesten_ms": 170553,
+    "gesamt_ms": 170865
   },
   "klassen": {
-    "FAIL": 43,
+    "FAIL": 38,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
@@ -107,13 +107,6 @@
       "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
-      "id": "2026-12-05|mitarbeiter|fg-antworten|M03#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M10#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
@@ -126,13 +119,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
-    },
-    {
-      "id": "2026-12-05|mitarbeiter|fg-antworten|M09#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M12#v3",
@@ -149,13 +135,6 @@
       "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
     },
     {
-      "id": "2026-12-05|mitarbeiter|fg-antworten|M11#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M14#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
@@ -168,20 +147,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
-    },
-    {
-      "id": "2026-12-05|mitarbeiter|fg-antworten|M01#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-05|mitarbeiter|fg-antworten|M14#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-05|mitarbeiter|kraftstoff-anfrage|nr24#v3",
@@ -580,9 +545,9 @@
     "A": 38,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 0,
     "I": 0,
     "M": 16,
-    "OFFEN": 156
+    "OFFEN": 161
   }
 }
