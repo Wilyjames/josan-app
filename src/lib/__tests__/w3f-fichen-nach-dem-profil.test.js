@@ -144,6 +144,6 @@ describe("W3f · la lecture du démarrage précède le profil (ordre réel de l'
     const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     // 05.11.2026 (fix(ui) 8fb1e16b3) : la branche DEMO pose aussi l'affichage de l'appareil avant setLoaded —
     // on épingle l'INTENTION : hors démo, l'effet de démarrage annonce la session (akteurErwarten) avant la vague.
-    expect(APP).toMatch(/useEffect\(\(\)=>\{if\(DEMO\)\{[\s\S]{0,200}?setLoaded\(true\);return;\}akteurErwarten\(\);\(async\(\)=>\{/);
+    expect(APP).toMatch(/useEffect\(\(\)=>\{if\(DEMO\)\{(?:(?!return;)[\s\S]){0,200}?setLoaded\(true\);return;\}akteurErwarten\(\);\(async\(\)=>\{/);
   });
 });
