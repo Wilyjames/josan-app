@@ -461,9 +461,11 @@ const lnSchichtFaellig = (s, rec, heuteIso, abs, name) => {
  *  Periodizität du client (lib/kunden.js, PERIODIZITAET_LABEL). Source : sim
  *  s-t0t1 (Stammdaten › Periodizität), KORREKTUREN « Leistungsnachweise ». */
 export const LN_EINHEIT_REGEL = "Ein Leistungsnachweis je Baustelle und Leistungszeitraum — der Zeitraum folgt der Periodizität des Kunden (Standardregel des Hauses: 1 bis 7 Tage genau, danach je ISO-Woche).";
-export function lnEintraege(data, name, lnState = {}, { heute = new Date() } = {}) {
+export function lnEintraege(data, name, lnState = {}, { heute = new Date(), antraege = null } = {}) {
   const heuteIso = heute ? isoDay(heute) : "";
-  const abs = data && Array.isArray(data.antraege) ? buildAbsences(data.antraege) : null;
+  // E5 4b : le portail du salarié tient ses Anträge À CÔTÉ du monde (`data` = weltFuerMa, sans `antraege`) — l'appelant les passe.
+  const antr = Array.isArray(antraege) ? antraege : (data && Array.isArray(data.antraege) ? data.antraege : null);
+  const abs = antr ? buildAbsences(antr) : null;
   const eintraege = sakraSchichten(data, name).filter((s) => lnSchichtFaellig(s, lnState[s.key] || deckenderLn(lnState, s), heuteIso, abs, name)).map((s) => {
     const eigen = lnState[s.key] || null;
     // Sa propre ligne d'abord ; à défaut, celle qui le couvre déjà.
@@ -503,4 +505,24 @@ export function lnBilanz(eintraege) {
   for (const e of eintraege || []) { z[e.status] = (z[e.status] || 0) + 1; z.gesamt++; }
   z.offen = z.angefordert + z.abgelehnt;
   return z;
+}
+
+// ============================================================
+//  05.11.2026 · Lot E5 (décision 4b) — UN SEUL COMPTE DES LN MANQUANTS.
+//  L'écran « Heute » du salarié comptait par `lnFehltFuerMa` (le seul haken
+//  du plan, passé strict, Funktion Sakra/BÜP) ; l'écran « Anträge »
+//  comptait par `lnEintraege` + `lnBilanz` (le rec de state:ln, la
+//  couverture par période, la Zuständigkeit d'équipe, le jour même). Le même
+//  homme lisait deux chiffres. Désormais les deux écrans appellent CETTE
+//  fonction : ce qui reste À FAIRE (angefordert + abgelehnt), exactement
+//  `lnBilanz(lnEintraege(...)).offen`. La forme des entrées garde ce que
+//  la bannière et `lnZiel` lisent (weekTag, tag, datum, baustelle).
+// ============================================================
+export const LN_OFFEN_STATUS = Object.freeze(["angefordert", "abgelehnt"]);
+export function lnOffenFuerMa({ data, name, lnState = {}, antraege = null, heute = new Date() } = {}) {
+  return lnEintraege(data, name, lnState || {}, { heute, antraege })
+    .filter((e) => LN_OFFEN_STATUS.includes(e.status))
+    .map((e) => ({ weekTag: e.tag, tag: e.d, block: e.bi, key: e.key, datum: e.dd ? isoDay(e.dd) : "",
+      baustelle: e.baustelle, funktion: e.funktion, status: e.status, motiv: e.motiv || "" }))
+    .sort((a, b) => a.datum.localeCompare(b.datum));
 }

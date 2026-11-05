@@ -21,7 +21,7 @@ import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
-import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey } from "./logic.js";
+import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey, lnOffenFuerMa } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, sakraZiele,
@@ -43,20 +43,28 @@ import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
-export function useSakraLn(data, name, { onSync } = {}) {
-  const q = useQuery({
-    queryKey: ["ln", "state"],
-    queryFn: () => lnRepository.list(),
-  });
+/** E5 4b : LA lecture de state:ln du salarié — une clé, partagée par
+ *  « Heute » (useMaLnOffen) et « Anträge » (useSakraLn). */
+export const LN_STATE_ABFRAGE = { queryKey: ["ln", "state"], queryFn: () => lnRepository.list() };
+/** Ce qui reste à faire en LN pour CE salarié — le même compte que la
+ *  bilan de son écran Anträge (lnOffenFuerMa). `null` tant que rien n'est lu. */
+export function useMaLnOffen({ data, name, antraege = null } = {}) {
+  const q = useQuery(LN_STATE_ABFRAGE);
+  return useMemo(() => (data && Array.isArray(data.weeks)
+    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege }) : null), [data, name, antraege, q.data]);
+}
+
+export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
+  const q = useQuery(LN_STATE_ABFRAGE);
   const lnState = q.data || {};
 
   const onSyncRef = useRef(onSync);
   useEffect(() => { onSyncRef.current = onSync; });
 
   const eintraege = useMemo(
-    () => lnEintraege(data, name, lnState),
+    () => lnEintraege(data, name, lnState, { antraege }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, name, q.data]
+    [data, name, q.data, antraege]
   );
 
   return useMemo(() => {
