@@ -1686,8 +1686,9 @@
    "tor": "lohnRepository.nachweisErzeugt",
    "torOrt": "src/modules/lohn/repository.js:915",
    "eingabe": {
-    "mitarbeiter": "Stefan Huber (M14)",
     "monat": "2026-11",
+    "mitarbeiterId": "m14",
+    "name": "Stefan Huber",
     "bereich": "baustelle",
     "datei": "Stundenzettel-2026-11-M14-Baustelle.pdf"
    },
@@ -1711,22 +1712,16 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma:stunden",
-     "anker": "mitarbeiter-stunden",
-     "zustand": "cloche Stundenzettel 2026-11",
-     "konto": "p-vt2609-m14"
-    },
-    {
-     "profil": "lohn",
-     "schirm": "lohnmonat",
-     "anker": "lohn-nachweis-pdf",
-     "zustand": "document remis"
+     "konto": "p-vt2609-m14",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "nachweis_erzeugt"
     },
     {
      "profil": "master",
      "schirm": "verlauf",
-     "anker": "verlauf.liste",
-     "zustand": "nachweis_erzeugt 2026-11 M14"
+     "anker": "verlauf-zeile",
+     "wert": "nachweis_erzeugt"
     }
    ],
    "kontrollen": [

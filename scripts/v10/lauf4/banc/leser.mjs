@@ -111,7 +111,7 @@ export function zielVon(l, ctx) {
   // disait « aucun maId dans le geste » alors que le geste le nommait deux
   // lignes plus haut. L'acteur ne vient qu'en DERNIER : un geste de la Lohn
   // qui parle de M03 ne se relit pas sur l'écran de la Lohn.
-  if (!e.maId) for (const k of ["mitarbeiter", "empfaengerId", "empfaenger", "fahrer", "maName"]) {
+  if (!e.maId) for (const k of ["mitarbeiterId", "mitarbeiter", "empfaengerId", "empfaenger", "fahrer", "maName"]) {
     const m = e[k] ? maVon(e[k]) : null;
     if (m) { e.maId = m.id; break; }
   }
@@ -371,7 +371,12 @@ Object.assign(LESER, {
   // tiroir des avis.
   async lage(l, ctx) {
     const z = zielVon(l, ctx);
-    const who = l.profil === "mitarbeiter" ? { art: "ma", id: z.maId }
+    // 05.11.2026 — LA CLOCHE EST CELLE DU COMPTE QUI LA LIT. Une lecture qui
+    // nomme son `konto` (« p-vt2609-m14 ») se relit chez CET homme ; sans
+    // cela le lecteur prenait l'homme de l'eingabe ou de l'acteur, et la cloche
+    // de M14 se cherchait chez un autre (Stundenzettel de novembre, 16.12).
+    const ausKonto = l.profil === "mitarbeiter" && /^p-vt2609-(m\d+)$/i.exec(String(l.konto || ""));
+    const who = l.profil === "mitarbeiter" ? { art: "ma", id: ausKonto ? ausKonto[1].toLowerCase() : z.maId }
       : { art: "dispo", drole: DROLE_VON_PROFIL[l.profil] || l.profil };
     const liste = await notificationsRepository.list(who);
     return zeileSuchen(liste, l.wert ?? l.zustand, (n) => ({
