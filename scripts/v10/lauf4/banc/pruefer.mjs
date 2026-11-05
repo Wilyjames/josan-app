@@ -1070,6 +1070,11 @@ export const PRUEFER = {
   async "RÜCKWEG"(k) {
     const s = standVon(k, "RÜCKWEG");
     const p = k.param("RÜCKWEG");
+    // 05.11.2026 — une fiche qui DÉCLARE qu'aucun inverse n'existe
+    //  (`ohne.RÜCKWEG.keinInverse`, p. ex. les purges : GO coordinateur
+    //  05.11.2026 15:10, délégation Wilfrid) le dit à la place d'une consigne.
+    const kein = ((((FAKTEN[k.torName] || {}).ohne || {})["RÜCKWEG"]) || {}).keinInverse === true;
+    if (!p.tor && s.code && kein) return r("RÜCKWEG", NS, s.text, `code ${s.code} : aucun inverse, déclaré par la fiche (ohne.RÜCKWEG.keinInverse) — irréversible par dessein`);
     if (!p.tor && s.code) return r("RÜCKWEG", NS, s.text, `code ${s.code} : le geste inverse se nomme dans kontrollParameter`);
     if (k.haupt.ergebnis !== "ok") return r("RÜCKWEG", NS, s.text, "le geste est refusé : rien à défaire");
     // 05.11.2026 — un aller qui n'a rien écrit n'a rien à défaire.
