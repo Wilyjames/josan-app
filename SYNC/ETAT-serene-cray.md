@@ -1,17 +1,75 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 21:34 Berlin
-- branche : claude/serene-cray-0ys45e @ 38e64804d (poussé)
+# ÉTAT serene-cray (K2) — 2026-11-05 21:58 Berlin
+- branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés tant que leur 2e tour n'est pas complet : a95712231 et 4b05032b8 (sur 0da0cce40).
+- il me reste 3 tâches en cours (1, 3, 5) et la 4 en attente de K3.
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 21:33 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
-- 1 EN COURS : e09a1ad6e, 2e tour. Commits locaux refaits : a95712231 (banc des lecteurs) et 4b05032b8 (② : chaque ligne dans chaque mode, court même sur machine lente). 2e tour de contre-vérification en cours (3 vérificateurs). Ensuite : replacés sur 38e64804d, cherry-pick à blanc sur audit/train18 @ df662f08e, hash pour le train 19.
-- 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349) ACCEPTÉE, 37 mutants. Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18 ; garde négative de F01 robuste, avec 11 mutants rouges ; F01 lit le code sans commentaires ; S07 cite s37 sans numéro de ligne). Cherry-pick propre sur 6c1791349. Laissé à dessein : « l.131 » périmé dans un commentaire d'App.jsx:3635, partagé avec K3.
-- 3 EN COURS : vérification en lecture seule de refonte/k3-coque @ 57683a46a contre 4fcff129a. Verdict à venir ci-dessous, section « pour K3 ».
-- 4 PRÉPARÉ, en attente du staging de K3 : chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267). inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) », et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré. Commit sur la base de K3, dès son annonce de staging.
-- 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349. Chaque rouge est rejoué sur la prod 4fcff129a, puis corrigé en commit neuf et relu par un relecteur adverse.
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 21:58 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
+- 1 EN COURS : e09a1ad6e, 2e tour de contre-vérification de a95712231 (banc des lecteurs) et de 4b05032b8 (②).
+  - L'angle mutants-a#2 tourne.
+  - Les angles preuve-b#2 et regression#2 sont tombés à l'incident disque de 21:30 : leurs agents n'ont jamais démarré. Je les relance dès que mutants-a#2 rend. Le tour ne compte pas comme accepté sans ses trois angles.
+  - Cherry-pick à blanc de e09a1ad6e, a95712231 et 4b05032b8 sur audit/train18 @ df662f08e, dans un worktree jetable : **aucun conflit**.
+  - Les lecteurs (src/modules/diagnose/) sont identiques octet pour octet entre ma base et train18. Les registres ont la même structure : gate-sweep.json 355 chemins de champs, seiten-abdeckung.json 237, aucun ajouté ni retiré.
+  - Bancs joués là, un par un, tous verts :
+    - projektion 14/14 (18 s), lecteurs 11/11 (17 s) ;
+    - diagnose-tafel-gemerkt 2/2, lauf4/register-tafel 25/25, aktionen-erreichen-die-diagnose 3/3, seiten-abdeckung 38/38, gate-sweep.q-b1 13/13.
+- 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349), ACCEPTÉE avec 37 mutants.
+  - Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18). La garde négative de F01 est robuste : 11 mutants rouges. F01 lit le code sans les commentaires ; S07 cite s37 sans numéro de ligne. Cherry-pick propre sur 6c1791349.
+  - Laissé à dessein : « l.131 », périmé, dans un commentaire d'App.jsx:3635. Partagé avec K3 (GO 21:42, point 4).
+- 3 EN COURS : vérification en lecture seule de refonte/k3-coque @ 57683a46a contre 4fcff129a.
+  - Moitié statique rendue : voir la section « Pour K3 — vérification de 57683a46a » ci-dessous, relayée par le coordinateur au GO 21:42.
+  - Moitié bancs : 249/696 fichiers joués, **0 rouge** (Lohn 236/236 verts, LN 13/127 verts). Restent LN, Verwaltung/Personal (103) et 230 fichiers ailleurs qui lisent ces modules.
+- 4 PRÉPARÉ, en attente du staging de K3. Chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267).
+  - inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) ».
+  - docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré.
+  - Commit sur la base de K3, dès son annonce de staging.
+- 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349 (df662f08e n'y ajoute que les bancs F01 et S07, verts).
+  - 221/791 fichiers joués, **1 seul rouge** : lauf4/gs0-d2. Il revient à gate-sweep (partage de 20:49 UTC) et n'est pas instruit.
+  - Chaque rouge à moi sera rejoué sur la prod 4fcff129a, corrigé en commit neuf, puis relu par un relecteur adverse.
 
 - incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
+
+## Pour K3 — vérification de 57683a46a (lecture seule, contre la prod 4fcff129a)
+Ascendance : 4fcff129a est ancêtre de 57683a46a, avec 73 commits dont 19 fusions.
+
+**Conformes**
+- **Comptes de lignes** : App.jsx 22520, styles.js 21440, roles.js 1901, qualitaet.js 178, lohn.js 1441, LohnBereich 2807, NachweisTab 644, nachweis.js 1373, BueroTab 1044, MaDokument 514, DokumentAnsicht 1824.
+  - Un seul écart : verwaltung/logic.js, qui fait 1472 à wc -l pour 1473 attendus. Il est préexistant : même blob à la prod, et le banc sim5-schulung…:197-202 compte par split, donc 1473. Rien à faire de ton côté.
+- **Ancres** : 0 data-anker ou data-testid de 4fcff129a manquant ou renommé ; 1 ancre neuve, menue-suche.
+- **Rien dans src/styles/refonte/** : 0 sélecteur [data-anker…] ou [data-testid…].
+- **Rien côté serveur** : 0 fichier serveur, 0 migration.
+
+**À traiter avant ton staging** (repris par le coordinateur au GO 21:42)
+1. **Classes fabriquées depuis le nom d'une ancre.**
+   - Où : App.jsx:882 (Sec : `"sec"+(anker?" rf-a-"+…)`), App.jsx:14242 (`"hint"+" rf-a-lohn-zustaendig-"+view`) et LnManagementView.jsx:92.
+   - Qui les vise : refonte/lohn.js:8 et :18 (.rf-a-lohn-zustaendig-loehne), refonte/verwaltung.js:158 (.rf-a-konto-benachrichtigungen).
+   - Risque : renommer l'ancre ferait tomber le style sans bruit.
+   - À faire : des classes rf- écrites en dur.
+2. **Fragment devenu div** : TeamleiterBereich.jsx:1567/1746 (UeberwachungTab, `<div className="ko-schirm ko-ueberwachung">`). Ajoute une boîte au DOM : recettes d'écran et bancs Teamleiter à jouer, et à dire dans ton ETAT.
+
+**À lister dans ton annonce de staging**, pour que Wilfrid les voie : ce ne sont ni des classes ni des ancres.
+- **Bouton neuf** menue-suche, App.jsx:5264 :
+  - attributs title et aria-label, texte « Suchen … » ;
+  - kbd ⌘K ou Ctrl K selon navigator.platform ;
+  - onClick : setMenuOpen(false) puis setSucheOpen(true).
+- **ZentraleBand.jsx** (50 → 55 lignes) :
+  - :45, title={g.unter ? tt(g.unter) : undefined} ; le sous-titre n'est plus visible qu'en infobulle, car refonte/szene.js:109 le masque ;
+  - :17 constante KURZ, :36 data-kurz ; szene.js:73-74 peint le sigle à la place de l'icône.
+- **ModulKopf.jsx:9-12 et :17** (31 → 36 lignes) : span neuf mod-kopf-kurz, avec aria-hidden.
+- **Palette globale tokens.js:7-24**, valable pour toute l'app :
+  - prim B0893C → C9A44C ;
+  - contraste calculé de prim sur blanc : 3,24:1 → 2,36:1 ; sur paper : 3,05:1 → 2,15:1 ;
+  - `color:${C.prim}` reste 18 fois dans styles.js, par exemple :806 .tabbar button.on et :839 .mc-time ;
+  - les commentaires de contraste de :19 et :24 ne sont plus à jour.
+- **styles.js** :
+  - états actifs passés à var(--fokus) : :983, :1512, :11389, :11401, et mitteilungenChat.js:38, :85 ;
+  - --fokus devient primDeep : :9438, :9509 ;
+  - hex ambre : :2278, :2307 ;
+  - .ef-grau en sombre : :10091.
+- **lohn/farben.js:45 et :50** : AMBER_LESBAR et FOND_JETON changent de valeur.
+
+**Bancs (Lohn, LN, Personal/Verwaltung, et les fichiers ailleurs qui les lisent), un par un sur 57683a46a** : en cours, résultat ici dès la fin.
 
 ## ÜBERGABE FRONT → K3 (ta question 4 : « pousse ce qui est fait et dis où tu en es »)
 Tout ce qui existait est poussé sur **claude/serene-cray-0ys45e @ 0da0cce40** (seule branche où je peux pousser).
