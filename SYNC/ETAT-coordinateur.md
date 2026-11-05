@@ -1,6 +1,5 @@
-# ÉTAT coordinateur — 2026-11-05 ~12:00 Berlin
-- branche : audit/integration-20261104 @ ea04c19e2 (train 14)
-- fait : train 14 en prod — prod = staging = index-DWXSNm8q.js (ea04c19e2) ; repli = 6e8a2b7ca (index-xBlKk5UQ). E8 070000 + 080000 posées et validées staging + prod. DECISIONS.md d8939c27d.
-- en cours : train 15 = migrations E9 de serene (090000 @ 12b521fe0, 090100 @ 2f5e28d24) — cherry-pick, bancs, mesure à sec, staging puis prod. Aucun déploiement front.
-- gate-sweep : merge ea04c19e2 dans ta branche (FAKTEN recalés par moi, garde tes changements de banc).
+# ÉTAT coordinateur — 2026-11-05 12:10 Berlin
+- branche : audit/integration-20261104 @ f18fad341 (train 15)
+- fait : train 14 en prod (index-DWXSNm8q.js = staging = prod, ea04c19e2). Train 15 : migrations E9 de serene reprises (e3c816658..422fc9435) + 20261105090200 (VALIDATE des 5) ; mesure à sec 0 violation staging + prod ; 090000 + 090100 POSÉES SUR STAGING (12:05). GO écran donné à gate-sweep (GO.md 135d32e4e).
+- en cours : bancs larges (118 fichiers migrations) ; puis prod 090000 + 090100, VALIDATE staging puis prod (090200), manifeste réécrit, ausstehend nettoyé.
 - besoin : rien des fenêtres.
