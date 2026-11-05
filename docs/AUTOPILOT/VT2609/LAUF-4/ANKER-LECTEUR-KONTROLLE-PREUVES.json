@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-05T17:22:28.035Z",
+ "erzeugtAm": "2026-11-05T17:51:02.704Z",
  "lots": [
   "kontrolle"
  ],
  "gesten": 7535,
  "releve": 3452,
  "noms": 87,
- "citations": 783,
+ "citations": 784,
  "dossier": [
   {
    "nom": "lnb-tankbeleg",
@@ -17017,6 +17017,193 @@
    ]
   },
   {
+   "nom": "kraftstoff-erinnern",
+   "n": 7,
+   "lots": [
+    "kontrolle"
+   ],
+   "valeurs": [
+    "2× erinnert"
+   ],
+   "zustands": [],
+   "estFiche": true,
+   "fiche": {
+    "profil": "kraftstoff",
+    "funktion": "Leitstand › Belege › 🔔 Erinnern",
+    "input": "Clic « 🔔 Erinnern » (affiche le compteur « X× erinnert » si déjà relancé). Porte kraftstoffRepository.erinnern({belegId}) (src/modules/kraftstoff/rep…",
+    "tore": [
+     "kraftstoffRepository.erinnern"
+    ]
+   },
+   "ecrans": [
+    {
+     "schirm": "fuel",
+     "n": 7,
+     "ohneOrt": 0,
+     "art": "sicht",
+     "id": "fuel",
+     "wurzeln": [
+      "src/legacy/App.jsx#KraftstoffFuelView",
+      "src/legacy/App.jsx#WeekPicker",
+      "src/legacy/App.jsx#KraftstoffFuelView"
+     ],
+     "fichiers": [
+      "src/legacy/App.jsx",
+      "src/modules/gemeinsam/LinienIcon.jsx",
+      "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+      "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/modules/kraftstoff/components/MitAutoRecap.jsx",
+      "src/modules/gemeinsam/ModulKopf.jsx",
+      "src/modules/gemeinsam/ModulBereiche.jsx",
+      "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+      "src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx",
+      "src/modules/gemeinsam/AusgabeRueckgabe.jsx",
+      "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+      "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+      "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+      "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+      "src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
+      "src/modules/kraftstoff/components/LeitstandBericht.jsx",
+      "src/components/ZahlFeld.jsx",
+      "src/components/LeseFehler.jsx",
+      "src/modules/kraftstoff/components/DateiLink.jsx",
+      "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+      "src/modules/gemeinsam/ModulNavigation.jsx",
+      "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+      "src/modules/audit/components/NachfassMarke.jsx",
+      "src/modules/kraftstoff/components/TransaktionsChat.jsx",
+      "src/components/DateiVorschau.jsx",
+      "src/components/PdfSeiten.jsx"
+     ],
+     "ancres": [
+      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
+      "datei-vorschau-ersatz@src/components/DateiVorschau.jsx:144",
+      "datei-vorschau-laden@src/components/DateiVorschau.jsx:125",
+      "datei-vorschau-neuer-tab@src/components/DateiVorschau.jsx:121",
+      "datei-vorschau-teilen@src/components/DateiVorschau.jsx:116",
+      "einsatzleiter-plan-semaine-naviguer@src/legacy/App.jsx:3409",
+      "fuel@src/legacy/App.jsx:15039",
+      "kf-belegdifferenzen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193",
+      "kraftstoff-abweichungen@src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:25",
+      "kraftstoff-belegverlust-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:326[prop]",
+      "kraftstoff-buchung-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:343[prop]",
+      "kraftstoff-pruefung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandBelege.jsx:392[prop]",
+      "kraftstoff-rueckzahlung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282[prop]",
+      "kraftstoff-tankbeleg-papierkorb@src/modules/kraftstoff/components/LeitstandBelege.jsx:506[prop]",
+      "kraftstoff.anfrage-in-arbeit@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:304",
+      "kraftstoff.anfrage.ablehnen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:536",
+      "kraftstoff.anfrage.annehmen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:533",
+      "kraftstoff.anfrage.fahrer-hinweis.grund@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:585",
+      "kraftstoff.anfrage.fahrer-hinweis@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:519",
+      "kraftstoff.anfrage.kein-fahrzeug.hinweis@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:539",
+      "kraftstoff.anfrage.kein-fahrzeug@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:335",
+      "kraftstoff.anfrage.mission@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:362",
+      "kraftstoff.anfrage.nachfassen-verweigert@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:514",
+      "kraftstoff.anfrage.nachfassen-zone@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:497",
+      "kraftstoff.anfrage.nachfassen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:501",
+      "kraftstoff.anfrage.nachgefasst@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:498[prop]",
+      "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:393",
+      "kraftstoff.anfrage.unterkunft-pruefung.geprueft@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:399",
+      "kraftstoff.anfrage.unterkunft-pruefung.wahl@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:572",
+      "kraftstoff.anfrage.unterkunft-pruefung@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:375",
+      "kraftstoff.anfrage@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:283",
+      "kraftstoff.anfragen.unterkunft-hinweise@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:765",
+      "kraftstoff.auszahlung-ohne-beleg-ruhend@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:120",
+      "kraftstoff.beleg-erinnern@src/modules/kraftstoff/components/LeitstandBelege.jsx:353",
+      "kraftstoff.beleg-pruefung@src/modules/kraftstoff/components/LeitstandBelege.jsx:110",
+      "kraftstoff.beleg-uebernehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:197",
+      "kraftstoff.beleg@src/modules/kraftstoff/components/LeitstandBelege.jsx:279",
+      "kraftstoff.belege-phase@src/modules/kraftstoff/components/LeitstandBelege.jsx:463",
+      "kraftstoff.doppelbeleg-signal@src/modules/kraftstoff/components/LeitstandBelege.jsx:66",
+      "kraftstoff.doppelbelege@src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:70",
+      "kraftstoff.leitstand@src/legacy/App.jsx:15045",
+      "kraftstoff.navi-zeile@src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx:78",
+      "kraftstoff.prognose-vorab@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:782",
+      "kraftstoff.reiter-anfragen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:138",
+      "kraftstoff.reiter-ausgabe-rueckgabe@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:137",
+      "kraftstoff.reiter-belege@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:140",
+      "kraftstoff.reiter-einstellungen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:152",
+      "kraftstoff.reiter-navigation@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:149",
+      "kraftstoff.reiter-rueck@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:145",
+      "kraftstoff.reiter-verbrauch@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:147",
+      "kraftstoff.salden@src/modules/kraftstoff/components/LeitstandBelege.jsx:565",
+      "kraftstoff.saldo@src/modules/kraftstoff/components/LeitstandBelege.jsx:570",
+      "kraftstoff.schicht-schon-freigegeben@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:335",
+      "kraftstoff.verbrauch-alarm@src/modules/kraftstoff/components/VerbrauchWoche.jsx:242",
+      "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:47",
+      "kraftstoff.verbrauch-schwelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:90",
+      "kraftstoff.verbrauch-tabelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:160",
+      "kraftstoff.verbrauch-ueber@src/modules/kraftstoff/components/VerbrauchWoche.jsx:189",
+      "kraftstoff.verbrauch-woche-wahl@src/modules/kraftstoff/components/VerbrauchWoche.jsx:145",
+      "kraftstoff.verbrauch-zeile@src/modules/kraftstoff/components/VerbrauchWoche.jsx:176",
+      "kraftstoff.verbrauch@src/modules/kraftstoff/components/VerbrauchWoche.jsx:140",
+      "pdf-seiten-fehler@src/components/PdfSeiten.jsx:45",
+      "pdf-seiten-laedt@src/components/PdfSeiten.jsx:44",
+      "pdf-seiten@src/components/PdfSeiten.jsx:47"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "geste": "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle",
+     "tag": "2026-11-26",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+    },
+    {
+     "geste": "2026-11-26|qm|falscher-akteur|kraftstoffRepository.erinnern#kontrolle",
+     "tag": "2026-11-26",
+     "lot": "kontrolle",
+     "profil": "qm",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+    },
+    {
+     "geste": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
+     "tag": "2026-11-26",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+    },
+    {
+     "geste": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
+     "tag": "2026-11-26",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+    },
+    {
+     "geste": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
+     "tag": "2026-11-26",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)",
+     "wert": "2× erinnert"
+    },
+    {
+     "geste": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle",
+     "tag": "2026-12-03",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+    },
+    {
+     "geste": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.erinnern#kontrolle",
+     "tag": "2026-12-04",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+    }
+   ]
+  },
+  {
    "nom": "kraftstoff-lohnabzug-vorschlagen",
    "n": 7,
    "lots": [
@@ -31232,182 +31419,6 @@
      "profil": "einsatzleiter",
      "schirm": "plan",
      "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    }
-   ]
-  },
-  {
-   "nom": "kraftstoff-erinnern",
-   "n": 6,
-   "lots": [
-    "kontrolle"
-   ],
-   "valeurs": [],
-   "zustands": [],
-   "estFiche": true,
-   "fiche": {
-    "profil": "kraftstoff",
-    "funktion": "Leitstand › Belege › 🔔 Erinnern",
-    "input": "Clic « 🔔 Erinnern » (affiche le compteur « X× erinnert » si déjà relancé). Porte kraftstoffRepository.erinnern({belegId}) (src/modules/kraftstoff/rep…",
-    "tore": [
-     "kraftstoffRepository.erinnern"
-    ]
-   },
-   "ecrans": [
-    {
-     "schirm": "fuel",
-     "n": 6,
-     "ohneOrt": 0,
-     "art": "sicht",
-     "id": "fuel",
-     "wurzeln": [
-      "src/legacy/App.jsx#KraftstoffFuelView",
-      "src/legacy/App.jsx#WeekPicker",
-      "src/legacy/App.jsx#KraftstoffFuelView"
-     ],
-     "fichiers": [
-      "src/legacy/App.jsx",
-      "src/modules/gemeinsam/LinienIcon.jsx",
-      "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-      "src/modules/gemeinsam/JosanWahl.jsx",
-      "src/modules/kraftstoff/components/MitAutoRecap.jsx",
-      "src/modules/gemeinsam/ModulKopf.jsx",
-      "src/modules/gemeinsam/ModulBereiche.jsx",
-      "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-      "src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx",
-      "src/modules/gemeinsam/AusgabeRueckgabe.jsx",
-      "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
-      "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
-      "src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
-      "src/modules/kraftstoff/components/LeitstandBericht.jsx",
-      "src/components/ZahlFeld.jsx",
-      "src/components/LeseFehler.jsx",
-      "src/modules/kraftstoff/components/DateiLink.jsx",
-      "src/modules/kraftstoff/components/RevisionKnopf.jsx",
-      "src/modules/gemeinsam/ModulNavigation.jsx",
-      "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
-      "src/modules/audit/components/NachfassMarke.jsx",
-      "src/modules/kraftstoff/components/TransaktionsChat.jsx",
-      "src/components/DateiVorschau.jsx",
-      "src/components/PdfSeiten.jsx"
-     ],
-     "ancres": [
-      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
-      "datei-vorschau-ersatz@src/components/DateiVorschau.jsx:144",
-      "datei-vorschau-laden@src/components/DateiVorschau.jsx:125",
-      "datei-vorschau-neuer-tab@src/components/DateiVorschau.jsx:121",
-      "datei-vorschau-teilen@src/components/DateiVorschau.jsx:116",
-      "einsatzleiter-plan-semaine-naviguer@src/legacy/App.jsx:3409",
-      "fuel@src/legacy/App.jsx:15039",
-      "kf-belegdifferenzen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193",
-      "kraftstoff-abweichungen@src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:25",
-      "kraftstoff-belegverlust-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:326[prop]",
-      "kraftstoff-buchung-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:343[prop]",
-      "kraftstoff-pruefung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandBelege.jsx:392[prop]",
-      "kraftstoff-rueckzahlung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282[prop]",
-      "kraftstoff-tankbeleg-papierkorb@src/modules/kraftstoff/components/LeitstandBelege.jsx:506[prop]",
-      "kraftstoff.anfrage-in-arbeit@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:304",
-      "kraftstoff.anfrage.ablehnen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:536",
-      "kraftstoff.anfrage.annehmen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:533",
-      "kraftstoff.anfrage.fahrer-hinweis.grund@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:585",
-      "kraftstoff.anfrage.fahrer-hinweis@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:519",
-      "kraftstoff.anfrage.kein-fahrzeug.hinweis@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:539",
-      "kraftstoff.anfrage.kein-fahrzeug@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:335",
-      "kraftstoff.anfrage.mission@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:362",
-      "kraftstoff.anfrage.nachfassen-verweigert@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:514",
-      "kraftstoff.anfrage.nachfassen-zone@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:497",
-      "kraftstoff.anfrage.nachfassen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:501",
-      "kraftstoff.anfrage.nachgefasst@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:498[prop]",
-      "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:393",
-      "kraftstoff.anfrage.unterkunft-pruefung.geprueft@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:399",
-      "kraftstoff.anfrage.unterkunft-pruefung.wahl@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:572",
-      "kraftstoff.anfrage.unterkunft-pruefung@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:375",
-      "kraftstoff.anfrage@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:283",
-      "kraftstoff.anfragen.unterkunft-hinweise@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:765",
-      "kraftstoff.auszahlung-ohne-beleg-ruhend@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:120",
-      "kraftstoff.beleg-erinnern@src/modules/kraftstoff/components/LeitstandBelege.jsx:353",
-      "kraftstoff.beleg-pruefung@src/modules/kraftstoff/components/LeitstandBelege.jsx:110",
-      "kraftstoff.beleg-uebernehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:197",
-      "kraftstoff.beleg@src/modules/kraftstoff/components/LeitstandBelege.jsx:279",
-      "kraftstoff.belege-phase@src/modules/kraftstoff/components/LeitstandBelege.jsx:463",
-      "kraftstoff.doppelbeleg-signal@src/modules/kraftstoff/components/LeitstandBelege.jsx:66",
-      "kraftstoff.doppelbelege@src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:70",
-      "kraftstoff.leitstand@src/legacy/App.jsx:15045",
-      "kraftstoff.navi-zeile@src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx:78",
-      "kraftstoff.prognose-vorab@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:782",
-      "kraftstoff.reiter-anfragen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:138",
-      "kraftstoff.reiter-ausgabe-rueckgabe@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:137",
-      "kraftstoff.reiter-belege@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:140",
-      "kraftstoff.reiter-einstellungen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:152",
-      "kraftstoff.reiter-navigation@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:149",
-      "kraftstoff.reiter-rueck@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:145",
-      "kraftstoff.reiter-verbrauch@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:147",
-      "kraftstoff.salden@src/modules/kraftstoff/components/LeitstandBelege.jsx:565",
-      "kraftstoff.saldo@src/modules/kraftstoff/components/LeitstandBelege.jsx:570",
-      "kraftstoff.schicht-schon-freigegeben@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:335",
-      "kraftstoff.verbrauch-alarm@src/modules/kraftstoff/components/VerbrauchWoche.jsx:242",
-      "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:47",
-      "kraftstoff.verbrauch-schwelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:90",
-      "kraftstoff.verbrauch-tabelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:160",
-      "kraftstoff.verbrauch-ueber@src/modules/kraftstoff/components/VerbrauchWoche.jsx:189",
-      "kraftstoff.verbrauch-woche-wahl@src/modules/kraftstoff/components/VerbrauchWoche.jsx:145",
-      "kraftstoff.verbrauch-zeile@src/modules/kraftstoff/components/VerbrauchWoche.jsx:176",
-      "kraftstoff.verbrauch@src/modules/kraftstoff/components/VerbrauchWoche.jsx:140",
-      "pdf-seiten-fehler@src/components/PdfSeiten.jsx:45",
-      "pdf-seiten-laedt@src/components/PdfSeiten.jsx:44",
-      "pdf-seiten@src/components/PdfSeiten.jsx:47"
-     ]
-    }
-   ],
-   "citations": [
-    {
-     "geste": "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
-    },
-    {
-     "geste": "2026-11-26|qm|falscher-akteur|kraftstoffRepository.erinnern#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "qm",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
-    },
-    {
-     "geste": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
-    },
-    {
-     "geste": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
-    },
-    {
-     "geste": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle",
-     "tag": "2026-12-03",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
-    },
-    {
-     "geste": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.erinnern#kontrolle",
-     "tag": "2026-12-04",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
     }
    ]
   },
