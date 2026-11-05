@@ -75,7 +75,7 @@ export default function BestaetigungsStand({ week, statusMap = null, anfangsFilt
   };
 
   return (
-    <section className="sec" data-anker={anker}>
+    <section className="sec rf-komm rf-komm-best" data-anker={anker}>
       <div className="sec-h">
         <span className="sec-n">{secIkone("✓")}</span>
         <span className="sec-t">{tt("Stand der ganzen Woche")}</span>

@@ -128,7 +128,7 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
   //  n°467 ④). Elle se pose une seule fois, au-dessus des deux états, en
   //  `display:contents` : aucune boîte produite, la mise en page ne bouge pas.
   return (
-    <div className="jt-tor" data-anker="msgs">
+    <div className="jt-tor rf-komm rf-komm-msgs" data-anker="msgs">
       {aktiv
         ? <DispoFaden key={aktiv.id} faden={aktiv} data={data} me={me} tt={tt} toast={toast}
             drole={drole} schreibRechte={schreibRechte} nurLesen={nurLesen}
