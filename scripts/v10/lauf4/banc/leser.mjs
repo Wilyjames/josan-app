@@ -55,7 +55,7 @@ import { rentabilitaetJeBaustelle } from "../../../../src/modules/statistik/logi
 import { MEM } from "../../../../src/lib/storage.js";
 import { stammdatenLesenNorm, maVon, baustelleName } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { lohnMonat, bueroMonatJeMitarbeiter } from "../../../../src/__tests__/vt2609/welt/messung.js";
-import { DROLE_VON_PROFIL } from "./akteure.mjs";
+import { DROLE_VON_PROFIL, maAusKonto } from "./akteure.mjs";
 import { einsatzFinden, wocheVon } from "./aufrufer.mjs";
 import { schirmRendern, ankerFinden, sichtbar, zeilenMit } from "./schirme.mjs";
 import { wertGleich, alsZahl } from "../vergleich.mjs";
@@ -376,7 +376,7 @@ Object.assign(LESER, {
     // cela le lecteur prenait l'homme de l'eingabe ou de l'acteur, et la cloche
     // de M14 se cherchait chez un autre (Stundenzettel de novembre, 16.12).
     const ausKonto = l.profil === "mitarbeiter" && /^p-vt2609-(m\d+)$/i.exec(String(l.konto || ""));
-    const who = l.profil === "mitarbeiter" ? { art: "ma", id: ausKonto ? ausKonto[1].toLowerCase() : z.maId }
+    const who = l.profil === "mitarbeiter" ? { art: "ma", id: ausKonto ? ausKonto[1].toLowerCase() : (z.maId || (maAusKonto(l.konto) || {}).id) }
       : { art: "dispo", drole: DROLE_VON_PROFIL[l.profil] || l.profil };
     const liste = await notificationsRepository.list(who);
     return zeileSuchen(liste, l.wert ?? l.zustand, (n) => ({

@@ -333,6 +333,61 @@ async function zweiteSortie(k, s, name) {
   if (zwei !== 2 * einmal) return r(name, FAIL, s.text, `code ${s.code} : deux sorties, ${zwei} ligne(s) « ${aktion} » au lieu de ${2 * einmal}`, mesure);
   return r(name, PASS, s.text, `code ${s.code} : deux sorties réelles, chacune sa ligne « ${aktion} » (${zwei})`, mesure);
 }
+// ------------------------------------------------------------
+//  05.11.2026 · GO coordinateur 05.11.2026 15:10 — UNE CLOCHE PAR PIÈCE
+//  (`glocke[].einmalJeStueck`, lohnRepository.nachweisErzeugt).
+//
+//  Décision : le MÊME Stundenzettel ne sonne pas une seconde fois ; la cloche
+//  est dédoublonnée sur l'identité de la pièce (id déterministe
+//  `nachweis-erzeugt:<mois|homme|bereich>`, et `meldungUnveraendert` rend
+//  l'avis d'origine). Le juge mesure les deux moitiés :
+//    · la première pièce : l'avis déclaré part, et il arrive à sa cloche ;
+//    · la même pièce regénérée sur le monde d'après : AUCUN avis neuf.
+//  Quand la pièce était déjà remise avant le geste, le geste EST la
+//  regénération : aucun avis neuf, et la cloche de la pièce est toujours là.
+// ------------------------------------------------------------
+const anVon = (an) => {
+  const m = /^(ma|dispo):(.+)$/.exec(String(an || ""));
+  return !m ? null : m[1] === "ma" ? { art: "ma", id: m[2] } : { art: "dispo", drole: m[2] };
+};
+async function glockeJeStueck(k, s, jeStueck) {
+  const typen = new Set(jeStueck.map((g) => String(g.typ || "")));
+  const neu = neueMeldungen(k.vor, k.nach);
+  const mesure = { avis: neu.map((n) => ({ id: n.id, an: n.an, typ: n.typ, ...(n.wieder ? { wieder: true } : {}) })) };
+  const fremd = neu.filter((n) => !typen.has(String(n.typ || "")));
+  if (fremd.length) return r("NOTIFICATION", FAIL, s.text, `un avis non déclaré part : ${fremd.map((n) => `${n.typ} → ${n.an}`).join(", ")}`, mesure);
+  const seine = neu.filter((n) => typen.has(String(n.typ || "")));
+  if (!seine.length) {
+    // la pièce était déjà remise : sa cloche doit être là, inchangée
+    const vorIds = new Set((k.vor.meldungen || []).filter(Boolean).map((n) => n.id));
+    const da = (k.nach.meldungen || []).filter((n) => n && typen.has(String(n.typ || "")) && vorIds.has(n.id));
+    mesure.vorhanden = da.map((n) => n.id);
+    return da.length
+      ? r("NOTIFICATION", PASS, s.text, `pièce regénérée à l'identique : aucun avis neuf, la cloche de la pièce est déjà là (${da.map((n) => n.id).join(", ")}) — une cloche par pièce (GO coordinateur 05.11.2026 15:10)`, mesure)
+      : r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti, et aucune cloche de la pièce n'est au monde", mesure);
+  }
+  if (seine.some((n) => n.wieder)) return r("NOTIFICATION", FAIL, s.text, `la cloche de la pièce sonne de nouveau : ${seine.filter((n) => n.wieder).map((n) => n.id).join(", ")}`, mesure);
+  // la première pièce : l'avis arrive à la cloche de son destinataire
+  const pas = [];
+  for (const n of seine) {
+    const who = anVon(n.an);
+    const liste = who ? await notificationsRepository.list(who) : [];
+    if (!liste.some((x) => x && x.id === n.id)) pas.push(n.an);
+  }
+  if (pas.length) return r("NOTIFICATION", FAIL, s.text, `l'avis de la pièce n'arrive pas à la cloche de ${pas.join(", ")}`, mesure);
+  // la même pièce, regénérée sur le monde d'après : aucun avis neuf
+  await zustandSetzen(k.nach);
+  const h = await alsSitzung(k.akteur, async () => {
+    const x = await rufenRoh(k.tor, { ...k.built, args: kopieDerArgumente(k.built.args) }, { ohneVorlauf: true });
+    await ruhe(); return x; });
+  const nach2 = await zustandNehmen();
+  await zustandSetzen(k.nach);
+  const neu2 = neueMeldungen(k.nach, nach2);
+  mesure.regeneriert = { ergebnis: h.ergebnis, motif: h.motif || null, avis: neu2.map((n) => ({ id: n.id, an: n.an, typ: n.typ, ...(n.wieder ? { wieder: true } : {}) })) };
+  if (h.ergebnis !== "ok") return r("NOTIFICATION", FAIL, s.text, `la pièce regénérée est refusée (${h.motif})`, mesure);
+  if (neu2.length) return r("NOTIFICATION", FAIL, s.text, `la pièce regénérée à l'identique sonne de nouveau : ${neu2.map((n) => `${n.typ} → ${n.an}`).join(", ")}`, mesure);
+  return r("NOTIFICATION", PASS, s.text, `avis « ${seine[0].typ} » à ${[...new Set(seine.map((n) => n.an))].join(", ")} ; la même pièce regénérée ne sonne pas une seconde fois (GO coordinateur 05.11.2026 15:10)`, mesure);
+}
 function ohneWirkung(k) {
   if (k.haupt.ergebnis !== "ok") return null;
   const ab = abweichung(k.vor, k.nach, { mitMeldungen: false });
@@ -981,6 +1036,13 @@ export const PRUEFER = {
     const s = standVon(k, "NOTIFICATION");
     const refuse = refusAbgelehnt(k);
     if (refuse) return r("NOTIFICATION", NS, s.text, refuse);
+    // 05.11.2026 · GO coordinateur 05.11.2026 15:10 — UNE CLOCHE PAR PIÈCE.
+    // Une fiche qui déclare `glocke[].einmalJeStueck` dit que l'avis est
+    // l'effet même de la porte (elle ne tient aucun état : `ohneWirkung`, qui
+    // ne regarde pas la cloche, la disait « sans effet » et le contrôle restait
+    // BLOCKED) et que la MÊME pièce ne sonne qu'une fois. Le juge le mesure.
+    const jeStueck = [].concat((FAKTEN[k.torName] || {}).glocke || []).filter((g) => g && g.einmalJeStueck);
+    if (jeStueck.length && !s.code && k.haupt.ergebnis === "ok") return glockeJeStueck(k, s, jeStueck);
     const rien = s.code === "N0" ? null : ohneWirkung(k);
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
