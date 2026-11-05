@@ -10,132 +10,34 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 357,
+    "spielbar": 374,
     "ausgeschlossen": 225,
-    "fehlerhaft": 294,
+    "fehlerhaft": 277,
     "ursachen": {
       "aucune recette": 199,
-      "essai interdit sans ancre": 91,
       "basis fautif": 7,
-      "WRONG ACTOR sans basis": 7
+      "WRONG ACTOR sans basis": 7,
+      "essai interdit sans ancre": 73
     }
   },
   "gespielt": 782,
   "summe": {
-    "FAIL": 199,
-    "PASS": 427,
-    "NICHT_SPIELBAR": 129,
+    "PASS": 485,
+    "NICHT_SPIELBAR": 117,
+    "FAIL": 153,
     "MONDE": 27
   },
   "dauer": {
-    "aufbau_ms": 54,
-    "gesten_ms": 92279,
-    "gesamt_ms": 92332
+    "aufbau_ms": 48,
+    "gesten_ms": 71927,
+    "gesamt_ms": 71975
   },
   "klassen": {
-    "FAIL": 199,
-    "NICHT_SPIELBAR": 129,
+    "NICHT_SPIELBAR": 117,
+    "FAIL": 153,
     "MONDE": 27
   },
   "ecarts": [
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
     {
       "id": "2026-11-28|mitarbeiter|fg-problem-melden|B06#v3",
       "tor": "dispoNachricht.senden",
@@ -615,9 +517,9 @@
     {
       "id": "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
       "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rechte-Matrix : bereich und rolle fehlen"
     },
     {
       "id": "2026-11-28|lohn|funktion|U-BK-04#v3",
@@ -678,9 +580,9 @@
     {
       "id": "2026-11-28|gf|funktion|chefin-schreibrechte#v3",
       "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rechte-Matrix : bereich und rolle fehlen"
     },
     {
       "id": "2026-11-28|lnb|funktion|lnp-r7#v3",
@@ -799,7 +701,7 @@
       "tor": "chatRepository.bloeckeVerschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (212 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, bestaetigungen_umbenannt, mitarbeiter_entfernt, ausgabe_offen_nach_austritt))"
+      "zitat": "relecture en échec : verlauf (215 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, bestaetigungen_umbenannt, mitarbeiter_entfernt, ausgabe_offen_nach_austritt))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
@@ -834,14 +736,14 @@
       "tor": "datencenterRepository.einstellungenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (216 ligne(s) au journal, aucune ne porte « dokument_geaendert » (états vus : dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, bestaetigungen_umbenannt))"
+      "zitat": "relecture en échec : verlauf (219 ligne(s) au journal, aucune ne porte « dokument_geaendert » (états vus : dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, bestaetigungen_umbenannt))"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterRepository.ablegenViele#kontrolle",
       "tor": "dokumentregisterRepository.ablegenViele",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (220 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben))"
+      "zitat": "relecture en échec : verlauf (223 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben))"
     },
     {
       "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M06-B02-0600#v3",
@@ -869,14 +771,14 @@
       "tor": "dispoNachrichtenRepository.gelesen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (230 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, dokumentregister_saat, zugriff_verweigert, dokumentregister_angelegt, dokument_zugeordnet, dokument_archiviert))"
+      "zitat": "relecture en échec : verlauf (233 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, dokumentregister_saat, zugriff_verweigert, dokumentregister_angelegt, dokument_zugeordnet, dokument_archiviert))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.senden#kontrolle",
       "tor": "dispoNachrichtenRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (51 ligne(s) au cloche, aucune ne porte « dispo_nachricht » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (50 ligne(s) au cloche, aucune ne porte « dispo_nachricht » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
@@ -1163,7 +1065,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[3].wurzel : \"dok-gtjuo6c\" → \"dok-84rsmtm\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[3].wurzel : \"dok-8rke7ct\" → \"dok-enirjv2\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
@@ -1198,7 +1100,7 @@
       "tor": "sonderfallNamenRepository.umhaengen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (283 ligne(s) au journal, aucune ne porte « lohn_sonderfaelle_umbenannt » (états vus : ln_prioritaet_gesetzt, zugriff_verweigert, ln_kw_dokumentarisch_geschlossen, ln_erwartung_bestaetigt, ln_ausnahme_gesetzt, ln_neu_zugeordnet))"
+      "zitat": "relecture en échec : verlauf (286 ligne(s) au journal, aucune ne porte « lohn_sonderfaelle_umbenannt » (états vus : ln_prioritaet_gesetzt, zugriff_verweigert, ln_kw_dokumentarisch_geschlossen, ln_erwartung_bestaetigt, ln_ausnahme_gesetzt, ln_neu_zugeordnet))"
     },
     {
       "id": "2026-11-28|mitarbeiter|passage|materialRepository.rueckgabeEinreichen#kontrolle",
@@ -1366,7 +1268,7 @@
       "tor": "dossierRepository.abgleichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (309 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : machbarkeit_variante_gespeichert, zugriff_verweigert, akten_register_gesetzt, stellungnahme_status_geaendert, stellungnahme_erstellt, bewertungsregeln_geaendert))"
+      "zitat": "relecture en échec : verlauf (312 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : machbarkeit_variante_gespeichert, zugriff_verweigert, akten_register_gesetzt, stellungnahme_status_geaendert, stellungnahme_erstellt, bewertungsregeln_geaendert))"
     },
     {
       "id": "2026-11-28|master|ohne-grund|dossierRepository.aufschieben#kontrolle",
@@ -1499,14 +1401,7 @@
       "tor": "zeitbefundNamenRepository.umhaengen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (344 ligne(s) au journal, aucune ne porte « zeitbefunde_umbenannt » (états vus : zugriff_verweigert, zuordnung_angelegt, zahlung_erfasst, freigegeben, belegt, angelegt))"
-    },
-    {
-      "id": "2026-11-28|master|rechte-entzug|akte|lnb#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "relecture en échec : verlauf (347 ligne(s) au journal, aucune ne porte « zeitbefunde_umbenannt » (états vus : zugriff_verweigert, zuordnung_angelegt, zahlung_erfasst, freigegeben, belegt, angelegt))"
     },
     {
       "id": "2026-11-28|lnb|recht-entzogen|aktenRepository.konsolidieren#kontrolle",
@@ -1516,165 +1411,18 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-11-28|master|rechte-rueckgabe|akte|lnb#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|master|rechte-entzug|erloes_zuordnung|statistiker#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.entfernen#kontrolle",
-      "tor": "erloesSchichtRepository.entfernen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.zuordnen#kontrolle",
-      "tor": "erloesSchichtRepository.zuordnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Erlös-Zuordnung (Rechnung → Schicht)“ nicht schreiben », obtenu « Rechnung RE-VT2609-9001 steht nicht im Rechnungsausgang. »"
-    },
-    {
-      "id": "2026-11-28|master|rechte-rueckgabe|erloes_zuordnung|statistiker#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.bewertungHinzufuegen#kontrolle",
-      "tor": "notationRepository.bewertungHinzufuegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.bewertungLoeschen#kontrolle",
-      "tor": "notationRepository.bewertungLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.ereignisEntscheiden#kontrolle",
-      "tor": "notationRepository.ereignisEntscheiden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben », obtenu « Vorschlag nicht gefunden »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.regelnSpeichern#kontrolle",
-      "tor": "notationRepository.regelnSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.regelnZuruecksetzen#kontrolle",
-      "tor": "notationRepository.regelnZuruecksetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.schuldEntscheiden#kontrolle",
-      "tor": "notationRepository.schuldEntscheiden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeAntworten#kontrolle",
-      "tor": "notationRepository.stellungnahmeAntworten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeLoeschen#kontrolle",
-      "tor": "notationRepository.stellungnahmeLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeSpeichern#kontrolle",
-      "tor": "notationRepository.stellungnahmeSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeStatus#kontrolle",
-      "tor": "notationRepository.stellungnahmeStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|master|rechte-rueckgabe|notation|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.planKonfliktWahlSetzen#kontrolle",
-      "tor": "planungRepository.planKonfliktWahlSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.praesenzSetzen#kontrolle",
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "l'oracle attend « refus », le banc obtient « still »"
     },
     {
       "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.praesenzVerlassen#kontrolle",
       "tor": "planungRepository.praesenzVerlassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.vormerkenWeek#kontrolle",
-      "tor": "planungRepository.vormerkenWeek",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeIndex#kontrolle",
-      "tor": "planungRepository.writeIndex",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "l'oracle attend « refus », le banc obtient « still »"
     },
     {
       "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeWeek#kontrolle",
@@ -1691,76 +1439,6 @@
       "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|baremRepository.wechseln#kontrolle",
-      "tor": "baremRepository.wechseln",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.adresseGeaendert#kontrolle",
-      "tor": "distanzRepository.adresseGeaendert",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.entfernenWo#kontrolle",
-      "tor": "distanzRepository.entfernenWo",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzen#kontrolle",
-      "tor": "distanzRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzenViele#kontrolle",
-      "tor": "distanzRepository.setzenViele",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antworten#kontrolle",
-      "tor": "faelleRepository.antworten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antwortZuruecknehmen#kontrolle",
-      "tor": "faelleRepository.antwortZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.entfernenWo#kontrolle",
-      "tor": "faelleRepository.entfernenWo",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|master|rechte-rueckgabe|plan|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
       "id": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.punktGeprueft#kontrolle",
       "tor": "aktenRepository.punktGeprueft",
       "verdict": "FAIL",
@@ -1772,77 +1450,7 @@
       "tor": "aktenRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.aendern#kontrolle",
-      "tor": "projekteRepository.aendern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.anlegen#kontrolle",
-      "tor": "projekteRepository.anlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.katalogSetzen#kontrolle",
-      "tor": "projekteRepository.katalogSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.loeschen#kontrolle",
-      "tor": "projekteRepository.loeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragErfassen#kontrolle",
-      "tor": "projekteRepository.nachtragErfassen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragStatus#kontrolle",
-      "tor": "projekteRepository.nachtragStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Unbekannter Status »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteAnnehmen#kontrolle",
-      "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Variante nicht gefunden »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle",
-      "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteVerwerfen#kontrolle",
-      "tor": "projekteRepository.varianteVerwerfen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Variante nicht gefunden »"
-    },
-    {
-      "id": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (projektmanager) »"
     },
     {
       "id": "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3",
@@ -1891,7 +1499,7 @@
       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (370 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, nachtrag_erfasst))"
+      "zitat": "relecture en échec : verlauf (390 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, akten_register_gesetzt))"
     },
     {
       "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -2108,7 +1716,7 @@
       "tor": "erloesSchichtRepository.entfernen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (378 ligne(s) au journal, aucune ne porte « erloes_schicht_entfernt » (états vus : entscheidung_wieder_geoeffnet, entscheidung_aufschub_zurueckgenommen, entscheidung_abgelehnt, bericht_geloescht, zugriff_verweigert, fahrzeug_ereignis_geloescht))"
+      "zitat": "relecture en échec : verlauf (398 ligne(s) au journal, aucune ne porte « erloes_schicht_entfernt » (états vus : entscheidung_wieder_geoeffnet, entscheidung_aufschub_zurueckgenommen, entscheidung_abgelehnt, bericht_geloescht, zugriff_verweigert, fahrzeug_ereignis_geloescht))"
     },
     {
       "id": "2026-11-28|lnb|ohne-grund|lnManagementRepository.ablehnen#kontrolle",
@@ -2129,21 +1737,7 @@
       "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (392 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert))"
-    },
-    {
-      "id": "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle",
-      "tor": "notationRepository.bewertungLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Ohne Begründung kann kein Notenpunkt zurückgenommen werden », obtenu « Bewertung nicht gefunden »"
-    },
-    {
-      "id": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
-      "tor": "notationRepository.bewertungLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bewertung nicht gefunden"
+      "zitat": "relecture en échec : verlauf (412 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert))"
     },
     {
       "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
@@ -2227,7 +1821,7 @@
       "tor": "unterkunftRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (408 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen, ln_ausnahme_zurueckgenommen)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (430 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, stellungnahme_geloescht, bewertungsregeln_zurueckgesetzt, bewertung_geloescht, ln_kw_wieder_geoeffnet)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|ohne-grund|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
@@ -2241,7 +1835,7 @@
       "tor": "unterkunftZuordnungRepository.wiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (409 ligne(s) au journal, aucune ne porte « zuordnung_wieder_geoeffnet » (états vus : zahlung_geloescht, geloescht, zugriff_verweigert, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_zuordnung_wieder_geoeffnet » (états vus : gelesen, ungelesen)) ; glocke (120 ligne(s) au cloche, aucune ne porte « unterkunft_zuordnung_wieder_geoeffnet » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (431 ligne(s) au journal, aucune ne porte « zuordnung_wieder_geoeffnet » (états vus : zahlung_geloescht, geloescht, zugriff_verweigert, stellungnahme_geloescht, bewertungsregeln_zurueckgesetzt, bewertung_geloescht)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_zuordnung_wieder_geoeffnet » (états vus : gelesen, ungelesen)) ; glocke (122 ligne(s) au cloche, aucune ne porte « unterkunft_zuordnung_wieder_geoeffnet » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.dispoSenden#kontrolle",
@@ -2556,12 +2150,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 173,
+    "A": 141,
     "B": 0,
     "C": 0,
-    "K": 26,
+    "K": 12,
     "I": 0,
     "M": 27,
-    "OFFEN": 650
+    "OFFEN": 696
   }
 }

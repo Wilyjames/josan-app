@@ -10,44 +10,37 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 458,
+    "spielbar": 491,
     "ausgeschlossen": 262,
-    "fehlerhaft": 313,
+    "fehlerhaft": 280,
     "ursachen": {
-      "essai interdit sans ancre": 93,
       "aucune recette": 211,
       "basis fautif": 9,
       "WRONG ACTOR sans basis": 9,
+      "essai interdit sans ancre": 59,
       "gabarit sans valeurs": 1
     }
   },
   "gespielt": 950,
   "summe": {
-    "PASS": 538,
-    "FAIL": 222,
-    "NICHT_SPIELBAR": 163,
+    "PASS": 567,
+    "NICHT_SPIELBAR": 151,
+    "FAIL": 205,
     "MONDE": 25,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 104,
-    "gesten_ms": 50029,
-    "gesamt_ms": 50133
+    "aufbau_ms": 101,
+    "gesten_ms": 46478,
+    "gesamt_ms": 46579
   },
   "klassen": {
-    "FAIL": 222,
-    "NICHT_SPIELBAR": 163,
+    "NICHT_SPIELBAR": 151,
+    "FAIL": 205,
     "MONDE": 25,
     "FEHLER": 2
   },
   "ecarts": [
-    {
-      "id": "2026-11-26|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
     {
       "id": "2026-11-26|mitarbeiter|fg-problem-melden|B06#v3",
       "tor": "dispoNachricht.senden",
@@ -1397,7 +1390,7 @@
       "tor": "baustellenQrRepository.baustellenQrErzeugen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:material.audit[7].nachher.token : \"…rb2c\" → \"…j9rx\" ; state:material.baustellenQr.vt2609-b03 karlsruhe.token : \"5upqqcrb2c\" → \"hqma9zj9rx\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:material.audit[7].nachher.token : \"…nka5\" → \"…qk3n\" ; state:material.baustellenQr.vt2609-b03 karlsruhe.token : \"rcfje7nka5\" → \"d2ewe6qk3n\")"
     },
     {
       "id": "2026-11-26|material|ohne-grund|materialRepository.bewegungBuchen#kontrolle",
@@ -1680,55 +1673,6 @@
       "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht — eine Abwesenheit ohne Grund ist kein Befund »"
     },
     {
-      "id": "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle",
-      "tor": "anschlaegeRepository.aendern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle",
-      "tor": "anschlaegeRepository.erstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle",
-      "tor": "anschlaegeRepository.loeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.migriereVomLegacy#kontrolle",
-      "tor": "anschlaegeRepository.migriereVomLegacy",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
       "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.bearbeiten#kontrolle",
       "tor": "bueroRepository.bearbeiten",
       "verdict": "NICHT_SPIELBAR",
@@ -1736,53 +1680,11 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la ligne Büro de m01 du 26.11, rendue par eintragen>"
     },
     {
-      "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.eintragen#kontrolle",
-      "tor": "bueroRepository.eintragen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »"
-    },
-    {
-      "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.konditionEntfernen#kontrolle",
-      "tor": "bueroRepository.konditionEntfernen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »"
-    },
-    {
-      "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.konditionSetzen#kontrolle",
-      "tor": "bueroRepository.konditionSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »"
-    },
-    {
       "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.loeschen#kontrolle",
       "tor": "bueroRepository.loeschen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une ligne Büro de m05 du 26.11, rendue par eintragen>"
-    },
-    {
-      "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatOeffnen#kontrolle",
-      "tor": "bueroRepository.monatOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatPruefen#kontrolle",
-      "tor": "bueroRepository.monatPruefen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »"
-    },
-    {
-      "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatSchliessen#kontrolle",
-      "tor": "bueroRepository.monatSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.pruefen#kontrolle",
@@ -1804,111 +1706,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la ligne Büro de m05 du 26.11, jetée par loeschen>"
-    },
-    {
-      "id": "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.korrigieren#kontrolle",
-      "tor": "entscheidungRepository.korrigieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.vorschlagen#kontrolle",
-      "tor": "entscheidungRepository.vorschlagen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|master|rechte-entzug|lohn_export|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|lohn|recht-entzogen|lohnExportRepository.hinterlegen#kontrolle",
-      "tor": "lohnExportRepository.hinterlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|master|rechte-rueckgabe|lohn_export|lohn#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|master|rechte-entzug|sakra|teamleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
-      "tor": "kanalRepository.alsGelesen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
-      "tor": "kanalRepository.pinnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.senden#kontrolle",
-      "tor": "kanalRepository.senden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-26|master|rechte-rueckgabe|sakra|teamleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.loeschen#kontrolle",
-      "tor": "anschlaegeRepository.loeschen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de l'Aushang rendu par erstellen>"
-    },
-    {
-      "id": "2026-11-26|gf|veraltet|anschlaegeRepository.loeschen#kontrolle",
-      "tor": "anschlaegeRepository.loeschen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de l'Aushang rendu par erstellen>"
     },
     {
       "id": "2026-11-26|verwaltung|ohne-grund|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
@@ -1978,7 +1775,7 @@
       "tor": "chatRepository.lesungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (459 ligne(s) au journal, aucune ne porte « lesung_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht))"
+      "zitat": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « lesung_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, notenvorschlag_erstellt))"
     },
     {
       "id": "2026-11-26|mitarbeiter|ohne-grund|chatRepository.nachrichtZuruecknehmen#kontrolle",
@@ -2013,7 +1810,7 @@
       "tor": "faelleRepository.antwortZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (459 ligne(s) au journal, aucune ne porte « fall_antwort_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht))"
+      "zitat": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « fall_antwort_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, notenvorschlag_erstellt))"
     },
     {
       "id": "2026-11-26|master|ohne-grund|faelleRepository.entfernenWo#kontrolle",
@@ -2027,7 +1824,7 @@
       "tor": "faelleRepository.entfernenWo",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (460 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert, sakra_nachricht))"
+      "zitat": "relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert, notenvorschlag_erstellt))"
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
@@ -2041,21 +1838,21 @@
       "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (470 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
       "tor": "fahrgemeinschaftenRepository.stornoKaskade",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen)) ; glocke (71 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (470 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen)) ; glocke (71 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-26|verwaltung|passage|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
       "tor": "fuhrparkRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « fahrzeug_zuordnungen_beendet » (états vus : zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht))"
+      "zitat": "relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « fahrzeug_zuordnungen_beendet » (états vus : zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht))"
     },
     {
       "id": "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -2146,7 +1943,7 @@
       "tor": "kraftstoffRepository.tuevAbweisen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « anfrage_tuev_abgelehnt » (états vus : ziel_geloescht, bericht_geloescht, zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen)) ; glocke (2 ligne(s) au cloche, aucune ne porte « fahrzeug_tuev » (états vus : gelesen))"
+      "zitat": "relecture en échec : verlauf (474 ligne(s) au journal, aucune ne porte « anfrage_tuev_abgelehnt » (états vus : ziel_geloescht, bericht_geloescht, zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen)) ; glocke (2 ligne(s) au cloche, aucune ne porte « fahrzeug_tuev » (états vus : gelesen))"
     },
     {
       "id": "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle",
@@ -2286,7 +2083,7 @@
       "tor": "materialRepository.bewegungLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen, buero_monat_geoeffnet, azk_korrektur_zurueckgenommen))"
+      "zitat": "relecture en échec : verlauf (495 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen, buero_monat_geoeffnet, azk_korrektur_zurueckgenommen))"
     },
     {
       "id": "2026-11-26|material|ohne-grund|materialRepository.bewegungMengeKorrigieren#kontrolle",
@@ -2335,7 +2132,7 @@
       "tor": "materialRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (490 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen, buero_monat_geoeffnet, azk_korrektur_zurueckgenommen)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (498 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen, buero_monat_geoeffnet, azk_korrektur_zurueckgenommen)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
@@ -2377,7 +2174,7 @@
       "tor": "notificationsRepository.zurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen))"
+      "zitat": "relecture en échec : verlauf (451 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen))"
     },
     {
       "id": "2026-11-26|gf|veraltet|notificationsRepository.zurueckziehen#kontrolle",
@@ -2391,7 +2188,7 @@
       "tor": "notificationsRepository.zurueckziehenAlle",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen))"
+      "zitat": "relecture en échec : verlauf (451 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, lohn_sonderfall_aufgehoben, lohn_freigabe_zurueckgenommen))"
     },
     {
       "id": "2026-11-26|gf|veraltet|notificationsRepository.zurueckziehenAlle#kontrolle",
@@ -2440,7 +2237,7 @@
       "tor": "verwaltungRepository.personalakteTrennen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (454 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, dokument_geloescht, wirtschaftregeln_zurueckgesetzt, eigene_kosten_geloescht, entscheidung_korrigiert, puenktlichkeit_storniert))"
+      "zitat": "relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, dokument_geloescht, wirtschaftregeln_zurueckgesetzt, eigene_kosten_geloescht, entscheidung_korrigiert, puenktlichkeit_storniert))"
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle",
@@ -2510,7 +2307,7 @@
       "tor": "rechnungRepository.vorschlagWiederherstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : ablehnung_aufgehoben, zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, psa_bestellung_geloescht))"
+      "zitat": "relecture en échec : verlauf (473 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : ablehnung_aufgehoben, zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, psa_bestellung_geloescht))"
     },
     {
       "id": "2026-11-26|lohn|passage|bueroRepository.wiederherstellen#kontrolle",
@@ -2958,12 +2755,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 204,
+    "A": 188,
     "B": 0,
     "C": 0,
-    "K": 18,
+    "K": 17,
     "I": 2,
     "M": 25,
-    "OFFEN": 784
+    "OFFEN": 801
   }
 }
