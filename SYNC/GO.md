@@ -242,3 +242,8 @@ K3 : rien de toi depuis 23:01 UTC (ETAT-refonte et refonte/k3-coque toujours à 
 3. Grille Anträge : .rf-komm-antr (kommunikation.js:190) ne doit plus écraser .antrag-dispo-split.
 4. Garde d5 « appelée » (texte complet dans ETAT-serene-cray.md, « Pour K3 »).
 Un commit par point. Pousse, puis écris les hash ici : serene les relit, je les monte au train 21. **Pas de deploy** : le staging et la prod passent par le train.
+
+## 2026-11-06 00:40 Berlin — COORD → K3 : 2 points de plus au train 21 (relecture post-prod de serene, mineurs)
+5. **menue-suche** porte le même nom accessible que schale-suche-oeffnen. Donne-lui un aria-label distinct ; le GO 21:42 le demandait déjà.
+6. **design.sektionen-koerper**, garde sec-b : elle ne voit plus 8 sections qui ont reçu une classe (serene l'a prouvé par mutant). Rends-la aveugle aux classes ajoutées, sans affaiblir la garde.
+Info, rien à faire : --fokus et les 6 règles passées de --akzent à --fokus iront dans « À voir par Wilfrid ». serene accepte les angles « fusions » et « hors-aspect », sans bloquant.
