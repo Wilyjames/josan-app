@@ -1,0 +1,35 @@
+/* JETONS DE LA MAISON — identiques à src/styles/tokens.js + DESIGN-PREMIUM.md (clair / sombre). Rien de neuf. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/inter-latin.woff2') format('woff2')}
+/* ============================================================
+   JETONS DER MAISON — identisch zu src/styles/tokens.js + Block P0 (hell/dunkel).
+   Nichts Neues : dieselben Werte, dieselben Namen.
+   ============================================================ */
+:root{
+ --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --fs-3xs:9px;--fs-xxs:10px;--fs-xs:11px;--fs-sm:12px;--fs-md:13px;--fs-lg:15px;--fs-xl:17px;--fs-2xl:19px;--fs-3xl:22px;--fs-4xl:26px;--fs-5xl:30px;
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+ --r-s:10px;--r-knopf:13px;--r-m:14px;--r-l:20px;--r-voll:999px;--tap:44px;
+ --navy:linear-gradient(135deg,#101722 0%,#1B2740 60%,#233350 100%);
+ --navy-flach:#13233A;--shell:#0C1826;--shell3:#1B324E;
+ --nacht-creme:#EFE6CE;--nacht-elfenbein:#F6F0E0;--nacht-gold:#C9A55C;--nacht-dunst:#B9C2D0;
+ --coque-tinte:#FFFFFF;--coque-tinte-2:#9AA0A8;--coque-titel:#D4BC85;
+ --bordeaux:#7F1D1D;
+ --tr-fix:120ms cubic-bezier(.2,.7,.3,1);--tr:170ms cubic-bezier(.2,.7,.3,1);
+}
+.frame{
+ --grund:#FAF8F4;--flaeche:#FFFFFF;--flaeche-hoch:#FFFFFF;--flaeche-tief:#F1ECE2;
+ --tinte:#1A2738;--tx-body:#45505F;--tx-muted:#5F656F;
+ --linie:#EAE5DB;--linie-weich:#F1ECE2;--linie-stark:#E2D9C8;
+ --akzent:#B0893C;--akzent-weich:#F4EBD6;--akzent-tx:#6F5926;--akzent-tinte:#221A08;--fokus:#B0893C;
+ --st-ok:#376E44;--st-ok-fl:#EAF2EB;--st-warn:#8A5119;--st-warn-fl:#F8EFE3;--st-gefahr:#A2332F;--st-gefahr-fl:#F7E9E7;--st-info:#3C6598;--st-info-fl:#E7EEF6;--st-neutral:#5F656F;--st-neutral-fl:#F1ECE2;--st-voll-tx:#FFFFFF;
+ --sh-1:0 1px 2px rgba(26,39,56,.05);--sh-2:0 1px 2px rgba(26,39,56,.04),0 8px 24px rgba(26,39,56,.07);--sh-3:0 2px 6px rgba(26,39,56,.05),0 24px 56px rgba(26,39,56,.14);
+ --szene-rand:rgba(201,165,92,.30);
+}
+.frame[data-theme=dark]{
+ --grund:#141922;--flaeche:#1B222D;--flaeche-hoch:#232C39;--flaeche-tief:#161C26;
+ --tinte:#E4EAF2;--tx-body:#A4AFBE;--tx-muted:#9AA4B2;
+ --linie:#28323F;--linie-weich:#242E3B;--linie-stark:#3A4656;
+ --akzent:#D4BC85;--akzent-weich:#26221A;--akzent-tx:#D4BC85;--akzent-tinte:#221A08;--fokus:#D4BC85;
+ --st-ok:#8FD19E;--st-ok-fl:#16261A;--st-warn:#D9A05B;--st-warn-fl:#2E2213;--st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;--st-info:#9CC0EA;--st-info-fl:#16212E;--st-neutral:#9AA4B2;--st-neutral-fl:#232D3A;--st-voll-tx:#141922;
+ --sh-1:0 1px 2px rgba(0,0,0,.28);--sh-2:0 1px 2px rgba(0,0,0,.30),0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);--sh-3:0 2px 6px rgba(0,0,0,.35),0 24px 52px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.06);
+ --szene-rand:rgba(201,165,92,.42);

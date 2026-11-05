@@ -1,0 +1,23 @@
+/* SOCLE DES CADRES — les tailles de cadre et les réglages de base, communs à toutes les maquettes v3.
+   bureau 1440×900 · tablet 1024×768 · telefon 390×844. Ne pas modifier : les rendus et le banc les lisent. */
+*{box-sizing:border-box}
+body{margin:0;background:#2a2a2a;font-family:var(--jf);color:#ddd;padding:24px}
+h2.lab{font:600 13px/1.4 var(--jf);color:#bbb;margin:28px 0 8px;letter-spacing:.02em}
+.frame{position:relative;overflow:hidden;background:var(--grund);color:var(--tinte);font-family:var(--jf);font-size:var(--fs-md);line-height:1.45;-webkit-font-smoothing:antialiased;border-radius:4px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.frame.bureau{width:1440px;height:900px}
+.frame.bureau.breit{width:1920px;height:1080px}
+.frame.tablet{width:1024px;height:768px}
+.frame.telefon{width:390px;height:844px;display:flex;flex-direction:column}
+.frame b{font-weight:600}
+.frame button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.k{width:15px;height:15px}
+.ic.g{width:22px;height:22px}
+.num{font-variant-numeric:tabular-nums}
+/* LE COCKPIT INCURVÉ (Wortlaut 489, figé : « ça ne doit plus changer ») — bords assombris par une ombre intérieure,
+   reflet d'un pixel à l'arête haute, coin de dalle 22 px. Bureau et tablette seulement ; jamais au téléphone. */
+.frame.bureau,.frame.tablet{--kurve-rand:rgba(26,39,56,.18);--kurve-licht:rgba(255,255,255,.65);--kurve-tiefe:140px;--kurve-rund:22px;border-radius:var(--kurve-rund)}
+.frame.bureau[data-theme=dark],.frame.tablet[data-theme=dark]{--kurve-rand:rgba(0,0,0,.55);--kurve-licht:rgba(255,255,255,.07)}
+.frame.bureau::after,.frame.tablet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;border-radius:var(--kurve-rund);box-shadow:inset 0 1px 0 var(--kurve-licht),inset 0 0 var(--kurve-tiefe) calc(var(--kurve-tiefe) / -5) var(--kurve-rand)}
+/* La colonne du menu est éclairée par le haut et s'assombrit vers le bas (montant de cabine) : poser sur la barre latérale `.leiste` (position:relative). */
+.frame.bureau .leiste::after,.frame.tablet .leiste::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 70px 90px -80px rgba(255,255,255,.09),inset 0 -90px 120px -110px rgba(0,0,0,.6)}
