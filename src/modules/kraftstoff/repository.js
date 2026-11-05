@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -1631,7 +1631,7 @@ const kv = {
    *  33,50 €). L'Aufrechnung éventuelle est un fait acquis : elle ne bouge
    *  pas, c'est le versement qui suit le nouveau montant. Le Tankbeleg déjà
    *  CONTRÔLÉ ferme la porte — son écart est verbucht, on ne le rejoue pas. */
-  async freigabeKorrigieren({ anfrageId, betragNeu, grund, bearbeiter, rolle, schreibRechte = null }) {
+  async freigabeKorrigieren({ anfrageId, betragNeu, grund, bearbeiter, rolle, schreibRechte = null, stand = null }) {
     const rf = revisionRechtFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
@@ -1675,7 +1675,7 @@ const kv = {
     const alt = a.betragFreigegeben == null ? null : rund2(a.betragFreigegeben);
     // Ne pas journaliser un no-op (durchfuehrung/repository.js). Le même
     // montant re-signé n'est pas une décision : rien n'est écrit, rien ne sonne.
-    if (alt != null && rund2(betrag - alt) === 0) return a;
+    if (alt != null && rund2(betrag - alt) === 0) return a; if (stand != null && String(stand) !== freigabeStand(a)) throw new Error(`Kollision: ${FUELREQ_KEY} — die Freigabe wurde inzwischen geändert (gelesen ${stand}, jetzt ${freigabeStand(a)}). Bitte neu laden und erneut korrigieren.`); // 05.11.2026 · LOT 10 (Drehbuch 02.12 cas-sitzung-b) : garde CAS — une lecture périmée est refusée, collision nommée, rien n'est écrasé ; APRÈS le no-op (le double clic déjà écrit reste un no-op) ; sans `stand`, l'ancien comportement
     const monat = monatDerAnfrage(a);
     await monatsTor(monat);
     // L'Aufrechnung passée reste : `betrag_freigegeben − versé` la porte.
