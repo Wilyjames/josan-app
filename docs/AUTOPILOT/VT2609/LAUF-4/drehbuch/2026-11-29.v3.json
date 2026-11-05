@@ -8169,7 +8169,7 @@
     "funktionen": [
      "100 SI",
      "150 SA",
-     "200 ARB",
+     "200 HELFER",
      "300 SAS",
      "325 BÜP",
      "175 SA W"
@@ -8181,7 +8181,7 @@
     "werte": [
      {
       "was": "Funktionen de M10",
-      "wert": "100 SI · 150 SA · 175 SA W · 200 ARB · 300 SAS · 325 BÜP"
+      "wert": "100 SI · 150 SA · 175 SA W · 200 HELFER · 300 SAS · 325 BÜP"
      }
     ]
    },
@@ -18556,7 +18556,7 @@
     "werte": [
      {
       "was": "Funktionen de M10",
-      "wert": "100 SI · 150 SA · 200 ARB · 300 SAS · 325 BÜP"
+      "wert": "100 SI · 150 SA · 200 HELFER · 300 SAS · 325 BÜP"
      }
     ]
    },
