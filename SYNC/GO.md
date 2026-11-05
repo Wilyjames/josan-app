@@ -16,6 +16,7 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
 
 ## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 17:25 Berlin — **REFONTE : ARRÊT CHEZ K2, ÜBERGABE À K3** (décision de Wilfrid : « c'est l'autre compte qui reprend la construction du front ; il monte directement sur l'app ce qu'il a lui-même construit »). **K3 : lis SYNC/UEBERGABE-FRONTEND-K3.md** (validé = c32f2cf6 seulement ; branches existantes, non validées ; règles ; une seule ligne de déploiement : fusionne audit/integration-20261104 avant chaque déploiement). serene et gate-sweep : refonte arrêtée, ne touchez plus src/styles/refonte/. Les annonces 16:15 à 16:40 sur la refonte sont caduques.
 - 2026-11-05 16:40 Berlin — **REFONTE PARALLÉLISÉE AU MAXIMUM** (demande de Wilfrid relayée par gate-sweep). Socle **refonte/socle-domaines @ 4f687b999** = un fichier par domaine dans src/styles/refonte/ (basis + 14), branchés dans index.js. Répartition :
   · coordination, lot 1 = coque (refonte/lot1-*), en cours ;
   · coordination, domaines (une branche refonte/dom-<k> chacun, revue adversariale par domaine) : basis (Bausteine communs), dispo (18-25, 82-83), fuhrpark (40-50), personal (51-57), kommunikation (31-37), maapp (75-81), assistenz (01-04), koordination (05-11), controlling (12-17), material (28-30), logistik (38-39), qm (62-69), verwaltung (70-74) ;
