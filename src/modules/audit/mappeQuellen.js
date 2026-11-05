@@ -28,7 +28,8 @@
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
 import { isoDay, dayDate } from "../../lib/dates.js";
-import { blockDays, weekEinsaetze } from "../../lib/woche.js";
+import { blockDays, weekEinsaetze, zusatzNormalisieren } from "../../lib/woche.js";
+import { qualifikationenFuerProbe, einweisungenFuerProbe } from "../../lib/audit/quellen.js";
 import { MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 import { nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
 import { lnTagGedeckt } from "../ln/dossier.js";
@@ -112,8 +113,14 @@ function tageDerBaustelle(weeks, aNummer, stichtag, planSchluessel = []) {
       const d = dayDate(w.monday, x.tag);
       const tag = d ? isoDay(d) : null;
       if (!tag || (stichtag && tag > stichtag)) continue;
+      const blk = (w.blocks || [])[x.block] || {};
+      const jour = Array.isArray(blk.days) ? blk.days[x.tag] : null;
+      const z = jour ? zusatzNormalisieren(jour.z) : null;
       out.push({ weekTag: w.tag, bi: x.block, d: x.tag, tag, titel: txt(x.name), planLn: !!x.ln,
-        schichten: einsaetze.filter((e) => e.block === x.block && e.tag === x.tag) });
+        schichten: einsaetze.filter((e) => e.block === x.block && e.tag === x.tag),
+        // AUD-D15-009 (05.11.2026) : l'Einweisung du Zusatz et le matériel du jour, lus sur le plan
+        einweisungStatus: z && z.einweisung ? z.einweisung.status : undefined,
+        mat: (blk.mat || []).filter((m) => m && txt(m.name) && +(m.tag ?? 0) === x.tag).length });
     }
   }
   return out;
@@ -125,7 +132,7 @@ const anteil = (n, m, wort) => `${n} von ${m} ${wort}`;
  *  forme de `befunde` (code → stand, `code_hinweis`), rien pour un maillon
  *  dont la source manque. */
 export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnState = null, durchfuehrung = null,
-  elkontrolle = null, nks = null, stichtag = null } = {}) {
+  elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
   const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag, planSchluessel);
@@ -185,6 +192,82 @@ export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnSt
       : offen.length ? `${out.abweichungen_kurz} — ${anteil(offen.length, eigene.length, "Abweichungen offen")}`
         : anteil(eigene.length, eigene.length, "Abweichungen abgeschlossen");
   }
+  Object.assign(out, kettenBefunde({ tage, qualis, jetzt }));
+  return out;
+}
+
+// ============================================================
+//  05.11.2026 · Business-Audit, lot E2 — AUD-D15-009 (les sources).
+//  « Gültige Befähigung … · nicht gemessen », « Unterweisung erteilt … ·
+//  nicht gemessen », « PSA … · nicht gemessen », « Sicherungsmaterial
+//  zugeordnet · nicht gemessen » : la Mappe ne branchait pas les sources que
+//  l'app tient déjà. Elle les lit maintenant, sur les jours PASSÉS du chantier,
+//  avec les règles qui jugent déjà la même question ailleurs (Audit-Probe de
+//  l'Akte, lib/audit/quellen.js) — jamais une seconde règle :
+//    · qualifikation — l'équipe des Schichten passées (nom + fonction) contre
+//      `state:qualis`, par le registre des obligations (qualifikationenFuerProbe,
+//      à la date des prestations). Un manque connu → fehlt ; tout couvert →
+//      vorhanden ; un inconnu (personne sans réponse, « à vérifier ») → reste
+//      « nicht gemessen ».
+//    · unterweisung — le Zusatz de chaque jour (einweisungenFuerProbe) : une
+//      preuve rattachée par jour → vorhanden ; un jour SANS preuve connue →
+//      fehlt ; un jour sans Zusatz est un inconnu, jamais un manque.
+//    · material — le matériel inscrit au plan pour les jours du chantier :
+//      au moins une ligne → vorhanden ; aucune sur tout le chantier → fehlt.
+//    · psa — RESTE « nicht gemessen » : l'app ne tient aucune remise de PSA
+//      quittancée par personne (le module PSA & Kleidung gère articles et
+//      commandes). Le maillon se renseigne à la main, comme avant.
+//  Banc : src/__tests__/audit-e2/aud-d15-009-mappe-quellen.test.js
+// ============================================================
+function kettenBefunde({ tage = [], qualis = null, jetzt = null } = {}) {
+  const out = {};
+  if (!Array.isArray(tage) || !tage.length) return out;
+  const tageIso = tage.map((t) => t.tag).filter(Boolean).sort();
+
+  if (Array.isArray(qualis) && tageIso.length) {
+    const team = new Map();
+    for (const t of tage) for (const e of t.schichten || []) {
+      const name = txt(e && e.name); if (!name) continue;
+      const k = namensSchluessel(name) + "|" + txt(e.funktion);
+      if (!team.has(k)) team.set(k, { name, funktion: txt(e.funktion) });
+    }
+    if (team.size) {
+      const moment = jetzt instanceof Date ? jetzt : new Date();
+      const r = qualifikationenFuerProbe({ team: [...team.values()], qualis,
+        zeitraum: { von: tageIso[0], bis: tageIso[tageIso.length - 1] }, jetzt: moment });
+      if (Array.isArray(r)) {
+        const personen = new Set([...team.values()].map((p) => p.name));
+        const ohne = new Set(r.filter((x) => x.gueltigAmTag === false).map((x) => x.personId));
+        const unbekannt = r.some((x) => x.dokumentId == null || x.gueltigAmTag == null);
+        if (ohne.size) {
+          out.qualifikation = MAILLON_STAND.FEHLT;
+          out.qualifikation_hinweis = anteil(ohne.size, personen.size, "Personen ohne gültige Befähigung zum Tag der Leistung");
+        } else if (!unbekannt) {
+          out.qualifikation = MAILLON_STAND.DA;
+          out.qualifikation_hinweis = r.length ? anteil(personen.size, personen.size, "Personen mit gültiger Befähigung")
+            : "Für die eingesetzten Funktionen ist keine Befähigung gefordert";
+        }
+      }
+    }
+  }
+
+  const einw = einweisungenFuerProbe({ tage: tage.map((t) => ({ sid: `${t.weekTag}|${t.bi}|${t.d}`, einweisungStatus: t.einweisungStatus })) });
+  if (Array.isArray(einw)) {
+    const ohne = einw.filter((x) => x.nachweisId === null);
+    const mit = einw.filter((x) => typeof x.nachweisId === "string");
+    if (ohne.length) {
+      out.unterweisung = MAILLON_STAND.FEHLT;
+      out.unterweisung_hinweis = anteil(ohne.length, einw.length, "Tagen ohne Nachweis der Einweisung");
+    } else if (mit.length === einw.length) {
+      out.unterweisung = MAILLON_STAND.DA;
+      out.unterweisung_hinweis = anteil(mit.length, einw.length, "Tagen mit Nachweis der Einweisung");
+    }
+  }
+
+  const mitMat = tage.filter((t) => t.mat > 0).length;
+  out.material = mitMat ? MAILLON_STAND.DA : MAILLON_STAND.FEHLT;
+  out.material_hinweis = mitMat ? anteil(mitMat, tage.length, "Tagen mit zugeordnetem Material")
+    : "Kein Sicherungsmaterial im Plan zugeordnet";
   return out;
 }
 
@@ -208,6 +291,9 @@ export async function mappeQuellenLaden() {
   const { DURCH_KEY } = await import("../durchfuehrung/logic.js");
   const { KONTROLLE_KEY } = await import("../durchfuehrung/kontrolle.js");
   const { NK_KEY } = await import("../../lib/audit/nichtkonformitaeten.js");
+  const { QUALIS_KEY } = await import("../verwaltung/repository.js");   // AUD-D15-009 (05.11.2026) : la Befähigung
+  const { frischGelesen } = await import("../../lib/storage.js");
+  const { qualisAusLesung } = await import("../../lib/qualisStand.js");
   const sicher = async (fn) => { try { return await fn(); } catch { return null; } };
   // AUD-D15-009 (04.11.2026) — LA MAPPE S'OUVRAIT EN 8,5 s (34 requêtes) : les
   // semaines se lisaient UNE PAR UNE (`for … await readWeek`), et les quatre
@@ -228,10 +314,11 @@ export async function mappeQuellenLaden() {
     await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
     return out.filter(Boolean);
   });
-  const [weeks, lnState, durchfuehrung, elkontrolle, nks] = await Promise.all([
+  const [weeks, lnState, durchfuehrung, elkontrolle, nks, qualis] = await Promise.all([
     wochenLaden,
     sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
     sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
+    sicher(async () => qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY))),
   ]);
-  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null };
+  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null, qualis };
 }
