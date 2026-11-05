@@ -1441,9 +1441,43 @@ const OHNE_MAGAZIN = Object.freeze({
   konto: "le registre des comptes d'accès vit dans l'authentification, hors du magasin",
 });
 
+// ------------------------------------------------------------
+//  UNE LECTURE PEUT DEMANDER « CONTIENT » (05.11.2026)
+// ------------------------------------------------------------
+//  Depuis 5f2fea02f et 950e11863, 87 lectures du Drehbuch (26.11 → 02.12)
+//  relisent la CARTE du jour (`wochenplan.karte`), qui porte l'heure ET la
+//  pastille, la fonction et le nom ; la plage horaire s'y écrit donc
+//  `{ "enthaelt": "06:00-18:00" }`, la forme que le joueur d'écran connaît
+//  déjà (ecran/seite.mjs, `wertPasst`). Le banc comparait cet objet en
+//  entier à la chaîne lue (`wertGleich` → JSON) et le découpait en
+//  « [object Object] » dans `zeileSuchen` : mesuré sur 26.11 et 28.11, 31
+//  gestes PASS avant ces commits devenaient 30 FAIL et 1 MONDE. Le soll
+//  `enthaelt` se lit maintenant comme son texte, et la valeur lue n'a qu'à
+//  le CONTENIR.
+// ------------------------------------------------------------
+/** Le soll d'une lecture : `{ text, enthaelt }` ; `enthaelt` dit « contient ». */
+export function sollLesen(wert) {
+  if (wert && typeof wert === "object" && !Array.isArray(wert) && Object.prototype.hasOwnProperty.call(wert, "enthaelt"))
+    return { text: wert.enthaelt == null ? null : String(wert.enthaelt), enthaelt: true };
+  return { text: wert, enthaelt: false };
+}
+
+/** La valeur lue répond-elle au soll ? Égalité (au centime pour l'argent), ou « contient ». */
+export function wertTrifft(gelesen, soll) {
+  if (soll == null) return true;
+  const s = sollLesen(soll);
+  if (!s.enthaelt) return wertGleich(gelesen, soll);
+  if (s.text == null || gelesen == null) return false;
+  return fold(String(gelesen)).includes(fold(s.text));
+}
+
 /** Relit une entrée de `lesen`. Rend la ligne de preuve du lecteur. */
 export async function lesenPruefen(l, ctx) {
   const out = { profil: l.profil, schirm: l.schirm, anker: l.anker, soll: { wert: l.wert ?? null, zustand: l.zustand ?? null } };
+  // `{ enthaelt }` : les lecteurs et le balisage cherchent déjà par morceaux
+  // ou par sous-chaîne ; ils reçoivent le TEXTE, la preuve garde le soll écrit.
+  const soll = sollLesen(l.wert);
+  if (soll.enthaelt) l = { ...l, wert: soll.text };
   const leser = leserVon(l.schirm);
   // UNE LECTURE QUE LE GESTE NE CHIFFRE PAS N'EST PAS UNE VALEUR À JUGER.
   // 12.10.2026 : sur les 337 lectures du 26.11 que le banc ne savait pas
@@ -1478,13 +1512,14 @@ export async function lesenPruefen(l, ctx) {
   out.gelesen = { wert: g.wert ?? null, zustand: g.zustand ? g.zustand.label : null };
   const zahl = alsZahl(l.wert) !== null;
   const wertOk = l.wert == null || wertGleich(g.wert, l.wert)
+    || (soll.enthaelt && wertTrifft(g.wert, { enthaelt: l.wert }))
     || (!zahl && textPasst(l.wert, { ...g, zustand: g.zustand }));
   const zustandOk = zustandGleich(l.zustand, g.zustand);
   out.quelle = "lecteur";
   out.balisage = await balisagePruefen(l, g, zielVon(l, ctx));
   out.ok = wertOk && zustandOk && (!out.balisage.gerendert || out.balisage.ok);
   if (!out.ok) {
-    out.motif = !wertOk ? `valeur lue ${JSON.stringify(g.wert)}, attendue ${JSON.stringify(l.wert)}`
+    out.motif = !wertOk ? `valeur lue ${JSON.stringify(g.wert)}, attendue ${JSON.stringify(soll.enthaelt ? { enthaelt: l.wert } : l.wert)}`
       : !zustandOk ? `statut lu « ${out.gelesen.zustand} », attendu « ${l.zustand} »`
       : `balisage : ${out.balisage.motif}`;
   }
