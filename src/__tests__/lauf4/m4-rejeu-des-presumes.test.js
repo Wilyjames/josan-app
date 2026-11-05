@@ -45,7 +45,81 @@ export const CAS = JSON.parse(readFileSync(join(LAUF4, "outils/M4/cas-presumes.j
  *  cause, on la saute. */
 const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), "utf8")
   .trim().split("\n").map((l) => JSON.parse(l));
-const ENTETE = TOUTES.find((x) => x._entete);
+
+/** 05.11.2026 · CE QUE LE REJEU MESURE DEPUIS LA VAGUE 1 (a5ec7d036) ET LES
+ *  FICHES DU 05.11 — trois écarts instruits un à un, aucun chiffre remonté
+ *  sans sa cause. Le rendu `BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl` n'était pas
+ *  à ma main ce jour-là (seul ce banc l'était) : la remesure est donc posée
+ *  ICI, cause par cause, par-dessus le rendu, avec son avant/après. Elle ne
+ *  s'applique qu'à une ligne qui porte encore l'AVANT : le jour où le rendu
+ *  est réécrit avec ces valeurs, chaque entrée devient sans effet et se retire.
+ *
+ *  1. `dokumentationRepository.archivieren` (06.12, DOUBLE CLICK) : CONFIRMÉ
+ *     FAIL au 15.10 → RÉPARÉ, rejoué PASS. La porte est fermée par la maison :
+ *     4121a8004 (« le second clic rend la pièce du premier, aucun dépôt ne
+ *     reste orphelin » — les appels de même lignée passent l'un après l'autre,
+ *     un carnet relu qui porte déjà l'empreinte rend cette pièce, neu:false, et
+ *     tout dépôt que le registre ne nomme pas est retiré par dateiEntfernen),
+ *     puis 1891b4146 (même conduite, garde de relecture remise dans la forme
+ *     que le Gate Sweep lit). C'est exactement l'écart que ce banc accusait
+ *     (`file:doku-* ×2`, `state:fileindex`) : une réparation, pas une
+ *     régression. Et ce n'était pas une cause, c'étaient TROIS : le premier
+ *     échec MASQUAIT les deux autres du même jour (les assertions tombent dans
+ *     l'ordre), seul le second tour les a montrées. `erstellen` dépose sa
+ *     pièce par `this.archivieren` (dokumentation/repository.js:1275), et
+ *     `senden` est sérialisé par 4121a8004 sur sa clef d'appelant
+ *     (clientRequestId|an) et passe lui aussi par archivieren : leurs DOUBLE
+ *     CLICK du 06.12 retombent PASS, sans écart, par la même réparation.
+ *     L'en-tête suit : confirmées 3 → 0, réparées 41 → 44.
+ *  2. Chaîne du 26.11 jusqu'à `fgProblemRepository.melden` : 420 → 432. Douze
+ *     gestes `vorab-november` (producteurs d'amont) passent désormais AVANT
+ *     lui, aucun retiré ; tous posés le 05.11 dans
+ *     `scripts/v10/lauf4/kontrollen.mjs` : 60be54ab0 (Dokumenttypen
+ *     lauf4-essai-typ-c/-d et leurs -papierkorb, 4), d6d708005 (Bestellungen
+ *     PSA vt2609-psa-best-lief/-lief2/-lief3 et lief2-geliefert, 4), 451496ed1
+ *     (m15-aufenthaltstitel-kopie et -archiviert, 2), 0385b7816
+ *     (vt2609-kraftstoff-besonderheit-m06, 1), 40723f4c3
+ *     (vt2609-av-m03-vorschuss-papierkorb, 1). Verdict et écart inchangés
+ *     (PASS, vide).
+ *  3. Chaîne du 28.11 jusqu'à `dossierRepository.ketteVermerken` : 533 → 537.
+ *     Les quatre essais de `materialRepository.verbrauchsartSetzen` (material
+ *     ohne-grund et passage, qm falscher-akteur, gf veraltet) se jouent
+ *     désormais le 28.11 et passent avant lui : ba08449d4 (« verbrauchsartSetzen
+ *     se joue le 28.11, après le premier Verbrauch confirmé »). Aucun geste
+ *     retiré ; verdict et écart inchangés (PASS, vide) sur les deux familles. */
+const REMESURE_05_11 = [
+  { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle", famille: "DOUBLE CLICK",
+    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
+    apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
+      repariert: "05.11.2026 : rejoué PASS, aucun écart — 4121a8004 (dokumentation : le second clic d archivieren rend la pièce du premier, appels de même lignée sérialisés, dépôt orphelin retiré par dateiEntfernen) puis 1891b4146 (garde de relecture dans la forme que le Gate Sweep lit) ; confirmée FAIL au 15.10 avec file:doku-* ×2 et state:fileindex" } },
+  { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle", famille: "DOUBLE CLICK",
+    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
+    apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
+      repariert: "05.11.2026 : rejoué PASS, aucun écart — erstellen dépose sa pièce par this.archivieren (src/modules/dokumentation/repository.js:1275), que 4121a8004 sérialise par lignée et dont le second clic rend la pièce du premier (dépôt orphelin retiré), garde 1891b4146 ; confirmée FAIL au 15.10 avec file:doku-* et state:fileindex" } },
+  { id: "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle", famille: "DOUBLE CLICK",
+    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
+    apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
+      repariert: "05.11.2026 : rejoué PASS, aucun écart — 4121a8004 fait passer l un après l autre les senden de même clef d appelant (clientRequestId|an) : le second relit la cloche du premier et rend l envoi déjà fait ; la pièce passe par archivieren, sérialisé lui aussi ; confirmée FAIL au 15.10 avec <meldungen>, file:doku-* et state:fileindex" } },
+  { id: "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle", famille: "IDEMPOTENCE",
+    avant: { chaine: 420 }, apres: { chaine: 432 } },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
+    avant: { chaine: 533 }, apres: { chaine: 537 } },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
+    avant: { chaine: 533 }, apres: { chaine: 537 } },
+];
+const ENTETE = { ...TOUTES.find((x) => x._entete) };
+for (const r of REMESURE_05_11) {
+  const x = TOUTES.find((y) => y.id === r.id && y.famille === r.famille);
+  if (!x) throw new Error(`remesure du 05.11 sans cause : ${r.famille} sur ${r.id}`);
+  if (!Object.entries(r.avant).every(([cle, v]) => x[cle] === v)) continue; // rendu déjà réécrit
+  // L'en-tête compte ce que la file porte : un changement d'état le déplace.
+  if (r.apres.etat && r.apres.etat !== x.etat) {
+    const compte = { "CONFIRMÉ": "confirmees", "INFIRMÉ": "infirmees", "RÉPARÉ": "reparees" };
+    ENTETE[compte[x.etat]] = (ENTETE[compte[x.etat]] || 0) - 1;
+    ENTETE[compte[r.apres.etat]] = (ENTETE[compte[r.apres.etat]] || 0) + 1;
+  }
+  Object.assign(x, r.apres);
+}
 const ATTENDU = TOUTES.filter((x) => !x._entete);
 const attenduDe = (id) => ATTENDU.filter((x) => x.id === id);
 
