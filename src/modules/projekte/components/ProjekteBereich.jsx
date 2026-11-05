@@ -18,7 +18,7 @@ import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../
 import { euro, prozent, stunden } from "../../../lib/format.js";
 import { FUNKTIONEN } from "../../../lib/woche.js";
 import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
-import { projekteRepository, PROJEKTE_QK } from "../repository.js";
+import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
@@ -1122,7 +1122,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
                     <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
-                </div>
+                </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}
                 {(() => {
@@ -1145,4 +1145,53 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       </section>
     </div>
   );
+}
+
+// ============================================================
+//  05.11.2026 · Business-Audit, lot E2 — AUD-D14-005 (second volet) : la
+//  MODIFICATION d'un Nachtrag tant qu'il n'est pas chez le client (erfasst,
+//  Prüfung). La règle et la trace vivent dans le repository
+//  (`nachtragAendern`, NACHTRAG_AENDERBAR) ; l'écran ne fait que proposer.
+//  En fin de fichier : ProjekteBereich.jsx est cité par numéro de ligne.
+// ============================================================
+function NachtragBearbeiten({ n, akteur, toast }) {
+  const [offen, setOffen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [f, setF] = useState(null);
+  if (!n || !NACHTRAG_AENDERBAR.includes(n.status)) return null;
+  if (!offen || !f) return (
+    <div className="kf-lt-akt no-print">
+      <button className="btn-ghost sm" data-anker="projekte.nachtrag-aendern" onClick={() => {
+        setF({ betreff: n.betreff || "", menge: n.menge ? String(n.menge) : "", einheit: n.einheit || "",
+          betrag: n.betrag != null ? String(n.betrag) : "", begruendung: n.begruendung || "" });   // ZahlFeld : la valeur en forme JavaScript (« 7.5 »)
+        setOffen(true);
+      }}>✎ {tt("Bearbeiten")}</button>
+    </div>);
+  const zahl = (v) => +String(v == null ? "" : v).replace(",", ".") || 0;
+  return (
+    <div className="fgrid no-print pj-abstand" data-anker="projekte.nachtrag-aendern-form">
+      <label className="f2">{tt("Betreff")}
+        <input className="inp" value={f.betreff} onChange={(e) => setF({ ...f, betreff: e.target.value })} /></label>
+      <label>{tt("Menge")}
+        <ZahlFeld className="inp w-menge" value={f.menge} onChange={(e) => setF({ ...f, menge: e.target.value })} /></label>
+      <label>{tt("Einheit")}
+        <input className="inp w-kurz" value={f.einheit} onChange={(e) => setF({ ...f, einheit: e.target.value })} /></label>
+      <label>{tt("Betrag €")}
+        <ZahlFeld className="inp w-betrag" geld value={f.betrag} onChange={(e) => setF({ ...f, betrag: e.target.value })} /></label>
+      <label className="f2">{tt("Begründung (kommt ins Dokument)")}
+        <input className="inp" value={f.begruendung} onChange={(e) => setF({ ...f, begruendung: e.target.value })} /></label>
+      <div className="fakt">
+        <button className="btn-ghost sm" disabled={busy} onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
+        <button className="btn-dark" disabled={busy} onClick={async () => {
+          setBusy(true);
+          try {
+            const r = await projekteRepository.nachtragAendern(n.id, { betreff: f.betreff, menge: zahl(f.menge), einheit: f.einheit,
+              betrag: zahl(f.betrag), begruendung: f.begruendung }, akteur);
+            setOffen(false);
+            toast && toast(r && r.unveraendert ? tt("Keine Änderung") : tt("Gespeichert ✓"));
+          } catch (e) { toast && toast(e.message, "err"); }
+          setBusy(false);
+        }}>{tt("Speichern")}</button>
+      </div>
+    </div>);
 }

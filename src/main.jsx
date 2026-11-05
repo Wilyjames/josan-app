@@ -9,7 +9,7 @@
 //  en ressort à l'écran est la voix de l'app et sa droiture (clause 446). Suite au pied de ce fichier : Ésaïe 49, 14-26 (clause 551).
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import "./lib/ankunft.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
+import "./lib/ankunft.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
 // LAUF 4 · M3-HARMONIE, chantier D (12.10.2026) : le badge ci-dessous posait
 // `rgba(138,81,25,.88)` en dur — exactement C.amber (styles.js), décomposé à
 // la main. `styles.js` n'a aucun effet de bord à l'import (lu : aucun
@@ -96,7 +96,7 @@ const harnisch = harnischKonto(location.search, import.meta.env.DEV);
 // ============================================================
 const App = faul(() => import("./legacy/App.jsx"));
 
-const tree = harnisch ? <App account={harnisch} welt={harnischWelt(location.search)} /> : <AuthGate />;
+startseiteBeimStart();   /* 05.11.2026 (Inhaber) : jeder Start der Seite beginnt auf der Startseite — replaceState, nie ein Neuladen (lib/startAnsicht.js) */ const tree = harnisch ? <App account={harnisch} welt={harnischWelt(location.search)} /> : <AuthGate />;
 
 // 26.10.2026 — plus de langue à demander avant le premier rendu : la maison ne parle
 // qu'allemand (la clé EST le texte), le rendu part tout de suite.
@@ -125,6 +125,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
       if (!e.data || e.data.typ !== "neue-version" || neuladungOffen) return;
       neuladungOffen = true;
       console.info("[pwa] Neue Version bereit — Neuladen nach der Eingabe", e.data.build || "");
+      vorNeuladenMerken(e.data.build);   // E5 : la pastille « App aktualisiert » au démarrage suivant (modules/pwa/updateHinweis.js)
       nachDerEingabe(() => saisieLaeuftIrgendwo(), () => window.location.reload());
     });
     const pruefen = () => reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e));
@@ -157,6 +158,14 @@ import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-ver
 // 16.10.2026 (ordre de Wilfrid) : la main qui travaille retient le
 // rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
 aktivitaetBewachen();
+// 05.11.2026 · Lot E5 — « app complète » : le retour de la mise à jour, et le
+// geste « ziehen zum Aktualisieren » de l'app installée (modules/pwa/).
+import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js";
+import { ziehenZumAktualisierenInstallieren } from "./modules/pwa/ziehenZumAktualisieren.js";
+if (typeof window !== "undefined") {
+  const e5Start = () => { updateHinweisZeigen(); ziehenZumAktualisierenInstallieren(); };
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", e5Start, { once: true }); else e5Start();
+}
 
 if (import.meta.env.PROD) installiereChunkNeuladung(); if (import.meta.env.PROD) installiereVersionswache();
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.

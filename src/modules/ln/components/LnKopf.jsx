@@ -17,12 +17,12 @@ import { tt } from "../../../i18n.js";
 // (`bilanz`, par jour) et les Boxen (`boxBilanz`). Chaque nombre dit désormais
 // ce qu'il compte : « Rückgaben zu prüfen », « Tage … komplett », « Boxen komplett ».
 
-export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuPruefen = 0, onSchritt, onAnmahnen }) {
+export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuPruefen = 0, onSchritt, onAnmahnen, laedt = false }) {   // AUD-D08-410 (05.11.2026, lot E1) : `laedt` — tant que la Dokumentenablage (LN dérivés du plan) se lit, aucun compte (mesuré : « 9 Schichten ohne LN » puis 5 sans geste)
   const ohneLn = bilanz.ohneLn || 0;
   const gesamt = bilanz.gesamt || 0;
   const komplett = bilanz.komplett || 0;
   const anteil = gesamt ? Math.round((komplett / gesamt) * 100) : 0;
-  const schritt = zuPruefen > 0
+  const schritt = laedt ? null : zuPruefen > 0
     ? { seg: "ar", text: `${zuPruefen} ${tt(zuPruefen === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")}` }
     : ohneLn > 0
       ? { seg: "zeitraum", text: `${boxBilanz.ohneLn || ohneLn} ${tt("Baustellen ohne LN bearbeiten")}` }
@@ -33,15 +33,15 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
         <span className="ln-kopf-ueber">{tt("Leistungsnachweise")}{wocheTag ? ` · ${wocheTag}` : ""}</span>
         <h2 className="ln-kopf-titel">{tt("Leistungsnachweise")}</h2>
         <p className="ln-kopf-satz">
-          {ohneLn || zuPruefen
+          {laedt ? tt("Stand wird geladen …") : ohneLn || zuPruefen
             ? [ohneLn ? `${ohneLn} ${tt("Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt("Rückgaben zu prüfen")}` : "",
               `${komplett}/${gesamt} ${tt("Tage komplett")}`].filter(Boolean).join(" · ")
             : tt("Alles erledigt in dieser Woche.")}
         </p>
       </div>
       <div className="ln-kopf-rechts">
-        <div className="ln-kopf-ring" role="img" aria-label={`${anteil} % ${tt("komplett")}`} style={{ "--anteil": `${anteil}%` }}>
-          <b>{anteil}<small>%</small></b><span>{tt("Tage komplett")}</span>
+        <div className="ln-kopf-ring" role="img" aria-label={laedt ? tt("Stand wird geladen …") : `${anteil} % ${tt("komplett")}`} style={{ "--anteil": `${anteil}%` }}>
+          <b>{laedt ? "…" : anteil}{laedt ? null : <small>%</small>}</b><span>{tt("Tage komplett")}</span>
         </div>
         <div className="ln-kopf-aktionen no-print">
           {schritt && <button type="button" className="btn-dark" data-anker="ln.kopf-schritt" onClick={() => onSchritt && onSchritt(schritt.seg)}>{schritt.text} →</button>}

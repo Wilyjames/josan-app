@@ -715,3 +715,66 @@ export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("pro
 
 // K1-UMZUG-U2 (31.10.2026, fin de fichier) — la porte de la ligne de state:akten au KERN (schreib_zeile.akten, AUS par défaut).
 import "./zeilenTuer.js";
+
+// ============================================================
+//  05.11.2026 · Business-Audit, lot E2 — AUD-D14-005 (second volet).
+//  « Un Nachtrag ne peut être ni modifié ni storniert » : le storno existe
+//  (04.11, NACHTRAG_UEBERGANG) ; la MODIFICATION manquait. Une faute de frappe
+//  dans le montant ou l'objet obligeait à stornieren puis ressaisir (un
+//  nouveau numéro, un trou dans la suite des N-…).
+//  RÈGLE (la plus sûre, cohérente avec le circuit §9.3) : un Nachtrag se
+//  modifie TANT QU'IL N'EST PAS PARTI chez le client — « erfasst » et
+//  « pruefung ». Dès « eingereicht », le client a reçu un montant : il ne
+//  change plus en silence (retour à « pruefung » d'abord, comme avant).
+//  Champs : Betreff, Menge, Einheit, Betrag, Begründung — jamais le statut,
+//  le numéro, le projet ni l'auteur. Chaque modification entre au `verlauf`
+//  du Nachtrag (aktion « geaendert », avant → après) et au Verlauf de la
+//  maison (`nachtrag_geaendert`). Même porte que les autres gestes du
+//  domaine (torWache « projekte »). Rien ne change → rien ne s'écrit.
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+//  Banc : src/__tests__/audit-e2/aud-d14-005-nachtrag-aendern.test.js
+// ============================================================
+export const NACHTRAG_AENDERBAR = Object.freeze(["erfasst", "pruefung"]);
+const NACHTRAG_FELDER = ["betreff", "menge", "einheit", "betrag", "begruendung"];
+const NACHTRAG_FELD_WORT = { betreff: "Betreff", menge: "Menge", einheit: "Einheit", betrag: "Betrag", begruendung: "Begründung" };
+const nachtragFelderText = (diff, seite) => Object.entries(diff)
+  .map(([k, v]) => `${NACHTRAG_FELD_WORT[k] || k}: ${k === "betrag" ? euro(v[seite] || 0) : (v[seite] ?? "–")}`).join(" · ");
+/** @rueckweg nachtragAendern — une modification se corrige par la suivante ; le storno reste le retrait (nachtragStatus). */
+_projekteRepositoryRoh.nachtragAendern = async function nachtragAendern(id, felder = {}, akteur) {
+  let n = null; let aenderungen = null;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    const alt = alle[i];
+    if (!NACHTRAG_AENDERBAR.includes(alt.status))
+      throw new Error("Nur ein erfasster oder in Prüfung befindlicher Nachtrag lässt sich ändern — beim Kunden eingereicht, geht er erst zurück zur Prüfung.");
+    const neu = {};
+    if ("betreff" in felder) { neu.betreff = clean(felder.betreff); if (!neu.betreff) throw new Error("Betreff angeben"); }
+    if ("menge" in felder) neu.menge = +felder.menge || 0;
+    if ("einheit" in felder) neu.einheit = clean(felder.einheit);
+    if ("betrag" in felder) {
+      const b = Math.round((+felder.betrag || 0) * 100) / 100;
+      if (b < 0) throw new Error("Betrag darf nicht negativ sein");
+      neu.betrag = b;
+    }
+    if ("begruendung" in felder) neu.begruendung = clean(felder.begruendung);
+    const diff = {};
+    for (const k of NACHTRAG_FELDER) if (k in neu && neu[k] !== (alt[k] ?? (k === "menge" || k === "betrag" ? 0 : ""))) diff[k] = { vorher: alt[k] ?? null, nachher: neu[k] };
+    if (!Object.keys(diff).length) { n = { ...alt, unveraendert: true }; return; }
+    const ts = new Date().toISOString();
+    aenderungen = diff;
+    n = { ...alt, ...neu, geaendertTs: ts,
+      verlauf: [...(alt.verlauf || []), { von: alt.status, nach: alt.status, aktion: "geaendert", akteur: akteurPerson(akteur), aenderungen: diff, ts }] };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  if (!aenderungen) return n;
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_geaendert", akteur,
+    vorher: nachtragFelderText(aenderungen, "vorher"), nachher: nachtragFelderText(aenderungen, "nachher"),
+    details: { aenderungen },
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
+  invalidiere();
+  return n;
+};
+projekteRepository.nachtragAendern = mitWache({ nachtragAendern: _projekteRepositoryRoh.nachtragAendern }, torWache("projekte")).nachtragAendern;

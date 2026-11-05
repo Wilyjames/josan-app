@@ -694,6 +694,12 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // nicht anteilig. Ab `sd.pauseZuschlagAb` (sonst sd.lnAbgleichAb, Standard 01.09.2026) ; davor anteilig wie bisher.
   const pauseGanz=lnAbgleichGilt(sd,"pauseZuschlagAb",base);const pauseMin=Math.max(0,(gel.length||brut)-(+e.net||0));
   const stundenAus=(m)=>pauseGanz?Math.min(+e.net||0,Math.max(0,m-pauseMin))/60:m*ratio/60;
+  // 05.11.2026 · LN-KONFORMITÄT (`sd.pauseNachMitternachtAb`) : über Mitternacht liegt die Pause der Nachweise NACH 00:00 —
+  // ein Fenster verliert sie nur aus seinem Teil nach Mitternacht (Sonntag 20:00–05:45, 45 min : SZ 20–24 = 4 h,
+  // NZ 23–05:45 = 6,75 − 0,75 = 6 h ; Samstag 20:00–05:00 : SZ 0–5 = 5 − 0,75 = 4,25 h). Ohne Mitternacht : wie oben.
+  let iMitternacht=-1;for(let i=1;i<gel.length;i++){if(gel[i].t<gel[i-1].t){iMitternacht=i;break;}}
+  const nachMitternacht=pauseGanz&&iMitternacht>0&&lnAbgleichGilt(sd,"pauseNachMitternachtAb",base);
+  const stundenAusTeil=(m,mNach)=>nachMitternacht?Math.min(+e.net||0,(m-mNach)+Math.max(0,mNach-pauseMin))/60:stundenAus(m);
   const REGELN=Z.regeln||[];
   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
   // celle du jour où quelqu'un ouvre l'écran — et deux versions d'un même nom
@@ -713,7 +719,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
       continue;}
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
-    let m=0;
+    let m=0,mNach=0;
     for(let i=0;i<gel.length;i++){
       const t=gel[i].t,d=gel[i].d;
       let hit=false;
@@ -726,8 +732,8 @@ export function zuschlaegeFuer(sd,e,date,rate){
         if(r.typ==="tag")hit=!!d&&(r.tage||[]).includes(wd)&&inWin(t);
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
-      if(hit)m++;}
-    const h=m>0?stundenAus(m):0;if(h>0)res.push(zuschlagPosten(r,ri,h,rate));}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
+      if(hit){m++;if(iMitternacht>0&&i>=iMitternacht)mNach++;}}
+    const h=m>0?stundenAusTeil(m,mNach):0;if(h>0)res.push(zuschlagPosten(r,ri,h,rate));}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE
@@ -845,7 +851,7 @@ export function lohnVoll(sd,e,date,istRec,opts=null){ const w=(!(opts&&opts.scha
   // die %-Zuschläge (ÜZ/NZ/SZ/FZ) rechnen auf den GRUNDLOHN, nie auf den Funktionszusatz —
   // `zuschlagBasisAm`, dieselbe Basis für Paie, Nachweis und DATEV.
   const zuBasis=id?zuschlagBasisAm(st.sd,id,date,rate):rate;
-  const zu=(zuschlagPflicht(w,date)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,zuBasis):{list:[],sum:0};
+  const zu=(zuschlagPflicht(w,date)&&zuschlaegeErlaubt(m,st&&st.sd,date))?zuschlaegeFuer(sd,eff,date,zuBasis):{list:[],sum:0};
   // n°195 : `net` seul ne suffisait pas aux ecrans de paie. Ils affichent une
   // PLAGE a cote du montant ; en ne rendant que les minutes, `lohnVoll` les
   // obligeait a reprendre `e.uhrzeit` — le PLAN — a cote d un euro calcule sur
@@ -871,15 +877,17 @@ export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);PAUSE_HAUS=J
 // Gilt nur, solange die Stufen der Hausregel unverändert sind (eine eigene Regel des Lohnmanagers bleibt seine),
 // und nur für eine Schicht MIT Datum ab `sd.pausenregelAb` (sonst sd.lnAbgleichAb, Standard 01.09.2026) ;
 // ohne Datum : die Regel wie bisher.
-let PAUSE_HAUS=true; let PAUSENREGEL_SD=null;
+let PAUSE_HAUS=true; let PAUSENREGEL_SD=null; let PAUSE6_SD=null;   // LN-KONFORMITÄT 05.11.2026 : `sd.pause6hAb` — bis 6 h brutto keine Pause (die Nachweise : 6-h-Schichten 08:00–14:00 ohne Pause, 26 Zeilen)
 /** Der Stichtag der Pausenregel aus den Stammdaten (`normSd`) ; ohne Feld : der Standard des Abgleichs. */
-export function setPausenregelAb(sd){const f=sd&&(sd.pausenregelAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pausenregelAb"):null;PAUSENREGEL_SD=f;einsatzWeltGeaendert("pausenregelAb",String(f));}
+export function setPausenregelAb(sd){const f=sd&&(sd.pausenregelAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pausenregelAb"):null;PAUSENREGEL_SD=f;PAUSE6_SD=sd&&(sd.pause6hAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pause6hAb"):null;einsatzWeltGeaendert("pausenregelAb",String(f)+"|"+String(PAUSE6_SD));}
 export const pausenregelAb=()=>PAUSENREGEL_SD||lnAbgleichStandard();
 /** LN-ABGLEICH « bereits ausgezahlt (alte Regel) » (modules/lohn/lohnAusgleich.js) : `fn` läuft SYNCHRON mit dem
  *  Pausen-Stichtag aus `sd` (z. B. der Rechnung « alt », alles « aus ») ; danach gilt wieder der vorige Stichtag. */
-export function mitPausenregelAb(sd,fn){const vorher=PAUSENREGEL_SD;setPausenregelAb(sd);try{return fn();}finally{PAUSENREGEL_SD=vorher;einsatzWeltGeaendert("pausenregelAb",String(vorher));}}
-const pauseNeuAm=(datum)=>{if(!PAUSE_HAUS||datum==null||datum==="")return false;const d=typeof datum==="string"?regelStichtag(datum):revDate(datum);const t=d?isoDay(d):"";return !!t&&t>=pausenregelAb();};
-export function pauseMinFor(grossMin,datum){let p=0;const gh=grossMin/60;const neu=pauseNeuAm(datum);for(const r of PAUSENREGEL){if(neu&&r.h===9?gh>9:gh>=r.h)p=r.min;}return p;}
+export function mitPausenregelAb(sd,fn){const vorher=PAUSENREGEL_SD,vorher6=PAUSE6_SD;setPausenregelAb(sd);try{return fn();}finally{PAUSENREGEL_SD=vorher;PAUSE6_SD=vorher6;einsatzWeltGeaendert("pausenregelAb",String(vorher)+"|"+String(vorher6));}}
+const pauseTagAb=(datum,ab)=>{if(!PAUSE_HAUS||datum==null||datum==="")return false;const d=typeof datum==="string"?regelStichtag(datum):revDate(datum);const t=d?isoDay(d):"";return !!t&&t>=ab;};
+const pauseNeuAm=(datum)=>pauseTagAb(datum,pausenregelAb());
+export const pause6hAb=()=>PAUSE6_SD||lnAbgleichAb(null,"pause6hAb");
+export function pauseMinFor(grossMin,datum){let p=0;const gh=grossMin/60;const neu=pauseNeuAm(datum),bis6=pauseTagAb(datum,pause6hAb());for(const r of PAUSENREGEL){if(neu&&r.h===9?gh>9:bis6&&r.h===5?gh>6:gh>=r.h)p=r.min;}return p;}
 // Wortlaut 04.08 : les clés par fonction (barèmes, PSA, listes de fonctions
 // d'un MA) se réécrivent en écriture officielle ; une clé sans code est
 // effacée — elle ne désignerait rien au moment de payer.

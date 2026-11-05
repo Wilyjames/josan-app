@@ -198,7 +198,7 @@ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingepl
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
-import DatumFeld from "../components/DatumFeld.jsx";
+import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js";   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
 // ============================================================
@@ -238,7 +238,7 @@ import { lageFuer, lageQuellenAus } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
-import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB } from "../lib/navigation/adresse.js";
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB } from "../lib/navigation/adresse.js"; import { zurStartseite } from "../lib/startAnsicht.js";
 import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
@@ -285,7 +285,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
-import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrVon, datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx";
+import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrVon, datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
 import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
@@ -417,7 +417,7 @@ import { rueckRepository } from "../modules/bestaetigung/repository.js"; import 
 import { abschlussRepository } from "../modules/abschluss/repository.js";
 import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; import { useLeitstand, useLeitstandBadge } from "../modules/kraftstoff/hooks.js"; import { seedeDemoKraftstoff, FUELREQ_KEY } from "../modules/kraftstoff/repository.js"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/logic.js"; import KraftstoffWaechter from "../modules/kraftstoff/components/KraftstoffWaechter.jsx";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
-import { lnFehltFuerMa } from "../modules/ln/logic.js"; import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
+import { useMaLnOffen } from "../modules/ln/hooks.js"; import { maZielTab } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../modules/ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../modules/ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES) : la Nr. du Rechnungsausgang posée sur la Schicht, lue par FinanzenView
 // 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
 // bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
@@ -1216,7 +1216,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     try{sessionStorage.setItem(droleKey,d);}catch{}
     setViewAsMa(null);setSession({role:"dispo",drole:d});setScreen("dispo");};
   // Revenir à la page de choix (depuis Mein Konto) — efface le choix mémorisé.
-  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}
+  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}zurStartseite();
     setViewAsMa(null);setSession(null);setScreen("profilwahl");};
   // 13.10.2026 — LA DOUBLE CASQUETTE (la règle : lib/profil-laden.js,
   // `eigeneAkte` / `profilEinstieg`). La fiche que ce compte Disposition porte
@@ -6683,7 +6683,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   //  le détail au survol et dans le Kasten. Un clic ouvre CE jour (404).
   // ============================================================
   const karteVon=(c,d,L)=>(
-            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")+(c.status==="Storniert"?" wm-storniert":"")+(gewaehlt&&gewaehlt.tag===week.tag&&gewaehlt.bi===c.bi&&gewaehlt.d===d?" wm-gewaehlt":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
+            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")+(c.status==="Storniert"?" wm-storniert":"")+(gewaehlt&&gewaehlt.tag===week.tag&&gewaehlt.bi===c.bi&&gewaehlt.d===d?" wm-gewaehlt":"")} data-anker="wochenplan.karte" data-stand={c.luecken.length?"offen":(c.names&&c.confd===c.names?"bestaetigt":"wartet")} role="button" tabIndex={0}
               title={c.luecken.length?tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", "):tt("Nur diesen Tag öffnen")}
               onFocus={()=>setGewaehlt({tag:week.tag,bi:c.bi,d})}
               onClick={()=>{setGewaehlt({tag:week.tag,bi:c.bi,d});onOpen(c.bi,d);}} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi,d);}}>
@@ -6697,7 +6697,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
                 {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
-                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}</span>}
+                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}<small>{tt("fehlt")}</small></span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
                     baustellekasten pour le jour suivant ». */}
                 {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
@@ -6731,7 +6731,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 {/* Wortlaut 418 : l'alerte descend au pied, l'heure garde sa ligne. */}
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
-                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
+                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")} title={tt("bestätigt")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>);
   // Wortlaut 402 : le sommaire des lignes et les deux sauts, sans long défilement.
@@ -9082,7 +9082,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const meldeAenderung=(bi,d,aenderung=null,ohnePi=null)=>{
     const key=`${week.tag}:${bi}:${d}`;
     const eins=weekEinsaetze(week);   // 27.10.2026 R3.3 : ohnePi = die Zeile, die gerade geloescht wird (personen.js)
-    const betroffen=bestaetigteDerSchicht(eins,best.statusMap,{block:bi,tag:d,ohnePi});
+    const betroffen=bestaetigteDerSchicht(eins,best.statusMap,{block:bi,tag:d,ohnePi,informiert:e=>!!(waState||{})[wKey(week.tag,e.name)]});   // E5 : aussi qui a REÇU le plan (state:wa)
     const {glocke,verlauf}=schichtAenderungsPlan({fakt:aenderung,bestaetigte:betroffen.length,
       schonGeglockt:aendNotifiziert.current.has(key)});
     if(!glocke&&!verlauf)return;
@@ -16688,7 +16688,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       {seg==="alle"&&<button className="btn-ghost sm" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>}
     </div>
     {seg==="alle"&&<>
-    <div className="print-title">{tt("Lohn-Monat ·")} {monthLabel(mk)} {tt("· Josan-Bahnbetrieb")}</div>
+    <div className="print-title">{tt("Lohn-Monat ·")} {monthLabel(mk)} {tt("· Josan-Bahnbetrieb")}</div><LohnAusgleichHinweis lmq={lmq} sd={sd} ist={ist} befund={befund} mk={mk}/>{/* LN-ABGLEICH · lot E1 (05.11.2026) : bereits ausgezahlt / Ausgleich Vormonat, lecture seule, comme LohnBereich */}
     <Sec n="€" t={`LOHN-GRUNDLAGE ${monthLabel(mk).toUpperCase()} — ALLE MITARBEITER`}
       sub="Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Zeile anklicken = alle Einsätze.">
       <div className="table-scroll"><table className="tbl">
@@ -19305,8 +19305,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
-      <BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th>{tt("Einsatzbereich")}</th><th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
+      <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>{tt("Eintritt")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th>{tt("Einsatzbereich")}</th><th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
             DÉSIGNER. Le nom d'un Mitarbeiter vit dans un `<input>` (ligne
@@ -19328,7 +19328,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" disabled={!maDarf} wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" disabled={!maDarf} inputMode="tel" autoComplete="tel" wert={m.tel||""}
             anzeigen={formatTel} normalisieren={normTel} placeholder="+49 …" onSpeichern={v=>upd(m.id,"tel",v)}/></td>
-          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/></td>
+          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/></td><td data-lbl={tt("Eintritt")} data-anker="stamm.ma-eintritt"><DatumFeld className="inp cell" disabled={!maDarf} value={m.eintritt||""} max={eintrittMax(heuteIso())} onChange={e=>{const v=e.target.value;if(eintrittInFrappe(v))return;const fe=eintrittFehler(v,heuteIso());if(fe){toast(tt(fe),"err");return;}upd(m.id,"eintritt",v);}}/></td>{/* 05.11.2026 · lot E2 : Eintritt — même chemin, mêmes droits, même Verlauf que les autres champs (modules/stammdaten/eintritt.js) */}
           <td data-lbl="E-Mail"><StammTextFeld className="inp cell" type="email" disabled={!emailDarf} wert={m.email||""} title={m.email||undefined} placeholder="—" onSpeichern={v=>upd(m.id,"email",v)}/></td>
           {/* 26.10.2026 — la colonne « Sprache » (S21) est partie : la maison ne parle plus qu'allemand ; `m.sprache` reste en base, l'écran l'ignore. */}
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
@@ -19514,7 +19514,7 @@ function MaGrosseWarnung({data,name,me,kompakt=false,onLn=null,onBeleg=null,antr
   // s'éteint que quand le LN est bearbeitet ») restait allumé jusqu'au
   // balayage des 15 s après le dépôt du Tankbeleg.
   const fq=useQuery({queryKey:["kraftstoff","ma-warnung"],queryFn:()=>sGet(FUELREQ_KEY,{})});
-  const lnFehlt=useMemo(()=>lnFehltFuerMa({weeks:(data&&data.weeks)||[],name,antraege}),[data,name,antraege]);   // 04.11.2026 · AUD-D08-418 : un jour d'absence approuvée ne « manque » pas (Anträge déjà chargés)
+  const lnFehlt=useMaLnOffen({data,name,antraege})||[];   // 04.11.2026 · AUD-D08-418 : un jour d'absence approuvée ne « manque » pas (Anträge déjà chargés)
   const belege=useMemo(()=>((fq.data&&fq.data.anfragen)||[])
     .filter(a=>((a.maId&&me&&a.maId===me.id)||clean(a.name||"")===clean(name||""))&&belegFehlt(a)),
     [fq.data,me,name]);
@@ -19534,7 +19534,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   durchfuehrung=null,conf2=null,befund=null, // 22.10, ordre de Wilfrid (volet 3) : la carte des Befunds descend chez le Mitarbeiter — son miroir lit par elle, jamais par un 2e arbitre
   // 13.10.2026 — la double casquette : retour à l'écran de choix du profil
   // depuis sa vue salarié (null pour un vrai compte Mitarbeiter).
-  onProfilwahl=null,kontoId=null,konto=null}){ const data=useMemo(()=>weltFuerMa(weltRoh,name,waState),[weltRoh,name,waState]); // n°487 : kontoId = profiles.id — et 24.10, ordre de Wilfrid : TOUT le portail du Mitarbeiter lit le monde par weltFuerMa — une semaine A VENIR non envoyee a lui (state:wa) n'existe pas pour lui : ni plan, ni Bestaetigung, ni .ics, ni fil de Schicht. Tout commence par « Plan an alle senden ».
+  onProfilwahl=null,kontoId=null,konto=null}){ const data=useMemo(()=>weltFuerMa(weltRoh,name,waState),[weltRoh,name,waState]);const maLnOffen=useMaLnOffen({data,name,antraege}); // n°487 : kontoId = profiles.id — et 24.10, ordre de Wilfrid : TOUT le portail du Mitarbeiter lit le monde par weltFuerMa — une semaine A VENIR non envoyee a lui (state:wa) n'existe pas pour lui : ni plan, ni Bestaetigung, ni .ics, ni fil de Schicht. Tout commence par « Plan an alle senden ».
   // 30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE DEVIENT
   // L'ACCUEIL DU JOUR. L'onglet « Plan » ne disparaît pas et ne change pas de
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
@@ -19889,7 +19889,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
               return true;
             }catch(err){toast(tt(err.message),"err");return false;}
           }}
-          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;if(z.tab)setTab(z.tab);
+          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));   /* E5 : jamais un onglet inexistant (maZiel.js) */
             // n°205 : une notification pouvait viser un `bereich` (un panneau)
             // mais JAMAIS un `modal` — or la moitie des demandes du
             // Mitarbeiter sont des modals. « Oeffnen » tombait donc dans le
@@ -19958,7 +19958,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           Schichten, sans doubler ce que la Mappe montre Schicht par Schicht.
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
-      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name,antraege}):null}
+      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={maLnOffen}
         lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
@@ -21498,7 +21498,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
          deplie la Schicht a confirmer. */
       onZuSchichten={zurSchicht?(ziel)=>{setBereich(null);zurSchicht(ziel);}:null}/>;
   if(bereich==="ln")
-    return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync} nurLesen={nurLesen}
+    return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync} nurLesen={nurLesen} antraege={antraege}
       onZurueck={()=>setBereich(null)}/>;
   // P5 : trois dossiers distincts. Tausch et Vorschuss ne partagent plus le
   // même écran ; le Check-in reste une action autonome.

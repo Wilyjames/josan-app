@@ -12,6 +12,7 @@
 //  MONDE INVENTÉ : « LN-Vera » (Vollzeit, Tagschicht), « LN-Nino » (Minijob, Nacht und Sonntag),
 //  « LN-Bea » (Büro). Sätze erfunden.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../../../lib/woche.js";
 import { lnAbgleichVergleich, lnAbgleichVergleichCsv, sdOhneAbgleich } from "../lnAbgleichVergleich.js";

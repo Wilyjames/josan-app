@@ -8,6 +8,7 @@
 //
 //  MONDE INVENTÉ : « LN-Bert ».
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
 import { nachweisMonat, azkVormonatAuto, azkJournalFuer } from "../nachweis.js";

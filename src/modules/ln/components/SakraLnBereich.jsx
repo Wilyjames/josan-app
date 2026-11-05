@@ -27,14 +27,14 @@ import { frage } from "../../../lib/frage.js";
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
 import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
-import SakraKanal from "./SakraKanal.jsx";
+import SakraKanal from "./SakraKanal.jsx"; import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
 import DatumFeld from "../../../components/DatumFeld.jsx";
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
 //  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
-export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false }) {
-  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
+export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false, antraege = null }) {
+  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync, antraege });   // E5 4b : les Anträge du salarié, comme « Heute »
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
   const [busy, setBusy] = useState("");      // key en cours d'upload
@@ -172,7 +172,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         {!laedt && !eintraege.length &&
           <div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div>}
 
-        {eintraege.map((e) => {
+        {sakraLnGruppen(eintraege).map((g) => <section key={g.key} className="kf-gruppe" data-anker="ln-sakra.periode"><div className="kf-gruppe-h fns"><b>🛠 {g.baustelle || tt("Schicht")}</b> · {sakraLnGruppenTitel(g)} · {g.eintraege.length} {tt(g.eintraege.length === 1 ? "Schicht" : "Schichten")}{g.offen ? ` · ${g.offen} ${tt("offen")}` : ""}</div>{g.eintraege.map((e) => {   // AUD-D08-418 (05.11.2026) : un Nachweis je Baustelle und Zeitraum — le groupe dit la période, chaque carte garde son geste
           const meta = LN_STATUS_META[e.status] || LN_STATUS_META.angefordert;
           const laueft = busy === e.key;
           return (
@@ -243,7 +243,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               </div>
             </div>
           );
-        })}
+        })}</section>)}
       </div>
 
       {/* Wortlaut 57 : `multiple` — plusieurs PDF pour UN Leistungsnachweis.

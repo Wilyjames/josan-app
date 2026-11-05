@@ -20,6 +20,47 @@
     "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé."
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit."
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
+    "20261105010000": [
+      "constraint:geo_cache.geo_cache_art_liste",
+      "constraint:schichten.schichten_ln_status_liste"
+    ],
+    "20261105010100": [
+      "koerper:kvs_fuhrpark_fahrzeuge(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
+    "20261105010200": [
+      "funktion:uk_datum_de(x text)",
+      "funktion:uk_euro(n double precision)",
+      "funktion:uk_fristen_glocken(p_heute date)",
+      "funktion:uk_fristen_soll(p_heute date)",
+      "funktion:uk_js_berlin_datum(j jsonb)",
+      "funktion:uk_js_tag(s text)",
+      "funktion:uk_js_text(j jsonb)",
+      "funktion:uk_js_wahr(j jsonb)",
+      "funktion:uk_js_zahl(j jsonb)",
+      "koerper:uk_datum_de(x text)",
+      "koerper:uk_euro(n double precision)",
+      "koerper:uk_fristen_glocken(p_heute date)",
+      "koerper:uk_fristen_soll(p_heute date)",
+      "koerper:uk_js_berlin_datum(j jsonb)",
+      "koerper:uk_js_tag(s text)",
+      "koerper:uk_js_text(j jsonb)",
+      "koerper:uk_js_wahr(j jsonb)",
+      "koerper:uk_js_zahl(j jsonb)"
+    ],
+    "20261105030000": [
+      "koerper:app_state_datei_meta(p_keys text[])"
+    ],
+    "20261105030100": [
+      "koerper:eventlog_kv_eintrag(l event_log)",
+      "koerper:verlauf_anhaengen(p_eintraege jsonb)",
+      "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261105030200": [
+      "koerper:kv_spiegel_ausloeser_bauen()",
+      "trigger:app_state.trg_19_app_state_dokumente_notbremse",
+      "trigger:app_state.trg_93_app_state_listen_papierkorb",
+      "trigger:app_state.trg_93_dokumente_papierkorb"
+    ]
   }
 }

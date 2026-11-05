@@ -80,6 +80,53 @@ setzen) als Administrator prüfen; erst dann Prod. Doppelte Prüfung
 Gateway ohne Token durch. Abweichend von `push-dispatch`, das von der Uhr
 (pg_net, ohne Nutzer-Token) gerufen wird und `--no-verify-jwt` braucht.
 
+### 3a. Entscheid des Inhabers (05.11.2026) und Ablauf — Lot E3
+
+Entscheid : « admin-accounts : redéployer AVEC vérification du jeton (staging
+puis prod, contrôle écran Comptes avant prod) ».
+
+Geprüft (05.11.2026, Lot E3) :
+
+- Aufrufer im Client, alle mit `supabase.functions.invoke("admin-accounts", …)`
+  (supabase-js setzt `Authorization: Bearer <access_token der Sitzung>`) :
+  `src/legacy/App.jsx` l.17796 (Kontenverwaltung, `callAdmin`) und l.18741
+  (Mein Konto / Zugänge), `src/modules/diagnose/components/DiagnoseView.jsx`
+  l.394 (`list`), dazu `kontoUmhaengen` (stammdaten/kontoUmhaengen.js) über
+  denselben Weg. Kein Server, kein Cron, kein Skript ruft die Funktion.
+- `konfig` und `backfill` laufen seit dem 26.10 mit `verify_jwt = true` auf
+  demselben Client-Weg (docs/deploy-2026-10-26/supabase/README.md) : das Gateway
+  nimmt das Sitzungs-Token des Browsers an, die CORS-Vorabanfrage geht durch.
+- Ohne Sitzung schickt supabase-js den öffentlichen Schlüssel ; heute antwortet
+  die Funktion dann 401 « Nicht angemeldet », mit `verify_jwt` antwortet das
+  Gateway 401 (anderer Text). Gleiches Ergebnis (kein Zugriff), nur der Wortlaut
+  der Meldung ändert sich ; `lib/kontenFehler.js` liest den Status 401.
+- Die Funktion ist EINE Datei (`supabase/functions/admin-accounts/index.ts`) ;
+  der Deployer lädt die Quelle des Dépôts : vor dem Deploy prüfen, dass der
+  Arbeitsstand der Koordination dem Stand der Integration entspricht (der
+  Deployer liest `C:/Users/wilfr/josan-app`).
+
+WARUM KEIN `supabase/config.toml` : die Einstellung `verify_jwt` gehört zur
+Version der Funktion (Metadaten des Deploys) ; der Deployer setzt sie mit
+`--verify-jwt` und liest sie zurück. Eine `config.toml` im Dépôt wäre gefährlich :
+`supabase config push` würde mit ihr die nicht genannten Auth-Einstellungen
+(SMTP Brevo, Redirect-URLs, Sitzung) auf Vorgaben setzen (docs/STAGING-BASCULE.md).
+Wer die CLI benutzt : `npx supabase functions deploy admin-accounts --project-ref <ref> --use-api`
+(ohne `--no-verify-jwt` ist `verify_jwt = true` die Vorgabe der CLI).
+
+Ablauf (Koordination) :
+
+1. Staging : `node scripts/v10/balayage/rz-fonction-deployer.mjs staging admin-accounts --verify-jwt`
+   — erwartet : `APRES admin-accounts @ staging : v<n+1> … verify_jwt=true` und `→ DEPLOYEE`.
+2. Bildschirm Staging (https://josan-app-staging.josan-cockpit.workers.dev), als
+   Administrator : Verwaltung › Konten — die Liste lädt (Netz : POST
+   `/functions/v1/admin-accounts` 200, `{"action":"list"}`) ; « Einladen » an eine
+   Adresse `AUDIT-E3-…@josan-test.invalid` ; « Rolle setzen » an diesem Konto ;
+   Diagnose › Konten (`list`) lädt ; abmelden → kein Aufruf ohne Sitzung ; als
+   Büro-Profil ohne Kontenrecht : 403 wie vorher. Das AUDIT-Konto danach löschen.
+3. Nur wenn 2. grün : `node scripts/v10/balayage/rz-fonction-deployer.mjs production admin-accounts --verify-jwt`,
+   dieselbe Liste am Prod-Bildschirm (nur lesen : Liste + Diagnose).
+4. Zurück (falls nötig) : derselbe Befehl mit `--no-verify-jwt`.
+
 ## 4. Parität Stammdaten Staging (abweichend 120)
 
 Gemessen 04.11.2026 (nur lesend): `kvs_stammdaten_paritaet()` Prod

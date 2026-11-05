@@ -13,6 +13,7 @@
 //  Ohne jsdom im Repo (siehe agenten-konf2-S08) : der Rechenweg wird an der
 //  Pforte geprüft, die Verdrahtung an der Quelle.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mindestJeTag, lohnSonderfallKey, setLohnSonderfaelle } from "../logic.js";
