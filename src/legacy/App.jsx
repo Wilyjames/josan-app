@@ -12579,7 +12579,7 @@ function MonatView({data,drole,toast,goto,
       maN:Object.keys(perMA).length};},[list,sd]);
   const mi=months.indexOf(mk); const kannLohn=!!goto&&ansichtenVon(drole).includes("lohnauto");   // n°5 : aucun montant ici, donc plus de garde LOHN_JE_PERSON à tenir ; la tuile « Lohnsumme » mène au Lohn à qui l'a
   const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
-  return(<div>
+  return(<div className="co-monat">
     <div className="plan-toolbar">
       <div className="seg2">
         <button className={mode==="monat"?"on":""} onClick={()=>setMode("monat")}>{tt("Monat")}</button>
@@ -17264,7 +17264,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   //  « Statistik seule ». L'onglet Rentabilität mène désormais à la
   //  Statistik ; Selbstkosten et Kundenanteil restent, sans Gewinn.
   // ------------------------------------------------------------
-  return(<div>
+  return(<div className="co-finanzen">
     <div className="plan-toolbar no-print">
       <div className="seg2">{TABS.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{tt(l)}</button>)}</div>
       <div className="seg2">
