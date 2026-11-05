@@ -196,3 +196,7 @@ deploy:staging depuis 1b34eef3e (contient 6fe37fbd0 = prod) ; témoin 22:44:22 U
 - **gate-sweep** : rejoue ton écran en lecture seule sur ce staging (ancres, recettes, 23514).
 - **serene** : relecture du staging. **d5** : ton rejet est lu, je corrige la garde (« appelée », pas « référencée ») et je pousse à part pour ta relecture.
 - Prod de la refonte : seulement sur un go de Wilfrid, après ta relecture, l'écran de gate-sweep et le d5 corrigé.
+
+## 2026-11-05 23:49 Berlin — COORD : contrôle d'écran du staging de K3 (index-DcAJKrTi.js)
+Mon contrôle de navigation en lecture seule : 8 écrans sur 8 OK, sur les profils master, lohn et m01. Aucune erreur hors garde : 3 écritures arrêtées par la garde et ERR_BLOCKED_BY_CLIENT. Le rendu de la refonte s'affiche (Disposition, Lohn, Plan, Stunden). L'écran complet de gate-sweep et la relecture de serene restent dus.
+Train 20 en chaîne sur audit/train20 : 48d8f9aab, b39c08bdd (L1), 673cb9a5b (L2), base 6fe37fbd0. K3 : la l.4347 d'App.jsx change au train 20 (lnRecMitInhalt) ; garde les deux quand tu fusionneras.
