@@ -29,7 +29,17 @@ import { isoDay, revDate } from "./dates.js";
 
 export const LN_ABGLEICH_AB = "2026-09-01";
 export const LN_ABGLEICH_FELDER = Object.freeze(["zuschlagBasisAb", "zuschlagRegelnAb", "pauseZuschlagAb",
-  "pausenregelAb", "vmaAb", "feiertagBezahltAb", "azkFolgemonatAb"]);
+  "pausenregelAb", "vmaAb", "feiertagBezahltAb", "azkFolgemonatAb",
+  // 05.11.2026 · LN-KONFORMITÄT (Inhaber : « tout réaligné selon et UNIQUEMENT selon les documents ») —
+  // aus dem Rejeu aller Lohnnachweise 2025/2026 (Stand der Regeln : docs/LN-ABGLEICH/KONFORMITAET.md) :
+  //   zuschlagVertragAb      — Geringfügig und Teilzeit : keine Zuschläge (ÜZ/NZ/SZ/FZ) — in keinem Nachweis
+  //   vmaVertragAb           — VMA nur Vollzeit und Werkstudent (nie Geringfügig, nie Teilzeit)
+  //   pause6hAb              — bis 6 h brutto keine Pause (30 min erst über 6 h)
+  //   pauseNachMitternachtAb — über Mitternacht : die Pause liegt nach 00:00 ; ein Zuschlagsfenster verliert sie
+  //                            nur aus seinem Teil nach Mitternacht (Sonntag 20:00–05:45, 45 min : SZ 4 h, NZ 6 h)
+  //   azkImKontoAb           — AZK-Aufbau bleibt im Konto (keine Auszahlung im Folgemonat) ; Geld nur als Abbau
+  //   mindestAusAb           — keine 8-h-Mindestvergütung (die Nachweise zahlen 2-h-Schichten mit 2 h)
+  "zuschlagVertragAb", "vmaVertragAb", "pause6hAb", "pauseNachMitternachtAb", "azkImKontoAb", "mindestAusAb"]);
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 /** « aus » : der Abgleich ist ausgeschaltet — die Regel gilt an keinem Tag (alte Rechnung, wie vor dem 04.11.2026). */
@@ -41,9 +51,20 @@ let STANDARD = LN_ABGLEICH_AB;
 export function setLnAbgleichStandard(ab) { STANDARD = lesbar(ab) || LN_ABGLEICH_AB; }
 export const lnAbgleichStandard = () => STANDARD;
 
+/** 05.11.2026 · LN-KONFORMITÄT — die sechs Regeln aus dem Rejeu der Nachweise (Felder unten in LN_ABGLEICH_FELDER). */
+export const LN_KONFORMITAET_FELDER = Object.freeze(["zuschlagVertragAb", "vmaVertragAb", "pause6hAb", "pauseNachMitternachtAb", "azkImKontoAb", "mindestAusAb"]);
+let KONFORMITAET_STANDARD = "";
+/** Für die kalibrierten Prüfwelten, die VOR dem Rejeu geeicht sind (8-h-Boden, Minijob-Zuschläge, Aufbau im Folgemonat
+ *  ausgezahlt …) : `setLnKonformitaetStandard("aus")` hält NUR diese sechs Regeln aus — vor `sd.lnAbgleichAb` ;
+ *  ein eigenes Feld der Stammdaten geht weiter vor. `null` : wie die übrigen Regeln. */
+export function setLnKonformitaetStandard(ab) { KONFORMITAET_STANDARD = lesbar(ab); }
+
 /** Der Stichtag einer Regel : eigenes Feld → `sd.lnAbgleichAb` → Standard (01.09.2026). « aus » = nie. */
 export function lnAbgleichAb(sd, feld) {
-  return lesbar(sd && feld ? sd[feld] : "") || lesbar(sd && sd.lnAbgleichAb) || STANDARD;
+  const eigen = lesbar(sd && feld ? sd[feld] : "");
+  if (eigen) return eigen;
+  if (KONFORMITAET_STANDARD && LN_KONFORMITAET_FELDER.includes(feld)) return KONFORMITAET_STANDARD;
+  return lesbar(sd && sd.lnAbgleichAb) || STANDARD;
 }
 
 /** Der Tag (ISO) eines Datums / Monats ; ein Monat zählt mit seinem ersten Tag. */

@@ -9,6 +9,7 @@
 //     pas la carte en main (App.jsx, Nachweis) voit le réglage AUSSITÔT ;
 //   ④ la trace part au Verlauf (lohn_sonderfall_gesetzt / _aufgehoben).
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";

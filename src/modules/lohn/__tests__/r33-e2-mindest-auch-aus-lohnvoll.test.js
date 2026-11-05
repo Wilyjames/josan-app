@@ -9,6 +9,7 @@
 //  auf. Die Summe des Monats (berechneLohnMonat) enthielt die Aufstockung,
 //  das Detail nicht: zwei Zahlen für denselben Tag.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mindestJeTag } from "../logic.js";

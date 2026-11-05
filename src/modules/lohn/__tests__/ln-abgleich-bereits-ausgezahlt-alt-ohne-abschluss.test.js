@@ -15,6 +15,7 @@
 //  der Ausgleich ist größer als sein November → offen), « LN-Pia » (Sonntagsnächte nur im September : ihr
 //  Rest bleibt im — schon ausgezahlten — Oktober stehen und muss weiterwandern).
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung, netMinutes } from "../../../lib/lohn.js";
 import { azkAuszahlungJeMa, azkAuszahlungBauer } from "../azkAuszahlungMonat.js";

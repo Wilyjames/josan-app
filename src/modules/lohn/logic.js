@@ -28,7 +28,7 @@
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
-import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
+import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
@@ -231,7 +231,7 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
       // un contrat « ohne Zuschläge » se remettait à majorer le jour où la
       // fiche disparaissait (plus de fiche → plus de clause → `true`), et
       // le 2e tirage DATEV s'écartait du 1er sur un homme parti.
-      && zuschlaegeErlaubt((lohnStamm(sd, e.name) || {}).ma)) {
+      && zuschlaegeErlaubt((lohnStamm(sd, e.name) || {}).ma, sd, e.date)) {   // LN-KONFORMITÄT : Geringfügig / Teilzeit ohne Zuschläge ab dem Stichtag
       // n°275 (balayage de famille) : ce recalcul reprenait `base.net` — les
       // minutes RÉELLES — mais `e.von`/`e.bis` — la plage du PLAN. Les fenêtres
       // de nuit / dimanche se comptaient donc sur des heures qui n'ont pas eu
@@ -381,7 +381,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     //  sur la ligne de Lohnart du mois (n°230).
     // ============================================================
     const vmaR = vmaRegelAm(sd, e.date);
-    if (vmaR.modus === "auszahlung") {
+    if (vmaR.modus === "auszahlung" && vmaVertragErlaubt((lohnStamm(sd, e.name) || {}).ma, sd, e.date)) {   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
       const vmaSatz = vmaTagesSatz(L.netMin, vmaR);
       if (vmaSatz) {
         A.vmaTage += 1;
@@ -460,7 +460,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     // règle est DATÉE (MINDEST_PFLICHT_AB, le jour de l'ordre) : avant son
     // Stichtag, aucune trace, pas même un champ à zéro — les sorties d'hier
     // restent à l'octet près (banc e2b-octets).
-    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle, sd });
     if (mi.tage.length || mi.sonder) { A.mindestTage = mi.tage.length; A.mindestMin = mi.minuten; A.mindest = geldLinie(mi.eur); if (A.mindest && A.mindestLohnart == null) A.mindestLohnart = MINDEST_LOHNART; }
     for (const z of Object.values(A.zuschlaege)) z.eur = geldLinie(z.eur);
     A.grund = geldLinie(A.grund);
@@ -643,7 +643,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   // par JOURNÉE (une journée vit entière dans son groupe, quelle que soit la
   // période) — le Verlauf du mois dit le MÊME Brutto que le Lohn-Monat (n°225).
   for (const g of Object.values(groups)) {
-    const mi = mindestJeTag(mindestRows[g.key], { name, sonderfaelle });
+    const mi = mindestJeTag(mindestRows[g.key], { name, sonderfaelle, sd });
     if (mi.tage.length || mi.sonder) { g.mindestTage = mi.tage.length; g.mindestMin = mi.minuten; g.mindest = geldLinie(mi.eur); }
     for (const z of Object.values(g.zuschlaege || {})) z.eur = geldLinie(z.eur);
     g.grund = geldLinie(g.grund);
@@ -1761,7 +1761,7 @@ export function lohnSonderfall(name, tagIso, karte = undefined) {
  *  `mindestAufstockung` pour chaque journée, saute les Sonderfaelle. Rend
  *  `{ tage: [{tag, minuten, satz, eur}], minuten, eur, sonder }` — `eur`
  *  EXACT, l'arrondi tombe une fois sur la ligne du mois (n°230). */
-export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {}) {
+export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = null } = {}) {   // LN-KONFORMITÄT : `sd` — der Stichtag `mindestAusAb` der Stammdaten (ohne sd : der Standard)
   const jeTag = {};
   for (const r of rows || []) {
     const L = r && r.L; if (!L) continue;
@@ -1776,6 +1776,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {})
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
     if (tag < MINDEST_PFLICHT_AB) continue;
+    if (lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
     if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
     const a = mindestAufstockung(jeTag[tag]);
     if (!a) continue;
@@ -1842,7 +1843,7 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
   // le seau du plancher — par homme, la MÊME porte datée que la paie
   let mindest = 0, mindestMin = 0, mindestTage = 0;
   for (const A of Object.values(jeMann)) {
-    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle, sd });
     if (mi.tage.length) { mindest += geldLinie(mi.eur); mindestMin += mi.minuten; mindestTage += mi.tage.length; }
   }
   // le seau des absences payées — la MÊME porte (lohnStamm + kategorienLohn)
