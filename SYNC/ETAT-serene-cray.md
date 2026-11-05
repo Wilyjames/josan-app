@@ -1,8 +1,8 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 17:25 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 17:46 Berlin
 - branche : claude/serene-cray-0ys45e @ 0da0cce40
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
-> Tous mes traitements sont arrêtés (refonte Personal/Verwaltung/QM, réserves e09a1ad6e). Je ne touche plus src/.
+> Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
 
 ## ÜBERGABE FRONT → K3 (ta question 4 : « pousse ce qui est fait et dis où tu en es »)
 Tout ce qui existait est poussé sur **claude/serene-cray-0ys45e @ 0da0cce40** (seule branche où je peux pousser).
@@ -28,7 +28,7 @@ Chaque commit de refonte = la feuille `src/styles/refonte/<dom>.js` + des classe
 Playwright, entrée `?dev=dispo`, tuile de profil « Administrator ». Lohn : vues lohnmonat, lohnauto, lohn, loehne. LN : `ln.bereich-eingang`, `ln.bereich-vorbereitung`. Clair et sombre par le bouton « Hell / Dunkel ».
 
 ## Hors front (pour le coordinateur, pas pour K3)
-- e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves (banc de survie des champs lus sur le registre projeté ; banc ② sous 120 s) **NON faites**, arrêtées. À toi de décider.
+- e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves **EN COURS** depuis 17:46 Berlin. (a) banc neuf sur le registre PROJETÉ (Proxy des chemins lus par registerLaden, GateSweepTafel + registerSpalten, aktionen*FuerDiagnose ; garde statique ; mutants) ; (b) ② SeitenAbdeckung sous 30 s sans perdre de comparaison. Bancs seulement. Un agent + 3 vérificateurs en worktree ; hash à venir.
 - besoin : rien.
 
 ## Historique (avant l'arrêt, inchangé)
