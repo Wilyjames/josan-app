@@ -46,7 +46,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusVonRec } from "./dossier.js";
-import { lnMonatAusKey } from "./logic.js";
+import { lnMonatAusKey, lnRecMitInhalt } from "./logic.js";
 
 export const LN_DOSSIER_KEY = "state:ln"; // le magasin v1, inchangé
 
@@ -145,7 +145,11 @@ const _roh = {
     //    promesses, pas un verrou ré-entrant). Ce qui est lu ici est donc ce
     //    que la porte précédente vient d'écrire.
     const frisch = (await sGet(LN_DOSSIER_KEY, {})) || {};
-    const alt = frisch[k] || null;
+    // La coquille `{}` que laisse `phaseZuruecknehmen` (gardée : aucun
+    // retrait de données) se lit comme « pas de rec », comme à l'écran.
+    // Sinon `dossierStatusVonRec({})` = « angefordert » et reposer
+    // « entwurf » sur ce jour serait refusé.
+    const alt = lnRecMitInhalt(frisch[k]);
     const vorher = alt ? dossierStatusVonRec(alt) : null;
     // ⑦⑧ Le deuxième clic ne réécrit rien et ne sonne pas : même adresse,
     //     même phase. Ce n'est pas une erreur — c'est un rejeu.
