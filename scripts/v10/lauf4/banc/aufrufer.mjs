@@ -56,6 +56,8 @@ import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
 import { dokumentAblage } from "../../../../src/lib/dokument/ablage.js";
+import { gabaritFuerDokument } from "../../../../src/lib/dokument/gabarite.js";
+import { einsaetzeDesDokuments } from "../../../../src/lib/sakra-mappe.js";
 import { stammdatenLesen } from "../../../../src/lib/lohnsaetze.js";
 import { bestaetigungRepository } from "../../../../src/modules/bestaetigung/repository.js";
 import { wochenStatus, faelligeVon, alleSchichtenVon } from "../../../../src/modules/bestaetigung/logic.js";
@@ -669,6 +671,57 @@ function ablageTor(champs, { fiche = false } = {}) {
       if (!premier) return { unspielbar: "Ablage : `speichern` veut la fiche entière, que le geste ne porte pas" };
     }
     return { args: [premier, opt], objekt: { id: d.id }, aufgeloest: d.quelle };
+  };
+}
+
+/** 05.11.2026 — LES CINQ PORTES DE L'ABLAGE QUI PRENNENT LE GABARIT EN
+ *  DEUXIÈME POSITION : `korrigieren`, `anManagerZurueck`, `exportieren`,
+ *  `versenden`, `unterschreiben` sont `(id, gabarit, { … } = {})`. Sans
+ *  adaptateur, la lecture de signature fusionnait l'eingabe en UN objet posé
+ *  en première position (mesuré, course 8 : `unterschreiben` cherchait la
+ *  fiche « [object Object] » → unbekanntes_dokument), ou passait la phrase
+ *  « <gabarit du modèle …> » comme gabarit (`exportieren` : « Kein gültiges
+ *  Gabarit »). L'écran, lui, tend TOUJOURS le gabarit que le document dicte :
+ *  `gabaritVon(dok)` (src/modules/phasec/PhaseCSchirme.jsx:665, 687, 709, 735,
+ *  781) et `gabaritFuerDokument(dokument)` (src/components/MaDokument.jsx:136).
+ *  Le banc fait de même : un gabarit objet que le geste porte est gardé ; la
+ *  phrase est résolue par la MÊME fonction de la maison sur la fiche relue.
+ *  Les Einsätze d'une signature : ceux que l'écran lit du plan pour CE
+ *  document (`einsaetzeDesDokuments`, MaDokument.jsx:141-142), jamais
+ *  inventés ; un tableau que le geste porte est gardé. */
+function ablageGabaritTor(champs, { einsaetze = false } = {}) {
+  return async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const d = await dokumentAufloesen(e, ctx);
+    if (d.monde || d.unspielbar) return d;
+    let fiche = d.fiche || null;
+    if (!fiche) { try { fiche = (await dokumentAblage.liste() || []).find((x) => x && x.id === d.id) || null; } catch { fiche = null; } }
+    let gabarit = e.gabarit && typeof e.gabarit === "object" ? e.gabarit : null;
+    let gQuelle = "le gabarit que le geste porte";
+    if (!gabarit) {
+      // fiche absente : la porte dira elle-même « unbekanntes_dokument »
+      gabarit = fiche ? gabaritFuerDokument(fiche) : null;
+      gQuelle = "le gabarit que le document dicte (gabaritFuerDokument, comme l'écran)";
+    }
+    const opt = {};
+    for (const k of champs) {
+      if (k === "von") { opt.von = e.von || (ctx.akteur && ctx.akteur.name) || null; continue; }
+      if (Object.prototype.hasOwnProperty.call(e, k)) opt[k] = e[k];
+    }
+    if (einsaetze && !Array.isArray(e.einsaetze)) {
+      let liste = [];
+      if (fiche) {
+        try {
+          const tags = (await planungRepository.listWeeks()) || [];
+          const weeks = [];
+          for (const t of tags) { const w = await planungRepository.readWeek(t); if (w) weeks.push(w.tag ? w : { ...w, tag: t }); }
+          liste = einsaetzeDesDokuments({ weeks }, fiche) || [];
+        } catch { liste = []; }
+      }
+      opt.einsaetze = liste;
+    }
+    return { args: [d.id, gabarit, opt], objekt: { id: d.id },
+      aufgeloest: `${d.quelle} ; ${gQuelle}${einsaetze && !Array.isArray(e.einsaetze) ? " ; Einsätze lus du plan comme l'écran" : ""}` };
   };
 }
 
@@ -1579,6 +1632,12 @@ export const AUFRUFER = {
   // `speichern(dokument, { von })` : la MÊME place, une autre nature — le
   // premier argument est la FICHE entière, pas un identifiant.
   "dokumentAblage.speichern": ablageTor(["von"], { fiche: true }),
+  // 05.11.2026 — le gabarit en deuxième position, comme l'écran le tend (voir ablageGabaritTor).
+  "dokumentAblage.korrigieren": ablageGabaritTor(["aenderungen", "von", "grund"]),
+  "dokumentAblage.anManagerZurueck": ablageGabaritTor(["von"]),
+  "dokumentAblage.exportieren": ablageGabaritTor(["von"]),
+  "dokumentAblage.versenden": ablageGabaritTor(["empfaenger", "von", "sammelverantwortlicher", "einsaetze", "profile"]),
+  "dokumentAblage.unterschreiben": ablageGabaritTor(["zone", "bild", "person", "kundenName", "ereignisId", "zeit", "angaben", "revision", "kundenModus"], { einsaetze: true }),
   // ------------------------------------------------------------
   //  LA FAMILLE DU REGISTRE DE DOCUMENTS : NEUF PORTES (14.10.2026)
   // ------------------------------------------------------------
