@@ -43,3 +43,9 @@ Règles permanentes : pas de main, pas de PR, pas de force-push, pas de git stas
 | s53 ③ (bouton addB) | oui | serene, tâche 6 |
 | d5-menue-kette (import lokalesMenue) | oui | serene, tâche 6 |
 Objectif du train 18 : 0 rouge.
+
+## Mise à jour 23:34 Berlin
+- STAGING = train 19 (index-Bu1vkcS9.js, 6fe37fbd0). Relecture adverse 18+19 : aucune régression. Prod : attend le go de Wilfrid.
+- gate-sweep (train 20, base 6fe37fbd0) : 48d8f9aab ; D1 b980efb96, D3 c6471ed9d, 10 ad58343d4, 11 844b32b5d (en relecture) ; D2, 12 ; **L1** dossierRepository.js l.148 phaseSetzen lit la coquille ; **L2** App.jsx l.4347 lnOffen lit la coquille (jeton App.jsx, cette ligne seule). Écran 26.11 en rejeu, puis jour en lecture seule sur le staging du train 19.
+- serene : 1 e09 3e tour ; 6 relecture adverse du d5 de K3 + a62eb81b8 (s53, train 20 si accepté) ; 7 fusion à blanc contre 6fe37fbd0 ; 4 tutoriel au staging de K3.
+- K3 : 5b1f88aae (train 18 fusionné) → fusionner 6fe37fbd0 (train 19), chaîne, « prêt » + hash ; staging seulement au créneau.
