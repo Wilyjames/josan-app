@@ -42,11 +42,11 @@ export const REFONTE_BASIS_CSS = `
 .shell .empty{background:color-mix(in srgb,var(--akzent) 3%,var(--flaeche));border:1px dashed color-mix(in srgb,var(--linie-stark) 93%,var(--tinte));border-radius:var(--hg-r-kachel);color:var(--tx-muted)}
 
 @media(min-width:641px){
- .shell .sec-t{font-size:var(--fs-lg)}
- .shell .kpi>.kl{font-size:var(--fs-xs)}
- .shell .tbl thead th{font-size:var(--fs-xxs)}
- .shell .wchip,.shell .kf-chip{font-size:var(--fs-sm);padding:3px 10px}
- .shell .lbl{font-size:var(--fs-sm)}
+ .shell .sec-t{font-size:16px}
+ .shell .kpi>.kl{font-size:11.5px}
+ .shell .tbl thead th{font-size:11px}
+ .shell .wchip,.shell .kf-chip{font-size:12px;padding:3px 10px}
+ .shell .lbl{font-size:13.5px}
 }
 @media(min-width:761px){
  .shell .sec-n:has(>.sec-ic){padding:10px 2px 10px 18px}

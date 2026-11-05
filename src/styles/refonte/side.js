@@ -33,22 +33,22 @@ export const REFONTE_SIDE_CSS = `
 .side .side-brand .side-close:hover{background:var(--rf-nacht-hoch);color:var(--nacht-elfenbein)}
 
 /* -- la recherche : la recherche globale de l'app, en champ sombre -- */
-.side .side-suche{display:flex;align-items:center;gap:10px;flex:0 0 auto;width:100%;min-width:0;height:40px;box-sizing:border-box;margin:0;padding:0 12px;border-radius:10px;border:1px solid var(--rf-nacht-linie);background:var(--rf-nacht-tief);color:var(--rf-nacht-leise);font:inherit;font-size:var(--fs-md);font-weight:500;text-align:left;cursor:pointer;transition:border-color .15s,color .15s}
+.side .side-suche{display:flex;align-items:center;gap:10px;flex:0 0 auto;width:100%;min-width:0;height:40px;box-sizing:border-box;margin:0;padding:0 12px;border-radius:10px;border:1px solid var(--rf-nacht-linie);background:var(--rf-nacht-tief);color:var(--rf-nacht-leise);font:inherit;font-size:13.5px;font-weight:500;text-align:left;cursor:pointer;transition:border-color .15s,color .15s}
 .side .side-suche:hover{border-color:color-mix(in srgb,var(--nacht-gold) 45%,var(--rf-nacht-linie));color:var(--rf-nacht-text)}
 .side .side-suche:focus-visible{outline:2px solid var(--nacht-gold);outline-offset:2px}
 .side .side-suche>svg{flex:0 0 auto;width:16px;height:16px}
 .side .side-suche>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.side .side-suche>kbd{flex:0 0 auto;font-family:inherit;font-size:var(--fs-xs);line-height:1;padding:3px 6px;border-radius:6px;border:1px solid var(--rf-nacht-linie);color:var(--rf-nacht-leise)}
+.side .side-suche>kbd{flex:0 0 auto;font-family:inherit;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;border:1px solid var(--rf-nacht-linie);color:var(--rf-nacht-leise)}
 
 /* -- la navigation : favoris, puis la liste plate des Ressorts -- */
 .side .side-nav.side-nav{gap:0;margin:0;padding:0 0 6px}
 .side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items{gap:0}
 .side .side-nav .side-grp.nav-fav{margin:0 0 16px}
-.side .side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf{display:flex;align-items:center;min-height:0;height:auto;margin:0;padding:0 12px 6px;border:0;background:transparent;box-shadow:none;cursor:default;color:var(--nacht-gold);font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.side .side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf{display:flex;align-items:center;min-height:0;height:auto;margin:0;padding:0 12px 6px;border:0;background:transparent;box-shadow:none;cursor:default;color:var(--nacht-gold);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .side .side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf::before,.side .side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf::after{display:none}
 .side .side-nav .side-grp.nav-fav .side-grp-items{max-height:none;overflow:visible;display:flex;flex-direction:column;gap:2px}
 .side .side-nav .side-grp.nav-fav .nav-fav-zeile{margin:0}
-.side .side-nav .nav-fav-zeile>button:first-child{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;background:transparent;box-shadow:none;color:var(--rf-nacht-text);font-size:var(--fs-md);font-weight:500;text-align:left}
+.side .side-nav .nav-fav-zeile>button:first-child{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;background:transparent;box-shadow:none;color:var(--rf-nacht-text);font-size:13.5px;font-weight:500;text-align:left}
 .side .side-nav .nav-fav-zeile>button:first-child>span:first-child{flex:0 0 18px;width:18px;text-align:center;font-size:var(--fs-lg);line-height:1;color:currentColor}
 .side .side-nav .nav-fav-zeile>button:first-child:hover{background:var(--rf-nacht-hoch);color:#fff}
 .side .side-nav .nav-fav-zeile>button.on:first-child{color:#fff;font-weight:600}
@@ -58,12 +58,12 @@ export const REFONTE_SIDE_CSS = `
 /* Le Tutorial : une entrée comme les autres, au bas de la liste (maquette). */
 .side .side-nav>.tut-tor{order:1}
 .side .side-nav>.side-ordnung,.side .side-nav>.mvs-grp{order:2}
-.side .side-nav>.tut-tor.tut-tor{min-height:40px;gap:10px;margin:0 0 2px;padding:0 10px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--rf-nacht-text);font-size:var(--fs-md);font-weight:500}
+.side .side-nav>.tut-tor.tut-tor{min-height:40px;gap:10px;margin:0 0 2px;padding:0 10px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--rf-nacht-text);font-size:13.5px;font-weight:500}
 .side .side-nav>.tut-tor.tut-tor>svg{width:18px;height:18px;padding:0;flex:0 0 18px;background:transparent;box-shadow:none;opacity:1}
 .side .side-nav>.tut-tor.tut-tor:hover{background:var(--rf-nacht-hoch);color:#fff}
 
 /* Les entrées des Ressorts. */
-.side .side-nav .side-grp-items>button{min-height:40px;margin:0 0 2px;padding:0 10px;gap:10px;border-radius:10px;font-size:var(--fs-md);font-weight:500;letter-spacing:0;color:var(--rf-nacht-text);background:transparent;box-shadow:none}
+.side .side-nav .side-grp-items>button{min-height:40px;margin:0 0 2px;padding:0 10px;gap:10px;border-radius:10px;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--rf-nacht-text);background:transparent;box-shadow:none}
 .side .side-nav .side-grp-items>button>svg{width:18px;height:18px;flex:0 0 18px;padding:0;border-radius:0;background:transparent;box-shadow:none;color:currentColor;opacity:1}
 .side .side-nav .side-grp-items>button:hover{background:var(--rf-nacht-hoch);color:#fff}
 .side .side-nav .side-grp-items>button:hover>svg{color:currentColor}
@@ -71,7 +71,7 @@ export const REFONTE_SIDE_CSS = `
 [data-theme=dark] .side .side-nav .side-grp-items>button.on,[data-theme=dark] .side .side-nav .nav-fav-zeile>button.on:first-child{color:#fff}
 .side .side-nav .side-grp-items>button.on::before,.side .side-nav .nav-fav-zeile>button.on:first-child::before,[data-theme=dark] .side .side-nav .side-grp-items>button.on::before,[data-theme=dark] .side .side-nav .nav-fav-zeile>button.on:first-child::before{content:"";display:block;position:absolute;inset:0;top:0;bottom:0;left:0;right:0;width:auto;height:auto;z-index:-1;border-radius:inherit;background:var(--rf-nacht-hoch);box-shadow:inset 3px 0 0 var(--nacht-gold)}
 .side .side-nav .side-grp-items>button.on>svg{color:currentColor;background:transparent;box-shadow:none}
-.side .side-nav .side-grp-items>button .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:var(--fs-xs);font-weight:600;color:var(--rf-nacht-zahl);background:var(--rf-nacht-linie)}
+.side .side-nav .side-grp-items>button .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11px;font-weight:600;color:var(--rf-nacht-zahl);background:var(--rf-nacht-linie)}
 .side .side-nav .side-grp-items>button.on .badge{color:var(--rf-nacht);background:var(--nacht-gold)}
 .side .side-nav .side-grp-items>button .badge.badge-stumm{color:var(--rf-nacht-leise);background:transparent;box-shadow:inset 0 0 0 1px var(--rf-nacht-linie)}
 
@@ -79,7 +79,7 @@ export const REFONTE_SIDE_CSS = `
 .side .side-nav>.side-ordnung{margin-top:6px;padding:4px 10px}
 .side .side-nav>.side-ordnung .side-ordnung-b{min-height:36px;padding:0;gap:10px}
 .side .side-nav>.mvs-grp{margin-top:6px;border-top-color:var(--rf-nacht-linie)}
-.side .side-nav>.mvs-grp>.side-grp-h{padding-left:12px;color:var(--nacht-gold);font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em}
+.side .side-nav>.mvs-grp>.side-grp-h{padding-left:12px;color:var(--nacht-gold);font-size:11px;font-weight:600;letter-spacing:.1em}
 .side .side-nav>.side-ordnung .side-ordnung-b{color:var(--rf-nacht-leise);font-size:var(--fs-sm);font-weight:500}
 .side .side-nav>.side-ordnung .side-ordnung-b:hover,.side .side-nav>.side-ordnung .side-ordnung-b[aria-pressed=true]{color:var(--nacht-gold)}
 
@@ -93,15 +93,15 @@ export const REFONTE_SIDE_CSS = `
 .side .side-foot .ui-tgl button{color:var(--rf-nacht-leise);border-radius:8px}
 .side .side-foot .ui-tgl button:hover:not(:disabled){background:var(--rf-nacht-hoch);color:#fff}
 .side .side-foot .ui-tgl .fs-grp{gap:6px}
-.side .side-foot .ui-tgl .fs-wert{min-width:46px;color:var(--rf-nacht-text);font-size:var(--fs-md);font-weight:600}
+.side .side-foot .ui-tgl .fs-wert{min-width:46px;color:var(--rf-nacht-text);font-size:13px;font-weight:600}
 .side .side-foot .lang-sel.lang-sel{border:1px solid var(--rf-nacht-linie);border-radius:9px;background:transparent}
-.side .side-foot .lang-sel .jw-knopf{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:9px;color:var(--rf-nacht-text);font-size:var(--fs-md);font-weight:600}
-.side .side-foot .lang-sel .jw-knopf::before{content:attr(title);flex:0 0 auto;color:var(--rf-nacht-leise);font-family:var(--jf);font-size:var(--fs-sm);font-weight:400}
+.side .side-foot .lang-sel .jw-knopf{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:9px;color:var(--rf-nacht-text);font-size:13px;font-weight:600}
+.side .side-foot .lang-sel .jw-knopf::before{content:attr(title);flex:0 0 auto;color:var(--rf-nacht-leise);font-family:var(--jf);font-size:12.5px;font-weight:400}
 .side .side-foot .lang-sel .jw-knopf:hover:not(:disabled){background:var(--rf-nacht-hoch)}
 .side .side-foot .lang-sel .jw-knopf.jw-knopf{justify-content:space-between;width:100%}
 .side .side-foot .lang-sel .jw-wert{flex:1 1 auto;min-width:0;margin-left:auto;text-align:right}
 .side .side-foot .lang-sel .jw-pfeil{color:var(--rf-nacht-text)}
-.side .side-foot .side-out.side-out{justify-content:center;gap:5px;padding:0 4px;border:0;box-shadow:inset 0 0 0 1px var(--rf-nacht-linie);border-radius:9px;background:transparent;color:var(--rf-nacht-text);font-size:var(--fs-sm);font-weight:500}
+.side .side-foot .side-out.side-out{justify-content:center;gap:5px;padding:0 4px;border:0;box-shadow:inset 0 0 0 1px var(--rf-nacht-linie);border-radius:9px;background:transparent;color:var(--rf-nacht-text);font-size:12px;font-weight:500}
 .side .side-foot .side-out.side-out:not(.side-wechsel),.side .side-foot:not(:has(.side-wechsel))>.side-out.side-out{justify-content:center}
 .side .side-foot .side-out.side-wechsel>*{color:var(--rf-nacht-text)}
 .side .side-foot .side-out.side-wechsel:hover>*{color:#fff}
