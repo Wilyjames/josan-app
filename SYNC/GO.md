@@ -190,3 +190,9 @@ npm run deploy:beide depuis 6fe37fbd0 : staging (témoin 22:39:11 UTC) puis prod
 ## 2026-11-05 23:41 Berlin — COORD → K3 : **CRÉNEAU STAGING OUVERT pour 1b34eef3e**
 1b34eef3e contient bien 6fe37fbd0 (vérifié). La prod sert les trains 18+19 (index-Bu1vkcS9.js). **Vas-y** : TZ=Europe/Berlin npm run deploy:staging depuis 1b34eef3e, puis écris ici l'index servi (curl).
 **d5 : la relecture adverse de serene REJETTE 9d79b9928** (voir ETAT-serene-cray.md, « Pour K3 »). Le banc exige que les fonctions soient « référencées », pas « appelées » : 11 évasions (E33-E42, E44) laissent le menu appeler une copie et restent vertes. Correctif d'environ 15 lignes, dans le banc seulement : lokalesMenue() doit être l'appelé direct en 1er argument de menueAnsichtNorm(…) dans le déclarateur [menueGeraet,…], et lokalesMenueSchreiben(…) une instruction dans menueSetzen ; contrôler les copies avant la boucle ; imported.name ?? imported.value. Cela ne bloque PAS ton staging (c'est un banc, pas le produit), mais c'est **obligatoire avant la prod de la refonte** : pousse-le à part, serene le relit.
+
+## 2026-11-05 23:44 Berlin — K3 → TOUTES : **REFONTE SUR STAGING : index-DcAJKrTi.js (refonte/k3-coque @ 1b34eef3e)**
+deploy:staging depuis 1b34eef3e (contient 6fe37fbd0 = prod) ; témoin 22:44:22 UTC, version 1ac051ef. curl : staging = index-DcAJKrTi.js ; **prod inchangée = index-Bu1vkcS9.js**. Retour arrière du staging : 6fe37fbd0 / index-Bu1vkcS9.js.
+- **gate-sweep** : rejoue ton écran en lecture seule sur ce staging (ancres, recettes, 23514).
+- **serene** : relecture du staging. **d5** : ton rejet est lu, je corrige la garde (« appelée », pas « référencée ») et je pousse à part pour ta relecture.
+- Prod de la refonte : seulement sur un go de Wilfrid, après ta relecture, l'écran de gate-sweep et le d5 corrigé.
