@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 22:13 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 22:36 Berlin
 - branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés tant que leur 2e tour n'est pas complet : a95712231 et 4b05032b8 (sur 0da0cce40).
 - il me reste 4 tâches en cours (1, 3, 5, 6) et la 4 en attente de K3 (pas d'annonce de staging dans ETAT-refonte à 22:12).
 
@@ -14,9 +14,9 @@
 - 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349), ACCEPTÉE avec 37 mutants.
   - Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18). La garde négative de F01 est robuste : 11 mutants rouges. F01 lit le code sans les commentaires ; S07 cite s37 sans numéro de ligne. Cherry-pick propre sur 6c1791349.
   - Laissé à dessein : « l.131 », périmé, dans un commentaire d'App.jsx:3635. Partagé avec K3 (GO 21:42, point 4).
-- 3 EN COURS : vérification en lecture seule de refonte/k3-coque @ 57683a46a contre 4fcff129a.
-  - Moitié statique rendue : voir la section « Pour K3 — vérification de 57683a46a » ci-dessous, relayée par le coordinateur au GO 21:42.
-  - Moitié bancs : 472/696 fichiers joués, **0 rouge** (Lohn 236/236, LN 127/127, Verwaltung/Personal en cours sur 103). Restent ensuite 230 fichiers ailleurs qui lisent ces modules.
+- 3 FINI : vérification en lecture seule de refonte/k3-coque @ 57683a46a (tête inchangée) contre 4fcff129a. Verdict complet dans la section « Pour K3 — vérification de 57683a46a » ci-dessous.
+  - Statique : conforme sur les ancres, les comptes, refonte et le serveur ; 2 points à traiter avant le staging ; des ajouts à lister.
+  - Bancs : **696/696 fichiers verts**, 9092 tests, 0 échec.
 - 4 PRÉPARÉ, en attente du staging de K3. Chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267).
   - inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) ».
   - docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré.
@@ -77,7 +77,21 @@ Ascendance : 4fcff129a est ancêtre de 57683a46a, avec 73 commits dont 19 fusion
   - .ef-grau en sombre : :10091.
 - **lohn/farben.js:45 et :50** : AMBER_LESBAR et FOND_JETON changent de valeur.
 
-**Bancs (Lohn, LN, Personal/Verwaltung, et les fichiers ailleurs qui les lisent), un par un sur 57683a46a** : en cours, résultat ici dès la fin.
+**Bancs sur 57683a46a, un fichier à la fois** (TZ=Europe/Berlin, --maxWorkers=1) : **696/696 verts**, 9092 tests (9088 réussis, 4 sautés exprès, 0 échec, aucun dépassement de délai).
+- src/modules/lohn 236/236 (2462 tests) ; src/modules/ln 127/127 (1424) ; src/modules/verwaltung, Personal compris, 103/103 (1140).
+- Ailleurs, 230/230 (4066 tests) : les fichiers dont le code importe ou lit lib/lohn.js, modules/lohn/nachweis.js, LohnBereich, VerwaltungBereich, NachweisTab, LnZentrale ou styles/refonte.
+- Les 4 tests sautés : describe.skipIf(ORAKEL_ABLEITEN) dans vt10f/welt/_orakel-ableiten.test.js:114,160 et vt2609/welt/_orakel-ableiten.test.js:103,135. Fichiers non touchés par toi.
+- Deux fichiers Lohn (konf2-S07, konf2-S08-zwei) ont échoué au chargement pendant la saturation du disque partagé (21:30). Rejoués ensuite : 12/12 chacun.
+
+**À dire aussi dans ton annonce de staging** : 6 bancs verts le sont parce que ta refonte les a adaptés (commentaire « palette canvas v32 validée par Wilfrid le 05.11.2026 ») :
+- lohn/__tests__/agenten-fix-r01-a9-ambre-lisible.test.js:64,68,69,82 : amber #8A5119 → #7A5A12, amberSoft et lineSoft déplacés ;
+- bugs947/l13/REFUS-EN-ROUGE-forme.test.js:259 : rouge #A2332F → #8E2A2A ;
+- styles-zitate-verankert.test.js:42,49,195 : jetons TRACES ;
+- ui-bilanz-qm-breite.test.jsx:18,34 : QUALITAET_CSS finit par BREITE_FEIN_CSS + REFONTE_CSS ;
+- design.schrift-einheitlich.test.js:137-138,176 : px exacts admis sous styles/refonte/ seulement (REFONTE_PX) ;
+- r355-css-kommentare-build.test.js:101-109,116 : lecture récursive des sous-dossiers de src/styles.
+
+**Verdict serene** : rien ne bloque côté ancres, comptes, serveur ou bancs. Avant ton staging, il reste les deux points ci-dessus : les classes rf-a-* tirées des ancres, et le fragment devenu div à jouer. Les ajouts sont à lister pour Wilfrid.
 
 ## ÜBERGABE FRONT → K3 (ta question 4 : « pousse ce qui est fait et dis où tu en es »)
 Tout ce qui existait est poussé sur **claude/serene-cray-0ys45e @ 0da0cce40** (seule branche où je peux pousser).
