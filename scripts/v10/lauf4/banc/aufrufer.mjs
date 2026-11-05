@@ -3439,6 +3439,25 @@ export const AUFRUFER = {
     const champs = Object.keys(eingabe || {}).filter((k) => k !== "basis" && k !== "_zweitesOnglet");
     return { unspielbar: `le geste décrit une saisie à l'écran (${champs.map((c) => `« ${c} »`).join(", ") || "aucun champ"}) au lieu de porter le bloc « sd » que la porte écrit : bâtir ce bloc reviendrait à refaire l'écran dans le banc. Ce geste demande une recette d'écran, pas un appel de porte.` };
   },
+  // 05.11.2026 · train 18 — LA BASCULE PFLICHT PREND UNE CIBLE OPTIONNELLE.
+  //  `dokumentTypPflichtUmschalten(id, akteur, pflicht)` (repository.js:663) :
+  //  `pflicht` booléen est la cible que l'écran pose ; absente, la porte
+  //  bascule sur l'état écrit (n°402, appelants historiques). Le remplissage
+  //  par signature exigeait le champ sur le geste et retombait sinon sur
+  //  modus:objet — la porte recevait un objet en guise d'id. L'adaptateur
+  //  remplit `id` et `akteur` par les mêmes règles que la signature, et passe
+  //  la cible SEULEMENT si le geste la porte en booléen : sans elle, la porte
+  //  bascule, et la preuve le dit.
+  "verwaltungRepository.dokumentTypPflichtUmschalten": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const ziel = typeof e.pflicht === "boolean" ? e.pflicht : undefined;
+    const args = argumenteNachSignatur(null, { ...e, pflicht: ziel }, ctx);
+    if (!args) return { unspielbar: "la signature (id, akteur, pflicht) ne se remplit pas : le geste ne nomme pas le Dokumenttyp (« id »)" };
+    return { args, objekt: { id: args[0] },
+      aufgeloest: ziel === undefined
+        ? "le geste ne porte pas de cible « pflicht » : la porte bascule sur l'état écrit (n°402)"
+        : `cible « pflicht » du geste : ${ziel}` };
+  },
 
   "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),
   "notificationsRepository.sendeAlle": async (eingabe) => avisTor(eingabe, "liste", Array.isArray),
