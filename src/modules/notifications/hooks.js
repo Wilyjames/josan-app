@@ -80,6 +80,7 @@ export function glockeGeteiltLesen(key, lesen, { qc = queryClient } = {}) {
 let glockeHorcher = null;
 export function glockeHorcherSetzen(qc = queryClient) {
   if (glockeHorcher) return glockeHorcher;
+  if (!qc || typeof qc.getQueryCache !== "function") return () => {};   // client simulé (bancs de rendu) : rien à écouter
   const ab = qc.getQueryCache().subscribe((ev) => {
     if (!ev || ev.type !== "updated" || !ev.action || ev.action.type !== "invalidate") return;
     const qk = ev.query && ev.query.queryKey;
