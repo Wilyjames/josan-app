@@ -21,6 +21,9 @@
 //
 // Couleurs : uniquement les jetons sémantiques de la maison (clair et sombre suivent
 // seuls) ; aucune couleur en dur, aucun dégradé, aucun !important.
+// Tailles : les px EXACTS des planches 12-17 (Wilfrid, 05.11, « px exacts partout ») ; le jeton reste là où
+// la planche n a pas d équivalent (.kv.long, chiffre long propre à l app). Au téléphone, le chiffre des tuiles
+// prend la taille des planches 75-83 (.m-kpi b, 22 px).
 
 const EBENE = [".co-monat", ".co-finanzen", ".wis", ".wis ~ .sec"];
 const HAS = [
@@ -59,7 +62,7 @@ const ERLOES = `
 
 // ---- les tableaux (.tbl : en-tête sur fond papier, filets, survol) ----
 const TABELLEN = [
-  r([".tbl th", ".table-scroll thead th"], "background:var(--grund);color:var(--tx-muted);font-size:var(--fs-xs);letter-spacing:.07em;padding:10px 12px;border-bottom:0;box-shadow:inset 0 -1px 0 var(--linie)"),
+  r([".tbl th", ".table-scroll thead th"], "background:var(--grund);color:var(--tx-muted);font-size:11px;letter-spacing:.07em;padding:10px 12px;border-bottom:0;box-shadow:inset 0 -1px 0 var(--linie)"),
   r(".tbl td", "padding:10px 12px;border-bottom:1px solid var(--linie-weich)"),
   r(".tbl tbody tr:hover>td", "background:var(--grund)"),
   // l inventaire des coûts : sa ligne d en-tête parle comme un en-tête de tableau
@@ -72,15 +75,15 @@ const KPI = [
   r(".kpi", "display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:var(--r-m);background:var(--flaeche);border:1px solid var(--linie);box-shadow:var(--sh-1)"),
   // le liseré de couleur de gauche n existe pas au canvas : le chiffre porte déjà sa couleur
   r(".kpi>.ka", "display:none"),
-  r(".kpi>.kl", "order:-1;margin:0;font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;color:var(--tx-muted)"),
-  r(".kpi .kv", "font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.025em;line-height:1"),
+  r(".kpi>.kl", "order:-1;margin:0;font-size:11.5px;font-weight:600;letter-spacing:.09em;color:var(--tx-muted)"),
+  r(".kpi .kv", "font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1"),
   r(".kpi .kv.long", "font-size:var(--fs-2xl)"),
 ].join("");
 
 // ---- les commandes : segments, pager du mois, boutons, pastilles ----
 const KNOEPFE = [
   r([".seg2", ".st-period .seg"], "background:var(--grund);border:1px solid var(--linie);border-radius:var(--r-s);padding:3px;gap:2px"),
-  r([".seg2 button", ".st-period .seg button"], "background:transparent;border:0;border-radius:8px;padding:7px 12px;font-size:var(--fs-md);font-weight:600;color:var(--tx-muted);box-shadow:none"),
+  r([".seg2 button", ".st-period .seg button"], "background:transparent;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--tx-muted);box-shadow:none"),
   r([".seg2 button.on", ".st-period .seg button.on"], "background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)"),
   r([".mp button", ".st-nav button"], "background:var(--flaeche);border:1px solid var(--linie-stark);border-radius:var(--r-s);color:var(--tinte);font-weight:600"),
   r(".mp-l", "font-weight:700;color:var(--tinte)"),
@@ -88,18 +91,18 @@ const KNOEPFE = [
   // le bouton principal du canvas : or plein, sans dégradé ni ombre
   r([".btn-prim", ".btn.ok"], "background:var(--akzent);border-color:transparent;border-radius:var(--r-s);color:var(--auf-akzent);font-weight:650;box-shadow:none"),
   // les pastilles du canvas (.chip) : pilule, casse de la phrase
-  r(".wchip", "border-radius:var(--r-voll);padding:3px 10px;font-size:var(--fs-sm);font-weight:600;letter-spacing:0;text-transform:none"),
+  r(".wchip", "border-radius:var(--r-voll);padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none"),
 ].join("");
 
 // ---- Monat : colonne principale + colonne de côté, barres fines, lignes filetées ----
 const MONAT = `
 .co-monat .cock-cols{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}
 .co-monat .bar{margin-bottom:var(--sp-2)}
-.co-monat .bl{font-size:var(--fs-md);font-weight:600}
+.co-monat .bl{font-size:13.5px;font-weight:600}
 .co-monat .bt{height:10px;border-radius:5px;background:var(--linie-weich)}
 .co-monat .bf{border-radius:5px}
-.co-monat .bv{font-size:var(--fs-md);color:var(--tinte)}
-.co-monat .drow{padding:8px 0;font-size:var(--fs-md)}
+.co-monat .bv{font-size:13.5px;color:var(--tinte)}
+.co-monat .drow{padding:8px 0;font-size:13.5px}
 .co-monat .drow+.drow{border-top:1px solid var(--linie-weich)}
 `;
 
@@ -107,11 +110,11 @@ const MONAT = `
 const WIRTSCHAFT = `
 .wis .wis-kopf{border-radius:var(--r-l);background:var(--flaeche)}
 .wis .wis-stufe{border-radius:var(--r-m);padding:16px 18px}
-.wis .wis-stufe-titel{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
-.wis .wis-stufe-zahl{font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.025em}
+.wis .wis-stufe-titel{font-size:11.5px;font-weight:600;color:var(--tx-muted)}
+.wis .wis-stufe-zahl{font-size:28px;font-weight:700;letter-spacing:-.025em}
 .wis .wis-vergleich>div{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);padding:12px 14px}
 .wis .wis-tabelle-halt{border-radius:var(--r-m)}
-.wis .wis-tabelle th{background:var(--grund);font-size:var(--fs-xs);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.wis .wis-tabelle th{background:var(--grund);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
 .wis .wis-tabelle tbody tr:hover{background:var(--grund)}
 .wis .wis-rang-z{border-radius:var(--r-m)}
 `;
@@ -121,7 +124,7 @@ const SCHMAL = `
 @media(max-width:1020px){
 ${r(".cock-cols", "grid-template-columns:minmax(0,1fr)")}}
 @media(max-width:640px){
-${r(".kpis", "grid-template-columns:repeat(2,minmax(0,1fr));gap:10px")}${r(".kpi", "padding:14px")}${r(".kpi .kv", "font-size:var(--fs-3xl)")}${r(".kpi .kv.long", "font-size:var(--fs-xl)")}${r([".seg2 button", ".st-period .seg button"], "min-height:var(--tap)")}}
+${r(".kpis", "grid-template-columns:repeat(2,minmax(0,1fr));gap:10px")}${r(".kpi", "padding:14px")}${r(".kpi .kv", "font-size:22px")}${r(".kpi .kv.long", "font-size:var(--fs-xl)")}${r([".seg2 button", ".st-period .seg button"], "min-height:var(--tap)")}}
 `;
 
 export const REFONTE_CONTROLLING_CSS = `
