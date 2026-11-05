@@ -30,7 +30,8 @@
 //  PAS UN QUATRIÈME ÉCRAN DU TUTORIAL : ce fichier vit hors de
 //  src/modules/tutorial, dont le banc des cinq langues fige les trois
 //  joueurs. Il n'affiche AUCUN texte neuf : « Diese Seite erklären » est
-//  déjà employé chez TutorialStart, les nombres ne se traduisent pas.
+//  déjà employé chez TutorialStart, les nombres ne se traduisent pas (le
+//  05.11, la reprise ajoute « Erklärung fortsetzen » et « Weiter », en allemand).
 //
 //  Le stockage est INJECTABLE (`speicher`) pour le banc ; à l'écran, c'est
 //  la mémoire de l'appareil.
@@ -40,9 +41,29 @@ import { tt } from "../../i18n.js";
 import { integriertAktiv, sichtKapitel, seiteId } from "../../lib/tutorial/sichtRegister.js";
 import { fortschrittLesen, profilStand, kapitelStand } from "../../lib/tutorial/lauf.js";
 import { seiteAngeboten, seiteAngebotenMerken } from "../../lib/tutorial/seiten.js";
+import { fortsetzenAngebot, fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";
+import { laufendesBuendel } from "../../lib/versionsWache.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 
 const geraet = () => { try { return window.localStorage; } catch { return null; } };
+
+// 05.11.2026 · « le tutoriel doit faire attention aux updates de front end en
+// cours ». Une visite coupée par le rechargement d'une nouvelle version (ou
+// par un F5 pendant la visite) se PROPOSE une fois, ici, sur le bouton d'aide :
+// une petite pastille « Weiter », jamais un modal, rien ne s'ouvre seul. La
+// trace est lue UNE fois par chargement et effacée aussitôt (fortsetzen.js) :
+// pas de boucle. Elle vaut pour l'écran et le profil où la visite a été coupée.
+let angebot;
+function angebotHolen() {
+  if (angebot === undefined) {
+    let lager, b;
+    try { lager = window.sessionStorage; } catch { lager = null; }
+    try { b = laufendesBuendel(document); } catch { b = null; }
+    angebot = fortsetzenAngebot(lager, { buendel: b });
+  }
+  return angebot;
+}
+const angebotWeg = () => { angebot = null; };
 const pulsAus = () => { try { return /[?&]tutorial=aus\b/.test(window.location.search); } catch { return true; } };
 
 export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) {
@@ -67,12 +88,21 @@ export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) 
   // le compte DISPARAÎT quand tout est vu, parce qu'un tutoriel fini ne décore
   // pas. Le bouton reste : le tutoriel s'ouvre à tout moment (décision ④).
   const zeigtStand = kapitel.length > 0 && stand.gemessen && stand.gesehen < stand.von;
+  const reprise = speicher === undefined ? angebotHolen() : null;
+  const weiterHier = !!reprise && reprise.profil === profil && reprise.sicht === sicht;
+  const titel = weiterHier ? tt("Erklärung fortsetzen") : tt("Diese Seite erklären");
   return (
-    <button type="button" className={"tut-anstoss no-print" + (an ? " tut-anstoss-neu" : "")} data-anker="tutorial.anstoss" data-sicht={sicht}
-      title={tt("Diese Seite erklären")} aria-label={tt("Diese Seite erklären")}
-      onClick={() => { setPuls({ id, an: false }); if (onOeffnen) onOeffnen(sicht); }}>
+    <button type="button" className={"tut-anstoss no-print" + (an && !weiterHier ? " tut-anstoss-neu" : "") + (weiterHier ? " tut-anstoss-weiter" : "")}
+      data-anker="tutorial.anstoss" data-sicht={sicht} title={titel} aria-label={titel}
+      onClick={() => {
+        setPuls({ id, an: false });
+        if (weiterHier) fortsetzenVormerken(profil, sicht, reprise.index);
+        angebotWeg();
+        if (onOeffnen) onOeffnen(sicht);
+      }}>
       <LinienIcon name="hut" size={20} />
-      {zeigtStand ? <span className="tut-anstoss-stand">{stand.gesehen} / {stand.von}</span> : null}
+      {weiterHier ? <span className="tut-anstoss-stand tut-anstoss-fortsetzen" data-anker="tutorial.anstoss-fortsetzen">{tt("Weiter")}</span>
+        : zeigtStand ? <span className="tut-anstoss-stand">{stand.gesehen} / {stand.von}</span> : null}
     </button>
   );
 }
