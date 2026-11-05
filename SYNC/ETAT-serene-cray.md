@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 17:46 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 18:18 Berlin
 - branche : claude/serene-cray-0ys45e @ 0da0cce40
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
@@ -24,11 +24,14 @@ Chaque commit de refonte = la feuille `src/styles/refonte/<dom>.js` + des classe
 3. **Largeur** : mes contrôles d'écran étaient faits à 1280 px, pas à 1440 (largeur des planches).
 4. **Sombre et téléphone** : aucune planche pour ces domaines (sombre : seule la 04 ; téléphone : 75 à 83). Ce que mes feuilles font en sombre et à 390 px ne vient pas d'une planche.
 
+### Pour K3 — sélecteurs d'ancre dans mes feuilles (règle GO 18:25 : aucun `[data-anker…]` ni `[data-testid…]` dans src/styles/refonte/)
+Compté à 0da0cce40 : **lohn.js 8 `[data-anker…]`** (commit 8ebda0dc0, absent de ta liste du 17:35) ; ln.js 3 `[data-anker…]` + 2 `[data-testid…]` ; personal.js 1 `[data-testid…]` ; verwaltung.js 1 `[data-anker…]`. Chacun à remplacer par une classe ajoutée.
+
 ### Méthode de mes contrôles d'écran (le harnais est resté dans mon conteneur, non poussé)
 Playwright, entrée `?dev=dispo`, tuile de profil « Administrator ». Lohn : vues lohnmonat, lohnauto, lohn, loehne. LN : `ln.bereich-eingang`, `ln.bereich-vorbereitung`. Clair et sombre par le bouton « Hell / Dunkel ».
 
 ## Hors front (pour le coordinateur, pas pour K3)
-- e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves **EN COURS** depuis 17:46 Berlin. (a) banc neuf sur le registre PROJETÉ (Proxy des chemins lus par registerLaden, GateSweepTafel + registerSpalten, aktionen*FuerDiagnose ; garde statique ; mutants) ; (b) ② SeitenAbdeckung sous 30 s sans perdre de comparaison. Bancs seulement. Un agent + 3 vérificateurs en worktree ; hash à venir.
+- e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves **EN COURS** depuis 17:46 Berlin (18:18 : (a) banc neuf vert, durée en cours de réglage ; (b) pas encore commencé ; rien commité). (a) banc neuf sur le registre PROJETÉ (Proxy des chemins lus par registerLaden, GateSweepTafel + registerSpalten, aktionen*FuerDiagnose ; garde statique ; mutants) ; (b) ② SeitenAbdeckung sous 30 s sans perdre de comparaison. Bancs seulement. Un agent + 3 vérificateurs en worktree ; hash à venir.
 - besoin : rien.
 
 ## Historique (avant l'arrêt, inchangé)
