@@ -569,7 +569,9 @@
   "20261105040200",
   "20261105040300",
   "20261105040400",
-  "20261105040500"
+  "20261105040500",
+  "20261105050000",
+  "20261105050100"
  ],
  "schema": {
   "constraint": {
@@ -2618,6 +2620,7 @@
    "ln_schichten_haken(p_ln_id uuid, p_wert text)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "ln_schichten_neu_berechnen(p_ln_id uuid, p_baustelle_id uuid, p_von date, p_bis date)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "ln_unterschrift_erinnern(p_heute date)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
+   "ln_unterschrift_fehlt_erinnern(p_heute date)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "ln_verantwortliche_melden(p_schicht uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ln_id uuid)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "ln_zeitraum_vorschlag(p_baustelle_id uuid, p_von date, p_bis date, p_request_id text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "ln_zeitraum_zuordnen(p_ln_id uuid, p_von date, p_bis date, p_request_id text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
@@ -4080,7 +4083,7 @@
    "divergenz_quelle_aufheben(p_quelle text, p_wer text, p_grund text)": "572703062e6ffb0ca56271efdb28213e",
    "divergenz_setzen(p_geste text, p_wer text, p_grund text, p_kv_stand jsonb, p_tabellen_stand jsonb, p_quelle text)": "0b922b4cfa3dff1839c0a64b6efc5f8e",
    "dok_ablauf_ma_glocken(p_heute date)": "1916cf2a9563d0affffb53f0bc6e6533",
-   "dok_ablauf_ma_soll(p_heute date)": "3ff6317ecb50f11d4c3367f6e0d0b9f1",
+   "dok_ablauf_ma_soll(p_heute date)": "acbb08fff98a3477b2f489c2fd26a8a3",
    "dokument_ist_medizinisch(p_typ uuid)": "edda4fd846847f184aaf37444c3bce51",
    "dokument_kette_archiv(p_key text, p_wurzel text, p_schon jsonb)": "8cc5dc5c3c8d742e11f135531f303e14",
    "dokument_kette_lesen(p_wurzel text, p_demo boolean)": "a813fd1684502d5417691ce3772033ac",
@@ -4602,6 +4605,7 @@
    "ln_schichten_haken(p_ln_id uuid, p_wert text)": "e42afa9ac44026452dd0fc7b842a39f4",
    "ln_schichten_neu_berechnen(p_ln_id uuid, p_baustelle_id uuid, p_von date, p_bis date)": "2d56c1ae358d52e52f02e32fb3384b3c",
    "ln_unterschrift_erinnern(p_heute date)": "57fe00bbe7bb00ee913dbb1833ff8a44",
+   "ln_unterschrift_fehlt_erinnern(p_heute date)": "95af17e1a3e627c3fe4fc91f0d3fac9f",
    "ln_verantwortliche_melden(p_schicht uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ln_id uuid)": "fbd2c3b1f8edbc9f47db5743b8aa84a0",
    "ln_zeitraum_vorschlag(p_baustelle_id uuid, p_von date, p_bis date, p_request_id text)": "29d2ba4b0bdbbd4b2169dc8539bb50bd",
    "ln_zeitraum_zuordnen(p_ln_id uuid, p_von date, p_bis date, p_request_id text)": "4313850296336070640fe259b51c3592",
@@ -4620,7 +4624,7 @@
    "ma_bewertung_recalc()": "dc39fbbf5013a1dde643d1ce156ff66b",
    "ma_dokument_planbar_sync()": "11131d5f28d4a41a41d5707604b5fc18",
    "ma_dokument_status_setzen()": "77498cfd8224b92e3769af73f3ea1e70",
-   "ma_fristen_glocken(p_heute date)": "b34b942d0ef22e70bfc520539ca53895",
+   "ma_fristen_glocken(p_heute date)": "7b68ae236a2e56a87bfdb3f46dd93a31",
    "ma_gesperrte_funktionen(p_ma uuid)": "ce1ef716f7aac2bbd12b74531fbe9b2e",
    "ma_konto_bewegung_anwenden()": "1d3355403a67330a2983033c107ae762",
    "ma_konto_bewegung_unveraenderlich()": "6cb0ba20e28feafbd5389fd961df7a5a",
@@ -11044,5 +11048,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-05T05:48:27.580Z"
+ "gelesen_am": "2026-11-05T07:34:25.005Z"
 }
