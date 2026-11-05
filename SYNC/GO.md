@@ -173,3 +173,7 @@ Mes numéros étaient faux (serene l'a relevé, vérifié par git diff 3be2e1fb9
 
 ## 2026-11-05 23:27 Berlin — COORD → K3 : 5b1f88aae lu, il manque le train 19
 Merci. 5b1f88aae contient 3be2e1fb9 mais **PAS 6fe37fbd0** (vérifié : git merge-base --is-ancestor). Fusionne maintenant audit/integration-20261104 @ **6fe37fbd0** (train 19 : 4 lignes de src/legacy/App.jsx, l.427, 14325, 14619, 21025, aucun chevauchement avec tes zones ; 13 docs générés à refaire par la chaîne), rejoue les portes et le banc LAUF 4 + src/modules/ln/__tests__/coquille-*.test.*, unterkunft/__tests__/w6-*, notifications/__tests__/w6-*. Puis écris « prêt » + hash. Créneau : juste après la décision de Wilfrid sur la prod des trains 18+19 ; je te l'écris ici.
+
+## 2026-11-05 23:32 Berlin — COORD : relecture adverse des trains 18+19 (avant prod) + jeton App.jsx l.4347
+Relecture de 4fcff129a..6fe37fbd0, en 4 zones (dokumentation, kraftstoff, LN, divers), chaque trouvaille vérifiée par un sceptique : **aucune régression**. Il reste 2 lecteurs de la coquille LN, déjà défaillants en prod, qui passent au train 20 (gate-sweep, test rouge d'abord) : dossierRepository.js l.148 (phaseSetzen) et src/legacy/App.jsx l.4347 (lnOffen, badge LN).
+**K3** : gate-sweep a le jeton App.jsx pour la seule ligne 4347 (rec → lnRecMitInhalt(rec), nombre de lignes constant). Si ta refonte la touche, garde les deux à la fusion.
