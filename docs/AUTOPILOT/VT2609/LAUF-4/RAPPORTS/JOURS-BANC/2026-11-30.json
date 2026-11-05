@@ -10,8 +10,8 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 347,
-    "ausgeschlossen": 226,
+    "spielbar": 405,
+    "ausgeschlossen": 168,
     "fehlerhaft": 172,
     "ursachen": {
       "essai interdit sans ancre": 72,
@@ -29,9 +29,9 @@
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 68,
-    "gesten_ms": 80262,
-    "gesamt_ms": 80330
+    "aufbau_ms": 63,
+    "gesten_ms": 121409,
+    "gesamt_ms": 121472
   },
   "klassen": {
     "FAIL": 111,

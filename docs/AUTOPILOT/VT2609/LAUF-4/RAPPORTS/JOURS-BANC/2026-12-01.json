@@ -10,8 +10,8 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 109,
-    "ausgeschlossen": 101,
+    "spielbar": 146,
+    "ausgeschlossen": 64,
     "fehlerhaft": 17,
     "ursachen": {
       "aucune recette": 13,
@@ -29,9 +29,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 72,
-    "gesten_ms": 28961,
-    "gesamt_ms": 29034
+    "aufbau_ms": 87,
+    "gesten_ms": 32681,
+    "gesamt_ms": 32768
   },
   "klassen": {
     "NICHT_SPIELBAR": 43,
@@ -269,7 +269,7 @@
       "tor": "verwaltungRepository.dokumentAblaufMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 829 → 823 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 832 → 826 avis)"
     },
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",

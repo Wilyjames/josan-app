@@ -10,8 +10,8 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 94,
-    "ausgeschlossen": 87,
+    "spielbar": 116,
+    "ausgeschlossen": 65,
     "fehlerhaft": 25,
     "ursachen": {
       "aucune recette": 16,
@@ -26,9 +26,9 @@
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 68,
-    "gesten_ms": 25388,
-    "gesamt_ms": 25455
+    "aufbau_ms": 84,
+    "gesten_ms": 29070,
+    "gesamt_ms": 29155
   },
   "klassen": {
     "FAIL": 54,
