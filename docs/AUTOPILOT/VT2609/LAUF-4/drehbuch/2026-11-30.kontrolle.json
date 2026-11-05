@@ -6723,7 +6723,8 @@
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -6783,6 +6784,15 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : décider n'exige aucun motif (la note du contrôleur est facultative, aussi pour un refus) ; la Freigabe sans note passe et l'homme est déchargé"
+    },
+    {
+     "porte": "materialRepository.rueckgabeEntscheiden",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/material/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "materialRepository.rueckgabeNeuEntscheiden"
     }
    ],
    "deckt": [
@@ -6792,6 +6802,7 @@
     "kontrolle:materialRepository.rueckgabeEntscheiden|AUDIT",
     "kontrolle:materialRepository.rueckgabeEntscheiden|NOTIFICATION",
     "kontrolle:materialRepository.rueckgabeEntscheiden|MISSING REASON",
+    "kontrolle:materialRepository.rueckgabeEntscheiden|RÜCKWEG",
     "tor:materialRepository.rueckgabeEntscheiden"
    ],
    "banc": {
@@ -6811,7 +6822,18 @@
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
     "BE|material|material-rueckgabe-ablehnen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.rueckgabeNeuEntscheiden",
+     "eingabe": {
+      "id": "{id de la Rückgabe}",
+      "status": "abgelehnt",
+      "wer": "Tim Reuter",
+      "grund": "LAUF 4, essai : Freigabe annulée, le matériel n'est pas rentré"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.rueckgabeEntscheiden#kontrolle",
@@ -38790,76 +38812,6 @@
    }
   },
   {
-   "id": "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle",
-   "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:20",
-   "akteur": {
-    "profil": "material",
-    "konto": "p-rolle-material"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2792)",
-   "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2792",
-   "eingabe": {
-    "id": "{id de la Rückgabe}",
-    "status": "abgelehnt",
-    "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : Freigabe annulée, le matériel n'est pas rentré"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "material",
-     "schirm": "matverfolgung",
-     "anker": "material-rueckgabe-freigeben",
-     "ort": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "materialRepository.rueckgabeEntscheiden",
-     "kontrolle": "RÜCKWEG",
-     "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:undefined",
-     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
-     "ergebnis": "ok",
-     "ueber": "materialRepository.rueckgabeNeuEntscheiden"
-    }
-   ],
-   "deckt": [
-    "kontrolle:materialRepository.rueckgabeEntscheiden|RÜCKWEG",
-    "tor:materialRepository.rueckgabeEntscheiden"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Tim Reuter défait materialRepository.rueckgabeEntscheiden par materialRepository.rueckgabeNeuEntscheiden : l'état d'avant revient",
-   "rezept": {
-    "schirm": "matverfolgung",
-    "anker": [
-     "material-rueckgabe-freigeben"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1163 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
-   },
-   "funktion": [
-    "BE|material|material-rueckgabe-freigeben",
-    "BE|material|material-rueckgabe-ablehnen"
-   ],
-   "nach": [
-    "2026-11-30|material|passage|materialRepository.rueckgabeEntscheiden#kontrolle"
-   ]
-  },
-  {
    "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T21:20",
@@ -38937,7 +38889,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:21",
+   "uhr": "2026-11-30T21:20",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
