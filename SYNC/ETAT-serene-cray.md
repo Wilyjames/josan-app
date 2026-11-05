@@ -1,4 +1,4 @@
-# ÉTAT serene-cray — 2026-11-05 15:19 Berlin
+# ÉTAT serene-cray — 2026-11-05 15:52 Berlin
 - branche : claude/serene-cray-0ys45e @ ca62dff95 (audit/train17 217d54cc3 fusionné, sans rebase)
 - fait — LENTEUR, un commit par cause, pour le train 16 :
   1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
@@ -17,4 +17,4 @@
 - fait : course 8, korrekturAnfordern ×2, nachweisErzeugt CLOSED MONTH, unterkunftVertrag.anlegen ×2 instruits = aucun défaut produit (preuves périmées jouées sur l'ancienne fiche ou sans l'adaptateur ; relectures de recette et imputation du juge) ; constats remis à gate-sweep, aucun commit.
 - en cours : registres de la Diagnose (gate-sweep.json 2,7 Mo + seiten-abdeckung.json 1,8 Mo) — mesure staging (GET publics, Chromium ×4 Fast 3G) + analyse des champs lus, puis correctif seulement si gain mesuré et rendu identique.
 - prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
-- besoin : rien. 2 bancs E9 rouges attendus non touchés (manifeste après pose prod).
+- besoin : refonte — oui, merci : pose la liste des écrans maquettés (fichier dans SYNC) ; je préparerai le plan de recâblage du tutoriel sans rien câbler avant la validation de Wilfrid (W19).
