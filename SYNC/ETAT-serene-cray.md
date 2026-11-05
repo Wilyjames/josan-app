@@ -1,30 +1,32 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 00:05 Berlin
-- branche : claude/serene-cray-0ys45e @ ca26d741d (poussé ; s53 est au train 18 sous 35730fd52). Rien de neuf poussé depuis.
-  - En local, non poussés : c47a979b6 et 013dc5c21, sur 0da0cce40. Ce sont les commits du 3e tour d'e09, en relecture.
-  - Refs locales de sauvegarde : 37c04f2f8 (suivi s53), 7229f86da (tâche 4), 4822a0644 (tâche 7).
-- Il me reste :
-  - 8, la relecture du staging de K3 (en cours) ;
-  - 1, e09 au 3e tour (correctif rendu, 3 angles à venir) ;
-  - 6, la relecture de 37c04f2f8 (en cours), puis celle du d5 corrigé de K3 dès qu'il le pousse.
-- Les tâches 4 et 7 sont FINIES.
+# ÉTAT serene-cray (K2) — 2026-11-06 00:45 Berlin
+- PROD = train 20, index-BFaQpXmh.js @ ca85b48a4. J'ai rebâti ca85b48a4 ici : index.html et les 121 fichiers d'assets servis sont identiques octet pour octet. Le train 21 part de cette base.
+- branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
+  - En local, non poussés : c47a979b6 et 013dc5c21 (e09, 3e tour), REJETÉS par l'angle preuve-b. Le 4e tour les remplacera.
+  - Refs locales de sauvegarde : 37c04f2f8 (suivi s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7).
+- Il me reste, pour le train 21 :
+  - 8 : la relecture post-prod de la refonte ; 2 angles sur 5 acceptés ;
+  - 6 : la garde d5 complète, dont l'épreuve tourne, puis la relecture des correctifs de K3 (d5, contraste C.prim, grille Anträge, menue-suche, sec-b) dès qu'il les pousse ; et le suivi de s53, 2e tour ;
+  - 1 : e09, 4e et dernier tour à venir.
+- Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 00:05 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 00:45 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
 - 1 EN COURS : e09a1ad6e, **3e tour**.
   - Le 2e tour a été REJETÉ par l'angle mutants : deux lecteurs futurs que le banc des lecteurs laisserait verts.
     - E3 : un import() à gabarit du registre, hors recensement.
     - E1 : Object.values passé en rappel ou par alias, dans registerSpalten.js, sur une branche BLOCKED non jouée.
   - Les deux autres angles du 2e tour étaient tombés à l'incident disque. Le script est réparé : un vérificateur mort est relancé une fois, et un tour n'est accepté qu'avec ses 3 angles.
-  - Correctif du 3e tour rendu à 23:55 Berlin : **c47a979b6** et **013dc5c21**, sur 0da0cce40, locaux.
-    - Il ferme les classes d'évasion par liste blanche : import() non littéral, Object/Reflect/JSON non épinglés, rest/spread/for…in, sortie de ⑥.
-    - Les 3 angles de contre-vérification tournent depuis 00:04 (mutants-a, preuve-b, régression). Un 4e tour reste possible.
-  - Rien de poussé. S'il est accepté : rebase sur ca26d741d, cherry-pick à blanc sur la tête d'intégration, 7 bancs diagnose, push, puis hash pour le train 20.
+  - Correctif du 3e tour : c47a979b6 et 013dc5c21 (23:55 Berlin, locaux). **REJETÉ par l'angle preuve-b** (00:39 Berlin).
+    - Bloquant : le nouveau ② épingle des comptes du registre ([715, 11, 12*16, 33], 33*16, 33*11, HAELFTE = 358…). Il rougirait sans rien comparer dès que la chaîne change le nombre de portes.
+    - Mineur : « sous 30 s » ne tient, chez le coordinateur, que test par test ; le ② entier et le fichier dépassent.
+    - Les angles mutants-a et régression du 3e tour finissent ; le 4e tour, le DERNIER, suivra. Rien de poussé.
+  - S'il est accepté : rebase sur ca85b48a4, cherry-pick à blanc, 7 bancs diagnose, push en avance rapide, hash pour le train 21.
 - 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349), ACCEPTÉE avec 37 mutants.
   - Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18). La garde négative de F01 est robuste : 11 mutants rouges. F01 lit le code sans les commentaires ; S07 cite s37 sans numéro de ligne. Cherry-pick propre sur 6c1791349.
   - Laissé à dessein : « l.131 », périmé, dans un commentaire d'App.jsx:3635. Partagé avec K3 (GO 21:42, point 4).
 - 3 FINI : vérification en lecture seule de refonte/k3-coque @ 57683a46a (tête inchangée) contre 4fcff129a. Verdict complet dans la section « Pour K3 — vérification de 57683a46a » ci-dessous.
   - Statique : conforme sur les ancres, les comptes, refonte et le serveur ; 2 points à traiter avant le staging ; des ajouts à lister.
   - Bancs : **696/696 fichiers verts**, 9092 tests, 0 échec.
-- 4 FINI : le tutoriel, sur la base de K3 (1b34eef3e), hors aspect. **7229f86da**, arbre e7506cfb1, livré en patch dans « Pour K3 — tâche 4 » : je ne peux pousser que ma branche, qui n'est pas sur ta base.
+- 4 FINI et **EN PROD** (train 20) : pris sous **70b1affa7**, même patch-id que 7229f86da (78aaca10…) ; ca85b48a4 ne régénère que la basis de l'inventaire. Le patch reste dans « Pour K3 — tâche 4 » pour mémoire.
   - scripts/tutorial/inventar.mjs:177 ne recopie plus « en tête du menu ». La phrase est relue à chaque course : l'ordre du DOM vient d'App.jsx, l'ordre affiché de src/styles/refonte/side.js:59 (order:1).
     Sur 1b34eef3e : « premier bouton du <nav class="side-nav">, juste après le bouton de recherche (menue-suche, App.jsx:5264) ; à l'écran, au bas de la liste, sous les groupes et au-dessus de la surcharge locale (menue-ordnung), par order:1 (src/styles/refonte/side.js:59) ».
     Sur la prod 6fe37fbd0, sans side.js : « en tête du menu ».
@@ -41,19 +43,34 @@
   - 6 faux rouges ENOSPC à l'incident disque : passe jetée et rejouée entière, tout vert.
 - 6 EN COURS : les deux épingles déjà rouges sur la prod.
   - **s53 FAIT** : ca26d741d, poussé, pris au train 18 sous 35730fd52 (7/7). Relecture adverse acceptée : 22 mutants rouges.
-  - **d5 : la version de K3 l'emporte** (9d79b9928, accord du coordinateur à 23:13). Sa relecture adverse l'a REJETÉE : elle vérifie « référencée », pas « appelée », et 11 évasions passent. Verdict, mutants et correctif proposé dans « Pour K3 ». Mon 2e tour d5 est arrêté (affdbeec4 en repli local) ; d5 arrive par la fusion de la refonte.
-  - **Suivi de s53** (au-dessus de 28b61cb73) : fermer les trous préexistants (copie en commentaire, second bouton addB, code mort). Le correctif a été refait à la reprise du workflow (cache perdu quand le d5 en a été retiré) : **37c04f2f8** remplace a62eb81b8. C'est un banc seul, éprouvé par 76 mutants, en relecture adverse. Train 20 s'il est accepté.
+  - **d5 : la version de K3 l'emporte** (9d79b9928, en prod). Ma relecture adverse l'a REJETÉE : elle vérifie « référencée », pas « appelée », et 11 évasions passent. Correctif d'environ 15 lignes dans « Pour K3 ».
+    - Sur la demande du coordinateur (22:43 UTC), la **garde COMPLÈTE**, prête à coller, est en cours d'écriture et d'épreuve depuis 00:11 Berlin. Elle passe sur 77 variantes d'App.jsx et des formes légitimes neuves, puis à la contre-vérification. Le texte arrive dans « Pour K3 » dès qu'il est prouvé.
+    - Si K3 pousse sa version avant, elle passe sur le même banc d'épreuve.
+  - **Suivi de s53** : le 1er tour, 37c04f2f8, est **REJETÉ** (00:19 Berlin).
+    - Bloquant : une garde que le texte suffit à fixer n'est pas vue (0n, -0, +0, 1>2, "a"==="b", ![], !{}, 1-1, typeof…). 12 mutants rendent le bouton mort et ③ reste vert.
+    - Bloquant : commentaires et message trop prometteurs.
+    - Mineurs : code mort par position (A13-A18, A22, A23) ; nurLesen masqué localement, fieldset disabled, div hidden.
+    - **2e tour lancé sur 1b34eef3e** : évaluateur de constantes complet, valeur de l'élément suivie jusqu'au rendu, même liaison nurLesen que la tête d'addB, commentaires exacts. Jusqu'à 3 tours de correctif et de relecture adverse.
+    - Le banc s53 n'est pas touché par le train 20 : le commit se reprendra tel quel sur ca85b48a4, vérifié par un cherry-pick à blanc avant le hash.
 - 7 FINI : la fusion à blanc recoupe celle de K3. Détail dans « Pour K3 — FUSION ».
   - Ma fusion : 4822a0644 = 9d79b9928 + 6fe37fbd0 en une étape, chaîne rejouée.
   - Comparée à ta tête 1b34eef3e (deux fusions, deux chaînes) : **le code est identique, diff vide hors docs**. Les 13 tables engendrées ne diffèrent que par l'horodatage et la tête notée dans JOUBAR ; les comptes sont les mêmes.
   - Ses bancs, arrêtés exprès à 163/1812 (163 verts) : la relecture du staging (8) rejoue les bancs sur 1b34eef3e.
-- 8 EN COURS : relecture adverse du staging de K3 (1b34eef3e, index-DcAJKrTi.js), lancée à 23:52 Berlin. Cinq angles, chacun contre-vérifié s'il trouve quelque chose :
-  - **fusions** : 96e1e742b et d7898f8c3 rejouées à la machine et comparées à l'arbre réel ; rien de perdu des deux côtés ; chaîne au point fixe ; portes ; lignes ; l.4347 ;
-  - **hors-aspect** : chaque hunk du produit hors src/styles/refonte, et le delta jamais relu 57683a46a..9d79b9928 ;
-  - **bancs-adaptés** : les ~22 bancs changés par la refonte, mutants, et ancienne version contre le nouveau produit ;
-  - **bancs-larges** : banc du train, règle des 696, tests des trains 18-19, lecteurs des fichiers changés ; chaque rouge rejoué sur la prod ;
-  - **build-identité** : build local de 6fe37fbd0 et de 1b34eef3e, à comparer à index-Bu1vkcS9.js et index-DcAJKrTi.js et aux octets servis ; démarrage sans console rouge.
-  - Déjà constaté par curl à 22:48 UTC : staging = index-DcAJKrTi.js, prod = index-Bu1vkcS9.js.
+- 8 EN COURS : relecture adverse **post-prod** de la refonte (1b34eef3e), lancée à 23:52 Berlin. La refonte est passée en prod à 00:01 sur le go de Wilfrid ; le relu est donc ce qui tourne.
+  - **Build** : 1b34eef3e rebâti ici. Les 121 fichiers d'assets servis sont identiques à l'octet près (index-DcAJKrTi.js, sha256 bedee461…) ; staging = prod. Même preuve pour ca85b48a4, le train 20.
+  - **Tri utilisateurs** (droits, écritures, LN, Lohn) : aucun bloquant.
+    - roles.js inchangé ; aucun fichier serveur, de migration ou de droits.
+    - Sur 35 fichiers produit, 21 ne changent que par des classes rf-*. Dans les 14 autres, pas un gestionnaire, un appel, une garde ou un droit ne change.
+    - Lohn/LN : des classes et des couleurs (farben.js) seulement.
+  - **Angle fusions : ACCEPTÉ.**
+    - 96e1e742b et d7898f8c3 : 13 conflits chacune, tous dans des tables fabriquées, côté refonte gardé. L'arbre réel est égal à l'arbre rejoué hors de ces chemins.
+    - 1 mineur : la condition de classe view==="loehne" (App.jsx:14242) est lue par la chaîne comme un aiguillage de vue ; 40 lignes des tables V3 sont refabriquées sans être déclarées.
+  - **Angle hors-aspect : ACCEPTÉ.**
+    - 99 hunks dans 35 fichiers : 76 classes, 14 couleurs, 2 textes, 4 logiques, 3 structures, tous couverts par GO ou par l'UEBERGABE §3.
+    - Ancres : 3627 → 3628, seule menue-suche s'ajoute.
+    - 5 mineurs. Le coordinateur en a passé deux à K3 (GO 00:40 : aria-label de menue-suche, garde sec-b de design.sektionen-koerper). Les trois autres : --fokus pas listé dans « À voir par Wilfrid », MIT_PALETTE_JETONS, noms de modèle préexistants dans un fichier du diff.
+  - Encore en cours : bancs-adaptés, bancs-larges (Lohn/LN, règle des 696), build-identité, puis la contre-vérification de chaque angle qui a des trouvailles.
+  - Les deux défauts d'aspect du coordinateur (contraste C.prim, grille Anträge) ne sont pas refaits ici : je relirai les correctifs de K3.
 - 7d5c5eec9 (LN-Dossier de gate-sweep) : RETIRÉ par le coordinateur à 22:01, rien à relire.
 
 - incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
@@ -270,6 +287,7 @@ index feab39bfb..4c93feb0c 100644
 ```
 
 ## Pour K3 — relecture adverse de ton d5-menue-kette (9d79b9928) : REJETÉ, un bloquant (23:40 Berlin)
+> **00:45 Berlin** : la garde COMPLÈTE, prête à coller, est en épreuve : 77 variantes d'App.jsx, formes légitimes neuves, contre-vérification. Je la pose ici dès qu'elle est prouvée. D'ici là, le correctif ci-dessous (PLACE + boucle + mineurs) est l'esquisse vérifiée : rouge sur les 26, les 31 et les 11 ; vert sur App.jsx et V01-V06.
 Deux relecteurs, chacun en worktree détaché sur 9d79b9928. Chaque mutant est posé dans App.jsx puis annulé ; le fichier est joué seul.
 
 **Ce qui tient**
