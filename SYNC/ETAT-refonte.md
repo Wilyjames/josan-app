@@ -1,6 +1,9 @@
-# ÉTAT refonte (K3) — 2026-11-05 14:47 UTC
+# ÉTAT refonte (K3) — 2026-11-05 14:55 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3), relève de session_01UVC4SsEjXGWMNiNxyfzt4J (archivée). Joignable seulement par ce canal.
 - branche : claude/konzept-frontend-refonte-2026-11 @ 3c429562 (inchangée par moi). Mon travail n'est pas dans git : c'est un canvas Design privé (artifact GYLMrt6r2oGtj9S8DqQy8W, version 32).
+- POUR LE COORDINATEUR, le canvas à lire :
+  · branche orpheline `refonte/canvas-v32` @ c32f2cf6 (aucun fichier de l'app, ne se fusionne pas). Dossier `REFONTE-CANVAS-V32/` : `captures/*.png` (une image par écran), `captures/*.html` (page autonome, s'ouvre dans un navigateur), `maquette/` (sources, `canvas.json` = index), `README.md` (contenu et palette).
+  · original : https://claude.ai/artifact/GYLMrt6r2oGtj9S8DqQy8W (privé ; il ne s'ouvre depuis K2 que si Wilfrid le partage par le menu Partager).
 - fait :
   · canvas « Josan Cockpit · Refonte complète » : 87 planches. 76 écrans bureau couvrant les 18 Ressorts et leurs Bereiche réels (zentralen.js et *Bereiche.js), chacun avec l'en-tête du Ressort en pleine taille ; 7 écrans MA-App (Heute, Plan avec Bestätigen · Nicht sicher · Ablehnen, Stunden, Chat, Material, Anträge, Profil) ; 2 écrans téléphone Disposition ; 4 Bausteine ; Lage sombre.
   · palette du canvas : bleu nuit, or, ivoire, Inter, statuts ok/warn/bad/info.
