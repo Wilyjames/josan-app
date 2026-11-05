@@ -1189,7 +1189,7 @@
    "tor": "chatRepository.alsGelesen",
    "torOrt": "src/modules/chat/repository.js:1223",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -1530,7 +1530,7 @@
    "tor": "chatRepository.lesungZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1251",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -1614,7 +1614,7 @@
    "tor": "chatRepository.nachrichtBearbeiten",
    "torOrt": "src/modules/chat/repository.js:1243",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-01",
     "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
     "michId": "m07",
@@ -1700,7 +1700,7 @@
    "tor": "chatRepository.nachrichtZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1247",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "michId": "m07",
     "grund": "LAUF 4, essai : message posté dans le mauvais fil",
@@ -1865,7 +1865,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:997",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "msg": {
      "vonId": "m07",
      "vonName": "Kamil Nowak",
