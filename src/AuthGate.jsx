@@ -44,7 +44,7 @@ import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
 // 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
 // « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
 // écran l'emporte pour rien au démarrage.
-import { kontoMelden } from "./lib/recht-gedaechtnis.js";
+import { kontoMelden } from "./lib/recht-gedaechtnis.js"; import { anzeigeBeiKontowechsel } from "./lib/ui-schrift.js";
 // S70 (05.09.2026) — la regle du veilleur de la PORTE D ENTREE vit dans son
 // module, sans import, pour la meme raison que ses soeurs : un banc doit la
 // lire sans DOM, sans React et sans Supabase.
@@ -407,7 +407,7 @@ export default function AuthGate() {
       // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
       // refus quand on l'ajuste ici. Et la règle de transition garde sa place
       // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
-      kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id);   // W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
+      kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id); anzeigeBeiKontowechsel(kontoVonSitzung(s));   // 05.11 PERF S2 (c) : un AUTRE compte arrive → son affichage, sans attendre le réseau (lib/ui-schrift.js) · W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
       if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
       // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
