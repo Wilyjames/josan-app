@@ -370,6 +370,19 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     expect(r3.statut).toBe("BLOCKED");
     expect(r3.verbot.portae).toMatchObject({ zahlAnker: 0, zahlFamilie: 0 });
     await c.spieler.pool.alleSchliessen();
+
+    // ③ bis (relecture E2) LE MÊME ESSAI SANS VALEURS (k10, gabarit à trou
+    // `${eingabe.id}`) et AUCUNE LIGNE : la famille ne doit pas devenir l'ancre
+    // nue, sinon l'absence passe pour un refus PROUVÉ et le banc ③ est contourné.
+    const TROU = { ...VERBOT, id: "2026-11-26|statistiker|ereignis-loeschen|trou", eingabe: {},
+      rezept: { ...VERBOT.rezept, schritte: [{ klick: '[data-fuhrpark-key="${eingabe.id}"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]' }, VERBOT.rezept.schritte[1]] } };
+    const d = buehne({ szenen: { "p-rolle-statistiker": scene([]) } });
+    const r4 = await d.spieler.geste(TROU);
+    expect(r4.statut).not.toBe("PASS");
+    expect(r4.verbot.ui.verweigert).toBe(null);
+    expect(r4.verbot.ui.art).toBe("aktion-fehlt-szene-leer");
+    expect(r4.verbot.portae).toMatchObject({ familie: "[data-fuhrpark-key]", zahlFamilie: 0 });
+    await d.spieler.pool.alleSchliessen();
   });
 
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
@@ -738,12 +751,17 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
       erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
       rezept: { schirm: "statistik", schritte: [{ klick: '[data-anker="kondition.aktionen"][data-id="${eingabe.id}"]' }, { fuelle: ".frage-box .frage-voll", wert: "$eingabe.grund" }] },
     });
-    // l'écran n'offre l'action sur AUCUNE ligne : refus prouvé par la famille
+    // l'écran n'offre l'action sur AUCUNE ligne. Relecture E2 : la famille garde
+    // son filtre (`[data-id]`), jamais l'ancre nue ; l'ancre est visée sous un
+    // filtre collé à elle, sans cadre distinct à interroger : non concluant,
+    // jamais un refus « prouvé » par une absence qui peut n'être qu'une scène vide.
     const leer = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.zeile": [{ text: "Kondition 1" }] } }) } });
     const r = await leer.spieler.geste(g);
     expect(r.grund || "").not.toMatch(/exige des valeurs|pas non résolus|ancre d'action non résolue/);
-    expect(r.angebot).toBe('[data-anker="kondition.aktionen"]');
-    expect(r.verbot.ui.verweigert).toBe(true);
+    expect(r.angebot).toBe('[data-anker="kondition.aktionen"][data-id]');
+    expect(r.verbot.ui.art).toBe("aktion-fehlt-ankre-unter-filter");
+    expect(r.verbot.ui.verweigert).toBe(null);
+    expect(r.statut).not.toBe("PASS");
     await leer.spieler.pool.alleSchliessen();
     // l'écran l'OFFRE : on ne clique pas une ligne au hasard, non concluant et dit
     const voll = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Entfernen", attrs: { "data-id": "k1" } }] } }) } });

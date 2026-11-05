@@ -670,7 +670,7 @@ describe("26.11 · la famille d'un sélecteur à trou (essais interdits k10 #dec
     ], { da: 7 });
     expect(f.schritte.map((s) => s.klick || s.fuelle)).toEqual([
       '[data-testid^="fnl-wahl-"]',
-      '[data-anker="nk.dossier"] [data-anker="nk.geste.schliessen"]',
+      '[data-anker="nk.dossier"][data-nk] [data-anker="nk.geste.schliessen"]',
       '[data-anker="nk.panel.schliessen-text"] textarea',
       ".rg-card.vorschlag button",
       '[data-x="7"]',
@@ -678,6 +678,16 @@ describe("26.11 · la famille d'un sélecteur à trou (essais interdits k10 #dec
     expect(f.schritte[2]).toMatchObject({ luecke: true, wert: undefined });
     expect(f.luecken.sort()).toEqual(["baustelle", "codes.0", "id", "maId", "nr", "text"]);
     expect(familienWaehler("ohne-trou")).toBe("ohne-trou");
+  });
+  it("relecture E2 : un filtre de ligne sans préfixe littéral se réduit à sa famille d'attribut, jamais à l'ancre nue", () => {
+    // `[data-fuhrpark-key="${eingabe.id}"] [data-anker="…"]` rendait l'ancre NUE :
+    // son absence devenait « aktion-fehlt » (refus prouvé) sur une scène vide.
+    const f = familienAufloesen([{ klick: '[data-fuhrpark-key="${eingabe.id}"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]' }], {});
+    expect(f.schritte.map((s) => s.klick)).toEqual(['[data-fuhrpark-key] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]']);
+    expect(familienAufloesen([{ klick: '[data-falte="${eingabe.bereich}"] summary' }], {}).schritte[0].klick).toBe("[data-falte] summary");
+    expect(familienAufloesen([{ klick: '[data-anker="x"][data-id="${eingabe.id}"]' }], {}).schritte[0].klick).toBe('[data-anker="x"][data-id]');
+    // une pseudo-classe à trou qui, retirée, laisserait l'ancre nue : le pas tombe
+    expect(familienAufloesen([{ klick: '[data-anker="y"]:has-text("${eingabe.name}")' }], {}).schritte).toEqual([]);
   });
   it("le dernier pas qui écrit se compte sans les pas de navigation", () => {
     expect(letzterSchreibIndex([{ klick: "a" }, { klick: "b" }, { klick: "c", nav: true }])).toBe(1);

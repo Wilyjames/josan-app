@@ -552,10 +552,18 @@ export function familienWaehler(sel) {
   s = s.replace(/\[([\w-]+)\s*([~^$*|]?=)\s*(["'])((?:(?!\3).)*)\3\s*\]/g, (ganz, attr, op, q, wert) => {
     if (!wert.includes(LUECKE)) return ganz;
     const vor = wert.slice(0, wert.indexOf(LUECKE));
-    return (op === "=" || op === "^=") && vor ? `[${attr}^=${q}${vor}${q}]` : "";
+    // Relecture E2 : sans préfixe littéral, le filtre se réduit à sa FAMILLE
+    // d'attribut (`[data-fuhrpark-key]`), jamais à rien. L'effacer laissait
+    // l'ancre NUE, dont l'absence passait pour un refus PROUVÉ (« aktion-fehlt »)
+    // sur une scène sans ligne, en contournant le témoin de portée.
+    return (op === "=" || op === "^=") && vor ? `[${attr}^=${q}${vor}${q}]` : `[${attr}]`;
   });
   s = s.replace(/\s{2,}/g, " ").trim();
   if (!s || s.includes(LUECKE)) return null;
+  // Par prudence : un sélecteur à trou n'est jamais une ancre nue. Si la
+  // réduction n'a plus laissé que `[data-anker="x"]` (une pseudo-classe à trou
+  // retirée), le pas tombe plutôt que de juger hors de son filtre.
+  if (/^\[data-anker="[^"]+"\]$/.test(s)) return null;
   return s;
 }
 
