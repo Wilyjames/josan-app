@@ -31,7 +31,8 @@
 //  retire tout geste devenu inutile (rien d'unique, et aucun choisi n'en
 //  dépend). L'ordre de chaque jour est celui du joueur (ordneTag).
 //
-//  Usage : node scripts/v10/lauf4/ecran/couverture-minimale.mjs [--still]
+//  Usage : node scripts/v10/lauf4/ecran/couverture-minimale.mjs [--still] [--code-servi <rev>|aus]
+//  (par défaut, la révision de CODE-SERVI.json : voir code-servi.mjs)
 //  Écrit docs/AUTOPILOT/VT2609/LAUF-4/ECRAN-COUVERTURE-MINIMALE.{json,md}.
 // ============================================================
 import { readFileSync, writeFileSync } from "node:fs";
@@ -42,6 +43,7 @@ import { ordneTag, testTage } from "./tagesplan.mjs";
 import { pruefeTag, stillErwartet } from "./pruefen.mjs";
 import { katalogLesen } from "./rezepte.mjs";
 import { kontrollZiele, funktionsAnker } from "../register-spalten.mjs";
+import { codeServiLesen, codeServiRev, aktionsAnkerFehlend } from "./code-servi.mjs";
 
 export const AUSGABE_JSON = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ECRAN-COUVERTURE-MINIMALE.json");
 export const AUSGABE_MD = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ECRAN-COUVERTURE-MINIMALE.md");
@@ -74,7 +76,7 @@ function fermeture(id, parId, memo) {
   return s;
 }
 
-export function berechne({ drehbuch = DREHBUCH_DIR, gateSweep, seiten, katalog } = {}) {
+export function berechne({ drehbuch = DREHBUCH_DIR, gateSweep, seiten, katalog, codeServi = null } = {}) {
   const { gesten, fehler: schema } = liesDrehbuch(drehbuch);
   const parId = new Map(gesten.map((g) => [g.id, g]));
   const toreIndex = new Map(gateSweep.tore.map((t) => [t.porte, t]));
@@ -91,7 +93,14 @@ export function berechne({ drehbuch = DREHBUCH_DIR, gateSweep, seiten, katalog }
       if (g.ecran && g.ecran.spielbar === false) motifNonJouable.set(g.id, `écarté par le Drehbuch : ${g.ecran.motif}`);
       else if (stillErwartet(g)) motifNonJouable.set(g.id, "porte silencieuse (erwartet still)");
       else if (fautif.has(g.id)) motifNonJouable.set(g.id, `pruefen : ${fautif.get(g.id)[0]}`);
-      else jouable.add(g.id);
+      else {
+        // LE CODE SERVI (code-servi.mjs, journal du 26.11) : une ancre
+        // d'action que le paquet servi ne porte pas fait un BLOCKED sûr, qui
+        // bloque aussi ses dépendants `nach`. Le geste n'entre pas dans la liste.
+        const fehlt = codeServi ? aktionsAnkerFehlend(g, codeServi, { katalog }) : [];
+        if (fehlt.length) motifNonJouable.set(g.id, `ancre absente du code servi (${String(codeServi.rev).slice(0, 9)}) : ${fehlt.join(", ")}`);
+        else jouable.add(g.id);
+      }
     }
   }
 
@@ -193,6 +202,7 @@ export function berechne({ drehbuch = DREHBUCH_DIR, gateSweep, seiten, katalog }
   const motifKlasse = (m) => {
     if (m.startsWith("écarté par le Drehbuch")) return "écarté par le Drehbuch, ecran.spielbar=false";
     if (m.startsWith("porte silencieuse")) return "porte silencieuse";
+    if (m.startsWith("ancre absente du code servi")) return "ancre d'action absente du code servi";
     const p = m.replace(/^pruefen : /, "");
     if (p.startsWith("aucune recette d'écran")) return "pruefen : aucune recette d'écran";
     if (p.startsWith("essai interdit sans ancre")) return "pruefen : essai interdit sans ancre d'action";
@@ -238,6 +248,9 @@ export function berechne({ drehbuch = DREHBUCH_DIR, gateSweep, seiten, katalog }
     quelle: "scripts/v10/lauf4/ecran/couverture-minimale.mjs",
     methode: "Couverture par les fonctions du registre (register-spalten.mjs : kontrollZiele, funktionsAnker) ; jouable = pruefen.mjs (pruefeTag, catalogue des recettes) sans faute, ni ecran.spielbar=false, ni erwartet still, et toute la fermeture nach du même jour jouable ; glouton par unité (geste + dépendances non choisies) sous deux règles — « maximum » (le plus d'éléments non couverts d'abord) et « rapport » (éléments neufs par geste ajouté) — chacune suivie d'un élagage à rebours, la liste la plus courte gardée ; ordre du jour = ordneTag (tagesplan.mjs).",
     drehbuch: { gesten: gesten.length, schemaFehler: schema.length, jouables: jouable.size, utiles: utile.size },
+    codeServi: codeServi
+      ? { rev: codeServi.rev, regel: "ancre d'action (pas jusqu'à l'action, offre d'un essai interdit, rezept.anker sans pas) présente comme littéral ou bâtie par un préfixe (template, concaténation) dans src au code servi, hors src/diagnose et tests", ecartes: [...motifNonJouable.entries()].filter(([, m]) => m.startsWith("ancre absente du code servi")).map(([id, m]) => ({ id, motif: m })) }
+      : { rev: null, regel: "aucun filtre : révision servie inconnue (CODE-SERVI.json absent, ou --code-servi aus)" },
     cellules: {
       total: alleZellen.length,
       couvrables: zCouv,
@@ -303,11 +316,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const still = process.argv.includes("--still");
   const lies = (p) => JSON.parse(readFileSync(join(RACINE, p), "utf8"));
   const kat = katalogLesen();
-  const r = berechne({ gateSweep: lies("src/diagnose/gate-sweep.json"), seiten: lies("src/diagnose/seiten-abdeckung.json"), katalog: kat.rezepte });
+  const i = process.argv.indexOf("--code-servi");
+  const rev = codeServiRev(i > 0 ? process.argv[i + 1] : null);
+  const codeServi = rev ? codeServiLesen(rev) : null;
+  const r = berechne({ gateSweep: lies("src/diagnose/gate-sweep.json"), seiten: lies("src/diagnose/seiten-abdeckung.json"), katalog: kat.rezepte, codeServi });
   writeFileSync(AUSGABE_JSON, JSON.stringify(r, null, 2) + "\n");
   writeFileSync(AUSGABE_MD, markdown(r) + "\n");
   if (!still) {
     console.log(`cellules ${r.cellules.couvertesParLaListe}/${r.cellules.total} (couvrables ${r.cellules.couvrables}) · fonctions ${r.fonctions.couvertesParLaListe}/${r.fonctions.total} (couvrables ${r.fonctions.couvrables})`);
     console.log(`gestes : ${r.total} sur ${r.drehbuch.gesten} (jouables ${r.drehbuch.jouables}, utiles ${r.drehbuch.utiles}) · ${JSON.stringify(r.parJour)}`);
+    console.log(r.codeServi.rev ? `code servi ${r.codeServi.rev.slice(0, 9)} : ${r.codeServi.ecartes.length} geste(s) écarté(s), ancre d'action absente` : r.codeServi.regel);
   }
 }
