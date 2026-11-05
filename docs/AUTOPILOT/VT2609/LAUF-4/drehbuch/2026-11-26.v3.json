@@ -51,8 +51,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M01-B05-1300#v3",
    "uhr": "2026-11-26T04:30",
@@ -70,7 +69,9 @@
     "baustelle": "B05",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "100 SI"
+    "funktion": "100 SI",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -113,9 +114,8 @@
    "glied": 1,
    "text": "Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -125,8 +125,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
    "uhr": "2026-11-26T04:31",
@@ -144,7 +143,9 @@
     "baustelle": "B05",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "100 SI"
+    "funktion": "100 SI",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -187,9 +188,8 @@
    "glied": 1,
    "text": "Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -199,8 +199,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M03-B01-1300#v3",
    "uhr": "2026-11-26T04:32",
@@ -218,7 +217,9 @@
     "baustelle": "B01",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "150 SA"
+    "funktion": "150 SA",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -261,9 +262,8 @@
    "glied": 1,
    "text": "Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -273,8 +273,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
    "uhr": "2026-11-26T04:33",
@@ -292,7 +291,9 @@
     "baustelle": "B01",
     "von": "06:00",
     "bis": "12:00",
-    "funktion": "175 SA W"
+    "funktion": "175 SA W",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Oliver Grant"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -335,9 +336,8 @@
    "glied": 1,
    "text": "Schicht M04 · VT2609-B01 Frankfurt · 175 SA W · 06:00-12:00 · double journée — matin",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -347,8 +347,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M04-B07-1300#v3",
    "uhr": "2026-11-26T04:34",
@@ -366,7 +365,9 @@
     "baustelle": "B07",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "225 ARB W"
+    "funktion": "225 ARB W",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Oliver Grant"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -409,9 +410,8 @@
    "glied": 1,
    "text": "Schicht M04 · VT2609-B07 Kaiserslautern · 225 ARB W · 13:00-19:00 · double journée — après-midi, l'autre chantier",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -421,8 +421,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M05-B01-1300#v3",
    "uhr": "2026-11-26T04:35",
@@ -440,7 +439,9 @@
     "baustelle": "B01",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "100 SI"
+    "funktion": "100 SI",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -483,9 +484,8 @@
    "glied": 1,
    "text": "Schicht M05 · VT2609-B01 Frankfurt · 100 SI · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -495,8 +495,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
    "uhr": "2026-11-26T04:36",
@@ -514,7 +513,9 @@
     "baustelle": "B02",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "200 ARB"
+    "funktion": "200 ARB",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -557,9 +558,8 @@
    "glied": 1,
    "text": "Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -569,8 +569,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
    "uhr": "2026-11-26T04:37",
@@ -588,7 +587,9 @@
     "baustelle": "B06",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "100 SI"
+    "funktion": "100 SI",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -631,9 +632,8 @@
    "glied": 1,
    "text": "Schicht M07 · VT2609-B06 Nürnberg · 100 SI · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -643,8 +643,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
    "uhr": "2026-11-26T04:38",
@@ -662,7 +661,9 @@
     "baustelle": "B03",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "150 SA"
+    "funktion": "150 SA",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -705,9 +706,8 @@
    "glied": 1,
    "text": "Schicht M08 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -717,8 +717,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
    "uhr": "2026-11-26T04:39",
@@ -736,7 +735,9 @@
     "baustelle": "B02",
     "von": "06:00",
     "bis": "18:08",
-    "funktion": "425 WS HFE"
+    "funktion": "425 WS HFE",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -779,9 +780,8 @@
    "glied": 1,
    "text": "Schicht M09 · VT2609-B02 Mannheim · 425 WS HFE · 06:00-18:08 · (Schicht justierbar : +8 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -791,8 +791,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M10-B02-1300#v3",
    "uhr": "2026-11-26T04:40",
@@ -810,7 +809,9 @@
     "baustelle": "B02",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "100 SI"
+    "funktion": "100 SI",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Tobias Reim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -853,9 +854,8 @@
    "glied": 1,
    "text": "Schicht M10 · VT2609-B02 Mannheim · 100 SI · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -940,8 +940,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
    "uhr": "2026-11-26T04:41",
@@ -959,7 +958,9 @@
     "baustelle": "B03",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "175 SA W"
+    "funktion": "175 SA W",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1002,9 +1003,8 @@
    "glied": 1,
    "text": "Schicht M11 · VT2609-B03 Karlsruhe · 175 SA W · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -1014,8 +1014,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
    "uhr": "2026-11-26T04:42",
@@ -1033,7 +1032,9 @@
     "baustelle": "B04",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "100 SI"
+    "funktion": "100 SI",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1076,9 +1077,8 @@
    "glied": 1,
    "text": "Schicht M12 · VT2609-B04 Saarbrücken · 100 SI · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -1088,8 +1088,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
    "uhr": "2026-11-26T04:43",
@@ -1107,7 +1106,9 @@
     "baustelle": "B04",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "150 SA"
+    "funktion": "150 SA",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1150,9 +1151,8 @@
    "glied": 1,
    "text": "Schicht M13 · VT2609-B04 Saarbrücken · 150 SA · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -1162,8 +1162,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
    "uhr": "2026-11-26T04:44",
@@ -1181,7 +1180,9 @@
     "baustelle": "B06",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "100 SI"
+    "funktion": "100 SI",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1224,9 +1225,8 @@
    "glied": 1,
    "text": "Schicht M14 · VT2609-B06 Nürnberg · 100 SI · 06:00-18:00",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -1236,8 +1236,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-26|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
    "uhr": "2026-11-26T04:45",
@@ -1255,7 +1254,9 @@
     "baustelle": "B06",
     "von": "06:00",
     "bis": "17:58",
-    "funktion": "200 ARB"
+    "funktion": "200 ARB",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Burak Şahin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1298,9 +1299,8 @@
    "glied": 1,
    "text": "Schicht M15 · VT2609-B06 Nürnberg · 200 ARB · 06:00-17:58 · (Schicht justierbar : -2 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {

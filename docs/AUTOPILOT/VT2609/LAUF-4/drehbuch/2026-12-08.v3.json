@@ -24,7 +24,9 @@
     "funktion": "375 HIB",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -69,34 +71,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "375 HIB"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Emre Kaya"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -128,7 +103,9 @@
     "funktion": "375 HIB",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -173,34 +150,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "375 HIB"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Andrei Popescu"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -232,7 +182,9 @@
     "funktion": "400 ATWS BED",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -277,34 +229,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "400 ATWS BED"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Léa Martin"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -337,7 +262,9 @@
     "von": "06:00",
     "bis": "17:59",
     "datum": "2026-12-08",
-    "fall": "(Schicht justierbar : -1 min nettes, l'heure de fin ci-dessus en tient compte)"
+    "fall": "(Schicht justierbar : -1 min nettes, l'heure de fin ci-dessus en tient compte)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -382,34 +309,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "350 HBÜP"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Sarah Collins"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "17:59"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -441,7 +341,9 @@
     "funktion": "375 HIB",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -486,34 +388,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "375 HIB"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Ioana Dumitru"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -545,7 +420,9 @@
     "funktion": "425 WS HFE",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-08"
+    "datum": "2026-12-08",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -590,34 +467,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "425 WS HFE"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Piotr Zieliński"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "06:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1796,7 +1646,9 @@
     "von": "08:00",
     "bis": "11:10",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 190 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 190 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1841,34 +1693,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Jonas Weber"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "11:10"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1901,7 +1726,9 @@
     "von": "08:00",
     "bis": "12:12",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 252 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 252 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1946,34 +1773,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Kamil Nowak"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "12:12"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2006,7 +1806,9 @@
     "von": "08:00",
     "bis": "14:30",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 360 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 360 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2051,34 +1853,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "175 SA W"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Mehmet Yıldız"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "14:30"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2111,7 +1886,9 @@
     "von": "08:00",
     "bis": "16:50",
     "datum": "2026-12-08",
-    "fall": "Ausgleich dérivé, 500 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 500 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Tobias Reim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2156,34 +1933,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Tobias Reim"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "16:50"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -3142,7 +2892,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-08",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3187,34 +2939,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "275 MO LF"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Stefan Huber"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "13:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "19:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true

@@ -119,7 +119,9 @@
     "von": "08:00",
     "bis": "18:29",
     "datum": "2026-12-07",
-    "fall": "Ausgleich dérivé, 569 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 569 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -164,34 +166,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "100 SI"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Lukas Brandt"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "08:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "18:29"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -778,7 +753,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-07",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -823,34 +800,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "button.btn-addp"
-     },
-     {
-      "waehle": "select.k2-in.cell",
-      "text": "325 BÜP"
-     },
-     {
-      "fuelle": "k2-gemeldet-feld",
-      "wert": "Camille Perrin"
-     },
-     {
-      "fuelle": "input.k2-in.s",
-      "wert": "13:00"
-     },
-     {
-      "fuelle": "input.k2-in.t",
-      "wert": "19:00"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true

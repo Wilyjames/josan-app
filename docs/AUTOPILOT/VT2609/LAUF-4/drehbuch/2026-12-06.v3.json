@@ -25,7 +25,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -77,35 +79,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B05 Darmstadt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Jonas Weber"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -137,7 +111,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -189,35 +165,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B05 Darmstadt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Emre Kaya"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -249,7 +197,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -301,35 +251,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B01 Frankfurt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Camille Perrin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -361,7 +283,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -413,35 +337,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B07 Kaiserslautern"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Lukas Brandt"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -473,7 +369,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -525,35 +423,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Andrei Popescu"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -585,7 +455,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -637,35 +509,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Kamil Nowak"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -697,7 +541,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -749,35 +595,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B03 Karlsruhe"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Léa Martin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -809,7 +627,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -861,35 +681,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Mehmet Yıldız"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -921,7 +713,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Tobias Reim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -973,35 +767,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Tobias Reim"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1033,7 +799,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1085,35 +853,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B03 Karlsruhe"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Sarah Collins"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1145,7 +885,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1197,35 +939,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B04 Saarbrücken"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Ioana Dumitru"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1257,7 +971,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1309,35 +1025,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B04 Saarbrücken"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Piotr Zieliński"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1369,7 +1057,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1421,35 +1111,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Stefan Huber"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1574,7 +1236,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Burak Şahin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1626,35 +1290,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Burak Şahin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -5663,7 +5299,9 @@
     "von": "08:00",
     "bis": "11:28",
     "datum": "2026-12-06",
-    "fall": "Ausgleich dérivé, 208 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 208 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Oliver Grant"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5708,35 +5346,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B07 Kaiserslautern"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "08:00-11:28"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Oliver Grant"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true

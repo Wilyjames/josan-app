@@ -24,7 +24,9 @@
     "funktion": "175 SA W",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-04"
+    "datum": "2026-12-04",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -69,22 +71,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -115,7 +102,9 @@
     "funktion": "225 ARB W",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-04"
+    "datum": "2026-12-04",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -160,22 +149,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -206,7 +180,9 @@
     "funktion": "200 ARB",
     "von": "06:00",
     "bis": "18:00",
-    "datum": "2026-12-04"
+    "datum": "2026-12-04",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -251,22 +227,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1890,7 +1851,9 @@
     "von": "08:00",
     "bis": "16:00",
     "datum": "2026-12-04",
-    "fall": "Ausgleich dérivé, 450 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 450 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1935,22 +1898,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1982,7 +1930,9 @@
     "von": "08:00",
     "bis": "15:38",
     "datum": "2026-12-04",
-    "fall": "Ausgleich dérivé, 428 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 428 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Burak Şahin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2027,22 +1977,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2272,7 +2207,9 @@
     "von": "13:00",
     "bis": "19:00",
     "datum": "2026-12-04",
-    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2317,22 +2254,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ],
-    "anker": [
-     "wochenplan.besetzung"
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
