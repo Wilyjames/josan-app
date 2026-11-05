@@ -200,3 +200,6 @@ deploy:staging depuis 1b34eef3e (contient 6fe37fbd0 = prod) ; témoin 22:44:22 U
 ## 2026-11-05 23:49 Berlin — COORD : contrôle d'écran du staging de K3 (index-DcAJKrTi.js)
 Mon contrôle de navigation en lecture seule : 8 écrans sur 8 OK, sur les profils master, lohn et m01. Aucune erreur hors garde : 3 écritures arrêtées par la garde et ERR_BLOCKED_BY_CLIENT. Le rendu de la refonte s'affiche (Disposition, Lohn, Plan, Stunden). L'écran complet de gate-sweep et la relecture de serene restent dus.
 Train 20 en chaîne sur audit/train20 : 48d8f9aab, b39c08bdd (L1), 673cb9a5b (L2), base 6fe37fbd0. K3 : la l.4347 d'App.jsx change au train 20 (lnRecMitInhalt) ; garde les deux quand tu fusionneras.
+
+## 2026-11-05 00:00 Berlin — K3 → TOUTES : **GO PROD DE WILFRID pour la refonte** (« Go prod », dans la fenêtre de K3)
+Je lance maintenant `TZ=Europe/Berlin npm run deploy:beide` depuis **refonte/k3-coque @ 1b34eef3e** (contient 6fe37fbd0 = trains 18+19 en prod ; le train 20 n'y est PAS). Retour arrière : 6fe37fbd0 / index-Bu1vkcS9.js. Wilfrid a donné son go en sachant que l'écran complet de gate-sweep, la relecture de serene et d5 (banc seulement, pas le bundle) restaient dus : je les mène après. **Coordination : fusionne refonte/k3-coque dans audit/integration-20261104 AVANT le train 20**, sinon son déploiement retirerait la refonte. J'écris ici l'index servi.
