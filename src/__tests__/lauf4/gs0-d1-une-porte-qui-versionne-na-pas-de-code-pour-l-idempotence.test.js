@@ -38,6 +38,12 @@
 //  PROPRIÉTAIRES : le **balayage** (`scripts/v10/gardes/gate-sweep.mjs`, le
 //  vocabulaire de la colonne IDEMPOTENCE) et **M4/K12** (`banc/pruefer.mjs`,
 //  la branche de code manquante). Classe C du §2.
+//  05.11.2026 — CÔTÉ BANC, RÉPARÉ : IDEMPOTENCE lit le code DOUBLE CLICK de
+//  la même porte (0c639d356) et, sous D3/D5, compte la seconde sortie par
+//  `zweiteSortie` (97a4ed276, fusion a5ec7d036). Le verdict NICHT_SPIELBAR et
+//  ses mots (« un second clic est une seconde sortie réelle, qui doit sa
+//  ligne ») ont disparu avec lui. CÔTÉ BALAYAGE, ENCORE OUVERT : I0 est
+//  toujours le seul code d'IDEMPOTENCE (clauses ③ et ④).
 //  **Aucune ligne de produit ne change ici**, et surtout pas le versionnement :
 //  rendre `hinterlegen` idempotente ferait disparaître la pièce qu'un second
 //  export remplace, et avec elle la preuve de ce qui est parti au comptable.
@@ -74,7 +80,7 @@ beforeEach(() => {
   setVerlaufAkteur({ name: "Sabine Krug", drole: "lohn" });
 });
 
-describe("LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'a pas de code pour l'IDEMPOTENCE", () => {
+describe("LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'avait pas de code pour l'IDEMPOTENCE (juge RÉPARÉ le 05.11.2026, vocabulaire du balayage encore ouvert)", () => {
   it("① deux dépôts du même export : UNE pièce `aktuell`, UNE `archiviert`, chaînées", async () => {
     const a = await deposer();
     expect(a).toBeTruthy();
@@ -98,30 +104,49 @@ describe("LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'a pas de code pour 
     expect(src).toContain('{ ...e, status: "archiviert", ersetztAm: jetzt, ersetztDurch: id }');
   });
 
-  it("③ les deux colonnes voisines de la MÊME porte ne la décrivent pas pareil", () => {
+  it("③ RÉPARÉ (05.11.2026) — les deux colonnes voisines ne la décrivent toujours pas pareil, mais le juge compte D5", () => {
+    // Le registre n'a pas bougé : D5 en DOUBLE CLICK, `gruen` sans code en IDEMPOTENCE.
     expect(colonne("lohnExportRepository.hinterlegen", "DOUBLE CLICK").grund).toBe("D5");
     expect(colonne("lohnExportRepository.hinterlegen", "IDEMPOTENCE").stand).toBe("gruen");
     expect(colonne("lohnExportRepository.hinterlegen", "IDEMPOTENCE").grund == null).toBe(true);
-    // D5 a ses mots dans le banc, et ils décrivent exactement cette porte
-    expect(readFileSync(PRUEFER, "utf8"))
-      .toContain("un second clic est une seconde sortie réelle, qui doit sa ligne");
-    // le seul code d'IDEMPOTENCE du balayage dit l'inverse de ce que fait la porte
+    // HISTOIRE (05.11.2026). On épinglait ici les mots de D5 tels que le banc les
+    //  RENDAIT en verdict NICHT_SPIELBAR : « code D5 : un second clic est une
+    //  seconde sortie réelle, qui doit sa ligne ». Le commit 97a4ed276 (« D3/D5 se
+    //  comptent », entré par la fusion a5ec7d036) a retiré ce verdict injouable :
+    //  l'affirmation se MESURE désormais par `zweiteSortie` (deux sorties abouties,
+    //  2n lignes de l'aktion déclarée, sinon FAIL). La phrase ne vit plus que comme
+    //  titre (en capitales) du commentaire qui ouvre cette mesure.
+    const p = readFileSync(PRUEFER, "utf8");
+    expect(p).not.toContain("un second clic est une seconde sortie réelle, qui doit sa ligne`");
+    expect(p).toContain("D3/D5 SE MESURE : « UN SECOND CLIC EST UNE SECONDE SORTIE");
+    expect(p).toContain("async function zweiteSortie(k, s, name)");
+    expect(p).toContain('if (["D3", "D5"].includes(s.code)) return zweiteSortie(k, s, "DOUBLE CLICK");');
+    // TOUJOURS OUVERT (balayage) : le seul code d'IDEMPOTENCE du vocabulaire dit
+    //  l'inverse de ce que fait la porte (elle empile une version, n'écrase pas).
     expect(readFileSync(SWEEP, "utf8")).toMatch(/I0: "Das Tor schreibt den Schlüssel als Ganzes/);
   });
 
-  it("④ le contrôle IDEMPOTENCE n'a aucune branche de code, là où ses voisins en ont", () => {
+  it("④ RÉPARÉ (05.11.2026) — le contrôle IDEMPOTENCE a désormais une branche de code : il emprunte D3/D5 au DOUBLE CLICK et compte", () => {
+    // HISTOIRE (05.11.2026). On épinglait que le corps d'IDEMPOTENCE n'avait
+    //  aucune sortie par code, là où AUDIT et DOUBLE CLICK en avaient une : une
+    //  porte qui versionne par dessein était jugée comme un doublon. Le commit
+    //  0c639d356 a ajouté la branche (lecture du code DOUBLE CLICK de la même
+    //  porte, rendu alors NICHT_SPIELBAR) ; 97a4ed276 l'a fait MESURER par
+    //  `zweiteSortie` (deux appels successifs de la même soumission `k.built`).
     const p = readFileSync(PRUEFER, "utf8");
-    // le corps d'IDEMPOTENCE SEUL : jusqu'à la méthode suivante, sinon la
-    // clause lirait la branche de code de sa voisine et se croirait démentie.
     const i = p.indexOf("async IDEMPOTENCE(k)");
     const fin = p.indexOf("\n  async ", i + 10);
     expect(fin).toBeGreaterThan(i);
     const corps = p.slice(i, fin);
-    expect(corps).not.toMatch(/if \(s\.code\)/);                // aucune sortie par code
-    // ses voisins, eux, en ont une
-    expect(p).toContain('if (["D3", "D5"].includes(s.code))');  // DOUBLE CLICK
+    // la branche lit le code de la colonne voisine, sur la MÊME porte…
+    expect(corps).toContain('const dcI = standVon(k, "DOUBLE CLICK");');
+    // …et juge la seconde sortie au lieu de la tenir pour un doublon
+    expect(corps).toContain('if (["D3", "D5"].includes(dcI.code)) return zweiteSortie(k, { ...s, code: dcI.code }, "IDEMPOTENCE");');
+    // elle ne rend plus l'injouable d'avant
+    expect(corps).not.toContain("la porte versionne par dessein, un rejeu est une seconde sortie réelle`");
+    // les voisins gardent leur branche
     expect(p).toContain('if (s.code) return r("AUDIT", NS, s.text');
-    // et la même anomalie de structure sur une seconde cellule, lue au registre
+    // la seconde cellule de même structure, lue au registre (inchangée)
     expect(colonne("dokumentAblage.nachfuehren", "DOUBLE CLICK").grund).toBe("D2");
     expect(colonne("dokumentAblage.nachfuehren", "IDEMPOTENCE").stand).toBe("gruen");
   });

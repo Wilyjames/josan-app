@@ -50,7 +50,22 @@
 //  un octet sur un chemin de refus demande de savoir si un autre lecteur le
 //  tient (la cloche d'un envoi voisin porte `dateien: [id]`).
 //
-//  REMÈDE DES TROIS ROUGES : le contrôle DOUBLE CLICK du joueur
+//  RÉPARÉ LE 05.11.2026 (4121a8004, forme de garde recalée par 1891b4146).
+//  Ce que ce fichier épinglait aux clauses ② et ⑥ — un passe + un refus de
+//  collision, et l'octet du refusé laissé au magasin par décision écrite — n'est
+//  plus la conduite de la maison. `archivieren` passe désormais les appels de
+//  MÊME lignée l'un après l'autre dans l'onglet (`nacheinander`, clef
+//  `archiv|archivSchluessel(...)`) : le second relit le carnet, reconnaît
+//  l'empreinte, rend la pièce du premier (neu:false) et ne dépose RIEN. Entre
+//  deux onglets, la file du carnet rend la pièce rangée ailleurs et RETIRE notre
+//  dépôt (`dateiEntfernen`), au second clic comme à la vraie collision. Deux
+//  passes, donc — mais UNE seule pièce, UN seul octet : ce n'est pas l'archive
+//  qui double, c'est le refus qui est devenu une reconnaissance. Le commentaire
+//  du 29.09 (« Le PDF déjà déposé reste au… ») est réécrit à l'imparfait par la
+//  maison elle-même. Le test produit de référence :
+//  `src/modules/dokumentation/__tests__/archivieren-doppelklick-ohne-waise.test.js`.
+//
+//  REMÈDE DES TROIS ROUGES (historique, avant le 05.11.2026) : le contrôle DOUBLE CLICK du joueur
 //  (`banc/pruefer.mjs`) devrait distinguer l'effet dédoublé du brouillon d'un
 //  refus — M4/K12, classe C du §2. Pour `senden` c'est en plus l'adaptateur
 //  qui ne frappe pas la clef (K2). Aucune ligne de produit modifiée.
@@ -82,20 +97,23 @@ describe("LAUF 4 · GS-0 · D3 ⑥ le blob orphelin des deux appels en vol", () 
     expect(await octets()).toBe(apres1);     // et RIEN n'est déposé
   });
 
-  it("② EN VOL : le carnet est PROTÉGÉ (un refus de collision), et l'octet du refusé reste", async () => {
+  // ② — HISTOIRE (avant le 05.11.2026) : en vol, un appel passait, l'autre était
+  // refusé par la garde de collision (§14.3, `e.kollision`), et le PDF du refusé
+  // restait au magasin : DEUX octets pour UNE pièce. RÉPARÉ par 4121a8004 : le
+  // second appel attend le premier, reconnaît l'empreinte et rend sa pièce.
+  it("② RÉPARÉ : EN VOL, le second rend la pièce du premier — une pièce, un seul octet, aucun orphelin", async () => {
     const avant = await octets();
     const r = await Promise.allSettled([
       dokumentationRepository.archivieren(arch()),
       dokumentationRepository.archivieren(arch()),
     ]);
-    const refus = r.filter((x) => x.status === "rejected").map((x) => x.reason);
-    const passes = r.filter((x) => x.status === "fulfilled");
-    // l'archive ne double pas : l'un passe, l'autre est refusé par la garde §14.3
-    expect(passes.length).toBe(1);
-    expect(refus.length).toBe(1);
-    expect(refus[0].kollision).toBe(true);
-    // et voilà l'octet orphelin : DEUX dépôts pour UNE pièce archivée
-    expect(await octets()).toBe(avant + 2);
+    const passes = r.filter((x) => x.status === "fulfilled").map((x) => x.value);
+    // plus de refus : les deux passent, mais l'un est une reconnaissance
+    expect(passes.length).toBe(2);
+    expect(passes.map((p) => p.neu).sort()).toEqual([false, true]);
+    expect(passes[0].eintrag.id).toBe(passes[1].eintrag.id);   // la MÊME pièce
+    // et l'octet orphelin a disparu : UN dépôt pour UNE pièce archivée
+    expect(await octets()).toBe(avant + 1);
   });
 
   it("③ `senden` SOUS LA MÊME CLEF : un seul octet, la garde de la maison tient", async () => {
@@ -132,13 +150,21 @@ describe("LAUF 4 · GS-0 · D3 ⑥ le blob orphelin des deux appels en vol", () 
     expect(src).toMatch(/sendeRuf: neuerSendeRuf\(\)/);
   });
 
-  it("⑥ l'octet laissé par un refus est une décision ÉCRITE, pas un oubli", () => {
+  // ⑥ — HISTOIRE (avant le 05.11.2026) : la source disait au présent « Le PDF
+  // déjà déposé reste au magasin des fichiers » ; l'octet du refus était une
+  // décision écrite. RÉPARÉ par 4121a8004 : la phrase est passée à l'imparfait,
+  // et le dépôt que le registre ne nomme pas est retiré après la file.
+  it("⑥ RÉPARÉ : la décision de garder l'octet est révoquée par écrit, et le dépôt orphelin est retiré", () => {
     const repo = readFileSync("src/modules/dokumentation/repository.js", "utf8");
-    expect(repo).toMatch(/Le PDF d[ée]j[àa] d[ée]pos[ée] reste au/);
-    // et l'ordre qui la produit : le dépôt précède la file du carnet
+    expect(repo).not.toMatch(/Le PDF d[ée]j[àa] d[ée]pos[ée] reste au/);
+    expect(repo).toMatch(/Le PDF d[ée]j[àa] d[ée]pos[ée] restait au/);
+    expect(repo).toMatch(/il est retir[ée] depuis le 05\.11\.2026/);
+    // l'ordre : dépôt, puis file du carnet, puis retrait du dépôt non nommé
     const iSave = repo.indexOf("await saveFile(dateiId,");
     const iFile = repo.indexOf("const konflikt = await sSeriell(DOKUMENTATIONEN_KEY");
+    const iRetrait = repo.indexOf("await dateiEntfernen(dateiId)");
     expect(iSave).toBeGreaterThan(0);
     expect(iFile).toBeGreaterThan(iSave);
+    expect(iRetrait).toBeGreaterThan(iFile);
   });
 });
