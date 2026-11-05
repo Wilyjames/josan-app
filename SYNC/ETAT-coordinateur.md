@@ -1,6 +1,6 @@
-# ÉTAT coordinateur — 2026-11-05 ~11:05 Berlin
-- branche : audit/integration-20261104 @ 6e8a2b7ca
-- fait : TRAIN 13 EN PROD (go prod de Wilfrid) — prod = staging = index-xBlKk5UQ.js ; E8 posée et validée 13/13 (staging + prod) ; manifeste régénéré, vergleich 0 écart ; db-test 825/825 ; migration 080000 (VALIDATE) enregistrée en staging, en prod en attente d'accord ; DECISIONS.md à jour (8a98426a9).
-- en cours : train 14 — D19-G1 (serene 47326f7dd) dans l'intégration, bancs, staging.
-- prochain : contrôle d'écran staging, « go prod » train 14.
+# ÉTAT coordinateur — 2026-11-05 ~11:20 Berlin
+- branche : audit/integration-20261104 @ af5af375c (train 14)
+- fait : train 13 en prod (index-xBlKk5UQ, E8 posée + validée, 080000 inscrite staging + prod) ; train 14 = D19-G1 + E9, 603 + 50 fichiers de bancs verts, chaîne LAUF 4 rc=0, gate-sweep.json inchangé ; staging = index-D0usHLCx.js ; écran 8/8 ; mesure E9 lecture seule (aucune valeur hors liste) ; DECISIONS.md à jour.
+- en cours : prod du train 14 — attend le « go prod » explicite de Wilfrid (contrôle automatique).
+- prochain : train 15 = migration E9 (4 CHECK NOT VALID + warueck sur `st`) dès livraison de serene ; mesure, staging, prod.
 - besoin : rien des fenêtres.
