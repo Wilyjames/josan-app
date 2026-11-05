@@ -10,8 +10,10 @@
 //   .kf-lt.rf-dispo-datencenter      Datencenter (planche 24) — classe existante + classe rf- ajoutée
 //   .kf-lt.rf-dispo-notation         Notation & Stellungnahme (planche 25) — classe existante + classe rf- ajoutée
 //
-// Jetons seuls (aucune couleur en dur, aucun rgba, aucun !important, aucune graisse 900,
-// tailles par var(--fs-*)) : le clair et le sombre suivent les variables de la maison.
+// Jetons seuls (aucune couleur en dur, aucun rgba, aucun !important, aucune graisse 900) : le clair
+// et le sombre suivent les variables de la maison. Tailles de texte : les px EXACTS des planches
+// (décision de Wilfrid, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre
+// à l'app, sans pendant dans la planche.
 // Le canvas v32 : carte 20 px, tuile 16 px, ombre douce, étiquette en petites capitales
 // au-dessus du chiffre, en-tête de carte 40 px d'or pâle, tableau à en-tête ivoire.
 
@@ -39,8 +41,9 @@ ${alle(".sec", `background:var(--flaeche);border:1px solid var(--linie);border-r
 ${alle(".sec-h", "background:var(--flaeche);padding:14px 20px;gap:12px;min-height:0;align-items:center;border-bottom:1px solid var(--linie-weich)")}
 ${alleDunkel(".sec-h", "background:var(--flaeche);border-bottom-color:var(--linie-weich)")}
 ${alle(".sec-n", "display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:0;border-radius:12px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-lg)")}
-${alle(".sec-t", "font-size:var(--fs-md);font-weight:650;letter-spacing:.06em;line-height:1.3;color:var(--tinte)")}
+${alle(".sec-t", "font-size:16px;font-weight:650;letter-spacing:.06em;line-height:1.3;color:var(--tinte)")}
 ${alleDunkel(".sec-t", "color:var(--tinte)")}
+.dispo-cockpit .sec-t{font-size:17px}
 ${alle(".sec-sub", "padding:12px 20px 0;color:var(--tx-muted)")}
 ${alle(".sec-b", "padding:16px 20px")}
 
@@ -48,25 +51,26 @@ ${alle(".kpis", "gap:12px")}
 ${alle(".kpi", "display:flex;flex-direction:column;gap:8px;position:relative;min-width:0;padding:18px 20px;background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;box-shadow:none")}
 ${alleDunkel(".kpi", "background:var(--flaeche);border-color:var(--linie)")}
 ${alle(".kpi .ka", "display:none")}
-${alle(".kpi .kl", "order:-1;margin:0;font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;line-height:1.3;text-transform:uppercase;color:var(--tx-muted)")}
+${alle(".kpi .kl", "order:-1;margin:0;font-size:11.5px;font-weight:600;letter-spacing:.09em;line-height:1.3;text-transform:uppercase;color:var(--tx-muted)")}
 ${alle(".kpi .kpi-row", "align-items:center;gap:10px")}
-${alle(".kpi .kv", "font-size:var(--fs-5xl);font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--tinte)")}
+${alle(".kpi .kv", "font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--tinte)")}
+.wb-bilanz .kpi .kv{font-size:28px}
 ${alle(".kpi .kv.long", "font-size:var(--fs-2xl)")}
 ${alle(".kpi.klickbar", "cursor:pointer;transition:border-color var(--tr),box-shadow var(--tr)")}
 ${alle(".kpi.klickbar:hover", `border-color:var(--akzent);box-shadow:${SCHATTEN}`)}
 
 @media screen and (min-width:621px){
-${alle(".tbl th", `background:${PAPIER_ALT};color:var(--tx-muted);font-size:var(--fs-xs);font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:10px 12px;box-shadow:none;border-bottom:1px solid var(--linie)`)}
+${alle(".tbl th", `background:${PAPIER_ALT};color:var(--tx-muted);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:10px 12px;box-shadow:none;border-bottom:1px solid var(--linie)`)}
 ${alle(".tbl td", "padding:11px 12px;border-bottom:1px solid var(--linie-weich);vertical-align:middle")}
 ${alle(".tbl tbody tr:hover td", `background:${PAPIER_ALT}`)}
 }
 
 ${alle(".drow", "border-color:var(--linie-weich)")}
 ${alle(".drow.klickbar:hover", `background:${PAPIER_ALT}`)}
-${alle(".wchip", "display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.01em")}
+${alle(".wchip", "display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.01em")}
 
 ${alle(".kf-item", "background:var(--flaeche);border-style:solid;border-width:1px 1px 1px 3px;border-top-color:var(--linie-weich);border-right-color:var(--linie-weich);border-bottom-color:var(--linie-weich);border-radius:14px;padding:14px 16px")}
-${alle(".kf-item-t", "font-size:var(--fs-lg);font-weight:650;color:var(--tinte)")}
+${alle(".kf-item-t", "font-size:14px;font-weight:650;color:var(--tinte)")}
 ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 
 /* ---- Cockpit (planche 20) : le jour en titre, quatre tuiles, deux colonnes ---- */
@@ -74,9 +78,9 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 .dispo-cockpit>*{margin-top:0;margin-bottom:0}
 .dispo-cockpit .cock-head{background:transparent;border:0;border-radius:0;box-shadow:none;padding:4px 0 0;align-items:flex-end;gap:18px}
 [data-theme=dark] .dispo-cockpit .cock-head{background:transparent;border:0}
-.dispo-cockpit .cock-date{font-size:var(--fs-5xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--tinte)}
+.dispo-cockpit .cock-date{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--tinte)}
 [data-theme=dark] .dispo-cockpit .cock-date{color:var(--tinte)}
-.dispo-cockpit .cock-sub{margin-top:6px;font-size:var(--fs-md);font-weight:500;color:var(--tx-muted)}
+.dispo-cockpit .cock-sub{margin-top:6px;font-size:14px;font-weight:500;color:var(--tx-muted)}
 [data-theme=dark] .dispo-cockpit .cock-sub{color:var(--tx-muted)}
 .dispo-cockpit .cock-cols{gap:20px;margin-top:0;align-items:start}
 .dispo-cockpit .heute-zeile{border-color:var(--linie-weich)}
@@ -93,7 +97,7 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 .dispo-quartal>*{margin-top:0;margin-bottom:0}
 .dispo-quartal .matrix-scroll{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN}}
 [data-theme=dark] .dispo-quartal .matrix-scroll{background:var(--flaeche);border-color:var(--linie)}
-.dispo-quartal .matrix th{background:${PAPIER_ALT};color:var(--tx-muted);font-size:var(--fs-xs);font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--linie)}
+.dispo-quartal .matrix th{background:${PAPIER_ALT};color:var(--tx-muted);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--linie)}
 [data-theme=dark] .dispo-quartal .matrix th{background:${PAPIER_ALT};color:var(--tx-muted)}
 .dispo-quartal .matrix th.kwcol:hover{background:var(--akzent-weich);color:var(--akzent-tx)}
 .dispo-quartal .matrix .kwcol small{display:block;margin-top:2px;color:var(--tx-muted);font-weight:500;letter-spacing:0;text-transform:none}
@@ -113,7 +117,7 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 .wb-bilanz .bar .bt{height:8px;border-radius:4px;background:var(--linie-weich);overflow:hidden}
 .wb-bilanz .bar .bf{border-radius:4px}
 .wb-bilanz .bar .bv{font-variant-numeric:tabular-nums;color:var(--tinte)}
-.wb-bilanz .dayname{color:var(--tx-muted);font-size:var(--fs-xs);font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.wb-bilanz .dayname{color:var(--tx-muted);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
 
 /* ---- Baustellen-Postfach (planche 23) : la fiche du chantier en carte ---- */
 .ln-mgmt.rf-dispo-postfach{display:flex;flex-direction:column;gap:16px}
@@ -154,11 +158,11 @@ ${alle(".sec-n", "width:34px;height:34px;border-radius:10px")}
 ${alle(".sec-sub", "padding:10px 14px 0")}
 ${alle(".sec-b", "padding:14px")}
 ${alle(".kpi", "padding:14px 16px;gap:6px")}
-${alle(".kpi .kv", "font-size:var(--fs-3xl)")}
+${alle(".kpi .kv", "font-size:26px")}
 ${alle(".kf-item", "padding:12px 14px")}
 .dispo-cockpit{gap:14px}
 .dispo-cockpit .cock-head{flex-wrap:wrap;align-items:flex-start}
-.dispo-cockpit .cock-date{font-size:var(--fs-3xl)}
+.dispo-cockpit .cock-date{font-size:26px}
 .dispo-quartal .matrix-scroll{border-radius:16px}
 .ln-mgmt.rf-dispo-postfach .ln-card{border-radius:16px;padding:14px}
 }
