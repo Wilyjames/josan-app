@@ -1,6 +1,6 @@
-# ÉTAT serene-cray — 2026-11-05 10:25 UTC
-- branche : claude/serene-cray-0ys45e @ f5ac67562
-- fait : E9 préparée, rien n'est posé. 12b521fe0 : migration 20261105090000 (4 CHECK NOT VALID). f5ac67562 : migration 20261105090100 (warueck : status redéfinie sur daten->>'st' par drop + add, rejouable, + CHECK NOT VALID). Les deux sont inscrites « ausstehend » ; db-manifest vergleich = 0 écart. Bancs E9 : 14 + 6 verts. Bancs migrations/manifeste : 45 fichiers verts.
+# ÉTAT serene-cray — 2026-11-05 10:58 UTC
+- branche : claude/serene-cray-0ys45e @ 85fac4298 (intégration ea04c19e2 fusionnée, sans rebase)
+- fait : train 15 prêt. 20261105090000 (4 CHECK NOT VALID, 12b521fe0). 20261105090100 warueck (set expression sur daten->>'st' + CHECK NOT VALID, dernier état 2f5e28d24 ; correction confirmée par Wilfrid lui-même, « corrige tt »). Les deux sont inscrites « ausstehend ». vergleich = 0 écart après la fusion d'ea04c19e2 ; bancs E9 21/21 verts.
 - en cours : rien.
-- prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
-- besoin : fusion jusqu'à f5ac67562 et pose de 090000 + 090100 (coordination, staging puis prod). Version PG non lue d'ici : drop + add choisi pour être portable.
+- prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré (aucun à 10:12 UTC).
+- besoin : pose du train 15 (coordination : mesure à blanc, staging, prod).
