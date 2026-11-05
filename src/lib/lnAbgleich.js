@@ -73,8 +73,14 @@ export function lnAbgleichGilt(sd, feld, datum) {
 //  (LN-ABGLEICH aus, wie `--bezahlt-alt` der Vergleichstafel) ; der erste nicht ausgezahlte Monat danach
 //  trägt den Ausgleich (1012/1013, modules/lohn/lohnAusgleich.js). Eine Abschluss-Photo geht vor.
 //  Stammdaten `bereitsAusgezahltAlt` : Liste « YYYY-MM » (ersetzt die Konstante) oder « aus » (keine).
+//
+//  05.11.2026 · BERICHTIGUNG DES INHABERS (« rien n'a encore été versé de l'application ») : aus der App ist noch
+//  KEIN Lohn ausgezahlt ; September und Oktober wurden außerhalb der App nach den Lohnnachweisen (= den neuen
+//  Regeln) bezahlt. Standard daher : KEIN Monat — Sep./Okt./Nov. rechnen rein neu, kein Ausgleich, und der im
+//  Oktober einbehaltene AZK-Aufbau wird im November genau einmal ausgezahlt (1008). Der Mechanismus bleibt als
+//  Werkzeug : nur wenn `sd.bereitsAusgezahltAlt` eine Liste setzt.
 // ============================================================
-export const LN_BEREITS_AUSGEZAHLT_ALT = Object.freeze(["2026-09", "2026-10"]);
+export const LN_BEREITS_AUSGEZAHLT_ALT = Object.freeze([]);
 const MONAT = /^\d{4}-\d{2}$/;
 /** Die Monate « nach der alten Regel ausgezahlt » : `sd.bereitsAusgezahltAlt` (Liste oder « a,b »), « aus » = keine,
  *  sonst die Konstante. Ist jede Regel des Abgleichs « aus », ändert die alte Regel nichts : keine. */

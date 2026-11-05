@@ -13,7 +13,7 @@
 //   2. node scripts/ln-abgleich-vergleich.mjs <sicherung.json> [--monate 2026-09,2026-10,2026-11] [--csv aus.csv] [--bis 2026-11-30]
 //        [--bezahlt-alt 2026-09,2026-10 | aus]   (Monate, die nach der ALTEN Regel ausgezahlt sind, aber in der App keine
 //        Abschluss-Photo haben ; ohne Angabe : wie die App — Stammdaten `bereitsAusgezahltAlt`, sonst LN_BEREITS_AUSGEZAHLT_ALT
-//        = 2026-09, 2026-10 (lib/lnAbgleich.js) ; « aus » : keine). Für einen solchen Monat ist « bereits ausgezahlt » = Brutto alt,
+//        = KEINE (05.11.2026, Inhaber : « rien n'a encore été versé de l'application » ; lib/lnAbgleich.js) ; « aus » : keine). Für einen solchen Monat ist « bereits ausgezahlt » = Brutto alt,
 //        je Zeile (Baustelle UND Büro) und in der Summe ; --monate muss den ersten Monat der Liste enthalten (die Kette).
 //   3. Die CSV (Semikolon, deutsches Komma) dem Inhaber zeigen : je Person × Monat × Bereich Brutto alt/neu, Differenz, VMA,
 //      « bereitsAusgezahlt » (Abschluss-Photo, sonst « alt » für --bezahlt-alt), « ausgleichFolgemonat » (neu − bereits
