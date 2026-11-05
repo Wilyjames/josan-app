@@ -1,7 +1,8 @@
-# ÉTAT gate-sweep — 2026-11-05 11:00 UTC
-- branche : claude/epic-hamilton-bfiuy1 @ 0bca48687
-- mandat de Wilfrid : Gate Sweep et Seiten-Abdeckung à 100 % verts, rien de bloqué, rien en FAIL, tout joué. Je ne m'arrête pas avant.
-- fait (banc, instrument) : STALE VERSION/CAS mesuré sur un magasin d'équipe simulé (271 cellules débloquées, fetch bloqué : aucune requête ne sort) ; MISSING REASON juge les gestes « ohne-grund » (164) ; « refus introuvable » jugé sur le motif (51) ; le résolveur lit la liste que le champ ou la méthode nomme ; les portes destructrices rendent le monde d'avant (dashboardsZuruecksetzen vidait la coordination dès le 27.11) ; 47 citations d'identifiants inventés remplacées par des objets réels.
-- trouvé : un défaut produit réel par la nouvelle mesure STALE — dokumentAblage.papierLnAnlegen laisse un fichier orphelin dans state:fileindex quand sa mutation est rejouée après une collision. Correctif produit à venir, commit séparé.
-- en cours : course 7 (28 jours) avec tout cela ; en parallèle, les identifiants inventés restants (Kraftstoff, Unterkunft, sonstige Anträge, PSA…).
-- besoin : le GO écran (point 5), demandé à 10:40 : 291 gestes « funktion App.jsx » ne se jouent qu'à l'écran, et les 53 lignes de la Seiten-Abdeckung aussi.
+# ÉTAT gate-sweep — 2026-11-05 11:40 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 0750e423e
+- mandat de Wilfrid : Gate Sweep et Seiten-Abdeckung à 100 % verts, rien de bloqué, rien en FAIL, tout joué.
+- fait : l'intégration ea04c19e2 est fusionnée (sans rebase), comme GO.md 11:45 le demande. Conflit kontrollen.mjs fusionné ligne à ligne : tes citations recalées sont gardées, plus mes changements de fond. Chaîne rc=0, gate-sweep.json régénéré. lauf4 + dokument + gate-sweep : 2284 verts, 0 rouge.
+- fait : correctif produit bc17806d0 (papierLnAnlegen ne laisse plus de fichier orphelin après une collision), avec un banc rouge→vert. Commit séparé, candidat pour un train.
+- registre (course 5 installée) : 10 FAIL, détail : dokumentation×3 DOUBLE CLICK, unterkunftVertrag.anlegen DOUBLE CLICK+IDEMPOTENCE, korrekturAnfordern ×2 (fiche corrigée), kraftstoff.einreichen NOTIFICATION, lohn.freigeben NOTIFICATION, nachweisErzeugt CLOSED MONTH.
+- en cours : course 8 (11/28) ; ensuite les FAIL un par un (banc rouge d'abord), les identifiants inventés restants, et la trace différée de praesenzSetzen à rendre jouable.
+- BESOIN : le GO écran (point 5), redemandé : copie figée refaite depuis ea04c19e2 (index-DWXSNm8q) sur lauf4.staging.localhost:4609, spielen.mjs jour par jour, comptes de campagne. 291 gestes « funktion App.jsx » et 42 lignes « braucht Staging » de la Seiten-Abdeckung ne se jouent qu'à l'écran : sans ce go, les 100 % sont impossibles.
