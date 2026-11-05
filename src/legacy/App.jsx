@@ -238,7 +238,7 @@ import { lageFuer, lageQuellenAus } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
-import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB } from "../lib/navigation/adresse.js";
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB } from "../lib/navigation/adresse.js"; import { zurStartseite } from "../lib/startAnsicht.js";
 import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
@@ -1216,7 +1216,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     try{sessionStorage.setItem(droleKey,d);}catch{}
     setViewAsMa(null);setSession({role:"dispo",drole:d});setScreen("dispo");};
   // Revenir à la page de choix (depuis Mein Konto) — efface le choix mémorisé.
-  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}
+  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}zurStartseite();
     setViewAsMa(null);setSession(null);setScreen("profilwahl");};
   // 13.10.2026 — LA DOUBLE CASQUETTE (la règle : lib/profil-laden.js,
   // `eigeneAkte` / `profilEinstieg`). La fiche que ce compte Disposition porte
