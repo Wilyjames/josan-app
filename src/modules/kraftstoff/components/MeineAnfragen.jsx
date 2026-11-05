@@ -16,7 +16,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from "../logic.js";
+import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt } from "../logic.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
@@ -467,7 +467,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);
         return (
-          <div key={a.id} className={"kf-item " + st.farbe} data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id}>
+          <div key={a.id} className={"kf-item " + st.farbe} data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id} data-baustelle={(a.schichtInfo && a.schichtInfo.baustelle) || ""} data-datum={String(anfrageZeitpunkt(a) || "").slice(0, 10)}>
             <div className="kf-item-h">
               <b className="kf-item-t">
                 {a.besonderheit
