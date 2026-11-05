@@ -4313,9 +4313,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2656)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2648",
+   "torOrt": "src/modules/kraftstoff/repository.js:2656",
    "eingabe": {
     "dateiId": "{dateiId}",
     "belegBetrag": 12.34,
@@ -4353,7 +4353,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2881",
+     "zeile": "src/modules/kraftstoff/repository.js:2889",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4401,9 +4401,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2649)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2657)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2649",
+   "torOrt": "src/modules/kraftstoff/repository.js:2657",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Carla Ihde",
@@ -4438,7 +4438,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2881",
+     "zeile": "src/modules/kraftstoff/repository.js:2889",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7115,9 +7115,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2621)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2629)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2621",
+   "torOrt": "src/modules/kraftstoff/repository.js:2629",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -7145,7 +7145,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2881",
+     "zeile": "src/modules/kraftstoff/repository.js:2889",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -15074,9 +15074,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2811)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2819)",
    "tor": "kraftstoffRepository.aufrechnungFreischalten",
-   "torOrt": "src/modules/kraftstoff/repository.js:2811",
+   "torOrt": "src/modules/kraftstoff/repository.js:2819",
    "eingabe": {
     "maId": "m03",
     "an": true,
@@ -15138,9 +15138,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2641)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2649)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2641",
+   "torOrt": "src/modules/kraftstoff/repository.js:2649",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "LAUF 4, essai : le ticket est resté dans la poche du Mitarbeiter",
@@ -15211,9 +15211,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.chatSenden (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.chatSenden (src/modules/kraftstoff/repository.js:2835)",
    "tor": "kraftstoffRepository.chatSenden",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2835",
    "eingabe": {
     "transaktionId": "{transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "von": "kraftstoff",
@@ -15278,9 +15278,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelbelegFreigeben (src/modules/kraftstoff/repository.js:2866)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelbelegFreigeben (src/modules/kraftstoff/repository.js:2874)",
    "tor": "kraftstoffRepository.doppelbelegFreigeben",
-   "torOrt": "src/modules/kraftstoff/repository.js:2866",
+   "torOrt": "src/modules/kraftstoff/repository.js:2874",
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "LAUF 4, essai : deux pleins le même jour, deux vrais tickets",
@@ -15341,9 +15341,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2834)",
    "tor": "kraftstoffRepository.erinnern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2834",
    "eingabe": {
     "belegId": "{Tankbeleg fehlt de l'Anfrage nr 16 de Ioana Dumitru (m12), VT2609-B04 Saarbrücken, 300 € libérés le 04.12}",
     "bearbeiter": "Hakan Öz"
@@ -15404,9 +15404,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2854)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2862)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2854",
+   "torOrt": "src/modules/kraftstoff/repository.js:2862",
    "eingabe": {
     "schwelleProzent": 10,
     "akteur": "Hakan Öz",
@@ -15477,9 +15477,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2857)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2865)",
    "tor": "kraftstoffRepository.wegToleranzSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2857",
+   "torOrt": "src/modules/kraftstoff/repository.js:2865",
    "eingabe": {
     "wegToleranzProzent": 7,
     "akteur": "Hakan Öz",
@@ -27280,9 +27280,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuchVerwerfen (src/modules/kraftstoff/repository.js:2867)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuchVerwerfen (src/modules/kraftstoff/repository.js:2875)",
    "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2867",
+   "torOrt": "src/modules/kraftstoff/repository.js:2875",
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "LAUF 4, essai : même photo envoyée deux fois",
@@ -27343,9 +27343,9 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2621)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2629)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2621",
+   "torOrt": "src/modules/kraftstoff/repository.js:2629",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -31261,9 +31261,9 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2621)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2629)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2621",
+   "torOrt": "src/modules/kraftstoff/repository.js:2629",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -31313,7 +31313,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2881",
+     "zeile": "src/modules/kraftstoff/repository.js:2889",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31321,7 +31321,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:473",
+     "zeile": "src/modules/kraftstoff/repository.js:475",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un véhicule inconnu du parc ou sans Sperre rend null sans rien écrire ; avec Sperre, la cloche a un id fixe par véhicule (remplacée, pas doublée) et chaque appel journalise une ligne de plus",
@@ -31331,7 +31331,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:487",
+     "zeile": "src/modules/kraftstoff/repository.js:489",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "anfrage_tuev_abgelehnt",
@@ -31341,7 +31341,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:494",
+     "zeile": "src/modules/kraftstoff/repository.js:496",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -31416,9 +31416,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2621)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2629)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2621",
+   "torOrt": "src/modules/kraftstoff/repository.js:2629",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -31446,7 +31446,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2881",
+     "zeile": "src/modules/kraftstoff/repository.js:2889",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -31496,9 +31496,9 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2621)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2629)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/kraftstoff/repository.js:2621",
+   "torOrt": "src/modules/kraftstoff/repository.js:2629",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -32612,9 +32612,9 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2621)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2629)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2621",
+   "torOrt": "src/modules/kraftstoff/repository.js:2629",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
