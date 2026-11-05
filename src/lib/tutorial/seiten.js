@@ -246,6 +246,29 @@ export function seitenTour(profil, sicht, { sichtbar = () => true, funde = [], t
   };
 }
 
+/**
+ *  L'ÉTAPE VALIDE la plus proche, à partir de `ab`, dans le sens `richtung`
+ *  (+1 en avant, -1 en arrière), `ab` compris : une étape sans ancre vaut
+ *  toujours, une étape à ancre seulement si `sichtbar(anker)` le dit À CET
+ *  INSTANT. Rend -1 quand il n'y en a plus. C'est ce qui permet à la visite
+ *  de survivre à une refonte de l'écran : une zone retirée, déplacée ou
+ *  repliée (05.11.2026, « le tutoriel doit faire attention aux updates de
+ *  front end en cours ») se saute sans un mot.
+ */
+export function gueltigerSchritt(schritte, ab, richtung = 1, sichtbar = () => true) {
+  const liste = Array.isArray(schritte) ? schritte : [];
+  const r = richtung < 0 ? -1 : 1;
+  for (let i = Math.floor(+ab) || 0; i >= 0 && i < liste.length; i += r) {
+    const x = liste[i];
+    if (!x) continue;
+    if (!x.anker) return i;
+    let da;
+    try { da = !!sichtbar(x.anker); } catch { da = false; }
+    if (da) return i;
+  }
+  return -1;
+}
+
 // ------------------------------------------------------------
 //  L'INVITATION : UN PULSE UNIQUE SUR LE BOUTON D'AIDE, JAMAIS UN MODAL
 //  (K16-PHASE2-ENTSCHEIDUNGEN.md, décision ④ ; concept §11, point 4). Montré
