@@ -1,8 +1,5 @@
-# ÉTAT gate-sweep — 2026-11-05 11:40 UTC
-- branche : claude/epic-hamilton-bfiuy1 @ 0750e423e
-- mandat de Wilfrid : Gate Sweep et Seiten-Abdeckung à 100 % verts, rien de bloqué, rien en FAIL, tout joué.
-- fait : l'intégration ea04c19e2 est fusionnée (sans rebase), comme GO.md 11:45 le demande. Conflit kontrollen.mjs fusionné ligne à ligne : tes citations recalées sont gardées, plus mes changements de fond. Chaîne rc=0, gate-sweep.json régénéré. lauf4 + dokument + gate-sweep : 2284 verts, 0 rouge.
-- fait : correctif produit bc17806d0 (papierLnAnlegen ne laisse plus de fichier orphelin après une collision), avec un banc rouge→vert. Commit séparé, candidat pour un train.
-- registre (course 5 installée) : 10 FAIL, détail : dokumentation×3 DOUBLE CLICK, unterkunftVertrag.anlegen DOUBLE CLICK+IDEMPOTENCE, korrekturAnfordern ×2 (fiche corrigée), kraftstoff.einreichen NOTIFICATION, lohn.freigeben NOTIFICATION, nachweisErzeugt CLOSED MONTH.
-- en cours : course 8 (11/28) ; ensuite les FAIL un par un (banc rouge d'abord), les identifiants inventés restants, et la trace différée de praesenzSetzen à rendre jouable.
-- BESOIN : le GO écran (point 5), redemandé : copie figée refaite depuis ea04c19e2 (index-DWXSNm8q) sur lauf4.staging.localhost:4609, spielen.mjs jour par jour, comptes de campagne. 291 gestes « funktion App.jsx » et 42 lignes « braucht Staging » de la Seiten-Abdeckung ne se jouent qu'à l'écran : sans ce go, les 100 % sont impossibles.
+# ÉTAT gate-sweep — 2026-11-05 12:25 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ cdc0b551a (baux Unterkunft : clef du formulaire, signature lue par la plus longue déclaration, baux uk-04 d'amont).
+- course 8 finie (code 70976f529) : 3397 PASS / 25 FAIL / 1699 BLOCKED (course 5 : 2976 BLOCKED). Installation dans le dépôt en cours.
+- PARALLÉLISÉ (demande de Wilfrid) : 7 agents, un worktree chacun (/root/ag-A..G), un lot de modules chacun. Ils travaillent les FAIL et les BLOCKED de la course 8 ; je fusionne ensuite et relance une course.
+- ÉCRAN — DÉBUT (go de 12:15 reçu). Copie figée téléchargée du staging : index-DWXSNm8q.js (= ea04c19e2), servie en local sur lauf4.staging.localhost:4609. Comptes de campagne seulement, aucun droit/rôle/compte modifié, E6 et 030100 pas touchés, portes destructrices rejouées sur le monde d'avant. Un 23514 sera signalé comme défaut. Fin annoncée ici.
