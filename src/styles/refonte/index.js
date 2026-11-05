@@ -19,4 +19,10 @@ import { REFONTE_LOHN_CSS } from "./lohn.js";
 import { REFONTE_QM_CSS } from "./qm.js";
 import { REFONTE_VERWALTUNG_CSS } from "./verwaltung.js";
 import { REFONTE_MAAPP_CSS } from "./maapp.js";
-export const REFONTE_CSS = REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS;
+// 05.11.2026 · « px exacts partout » (Wilfrid) SANS casser le réglage « Schriftgröße » de chaque
+// personne (lib/ui-schrift.js recalcule --fs-* selon son pourcentage) : chaque taille exacte d'une
+// planche devient « N px × le facteur de l'utilisateur », lu sur --fs-5xl (30 px à 100 %).
+// À 100 % au bureau le rendu est EXACTEMENT la planche ; à 120 % tout grandit comme avant.
+const MIT_SCHRIFTGROESSE = (css) => css.replace(/font-size:\s*(\d+(?:\.\d+)?)px/g,
+  (_, n) => `font-size:calc(var(--fs-5xl,30px) * ${n} / 30)`);
+export const REFONTE_CSS = MIT_SCHRIFTGROESSE(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS);
