@@ -198,7 +198,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         prioritaet: "info",
         titel: tt("Unterkunft prüfen"),
         text: `${k.mitarbeiterName} · ${k.baustelle}${k.grund ? ` — ${k.grund}` : ""}`,
-        ziel: { tab: "dispo", bereich: "unterkunft" },
+        ziel: { view: "unterkunft" },   // AUD E6 ⑥ (05.11.2026) : une cloche de la Disposition s'ouvre par `view` (App.jsx oeffneZiel) — l'ancien `tab` « dispo » était la forme du Mitarbeiter, le clic n'ouvrait rien ; le Bereich s'ouvre sur « Entscheidung », où sont les candidats (migration 20261105040500 aligne les lignes vivantes)
       }));
       await tore.pruefung.lauf(sollSignatur(lot), async () => {
         if (lot.length) await notificationsRepository.sendeAlle(lot);
