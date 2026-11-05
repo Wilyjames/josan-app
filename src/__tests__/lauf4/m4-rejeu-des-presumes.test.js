@@ -66,7 +66,7 @@ const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), 
  *     régression. Et ce n'était pas une cause, c'étaient TROIS : le premier
  *     échec MASQUAIT les deux autres du même jour (les assertions tombent dans
  *     l'ordre), seul le second tour les a montrées. `erstellen` dépose sa
- *     pièce par `this.archivieren` (dokumentation/repository.js:1275), et
+ *     pièce par `this.archivieren` (dokumentation/repository.js:1281), et
  *     `senden` est sérialisé par 4121a8004 sur sa clef d'appelant
  *     (clientRequestId|an) et passe lui aussi par archivieren : leurs DOUBLE
  *     CLICK du 06.12 retombent PASS, sans écart, par la même réparation.
@@ -95,7 +95,7 @@ const REMESURE_05_11 = [
   { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle", famille: "DOUBLE CLICK",
     avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
     apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
-      repariert: "05.11.2026 : rejoué PASS, aucun écart — erstellen dépose sa pièce par this.archivieren (src/modules/dokumentation/repository.js:1275), que 4121a8004 sérialise par lignée et dont le second clic rend la pièce du premier (dépôt orphelin retiré), garde 1891b4146 ; confirmée FAIL au 15.10 avec file:doku-* et state:fileindex" } },
+      repariert: "05.11.2026 : rejoué PASS, aucun écart — erstellen dépose sa pièce par this.archivieren (src/modules/dokumentation/repository.js:1281), que 4121a8004 sérialise par lignée et dont le second clic rend la pièce du premier (dépôt orphelin retiré), garde 1891b4146 ; confirmée FAIL au 15.10 avec file:doku-* et state:fileindex" } },
   { id: "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle", famille: "DOUBLE CLICK",
     avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
     apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
