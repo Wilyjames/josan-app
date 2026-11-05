@@ -4,37 +4,37 @@
   "gemessenAm": "2026-12-03T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-02.json",
   "banc": {
-    "gesamt": 495,
-    "spielbar": 495,
+    "gesamt": 497,
+    "spielbar": 497,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
     "spielbar": 407,
     "ausgeschlossen": 9,
-    "fehlerhaft": 79,
+    "fehlerhaft": 81,
     "ursachen": {
-      "essai interdit sans ancre": 71,
+      "essai interdit sans ancre": 73,
       "aucune recette": 7,
       "basis fautif": 1,
       "WRONG ACTOR sans basis": 1
     }
   },
-  "gespielt": 495,
+  "gespielt": 497,
   "summe": {
-    "PASS": 261,
-    "FAIL": 135,
+    "PASS": 274,
+    "FAIL": 124,
     "MONDE": 13,
     "NICHT_SPIELBAR": 83,
     "FEHLER": 3
   },
   "dauer": {
-    "aufbau_ms": 78,
-    "gesten_ms": 272253,
-    "gesamt_ms": 272331
+    "aufbau_ms": 74,
+    "gesten_ms": 256908,
+    "gesamt_ms": 256981
   },
   "klassen": {
-    "FAIL": 135,
+    "FAIL": 124,
     "MONDE": 13,
     "NICHT_SPIELBAR": 83,
     "FEHLER": 3
@@ -388,7 +388,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-ntdogug : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-tsqgygg : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-kekkitt : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-ktarlkl : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-03|lohn|t8-4-bueromonat-schliessen|2026-11#v3",
@@ -881,20 +881,6 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptieren#kontrolle",
-      "tor": "lnManagementRepository.akzeptieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.alsErhalten#kontrolle",
-      "tor": "lnManagementRepository.alsErhalten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxAkzeptieren#kontrolle",
       "tor": "lnManagementRepository.boxAkzeptieren",
       "verdict": "NICHT_SPIELBAR",
@@ -909,46 +895,11 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : baustelleId = <id de la Baustelle, cote tables> ; lnId = <lnId de la box, cote tables>"
     },
     {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxNeuZuordnen#kontrolle",
-      "tor": "lnManagementRepository.boxNeuZuordnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.lnHochladen#kontrolle",
       "tor": "lnManagementRepository.lnHochladen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : fileId = <fileId du document depose>"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.neuZuordnen#kontrolle",
-      "tor": "lnManagementRepository.neuZuordnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|monat-zu|lnRepository.einreichen#kontrolle",
-      "tor": "lnRepository.einreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.bestaetigen#kontrolle",
-      "tor": "rechnungRepository.bestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.zeitraumZuordnen#kontrolle",
-      "tor": "rechnungRepository.zeitraumZuordnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|bueroRepository.bearbeiten#kontrolle",
@@ -1278,34 +1229,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
-      "tor": "lnManagementRepository.akzeptanzZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxZuordnungAufheben#kontrolle",
-      "tor": "lnManagementRepository.boxZuordnungAufheben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.entkoppeln#kontrolle",
-      "tor": "lnManagementRepository.entkoppeln",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle",
-      "tor": "rechnungRepository.ablehnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.zuruecknehmen#kontrolle",
@@ -1688,9 +1611,9 @@
     "A": 117,
     "B": 0,
     "C": 0,
-    "K": 18,
+    "K": 7,
     "I": 3,
     "M": 13,
-    "OFFEN": 344
+    "OFFEN": 357
   }
 }
