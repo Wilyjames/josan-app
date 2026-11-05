@@ -106,10 +106,16 @@ export function abgleichZeilen(keys, doks) {
       eintritt_prod: ma ? ma.eintritt || "" : "", stand_arbeitsvertrag_dok: d.stand || "",
       einsatzbereich_prod: ma ? ma.einsatzbereich || "" : "",
       pausenregel_prod: JSON.stringify(sd.pausenregel || "Hausregel"), pausenregel_dok: d.pause || "bis 6 h 0 · bis 9 h 30 · über 9 h 45 · ab 10 h 60",
+      // 05.11.2026 : la règle maison [{h:5,30},{h:9,45},{h:10,60}] (lohn.js PAUSE_DEF) est remplacée par l'app, pour les
+      // Schichten ≥ pause6hAb / pausenregelAb (défaut 01.09.2026), par celle des documents (0 ≤ 6 h · 30 ≤ 9 h · 45 > 9 h · 60 ≥ 10 h).
+      // Une règle prod NON maison n'est pas remplacée → écart réel.
+      pausenregel_wirksam_ab_ln: (() => { const p = sd.pausenregel; const haus = !p || JSON.stringify((Array.isArray(p) ? p : []).map((r) => [+r.h, +r.min]).sort((a, b) => a[0] - b[0])) === "[[5,30],[9,45],[10,60]]";
+        const aus = [sd.pause6hAb, sd.pausenregelAb, sd.lnAbgleichAb].includes("aus"); return haus && !aus ? "dokumente" : aus ? "hausregel (LN aus)" : "eigene prod-regel"; })(),
       ...Object.fromEntries(CODES.flatMap((c) => [[`zusatz_${c}_prod`, l ? zusatzApp(l, c) : ""], [`zusatz_${c}_dok`, d.zusaetze && d.zusaetze[c] != null ? d.zusaetze[c] : ""]])),
       ...Object.fromEntries(Object.entries(lnFelder).map(([f, v]) => [`ln_${f}`, v])) };
     z.abweichungen = [z.vertrag_gleich === "false" && "vertrag", z.stunden_gleich === "false" && "stunden",
       !leer(z.grundlohn_prod) && !leer(z.grundlohn_dok) && +z.grundlohn_prod !== +z.grundlohn_dok && "grundlohn",
+      z.pausenregel_wirksam_ab_ln !== "dokumente" && "pausenregel",
       ...CODES.filter((c) => !leer(z[`zusatz_${c}_prod`]) && !leer(z[`zusatz_${c}_dok`]) && +z[`zusatz_${c}_prod`] !== +z[`zusatz_${c}_dok`]).map((c) => "zusatz_" + c)].filter(Boolean).join(" ");
     zeilen.push(z);
   });
