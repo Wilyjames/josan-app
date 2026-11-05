@@ -4,9 +4,9 @@ Tu reprends le rôle de coordinateur (trains, déploiements, base, synchronisati
 
 ## 1. Les 4 fenêtres et la règle de synchronisation (consigne de Wilfrid)
 - **Toi, coordinateur** : seul à fusionner dans `audit/integration-20261104`, déployer (staging puis prod), poser les migrations et écrire en base.
-- **serene-cray** (`session_013TyqLHiDLC7VSZ36ZGgRgz`, branche `claude/serene-cray-0ys45e`) : paie, LN, Lohn, tutoriel, Verwaltung.
+- **serene-cray** (`session_013TyqLHiDLC7VSZ36ZGgRgz`, branche `claude/serene-cray-0ys45e`) : paie, LN, Lohn, tutoriel, Verwaltung. Aucun sous-agent actif. Prochain travail : recâbler le tutoriel (`src/lib/tutorial/seiten.js`) sur les écrans livrés par Fable.
 - **gate-sweep / epic-hamilton** (`session_013TyqLGzFx4iA3D7s4vzo9N`, branche `claude/epic-hamilton-bfiuy1`) : bancs LAUF 4 et campagne d'écran de 28 jours sur staging (26.11 → 07.01) avec les comptes `p-rolle-*` et `p-vt2609-m01…m15`. On ne prend JAMAIS sa branche entière : seulement les hunks produit qu'il désigne (ancres `data-anker`, correctifs isolés), plus ses recettes `scripts/v10/lauf4/ecran/rezepte/*`. Jamais les drehbuch, JOURS-BANC, BEWEIS ni JOUBAR.
-- **refonte front-end (Fable)** : NOUVELLE session `session_013TyqLHnK9LzMGqipRcwTKC` (l'ancienne `…J5Q3TUCN8dXxswe1q` est archivée). Mandat de Wilfrid : corriger et améliorer le rendu de l'existant, sans refonte ; choix de couleur des en-têtes de module (A or / B bleu) en attente de Wilfrid. Rien ne part sans sa validation. Je lui ai envoyé les règles ; son ÉTAT n'est pas encore arrivé.
+- **refonte front-end (Fable)** : NOUVELLE session `session_013TyqLHnK9LzMGqipRcwTKC` (l'ancienne `…J5Q3TUCN8dXxswe1q` est archivée). Branche `claude/konzept-frontend-refonte-2026-11` @ 6da7a7fc, note de relais `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/UEBERGABE-K2.md`. Rien dans `src/` ; ni fusion ni PR sans le mot de Wilfrid. Mandat : « un concept de refonte profonde et complète du front end… non régressif… va dans le même sens… pousser la réflexion très très loin… quand tu auras fini, les autres fenêtres devront se synchroniser à ton concept ». Couleur tranchée (pas de choix A/B en attente) : en-têtes bleu nuit + or sur tous les modules sans exception. Prochain : en-tête complet sur chaque module, navigation allégée, Wochenplan plus premium, maquette v3. Wilfrid a décidé que la refonte n'a pas à respecter les ancres tutoriel `data-anker` : elle peut les supprimer ou les renommer, serene-cray recâble ensuite.
 - **Règles** :
   1. chaque fenêtre envoie « ÉTAT <fenêtre> : fait / en cours / prochain / besoin » aux 3 autres (outil `send_message` du serveur claude-code-remote) au début d'un gros travail, à chaque livraison (branche + hash) et au moins toutes les 30 min ;
   2. toute action commune (fusion, déploiement, migration, écriture en base, jeu d'écran sur les comptes de campagne) est annoncée et attend ton « go » ;
@@ -26,7 +26,7 @@ Tu reprends le rôle de coordinateur (trains, déploiements, base, synchronisati
   - `20261105030100_audit_e4_verlauf_am_begrenzt` (borne `event_log.am`) : retirée du staging pendant la course de 28 jours de gate-sweep. J'ai restauré les fonctions prod sur staging. Elle ne part en staging puis en prod qu'à la fin de la course, sur le signal de gate-sweep ;
   - `20261105070000` (E8) : pas encore posée.
 - **Staging, pendant la course** : les interrupteurs `app_config.read_from` `dokumente:fristen_server`, `unterweisung:fristen_server` et `ln:unterschrift_server` sont sur « aus ». Les rallumer à la fin de la course.
-- **Manifeste** : `supabase/baseline/manifest-abweichungen.json` « ausstehend » ne contient que 030100 et 060000. **060000 est en prod depuis le train 12 : à retirer.** Ajoute 070000 si besoin. Régénère avec `node scripts/db-manifest.mjs produktion --schreiben` après chaque pose en prod, puis lance les bancs m02/manifeste.
+- **Manifeste** : `supabase/baseline/manifest-abweichungen.json` « ausstehend » contient 030100 (attend la fin de la course) et 070000 (E8). Après la pose de 070000 en prod, retire-le. Régénère avec `node scripts/db-manifest.mjs produktion --schreiben` après chaque pose en prod, puis lance les bancs m02/manifeste.
 - **Cron prod** : `unterkunft-fristen-glocken` (05:47 UTC), `ma-fristen-glocken` (06:23 UTC) et `g6-event-log-pflege` ont tourné « succeeded ».
 
 ## 3. Ce qui attend Wilfrid
@@ -37,7 +37,7 @@ Tu reprends le rôle de coordinateur (trains, déploiements, base, synchronisati
 5. **Sur son PC, impossible depuis le cloud** : le déployeur lit `C:/Users/wilfr/josan-app`.
    - `node scripts/v10/balayage/rz-fonction-deployer.mjs staging push-dispatch --no-verify-jwt`, puis la même commande en `production` (push résumé E5) ;
    - admin-accounts `--verify-jwt` : staging d'abord, puis écran Konten, puis prod.
-6. **Couleur des en-têtes et lot de rendu** de la refonte Fable.
+6. **Validation du concept de refonte Fable** (fusion ou non) ; la couleur est déjà tranchée (bleu nuit + or).
 
 ## 4. Chantiers ouverts (à distribuer aux fenêtres libres)
 - **G6-006** : bascule de `zuweisungen` vers `schicht_zeilen`. Il faut d'abord couper les chemins KV côté client (heures, cloches, LN, chat), sinon tout est doublé. Plan dans l'en-tête de `20261105010300`. Lot lourd, après la course.
@@ -82,7 +82,7 @@ Délégation de Wilfrid : « les questions comme ça tu tranches selon ton Vorsc
 
 ## 7. Ta prochaine étape
 1. Relancer les tests ciblés E8 et train 13 sur f1739fac6 : `node scripts/db-test.mjs` ; vitest sur `src/__tests__/audit-e8`, les bancs qui citent `audit_e8`, `src/modules/notation`, `src/modules/fuhrpark`, `src/modules/material`, `src/modules/lohn`, `src/__tests__/lauf4`, `gate-sweep`, les bancs manifeste. Corriger les rouges.
-2. Retirer 060000 de « ausstehend ».
+2. (060000 est déjà hors de « ausstehend » : rien à faire.)
 3. Poser 070000 sur staging, déployer staging, contrôle d'écran.
 4. Présenter E8 à Wilfrid (0 violation en staging et en prod) et demander « go prod » pour le train 13.
 5. Sur « go prod » : 070000 en prod, `deploy:beide`, manifeste, ÉTAT.
@@ -97,7 +97,13 @@ Délégation de Wilfrid : « les questions comme ça tu tranches selon ton Vorsc
 - Ne prends pas sa branche entière : ses comptes gs0/m4 restent rouges tant que sa course n'est pas installée.
 
 ## 9. Relais gate-sweep (05.11, 08:35 UTC)
-- gate-sweep passe lui aussi la main au compte K2. Tout est poussé sur `claude/epic-hamilton-bfiuy1` (tête fb93cfaef ; correction de gate-sweep, ce n’est pas 1abc7cf3a). Note de relais : `docs/AUTOPILOT/VT2609/LAUF-4/RELAIS-K2-GATE-SWEEP-2026-11-05.md`.
+- gate-sweep passe lui aussi la main au compte K2. Tout est poussé sur `claude/epic-hamilton-bfiuy1` (tête **a48b9bf7c**). Note de relais : `docs/AUTOPILOT/VT2609/LAUF-4/RELAIS-K2-GATE-SWEEP-2026-11-05.md`.
 - 4 correctifs produit, à prendre hunk par hunk, banc par banc : ff7670385 (kraftstoff, motif au journal), 56f21ad2a (azk, mois clos), af7328f98 (ablage.korrekturAnfordern, garde manager), 53ddac151 (cloches/statuts).
 - La branche n'est PAS prête pour un train : 32 tests lauf4/modules rouges, épingles et artefacts à régénérer, chaîne et course à refaire. Le banc est en cours de correction (0c639d356).
 - Le jeu d'écran est arrêté : il est à relancer sur la copie index-C0rKbYKK. Tant que la course de 28 jours n'est pas finie, laisse E4 030100 hors du staging et les interrupteurs E6 sur « aus ».
+- **Copie d'écran à reconstruire** : elle vivait dans `/root/JosanV10/lauf4-kopie` et disparaît avec le conteneur de gate-sweep. Reconstruis depuis 8773a967b : `npx vite build`, puis `node scripts/v10/lauf4/ecran/kopie.mjs einfrieren --von dist --erwartet index-C0rKbYKK.js` (le build est reproductible).
+- **Épingles à mettre à jour avec les correctifs** :
+  - af7328f98 → `src/lib/dokument/__tests__/dokument.ablage-wache-doublon.test.js` ① (trois gardes désormais, wacheManager) et `src/__tests__/lauf4/gs0-la-garde-ecartee-ne-juge-rien.test.js` ②④ ;
+  - ff7670385 → `src/__tests__/lauf4/gs0-d1-le-motif-sappelle-motiv-et-le-verrou-tuev-veut-un-fahrzeugid.test.js` ① ;
+  - 56f21ad2a et 53ddac151 → vérifier `src/__tests__/lauf4/t10-gs-notifications-die-vierzehn-glocken.test.js` ② (zeigerWiederOeffnen) avant le train.
+- Le rappel planifié de serene-cray (09:04 UTC) appartient à sa session : ignore-le s'il t'arrive.
