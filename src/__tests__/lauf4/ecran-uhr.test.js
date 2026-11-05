@@ -99,6 +99,28 @@ describe("LAUF 4 · K9 · l'horloge de la maison injectée par addInitScript", (
     expect(PRAESENZ_QUELLE).toContain('window.dispatchEvent(new Event("pointerdown"))');
   });
 
+  it("③ bis le garde qui RELIT avant d'honorer (BUGS-947 S010-1) : un saut de 51 min ne déconnecte pas", async () => {
+    // 05.11.2026 : depuis S010-1, SitzungsWache passe chaque geste de présence
+    // par praesenzGeste — un geste qui arrive APRÈS le délai ferme la session au
+    // lieu de la réarmer. Le joueur sautait d'un coup de 07:15 à 08:06 (51 min) :
+    // le pointerdown unique arrivait trop tard, master et material retombaient au
+    // formulaire de connexion en plein jeu. L'horloge avance désormais par pas de
+    // 20 min, un geste de présence à chaque pas — quelqu'un qui travaille.
+    const { praesenzGeste } = await import("../../components/sitzungsPraesenz.js");
+    const { window, appel } = seite(uhrQuelle(versatzFuer("2026-11-26T07:15")));
+    const app = "http://lauf4.staging.localhost:4609/assets/App-XyZ.js";
+    let letzte = appel(app), abgemeldet = false;
+    window.addEventListener("pointerdown", () => {
+      const { tun } = praesenzGeste(letzte, appel(app));
+      if (tun === "abmelden") abgemeldet = true; else letzte = appel(app);
+    });
+    window.__josanUhr.setzen(berlinIso("2026-11-26T08:06"));
+    expect(abgemeldet, "le saut d'horloge a fermé la session").toBe(false);
+    expect(new Date(appel(app)).toISOString().slice(0, 16)).toBe("2026-11-26T07:06");
+    window.__josanUhr.setzen(berlinIso("2026-11-26T19:45"));   // la journée entière
+    expect(abgemeldet).toBe(false);
+  });
+
   it("④ l'heure de Berlin vient de _berlin-zeit.mjs : +01:00 sur toute la fenêtre, +02:00 l'été", () => {
     expect(berlinIso("2026-11-26T05:40")).toBe("2026-11-26T05:40:00+01:00");
     expect(berlinIso("2026-12-16T23:59")).toBe("2026-12-16T23:59:00+01:00");
