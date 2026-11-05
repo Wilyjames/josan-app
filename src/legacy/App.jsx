@@ -5756,7 +5756,7 @@ function Dispo(props){
             renommé — l'entrée de menu reste « Durchführung » (n°60).
             ============================================================ */}
         {view==="durchfuehrung"&&(week?<>
-          <div className="seg no-print" data-anker="df-volet" role="tablist"
+          <div className="seg no-print rf-komm-volet" data-anker="df-volet" role="tablist"
             aria-label={tt("Ansicht der Durchführung")} style={{marginBottom:10}}>
             <button role="tab" aria-selected={dfVolet==="board"} data-anker="df-volet-board"
               className={dfVolet==="board"?"on":""}
@@ -5844,7 +5844,7 @@ function Dispo(props){
               montre la semaine par la porte `lohn` : c'est là qu'une absence
               se pose sur une période, et qu'un jour sans constat se voit.
               ============================================================ */}
-          <div className="seg no-print" data-anker="abw-volet" role="tablist"
+          <div className="seg no-print rf-komm-volet" data-anker="abw-volet" role="tablist"
             aria-label={tt("Ansicht der Abwesenheiten")} style={{marginBottom:10}}>
             <button role="tab" aria-selected={abwVolet==="uebersicht"} data-anker="abw-volet-uebersicht"
               className={abwVolet==="uebersicht"?"on":""}
@@ -13062,7 +13062,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     chatOeffnen();
     gesendet();
     hinweisZeigen(tt("Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden."));};
-  return(<div data-anker="wa" className="wax">
+  return(<div data-anker="wa" className="wax rf-komm rf-komm-wa">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
       {/* 07.10.2026 — LA RELANCE A UN SEUL ÉCRAN. Celle d'ici n'inscrivait
@@ -13498,7 +13498,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // une perte. Le groupe est placé JUSTE APRÈS « In Prüfung » — c'est un état
   // de travail, pas une archive : il se lit avant les décisions finies.
   const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["rueckfrage","Rückfrage"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
-  return(<div data-anker="antr">
+  return(<div data-anker="antr" className="rf-komm rf-komm-antr">
     {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
@@ -13733,7 +13733,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   const brettRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
   let lastDay="";
-  return(<div>
+  return(<div className="rf-komm rf-komm-msgs">
     {!allTopics&&<div className="mc-themen">
       {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>tt(TOPICS[t])).join(" · ")}.</div>}
     <div className="msg-toolbar mc-filter no-print">
@@ -18210,7 +18210,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     return(<button key={e} disabled={dis} title={dis?tt("Schon unter „An“ — nicht zusätzlich in Kopie"):""} className={"chip-pick"+(list.includes(e)?" on":"")} onClick={()=>tog(setter,list,e)}>
       <Avatar id={dpAvatarId(e)} name={nameOf(p.email)} size={20}/> {nameOf(p.email)}</button>);};
 
-  return(<div data-anker="showroom">
+  return(<div data-anker="showroom" className="rf-komm rf-komm-show">
     <Sec n="✍️" t="NEUE NACHRICHT" sub="Schreib dem ganzen Team (öffentlicher Showroom) oder privat an bestimmte Personen und/oder Funktionen — mit optionaler Kopie.">
       <div style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
         <button className={"chip-pick"+(team?" on":"")} onClick={()=>setTeam(true)}>🌐 {tt("Ganzes Team")}</button>
