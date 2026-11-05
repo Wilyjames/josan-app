@@ -91,4 +91,10 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-kosten .tbl td.r.b{font-weight:650}
 @media (min-width:621px){.rf-personal-kosten .table-scroll .tbl tfoot tr.kos-sum td{background:var(--grund);border-top:var(--bd);font-weight:700;color:var(--tinte)}}
 .rf-personal-kosten .kos-tab-akt .linkbtn{border-radius:8px}
+
+/* == écran : 56 PSA & Arbeitskleidung == */
+.rf-personal-psa>.kf-lt,.rf-personal-psa .kf-lt{gap:16px}
+.rf-personal-psa .okrow{border-radius:var(--r-s)}
+.rf-personal-psa .tbl tr:has(td.rot)>td{background:var(--akzent-weich)}
+.rf-personal-psa .tbl td.r{font-weight:650}
 `;
