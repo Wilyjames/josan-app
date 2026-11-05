@@ -97,4 +97,79 @@ export const BREITE_FEIN_CSS = `${CSS_SWEEP_0411_CSS}${TUTORIAL_SEITE_CSS}
 /* MEIN KONTO — la bande de la Zentrale au-dessus des sections. */
 .konto-schirm>.zentrale{margin-bottom:var(--sp-4)}
 .konto-schirm .sec{scroll-margin-top:calc(var(--sp-7) + var(--sp-6))}
+
+/* ============================================================
+   05.11.2026 · LOT RENDU 1 — Wilfrid : « corriger et améliorer le rendu de
+   l'existant, sans changer le fond … optimise les positionnements ». Rien
+   n'est retiré, aucun écran ne change de concept : alignements, troncatures,
+   hauteurs égales, une scène d'en-tête plus chaude. Jetons seuls, aucun hex,
+   aucun dégradé, aucun !important, aucun z-index, aucune position fixe.
+   ============================================================ */
+
+/* A · L'EN-TÊTE DE MODULE (Zentrale, ModulKopf, LnKopf) : le même bleu nuit,
+   chauffé d'un soupçon d'or ; un liseré d'or en haut ; un halo doux dans
+   l'angle bas (ombres internes, pas un dégradé de plus : --navy EST déjà le
+   dégradé de la maison, un color-mix dessus serait invalide). */
+.shell .mod-kopf,.shell .ln-mgmt[data-anker="ln"]>.ln-kopf,.shell .zentrale:not([data-kompakt]){background:var(--navy);border-color:color-mix(in srgb,var(--nacht-gold) 36%,transparent);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--nacht-gold) 60%,transparent),inset 0 0 0 999px color-mix(in srgb,var(--nacht-gold) 7%,transparent),inset -160px -140px 240px -120px color-mix(in srgb,var(--nacht-gold) 18%,transparent),0 26px 52px -30px color-mix(in srgb,var(--tinte) 55%,transparent)}
+.shell .mod-kopf::before,.shell .ln-mgmt[data-anker="ln"]>.ln-kopf::before,.shell .zentrale:not([data-kompakt])::before{border-color:color-mix(in srgb,var(--nacht-gold) 26%,transparent);box-shadow:0 0 0 48px color-mix(in srgb,var(--nacht-gold) 4%,transparent),0 0 0 49px color-mix(in srgb,var(--nacht-gold) 14%,transparent),0 0 0 110px color-mix(in srgb,var(--nacht-gold) 2%,transparent),0 0 0 111px color-mix(in srgb,var(--nacht-gold) 8%,transparent)}
+/* les cartes des modules du Ressort : grille régulière, hauteurs égales, la
+   carte active (or) et les autres (verre) alignées sur la même ligne de base */
+.shell .zentrale:not([data-kompakt]) .zentrale-glieder{grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:var(--sp-2) var(--sp-2);align-items:stretch}
+.shell .zentrale:not([data-kompakt]) .zentrale-glied{min-height:72px;align-content:center}
+.shell .zentrale:not([data-kompakt]) .zentrale-glied-u{-webkit-line-clamp:2}
+/* le ModulKopf : chiffre, gestes et texte sur une même ligne médiane */
+.shell .mod-kopf-rechts,.shell .ln-kopf-rechts{align-items:center;align-self:center}
+.shell .mod-kopf-aktionen>button,.shell .ln-kopf-aktionen>button{white-space:nowrap}
+
+/* B · LES BEREICHE (cartes sous l'en-tête) : la phrase se lit en entier (trois
+   lignes au téléphone ; au bureau la phrase entière, rien de coupé), hauteurs
+   égales par la grille. */
+.shell .mod-bereich,.shell .ln-bereich,.shell .ln-mgmt[data-anker="ln"] .ln-bereich{min-height:96px;align-items:start}
+.shell .mod-bereich-unter,.shell .ln-bereich-unter{-webkit-line-clamp:4;line-height:1.4}
+@media screen and (min-width:641px){.shell .mod-bereich-unter,.shell .ln-bereich-unter{display:block;-webkit-line-clamp:unset;overflow:visible}}
+.shell .mod-bereich-text,.shell .ln-bereich-text{gap:3px}
+
+/* C · LE WOCHENPLAN AU BUREAU (≥ 621 px) : la barre des gestes de la semaine
+   tient sur une ligne (la règle de wochenplan.js qui la renvoyait à droite,
+   écrite avec :has(>.wm), pèse plus lourd : la nôtre porte le même poids) ;
+   chaque Baustelle porte son bandeau (nom, client,
+   état) puis, dessous, SA ligne d'outils — toujours au même endroit : les
+   Schichten à gauche, Soll et Zwilling au milieu, les deux corbeilles à
+   droite ; les cases vides de la semaine se voient (sept colonnes lisibles),
+   les noms se lisent en entier, « 1 fehlt » respire. */
+@media screen and (min-width:621px){
+ [data-anker="plan"]>.plan-toolbar{gap:var(--sp-2);align-items:center;margin-bottom:var(--sp-3)}
+ [data-anker="plan"]>.plan-toolbar>button{min-height:40px;padding-top:0;padding-bottom:0;padding-left:var(--sp-3);padding-right:var(--sp-3);font-size:var(--fs-sm)}
+ [data-anker="plan"]>.plan-toolbar>.conf-pill{margin-left:auto;padding:0 var(--sp-3);min-height:40px;display:inline-flex;align-items:center;font-size:var(--fs-xs);white-space:nowrap}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek{margin-left:0;gap:var(--sp-2)}
+ [data-anker="plan"]>.plan-toolbar>.addweek .inp{width:124px;min-height:40px;padding-top:0;padding-bottom:0}
+ [data-anker="plan"]>.plan-toolbar>.addweek>button{min-height:40px;padding-top:0;padding-bottom:0;font-size:var(--fs-sm);white-space:nowrap;flex:0 0 auto}
+ .wm .wm-linien .wm-band{padding:var(--sp-2) var(--sp-3) var(--sp-2);gap:var(--sp-1) var(--sp-2);align-items:center}
+ .wm .wm-linien .wm-band .wm-zl{align-items:baseline}
+ .wm .wm-linien .wm-band-tun{flex:1 1 100%;margin-left:0;justify-content:flex-start;gap:var(--sp-1);margin-top:var(--sp-1);padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+ .wm .wm-linien .wm-band-tun>.wm-zl-loeschen:not(.wm-zl-loeschen~*){margin-left:auto}
+ .wm .wm-linien .wm-band-tun>.wm-zl-plus{min-height:40px;padding:0 var(--sp-3);font-size:var(--fs-xs);font-weight:700;border-radius:var(--r-voll)}
+ .wm .wm-linien .wm-band-tun>.wm-zl-plus.wm-zl-loeschen{color:var(--st-gefahr);border-color:color-mix(in srgb,var(--st-gefahr) 35%,transparent)}
+ .wm .wm-linien .wm-band-tun>.wm-schicht-tuer{border-radius:var(--r-voll);margin-right:var(--sp-1)}
+ .wm .wm-linien .wm-band-tun>.wm-schicht-tuer button{min-height:40px;padding:0 var(--sp-3);font-size:var(--fs-xs);font-weight:600}
+ .wm .wm-linien .wm-band-tun>.wm-schicht-tuer .wm-tuer-kopf{padding-left:var(--sp-4)}
+ .wm .wm-linien .wm-marke small{margin-left:3px;font-weight:600}
+ .wm .wm-linien .wm-crow{white-space:normal;align-items:start}
+ .wm .wm-linien .wm-crow .wm-fn{margin-top:3px}
+ .wm .wm-linien .wm-crow b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.3;font-weight:600}
+ .wm .wm-linien .wm-leer{border:1px dashed color-mix(in srgb,var(--tinte) 13%,transparent);background:color-mix(in srgb,var(--flaeche-tief) 32%,transparent);border-radius:12px}
+ .wm .wm-linien .wm-fach.we>.wm-zelle.wm-leer{background:color-mix(in srgb,var(--flaeche-tief) 70%,transparent)}
+ .wm .wm-linien .wm-fach.today>.wm-zelle.wm-leer{border-color:color-mix(in srgb,var(--akzent) 55%,transparent);background:color-mix(in srgb,var(--akzent) 6%,transparent)}
+ .wm .wm-linien .wm-leer .wm-tag-plus{opacity:.45}
+}
+
+/* D · LA BARRE DU HAUT AU TÉLÉPHONE : le choix de semaine prend sa propre
+   ligne sur TOUS les écrans qui en ont un (le Wochenplan l'avait déjà) — le
+   nom de l'écran garde sa ligne entière au lieu de se casser en deux. */
+@media screen and (max-width:430px){
+ .mainbar>.wp{order:3;flex:1 0 100%}
+ .mainbar{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+ .mainbar>.mainbar-t{hyphens:auto;min-width:0;font-size:var(--fs-md)}
+ .mainbar>.mainbar-tools{gap:0}
+}
 `;
