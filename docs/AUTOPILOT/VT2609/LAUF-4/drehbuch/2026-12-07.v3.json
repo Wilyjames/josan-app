@@ -4358,7 +4358,8 @@
     "datum": "2026-12-07",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4404,27 +4405,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "anker": [
-     "buero-erfassung-tag"
-    ],
-    "schirm": "lohnauto",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": "buero-erfassung-tag",
-      "nav": true
-     },
-     {
-      "fuelle": "input[type='time']",
-      "wert": "08:00"
-     },
-     {
-      "klick": ".uk-karte button.btn-prim, .sec button.btn-prim"
-     }
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -4491,23 +4473,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "anker": [
-     "buero-erfassung-tag"
-    ],
-    "schirm": "lohnauto",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": "buero-erfassung-tag",
-      "nav": true
-     },
-     {
-      "klick": ".uk-karte button.btn-ghost, .sec button.btn-ghost"
-     }
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-07|lohn|buero-erfassen|M03#v3"

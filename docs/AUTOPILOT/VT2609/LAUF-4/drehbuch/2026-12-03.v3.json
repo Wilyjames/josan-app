@@ -6417,7 +6417,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6463,27 +6464,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -6549,23 +6531,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M01#v3"
@@ -6597,7 +6564,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6643,27 +6611,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -6729,23 +6678,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M02#v3"
@@ -6777,7 +6711,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6823,27 +6758,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -6909,23 +6825,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M04#v3"
@@ -6957,7 +6858,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7003,27 +6905,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -7089,23 +6972,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M05#v3"
@@ -7137,7 +7005,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7183,27 +7052,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -7269,23 +7119,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M06#v3"
@@ -7317,7 +7152,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7363,27 +7199,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -8445,23 +8262,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M07#v3"
@@ -8547,7 +8349,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8593,27 +8396,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -8679,23 +8463,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M08#v3"
@@ -8727,7 +8496,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8773,27 +8543,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -8859,23 +8610,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M10#v3"
@@ -8907,7 +8643,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8953,27 +8690,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9039,23 +8757,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M11#v3"
@@ -9087,7 +8790,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9133,27 +8837,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9289,23 +8974,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M12#v3"
@@ -9337,7 +9007,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9383,27 +9054,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9527,23 +9179,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M13#v3"
@@ -9575,7 +9212,8 @@
     "datum": "2026-12-03",
     "von": "08:00",
     "bis": "12:00",
-    "stunden": 4
+    "stunden": 4,
+    "notiz": "Bürotag"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9621,27 +9259,8 @@
     "schirm-p5:buero-kalender"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "fuelle": "buero-erfassung-tag",
-      "wert": "$eingabe.datum"
-     },
-     {
-      "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    },
    "banc": {
     "spielbar": true
@@ -9772,23 +9391,8 @@
     "ansicht:lohnauto"
    ],
    "rezept": {
-    "familie": "rz-lohn-buero",
-    "schirm": "lohnauto › Büro",
-    "schritte": [
-     {
-      "geh": "lohnauto"
-     },
-     {
-      "klick": ".seg button:nth-of-type(4)",
-      "nav": true
-     },
-     {
-      "klick": "td .btn-mini"
-     }
-    ],
-    "anker": [
-     "buero-erfassung-tag"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    },
    "nach": [
     "2026-12-03|lohn|buero-erfassen|M15#v3"

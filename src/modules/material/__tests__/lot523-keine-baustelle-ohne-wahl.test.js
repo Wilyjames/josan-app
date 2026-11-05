@@ -31,12 +31,12 @@ describe("Materialausgabe ohne Plan", () => {
   });
 
   it("② le champ est une JosanWahl qui demande son choix", () => {
-    expect(CODE).toMatch(/<JosanWahl className="inp" value=\{baustelleGueltig \? baustelle : ""\} onChange=\{\(e\) => setBaustelle\(e\.target\.value\)\}>\s*<option value="">\{tt\("Baustelle wählen"\)\}<\/option>/);
+    expect(CODE).toMatch(/<JosanWahl className="inp"(?: data-anker="[^"]+")? value=\{baustelleGueltig \? baustelle : ""\} onChange=\{\(e\) => setBaustelle\(e\.target\.value\)\}>\s*<option value="">\{tt\("Baustelle wählen"\)\}<\/option>/);
   });
 
   it("③ la serrure refuse avec sa phrase tant que rien n'est choisi", () => {
     expect(CODE).toMatch(/const ausgabeSperrgrund = !baustelleGueltig\s*\?\s*`\$\{tt\("Fehlt"\)\}: \$\{tt\("Baustelle \(aus der Einsatzplanung\)"\)\}`/);
-    expect(CODE).toMatch(/disabled=\{busy \|\| !baustelleGueltig[^}]*\} title=\{ausgabeSperrgrund \|\| ""\} onClick=\{\(\) => buchen\("ausgabe"\)\}/);
+    expect(CODE).toMatch(/disabled=\{busy \|\| !baustelleGueltig[^}]*\} title=\{ausgabeSperrgrund \|\| ""\}(?: data-anker="[^"]+")? onClick=\{\(\) => buchen\("ausgabe"\)\}/);
     expect(CODE).toMatch(/\{ausgabeSperrgrund && <div className="warnrow"/);
     // une valeur vide n'est jamais une Baustelle valide
     const liste = ["B01", "B02"];

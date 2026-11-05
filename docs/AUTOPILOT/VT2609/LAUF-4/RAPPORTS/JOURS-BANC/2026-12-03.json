@@ -29,9 +29,9 @@
     "FEHLER": 3
   },
   "dauer": {
-    "aufbau_ms": 74,
-    "gesten_ms": 256908,
-    "gesamt_ms": 256981
+    "aufbau_ms": 84,
+    "gesten_ms": 264499,
+    "gesamt_ms": 264583
   },
   "klassen": {
     "FAIL": 124,
@@ -388,7 +388,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-kekkitt : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-ktarlkl : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-dldzjbx : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-scylsxu : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-03|lohn|t8-4-bueromonat-schliessen|2026-11#v3",
@@ -1235,7 +1235,7 @@
       "tor": "azkEinstellungenRepository.zuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Diese Einstellung ist bereits zurückgenommen »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|azkKorrekturRepository.zuruecknehmen#kontrolle",

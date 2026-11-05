@@ -3972,8 +3972,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-27|material|ausgabe-qr|verbrauch-M04#v3",
    "uhr": "2026-11-27T07:00",
@@ -3993,7 +3992,8 @@
     "empfaenger": "Oliver Grant",
     "empfaengerId": "m04",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-verbrauch"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4036,10 +4036,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 1 × VT2609 Verbrauchsmaterial → VT2609-B01 Frankfurt, destinataire M04",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -4163,8 +4161,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-27|material|ausgabe-qr|verbrauch-M09#v3",
    "uhr": "2026-11-27T07:01",
@@ -4184,7 +4181,8 @@
     "empfaenger": "Mehmet Yıldız",
     "empfaengerId": "m09",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-verbrauch"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4227,10 +4225,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 4 × VT2609 Verbrauchsmaterial → VT2609-B02 Mannheim, destinataire M09",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -4240,8 +4236,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-27|material|ausgabe-qr|absperr-M08#v3",
    "uhr": "2026-11-27T07:02",
@@ -4261,7 +4256,8 @@
     "empfaenger": "Léa Martin",
     "empfaengerId": "m08",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-absperr"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4304,10 +4300,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, destinataire M08",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -4317,8 +4311,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-27|material|ausgabe-qr|signal-M07#v3",
    "uhr": "2026-11-27T07:03",
@@ -4338,7 +4331,8 @@
     "empfaenger": "Kamil Nowak",
     "empfaengerId": "m07",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-signal"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4381,10 +4375,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 5 × VT2609 Signalmittel → VT2609-B06 Nürnberg, destinataire M07",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -10256,8 +10248,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M02#v3",
    "uhr": "2026-11-27T14:00",
@@ -10305,10 +10296,8 @@
    "glied": 2,
    "text": "Bürotag M02 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10371,8 +10360,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M02#v3",
    "uhr": "2026-11-27T14:01",
@@ -10427,10 +10415,8 @@
    "glied": 2,
    "text": "Bürotag M02 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10440,8 +10426,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M04#v3",
    "uhr": "2026-11-27T14:02",
@@ -10489,10 +10474,8 @@
    "glied": 2,
    "text": "Bürotag M04 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10502,8 +10485,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M04#v3",
    "uhr": "2026-11-27T14:03",
@@ -10558,10 +10540,8 @@
    "glied": 2,
    "text": "Bürotag M04 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10626,8 +10606,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M06#v3",
    "uhr": "2026-11-27T14:04",
@@ -10675,10 +10654,8 @@
    "glied": 2,
    "text": "Bürotag M06 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10688,8 +10665,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M06#v3",
    "uhr": "2026-11-27T14:05",
@@ -10744,10 +10720,8 @@
    "glied": 2,
    "text": "Bürotag M06 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10757,8 +10731,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M07#v3",
    "uhr": "2026-11-27T14:06",
@@ -10806,10 +10779,8 @@
    "glied": 2,
    "text": "Bürotag M07 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10875,8 +10846,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M07#v3",
    "uhr": "2026-11-27T14:07",
@@ -10931,10 +10901,8 @@
    "glied": 2,
    "text": "Bürotag M07 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -10944,8 +10912,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M08#v3",
    "uhr": "2026-11-27T14:08",
@@ -10993,10 +10960,8 @@
    "glied": 2,
    "text": "Bürotag M08 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11006,8 +10971,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M08#v3",
    "uhr": "2026-11-27T14:09",
@@ -11062,10 +11026,8 @@
    "glied": 2,
    "text": "Bürotag M08 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11075,8 +11037,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M09#v3",
    "uhr": "2026-11-27T14:10",
@@ -11124,10 +11085,8 @@
    "glied": 2,
    "text": "Bürotag M09 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11198,8 +11157,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M09#v3",
    "uhr": "2026-11-27T14:11",
@@ -11254,10 +11212,8 @@
    "glied": 2,
    "text": "Bürotag M09 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11267,8 +11223,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M11#v3",
    "uhr": "2026-11-27T14:12",
@@ -11316,10 +11271,8 @@
    "glied": 2,
    "text": "Bürotag M11 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11389,8 +11342,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M11#v3",
    "uhr": "2026-11-27T14:13",
@@ -11445,10 +11397,8 @@
    "glied": 2,
    "text": "Bürotag M11 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11458,8 +11408,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M12#v3",
    "uhr": "2026-11-27T14:14",
@@ -11507,10 +11456,8 @@
    "glied": 2,
    "text": "Bürotag M12 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11520,8 +11467,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M12#v3",
    "uhr": "2026-11-27T14:15",
@@ -11576,10 +11522,8 @@
    "glied": 2,
    "text": "Bürotag M12 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11589,8 +11533,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M13#v3",
    "uhr": "2026-11-27T14:16",
@@ -11638,10 +11581,8 @@
    "glied": 2,
    "text": "Bürotag M13 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11651,8 +11592,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M13#v3",
    "uhr": "2026-11-27T14:17",
@@ -11707,10 +11647,8 @@
    "glied": 2,
    "text": "Bürotag M13 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11720,8 +11658,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M14#v3",
    "uhr": "2026-11-27T14:18",
@@ -11769,10 +11706,8 @@
    "glied": 2,
    "text": "Bürotag M14 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11782,8 +11717,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M14#v3",
    "uhr": "2026-11-27T14:19",
@@ -11838,10 +11772,8 @@
    "glied": 2,
    "text": "Bürotag M14 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11851,8 +11783,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|lohn|buero-eintragen|M15#v3",
    "uhr": "2026-11-27T14:20",
@@ -11900,10 +11831,8 @@
    "glied": 2,
    "text": "Bürotag M15 08:00-12:00 saisi",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-eintragen"
-    ]
+    "familie": "tor-bueroRepository-eintragen",
+    "schirm": "lohnauto"
    }
   },
   {
@@ -11913,8 +11842,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
+    "spielbar": true
    },
    "id": "2026-11-27|gf|buero-pruefen|M15#v3",
    "uhr": "2026-11-27T14:21",
@@ -11969,10 +11897,8 @@
    "glied": 2,
    "text": "Bürotag M15 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
-    "familie": "be/lohn-3.mjs",
-    "anker": [
-     "lohn-buero-pruefen"
-    ]
+    "familie": "tor-bueroRepository-pruefen",
+    "schirm": "lohnauto"
    }
   },
   {

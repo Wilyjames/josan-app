@@ -28,9 +28,9 @@
     "MONDE": 7
   },
   "dauer": {
-    "aufbau_ms": 312,
-    "gesten_ms": 215894,
-    "gesamt_ms": 216206
+    "aufbau_ms": 336,
+    "gesten_ms": 234674,
+    "gesamt_ms": 235010
   },
   "klassen": {
     "NICHT_SPIELBAR": 6,
@@ -358,7 +358,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-gsplqgl : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-hcgikcm : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-ileaesc : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-pyqoprb : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|lohn|t8-10-datev-november|2026-11#v3",
@@ -428,14 +428,14 @@
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"dokr-nguqpdf\",\"<id>\",\"doku-zajfofj\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\", → [\"dokr-nguqpdf\",\"<id>\",\"doku-zajfofj\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-iemdndq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; state:dokumentationen.eintraege[48].dateiId : \"<id>\" → \"doku-iemdndq\")"
     },
     {
       "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle",
       "tor": "dokumentationRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"dokr-nguqpdf\",\"<id>\",\"doku-zajfofj\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\", → [\"dokr-nguqpdf\",\"<id>\",\"doku-zajfofj\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"dokr-tfiwffq\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\" → [\"dokr-tfiwffq\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\")"
     },
     {
       "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -470,7 +470,7 @@
       "tor": "dokumentationRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"dokr-nguqpdf\",\"<id>\",\"doku-zajfofj\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\", → [\"dokr-nguqpdf\",\"<id>\",\"doku-zajfofj\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"dokr-tfiwffq\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\" → [\"dokr-tfiwffq\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\")"
     },
     {
       "id": "2026-12-06|kraftstoff|ohne-s3|dokumentationRepository.senden#kontrolle",

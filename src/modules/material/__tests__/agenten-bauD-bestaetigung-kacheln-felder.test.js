@@ -201,7 +201,7 @@ describe("règle 4 · les textes tiennent dans leur cadre", () => {
     // il ne s'écrit plus à la main dans le JSX. La ligne passe par `.drow`,
     // le nom par `.grow` — et `.drow .grow` porte déjà `min-width:0` ET
     // `overflow-wrap:anywhere` dans styles.js (l. 327 et 4065).
-    expect(SHEET).toContain('<div key={b} className="drow">');
+    expect(SHEET).toMatch(/<div key=\{b\} className="drow"( data-anker="material\.draussen" data-baustelle=\{b\})?>/);   // 05.11.2026 : l'ancre de relecture du gabarit rz-mat-ausgabe
     expect(SHEET).toContain('<span className="grow">🚧 {b}</span>');
     expect(SHEET, "plus une seule largeur en px dans ce tiroir")
       .not.toMatch(/style=\{\{[^}]*(?:min|max)?[Ww]idth:\s*\d/);
