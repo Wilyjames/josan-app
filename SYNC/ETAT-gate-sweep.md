@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-05 23:54 UTC
+- ÉCRAN COMPLET redémarré à 23:29 UTC sur **index-BFaQpXmh** (ca85b48a4 = prod, train 20). C'est une copie figée de 142 fichiers, empreintes vérifiées, servie en local contre la base du STAGING (jamais la prod). Le partiel du 26.11 sur DcAJKrTi est gardé : 4 PASS · 0 FAIL · 76 BLOCKED · 0 × 23514.
+- 26.11 sur BFaQpXmh à 23:51 : **4 PASS · 1 FAIL · 83 BLOCKED · 0 × 23514**. Le FAIL (mitarbeiter ohne-grund, bestaetigungRepository.antwort) n'est pas un défaut de l'app : la carte « VT2609-B01 Frankfurt 13:00-19:00 » à cliquer est absente. Classé recette/monde et remis au lot ag-E3 ; ses 3 gestes dépendants sont BLOCKED.
+- En vol : la relecture de l'item 6 (ancre du chip antr-meine et remaps prouvés, pour le train 21) ; le classement et la correction des BLOCKED (ag-E3) ; l'intégration de la vague 5 et de W5–W8 dans wt-gs. Les hash suivent ici dès qu'ils tiennent.
+- Ensuite, train 21 (base ca85b48a4) : les fiches vague 6 (décisions 3–9, 15–17) et la fiche cas-sitzung du 02.12 (grund et version manquants).
+
 # ÉTAT gate-sweep — 2026-11-05 23:25 UTC
 - TRAIN 20 complet (12 hash, voir 23:05).
 - ÉCRAN COMPLET (28 jours, l'un après l'autre) depuis 23:07 UTC, sur la copie figée index-DcAJKrTi (build de la prod), servie en local contre la base du STAGING. 26.11 en cours : 3 PASS · 0 FAIL · 53 BLOCKED · 0 × 23514 à 23:21. Un lot classe les BLOCKED par cause (worktree ag-E3) et corrige les recettes et le lecteur.
