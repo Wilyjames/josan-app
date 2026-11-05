@@ -1558,7 +1558,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
   };
 
   return (
-    <section className="sec">
+    <section className="sec rf-personal-root rf-personal-schulungen">
       <div className="sec-h"><span className="sec-n">{secIkone("🎓")}</span>
         <span className="sec-t">{tt("AUSBILDUNG & SCHULUNGEN")} ({list.length})</span>
         {/* §72 — ce qui reste DEVANT : la liste mélangeait passé et avenir. */}

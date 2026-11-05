@@ -59,4 +59,12 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-dok .vw-ma-zeile .ma-dok-name .kf-chip{min-height:24px;font-size:var(--fs-xs)}
 .rf-personal-dok .vw-ma-zeile.on>td,.rf-personal-dok .table-scroll .tbl .vw-ma-zeile.on td.b:first-child{background:var(--akzent-weich)}
 .rf-personal-dok .kf-item .linkbtn.sm,.rf-personal-dok .kf-item .btn-ghost.sm{border-radius:8px}
+
+/* == écran : 52 Schulungen == */
+.rf-personal-schulungen>.sec-h>.kf-chip{min-height:24px;font-size:var(--fs-xs)}
+.rf-personal-schulungen .conf-pill{background:var(--flaeche);border:var(--bd);border-radius:16px;box-shadow:var(--sh-1);color:var(--tinte);font-weight:600;max-width:100%}
+.rf-personal-schulungen .tbl td.b{font-weight:650;color:var(--tinte)}
+.rf-personal-schulungen .tbl .kf-item-g{font-size:var(--fs-xs);color:var(--tx-muted)}
+.rf-personal-schulungen .tbl .linkbtn{color:var(--tx-muted)}
+.rf-personal-schulungen .tbl .linkbtn:hover{color:var(--akzent-tx)}
 `;
