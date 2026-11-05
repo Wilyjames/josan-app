@@ -70,7 +70,7 @@ import { schichtKonvId, direktKonvId, abteilungKonvId, CHAT_ABTEILUNGEN } from "
 import { ABWESENHEIT_KEY, abwesenheitTor } from "../../../../src/modules/abwesenheit/repository.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
-import { unterkunftRepository, unterkunftZahlungRepository } from "../../../../src/modules/unterkunft/repository.js";
+import { unterkunftRepository, unterkunftZahlungRepository, unterkunftVertragRepository } from "../../../../src/modules/unterkunft/repository.js";
 import { maUnterkunftAm } from "../../../../src/modules/unterkunft/logic.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { lohnExportEintrag } from "../../../../src/modules/dateien/lohnexport.js";
@@ -1491,10 +1491,27 @@ function avisTor(eingabe, feld, estAvis) {
   return { unspielbar: `le geste nomme une porte d'avis mais ne porte pas d'avis sous « ${feld} » : il porte ${champs.length ? champs.map((c) => `« ${c} »`).join(", ") : "aucun champ"}. Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte.` };
 }
 
+/** 05.11.2026 — le bail qu'une phrase nomme (« <id du contrat de vt2609-uk-03,
+ *  posé par …anlegen> »), lu au registre des baux avec la carte des maisons ;
+ *  un id déjà porté et connu passe tel quel. Rend le bail ou { monde }. */
+async function vertragDerPhrase(phrase, schonId) {
+  const vertraege = (await unterkunftVertragRepository.liste()) || [];
+  const p = beschreibungVon(phrase);
+  if (!p) {
+    const v = vertraege.find((x) => x.id === (schonId || phrase));
+    return v ? { id: v.id } : { monde: `Unterkunft : aucun bail « ${schonId || phrase} » au registre (${vertraege.length} en tout)` };
+  }
+  const karte = /vt2609-uk-\d/i.test(p) ? await hausKarte() : null;
+  const satz = vertraege.length ? satzWaehlen(vertraege, p, "vertragId", karte) : null;
+  return satz && satz.id ? { id: satz.id, aufgeloest: `le bail que la phrase désigne parmi les ${vertraege.length} du registre` }
+    : { monde: `Unterkunft : aucun bail ne répond à « ${p.slice(0, 80)} » (${vertraege.length} au registre)` };
+}
+
 /** 05.11.2026 — les constructeurs qui résolvent eux-mêmes les phrases d'id
  *  de leur geste (voir `argumenteBauen`, la garde des phrases ouvertes). */
 const SELBST_AUFLOESEND = new Set(["fuhrparkRepository.panneStatusSetzen", "unterkunftRepository.belegungWiederOeffnen",
-  "kraftstoffRepository.ablehnen", "kraftstoffRepository.erinnern"]);
+  "kraftstoffRepository.ablehnen", "kraftstoffRepository.erinnern",
+  "unterkunftZahlungRepository.planErzeugen", "unterkunftZahlungRepository.klaerung"]);
 export const AUFRUFER = {
   // 05.11.2026 · la case de la Rechte-Matrix (banc/rechte.mjs) : l'eingabe porte tout.
   "rechte.schreibrechtSetzen": async (eingabe) => ({
@@ -2763,6 +2780,36 @@ export const AUFRUFER = {
   },
   // ④ L'ACOMPTE D'UN LOGEMENT. La porte prend TROIS arguments positionnels
   //    (unterkunft/repository.js:1398) et le geste nomme la maison par son nom.
+  // 05.11.2026 — LE PLAN ET LA CLARIFICATION D'UN BAIL. `planErzeugen(vertragId,
+  // bisMonat, akteur)` (unterkunft/repository.js:1641) et `klaerung(id, an,
+  // akteur, grund)` (l.1721) prennent des positions, et leur geste nomme le
+  // BAIL (« <id du contrat de vt2609-uk-03, posé par …anlegen> »), que la
+  // liste de la porte des paiements ne tient pas : « Vertrag nicht gefunden »,
+  // « Zahlung nicht gefunden ». Le bail se lit au registre des baux, avec la
+  // carte des maisons (même choix que les portes des baux) ; l'échéance a un
+  // id DÉTERMINISTE `uz:<vertragId>:<monat>` (l.1607), que le geste écrit
+  // autour de sa phrase.
+  "unterkunftZahlungRepository.planErzeugen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const v = await vertragDerPhrase(roh.vertragId, e.vertragId);
+    if (v.monde) return v;
+    return { args: [v.id, e.bisMonat || null, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { vertragId: v.id }, aufgeloest: v.aufgeloest };
+  },
+  "unterkunftZahlungRepository.klaerung": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = String(((ctx.geste && ctx.geste.eingabe) || {}).id || e.id || "");
+    const m = roh.match(/^uz:(.+):(\d{4}-\d{2})$/);
+    let id = e.id; let aufgeloest = null;
+    if (m && beschreibungVon(m[1])) {
+      const v = await vertragDerPhrase(m[1], null);
+      if (v.monde) return v;
+      id = `uz:${v.id}:${m[2]}`; aufgeloest = v.aufgeloest;
+    }
+    return { args: [id, e.an ?? true, e.akteur || (ctx.akteur && ctx.akteur.name) || null, e.grund ?? null],
+      objekt: { id }, ...(aufgeloest ? { aufgeloest } : {}) };
+  },
   "unterkunftZahlungRepository.erfassen": async (eingabe, ctx) => {
     const nom = String(eingabe.unterkunft || eingabe.name || "").trim();
     const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
