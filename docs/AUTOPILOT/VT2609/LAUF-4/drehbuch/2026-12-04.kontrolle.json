@@ -102,7 +102,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le Zeiger déjà confirmé est rendu tel quel (geaendert: false) : ni seconde écriture, ni seconde ligne de Verlauf ; un Zeiger clos est refusé (zeiger_geschlossen)",
-     "quelle": "src/modules/datencenter/registerRepository.js:464"
+     "quelle": "src/modules/datencenter/registerRepository.js:463"
     },
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
@@ -112,7 +112,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_bestaetigt",
-     "quelle": "src/modules/datencenter/registerRepository.js:470"
+     "quelle": "src/modules/datencenter/registerRepository.js:469"
     },
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
@@ -508,7 +508,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_geschlossen",
-     "quelle": "src/modules/datencenter/registerRepository.js:409"
+     "quelle": "src/modules/datencenter/registerRepository.js:408"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
@@ -809,7 +809,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'identité du Zeiger se calcule (wurzel, objet, sens) : le même rattachement rejoué retrouve le sien et n'écrit rien ; un Zeiger clos ne se rouvre pas par un rejeu",
-     "quelle": "src/modules/datencenter/registerRepository.js:374"
+     "quelle": "src/modules/datencenter/registerRepository.js:373"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
@@ -819,7 +819,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_gesetzt",
-     "quelle": "src/modules/datencenter/registerRepository.js:382"
+     "quelle": "src/modules/datencenter/registerRepository.js:381"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
@@ -4398,9 +4398,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1553)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1544",
+   "torOrt": "src/lib/dokument/ablage.js:1553",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -4435,7 +4435,7 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4525,7 +4525,7 @@
      "porte": "dokumentAblage.entwurfAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4564,9 +4564,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1761)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1770)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1761",
+   "torOrt": "src/lib/dokument/ablage.js:1770",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -4602,7 +4602,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4685,7 +4685,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4872,7 +4872,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4975,7 +4975,7 @@
      "porte": "dokumentAblage.nachfuehren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5070,7 +5070,7 @@
      "porte": "dokumentAblage.papierLnAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5119,9 +5119,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1711)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1720)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1711",
+   "torOrt": "src/lib/dokument/ablage.js:1720",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -5162,7 +5162,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5236,7 +5236,7 @@
      "porte": "dokumentAblage.speichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5275,9 +5275,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1618)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1627)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1618",
+   "torOrt": "src/lib/dokument/ablage.js:1627",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -5312,7 +5312,7 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5406,7 +5406,7 @@
      "porte": "dokumentAblage.zuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5456,9 +5456,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1648)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1657)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1648",
+   "torOrt": "src/lib/dokument/ablage.js:1657",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -5494,7 +5494,7 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -15532,9 +15532,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1553)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1544",
+   "torOrt": "src/lib/dokument/ablage.js:1553",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -15604,9 +15604,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1686)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1695)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1686",
+   "torOrt": "src/lib/dokument/ablage.js:1695",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
@@ -15733,9 +15733,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1761)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1770)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1761",
+   "torOrt": "src/lib/dokument/ablage.js:1770",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -15924,9 +15924,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1970)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1979)",
    "tor": "dokumentAblage.geteilt",
-   "torOrt": "src/lib/dokument/ablage.js:1970",
+   "torOrt": "src/lib/dokument/ablage.js:1979",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf",
@@ -16290,9 +16290,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1711)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1720)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1711",
+   "torOrt": "src/lib/dokument/ablage.js:1720",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -16411,9 +16411,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2047)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2056)",
    "tor": "dokumentAblage.unterschreiben",
-   "torOrt": "src/lib/dokument/ablage.js:2047",
+   "torOrt": "src/lib/dokument/ablage.js:2056",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -16488,9 +16488,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1831)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1840)",
    "tor": "dokumentAblage.versenden",
-   "torOrt": "src/lib/dokument/ablage.js:1831",
+   "torOrt": "src/lib/dokument/ablage.js:1840",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -16561,9 +16561,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1618)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1627)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1618",
+   "torOrt": "src/lib/dokument/ablage.js:1627",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -16707,9 +16707,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1648)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1657)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1648",
+   "torOrt": "src/lib/dokument/ablage.js:1657",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -30200,7 +30200,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/datencenter/registerRepository.js:501"
+    "quelle": "src/modules/datencenter/registerRepository.js:500"
    },
    "lesen": [
     {
@@ -30222,7 +30222,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/datencenter/registerRepository.js:501"
+     "quelle": "src/modules/datencenter/registerRepository.js:500"
     }
    ],
    "deckt": [
@@ -30356,7 +30356,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_geschlossen",
-     "quelle": "src/modules/datencenter/registerRepository.js:409"
+     "quelle": "src/modules/datencenter/registerRepository.js:408"
     },
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
@@ -30767,7 +30767,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le Zeiger déjà ouvert est rendu tel quel (geaendert: false) : ni seconde écriture, ni seconde ligne de Verlauf, ni seconde cloche",
-     "quelle": "src/modules/datencenter/registerRepository.js:436"
+     "quelle": "src/modules/datencenter/registerRepository.js:435"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
@@ -30777,7 +30777,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_wieder_geoeffnet",
-     "quelle": "src/modules/datencenter/registerRepository.js:443"
+     "quelle": "src/modules/datencenter/registerRepository.js:442"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",

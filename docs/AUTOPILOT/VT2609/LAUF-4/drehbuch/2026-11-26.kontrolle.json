@@ -12156,7 +12156,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée par la même personne et le même profil, la porte rend le rapport tel quel : aucune écriture, aucune ligne de Verlauf, aucune cloche ; un second lecteur ajoute une ligne à leseHistorie mais pas de seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1556"
+     "quelle": "src/modules/koordination/repository.js:1555"
     },
     {
      "porte": "koordinationRepository.berichtAlsGelesen",
@@ -12166,7 +12166,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_gelesen_markiert",
-     "quelle": "src/modules/koordination/repository.js:1567"
+     "quelle": "src/modules/koordination/repository.js:1566"
     },
     {
      "porte": "koordinationRepository.berichtAlsGelesen",
@@ -12493,7 +12493,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée par la même personne et le même profil, la porte délègue à berichtAlsGelesen qui rend le rapport tel quel : aucune écriture, aucune ligne de Verlauf, aucune cloche",
-     "quelle": "src/modules/koordination/repository.js:1556"
+     "quelle": "src/modules/koordination/repository.js:1555"
     },
     {
      "porte": "koordinationRepository.berichtGelesen",
@@ -12503,7 +12503,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_gelesen_markiert",
-     "quelle": "src/modules/koordination/repository.js:1567"
+     "quelle": "src/modules/koordination/repository.js:1566"
     },
     {
      "porte": "koordinationRepository.berichtGelesen",
@@ -12582,7 +12582,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1545"
+    "quelle": "src/modules/koordination/repository.js:1544"
    },
    "lesen": [
     {
@@ -12604,7 +12604,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1545",
+     "quelle": "src/modules/koordination/repository.js:1544",
      "sieht": false,
      "garde": "eigen"
     }
@@ -12849,7 +12849,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même clientRequestId elle rend le rapport déjà remonté ; rejouée avec l'id du rapport (correction) elle réécrit le même rapport, garde statut et pièces non nommés et ne crée aucun second rapport",
-     "quelle": "src/modules/koordination/repository.js:1221"
+     "quelle": "src/modules/koordination/repository.js:1220"
     },
     {
      "porte": "koordinationRepository.berichtSpeichern",
@@ -12859,7 +12859,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_erstellt",
-     "quelle": "src/modules/koordination/repository.js:1367"
+     "quelle": "src/modules/koordination/repository.js:1366"
     },
     {
      "porte": "koordinationRepository.berichtSpeichern",
@@ -13203,7 +13203,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée tant que l'organisation n'est pas akzeptiert, la porte repose la même organisation sans refus, écrit une seconde ligne de Verlauf et envoie une seconde cloche ; seule une organisation déjà akzeptiert est refusée (« Organisation bereits akzeptiert, erst zurückziehen »)",
-     "quelle": "src/modules/koordination/repository.js:583"
+     "quelle": "src/modules/koordination/repository.js:582"
     },
     {
      "porte": "koordinationRepository.todoOrganisation",
@@ -13213,7 +13213,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_organisation_vorgeschlagen",
-     "quelle": "src/modules/koordination/repository.js:630"
+     "quelle": "src/modules/koordination/repository.js:629"
     },
     {
      "porte": "koordinationRepository.todoOrganisation",
@@ -13535,7 +13535,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une organisation déjà akzeptiert et datée, la porte rend la tâche telle quelle : aucune écriture, aucune seconde date, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:773"
+     "quelle": "src/modules/koordination/repository.js:772"
     },
     {
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
@@ -13545,7 +13545,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_organisation_akzeptiert",
-     "quelle": "src/modules/koordination/repository.js:782"
+     "quelle": "src/modules/koordination/repository.js:781"
     },
     {
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
@@ -14234,7 +14234,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec l'id du Ziel (correction) elle réécrit le même Ziel sans doublon et garde statut et rôle non nommés ; rejouée sans id elle en crée un second",
-     "quelle": "src/modules/koordination/repository.js:908"
+     "quelle": "src/modules/koordination/repository.js:907"
     },
     {
      "porte": "koordinationRepository.zielSpeichern",
@@ -14244,7 +14244,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_angelegt",
-     "quelle": "src/modules/koordination/repository.js:992"
+     "quelle": "src/modules/koordination/repository.js:991"
     },
     {
      "porte": "koordinationRepository.zielSpeichern",
@@ -45430,7 +45430,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, ne trouve plus le rapport, ne réécrit pas le magasin et laisse seulement une ligne bericht_geloescht {unbekannt: true} ; aucun refus",
-     "quelle": "src/modules/koordination/repository.js:1684"
+     "quelle": "src/modules/koordination/repository.js:1683"
     },
     {
      "porte": "koordinationRepository.berichtLoeschen",
@@ -45440,7 +45440,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_geloescht",
-     "quelle": "src/modules/koordination/repository.js:1820"
+     "quelle": "src/modules/koordination/repository.js:1890"
     },
     {
      "porte": "koordinationRepository.berichtLoeschen",
@@ -45588,7 +45588,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Aufgabe nicht gefunden",
-      "quelle": "src/modules/koordination/repository.js:842"
+      "quelle": "src/modules/koordination/repository.js:841"
      },
      "gelesen": "une seule suppression, une seule ligne aufgabe_geloescht, une seule cloche aufgabe_geloescht chez la GF : le second appel ne trouve plus la tâche et refuse"
     },
@@ -45600,7 +45600,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, ne trouve plus la tâche et refuse : aucune réécriture du magasin, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:842"
+     "quelle": "src/modules/koordination/repository.js:841"
     },
     {
      "porte": "koordinationRepository.todoLoeschen",
@@ -45610,7 +45610,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_geloescht",
-     "quelle": "src/modules/koordination/repository.js:874"
+     "quelle": "src/modules/koordination/repository.js:873"
     },
     {
      "porte": "koordinationRepository.todoLoeschen",
@@ -45761,7 +45761,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Organisation ist nicht akzeptiert",
-      "quelle": "src/modules/koordination/repository.js:675"
+      "quelle": "src/modules/koordination/repository.js:674"
      },
      "gelesen": "un seul retrait, une seule ligne aufgabe_organisation_zurueckgezogen, une seule cloche aufgabe_organisation_zurueckgezogen chez l'Einsatzleitung : le second appel trouve l'organisation déjà vorgeschlagen et refuse"
     },
@@ -45773,7 +45773,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit que l'organisation n'est plus akzeptiert et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:675"
+     "quelle": "src/modules/koordination/repository.js:674"
     },
     {
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
@@ -45783,7 +45783,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_organisation_zurueckgezogen",
-     "quelle": "src/modules/koordination/repository.js:682"
+     "quelle": "src/modules/koordination/repository.js:681"
     },
     {
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
@@ -45934,7 +45934,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, ne trouve plus le Ziel, ne réécrit pas le magasin et laisse seulement une ligne ziel_geloescht {unbekannt: true} ; aucun refus, aucune cloche retirée une seconde fois",
-     "quelle": "src/modules/koordination/repository.js:1215"
+     "quelle": "src/modules/koordination/repository.js:1214"
     },
     {
      "porte": "koordinationRepository.zielLoeschen",
@@ -45944,7 +45944,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_geloescht",
-     "quelle": "src/modules/koordination/repository.js:1231"
+     "quelle": "src/modules/koordination/repository.js:1230"
     },
     {
      "porte": "koordinationRepository.zielLoeschen",
@@ -51014,7 +51014,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/repository.js:633"
+    "quelle": "src/modules/lohn/repository.js:632"
    },
    "lesen": [
     {
@@ -51036,7 +51036,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/repository.js:633"
+     "quelle": "src/modules/lohn/repository.js:632"
     }
    ],
    "deckt": [
@@ -51151,7 +51151,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Lohn ist nicht freigegeben",
-      "quelle": "src/modules/lohn/repository.js:637"
+      "quelle": "src/modules/lohn/repository.js:636"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_freigabe_zurueckgenommen et une seule cloche chez m01"
     },
@@ -51163,7 +51163,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà reprise, la porte relit son statut (« zurückgenommen ») et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/lohn/repository.js:637"
+     "quelle": "src/modules/lohn/repository.js:636"
     },
     {
      "porte": "lohnRepository.freigabeZuruecknehmen",
@@ -51173,7 +51173,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_freigabe_zurueckgenommen",
-     "quelle": "src/modules/lohn/repository.js:645"
+     "quelle": "src/modules/lohn/repository.js:644"
     },
     {
      "porte": "lohnRepository.freigabeZuruecknehmen",
@@ -51357,7 +51357,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Lohn ist nicht freigegeben",
-    "quelle": "src/modules/lohn/repository.js:637",
+    "quelle": "src/modules/lohn/repository.js:636",
     "werte": [
      {
       "was": "collision du magasin",
@@ -51397,7 +51397,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Lohn ist nicht freigegeben",
-     "quelle": "src/modules/lohn/repository.js:637",
+     "quelle": "src/modules/lohn/repository.js:636",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

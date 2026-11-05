@@ -2071,3 +2071,27 @@ export const DOPPELBELEG_RECHT = "kraftstoff.doppelbeleg_freigeben";
 export function darfDoppelbelegFreigeben(rolle, schreibRechte = null) {   // W4 → hatRecht('kraftstoff.doppelbeleg_freigeben') : nach dem Merge von fix/w4-rechte rechtOderStandard('kraftstoff.doppelbeleg_freigeben', rolle, ["kraftstoff","master"]) (src/lib/rechteSpeicher.js)
   return darfFehlendesGeldBuchen(rolle, schreibRechte);
 }
+
+// ============================================================
+//  AUDIT 05.11.2026 · LOT E7 · AUD-BACK-G6-013 — LE STATUT D'UNE ZUORDNUNG,
+//  TOUJOURS DANS SA LISTE FERMÉE.
+//  Prod : 7 lignes sur 15 de `kraftstoff_kv_eintraege` sans `status`. Le
+//  dépôt du Mitarbeiter (`belegEinreichen`, repository.js « zuordnungAendern(
+//  beleg.id, () => ({ ziele, note, modus, von, ts })) ») et les deux gestes du
+//  LN-Management (`tankbelegZuordnen`, `tankbelegMehrfachZuordnen`) posaient
+//  une attribution SANS statut ; seule la proposition de la machine
+//  (`belegAutoZuordnen`) en portait un (« vorschlag »).
+//  La liste fermée : « vorschlag » (proposée par la machine, ne compte nulle
+//  part) et « freigegeben » (décidée par un humain, compte). Le statut posé
+//  est EXACTEMENT ce que `istZuordnungFreigegeben` lisait déjà : un geste
+//  humain (sans `automatisch`) vaut tout de suite → « freigegeben » ; une
+//  proposition sans statut valide reste une proposition → « vorschlag ».
+//  Aucun calcul ne change ; aucune ligne existante n'est réécrite.
+// ============================================================
+export const ZUORDNUNG_STATUS = Object.freeze(["vorschlag", "freigegeben"]);
+/** L'attribution telle qu'elle s'écrit : `status` dans la liste fermée. `null`/`undefined` (retirer, ne rien écrire) passent tels quels. */
+export function zuordnungMitStatus(rec) {
+  if (!rec || typeof rec !== "object" || Array.isArray(rec)) return rec;
+  if (ZUORDNUNG_STATUS.includes(rec.status)) return rec;
+  return { ...rec, status: istZuordnungFreigegeben(rec) ? "freigegeben" : "vorschlag" };
+}

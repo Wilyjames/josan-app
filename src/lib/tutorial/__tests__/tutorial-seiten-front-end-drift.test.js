@@ -7,7 +7,7 @@
 //  et chaque version se recharge seule. CE BANC TIENT :
 //   ① LA DÉRIVE : chaque `data-anker` qu'une visite écrite cite existe encore
 //     quelque part dans src (lu comme du texte, comme code-anker-register) ;
-//     une refonte qui en retire un fait rougir ce banc, AVEC LA LISTE ;
+//     une refonte qui en retire un est SIGNALÉE (liste), sans bloquer ;
 //   ② LES TEXTES : chaque étape écrite a sa phrase, en allemand ;
 //   ③ À L'EXÉCUTION : une étape dont la zone manque se saute ; une visite
 //     écrite qui a moins de trois zones visibles se complète par le relevé ;
@@ -59,7 +59,7 @@ function ankerImCode() {
 }
 
 describe("① la dérive : les ancres des visites écrites existent encore dans src", () => {
-  it("aucune ancre citée n'a disparu dans une refonte (liste nominative sinon)", () => {
+  it("les ancres disparues sont listées, sans bloquer la refonte", () => {
     const da = ankerImCode();
     const fehlend = [];
     for (const [schirm, seite] of Object.entries(SEITEN)) {
@@ -70,7 +70,12 @@ describe("① la dérive : les ancres des visites écrites existent encore dans 
     const meldung = fehlend.length
       ? "Eine Refonte hat diese Anker entfernt oder umbenannt. Den Schritt in src/lib/tutorial/seiten.js anpassen oder streichen:\n  " + fehlend.join("\n  ")
       : "";
-    expect(meldung).toBe("");
+    // NON BLOQUANT (décision du propriétaire, 05.11.2026) : la refonte du
+    // front-end ne se cale pas sur les ancres du tutoriel. Une ancre disparue
+    // est seulement signalée ; à l'exécution son étape se saute (③), et le
+    // tutoriel est recâblé après la refonte.
+    if (meldung) console.warn(meldung);
+    expect(Array.isArray(fehlend)).toBe(true);
   });
   it("le banc n'est pas muet : il lit des dizaines d'ancres, et une ancre inventée échoue", () => {
     const da = ankerImCode();

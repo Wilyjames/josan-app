@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -791,7 +791,7 @@ const kv = {
       // ------------------------------------------------------------
       const antragsteller = clean((S.anfragen.find((x) => x.id === tx.anfrageId) || {}).name) || "Mitarbeiter";
       const vorgeschlagen = new Set(((aBeleg && aBeleg.baustellen) || []).map((b) => b && b.schichtId).filter(Boolean).concat(aBeleg && aBeleg.schichtId ? [aBeleg.schichtId] : [])); const gewaehlt = new Set((Array.isArray(baustellen) ? baustellen : []).map((b) => b && b.schichtId).filter(Boolean)); const modus = gewaehlt.size === vorgeschlagen.size && [...gewaehlt].every((x) => vorgeschlagen.has(x)) ? "automatisch" : "manuell";   // R3.4 K3 : les Baustellen de la demande reprises telles quelles = « automatisch zugeordnet » (compte comme avant) ; « manuell » seulement quand le Mitarbeiter a changé le choix
-      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus, von: antragsteller, ts: jetzt })); // 27.10.2026 (audit, défaut 8)
+      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus, von: antragsteller, ts: jetzt })); // 27.10.2026 (audit, défaut 8) · E7 G6-013 : le dépôt du Mitarbeiter est un geste humain : la file pose « freigegeben » (`zuordnungMitStatus`, liste fermée)
     }
     // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
     // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la
@@ -3196,7 +3196,7 @@ function zuordnungAendern(belegId, fn) {
     const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     const z = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
     const alt = z[belegId] === undefined ? null : z[belegId];
-    const neu = fn(alt); if (neu) { const fF = freigabeZielFehler(await sGet(FUELREQ_KEY, null), belegId, neu); if (fF) throw new Error(fF); }   // 27.10.2026 (Inhaber 3) : `freigegebenFuer` est tenu
+    const neu = zuordnungMitStatus(fn(alt)); if (neu) { const fF = freigabeZielFehler(await sGet(FUELREQ_KEY, null), belegId, neu); if (fF) throw new Error(fF); }   // 27.10.2026 (Inhaber 3) : `freigegebenFuer` est tenu · E7 G6-013 : le statut toujours dans la liste fermée
     if (neu === undefined) return { geschrieben: false, zuordnung: z, rec: alt };
     const naechste = { ...z };
     if (neu === null) delete naechste[belegId];

@@ -2735,7 +2735,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-      "quelle": "src/modules/koordination/repository.js:1050"
+      "quelle": "src/modules/koordination/repository.js:1049"
      },
      "gelesen": "une seule Rückmeldung, une seule ligne ziel_gemeldet, une seule cloche ziel_rueckmeldung chez le Teamleiter : le second appel trouve le Ziel déjà gemeldet et refuse"
     },
@@ -2747,7 +2747,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit status gemeldet et refuse : gemeldetAm n'est pas redaté, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1050"
+     "quelle": "src/modules/koordination/repository.js:1049"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
@@ -2757,7 +2757,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_gemeldet",
-     "quelle": "src/modules/koordination/repository.js:1062"
+     "quelle": "src/modules/koordination/repository.js:1061"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
@@ -2835,7 +2835,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-    "quelle": "src/modules/koordination/repository.js:1045"
+    "quelle": "src/modules/koordination/repository.js:1044"
    },
    "lesen": [
     {
@@ -2857,7 +2857,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-     "quelle": "src/modules/koordination/repository.js:1045",
+     "quelle": "src/modules/koordination/repository.js:1044",
      "sieht": true,
      "garde": "eigen"
     }
@@ -2917,7 +2917,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-    "quelle": "src/modules/koordination/repository.js:1050",
+    "quelle": "src/modules/koordination/repository.js:1049",
     "werte": [
      {
       "was": "collision du magasin",
@@ -2957,7 +2957,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-     "quelle": "src/modules/koordination/repository.js:1050",
+     "quelle": "src/modules/koordination/repository.js:1049",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -3086,7 +3086,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même verdict elle ne refuse pas : elle réécrit le Ziel, redate entschiedenAm, ajoute une ligne de Verlauf ; la date de première atteinte erreichtAm ne bouge jamais (l.986-987)",
-     "quelle": "src/modules/koordination/repository.js:1151"
+     "quelle": "src/modules/koordination/repository.js:1150"
     },
     {
      "porte": "koordinationRepository.zielStatus",
@@ -3096,7 +3096,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_status_geaendert",
-     "quelle": "src/modules/koordination/repository.js:1173"
+     "quelle": "src/modules/koordination/repository.js:1172"
     },
     {
      "porte": "koordinationRepository.zielStatus",
@@ -3177,7 +3177,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-    "quelle": "src/modules/koordination/repository.js:1116"
+    "quelle": "src/modules/koordination/repository.js:1115"
    },
    "lesen": [
     {
@@ -3199,7 +3199,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-     "quelle": "src/modules/koordination/repository.js:1116",
+     "quelle": "src/modules/koordination/repository.js:1115",
      "sieht": false,
      "garde": "eigen"
     }
@@ -5583,7 +5583,7 @@
      "porte": "dokumentAblage.entwurfAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5605,7 +5605,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec la même kennung la fiche posée est retrouvée et rendue (wiederholung true) : rien n'est écrit, rien n'entre au journal ; sans kennung un second brouillon d'id neuf est posé et le résultat porte ohneKennung",
-     "quelle": "src/lib/dokument/ablage.js:549"
+     "quelle": "src/lib/dokument/ablage.js:548"
     },
     {
      "porte": "dokumentAblage.entwurfAnlegen",
@@ -5615,7 +5615,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_erzeugt",
-     "quelle": "src/lib/dokument/ablage.js:557"
+     "quelle": "src/lib/dokument/ablage.js:556"
     },
     {
      "porte": "dokumentAblage.entwurfAnlegen",
@@ -5705,7 +5705,7 @@
      "porte": "dokumentAblage.entwurfAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6306,7 +6306,7 @@
      "porte": "dokumentAblage.nachfuehren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6318,7 +6318,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même contenu, la porte retrouve la chaîne du dossier, compare le contenu sous sa forme normale et rend art unveraendert sans rien écrire",
-     "quelle": "src/lib/dokument/ablage.js:613"
+     "quelle": "src/lib/dokument/ablage.js:612"
     },
     {
      "porte": "dokumentAblage.nachfuehren",
@@ -6328,7 +6328,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_erzeugt",
-     "quelle": "src/lib/dokument/ablage.js:605"
+     "quelle": "src/lib/dokument/ablage.js:604"
     },
     {
      "porte": "dokumentAblage.nachfuehren",
@@ -6439,7 +6439,7 @@
      "porte": "dokumentAblage.nachfuehren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6654,7 +6654,7 @@
      "porte": "dokumentAblage.speichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6676,7 +6676,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même fiche, la porte remplace la fiche par id sans jamais en poser deux ; la libération déjà reprise ne l'est pas une seconde fois, donc aucune seconde ligne au Verlauf",
-     "quelle": "src/lib/dokument/ablage.js:661"
+     "quelle": "src/lib/dokument/ablage.js:660"
     },
     {
      "porte": "dokumentAblage.speichern",
@@ -6686,7 +6686,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_freigabe_zurueck",
-     "quelle": "src/lib/dokument/ablage.js:664"
+     "quelle": "src/lib/dokument/ablage.js:663"
     },
     {
      "porte": "dokumentAblage.speichern",
@@ -6763,7 +6763,7 @@
      "porte": "dokumentAblage.speichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6875,9 +6875,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2047)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2056)",
    "tor": "dokumentAblage.unterschreiben",
-   "torOrt": "src/lib/dokument/ablage.js:2047",
+   "torOrt": "src/lib/dokument/ablage.js:2056",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -6963,7 +6963,7 @@
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2047",
+     "zeile": "src/lib/dokument/ablage.js:2056",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6971,7 +6971,7 @@
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2071",
+     "zeile": "src/lib/dokument/ablage.js:2080",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6981,7 +6981,7 @@
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2056",
+     "zeile": "src/lib/dokument/ablage.js:2065",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un double clic ou un nouvel essai avec le même ereignisId reprend le même événement : le document est rendu inchangé (wiederholung true), rien n'est écrit, rien ne sonne, rien n'entre au journal",
@@ -6991,17 +6991,17 @@
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2165",
+     "zeile": "src/lib/dokument/ablage.js:2174",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_unterschrieben",
-     "quelle": "src/lib/dokument/ablage.js:2120"
+     "quelle": "src/lib/dokument/ablage.js:2129"
     },
     {
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2194",
+     "zeile": "src/lib/dokument/ablage.js:2203",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -7061,9 +7061,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2047)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2056)",
    "tor": "dokumentAblage.unterschreiben",
-   "torOrt": "src/lib/dokument/ablage.js:2047",
+   "torOrt": "src/lib/dokument/ablage.js:2056",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -7109,7 +7109,7 @@
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2114",
+     "zeile": "src/lib/dokument/ablage.js:2123",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nicht_zustaendig",
@@ -7162,9 +7162,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2047)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2056)",
    "tor": "dokumentAblage.unterschreiben",
-   "torOrt": "src/lib/dokument/ablage.js:2047",
+   "torOrt": "src/lib/dokument/ablage.js:2056",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -7220,7 +7220,7 @@
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2184",
+     "zeile": "src/lib/dokument/ablage.js:2193",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -14039,9 +14039,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2047)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2056)",
    "tor": "dokumentAblage.unterschreiben",
-   "torOrt": "src/lib/dokument/ablage.js:2047",
+   "torOrt": "src/lib/dokument/ablage.js:2056",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -14087,7 +14087,7 @@
      "porte": "dokumentAblage.unterschreiben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2114",
+     "zeile": "src/lib/dokument/ablage.js:2123",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "nicht_zustaendig",
@@ -17287,7 +17287,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:1223"
+    "quelle": "src/modules/koordination/repository.js:1222"
    },
    "lesen": [
     {
@@ -17309,7 +17309,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:1223"
+     "quelle": "src/modules/koordination/repository.js:1222"
     }
    ],
    "deckt": [
@@ -24970,9 +24970,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2047)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2056)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:2047",
+   "torOrt": "src/lib/dokument/ablage.js:2056",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach der Unterschrift, neue Fassung ohne Unterschriften",

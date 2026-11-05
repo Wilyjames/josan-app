@@ -1037,7 +1037,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         const fzId = d.fahrzeugId && fzUuid5.get(d.fahrzeugId);
         if (!fzId) { stats.p5OhneFahrzeug = (stats.p5OhneFahrzeug as number) + 1; continue; }
         const { error } = await admin.from("fahrzeug_dokumente").upsert({
-          source_key: d.id, fahrzeug_id: fzId, art: clean(d.art) || "sonstiges",
+          source_key: d.id, fahrzeug_id: fzId, art: imEnum(d.art, ["uebergabeprotokoll", "fahrzeugschein", "versicherung", "tuev", "adac", "rechnung", "sonstiges"], "sonstiges"), // E8 : DOK_ARTEN (FuhrparkBereich.jsx) = CHECK fahrzeug_dokumente_art_liste
           titel: clean(d.titel) || clean(d.dateiName) || "Dokument",
           datei_id: String(d.dateiId), datei_name: oderNull(d.dateiName),
           wer: oderNull(d.wer), created_at: d.ts || new Date().toISOString(),

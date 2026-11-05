@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-05T10:18:13.840Z",
+ "erzeugtAm": "2026-11-05T11:24:23.243Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1028,
+   "fonctions": 1029,
    "triggers": 438
   },
   "regles": [
@@ -26213,7 +26213,7 @@
   "dokumentAblage.akzeptieren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1544,
+   "zeile": 1553,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -26288,7 +26288,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1581"
+     "ecrit": "src/lib/dokument/ablage.js:1590"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -26861,7 +26861,7 @@
   "dokumentAblage.archivieren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1686,
+   "zeile": 1695,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -26936,7 +26936,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1697"
+     "ecrit": "src/lib/dokument/ablage.js:1706"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -27463,7 +27463,7 @@
   "dokumentAblage.exportieren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1761,
+   "zeile": 1770,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -27546,7 +27546,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1788"
+     "ecrit": "src/lib/dokument/ablage.js:1797"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -28396,7 +28396,7 @@
   "dokumentAblage.geteilt": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1970,
+   "zeile": 1979,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -28471,7 +28471,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:2016"
+     "ecrit": "src/lib/dokument/ablage.js:2025"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -29978,13 +29978,13 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:29",
+     "ecrit": "src/lib/files.js:167",
      "par": [
-      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2331"
+      "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1514"
+     "ecrit": "src/lib/dokument/ablage.js:1523"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -30009,10 +30009,9 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:132",
+     "ecrit": "src/lib/files.js:179",
      "par": [
-      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2331",
-      "src/lib/files.js#dateiIndexieren@src/lib/files.js:41"
+      "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
      ]
     },
     "lokal:verlauf:offen": {
@@ -30217,7 +30216,7 @@
   "dokumentAblage.rueckgabe": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1711,
+   "zeile": 1720,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -30296,11 +30295,11 @@
     "kv:file:*": {
      "ecrit": "src/lib/files.js:29",
      "par": [
-      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2331"
+      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2340"
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1747"
+     "ecrit": "src/lib/dokument/ablage.js:1756"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -30327,7 +30326,7 @@
     "kv:state:fileindex": {
      "ecrit": "src/lib/files.js:132",
      "par": [
-      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2331",
+      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2340",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:41"
      ]
     },
@@ -30834,7 +30833,7 @@
   "dokumentAblage.unterschreiben": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 2047,
+   "zeile": 2056,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -30925,7 +30924,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:2184"
+     "ecrit": "src/lib/dokument/ablage.js:2193"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -30960,7 +30959,7 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:932",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2194"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2203"
      ]
     },
     "lokal:verlauf:offen": {
@@ -31118,7 +31117,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2194"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2203"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -31126,7 +31125,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2194"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2203"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -31181,7 +31180,7 @@
   "dokumentAblage.versenden": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1831,
+   "zeile": 1840,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -31271,7 +31270,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1934"
+     "ecrit": "src/lib/dokument/ablage.js:1943"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -31305,7 +31304,7 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:932",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1912"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1921"
      ]
     },
     "lokal:verlauf:offen": {
@@ -31463,7 +31462,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1912"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1921"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -31471,7 +31470,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1912"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1921"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -31526,7 +31525,7 @@
   "dokumentAblage.versionAnlegen": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1618,
+   "zeile": 1627,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -31601,7 +31600,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1635"
+     "ecrit": "src/lib/dokument/ablage.js:1644"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -32128,7 +32127,7 @@
   "dokumentAblage.zustand": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1648,
+   "zeile": 1657,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -32203,7 +32202,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1656"
+     "ecrit": "src/lib/dokument/ablage.js:1665"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",

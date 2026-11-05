@@ -2174,7 +2174,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_angelegt",
-     "quelle": "src/modules/datencenter/registerRepository.js:252"
+     "quelle": "src/modules/datencenter/registerRepository.js:251"
     },
     {
      "porte": "dokumentregisterRepository.ablegen",
@@ -2500,7 +2500,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le passage rejoué rend le compte « unveraendert » : l'écriture est elle-même le refus du rejeu, et saatSpur ne trace rien quand rien n'est neuf ni complété",
-     "quelle": "src/modules/datencenter/registerRepository.js:327"
+     "quelle": "src/modules/datencenter/registerRepository.js:326"
     },
     {
      "porte": "dokumentregisterRepository.ablegenViele",
@@ -2510,7 +2510,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_saat",
-     "quelle": "src/modules/datencenter/registerRepository.js:193"
+     "quelle": "src/modules/datencenter/registerRepository.js:192"
     },
     {
      "porte": "dokumentregisterRepository.ablegenViele",
@@ -2823,7 +2823,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le passage rejoué rend « unveraendert » : l'écriture est elle-même le refus du rejeu (aus === alle), et saatSpur ne trace rien",
-     "quelle": "src/modules/datencenter/registerRepository.js:513"
+     "quelle": "src/modules/datencenter/registerRepository.js:512"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSetzenViele",
@@ -2833,7 +2833,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_saat",
-     "quelle": "src/modules/datencenter/registerRepository.js:193"
+     "quelle": "src/modules/datencenter/registerRepository.js:192"
     },
     {
      "porte": "dokumentregisterZeigerRepository.zeigerSetzenViele",
@@ -6906,7 +6906,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un rapport déjà archivé, la porte le rend tel quel : aucune écriture, aucune seconde ligne de Verlauf, archiviertAm inchangé",
-     "quelle": "src/modules/koordination/repository.js:1405"
+     "quelle": "src/modules/koordination/repository.js:1404"
     },
     {
      "porte": "koordinationRepository.berichtArchivieren",
@@ -6916,7 +6916,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_archiviert",
-     "quelle": "src/modules/koordination/repository.js:1411"
+     "quelle": "src/modules/koordination/repository.js:1410"
     },
     {
      "porte": "koordinationRepository.berichtArchivieren",
@@ -6992,7 +6992,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1401"
+    "quelle": "src/modules/koordination/repository.js:1400"
    },
    "lesen": [
     {
@@ -7014,7 +7014,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1401",
+     "quelle": "src/modules/koordination/repository.js:1400",
      "sieht": true,
      "garde": "eigen"
     }
@@ -7315,7 +7315,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Entscheidung ist bereits geschlossen",
-      "quelle": "src/modules/koordination/repository.js:1733"
+      "quelle": "src/modules/koordination/repository.js:1732"
      },
      "gelesen": "une seule décision au registre entscheidungen, une seule ligne entscheidung_geschlossen, une seule cloche entscheidung_geschlossen chez le Kraftstoff : le second appel trouve l'id déjà fermé et refuse"
     },
@@ -7327,7 +7327,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un fait déjà fermé, la porte relit le registre et refuse : la décision d'hier n'est pas réécrite en silence, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1733"
+     "quelle": "src/modules/koordination/repository.js:1732"
     },
     {
      "porte": "koordinationRepository.entscheidungSchliessen",
@@ -7337,7 +7337,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_geschlossen",
-     "quelle": "src/modules/koordination/repository.js:1749"
+     "quelle": "src/modules/koordination/repository.js:1748"
     },
     {
      "porte": "koordinationRepository.entscheidungSchliessen",
@@ -7498,7 +7498,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Entscheidung ist bereits geschlossen",
-    "quelle": "src/modules/koordination/repository.js:1733",
+    "quelle": "src/modules/koordination/repository.js:1732",
     "werte": [
      {
       "was": "collision du magasin",
@@ -7538,7 +7538,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Entscheidung ist bereits geschlossen",
-     "quelle": "src/modules/koordination/repository.js:1733",
+     "quelle": "src/modules/koordination/repository.js:1732",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -7748,7 +7748,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même fait et la même date, la porte rend la ligne existante (lfd identique, non retirée) : aucune écriture, aucune seconde ligne, aucune seconde cloche ; une autre date fait une autre ligne",
-     "quelle": "src/modules/koordination/repository.js:1688"
+     "quelle": "src/modules/koordination/repository.js:1687"
     },
     {
      "porte": "koordinationRepository.entscheidungVertagen",
@@ -7758,7 +7758,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_vertagt",
-     "quelle": "src/modules/koordination/repository.js:1815"
+     "quelle": "src/modules/koordination/repository.js:1814"
     },
     {
      "porte": "koordinationRepository.entscheidungVertagen",
@@ -8160,7 +8160,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même statut elle ne refuse pas : elle réécrit la tâche, ajoute une ligne statusVerlauf (erledigt→erledigt) et une ligne de Verlauf ; aucune seconde tâche, aucune seconde cloche (id fixe)",
-     "quelle": "src/modules/koordination/repository.js:470"
+     "quelle": "src/modules/koordination/repository.js:469"
     },
     {
      "porte": "koordinationRepository.todoStatus",
@@ -8170,7 +8170,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_status_geaendert",
-     "quelle": "src/modules/koordination/repository.js:514"
+     "quelle": "src/modules/koordination/repository.js:513"
     },
     {
      "porte": "koordinationRepository.todoStatus",
@@ -11235,9 +11235,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1553)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1544",
+   "torOrt": "src/lib/dokument/ablage.js:1553",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde"
@@ -11298,9 +11298,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1553)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1544",
+   "torOrt": "src/lib/dokument/ablage.js:1553",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -11359,7 +11359,7 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11367,14 +11367,14 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1550",
+     "zeile": "src/lib/dokument/ablage.js:1559",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1568"
+      "quelle": "src/lib/dokument/ablage.js:1577"
      },
      "gelesen": "une seule décision angenommen pour la version courante et une seule ligne ausgangsdokument_angenommen"
     },
@@ -11382,7 +11382,7 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1548",
+     "zeile": "src/lib/dokument/ablage.js:1557",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même version, la porte relit la dernière décision (angenommen, même version) et refuse schon_angenommen : aucune seconde décision, aucune seconde ligne au Verlauf",
@@ -11392,11 +11392,11 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1583",
+     "zeile": "src/lib/dokument/ablage.js:1592",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1496"
+     "quelle": "src/lib/dokument/ablage.js:1505"
     },
     {
      "porte": "dokumentAblage.akzeptieren",
@@ -11446,9 +11446,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1553)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1544",
+   "torOrt": "src/lib/dokument/ablage.js:1553",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Qualitätsmanagement",
@@ -11483,7 +11483,7 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -11533,9 +11533,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1553)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1544",
+   "torOrt": "src/lib/dokument/ablage.js:1553",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Bettina Rau",
@@ -11547,7 +11547,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_angenommen",
-    "quelle": "src/lib/dokument/ablage.js:1568",
+    "quelle": "src/lib/dokument/ablage.js:1577",
     "werte": [
      {
       "was": "collision du magasin",
@@ -11583,11 +11583,11 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1581",
+     "zeile": "src/lib/dokument/ablage.js:1590",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1568",
+     "quelle": "src/lib/dokument/ablage.js:1577",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -11693,7 +11693,7 @@
      "porte": "dokumentAblage.papierLnAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11721,7 +11721,7 @@
      "porte": "dokumentAblage.papierLnAnlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1516",
+     "zeile": "src/lib/dokument/ablage.js:1525",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_papier_erfasst",
@@ -11829,7 +11829,7 @@
      "porte": "dokumentAblage.papierLnAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -11936,7 +11936,7 @@
      "porte": "dokumentAblage.papierLnAnlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1514",
+     "zeile": "src/lib/dokument/ablage.js:1523",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -12126,7 +12126,7 @@
      "porte": "dokumentAblage.zuordnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12256,7 +12256,7 @@
      "porte": "dokumentAblage.zuordnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2239",
+     "zeile": "src/lib/dokument/ablage.js:2248",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -32597,7 +32597,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/datencenter/registerRepository.js:278"
+    "quelle": "src/modules/datencenter/registerRepository.js:277"
    },
    "lesen": [],
    "kontrollen": [
@@ -32612,7 +32612,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/datencenter/registerRepository.js:278"
+     "quelle": "src/modules/datencenter/registerRepository.js:277"
     }
    ],
    "deckt": [
@@ -32707,7 +32707,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "ohne_wurzel",
-      "quelle": "src/modules/datencenter/registerRepository.js:281"
+      "quelle": "src/modules/datencenter/registerRepository.js:280"
      },
      "gelesen": "une seule fiche retirée et une seule ligne dokumentregister_zurueckgenommen : le second appel ne trouve plus la fiche et la porte la refuse"
     },
@@ -32719,7 +32719,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zurueckgenommen",
-     "quelle": "src/modules/datencenter/registerRepository.js:288"
+     "quelle": "src/modules/datencenter/registerRepository.js:287"
     },
     {
      "porte": "dokumentregisterRepository.ficheZuruecknehmen",
@@ -32959,7 +32959,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_wurzel",
-    "quelle": "src/modules/datencenter/registerRepository.js:281"
+    "quelle": "src/modules/datencenter/registerRepository.js:280"
    },
    "lesen": [],
    "kontrollen": [
@@ -32974,7 +32974,7 @@
      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
      "ergebnis": "refus",
      "motif": "ohne_wurzel",
-     "quelle": "src/modules/datencenter/registerRepository.js:281",
+     "quelle": "src/modules/datencenter/registerRepository.js:280",
      "erwartung": "I0 : retirer deux fois la même fiche et compter : la seconde fois la porte refuse (la fiche n'est plus au registre), une seule ligne dokumentregister_zurueckgenommen"
     }
    ],
@@ -34989,7 +34989,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:1693"
+    "quelle": "src/modules/koordination/repository.js:1692"
    },
    "lesen": [
     {
@@ -35011,7 +35011,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:1693"
+     "quelle": "src/modules/koordination/repository.js:1692"
     }
    ],
    "deckt": [
@@ -35385,7 +35385,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un rapport déjà restauré, la porte ne refuse pas : elle repose archiviert false, redate wiederhergestelltAm, remplace le motif et ajoute une ligne de Verlauf ; aucun second rapport",
-     "quelle": "src/modules/koordination/repository.js:1303"
+     "quelle": "src/modules/koordination/repository.js:1302"
     },
     {
      "porte": "koordinationRepository.berichtWiederherstellen",
@@ -35395,7 +35395,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_wiederhergestellt",
-     "quelle": "src/modules/koordination/repository.js:1437"
+     "quelle": "src/modules/koordination/repository.js:1436"
     },
     {
      "porte": "koordinationRepository.berichtWiederherstellen",
@@ -35481,7 +35481,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1423"
+    "quelle": "src/modules/koordination/repository.js:1422"
    },
    "lesen": [
     {
@@ -35503,7 +35503,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1423",
+     "quelle": "src/modules/koordination/repository.js:1422",
      "sieht": true,
      "garde": "eigen"
     }
@@ -35669,7 +35669,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Grund wird nichts abgelehnt",
-    "quelle": "src/modules/koordination/repository.js:1833"
+    "quelle": "src/modules/koordination/repository.js:1832"
    },
    "lesen": [
     {
@@ -35691,7 +35691,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird nichts abgelehnt",
-     "quelle": "src/modules/koordination/repository.js:1833"
+     "quelle": "src/modules/koordination/repository.js:1832"
     }
    ],
    "deckt": [
@@ -35807,7 +35807,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente par conception : chaque refus séparé dans le temps s'écrit et se compte ; seul le même instant (lfd identique) est absorbé et rend la ligne existante",
-     "quelle": "src/modules/koordination/repository.js:1729"
+     "quelle": "src/modules/koordination/repository.js:1728"
     },
     {
      "porte": "koordinationRepository.entscheidungAblehnen",
@@ -35817,7 +35817,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_abgelehnt",
-     "quelle": "src/modules/koordination/repository.js:1867"
+     "quelle": "src/modules/koordination/repository.js:1866"
     },
     {
      "porte": "koordinationRepository.entscheidungAblehnen",
@@ -36063,7 +36063,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/koordination/repository.js:1888"
+    "quelle": "src/modules/koordination/repository.js:1887"
    },
    "lesen": [
     {
@@ -36085,7 +36085,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/koordination/repository.js:1888"
+     "quelle": "src/modules/koordination/repository.js:1887"
     }
    ],
    "deckt": [
@@ -36200,7 +36200,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà retirée, la porte la rend telle quelle : aucune écriture, zurueckGrund et zurueckAm inchangés, aucune seconde ligne de Verlauf, aucune cloche",
-     "quelle": "src/modules/koordination/repository.js:1893"
+     "quelle": "src/modules/koordination/repository.js:1892"
     },
     {
      "porte": "koordinationRepository.entscheidungAufschubZuruecknehmen",
@@ -36210,7 +36210,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_aufschub_zurueckgenommen",
-     "quelle": "src/modules/koordination/repository.js:1899"
+     "quelle": "src/modules/koordination/repository.js:1898"
     },
     {
      "porte": "koordinationRepository.entscheidungAufschubZuruecknehmen",
@@ -36480,7 +36480,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/koordination/repository.js:1918"
+    "quelle": "src/modules/koordination/repository.js:1917"
    },
    "lesen": [
     {
@@ -36502,7 +36502,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/koordination/repository.js:1918"
+     "quelle": "src/modules/koordination/repository.js:1917"
     }
    ],
    "deckt": [
@@ -36610,7 +36610,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Entscheidung nicht gefunden",
-      "quelle": "src/modules/koordination/repository.js:1921"
+      "quelle": "src/modules/koordination/repository.js:1920"
      },
      "gelesen": "une seule réouverture, une seule ligne entscheidung_wieder_geoeffnet, une seule cloche entscheidung_geoeffnet chez le Kraftstoff : le second appel ne trouve plus l'id au registre et refuse"
     },
@@ -36622,7 +36622,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit le registre, ne trouve plus la décision et refuse : aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1921"
+     "quelle": "src/modules/koordination/repository.js:1920"
     },
     {
      "porte": "koordinationRepository.entscheidungZuruecknehmen",
@@ -36632,7 +36632,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_wieder_geoeffnet",
-     "quelle": "src/modules/koordination/repository.js:1938"
+     "quelle": "src/modules/koordination/repository.js:1937"
     },
     {
      "porte": "koordinationRepository.entscheidungZuruecknehmen",
@@ -36807,7 +36807,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Entscheidung nicht gefunden",
-    "quelle": "src/modules/koordination/repository.js:1921",
+    "quelle": "src/modules/koordination/repository.js:1920",
     "werte": [
      {
       "was": "collision du magasin",
@@ -36847,7 +36847,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Entscheidung nicht gefunden",
-     "quelle": "src/modules/koordination/repository.js:1921",
+     "quelle": "src/modules/koordination/repository.js:1920",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -36907,7 +36907,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/koordination/repository.js:676"
+    "quelle": "src/modules/koordination/repository.js:675"
    },
    "lesen": [
     {
@@ -36929,7 +36929,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/koordination/repository.js:676"
+     "quelle": "src/modules/koordination/repository.js:675"
     }
    ],
    "deckt": [
@@ -36983,7 +36983,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung für diese Korrektur",
-    "quelle": "src/modules/koordination/repository.js:678"
+    "quelle": "src/modules/koordination/repository.js:677"
    },
    "lesen": [
     {
@@ -37005,7 +37005,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung für diese Korrektur",
-     "quelle": "src/modules/koordination/repository.js:678",
+     "quelle": "src/modules/koordination/repository.js:677",
      "sieht": false,
      "garde": "eigen"
     }
@@ -37066,7 +37066,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Organisation ist nicht akzeptiert",
-    "quelle": "src/modules/koordination/repository.js:675",
+    "quelle": "src/modules/koordination/repository.js:674",
     "werte": [
      {
       "was": "collision du magasin",
@@ -37106,7 +37106,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Organisation ist nicht akzeptiert",
-     "quelle": "src/modules/koordination/repository.js:675",
+     "quelle": "src/modules/koordination/repository.js:674",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -37171,7 +37171,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/koordination/repository.js:726"
+    "quelle": "src/modules/koordination/repository.js:725"
    },
    "lesen": [
     {
@@ -37193,7 +37193,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/koordination/repository.js:726"
+     "quelle": "src/modules/koordination/repository.js:725"
     }
    ],
    "deckt": [
@@ -37306,7 +37306,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Aufgabe ist nicht geprüft",
-      "quelle": "src/modules/koordination/repository.js:723"
+      "quelle": "src/modules/koordination/repository.js:722"
      },
      "gelesen": "une seule levée, une seule entrée dans pruefungVerlauf, une seule ligne aufgabe_pruefung_aufgehoben, une seule cloche chez l'Einsatzleitung : le second appel trouve la tâche déjà erledigt et refuse"
     },
@@ -37318,7 +37318,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit que la tâche n'est plus geprueft et refuse : pas de seconde archive de la Prüfung, pas de seconde ligne, pas de seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:723"
+     "quelle": "src/modules/koordination/repository.js:722"
     },
     {
      "porte": "koordinationRepository.todoPruefungAufheben",
@@ -37328,7 +37328,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_pruefung_aufgehoben",
-     "quelle": "src/modules/koordination/repository.js:738"
+     "quelle": "src/modules/koordination/repository.js:737"
     },
     {
      "porte": "koordinationRepository.todoPruefungAufheben",
@@ -37416,7 +37416,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung für diese Korrektur",
-    "quelle": "src/modules/koordination/repository.js:728"
+    "quelle": "src/modules/koordination/repository.js:727"
    },
    "lesen": [
     {
@@ -37438,7 +37438,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung für diese Korrektur",
-     "quelle": "src/modules/koordination/repository.js:728",
+     "quelle": "src/modules/koordination/repository.js:727",
      "sieht": true,
      "garde": "eigen"
     }
@@ -37499,7 +37499,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Aufgabe ist nicht geprüft",
-    "quelle": "src/modules/koordination/repository.js:723",
+    "quelle": "src/modules/koordination/repository.js:722",
     "werte": [
      {
       "was": "collision du magasin",
@@ -37539,7 +37539,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Aufgabe ist nicht geprüft",
-     "quelle": "src/modules/koordination/repository.js:723",
+     "quelle": "src/modules/koordination/repository.js:722",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -51473,9 +51473,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1553)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:1544",
+   "torOrt": "src/lib/dokument/ablage.js:1553",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",

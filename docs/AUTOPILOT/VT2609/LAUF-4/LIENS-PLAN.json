@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T10:17:48.857Z",
+ "erzeugtAm": "2026-11-05T11:23:57.194Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7498
+   "gestes": 7508
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 4710,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7498,
-  "gestesPorteurs": 5578,
+  "gestes": 7508,
+  "gestesPorteurs": 5588,
   "liensOuverts": 4710,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -53488,6 +53488,164 @@
      ]
     },
     {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-a#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-b#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-c#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-c-papierkorb#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-d#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-d-geliefert#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungLiefern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungLiefern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungLiefern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungLiefern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m04-2026-11-27#kontrolle",
+     "tor": "verwaltungRepository.schulungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:notifv2",
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.schulungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:notifications",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m05-2026-11-27#kontrolle",
+     "tor": "verwaltungRepository.schulungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:notifv2",
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.schulungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:notifications",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m07-2026-11-27#kontrolle",
+     "tor": "verwaltungRepository.schulungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:notifv2",
+      "lien:verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.schulungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:notifications",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.schulungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m07-2026-11-27-papierkorb#kontrolle",
+     "tor": "verwaltungRepository.schulungLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-30|fahrgemeinschaft|fahrt-anlegen-refus|B04-0512#stoerung",
      "tor": "fahrgemeinschaftRepository.anlegen",
      "akteur": "fahrgemeinschaft",
@@ -58135,6 +58293,50 @@
     "verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:rechte_katalog",
     "verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:role_permissions",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+    "verwaltungRepository.psaBestellungLiefern>kv:state:eventlog",
+    "verwaltungRepository.psaBestellungLiefern>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungLiefern>lokal:verlauf:offen",
+    "verwaltungRepository.psaBestellungLiefern>tabelle:app_state",
+    "verwaltungRepository.psaBestellungLiefern>tabelle:kv_dateien_stand",
+    "verwaltungRepository.psaBestellungLiefern>tabelle:papierkorb",
+    "verwaltungRepository.psaBestellungLiefern>tabelle:rechte_katalog",
+    "verwaltungRepository.psaBestellungLiefern>tabelle:role_permissions",
+    "verwaltungRepository.psaBestellungLoeschen>kv:state:eventlog",
+    "verwaltungRepository.psaBestellungLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungLoeschen>lokal:verlauf:offen",
+    "verwaltungRepository.psaBestellungLoeschen>tabelle:app_state",
+    "verwaltungRepository.psaBestellungLoeschen>tabelle:kv_dateien_stand",
+    "verwaltungRepository.psaBestellungLoeschen>tabelle:papierkorb",
+    "verwaltungRepository.psaBestellungLoeschen>tabelle:rechte_katalog",
+    "verwaltungRepository.psaBestellungLoeschen>tabelle:role_permissions",
+    "verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+    "verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+    "verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+    "verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+    "verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+    "verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+    "verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions",
+    "verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+    "verwaltungRepository.schulungLoeschen>kv:state:notifv2",
+    "verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+    "verwaltungRepository.schulungLoeschen>tabelle:app_state",
+    "verwaltungRepository.schulungLoeschen>tabelle:kv_dateien_stand",
+    "verwaltungRepository.schulungLoeschen>tabelle:notifications",
+    "verwaltungRepository.schulungLoeschen>tabelle:papierkorb",
+    "verwaltungRepository.schulungLoeschen>tabelle:rechte_katalog",
+    "verwaltungRepository.schulungLoeschen>tabelle:role_permissions",
+    "verwaltungRepository.schulungSpeichern>kv:state:eventlog",
+    "verwaltungRepository.schulungSpeichern>kv:state:notifv2",
+    "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.schulungSpeichern>lokal:verlauf:offen",
+    "verwaltungRepository.schulungSpeichern>tabelle:app_state",
+    "verwaltungRepository.schulungSpeichern>tabelle:kv_dateien_stand",
+    "verwaltungRepository.schulungSpeichern>tabelle:notifications",
+    "verwaltungRepository.schulungSpeichern>tabelle:papierkorb",
+    "verwaltungRepository.schulungSpeichern>tabelle:rechte_katalog",
+    "verwaltungRepository.schulungSpeichern>tabelle:role_permissions",
     "verwaltungRepository.urlaubStornieren>kv:state:eventlog",
     "verwaltungRepository.urlaubStornieren>kv:state:notifv2",
     "verwaltungRepository.urlaubStornieren>kv:state:verwaltung",

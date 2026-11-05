@@ -224,8 +224,9 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     const gespielt = new Set(alle.map((k) => k.kontrolle));
     expect([...gespielt].sort()).toEqual([...KONTROLLEN].sort());
     for (const k of alle) expect(["PASS", "FAIL", "NICHT_SPIELBAR"]).toContain(k.verdict);
-    // Neuf contrôles sur onze ont au moins un essai vert ; la version périmée
-    // ne se juge pas en MEM. 18.10.2026 : MISSING REASON n'a plus de vert
+    // Dix contrôles sur onze ont au moins un essai vert. 05.11.2026 : la version
+    // périmée se joue sur le serveur à versions (banc/teamspeicher.mjs) et rend
+    // un verdict mesuré, jamais plus « hors du banc ». 18.10.2026 : MISSING REASON n'a plus de vert
     // GARANTI sur ces gestes d'essai — le sol du J0 planifie jusqu'au 26.11,
     // la pose M01-B05 rejoue une semaine identique (rien d'écrit → non
     // statué, la règle « une écriture affirmée doit avoir été vue »), et
@@ -233,11 +234,10 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // JOUÉ et rend ses verdicts (les deux assertions du haut le tiennent) ;
     // son vert vit sur le Drehbuch réel, où les portes à motif existent.
     const gruen = new Set(alle.filter((k) => k.verdict === "PASS").map((k) => k.kontrolle));
-    expect([...gruen].sort()).toEqual(
-      KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS" && k !== "MISSING REASON").sort());
-    const stale = alle.find((k) => k.kontrolle === "STALE VERSION/CAS");
-    expect(stale.verdict).toBe("NICHT_SPIELBAR");
-    expect(stale.motif).toMatch(/storage\.js:691/);
+    expect([...gruen].sort()).toEqual(KONTROLLEN.filter((k) => k !== "MISSING REASON").sort());
+    const stale = alle.filter((k) => k.kontrolle === "STALE VERSION/CAS");
+    expect(stale.some((k) => k.verdict === "PASS")).toBe(true);
+    for (const k of stale) expect(k.motif).not.toMatch(/storage\.js:691/);
   });
 
   it("⑥ le mauvais acteur et le droit retiré sont REFUSÉS par l'app, et le monde n'a pas bougé", () => {
