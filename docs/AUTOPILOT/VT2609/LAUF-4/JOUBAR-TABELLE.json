@@ -7,15 +7,15 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-11-05T11:24:27.998Z",
- "kopf": "ae2636ca2e8cf0db7ce7497f9986ab3094a14d94",
+ "gemessenAm": "2026-11-05T11:49:19.304Z",
+ "kopf": "0750e423e8c214b6c4fb6fc82c4948e1e78447e3",
  "sockel": "71d168f346bc7d7fcc036f99ee8a46e85d37535b",
- "ligneEtat": "5018 des 7508 gestes jouables, 66,8 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
+ "ligneEtat": "5022 des 7512 gestes jouables, 66,9 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "synthese": {
-  "text": "jouables 5018/7508 (66,8 %), à blanc 640 de plus (recette à écrire), écartés 971, fautifs 1519, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7508,
-  "spielbar": 5018,
-  "prozent": 66.8,
+  "text": "jouables 5022/7512 (66,9 %), à blanc 640 de plus (recette à écrire), écartés 971, fautifs 1519, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7512,
+  "spielbar": 5022,
+  "prozent": 66.9,
   "nurTrocken": 640,
   "ausgeschlossen": 971,
   "fehlerhaft": 1519,
@@ -24,7 +24,7 @@
   "tageGesamt": 28,
   "tageFertig": 12,
   "tageLeer": 0,
-  "gestenGelesen": 7508,
+  "gestenGelesen": 7512,
   "ursachen": {
    "aucune recette": 1021,
    "essai interdit sans ancre": 402,
@@ -1158,8 +1158,8 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3384,
-    "spielbar": 1665,
+    "gesamt": 3388,
+    "spielbar": 1669,
     "ausgeschlossen": 225,
     "fehlerhaft": 1494,
     "nurTrocken": 639,
@@ -1642,8 +1642,8 @@
   },
   {
    "tag": "2026-11-30",
-   "gesamt": 755,
-   "spielbar": 408,
+   "gesamt": 759,
+   "spielbar": 412,
    "ausgeschlossen": 165,
    "fehlerhaft": 182,
    "nurTrocken": 56,
@@ -1678,8 +1678,8 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 419,
-     "spielbar": 212,
+     "gesamt": 423,
+     "spielbar": 216,
      "ausgeschlossen": 28,
      "fehlerhaft": 179,
      "nurTrocken": 56,

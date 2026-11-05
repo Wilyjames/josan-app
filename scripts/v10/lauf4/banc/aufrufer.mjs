@@ -1011,7 +1011,14 @@ function mitSitzung(x, ctx) {
     if (typeof out[k] === "string" && /^p-[a-z0-9-]+$/.test(out[k])) out[k] = ctx.akteur.name;
   }
   for (const k of SITZUNG_IM_OBJEKT) {
-    if (Object.prototype.hasOwnProperty.call(out, k)) continue;
+    // 05.11.2026 — UNE CLEF NULLE N'EST PAS UNE CLEF ÉCRITE. Les gestes de
+    //  `unterkunftVertragRepository.anlegen` portent `clientRequestId: null`
+    //  (le cahier recopie la forme du formulaire vide) ; l'écran, lui, frappe
+    //  toujours la sienne (UnterkunftVertraege.jsx:68, `neuRuf()`). Garder ce
+    //  null faisait jouer DOUBLE CLICK et IDEMPOTENCE sans la clef que tout
+    //  appelant réel porte. Même règle que l'adaptateur Kraftstoff (`||`).
+    if (k === "clientRequestId" && out[k] == null) { /* frappée ci-dessous */ }
+    else if (Object.prototype.hasOwnProperty.call(out, k)) continue;
     // 18.10.2026 — les droits VIVANTS (pas null : l'écran passe sa prop, qui
     // porte la surcharge des Stammdaten), et la clef du formulaire par geste
     // (même raison qu'au SITZUNGSFELD des signatures, voir là-bas).
@@ -1097,7 +1104,21 @@ export function namenAusDeklaration(datei, methode) {
     if (namen) gefunden.push(namen.join(","));
   }
   const einzig = [...new Set(gefunden)];
-  return einzig.length === 1 ? einzig[0].split(",").filter(Boolean) : null;
+  if (einzig.length === 1) return einzig[0].split(",").filter(Boolean);
+  // 05.11.2026 — DEUX DÉCLARATIONS DU MÊME NOM, L'UNE PRÉFIXE DE L'AUTRE.
+  //  unterkunft/repository.js déclare `beenden(id, bis, akteur, grund)` (un
+  //  dépôt voisin, l.1272) et `beenden(id, bis, akteur, grund,
+  //  clientRequestId = null)` (les Verträge, l.1515). Refuser de choisir
+  //  envoyait les gestes en `objet` : la porte recevait un objet pour `id` et
+  //  répondait « Vertrag nicht gefunden. ». Quand chaque déclaration est un
+  //  PRÉFIXE de la plus longue, la plus longue sert les deux : un argument de
+  //  plus est ignoré par la plus courte, aucun n'y change de place.
+  if (einzig.length > 1) {
+    const listen = einzig.map((x) => x.split(",").filter(Boolean)).sort((a, b) => b.length - a.length);
+    const lang = listen[0];
+    if (listen.every((l) => l.every((n, i) => lang[i] === n))) return lang;
+  }
+  return null;
 }
 
 /** Les FORMES des paramètres telles que le FICHIER les déclare, ou null.
@@ -2556,6 +2577,19 @@ export const AUFRUFER = {
       objekt: { belegId: b.id, nr: r.nr } };
   },
 
+  // ③bis LE BAIL D'UN LOGEMENT (05.11.2026). La porte prend `(daten, akteur)`
+  //    (unterkunft/repository.js:1407) et garde sa clef dans `daten`
+  //    (`daten.clientRequestId`, repository.js:1428). L'écran la frappe
+  //    toujours (UnterkunftVertraege.jsx:68 : `{ ...form, clientRequestId:
+  //    neuRuf() }`) ; le chemin positionnel du banc passait `daten` SANS elle,
+  //    et DOUBLE CLICK comme IDEMPOTENCE comptaient deux baux — un doublon
+  //    qu'aucun doigt ne produit. Même geste, même clef : `lauf4:<geste.id>`.
+  "unterkunftVertragRepository.anlegen": async (eingabe, ctx) => {
+    const d = gabaritAufloesen(eingabe.daten || {}, ctx);
+    const ruf = d.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null);
+    return { args: [{ ...d, clientRequestId: ruf }, eingabe.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { unterkunftId: d.unterkunftId } };
+  },
   // ④ L'ACOMPTE D'UN LOGEMENT. La porte prend TROIS arguments positionnels
   //    (unterkunft/repository.js:1398) et le geste nomme la maison par son nom.
   "unterkunftZahlungRepository.erfassen": async (eingabe, ctx) => {
@@ -3103,6 +3137,9 @@ function hinweise(phrase) {
   const un = phrase.match(/VT2609-U\d+(?:\s+[A-ZÄÖÜ][\wäöüß.-]*)*/); if (un) h.hausName = un[0].trim();
   const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
   const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
+  // 05.11.2026 : le DÉBUT nommé (« von 2026-12-15 », « commençant le
+  // 2026-11-01 ») départage deux contrats d'une même maison.
+  const v = phrase.match(/\b(?:von|commençant le|ab|débutant le)\s+(\d{4}-\d{2}-\d{2})\b/i); if (v) h.von = v[1];
   return h;
 }
 
@@ -3223,6 +3260,10 @@ function satzWaehlen(liste, phrase, feld = "id", karte = null) {
     if (h.baustelle) {
       const champs = [x.baustelle, x.baustelleName, x.chantier, wirt && wirt.baustelle];
       if (repond(champs) && !champs.some((v) => !vide(v) && memeBaustelle(v, h.baustelle))) return false;
+    }
+    if (h.von) {
+      const champs = [x.von, x.beginn, x.ab];
+      if (repond(champs) && !champs.some((v) => !vide(v) && String(v).slice(0, 10) === h.von)) return false;
     }
     // Le nom entre guillemets : égal, ou l'un contient l'autre.
     if (h.name) {

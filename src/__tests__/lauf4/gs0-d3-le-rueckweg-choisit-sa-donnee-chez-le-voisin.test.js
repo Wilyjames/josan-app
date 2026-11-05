@@ -182,45 +182,37 @@ describe("LAUF 4 · GS-0 · D3 ③ le Rückweg qui choisit sa donnée chez le vo
   });
 
   // ----------------------------------------------------------
-  it("④ Vertrag.anlegen → beenden : l'entrée part EN BLOC là où la porte déclare quatre positions", async () => {
+  it("④ RÉPARÉ (05.11.2026, K2) : Vertrag.anlegen → beenden, l'entrée part AUX POSITIONS de la signature", async () => {
     await parc(H2); await vertraege();
     const { b } = await bauen("unterkunftVertragRepository.beenden", RECETTE_BEENDEN);
-    expect(b.modus).toBe("objet");                    // le lecteur de signature a décliné
-    expect(b.args.length).toBe(1);
-    expect(typeof b.args[0]).toBe("object");
-    // l'identifiant, lui, était JUSTE : le dernier contrat, celui que l'aller a posé
-    expect(b.args[0].id).toBe("gs0-v-3");
-    // et la porte reçoit cet objet à la place de son `id`
-    expect(await refus(unterkunftVertragRepository.beenden.bind(unterkunftVertragRepository), b.args))
-      .toBe("Vertrag nicht gefunden.");
+    expect(b.modus).toBe("signature");                 // le lecteur de signature tranche
+    expect(b.args[0]).toBe("gs0-v-3");                 // l'identifiant, à SA place
+    expect(b.args[1]).toBe(RECETTE_BEENDEN.bis);
+    expect(b.args.length).toBe(5);                     // la clef de l'émetteur, cinquième place
   });
 
   // ----------------------------------------------------------
-  it("⑤ la cause est le lecteur de signature devant DEUX portes sœurs homonymes d'arités différentes", async () => {
+  it("⑤ le remède : deux déclarations homonymes dont l'une est PRÉFIXE de l'autre se lisent par la plus longue", async () => {
     const { tor } = await bauen("unterkunftVertragRepository.beenden", RECETTE_BEENDEN);
-    // ① l'enveloppe sérialisée de la maison ne nomme pas ses paramètres
+    // ① l'enveloppe sérialisée de la maison ne nomme toujours pas ses paramètres
     expect(parameterNamen(tor.objekt[tor.methode])).toBe(null);
-    // ② et la déclaration du fichier ne tranche pas : deux `beenden`, deux arités
-    expect(namenAusDeklaration(DATEI, "beenden")).toBe(null);
-    // le témoin, à côté : une porte déclarée UNE fois se lit très bien
+    // ② la déclaration du fichier tranche : `(id, bis, akteur, grund)` est préfixe de
+    //    `(id, bis, akteur, grund, clientRequestId)` — un argument de plus est ignoré
+    //    par la plus courte, aucun n'y change de place
+    expect(namenAusDeklaration(DATEI, "beenden")).toEqual(["id", "bis", "akteur", "grund", "clientRequestId"]);
     expect(namenAusDeklaration(DATEI, "freigeben")).toEqual(["id", "belegungId", "bis", "akteur"]);
-    // et la cinquième position est bien la clef que le groupe ① a posée
     const src = (await import("node:fs")).readFileSync(DATEI, "utf8");
     expect(src).toContain("async beenden(id, bis, akteur, grund, clientRequestId = null)");
     expect(src).toContain("async beenden(id, bis, akteur, grund)");
   });
 
   // ----------------------------------------------------------
-  it("⑥ la porte et la garde sont justes : aux POSITIONS que la signature déclare, le contrat se clôt", async () => {
+  it("⑥ la porte et la garde sont justes : l'appel construit par le banc clôt le contrat", async () => {
     await parc(H2); await vertraege();
     const { b } = await bauen("unterkunftVertragRepository.beenden", RECETTE_BEENDEN);
-    const e = b.args[0];
-    // mêmes valeurs, rangées aux quatre positions de `beenden(id, bis, akteur, grund)`
-    await unterkunftVertragRepository.beenden(e.id, e.bis, e.akteur, e.grund);
+    await unterkunftVertragRepository.beenden(...b.args);
     const v = (await unterkunftVertragRepository.liste()).find((x) => x.id === "gs0-v-3");
     expect(v.status).toBe("Beendet");
     expect(v.beendetVorherBis).toBe("2026-11-30");
-    // et la cinquième position, la garde, reste disponible sans rien exiger
-    expect(typeof unterkunftVertragRepository.beenden).toBe("function");
   });
 });

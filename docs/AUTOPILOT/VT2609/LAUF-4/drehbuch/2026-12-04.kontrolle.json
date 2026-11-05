@@ -23347,7 +23347,7 @@
    "tor": "unterkunftVertragRepository.stornieren",
    "torOrt": "src/modules/unterkunft/repository.js:1575",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
+    "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-17>",
     "grund": "LAUF 4, essai : Baustelle verschoben, Wohnung nicht bezogen",
     "akteur": "Rita Falk",
     "basis": {

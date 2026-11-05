@@ -2509,6 +2509,10 @@
     "praefix": "verwaltung.dokumentregel."
    },
    "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/legacy/App.jsx:19210 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel."
+  },
+  "entscheidungen": {
+   "proposition": "resolu",
+   "motif": "05.11.2026 (gate-sweep) : ce nom n'est pas une ancre à poser, c'est l'ID DE LA VUE « Entscheidungen » de la Leitung (src/legacy/App.jsx:3440, menu SMART ; rendue par GfCockpit, App.jsx:6101). Les fiches koordinationRepository.entscheidung* la nomment en `ansicht` : le geste se lit sur cette vue, que l'app pose déjà."
   }
  },
  "ce_qui_reste": {
@@ -2520,17 +2524,17 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-11-05T11:24:40.523Z",
- "gesten": 7508,
+ "erzeugtAm": "2026-11-05T11:49:30.666Z",
+ "gesten": 7512,
  "releve": 3452,
- "noms": 86,
- "citations": 776,
+ "noms": 87,
+ "citations": 784,
  "parProposition": {
-  "resolu": 49,
+  "resolu": 50,
   "ancre-a-poser": 37
  },
  "citationsParProposition": {
-  "resolu": 438,
+  "resolu": 446,
   "ancre-a-poser": 338
  },
  "zeilen": [
@@ -11265,6 +11269,205 @@
      "par": "relevé"
     }
    ]
+  },
+  {
+   "nom": "entscheidungen",
+   "n": 8,
+   "lots": [
+    "kontrolle"
+   ],
+   "valeurs": [],
+   "zustands": [],
+   "estFiche": false,
+   "fiche": null,
+   "ecrans": [
+    {
+     "schirm": "entscheidungen",
+     "n": 8,
+     "ohneOrt": 8,
+     "art": "sicht",
+     "id": "entscheidungen",
+     "wurzeln": [
+      "src/modules/koordination/components/GfCockpit.jsx"
+     ],
+     "fichiers": [
+      "src/modules/koordination/components/GfCockpit.jsx",
+      "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/components/DatumFeld.jsx",
+      "src/components/Kompass.jsx",
+      "src/modules/koordination/components/EntscheidungsSicht.jsx",
+      "src/modules/koordination/components/BerichtLeser.jsx",
+      "src/modules/koordination/components/BerichtChips.jsx",
+      "src/modules/koordination/components/Entscheidungsfeld.jsx",
+      "src/modules/gemeinsam/LinienIcon.jsx",
+      "src/modules/kraftstoff/components/DateiLink.jsx",
+      "src/components/DateiVorschau.jsx",
+      "src/components/PdfSeiten.jsx"
+     ],
+     "ancres": [
+      "-luecke@src/modules/koordination/components/BerichtLeser.jsx:126[ausdruck]",
+      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
+      "bericht-leser-accuse@src/modules/koordination/components/BerichtLeser.jsx:576",
+      "bericht-leser-anlage-entfernen@src/modules/koordination/components/BerichtLeser.jsx:451",
+      "bericht-leser-anlage-entwurf@src/modules/koordination/components/BerichtLeser.jsx:492",
+      "bericht-leser-anlage-nachgereicht@src/modules/koordination/components/BerichtLeser.jsx:441",
+      "bericht-leser-anlage-neu@src/modules/koordination/components/BerichtLeser.jsx:473",
+      "bericht-leser-anlage-senden@src/modules/koordination/components/BerichtLeser.jsx:506",
+      "bericht-leser-anlage-verwerfen@src/modules/koordination/components/BerichtLeser.jsx:498",
+      "bericht-leser-anlage-waehlen@src/modules/koordination/components/BerichtLeser.jsx:476",
+      "bericht-leser-anlage@src/modules/koordination/components/BerichtLeser.jsx:437",
+      "bericht-leser-anlagen@src/modules/koordination/components/BerichtLeser.jsx:430",
+      "bericht-leser-aufgabe-neu@src/modules/koordination/components/BerichtLeser.jsx:538",
+      "bericht-leser-aufgabe-unbekannt@src/modules/koordination/components/BerichtLeser.jsx:525",
+      "bericht-leser-aufgabe-verweis@src/modules/koordination/components/BerichtLeser.jsx:556",
+      "bericht-leser-aufgabe-wahl@src/modules/koordination/components/BerichtLeser.jsx:544",
+      "bericht-leser-aufgabe-zeile@src/modules/koordination/components/BerichtLeser.jsx:532",
+      "bericht-leser-aufgabe@src/modules/koordination/components/BerichtLeser.jsx:521",
+      "bericht-leser-baustelle@src/modules/koordination/components/BerichtLeser.jsx:397",
+      "bericht-leser-bearbeitet@src/modules/koordination/components/BerichtLeser.jsx:374",
+      "bericht-leser-bearbeitung@src/modules/koordination/components/BerichtLeser.jsx:568[prop]",
+      "bericht-leser-befehle@src/modules/koordination/components/BerichtLeser.jsx:584",
+      "bericht-leser-breite@src/modules/koordination/components/BerichtLeser.jsx:601",
+      "bericht-leser-fakten@src/modules/koordination/components/BerichtLeser.jsx:389",
+      "bericht-leser-fehler@src/modules/koordination/components/BerichtLeser.jsx:580",
+      "bericht-leser-gelesen@src/modules/koordination/components/BerichtLeser.jsx:371",
+      "bericht-leser-kennzahlen@src/modules/koordination/components/BerichtLeser.jsx:412",
+      "bericht-leser-kopf@src/modules/koordination/components/BerichtLeser.jsx:364",
+      "bericht-leser-leer@src/modules/koordination/components/BerichtLeser.jsx:209",
+      "bericht-leser-lesehistorie@src/modules/koordination/components/BerichtLeser.jsx:565[prop]",
+      "bericht-leser-schicht@src/modules/koordination/components/BerichtLeser.jsx:400",
+      "bericht-leser-schliessen@src/modules/koordination/components/BerichtLeser.jsx:382",
+      "bericht-leser-status-@src/modules/koordination/components/BerichtLeser.jsx:587[ausdruck]",
+      "bericht-leser-status@src/modules/koordination/components/BerichtLeser.jsx:595",
+      "bericht-leser-text@src/modules/koordination/components/BerichtLeser.jsx:405",
+      "bericht-leser@src/modules/koordination/components/BerichtLeser.jsx:208",
+      "bericht-status@src/modules/koordination/components/BerichtChips.jsx:41",
+      "chefin-bericht-archivieren@src/modules/koordination/components/GfCockpit.jsx:994",
+      "chefin-bericht-lesen@src/modules/koordination/components/GfCockpit.jsx:930",
+      "chefin-bericht-wiederherstellen@src/modules/koordination/components/GfCockpit.jsx:1031",
+      "chefin-digest-ausserhalb@src/modules/koordination/components/GfCockpit.jsx:604[tabelle]",
+      "chefin-digest-zuerst@src/modules/koordination/components/GfCockpit.jsx:555[tabelle]",
+      "datei-vorschau-ersatz@src/components/DateiVorschau.jsx:144",
+      "datei-vorschau-laden@src/components/DateiVorschau.jsx:125",
+      "datei-vorschau-neuer-tab@src/components/DateiVorschau.jsx:121",
+      "datei-vorschau-teilen@src/components/DateiVorschau.jsx:116",
+      "entscheidungen.dossier@src/modules/koordination/components/Entscheidungsfeld.jsx:423",
+      "gf-bericht-leser@src/modules/koordination/components/GfCockpit.jsx:898",
+      "gf.abteilungen@src/modules/koordination/components/GfCockpit.jsx:628",
+      "gf.aufgabe-neu@src/modules/koordination/components/GfCockpit.jsx:390",
+      "gf.aufgabe-zuweisen@src/modules/koordination/components/GfCockpit.jsx:413",
+      "gf.aufgabe@src/modules/koordination/components/GfCockpit.jsx:386",
+      "gf.bericht-lesen@src/modules/koordination/components/GfCockpit.jsx:938",
+      "gf.berichte@src/modules/koordination/components/GfCockpit.jsx:920",
+      "gf.gesamtlage@src/modules/koordination/components/GfCockpit.jsx:507",
+      "gf.ma-dashboard@src/modules/koordination/components/GfCockpit.jsx:683",
+      "kompass-anzahl@src/components/Kompass.jsx:153",
+      "kompass-aufgabe-abgelehnt@src/components/Kompass.jsx:98",
+      "kompass-aufgabe-ablehnen@src/components/Kompass.jsx:119",
+      "kompass-aufgabe-ablehnungen@src/components/Kompass.jsx:102",
+      "kompass-aufgabe-abschluss@src/components/Kompass.jsx:83",
+      "kompass-aufgabe-anzahl@src/components/Kompass.jsx:54",
+      "kompass-aufgabe-frist@src/components/Kompass.jsx:77",
+      "kompass-aufgabe-namen@src/components/Kompass.jsx:65",
+      "kompass-aufgabe-oeffnen@src/components/Kompass.jsx:108",
+      "kompass-aufgabe-verantwortlich@src/components/Kompass.jsx:71",
+      "kompass-aufgabe-vertagen@src/components/Kompass.jsx:114",
+      "kompass-aufgabe-vertagt@src/components/Kompass.jsx:92",
+      "kompass-aufgabe@src/components/Kompass.jsx:48",
+      "kompass-aufschuebe-stumm@src/components/Kompass.jsx:212",
+      "kompass-gfcockpit@src/modules/koordination/components/GfCockpit.jsx:500",
+      "kompass-leer@src/components/Kompass.jsx:180",
+      "kompass-liste@src/components/Kompass.jsx:175",
+      "kompass-luecken-frist@src/components/Kompass.jsx:167",
+      "kompass-luecken-verantwortlich@src/components/Kompass.jsx:162",
+      "kompass-luecken@src/components/Kompass.jsx:160",
+      "kompass-ohne-abschluss@src/components/Kompass.jsx:85[prop]",
+      "kompass-ohne-frist@src/components/Kompass.jsx:79[prop]",
+      "kompass-ohne-verantwortlichen@src/components/Kompass.jsx:73[prop]",
+      "kompass-stumm-punkt@src/components/Kompass.jsx:204",
+      "kompass-stumm@src/components/Kompass.jsx:201",
+      "kompass-ungelesen@src/components/Kompass.jsx:139",
+      "kompass-vertagt-box@src/components/Kompass.jsx:186",
+      "kompass@src/components/Kompass.jsx:137",
+      "koordination.gf.geld-nicht-gemessen@src/modules/koordination/components/GfCockpit.jsx:514",
+      "koordination.koordination.bericht-loeschen@src/modules/koordination/components/GfCockpit.jsx:995",
+      "pdf-seiten-fehler@src/components/PdfSeiten.jsx:45",
+      "pdf-seiten-laedt@src/components/PdfSeiten.jsx:44",
+      "pdf-seiten@src/components/PdfSeiten.jsx:47"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "geste": "2026-11-28|material|ohne-grund|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "geste": "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "geste": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "mitarbeiter",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "geste": "2026-11-28|material|ohne-r0|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "geste": "2026-12-04|material|ohne-m2|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-12-04",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tag": "2026-12-08",
+     "lot": "kontrolle",
+     "profil": "teamleiter",
+     "schirm": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
+   "proposition": "resolu",
+   "motif": "05.11.2026 (gate-sweep) : ce nom n'est pas une ancre à poser, c'est l'ID DE LA VUE « Entscheidungen » de la Leitung (src/legacy/App.jsx:3440, menu SMART ; rendue par GfCockpit, App.jsx:6101). Les fiches koordinationRepository.entscheidung* la nomment en `ansicht` : le geste se lit sur cette vue, que l'app pose déjà.",
+   "sansEcran": 8,
+   "surEcranReel": 0,
+   "preuveVerifiee": []
   },
   {
    "nom": "fg-problem-melden-vorschlaege",

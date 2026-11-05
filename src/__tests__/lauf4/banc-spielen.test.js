@@ -2490,13 +2490,15 @@ describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", (
         drole: "master", maId: null } };
   };
 
-  it("⑤ DEUX DÉCLARATIONS QUI NE S'ACCORDENT PAS ⇒ null, et le repli par objet reste", async () => {
+  it("⑤ DEUX DÉCLARATIONS QUI NE S'ACCORDENT PAS ⇒ null (sauf préfixe), et le repli par objet reste", async () => {
     const { namenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     // Les deux cas sont RÉELS, et ce sont les deux sortes de désaccord.
     // Un nombre de places différent : `senden(konvId, msg)` et
-    // `senden(konvId, msg, optionen)` cohabitent dans le même fichier. Deviner,
-    // c'est appeler une porte à trois places avec deux arguments.
-    expect(namenAusDeklaration("src/modules/chat/repository.js", "senden")).toBeNull();
+    // `senden(konvId, msg, optionen)` cohabitent dans le même fichier.
+    // 05.11.2026 : l'une est PRÉFIXE de l'autre, la plus longue sert les deux (un
+    // argument de plus est ignoré par la plus courte, aucun ne change de place) ;
+    // si le geste ne nomme pas `optionen`, le repli par objet reste (clause ⑥).
+    expect(namenAusDeklaration("src/modules/chat/repository.js", "senden")).toEqual(["konvId", "msg", "optionen"]);
     // Des NOMS différents : `mitarbeiterEntfernt(mitarbeiterId, akteur)` et
     // `(maId, akteur)`. Deviner, c'est chercher dans le geste une clef que la
     // porte retenue ne porte pas — et donc remplir la place avec autre chose.
