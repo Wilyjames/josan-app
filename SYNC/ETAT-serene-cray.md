@@ -26,9 +26,9 @@
   - 6 faux rouges ENOSPC à l'incident disque : passe jetée et rejouée entière, tout vert.
 - 6 EN COURS : les deux épingles déjà rouges sur la prod.
   - **s53 FAIT** : ca26d741d, poussé, pris au train 18 sous 35730fd52 (7/7). Relecture adverse acceptée : 22 mutants rouges.
-  - **d5 : 2e tour en cours.** Le 1er correctif (96ee7c9e5, non poussé) a été REJETÉ : un import dans /* */ comptait comme vrai, et une copie locale en 2e déclarateur ou en déstructuration avec défaut passait. Nouvelle garde par l'arbre syntaxique (liaisons résolues sur l'ImportSpecifier de ../lib/ui-schrift.js), puis relecture adverse. Il entre au train 18 s'il arrive avant le staging, sinon au 19.
-  - **Suivi de s53 en cours** (au-dessus de 28b61cb73) : fermer les trous préexistants relevés par le relecteur, sans rien perdre. Ce sont une copie du gabarit en commentaire, un second bouton addB et du code mort.
-- 7 EN COURS depuis 22:49 : fusion À BLANC d'audit/train18 @ 35730fd52 dans refonte/k3-coque @ 57683a46a, dans un worktree jetable, sans rien pousser.
+  - **d5 : la version de K3 l'emporte** (9d79b9928, garde par l'arbre, accord du coordinateur à 23:13). Elle est en relecture adverse chez moi depuis 23:14, sous deux angles : évasions (R01-R16, A01-A10 et de nouvelles formes) et faux rouges (V01-V06 et des écritures légitimes). Verdict dans « Pour K3 ». Mon 2e tour d5 s'arrête ; d5 arrive par la fusion de la refonte, pas par un train.
+  - **Suivi de s53** (au-dessus de 28b61cb73) : fermer les trous préexistants (copie en commentaire, second bouton addB, code mort). Correctif presque rendu, relecture adverse ensuite.
+- 7 EN COURS : fusion À BLANC d'audit/integration-20261104 @ 3be2e1fb9 (train 18, en staging) dans refonte/k3-coque @ 9d79b9928 (sa tête de 23:14). Deux runs précédents ont été arrêtés quand les têtes ont bougé. Premier relevé posé dans « Pour K3 » : 13 conflits, tous générés, aucun dans le code.
   - Base commune 4fcff129a. Seuls 13 fichiers générés de docs/AUTOPILOT/VT2609/LAUF-4 sont touchés des deux côtés, aucun fichier de code. Résolution prévue : prendre un côté, puis rejouer la chaîne.
   - Le risque est sémantique : les bancs du train qui épinglent App.jsx, contre les 38 lignes que K3 y change.
   - Un agent fera la fusion, les conflits, le commit local, la chaîne et les bancs : Lohn/LN/Verwaltung, ceux que le train touche ou dont il touche l'app, et les 6 adaptés par K3. Deux relecteurs adverses suivront. Verdict dans « Pour K3 ».
