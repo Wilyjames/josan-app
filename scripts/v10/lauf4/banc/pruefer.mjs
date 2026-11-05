@@ -171,6 +171,7 @@ async function kasMessen(k, b2, zweiter) {
       const v = await vorlaufSpielen(k.built); if (v) return v;
       const h = await rufenRoh(k.tor, k.built, { ohneVorlauf: true }); await fileLeeren(); return h; }));
     await fileLeeren();
+    if (!team.stats.falleGezogen.length) team.falleNachholen();
   } finally { await team.aus(); }
   const fin = serverAlsMem(team.server);
   const mesure = { cles: kb.slice(0, 8), piege: team.stats.falleGezogen, kollisionen: team.stats.kollisionen,
@@ -197,6 +198,7 @@ async function kasMessen(k, b2, zweiter) {
   for (const x of pruefKeys) { a.mem[x] = SBA.mem[x]; b.mem[x] = fin[x]; }
   const ab = abweichung(a, b, { mitMeldungen: false });
   if (!ab.keys.length) return { verdict: PASS, motif: `collision ${team.stats.kollisionen ? "détectée, mutation rejouée sur l'état frais" : "absorbée"} : le serveur porte les deux écritures, comme en série`, mesure };
+  if (globalThis.process && process.env.BANC_KAS_DEBUG) { const { writeFileSync } = await import("node:fs"); writeFileSync(process.env.BANC_KAS_DEBUG + "-" + String(k.torName).replace(/\W/g, "_") + ".json", JSON.stringify({ reference: a.mem, conflit: b.mem, vor: Object.fromEntries([...pruefKeys].map((x) => [x, vorMem[x]])), sb: Object.fromEntries([...pruefKeys].map((x) => [x, SB.mem[x]])) }, null, 1)); }
   return { verdict: FAIL, motif: `après la collision, le serveur ne porte pas les deux écritures : ${ab.details.join(" ; ")}`, mesure: { ...mesure, ecart: ab.keys } };
 }
 

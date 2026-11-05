@@ -3034,7 +3034,7 @@ export function beschreibungVon(v) {
 }
 
 /** La liste que la porte tient : son tableau le plus fourni, ou null. */
-async function listeDerTor(tor) {
+async function listeDerTor(tor, feld = null) {
   const o = tor && tor.objekt;
   if (!o) return null;
   for (const m of LESE_METHODEN) {
@@ -3043,6 +3043,21 @@ async function listeDerTor(tor) {
     try { r = await o[m](); } catch { continue; }
     if (Array.isArray(r)) return r;
     if (r && typeof r === "object") {
+      // 05.11.2026 — LA LISTE QUE LE CHAMP NOMME, PAS LA PLUS LONGUE. Une
+      //  porte qui rend plusieurs listes (Kraftstoff : anfragen, transaktionen,
+      //  belege, bewegungen, rueckzahlungen, lohnabzuege, belegverluste) se
+      //  lisait par sa liste la plus longue : `belegId` se cherchait parmi les
+      //  demandes. Le champ (`anfrageId` → `anfragen`, `verlustId` →
+      //  `belegverluste`) choisit sa liste quand elle existe.
+      const stamm = feld && feld !== "id" ? String(feld).replace(/Id$/, "").toLowerCase() : null;
+      if (stamm) {
+        const arr = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
+        const formen = [stamm, stamm + "e", stamm + "en", stamm + "n", stamm + "s"];
+        const genau = arr.filter(([n]) => formen.includes(n));
+        if (genau.length === 1) return genau[0][1];
+        const teil = arr.filter(([n]) => formen.some((f) => n.endsWith(f)) || n.startsWith(stamm));
+        if (teil.length === 1) return teil[0][1];
+      }
       const tableaux = Object.values(r).filter(Array.isArray);
       if (tableaux.length) return tableaux.sort((a, b) => b.length - a.length)[0];
     }
@@ -3277,13 +3292,13 @@ function satzWaehlen(liste, phrase, feld = "id", karte = null) {
 export async function beschreibungenAufloesen(eingabe, ctx) {
   const e = eingabe || {};
   const aufgeloest = []; const offen = [];
-  let liste = null; let gelesen = false;
+  let liste = null; let gelesen = false; let listeFeld = null;
   let karte = null; let karteGelesen = false;
   const sortie = { ...e };
   for (const [k, v] of Object.entries(e)) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
-    if (!gelesen) { liste = await listeDerTor(ctx && ctx.tor); gelesen = true; }
+    if (!gelesen || (k !== "id" && listeFeld !== k)) { liste = await listeDerTor(ctx && ctx.tor, k); gelesen = true; listeFeld = k; }
     // La carte des maisons ne se lit que si la phrase nomme une clef : une
     // lecture du parc par geste serait payée par tous pour servir 138 d'entre eux.
     if (!karteGelesen && /vt2609-uk-\d/i.test(phrase)) { karte = await hausKarte(); karteGelesen = true; }

@@ -52,13 +52,19 @@ export function teamAn(mem, falle = null) {
   const storage = {
     async get(key) { const z = server.get(key); return z ? { key, value: z.value, version: z.version } : null; },
     async set(key, value, erwartung) {
+      // L'AUTRE ONGLET ÉCRIT TOUT D'UN COUP : à la première écriture d'une de
+      // ses clés, le serveur reçoit TOUTES ses clés (pas seulement celle que
+      // je touche) — sinon ses écritures sur les autres clés n'existeraient
+      // jamais, et le contrôle les dirait perdues à tort.
       if (offen.has(key)) {
-        offen.delete(key);
-        const z0 = server.get(key);
-        const w = falle.wert[key];
-        if (w === undefined) server.delete(key);
-        else server.set(key, { value: JSON.stringify(w), version: (z0 ? z0.version : 0) + 1 });
         stats.falleGezogen.push(key);
+        for (const x of offen) {
+          const z0 = server.get(x);
+          const w = falle.wert[x];
+          if (w === undefined) server.delete(x);
+          else server.set(x, { value: JSON.stringify(w), version: (z0 ? z0.version : 0) + 1 });
+        }
+        offen.clear();
       }
       const z = server.get(key);
       const cur = z ? z.version : null;
@@ -96,6 +102,16 @@ export function teamAn(mem, falle = null) {
   try { spiegelVergessen(); } catch { /* miroir absent */ }
   setDemo(false);
 
+  /** L'autre onglet n'a croisé aucune de mes écritures : il écrit après moi. */
+  function falleNachholen() {
+    for (const x of offen) {
+      const z0 = server.get(x); const w = falle.wert[x];
+      if (w === undefined) server.delete(x);
+      else server.set(x, { value: JSON.stringify(w), version: (z0 ? z0.version : 0) + 1 });
+    }
+    offen.clear();
+  }
+
   async function aus() {
     setDemo(true);
     kontoWerteVergessen();
@@ -108,7 +124,7 @@ export function teamAn(mem, falle = null) {
     for (const k of Object.keys(MEM)) delete MEM[k];
     Object.assign(MEM, alt.mem);
   }
-  return { server, aus, stats };
+  return { server, aus, stats, falleNachholen };
 }
 
 /** L'état du serveur, sous la forme de `MEM` (valeurs relues). */
