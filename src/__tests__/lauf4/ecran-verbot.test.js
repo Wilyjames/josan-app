@@ -256,13 +256,28 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
     const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: torGeschrieben(fil, {}) }, "Keine Berechtigung");
     expect(ui.art).toBe("geklickt-ohne-schreiben");
   });
-  it("26.11 : quand le geste nomme l'écriture de sa porte (eingabe.basis), seule celle-là compte", () => {
+  it("26.11 : quand le geste nomme une écriture SPÉCIFIQUE de sa porte (eingabe.basis), seule celle-là compte", () => {
     const g = { eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } } };
-    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], g)).toBe(false);
     expect(torGeschrieben([{ methode: "PATCH", pfad: "/rest/v1/app_state" }], g)).toBe(true);
-    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kraftstoff_anfrage_einreichen" }], { eingabe: { basis: { art: "rpc", rpc: "kraftstoff_anfrage_einreichen" } } })).toBe(true);
+    const spez = { eingabe: { basis: { art: "rpc", rpc: "kraftstoff_anfrage_einreichen" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kraftstoff_anfrage_einreichen" }], spez)).toBe(true);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], spez)).toBe(false);
     expect(torGeschrieben(null, g)).toBe(undefined);
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], {})).toBe(true);
+  });
+  it("relecture E2 : la basis GÉNÉRIQUE (app_state PATCH) ne cache pas une écriture interdite faite par rpc", () => {
+    // 215/224 essais portent cette basis ; l'app écrit ses clés par rpc
+    // (supabase.js:1036, :829-836, schreibZeile.js:102, kvEigen.js:151,
+    // d6Anmelden.js:98, dokumentKetten.js:47). Une rpc d'écriture = écrite.
+    const g = { eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } } };
+    for (const rpc of ["kv_schreiben", "kv_eintraege_setzen", "app_state_setzen_mit_entfernen", "dokument_setzen", "kv_zeilen_setzen",
+      "app_state_eigen_schreiben", "plan_index_setzen", "dokument_ma_setzen", "dokumente_entfernen", "plan_woche_schreiben"])
+      expect(torGeschrieben([...FOND.map((pfad) => ({ methode: "POST", pfad })), { methode: "POST", pfad: `/rest/v1/rpc/${rpc}` }], g), rpc).toBe(true);
+    // la coque en fond seule reste « rien écrit », basis générique ou non
+    expect(torGeschrieben(FOND.map((pfad) => ({ methode: "POST", pfad })), g)).toBe(false);
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null,
+      geschrieben: torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_eintraege_setzen" }], g) }, "Keine Berechtigung");
+    expect(ui).toMatchObject({ verweigert: false, art: "angenommen" });
   });
   it("26.11 : le tiret long de l'app et le « - » du Drehbuch (règle 4 du plan) se comparent égaux", () => {
     const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen" },

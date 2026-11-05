@@ -344,16 +344,31 @@ export function istLeseAnfrage(x) {
 /** Les écritures de la coque qui ne sont l'acte d'aucun geste (journal du 26.11). */
 export const HINTERGRUND_RPC = Object.freeze(["glocke_zurueckziehen", "verlauf_nutzung", "waechter_uhr_stand"]);
 
+/** Relecture E2 : les tables REST qui ne nomment PAS une porte. `app_state`
+ *  est le magasin de clés de toute l'app (215 des 224 essais à basis du 26.11
+ *  la portent), et l'app y écrit surtout par rpc : kv_eintraege_setzen
+ *  (supabase.js:1036), app_state_setzen_mit_entfernen et dokument_setzen
+ *  (supabase.js:829-836), kv_zeilen_setzen (schreibZeile.js:102),
+ *  app_state_eigen_schreiben (kvEigen.js:151), plan_index_setzen
+ *  (d6Anmelden.js:98), dokument_ma_setzen (dokumentKetten.js:47)… Le fil ne
+ *  porte pas le corps des requêtes : on ne peut pas filtrer sur la clé. */
+export const GENERISCHE_BASIS_TABELLEN = Object.freeze(["app_state"]);
+
 /**
- * Le clic a-t-il écrit ? Quand le geste nomme l'écriture de sa porte
- * (`eingabe.basis` : la table REST ou la rpc), SEULE celle-là compte : c'est
- * la question que pose l'essai. Sinon, toute requête qui n'est pas une
- * lecture (`istLeseAnfrage`). `fil` non mesuré : undefined.
+ * Le clic a-t-il écrit ? Quand le geste nomme une écriture SPÉCIFIQUE de sa
+ * porte (`eingabe.basis` : une rpc, ou une table REST qui n'est pas le magasin
+ * générique), SEULE celle-là compte : c'est la question que pose l'essai.
+ * Sinon — pas de basis, ou la basis générique `app_state` —, toute requête
+ * qui n'est ni une lecture ni la coque en fond (`istLeseAnfrage`,
+ * `HINTERGRUND_RPC`) : dans le doute, l'écriture compte, sans quoi une
+ * écriture interdite par rpc passait pour « geklickt-ohne-schreiben » au lieu
+ * d'un FAIL de classe B. `fil` non mesuré : undefined.
  */
 export function torGeschrieben(fil, g) {
   if (!Array.isArray(fil)) return undefined;
   const b = g && g.eingabe && g.eingabe.basis;
-  const ziel = b && b.art === "rest" && b.tabelle ? `/rest/v1/${b.tabelle}` : b && b.art === "rpc" && b.rpc ? `/rest/v1/rpc/${b.rpc}` : null;
+  const spezifisch = b && ((b.art === "rpc" && b.rpc) || (b.art === "rest" && b.tabelle && !GENERISCHE_BASIS_TABELLEN.includes(String(b.tabelle))));
+  const ziel = !spezifisch ? null : b.art === "rpc" ? `/rest/v1/rpc/${b.rpc}` : `/rest/v1/${b.tabelle}`;
   if (ziel) return fil.some((x) => { const p = String((x && x.pfad) || "").split("?")[0]; return p === ziel && String(x.methode || "POST").toUpperCase() !== "GET"; });
   return fil.some((x) => !istLeseAnfrage(x));
 }
