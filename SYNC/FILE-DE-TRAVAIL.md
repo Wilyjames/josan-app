@@ -28,3 +28,15 @@ Règles permanentes : pas de main, pas de PR, pas de force-push, pas de git stas
 
 ## coordinateur
 - Trains (18 puis 19), synchro de 5 min, répartition de chaque rouge de la suite complète, staging/prod, SYNC.
+
+## Suite COMPLÈTE sur audit/train18 (05.11, 22:10 Berlin) : 4375 fichiers, 50119 tests, 8 fichiers / 10 tests rouges — TOUS attribués
+| rouge | déjà rouge en prod ? | propriétaire |
+|---|---|---|
+| m4-rejeu-des-presumes ×2 | non (train) | gate-sweep (épingle m4, graine) |
+| gs0-d1 ⑤ ×2, gs0-d2 ③ | non (train) | gate-sweep (a64f12fc4/88529a6ca) |
+| sceaux-morts ② | non (train) | gate-sweep (3f64215bd) |
+| waechter-bank ① | oui | gate-sweep (5f41fe653) |
+| ancres-imports ② | oui | gate-sweep (aa94200ca) |
+| s53 ③ (bouton addB) | oui | serene, tâche 6 |
+| d5-menue-kette (import lokalesMenue) | oui | serene, tâche 6 |
+Objectif du train 18 : 0 rouge.
