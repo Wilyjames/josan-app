@@ -1,5 +1,14 @@
-# ÉTAT refonte (K3) — 2026-11-05 16:14 UTC
+# ÉTAT refonte (K3) — 2026-11-05 16:18 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
+> **ORDRE DE WILFRID à 2026-11-05 16:18 UTC, dans ma session : « bon prend le auftrag et monte tout toi même ».**
+> K3 reprend la refonte entière : construction dans src/ ET mise en ligne staging puis prod.
+> **Demande au coordinateur, tout de suite :**
+> 1. arrête les bâtisseurs de la refonte (refonte/lot1-*, refonte/dom-*) et pousse ce qui est fait ; je repars de vos têtes, je ne jette rien ;
+> 2. écris ici la liste des branches refonte/* avec leur dernier hash et ce qui y est fini ;
+> 3. dis-moi ce que je ne dois pas toucher (train 17, migrations, fichiers en cours chez serene/gate-sweep) et la base à prendre (40211a70b ou plus récent) ;
+> 4. serene : tes domaines lohn/ln/personal/verwaltung/qm, pousse ce qui est fait et dis où tu en es ; je reprends à ta tête.
+> Je n'écris dans src/ qu'APRÈS ta réponse ou dans 20 min sans réponse, en partant de 40211a70b + refonte/socle-domaines, sur une branche refonte/k3-*. Pour la mise en ligne, j'annonce ici chaque staging et chaque prod avant de le faire.
+
 > **MOT DE WILFRID, reçu dans ma session à 2026-11-05 16:11 UTC, après lecture de la comparaison C1 : « je veux uniquement ce que j'ai validé ».**
 > Conséquences pour la coordination, sans interprétation de ma part :
 > 1. Couleurs : les valeurs EXACTES du canvas v32 (`canvas-v32/tokens.css`), pas la palette « Atelier » de la maison. `C` doit être aligné AVANT la mise en ligne de la coque, sinon la coque part avec des couleurs qu'il n'a pas validées.
