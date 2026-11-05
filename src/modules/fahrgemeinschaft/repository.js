@@ -589,7 +589,7 @@ import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffe
 export const FAHRG_VORSCHLAG_KEY = "state:fahrgemeinschaft_vorschlaege";
 export const FAHRGN_KEY = "state:fahrgemeinschaften";
 export const FAHRG_REGELN_KEY = "state:fahrgemeinschaft_regeln";
-export const FAHRG_PROBLEM_KEY = "state:fahrgemeinschaft_probleme";
+export const FAHRG_PROBLEM_KEY = "state:fahrgemeinschaft_probleme"; export const FG_PROBLEM_TYPEN = Object.freeze(["sonstiges", "adresse_pruefen", "passagier_offen", "fahrer_ausgefallen", "fahrzeug_problem"]);   // 05.11.2026 · G6-013 (E9) : die geschlossene Liste der Problem-Arten — alle Schreiber (logic.js#fgAktualitaet, FgVorschlaege, Storno, Passagier, App.jsx « Problem melden ») ; ein CHECK auf fahrgemeinschaft_probleme.typ liest dieselbe Liste
 
 /** Notification best-effort — un échec de cloche ne fait jamais échouer
  *  l'acte métier. */
@@ -1583,7 +1583,7 @@ const _probleme = {
   },
 
   async melden({ fgId = null, typ = "sonstiges", text }, akteur, { still = false } = {}) {
-    if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
+    if (!clean(text)) throw new Error("Beschreibung ist Pflicht."); if (!FG_PROBLEM_TYPEN.includes(typ)) throw new Error("Unbekannte Problem-Art.");   // G6-013 (E9) : eine Art außerhalb der Liste wird nicht gespeichert
     const alt = await _probleme.liste();
     // le même problème OUVERT ne s'empile pas — il attend sa décision.
     const schon = alt.find((x) => x.status === "offen" && x.typ === typ
