@@ -46,6 +46,13 @@ Sur Lohn/LN (et sur tout ce que la coordination a construit) :
 - les TAILLES ont été ramenées à l'échelle de la maison (--fs-*, commit 7842acfcf, imposé par le banc design.schrift-einheitlich), au lieu des px des planches.
 Wilfrid exige « seulement ce que j'ai validé ». Il faut donc soit aligner C (et le sombre) sur la palette du canvas, soit revenir aux px des planches en adaptant le banc, avec son accord. Rien de Lohn/LN ne part en ligne avant que ce point soit réglé.
 
+## 3 quater. Domaines de serene arrêtés (17:20 Berlin)
+À prendre par cherry-pick, un hash après l'autre, et JAMAIS la tête de claude/serene-cray-0ys45e (elle porte des commits produit) :
+- **Personal 51-57**, NON vérifiés : 53ffc0fd1 34be57acb 31ec27029 0f35e2fee 9537eb16d 4f31beb8a cd41c0e26 (7 écrans). Ils créent src/styles/refonte/personal.js (REFONTE_PERSONAL_CSS) ; en cas de conflit add/add avec le fichier vide du socle, garder le leur.
+- **Verwaltung 70-74**, EN COURS à l'arrêt, NON vérifié : 0da0cce40.
+- QM : pas commencé. Lohn/LN : inchangés (= refonte/dom-lohn-ln @ bf52e74c8).
+- **Décision de Wilfrid (réponse « 1 » à serene)** : les tailles se font en **px EXACTS des planches**, au moins pour ces 5 domaines (Lohn, LN, Personal, Verwaltung, QM). Il n'a rien dit sur le banc design.schrift-einheitlich : à lui demander avant de l'adapter.
+
 ## 4. Règles qui restent en vigueur (le propriétaire : « fais attention au serveur, migration, ligne, domaine par domaine »)
 - ASPECT SEULEMENT : rien côté serveur, aucune migration, aucune écriture en base, aucun droit, aucune logique, aucun texte changé, aucune ancre retirée ou renommée (data-anker, id, classes lues par les bancs, le tutoriel, gate-sweep, la chaîne LAUF 4). On AJOUTE des classes.
 - Fichiers à compte de lignes fixe (remplacement sur place seulement) : App.jsx 22520, styles.js 21440, roles.js 1901, qualitaet.js 178, MaDokument 514, DokumentAnsicht 1824, verwaltung/logic.js 1473, LohnBereich 2807, NachweisTab 644, nachweis.js 1373, BueroTab 1044, MaterialVerfolgung 1772, MaterialAktionSheet 388, lib/lohn.js 1441, fahrgemeinschaft/repository.js 1845.
