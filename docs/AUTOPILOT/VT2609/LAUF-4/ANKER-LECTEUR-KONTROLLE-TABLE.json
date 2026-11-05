@@ -2795,6 +2795,18 @@
     "quoi": "le geste « nachfassen » d'une demande ouverte, sur la ligne que le QM lit dans sa vue d'ensemble (QM-Übersicht)"
    },
    "vocabulaire": "fiche"
+  },
+  "dispoteam.zuruecknehmen.dm-lauf4-01": {
+   "proposition": "resolu",
+   "anker": [
+    "dispoteam.zuruecknehmen.dm-lauf4-01"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"dispoteam.zuruecknehmen.\" + m.id}` (src/modules/dispoteam/components/DispoTeamPanel.jsx:71), le bouton « Zurücknehmen » pose le 05.11.2026 sous chaque bulle de l'ABSENDER (porte dispoNachrichtenRepository.zuruecknehmen, decision du proprietaire). LA PREUVE EST LA VARIABLE, LUE : `m.id`, l'id du message, pose par l'ecran a l'envoi (neueId) — le geste du Drehbuch envoie `dm-lauf4-01` puis le retire, donc l'app rend exactement `dispoteam.zuruecknehmen.dm-lauf4-01`. Pas une regle de prefixe : le nom est lu sur la ligne qui le construit.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/dispoteam/components/DispoTeamPanel.jsx:71",
+    "praefix": "dispoteam.zuruecknehmen."
+   }
   }
  },
  "ce_qui_reste": {
@@ -2806,17 +2818,17 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-11-05T02:50:11.412Z",
+ "erzeugtAm": "2026-11-05T03:02:16.789Z",
  "gesten": 7492,
  "releve": 3290,
- "noms": 162,
- "citations": 1395,
+ "noms": 163,
+ "citations": 1402,
  "parProposition": {
-  "resolu": 76,
+  "resolu": 77,
   "ancre-a-poser": 86
  },
  "citationsParProposition": {
-  "resolu": 680,
+  "resolu": 687,
   "ancre-a-poser": 715
  },
  "zeilen": [
@@ -25537,6 +25549,146 @@
    "vocabulaire": "fiche",
    "sansEcran": 0,
    "surEcranReel": 7
+  },
+  {
+   "nom": "dispoteam.zuruecknehmen.dm-lauf4-01",
+   "n": 7,
+   "lots": [
+    "kontrolle"
+   ],
+   "valeurs": [],
+   "zustands": [],
+   "estFiche": false,
+   "fiche": null,
+   "ecrans": [
+    {
+     "schirm": "msgs",
+     "n": 7,
+     "ohneOrt": 0,
+     "art": "sicht",
+     "id": "msgs",
+     "wurzeln": [
+      "src/modules/chat/components/DispoChatFaeden.jsx",
+      "src/modules/chat/components/DispoPosteingang.jsx",
+      "src/legacy/App.jsx#MsgsView",
+      "src/legacy/App.jsx#WeekPicker",
+      "src/legacy/App.jsx#MitteilungenZentrale",
+      "src/modules/chat/components/DispoChatFaeden.jsx",
+      "src/modules/chat/components/DispoPosteingang.jsx",
+      "src/legacy/App.jsx#MsgsView"
+     ],
+     "fichiers": [
+      "src/modules/chat/components/DispoChatFaeden.jsx",
+      "src/modules/chat/components/DispoPosteingang.jsx",
+      "src/legacy/App.jsx",
+      "src/modules/gemeinsam/LinienIcon.jsx",
+      "src/modules/chat/components/ChatAnhang.jsx",
+      "src/components/DateiVorschau.jsx",
+      "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+      "src/modules/mitteilungen/components/MitteilungenChatTeile.jsx",
+      "src/components/PdfSeiten.jsx",
+      "src/components/DatumFeld.jsx",
+      "src/components/LeseFehler.jsx"
+     ],
+     "ancres": [
+      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
+      "datei-vorschau-ersatz@src/components/DateiVorschau.jsx:144",
+      "datei-vorschau-laden@src/components/DateiVorschau.jsx:125",
+      "datei-vorschau-neuer-tab@src/components/DateiVorschau.jsx:121",
+      "datei-vorschau-teilen@src/components/DateiVorschau.jsx:116",
+      "msgs@src/modules/chat/components/DispoChatFaeden.jsx:131",
+      "pdf-seiten-fehler@src/components/PdfSeiten.jsx:45",
+      "pdf-seiten-laedt@src/components/PdfSeiten.jsx:44",
+      "pdf-seiten@src/components/PdfSeiten.jsx:47",
+      "pm-aushang-veroeffentlichen@src/modules/anschlaege/components/SchwarzesBrett.jsx:294",
+      "postfach.fil-archivieren.@src/modules/chat/components/DispoPosteingang.jsx:208[ausdruck]",
+      "postfach.fil-reaktivieren.@src/modules/chat/components/DispoPosteingang.jsx:206[ausdruck]",
+      "postfach.fil.@src/modules/chat/components/DispoPosteingang.jsx:190[ausdruck]",
+      "postfach.ma-wahl@src/modules/chat/components/DispoPosteingang.jsx:171",
+      "postfach.zeige-archiv@src/modules/chat/components/DispoPosteingang.jsx:145",
+      "postfach.zeige-offen@src/modules/chat/components/DispoPosteingang.jsx:142"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "geste": "2026-11-28|einsatzleiter|ohne-grund|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+    },
+    {
+     "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+    },
+    {
+     "geste": "2026-11-28|mitarbeiter|falscher-akteur|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "mitarbeiter",
+     "schirm": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+    },
+    {
+     "geste": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-12-04",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+    },
+    {
+     "geste": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-12-05",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+    }
+   ],
+   "proposition": "resolu",
+   "anker": [
+    "dispoteam.zuruecknehmen.dm-lauf4-01"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"dispoteam.zuruecknehmen.\" + m.id}` (src/modules/dispoteam/components/DispoTeamPanel.jsx:71), le bouton « Zurücknehmen » pose le 05.11.2026 sous chaque bulle de l'ABSENDER (porte dispoNachrichtenRepository.zuruecknehmen, decision du proprietaire). LA PREUVE EST LA VARIABLE, LUE : `m.id`, l'id du message, pose par l'ecran a l'envoi (neueId) — le geste du Drehbuch envoie `dm-lauf4-01` puis le retire, donc l'app rend exactement `dispoteam.zuruecknehmen.dm-lauf4-01`. Pas une regle de prefixe : le nom est lu sur la ligne qui le construit.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/dispoteam/components/DispoTeamPanel.jsx:71",
+    "praefix": "dispoteam.zuruecknehmen."
+   },
+   "sansEcran": 0,
+   "surEcranReel": 7,
+   "preuveVerifiee": [
+    {
+     "anker": "dispoteam.zuruecknehmen.dm-lauf4-01",
+     "quelle": "src/modules/dispoteam/components/DispoTeamPanel.jsx:71",
+     "wie": "construite",
+     "par": "preuve signée (lieu + préfixe), la valeur de la variable lue à la main et dite au motif"
+    }
+   ]
   },
   {
    "nom": "einsatzleiter-durch-alle-bestaetigen",

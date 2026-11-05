@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 52 | 236 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 395 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 163 | 1 402 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 494 | 2 586 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -46,8 +46,8 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 708 |
-| noms distincts | 579 |
+| lignes dans les trois tables | 709 |
+| noms distincts | 580 |
 | dont cités dans plus d’un lot | 113 |
 | **ancres d’app à poser** | **230 noms, 1 833 citations** |
 | dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 832** |
