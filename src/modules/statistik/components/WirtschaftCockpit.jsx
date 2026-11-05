@@ -669,7 +669,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     if (er == null) return;
     try {
       const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, grund,
-        { erreichtKosten: k, erreichtErloes: er });
+        { erreichtKosten: k, erreichtErloes: er, clientRequestId: "r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36) });   // Lot 11 : la clef de CET envoi (un rejeu de la même mesure ne fait pas deux lignes)
       toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
     } catch (err) { toast && toast(err.message, "err"); }
   };
