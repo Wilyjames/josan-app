@@ -333,10 +333,19 @@ export async function gesteSpielen(geste, { tag } = {}) {
     // normalisée, et non parce qu'un lot a corrigé quelque chose, doit SE
     // VOIR : sinon on croira qu'un lot l'a fermée. Même idée que le bloc
     // `herkunft` du comparateur.
+    // 05.11.2026 — « refus introuvable dans la source » N'EST PAS UN MOTIF.
+    //  K4 a écrit ce libellé quand la fiche ne citait pas la phrase du refus.
+    //  Le comparer mot à mot rougissait tout refus réel (51 gestes). Pour un
+    //  essai sans motif, ce qui se juge est que le refus PARLE du motif.
+    if (/^refus introuvable dans la source/.test(String(geste.erwartet.motif || ""))) {
+      if (!/grund|begründ|begruend|motif|reason|warum/i.test(String(ergebnis.motif || "")))
+        return fertig("FAIL", `refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « ${ergebnis.motif} »`, rest);
+    } else {
     const v = motifVergleich(geste.erwartet.motif, ergebnis.motif);
     if (v.normalisiert.length) rest.motifNormalisiert = v.normalisiert;
     if (!v.passt)
       return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
+    }
   }
   const kFehler = kontrollen.filter((x) => x.verdict === "FAIL");
   if (kFehler.length) return fertig("FAIL", `contrôle(s) en échec : ${kFehler.map((x) => `${x.kontrolle} (${x.motif})`).join(" ; ")}`, rest);
