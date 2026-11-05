@@ -159,11 +159,18 @@ function erfuellt(x, k, lesen) {
 }
 
 /** Choisit UN candidat, ou dit pourquoi il ne le peut pas. */
-export function eindeutigWaehlen(kandidaten, { was, darfJuengster = true } = {}) {
+//  `reihenfolge` : les candidats sont dans l'ORDRE D'INSCRIPTION d'un seul
+//  magasin (un tableau auquel la porte ajoute en fin). Quand AUCUN ne porte
+//  d'horodatage, cet ordre dit lequel est le plus récent — c'est le dernier
+//  posé. Une liste recomposée (plusieurs maisons, plusieurs tiroirs) n'a pas
+//  cet ordre : elle passe `reihenfolge: false`.
+export function eindeutigWaehlen(kandidaten, { was, darfJuengster = true, reihenfolge = true } = {}) {
   if (!kandidaten.length) return { leer: true };
   if (kandidaten.length === 1) return { satz: kandidaten[0], wahl: `le seul ${was} qui répond` };
   if (!darfJuengster) return { refus: `le gabarit ne désigne aucun ${was} unique : ${kandidaten.length} répondent, et rien ne dit lequel` };
   const z = kandidaten.map((x) => ({ x, t: zeitVon(x) }));
+  if (reihenfolge && z.every((e) => !e.t))
+    return { satz: kandidaten[kandidaten.length - 1], wahl: `le dernier inscrit au magasin des ${kandidaten.length} ${was}s qui répondent (aucun ne porte d'horodatage : l'ordre d'inscription le dit)` };
   if (z.some((e) => !e.t)) return { refus: `le gabarit ne désigne aucun ${was} unique : ${kandidaten.length} répondent, et l'un d'eux ne porte aucun horodatage` };
   z.sort((a, b) => a.t.localeCompare(b.t));
   const [vor, letzt] = z.slice(-2);
@@ -334,7 +341,8 @@ async function kraftstoffAufloesen(methode, feld, form) {
   kand = kand.filter((x) => erfuellt(x, k, lesen));
   const quelle = `kraftstoffRepository.leitstand() › ${def.sammlung}`;
   const zDit = z ? ` dans l'état où l'écran offre « ${methode} » (${z[1]})` : "";
-  const w = eindeutigWaehlen(kand, { was: def.was, darfJuengster: form.art === "platzhalter" || !!k.geboren || Object.keys(k).length > 0 });
+  const w = eindeutigWaehlen(kand, { was: def.was, darfJuengster: form.art === "platzhalter" || !!k.geboren || Object.keys(k).length > 0,
+    reihenfolge: !["transaktionen", "belege"].includes(def.sammlung) });
   if (w.leer) return { monde: `${quelle} : aucun ${def.was}${zDit} ne répond à « ${form.roh.slice(0, 120)} » (${alle.length} en tout)` };
   if (w.refus) return { refus: `${quelle} : ${w.refus}` };
   return { id: w.satz.id, wahl: `${quelle} : ${w.wahl}${zDit}` };
@@ -579,7 +587,7 @@ async function unterkunftAufloesen(repo, methode, feld, form) {
   const alle = imHaus.flatMap((h) => (h.belegungen || []).map((b) => ({ ...b, _haus: h.name })));
   const kand = alle.filter((b) => erfuellt(b, k, { maIds: (b2) => [b2.maId], datum: (b2) => [b2.von] }));
   const quelle = `unterkunftRepository.liste() › belegungen${k.haus ? ` de ${k.haus}` : ""}`;
-  const w = eindeutigWaehlen(kand, { was: "Belegung", darfJuengster: true });
+  const w = eindeutigWaehlen(kand, { was: "Belegung", darfJuengster: true, reihenfolge: imHaus.length === 1 });
   if (w.leer) return { monde: `${quelle} : aucune Belegung ne répond à « ${form.roh.slice(0, 120)} » (${alle.length} en tout)` };
   if (w.refus) return { refus: `${quelle} : ${w.refus}` };
   return { id: w.satz.id, wahl: `${quelle} : ${w.wahl}` };

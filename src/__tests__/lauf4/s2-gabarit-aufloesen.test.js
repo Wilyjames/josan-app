@@ -60,7 +60,11 @@ describe("② le choix : un seul, le plus récent, ou un refus nommé", () => {
     expect(eindeutigWaehlen([{ id: "a" }], { was: "x" }).satz.id).toBe("a");
     expect(eindeutigWaehlen([{ id: "a", createdAt: "2026-11-26T08:00" }, { id: "b", createdAt: "2026-11-26T09:00" }], { was: "x" }).satz.id).toBe("b");
     expect(eindeutigWaehlen([{ id: "a", createdAt: "2026-11-26T09:00" }, { id: "b", createdAt: "2026-11-26T09:00" }], { was: "x" }).refus).toMatch(/ne désigne aucun x unique/);
-    expect(eindeutigWaehlen([{ id: "a" }, { id: "b" }], { was: "x" }).refus).toMatch(/horodatage/);
+    // sans AUCUN horodatage, l'ordre d'inscription d'un seul magasin dit le dernier posé ;
+    // une liste recomposée (reihenfolge: false) ne le dit pas, et un horodatage manquant parmi d'autres non plus
+    expect(eindeutigWaehlen([{ id: "a" }, { id: "b" }], { was: "x" }).satz.id).toBe("b");
+    expect(eindeutigWaehlen([{ id: "a" }, { id: "b" }], { was: "x", reihenfolge: false }).refus).toMatch(/horodatage/);
+    expect(eindeutigWaehlen([{ id: "a", createdAt: "2026-11-26T08:00" }, { id: "b" }], { was: "x" }).refus).toMatch(/horodatage/);
     expect(eindeutigWaehlen([], { was: "x" }).leer).toBe(true);
   });
 });
