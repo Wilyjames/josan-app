@@ -1,25 +1,40 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 23:40 Berlin
-- branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés : a95712231 et 4b05032b8 (sur 0da0cce40), rejetés au 2e tour et réécrits au 3e.
-- il me reste 4 tâches : 1 (e09, 3e tour), 6 (d5, 2e tour, et suivi de s53), 7 (fusion à blanc, en cours) ; 4 en attente du staging de K3.
+# ÉTAT serene-cray (K2) — 2026-11-06 00:05 Berlin
+- branche : claude/serene-cray-0ys45e @ ca26d741d (poussé ; s53 est au train 18 sous 35730fd52). Rien de neuf poussé depuis.
+  - En local, non poussés : c47a979b6 et 013dc5c21, sur 0da0cce40. Ce sont les commits du 3e tour d'e09, en relecture.
+  - Refs locales de sauvegarde : 37c04f2f8 (suivi s53), 7229f86da (tâche 4), 4822a0644 (tâche 7).
+- Il me reste :
+  - 8, la relecture du staging de K3 (en cours) ;
+  - 1, e09 au 3e tour (correctif rendu, 3 angles à venir) ;
+  - 6, la relecture de 37c04f2f8 (en cours), puis celle du d5 corrigé de K3 dès qu'il le pousse.
+- Les tâches 4 et 7 sont FINIES.
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 22:52 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 00:05 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
 - 1 EN COURS : e09a1ad6e, **3e tour**.
   - Le 2e tour a été REJETÉ par l'angle mutants : deux lecteurs futurs que le banc des lecteurs laisserait verts.
     - E3 : un import() à gabarit du registre, hors recensement.
     - E1 : Object.values passé en rappel ou par alias, dans registerSpalten.js, sur une branche BLOCKED non jouée.
   - Les deux autres angles du 2e tour étaient tombés à l'incident disque. Le script est réparé : un vérificateur mort est relancé une fois, et un tour n'est accepté qu'avec ses 3 angles.
-  - fix:reprise#3 tourne depuis 22:20 dans le dépôt, avec consigne de fermer les CLASSES d'évasion par liste blanche (import() non littéral, Object/Reflect/JSON non épinglés, rest/spread/for…in, sortie de ⑥). Viendront ensuite les 3 angles ; un 4e tour reste possible.
-  - Rien de poussé. Le cherry-pick à blanc sur train18 sera refait sur les nouveaux hash : celui des hash du 2e tour était propre, avec 7 bancs verts.
+  - Correctif du 3e tour rendu à 23:55 Berlin : **c47a979b6** et **013dc5c21**, sur 0da0cce40, locaux.
+    - Il ferme les classes d'évasion par liste blanche : import() non littéral, Object/Reflect/JSON non épinglés, rest/spread/for…in, sortie de ⑥.
+    - Les 3 angles de contre-vérification tournent depuis 00:04 (mutants-a, preuve-b, régression). Un 4e tour reste possible.
+  - Rien de poussé. S'il est accepté : rebase sur ca26d741d, cherry-pick à blanc sur la tête d'intégration, 7 bancs diagnose, push, puis hash pour le train 20.
 - 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349), ACCEPTÉE avec 37 mutants.
   - Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18). La garde négative de F01 est robuste : 11 mutants rouges. F01 lit le code sans les commentaires ; S07 cite s37 sans numéro de ligne. Cherry-pick propre sur 6c1791349.
   - Laissé à dessein : « l.131 », périmé, dans un commentaire d'App.jsx:3635. Partagé avec K3 (GO 21:42, point 4).
 - 3 FINI : vérification en lecture seule de refonte/k3-coque @ 57683a46a (tête inchangée) contre 4fcff129a. Verdict complet dans la section « Pour K3 — vérification de 57683a46a » ci-dessous.
   - Statique : conforme sur les ancres, les comptes, refonte et le serveur ; 2 points à traiter avant le staging ; des ajouts à lister.
   - Bancs : **696/696 fichiers verts**, 9092 tests, 0 échec.
-- 4 PRÉPARÉ, en attente du staging de K3. Chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267).
-  - inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) ».
-  - docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré.
-  - Commit sur la base de K3, dès son annonce de staging.
+- 4 FINI : le tutoriel, sur la base de K3 (1b34eef3e), hors aspect. **7229f86da**, arbre e7506cfb1, livré en patch dans « Pour K3 — tâche 4 » : je ne peux pousser que ma branche, qui n'est pas sur ta base.
+  - scripts/tutorial/inventar.mjs:177 ne recopie plus « en tête du menu ». La phrase est relue à chaque course : l'ordre du DOM vient d'App.jsx, l'ordre affiché de src/styles/refonte/side.js:59 (order:1).
+    Sur 1b34eef3e : « premier bouton du <nav class="side-nav">, juste après le bouton de recherche (menue-suche, App.jsx:5264) ; à l'écran, au bas de la liste, sous les groupes et au-dessus de la surcharge locale (menue-ordnung), par order:1 (src/styles/refonte/side.js:59) ».
+    Sur la prod 6fe37fbd0, sans side.js : « en tête du menu ».
+  - TUTORIAL-INVENTAR.json régénéré (basis 1b34eef3e) : les numéros de ligne et les lecteurs, périmés depuis le 12.10, sont relus avec.
+  - Preuves :
+    - 4 mutants changent la phrase comme attendu ;
+    - témoin stable sur deux courses ;
+    - bancs du tutoriel 5/5, dont lauf4-k16 13/13 ;
+    - chaîne LAUF 4 rejouée sur 7229f86da : rien ne change au fond, horodatages seuls ;
+    - les deux portes à 0.
 - 5 FINI : bancs Lohn/LN sur audit/train18 @ 6c1791349, un fichier par processus. **791 fichiers, 790 verts**, 11177 tests, 4 sautés exprès.
   - Sélection : les 363 fichiers de test de src/modules/lohn et ln, plus 428 fichiers ailleurs dont le code (arbre syntaxique) nomme un fichier lohn/ln, lib/lohn.js, LohnBereich, NachweisTab ou LnZentrale.
   - Seul rouge : lauf4/gs0-d2 ③ (l.137), NEUF au train 18 et à gate-sweep, donc non corrigé ici. Cause prouvée : le cherry-pick 3ea3c2720 (de ed6b179b2) attend la réparation de aa0f6e5f3, absente du train et de la prod. aa0f6e5f3 s'applique proprement sur 6c1791349 et rend le banc vert.
@@ -27,17 +42,232 @@
 - 6 EN COURS : les deux épingles déjà rouges sur la prod.
   - **s53 FAIT** : ca26d741d, poussé, pris au train 18 sous 35730fd52 (7/7). Relecture adverse acceptée : 22 mutants rouges.
   - **d5 : la version de K3 l'emporte** (9d79b9928, accord du coordinateur à 23:13). Sa relecture adverse l'a REJETÉE : elle vérifie « référencée », pas « appelée », et 11 évasions passent. Verdict, mutants et correctif proposé dans « Pour K3 ». Mon 2e tour d5 est arrêté (affdbeec4 en repli local) ; d5 arrive par la fusion de la refonte.
-  - **Suivi de s53** (au-dessus de 28b61cb73) : fermer les trous préexistants (copie en commentaire, second bouton addB, code mort). Correctif presque rendu, relecture adverse ensuite.
-- 7 EN COURS : fusion À BLANC d'audit/integration-20261104 @ 6fe37fbd0 (train 19, en staging) dans refonte/k3-coque @ 9d79b9928. Trois runs précédents ont été arrêtés quand les têtes ont bougé. Premier relevé posé dans « Pour K3 » : 13 conflits, tous générés, aucun dans le code ; App.jsx garde les deux côtés.
-  - Base commune 4fcff129a. Seuls 13 fichiers générés de docs/AUTOPILOT/VT2609/LAUF-4 sont touchés des deux côtés, aucun fichier de code. Résolution prévue : prendre un côté, puis rejouer la chaîne.
-  - Le risque est sémantique : les bancs du train qui épinglent App.jsx, contre les 38 lignes que K3 y change.
-  - Un agent fera la fusion, les conflits, le commit local, la chaîne et les bancs : Lohn/LN/Verwaltung, ceux que le train touche ou dont il touche l'app, et les 6 adaptés par K3. Deux relecteurs adverses suivront. Verdict dans « Pour K3 ».
+  - **Suivi de s53** (au-dessus de 28b61cb73) : fermer les trous préexistants (copie en commentaire, second bouton addB, code mort). Le correctif a été refait à la reprise du workflow (cache perdu quand le d5 en a été retiré) : **37c04f2f8** remplace a62eb81b8. C'est un banc seul, éprouvé par 76 mutants, en relecture adverse. Train 20 s'il est accepté.
+- 7 FINI : la fusion à blanc recoupe celle de K3. Détail dans « Pour K3 — FUSION ».
+  - Ma fusion : 4822a0644 = 9d79b9928 + 6fe37fbd0 en une étape, chaîne rejouée.
+  - Comparée à ta tête 1b34eef3e (deux fusions, deux chaînes) : **le code est identique, diff vide hors docs**. Les 13 tables engendrées ne diffèrent que par l'horodatage et la tête notée dans JOUBAR ; les comptes sont les mêmes.
+  - Ses bancs, arrêtés exprès à 163/1812 (163 verts) : la relecture du staging (8) rejoue les bancs sur 1b34eef3e.
+- 8 EN COURS : relecture adverse du staging de K3 (1b34eef3e, index-DcAJKrTi.js), lancée à 23:52 Berlin. Cinq angles, chacun contre-vérifié s'il trouve quelque chose :
+  - **fusions** : 96e1e742b et d7898f8c3 rejouées à la machine et comparées à l'arbre réel ; rien de perdu des deux côtés ; chaîne au point fixe ; portes ; lignes ; l.4347 ;
+  - **hors-aspect** : chaque hunk du produit hors src/styles/refonte, et le delta jamais relu 57683a46a..9d79b9928 ;
+  - **bancs-adaptés** : les ~22 bancs changés par la refonte, mutants, et ancienne version contre le nouveau produit ;
+  - **bancs-larges** : banc du train, règle des 696, tests des trains 18-19, lecteurs des fichiers changés ; chaque rouge rejoué sur la prod ;
+  - **build-identité** : build local de 6fe37fbd0 et de 1b34eef3e, à comparer à index-Bu1vkcS9.js et index-DcAJKrTi.js et aux octets servis ; démarrage sans console rouge.
+  - Déjà constaté par curl à 22:48 UTC : staging = index-DcAJKrTi.js, prod = index-Bu1vkcS9.js.
 - 7d5c5eec9 (LN-Dossier de gate-sweep) : RETIRÉ par le coordinateur à 22:01, rien à relire.
 
 - incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
+
+## Pour K3 — tâche 4 : le tutoriel, à prendre sur ta branche (commit hors aspect, 00:05 Berlin)
+Commit **7229f86da** sur 1b34eef3e. Il ne touche que scripts/tutorial/inventar.mjs et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json : ni src/, ni l'aspect, ni App.jsx. Je ne peux pousser que claude/serene-cray-0ys45e, qui n'est pas sur ta base ; le voici donc en patch.
+- Prendre : copie le bloc ci-dessous dans un fichier, puis `git am <fichier>` sur 1b34eef3e. L'arbre attendu est **e7506cfb1b25529ccb2254d901f9230563f481b2** (`git rev-parse HEAD^{tree}`) ; patch-id 78aaca10c8e0fad39d5469fb69b125b5f02395fb. Essai fait ici : il s'applique et rend cet arbre.
+- Si ta tête a bougé (d5, train 20) : git am, puis `node scripts/tutorial/inventar.mjs`, puis amende si le JSON change. Seuls basis, erzeugt et des numéros de ligne peuvent bouger.
+- Ce que dit la nouvelle phrase, et ses preuves : voir FILE, point 4. Rien n'est retiré ni renommé : les ancres du tutoriel restent à refaire APRÈS la refonte (décision de Wilfrid).
+
+```
+From 7229f86dafbcc5c4980be560270503c31eda3952 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 5 Nov 2026 23:58:06 +0100
+Subject: [PATCH] =?UTF-8?q?tutoriel=20:=20l'inventaire=20relit=20o=C3=B9?=
+ =?UTF-8?q?=20la=20coque=20de=20la=20refonte=20range=20l'entr=C3=A9e=20?=
+ =?UTF-8?q?=C2=AB=20Tutorial=20=C2=BB=20(DOM,=20clavier,=20=C3=A9cran)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Cause : scripts/tutorial/inventar.mjs:177 écrivait à la main « l'onglet
+« Tutorial » en tête du menu latéral ». Sur refonte/k3-coque (1b34eef3e),
+ce n'est plus vrai à l'écran : src/styles/refonte/side.js:59
+(.side-nav>.tut-tor{order:1}) affiche le Tutorial au bas de la liste, sous
+les groupes, au-dessus de la surcharge locale (order:2, side.js:60). Dans le
+DOM et au clavier, il reste le premier bouton du <nav class="side-nav">,
+juste après le nouveau bouton de recherche menue-suche (App.jsx:5264).
+SYNC/GO.md:25 : « scripts/tutorial/inventar.mjs:177 décrit encore « en tête
+du menu » ».
+
+Ce qui change : la phrase est relue à chaque course, comme le reste de
+l'inventaire (« rien n'est recopié à la main »). tutorialImMenue(app) lit
+l'ordre du DOM dans App.jsx et la règle order dans src/styles/refonte/side.js ;
+sans cette règle (la prod d'avant la refonte), elle redit « en tête du menu ».
+TUTORIAL-INVENTAR.json est régénéré par node scripts/tutorial/inventar.mjs
+(basis 1b34eef3e) : les numéros de ligne et les lecteurs, périmés depuis le
+12.10, sont relus avec.
+
+Preuve : 4 mutants, chacun lu dans le JSON régénéré puis annulé :
+- règle order retirée → « en tête du menu » ;
+- surcharge locale au même rang → la mention menue-ordnung tombe ;
+- un élément avant le Tutorial → « dans le <nav> » ;
+- menue-suche renommée → la mention de la recherche tombe.
+Le témoin est stable sur deux courses (JSON identique). Sur les sources de la
+prod 6fe37fbd0, sans side.js : « en tête du menu ». Bancs du tutoriel 5/5
+verts, dont lauf4-k16-tutorial-integriert 13/13. Hors aspect : ni src/styles
+ni App.jsx ne sont touchés.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg
+---
+ .../VT2609/LAUF-4/TUTORIAL-INVENTAR.json      | 34 +++++++++++++------
+ scripts/tutorial/inventar.mjs                 | 24 ++++++++++++-
+ 2 files changed, 47 insertions(+), 11 deletions(-)
+
+diff --git a/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json b/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json
+index 70962a755..dae6496b7 100644
+--- a/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json
++++ b/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json
+@@ -1,7 +1,7 @@
+ {
+  "_": "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Wilfrid du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
+- "erzeugt": "2026-10-12",
+- "basis": "origin/v2-socle d817a97a1",
++ "erzeugt": "2026-11-05",
++ "basis": "origin/v2-socle 1b34eef3e",
+  "lot": "K16",
+  "signatur": {
+   "lot": "K16",
+@@ -48,30 +48,30 @@
+   "montage": [
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 3211,
++    "zeile": 3237,
+     "was": "l'hôte, à la racine, pour les seize profils"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 3210,
++    "zeile": 3236,
+     "was": "le bandeau du monde d'exercice, à la place de la barre de démonstration"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 3019,
++    "zeile": 3048,
+     "was": "le même bandeau sur les écrans de repli sans session (Wortlaut 357 : chaque écran porte la sortie)"
+    }
+   ],
+   "eingaenge": [
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 5227,
++    "zeile": 5267,
+     "anker": "menue-tutorial",
+-    "wo": "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau"
++    "wo": "l'entrée « Tutorial » du menu latéral de chaque profil du bureau : dans le DOM et au clavier, premier bouton du <nav class=\"side-nav\">, juste après le bouton de recherche (menue-suche, App.jsx:5264) ; à l'écran, au bas de la liste, sous les groupes et au-dessus de la surcharge locale (menue-ordnung), par order:1 (src/styles/refonte/side.js:59)"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 19331,
++    "zeile": 19798,
+     "anker": "ma-tutorial",
+     "wo": "le bouton d'icône 🎓 dans la tête de l'app Mitarbeiter"
+    }
+@@ -93,12 +93,17 @@
+    },
+    {
+     "datei": "src/modules/tutorial/TutorialHost.jsx",
+-    "zeile": 35,
++    "zeile": 49,
+     "satz": "Übungsmodus: Beispieldaten, nichts wird gespeichert."
+    },
+    {
+     "datei": "src/modules/tutorial/TutorialHost.jsx",
+-    "zeile": 106,
++    "zeile": 113,
++    "satz": "Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."
++   },
++   {
++    "datei": "src/modules/tutorial/TutorialHost.jsx",
++    "zeile": 113,
+     "satz": "Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."
+    }
+   ],
+@@ -112,6 +117,8 @@
+    "was": "l'ordre de mission (profil, chapitre, d'où l'on venait), lu après le rechargement",
+    "leserUndSchreiber": [
+     "scripts/tutorial/inventar.mjs",
++    "src/AuthGate.jsx",
++    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
+     "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+     "src/lib/tutorial/welt.js",
+     "src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js",
+@@ -135,7 +142,10 @@
+     "scripts/v10/schirm/proben/m8-k1541-n429-stammdaten-verwaltung.schirm.mjs",
+     "scripts/v10/schirm/proben/m9-k0336-convergence-ecriture-echouee.schirm.mjs",
+     "scripts/v10/schirm/proben/rz-demo-blick.schirm.mjs",
++    "src/AuthGate.jsx",
+     "src/__tests__/agenten-widerlegt-r25-r26-reset.test.js",
++    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
++    "src/__tests__/bugs947/l16/l16-vivants.test.js",
+     "src/__tests__/szenario.27c-globale-demo.test.js",
+     "src/__tests__/v10.be-recettes-310.test.js",
+     "src/legacy/App.jsx",
+@@ -157,6 +167,7 @@
+    "was": "la progression par appareil : { [kapitelId]: { gesehen, zuletzt } } ; à CONSERVER par profil dans la forme intégrée",
+    "leserUndSchreiber": [
+     "scripts/tutorial/inventar.mjs",
++    "src/lib/tutorial/__tests__/lauf4-k16-tutorial-integriert.test.js",
+     "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+     "src/lib/tutorial/lauf.js"
+    ]
+@@ -167,6 +178,9 @@
+    "was": "l'invitation de la première fois, une fois par appareil",
+    "leserUndSchreiber": [
+     "scripts/tutorial/inventar.mjs",
++    "src/AuthGate.jsx",
++    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
++    "src/lib/tutorial/seiten.js",
+     "src/lib/tutorial/welt.js",
+     "src/modules/diagnose/sammler.js"
+    ]
+diff --git a/scripts/tutorial/inventar.mjs b/scripts/tutorial/inventar.mjs
+index feab39bfb..4c93feb0c 100644
+--- a/scripts/tutorial/inventar.mjs
++++ b/scripts/tutorial/inventar.mjs
+@@ -44,6 +44,28 @@ function zeileVon(quelle, muster) {
+   return i < 0 ? null : quelle.slice(0, i).split("\n").length;
+ }
+ 
++/** Où se tient l'entrée « Tutorial » du menu du bureau, relu à chaque course :
++ *  l'ordre du DOM (celui du clavier et des lecteurs d'écran) et l'ordre
++ *  affiché, que la coque de la refonte change par `order`. Sans la règle
++ *  d'ordre (la prod d'avant la refonte), la phrase redit « en tête du menu ». */
++function tutorialImMenue(app) {
++  const tut = app.lastIndexOf("<button", app.indexOf('data-anker="menue-tutorial"'));
++  const nav = app.indexOf('<nav className="side-nav"');
++  const suche = app.indexOf('data-anker="menue-suche"');
++  const davor = nav < 0 || nav > tut ? null : app.slice(app.indexOf(">", nav) + 1, tut).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").trim();
++  const dom = (davor === "" ? "premier bouton du <nav class=\"side-nav\">" : "dans le <nav class=\"side-nav\">")
++    + (suche >= 0 && nav >= 0 && suche < nav ? ", juste après le bouton de recherche (menue-suche, App.jsx:" + zeileVon(app, 'data-anker="menue-suche"') + ")" : "");
++  const datei = "src/styles/refonte/side.js";
++  const seite = fs.existsSync(path.join(WURZEL, datei)) ? lesen(datei) : "";
++  const regel = seite.match(/\.side-nav>\.tut-tor\{order:(\d+)\}/);
++  if (!regel) return "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau : " + dom;
++  const ordnung = seite.match(/\.side-nav>\.side-ordnung[^{]*\{order:(\d+)\}/);
++  return "l'entrée « Tutorial » du menu latéral de chaque profil du bureau : dans le DOM et au clavier, " + dom
++    + " ; à l'écran, au bas de la liste, sous les groupes"
++    + (ordnung && Number(ordnung[1]) > Number(regel[1]) ? " et au-dessus de la surcharge locale (menue-ordnung)" : "")
++    + ", par order:" + regel[1] + " (" + datei + ":" + zeileVon(seite, regel[0]) + ")";
++}
++
+ /** Tous les fichiers de src/ et scripts/ qui portent un des motifs donnés. */
+ function lesern(muster) {
+   const out = new Set();
+@@ -174,7 +196,7 @@ async function main() {
+         { datei: "src/legacy/App.jsx", zeile: zeileVon(app, "tutAuftrag&&demoOn&&!session?<TutorialLeiste"), was: "le même bandeau sur les écrans de repli sans session (Wortlaut 357 : chaque écran porte la sortie)" },
+       ],
+       eingaenge: [
+-        { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="menue-tutorial"'), anker: "menue-tutorial", wo: "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau" },
++        { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="menue-tutorial"'), anker: "menue-tutorial", wo: tutorialImMenue(app) },
+         { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="ma-tutorial"'), anker: "ma-tutorial", wo: "le bouton d'icône 🎓 dans la tête de l'app Mitarbeiter" },
+       ],
+       oeffnungGeraete: "l'invitation de la première fois (TutorialHost, erstesMalHier) : une seule fois par appareil, seulement sur josan-cockpit.de ou ?tutorial=auto",
+-- 
+2.43.0
+
+```
 
 ## Pour K3 — relecture adverse de ton d5-menue-kette (9d79b9928) : REJETÉ, un bloquant (23:40 Berlin)
 Deux relecteurs, chacun en worktree détaché sur 9d79b9928. Chaque mutant est posé dans App.jsx puis annulé ; le fichier est joué seul.
@@ -86,27 +316,15 @@ Une variante plus lâche, « au moins une référence est l'appelé d'un appel �
 6. Les homonymes sans rapport (paramètre, prop, catch) rougissent l.206. C'est un faux rouge annoncé et jugé acceptable, puisque eslint n'active pas no-shadow.
 7. @babel/parser et @babel/traverse ne viennent que par dépendance transitive (eslint-plugin-react-hooks). C'est déjà le cas de n464 et de 6 autres bancs.
 
-## Pour K3 — FUSION d'audit/integration-20261104 @ 6fe37fbd0 (train 19, en staging) dans refonte/k3-coque @ 9d79b9928 (tâche 7, premier relevé 23:21 Berlin)
-Base commune : 4fcff129a. Relevé par `git merge-tree --write-tree 9d79b9928 6fe37fbd0` (arbre fusionné dbe48e6e9).
-- **Conflits : 13 fichiers, tous GÉNÉRÉS par la chaîne LAUF 4.** Ce sont les mêmes que contre 3be2e1fb9, dans docs/AUTOPILOT/VT2609/LAUF-4/ :
-  - ANCRES-PAR-VUE-LAUF-4 ;
-  - ANKER-LECTEUR-K7-, -KONTROLLE- et -V3-, chacun en PREUVES et TABLE ;
-  - JOUBAR-TABELLE, LESEPLAN-P5, LIENS-LAUF-4, LIENS-PLAN, PORTES-TABLES-LAUF-4, PROFIL-TAGE.
-  Aucun conflit de code ni de banc.
-- **Résolution proposée** : prendre un côté sur ces 13 fichiers, puis rejouer la chaîne sur le code fusionné, dans l'ordre :
-  1. echtzeit-karte ;
-  2. leser-anker-poser ;
-  3. liens ;
-  4. liens --plan ;
-  5. wortlaut-abdeckung ;
-  6. kontrollen.
-- **App.jsx, le point sensible** : contrôle ligne à ligne sur l'arbre fusionné.
-  - Le train 19 change 4 lignes : l'import l.427, et lnRecMitInhalt aux lignes 14325, 14619 et 21025 (coquille LN, 72d9f2009/1e9263287).
-  - Tes 35 blocs ne touchent aucune de ces lignes.
-  - Dans la fusion : 22520 lignes, chacun de tes changements présent, chaque lnRecMitInhalt présent (4/4), aucune ligne changée des deux côtés.
-- Les lignes épinglées par les bancs du train (16, 3642, 11141, 13104) sont identiques des deux côtés : s37, S07, F01 et s53 devraient passer au vert chez toi après la fusion.
-- d5-menue-kette : ta version (9d79b9928) est gardée ; le train ne touche pas ce banc. Sa relecture adverse est en cours chez moi.
-- Suite : le relevé complet arrive ici. Il couvrira le commit de fusion local, les comptes, l'union des ancres et les bancs Lohn/LN/Verwaltung, ceux des trains 18-19 et tes bancs adaptés, puis deux relectures adverses.
+## Pour K3 — FUSION du train 19 : ta tête 1b34eef3e recoupée par ma fusion à blanc (tâche 7, FINI 00:05 Berlin)
+- **Ma fusion**, locale et non poussée : 4822a0644 = 9d79b9928 + 6fe37fbd0, en une étape, base commune 4fcff129a.
+  - 13 conflits, tous de contenu (stages 1-2-3, aucun add/add), tous dans des tables ENGENDRÉES de docs/AUTOPILOT/VT2609/LAUF-4 : ANCRES-PAR-VUE, ANKER-LECTEUR-K7/KONTROLLE/V3 (PREUVES et TABLE), JOUBAR-TABELLE, LESEPLAN-P5, LIENS-LAUF-4, LIENS-PLAN, PORTES-TABLES, PROFIL-TAGE.
+  - Côté refonte pris, puis chaîne rejouée ; kontrollen au point fixe en 1 passage ; second passage complet sans changement au fond. Portes 0 et 0.
+- **Comparée à ta tête 1b34eef3e** (tes deux fusions 96e1e742b et d7898f8c3, et tes deux chaînes) :
+  - `git diff 4822a0644 1b34eef3e -- . ':!docs'` est VIDE : même arbre de code ;
+  - dans docs, les 13 tables ne diffèrent que par l'horodatage, sauf JOUBAR, où changent aussi la tête notée (kopf, socle) : mêmes comptes, 4467 gestes jouables sur 7487, 59,7 %.
+- **App.jsx** : 22520 lignes. Tes 39 lignes (35 blocs) et les 4 lnRecMitInhalt du train (427, 14325, 14619, 21025) sont présentes ; aucune ligne n'est changée des deux côtés. Les ancres de src/ sont l'union exacte : les tiennes plus menue-suche, le train n'en ajoute aucune.
+- **Bancs sur 4822a0644** : 163 fichiers joués, 163 verts, puis arrêt voulu. Le reste est rejoué sur 1b34eef3e par la relecture de ton staging.
 
 ## Pour K3 — vérification de 57683a46a (lecture seule, contre la prod 4fcff129a)
 Ascendance : 4fcff129a est ancêtre de 57683a46a, avec 73 commits dont 19 fusions.
