@@ -4,6 +4,7 @@ import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
+import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres de la Diagnose servis sans les champs que l'app ne lit jamais (build seulement)
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
@@ -31,7 +32,7 @@ const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cssKommentarePlugin()].concat(PLAN.plugin, assetGrenze(MAX_ASSETS)),
+  plugins: [react(), cssKommentarePlugin()].concat(registerProjektionPlugin(), PLAN.plugin, assetGrenze(MAX_ASSETS)),
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
