@@ -74,7 +74,7 @@ export const REFONTE_KOORDINATION_CSS = `
 .ko-schirm .koo-betraege .lbl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;
  text-transform:uppercase;color:var(--tx-muted)}
 .ko-schirm .koo-betraege b{font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.025em;
- line-height:1.05;color:var(--tinte);overflow-wrap:anywhere}
+ line-height:1.05;color:var(--tinte);overflow-wrap:break-word}
 .ko-schirm .koo-zahl.neg,.ko-schirm .koo-neg{color:var(--st-gefahr)}
 .ko-schirm .koo-zahl.pos{color:var(--st-ok)}
 .ko-schirm .koo-wartet{color:var(--st-warn)}

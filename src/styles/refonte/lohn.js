@@ -131,7 +131,7 @@ ${k(".dayname")}{background:var(--grund);font-size:var(--fs-3xs);font-weight:600
 ${k(".dayblk>.drow")}{padding:10px 12px;border-bottom:1px solid var(--linie-weich);gap:12px;font-size:var(--fs-sm);align-items:center;flex-wrap:wrap}
 ${k(".dayblk>.drow:last-child")}{border-bottom:0}
 ${k(".dayblk>.drow:hover")}{background:var(--akzent-weich)}
-${k(".dayblk>.drow .fns")}{font-size:var(--fs-xs);color:var(--tx-muted);min-width:0;overflow-wrap:anywhere}
+${k(".dayblk>.drow .fns")}{font-size:var(--fs-xs);color:var(--tx-muted);min-width:0;overflow-wrap:break-word}
 ${k(".dayblk>.drow .linkbtn")}{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border:1px solid var(--linie-stark);border-radius:8px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
 ${k(".dayblk>.drow .edp-del")}{min-width:28px;min-height:28px;border-radius:8px;color:var(--st-gefahr)}
 ${k(".dayblk>.drow .edp-del:hover")}{background:var(--st-gefahr-fl)}

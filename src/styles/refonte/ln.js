@@ -24,7 +24,7 @@ ${S26}:hover,${S27}:hover{box-shadow:none}
 ${S26}>.sec-h,${S27}>.sec-h{background:transparent;border:0;box-shadow:none;padding:0;min-height:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 ${S26}>.sec-h::after,${S27}>.sec-h::after{content:none;display:none}
 ${S26}>.sec-h>.sec-n,${S27}>.sec-h>.sec-n{padding:0;margin:0;background:transparent;color:var(--akzent-tx);font-size:var(--fs-md);font-weight:700;min-width:0;width:auto;height:auto;flex:0 0 auto}
-${S26}>.sec-h>.sec-t,${S27}>.sec-h>.sec-t{padding:0;margin:0;font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tinte);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;min-width:0;flex:1 1 0}
+${S26}>.sec-h>.sec-t,${S27}>.sec-h>.sec-t{padding:0;margin:0;font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tinte);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;min-width:0;flex:1 1 0}
 ${S26}>.sec-sub,${S27}>.sec-sub{padding:4px 0 0;margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tx-muted);max-width:110ch}
 ${S26}>.sec-b,${S27}>.sec-b{padding:16px 0 0;background:transparent}
 
@@ -55,7 +55,7 @@ ${Z}>.rf-ln-zeile.ln-card{border-radius:0;border:1px solid var(--linie);border-t
 ${Z}>.rf-ln-zeile.ln-card:hover{background:var(--flaeche-tief)}
 ${Z}>.rf-ln-zeile.ln-card:last-of-type{border-radius:0 0 20px 20px;border-bottom-color:var(--linie);box-shadow:inset 1px 0 0 var(--linie),${SH_KARTE}}
 ${Z}>.rf-ln-zeile .ln-card-t{font-size:var(--fs-md);font-weight:650;color:var(--tinte);letter-spacing:-.005em}
-${Z}>.rf-ln-zeile .ln-card-tag{white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:var(--fs-sm);font-weight:400;color:var(--tx-body);letter-spacing:0;text-transform:none}
+${Z}>.rf-ln-zeile .ln-card-tag{white-space:normal;overflow-wrap:break-word;min-width:0;font-size:var(--fs-sm);font-weight:400;color:var(--tx-body);letter-spacing:0;text-transform:none}
 ${Z}>.rf-ln-zeile .rf-ln-kunde{font-style:normal;font-size:var(--fs-sm);color:var(--tx-muted)}
 ${Z}>.rf-ln-zeile .rf-ln-ma{font-size:var(--fs-md);color:var(--tx-body)}
 ${Z}>.rf-ln-zeile .rf-ln-ma .ln-sakra{font-weight:500;color:var(--tinte)}

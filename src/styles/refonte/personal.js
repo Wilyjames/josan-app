@@ -76,7 +76,7 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-urlaub .ln-panel-t{font-size:var(--fs-md);font-weight:700;color:var(--tinte)}
 .rf-personal-urlaub .ln-panel .kf-item{background:transparent;box-shadow:none;border-style:solid;border-color:var(--linie-weich);border-width:1px 0 0 3px;border-radius:0;padding:12px 10px 12px 14px}
 .rf-personal-urlaub .ln-panel .kf-item:has(.kf-chip.orange){background:var(--akzent-weich)}
-.rf-personal-urlaub .kf-item-z{min-width:0;overflow-wrap:anywhere}
+.rf-personal-urlaub .kf-item-z{min-width:0;overflow-wrap:break-word}
 .rf-personal-urlaub .tbl td.b{font-weight:600;color:var(--tinte)}
 .rf-personal-urlaub .tbl .linkbtn:not(.del){color:var(--akzent-tx)}
 @media (max-width:640px){.rf-personal-urlaub .ln-panel{padding:12px}}
@@ -106,7 +106,7 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-med .sec-b>.hint:not(.orange){background:transparent;border:1px dashed var(--linie-stark);border-radius:12px;padding:12px 14px;font-size:var(--fs-sm)}
 .rf-personal-med .kf-liste{gap:0;border:var(--bd);border-radius:14px;overflow:hidden;background:var(--flaeche)}
 .rf-personal-med .kf-liste>.kf-item:not(.blau){border-left-color:transparent;padding:12px 18px}
-.rf-personal-med .kf-item-t{min-width:0;overflow-wrap:anywhere}
+.rf-personal-med .kf-item-t{min-width:0;overflow-wrap:break-word}
 .rf-personal-med .kf-item-h .btn-ghost.sm{min-height:28px;border-radius:8px}
 @media (max-width:640px){.rf-personal-med .kf-liste>.kf-item:not(.blau){padding:12px 14px}.rf-personal-med .kf-item-h .btn-ghost.sm{min-height:44px}}
 `;
