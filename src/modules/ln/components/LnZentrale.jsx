@@ -55,9 +55,9 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
   ];
 
   return (
-    <div className="lnz" data-anker="ln.zentrale">
+    <div className="lnz rf-ln-eingang" data-anker="ln.zentrale">
       {/* Ordnung : KW · Baustelle · Suche — wie die Ordnungsleiste der Module */}
-      <div className="lnz-ordnung no-print">
+      <div className="lnz-ordnung rf-ln-werkzeuge no-print">
         {nav && <div className="wm-head" style={{ margin: 0, borderBottom: 0, paddingBottom: 0 }}><KwSchalter nav={nav} onKw={onKw} heuteText="Diese KW" /></div>}
         <JosanWahl value={baustelle} aria-label={tt("Baustelle")} onChange={(e) => setBaustelle(e.target.value)}>
           <option value="">{tt("Alle Baustellen")}</option>
@@ -97,7 +97,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
       </nav>
 
       {/* Die Liste des gewählten Teils */}
-      <div className="lnz-pfad">
+      <div className="lnz-pfad rf-ln-tabkopf">
         <span className="fns" style={{ margin: 0 }}>{teilDef ? `${teilDef.menue.ic} ${tt(teilDef.menue.titel)} ›` : ""}</span>
         <b>{teilDef ? tt(teilDef.label) : ""}</b><span className="wchip gold">{z.eintraege.length}</span>
       </div>
@@ -107,21 +107,21 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
         const offen = auf.has(box.key);
         const karten = offen && typeof schichtKarten === "function" ? schichtKarten(box) : [];
         return (
-          <article key={box.key} className="ln-card" style={{ borderLeftColor: FARBE[chip.ton] }} data-anker="ln.zentrale.zeile" data-id={box.key}>
+          <article key={box.key} className="ln-card rf-ln-zeile" style={{ borderLeftColor: FARBE[chip.ton] }} data-anker="ln.zentrale.zeile" data-id={box.key}>
             <div className="ln-card-h">
               <span className="ln-card-tag">🗓 {zeitraumText(box)}{box.anzahlTage ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
               <b className="ln-card-t">🛠 {box.title}</b>
-              <span className={"wchip " + chip.ton}>{tt(chip.text)}</span>
-              <span className="wchip gold">{art.vorbereitet ? `📱 ${tt("App")}` : `📄 ${tt("Papier")}`}</span>
-              {art.quellen.map((q) => <span key={q} className="wchip gold">{quelleMeta(q).ic} {tt(quelleMeta(q).label)}</span>)}
+              <span className={"wchip rf-ln-status " + chip.ton}>{tt(chip.text)}</span>
+              <span className="wchip gold rf-ln-art">{art.vorbereitet ? `📱 ${tt("App")}` : `📄 ${tt("Papier")}`}</span>
+              {art.quellen.map((q) => <span key={q} className="wchip gold rf-ln-quelle">{quelleMeta(q).ic} {tt(quelleMeta(q).label)}</span>)}
               <span className="grow" />
-              <button type="button" className="btn-mini" aria-expanded={offen} data-anker="ln.zentrale.details" data-id={box.key}
+              <button type="button" className="btn-mini rf-ln-aktion" aria-expanded={offen} data-anker="ln.zentrale.details" data-id={box.key}
                 onClick={() => umschalten(box.key)}>{offen ? `▴ ${tt("Schließen")}` : `▾ ${tt("Details & Aktionen")}`}</button>
             </div>
-            <div className="ln-card-g">
+            <div className="ln-card-g rf-ln-kunde">
               {[box.uhrzeit, box.kunde, box.anr].filter(Boolean).join(" · ")}
             </div>
-            <div className="ln-card-z">
+            <div className="ln-card-z rf-ln-ma">
               {box.sakra ? <span className="ln-sakra">⭐ {box.sakra}</span>
                 : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {(box.team || []).join(", ") || "—"}</span>}
             </div>
