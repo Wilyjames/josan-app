@@ -46,7 +46,7 @@ import { argumenteBauen, lesungArgumente } from "./aufrufer.mjs";
 import { zustandNehmen, zustandSetzen } from "./sandkasten.mjs";
 import { istGlobalDemo, setGlobalDemo } from "../../../../src/lib/storage.js";
 import { PRUEFER, VOR, NACH, rufen, lesungPruefen, lesungNichtGemessen } from "./pruefer.mjs";
-import { lesenPruefen } from "./leser.mjs";
+import { lesenPruefen, wertTrifft } from "./leser.mjs";
 import { wertGleich } from "../vergleich.mjs";
 
 const D = (iso) => new Date(`${iso}T00:00:00`);
@@ -169,7 +169,7 @@ async function wertePruefen(geste, lesen, ctx) {
         quelle: outil ? null : l.schirm, monde: !outil, motif: l.motif });
       continue;
     }
-    const ok = w.wert == null || wertGleich(l.gelesen.wert, w.wert);
+    const ok = w.wert == null || wertTrifft(l.gelesen.wert, w.wert);
     out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: l.gelesen.wert, ok, quelle: `${l.schirm}`, motif: ok ? null : `lu ${JSON.stringify(l.gelesen.wert)}` });
   }
   return out;

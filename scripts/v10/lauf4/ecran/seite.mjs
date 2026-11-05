@@ -392,12 +392,53 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
   return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${sonde} reste absent` };
 }
 
+/**
+ * LES LIGNES DONT L'ÉTAT EST UN CODE (B1, LAUF 4). `bestaetigung.zeile`
+ * (SchichtBestaetigung.jsx:72) porte `data-status` = le code interne de la
+ * réponse ; sa pastille n'en montre que le libellé TRADUIT. Le Drehbuch écrit
+ * l'état comme il se lit (« bestätigt », « unsicher ») et nomme souvent la
+ * ligne dans le vocabulaire du lecteur (`mitarbeiter-schicht-bestaetigen`,
+ * ANKER-LECTEUR-V3-TABLE). Pour une telle ligne, un `zustand` connu se
+ * traduit en code et se compare à data-status SEUL — ni classe, ni title, ni
+ * libellé. Le nom traduit ne sert qu'à LIRE (jamais à cliquer : voir
+ * ankren-lecteur.mjs, une ancre de lecture n'est pas un bouton).
+ */
+export const STATUS_ZEILEN = Object.freeze({
+  "bestaetigung.zeile": Object.freeze({
+    namen: Object.freeze(["mitarbeiter-schicht-bestaetigen"]),
+    codes: Object.freeze({
+      offen: "offen",
+      bestaetigt: "bestaetigt", "bestätigt": "bestaetigt",
+      abgelehnt: "abgelehnt",
+      pendeln: "pendeln", unsicher: "pendeln", "noch unsicher": "pendeln",
+      geaendert: "geaendert", "geändert": "geaendert", "neu zu bestätigen": "geaendert",
+    }),
+  }),
+});
+
+/** L'ancre de ligne à état codé que nomme `anker` (elle-même ou son nom traduit), sinon null. */
+export function statusZeile(anker) {
+  const a = String(anker || "").trim();
+  for (const [zeile, d] of Object.entries(STATUS_ZEILEN)) if (a === zeile || d.namen.includes(a)) return zeile;
+  return null;
+}
+
+/** Le code de data-status qu'attend `zustand` sur cette ligne, sinon null (hors vocabulaire). */
+export function statusCode(anker, zustand) {
+  const zeile = statusZeile(anker);
+  if (!zeile || zustand === undefined || zustand === null) return null;
+  return STATUS_ZEILEN[zeile].codes[norm(zustand)] || null;
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
+  const zeile = statusZeile(leser.anker);
+  const code = zeile ? statusCode(zeile, leser.zustand) : null;
   return wiederholtPruefen(async () => {
-    const r = await ankerLesen(page, leser.anker);
+    const r = await ankerLesen(page, zeile || leser.anker);
     const vis = r.elemente.filter((e) => e.sichtbar);
-    const passend = vis.filter((e) => wertPasst(e, leser.wert) && zustandPasst(e, leser.zustand));
+    const passtZustand = code ? (e) => norm((e.zustand || {}).status) === code : (e) => zustandPasst(e, leser.zustand);
+    const passend = vis.filter((e) => wertPasst(e, leser.wert) && passtZustand(e));
     return {
       ok: passend.length > 0, sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length,
       gelesen: (passend[0] || vis[0] || r.elemente[0] || null),
@@ -472,6 +513,69 @@ async function sichtbaresElement(page, anker, timeoutMs) {
   const n = await loc.count();
   for (let i = 0; i < n; i++) if (await loc.nth(i).isVisible()) return loc.nth(i);
   return null;
+}
+
+/**
+ * LA CONDITION D'UN PAS (`wenn` / `wennNicht`) : l'ancre montre-t-elle un
+ * élément visible ? On attend jusqu'à `timeoutMs` qu'il paraisse, parce qu'un
+ * « absent » lu trop tôt (la semaine encore en chargement) ferait prendre la
+ * mauvaise branche — pour rz-el-schicht, créer un Kasten jumeau. Lecture
+ * seule. Rend true / false.
+ */
+export async function sichtbarDa(page, anker, { timeoutMs = 4000, schrittMs = 250 } = {}) {
+  const sel = ankerSelektor(anker);
+  const bis = Date.now() + timeoutMs;
+  for (;;) {
+    const r = await page.evaluate(ankerInDerSeite, sel).catch(() => ({ anzahl: 0, elemente: [] }));
+    if ((r.elemente || []).some((x) => x.sichtbar)) return true;
+    if (Date.now() >= bis) return false;
+    await new Promise((ok) => setTimeout(ok, schrittMs));
+  }
+}
+
+/**
+ * LA MESURE D'UN PAS `miss` (schritte.mjs), dans la page : le nombre
+ * d'éléments VISIBLES du sélecteur, et, si `attr` est nommé, la plus grande
+ * valeur numérique de cet attribut parmi eux (null si aucun n'en porte).
+ * Autonome : elle part dans la page par son texte.
+ */
+export function messInDerSeite(a) {
+  let els = [];
+  try { els = Array.from(document.querySelectorAll(a.sel)); } catch (e) { return { anzahl: 0, max: null, fehler: String(e.message || e) }; }
+  const vis = els.filter((el) => el.getClientRects().length > 0);
+  let max = null;
+  if (a.attr) {
+    for (const el of vis) {
+      const v = el.getAttribute(a.attr);
+      const n = v === null || String(v).trim() === "" ? NaN : Number(v);
+      if (Number.isFinite(n) && (max === null || n > max)) max = n;
+    }
+  }
+  return { anzahl: vis.length, max };
+}
+
+/**
+ * Un pas `miss` : mesure (lecture seule), et si `soll` est un nombre, attend
+ * jusqu'à `timeoutMs` que la mesure le vaille. Rend { ok, wert, grund }.
+ * Avec `attr`, une mesure sans aucune valeur lisible est un rouge : rien ne
+ * désigne la ligne qu'on voulait viser.
+ */
+export async function messen(page, anker, { attr = null, soll = null, timeoutMs = 8000 } = {}) {
+  const sel = ankerSelektor(anker);
+  const einmal = async () => {
+    const r = await page.evaluate(messInDerSeite, { sel, attr }).catch((e) => ({ anzahl: 0, max: null, fehler: String(e.message || e) }));
+    const wert = attr ? r.max : r.anzahl;
+    const ok = r.fehler ? false : wert === null ? false : soll === null ? true : wert === soll;
+    return { ok, wert, fehler: r.fehler || null };
+  };
+  const w = soll === null ? await einmal() : await wiederholtPruefen(einmal, { timeoutMs });
+  const was = attr ? `le plus grand ${attr} visible` : "le nombre d'éléments visibles";
+  return {
+    ok: w.ok, wert: w.wert,
+    grund: w.ok ? "" : w.fehler ? `mesure illisible : ${w.fehler}`
+      : w.wert === null ? `${was} de ${anker} : aucun`
+        : `${was} de ${anker} vaut ${w.wert}, attendu ${soll}`,
+  };
 }
 
 /** Ce que l'action montre avant qu'on la touche : présente, visible, désactivée, son title. */

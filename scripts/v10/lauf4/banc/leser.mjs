@@ -32,6 +32,7 @@ import { sonstigeAntraegeRepository } from "../../../../src/modules/antraege/rep
 import { verlaufListe } from "../../../../src/lib/verlauf.js";
 import { notificationsRepository } from "../../../../src/modules/notifications/repository.js";
 import { kraftstoffRepository } from "../../../../src/modules/kraftstoff/repository.js";
+import { statusInfo, belegFehlt } from "../../../../src/modules/kraftstoff/logic.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
@@ -118,6 +119,28 @@ export function zielVon(l, ctx) {
   if (!e.maId && ctx.akteur && ctx.akteur.maId) e.maId = ctx.akteur.maId;
   if (!e.datum) e.datum = ctx.tag;
   return e;
+}
+
+/** Le numéro d'une demande de carburant tel que le Drehbuch l'écrit (« nr 7 ») :
+ *  son champ `nr` (demandes de décembre), sinon la désignation « … · Anfrage 7 · … »
+ *  que portent celles du semis de novembre. */
+function nrDerAnfrage(a) {
+  if (a.nr != null && a.nr !== "") return `nr ${a.nr}`;
+  const m = String(a.grund || a.bezeichnung || "").match(/Anfrage\s+(\d+)(?!\d)/);
+  return m ? `nr ${m[1]}` : null;
+}
+
+/** L'homme d'un relevé du carburant (05.11.2026) : le compte qui regarde
+ *  (`konto` du relevé), sinon celui que `zielVon` a lu, sinon le code « M07 »
+ *  d'un `mitarbeiter: "M07 Kamil Nowak"` — forme que `maVon` (égalité exacte)
+ *  ne reconnaît pas. Rend un id ou null. */
+function maVonGeste(l, z) {
+  const k = l && l.konto ? maAusKonto(l.konto) : null;
+  if (k) return k.id;
+  if (z.maId) return z.maId;
+  const code = String(z.mitarbeiter || "").match(/\bM\d{2,}\b/i);
+  const m = code ? maVon(code[0].toLowerCase()) : null;
+  return m ? m.id : null;
 }
 
 // ------------------------------------------------------------
@@ -254,9 +277,65 @@ LESER.antraege = LESER.vorschuss;
 //  `sonstigeAntraege`. Un lecteur qui n'en lit qu'un déclare absente une
 //  demande que l'écran montre : c'est ce qui est arrivé à l'Urlaub de M02 du
 //  26.11, posé par `abwesenheitTor.erfassen` et cherché chez les Vorschüsse.
+// 05.11.2026 — LA CARTE ⛽ DU MITARBEITER (MeineAnfragen.jsx:470, ancre
+//  `mitarbeiter-kraftstoff-beleg`) : le statut de la demande (`statusInfo`)
+//  et le badge rouge « Tankbeleg fehlt » (`belegFehlt`, kraftstoff/logic.js:278).
+//  Ces cartes vivent au magasin du carburant, ni chez les Abwesenheiten ni chez
+//  les Anträge « sonstige » : le lecteur y cherchait « Tankbeleg fehlt » parmi
+//  29 Urlaube et Vorschüsse (S09, nr 22 de M07, le 04.12).
+async function kraftstoffKartenDesMa(l, z) {
+  const { anfragen = [] } = await kraftstoffRepository.uebersicht(z.maId);
+  return zeileSuchen(anfragen, l.wert ?? l.zustand, (a) => {
+    const st = statusInfo(a.status);
+    const fehlt = belegFehlt(a);
+    return { wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
+      zustand: { code: st.key, label: st.label },
+      felder: { art: "Kraftstoff", nr: nrDerAnfrage(a), name: a.maName || a.name,
+        baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || null, status: a.status,
+        beleg: fehlt ? "Tankbeleg fehlt" : (a.beleg && a.beleg.status) || null },
+    };
+  }, `écran ⛽ Kraftstoff de ${z.maId}`);
+}
+
+//
+//  05.11.2026 — ET UN TROISIÈME : LE KRAFTSTOFF. L'onglet ouvre « ⛽ Kraftstoff »
+//  (legacy/App.jsx, `ma-antrag-kraftstoff` → KraftstoffBereich) sur
+//  MeineAnfragen.jsx, qui montre les demandes de `kraftstoffRepository
+//  .uebersicht(me.id)` avec le mot de `statusInfo` (kraftstoff/logic.js). Le
+//  lecteur n'en lisait rien : le refus de nr31 du 06.12 se cherchait chez les
+//  Vorschüsse et relisait « beantragt ». La sous-vue « › Kraftstoff » ne
+//  montre QUE ce registre. L'onglet nu (« ma-tab:antr » sans sous-vue) s'ouvre
+//  sur l'Abwesenheit et les « sonstige » : le Kraftstoff ne s'y lit pas.
+// ------------------------------------------------------------
+/** Une carte de MeineAnfragen.jsx, projetée comme l'écran l'écrit. */
+function kraftstoffZeile(a) {
+  const st = statusInfo(a.status);
+  const b = a.beleg && a.beleg.status !== "fehlt" ? a.beleg : null;
+  return {
+    wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
+    zustand: { code: st.key, label: st.label },
+    felder: { registre: "kraftstoff", typ: "Kraftstoff", name: a.maName || a.name || null, maId: a.maId,
+      baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || null, datum: (a.schichtInfo && a.schichtInfo.datum) || null,
+      status: a.status, km: a.kmBerechnet == null ? "Berechnung folgt (offline eingereicht)" : `${a.kmBerechnet} km`,
+      betragVorschlag: a.betragVorschlag ?? null, betragFreigegeben: a.betragFreigegeben ?? null,
+      gesendet: a.transaktion ? a.transaktion.betrag ?? null : null,
+      ablehnungsgrund: a.status === "abgelehnt" ? a.ablehnungsgrund || null : null,
+      belegBetrag: b ? b.belegBetrag ?? null : null },
+  };
+}
 LESER.antr = async (l, ctx) => {
   const z = zielVon(l, ctx);
+  if (l.anker === "mitarbeiter-kraftstoff-beleg") {
+    const ma = maVonGeste(l, z);
+    if (ma) return kraftstoffKartenDesMa(l, { ...z, maId: ma });
+  }
   const soll = l.wert ?? l.zustand;
+  // La porte de lecture du module, comme l'écran l'appelle (hooks.js:38) : par
+  // homme. Sans homme, l'écran du Mitarbeiter n'a rien à montrer.
+  if (/›\s*kraftstoff/i.test(String(l.schirm || ""))) {
+    const kf = z.maId ? ((await kraftstoffRepository.uebersicht(z.maId)).anfragen || []) : [];
+    return zeileSuchen(kf, soll, kraftstoffZeile, "Kraftstoff › Meine Anfragen");
+  }
   const abw = (await abwesenheitTor.liste()).filter((a) => a && (!z.maId || a.mitarbeiterId === z.maId));
   const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
   const son = antraege.filter((a) => !z.maId || a.mitarbeiterId === z.maId);
@@ -417,9 +496,20 @@ Object.assign(LESER, {
   //  module (la différence fait le Lohnabzug). Le Leitstand affiche les deux
   //  lignes ; le lecteur en rend donc deux, chacune avec son montant, et un
   //  geste qui lit « Tankbeleg nr 1 » trouve la sienne.
+  //
+  // 05.11.2026 — L'HOMME NOMMÉ COMME L'ÉCRAN LE MONTRE. `uebersicht(maId)` ne
+  //  rend que les demandes d'UN homme (repository.js:515) ; un
+  //  `mitarbeiter: "M07 Kamil Nowak"` (Störung S09) ne se reconnaissait pas
+  //  (`maVon` veut l'égalité exacte), et le lecteur lisait « 0 ligne ». La
+  //  carte d'un Beleg porte aussi ce que l'écran y écrit : son numéro de
+  //  demande et le « N× erinnert » du bouton (LeitstandBelege.jsx:354,
+  //  Stufe − 1). Sans homme nommé, le lecteur reste tel quel : le Leitstand
+  //  entier (`leitstand()`) ferait lire des gestes dont l'ancre n'existe pas
+  //  (« kraftstoff-tankbeleg-pruefen », 28.11) sur une ligne prise au hasard
+  //  d'un montant — mesuré : deux MONDE devenaient des FAIL sans cause sûre.
   async fuel(l, ctx) {
     const z = zielVon(l, ctx);
-    const u = await kraftstoffRepository.uebersicht(z.maId || null);
+    const u = await kraftstoffRepository.uebersicht(maVonGeste(l, z));
     const lignes = [];
     for (const a of u.anfragen || []) {
       lignes.push({ art: "anfrage", a });
@@ -428,6 +518,7 @@ Object.assign(LESER, {
     return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => {
       const a = x.a;
       const gemein = { name: a.maName || a.name, status: a.status, grund: a.grund, anr: a.anr,
+        nr: nrDerAnfrage(a),
         betragVorschlag: a.betragVorschlag, betragFreigegeben: a.betragFreigegeben };
       if (x.art === "beleg") {
         const b = x.b;
@@ -435,7 +526,8 @@ Object.assign(LESER, {
           zustand: { code: b.status || "beleg", label: b.status || "Tankbeleg" },
           felder: { ...gemein, art: "Tankbeleg", belegBetrag: b.belegBetrag ?? null,
             ocrBetrag: b.ocrBetrag ?? null, betragFinal: b.betragFinal ?? null,
-            geprueftVon: b.geprueftVon || null, tankstelle: b.tankstelle || null },
+            geprueftVon: b.geprueftVon || null, tankstelle: b.tankstelle || null,
+            erinnert: (b.erinnerungsStufe || 1) > 1 ? `${b.erinnerungsStufe - 1}× erinnert` : null },
         };
       }
       // Le montant du BELEG ne reste PAS dans les champs de la demande : les
@@ -1441,9 +1533,43 @@ const OHNE_MAGAZIN = Object.freeze({
   konto: "le registre des comptes d'accès vit dans l'authentification, hors du magasin",
 });
 
+// ------------------------------------------------------------
+//  UNE LECTURE PEUT DEMANDER « CONTIENT » (05.11.2026)
+// ------------------------------------------------------------
+//  Depuis 5f2fea02f et 950e11863, 87 lectures du Drehbuch (26.11 → 02.12)
+//  relisent la CARTE du jour (`wochenplan.karte`), qui porte l'heure ET la
+//  pastille, la fonction et le nom ; la plage horaire s'y écrit donc
+//  `{ "enthaelt": "06:00-18:00" }`, la forme que le joueur d'écran connaît
+//  déjà (ecran/seite.mjs, `wertPasst`). Le banc comparait cet objet en
+//  entier à la chaîne lue (`wertGleich` → JSON) et le découpait en
+//  « [object Object] » dans `zeileSuchen` : mesuré sur 26.11 et 28.11, 31
+//  gestes PASS avant ces commits devenaient 30 FAIL et 1 MONDE. Le soll
+//  `enthaelt` se lit maintenant comme son texte, et la valeur lue n'a qu'à
+//  le CONTENIR.
+// ------------------------------------------------------------
+/** Le soll d'une lecture : `{ text, enthaelt }` ; `enthaelt` dit « contient ». */
+export function sollLesen(wert) {
+  if (wert && typeof wert === "object" && !Array.isArray(wert) && Object.prototype.hasOwnProperty.call(wert, "enthaelt"))
+    return { text: wert.enthaelt == null ? null : String(wert.enthaelt), enthaelt: true };
+  return { text: wert, enthaelt: false };
+}
+
+/** La valeur lue répond-elle au soll ? Égalité (au centime pour l'argent), ou « contient ». */
+export function wertTrifft(gelesen, soll) {
+  if (soll == null) return true;
+  const s = sollLesen(soll);
+  if (!s.enthaelt) return wertGleich(gelesen, soll);
+  if (s.text == null || gelesen == null) return false;
+  return fold(String(gelesen)).includes(fold(s.text));
+}
+
 /** Relit une entrée de `lesen`. Rend la ligne de preuve du lecteur. */
 export async function lesenPruefen(l, ctx) {
   const out = { profil: l.profil, schirm: l.schirm, anker: l.anker, soll: { wert: l.wert ?? null, zustand: l.zustand ?? null } };
+  // `{ enthaelt }` : les lecteurs et le balisage cherchent déjà par morceaux
+  // ou par sous-chaîne ; ils reçoivent le TEXTE, la preuve garde le soll écrit.
+  const soll = sollLesen(l.wert);
+  if (soll.enthaelt) l = { ...l, wert: soll.text };
   const leser = leserVon(l.schirm);
   // UNE LECTURE QUE LE GESTE NE CHIFFRE PAS N'EST PAS UNE VALEUR À JUGER.
   // 12.10.2026 : sur les 337 lectures du 26.11 que le banc ne savait pas
@@ -1478,13 +1604,14 @@ export async function lesenPruefen(l, ctx) {
   out.gelesen = { wert: g.wert ?? null, zustand: g.zustand ? g.zustand.label : null };
   const zahl = alsZahl(l.wert) !== null;
   const wertOk = l.wert == null || wertGleich(g.wert, l.wert)
+    || (soll.enthaelt && wertTrifft(g.wert, { enthaelt: l.wert }))
     || (!zahl && textPasst(l.wert, { ...g, zustand: g.zustand }));
   const zustandOk = zustandGleich(l.zustand, g.zustand);
   out.quelle = "lecteur";
   out.balisage = await balisagePruefen(l, g, zielVon(l, ctx));
   out.ok = wertOk && zustandOk && (!out.balisage.gerendert || out.balisage.ok);
   if (!out.ok) {
-    out.motif = !wertOk ? `valeur lue ${JSON.stringify(g.wert)}, attendue ${JSON.stringify(l.wert)}`
+    out.motif = !wertOk ? `valeur lue ${JSON.stringify(g.wert)}, attendue ${JSON.stringify(soll.enthaelt ? { enthaelt: l.wert } : l.wert)}`
       : !zustandOk ? `statut lu « ${out.gelesen.zustand} », attendu « ${l.zustand} »`
       : `balisage : ${out.balisage.motif}`;
   }

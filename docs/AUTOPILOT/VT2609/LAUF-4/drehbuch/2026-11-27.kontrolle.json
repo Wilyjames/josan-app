@@ -2658,9 +2658,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1972)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1972",
+   "torOrt": "src/modules/koordination/repository.js:1978",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
@@ -2720,7 +2720,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2015",
+     "zeile": "src/modules/koordination/repository.js:2021",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2728,14 +2728,14 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1044",
+     "zeile": "src/modules/koordination/repository.js:1050",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-      "quelle": "src/modules/koordination/repository.js:1049"
+      "quelle": "src/modules/koordination/repository.js:1055"
      },
      "gelesen": "une seule Rückmeldung, une seule ligne ziel_gemeldet, une seule cloche ziel_rueckmeldung chez le Teamleiter : le second appel trouve le Ziel déjà gemeldet et refuse"
     },
@@ -2743,27 +2743,27 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1041",
+     "zeile": "src/modules/koordination/repository.js:1047",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit status gemeldet et refuse : gemeldetAm n'est pas redaté, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1049"
+     "quelle": "src/modules/koordination/repository.js:1055"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1061",
+     "zeile": "src/modules/koordination/repository.js:1067",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_gemeldet",
-     "quelle": "src/modules/koordination/repository.js:1061"
+     "quelle": "src/modules/koordination/repository.js:1067"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1068",
+     "zeile": "src/modules/koordination/repository.js:1074",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2816,9 +2816,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1972)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1972",
+   "torOrt": "src/modules/koordination/repository.js:1978",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
@@ -2835,7 +2835,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-    "quelle": "src/modules/koordination/repository.js:1044"
+    "quelle": "src/modules/koordination/repository.js:1050"
    },
    "lesen": [
     {
@@ -2853,11 +2853,11 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2015",
+     "zeile": "src/modules/koordination/repository.js:2021",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-     "quelle": "src/modules/koordination/repository.js:1044",
+     "quelle": "src/modules/koordination/repository.js:1050",
      "sieht": true,
      "garde": "eigen"
     }
@@ -2903,9 +2903,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1972)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1972",
+   "torOrt": "src/modules/koordination/repository.js:1978",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "chefin",
@@ -2917,13 +2917,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-    "quelle": "src/modules/koordination/repository.js:1049",
+    "quelle": "src/modules/koordination/repository.js:1055",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1058"
+      "clefQuelle": "src/modules/koordination/repository.js:1064"
      },
      {
       "was": "état final",
@@ -2953,16 +2953,16 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1058",
+     "zeile": "src/modules/koordination/repository.js:1064",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-     "quelle": "src/modules/koordination/repository.js:1049",
+     "quelle": "src/modules/koordination/repository.js:1055",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1058"
+      "clefQuelle": "src/modules/koordination/repository.js:1064"
      },
      "endzustand": "le Ziel est gemeldet une seule fois (note et auteur du premier) ; la seconde écriture, rejouée sur l'état frais, voit le Ziel déjà gemeldet et est refusée"
     }
@@ -3001,9 +3001,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1973)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1973",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
@@ -3064,7 +3064,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2015",
+     "zeile": "src/modules/koordination/repository.js:2021",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3072,7 +3072,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1115",
+     "zeile": "src/modules/koordination/repository.js:1121",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3082,27 +3082,27 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1098",
+     "zeile": "src/modules/koordination/repository.js:1104",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même verdict elle ne refuse pas : elle réécrit le Ziel, redate entschiedenAm, ajoute une ligne de Verlauf ; la date de première atteinte erreichtAm ne bouge jamais (l.986-987)",
-     "quelle": "src/modules/koordination/repository.js:1150"
+     "quelle": "src/modules/koordination/repository.js:1156"
     },
     {
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1172",
+     "zeile": "src/modules/koordination/repository.js:1178",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_status_geaendert",
-     "quelle": "src/modules/koordination/repository.js:1172"
+     "quelle": "src/modules/koordination/repository.js:1178"
     },
     {
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1191",
+     "zeile": "src/modules/koordination/repository.js:1197",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3157,9 +3157,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1973)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1973",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
@@ -3177,7 +3177,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-    "quelle": "src/modules/koordination/repository.js:1115"
+    "quelle": "src/modules/koordination/repository.js:1121"
    },
    "lesen": [
     {
@@ -3195,11 +3195,11 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2015",
+     "zeile": "src/modules/koordination/repository.js:2021",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-     "quelle": "src/modules/koordination/repository.js:1115",
+     "quelle": "src/modules/koordination/repository.js:1121",
      "sieht": false,
      "garde": "eigen"
     }
@@ -3247,9 +3247,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1973)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1973",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "verfehlt",
@@ -3266,7 +3266,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1158"
+      "clefQuelle": "src/modules/koordination/repository.js:1164"
      },
      {
       "was": "état final",
@@ -3296,14 +3296,14 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1158",
+     "zeile": "src/modules/koordination/repository.js:1164",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1158"
+      "clefQuelle": "src/modules/koordination/repository.js:1164"
      },
      "endzustand": "le dernier verdict l'emporte : statut final verfehlt (entschiedenAm/Von de la seconde), mais erreichtAm/erreichtVon de la première atteinte restent sur le Ziel (le passé ne se réécrit pas, S74) ; deux lignes de Verlauf (offen→erreicht, erreicht→verfehlt), une cloche ziel_bewertet remplacée par son id fixe"
     }
@@ -3344,9 +3344,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2620)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2639)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2620",
+   "torOrt": "src/modules/kraftstoff/repository.js:2639",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3417,7 +3417,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2874",
+     "zeile": "src/modules/kraftstoff/repository.js:2893",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3425,14 +3425,14 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2621",
+     "zeile": "src/modules/kraftstoff/repository.js:2640",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Tankbeleg bereits eingereicht",
-      "quelle": "src/modules/kraftstoff/repository.js:705"
+      "quelle": "src/modules/kraftstoff/repository.js:707"
      },
      "gelesen": "un seul Beleg eingereicht : une seule bewegung tankbeleg_differenz au konto, une seule ligne tankbeleg_eingereicht au Verlauf ; le second appel lit le statut eingereicht"
     },
@@ -3440,27 +3440,27 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:702",
+     "zeile": "src/modules/kraftstoff/repository.js:704",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit le Beleg : son statut n'est plus « fehlt », elle refuse ; aucune seconde différence au konto, aucun second avis",
-     "quelle": "src/modules/kraftstoff/repository.js:705"
+     "quelle": "src/modules/kraftstoff/repository.js:707"
     },
     {
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:817",
+     "zeile": "src/modules/kraftstoff/repository.js:819",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_eingereicht",
-     "quelle": "src/modules/kraftstoff/repository.js:779"
+     "quelle": "src/modules/kraftstoff/repository.js:781"
     },
     {
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:803",
+     "zeile": "src/modules/kraftstoff/repository.js:805",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3514,9 +3514,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2620)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2639)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2620",
+   "torOrt": "src/modules/kraftstoff/repository.js:2639",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3555,7 +3555,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2874",
+     "zeile": "src/modules/kraftstoff/repository.js:2893",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3605,9 +3605,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2620)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2639)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2620",
+   "torOrt": "src/modules/kraftstoff/repository.js:2639",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3627,13 +3627,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Tankbeleg bereits eingereicht",
-    "quelle": "src/modules/kraftstoff/repository.js:705",
+    "quelle": "src/modules/kraftstoff/repository.js:707",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:879"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:881"
      },
      {
       "was": "état final",
@@ -3663,16 +3663,16 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:758",
+     "zeile": "src/modules/kraftstoff/repository.js:760",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Tankbeleg bereits eingereicht",
-     "quelle": "src/modules/kraftstoff/repository.js:705",
+     "quelle": "src/modules/kraftstoff/repository.js:707",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:879"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:881"
      },
      "endzustand": "le Beleg du premier onglet (250 €) tient seul, la différence de 50 € est portée une fois au konto ; la seconde écriture, rejouée sur l'état frais, voit le statut eingereicht"
     }
@@ -3711,9 +3711,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2633)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2652)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2633",
+   "torOrt": "src/modules/kraftstoff/repository.js:2652",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3784,7 +3784,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2874",
+     "zeile": "src/modules/kraftstoff/repository.js:2893",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3792,7 +3792,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1362",
+     "zeile": "src/modules/kraftstoff/repository.js:1364",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3802,27 +3802,27 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1362",
+     "zeile": "src/modules/kraftstoff/repository.js:1364",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même fichier renvoyé ne duplique pas dateien (Set) ; sans montant, summe et konto restent ; avec un montant, chaque appel l'ajoute de nouveau (l.1206), aucune garde ne retient le doublon",
-     "quelle": "src/modules/kraftstoff/repository.js:1333"
+     "quelle": "src/modules/kraftstoff/repository.js:1335"
     },
     {
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1435",
+     "zeile": "src/modules/kraftstoff/repository.js:1437",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "beleg_ergaenzt",
-     "quelle": "src/modules/kraftstoff/repository.js:1391"
+     "quelle": "src/modules/kraftstoff/repository.js:1393"
     },
     {
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1441",
+     "zeile": "src/modules/kraftstoff/repository.js:1443",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3876,9 +3876,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2633)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2652)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2633",
+   "torOrt": "src/modules/kraftstoff/repository.js:2652",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3917,7 +3917,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2874",
+     "zeile": "src/modules/kraftstoff/repository.js:2893",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3967,9 +3967,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2633)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2652)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2633",
+   "torOrt": "src/modules/kraftstoff/repository.js:2652",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId3}",
@@ -3989,7 +3989,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1427"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1429"
      },
      {
       "was": "état final",
@@ -4019,14 +4019,14 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1427",
+     "zeile": "src/modules/kraftstoff/repository.js:1429",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1427"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1429"
      },
      "endzustand": "dateien porte les trois fichiers (celui du dépôt et les deux compléments) : la seconde écriture, rejouée sur l'état frais après la collision, s'ajoute au Beleg déjà complété, rien n'est perdu"
     }
@@ -15043,9 +15043,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1974)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1974",
+   "torOrt": "src/modules/koordination/repository.js:1980",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -15079,7 +15079,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2015",
+     "zeile": "src/modules/koordination/repository.js:2021",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -15127,9 +15127,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1970)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1976)",
    "tor": "koordinationRepository.zielSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1970",
+   "torOrt": "src/modules/koordination/repository.js:1976",
    "eingabe": {
     "periode": "woche",
     "datum": "2026-11-26",
@@ -15167,7 +15167,7 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2015",
+     "zeile": "src/modules/koordination/repository.js:2021",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -17269,9 +17269,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1974)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1974",
+   "torOrt": "src/modules/koordination/repository.js:1980",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "",
@@ -17287,7 +17287,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:1222"
+    "quelle": "src/modules/koordination/repository.js:1228"
    },
    "lesen": [
     {
@@ -17305,11 +17305,11 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1222",
+     "zeile": "src/modules/koordination/repository.js:1228",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:1222"
+     "quelle": "src/modules/koordination/repository.js:1228"
     }
    ],
    "deckt": [
@@ -17343,9 +17343,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1974)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1974",
+   "torOrt": "src/modules/koordination/repository.js:1980",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -17379,7 +17379,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2015",
+     "zeile": "src/modules/koordination/repository.js:2021",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -17429,9 +17429,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1974)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1974",
+   "torOrt": "src/modules/koordination/repository.js:1980",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "second onglet, même suppression",
@@ -17446,7 +17446,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1223"
+      "clefQuelle": "src/modules/koordination/repository.js:1229"
      },
      {
       "was": "état final",
@@ -17476,14 +17476,14 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1223",
+     "zeile": "src/modules/koordination/repository.js:1229",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1223"
+      "clefQuelle": "src/modules/koordination/repository.js:1229"
      },
      "endzustand": "le Ziel est supprimé une seule fois (motif du premier clic) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus le Ziel et ne laisse que la ligne {unbekannt: true} ; rien d'autre ne change"
     }
@@ -19616,7 +19616,14 @@
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
-     "tor": "verwaltungRepository.kostenSpeichern"
+     "tor": "verwaltungRepository.kostenWiederherstellen",
+     "eingabe": {
+      "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
+      "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
+      "grund": "LAUF 4, Rückweg : position remise au registre",
+      "akteur": "Petra Sommer",
+      "drole": "verwaltung"
+     }
     }
    }
   },
@@ -19633,7 +19640,7 @@
    "tor": "verwaltungRepository.kostenLoeschen",
    "torOrt": "src/modules/verwaltung/repository.js:3562",
    "eingabe": {
-    "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
+    "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
     "akteur": "Qualitätsmanagement"
    },
@@ -22063,8 +22070,8 @@
    "tor": "verwaltungRepository.kostenWiederherstellen",
    "torOrt": "src/modules/verwaltung/repository.js:3564",
    "eingabe": {
-    "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
-    "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
+    "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}",
+    "bezeichnung": "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai",
     "grund": "LAUF 4, essai : position remise",
     "akteur": "Qualitätsmanagement",
     "drole": "qm"
@@ -23048,9 +23055,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1972)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1972",
+   "torOrt": "src/modules/koordination/repository.js:1978",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
@@ -23135,9 +23142,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1973)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1973",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
@@ -24575,12 +24582,12 @@
    ]
   },
   {
-   "id": "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
+   "id": "2026-11-27|fuhrpark|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T22:00",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1667)",
@@ -24651,9 +24658,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2620)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2639)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2620",
+   "torOrt": "src/modules/kraftstoff/repository.js:2639",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
@@ -24721,9 +24728,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2633)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2652)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2633",
+   "torOrt": "src/modules/kraftstoff/repository.js:2652",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",

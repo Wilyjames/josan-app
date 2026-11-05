@@ -4,1308 +4,9 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
-   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:00",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
-   "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:706",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritte": [
-     "bestaetigung_anfordern"
-    ],
-    "von": null,
-    "drole": "einsatzleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    },
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "kette_schritt_freigegeben"
-    },
-    {
-     "profil": "master",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "kette_freigabe_noetig"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:710",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "gelesen": "chaque appel réapprouve l'étape et écrit sa propre ligne kette_schritt_freigegeben ; le dossier ne garde qu'UNE freigabe par étape (la plus récente, rang le plus haut), deux clics laissent deux lignes de journal pour un seul oui qui compte"
-    },
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:734",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejouer freigeben sur une étape déjà zu_genehmigen écrase simplement l'ancienne freigabe par une nouvelle, de rang supérieur ; sur une étape déjà erledigt, une nouvelle freigabe est reposée sans toucher au résultat déjà écrit",
-     "quelle": "src/lib/ketten/repository.js:724"
-    },
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:743",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "kette_schritt_freigegeben",
-     "quelle": "src/lib/ketten/repository.js:743"
-    },
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:730",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:master"
-     ]
-    },
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : freigeben ne prend aucun grund ; c'est un oui, pas une annulation"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.freigeben|GOOD ACTOR",
-    "kontrolle:kettenRepository.freigeben|DOUBLE CLICK",
-    "kontrolle:kettenRepository.freigeben|IDEMPOTENCE",
-    "kontrolle:kettenRepository.freigeben|AUDIT",
-    "kontrolle:kettenRepository.freigeben|NOTIFICATION",
-    "kontrolle:kettenRepository.freigeben|MISSING REASON",
-    "tor:kettenRepository.freigeben"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Marek Wolf : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   }
-  },
-  {
-   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.freigeben#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:01",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
-   "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:706",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritte": [
-     "bestaetigung_anfordern"
-    ],
-    "von": null,
-    "drole": "statistiker",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "kette"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.freigeben|WRONG ACTOR",
-    "tor:kettenRepository.freigeben"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.freigeben : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|gf|veraltet|kettenRepository.freigeben#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:02",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
-   "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:706",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritte": [
-     "bestaetigung_anfordern"
-    ],
-    "von": "Marco Lenz",
-    "drole": "teamleiter",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:734"
-     },
-     {
-      "was": "état final",
-      "wert": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    },
-    {
-     "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.freigeben",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:734",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "ok",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:734"
-     },
-     "endzustand": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.freigeben|STALE VERSION/CAS",
-    "tor:kettenRepository.freigeben"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.freigeben depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:03",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
-   "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:790",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
-    "von": null,
-    "drole": "einsatzleiter",
-    "woche": null,
-    "tuerKontext": null,
-    "darfEingeplant": null,
-    "kundenregelGeprueft": null,
-    "empfaenger": null,
-    "wiederholung": false,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    },
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "kette_schritt_erledigt"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "MISSING REASON",
-    "NOTIFICATION"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:801",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
-      "quelle": "src/lib/ketten/kette.js:100"
-     },
-     "gelesen": "le second appel ne crée pas de seconde exécution : il trouve l'étape déjà erledigt (schrittAusfuehrbar, kette.js:436) et le dossier bascule l'étape en blockiert avec le refus schon_erledigt (repository.js:819-824), EFFAÇANT le résultat erledigt du premier appel, une seule ligne kette_schritt_erledigt reste au Verlauf, suivie d'une ligne kette_schritt_blockiert"
-    },
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:843",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "même mécanisme que le double clic : répéter schrittAusfuehren sur une étape déjà erledigt la fait basculer en blockiert avec schon_erledigt, au lieu de laisser son résultat erledigt intact",
-     "quelle": "src/lib/ketten/repository.js:824"
-    },
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:844",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "kette_schritt_erledigt",
-     "quelle": "src/lib/ketten/repository.js:877"
-    },
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : schrittAusfuehren ne prend aucun grund ; ce n'est pas une annulation"
-    },
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : la porte n'adresse aucune cloche EN SON PROPRE NOM, celle de bestaetigung_anfordern part de l'exécuteur fuehreBestaetigung (notificationsRepository.sende vers ma:<ersatzMaId>), pas de schrittAusfuehren elle-même ; sans destinataire DANS la porte, aucun avis n'est dû ici, ni pour Jonas Weber ni pour le Teamleiter"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.schrittAusfuehren|GOOD ACTOR",
-    "kontrolle:kettenRepository.schrittAusfuehren|DOUBLE CLICK",
-    "kontrolle:kettenRepository.schrittAusfuehren|IDEMPOTENCE",
-    "kontrolle:kettenRepository.schrittAusfuehren|AUDIT",
-    "kontrolle:kettenRepository.schrittAusfuehren|MISSING REASON",
-    "kontrolle:kettenRepository.schrittAusfuehren|NOTIFICATION",
-    "tor:kettenRepository.schrittAusfuehren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Marek Wolf : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   }
-  },
-  {
-   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittAusfuehren#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:04",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
-   "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:790",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
-    "von": null,
-    "drole": "statistiker",
-    "woche": null,
-    "tuerKontext": null,
-    "darfEingeplant": null,
-    "kundenregelGeprueft": null,
-    "empfaenger": null,
-    "wiederholung": false,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "kette"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.schrittAusfuehren|WRONG ACTOR",
-    "tor:kettenRepository.schrittAusfuehren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittAusfuehren : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|gf|veraltet|kettenRepository.schrittAusfuehren#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:05",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
-   "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:790",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
-    "von": "Marco Lenz",
-    "drole": "teamleiter",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
-    "quelle": "src/lib/ketten/kette.js:100",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:875"
-     },
-     {
-      "was": "état final",
-      "wert": "le dossier garde le résultat erledigt du premier onglet jusqu'à ce que sSeriell rejoue l'écriture du second sur l'état frais ; ce rejeu trouve l'étape déjà erledigt et la bascule en blockiert avec schon_erledigt, le résultat du premier onglet est alors effacé par celui du second, qui n'est qu'un refus"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    },
-    {
-     "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.schrittAusfuehren",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:843",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "refus",
-     "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
-     "quelle": "src/lib/ketten/kette.js:100",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:875"
-     },
-     "endzustand": "le dossier garde le résultat erledigt du premier onglet jusqu'à ce que sSeriell rejoue l'écriture du second sur l'état frais ; ce rejeu trouve l'étape déjà erledigt et la bascule en blockiert avec schon_erledigt, le résultat du premier onglet est alors effacé par celui du second, qui n'est qu'un refus"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.schrittAusfuehren|STALE VERSION/CAS",
-    "tor:kettenRepository.schrittAusfuehren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittAusfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:06",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:898)",
-   "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:898",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
-    "von": null,
-    "drole": "einsatzleiter",
-    "woche": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "kette_schritt_erledigt"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "MISSING REASON",
-    "NOTIFICATION"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:801",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
-      "quelle": "src/lib/ketten/kette.js:100"
-     },
-     "gelesen": "le second appel ne modifie RIEN : schrittWiederholbar (kette.js:483) refuse schon_erledigt AVANT toute écriture (repository.js:801-804), à la différence de schrittAusfuehren appelé directement, aucune ligne blockiert n'écrase le résultat erledigt du premier appel ; une seule ligne kette_schritt_erledigt reste au Verlauf"
-    },
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:843",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejouer schrittWiederholen sur une étape déjà erledigt est refusé avant toute écriture (schon_erledigt) ; sur une étape encore fehlgeschlagen ou blockiert, chaque appel relance l'exécuteur et écrit un nouveau résultat avec sa propre ligne de Verlauf",
-     "quelle": "src/lib/ketten/repository.js:802"
-    },
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:844",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "kette_schritt_erledigt",
-     "quelle": "src/lib/ketten/repository.js:877"
-    },
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : schrittWiederholen ne prend aucun grund"
-    },
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : comme schrittAusfuehren, la porte n'adresse elle-même aucune cloche ; celle de l'étape part de l'exécuteur, pas d'ici, ni Jonas Weber ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.schrittWiederholen|GOOD ACTOR",
-    "kontrolle:kettenRepository.schrittWiederholen|DOUBLE CLICK",
-    "kontrolle:kettenRepository.schrittWiederholen|IDEMPOTENCE",
-    "kontrolle:kettenRepository.schrittWiederholen|AUDIT",
-    "kontrolle:kettenRepository.schrittWiederholen|MISSING REASON",
-    "kontrolle:kettenRepository.schrittWiederholen|NOTIFICATION",
-    "tor:kettenRepository.schrittWiederholen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
-   },
-   "text": "Marek Wolf : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
-  },
-  {
-   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittWiederholen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:07",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:898)",
-   "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:898",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
-    "von": null,
-    "drole": "statistiker",
-    "woche": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
-     "bereich": "kette"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.schrittWiederholen|WRONG ACTOR",
-    "tor:kettenRepository.schrittWiederholen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
-   },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|gf|veraltet|kettenRepository.schrittWiederholen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:08",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:898)",
-   "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:898",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
-    "von": "Marco Lenz",
-    "drole": "teamleiter",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
-    "quelle": "src/lib/ketten/kette.js:100",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:386",
-      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     {
-      "was": "état final",
-      "wert": "le dossier garde le seul résultat erledigt du premier onglet ; le rejeu du second sur l'état frais est refusé par schrittWiederholbar avant toute écriture, rien n'est perdu ni écrasé"
-     }
-    ]
-   },
-   "lesen": [],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:843",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "refus",
-     "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
-     "quelle": "src/lib/ketten/kette.js:100",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: {key}",
-      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     "endzustand": "le dossier garde le seul résultat erledigt du premier onglet ; le rejeu du second sur l'état frais est refusé par schrittWiederholbar avant toute écriture, rien n'est perdu ni écrasé"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.schrittWiederholen|STALE VERSION/CAS",
-    "tor:kettenRepository.schrittWiederholen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittWiederholen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:09",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
-   "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:765",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "von": null,
-    "drole": "einsatzleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    },
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "kette_schritt_freigegeben"
-    },
-    {
-     "profil": "master",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "kette_freigabe_noetig"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:777",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "gelesen": "chaque appel réapprouve l'étape noyau et écrit sa propre ligne kette_schritt_freigegeben ; le dossier ne garde qu'UNE freigabe pour plan_ersetzen (la plus récente, rang le plus haut), deux clics laissent deux lignes au Verlauf pour un seul oui qui compte"
-    },
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:734",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "freigeben (que starten appelle pour le noyau) ne regarde que le stand pour décider d'écrire zu_genehmigen ; rejouer starten repose toujours une nouvelle freigabe (nouveau rang), même sur une étape déjà erledigt, sans toucher au résultat déjà écrit par schrittAusfuehren",
-     "quelle": "src/lib/ketten/repository.js:724"
-    },
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:743",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "kette_schritt_freigegeben",
-     "quelle": "src/lib/ketten/repository.js:743"
-    },
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:730",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:master"
-     ]
-    },
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : starten ne prend aucun grund ; c'est un oui, pas une annulation"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.starten|GOOD ACTOR",
-    "kontrolle:kettenRepository.starten|DOUBLE CLICK",
-    "kontrolle:kettenRepository.starten|IDEMPOTENCE",
-    "kontrolle:kettenRepository.starten|AUDIT",
-    "kontrolle:kettenRepository.starten|NOTIFICATION",
-    "kontrolle:kettenRepository.starten|MISSING REASON",
-    "tor:kettenRepository.starten"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Marek Wolf : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   }
-  },
-  {
-   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.starten#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:10",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
-   "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:765",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "von": null,
-    "drole": "statistiker",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "kette"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.starten|WRONG ACTOR",
-    "tor:kettenRepository.starten"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   },
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|gf|veraltet|kettenRepository.starten#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:11",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
-   "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:765",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "von": "Bettina Rau",
-    "drole": "gf",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:386",
-      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     {
-      "was": "état final",
-      "wert": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    },
-    {
-     "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.starten",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:734",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "ok",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: {key}",
-      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     "endzustand": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.starten|STALE VERSION/CAS",
-    "tor:kettenRepository.starten"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.starten depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   },
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:12",
+   "uhr": "2026-12-02T18:00",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1384,7 +85,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1464,7 +165,7 @@
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:13",
+   "uhr": "2026-12-02T18:01",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -1518,7 +219,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -1559,7 +260,7 @@
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:14",
+   "uhr": "2026-12-02T18:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1659,338 +360,9 @@
    ]
   },
   {
-   "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:15",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:616)",
-   "tor": "nichtkonformitaetenRepository.bewerten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:616",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "schwere": "mittel",
-    "wesentlich": true,
-    "begruendung": "PSA-Pflicht nicht beachtet, Verstoß gegen Auftraggeber-Vorgabe",
-    "von": null,
-    "drole": "qm",
-    "akteur": "QM",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
-    },
-    {
-     "profil": "qm",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "nichtkonformitaet_bewertet"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1078",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "gelesen": "aucune garde contre la répétition : chaque appel réécrit n.bewertung EN ENTIER (dernier gagne) et ajoute sa propre ligne nichtkonformitaet_bewertet, deux clics laissent deux lignes de Verlauf pour une évaluation finale identique"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1073",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejouer bewerten avec les mêmes schwere/wesentlich écrase bewertung par un objet équivalent (nouveau timestamp am) ; le dossier ne porte qu'UNE évaluation à la fois, jamais deux empilées",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:573"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1095",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "nichtkonformitaet_bewertet",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:575"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : bewerten ne prend aucun grund ; begruendung est un champ libre jamais exigé"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.bewerten|GOOD ACTOR",
-    "kontrolle:nichtkonformitaetenRepository.bewerten|DOUBLE CLICK",
-    "kontrolle:nichtkonformitaetenRepository.bewerten|IDEMPOTENCE",
-    "kontrolle:nichtkonformitaetenRepository.bewerten|AUDIT",
-    "kontrolle:nichtkonformitaetenRepository.bewerten|NOTIFICATION",
-    "kontrolle:nichtkonformitaetenRepository.bewerten|MISSING REASON",
-    "tor:nichtkonformitaetenRepository.bewerten"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement : l'évaluation d'une non-conformité : gravité (gering/mittel/hoch) et caractère « wesentlich » au sens de l'Auftraggeber (nichtkonformitaetenRepository.bewerten), passage du geste",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.bewerten"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   }
-  },
-  {
-   "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:16",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:616)",
-   "tor": "nichtkonformitaetenRepository.bewerten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:616",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "schwere": "mittel",
-    "wesentlich": true,
-    "begruendung": "PSA-Pflicht nicht beachtet, Verstoß gegen Auftraggeber-Vorgabe",
-    "von": null,
-    "drole": "statistiker",
-    "akteur": "QM",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "nichtkonformitaet"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.bewerten|WRONG ACTOR",
-    "tor:nichtkonformitaetenRepository.bewerten"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.bewerten"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:17",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:616)",
-   "tor": "nichtkonformitaetenRepository.bewerten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:616",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "schwere": "hoch",
-    "wesentlich": true,
-    "von": null,
-    "drole": "gf",
-    "akteur": "Bettina Rau",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:386",
-      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     {
-      "was": "état final",
-      "wert": "sSeriell (seriellesRepository) rejoue l'écriture du second onglet sur le registre relu ; sans garde propre à bewerten, le second onglet REMPLACE l'évaluation du premier (hoch au lieu de mittel) sans refus, la dernière écriture gagne"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
-    },
-    {
-     "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.bewerten",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1094",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "ok",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: {key}",
-      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     "endzustand": "sSeriell (seriellesRepository) rejoue l'écriture du second onglet sur le registre relu ; sans garde propre à bewerten, le second onglet REMPLACE l'évaluation du premier (hoch au lieu de mittel) sans refus, la dernière écriture gagne"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.bewerten|STALE VERSION/CAS",
-    "tor:nichtkonformitaetenRepository.bewerten"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.bewerten depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.bewerten"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:18",
+   "uhr": "2026-12-02T18:03",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2169,7 +541,7 @@
   {
    "id": "2026-12-02|mitarbeiter|falscher-akteur|nichtkonformitaetenRepository.erfassen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:19",
+   "uhr": "2026-12-02T18:04",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -2265,7 +637,7 @@
   {
    "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:20",
+   "uhr": "2026-12-02T18:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2369,7 +741,7 @@
   {
    "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:21",
+   "uhr": "2026-12-02T18:06",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2513,7 +885,7 @@
   {
    "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:22",
+   "uhr": "2026-12-02T18:07",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -2540,7 +912,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -2562,10 +934,10 @@
      "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
-     "bereich": "nichtkonformitaet"
+     "bereich": "nichtkonformitaet_massnahme"
     }
    ],
    "deckt": [
@@ -2600,7 +972,7 @@
   {
    "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:23",
+   "uhr": "2026-12-02T18:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2691,6 +1063,1634 @@
    ]
   },
   {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:09",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:769)",
+   "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:769",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "von": null,
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.start",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "kette_schritt_freigegeben"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "kette_freigabe_noetig"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:781",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "chaque appel réapprouve l'étape noyau et écrit sa propre ligne kette_schritt_freigegeben ; le dossier ne garde qu'UNE freigabe pour plan_ersetzen (la plus récente, rang le plus haut), deux clics laissent deux lignes au Verlauf pour un seul oui qui compte"
+    },
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:738",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "freigeben (que starten appelle pour le noyau) ne regarde que le stand pour décider d'écrire zu_genehmigen ; rejouer starten repose toujours une nouvelle freigabe (nouveau rang), même sur une étape déjà erledigt, sans toucher au résultat déjà écrit par schrittAusfuehren",
+     "quelle": "src/lib/ketten/repository.js:724"
+    },
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:747",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "kette_schritt_freigegeben",
+     "quelle": "src/lib/ketten/repository.js:747"
+    },
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:733",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:master"
+     ]
+    },
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : starten ne prend aucun grund ; c'est un oui, pas une annulation"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.starten|GOOD ACTOR",
+    "kontrolle:kettenRepository.starten|DOUBLE CLICK",
+    "kontrolle:kettenRepository.starten|IDEMPOTENCE",
+    "kontrolle:kettenRepository.starten|AUDIT",
+    "kontrolle:kettenRepository.starten|NOTIFICATION",
+    "kontrolle:kettenRepository.starten|MISSING REASON",
+    "tor:kettenRepository.starten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kette.start"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+   }
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.starten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:10",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:769)",
+   "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:769",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "von": null,
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "kette.start",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "kette"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.starten|WRONG ACTOR",
+    "tor:kettenRepository.starten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kette.start"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+   },
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.starten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:11",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:769)",
+   "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:769",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "von": "Bettina Rau",
+    "drole": "gf",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.start",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "plan",
+     "anker": "kette.start",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:738",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.starten|STALE VERSION/CAS",
+    "tor:kettenRepository.starten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.starten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kette.start"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+   },
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:12",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:616)",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:616",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "schwere": "mittel",
+    "wesentlich": true,
+    "begruendung": "PSA-Pflicht nicht beachtet, Verstoß gegen Auftraggeber-Vorgabe",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.bewerten",
+     "ort": "Abweichungen & Maßnahmen"
+    },
+    {
+     "profil": "qm",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "nichtkonformitaet_bewertet"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1078",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "aucune garde contre la répétition : chaque appel réécrit n.bewertung EN ENTIER (dernier gagne) et ajoute sa propre ligne nichtkonformitaet_bewertet, deux clics laissent deux lignes de Verlauf pour une évaluation finale identique"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1073",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouer bewerten avec les mêmes schwere/wesentlich écrase bewertung par un objet équivalent (nouveau timestamp am) ; le dossier ne porte qu'UNE évaluation à la fois, jamais deux empilées",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:573"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "nichtkonformitaet_bewertet",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:575"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : bewerten ne prend aucun grund ; begruendung est un champ libre jamais exigé"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.bewerten|GOOD ACTOR",
+    "kontrolle:nichtkonformitaetenRepository.bewerten|DOUBLE CLICK",
+    "kontrolle:nichtkonformitaetenRepository.bewerten|IDEMPOTENCE",
+    "kontrolle:nichtkonformitaetenRepository.bewerten|AUDIT",
+    "kontrolle:nichtkonformitaetenRepository.bewerten|NOTIFICATION",
+    "kontrolle:nichtkonformitaetenRepository.bewerten|MISSING REASON",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement : l'évaluation d'une non-conformité : gravité (gering/mittel/hoch) et caractère « wesentlich » au sens de l'Auftraggeber (nichtkonformitaetenRepository.bewerten), passage du geste",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.bewerten"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   }
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.bewerten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:13",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:616)",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:616",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "schwere": "mittel",
+    "wesentlich": true,
+    "begruendung": "PSA-Pflicht nicht beachtet, Verstoß gegen Auftraggeber-Vorgabe",
+    "von": null,
+    "drole": "statistiker",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.bewerten",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "nichtkonformitaet"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.bewerten|WRONG ACTOR",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.bewerten"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.bewerten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:14",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:616)",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:616",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "schwere": "hoch",
+    "wesentlich": true,
+    "von": null,
+    "drole": "gf",
+    "akteur": "Bettina Rau",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "sSeriell (seriellesRepository) rejoue l'écriture du second onglet sur le registre relu ; sans garde propre à bewerten, le second onglet REMPLACE l'évaluation du premier (hoch au lieu de mittel) sans refus, la dernière écriture gagne"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.bewerten",
+     "ort": "Abweichungen & Maßnahmen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.bewerten",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.bewerten",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1094",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "sSeriell (seriellesRepository) rejoue l'écriture du second onglet sur le registre relu ; sans garde propre à bewerten, le second onglet REMPLACE l'évaluation du premier (hoch au lieu de mittel) sans refus, la dernière écriture gagne"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.bewerten|STALE VERSION/CAS",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.bewerten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.bewerten"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:15",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
+   "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritte": [
+     "bestaetigung_anfordern"
+    ],
+    "von": null,
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "kette_schritt_freigegeben"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "kette_freigabe_noetig"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:710",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "chaque appel réapprouve l'étape et écrit sa propre ligne kette_schritt_freigegeben ; le dossier ne garde qu'UNE freigabe par étape (la plus récente, rang le plus haut), deux clics laissent deux lignes de journal pour un seul oui qui compte"
+    },
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:738",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouer freigeben sur une étape déjà zu_genehmigen écrase simplement l'ancienne freigabe par une nouvelle, de rang supérieur ; sur une étape déjà erledigt, une nouvelle freigabe est reposée sans toucher au résultat déjà écrit",
+     "quelle": "src/lib/ketten/repository.js:724"
+    },
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:747",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "kette_schritt_freigegeben",
+     "quelle": "src/lib/ketten/repository.js:747"
+    },
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:733",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:master"
+     ]
+    },
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : freigeben ne prend aucun grund ; c'est un oui, pas une annulation"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.freigeben|GOOD ACTOR",
+    "kontrolle:kettenRepository.freigeben|DOUBLE CLICK",
+    "kontrolle:kettenRepository.freigeben|IDEMPOTENCE",
+    "kontrolle:kettenRepository.freigeben|AUDIT",
+    "kontrolle:kettenRepository.freigeben|NOTIFICATION",
+    "kontrolle:kettenRepository.freigeben|MISSING REASON",
+    "tor:kettenRepository.freigeben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.freigeben#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:16",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
+   "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritte": [
+     "bestaetigung_anfordern"
+    ],
+    "von": null,
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "kette"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.freigeben|WRONG ACTOR",
+    "tor:kettenRepository.freigeben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente kettenRepository.freigeben : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.freigeben#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:17",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
+   "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritte": [
+     "bestaetigung_anfordern"
+    ],
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/lib/ketten/repository.js:738"
+     },
+     {
+      "was": "état final",
+      "wert": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.freigeben",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:738",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:738"
+     },
+     "endzustand": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.freigeben|STALE VERSION/CAS",
+    "tor:kettenRepository.freigeben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.freigeben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:18",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:794)",
+   "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:794",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritt": "bestaetigung_anfordern",
+    "von": null,
+    "drole": "einsatzleiter",
+    "woche": null,
+    "tuerKontext": null,
+    "darfEingeplant": null,
+    "kundenregelGeprueft": null,
+    "empfaenger": null,
+    "wiederholung": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "kette_schritt_erledigt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "MISSING REASON",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:805",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
+      "quelle": "src/lib/ketten/kette.js:100"
+     },
+     "gelesen": "le second appel ne crée pas de seconde exécution : il trouve l'étape déjà erledigt (schrittAusfuehrbar, kette.js:436) et le dossier bascule l'étape en blockiert avec le refus schon_erledigt (repository.js:819-824), EFFAÇANT le résultat erledigt du premier appel, une seule ligne kette_schritt_erledigt reste au Verlauf, suivie d'une ligne kette_schritt_blockiert"
+    },
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:847",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "même mécanisme que le double clic : répéter schrittAusfuehren sur une étape déjà erledigt la fait basculer en blockiert avec schon_erledigt, au lieu de laisser son résultat erledigt intact",
+     "quelle": "src/lib/ketten/repository.js:828"
+    },
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:848",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "kette_schritt_erledigt",
+     "quelle": "src/lib/ketten/repository.js:881"
+    },
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : schrittAusfuehren ne prend aucun grund ; ce n'est pas une annulation"
+    },
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : la porte n'adresse aucune cloche EN SON PROPRE NOM, celle de bestaetigung_anfordern part de l'exécuteur fuehreBestaetigung (notificationsRepository.sende vers ma:<ersatzMaId>), pas de schrittAusfuehren elle-même ; sans destinataire DANS la porte, aucun avis n'est dû ici, ni pour Jonas Weber ni pour le Teamleiter"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.schrittAusfuehren|GOOD ACTOR",
+    "kontrolle:kettenRepository.schrittAusfuehren|DOUBLE CLICK",
+    "kontrolle:kettenRepository.schrittAusfuehren|IDEMPOTENCE",
+    "kontrolle:kettenRepository.schrittAusfuehren|AUDIT",
+    "kontrolle:kettenRepository.schrittAusfuehren|MISSING REASON",
+    "kontrolle:kettenRepository.schrittAusfuehren|NOTIFICATION",
+    "tor:kettenRepository.schrittAusfuehren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittAusfuehren#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:19",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:794)",
+   "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:794",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritt": "bestaetigung_anfordern",
+    "von": null,
+    "drole": "statistiker",
+    "woche": null,
+    "tuerKontext": null,
+    "darfEingeplant": null,
+    "kundenregelGeprueft": null,
+    "empfaenger": null,
+    "wiederholung": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "kette"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.schrittAusfuehren|WRONG ACTOR",
+    "tor:kettenRepository.schrittAusfuehren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittAusfuehren : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.schrittAusfuehren#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:20",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:794)",
+   "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:794",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritt": "bestaetigung_anfordern",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
+    "quelle": "src/lib/ketten/kette.js:100",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/lib/ketten/repository.js:879"
+     },
+     {
+      "was": "état final",
+      "wert": "le dossier garde le résultat erledigt du premier onglet jusqu'à ce que sSeriell rejoue l'écriture du second sur l'état frais ; ce rejeu trouve l'étape déjà erledigt et la bascule en blockiert avec schon_erledigt, le résultat du premier onglet est alors effacé par celui du second, qui n'est qu'un refus"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.schrittAusfuehren",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:847",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
+     "quelle": "src/lib/ketten/kette.js:100",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:879"
+     },
+     "endzustand": "le dossier garde le résultat erledigt du premier onglet jusqu'à ce que sSeriell rejoue l'écriture du second sur l'état frais ; ce rejeu trouve l'étape déjà erledigt et la bascule en blockiert avec schon_erledigt, le résultat du premier onglet est alors effacé par celui du second, qui n'est qu'un refus"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.schrittAusfuehren|STALE VERSION/CAS",
+    "tor:kettenRepository.schrittAusfuehren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittAusfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:21",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:902)",
+   "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:902",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritt": "bestaetigung_anfordern",
+    "von": null,
+    "drole": "einsatzleiter",
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "kette_schritt_erledigt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "MISSING REASON",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:805",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
+      "quelle": "src/lib/ketten/kette.js:100"
+     },
+     "gelesen": "le second appel ne modifie RIEN : schrittWiederholbar (kette.js:483) refuse schon_erledigt AVANT toute écriture (repository.js:801-804), à la différence de schrittAusfuehren appelé directement, aucune ligne blockiert n'écrase le résultat erledigt du premier appel ; une seule ligne kette_schritt_erledigt reste au Verlauf"
+    },
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:847",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouer schrittWiederholen sur une étape déjà erledigt est refusé avant toute écriture (schon_erledigt) ; sur une étape encore fehlgeschlagen ou blockiert, chaque appel relance l'exécuteur et écrit un nouveau résultat avec sa propre ligne de Verlauf",
+     "quelle": "src/lib/ketten/repository.js:806"
+    },
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:848",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "kette_schritt_erledigt",
+     "quelle": "src/lib/ketten/repository.js:881"
+    },
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : schrittWiederholen ne prend aucun grund"
+    },
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : comme schrittAusfuehren, la porte n'adresse elle-même aucune cloche ; celle de l'étape part de l'exécuteur, pas d'ici, ni Jonas Weber ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.schrittWiederholen|GOOD ACTOR",
+    "kontrolle:kettenRepository.schrittWiederholen|DOUBLE CLICK",
+    "kontrolle:kettenRepository.schrittWiederholen|IDEMPOTENCE",
+    "kontrolle:kettenRepository.schrittWiederholen|AUDIT",
+    "kontrolle:kettenRepository.schrittWiederholen|MISSING REASON",
+    "kontrolle:kettenRepository.schrittWiederholen|NOTIFICATION",
+    "tor:kettenRepository.schrittWiederholen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+   },
+   "text": "Marek Wolf : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittWiederholen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:22",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:902)",
+   "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:902",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritt": "bestaetigung_anfordern",
+    "von": null,
+    "drole": "statistiker",
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "kette"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.schrittWiederholen|WRONG ACTOR",
+    "tor:kettenRepository.schrittWiederholen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+   },
+   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.schrittWiederholen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:23",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:902)",
+   "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:902",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritt": "bestaetigung_anfordern",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
+    "quelle": "src/lib/ketten/kette.js:100",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "le dossier garde le seul résultat erledigt du premier onglet ; le rejeu du second sur l'état frais est refusé par schrittWiederholbar avant toute écriture, rien n'est perdu ni écrasé"
+     }
+    ]
+   },
+   "lesen": [],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.schrittWiederholen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:847",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
+     "quelle": "src/lib/ketten/kette.js:100",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "le dossier garde le seul résultat erledigt du premier onglet ; le rejeu du second sur l'état frais est refusé par schrittWiederholbar avant toute écriture, rien n'est perdu ni écrasé"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.schrittWiederholen|STALE VERSION/CAS",
+    "tor:kettenRepository.schrittWiederholen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittWiederholen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
+   ]
+  },
+  {
    "id": "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T18:24",
@@ -2749,9 +2749,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1021)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1017",
+   "torOrt": "src/lib/ketten/repository.js:1021",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -2780,7 +2780,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2859,7 +2859,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2904,9 +2904,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:794)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:790",
+   "torOrt": "src/lib/ketten/repository.js:794",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2948,7 +2948,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2993,9 +2993,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:898)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:902)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:898",
+   "torOrt": "src/lib/ketten/repository.js:902",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3025,7 +3025,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3064,9 +3064,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:910)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:914)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:910",
+   "torOrt": "src/lib/ketten/repository.js:914",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3105,7 +3105,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3150,9 +3150,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:769)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:765",
+   "torOrt": "src/lib/ketten/repository.js:769",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -3187,7 +3187,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3280,7 +3280,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3376,7 +3376,7 @@
    ]
   },
   {
-   "id": "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.abbrechen#kontrolle",
+   "id": "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.schrittZurueckziehen#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T18:33",
    "akteur": {
@@ -3384,378 +3384,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
-   "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1017",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "grund": "",
-    "von": null,
-    "drole": "einsatzleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Ohne Grund wird nichts zurückgenommen.",
-    "quelle": "src/lib/ketten/repository.js:211"
-   },
-   "lesen": [],
-   "kontrollen": [
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "MISSING REASON",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1018",
-     "erwartung": "sans motif : refus avec sa phrase",
-     "ergebnis": "refus",
-     "motif": "Ohne Grund wird nichts zurückgenommen.",
-     "quelle": "src/lib/ketten/repository.js:211"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.abbrechen|MISSING REASON",
-    "tor:kettenRepository.abbrechen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
-   },
-   "text": "Marek Wolf tente kettenRepository.abbrechen sans motif : refus (l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen)"
-  },
-  {
-   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:34",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
-   "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1017",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "grund": "LAUF 4, essai : abandon du dossier Ersatz",
-    "von": null,
-    "drole": "einsatzleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "kette_abgebrochen"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION",
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1022",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "Diese Kette ist schon abgebrochen.",
-      "quelle": "src/lib/ketten/repository.js:212"
-     },
-     "gelesen": "une seule marque abgebrochen sur le dossier, une seule ligne kette_abgebrochen au Verlauf"
-    },
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1028",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejouer abbrechen sur un dossier déjà abandonné relit l'état et refuse (schon_abgebrochen) : aucune seconde marque, aucune seconde ligne",
-     "quelle": "src/lib/ketten/repository.js:991"
-    },
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1029",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "kette_abgebrochen",
-     "quelle": "src/lib/ketten/repository.js:998"
-    },
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : abbrechen ne décide rien pour autrui ; aucune cloche ne part, ni Jonas Weber (l'absent), ni Emre Kaya (le remplaçant), ni le Teamleiter ne reçoivent d'avis de l'abandon"
-    },
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R0",
-     "bedeutung": "Dieses Tor IST ein Rückweg",
-     "ergebnis": "ok",
-     "erwartung": "R0 : abbrechen défait l'ouverture posée par vorbereiten ; aucun écran ne peut cependant relire ce défaire, puisqu'aucun n'appelle abbrechen (voir zweifel)"
-    },
-    {
-     "porte": "kettenRepository.vorbereiten",
-     "kontrolle": "RÜCKWEG",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:undefined",
-     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : kettenRepository.abbrechen défait l'écriture de kettenRepository.vorbereiten",
-     "ergebnis": "ok"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.abbrechen|GOOD ACTOR",
-    "kontrolle:kettenRepository.abbrechen|DOUBLE CLICK",
-    "kontrolle:kettenRepository.abbrechen|IDEMPOTENCE",
-    "kontrolle:kettenRepository.abbrechen|AUDIT",
-    "kontrolle:kettenRepository.abbrechen|NOTIFICATION",
-    "kontrolle:kettenRepository.abbrechen|RÜCKWEG",
-    "kontrolle:kettenRepository.vorbereiten|RÜCKWEG",
-    "tor:kettenRepository.abbrechen",
-    "tor:kettenRepository.vorbereiten"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
-   },
-   "text": "Marek Wolf : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste",
-   "nach": [
-    "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.abbrechen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "kettenRepository.vorbereiten"
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.abbrechen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:35",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
-   "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1017",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "grund": "LAUF 4, essai : abandon du dossier Ersatz",
-    "von": null,
-    "drole": "statistiker",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
-     "bereich": "kette"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.abbrechen|WRONG ACTOR",
-    "tor:kettenRepository.abbrechen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
-   },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|gf|veraltet|kettenRepository.abbrechen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:36",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
-   "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1017",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "grund": "second onglet, même abandon",
-    "von": "Bettina Rau",
-    "drole": "gf",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Diese Kette ist schon abgebrochen.",
-    "quelle": "src/lib/ketten/repository.js:212",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:1028"
-     },
-     {
-      "was": "état final",
-      "wert": "le dossier n'est abandonné qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abgebrochen déjà posé et refuse"
-     }
-    ]
-   },
-   "lesen": [],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.abbrechen",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1028",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "refus",
-     "motif": "Diese Kette ist schon abgebrochen.",
-     "quelle": "src/lib/ketten/repository.js:212",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:1028"
-     },
-     "endzustand": "le dossier n'est abandonné qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abgebrochen déjà posé et refuse"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.abbrechen|STALE VERSION/CAS",
-    "tor:kettenRepository.abbrechen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.abbrechen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.schrittZurueckziehen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:37",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:910)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:914)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:910",
+   "torOrt": "src/lib/ketten/repository.js:914",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3794,7 +3425,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:912",
+     "zeile": "src/lib/ketten/repository.js:916",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird nichts zurückgenommen.",
@@ -3823,15 +3454,15 @@
   {
    "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:38",
+   "uhr": "2026-12-02T18:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:910)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:914)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:910",
+   "torOrt": "src/lib/ketten/repository.js:914",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3895,7 +3526,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3903,7 +3534,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:920",
+     "zeile": "src/lib/ketten/repository.js:924",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3918,7 +3549,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1004",
+     "zeile": "src/lib/ketten/repository.js:1008",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer schrittZurueckziehen sur une étape déjà retirée (zu_genehmigen) est refusé par schrittUmkehrbar (stand !== erledigt) avant toute écriture : aucune seconde marque, aucune seconde ligne",
@@ -3928,11 +3559,11 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1005",
+     "zeile": "src/lib/ketten/repository.js:1009",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_zurueckgezogen",
-     "quelle": "src/lib/ketten/repository.js:975"
+     "quelle": "src/lib/ketten/repository.js:979"
     },
     {
      "porte": "kettenRepository.schrittZurueckziehen",
@@ -3999,15 +3630,15 @@
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittZurueckziehen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:39",
+   "uhr": "2026-12-02T18:35",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:910)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:914)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:910",
+   "torOrt": "src/lib/ketten/repository.js:914",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4046,7 +3677,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1124",
+     "zeile": "src/lib/ketten/repository.js:1128",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -4087,15 +3718,15 @@
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.schrittZurueckziehen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:40",
+   "uhr": "2026-12-02T18:36",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:910)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:914)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:910",
+   "torOrt": "src/lib/ketten/repository.js:914",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4115,7 +3746,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:1004"
+      "clefQuelle": "src/lib/ketten/repository.js:1008"
      },
      {
       "was": "état final",
@@ -4145,7 +3776,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1004",
+     "zeile": "src/lib/ketten/repository.js:1008",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen.",
@@ -4154,7 +3785,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:1004"
+      "clefQuelle": "src/lib/ketten/repository.js:1008"
      },
      "endzustand": "le dossier porte une seule marque de retrait (celle du premier onglet) ; le rejeu du second après la collision trouve l'étape déjà zu_genehmigen et refuse"
     }
@@ -4184,7 +3815,7 @@
   {
    "id": "2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:41",
+   "uhr": "2026-12-02T18:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -4252,7 +3883,7 @@
   {
    "id": "2026-12-02|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:42",
+   "uhr": "2026-12-02T18:38",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -4339,7 +3970,7 @@
   {
    "id": "2026-12-02|gf|veraltet|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:43",
+   "uhr": "2026-12-02T18:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4433,34 +4064,399 @@
    ]
   },
   {
-   "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittAusfuehren#kontrolle",
+   "id": "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.abbrechen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:44",
+   "uhr": "2026-12-02T18:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
-   "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:790",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1021)",
+   "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:1021",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
+    "grund": "",
     "von": null,
     "drole": "einsatzleiter",
-    "woche": null,
-    "tuerKontext": null,
-    "darfEingeplant": null,
-    "kundenregelGeprueft": null,
-    "empfaenger": null,
-    "wiederholung": false,
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
      "methode": "PATCH",
      "filter": {
       "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Ohne Grund wird nichts zurückgenommen.",
+    "quelle": "src/lib/ketten/repository.js:211"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1022",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "Ohne Grund wird nichts zurückgenommen.",
+     "quelle": "src/lib/ketten/repository.js:211"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.abbrechen|MISSING REASON",
+    "tor:kettenRepository.abbrechen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+   },
+   "text": "Marek Wolf tente kettenRepository.abbrechen sans motif : refus (l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen)"
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:41",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1021)",
+   "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:1021",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "grund": "LAUF 4, essai : abandon du dossier Ersatz",
+    "von": null,
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "kette_abgebrochen"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1026",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Diese Kette ist schon abgebrochen.",
+      "quelle": "src/lib/ketten/repository.js:212"
+     },
+     "gelesen": "une seule marque abgebrochen sur le dossier, une seule ligne kette_abgebrochen au Verlauf"
+    },
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1032",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouer abbrechen sur un dossier déjà abandonné relit l'état et refuse (schon_abgebrochen) : aucune seconde marque, aucune seconde ligne",
+     "quelle": "src/lib/ketten/repository.js:995"
+    },
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1033",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "kette_abgebrochen",
+     "quelle": "src/lib/ketten/repository.js:1002"
+    },
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : abbrechen ne décide rien pour autrui ; aucune cloche ne part, ni Jonas Weber (l'absent), ni Emre Kaya (le remplaçant), ni le Teamleiter ne reçoivent d'avis de l'abandon"
+    },
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : abbrechen défait l'ouverture posée par vorbereiten ; aucun écran ne peut cependant relire ce défaire, puisqu'aucun n'appelle abbrechen (voir zweifel)"
+    },
+    {
+     "porte": "kettenRepository.vorbereiten",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : kettenRepository.abbrechen défait l'écriture de kettenRepository.vorbereiten",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.abbrechen|GOOD ACTOR",
+    "kontrolle:kettenRepository.abbrechen|DOUBLE CLICK",
+    "kontrolle:kettenRepository.abbrechen|IDEMPOTENCE",
+    "kontrolle:kettenRepository.abbrechen|AUDIT",
+    "kontrolle:kettenRepository.abbrechen|NOTIFICATION",
+    "kontrolle:kettenRepository.abbrechen|RÜCKWEG",
+    "kontrolle:kettenRepository.vorbereiten|RÜCKWEG",
+    "tor:kettenRepository.abbrechen",
+    "tor:kettenRepository.vorbereiten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+   },
+   "text": "Marek Wolf : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste",
+   "nach": [
+    "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.abbrechen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kettenRepository.vorbereiten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.abbrechen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:42",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1021)",
+   "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:1021",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "grund": "LAUF 4, essai : abandon du dossier Ersatz",
+    "von": null,
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1128",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "kette"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.abbrechen|WRONG ACTOR",
+    "tor:kettenRepository.abbrechen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+   },
+   "text": "Jonas Reuter (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.abbrechen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:43",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1021)",
+   "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:1021",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "grund": "second onglet, même abandon",
+    "von": "Bettina Rau",
+    "drole": "gf",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Diese Kette ist schon abgebrochen.",
+    "quelle": "src/lib/ketten/repository.js:212",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/lib/ketten/repository.js:1032"
+     },
+     {
+      "was": "état final",
+      "wert": "le dossier n'est abandonné qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abgebrochen déjà posé et refuse"
+     }
+    ]
+   },
+   "lesen": [],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.abbrechen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:1032",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Diese Kette ist schon abgebrochen.",
+     "quelle": "src/lib/ketten/repository.js:212",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:1032"
+     },
+     "endzustand": "le dossier n'est abandonné qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abgebrochen déjà posé et refuse"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.abbrechen|STALE VERSION/CAS",
+    "tor:kettenRepository.abbrechen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.abbrechen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:44",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:636)",
+   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:636",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
+    "von": null,
+    "drole": "qm",
+    "akteur": "QM",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
      }
     }
    },
@@ -4469,10 +4465,10 @@
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.sofort",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -4480,19 +4476,18 @@
    ],
    "pruefungen": [
     {
-     "porte": "kettenRepository.schrittAusfuehren",
+     "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : après schrittZurueckziehen (qui remet l'étape à zu_genehmigen et retire la cloche de confirmation), rejouer schrittAusfuehren sur la même étape la repose à erledigt avec un nouveau résultat ; la cloche déterministe (ausfuehrungsSchluessel) est réémise à l'identique, donc sans nouvelle écriture côté notificationsRepository",
-     "ueber": "kettenRepository.schrittZurueckziehen"
+     "erwartung": "R2 : poser un texte, le reposer à l'ancien PAR LA MÊME PORTE (un second sofortmassnahme), puis relire"
     }
    ],
    "deckt": [
-    "kontrolle:kettenRepository.schrittAusfuehren|RÜCKWEG",
-    "tor:kettenRepository.schrittAusfuehren"
+    "kontrolle:nichtkonformitaetenRepository.sofortmassnahme|RÜCKWEG",
+    "tor:nichtkonformitaetenRepository.sofortmassnahme"
    ],
    "banc": {
     "spielbar": true
@@ -4500,94 +4495,27 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "RÜCKWEG (R2) de kettenRepository.schrittAusfuehren : R2 : après schrittZurueckziehen (qui remet l'étape à zu_genehmigen et retire la cloche de confirmation), rejouer schrittAusfuehren sur la même étape la repose à erledigt avec un nouveau résultat ; la cloche déterministe (ausfuehrungsSchluessel) est réémise à l'identique, donc sans nouvelle écriture côté notificationsRepository",
+   "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.sofortmassnahme : R2 : poser un texte, le reposer à l'ancien PAR LA MÊME PORTE (un second sofortmassnahme), puis relire",
    "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.sofort"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
+    "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
-     "tor": "kettenRepository.schrittZurueckziehen"
-    }
-   }
-  },
-  {
-   "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittWiederholen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:45",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:898)",
-   "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:898",
-   "eingabe": {
-    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "schritt": "bestaetigung_anfordern",
-    "von": null,
-    "drole": "einsatzleiter",
-    "woche": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kettenRepository.schrittWiederholen",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
-     "ergebnis": "ok",
-     "erwartung": "R2 : après schrittZurueckziehen, rejouer schrittWiederholen (même porte, wiederholung:true) repose l'étape à erledigt avec un nouveau résultat",
-     "ueber": "kettenRepository.schrittZurueckziehen"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kettenRepository.schrittWiederholen|RÜCKWEG",
-    "tor:kettenRepository.schrittWiederholen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
-   },
-   "text": "RÜCKWEG (R2) de kettenRepository.schrittWiederholen : R2 : après schrittZurueckziehen, rejouer schrittWiederholen (même porte, wiederholung:true) repose l'étape à erledigt avec un nouveau résultat",
-   "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "kettenRepository.schrittZurueckziehen"
+     "tor": "nichtkonformitaetenRepository.sofortmassnahme"
     }
    }
   },
   {
    "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:46",
+   "uhr": "2026-12-02T18:45",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4667,30 +4595,34 @@
    }
   },
   {
-   "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+   "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittAusfuehren#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:47",
+   "uhr": "2026-12-02T18:46",
    "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:636)",
-   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:636",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:794)",
+   "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:794",
    "eingabe": {
-    "id": "NK-20261202-0001",
-    "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritt": "bestaetigung_anfordern",
     "von": null,
-    "drole": "qm",
-    "akteur": "QM",
-    "jetzt": null,
+    "drole": "einsatzleiter",
+    "woche": null,
+    "tuerKontext": null,
+    "darfEingeplant": null,
+    "kundenregelGeprueft": null,
+    "empfaenger": null,
+    "wiederholung": false,
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
      "methode": "PATCH",
      "filter": {
-      "key": "eq.state:nichtkonformitaeten"
+      "key": "eq.state:ketten"
      }
     }
    },
@@ -4699,10 +4631,10 @@
    },
    "lesen": [
     {
-     "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.sofort",
-     "ort": "Abweichungen & Maßnahmen"
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.schritt-bestaetigung_anfordern",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
     }
    ],
    "kontrollen": [
@@ -4710,18 +4642,19 @@
    ],
    "pruefungen": [
     {
-     "porte": "nichtkonformitaetenRepository.sofortmassnahme",
+     "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : poser un texte, le reposer à l'ancien PAR LA MÊME PORTE (un second sofortmassnahme), puis relire"
+     "erwartung": "R2 : après schrittZurueckziehen (qui remet l'étape à zu_genehmigen et retire la cloche de confirmation), rejouer schrittAusfuehren sur la même étape la repose à erledigt avec un nouveau résultat ; la cloche déterministe (ausfuehrungsSchluessel) est réémise à l'identique, donc sans nouvelle écriture côté notificationsRepository",
+     "ueber": "kettenRepository.schrittZurueckziehen"
     }
    ],
    "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.sofortmassnahme|RÜCKWEG",
-    "tor:nichtkonformitaetenRepository.sofortmassnahme"
+    "kontrolle:kettenRepository.schrittAusfuehren|RÜCKWEG",
+    "tor:kettenRepository.schrittAusfuehren"
    ],
    "banc": {
     "spielbar": true
@@ -4729,93 +4662,94 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.sofortmassnahme : R2 : poser un texte, le reposer à l'ancien PAR LA MÊME PORTE (un second sofortmassnahme), puis relire",
+   "text": "RÜCKWEG (R2) de kettenRepository.schrittAusfuehren : R2 : après schrittZurueckziehen (qui remet l'étape à zu_genehmigen et retire la cloche de confirmation), rejouer schrittAusfuehren sur la même étape la repose à erledigt avec un nouveau résultat ; la cloche déterministe (ausfuehrungsSchluessel) est réémise à l'identique, donc sans nouvelle écriture côté notificationsRepository",
    "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.sofort"
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
+    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
-     "tor": "nichtkonformitaetenRepository.sofortmassnahme"
+     "tor": "kettenRepository.schrittZurueckziehen"
     }
    }
   },
   {
-   "id": "2026-12-02|einsatzleiter|rueckweg|kettenRepository.starten#kontrolle",
+   "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittWiederholen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:48",
+   "uhr": "2026-12-02T18:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
-   "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:765",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:902)",
+   "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:902",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "grund": "LAUF 4, essai : abandon après le démarrage",
+    "schritt": "bestaetigung_anfordern",
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
    "pruefungen": [
     {
-     "porte": "kettenRepository.starten",
+     "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "RÜCKWEG",
-     "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:undefined",
-     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "ueber": "kettenRepository.abbrechen"
+     "erwartung": "R2 : après schrittZurueckziehen, rejouer schrittWiederholen (même porte, wiederholung:true) repose l'étape à erledigt avec un nouveau résultat",
+     "ueber": "kettenRepository.schrittZurueckziehen"
     }
    ],
    "deckt": [
-    "kontrolle:kettenRepository.starten|RÜCKWEG",
-    "tor:kettenRepository.starten"
+    "kontrolle:kettenRepository.schrittWiederholen|RÜCKWEG",
+    "tor:kettenRepository.schrittWiederholen"
    ],
    "banc": {
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Marek Wolf défait kettenRepository.starten par kettenRepository.abbrechen : l'état d'avant revient",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   },
+   "text": "RÜCKWEG (R2) de kettenRepository.schrittWiederholen : R2 : après schrittZurueckziehen, rejouer schrittWiederholen (même porte, wiederholung:true) repose l'étape à erledigt avec un nouveau résultat",
    "nach": [
-    "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
-   ]
+    "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kettenRepository.schrittZurueckziehen"
+    }
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|rueckweg|nichtkonformitaetenRepository.erfassen#kontrolle",
    "tag": "2026-12-02",
-   "uhr": "2026-12-02T18:49",
+   "uhr": "2026-12-02T18:48",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -4877,6 +4811,72 @@
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|rueckweg|kettenRepository.starten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T18:49",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:769)",
+   "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:769",
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "grund": "LAUF 4, essai : abandon après le démarrage",
+    "von": null,
+    "drole": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kette.start",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kettenRepository.starten",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "kettenRepository.abbrechen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kettenRepository.starten|RÜCKWEG",
+    "tor:kettenRepository.starten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf défait kettenRepository.starten par kettenRepository.abbrechen : l'état d'avant revient",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kette.start"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+   },
+   "nach": [
+    "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
    ]
   }
  ]

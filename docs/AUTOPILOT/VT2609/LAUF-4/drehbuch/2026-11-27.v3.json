@@ -44,8 +44,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:44"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:44"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -118,8 +120,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -175,7 +179,7 @@
     "baustelle": "B01",
     "von": "06:00",
     "bis": "18:08",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "baustelleName": "VT2609-B01 Frankfurt",
     "maName": "Camille Perrin"
    },
@@ -184,7 +188,7 @@
     "werte": [
      {
       "was": "Schicht M03 2026-11-27 B01",
-      "wert": "06:00-18:08 · 200 ARB"
+      "wert": "06:00-18:08 · 200 HELFER"
      }
     ]
    },
@@ -192,8 +196,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:08"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:08"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -218,7 +224,7 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M03 · VT2609-B01 Frankfurt · 200 ARB · 06:00-18:08 · (Schicht justierbar : +8 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "text": "Schicht M03 · VT2609-B01 Frankfurt · 200 HELFER · 06:00-18:08 · (Schicht justierbar : +8 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
     "familie": "rz-el-schicht",
     "schirm": "plan"
@@ -266,8 +272,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -340,8 +348,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:14"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:14"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -414,8 +424,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -488,8 +500,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -545,7 +559,7 @@
     "baustelle": "B03",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "baustelleName": "VT2609-B03 Karlsruhe",
     "maName": "Léa Martin"
    },
@@ -554,7 +568,7 @@
     "werte": [
      {
       "was": "Schicht M08 2026-11-27 B03",
-      "wert": "13:00-19:00 · 200 ARB"
+      "wert": "13:00-19:00 · 200 HELFER"
      }
     ]
    },
@@ -562,8 +576,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -588,7 +604,7 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M08 · VT2609-B03 Karlsruhe · 200 ARB · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+   "text": "Schicht M08 · VT2609-B03 Karlsruhe · 200 HELFER · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
    "rezept": {
     "familie": "rz-el-schicht",
     "schirm": "plan"
@@ -636,8 +652,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -710,8 +728,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -767,7 +787,7 @@
     "baustelle": "B04",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "baustelleName": "VT2609-B04 Saarbrücken",
     "maName": "Ioana Dumitru"
    },
@@ -776,7 +796,7 @@
     "werte": [
      {
       "was": "Schicht M12 2026-11-27 B04",
-      "wert": "13:00-19:00 · 200 ARB"
+      "wert": "13:00-19:00 · 200 HELFER"
      }
     ]
    },
@@ -784,8 +804,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -810,7 +832,7 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M12 · VT2609-B04 Saarbrücken · 200 ARB · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+   "text": "Schicht M12 · VT2609-B04 Saarbrücken · 200 HELFER · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
    "rezept": {
     "familie": "rz-el-schicht",
     "schirm": "plan"
@@ -858,8 +880,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -932,8 +956,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -989,7 +1015,7 @@
     "baustelle": "B06",
     "von": "13:00",
     "bis": "19:00",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "baustelleName": "VT2609-B06 Nürnberg",
     "maName": "Burak Şahin"
    },
@@ -998,7 +1024,7 @@
     "werte": [
      {
       "was": "Schicht M15 2026-11-27 B06",
-      "wert": "13:00-19:00 · 200 ARB"
+      "wert": "13:00-19:00 · 200 HELFER"
      }
     ]
    },
@@ -1006,8 +1032,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "13:00-19:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -1032,7 +1060,7 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M15 · VT2609-B06 Nürnberg · 200 ARB · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+   "text": "Schicht M15 · VT2609-B06 Nürnberg · 200 HELFER · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
    "rezept": {
     "familie": "rz-el-schicht",
     "schirm": "plan"

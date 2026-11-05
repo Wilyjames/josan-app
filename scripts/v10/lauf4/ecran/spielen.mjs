@@ -25,7 +25,7 @@
 //  Usage (voir README.md) :
 //    node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 [--trocken]
 //      [--basis http://lauf4.staging.localhost:4609] [--state-dir D] [--konten spec]
-//      [--maschine pc|cloud] [--drehbuch D] [--nur fragment] [--profil p] [--ab HH:MM] [--bis HH:MM]
+//      [--maschine pc|cloud] [--drehbuch D] [--nur fragment] [--liste fichier.json] [--profil p] [--ab HH:MM] [--bis HH:MM]
 //      [--kanal chrome|chromium] [--chrome-pfad P] [--sichtbar] [--trace-dir D]
 //      [--banc-anker fichier.json] [--basis-loeschen] [--fortsetzen] [--timeout-ms N]
 // ============================================================
@@ -43,9 +43,9 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock }
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, istLeseAnfrage } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
+  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -362,9 +362,28 @@ export class Spieler {
   async schritteSpielen(e, g, schritte) {
     const log = [];
     const gelesen = [];
+    // LES MESURES DU GESTE (`miss … als`), citées par les pas suivants
+    // (« ${mess.nom} ») : elles vivent le temps d'UN geste.
+    const mess = {};
     for (let i = 0; i < schritte.length; i++) {
-      const s = schritte[i];
+      let s;
+      try { s = messEinsetzen(schritte[i], mess); }
+      catch (err) {
+        log.push({ i, art: schrittArt(schritte[i]), anker: null, ok: false, grund: err.message });
+        return { ok: false, ursache: "rezept", grund: `pas ${i} : ${err.message} (le pas qui la mesure a été sauté ou n'a rien lu)`, log, gelesen, mess };
+      }
       const art = schrittArt(s);
+      // LA CONDITION D'UN PAS (`wenn` / `wennNicht`, schritte.mjs) se lit
+      // AVANT lui, à blanc comme pour de bon : c'est une lecture. Un pas sauté
+      // s'écrit au journal du geste avec la raison.
+      const bed = bedingungVon(s);
+      if (bed) {
+        const da = await sichtbarDa(e.page, bed.anker, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (da !== bed.da) {
+          log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: true, uebersprungen: `${bed.da ? "wenn" : "wennNicht"} ${bed.anker} : ${da ? "présente" : "absente"}` });
+          continue;
+        }
+      }
       if (this.trocken && schreibt(s)) {
         const a = await aktionLesen(e.page, s[art] && typeof s[art] === "string" ? s[art] : null).catch(() => ({ da: false }));
         if (art !== "taste" && art !== "bestaetige" && !(a.da && a.sichtbar)) {
@@ -390,6 +409,15 @@ export class Spieler {
         else if (art === "warte") {
           const w = await lesenPruefen(e.page, { anker: s.warte, zustand: s.zustand }, { timeoutMs: this.timeoutMs });
           r = { ok: w.ok, grund: w.ok ? "" : `ancre ${s.warte} attendue en vain` };
+        } else if (art === "miss") {
+          // UNE MESURE, lecture seule : jouée aussi à blanc.
+          const soll = messSoll(s);
+          if (Number.isNaN(soll)) r = { ok: false, ursache: "rezept", grund: `soll illisible : ${JSON.stringify(s.soll)}` };
+          else {
+            const m = await messen(e.page, s.miss, { attr: s.attr || null, soll, timeoutMs: this.timeoutMs });
+            if (m.ok && s.als) mess[s.als] = m.wert;
+            r = { ok: m.ok, grund: m.ok ? `mesuré ${m.wert}${s.als ? ` → ${s.als}` : ""}` : m.grund, gemessen: m.wert };
+          }
         } else if (art === "lies") {
           const w = this.trocken
             ? await lesenPruefen(e.page, { anker: s.lies }, { timeoutMs: this.timeoutMs })
@@ -398,7 +426,7 @@ export class Spieler {
           r = { ok: w.ok, grund: w.ok ? "" : `relecture de ${s.lies} en cours de geste : ${w.gelesen ? `lu « ${w.gelesen.text} »` : "rien"}` };
         }
       } catch (err) { r = { ok: false, grund: `pas ${i} (${art}) : ${String(err.message || err).slice(0, 200)}` }; }
-      log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: !!(r && r.ok), grund: (r && r.grund) || "" });
+      log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: !!(r && r.ok), grund: (r && r.grund) || "", ...(r && r.gemessen !== undefined ? { gemessen: r.gemessen } : {}) });
       if (!r || !r.ok) {
         const anker = typeof s[art] === "string" && art !== "geh" && art !== "taste" ? s[art] : null;
         const u = r && r.ursache ? { ursache: r.ursache, grund: r.grund } : await this.ursache(e.page, { anker });
@@ -406,7 +434,7 @@ export class Spieler {
       }
       if (schreibt(s)) await schreibungenAbwarten(e.page, { timeoutMs: 90000 });
     }
-    return { ok: true, grund: "", log, gelesen };
+    return { ok: true, grund: "", log, gelesen, mess };
   }
 
   /** La boîte de question de l'app : le mot demandé, puis le bouton principal (frageBestaetigen, _rz-el-gemeinsam.mjs:784). */
@@ -908,9 +936,25 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
   return { zaehler, datei, exit, netz };
 }
 
-/** Le filtre de la ligne de commande : --nur, --profil, --ab, --bis. */
-export function gestenFilter({ nur = null, profil = null, ab = null, bis = null } = {}) {
+/**
+ * Les ids qu'une liste donne pour un jour (`--liste`). Deux formes : un
+ * tableau d'ids, ou l'objet de couverture-minimale.mjs, dont `jours` porte
+ * les ids de chaque jour. Rend un Set (vide si le jour n'y est pas).
+ */
+export function listeIds(inhalt, tag) {
+  if (Array.isArray(inhalt)) return new Set(inhalt.map(String).filter((id) => id.startsWith(`${tag}|`)));
+  if (inhalt && typeof inhalt === "object" && inhalt.jours && typeof inhalt.jours === "object") {
+    const l = inhalt.jours[tag];
+    if (l !== undefined && !Array.isArray(l)) throw new Error(`jours["${tag}"] n'est pas une liste d'ids`);
+    return new Set((l || []).map(String));
+  }
+  throw new Error("une liste est un tableau d'ids, ou un objet { jours: { <jour>: [ids] } }");
+}
+
+/** Le filtre de la ligne de commande : --nur, --liste, --profil, --ab, --bis. */
+export function gestenFilter({ nur = null, liste = null, profil = null, ab = null, bis = null } = {}) {
   return (g) => (!nur || g.id.includes(nur))
+    && (!liste || liste.has(g.id))
     && (!profil || (g.akteur && g.akteur.profil === profil))
     && (!ab || g.uhr.slice(11) >= ab)
     && (!bis || g.uhr.slice(11) <= bis);
@@ -923,6 +967,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const raus = (code, m) => { console.error(`SPIELEN : ${m}`); process.exit(code); };
   const tag = arg("--tag");
   if (!tag || !/^\d{4}-\d{2}-\d{2}$/.test(tag)) raus(2, "--tag AAAA-MM-JJ est obligatoire");
+  // --liste <fichier> : ne jouer que les ids de ce jour (couverture-minimale.mjs).
+  // Un id de la liste absent du plan du jour est une faute, pas un oubli muet.
+  let gesteListe = null;
+  if (arg("--liste")) {
+    try { gesteListe = listeIds(JSON.parse(readFileSync(arg("--liste"), "utf8")), tag); } catch (err) { raus(2, `--liste : ${err.message}`); }
+    if (!gesteListe.size) raus(2, `--liste : aucun geste du ${tag} dans ${arg("--liste")}`);
+    const { plan: lp } = tagesplan(tag, arg("--drehbuch", DREHBUCH_DIR));
+    const imPlan = new Set(lp.map((g) => g.id));
+    const fremd = [...gesteListe].filter((id) => !imPlan.has(id));
+    if (fremd.length) raus(2, `--liste : ${fremd.length} id(s) absent(s) du Drehbuch du ${tag}, ex. ${fremd[0]}`);
+    console.log(`  liste : ${gesteListe.size} geste(s) du ${tag} (${arg("--liste")})`);
+  }
   if (process.env.TZ !== "Europe/Berlin") console.log("  avertissement : TZ n'est pas Europe/Berlin (export TZ=Europe/Berlin) ; le joueur calcule les semaines en heure locale");
   let basis, dir;
   try {
@@ -998,7 +1054,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   console.log(`LAUF 4 · écran · ${tag} · ${modus} · ${basis} · états ${dir}${liste ? ` · comptes ${liste.length}` : ""}${traceDir ? ` · traces ${traceDir}` : ""}`);
   let r;
   try {
-    r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
+    r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), liste: gesteListe, profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
   } finally { await browser.close().catch(() => {}); }
   if (r.exit === 2) raus(2, r.grund);
   console.log(`Fin du ${tag} : ${Object.entries(r.zaehler).map(([k, v]) => `${k} ${v}`).join(", ") || "aucun geste"} → ${r.datei}${r.netz ? `, preuve réseau ${r.netz}` : ""}`);

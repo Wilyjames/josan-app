@@ -13,7 +13,7 @@ import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuer
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
-import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";
+import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben, anzeigeAnwenderMelden } from "../lib/ui-schrift.js";
 // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
 // La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
 // fonctions nommees, et chacune est mesuree par un banc sans React.
@@ -932,7 +932,7 @@ function applyUi(u){const r=document.documentElement;
   // 12.09.2026 : la taille et la police se règlent à volonté (lib/ui-schrift.js).
   // `data-fs` reste posé pour les anciennes règles qui le lisent encore.
   r.dataset.fs=(u&&(u.fsProzent!=null?u.fsProzent>100:u.fs==="gross"))?"big":"norm";
-  schriftAnwenden(r,u);}
+  schriftAnwenden(r,u);} anzeigeAnwenderMelden(applyUi);   // 05.11 PERF S2 (c) : le compte qui arrive est peint dès sa connexion (lib/ui-schrift.js)
 const FOTO={};const fotoHolen=fotoLader(FOTO); // 26.10.2026 · PERF WP3 : une lecture par portrait au plus, en lot (lib/fotoLader.js) — mesuré : 126 GET foto:<id> au repos.
 function Avatar({id,name,size=44}){
   const[src,setSrc]=useState(FOTO[id]??null);
@@ -1495,7 +1495,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
-  useEffect(()=>{if(DEMO){setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten)
+  useEffect(()=>{if(DEMO){const u=mitLokalerAnzeige({});setUiS(u);applyUi(u);setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten) · 05.11.2026 défaut (b) : en DEMO aussi, thème/taille/police de CET appareil se posent (mitLokalerAnzeige({}) : l'appareil seul, aucun magasin partagé lu) — banc perf-0511/demo-anzeige-des-geraets
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
     planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,setzen:(an)=>{setGlobalDemo(an);setDemoGlobalS(an);},index:()=>planungRepository.listWeeks(),weltJetzt:istGlobalDemo});   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas · R3.5.5 EXT-27 H3 : drapeau et index dans la même vague (index relu si le drapeau change le monde, lib/ladeplan.js#flaggeUndIndex)

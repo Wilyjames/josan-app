@@ -14,12 +14,12 @@
 //  LA RÈGLE (fiche, doppel/idempotenz : « le registre reconnaît l'empreinte
 //  déjà rangée et rend la version existante (neu:false) sans redéposer de
 //  fichier ») : dans la file, le carnet RELU qui porte déjà la même empreinte
-//  rend cette pièce-là (neu:false) ; et tout dépôt que le registre ne nomme
-//  pas (second clic, ou vraie collision) est retiré (dateiEntfernen).
+//  rend cette pièce-là (neu:false), et les appels de même lignée passent l'un
+//  après l'autre dans l'onglet. (Le retrait du dépôt non nommé, ajouté le
+//  même jour, est parti sur décision de coordination : aucun retrait de
+//  fichier sur ce chemin, voir archivieren-kein-dateientfernen.test.js.)
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { KOLLISION_MELDUNG } from "../../../lib/storage.js";
-import { normArchiv, archivEintragBauen } from "../archiv.js";
 
 vi.mock("../../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test",
@@ -72,12 +72,10 @@ function welt() {
     dateien: () => [...tisch.keys()].filter((k) => k.startsWith("file:") && lies(k) != null),
   };
 }
-const fremd = (abteilungId, titel, fokus = "") =>
-  archivEintragBauen(normArchiv(null), { abteilungId, art: SPANNE.art, schluessel: SPANNE.schluessel, fokus, dok: stueck(titel).dok, jetzt: JETZT });
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
-describe("archivieren : un dépôt que le registre ne nomme pas ne reste pas au magasin", () => {
+describe("archivieren : deux clics dans l'onglet ne déposent qu'un fichier", () => {
   it("① deux clics en vol, même contenu : une pièce, un fichier, une ligne d'index ; le second rend la pièce du premier", async () => {
     const U = welt();
     U.saeen(CARNET, { eintraege: [], zaehler: {} });
@@ -90,32 +88,5 @@ describe("archivieren : un dépôt que le registre ne nomme pas ne reste pas au 
     const datei = U.lies(CARNET).eintraege[0].dateiId;
     expect(U.dateien(), "un seul binaire au magasin").toEqual(["file:" + datei]);
     expect(U.lies("state:fileindex"), "une seule ligne d'index").toEqual([datei]);
-  });
-
-  it("② l'autre onglet a rangé la même pièce pendant mon dépôt : je reçois la sienne, mon fichier part", async () => {
-    const U = welt();
-    U.saeen(CARNET, { eintraege: [], zaehler: {} });
-    const { dokumentationRepository: doku } = await import("../repository.js");
-    const ihre = fremd("verwaltung", "Personalbuch November 2026");
-    let fois = 0;
-    U.zustand.vorSchreiben = (key) => { if (key.startsWith("file:") && !fois++) U.andererSchreibt(CARNET, ihre.archiv); };
-    const r = await doku.archivieren(args("verwaltung", "Personalbuch November 2026"));
-    expect(r.neu).toBe(false);
-    expect(r.eintrag.id).toBe(ihre.eintrag.id);
-    expect(U.lies(CARNET)).toEqual(ihre.archiv);
-    expect(U.dateien()).toEqual([]);
-    expect(U.lies("state:fileindex") || []).toEqual([]);
-  });
-
-  it("③ vraie collision (numéro tiré ailleurs) : refus dit, et mon fichier ne reste pas orphelin", async () => {
-    const U = welt();
-    U.saeen(CARNET, { eintraege: [], zaehler: {} });
-    const { dokumentationRepository: doku } = await import("../repository.js");
-    let fois = 0;
-    U.zustand.vorSchreiben = (key) => { if (key.startsWith("file:") && !fois++) U.andererSchreibt(CARNET, fremd("verwaltung", "Personalbuch Anna", "Anna").archiv); };
-    await expect(doku.archivieren(args("verwaltung", "Personalbuch November 2026")))
-      .rejects.toMatchObject({ kollision: true, message: KOLLISION_MELDUNG, grund: "zaehler:2026|VW" });
-    expect(U.dateien()).toEqual([]);
-    expect(U.lies("state:fileindex") || []).toEqual([]);
   });
 });

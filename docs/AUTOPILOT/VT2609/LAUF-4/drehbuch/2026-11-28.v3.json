@@ -44,8 +44,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:38"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:38"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -118,8 +120,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:46"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:46"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -192,8 +196,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -266,8 +272,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:48"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:48"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -340,8 +348,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:08"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:08"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -414,8 +424,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:14"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:14"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -488,8 +500,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:52"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:52"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -562,8 +576,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:40"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:40"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -636,8 +652,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -710,8 +728,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:57"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:57"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -784,8 +804,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -858,8 +880,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -932,8 +956,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:38"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:38"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -1006,8 +1032,10 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
