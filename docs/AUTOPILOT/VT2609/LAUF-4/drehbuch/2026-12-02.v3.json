@@ -517,7 +517,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -608,7 +608,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -699,7 +699,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -790,7 +790,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -881,7 +881,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1018,7 +1018,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1078,7 +1078,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1138,7 +1138,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1198,7 +1198,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1258,7 +1258,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1514,7 +1514,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -1574,7 +1574,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -1634,7 +1634,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -1694,7 +1694,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -1754,7 +1754,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -1814,7 +1814,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -3132,7 +3132,7 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     }
    ],
    "kontrollen": [
@@ -3187,7 +3187,7 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     }
    ],
    "kontrollen": [
@@ -3213,7 +3213,7 @@
    "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
    "rezept": {
     "anker": [
-     "qm-ue-r2"
+     "qm.raeume"
     ]
    }
   },
@@ -3240,7 +3240,7 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     }
    ],
    "kontrollen": [
@@ -3266,7 +3266,7 @@
    "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
    "rezept": {
     "anker": [
-     "qm-ue-r2"
+     "qm.raeume"
     ]
    }
   },
@@ -3367,7 +3367,7 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     }
    ],
    "kontrollen": [],
@@ -3386,7 +3386,7 @@
    "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
    "rezept": {
     "anker": [
-     "qm-ue-r2"
+     "qm.raeume"
     ]
    }
   },
@@ -3642,7 +3642,7 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     }
    ],
    "kontrollen": [
@@ -3771,7 +3771,7 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire"
+     "anker": "verlauf"
     }
    ],
    "kontrollen": [
@@ -4019,7 +4019,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "einsatzleiter-plan-baustelle-supprimer"
+     "anker": "kasten.baustelle-loeschen"
     }
    ],
    "kontrollen": [
@@ -4042,7 +4042,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-1.mjs",
     "anker": [
-     "einsatzleiter-plan-baustelle-supprimer"
+     "kasten.baustelle-loeschen"
     ]
    }
   },
@@ -4170,7 +4170,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r1"
+     "anker": "unterkunft.haeuser.karte"
     },
     {
      "profil": "statistiker",
@@ -4198,7 +4198,7 @@
    "text": "Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter",
    "rezept": {
     "anker": [
-     "uh-r1"
+     "unterkunft.haeuser.karte"
     ]
    }
   },
@@ -4226,7 +4226,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r1"
+     "anker": "unterkunft.haeuser.karte"
     }
    ],
    "kontrollen": [
@@ -4252,7 +4252,7 @@
    "text": "Auszug zurücknehmen : le lit redevient occupé, le coût du monde est intact",
    "rezept": {
     "anker": [
-     "uh-r1"
+     "unterkunft.haeuser.karte"
     ]
    }
   },
@@ -4759,7 +4759,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r1"
+     "anker": "unterkunft.haeuser.karte"
     }
    ],
    "kontrollen": [
@@ -4782,7 +4782,7 @@
    "text": "Session A écrit (unterkunft)",
    "rezept": {
     "anker": [
-     "uh-r1"
+     "unterkunft.haeuser.karte"
     ]
    }
   },
@@ -4815,7 +4815,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r1"
+     "anker": "unterkunft.haeuser.karte"
     }
    ],
    "kontrollen": [
@@ -4840,7 +4840,7 @@
    "text": "Session B périmée refusée (unterkunft)",
    "rezept": {
     "anker": [
-     "uh-r1"
+     "unterkunft.haeuser.karte"
     ]
    }
   },
@@ -4863,7 +4863,7 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire"
+     "anker": "verlauf"
     }
    ],
    "kontrollen": [],
@@ -5231,12 +5231,12 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-02"
+     "anker": "bk-gitter"
     },
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-04"
+     "anker": "bk"
     }
    ],
    "kontrollen": [],
@@ -5621,7 +5621,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -5681,7 +5681,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -5741,7 +5741,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -5801,7 +5801,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -6271,7 +6271,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {

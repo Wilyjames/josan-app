@@ -894,7 +894,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "schicht-detail",
-     "anker": "sd-r3"
+     "anker": "schicht-detail.phasec.checkliste"
     }
    ],
    "kontrollen": [],
@@ -1949,7 +1949,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2040,7 +2040,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2131,7 +2131,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2222,7 +2222,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2313,7 +2313,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2404,7 +2404,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2538,7 +2538,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2629,7 +2629,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2720,7 +2720,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2811,7 +2811,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2902,7 +2902,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2993,7 +2993,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3084,7 +3084,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3175,7 +3175,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3266,7 +3266,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3357,7 +3357,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3528,7 +3528,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3588,7 +3588,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3648,7 +3648,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3708,7 +3708,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3768,7 +3768,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3828,7 +3828,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3888,7 +3888,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3948,7 +3948,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4008,7 +4008,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4068,7 +4068,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4128,7 +4128,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4188,7 +4188,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4248,7 +4248,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4308,7 +4308,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4368,7 +4368,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4428,7 +4428,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4488,7 +4488,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4548,7 +4548,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4608,7 +4608,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4668,7 +4668,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4728,7 +4728,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4788,7 +4788,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4836,7 +4836,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "kraftstoff-anfrage-motiv",
-     "anker": "kfa-r1"
+     "anker": "kraftstoff.schicht-heute"
     }
    ],
    "kontrollen": [],
@@ -5834,7 +5834,7 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen"
+     "anker": "dg.pruefungen"
     }
    ],
    "kontrollen": [],
@@ -6310,12 +6310,12 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "adm-konten-rechte"
+     "anker": "stammdaten.mitarbeiter"
     },
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-schreibrecht-case"
+     "anker": "schreibrecht."
     }
    ],
    "kontrollen": [],
@@ -6359,7 +6359,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "fuhrpark-qr-selfservice-ma"
     }
    ],
    "kontrollen": [
@@ -6543,12 +6543,12 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-schreibrecht-case"
+     "anker": "schreibrecht."
     },
     {
      "profil": "gf",
      "schirm": "stamm",
-     "anker": "chefin-schreibrechte"
+     "anker": "stammdaten.schreibrechte"
     }
    ],
    "kontrollen": [],
@@ -7159,7 +7159,7 @@
     {
      "profil": "kraftstoff",
      "schirm": "kraftstoff-verbrauch-woche",
-     "anker": "kfv-r1"
+     "anker": "kraftstoff.verbrauch"
     },
     {
      "profil": "mitarbeiter",
@@ -7628,12 +7628,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r1"
+     "anker": "checkliste.abgleich"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r5"
+     "anker": "akte.checkliste-oeffnen"
     }
    ],
    "kontrollen": [],
@@ -7797,7 +7797,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     },
     {
      "profil": "teamleiter",
@@ -7979,7 +7979,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "anker": "todo.koordination.todo-organisation",
      "zustand": "akzeptiert"
     }
    ],
@@ -8007,7 +8007,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-5.mjs",
     "anker": [
-     "einsatzleiter-todos-meine-aufgaben"
+     "todo.koordination.todo-organisation"
     ]
    }
   },
@@ -8035,7 +8035,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [],
@@ -8360,7 +8360,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -8572,7 +8572,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "zeiterfassung",
-     "anker": "U-ZE-01"
+     "anker": "ze-gruppe"
     },
     {
      "profil": "lohn",
@@ -8700,7 +8700,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -8760,7 +8760,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -8820,7 +8820,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -8880,7 +8880,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -8940,7 +8940,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -9003,7 +9003,7 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen"
+     "anker": "dg.pruefungen"
     }
    ],
    "kontrollen": [],
@@ -9340,12 +9340,12 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r1"
+     "anker": "unterkunft.haeuser.karte"
     },
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen"
     }
    ],
    "kontrollen": [],
@@ -9354,7 +9354,7 @@
    ],
    "rezept": {
     "anker": [
-     "uh-r1"
+     "unterkunft.haeuser.karte"
     ]
    },
    "text": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Une carte dit le prix de SON contrat et la période du MÊME contrat"
@@ -9545,7 +9545,7 @@
    "rezept": {
     "familie": "be/projektmanager-1.mjs",
     "anker": [
-     "pm-nachtrag-candidat"
+     "projekte.nachtrag-erfassen"
     ]
    },
    "text": "Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la machine)"
@@ -9588,7 +9588,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -9648,7 +9648,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -9708,7 +9708,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -9768,7 +9768,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -9828,7 +9828,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -9891,7 +9891,7 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen"
+     "anker": "dg.pruefungen"
     }
    ],
    "kontrollen": [],
@@ -10030,7 +10030,7 @@
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
-     "lohn-buero-bearbeiten"
+     "lohn.buero.bearbeiten"
     ]
    },
    "text": "Büro › corriger une écriture (bearbeiten)"
@@ -10090,7 +10090,7 @@
    "rezept": {
     "familie": "be/verwaltung-1.mjs",
     "anker": [
-     "verwaltung-dokumenttyp-pflicht"
+     "verwaltung.verwaltung.dokument-typ-pflicht-umschalten"
     ]
    },
    "text": "Dokumenttypen-Register › « ⚠ Pflicht » — armer/désarmer le blocage"
@@ -10244,7 +10244,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r2"
+     "anker": "unterkunft.uebersicht.kennzahlen"
     },
     {
      "profil": "statistiker",
@@ -10263,7 +10263,7 @@
    ],
    "rezept": {
     "anker": [
-     "uh-r2"
+     "unterkunft.haeuser.neu"
     ]
    },
    "text": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Créer un logement est une écriture, et l'état vide a une forme"
@@ -10432,7 +10432,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-decision"
+     "anker": "chefin-nachtrag"
     }
    ],
    "kontrollen": [
@@ -10480,7 +10480,7 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen"
+     "anker": "dg.pruefungen"
     },
     {
      "profil": "lohn",
@@ -10495,7 +10495,7 @@
    "rezept": {
     "familie": "be/master-1.mjs",
     "anker": [
-     "master-auto-pruefungen"
+     "dg.pruefungen"
     ]
    },
    "text": "Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles"
@@ -10536,7 +10536,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-durch-nicht-durchgefuehrt"
+     "anker": "df.nicht-durchgefuehrt"
     },
     {
      "profil": "lohn",
@@ -10562,7 +10562,7 @@
    "rezept": {
     "familie": "be/teamleiter-2.mjs",
     "anker": [
-     "teamleiter-durchfuehrung-abschluss"
+     "df.nicht-durchgefuehrt"
     ]
    },
    "text": "Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)"
@@ -10689,7 +10689,7 @@
    "rezept": {
     "familie": "be/verwaltung-1.mjs",
     "anker": [
-     "verwaltung-dokumenttyp-warnung"
+     "dokumenttyp-warnstufen"
     ]
    },
    "text": "Dokumenttypen-Register › « Warnung (Tage vor Ablauf) » — l'escalier d'alerte"
@@ -11028,7 +11028,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-decision"
+     "anker": "chefin-nachtrag"
     },
     {
      "profil": "gf",
@@ -11038,7 +11038,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture"
+     "anker": "projekte"
     }
    ],
    "kontrollen": [],
@@ -11048,7 +11048,7 @@
    "rezept": {
     "familie": "be/projektmanager-1.mjs",
     "anker": [
-     "pm-nachtrag-decision"
+     "chefin-nachtrag"
     ]
    },
    "text": "Nachträge › La décision du client — ce que le Projektmanager voit sans pouvoir trancher"
@@ -11089,7 +11089,7 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen"
+     "anker": "dg.pruefungen"
     },
     {
      "profil": "master",
@@ -11228,7 +11228,7 @@
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
-     "lohn-buero-pruefung-aufheben"
+     "lohn.buero.pruefung-aufheben"
     ]
    },
    "text": "Büro › reprendre une validation (pruefungAufheben)"
@@ -11267,7 +11267,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen"
+     "anker": "verwaltung.dokument-neu"
     },
     {
      "profil": "einsatzleiter",
@@ -11753,7 +11753,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board"
+     "anker": "einsatzleiter-unbest-board-lecture"
     }
    ],
    "kontrollen": [
@@ -12048,12 +12048,12 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen"
     },
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r1"
+     "anker": "unterkunft.haeuser.karte"
     },
     {
      "profil": "verwaltung",
@@ -12342,7 +12342,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-01"
+     "anker": "bk"
     },
     {
      "profil": "lohn",
@@ -12592,7 +12592,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r6"
+     "anker": "unterkunft.haeuser.karte.km"
     }
    ],
    "kontrollen": [
@@ -12607,7 +12607,7 @@
    ],
    "rezept": {
     "anker": [
-     "uh-r6"
+     "unterkunft.haeuser.karte.km"
     ]
    },
    "text": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › La distance se calcule, et un calcul qui échoue dit pourquoi"
@@ -12759,12 +12759,12 @@
     {
      "profil": "teamleiter",
      "schirm": "kontrolle-vorbereiten",
-     "anker": "kontrolle-vorbereiten-r9"
+     "anker": "kontrolle.freigabe-zurueckziehen"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "kontrolle-vorbereiten",
-     "anker": "kontrolle-vorbereiten-r5"
+     "anker": "kontrolle.manko"
     }
    ],
    "kontrollen": [
@@ -12780,7 +12780,7 @@
    "rezept": {
     "familie": "u-kontrolle-vorbereiten.schirm.mjs",
     "anker": [
-     "kontrolle-vorbereiten-r9"
+     "kontrolle.freigabe-zurueckziehen"
     ]
    },
    "text": "Kontrolle vorbereiten › Modèle libéré"
@@ -13135,12 +13135,12 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen"
     },
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r7"
+     "anker": "unterkunft.haeuser.karte"
     }
    ],
    "kontrollen": [
@@ -13155,7 +13155,7 @@
    ],
    "rezept": {
     "anker": [
-     "uh-r7"
+     "unterkunft.haeuser.karte"
     ]
    },
    "text": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Le statut se DÉCIDE, et « Voll » se reconnaît tout seul"
@@ -13295,7 +13295,7 @@
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "chefin-lohn-freigeben"
+     "anker": "lohn-freigeben"
     }
    ],
    "kontrollen": [],
@@ -13546,7 +13546,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen"
     }
    ],
    "kontrollen": [
@@ -13682,7 +13682,7 @@
    "rezept": {
     "familie": "be/master-4.mjs",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ]
    },
    "text": "Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)"
@@ -13722,7 +13722,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcd-r2"
+     "anker": "datencenter.dossiers.system"
     },
     {
      "profil": "gf",
@@ -13981,7 +13981,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcd-r2"
+     "anker": "datencenter.dossiers.system"
     },
     {
      "profil": "gf",
@@ -14066,7 +14066,7 @@
    "rezept": {
     "familie": "be/verwaltung-1.mjs",
     "anker": [
-     "verwaltung-dokument-hinzufuegen"
+     "verwaltung.dokument-neu"
     ]
    },
    "text": "Unterlagenkasten › « ＋ Dokument hinzufügen » — déposer une pièce"
@@ -14299,7 +14299,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcd-r2"
+     "anker": "datencenter.dossiers.system"
     },
     {
      "profil": "gf",
@@ -14558,7 +14558,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcd-r2"
+     "anker": "datencenter.dossiers.system"
     },
     {
      "profil": "gf",
@@ -14929,7 +14929,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-buero-bearbeiten"
+     "anker": "lohn.buero.bearbeiten"
     },
     {
      "profil": "lohn",
@@ -15609,7 +15609,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen"
+     "anker": "koordination.koordination.bericht-als-gelesen"
     }
    ],
    "kontrollen": [
@@ -15737,7 +15737,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -15797,7 +15797,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -15857,7 +15857,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -15917,7 +15917,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -15977,7 +15977,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -16037,7 +16037,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -16097,7 +16097,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -16157,7 +16157,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -16217,7 +16217,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -16258,7 +16258,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     }
    ],
@@ -16315,7 +16315,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -16367,7 +16367,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-ganze-woche"
+     "anker": "ma-woche-cta"
     }
    ],
    "kontrollen": [
@@ -16392,7 +16392,7 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ]
    }
   },
@@ -17448,7 +17448,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -17508,7 +17508,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -17568,7 +17568,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -17628,7 +17628,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -17688,7 +17688,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -18328,7 +18328,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "hoch474-ma-profil"
+     "anker": "ma-tab-profil"
     }
    ],
    "kontrollen": [],
@@ -18401,7 +18401,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:stunden",
-     "anker": "hoch474-ma-stunden"
+     "anker": "mitarbeiter-stunden"
     }
    ],
    "kontrollen": [],
@@ -18570,7 +18570,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "menue",
-     "anker": "menue-r3"
+     "anker": "menue-ordnung-schalter"
     }
    ],
    "kontrollen": [],
@@ -18580,7 +18580,7 @@
    "rezept": {
     "familie": "u-menue.schirm.mjs",
     "anker": [
-     "menue-r3"
+     "menue-ordnung-schalter"
     ]
    },
    "text": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › L'ordre par l'usage s'éteint et se rallume, et dit quand il n'a rien mesuré"
@@ -18718,7 +18718,7 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-mitarbeiter-crud"
+     "anker": "stammdaten.mitarbeiter"
     },
     {
      "profil": "mitarbeiter",
@@ -18830,7 +18830,7 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-mitarbeiter-crud"
+     "anker": "stammdaten.mitarbeiter"
     },
     {
      "profil": "mitarbeiter",
@@ -19146,7 +19146,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-cockpit"
+     "anker": "cockpit"
     }
    ],
    "kontrollen": [],
@@ -19155,7 +19155,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-cockpit"
+     "cockpit"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Cockpit tient au téléphone en portrait"
@@ -19419,7 +19419,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-urlaubverw"
+     "anker": "urlaubverw"
     }
    ],
    "kontrollen": [],
@@ -19428,7 +19428,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-urlaubverw"
+     "urlaubverw"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Urlaub tient au téléphone en portrait"
@@ -19536,7 +19536,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-psakleidung"
+     "anker": "psakleidung"
     }
    ],
    "kontrollen": [],
@@ -19545,7 +19545,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-psakleidung"
+     "psakleidung"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › PSA & Kleidung tient au téléphone en portrait"

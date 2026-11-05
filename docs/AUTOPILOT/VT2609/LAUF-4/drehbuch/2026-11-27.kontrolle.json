@@ -8702,7 +8702,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "ort": "Projekte › Kundenkatalog (prix par code)"
     },
     {
@@ -8802,10 +8802,10 @@
    "text": "Ruben Alt : le prix de vente d'un code de fonction dans le catalogue d'un Kunde (state:kundenkataloge) ; un prix vide retire le code (projekteRepository.katalogSetzen), passage du geste",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
-     "pm-katalog-preis"
+    "anker": [
+     "projekte.preiskatalog."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) » ; ancre non trouvée dans le code : « pm-katalog-preis » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) »"
    },
    "funktion": [
     "BE|projektmanager|pm-katalog-preis"
@@ -8846,7 +8846,7 @@
     {
      "profil": "qm",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "ort": "Projekte › Kundenkatalog (prix par code)"
     }
    ],
@@ -8880,10 +8880,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente projekteRepository.katalogSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
-     "pm-katalog-preis"
+    "anker": [
+     "projekte.preiskatalog."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) » ; ancre non trouvée dans le code : « pm-katalog-preis » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) »"
    },
    "funktion": [
     "BE|projektmanager|pm-katalog-preis"
@@ -8939,13 +8939,13 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "ort": "Projekte › Kundenkatalog (prix par code)"
     },
     {
      "profil": "gf",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "ort": "Projekte › Kundenkatalog (prix par code)"
     }
    ],
@@ -8982,10 +8982,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.katalogSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
-     "pm-katalog-preis"
+    "anker": [
+     "projekte.preiskatalog."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) » ; ancre non trouvée dans le code : « pm-katalog-preis » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) »"
    },
    "funktion": [
     "BE|projektmanager|pm-katalog-preis"
@@ -9744,7 +9744,7 @@
     {
      "profil": "teamleiter",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     }
    ],
@@ -9775,10 +9775,10 @@
    "text": "MISSING REASON (G0) de entscheidungRepository.statusSetzen : G0 : un statut autre que « Abgelehnt » se pose sans motif (notiz vide), aucun champ de motif ne retient le geste",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
-     "teamleiter-entscheidung-umsetzen"
+    "anker": [
+     "entscheidung.status-weiter"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) » ; ancre non trouvée dans le code : « teamleiter-entscheidung-umsetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:801 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -9830,7 +9830,7 @@
     {
      "profil": "teamleiter",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     },
     {
@@ -9919,10 +9919,10 @@
    "text": "Marco Lenz : un pas du cycle d'une décision (Vorgeschlagen, In Prüfung, Entschieden, In Umsetzung, Umgesetzt, Abgelehnt) avec son verlauf (entscheidungRepository.statusSetzen), passage du geste",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
-     "teamleiter-entscheidung-umsetzen"
+    "anker": [
+     "entscheidung.status-weiter"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) » ; ancre non trouvée dans le code : « teamleiter-entscheidung-umsetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:801 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -9967,7 +9967,7 @@
     {
      "profil": "statistiker",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     }
    ],
@@ -10001,10 +10001,10 @@
    "text": "Jonas Reuter (sans le droit) tente entscheidungRepository.statusSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
-     "teamleiter-entscheidung-umsetzen"
+    "anker": [
+     "entscheidung.status-weiter"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) » ; ancre non trouvée dans le code : « teamleiter-entscheidung-umsetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:801 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -10061,13 +10061,13 @@
     {
      "profil": "teamleiter",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     },
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     }
    ],
@@ -10104,10 +10104,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit entscheidungRepository.statusSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
-     "teamleiter-entscheidung-umsetzen"
+    "anker": [
+     "entscheidung.status-weiter"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) » ; ancre non trouvée dans le code : « teamleiter-entscheidung-umsetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:801 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -11588,7 +11588,7 @@
     {
      "profil": "master",
      "schirm": "Stammdaten",
-     "anker": "master-sperrregel",
+     "anker": "verwaltung.dokumentregel.auch_fehlend",
      "ort": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »"
     },
     {
@@ -11697,9 +11697,9 @@
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
-     "master-sperrregel"
+     "verwaltung.dokumentregel.auch_fehlend"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « master-sperrregel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « verwaltung.dokumentregel.auch_fehlend » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|master|master-sperrregel"
@@ -11734,7 +11734,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "Stammdaten",
-     "anker": "master-sperrregel",
+     "anker": "verwaltung.dokumentregel.auch_fehlend",
      "ort": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »"
     }
    ],
@@ -11769,9 +11769,9 @@
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
-     "master-sperrregel"
+     "verwaltung.dokumentregel.auch_fehlend"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « master-sperrregel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « verwaltung.dokumentregel.auch_fehlend » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|master|master-sperrregel"
@@ -11814,7 +11814,7 @@
     {
      "profil": "master",
      "schirm": "Stammdaten",
-     "anker": "master-sperrregel",
+     "anker": "verwaltung.dokumentregel.auch_fehlend",
      "ort": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »"
     }
    ],
@@ -11846,9 +11846,9 @@
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
-     "master-sperrregel"
+     "verwaltung.dokumentregel.auch_fehlend"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « master-sperrregel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « verwaltung.dokumentregel.auch_fehlend » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|master|master-sperrregel"
@@ -14514,7 +14514,7 @@
     {
      "profil": "teamleiter",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     }
    ],
@@ -14548,10 +14548,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente entscheidungRepository.statusSetzen : refus",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
-     "teamleiter-entscheidung-umsetzen"
+    "anker": [
+     "entscheidung.status-weiter"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) » ; ancre non trouvée dans le code : « teamleiter-entscheidung-umsetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:801 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -23422,7 +23422,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "ort": "Projekte › Kundenkatalog (prix par code)"
     }
    ],
@@ -23453,10 +23453,10 @@
    "text": "RÜCKWEG (R2) de projekteRepository.katalogSetzen : R2 : poser le prix 62.5, reposer l'ancien prix lu avant (ou le vide, qui supprime le code) par la même porte et relire : le catalogue du Kunde est revenu",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
-     "pm-katalog-preis"
+    "anker": [
+     "projekte.preiskatalog."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) » ; ancre non trouvée dans le code : « pm-katalog-preis » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) »"
    },
    "funktion": [
     "BE|projektmanager|pm-katalog-preis"
@@ -23663,7 +23663,7 @@
     {
      "profil": "teamleiter",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     }
    ],
@@ -23694,10 +23694,10 @@
    "text": "RÜCKWEG (R2) de entscheidungRepository.statusSetzen : R2 : poser « In Prüfung », reposer l'ancienne valeur « Vorgeschlagen » par la même porte, relire le statut courant (le verlauf garde les deux pas)",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
-     "teamleiter-entscheidung-umsetzen"
+    "anker": [
+     "entscheidung.status-weiter"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) » ; ancre non trouvée dans le code : « teamleiter-entscheidung-umsetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:801 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -23900,7 +23900,7 @@
     {
      "profil": "master",
      "schirm": "Stammdaten",
-     "anker": "master-sperrregel",
+     "anker": "verwaltung.dokumentregel.auch_fehlend",
      "ort": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »"
     }
    ],
@@ -23932,9 +23932,9 @@
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
-     "master-sperrregel"
+     "verwaltung.dokumentregel.auch_fehlend"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « master-sperrregel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « verwaltung.dokumentregel.auch_fehlend » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|master|master-sperrregel"

@@ -1476,7 +1476,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board"
+     "anker": "einsatzleiter-unbest-board-lecture"
     },
     {
      "profil": "einsatzleiter",
@@ -1833,7 +1833,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1924,7 +1924,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2015,7 +2015,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2106,7 +2106,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2197,7 +2197,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2288,7 +2288,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2379,7 +2379,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2470,7 +2470,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2561,7 +2561,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2652,7 +2652,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2743,7 +2743,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2834,7 +2834,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2925,7 +2925,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3016,7 +3016,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3107,7 +3107,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -3328,7 +3328,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3388,7 +3388,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3448,7 +3448,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3508,7 +3508,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3568,7 +3568,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3628,7 +3628,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3688,7 +3688,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3748,7 +3748,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3808,7 +3808,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3868,7 +3868,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3928,7 +3928,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -3988,7 +3988,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4048,7 +4048,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4108,7 +4108,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4168,7 +4168,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -4228,7 +4228,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4288,7 +4288,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4348,7 +4348,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4408,7 +4408,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4468,7 +4468,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4528,7 +4528,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4588,7 +4588,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4648,7 +4648,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4708,7 +4708,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4768,7 +4768,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4828,7 +4828,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4888,7 +4888,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -4948,7 +4948,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -5008,7 +5008,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -5068,7 +5068,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -5273,7 +5273,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "nav-lupe",
-     "anker": "lupe-r1"
+     "anker": "schale-suche-treffer"
     },
     {
      "profil": "einsatzleiter",
@@ -5287,7 +5287,7 @@
    ],
    "rezept": {
     "anker": [
-     "lupe-r1",
+     "schale-suche-treffer",
      "lupe-r2"
     ],
     "ankerVorschlag": [
@@ -7067,7 +7067,7 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
+     "anker": "verlauf",
      "zustand": "zugriff verweigert, domaine dateien"
     }
    ],
@@ -7441,7 +7441,7 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-mitarbeiter-crud"
+     "anker": "stammdaten.mitarbeiter"
     }
    ],
    "kontrollen": [],
@@ -7451,7 +7451,7 @@
    "rezept": {
     "familie": "u-menue.schirm.mjs",
     "anker": [
-     "master-mitarbeiter-crud"
+     "stammdaten.mitarbeiter"
     ],
     "ankerVorschlag": [
      "navg.stamm"
@@ -7494,7 +7494,7 @@
     {
      "profil": "master",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [],
@@ -7504,7 +7504,7 @@
    "rezept": {
     "familie": "u-menue.schirm.mjs",
     "anker": [
-     "verwaltung-bestaetigungen"
+     "bestaetigungen"
     ],
     "ankerVorschlag": [
      "navg.bestaetigungen"
@@ -8162,7 +8162,7 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen"
+     "anker": "dg.pruefungen"
     }
    ],
    "kontrollen": [],
@@ -8344,7 +8344,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen",
+     "anker": "koordination.koordination.bericht-als-gelesen",
      "zustand": "neu"
     },
     {
@@ -8366,7 +8366,7 @@
    "rezept": {
     "familie": "be/teamleiter-2.mjs",
     "anker": [
-     "teamleiter-berichte-lesen"
+     "koordination.koordination.bericht-als-gelesen"
     ]
    },
    "banc": {
@@ -8414,12 +8414,12 @@
     {
      "profil": "master",
      "schirm": "assistent-heute",
-     "anker": "heute-r1"
+     "anker": "assistent.befehl"
     },
     {
      "profil": "master",
      "schirm": "assistent-befehl",
-     "anker": "befehl-r1"
+     "anker": "assistent.befehl"
     }
    ],
    "kontrollen": [],
@@ -8428,7 +8428,7 @@
    ],
    "rezept": {
     "anker": [
-     "heute-r1"
+     "assistent.befehl"
     ]
    },
    "text": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui"
@@ -8474,7 +8474,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -8532,12 +8532,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     },
     {
      "profil": "gf",
      "schirm": "ueberwachung",
-     "anker": "chefin-ueberwachung"
+     "anker": "teamleiter-ueberwachung-abteilungen"
     }
    ],
    "kontrollen": [
@@ -8593,7 +8593,7 @@
     {
      "profil": "gf",
      "schirm": "urlaubverw",
-     "anker": "chefin-einsatzfreigabe-zurueck"
+     "anker": "einsatzleiter-freigabe-zuruecknehmen"
     },
     {
      "profil": "mitarbeiter",
@@ -8603,7 +8603,7 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire"
+     "anker": "verlauf"
     }
    ],
    "kontrollen": [
@@ -8729,7 +8729,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcf-r1"
+     "anker": "datencenter.fiche"
     }
    ],
    "kontrollen": [],
@@ -8740,7 +8740,7 @@
    "rezept": {
     "familie": "be/verwaltung-4.mjs",
     "anker": [
-     "verwaltung-datencenter-pruefen"
+     "pruef-speichern"
     ]
    },
    "text": "Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz"
@@ -8908,7 +8908,7 @@
     {
      "profil": "statistiker",
      "schirm": "bilanz",
-     "anker": "statistiker-bilanz"
+     "anker": "bilanz.schirm"
     }
    ],
    "kontrollen": [],
@@ -9152,7 +9152,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-candidat"
+     "anker": "projekte.nachtrag-erfassen"
     }
    ],
    "kontrollen": [
@@ -9245,7 +9245,7 @@
     {
      "profil": "master",
      "schirm": "lage",
-     "anker": "lage-r1"
+     "anker": "lage.schirm"
     },
     {
      "profil": "einsatzleiter",
@@ -9259,7 +9259,7 @@
    ],
    "rezept": {
     "anker": [
-     "lage-r1"
+     "lage.schirm"
     ]
    },
    "text": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Une file non lue n'est pas une file vide"
@@ -9300,7 +9300,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "einsatzleiter-unbest-valider"
+     "anker": "bestaetigung.rueck-validieren"
     },
     {
      "profil": "mitarbeiter",
@@ -9321,7 +9321,7 @@
    "rezept": {
     "familie": "be/gf-3.mjs",
     "anker": [
-     "chefin-bestaetigung-stellvertretend"
+     "bestaetigungen-vertreten"
     ]
    },
    "text": "Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter)"
@@ -9367,7 +9367,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -9421,7 +9421,7 @@
     {
      "profil": "gf",
      "schirm": "urlaubverw",
-     "anker": "chefin-einsatzfreigabe-zurueck"
+     "anker": "einsatzleiter-freigabe-zuruecknehmen"
     },
     {
      "profil": "einsatzleiter",
@@ -9549,7 +9549,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen"
+     "anker": "verwaltung.dokument-neu"
     }
    ],
    "kontrollen": [
@@ -9947,7 +9947,7 @@
     {
      "profil": "master",
      "schirm": "lage",
-     "anker": "lage-r2"
+     "anker": "lage.dimensionen"
     },
     {
      "profil": "gf",
@@ -9961,7 +9961,7 @@
    ],
    "rezept": {
     "anker": [
-     "lage-r2"
+     "lage.dimensionen"
     ]
    },
    "text": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Les sept dimensions, nommées, chacune avec son compte ou le mot de son manque"
@@ -10063,7 +10063,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     },
     {
      "profil": "gf",
@@ -10117,7 +10117,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r1"
+     "anker": "akte.kopf"
     }
    ],
    "kontrollen": [],
@@ -10127,7 +10127,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r1"
+     "akte.kopf"
     ]
    },
    "text": "Akte › Ouvrir un Kasten du Wochenplan, puis « Akte »"
@@ -10285,7 +10285,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-unnoetige-kosten"
+     "anker": "fp.unnoetig"
     },
     {
      "profil": "kraftstoff",
@@ -10401,7 +10401,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen"
     },
     {
      "profil": "verwaltung",
@@ -10648,7 +10648,7 @@
     {
      "profil": "master",
      "schirm": "lage",
-     "anker": "lage-r3"
+     "anker": "josan-spaeter"
     },
     {
      "profil": "einsatzleiter",
@@ -10662,7 +10662,7 @@
    ],
    "rezept": {
     "anker": [
-     "lage-r3"
+     "josan-spaeter"
     ]
    },
    "text": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Später reporte à demain six heures, et la tâche revient avec le matin"
@@ -10763,12 +10763,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     },
     {
      "profil": "gf",
      "schirm": "todosall",
-     "anker": "chefin-pruefung-aufheben"
+     "anker": "koordination.koordination.todo-pruefung-aufheben"
     }
    ],
    "kontrollen": [
@@ -10785,7 +10785,7 @@
    "rezept": {
     "familie": "be/teamleiter-1.mjs",
     "anker": [
-     "teamleiter-aufgabe-pruefung-aufheben"
+     "koordination.koordination.todo-pruefung-aufheben"
     ]
    },
    "text": "Alle Aufgaben › Prüfung aufheben"
@@ -10817,7 +10817,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r2"
+     "anker": "akte.identitaet"
     }
    ],
    "kontrollen": [],
@@ -10827,7 +10827,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r2"
+     "akte.identitaet"
     ]
    },
    "text": "Akte › Lire akte.identitaet"
@@ -10928,12 +10928,12 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire"
+     "anker": "verlauf"
     },
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "verwaltung-eigener-verlauf"
+     "anker": "verlauf"
     }
    ],
    "kontrollen": [
@@ -10989,7 +10989,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-unnoetige-kosten"
+     "anker": "fp.unnoetig"
     },
     {
      "profil": "statistiker",
@@ -11349,12 +11349,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     },
     {
      "profil": "gf",
      "schirm": "ueberwachung",
-     "anker": "chefin-ueberwachung"
+     "anker": "teamleiter-ueberwachung-abteilungen"
     }
    ],
    "kontrollen": [
@@ -11403,7 +11403,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r3"
+     "anker": "akte.schichten"
     }
    ],
    "kontrollen": [],
@@ -11413,7 +11413,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r3"
+     "akte.schichten"
     ]
    },
    "text": "Akte › Lire akte.schichten"
@@ -11475,7 +11475,7 @@
    "rezept": {
     "familie": "be/lohn-2.mjs",
     "anker": [
-     "lohn-klaerung-freigabe-zurueck"
+     "lohn-freigabe-zurueck"
     ]
    },
    "text": "Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)"
@@ -11576,7 +11576,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-unnoetige-kosten"
+     "anker": "fp.unnoetig"
     },
     {
      "profil": "statistiker",
@@ -11597,7 +11597,7 @@
    "rezept": {
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
-     "fuhrpark-kfzkosten-loeschen"
+     "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ]
    },
    "text": "Kfz-Kosten › 🗑 Kostenposition entfernen"
@@ -11870,7 +11870,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-decision"
+     "anker": "chefin-nachtrag"
     },
     {
      "profil": "statistiker",
@@ -11933,12 +11933,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "teamleiter-aufgabe-kommentare"
+     "anker": "koordination.koordination.todo-nachricht"
     }
    ],
    "kontrollen": [
@@ -11953,7 +11953,7 @@
    "rezept": {
     "familie": "be/teamleiter-1.mjs",
     "anker": [
-     "teamleiter-aufgabe-kommentare"
+     "koordination.koordination.todo-nachricht"
     ]
    },
    "text": "Alle Aufgaben › 💬 Kommentare"
@@ -11985,12 +11985,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r4"
+     "anker": "akte.dokument-oeffnen"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r1"
+     "anker": "dokument.kopf"
     }
    ],
    "kontrollen": [],
@@ -12000,7 +12000,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r4"
+     "akte.dokument-oeffnen"
     ]
    },
    "text": "Akte › Cliquer le premier akte.dokument-oeffnen"
@@ -12453,7 +12453,7 @@
     {
      "profil": "gf",
      "schirm": "ueberwachung",
-     "anker": "chefin-ueberwachung"
+     "anker": "teamleiter-ueberwachung-abteilungen"
     },
     {
      "profil": "teamleiter",
@@ -12468,7 +12468,7 @@
    "rezept": {
     "familie": "be/gf-2.mjs",
     "anker": [
-     "chefin-ueberwachung"
+     "teamleiter-ueberwachung-abteilungen"
     ]
    },
    "text": "Überwachung › radar des escalades"
@@ -12500,7 +12500,7 @@
     {
      "profil": "teamleiter",
      "schirm": "bericht-leser",
-     "anker": "bl-r1"
+     "anker": "bericht-leser"
     },
     {
      "profil": "gf",
@@ -12515,7 +12515,7 @@
    "rezept": {
     "familie": "u-bericht-leser.schirm.mjs",
     "anker": [
-     "bl-r1"
+     "bericht-leser"
     ]
    },
    "text": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Le lecteur prend la page, et « Zurück » ne perd aucun filtre"
@@ -12547,12 +12547,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r5"
+     "anker": "akte.checkliste-oeffnen"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r1"
+     "anker": "checkliste.abgleich"
     }
    ],
    "kontrollen": [],
@@ -12562,7 +12562,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r5"
+     "akte.checkliste-oeffnen"
     ]
    },
    "text": "Akte › Revenir, cliquer akte.checkliste-oeffnen"
@@ -12612,7 +12612,7 @@
     {
      "profil": "gf",
      "schirm": "monat",
-     "anker": "chefin-monat-oeffnen"
+     "anker": "lohn-abschluss-oeffnen"
     }
    ],
    "kontrollen": [
@@ -12798,7 +12798,7 @@
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "teamleiter-postfach"
+     "anker": "postfach"
     }
    ],
    "kontrollen": [
@@ -13017,7 +13017,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r6"
+     "anker": "akte.entscheidungen"
     }
    ],
    "kontrollen": [],
@@ -13027,7 +13027,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r6"
+     "akte.entscheidungen"
     ]
    },
    "text": "Akte › Lire akte.entscheidungen"
@@ -13245,12 +13245,12 @@
     {
      "profil": "teamleiter",
      "schirm": "bericht-leser",
-     "anker": "bl-r3"
+     "anker": "bericht-leser-aufgabe-neu"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -13267,7 +13267,7 @@
    "rezept": {
     "familie": "u-bericht-leser.schirm.mjs",
     "anker": [
-     "bl-r3"
+     "bericht-leser-aufgabe-neu"
     ]
    },
    "text": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une tâche née du rapport garde son lien, et un lien mort le DIT"
@@ -13299,7 +13299,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r7"
+     "anker": "akte.schirm"
     }
    ],
    "kontrollen": [],
@@ -13309,7 +13309,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r7"
+     "akte.schirm"
     ]
    },
    "text": "Akte › À 375 px"
@@ -13347,7 +13347,7 @@
     {
      "profil": "gf",
      "schirm": "monat",
-     "anker": "chefin-monat-oeffnen"
+     "anker": "lohn-abschluss-oeffnen"
     },
     {
      "profil": "mitarbeiter",
@@ -13508,7 +13508,7 @@
     {
      "profil": "teamleiter",
      "schirm": "bericht-leser",
-     "anker": "bl-r4"
+     "anker": "bericht-leser-gelesen"
     },
     {
      "profil": "gf",
@@ -13530,7 +13530,7 @@
    "rezept": {
     "familie": "u-bericht-leser.schirm.mjs",
     "anker": [
-     "bl-r4"
+     "bericht-leser-gelesen"
     ]
    },
    "text": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › « Gelesen » est un accusé, pas un état inventé"
@@ -13562,7 +13562,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r8"
+     "anker": "akte.audit-schirm"
     }
    ],
    "kontrollen": [],
@@ -13572,7 +13572,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r8"
+     "akte.audit-schirm"
     ]
    },
    "text": "Akte › Lire akte.audit-schirm sans rien cliquer"
@@ -13713,7 +13713,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r9"
+     "anker": "akte.audit-probe-starten"
     }
    ],
    "kontrollen": [],
@@ -13723,7 +13723,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r9"
+     "akte.audit-probe-starten"
     ]
    },
    "text": "Akte › Cliquer akte.audit-probe-starten"
@@ -13769,7 +13769,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -13818,7 +13818,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r10"
+     "anker": "akte.audit-maengel"
     }
    ],
    "kontrollen": [],
@@ -13828,7 +13828,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r10"
+     "akte.audit-maengel"
     ]
    },
    "text": "Akte › Lire akte.audit-maengel"
@@ -13874,7 +13874,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -13923,12 +13923,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r11"
+     "anker": "akte.audit-paket-vorbereiten"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r10"
+     "anker": "akte.audit-maengel"
     }
    ],
    "kontrollen": [],
@@ -13938,7 +13938,7 @@
    "rezept": {
     "familie": "u-akte.schirm.mjs",
     "anker": [
-     "akte-r11"
+     "akte.audit-paket-vorbereiten"
     ]
    },
    "text": "Akte › Cliquer akte.audit-paket-vorbereiten"
@@ -14275,12 +14275,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r1"
+     "anker": "checkliste.abgleich"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r5"
+     "anker": "akte.checkliste-oeffnen"
     }
    ],
    "kontrollen": [],
@@ -14290,7 +14290,7 @@
    "rezept": {
     "familie": "u-baustellen-checkliste.schirm.mjs",
     "anker": [
-     "baustellen-checkliste-r1"
+     "checkliste.abgleich"
     ]
    },
    "text": "Baustellen-Checkliste › Depuis akte.checkliste-oeffnen"
@@ -14327,12 +14327,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r2"
+     "anker": "checkliste.akte-anlegen"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r1"
+     "anker": "akte.kopf"
     },
     {
      "profil": "lnb",
@@ -14352,7 +14352,7 @@
    "rezept": {
     "familie": "u-baustellen-checkliste.schirm.mjs",
     "anker": [
-     "baustellen-checkliste-r2"
+     "checkliste.akte-anlegen"
     ]
    },
    "text": "Baustellen-Checkliste › Sans AKTE"
@@ -14384,7 +14384,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r3"
+     "anker": "checkliste.auftrag"
     }
    ],
    "kontrollen": [],
@@ -14394,7 +14394,7 @@
    "rezept": {
     "familie": "u-baustellen-checkliste.schirm.mjs",
     "anker": [
-     "baustellen-checkliste-r3"
+     "checkliste.auftrag"
     ]
    },
    "text": "Baustellen-Checkliste › Lire checkliste.auftrag"
@@ -14476,7 +14476,7 @@
     {
      "profil": "material",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "anker": "todo.koordination.todo-organisation",
      "zustand": "blockiert"
     },
     {
@@ -14541,7 +14541,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r5"
+     "anker": "checkliste.personal"
     }
    ],
    "kontrollen": [],
@@ -14551,7 +14551,7 @@
    "rezept": {
     "familie": "u-baustellen-checkliste.schirm.mjs",
     "anker": [
-     "baustellen-checkliste-r5"
+     "checkliste.personal"
     ]
    },
    "text": "Baustellen-Checkliste › Lire checkliste.personal"
@@ -14583,7 +14583,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r6"
+     "anker": "checkliste.offen"
     }
    ],
    "kontrollen": [],
@@ -14593,7 +14593,7 @@
    "rezept": {
     "familie": "u-baustellen-checkliste.schirm.mjs",
     "anker": [
-     "baustellen-checkliste-r6"
+     "checkliste.offen"
     ]
    },
    "text": "Baustellen-Checkliste › Lire checkliste.offen"
@@ -14628,12 +14628,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r7"
+     "anker": "checkliste.entwurf-speichern"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r16"
+     "anker": "dokument.versionen"
     }
    ],
    "kontrollen": [
@@ -14648,7 +14648,7 @@
    "rezept": {
     "familie": "u-baustellen-checkliste.schirm.mjs",
     "anker": [
-     "baustellen-checkliste-r7"
+     "checkliste.entwurf-speichern"
     ]
    },
    "text": "Baustellen-Checkliste › Cliquer checkliste.entwurf-speichern"
@@ -14680,7 +14680,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "baustellen-checkliste",
-     "anker": "baustellen-checkliste-r8"
+     "anker": "checkliste.aktionen"
     }
    ],
    "kontrollen": [],
@@ -14690,7 +14690,7 @@
    "rezept": {
     "familie": "u-baustellen-checkliste.schirm.mjs",
     "anker": [
-     "baustellen-checkliste-r8"
+     "checkliste.aktionen"
     ]
    },
    "text": "Baustellen-Checkliste › À 375 px"
@@ -14729,12 +14729,12 @@
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "teamleiter-postfach"
+     "anker": "postfach"
     },
     {
      "profil": "projektmanager",
      "schirm": "postfach",
-     "anker": "pm-postfach-lecture"
+     "anker": "postfach"
     },
     {
      "profil": "statistiker",
@@ -14755,7 +14755,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-5.mjs",
     "anker": [
-     "einsatzleiter-postfach-foto"
+     "bau-postfach.foto-hochladen"
     ]
    },
    "text": "Baustellen-Postfach — ajouter/valider une photo de chantier"
@@ -14788,7 +14788,7 @@
     {
      "profil": "gf",
      "schirm": "ueberwachung",
-     "anker": "chefin-ueberwachung",
+     "anker": "teamleiter-ueberwachung-abteilungen",
      "zustand": "blockiert"
     },
     {
@@ -14962,7 +14962,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "einsatzleiter-unbest-valider"
+     "anker": "bestaetigung.rueck-validieren"
     },
     {
      "profil": "einsatzleiter",
@@ -15034,7 +15034,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-durch-alle-bestaetigen"
+     "anker": "df.alle-bestaetigen"
     }
    ],
    "kontrollen": [
@@ -15050,7 +15050,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-2.mjs",
     "anker": [
-     "einsatzleiter-unbest-valider"
+     "bestaetigung.rueck-validieren"
     ]
    },
    "text": "Bestätigungen — Validieren & übernehmen (appliquer une réponse recueillie)"
@@ -15111,7 +15111,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-2.mjs",
     "anker": [
-     "einsatzleiter-unbest-verwerfen"
+     "bestaetigung.rueck-verwerfen"
     ]
    },
    "text": "Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)"
@@ -15173,7 +15173,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-3.mjs",
     "anker": [
-     "einsatzleiter-unbest-fall-erledigt"
+     "bestaetigung.fall-erledigt"
     ]
    },
    "text": "Bestätigungen — marquer un Planungs-Fall comme résolu"
@@ -15315,12 +15315,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r1"
+     "anker": "dokument.kopf"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "akte",
-     "anker": "akte-r4"
+     "anker": "akte.dokument-oeffnen"
     }
    ],
    "kontrollen": [],
@@ -15330,7 +15330,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r1"
+     "dokument.kopf"
     ]
    },
    "text": "Dokument-Ansicht › Depuis akte.dokument-oeffnen"
@@ -15362,7 +15362,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r2"
+     "anker": "dokument.offen"
     }
    ],
    "kontrollen": [],
@@ -15372,7 +15372,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r2"
+     "dokument.offen"
     ]
    },
    "text": "Dokument-Ansicht › Lire dokument.offen"
@@ -15404,7 +15404,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r3"
+     "anker": "dokument.vorschau"
     }
    ],
    "kontrollen": [],
@@ -15414,7 +15414,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r3"
+     "dokument.vorschau"
     ]
    },
    "text": "Dokument-Ansicht › Lire dokument.vorschau"
@@ -15446,7 +15446,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r4"
+     "anker": "dokument.pdf"
     }
    ],
    "kontrollen": [],
@@ -15456,7 +15456,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r4"
+     "dokument.pdf"
     ]
    },
    "text": "Dokument-Ansicht › Cliquer dokument.pdf"
@@ -15489,12 +15489,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r5"
+     "anker": "dokument.empfaenger"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     }
    ],
    "kontrollen": [],
@@ -15504,7 +15504,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r5"
+     "dokument.empfaenger"
     ]
    },
    "text": "Dokument-Ansicht › Lire dokument.empfaenger"
@@ -15536,7 +15536,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r6"
+     "anker": "dokument.synthese"
     }
    ],
    "kontrollen": [],
@@ -15546,7 +15546,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r6"
+     "dokument.synthese"
     ]
    },
    "text": "Dokument-Ansicht › Lire dokument.synthese"
@@ -15578,7 +15578,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r7"
+     "anker": "dokument.dimensionen"
     }
    ],
    "kontrollen": [],
@@ -15588,7 +15588,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r7"
+     "dokument.dimensionen"
     ]
    },
    "text": "Dokument-Ansicht › Lire dokument.dimensionen"
@@ -15632,12 +15632,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r8"
+     "anker": "dokument.freigeben"
     }
    ],
    "kontrollen": [
@@ -15653,7 +15653,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r8"
+     "dokument.freigeben"
     ]
    },
    "text": "Dokument-Ansicht › Avec une Pflichtangabe ouverte"
@@ -15697,7 +15697,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     },
     {
      "profil": "einsatzleiter",
@@ -15751,12 +15751,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r10"
+     "anker": "dokument.umlauf"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     }
    ],
    "kontrollen": [],
@@ -15766,7 +15766,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r10"
+     "dokument.umlauf"
     ]
    },
    "text": "Dokument-Ansicht › Lire dokument.umlauf"
@@ -15798,7 +15798,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r11"
+     "anker": "dokument.sammelverantwortlicher"
     }
    ],
    "kontrollen": [],
@@ -15808,7 +15808,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r11"
+     "dokument.sammelverantwortlicher"
     ]
    },
    "text": "Dokument-Ansicht › Dans dokument.sammelverantwortlicher"
@@ -15857,7 +15857,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r12"
+     "anker": "dokument.korrektur-anfordern"
     }
    ],
    "kontrollen": [
@@ -15873,7 +15873,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r12"
+     "dokument.korrektur-anfordern"
     ]
    },
    "text": "Dokument-Ansicht › Cliquer dokument.korrektur-anfordern"
@@ -15959,12 +15959,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r14"
+     "anker": "dokument.empfaenger-waehlen"
     }
    ],
    "kontrollen": [
@@ -15981,7 +15981,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r14"
+     "dokument.empfaenger-waehlen"
     ]
    },
    "text": "Dokument-Ansicht › Décocher un dokument.empfaenger-waehlen"
@@ -16013,7 +16013,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r15"
+     "anker": "dokument.neue-version"
     }
    ],
    "kontrollen": [],
@@ -16023,7 +16023,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r15"
+     "dokument.neue-version"
     ]
    },
    "text": "Dokument-Ansicht › Sur un document figé"
@@ -16055,7 +16055,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r16"
+     "anker": "dokument.versionen"
     }
    ],
    "kontrollen": [],
@@ -16065,7 +16065,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r16"
+     "dokument.versionen"
     ]
    },
    "text": "Dokument-Ansicht › Cliquer le dernier dokument.version-oeffnen"
@@ -16097,7 +16097,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r17"
+     "anker": "dokument.aktionen"
     }
    ],
    "kontrollen": [],
@@ -16107,7 +16107,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r17"
+     "dokument.aktionen"
     ]
    },
    "text": "Dokument-Ansicht › À 375 px"
@@ -16139,7 +16139,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r18"
+     "anker": "dokument.pdf-ansehen"
     }
    ],
    "kontrollen": [],
@@ -16149,7 +16149,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r18"
+     "dokument.pdf-ansehen"
     ]
    },
    "text": "Dokument-Ansicht › Cliquer dokument.pdf-ansehen"
@@ -16188,7 +16188,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r3"
+     "anker": "dokument.zurueck-an-manager"
     },
     {
      "profil": "lnb",
@@ -16198,7 +16198,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r19"
+     "anker": "dokument.unterschriften"
     }
    ],
    "kontrollen": [
@@ -16215,7 +16215,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r19"
+     "dokument.unterschriften"
     ]
    },
    "text": "Dokument-Ansicht › Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK"
@@ -16264,7 +16264,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r20"
+     "anker": "dokument.zurueck-an-manager"
     }
    ],
    "kontrollen": [
@@ -16281,7 +16281,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r20"
+     "dokument.zurueck-an-manager"
     ]
    },
    "text": "Dokument-Ansicht › Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son "
@@ -16325,12 +16325,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r21"
+     "anker": "dokument.freigeben"
     }
    ],
    "kontrollen": [
@@ -16346,7 +16346,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r21"
+     "dokument.freigeben"
     ]
    },
    "text": "Dokument-Ansicht › Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé"
@@ -16390,12 +16390,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r22"
+     "anker": "dokument.kopf"
     }
    ],
    "kontrollen": [
@@ -16411,7 +16411,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r22"
+     "dokument.kopf"
     ]
    },
    "text": "Dokument-Ansicht › Puis changer une cellule par le bouton de correction"
@@ -16443,7 +16443,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r23"
+     "anker": "dokument.synthese"
     }
    ],
    "kontrollen": [],
@@ -16453,7 +16453,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r23"
+     "dokument.synthese"
     ]
    },
    "text": "Dokument-Ansicht › dokument.synthese porte quatre lignes au-dessus de l'aperçu"
@@ -16485,7 +16485,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r24"
+     "anker": "dokument.umlauf"
     }
    ],
    "kontrollen": [],
@@ -16495,7 +16495,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r24"
+     "dokument.umlauf"
     ]
    },
    "text": "Dokument-Ansicht › dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni"
@@ -16527,7 +16527,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r25"
+     "anker": "dokument.sammelverantwortlicher"
     }
    ],
    "kontrollen": [],
@@ -16537,7 +16537,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r25"
+     "dokument.sammelverantwortlicher"
     ]
    },
    "text": "Dokument-Ansicht › Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht"
@@ -16586,7 +16586,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r26"
+     "anker": "dokument.korrekturanfragen"
     }
    ],
    "kontrollen": [
@@ -16602,7 +16602,7 @@
    "rezept": {
     "familie": "u-dokument-ansicht.schirm.mjs",
     "anker": [
-     "dokument-ansicht-r26"
+     "dokument.korrekturanfragen"
     ]
    },
    "text": "Dokument-Ansicht › Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand"
@@ -16648,7 +16648,7 @@
     {
      "profil": "gf",
      "schirm": "durchfuehrung",
-     "anker": "chefin-durchfuehrung"
+     "anker": "df.zuruecknehmen"
     },
     {
      "profil": "mitarbeiter",
@@ -16670,7 +16670,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-3.mjs",
     "anker": [
-     "einsatzleiter-durch-alle-bestaetigen"
+     "df.alle-bestaetigen"
     ]
    },
    "text": "Durchführung — « Alle offenen als durchgeführt bestätigen »"
@@ -16737,7 +16737,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-3.mjs",
     "anker": [
-     "einsatzleiter-durch-nicht-durchgefuehrt"
+     "df.nicht-durchgefuehrt"
     ]
    },
    "text": "Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obligatoire)"
@@ -17048,7 +17048,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-4.mjs",
     "anker": [
-     "einsatzleiter-fg-vorschlag-valider"
+     "fg.vorschlag-bestaetigen"
     ]
    },
    "text": "Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage"
@@ -17185,7 +17185,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "import-vorschau",
-     "anker": "iv-r1"
+     "anker": "import-vorschau"
     }
    ],
    "kontrollen": [],
@@ -17195,7 +17195,7 @@
    "rezept": {
     "familie": "u-import-vorschau.schirm.mjs",
     "anker": [
-     "iv-r1"
+     "import-vorschau"
     ]
    },
    "text": "Import-Vorschau — les quatre états d'une lecture de classeur › Les quatre états, un par écran"
@@ -17226,7 +17226,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "import-vorschau",
-     "anker": "iv-r2"
+     "anker": "import-vorschau.fuss.bestaetigen"
     }
    ],
    "kontrollen": [],
@@ -17236,7 +17236,7 @@
    "rezept": {
     "familie": "u-import-vorschau.schirm.mjs",
     "anker": [
-     "iv-r2"
+     "import-vorschau.fuss.bestaetigen"
     ]
    },
    "text": "Import-Vorschau — les quatre états d'une lecture de classeur › La porte refuse et dit pourquoi"
@@ -17267,7 +17267,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "import-vorschau",
-     "anker": "iv-r3"
+     "anker": "import-vorschau.summe"
     }
    ],
    "kontrollen": [],
@@ -17277,7 +17277,7 @@
    "rezept": {
     "familie": "u-import-vorschau.schirm.mjs",
     "anker": [
-     "iv-r3"
+     "import-vorschau.summe"
     ]
    },
    "text": "Import-Vorschau — les quatre états d'une lecture de classeur › Les comptes s'alignent à droite"
@@ -17387,7 +17387,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-5.mjs",
     "anker": [
-     "einsatzleiter-todos-meine-aufgaben"
+     "todo.koordination.todo-organisation"
     ]
    },
    "text": "Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)"
@@ -17438,7 +17438,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen"
+     "anker": "koordination.koordination.bericht-als-gelesen"
     }
    ],
    "kontrollen": [
@@ -17654,7 +17654,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "nav-lupe",
-     "anker": "lupe-r1"
+     "anker": "schale-suche-treffer"
     }
    ],
    "kontrollen": [],
@@ -17663,7 +17663,7 @@
    ],
    "rezept": {
     "anker": [
-     "lupe-r1"
+     "schale-suche-treffer"
     ]
    },
    "text": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe"
@@ -17740,12 +17740,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "nav-lupe",
-     "anker": "lupe-r3"
+     "anker": "schale-suche-josan"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "assistent",
-     "anker": "assistent-eingabe"
+     "anker": "assistent.eingabe"
     }
    ],
    "kontrollen": [],
@@ -17754,7 +17754,7 @@
    ],
    "rezept": {
     "anker": [
-     "lupe-r3"
+     "schale-suche-josan"
     ]
    },
    "text": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan"
@@ -17865,7 +17865,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "navigation",
-     "anker": "nav-r3"
+     "anker": "nav.link-kopieren"
     }
    ],
    "kontrollen": [],
@@ -17874,7 +17874,7 @@
    ],
    "rezept": {
     "anker": [
-     "nav-r3"
+     "nav.link-kopieren"
     ]
    },
    "text": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › « Link kopieren » donne l'adresse, sans nom"
@@ -17905,7 +17905,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "navigation",
-     "anker": "faden-r1"
+     "anker": "nav.faden"
     }
    ],
    "kontrollen": [],
@@ -17914,7 +17914,7 @@
    ],
    "rezept": {
     "anker": [
-     "faden-r1"
+     "nav.faden"
     ]
    },
    "text": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Le fil dit où l'on est, avec les mots du menu"
@@ -17945,7 +17945,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "navigation",
-     "anker": "faden-r2"
+     "anker": "nav.faden-schirm"
     }
    ],
    "kontrollen": [],
@@ -17954,7 +17954,7 @@
    ],
    "rezept": {
     "anker": [
-     "faden-r2"
+     "nav.faden-schirm"
     ]
    },
    "text": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Remonter d'un niveau referme la chose ouverte"
@@ -17985,7 +17985,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "navigation",
-     "anker": "faden-r3"
+     "anker": "nav.faden-zurueck"
     }
    ],
    "kontrollen": [],
@@ -17994,7 +17994,7 @@
    ],
    "rezept": {
     "anker": [
-     "faden-r3"
+     "nav.faden-zurueck"
     ]
    },
    "text": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Au téléphone, le seul parent, à hauteur de pouce"
@@ -18060,7 +18060,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-4.mjs",
     "anker": [
-     "einsatzleiter-uk-bett-zuweisen"
+     "unterkunft.haeuser.belegen.speichern"
     ]
    },
    "text": "Unterkunft — assigner un lit pour une période (belegen)"
@@ -18092,7 +18092,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege"
+     "anker": "verwaltung-unterkunft-vertrag"
     },
     {
      "profil": "statistiker",
@@ -18112,7 +18112,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-4.mjs",
     "anker": [
-     "einsatzleiter-uk-vertraege"
+     "verwaltung-unterkunft-vertrag"
     ]
    },
    "text": "Unterkunft › Verträge & Zahlungen — suivre l'échéancier"
@@ -18363,12 +18363,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "wochenplan-zelle-zusatz",
-     "anker": "wp-r1"
+     "anker": "wochenplan.zelle.zusatz"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "schicht-detail",
-     "anker": "sd-r1"
+     "anker": "schicht-detail.kopf"
     }
    ],
    "kontrollen": [],
@@ -18378,7 +18378,7 @@
    "rezept": {
     "familie": "u-wochenplan-zelle-zusatz.schirm.mjs",
     "anker": [
-     "wp-r1"
+     "wochenplan.zelle.zusatz"
     ]
    },
    "text": "Wochenplan — la bande du Zusatz d'une cellule › La bande se replie au pouce et le lien descend"
@@ -18544,7 +18544,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen",
+     "anker": "koordination.koordination.bericht-als-gelesen",
      "zustand": "neu"
     },
     {
@@ -18574,7 +18574,7 @@
    "rezept": {
     "familie": "be/teamleiter-2.mjs",
     "anker": [
-     "teamleiter-berichte-lesen"
+     "koordination.koordination.bericht-als-gelesen"
     ]
    }
   },
@@ -18616,7 +18616,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -18676,7 +18676,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -18736,7 +18736,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -18796,7 +18796,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -18856,7 +18856,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -18916,7 +18916,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -18976,7 +18976,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19036,7 +19036,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19096,7 +19096,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19156,7 +19156,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19216,7 +19216,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19276,7 +19276,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19336,7 +19336,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19396,7 +19396,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -19456,7 +19456,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -21252,7 +21252,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "msgs",
-     "anker": "einsatzleiter-brett-publier"
+     "anker": "pm-aushang-veroeffentlichen"
     },
     {
      "profil": "projektmanager",
@@ -21364,7 +21364,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r19"
+     "anker": "dokument.unterschriften"
     },
     {
      "profil": "lnb",
@@ -21374,7 +21374,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r1"
+     "anker": "ma-dokument"
     }
    ],
    "kontrollen": [
@@ -21391,7 +21391,7 @@
    "rezept": {
     "familie": "u-ma-dokument.schirm.mjs",
     "anker": [
-     "mad-r1"
+     "ma-dokument"
     ]
    },
    "text": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil"
@@ -21423,7 +21423,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r2"
+     "anker": "ma-dokument"
     }
    ],
    "kontrollen": [],
@@ -21433,7 +21433,7 @@
    "rezept": {
     "familie": "u-ma-dokument.schirm.mjs",
     "anker": [
-     "mad-r2"
+     "ma-dokument"
     ]
    },
    "text": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Une zone qui n'est pas la sienne reste fermée AVEC son motif"
@@ -21478,7 +21478,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r20"
+     "anker": "dokument.zurueck-an-manager"
     }
    ],
    "kontrollen": [
@@ -21495,7 +21495,7 @@
    "rezept": {
     "familie": "u-ma-dokument.schirm.mjs",
     "anker": [
-     "mad-r3"
+     "dokument.zurueck-an-manager"
     ]
    },
    "text": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)"
@@ -21527,7 +21527,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
-     "anker": "mad-r4"
+     "anker": "ma-dokument"
     }
    ],
    "kontrollen": [],
@@ -21537,7 +21537,7 @@
    "rezept": {
     "familie": "u-ma-dokument.schirm.mjs",
     "anker": [
-     "mad-r4"
+     "ma-dokument"
     ]
    },
    "text": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Trois manques, trois phrases — et jamais un panneau vide"
@@ -21583,7 +21583,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board"
+     "anker": "einsatzleiter-unbest-board-lecture"
     },
     {
      "profil": "mitarbeiter",
@@ -21668,7 +21668,7 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ]
    },
    "text": "Plan › Ganze Woche bestätigen"
@@ -21834,7 +21834,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-durch-alle-bestaetigen"
+     "anker": "df.alle-bestaetigen"
     }
    ],
    "kontrollen": [],
@@ -21844,7 +21844,7 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
-     "mitarbeiter-anwesenheit"
+     "ma-anwesenheit-"
     ]
    },
    "text": "Plan › Anwesenheit melden (unterwegs / vor Ort / Feierabend)"
@@ -22290,7 +22290,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-fzliste"
+     "anker": "fzliste"
     }
    ],
    "kontrollen": [],
@@ -22299,7 +22299,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-fzliste"
+     "fzliste"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugliste tient au téléphone en portrait"
@@ -22407,7 +22407,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:stunden",
-     "anker": "hoch474-ma-stunden"
+     "anker": "mitarbeiter-stunden"
     }
    ],
    "kontrollen": [],
@@ -22416,7 +22416,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-ma-stunden"
+     "mitarbeiter-stunden"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet stunden du Mitarbeiter tient au téléphone en portrait"
@@ -22446,7 +22446,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:chat",
-     "anker": "hoch474-ma-chat"
+     "anker": "ma-tab-chat"
     }
    ],
    "kontrollen": [],
@@ -22455,7 +22455,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-ma-chat"
+     "ma-tab-chat"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet chat du Mitarbeiter tient au téléphone en portrait"
@@ -22563,7 +22563,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "hoch474-ma-profil"
+     "anker": "ma-tab-profil"
     }
    ],
    "kontrollen": [],
@@ -22572,7 +22572,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-ma-profil"
+     "ma-tab-profil"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet profil du Mitarbeiter tient au téléphone en portrait"

@@ -7,18 +7,18 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-11-05T02:50:01.535Z",
- "kopf": "56ae6a41b1793b73db42ebc4a9fa5bf5770d22c7",
+ "gemessenAm": "2026-11-05T04:47:24.884Z",
+ "kopf": "0d55471d88da503a711b3c27a091fd09b4d68371",
  "sockel": "71d168f346bc7d7fcc036f99ee8a46e85d37535b",
- "ligneEtat": "4452 des 7492 gestes jouables, 59,4 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
+ "ligneEtat": "4495 des 7492 gestes jouables, 60 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "synthese": {
-  "text": "jouables 4452/7492 (59,4 %), à blanc 469 de plus (recette à écrire), écartés 1411, fautifs 1629, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "text": "jouables 4495/7492 (60 %), à blanc 528 de plus (recette à écrire), écartés 1411, fautifs 1586, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7492,
-  "spielbar": 4452,
-  "prozent": 59.4,
-  "nurTrocken": 469,
+  "spielbar": 4495,
+  "prozent": 60,
+  "nurTrocken": 528,
   "ausgeschlossen": 1411,
-  "fehlerhaft": 1629,
+  "fehlerhaft": 1586,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
@@ -27,11 +27,12 @@
   "gestenGelesen": 7492,
   "ursachen": {
    "aucune recette": 1013,
-   "essai interdit sans ancre": 554,
+   "essai interdit sans ancre": 508,
    "basis fautif": 68,
    "WRONG ACTOR sans basis": 52,
    "autre": 4,
-   "gabarit sans valeurs": 4
+   "gabarit sans valeurs": 4,
+   "schirm hors inventaire": 2
   },
   "topObstacles": [
    {
@@ -42,7 +43,7 @@
    {
     "cause": "essai interdit sans ancre",
     "jours": 13,
-    "fautifs": 554
+    "fautifs": 508
    },
    {
     "cause": "basis fautif",
@@ -59,7 +60,7 @@
    {
     "cause": "essai interdit sans ancre",
     "jours": 13,
-    "fautifs": 554
+    "fautifs": 508
    },
    {
     "cause": "basis fautif",
@@ -80,6 +81,11 @@
     "cause": "autre",
     "jours": 2,
     "fautifs": 4
+   },
+   {
+    "cause": "schirm hors inventaire",
+    "jours": 1,
+    "fautifs": 2
    }
   ],
   "aBlancParFamille": {
@@ -102,6 +108,27 @@
      "fuhrparkRepository.zuordnungPeriodeSpeichern"
     ]
    },
+   "verwaltungRepository": {
+    "occurrences": 48,
+    "portes": [
+     "verwaltungRepository.dokumentAnfordern",
+     "verwaltungRepository.dokumentLoeschen",
+     "verwaltungRepository.dokumentPruefen",
+     "verwaltungRepository.dokumentSpeichern",
+     "verwaltungRepository.dokumentTypPflichtUmschalten",
+     "verwaltungRepository.einsatzFreigabeAnfordern",
+     "verwaltungRepository.einsatzFreigabeEntscheiden",
+     "verwaltungRepository.einsatzFreigabeZurueckziehen",
+     "verwaltungRepository.kostenLoeschen",
+     "verwaltungRepository.medizinischOeffnen",
+     "verwaltungRepository.psaArtikelSpeichern",
+     "verwaltungRepository.psaBestellungSpeichern",
+     "verwaltungRepository.schulungSpeichern",
+     "verwaltungRepository.urlaubSpeichern",
+     "verwaltungRepository.urlaubStornieren",
+     "verwaltungRepository.urlaubVerbuchen"
+    ]
+   },
    "dokumentAblage": {
     "occurrences": 46,
     "portes": [
@@ -119,23 +146,20 @@
      "dokumentAblage.zustand"
     ]
    },
-   "verwaltungRepository": {
-    "occurrences": 41,
+   "koordinationRepository": {
+    "occurrences": 32,
     "portes": [
-     "verwaltungRepository.dokumentAnfordern",
-     "verwaltungRepository.dokumentLoeschen",
-     "verwaltungRepository.dokumentPruefen",
-     "verwaltungRepository.einsatzFreigabeAnfordern",
-     "verwaltungRepository.einsatzFreigabeEntscheiden",
-     "verwaltungRepository.einsatzFreigabeZurueckziehen",
-     "verwaltungRepository.kostenLoeschen",
-     "verwaltungRepository.medizinischOeffnen",
-     "verwaltungRepository.psaArtikelSpeichern",
-     "verwaltungRepository.psaBestellungSpeichern",
-     "verwaltungRepository.schulungSpeichern",
-     "verwaltungRepository.urlaubSpeichern",
-     "verwaltungRepository.urlaubStornieren",
-     "verwaltungRepository.urlaubVerbuchen"
+     "koordinationRepository.berichtAnlageEntfernen",
+     "koordinationRepository.berichtAnlageNachreichen",
+     "koordinationRepository.berichtGelesen",
+     "koordinationRepository.berichtLoeschen",
+     "koordinationRepository.berichtWiederherstellen",
+     "koordinationRepository.entscheidungAufschubZuruecknehmen",
+     "koordinationRepository.entscheidungZuruecknehmen",
+     "koordinationRepository.todoNachricht",
+     "koordinationRepository.todoOrganisation",
+     "koordinationRepository.todoPruefungAufheben",
+     "koordinationRepository.zielRueckmelden"
     ]
    },
    "kraftstoffRepository": {
@@ -197,17 +221,15 @@
      "nichtkonformitaetenRepository.wirksamkeitPruefen"
     ]
    },
-   "koordinationRepository": {
+   "chatRepository": {
     "occurrences": 21,
     "portes": [
-     "koordinationRepository.berichtAnlageEntfernen",
-     "koordinationRepository.berichtAnlageNachreichen",
-     "koordinationRepository.berichtGelesen",
-     "koordinationRepository.berichtWiederherstellen",
-     "koordinationRepository.entscheidungAufschubZuruecknehmen",
-     "koordinationRepository.entscheidungZuruecknehmen",
-     "koordinationRepository.todoPruefungAufheben",
-     "koordinationRepository.zielRueckmelden"
+     "chatRepository.alsGelesen",
+     "chatRepository.bloeckeVerschieben",
+     "chatRepository.lesungZuruecknehmen",
+     "chatRepository.nachrichtBearbeiten",
+     "chatRepository.nachrichtZuruecknehmen",
+     "chatRepository.senden"
     ]
    },
    "zeitbefundRepository": {
@@ -224,14 +246,13 @@
      "zeitbefundRepository.qualifizierungZuruecknehmen"
     ]
    },
-   "chatRepository": {
-    "occurrences": 17,
+   "projekteRepository": {
+    "occurrences": 12,
     "portes": [
-     "chatRepository.alsGelesen",
-     "chatRepository.lesungZuruecknehmen",
-     "chatRepository.nachrichtBearbeiten",
-     "chatRepository.nachrichtZuruecknehmen",
-     "chatRepository.senden"
+     "projekteRepository.aendern",
+     "projekteRepository.nachtragErfassen",
+     "projekteRepository.nachtragStatus",
+     "projekteRepository.varianteSpeichern"
     ]
    },
    "fgProblemRepository": {
@@ -273,6 +294,13 @@
      "baustellenQrRepository.baustellenQrErzeugen"
     ]
    },
+   "dateienRepository": {
+    "occurrences": 7,
+    "portes": [
+     "dateienRepository.fotoHinzufuegen",
+     "dateienRepository.statusSetzen"
+    ]
+   },
    "notationRepository": {
     "occurrences": 7,
     "portes": [
@@ -280,13 +308,6 @@
      "notationRepository.bewertungZuruecknehmen",
      "notationRepository.puenktlichkeitBuchen",
      "notationRepository.schuldEntscheiden"
-    ]
-   },
-   "projekteRepository": {
-    "occurrences": 7,
-    "portes": [
-     "projekteRepository.aendern",
-     "projekteRepository.varianteSpeichern"
     ]
    },
    "erloesSchichtRepository": {
@@ -317,6 +338,12 @@
      "lehrenRepository.lehreWiederoeffnen"
     ]
    },
+   "nachfassenRepository": {
+    "occurrences": 6,
+    "portes": [
+     "nachfassenRepository.nachfassen"
+    ]
+   },
    "unterkunftZuordnungRepository": {
     "occurrences": 6,
     "portes": [
@@ -338,11 +365,25 @@
      "dokumentregisterZeigerRepository.vorschlagVerwerfen"
     ]
    },
+   "entscheidungRepository": {
+    "occurrences": 5,
+    "portes": [
+     "entscheidungRepository.statusSetzen"
+    ]
+   },
    "lnDossierRepository": {
     "occurrences": 5,
     "portes": [
      "lnDossierRepository.phaseSetzen",
      "lnDossierRepository.phaseZuruecknehmen"
+    ]
+   },
+   "sonstigeAntraegeRepository": {
+    "occurrences": 5,
+    "portes": [
+     "sonstigeAntraegeRepository.abzugStornieren",
+     "sonstigeAntraegeRepository.checkinBuchen",
+     "sonstigeAntraegeRepository.tauschKollegeAntwort"
     ]
    },
    "unterkunftElMarkeRepository": {
@@ -358,10 +399,29 @@
      "befundRepository.befundAbschliessen"
     ]
    },
+   "bestaetigungRepository": {
+    "occurrences": 4,
+    "portes": [
+     "bestaetigungRepository.bloeckeVerschieben"
+    ]
+   },
+   "bueroRepository": {
+    "occurrences": 4,
+    "portes": [
+     "bueroRepository.bearbeiten",
+     "bueroRepository.pruefungAufheben"
+    ]
+   },
    "datencenterRepository": {
     "occurrences": 4,
     "portes": [
      "datencenterRepository.unterlageAnfordern"
+    ]
+   },
+   "distanzRepository": {
+    "occurrences": 4,
+    "portes": [
+     "distanzRepository.adresseGeaendert"
     ]
    },
    "kanalRepository": {
@@ -389,18 +449,18 @@
      "lohnExportRepository.hinterlegen"
     ]
    },
+   "lohnKlaerungRepository": {
+    "occurrences": 4,
+    "portes": [
+     "lohnKlaerungRepository.antworten",
+     "lohnKlaerungRepository.freigabeZuruecknehmen"
+    ]
+   },
    "sonderfallRepository": {
     "occurrences": 4,
     "portes": [
      "sonderfallRepository.aufheben",
      "sonderfallRepository.setzen"
-    ]
-   },
-   "sonstigeAntraegeRepository": {
-    "occurrences": 4,
-    "portes": [
-     "sonstigeAntraegeRepository.checkinBuchen",
-     "sonstigeAntraegeRepository.tauschKollegeAntwort"
     ]
    },
    "unterkunftRepository": {
@@ -432,12 +492,6 @@
     "occurrences": 3,
     "portes": [
      "dokumentkatalogRepository.katalogBeobachten"
-    ]
-   },
-   "lohnKlaerungRepository": {
-    "occurrences": 3,
-    "portes": [
-     "lohnKlaerungRepository.antworten"
     ]
    },
    "lohnRepository": {
@@ -501,6 +555,23 @@
      "lnPostfachRepository.kwOeffnen"
     ]
    },
+   "plan": {
+    "occurrences": 39,
+    "portes": [
+     "bestaetigungRepository.bloeckeVerschieben",
+     "chatRepository.bloeckeVerschieben",
+     "distanzRepository.adresseGeaendert",
+     "dokumentAblage.akzeptieren",
+     "dokumentAblage.geteilt",
+     "dokumentAblage.korrekturAnfordern",
+     "dokumentAblage.rueckgabe",
+     "dokumentAblage.versenden",
+     "dokumentAblage.zustand",
+     "kettenRepository.abbrechen",
+     "kettenRepository.starten",
+     "unterkunftElMarkeRepository.setzen"
+    ]
+   },
    "durchfuehrung": {
     "occurrences": 34,
     "portes": [
@@ -531,20 +602,6 @@
      "materialRepository.transferBuchen",
      "materialRepository.verlustBuchen",
      "materialRepository.vorschlagEntscheiden"
-    ]
-   },
-   "plan": {
-    "occurrences": 27,
-    "portes": [
-     "dokumentAblage.akzeptieren",
-     "dokumentAblage.geteilt",
-     "dokumentAblage.korrekturAnfordern",
-     "dokumentAblage.rueckgabe",
-     "dokumentAblage.versenden",
-     "dokumentAblage.zustand",
-     "kettenRepository.abbrechen",
-     "kettenRepository.starten",
-     "unterkunftElMarkeRepository.setzen"
     ]
    },
    "unterkunft": {
@@ -597,6 +654,42 @@
      "chatRepository.senden"
     ]
    },
+   "lohnauto": {
+    "occurrences": 20,
+    "portes": [
+     "azkKorrekturRepository.korrigieren",
+     "azkKorrekturRepository.zuruecknehmen",
+     "bueroRepository.bearbeiten",
+     "bueroRepository.pruefungAufheben",
+     "kraftstoffRepository.lohnabzugAblehnen",
+     "kraftstoffRepository.lohnabzugBestaetigen",
+     "kraftstoffRepository.lohnabzugStornieren",
+     "lohnKlaerungRepository.freigabeZuruecknehmen",
+     "lohnRepository.freigabeZuruecknehmen",
+     "lohnSammelRepository.sammelFreigeben",
+     "sonstigeAntraegeRepository.abzugStornieren"
+    ]
+   },
+   "datencenter": {
+    "occurrences": 17,
+    "portes": [
+     "dateienRepository.statusSetzen",
+     "datencenterRepository.unterlageAnfordern",
+     "dokumentkatalogRepository.katalogBeobachten",
+     "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+     "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+     "notificationsRepository.sende"
+    ]
+   },
+   "dokumente": {
+    "occurrences": 14,
+    "portes": [
+     "verwaltungRepository.dokumentLoeschen",
+     "verwaltungRepository.dokumentPruefen",
+     "verwaltungRepository.dokumentSpeichern",
+     "verwaltungRepository.dokumentTypPflichtUmschalten"
+    ]
+   },
    "fuel": {
     "occurrences": 14,
     "portes": [
@@ -618,18 +711,6 @@
      "fuhrparkRepository.zuordnungPeriodeSpeichern"
     ]
    },
-   "lohnauto": {
-    "occurrences": 14,
-    "portes": [
-     "azkKorrekturRepository.korrigieren",
-     "azkKorrekturRepository.zuruecknehmen",
-     "kraftstoffRepository.lohnabzugAblehnen",
-     "kraftstoffRepository.lohnabzugBestaetigen",
-     "kraftstoffRepository.lohnabzugStornieren",
-     "lohnRepository.freigabeZuruecknehmen",
-     "lohnSammelRepository.sammelFreigeben"
-    ]
-   },
    "ma:antr": {
     "occurrences": 14,
     "portes": [
@@ -642,16 +723,6 @@
      "sonstigeAntraegeRepository.tauschKollegeAntwort"
     ]
    },
-   "datencenter": {
-    "occurrences": 13,
-    "portes": [
-     "datencenterRepository.unterlageAnfordern",
-     "dokumentkatalogRepository.katalogBeobachten",
-     "dokumentregisterZeigerRepository.vorschlagBestaetigen",
-     "dokumentregisterZeigerRepository.vorschlagVerwerfen",
-     "notificationsRepository.sende"
-    ]
-   },
    "lohnmonat": {
     "occurrences": 12,
     "portes": [
@@ -660,6 +731,15 @@
      "sonderfallRepository.setzen",
      "zeitbefundRepository.abrechnungZuruecknehmen",
      "zeitbefundRepository.korrekturAlsGelesen"
+    ]
+   },
+   "projekte": {
+    "occurrences": 12,
+    "portes": [
+     "projekteRepository.aendern",
+     "projekteRepository.nachtragErfassen",
+     "projekteRepository.nachtragStatus",
+     "projekteRepository.varianteSpeichern"
     ]
    },
    "antr": {
@@ -677,6 +757,14 @@
      "befundRepository.befundAbschliessen",
      "erloesSchichtRepository.entfernen",
      "erloesSchichtRepository.zuordnen"
+    ]
+   },
+   "todos": {
+    "occurrences": 10,
+    "portes": [
+     "koordinationRepository.berichtAnlageEntfernen",
+     "koordinationRepository.todoOrganisation",
+     "koordinationRepository.zielRueckmelden"
     ]
    },
    "Dokument-Ansicht": {
@@ -701,11 +789,12 @@
      "koordinationRepository.berichtWiederherstellen"
     ]
    },
-   "dokumente": {
-    "occurrences": 7,
+   "postfach": {
+    "occurrences": 8,
     "portes": [
-     "verwaltungRepository.dokumentLoeschen",
-     "verwaltungRepository.dokumentPruefen"
+     "dateienRepository.fotoHinzufuegen",
+     "kraftstoffRepository.tankbelegDirektAnlegen",
+     "kraftstoffRepository.tankbelegDirektLoeschen"
     ]
    },
    "fahrgemeinschaft": {
@@ -722,13 +811,6 @@
      "fuhrparkRepository.fahrzeugDokumentLoeschen"
     ]
    },
-   "projekte": {
-    "occurrences": 7,
-    "portes": [
-     "projekteRepository.aendern",
-     "projekteRepository.varianteSpeichern"
-    ]
-   },
    "fzliste": {
     "occurrences": 6,
     "portes": [
@@ -743,11 +825,17 @@
      "fuhrparkRepository.versicherungSpeichern"
     ]
    },
-   "todos": {
+   "qmcockpit": {
     "occurrences": 6,
     "portes": [
-     "koordinationRepository.berichtAnlageEntfernen",
-     "koordinationRepository.zielRueckmelden"
+     "nachfassenRepository.nachfassen"
+    ]
+   },
+   "todosall": {
+    "occurrences": 6,
+    "portes": [
+     "koordinationRepository.todoNachricht",
+     "koordinationRepository.todoPruefungAufheben"
     ]
    },
    "entscheidungen": {
@@ -757,18 +845,17 @@
      "koordinationRepository.entscheidungZuruecknehmen"
     ]
    },
-   "postfach": {
-    "occurrences": 5,
-    "portes": [
-     "kraftstoffRepository.tankbelegDirektAnlegen",
-     "kraftstoffRepository.tankbelegDirektLoeschen"
-    ]
-   },
    "psakleidung": {
     "occurrences": 5,
     "portes": [
      "verwaltungRepository.psaArtikelSpeichern",
      "verwaltungRepository.psaBestellungSpeichern"
+    ]
+   },
+   "rentab": {
+    "occurrences": 5,
+    "portes": [
+     "entscheidungRepository.statusSetzen"
     ]
    },
    "urlaubverw": {
@@ -809,6 +896,12 @@
     "portes": [
      "verwaltungRepository.einsatzFreigabeEntscheiden",
      "verwaltungRepository.einsatzFreigabeZurueckziehen"
+    ]
+   },
+   "berichte": {
+    "occurrences": 3,
+    "portes": [
+     "koordinationRepository.berichtLoeschen"
     ]
    },
    "fzereignis": {
@@ -853,12 +946,6 @@
      "verwaltungRepository.schulungSpeichern"
     ]
    },
-   "todosall": {
-    "occurrences": 2,
-    "portes": [
-     "koordinationRepository.todoPruefungAufheben"
-    ]
-   },
    "Abwesenheiten": {
     "occurrences": 1,
     "portes": [
@@ -881,12 +968,14 @@
   "quellen": {
    "v3": {
     "gesamt": 2675,
-    "spielbar": 1521,
+    "spielbar": 1519,
     "ausgeschlossen": 1154,
-    "fehlerhaft": 0,
+    "fehlerhaft": 2,
     "nurTrocken": 0,
     "schema": 0,
-    "ursachen": {}
+    "ursachen": {
+     "schirm hors inventaire": 2
+    }
    },
    "woche3": {
     "gesamt": 426,
@@ -910,14 +999,14 @@
    },
    "kontrolle": {
     "gesamt": 3368,
-    "spielbar": 1508,
+    "spielbar": 1553,
     "ausgeschlossen": 232,
-    "fehlerhaft": 1628,
-    "nurTrocken": 468,
+    "fehlerhaft": 1583,
+    "nurTrocken": 527,
     "schema": 0,
     "ursachen": {
      "aucune recette": 1012,
-     "essai interdit sans ancre": 554,
+     "essai interdit sans ancre": 508,
      "basis fautif": 68,
      "WRONG ACTOR sans basis": 52,
      "autre": 4,
@@ -1130,15 +1219,15 @@
   {
    "tag": "2026-11-26",
    "gesamt": 1033,
-   "spielbar": 455,
+   "spielbar": 465,
    "ausgeschlossen": 266,
-   "fehlerhaft": 312,
-   "nurTrocken": 94,
+   "fehlerhaft": 302,
+   "nurTrocken": 111,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 210,
-    "essai interdit sans ancre": 93,
+    "essai interdit sans ancre": 82,
     "WRONG ACTOR sans basis": 9,
     "basis fautif": 9,
     "gabarit sans valeurs": 1
@@ -1164,14 +1253,14 @@
     },
     "kontrolle": {
      "gesamt": 660,
-     "spielbar": 290,
+     "spielbar": 300,
      "ausgeschlossen": 58,
-     "fehlerhaft": 312,
-     "nurTrocken": 94,
+     "fehlerhaft": 302,
+     "nurTrocken": 111,
      "schema": 0,
      "ursachen": {
       "aucune recette": 210,
-      "essai interdit sans ancre": 93,
+      "essai interdit sans ancre": 82,
       "WRONG ACTOR sans basis": 9,
       "basis fautif": 9,
       "gabarit sans valeurs": 1
@@ -1191,15 +1280,15 @@
   {
    "tag": "2026-11-27",
    "gesamt": 558,
-   "spielbar": 261,
+   "spielbar": 263,
    "ausgeschlossen": 202,
-   "fehlerhaft": 95,
-   "nurTrocken": 28,
+   "fehlerhaft": 93,
+   "nurTrocken": 32,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 59,
-    "essai interdit sans ancre": 22,
+    "essai interdit sans ancre": 20,
     "WRONG ACTOR sans basis": 11,
     "basis fautif": 11,
     "gabarit sans valeurs": 2,
@@ -1226,14 +1315,14 @@
     },
     "kontrolle": {
      "gesamt": 249,
-     "spielbar": 125,
+     "spielbar": 127,
      "ausgeschlossen": 29,
-     "fehlerhaft": 95,
-     "nurTrocken": 28,
+     "fehlerhaft": 93,
+     "nurTrocken": 32,
      "schema": 0,
      "ursachen": {
       "aucune recette": 59,
-      "essai interdit sans ancre": 22,
+      "essai interdit sans ancre": 20,
       "WRONG ACTOR sans basis": 11,
       "basis fautif": 11,
       "gabarit sans valeurs": 2,
@@ -1254,15 +1343,15 @@
   {
    "tag": "2026-11-28",
    "gesamt": 876,
-   "spielbar": 356,
+   "spielbar": 363,
    "ausgeschlossen": 226,
-   "fehlerhaft": 294,
-   "nurTrocken": 79,
+   "fehlerhaft": 287,
+   "nurTrocken": 89,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 199,
-    "essai interdit sans ancre": 91,
+    "essai interdit sans ancre": 84,
     "WRONG ACTOR sans basis": 7,
     "basis fautif": 7
    },
@@ -1287,14 +1376,14 @@
     },
     "kontrolle": {
      "gesamt": 519,
-     "spielbar": 183,
+     "spielbar": 190,
      "ausgeschlossen": 42,
-     "fehlerhaft": 294,
-     "nurTrocken": 79,
+     "fehlerhaft": 287,
+     "nurTrocken": 89,
      "schema": 0,
      "ursachen": {
       "aucune recette": 199,
-      "essai interdit sans ancre": 91,
+      "essai interdit sans ancre": 84,
       "WRONG ACTOR sans basis": 7,
       "basis fautif": 7
      }
@@ -1313,15 +1402,15 @@
   {
    "tag": "2026-11-29",
    "gesamt": 820,
-   "spielbar": 366,
+   "spielbar": 373,
    "ausgeschlossen": 222,
-   "fehlerhaft": 232,
-   "nurTrocken": 81,
+   "fehlerhaft": 225,
+   "nurTrocken": 90,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 157,
-    "essai interdit sans ancre": 64,
+    "essai interdit sans ancre": 57,
     "WRONG ACTOR sans basis": 15,
     "basis fautif": 15,
     "autre": 3
@@ -1347,14 +1436,14 @@
     },
     "kontrolle": {
      "gesamt": 401,
-     "spielbar": 158,
+     "spielbar": 165,
      "ausgeschlossen": 11,
-     "fehlerhaft": 232,
-     "nurTrocken": 81,
+     "fehlerhaft": 225,
+     "nurTrocken": 90,
      "schema": 0,
      "ursachen": {
       "aucune recette": 157,
-      "essai interdit sans ancre": 64,
+      "essai interdit sans ancre": 57,
       "WRONG ACTOR sans basis": 15,
       "basis fautif": 15,
       "autre": 3
@@ -1374,15 +1463,15 @@
   {
    "tag": "2026-11-30",
    "gesamt": 745,
-   "spielbar": 328,
+   "spielbar": 332,
    "ausgeschlossen": 226,
-   "fehlerhaft": 191,
-   "nurTrocken": 42,
+   "fehlerhaft": 187,
+   "nurTrocken": 43,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 97,
-    "essai interdit sans ancre": 91,
+    "essai interdit sans ancre": 87,
     "WRONG ACTOR sans basis": 3,
     "basis fautif": 3
    },
@@ -1407,14 +1496,14 @@
     },
     "kontrolle": {
      "gesamt": 409,
-     "spielbar": 190,
+     "spielbar": 194,
      "ausgeschlossen": 28,
-     "fehlerhaft": 191,
-     "nurTrocken": 42,
+     "fehlerhaft": 187,
+     "nurTrocken": 43,
      "schema": 0,
      "ursachen": {
       "aucune recette": 97,
-      "essai interdit sans ancre": 91,
+      "essai interdit sans ancre": 87,
       "WRONG ACTOR sans basis": 3,
       "basis fautif": 3
      }
@@ -1433,15 +1522,15 @@
   {
    "tag": "2026-12-01",
    "gesamt": 227,
-   "spielbar": 107,
+   "spielbar": 109,
    "ausgeschlossen": 101,
-   "fehlerhaft": 19,
-   "nurTrocken": 7,
+   "fehlerhaft": 17,
+   "nurTrocken": 12,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 13,
-    "essai interdit sans ancre": 5,
+    "essai interdit sans ancre": 3,
     "WRONG ACTOR sans basis": 1,
     "basis fautif": 1
    },
@@ -1466,14 +1555,14 @@
     },
     "kontrolle": {
      "gesamt": 30,
-     "spielbar": 11,
+     "spielbar": 13,
      "ausgeschlossen": 0,
-     "fehlerhaft": 19,
-     "nurTrocken": 7,
+     "fehlerhaft": 17,
+     "nurTrocken": 12,
      "schema": 0,
      "ursachen": {
       "aucune recette": 13,
-      "essai interdit sans ancre": 5,
+      "essai interdit sans ancre": 3,
       "WRONG ACTOR sans basis": 1,
       "basis fautif": 1
      }
@@ -1547,14 +1636,14 @@
   {
    "tag": "2026-12-03",
    "gesamt": 495,
-   "spielbar": 384,
+   "spielbar": 389,
    "ausgeschlossen": 9,
-   "fehlerhaft": 102,
+   "fehlerhaft": 97,
    "nurTrocken": 4,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "essai interdit sans ancre": 95,
+    "essai interdit sans ancre": 90,
     "aucune recette": 7,
     "WRONG ACTOR sans basis": 1,
     "basis fautif": 1
@@ -1580,13 +1669,13 @@
     },
     "kontrolle": {
      "gesamt": 281,
-     "spielbar": 170,
+     "spielbar": 175,
      "ausgeschlossen": 9,
-     "fehlerhaft": 102,
+     "fehlerhaft": 97,
      "nurTrocken": 4,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 95,
+      "essai interdit sans ancre": 90,
       "aucune recette": 7,
       "WRONG ACTOR sans basis": 1,
       "basis fautif": 1
@@ -1606,15 +1695,15 @@
   {
    "tag": "2026-12-04",
    "gesamt": 567,
-   "spielbar": 309,
+   "spielbar": 311,
    "ausgeschlossen": 30,
-   "fehlerhaft": 228,
-   "nurTrocken": 105,
+   "fehlerhaft": 226,
+   "nurTrocken": 118,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 205,
-    "essai interdit sans ancre": 23
+    "essai interdit sans ancre": 21
    },
    "quellen": {
     "v3": {
@@ -1637,14 +1726,14 @@
     },
     "kontrolle": {
      "gesamt": 427,
-     "spielbar": 171,
+     "spielbar": 173,
      "ausgeschlossen": 28,
-     "fehlerhaft": 228,
-     "nurTrocken": 105,
+     "fehlerhaft": 226,
+     "nurTrocken": 118,
      "schema": 0,
      "ursachen": {
       "aucune recette": 205,
-      "essai interdit sans ancre": 23
+      "essai interdit sans ancre": 21
      }
     },
     "deckung": {
@@ -1661,14 +1750,14 @@
   {
    "tag": "2026-12-05",
    "gesamt": 215,
-   "spielbar": 204,
+   "spielbar": 205,
    "ausgeschlossen": 2,
-   "fehlerhaft": 9,
+   "fehlerhaft": 8,
    "nurTrocken": 1,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "essai interdit sans ancre": 8,
+    "essai interdit sans ancre": 7,
     "aucune recette": 1
    },
    "quellen": {
@@ -1692,13 +1781,13 @@
     },
     "kontrolle": {
      "gesamt": 39,
-     "spielbar": 30,
+     "spielbar": 31,
      "ausgeschlossen": 0,
-     "fehlerhaft": 9,
+     "fehlerhaft": 8,
      "nurTrocken": 1,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 8,
+      "essai interdit sans ancre": 7,
       "aucune recette": 1
      }
     },
@@ -1782,18 +1871,21 @@
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "essai interdit sans ancre": 31,
-    "aucune recette": 10
+    "essai interdit sans ancre": 29,
+    "aucune recette": 10,
+    "schirm hors inventaire": 2
    },
    "quellen": {
     "v3": {
      "gesamt": 80,
-     "spielbar": 78,
+     "spielbar": 76,
      "ausgeschlossen": 2,
-     "fehlerhaft": 0,
+     "fehlerhaft": 2,
      "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {}
+     "ursachen": {
+      "schirm hors inventaire": 2
+     }
     },
     "stoerung": {
      "gesamt": 8,
@@ -1806,13 +1898,13 @@
     },
     "kontrolle": {
      "gesamt": 111,
-     "spielbar": 63,
+     "spielbar": 65,
      "ausgeschlossen": 7,
-     "fehlerhaft": 41,
+     "fehlerhaft": 39,
      "nurTrocken": 3,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 31,
+      "essai interdit sans ancre": 29,
       "aucune recette": 10
      }
     },
@@ -1830,14 +1922,14 @@
   {
    "tag": "2026-12-08",
    "gesamt": 221,
-   "spielbar": 192,
+   "spielbar": 195,
    "ausgeschlossen": 1,
-   "fehlerhaft": 28,
+   "fehlerhaft": 25,
    "nurTrocken": 6,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "essai interdit sans ancre": 16,
+    "essai interdit sans ancre": 13,
     "aucune recette": 11,
     "gabarit sans valeurs": 1
    },
@@ -1862,13 +1954,13 @@
     },
     "kontrolle": {
      "gesamt": 57,
-     "spielbar": 28,
+     "spielbar": 31,
      "ausgeschlossen": 1,
-     "fehlerhaft": 28,
+     "fehlerhaft": 25,
      "nurTrocken": 6,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 16,
+      "essai interdit sans ancre": 13,
       "aucune recette": 11,
       "gabarit sans valeurs": 1
      }

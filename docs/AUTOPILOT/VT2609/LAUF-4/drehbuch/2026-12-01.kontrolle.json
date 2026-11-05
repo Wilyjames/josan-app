@@ -28,7 +28,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     }
    ],
@@ -58,10 +58,10 @@
    "text": "MISSING REASON (G0) de nachfassenRepository.nachfassen : undefined",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    }
   },
   {
@@ -98,7 +98,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     },
     {
@@ -170,10 +170,10 @@
    "text": "Qualitätsmanagement : le REGARD du Qualitätsmanagement sur une demande restée sans réponse (magasin state:nachfassen, clé déterministe qm-nachfass:{art}:{refId}) : la porte POSE le regard et REND la cloche à envoyer, elle n'écrit RIEN dans la demande elle-même. Ordre de Wilfrid, 22.10 à 21 h 05 (ses mots : « le qm doit pouvoir nachfassen »), et le domaine dit la limite : « Nachfassen (Erinnerung ohne Entscheidung) » (src/lib/roles.js:1608). Celui qui rappelle ne peut pas répondre à la place de celui qui décide. (nachfassenRepository.nachfassen), passage du geste",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    },
    "nach": [
     "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle"
@@ -214,7 +214,7 @@
     {
      "profil": "statistiker",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     }
    ],
@@ -248,10 +248,10 @@
    "text": "Jonas Reuter (sans le droit) tente nachfassenRepository.nachfassen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    },
    "nach": [
     "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
@@ -299,13 +299,13 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     },
     {
      "profil": "gf",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     }
    ],
@@ -341,10 +341,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nachfassenRepository.nachfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    },
    "nach": [
     "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
@@ -374,7 +374,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     }
    ],
@@ -404,10 +404,10 @@
    "text": "NOTIFICATION (N0) de nachfassenRepository.nachfassen : undefined",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    },
    "nach": [
     "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
@@ -1937,7 +1937,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     }
    ],
@@ -1971,10 +1971,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nachfassenRepository.nachfassen : refus",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    },
    "nach": [
     "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle"
@@ -2642,7 +2642,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     }
    ],
@@ -2672,10 +2672,10 @@
    "text": "RÜCKWEG (R2) de nachfassenRepository.nachfassen : undefined",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    },
    "nach": [
     "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"

@@ -399,7 +399,7 @@
    "text": "Statistiker essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "einsatzleiter-durch-alle-bestaetigen"
+     "df.alle-bestaetigen"
     ]
    }
   },
@@ -804,7 +804,7 @@
    "text": "Statistiker essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "teamleiter-entscheidung-umsetzen"
+     "entscheidung.status-weiter"
     ]
    }
   },
@@ -937,7 +937,7 @@
    "text": "Unterkunft essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -1059,7 +1059,7 @@
    "text": "Qualitätsmanagement essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « entscheidungen » : refusé.",
    "rezept": {
     "anker": [
-     "teamleiter-entscheidung-umsetzen"
+     "entscheidung.status-weiter"
     ]
    }
   },
@@ -1477,7 +1477,7 @@
    "text": "Projektmanager essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "lohn-abzuege-vorschuss-storno"
+     "lohn-abzuege.storno-oeffnen."
     ]
    }
   }

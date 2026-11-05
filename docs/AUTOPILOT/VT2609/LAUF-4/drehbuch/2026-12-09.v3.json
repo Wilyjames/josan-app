@@ -5613,7 +5613,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6118,7 +6118,7 @@
     {
      "profil": "teamleiter",
      "schirm": "dokumentation",
-     "anker": "teamleiter-postfach",
+     "anker": "postfach",
      "ankerArt": "be"
     },
     {
@@ -6151,7 +6151,7 @@
    "rezept": {
     "familie": "rz-dok-lohn-senden",
     "anker": [
-     "teamleiter-postfach",
+     "postfach",
      "chefin-lohn-export",
      "master-lupe-datei"
     ],
@@ -6742,7 +6742,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6974,7 +6974,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7056,7 +7056,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7340,7 +7340,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7422,7 +7422,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7504,7 +7504,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7569,7 +7569,7 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "amp-r1",
+     "anker": "auditmappe.schirm",
      "ankerArt": "be"
     }
    ],
@@ -7898,7 +7898,7 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "amp-r2",
+     "anker": "auditmappe.version",
      "ankerArt": "be"
     }
    ],
@@ -8062,7 +8062,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8144,7 +8144,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8226,7 +8226,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8308,7 +8308,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8794,7 +8794,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8876,7 +8876,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8968,7 +8968,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "cockpit",
-     "anker": "hoch474-cockpit",
+     "anker": "cockpit",
      "ankerArt": "be"
     }
    ],
@@ -9033,7 +9033,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-heute",
-     "anker": "hoch474-ma-heute",
+     "anker": "lage-ma.tor",
      "ankerArt": "be"
     },
     {
@@ -9045,7 +9045,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-stunden",
-     "anker": "hoch474-ma-stunden",
+     "anker": "mitarbeiter-stunden",
      "ankerArt": "be"
     },
     {
@@ -9114,7 +9114,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "hoch474-fzliste",
+     "anker": "fzliste",
      "ankerArt": "be"
     },
     {
@@ -9132,7 +9132,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "hoch474-fzkosten",
+     "anker": "fzkosten",
      "ankerArt": "be"
     }
    ],
@@ -9348,7 +9348,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9541,7 +9541,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "cockpit",
-     "anker": "hoch474-cockpit",
+     "anker": "cockpit",
      "ankerArt": "be"
     }
    ],
@@ -9599,7 +9599,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-heute",
-     "anker": "hoch474-ma-heute",
+     "anker": "lage-ma.tor",
      "ankerArt": "be"
     },
     {
@@ -9611,7 +9611,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-stunden",
-     "anker": "hoch474-ma-stunden",
+     "anker": "mitarbeiter-stunden",
      "ankerArt": "be"
     },
     {
@@ -9673,7 +9673,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "hoch474-fzliste",
+     "anker": "fzliste",
      "ankerArt": "be"
     },
     {
@@ -9691,7 +9691,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "hoch474-fzkosten",
+     "anker": "fzkosten",
      "ankerArt": "be"
     }
    ],
@@ -9843,7 +9843,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "cockpit",
-     "anker": "hoch474-cockpit",
+     "anker": "cockpit",
      "ankerArt": "be"
     }
    ],
@@ -9901,7 +9901,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-heute",
-     "anker": "hoch474-ma-heute",
+     "anker": "lage-ma.tor",
      "ankerArt": "be"
     },
     {
@@ -9913,7 +9913,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-stunden",
-     "anker": "hoch474-ma-stunden",
+     "anker": "mitarbeiter-stunden",
      "ankerArt": "be"
     },
     {
@@ -9975,7 +9975,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "hoch474-fzliste",
+     "anker": "fzliste",
      "ankerArt": "be"
     },
     {
@@ -9993,7 +9993,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "hoch474-fzkosten",
+     "anker": "fzkosten",
      "ankerArt": "be"
     }
    ],
@@ -10119,13 +10119,13 @@
     {
      "profil": "master",
      "schirm": "assistent",
-     "anker": "heute-r1",
+     "anker": "assistent.befehl",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "assistent",
-     "anker": "hoch474-assistent",
+     "anker": "assistent.tor",
      "ankerArt": "be",
      "konto": "p-vt2609-m01"
     }
@@ -11420,7 +11420,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcnp-r1",
+     "anker": "datencenter.nachweis-paket.stand",
      "ankerArt": "be"
     }
    ],
@@ -11850,7 +11850,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcnp-r2",
+     "anker": "datencenter.nachweis-paket.vorbereiten",
      "ankerArt": "be"
     }
    ],
@@ -11866,7 +11866,7 @@
    },
    "rezept": {
     "anker": [
-     "dcnp-r2"
+     "datencenter.nachweis-paket.vorbereiten"
     ]
    }
   },
@@ -12003,7 +12003,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "dokument-ansicht",
+     "anker": "dokument.schirm",
      "ankerArt": "data-anker"
     }
    ],

@@ -2767,7 +2767,7 @@
     {
      "profil": "lnb",
      "schirm": "postfach",
-     "anker": "einsatzleiter-postfach-foto",
+     "anker": "bau-postfach.foto-hochladen",
      "ort": "Baustellen-Postfach › Foto hinzufügen"
     }
    ],
@@ -2801,10 +2801,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.fotoHinzufuegen : refus",
    "rezept": {
     "schirm": "postfach",
-    "ankerVorschlag": [
-     "einsatzleiter-postfach-foto"
+    "anker": [
+     "bau-postfach.foto-hochladen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen » ; ancre non trouvée dans le code : « einsatzleiter-postfach-foto » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:641 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -3168,7 +3168,7 @@
     {
      "profil": "lnb",
      "schirm": "datencenter",
-     "anker": "verwaltung-datencenter-pruefen",
+     "anker": "pruef-speichern",
      "ort": "Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)"
     }
    ],
@@ -3202,10 +3202,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.statusSetzen : refus",
    "rezept": {
     "schirm": "datencenter",
-    "ankerVorschlag": [
-     "verwaltung-datencenter-pruefen"
+    "anker": [
+     "pruef-speichern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.statusSetzen : ansicht « datencenter », chemin « Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz) » ; ancre non trouvée dans le code : « verwaltung-datencenter-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DokumentPruefDialog.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.statusSetzen : ansicht « datencenter », chemin « Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-datencenter-pruefen"
@@ -9451,7 +9451,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit.nachfassen",
+     "anker": "qm.nachfassen.knopf",
      "ort": "QM-Übersicht"
     }
    ],
@@ -9481,10 +9481,10 @@
    "text": "CLOSED MONTH (M2) de nachfassenRepository.nachfassen : undefined",
    "rezept": {
     "schirm": "qmcockpit",
-    "ankerVorschlag": [
-     "qmcockpit.nachfassen"
+    "anker": [
+     "qm.nachfassen.knopf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/QmUebersicht.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht »"
    }
   },
   {
@@ -9656,7 +9656,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-kasten-dupliquer",
+     "anker": "kasten.duplizieren",
      "ort": "Wochenplan › Kasten › dupliquer"
     }
    ],
@@ -9687,10 +9687,10 @@
    "text": "CLOSED MONTH (M2) de bestaetigungRepository.bloeckeVerschieben : M2 : après la clôture de novembre (03.12), dupliquer un Kasten de la semaine du 30.11 passe encore (la porte n'écrit ni date, ni mois, ni montant) ; le plan relit les Bestätigungen décalées",
    "rezept": {
     "schirm": "plan",
-    "ankerVorschlag": [
-     "einsatzleiter-plan-kasten-dupliquer"
+    "anker": [
+     "kasten.duplizieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten › dupliquer » ; ancre non trouvée dans le code : « einsatzleiter-plan-kasten-dupliquer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9982 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten › dupliquer »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer"
@@ -9745,7 +9745,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-ganze-woche",
+     "anker": "ma-woche-cta",
      "ort": "Mitarbeiter › Plan › Wochenplan bestätigen"
     }
    ],
@@ -9776,10 +9776,10 @@
    "text": "CLOSED MONTH (M2) de bestaetigungRepository.wocheBestaetigen : M2 : le 04.12, novembre étant clos depuis le 03.12, Lukas Brandt confirme sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la confirmation passe encore ; l'onglet Plan relit « bestätigt »",
    "rezept": {
     "schirm": "ma:plan",
-    "ankerVorschlag": [
-     "mitarbeiter-ganze-woche"
+    "anker": [
+     "ma-woche-cta"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.wocheBestaetigen : ansicht « ma », chemin « Mitarbeiter › Plan › Wochenplan bestätigen » ; ancre non trouvée dans le code : « mitarbeiter-ganze-woche » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ma/maWocheKalender.jsx:62 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.wocheBestaetigen : ansicht « ma », chemin « Mitarbeiter › Plan › Wochenplan bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ganze-woche"
@@ -10021,7 +10021,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "einsatzleiter-unbest-fall-erledigt",
+     "anker": "bestaetigung.fall-erledigt",
      "ort": "Bestätigungen › Planungs-Fall › ✓ Als entschieden markieren"
     }
    ],
@@ -10052,10 +10052,10 @@
    "text": "CLOSED MONTH (M2) de rueckRepository.fallErledigt : M2 : après la clôture de novembre (03.12), clore le 04.12 un cas d'absence passe encore (la porte n'écrit ni date de coût, ni mois, ni montant)",
    "rezept": {
     "schirm": "unbest",
-    "ankerVorschlag": [
-     "einsatzleiter-unbest-fall-erledigt"
+    "anker": [
+     "bestaetigung.fall-erledigt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rueckRepository.fallErledigt : ansicht « unbest », chemin « Bestätigungen › Planungs-Fall › ✓ Als entschieden markieren » ; ancre non trouvée dans le code : « einsatzleiter-unbest-fall-erledigt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:875 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rueckRepository.fallErledigt : ansicht « unbest », chemin « Bestätigungen › Planungs-Fall › ✓ Als entschieden markieren »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt"
@@ -10088,7 +10088,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "einsatzleiter-unbest-valider",
+     "anker": "bestaetigung.rueck-validieren",
      "ort": "Bestätigungen › Unbestätigt-Board › ✓ Validieren & übernehmen"
     }
    ],
@@ -10119,10 +10119,10 @@
    "text": "CLOSED MONTH (M2) de rueckRepository.validieren : M2 : après la clôture de novembre (03.12), valider le 04.12 un retour sur une Schicht du 05.12 passe encore (la porte n'écrit ni date de coût, ni mois, ni montant) ; l'onglet Plan du Mitarbeiter relit « bestätigt »",
    "rezept": {
     "schirm": "unbest",
-    "ankerVorschlag": [
-     "einsatzleiter-unbest-valider"
+    "anker": [
+     "bestaetigung.rueck-validieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rueckRepository.validieren : ansicht « unbest », chemin « Bestätigungen › Unbestätigt-Board › ✓ Validieren & übernehmen » ; ancre non trouvée dans le code : « einsatzleiter-unbest-valider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:856 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rueckRepository.validieren : ansicht « unbest », chemin « Bestätigungen › Unbestätigt-Board › ✓ Validieren & übernehmen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-unbest-valider"
@@ -10214,7 +10214,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-kasten-dupliquer",
+     "anker": "kasten.duplizieren",
      "ort": "Wochenplan › Kasten dupliquer"
     }
    ],
@@ -10245,10 +10245,10 @@
    "text": "CLOSED MONTH (M2) de chatRepository.bloeckeVerschieben : M2 : la porte ne porte ni date ni mois ni montant (weekTag nomme une semaine, pas une écriture datée) ; le 04.12, novembre étant clos depuis le 03.12, décaler les fils de la semaine 30.11 passe",
    "rezept": {
     "schirm": "plan",
-    "ankerVorschlag": [
-     "einsatzleiter-plan-kasten-dupliquer"
+    "anker": [
+     "kasten.duplizieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten dupliquer » ; ancre non trouvée dans le code : « einsatzleiter-plan-kasten-dupliquer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9982 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten dupliquer »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer"
@@ -11009,7 +11009,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "postfach",
-     "anker": "einsatzleiter-postfach-foto",
+     "anker": "bau-postfach.foto-hochladen",
      "ort": "Baustellen-Postfach › Foto hinzufügen"
     }
    ],
@@ -11040,10 +11040,10 @@
    "text": "CLOSED MONTH (M2) de dateienRepository.fotoHinzufuegen : M2 : une photo de chantier ne porte ni montant ni jour compté, la porte n'a aucun verrou de mois ; le 04.12, novembre étant clos, déposer une photo dans le Kasten de la KW48 passe",
    "rezept": {
     "schirm": "postfach",
-    "ankerVorschlag": [
-     "einsatzleiter-postfach-foto"
+    "anker": [
+     "bau-postfach.foto-hochladen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen » ; ancre non trouvée dans le code : « einsatzleiter-postfach-foto » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:641 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -11153,7 +11153,7 @@
     {
      "profil": "verwaltung",
      "schirm": "datencenter",
-     "anker": "verwaltung-datencenter-pruefen",
+     "anker": "pruef-speichern",
      "ort": "Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)"
     }
    ],
@@ -11184,10 +11184,10 @@
    "text": "CLOSED MONTH (M2) de dateienRepository.statusSetzen : M2 : la porte n'écrit ni mois ni montant ; le 04.12, novembre étant clos, poser un statut sur une pièce de novembre passe et le Datencenter le relit",
    "rezept": {
     "schirm": "datencenter",
-    "ankerVorschlag": [
-     "verwaltung-datencenter-pruefen"
+    "anker": [
+     "pruef-speichern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.statusSetzen : ansicht « datencenter », chemin « Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz) » ; ancre non trouvée dans le code : « verwaltung-datencenter-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DokumentPruefDialog.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.statusSetzen : ansicht « datencenter », chemin « Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-datencenter-pruefen"
@@ -12487,7 +12487,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-kasten-nommer",
+     "anker": "kasten-adresse",
      "ort": "Wochenplan › Kasten › nommer le chantier et son adresse"
     }
    ],
@@ -12518,10 +12518,10 @@
    "text": "CLOSED MONTH (M2) de distanzRepository.adresseGeaendert : M2 : le 04.12, après la clôture de novembre, un changement d'adresse retire encore les cases périmées ; la porte n'écrit ni date de paie ni mois",
    "rezept": {
     "schirm": "plan",
-    "ankerVorschlag": [
-     "einsatzleiter-plan-kasten-nommer"
+    "anker": [
+     "kasten-adresse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.adresseGeaendert : ansicht « plan », chemin « Wochenplan › Kasten › nommer le chantier et son adresse » ; ancre non trouvée dans le code : « einsatzleiter-plan-kasten-nommer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9998 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.adresseGeaendert : ansicht « plan », chemin « Wochenplan › Kasten › nommer le chantier et son adresse »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-kasten-nommer"
@@ -14256,7 +14256,7 @@
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "teamleiter-aufgabe-kommentare",
+     "anker": "koordination.koordination.todo-nachricht",
      "ort": "Alle Aufgaben › 💬 Kommentare"
     }
    ],
@@ -14287,10 +14287,10 @@
    "text": "CLOSED MONTH (M2) de koordinationRepository.todoNachricht : M2 : le 04.12, après la clôture de novembre du 03.12, un message s'ajoute encore au fil ; la porte n'écrit aucune date de mois et n'appelle aucun verrou ; l'écran Alle Aufgaben relit le message",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
-     "teamleiter-aufgabe-kommentare"
+    "anker": [
+     "koordination.koordination.todo-nachricht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoNachricht : ansicht « todosall », chemin « Alle Aufgaben › 💬 Kommentare » ; ancre non trouvée dans le code : « teamleiter-aufgabe-kommentare » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:913 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoNachricht : ansicht « todosall », chemin « Alle Aufgaben › 💬 Kommentare »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-kommentare"
@@ -14319,7 +14319,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "anker": "todo.koordination.todo-organisation",
      "ort": "Meine Aufgaben › Organisation vorschlagen (Frist)"
     }
    ],
@@ -14350,10 +14350,10 @@
    "text": "CLOSED MONTH (M2) de koordinationRepository.todoOrganisation : M2 : le 04.12, après la clôture de novembre du 03.12, le porteur propose encore une Frist datée du 04.12 ; la porte n'appelle aucun verrou de mois ; l'écran Meine Aufgaben relit l'organisation vorgeschlagen",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
-     "einsatzleiter-todos-meine-aufgaben"
+    "anker": [
+     "todo.koordination.todo-organisation"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisation : ansicht « todos », chemin « Meine Aufgaben › Organisation vorschlagen (Frist) » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisation : ansicht « todos », chemin « Meine Aufgaben › Organisation vorschlagen (Frist) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben"
@@ -14534,7 +14534,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "anker": "todo.koordination.todo-organisation",
      "ort": "Meine Aufgaben › ✓ Erledigt"
     }
    ],
@@ -14565,10 +14565,10 @@
    "text": "CLOSED MONTH (M2) de koordinationRepository.todoStatus : M2 : le 04.12, après la clôture de novembre du 03.12, une autre Aufgabe est encore rendue « erledigt » ; la porte n'écrit aucune date de mois et n'appelle aucun verrou ; l'écran Meine Aufgaben la relit erledigt",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
-     "einsatzleiter-todos-meine-aufgaben"
+    "anker": [
+     "todo.koordination.todo-organisation"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoStatus : ansicht « todos », chemin « Meine Aufgaben › ✓ Erledigt » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoStatus : ansicht « todos », chemin « Meine Aufgaben › ✓ Erledigt »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
@@ -21463,7 +21463,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "ort": "Projekte › Kundenkatalog (prix par code)"
     }
    ],
@@ -21494,10 +21494,10 @@
    "text": "CLOSED MONTH (M2) de projekteRepository.katalogSetzen : M2 : le 04.12, après la clôture de novembre du 03.12, changer un prix du catalogue passe encore : c'est un tarif de vente, la porte ne consulte aucun verrou de mois ; le prix est relu",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
-     "pm-katalog-preis"
+    "anker": [
+     "projekte.preiskatalog."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) » ; ancre non trouvée dans le code : « pm-katalog-preis » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.katalogSetzen : ansicht « projekte », chemin « Projekte › Kundenkatalog (prix par code) »"
    },
    "funktion": [
     "BE|projektmanager|pm-katalog-preis"
@@ -21542,7 +21542,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-candidat",
+     "anker": "projekte.nachtrag-erfassen",
      "ort": "Projekte › fiche du projet › Nachträge › ⚖ Als Nachtrag erfassen"
     }
    ],
@@ -21573,10 +21573,10 @@
    "text": "CLOSED MONTH (M2) de projekteRepository.nachtragErfassen : M2 : le 04.12, après la clôture de novembre du 03.12, saisir un Nachtrag passe encore : la porte n'écrit que le circuit de l'avenant, elle ne consulte aucun verrou de mois ; l'avenant est relu au statut erfasst",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
-     "pm-nachtrag-candidat"
+    "anker": [
+     "projekte.nachtrag-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.nachtragErfassen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › ⚖ Als Nachtrag erfassen » ; ancre non trouvée dans le code : « pm-nachtrag-candidat » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:1013 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.nachtragErfassen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › ⚖ Als Nachtrag erfassen »"
    },
    "funktion": [
     "BE|projektmanager|pm-nachtrag-candidat",
@@ -22531,7 +22531,7 @@
     {
      "profil": "teamleiter",
      "schirm": "rentab",
-     "anker": "teamleiter-entscheidung-umsetzen",
+     "anker": "entscheidung.status-weiter",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     }
    ],
@@ -22562,10 +22562,10 @@
    "text": "CLOSED MONTH (M2) de entscheidungRepository.statusSetzen : M2 : après la clôture de novembre (03.12), faire passer le 04.12 une décision à « In Umsetzung » passe encore (la porte n'écrit ni date de coût, ni mois, ni montant)",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
-     "teamleiter-entscheidung-umsetzen"
+    "anker": [
+     "entscheidung.status-weiter"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) » ; ancre non trouvée dans le code : « teamleiter-entscheidung-umsetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:801 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -23562,7 +23562,7 @@
     {
      "profil": "master",
      "schirm": "Stammdaten",
-     "anker": "master-sperrregel",
+     "anker": "verwaltung.dokumentregel.auch_fehlend",
      "ort": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »"
     }
    ],
@@ -23594,9 +23594,9 @@
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
-     "master-sperrregel"
+     "verwaltung.dokumentregel.auch_fehlend"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « master-sperrregel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « verwaltung.dokumentregel.auch_fehlend » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|master|master-sperrregel"
@@ -23822,7 +23822,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen",
+     "anker": "verwaltung.dokument-neu",
      "ort": "Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen"
     }
    ],
@@ -23853,10 +23853,10 @@
    "text": "CLOSED MONTH (M2) de verwaltungRepository.dokumentSpeichern : M2 : le 04.12, après la clôture de novembre du 03.12, le dépôt d'une pièce passe encore (dates de validité de la pièce, pas d'écriture comptable) ; on relit la pièce à l'Unterlagenkasten",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokument-hinzufuegen"
+    "anker": [
+     "verwaltung.dokument-neu"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen » ; ancre non trouvée dans le code : « verwaltung-dokument-hinzufuegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1320 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-hinzufuegen",
@@ -23894,7 +23894,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-pflicht",
+     "anker": "verwaltung.verwaltung.dokument-typ-pflicht-umschalten",
      "ort": "Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht"
     }
    ],
@@ -23925,10 +23925,10 @@
    "text": "CLOSED MONTH (M2) de verwaltungRepository.dokumentTypPflichtUmschalten : M2 : le 04.12, après la clôture de novembre du 03.12, la bascule Pflicht passe encore : le registre des types n'a pas de date d'argent, aucun mois n'est jugé",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-pflicht"
+    "anker": [
+     "verwaltung.verwaltung.dokument-typ-pflicht-umschalten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypPflichtUmschalten : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-pflicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:894 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypPflichtUmschalten : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-pflicht"
@@ -23960,7 +23960,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-warnung",
+     "anker": "dokumenttyp-warnstufen",
      "ort": "Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf)"
     }
    ],
@@ -23991,10 +23991,10 @@
    "text": "CLOSED MONTH (M2) de verwaltungRepository.dokumentTypSpeichern : M2 : le 04.12, après la clôture de novembre du 03.12, la création d'un type passe encore : le registre des types n'a pas de date d'argent, aucun mois n'est jugé",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-warnung"
+    "anker": [
+     "dokumenttyp-warnstufen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf) » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-warnung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:774 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-warnung",
@@ -25450,7 +25450,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "einsatzleiter-unbest-verwerfen",
+     "anker": "bestaetigung.rueck-verwerfen",
      "ort": "Bestätigungen › Unbestätigt-Board › ✕ Verwerfen"
     }
    ],
@@ -25481,10 +25481,10 @@
    "text": "CLOSED MONTH (M2) de rueckRepository.verwerfen : M2 : après la clôture de novembre (03.12), écarter le 04.12 un retour sur une Schicht du 05.12 passe encore (la porte n'écrit ni date de coût, ni mois, ni montant)",
    "rezept": {
     "schirm": "unbest",
-    "ankerVorschlag": [
-     "einsatzleiter-unbest-verwerfen"
+    "anker": [
+     "bestaetigung.rueck-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rueckRepository.verwerfen : ansicht « unbest », chemin « Bestätigungen › Unbestätigt-Board › ✕ Verwerfen » ; ancre non trouvée dans le code : « einsatzleiter-unbest-verwerfen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:857 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rueckRepository.verwerfen : ansicht « unbest », chemin « Bestätigungen › Unbestätigt-Board › ✕ Verwerfen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-unbest-verwerfen"
@@ -26744,7 +26744,7 @@
     {
      "profil": "gf",
      "schirm": "berichte",
-     "anker": "chefin-bericht-loeschen",
+     "anker": "koordination.koordination.bericht-loeschen",
      "ort": "Berichte › 🗑 Bericht löschen"
     }
    ],
@@ -26775,10 +26775,10 @@
    "text": "CLOSED MONTH (M2) de koordinationRepository.berichtLoeschen : M2 : le 04.12, après la clôture de novembre du 03.12 par Lohn, le geste passe encore ; la porte n'écrit aucune date de mois et n'appelle aucun verrou de mois ; un rapport est encore supprimé avec motif ; l'écran Berichte ne le liste plus",
    "rezept": {
     "schirm": "berichte",
-    "ankerVorschlag": [
-     "chefin-bericht-loeschen"
+    "anker": [
+     "koordination.koordination.bericht-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen » ; ancre non trouvée dans le code : « chefin-bericht-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:995 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-loeschen"
@@ -32057,7 +32057,7 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -32089,7 +32089,7 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:432 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },

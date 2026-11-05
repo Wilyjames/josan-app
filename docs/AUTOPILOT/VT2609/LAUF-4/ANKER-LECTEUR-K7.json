@@ -157,16 +157,6 @@
    ],
    "vocabulaire": "fiche"
   },
-  "statistiker-mitteilungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran msgs ne porte, en tout et pour tout, que `antrag.<id>` (venu des Antraege) et le `.blatt` de la coque : ni MsgsView (monolithe) ni DispoChatFaeden ni DispoPosteingang ne posent d'ancre. Le refus lu n'a pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MsgsView",
-    "quoi": "l'onglet d'un sujet de Mitteilungen et sa ligne de refus"
-   },
-   "vocabulaire": "fiche"
-  },
   "mitarbeiter-vorschuss": {
    "proposition": "resolu",
    "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Le Vorschuss est du cote ancre : la carte porte le type, le nom, la puce du montant (`a.typ === \"vorschuss\" && a.betrag`, :168) et la puce d'etat — exactement les « 250,00 € » et les etats beantragt/genehmigt/abgezogen que ce lecteur lit.",
@@ -237,17 +227,6 @@
    "anker": [
     "mitarbeiter-fahrgemeinschaft"
    ],
-   "vocabulaire": "fiche"
-  },
-  "mitarbeiter-fahrzeug": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme onglet Profil, bloc « Mein Fahrzeug » : aucune des ancres de l'app du Mitarbeiter ne le couvre. Le releve n'a AUCUNE ancre portant « fahrzeug » hors du module fuhrpark (fp.fahrzeug, fp.fahrzeuge, fp.fahrzeug-bearbeiten), qui est l'ecran du gestionnaire, pas celui du salarie. L'immatriculation lue et sa periode n'ont pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaProfil",
-    "von": 21439,
-    "quoi": "la carte « Mein Fahrzeug » : immatriculation, periode d'attribution, etat (uebernommen / Panne / kein Fahrzeug)"
-   },
    "vocabulaire": "fiche"
   },
   "mitarbeiter-unterkunft": {
@@ -352,16 +331,6 @@
    "anker": [
     "bestaetigung.zeile"
    ],
-   "vocabulaire": "fiche"
-  },
-  "mitarbeiter-ganze-woche": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bouton « Ganze Woche bestaetigen » vit dans `GanzeWocheLeiste.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`, alors que ses deux voisins du meme dossier en portent trois et zero. Les comptes lus (« 5 », « 4 ») sont ceux de cette barre.",
-   "poser": {
-    "datei": "src/modules/bestaetigung/components/GanzeWocheLeiste.jsx",
-    "komponente": "GanzeWocheLeiste",
-    "quoi": "la barre « ganze Woche », son compte de Schichten restantes et son bouton"
-   },
    "vocabulaire": "fiche"
   },
   "mitarbeiter-krank": {
@@ -476,16 +445,6 @@
     "commit": "ee5c40a3c",
     "paquet": "noms fixes"
    }
-  },
-  "teamleiter-unbest-board": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme tableau que einsatzleiter-unbest-board-lecture, lu par le teamleiter qui surveille sans signer : `UnbestaetigtBoard.jsx` ne porte aucune ancre. Une seule pose sert les deux lecteurs, et le nom de l'app (`einsatzleiter-unbest-board-lecture`) est celui qui fait foi pour la racine.",
-   "poser": {
-    "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "komponente": "UnbestaetigtBoard",
-    "quoi": "la ligne d'une personne et le compteur « n offen » de la semaine"
-   },
-   "vocabulaire": "fiche"
   },
   "einsatzleiter-unbest-erinnern": {
    "proposition": "ancre-a-poser",
@@ -908,16 +867,6 @@
    ],
    "vocabulaire": "fiche"
   },
-  "hoch474-notation": {
-   "proposition": "ancre-a-poser",
-   "motif": "MOTIF CORRIGE (15.10, mesure propre avant decision — l'ancien motif disait «zero data-anker, zero data-testid», ce qui est devenu FAUX) : `StellungnahmeBereich.jsx` porte desormais 7 ancres `notation.notation.*` sur ses BOUTONS d'action (bewertung-hinzufuegen:857, bewertung-loeschen:467, ereignis-entscheiden:561, schuld-entscheiden:377, stellungnahme-antworten:405, stellungnahme-loeschen:767, stellungnahme-status:766). Aucune ne nomme la LIGNE elle-meme. Regle d'ANC3 (citation-based, relayee par la coordination) : les 6 citations de `hoch474-notation` lisent une VALEUR (`wert`, le nom et les points d'une personne : « Jonas Weber -5 », « Tobias Reim · puenktlich »...), pas une simple presence — l'element qui porte cette valeur a donc besoin de SON PROPRE nom, le nom de la vue ne suffit pas.",
-   "poser": {
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "komponente": "StellungnahmeBereich",
-    "quoi": "la ligne d'une personne notee, `<div key={m.id} className={...} data-notation-key={m.id}>` (ligne 831) : ajouter `data-anker=\"notation.notation-ligne\" data-id={m.id}` a cote du `data-notation-key` existant (forme K16), pour nommer l'element qui porte le nom et les points lus par la fiche."
-   },
-   "vocabulaire": "fiche"
-  },
   "lohn-klaerung-anlegen": {
    "proposition": "ancre-a-poser",
    "motif": "L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le bouton « Klaerung erforderlich » et la carte du cas cree.",
@@ -1189,16 +1138,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "einsatzleiter-brett-publier": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Ici : le formulaire de publication d'un Anschlag et la ligne publiee.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MsgsView",
-    "quoi": "le formulaire de publication d'un Anschlag et la ligne publiee"
-   },
-   "vocabulaire": "fiche"
-  },
   "einsatzleiter-msgs-envoyer": {
    "proposition": "ancre-a-poser",
    "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Ici : le fil d'un destinataire et la ligne d'un message envoye.",
@@ -1239,16 +1178,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "verwaltung-bestaetigungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet porte deux `data-testid` et aucun ne couvre la lecture : `bestaetigungen-ma` (BestaetigungenTab.jsx:82) est le SELECTEUR de personne et `bestaetigungen-vertreten` (:107) un COMPTE. Ce que le lecteur lit est la ligne « qui a confirme pour qui » (« Oliver Grant, 5 Schichten, source app, sans procuration »), qui n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/BestaetigungenTab.jsx",
-    "komponente": "BestaetigungenTab",
-    "quoi": "la ligne « wer hat fuer wen bestaetigt » : personne, nombre de Schichten, source, procuration"
-   },
-   "vocabulaire": "fiche"
-  },
   "verwaltung-radare-dokumente": {
    "proposition": "resolu",
    "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:242), passée de « ancre à poser » à « resolu ».] Le module verwaltung est tres ancre (101 ancres) et l'ecran Dokumente porte l'etat d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et la ligne de l'apercu (`verwaltung.uebersicht.zeile`, :560) — mais pas les DEUX RADARS que la fiche nomme (« Wer ist nicht planbar » / « Laeuft demnaechst ab »), dont les etats lus (« U310 Person B absente », « M16 planbar ») viennent.",
@@ -1286,16 +1215,6 @@
     "citations": 1,
     "quoi": "l'unique citation `lesen` de ce nom (geste 2026-12-13|verwaltung|akte-lesen|M16#stoerung) est retiree du Drehbuch ; la preuve ne se rejoue plus une fois ce retrait fusionne, et cette marque est ce qui la remplace."
    }
-  },
-  "einsatzleiter-uk-vertraege": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme manque que verwaltung-unterkunft-vertrag, lu par l'Einsatzleiter : l'onglet est ancre (`unterkunft.seg-vertraege`, UnterkunftBereich.jsx:301) et la carte de paiement d'un logement aussi (`unterkunft.haeuser.karte.zahlung`), mais pas la LIGNE d'echeancier (« VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 € »). Une seule pose sert les deux noms, et c'est celle que l'app nomme deja « verwaltung-unterkunft-vertrag ».",
-   "poser": {
-    "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
-    "komponente": "onglet Vertraege",
-    "quoi": "la ligne d'echeance d'un contrat : logement, mois, montant, etat de paiement"
-   },
-   "vocabulaire": "fiche"
   },
   "lnb-rechnung-manuel-zeitraum-anr": {
    "proposition": "resolu",

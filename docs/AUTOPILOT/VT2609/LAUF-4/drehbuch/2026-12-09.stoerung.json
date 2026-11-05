@@ -239,7 +239,7 @@
         {
           "profil": "master",
           "schirm": "lohnmonat",
-          "anker": "master-mois-reouvrir",
+          "anker": "lohn-abschluss-oeffnen",
           "wert": "2026-11"
         }
       ],

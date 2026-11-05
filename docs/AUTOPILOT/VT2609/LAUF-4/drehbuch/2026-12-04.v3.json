@@ -1545,7 +1545,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -1627,7 +1627,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -2842,7 +2842,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen",
+     "anker": "verwaltung.dokument-neu",
      "ankerArt": "be"
     },
     {
@@ -5385,7 +5385,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › blicke-suche",
-     "anker": "dcb-r1",
+     "anker": "datencenter.blicke",
      "ankerArt": "be"
     }
    ],
@@ -5432,7 +5432,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › blicke-suche",
-     "anker": "dcb-r2",
+     "anker": "datencenter.suche.stand",
      "ankerArt": "be"
     }
    ],
@@ -5478,7 +5478,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › dossiers",
-     "anker": "dcd-r1",
+     "anker": "datencenter.dossiers",
      "ankerArt": "be"
     }
    ],
@@ -5525,7 +5525,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › dossiers",
-     "anker": "dcd-r2",
+     "anker": "datencenter.dossiers.system",
      "ankerArt": "be"
     }
    ],
@@ -5571,7 +5571,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › fiche",
-     "anker": "dcf-r1",
+     "anker": "datencenter.fiche",
      "ankerArt": "be"
     }
    ],
@@ -5618,7 +5618,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › zu-klaeren",
-     "anker": "dcz-r1",
+     "anker": "datencenter.situationen",
      "ankerArt": "be"
     }
    ],
@@ -5711,7 +5711,7 @@
     {
      "profil": "master",
      "schirm": "datencenter › zu-klaeren",
-     "anker": "dcz-r3",
+     "anker": "datencenter.situationen.quellen",
      "ankerArt": "be"
     }
    ],
@@ -5774,7 +5774,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -5959,7 +5959,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6682,7 +6682,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6764,7 +6764,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6846,7 +6846,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7289,7 +7289,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],

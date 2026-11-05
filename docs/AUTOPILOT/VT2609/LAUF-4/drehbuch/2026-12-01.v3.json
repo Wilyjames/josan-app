@@ -651,7 +651,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -742,7 +742,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -833,7 +833,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -924,7 +924,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1015,7 +1015,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1106,7 +1106,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1197,7 +1197,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1288,7 +1288,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1360,7 +1360,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1420,7 +1420,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1545,7 +1545,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1605,7 +1605,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1665,7 +1665,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -1725,7 +1725,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -2045,7 +2045,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -2105,7 +2105,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -2165,7 +2165,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -2225,7 +2225,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -2285,7 +2285,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -2345,7 +2345,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -2386,7 +2386,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
-     "anker": "ue-r1"
+     "anker": "unterkunft-entscheidung.fall"
     }
    ],
    "kontrollen": [],
@@ -2436,7 +2436,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
-     "anker": "ue-r1"
+     "anker": "unterkunft-entscheidung.fall"
     }
    ],
    "kontrollen": [],
@@ -2842,7 +2842,7 @@
     {
      "profil": "gf",
      "schirm": "stamm",
-     "anker": "chefin-schreibrechte"
+     "anker": "stammdaten.schreibrechte"
     }
    ],
    "kontrollen": [],
@@ -2940,7 +2940,7 @@
     {
      "profil": "gf",
      "schirm": "stamm",
-     "anker": "chefin-schreibrechte"
+     "anker": "stammdaten.schreibrechte"
     }
    ],
    "kontrollen": [],
@@ -3660,7 +3660,7 @@
     {
      "profil": "gf",
      "schirm": "ueberwachung",
-     "anker": "chefin-ueberwachung"
+     "anker": "teamleiter-ueberwachung-abteilungen"
     }
    ],
    "kontrollen": [
@@ -4472,7 +4472,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -4499,7 +4499,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-5.mjs",
     "anker": [
-     "einsatzleiter-todos-meine-aufgaben"
+     "todo.koordination.todo-organisation"
     ]
    }
   },
@@ -4704,7 +4704,7 @@
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "teamleiter-aufgabe-pruefung-aufheben"
+     "anker": "koordination.koordination.todo-pruefung-aufheben"
     }
    ],
    "kontrollen": [
@@ -4731,7 +4731,7 @@
    "rezept": {
     "familie": "be/teamleiter-1.mjs",
     "anker": [
-     "teamleiter-aufgabe-pruefung-aufheben"
+     "koordination.koordination.todo-pruefung-aufheben"
     ]
    }
   },
@@ -5329,7 +5329,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
-     "anker": "ue-r1"
+     "anker": "unterkunft-entscheidung.fall"
     }
    ],
    "kontrollen": [],
@@ -5484,7 +5484,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen"
     }
    ],
    "kontrollen": [],
@@ -6669,7 +6669,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -6918,7 +6918,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -6967,12 +6967,12 @@
     {
      "profil": "master",
      "schirm": "nk-register",
-     "anker": "nk-r1"
+     "anker": "nk.schirm"
     },
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qm-ue-r1"
+     "anker": "qm.schirm"
     }
    ],
    "kontrollen": [],
@@ -6981,7 +6981,7 @@
    ],
    "rezept": {
     "anker": [
-     "nk-r1"
+     "nk.schirm"
     ]
    },
    "text": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un registre non lu n'est pas un registre vide"
@@ -7012,12 +7012,12 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r1"
+     "anker": "qm.schirm"
     },
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qm-ue-r1"
+     "anker": "qm.schirm"
     }
    ],
    "kontrollen": [],
@@ -7026,7 +7026,7 @@
    ],
    "rezept": {
     "anker": [
-     "qm-ue-r1"
+     "qm.schirm"
     ]
    },
    "text": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un monde non lu n est pas un monde vide"
@@ -7069,7 +7069,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {
@@ -7124,17 +7124,17 @@
     {
      "profil": "master",
      "schirm": "nk-register",
-     "anker": "nk-r2"
+     "anker": "nk.schirm"
     },
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r4"
+     "anker": "ma.abweichung.meine"
     }
    ],
    "kontrollen": [
@@ -7150,7 +7150,7 @@
    ],
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    },
    "text": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Les six étapes, dans l'ordre, et la clôture qui se refuse"
@@ -7181,12 +7181,12 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     },
     {
      "profil": "master",
      "schirm": "abweichungen",
-     "anker": "nk-r2"
+     "anker": "nk.schirm"
     }
    ],
    "kontrollen": [],
@@ -7195,7 +7195,7 @@
    ],
    "rezept": {
     "anker": [
-     "qm-ue-r2"
+     "qm.raeume"
     ]
    },
    "text": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben"
@@ -7227,12 +7227,12 @@
     {
      "profil": "master",
      "schirm": "nk-register",
-     "anker": "nk-r3"
+     "anker": "nk.geste.schliessen"
     },
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qm-ue-r4"
+     "anker": "qm.schirm"
     }
    ],
    "kontrollen": [],
@@ -7241,7 +7241,7 @@
    ],
    "rezept": {
     "anker": [
-     "nk-r3"
+     "nk.geste.schliessen"
     ]
    },
    "text": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse"
@@ -7272,7 +7272,7 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r3"
+     "anker": "qm.raum.ungelesen"
     }
    ],
    "kontrollen": [],
@@ -7281,7 +7281,7 @@
    ],
    "rezept": {
     "anker": [
-     "qm-ue-r3"
+     "qm.raum.ungelesen"
     ]
    },
    "text": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un zero et un inconnu ne se disent pas avec la meme phrase"
@@ -7324,7 +7324,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r4"
+     "anker": "ma.abweichung.meine"
     }
    ],
    "kontrollen": [
@@ -7371,12 +7371,12 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r4"
+     "anker": "qm.schirm"
     },
     {
      "profil": "gf",
      "schirm": "qmcockpit",
-     "anker": "qm-ue-r4"
+     "anker": "qm.schirm"
     }
    ],
    "kontrollen": [],
@@ -7385,7 +7385,7 @@
    ],
    "rezept": {
     "anker": [
-     "qm-ue-r4"
+     "qm.schirm"
     ]
    },
    "text": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un espace hors de portee du profil se nomme, il ne se tait pas"
@@ -7427,7 +7427,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qm-ue-r2"
+     "anker": "qm.raeume"
     }
    ],
    "kontrollen": [
@@ -7474,7 +7474,7 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r5"
+     "anker": "qm.ausserhalb"
     }
    ],
    "kontrollen": [],
@@ -7483,7 +7483,7 @@
    ],
    "rezept": {
     "anker": [
-     "qm-ue-r5"
+     "qm.ausserhalb"
     ]
    },
    "text": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range"
@@ -7514,12 +7514,12 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r6"
+     "anker": "qm.fakt"
     },
     {
      "profil": "master",
      "schirm": "abweichungen",
-     "anker": "nk-r1"
+     "anker": "nk.schirm"
     }
    ],
    "kontrollen": [],
@@ -7528,7 +7528,7 @@
    ],
    "rezept": {
     "anker": [
-     "qm-ue-r6"
+     "qm.fakt"
     ]
    },
    "text": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un fait ouvert mene a l ecran ou il se traite"
@@ -7728,7 +7728,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -7788,7 +7788,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -7848,7 +7848,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -7908,7 +7908,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -7968,7 +7968,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -8483,7 +8483,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "Feierabend"
     },
     {
@@ -8529,12 +8529,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r4"
+     "anker": "ma.abweichung.meine"
     },
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r6"
+     "anker": "qm.fakt"
     }
    ],
    "kontrollen": [
@@ -8604,7 +8604,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r1",
+     "anker": "ma.abweichung",
      "zustand": "nur eigene"
     }
    ],
@@ -8787,17 +8787,17 @@
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r6"
+     "anker": "qm.fakt"
     },
     {
      "profil": "qm",
      "schirm": "nk-register",
-     "anker": "nk-r1"
+     "anker": "nk.schirm"
     },
     {
      "profil": "qm",
      "schirm": "postfach",
-     "anker": "teamleiter-postfach"
+     "anker": "postfach"
     }
    ],
    "kontrollen": [],
@@ -9019,7 +9019,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r1"
+     "anker": "ma.abweichung"
     }
    ],
    "kontrollen": [],
@@ -9028,7 +9028,7 @@
    ],
    "rezept": {
     "anker": [
-     "ma-abw-r1"
+     "ma.abweichung"
     ]
    },
    "text": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient"
@@ -9066,17 +9066,17 @@
     {
      "profil": "master",
      "schirm": "abweichungen",
-     "anker": "nk-r1"
+     "anker": "nk.schirm"
     },
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r6"
+     "anker": "qm.fakt"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r2"
+     "anker": "ma.abweichung.senden"
     }
    ],
    "kontrollen": [
@@ -9092,7 +9092,7 @@
    ],
    "rezept": {
     "anker": [
-     "ma-abw-r2"
+     "ma.abweichung.senden"
     ],
     "schirm": "ma-tab:heute",
     "schritte": [
@@ -9141,7 +9141,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r3"
+     "anker": "ma.abweichung.senden"
     }
    ],
    "kontrollen": [],
@@ -9150,7 +9150,7 @@
    ],
    "rezept": {
     "anker": [
-     "ma-abw-r3"
+     "ma.abweichung.senden"
     ]
    },
    "text": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le bouton d envoi refuse, et il dit lequel de ses champs manque"
@@ -9182,12 +9182,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r4"
+     "anker": "ma.abweichung.meine"
     },
     {
      "profil": "qm",
      "schirm": "qm-uebersicht",
-     "anker": "qm-ue-r6"
+     "anker": "qm.fakt"
     }
    ],
    "kontrollen": [],
@@ -9196,7 +9196,7 @@
    ],
    "rezept": {
     "anker": [
-     "ma-abw-r4"
+     "ma.abweichung.meine"
     ]
    },
    "text": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Il ne voit que ce qu il a signale lui-meme"
@@ -9228,7 +9228,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r5"
+     "anker": "ma.abweichung.meine"
     }
    ],
    "kontrollen": [],
@@ -9237,7 +9237,7 @@
    ],
    "rezept": {
     "anker": [
-     "ma-abw-r5"
+     "ma.abweichung.meine"
     ]
    },
    "text": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Une liste non lue n est pas une liste vide"
@@ -9268,7 +9268,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
-     "anker": "ma-abw-r6"
+     "anker": "ma.abweichung.panel"
     }
    ],
    "kontrollen": [],
@@ -9277,7 +9277,7 @@
    ],
    "rezept": {
     "anker": [
-     "ma-abw-r6"
+     "ma.abweichung.panel"
     ]
    },
    "text": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le champ de la photo n existe que si l hote sait la ranger"
@@ -9320,7 +9320,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "unterwegs"
     },
     {
@@ -9380,7 +9380,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "zustand": "vor Ort"
     },
     {

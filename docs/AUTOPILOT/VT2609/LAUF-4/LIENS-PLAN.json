@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T02:49:31.233Z",
+ "erzeugtAm": "2026-11-05T04:46:55.050Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13601,
-  "ancresIntrouvables": 499
+  "ancresIntrouvables": 246
  },
  "parJour": {
   "2026-11-26": {
@@ -113740,157 +113740,33 @@
   }
  },
  "ancresIntrouvables": {
-  "U-BK-01": [
-   "2026-11-26|lohn|funktion|lohn-buero-konditionen#v3",
-   "2026-11-28|lohn|funktion|U-BK-01#v3"
-  ],
-  "U-BK-02": [
-   "2026-11-27|lohn|buero-kalender-lesen|november#v3",
-   "2026-11-28|lohn|funktion|U-BK-02#v3",
-   "2026-12-02|lohn|buero-kalender-lesen|november#v3"
-  ],
   "U-BK-03": [
    "2026-11-27|lohn|buero-kalender-lesen|november#v3",
    "2026-11-28|lohn|funktion|U-BK-03#v3"
-  ],
-  "U-BK-04": [
-   "2026-11-28|lohn|funktion|U-BK-03#v3",
-   "2026-12-02|lohn|buero-kalender-lesen|november#v3"
   ],
   "U-BK-05": [
    "2026-11-26|lohn|funktion|lohn-buero-abschluss#v3",
    "2026-11-28|lohn|funktion|U-BK-05#v3"
   ],
-  "U-ZE-01": [
-   "2026-11-26|einsatzleiter|zeiterfassung-lesen|M04#v3",
-   "2026-11-27|einsatzleiter|nachweis-panel-lesen|M04#v3",
-   "2026-11-30|einsatzleiter|funktion|U-ZE-01#v3"
-  ],
-  "U-ZE-06": [
-   "2026-11-30|einsatzleiter|funktion|U-ZE-06#v3"
-  ],
   "U-ZE-07": [
    "2026-11-30|einsatzleiter|funktion|U-ZE-07#v3"
-  ],
-  "U-ZE-08": [
-   "2026-11-30|mitarbeiter|funktion|U-ZE-08#v3"
   ],
   "U-ZE-09": [
    "2026-11-28|einsatzleiter|funktion|U-ZE-09#v3"
   ],
-  "U-ZE-10": [
-   "2026-11-28|einsatzleiter|funktion|U-ZE-10#v3"
-  ],
-  "U-ZE-11": [
-   "2026-11-28|einsatzleiter|funktion|U-ZE-11#v3"
-  ],
   "U-ZE-12": [
    "2026-11-28|einsatzleiter|funktion|U-ZE-12#v3"
-  ],
-  "adm-konten-rechte": [
-   "2026-11-26|master|konten-pruefen|30#v3"
-  ],
-  "akte-r1": [
-   "2026-11-29|einsatzleiter|funktion|akte-r1#v3",
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r2#v3"
-  ],
-  "akte-r10": [
-   "2026-11-29|einsatzleiter|funktion|akte-r10#v3",
-   "2026-11-29|einsatzleiter|funktion|akte-r11#v3"
-  ],
-  "akte-r11": [
-   "2026-11-29|einsatzleiter|funktion|akte-r11#v3"
-  ],
-  "akte-r2": [
-   "2026-11-29|einsatzleiter|funktion|akte-r2#v3"
-  ],
-  "akte-r3": [
-   "2026-11-29|einsatzleiter|funktion|akte-r3#v3"
-  ],
-  "akte-r4": [
-   "2026-11-29|einsatzleiter|funktion|akte-r4#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r1#v3"
-  ],
-  "akte-r5": [
-   "2026-11-26|einsatzleiter|checkliste-lesen|B01#v3",
-   "2026-11-27|einsatzleiter|checkliste-neu-rechnen|B03#v3",
-   "2026-11-29|einsatzleiter|funktion|akte-r5#v3",
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r1#v3"
-  ],
-  "akte-r6": [
-   "2026-11-29|einsatzleiter|funktion|akte-r6#v3"
-  ],
-  "akte-r7": [
-   "2026-11-29|einsatzleiter|funktion|akte-r7#v3"
-  ],
-  "akte-r8": [
-   "2026-11-29|einsatzleiter|funktion|akte-r8#v3"
-  ],
-  "akte-r9": [
-   "2026-11-29|einsatzleiter|funktion|akte-r9#v3"
-  ],
-  "amp-r1": [
-   "2026-12-09|qm|audit-mappe|amp-r1#v3"
-  ],
-  "amp-r2": [
-   "2026-12-09|qm|audit-mappe|amp-r2#v3"
-  ],
-  "assistent-eingabe": [
-   "2026-11-29|einsatzleiter|funktion|lupe-r3#v3"
   ],
   "assistent.antwort": [
    "2026-11-27|master|assistent-vorlesen|antwort#v3",
    "2026-11-27|master|assistent-zahlen|10-fragen#v3",
    "2026-11-28|master|verbunden-dossier|fakten#v3"
   ],
-  "baustellen-checkliste-r1": [
-   "2026-11-26|einsatzleiter|checkliste-lesen|B01#v3",
-   "2026-11-27|einsatzleiter|checkliste-neu-rechnen|B03#v3",
-   "2026-11-29|einsatzleiter|funktion|akte-r5#v3",
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r1#v3"
-  ],
-  "baustellen-checkliste-r2": [
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r2#v3"
-  ],
-  "baustellen-checkliste-r3": [
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r3#v3"
-  ],
   "baustellen-checkliste-r4": [
    "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r4#v3"
   ],
-  "baustellen-checkliste-r5": [
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r5#v3"
-  ],
-  "baustellen-checkliste-r6": [
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r6#v3"
-  ],
-  "baustellen-checkliste-r7": [
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r7#v3"
-  ],
-  "baustellen-checkliste-r8": [
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r8#v3"
-  ],
-  "befehl-r1": [
-   "2026-11-28|einsatzleiter|assistent-delegation|woche#v3",
-   "2026-11-28|master|funktion|befehl-r1#v3",
-   "2026-11-29|master|funktion|heute-r1#v3"
-  ],
-  "bl-r1": [
-   "2026-11-29|teamleiter|funktion|bl-r1#v3"
-  ],
   "bl-r2": [
    "2026-11-29|teamleiter|funktion|bl-r2#v3"
-  ],
-  "bl-r3": [
-   "2026-11-29|teamleiter|funktion|bl-r3#v3"
-  ],
-  "bl-r4": [
-   "2026-11-29|teamleiter|funktion|bl-r4#v3"
-  ],
-  "chat-abt-karte": [
-   "2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3",
-   "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
-   "2026-12-13|mitarbeiter|chat-einsatzleitung|B08-anfahrt-M10#woche3"
   ],
   "chat-post-zeile": [
    "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
@@ -113912,14 +113788,6 @@
    "2026-11-28|gf|veraltet|koordinationRepository.berichtArchivieren#kontrolle",
    "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtArchivieren#kontrolle"
   ],
-  "chefin-bericht-loeschen": [
-   "2026-11-26|gf|passage|koordinationRepository.berichtLoeschen#kontrolle",
-   "2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle",
-   "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle",
-   "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
-   "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
-   "2026-12-04|gf|ohne-m2|koordinationRepository.berichtLoeschen#kontrolle"
-  ],
   "chefin-bericht-wiederherstellen": [
    "2026-11-28|gf|funktion|chefin-bericht-archivieren#v3",
    "2026-11-28|gf|ohne-grund|koordinationRepository.berichtWiederherstellen#kontrolle",
@@ -113928,9 +113796,6 @@
    "2026-11-28|gf|veraltet|koordinationRepository.berichtWiederherstellen#kontrolle",
    "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtWiederherstellen#kontrolle"
   ],
-  "chefin-bestaetigung-stellvertretend": [
-   "2026-11-28|verwaltung|funktion|verwaltung-bestaetigungen#v3"
-  ],
   "chefin-digest": [
    "2026-11-26|gf|cockpit-lesen|ziele#v3",
    "2026-11-26|gf|digest-lesen|morgen#v3",
@@ -113938,16 +113803,6 @@
    "2026-11-29|master|funktion|lage-r2#v3",
    "2026-11-29|teamleiter|funktion|teamleiter-koord-cockpit#v3",
    "2026-12-10|gf|digest-lesen|woche3#woche3"
-  ],
-  "chefin-durchfuehrung": [
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-durch-alle-bestaetigen#v3"
-  ],
-  "chefin-einsatzfreigabe-zurueck": [
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-decider#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-zuruecknehmen#v3"
-  ],
-  "chefin-fuel-annehmen": [
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-anfrage#v3"
   ],
   "chefin-kacheln": [
    "2026-11-28|gf|funktion|chefin-kacheln#v3",
@@ -113969,25 +113824,8 @@
    "2026-11-29|gf|funktion|chefin-lohn-export#v3",
    "2026-12-09|lohn|t11-6-dokumentation-chronique|2026-11#v3"
   ],
-  "chefin-lohn-freigabe-zurueck": [
-   "2026-11-28|gf|funktion|chefin-lohn-freigeben#v3"
-  ],
-  "chefin-lohn-freigeben": [
-   "2026-11-26|lohn|funktion|lohn-monat-ouvrir#v3",
-   "2026-11-28|gf|funktion|chefin-lohn-freigabe-zurueck#v3"
-  ],
   "chefin-ma-ansicht": [
    "2026-11-29|gf|funktion|chefin-ma-ansicht#v3"
-  ],
-  "chefin-mitarbeiter-dashboard": [
-   "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3",
-   "2026-11-28|gf|funktion|chefin-note-korrektur#v3",
-   "2026-11-28|gf|funktion|chefin-schuldfrage#v3",
-   "2026-11-30|gf|funktion|chefin-lohn-abzuege#v3"
-  ],
-  "chefin-monat-oeffnen": [
-   "2026-11-29|lohn|funktion|lohn-abschluss-oeffnen#v3",
-   "2026-11-29|lohn|funktion|lohn-abschluss-schliessen#v3"
   ],
   "chefin-monat-schliessen": [
    "2026-11-26|lohn|funktion|lohn-pruefassistent#v3",
@@ -114005,9 +113843,6 @@
    "2026-11-28|gf|veraltet|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "2026-12-04|gf|ohne-m2|koordinationRepository.todoOrganisationZurueckziehen#kontrolle"
   ],
-  "chefin-pruefung-aufheben": [
-   "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-pruefung-aufheben#v3"
-  ],
   "chefin-rentab-defizit": [
    "2026-11-26|statistiker|funktion|statistiker-alarme#v3",
    "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
@@ -114015,21 +113850,6 @@
    "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
    "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3",
    "2026-11-26|statistiker|funktion|statistiker-pilotage#v3"
-  ],
-  "chefin-schreibrechte": [
-   "2026-11-26|master|rechte-matrix-lesen|matrix#v3",
-   "2026-11-27|master|funktion|master-schreibrecht-standard#v3",
-   "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
-   "2026-12-01|gf|recht-entziehen|kraftstoff#v3",
-   "2026-12-01|gf|recht-zurueckgeben|kraftstoff#v3"
-  ],
-  "chefin-ueberwachung": [
-   "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3",
-   "2026-11-28|master|ansicht-oeffnen|ueberwachung#v3",
-   "2026-11-29|gf|eskalation-lesen|absperrmaterial-B06#v3",
-   "2026-11-29|gf|funktion|chefin-ueberwachung#v3",
-   "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-loeschen#v3",
-   "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-zuweisen#v3"
   ],
   "chefin-vorschuss": [
    "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
@@ -114051,139 +113871,26 @@
    "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",
    "2026-12-14|verwaltung|unterweisung|M16#woche3"
   ],
-  "dcb-r1": [
-   "2026-12-04|master|datencenter-blicke-suche|dcb-r1#v3"
-  ],
-  "dcb-r2": [
-   "2026-12-04|master|datencenter-blicke-suche|dcb-r2#v3"
-  ],
-  "dcd-r1": [
-   "2026-11-28|master|ansicht-oeffnen|datencenter#v3",
-   "2026-12-04|master|datencenter-dossiers|dcd-r1#v3"
-  ],
-  "dcd-r2": [
-   "2026-11-26|lohn|funktion|lohn-export-csv#v3",
-   "2026-11-26|lohn|funktion|lohn-export-datev#v3",
-   "2026-11-26|lohn|funktion|lohn-export-excel#v3",
-   "2026-11-26|lohn|funktion|lohn-export-pdf#v3",
-   "2026-11-28|lohn|funktion|lohn-verlauf-exports#v3",
-   "2026-12-04|master|datencenter-dossiers|dcd-r2#v3"
-  ],
-  "dcf-r1": [
-   "2026-11-27|verwaltung|funktion|verwaltung-dokument-endgueltig#v3",
-   "2026-11-29|verwaltung|funktion|verwaltung-datencenter-pruefen#v3",
-   "2026-12-04|master|datencenter-fiche|dcf-r1#v3"
-  ],
-  "dcnp-r1": [
-   "2026-12-09|master|datencenter-nachweis-paket|dcnp-r1#v3"
-  ],
-  "dcnp-r2": [
-   "2026-12-09|master|datencenter-nachweis-paket|dcnp-r2#v3"
-  ],
-  "dcz-r1": [
-   "2026-12-04|master|datencenter-zu-klaeren|dcz-r1#v3"
-  ],
   "dcz-r2": [
    "2026-11-29|statistiker|falscher-akteur|datencenter-anfordern#v3",
    "2026-12-04|master|datencenter-zu-klaeren|dcz-r2#v3"
   ],
-  "dcz-r3": [
-   "2026-12-04|master|datencenter-zu-klaeren|dcz-r3#v3"
-  ],
-  "defizit": [
-   "2026-11-27|k10-statistiker-defizit#deckung",
-   "2026-12-10|k10-gf-defizit#deckung"
-  ],
   "dg-sicherung": [
    "2026-12-12|master|datensicherung|vollbackup#woche3"
-  ],
-  "dokument-ansicht": [
-   "2026-12-09|einsatzleiter|t11-8-dokument-ansicht|pdf#v3"
-  ],
-  "dokument-ansicht-r1": [
-   "2026-11-29|einsatzleiter|funktion|akte-r4#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r1#v3",
-   "2026-11-30|einsatzleiter|funktion|kontrolle-vorbereiten-r4#v3"
-  ],
-  "dokument-ansicht-r10": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r10#v3"
-  ],
-  "dokument-ansicht-r11": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r11#v3"
-  ],
-  "dokument-ansicht-r12": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r12#v3"
   ],
   "dokument-ansicht-r13": [
    "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r13#v3"
   ],
-  "dokument-ansicht-r14": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r14#v3"
-  ],
-  "dokument-ansicht-r15": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r15#v3"
-  ],
-  "dokument-ansicht-r16": [
-   "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r7#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r16#v3"
-  ],
-  "dokument-ansicht-r17": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r17#v3"
-  ],
-  "dokument-ansicht-r18": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r18#v3"
-  ],
-  "dokument-ansicht-r19": [
-   "2026-11-27|mitarbeiter|ln-lesen-unterschreiben|B01-M04#v3",
-   "2026-11-28|mitarbeiter|funktion|sm-r4#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r19#v3",
-   "2026-11-29|mitarbeiter|funktion|mad-r1#v3"
-  ],
-  "dokument-ansicht-r2": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r2#v3"
-  ],
-  "dokument-ansicht-r20": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r20#v3",
-   "2026-11-29|mitarbeiter|funktion|mad-r3#v3"
-  ],
-  "dokument-ansicht-r21": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r21#v3"
-  ],
-  "dokument-ansicht-r22": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r22#v3"
-  ],
-  "dokument-ansicht-r23": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r23#v3"
-  ],
-  "dokument-ansicht-r24": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r24#v3"
-  ],
-  "dokument-ansicht-r25": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r25#v3"
-  ],
-  "dokument-ansicht-r26": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r26#v3"
-  ],
-  "dokument-ansicht-r3": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r3#v3"
-  ],
-  "dokument-ansicht-r4": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r4#v3"
-  ],
-  "dokument-ansicht-r5": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r5#v3"
-  ],
-  "dokument-ansicht-r6": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r6#v3"
-  ],
-  "dokument-ansicht-r7": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r7#v3"
-  ],
-  "dokument-ansicht-r8": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r8#v3"
-  ],
   "dokument-ansicht-r9": [
    "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r9#v3"
+  ],
+  "dokumenttyp-warnstufen": [
+   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
+   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
+   "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypSpeichern#kontrolle",
+   "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypSpeichern#kontrolle",
+   "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypSpeichern#kontrolle",
+   "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle"
   ],
   "einsatzleiter-antr-au-fehlt": [
    "2026-11-26|mitarbeiter|krank-ohne-au|M02#v3",
@@ -114193,28 +113900,8 @@
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-au-fehlt#v3",
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-krank-decider#v3"
   ],
-  "einsatzleiter-brett-publier": [
-   "2026-11-29|mitarbeiter|funktion|mitarbeiter-schwarzes-brett#v3",
-   "2026-12-14|gf|aushang|jahresende#woche3"
-  ],
   "einsatzleiter-cockpit-ist-zeiten": [
    "2026-11-29|mitarbeiter|funktion|mitarbeiter-ist-zeit#v3"
-  ],
-  "einsatzleiter-durch-alle-bestaetigen": [
-   "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-equipe-affecter#v3",
-   "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-kasten-dupliquer#v3",
-   "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
-   "2026-11-29|gf|veraltet|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
-   "2026-11-29|gf|veraltet|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
-   "2026-11-29|qm|falscher-akteur|durchfuehrungRepository.alleDurchgefuehrt#kontrolle"
-  ],
-  "einsatzleiter-durch-nicht-durchgefuehrt": [
-   "2026-11-26|teamleiter|funktion|teamleiter-durchfuehrung-abschluss#v3"
-  ],
-  "einsatzleiter-fg-vorschlag-valider": [
-   "2026-11-30|fahrgemeinschaft|funktion|fg-ablehnen#v3",
-   "2026-11-30|fahrgemeinschaft|funktion|fg-ablehnung-aufheben#v3",
-   "2026-11-30|fahrgemeinschaft|funktion|fg-analyse#v3"
   ],
   "einsatzleiter-lohn-suivi-lecture": [
    "2026-11-26|lohn|funktion|lohn-buero-bearbeiten#v3",
@@ -114232,9 +113919,6 @@
    "2026-11-28|gf|veraltet|chatRepository.dispoSenden#kontrolle",
    "2026-11-28|mitarbeiter|falscher-akteur|chatRepository.dispoSenden#kontrolle"
   ],
-  "einsatzleiter-plan-baustelle-supprimer": [
-   "2026-12-02|einsatzleiter|baustelle-loeschen|kaskade#v3"
-  ],
   "einsatzleiter-plan-equipe-affecter": [
    "2026-11-26|verwaltung|funktion|verwaltung-dokument-hinzufuegen#v3",
    "2026-11-26|verwaltung|funktion|verwaltung-dokument-pruefen#v3",
@@ -114249,22 +113933,6 @@
    "2026-11-30|fuhrpark|funktion|fuhrpark-fuehrerschein-datenbank#v3",
    "2026-11-30|fuhrpark|funktion|fuhrpark-zuordnen-periode#v3",
    "2026-11-30|fuhrpark|funktion|fuhrpark-zuordnen-sofort#v3"
-  ],
-  "einsatzleiter-plan-kasten-dupliquer": [
-   "2026-11-28|einsatzleiter|passage|bestaetigungRepository.bloeckeVerschieben#kontrolle",
-   "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
-   "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
-   "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
-   "2026-11-28|mitarbeiter|falscher-akteur|chatRepository.bloeckeVerschieben#kontrolle",
-   "2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.bloeckeVerschieben#kontrolle"
-  ],
-  "einsatzleiter-plan-kasten-nommer": [
-   "2026-11-28|einsatzleiter|ohne-r2|distanzRepository.adresseGeaendert#kontrolle",
-   "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
-   "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.adresseGeaendert#kontrolle",
-   "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
-   "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
-   "2026-11-28|statistiker|falscher-akteur|distanzRepository.adresseGeaendert#kontrolle"
   ],
   "einsatzleiter-plan-kasten-poser": [
    "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle",
@@ -114289,14 +113957,6 @@
    "2026-11-28|gf|funktion|chefin-schuldfrage#v3",
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-plan-stellungnahme-banner#v3"
   ],
-  "einsatzleiter-postfach-foto": [
-   "2026-11-29|einsatzleiter|passage|dateienRepository.fotoHinzufuegen#kontrolle",
-   "2026-11-29|gf|veraltet|dateienRepository.fotoHinzufuegen#kontrolle",
-   "2026-11-29|gf|veraltet|dateienRepository.fotoHinzufuegen#kontrolle",
-   "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoHinzufuegen#kontrolle",
-   "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.fotoHinzufuegen#kontrolle",
-   "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoHinzufuegen#kontrolle"
-  ],
   "einsatzleiter-praesenz-kontrolle": [
    "2026-11-26|teamleiter|funktion|teamleiter-praesenz-kontrolle#v3",
    "2026-11-28|mitarbeiter|funktion|mitarbeiter-checkin#v3",
@@ -114308,25 +113968,6 @@
    "2026-11-27|statistiker|funktion|statistiker-bilanz#v3",
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-quartal-bilanz-lecture#v3"
   ],
-  "einsatzleiter-todos-meine-aufgaben": [
-   "2026-11-26|einsatzleiter|ohne-r2|koordinationRepository.todoOrganisation#kontrolle",
-   "2026-11-26|einsatzleiter|passage|koordinationRepository.todoOrganisation#kontrolle",
-   "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisation#kontrolle",
-   "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisation#kontrolle",
-   "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisation#kontrolle",
-   "2026-11-26|teamleiter|aufgaben-zuweisen|15-konten#v3"
-  ],
-  "einsatzleiter-uk-bett-zuweisen": [
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-unterkunft#v3"
-  ],
-  "einsatzleiter-uk-vertraege": [
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-uk-vertraege#v3",
-   "2026-11-30|verwaltung|funktion|verwaltung-unterkunft-vertrag#v3",
-   "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
-   "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
-   "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3",
-   "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3"
-  ],
   "einsatzleiter-unbest-erinnern": [
    "2026-11-29|einsatzleiter|bestaetigung-erinnern|alle-29-11#v3",
    "2026-11-29|einsatzleiter|passage|rueckRepository.erinnern#kontrolle",
@@ -114334,14 +113975,6 @@
    "2026-11-29|gf|veraltet|rueckRepository.erinnern#kontrolle",
    "2026-11-29|gf|veraltet|rueckRepository.erinnern#kontrolle",
    "2026-11-29|lohn|falscher-akteur|rueckRepository.erinnern#kontrolle"
-  ],
-  "einsatzleiter-unbest-fall-erledigt": [
-   "2026-11-29|einsatzleiter|ohne-r2|rueckRepository.fallErledigt#kontrolle",
-   "2026-11-29|einsatzleiter|passage|rueckRepository.fallErledigt#kontrolle",
-   "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.fallErledigt#kontrolle",
-   "2026-11-29|gf|veraltet|rueckRepository.fallErledigt#kontrolle",
-   "2026-11-29|gf|veraltet|rueckRepository.fallErledigt#kontrolle",
-   "2026-11-29|lohn|falscher-akteur|rueckRepository.fallErledigt#kontrolle"
   ],
   "einsatzleiter-unbest-rueckmeldung-erfassen": [
    "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.erfassen#kontrolle",
@@ -114351,22 +113984,6 @@
    "2026-11-29|gf|veraltet|rueckRepository.erfassen#kontrolle",
    "2026-11-29|lohn|falscher-akteur|rueckRepository.erfassen#kontrolle"
   ],
-  "einsatzleiter-unbest-valider": [
-   "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.validieren#kontrolle",
-   "2026-11-29|einsatzleiter|passage|rueckRepository.validieren#kontrolle",
-   "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.validieren#kontrolle",
-   "2026-11-29|gf|veraltet|rueckRepository.validieren#kontrolle",
-   "2026-11-29|gf|veraltet|rueckRepository.validieren#kontrolle",
-   "2026-11-29|lohn|falscher-akteur|rueckRepository.validieren#kontrolle"
-  ],
-  "einsatzleiter-unbest-verwerfen": [
-   "2026-11-29|einsatzleiter|ohne-g5|rueckRepository.verwerfen#kontrolle",
-   "2026-11-29|einsatzleiter|passage|rueckRepository.verwerfen#kontrolle",
-   "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.verwerfen#kontrolle",
-   "2026-11-29|gf|veraltet|rueckRepository.verwerfen#kontrolle",
-   "2026-11-29|gf|veraltet|rueckRepository.verwerfen#kontrolle",
-   "2026-11-29|lohn|falscher-akteur|rueckRepository.verwerfen#kontrolle"
-  ],
   "einsatzleiter-wa-rueckmeldung": [
    "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle",
    "2026-11-26|einsatzleiter|zuruecknehmen-ohne-grund|M10-KW48#stoerung",
@@ -114374,34 +113991,6 @@
    "2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle",
    "2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle",
    "2026-11-28|teamleiter|falscher-akteur|bestaetigungRepository.zuruecknehmen#kontrolle"
-  ],
-  "erf-r1": [
-   "2026-12-08|lnb|erfahrung-karte|erf-r1#v3"
-  ],
-  "erf-r2": [
-   "2026-12-08|lnb|erfahrung-karte|erf-r2#v3"
-  ],
-  "erf-r3": [
-   "2026-12-08|lnb|erfahrung-karte|erf-r3#v3"
-  ],
-  "erf-r4": [
-   "2026-12-08|lnb|erfahrung-karte|erf-r4#v3"
-  ],
-  "erf-r5": [
-   "2026-12-08|lnb|erfahrung-karte|erf-r5#v3"
-  ],
-  "faden-r1": [
-   "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3",
-   "2026-11-29|einsatzleiter|funktion|faden-r1#v3"
-  ],
-  "faden-r2": [
-   "2026-11-29|einsatzleiter|funktion|faden-r2#v3"
-  ],
-  "faden-r3": [
-   "2026-11-29|einsatzleiter|funktion|faden-r3#v3"
-  ],
-  "fav-r1": [
-   "2026-11-28|einsatzleiter|funktion|fav-r1#v3"
   ],
   "fav-r2": [
    "2026-11-28|einsatzleiter|funktion|fav-r2#v3"
@@ -114428,22 +114017,6 @@
    "2026-11-27|mitarbeiter|veraltet|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
    "2026-11-27|statistiker|falscher-akteur|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
   ],
-  "fuhrpark-ereignis-loeschen": [
-   "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle",
-   "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
-   "2026-11-28|gf|veraltet|fuhrparkRepository.ereignisLoeschen#kontrolle",
-   "2026-11-28|gf|veraltet|fuhrparkRepository.ereignisLoeschen#kontrolle",
-   "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisLoeschen#kontrolle",
-   "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.ereignisLoeschen#kontrolle"
-  ],
-  "fuhrpark-kfzkosten-loeschen": [
-   "2026-11-29|fuhrpark|ohne-grund|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
-   "2026-11-29|fuhrpark|passage|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
-   "2026-11-29|gf|veraltet|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
-   "2026-11-29|gf|veraltet|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
-   "2026-11-29|kraftstoff|falscher-akteur|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
-   "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.kfzKostenLoeschen#kontrolle"
-  ],
   "fuhrpark-panne-melden-ma": [
    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle",
    "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
@@ -114460,21 +114033,6 @@
    "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.protokollWiderrufen#kontrolle"
   ],
-  "fuhrpark-tuev-radar": [
-   "2026-11-28|fuhrpark|funktion|fuhrpark-ereignis-anlegen#v3",
-   "2026-11-30|fuhrpark|funktion|fuhrpark-tuev-radar#v3",
-   "2026-12-03|fuhrpark|tuev-radar|SB-VT2604#v3",
-   "2026-12-07|fuhrpark|ereignis|KL-VT2607#v3",
-   "2026-12-07|fuhrpark|t10-7-nachuntersuchung|KL-VT2607#v3"
-  ],
-  "fuhrpark-unnoetige-kosten": [
-   "2026-11-28|fuhrpark|funktion|fuhrpark-ereignis-anlegen#v3",
-   "2026-11-28|fuhrpark|funktion|fuhrpark-ereignis-loeschen#v3",
-   "2026-11-29|fuhrpark|funktion|fuhrpark-fahrten#v3",
-   "2026-11-29|fuhrpark|funktion|fuhrpark-kfzkosten-erfassen#v3",
-   "2026-11-29|fuhrpark|funktion|fuhrpark-kfzkosten-loeschen#v3",
-   "2026-11-30|fuhrpark|funktion|fuhrpark-fahrzeug-loeschen#v3"
-  ],
   "funktions-lage": [
    "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
   ],
@@ -114482,31 +114040,11 @@
    "2026-11-29|master|gate-sweep-lesen|diagnose#v3",
    "2026-11-29|teamleiter|falscher-akteur|dokumentation-schwellen#v3"
   ],
-  "heute-r1": [
-   "2026-11-29|master|funktion|heute-r1#v3",
-   "2026-12-09|master|t12-9-assistent-profile|seize#v3"
-  ],
-  "hoch474-abweichungen": [
-   "2026-11-27|mitarbeiter|funktion|hoch474-abweichungen#v3",
-   "2026-12-08|qm|erfahrung-140|qm#v3",
-   "2026-12-08|qm|erfahrung-375|qm#v3",
-   "2026-12-08|qm|erfahrung-dunkel|qm#v3"
-  ],
   "hoch474-abwesenheiten": [
    "2026-11-29|mitarbeiter|funktion|hoch474-abwesenheiten#v3"
   ],
   "hoch474-antr": [
    "2026-11-29|mitarbeiter|funktion|hoch474-antr#v3"
-  ],
-  "hoch474-assistent": [
-   "2026-11-30|mitarbeiter|funktion|hoch474-assistent#v3",
-   "2026-12-09|master|t12-9-assistent-profile|seize#v3"
-  ],
-  "hoch474-auditmappe": [
-   "2026-11-28|mitarbeiter|funktion|hoch474-auditmappe#v3",
-   "2026-12-08|qm|erfahrung-140|qm#v3",
-   "2026-12-08|qm|erfahrung-375|qm#v3",
-   "2026-12-08|qm|erfahrung-dunkel|qm#v3"
   ],
   "hoch474-berichte": [
    "2026-11-30|mitarbeiter|funktion|hoch474-berichte#v3",
@@ -114518,15 +114056,6 @@
   ],
   "hoch474-bestaetigungen": [
    "2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3"
-  ],
-  "hoch474-bilanz": [
-   "2026-11-27|mitarbeiter|funktion|hoch474-bilanz#v3"
-  ],
-  "hoch474-cockpit": [
-   "2026-11-26|mitarbeiter|funktion|hoch474-cockpit#v3",
-   "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3",
-   "2026-12-09|einsatzleiter|erfahrung-375|einsatzleiter#v3",
-   "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3"
   ],
   "hoch474-datencenter": [
    "2026-11-27|mitarbeiter|funktion|hoch474-datencenter#v3",
@@ -114545,9 +114074,6 @@
    "2026-12-06|master|erfahrung-140|master#v3",
    "2026-12-06|master|erfahrung-375|master#v3",
    "2026-12-06|master|erfahrung-dunkel|master#v3"
-  ],
-  "hoch474-dokumentation": [
-   "2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3"
   ],
   "hoch474-dokumente": [
    "2026-11-26|mitarbeiter|funktion|hoch474-dokumente#v3",
@@ -114582,12 +114108,6 @@
    "2026-12-06|kraftstoff|erfahrung-375|kraftstoff#v3",
    "2026-12-06|kraftstoff|erfahrung-dunkel|kraftstoff#v3"
   ],
-  "hoch474-fzadac": [
-   "2026-11-30|mitarbeiter|funktion|hoch474-fzadac#v3"
-  ],
-  "hoch474-fzereignis": [
-   "2026-11-30|mitarbeiter|funktion|hoch474-fzereignis#v3"
-  ],
   "hoch474-fzfahrten": [
    "2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3",
    "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
@@ -114595,18 +114115,6 @@
   ],
   "hoch474-fzfuehrerschein": [
    "2026-11-30|mitarbeiter|funktion|hoch474-fzfuehrerschein#v3"
-  ],
-  "hoch474-fzkosten": [
-   "2026-11-30|mitarbeiter|funktion|hoch474-fzkosten#v3",
-   "2026-12-09|fuhrpark|erfahrung-140|fuhrpark#v3",
-   "2026-12-09|fuhrpark|erfahrung-375|fuhrpark#v3",
-   "2026-12-09|fuhrpark|erfahrung-dunkel|fuhrpark#v3"
-  ],
-  "hoch474-fzliste": [
-   "2026-11-29|mitarbeiter|funktion|hoch474-fzliste#v3",
-   "2026-12-09|fuhrpark|erfahrung-140|fuhrpark#v3",
-   "2026-12-09|fuhrpark|erfahrung-375|fuhrpark#v3",
-   "2026-12-09|fuhrpark|erfahrung-dunkel|fuhrpark#v3"
   ],
   "hoch474-fzpostfach": [
    "2026-11-30|mitarbeiter|funktion|hoch474-fzpostfach#v3"
@@ -114616,12 +114124,6 @@
    "2026-12-09|fuhrpark|erfahrung-140|fuhrpark#v3",
    "2026-12-09|fuhrpark|erfahrung-375|fuhrpark#v3",
    "2026-12-09|fuhrpark|erfahrung-dunkel|fuhrpark#v3"
-  ],
-  "hoch474-fzversicherung": [
-   "2026-11-30|mitarbeiter|funktion|hoch474-fzversicherung#v3"
-  ],
-  "hoch474-fzwartung": [
-   "2026-11-30|mitarbeiter|funktion|hoch474-fzwartung#v3"
   ],
   "hoch474-fzzuord": [
    "2026-11-29|mitarbeiter|funktion|hoch474-fzzuord#v3",
@@ -114635,9 +114137,6 @@
    "2026-12-07|gf|erfahrung-375|gf#v3",
    "2026-12-07|gf|erfahrung-dunkel|gf#v3"
   ],
-  "hoch474-konto": [
-   "2026-11-28|mitarbeiter|funktion|hoch474-konto#v3"
-  ],
   "hoch474-koord": [
    "2026-11-30|mitarbeiter|funktion|hoch474-koord#v3",
    "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3",
@@ -114649,12 +114148,6 @@
   ],
   "hoch474-lage": [
    "2026-11-30|mitarbeiter|funktion|hoch474-lage#v3"
-  ],
-  "hoch474-ln": [
-   "2026-11-28|mitarbeiter|funktion|hoch474-ln#v3",
-   "2026-12-06|lnb|erfahrung-140|lnb#v3",
-   "2026-12-06|lnb|erfahrung-375|lnb#v3",
-   "2026-12-06|lnb|erfahrung-dunkel|lnb#v3"
   ],
   "hoch474-loehne": [
    "2026-11-27|mitarbeiter|funktion|hoch474-loehne#v3",
@@ -114686,31 +114179,11 @@
    "2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3",
    "2026-12-09|mitarbeiter|erfahrung-dunkel|mitarbeiter#v3"
   ],
-  "hoch474-ma-chat": [
-   "2026-11-29|mitarbeiter|funktion|hoch474-ma-chat#v3"
-  ],
-  "hoch474-ma-heute": [
-   "2026-11-28|mitarbeiter|funktion|hoch474-ma-heute#v3",
-   "2026-12-09|mitarbeiter|erfahrung-140|mitarbeiter#v3",
-   "2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3",
-   "2026-12-09|mitarbeiter|erfahrung-dunkel|mitarbeiter#v3"
-  ],
   "hoch474-ma-material": [
    "2026-11-29|mitarbeiter|funktion|hoch474-ma-material#v3"
   ],
   "hoch474-ma-plan": [
    "2026-11-28|mitarbeiter|funktion|hoch474-ma-plan#v3",
-   "2026-12-09|mitarbeiter|erfahrung-140|mitarbeiter#v3",
-   "2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3",
-   "2026-12-09|mitarbeiter|erfahrung-dunkel|mitarbeiter#v3"
-  ],
-  "hoch474-ma-profil": [
-   "2026-11-26|mitarbeiter|ma-tab-lesen|profil#v3",
-   "2026-11-29|mitarbeiter|funktion|hoch474-ma-profil#v3"
-  ],
-  "hoch474-ma-stunden": [
-   "2026-11-26|mitarbeiter|ma-tab-lesen|stunden#v3",
-   "2026-11-29|mitarbeiter|funktion|hoch474-ma-stunden#v3",
    "2026-12-09|mitarbeiter|erfahrung-140|mitarbeiter#v3",
    "2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3",
    "2026-12-09|mitarbeiter|erfahrung-dunkel|mitarbeiter#v3"
@@ -114736,17 +114209,6 @@
   "hoch474-monat": [
    "2026-11-26|mitarbeiter|funktion|hoch474-monat#v3"
   ],
-  "hoch474-msgs": [
-   "2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3"
-  ],
-  "hoch474-notation": [
-   "2026-11-28|gf|notation-lesen|M01#stoerung",
-   "2026-11-28|gf|notation-lesen|M01#stoerung",
-   "2026-11-28|gf|notation-zurueck-lesen|M01#stoerung",
-   "2026-11-28|mitarbeiter|funktion|hoch474-notation#v3",
-   "2026-11-29|einsatzleiter|notation-lesen|M10#stoerung",
-   "2026-11-29|einsatzleiter|notation-vorschlag-lesen|M10#stoerung"
-  ],
   "hoch474-plan": [
    "2026-11-27|mitarbeiter|funktion|hoch474-plan#v3",
    "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3",
@@ -114764,9 +114226,6 @@
    "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3",
    "2026-12-07|projektmanager|erfahrung-375|projektmanager#v3",
    "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3"
-  ],
-  "hoch474-psakleidung": [
-   "2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3"
   ],
   "hoch474-qmcockpit": [
    "2026-11-27|mitarbeiter|funktion|hoch474-qmcockpit#v3",
@@ -114840,23 +114299,8 @@
    "2026-12-07|unterkunft|erfahrung-375|unterkunft#v3",
    "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3"
   ],
-  "hoch474-urlaubverw": [
-   "2026-11-26|mitarbeiter|funktion|hoch474-urlaubverw#v3",
-   "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3",
-   "2026-12-07|verwaltung|erfahrung-375|verwaltung#v3",
-   "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3"
-  ],
-  "hoch474-verlauf": [
-   "2026-11-28|mitarbeiter|funktion|hoch474-verlauf#v3",
-   "2026-12-06|master|erfahrung-140|master#v3",
-   "2026-12-06|master|erfahrung-375|master#v3",
-   "2026-12-06|master|erfahrung-dunkel|master#v3"
-  ],
   "hoch474-wa": [
    "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3"
-  ],
-  "hoch474-wochenplan-reihe": [
-   "2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3"
   ],
   "hoch474-wochenplan-woche": [
    "2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-woche#v3"
@@ -114866,18 +114310,6 @@
    "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3",
    "2026-12-08|teamleiter|erfahrung-375|teamleiter#v3",
    "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3"
-  ],
-  "iv-r1": [
-   "2026-11-28|einsatzleiter|import-vorschau|regeln-463-466#v3",
-   "2026-11-29|einsatzleiter|funktion|iv-r1#v3"
-  ],
-  "iv-r2": [
-   "2026-11-28|einsatzleiter|import-vorschau|regeln-463-466#v3",
-   "2026-11-29|einsatzleiter|funktion|iv-r2#v3"
-  ],
-  "iv-r3": [
-   "2026-11-28|einsatzleiter|import-vorschau|regeln-463-466#v3",
-   "2026-11-29|einsatzleiter|funktion|iv-r3#v3"
   ],
   "jg-root": [
    "2026-11-26|mitarbeiter|anmeldung-lesen|M01#v3"
@@ -114890,36 +114322,15 @@
    "2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle",
    "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.vorbereiten#kontrolle"
   ],
-  "kfa-r1": [
-   "2026-11-26|mitarbeiter|kraftstoff-motiv-lesen|nr1#v3",
-   "2026-11-27|mitarbeiter|funktion|kfa-r1#v3"
-  ],
   "kfa-r2": [
    "2026-11-27|mitarbeiter|funktion|kfa-r2#v3",
    "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3"
-  ],
-  "kfm-r1": [
-   "2026-11-28|mitarbeiter|funktion|kfm-r1#v3"
-  ],
-  "kfv-mein-z": [
-   "2026-11-30|kraftstoff|funktion|kfv-r2#v3"
   ],
   "kfv-mein-zahlen": [
    "2026-11-26|kraftstoff|verbrauch-woche-lesen|nr1#v3",
    "2026-11-26|mitarbeiter|meine-woche-lesen|M03#v3",
    "2026-11-30|kraftstoff|funktion|kfv-r1#v3",
    "2026-11-30|kraftstoff|funktion|kfv-r3#v3"
-  ],
-  "kfv-r1": [
-   "2026-11-26|kraftstoff|verbrauch-woche-lesen|nr1#v3",
-   "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
-   "2026-11-30|fuhrpark|funktion|fuhrpark-periode-bearbeiten#v3",
-   "2026-11-30|fuhrpark|funktion|fuhrpark-verbrauch-einstellungen#v3",
-   "2026-11-30|fuhrpark|funktion|fuhrpark-zuordnen-periode#v3",
-   "2026-11-30|kraftstoff|funktion|kfv-r1#v3"
-  ],
-  "kfv-r2": [
-   "2026-11-30|kraftstoff|funktion|kfv-r2#v3"
   ],
   "kfv-r3": [
    "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
@@ -114932,71 +114343,8 @@
   "ko-r1": [
    "2026-11-29|verwaltung|funktion|ko-r1#v3"
   ],
-  "kontrolle-vorbereiten-r1": [
-   "2026-11-30|einsatzleiter|kontrolle-vorbereiten|B01#v3",
-   "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r1#v3"
-  ],
-  "kontrolle-vorbereiten-r2": [
-   "2026-11-30|einsatzleiter|kontrolle-vorbereiten|B01#v3",
-   "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r2#v3"
-  ],
-  "kontrolle-vorbereiten-r3": [
-   "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3"
-  ],
-  "kontrolle-vorbereiten-r4": [
-   "2026-11-30|einsatzleiter|funktion|kontrolle-vorbereiten-r4#v3"
-  ],
-  "kontrolle-vorbereiten-r5": [
-   "2026-11-26|teamleiter|funktion|kontrolle-vorbereiten-r9#v3",
-   "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r5#v3",
-   "2026-11-30|teamleiter|funktion|kontrolle-vorbereiten-r8#v3"
-  ],
-  "kontrolle-vorbereiten-r6": [
-   "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r6#v3"
-  ],
-  "kontrolle-vorbereiten-r7": [
-   "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r7#v3"
-  ],
-  "kontrolle-vorbereiten-r8": [
-   "2026-11-30|teamleiter|funktion|kontrolle-vorbereiten-r8#v3"
-  ],
-  "kontrolle-vorbereiten-r9": [
-   "2026-11-26|teamleiter|funktion|kontrolle-vorbereiten-r9#v3"
-  ],
-  "kunden-r1": [
-   "2026-11-28|verwaltung|funktion|kunden-r1#v3",
-   "2026-11-28|verwaltung|funktion|kunden-r6#v3"
-  ],
-  "kunden-r2": [
-   "2026-11-28|verwaltung|funktion|kunden-r2#v3"
-  ],
-  "kunden-r3": [
-   "2026-11-28|verwaltung|funktion|kunden-r3#v3"
-  ],
-  "kunden-r4": [
-   "2026-11-28|verwaltung|funktion|kunden-r4#v3"
-  ],
-  "kunden-r5": [
-   "2026-11-28|verwaltung|funktion|kunden-r5#v3"
-  ],
-  "kunden-r6": [
-   "2026-11-28|verwaltung|funktion|kunden-r6#v3"
-  ],
-  "kunden-r7": [
-   "2026-11-28|verwaltung|funktion|kunden-r7#v3"
-  ],
   "kvb-ohne-recht": [
    "2026-12-13|qm|kontrolle-refus|B08#woche3"
-  ],
-  "lage-r1": [
-   "2026-11-29|master|funktion|lage-r1#v3",
-   "2026-11-30|gf|bilanz-lesen|smart#v3"
-  ],
-  "lage-r2": [
-   "2026-11-29|master|funktion|lage-r2#v3"
-  ],
-  "lage-r3": [
-   "2026-11-29|master|funktion|lage-r3#v3"
   ],
   "lohn-abzuege-vorschuss": [
    "2026-11-26|gf|vorschuss-entscheiden|M01#v3",
@@ -115006,14 +114354,6 @@
    "2026-11-27|gf|vorschuss-entscheiden|M07#v3",
    "2026-11-28|mitarbeiter|funktion|mitarbeiter-vorschuss#v3"
   ],
-  "lohn-abzuege-vorschuss-storno": [
-   "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
-   "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
-   "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
-   "2026-11-30|lohn|ohne-grund|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
-   "2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
-   "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.abzugStornieren#kontrolle"
-  ],
   "lohn-buero-abschluss": [
    "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
    "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
@@ -115021,14 +114361,6 @@
    "2026-11-26|lohn|recht-entzogen|bueroRepository.monatOeffnen#kontrolle",
    "2026-11-26|lohn|recht-entzogen|bueroRepository.monatSchliessen#kontrolle",
    "2026-11-26|qm|falscher-akteur|bueroRepository.monatSchliessen#kontrolle"
-  ],
-  "lohn-buero-bearbeiten": [
-   "2026-11-26|gf|veraltet|bueroRepository.bearbeiten#kontrolle",
-   "2026-11-26|gf|veraltet|bueroRepository.bearbeiten#kontrolle",
-   "2026-11-26|lohn|ohne-grund|bueroRepository.bearbeiten#kontrolle",
-   "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle",
-   "2026-11-26|lohn|recht-entzogen|bueroRepository.bearbeiten#kontrolle",
-   "2026-11-26|qm|falscher-akteur|bueroRepository.bearbeiten#kontrolle"
   ],
   "lohn-buero-corbeille": [
    "2026-11-26|gf|veraltet|bueroRepository.loeschen#kontrolle",
@@ -115062,14 +114394,6 @@
    "2026-11-26|qm|falscher-akteur|bueroRepository.monatPruefen#kontrolle",
    "2026-11-26|qm|falscher-akteur|bueroRepository.pruefen#kontrolle"
   ],
-  "lohn-buero-pruefung-aufheben": [
-   "2026-11-26|gf|veraltet|bueroRepository.pruefungAufheben#kontrolle",
-   "2026-11-26|gf|veraltet|bueroRepository.pruefungAufheben#kontrolle",
-   "2026-11-26|lohn|ohne-grund|bueroRepository.pruefungAufheben#kontrolle",
-   "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
-   "2026-11-26|lohn|recht-entzogen|bueroRepository.pruefungAufheben#kontrolle",
-   "2026-11-26|qm|falscher-akteur|bueroRepository.pruefungAufheben#kontrolle"
-  ],
   "lohn-klaerung-anlegen": [
    "2026-11-29|gf|veraltet|lohnKlaerungRepository.anlegen#kontrolle",
    "2026-11-29|gf|veraltet|lohnKlaerungRepository.anlegen#kontrolle",
@@ -115085,14 +114409,6 @@
    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
    "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.fragen#kontrolle",
    "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle"
-  ],
-  "lohn-klaerung-freigabe-zurueck": [
-   "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
-   "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
-   "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
-   "2026-11-29|lohn|passage|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
-   "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle"
   ],
   "lohn-klaerung-freigeben": [
    "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigeben#kontrolle",
@@ -115161,48 +114477,13 @@
    "2026-12-05|k10-gf-lohnmonat#deckung",
    "2026-12-13|k10-master-lohnmonat#deckung"
   ],
-  "lupe-r1": [
-   "2026-11-29|einsatzleiter|funktion|lupe-r1#v3",
-   "2026-11-29|einsatzleiter|nav-lupe|sahin#v3"
-  ],
   "lupe-r2": [
    "2026-11-29|einsatzleiter|funktion|lupe-r2#v3",
    "2026-11-29|einsatzleiter|nav-lupe|sahin#v3"
   ],
-  "lupe-r3": [
-   "2026-11-29|einsatzleiter|funktion|lupe-r3#v3"
-  ],
-  "ma-abw-r1": [
-   "2026-12-01|mitarbeiter|abweichung-fremd-lesen|M09#v3",
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r1#v3"
-  ],
-  "ma-abw-r2": [
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r2#v3"
-  ],
-  "ma-abw-r3": [
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r3#v3"
-  ],
-  "ma-abw-r4": [
-   "2026-12-01|master|funktion|nk-r2#v3",
-   "2026-12-01|master|funktion|nk-r4#v3",
-   "2026-12-01|mitarbeiter|abweichung-melden|M08#v3",
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3"
-  ],
-  "ma-abw-r5": [
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r5#v3"
-  ],
-  "ma-abw-r6": [
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r6#v3"
-  ],
-  "ma-r1": [
-   "2026-11-28|einsatzleiter|funktion|ma-r1#v3"
-  ],
   "ma/antr": [
    "2026-11-28|k10-mitarbeiter-tache-mitarbeiter-woche-ln-sakra-bereich#deckung",
    "2026-11-29|k10-mitarbeiter-tache-mitarbeiter-woche-stellungnahme-erklaerung#deckung"
-  ],
-  "ma/heute": [
-   "2026-11-27|k10-mitarbeiter-tache-mitarbeiter-tag-material-nicht-erhalten#deckung"
   ],
   "machbarkeit.annehmen-0": [
    "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
@@ -115219,31 +114500,6 @@
    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
    "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteVerwerfen#kontrolle",
    "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle"
-  ],
-  "mad-r1": [
-   "2026-11-27|mitarbeiter|ln-bauueberwacher-unterschrift|B01-M04#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r10#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r14#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r5#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r8#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r9#v3"
-  ],
-  "mad-r2": [
-   "2026-11-29|mitarbeiter|funktion|mad-r2#v3"
-  ],
-  "mad-r3": [
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r19#v3"
-  ],
-  "mad-r4": [
-   "2026-11-29|mitarbeiter|funktion|mad-r4#v3"
-  ],
-  "master-auto-pruefungen": [
-   "2026-11-26|master|diagnose-d0|baseline#v3",
-   "2026-11-26|master|funktion|master-auto-pruefungen#v3",
-   "2026-11-26|master|funktion|master-demo-globale-off#v3",
-   "2026-11-26|master|funktion|master-demo-globale-on#v3",
-   "2026-11-26|master|funktion|master-journal-leeren#v3",
-   "2026-11-29|master|reparieren-lesen|praefixe#v3"
   ],
   "master-backup-herunterladen": [
    "2026-11-27|master|funktion|master-backup-herunterladen#v3"
@@ -115322,21 +114578,6 @@
    "2026-11-27|master|funktion|master-lupe-warteschlange#v3",
    "2026-12-03|master|diagnose-offline-cas|synchro#v3"
   ],
-  "master-mitarbeiter-crud": [
-   "2026-11-26|mitarbeiter|funktion|mitarbeiter-meine-daten#v3",
-   "2026-11-26|mitarbeiter|funktion|mitarbeiter-sprache-notfall#v3",
-   "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3",
-   "2026-11-29|master|vue-oeffnen|stamm#v3",
-   "2026-12-07|verwaltung|austritt-vorschau|M15#v3"
-  ],
-  "master-mois-reouvrir": [
-   "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
-   "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
-   "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
-   "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
-   "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
-   "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle"
-  ],
   "master-protokolle-leeren": [
    "2026-11-27|master|ohne-grund|backup.adminProtokolleLoeschen#kontrolle",
    "2026-11-27|master|passage|backup.adminProtokolleLoeschen#kontrolle",
@@ -115344,20 +114585,6 @@
    "2026-11-27|master|veraltet|backup.adminProtokolleLoeschen#kontrolle",
    "2026-11-27|master|veraltet|backup.adminProtokolleLoeschen#kontrolle",
    "2026-11-27|mitarbeiter|falscher-akteur|backup.adminProtokolleLoeschen#kontrolle"
-  ],
-  "master-schreibrecht-case": [
-   "2026-11-26|master|konten-pruefen|30#v3",
-   "2026-11-26|master|rechte-matrix-lesen|matrix#v3",
-   "2026-11-28|gf|funktion|chefin-schreibrechte#v3",
-   "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3"
-  ],
-  "master-sperrregel": [
-   "2026-11-27|einsatzleiter|falscher-akteur|verwaltung.dokumentRegelSetzen#kontrolle",
-   "2026-11-27|master|ohne-r2|verwaltung.dokumentRegelSetzen#kontrolle",
-   "2026-11-27|master|ohne-s3|verwaltung.dokumentRegelSetzen#kontrolle",
-   "2026-11-27|master|passage|verwaltung.dokumentRegelSetzen#kontrolle",
-   "2026-12-04|master|ohne-m2|verwaltung.dokumentRegelSetzen#kontrolle",
-   "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle"
   ],
   "master-v2-rollen": [
    "2026-11-26|master|funktion|master-v2-rollen#v3"
@@ -115377,17 +114604,6 @@
    "2026-12-09|k10-material-tache-material-monat-abschluss-vorbereiten#deckung",
    "2026-12-11|k10-teamleiter-matverfolgung#deckung"
   ],
-  "mb-r1": [
-   "2026-11-28|projektmanager|funktion|mb-r1#v3",
-   "2026-11-28|projektmanager|machbarkeit-pruefen|auftrag#v3"
-  ],
-  "mb-r2": [
-   "2026-11-28|projektmanager|funktion|mb-r2#v3",
-   "2026-11-28|projektmanager|machbarkeit-pruefen|auftrag#v3"
-  ],
-  "mb-r3": [
-   "2026-11-28|projektmanager|funktion|mb-r3#v3"
-  ],
   "meine-berichte": [
    "2026-12-10|gf|ziel-dezember|B08#woche3",
    "2026-12-10|gf|ziel-dezember|M16#woche3",
@@ -115400,17 +114616,6 @@
   "menue-r2": [
    "2026-11-26|mitarbeiter|funktion|menue-r2#v3",
    "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
-  ],
-  "menue-r3": [
-   "2026-11-26|mitarbeiter|funktion|menue-r3#v3"
-  ],
-  "mitarbeiter-anwesenheit": [
-   "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
-   "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3",
-   "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
-   "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M07-B06-0600#v3",
-   "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
-   "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M09-B02-0600#v3"
   ],
   "mitarbeiter-chat-dispo": [
    "2026-11-28|einsatzleiter|funktion|einsatzleiter-msgs-envoyer#v3",
@@ -115440,22 +114645,6 @@
   ],
   "mitarbeiter-erstlogin": [
    "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3"
-  ],
-  "mitarbeiter-fahrzeug": [
-   "2026-11-26|fuhrpark|zuordnen|F-VT2601-M03#v3",
-   "2026-11-28|fuhrpark|funktion|fuhrpark-anfrage-beantworten#v3",
-   "2026-11-28|fuhrpark|funktion|fuhrpark-panne-erledigt#v3",
-   "2026-11-28|fuhrpark|funktion|fuhrpark-panne-leitung#v3",
-   "2026-11-28|fuhrpark|funktion|fuhrpark-panne-schaetzen#v3",
-   "2026-11-28|fuhrpark|funktion|fuhrpark-protokoll-widerrufen#v3"
-  ],
-  "mitarbeiter-ganze-woche": [
-   "2026-11-26|mitarbeiter|ganze-woche-bestaetigen|M02#v3",
-   "2026-11-26|mitarbeiter|passage|bestaetigungRepository.wocheBestaetigen#kontrolle",
-   "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.wocheBestaetigen#kontrolle",
-   "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.wocheBestaetigen#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.wocheBestaetigen#kontrolle",
-   "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.wocheBestaetigen#kontrolle"
   ],
   "mitarbeiter-hors-ligne": [
    "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3",
@@ -115493,10 +114682,6 @@
    "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3",
    "2026-11-30|lohn|funktion|lohn-nachweis-pdf#v3",
    "2026-11-30|lohn|funktion|lohn-stundenloehne#v3"
-  ],
-  "mitarbeiter-material-qr": [
-   "2026-12-03|material|ausgabe-qr|M02-absperrmaterial#v3",
-   "2026-12-03|material|ausgabe-qr|M14-warnmittel#v3"
   ],
   "mitarbeiter-material-uebergabe": [
    "2026-11-26|material|ausgabe-qr|absperr-M03#v3",
@@ -115573,9 +114758,6 @@
    "2026-11-26|mitarbeiter|vorschuss-antrag|M01#v3",
    "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragStellen#kontrolle"
   ],
-  "mitarbeiter-wecker": [
-   "2026-11-30|mitarbeiter|funktion|mitarbeiter-wecker#v3"
-  ],
   "nav-fav-zeile": [
    "2026-11-29|einsatzleiter|nav-favoriten|unbest#v3"
   ],
@@ -115587,39 +114769,11 @@
    "2026-11-28|mitarbeiter|link-fremd-oeffnen|kasten#v3",
    "2026-11-29|einsatzleiter|funktion|nav-r2#v3"
   ],
-  "nav-r3": [
-   "2026-11-29|einsatzleiter|funktion|nav-r3#v3"
-  ],
-  "nk-r1": [
-   "2026-12-01|master|funktion|nk-r1#v3",
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r2#v3",
-   "2026-12-01|qm|abweichung-empfangen|M08#v3",
-   "2026-12-01|qm|funktion|qm-ue-r6#v3"
-  ],
-  "nk-r2": [
-   "2026-12-01|master|funktion|nk-r2#v3",
-   "2026-12-01|qm|funktion|qm-ue-r2#v3"
-  ],
-  "nk-r3": [
-   "2026-12-01|master|funktion|nk-r3#v3"
-  ],
   "nk-r4": [
    "2026-12-01|master|funktion|nk-r4#v3"
   ],
   "nk-r5": [
    "2026-12-01|master|funktion|nk-r5#v3"
-  ],
-  "pfl-r1": [
-   "2026-11-27|verwaltung|pruefungsschein-lesen|funktionen#v3",
-   "2026-11-30|verwaltung|funktion|pfl-r1#v3"
-  ],
-  "pfl-r2": [
-   "2026-11-27|verwaltung|pflichten-deckung-lesen|luecke#v3",
-   "2026-11-30|verwaltung|funktion|pfl-r2#v3"
-  ],
-  "pfl-r3": [
-   "2026-11-27|verwaltung|pflichten-deckung-lesen|luecke#v3",
-   "2026-11-30|verwaltung|funktion|pfl-r3#v3"
   ],
   "pm-aushang-suivi": [
    "2026-11-26|gf|veraltet|anschlaegeRepository.aendern#kontrolle",
@@ -115629,22 +114783,6 @@
    "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle",
    "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.aendern#kontrolle"
   ],
-  "pm-katalog-preis": [
-   "2026-11-27|gf|veraltet|projekteRepository.katalogSetzen#kontrolle",
-   "2026-11-27|gf|veraltet|projekteRepository.katalogSetzen#kontrolle",
-   "2026-11-27|projektmanager|ohne-r2|projekteRepository.katalogSetzen#kontrolle",
-   "2026-11-27|projektmanager|passage|projekteRepository.katalogSetzen#kontrolle",
-   "2026-11-27|qm|falscher-akteur|projekteRepository.katalogSetzen#kontrolle",
-   "2026-11-28|projektmanager|recht-entzogen|projekteRepository.katalogSetzen#kontrolle"
-  ],
-  "pm-nachtrag-candidat": [
-   "2026-11-26|gf|veraltet|projekteRepository.nachtragErfassen#kontrolle",
-   "2026-11-26|gf|veraltet|projekteRepository.nachtragErfassen#kontrolle",
-   "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle",
-   "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
-   "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
-   "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragErfassen#kontrolle"
-  ],
   "pm-nachtrag-circuit": [
    "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle",
    "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle",
@@ -115653,21 +114791,9 @@
    "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
    "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle"
   ],
-  "pm-nachtrag-decision": [
-   "2026-11-26|projektmanager|funktion|pm-nachtrag-circuit#v3",
-   "2026-11-26|projektmanager|funktion|pm-nachtrag-decision#v3",
-   "2026-11-28|statistiker|funktion|statistiker-projekte-lecture#v3",
-   "2026-11-29|gf|funktion|chefin-nachtrag#v3",
-   "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
-   "2026-12-08|gf|nachtrag-genehmigen|B04#v3"
-  ],
   "pm-pdf-export": [
    "2026-11-26|projektmanager|funktion|pm-nachtrag-abrechnen#v3",
    "2026-11-29|projektmanager|funktion|pm-pdf-export#v3"
-  ],
-  "pm-postfach-lecture": [
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-postfach-foto#v3",
-   "2026-11-30|projektmanager|funktion|pm-postfach-lecture#v3"
   ],
   "pm-rentabilitaet": [
    "2026-11-26|lnb|funktion|lnb-rechnung-abgleich#v3",
@@ -115677,44 +114803,13 @@
    "2026-11-27|projektmanager|leistungszeitraum-setzen|B01#v3",
    "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-anlegen#v3"
   ],
-  "qm-ue-r1": [
-   "2026-12-01|master|funktion|nk-r1#v3",
-   "2026-12-01|qm|funktion|qm-ue-r1#v3",
-   "2026-12-01|qm|funktion|qm-ue-r1#v3"
-  ],
-  "qm-ue-r2": [
-   "2026-12-01|master|funktion|nk-r2#v3",
-   "2026-12-01|master|funktion|nk-r5#v3",
-   "2026-12-01|qm|funktion|qm-ue-r2#v3",
-   "2026-12-02|qm|nk-bewerten|M08#v3",
-   "2026-12-02|qm|nk-sofortmassnahme|M08#v3",
-   "2026-12-02|qm|nk-ursache|M08#v3"
-  ],
-  "qm-ue-r3": [
-   "2026-12-01|qm|funktion|qm-ue-r3#v3"
-  ],
-  "qm-ue-r4": [
-   "2026-12-01|master|funktion|nk-r3#v3",
-   "2026-12-01|qm|funktion|qm-ue-r4#v3",
-   "2026-12-01|qm|funktion|qm-ue-r4#v3"
-  ],
-  "qm-ue-r5": [
-   "2026-12-01|qm|funktion|qm-ue-r5#v3"
-  ],
-  "qm-ue-r6": [
-   "2026-12-01|mitarbeiter|abweichung-melden|M08#v3",
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r2#v3",
-   "2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3",
-   "2026-12-01|qm|abweichung-empfangen|M08#v3",
-   "2026-12-01|qm|funktion|qm-ue-r6#v3"
-  ],
-  "qmcockpit.nachfassen": [
-   "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle",
-   "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle",
-   "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle",
-   "2026-12-01|qm|ohne-n0|nachfassenRepository.nachfassen#kontrolle",
-   "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle",
-   "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle"
+  "pruef-speichern": [
+   "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
+   "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
+   "2026-11-29|statistiker|falscher-akteur|dateienRepository.statusSetzen#kontrolle",
+   "2026-11-29|verwaltung|ohne-r2|dateienRepository.statusSetzen#kontrolle",
+   "2026-11-29|verwaltung|passage|dateienRepository.statusSetzen#kontrolle",
+   "2026-12-04|lnb|recht-entzogen|dateienRepository.statusSetzen#kontrolle"
   ],
   "quartal": [
    "2026-11-28|k10-fuhrpark-quartal#deckung",
@@ -115738,20 +114833,9 @@
    "2026-12-09|k10-master-schulungen#deckung",
    "2026-12-13|k10-verwaltung-schulungen#deckung"
   ],
-  "sd-r1": [
-   "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
-   "2026-11-29|einsatzleiter|funktion|wp-r1#v3"
-  ],
   "sd-r2": [
    "2026-11-27|einsatzleiter|schicht-zusatz|B01-M04#v3",
    "2026-11-28|einsatzleiter|funktion|sd-r2#v3"
-  ],
-  "sd-r3": [
-   "2026-11-26|einsatzleiter|referenz-schicht-lesen|B01#v3",
-   "2026-11-28|einsatzleiter|funktion|sd-r3#v3"
-  ],
-  "sd-r4": [
-   "2026-11-28|einsatzleiter|funktion|sd-r4#v3"
   ],
   "showroom": [
    "2026-11-27|k10-einsatzleiter-showroom#deckung",
@@ -115760,20 +114844,6 @@
    "2026-12-03|k10-lnb-showroom#deckung",
    "2026-12-06|k10-material-showroom#deckung",
    "2026-12-07|k10-lohn-showroom#deckung"
-  ],
-  "sm-r1": [
-   "2026-11-27|mitarbeiter|telefon-scroll|M04#v3",
-   "2026-11-28|mitarbeiter|funktion|sm-r1#v3"
-  ],
-  "sm-r2": [
-   "2026-11-28|mitarbeiter|funktion|sm-r2#v3"
-  ],
-  "sm-r3": [
-   "2026-11-27|mitarbeiter|ln-lesen-unterschreiben|B01-M04#v3",
-   "2026-11-28|mitarbeiter|funktion|sm-r3#v3"
-  ],
-  "sm-r4": [
-   "2026-11-28|mitarbeiter|funktion|sm-r4#v3"
   ],
   "speicher": [
    "2026-11-29|k10-lnb-speicher#deckung",
@@ -115786,11 +114856,6 @@
    "2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "2026-11-30|statistiker|passage|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungenZuruecksetzen#kontrolle"
-  ],
-  "statistiker-bilanz": [
-   "2026-11-27|statistiker|funktion|statistiker-bilanz#v3",
-   "2026-11-29|kraftstoff|funktion|kraftstoff-auswertung-berechnen#v3",
-   "2026-11-30|statistiker|bilanz-ohne-kompass|smart#v3"
   ],
   "statistiker-defizit": [
    "2026-11-26|statistiker|funktion|statistiker-pilotage#v3",
@@ -115880,10 +114945,6 @@
    "2026-11-30|statistiker|passage|statistikRepository.zuordnungenEntscheiden#kontrolle",
    "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungenEntscheiden#kontrolle"
   ],
-  "statistiker-mitteilungen": [
-   "2026-11-27|statistiker|funktion|statistiker-mitteilungen#v3",
-   "2026-12-15|statistiker|aushang-refus|statistiker#woche3"
-  ],
   "statistiker-periode": [
    "2026-11-27|statistiker|funktion|statistiker-bilanz#v3",
    "2026-11-30|statistiker|funktion|statistiker-periode#v3",
@@ -115898,14 +114959,6 @@
    "2026-11-26|statistiker|funktion|statistiker-pilotage#v3",
    "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-aendern#v3",
    "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-reset#v3"
-  ],
-  "statistiker-projekte-lecture": [
-   "2026-11-26|projektmanager|funktion|pm-nachtrag-decision#v3",
-   "2026-11-27|projektmanager|funktion|pm-projekt-anlegen#v3",
-   "2026-11-27|projektmanager|funktion|pm-projekt-loeschen#v3",
-   "2026-11-27|projektmanager|soll-lesen|7-projekte#v3",
-   "2026-11-28|statistiker|funktion|statistiker-projekte-lecture#v3",
-   "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3"
   ],
   "statistiker-remontees": [
    "2026-11-26|statistiker|funktion|statistiker-remontees#v3",
@@ -115947,19 +115000,8 @@
    "2026-12-02|k10-master-statzuord#deckung",
    "2026-12-08|k10-gf-statzuord#deckung"
   ],
-  "tasten-r1": [
-   "2026-11-28|einsatzleiter|funktion|tasten-r1#v3"
-  ],
   "tasten-r2": [
    "2026-11-28|einsatzleiter|funktion|tasten-r2#v3"
-  ],
-  "teamleiter-aufgabe-kommentare": [
-   "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle",
-   "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle",
-   "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
-   "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-kommentare#v3",
-   "2026-11-29|teamleiter|ohne-r2|koordinationRepository.todoNachricht#kontrolle",
-   "2026-11-29|teamleiter|passage|koordinationRepository.todoNachricht#kontrolle"
   ],
   "teamleiter-aufgabe-loeschen": [
    "2026-11-26|teamleiter|passage|koordinationRepository.todoLoeschen#kontrolle",
@@ -115988,10 +115030,6 @@
    "2026-12-08|teamleiter|aufgabe-unzureichend|aufgabe#v3",
    "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3"
   ],
-  "teamleiter-aufgabe-pruefung-aufheben": [
-   "2026-11-28|gf|funktion|chefin-pruefung-aufheben#v3",
-   "2026-12-01|teamleiter|pruefung-aufheben|einsatzleiter#v3"
-  ],
   "teamleiter-aufgabe-zuweisen": [
    "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
    "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
@@ -116006,30 +115044,6 @@
    "2026-12-08|teamleiter|bericht-entwurf|entwurf#v3",
    "2026-12-08|teamleiter|bericht-loeschen|entwurf#v3"
   ],
-  "teamleiter-berichte-lesen": [
-   "2026-11-26|einsatzleiter|bericht-senden|tag#v3",
-   "2026-11-28|gf|funktion|chefin-bericht-lesen#v3",
-   "2026-11-28|gf|funktion|chefin-bericht-loeschen#v3",
-   "2026-11-28|gf|funktion|chefin-bericht-wiederherstellen#v3",
-   "2026-11-28|teamleiter|funktion|teamleiter-berichte-archiv#v3",
-   "2026-11-28|teamleiter|funktion|teamleiter-berichte-lesen#v3"
-  ],
-  "teamleiter-durchfuehrung-abschluss": [
-   "2026-11-26|gf|veraltet|durchfuehrungRepository.setzen#kontrolle",
-   "2026-11-26|gf|veraltet|durchfuehrungRepository.setzen#kontrolle",
-   "2026-11-26|qm|falscher-akteur|durchfuehrungRepository.setzen#kontrolle",
-   "2026-11-26|teamleiter|ohne-grund|durchfuehrungRepository.setzen#kontrolle",
-   "2026-11-26|teamleiter|ohne-r2|durchfuehrungRepository.setzen#kontrolle",
-   "2026-11-26|teamleiter|passage|durchfuehrungRepository.setzen#kontrolle"
-  ],
-  "teamleiter-entscheidung-umsetzen": [
-   "2026-11-27|gf|veraltet|entscheidungRepository.statusSetzen#kontrolle",
-   "2026-11-27|gf|veraltet|entscheidungRepository.statusSetzen#kontrolle",
-   "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.statusSetzen#kontrolle",
-   "2026-11-27|teamleiter|ohne-g0|entscheidungRepository.statusSetzen#kontrolle",
-   "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
-   "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle"
-  ],
   "teamleiter-eskalation-aufgabe-fallige": [
    "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
   ],
@@ -116043,14 +115057,6 @@
   ],
   "teamleiter-plan-kasten": [
    "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-kasten-poser#v3"
-  ],
-  "teamleiter-postfach": [
-   "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-baustelle-supprimer#v3",
-   "2026-11-28|statistiker|funktion|statistiker-socle-lecture#v3",
-   "2026-11-28|teamleiter|funktion|teamleiter-postfach#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-postfach-foto#v3",
-   "2026-11-29|kraftstoff|funktion|kraftstoff-zuordnung-aufheben#v3",
-   "2026-11-30|kraftstoff|funktion|kraftstoff-postfach-hochladen#v3"
   ],
   "teamleiter-praesenz-kontrolle": [
    "2026-11-26|gf|veraltet|kontrolleRepository.setzen#kontrolle",
@@ -116068,11 +115074,6 @@
    "2026-11-26|teamleiter|passage|kanalRepository.alsGelesen#kontrolle",
    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
   ],
-  "teamleiter-schreibrechte": [
-   "2026-11-27|master|funktion|master-schreibrecht-case#v3",
-   "2026-11-27|master|funktion|master-schreibrecht-standard#v3",
-   "2026-11-28|gf|funktion|chefin-schreibrechte#v3"
-  ],
   "teamleiter-schwarzes-brett": [
    "2026-11-26|projektmanager|funktion|pm-aushang-veroeffentlichen#v3",
    "2026-11-27|gf|aushang-veroeffentlichen|brett#v3",
@@ -116082,12 +115083,12 @@
    "2026-11-30|material|aushang|rueckgabe#v3"
   ],
   "teamleiter-ueberwachung-abteilungen": [
+   "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3",
    "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3",
    "2026-11-27|teamleiter|funktion|teamleiter-ziel-pruefung#v3",
    "2026-11-27|teamleiter|funktion|teamleiter-ziel-verdict-manuel#v3",
-   "2026-11-29|gf|funktion|chefin-ziel-pruefen#v3",
-   "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-abteilungen#v3",
-   "2026-12-14|teamleiter|ueberwachung|M16-aufgaben#woche3"
+   "2026-11-28|master|ansicht-oeffnen|ueberwachung#v3",
+   "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-zuweisen#v3"
   ],
   "teamleiter-ueberwachung-zugewiesen": [
    "2026-11-26|einsatzleiter|aufgabe-organisation|vorschlag#v3",
@@ -116096,22 +115097,6 @@
    "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3",
    "2026-11-29|gf|funktion|chefin-ueberwachung#v3",
    "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-statut#v3"
-  ],
-  "teamleiter-unbest-board": [
-   "2026-11-26|teamleiter|funktion|teamleiter-plan-kasten#v3",
-   "2026-11-26|teamleiter|unbest-lesen|M10-B02#stoerung",
-   "2026-11-29|einsatzleiter|bestaetigung-validieren|M15-B06-0600#v3",
-   "2026-11-29|mitarbeiter|funktion|mitarbeiter-schicht-bestaetigen#v3",
-   "2026-11-30|teamleiter|funktion|teamleiter-unbest-board#v3",
-   "2026-12-12|gf|digest|morgen#woche3"
-  ],
-  "teamleiter-verlauf-lire": [
-   "2026-11-27|master|funktion|master-backup-herunterladen#v3",
-   "2026-11-27|master|funktion|master-protokolle-leeren#v3",
-   "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-baustelle-supprimer#v3",
-   "2026-11-28|projektmanager|funktion|mb-r3#v3",
-   "2026-11-28|verwaltung|funktion|verwaltung-eigener-verlauf#v3",
-   "2026-11-29|statistiker|falscher-akteur|datencenter-anfordern#v3"
   ],
   "teamleiter-ziel-anlegen": [
    "2026-11-26|gf|passage|koordinationRepository.zielSpeichern#kontrolle",
@@ -116137,9 +115122,6 @@
    "2026-11-27|teamleiter|veraltet|koordinationRepository.zielStatus#kontrolle",
    "2026-11-27|teamleiter|veraltet|koordinationRepository.zielStatus#kontrolle"
   ],
-  "tiroir-r1": [
-   "2026-11-28|master|funktion|tiroir-r1#v3"
-  ],
   "tiroir-r2": [
    "2026-11-28|master|funktion|tiroir-r2#v3"
   ],
@@ -116164,12 +115146,6 @@
    "2026-12-03|lohn|lohnsatz-gueltig-ab|M03#v3",
    "2026-12-03|lohn|lohnsatz-gueltig-ab|M08#v3"
   ],
-  "ue-r1": [
-   "2026-11-30|unterkunft|funktion|ue-r1#v3",
-   "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3",
-   "2026-12-01|unterkunft|entscheidung-lesen|B02#v3",
-   "2026-12-01|unterkunft|waechter-lesen|entscheidung#v3"
-  ],
   "ue-r2": [
    "2026-11-30|unterkunft|funktion|ue-r2#v3",
    "2026-12-01|unterkunft|entscheidung-festhalten|B02#v3"
@@ -116178,86 +115154,20 @@
    "2026-11-29|k10-teamleiter-ueberwachung#deckung",
    "2026-12-04|k10-gf-ueberwachung#deckung"
   ],
-  "uh-r1": [
-   "2026-11-26|unterkunft|funktion|uh-r1#v3",
-   "2026-11-26|unterkunft|funktion|uh-r5#v3",
-   "2026-11-27|einsatzleiter|entfernung-berechnen|U01-B02#v3",
-   "2026-11-27|unterkunft|funktion|uu-r1#v3",
-   "2026-11-27|unterkunft|funktion|uu-r4#v3",
-   "2026-11-27|unterkunft|uebersicht-lesen|4-haeuser#v3"
-  ],
-  "uh-r2": [
-   "2026-11-27|unterkunft|funktion|uu-r2#v3"
-  ],
   "uh-r3": [
    "2026-11-26|unterkunft|funktion|uh-r3#v3",
    "2026-11-28|unterkunft|funktion|unterkunft-aendern#v3"
   ],
-  "uh-r6": [
-   "2026-11-26|unterkunft|funktion|uh-r6#v3"
-  ],
-  "uh-r7": [
-   "2026-11-26|unterkunft|funktion|uh-r7#v3"
-  ],
   "unbest": [
-   "2026-11-27|k10-lohn-unbest#deckung",
    "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
    "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
    "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
-   "2026-11-29|k10-einsatzleiter-unbest#deckung",
-   "2026-11-29|k10-gf-unbest#deckung"
-  ],
-  "uu-r1": [
-   "2026-11-26|unterkunft|funktion|uh-r1#v3",
-   "2026-11-26|unterkunft|funktion|uh-r5#v3",
-   "2026-11-26|unterkunft|funktion|uh-r7#v3",
-   "2026-11-26|unterkunft|funktion|uh-r8#v3",
-   "2026-11-27|unterkunft|funktion|uu-r1#v3",
-   "2026-11-27|unterkunft|uebersicht-lesen|4-haeuser#v3"
-  ],
-  "uu-r2": [
-   "2026-11-26|unterkunft|funktion|uh-r2#v3",
-   "2026-11-27|unterkunft|funktion|uu-r2#v3",
-   "2026-11-28|unterkunft|funktion|unterkunft-anlegen#v3",
-   "2026-11-28|unterkunft|funktion|unterkunft-loeschen#v3",
-   "2026-12-08|unterkunft|leerstand|U01#v3"
-  ],
-  "uu-r3": [
-   "2026-11-27|unterkunft|funktion|uu-r3#v3"
-  ],
-  "uw-r1": [
-   "2026-12-05|mitarbeiter|ln-unterwegs|uw-r1#v3"
-  ],
-  "uw-r2": [
-   "2026-12-05|mitarbeiter|ln-unterwegs|uw-r2#v3"
-  ],
-  "uw-r3": [
-   "2026-12-05|mitarbeiter|ln-unterwegs|uw-r3#v3"
-  ],
-  "uw-r4": [
-   "2026-12-05|mitarbeiter|ln-unterwegs|uw-r4#v3"
-  ],
-  "uw-r5": [
-   "2026-12-05|mitarbeiter|ln-unterwegs|uw-r5#v3"
+   "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
+   "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
+   "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle"
   ],
   "uw-r6": [
    "2026-12-05|mitarbeiter|ln-unterwegs|uw-r6#v3"
-  ],
-  "verwaltung-bestaetigungen": [
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M03-B01-1300#v3",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M04-B01-0600#v3",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M04-B07-1300#v3",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M05-B01-1300#v3"
-  ],
-  "verwaltung-datencenter-pruefen": [
-   "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
-   "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
-   "2026-11-29|statistiker|falscher-akteur|dateienRepository.statusSetzen#kontrolle",
-   "2026-11-29|verwaltung|ohne-r2|dateienRepository.statusSetzen#kontrolle",
-   "2026-11-29|verwaltung|passage|dateienRepository.statusSetzen#kontrolle",
-   "2026-12-04|lnb|recht-entzogen|dateienRepository.statusSetzen#kontrolle"
   ],
   "verwaltung-dokument-endgueltig": [
    "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
@@ -116266,34 +115176,6 @@
    "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "2026-11-27|verwaltung|ohne-grund|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
-  ],
-  "verwaltung-dokument-hinzufuegen": [
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentSpeichern#kontrolle",
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentSpeichern#kontrolle",
-   "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentSpeichern#kontrolle",
-   "2026-11-26|verwaltung|funktion|verwaltung-dokumenttyp-loeschen-retour#v3",
-   "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentSpeichern#kontrolle",
-   "2026-11-28|master|funktion|master-personalakte-trennen#v3"
-  ],
-  "verwaltung-dokumenttyp-pflicht": [
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
-   "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
-   "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
-   "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
-   "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle"
-  ],
-  "verwaltung-dokumenttyp-warnung": [
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
-   "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypSpeichern#kontrolle",
-   "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypSpeichern#kontrolle",
-   "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypSpeichern#kontrolle",
-   "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle"
-  ],
-  "verwaltung-eigener-verlauf": [
-   "2026-11-28|verwaltung|funktion|verwaltung-eigener-verlauf#v3",
-   "2026-11-29|verwaltung|funktion|verwaltung-medizinisch-oeffnen#v3"
   ],
   "verwaltung-stamm-mitarbeiter-entfernen": [
    "2026-11-26|verwaltung|passage|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
@@ -116329,25 +115211,6 @@
    "2026-11-28|k10-gf-wa#deckung",
    "2026-12-10|k10-master-wa#deckung",
    "2026-12-14|k10-teamleiter-wa#deckung"
-  ],
-  "wi-r1": [
-   "2026-11-30|statistiker|funktion|wi-r1#v3"
-  ],
-  "wi-r2": [
-   "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle",
-   "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle",
-   "2026-11-30|qm|falscher-akteur|befundRepository.befundAnlegen#kontrolle",
-   "2026-11-30|statistiker|funktion|wi-r2#v3",
-   "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle",
-   "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAnlegen#kontrolle"
-  ],
-  "wi-r3": [
-   "2026-11-30|statistiker|funktion|wi-r3#v3"
-  ],
-  "wp-r1": [
-   "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
-   "2026-11-28|einsatzleiter|funktion|sd-r2#v3",
-   "2026-11-29|einsatzleiter|funktion|wp-r1#v3"
   ]
  }
 }

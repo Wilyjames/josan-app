@@ -2689,7 +2689,7 @@
     {
      "profil": "verwaltung",
      "schirm": "fzliste",
-     "anker": "fuhrpark-tuev-radar",
+     "anker": "fp.tuev-faellig",
      "ankerArt": "be"
     }
    ],
@@ -2708,7 +2708,7 @@
     "anker": [
      "fuhrpark-ereignis-anlegen",
      "fp.fahrzeug",
-     "fuhrpark-tuev-radar"
+     "fp.tuev-faellig"
     ],
     "schirm": "fzereignis",
     "schritte": [
@@ -3206,7 +3206,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-tuev-radar",
+     "anker": "fp.tuev-faellig",
      "ankerArt": "be"
     },
     {
@@ -3246,7 +3246,7 @@
    "rezept": {
     "anker": [
      "fp.fahrzeug",
-     "fuhrpark-tuev-radar",
+     "fp.tuev-faellig",
      "kraftstoff.reiter-anfragen"
     ],
     "schirm": "fzwartung",
@@ -3495,7 +3495,7 @@
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "master-mitarbeiter-crud",
+     "anker": "stammdaten.mitarbeiter",
      "ankerArt": "be"
     },
     {
@@ -4168,7 +4168,7 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft",
-     "anker": "uu-r1",
+     "anker": "unterkunft.uebersicht.kennzahlen",
      "ankerArt": "be"
     },
     {
@@ -4204,7 +4204,7 @@
    "rezept": {
     "anker": [
      "unterkunft.seg-vertraege",
-     "uu-r1",
+     "unterkunft.uebersicht.kennzahlen",
      "fg.vorschlaege"
     ],
     "schirm": "unterkunft",
@@ -4915,7 +4915,7 @@
     "schirm": "defizit",
     "schritte": [
      {
-      "geh": "defizit"
+      "geh": "statistik.wirtschaft"
      },
      {
       "klick": ".sec button.btn-ghost.sm.no-print",
@@ -4986,7 +4986,7 @@
     "schirm": "defizit",
     "schritte": [
      {
-      "geh": "defizit"
+      "geh": "statistik.wirtschaft"
      },
      {
       "klick": ".sec button.btn-ghost.sm.no-print"
@@ -5437,7 +5437,7 @@
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
-     "anker": "hoch474-urlaubverw",
+     "anker": "urlaubverw",
      "ankerArt": "be"
     },
     {
@@ -5721,7 +5721,7 @@
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
-     "anker": "hoch474-urlaubverw",
+     "anker": "urlaubverw",
      "ankerArt": "be"
     },
     {
@@ -5989,7 +5989,7 @@
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
-     "anker": "hoch474-urlaubverw",
+     "anker": "urlaubverw",
      "ankerArt": "be"
     },
     {
@@ -6364,7 +6364,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6631,7 +6631,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],

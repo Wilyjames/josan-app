@@ -827,25 +827,6 @@
     "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
    }
   },
-  "mitarbeiter-ganze-woche": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bouton « Ganze Woche bestaetigen » vit dans `GanzeWocheLeiste.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`, alors que ses deux voisins du meme dossier en portent trois et zero. Les comptes lus (« 5 », « 4 ») sont ceux de cette barre.",
-   "poser": {
-    "datei": "src/modules/bestaetigung/components/GanzeWocheLeiste.jsx",
-    "komponente": "GanzeWocheLeiste",
-    "quoi": "la barre « ganze Woche », son compte de Schichten restantes et son bouton"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "kontrolle",
-    "citations": 6,
-    "ecrans": [
-     "ma:plan"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
   "mitarbeiter-unterkunft": {
    "proposition": "ancre-a-poser",
    "motif": "Le bloc « Meine Unterkunft » porte UNE ancre et c'est le bouton d'action : `ma-unterkunft-problem` (App.jsx:20053). L'adresse lue (« VT2609-U01 Mannheim, Kaefertaler Str. 190 ») et la date de fin sont a cote, sans ancre. Les 110 ancres unterkunft.* sont celles du module de gestion, pas de la carte du salarie.",
@@ -1679,17 +1660,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "lohn-klaerung-freigabe-zurueck": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » qui reprend une liberation (« für Lohn freigegeben » → « geklärt »), et sa confirmation (l.521) — src/modules/lohn/components/KlaerungTab.jsx:512. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
-   "poser": {
-    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "komponente": "KlaerungTab",
-    "von": 512,
-    "quoi": "le bouton « Entscheidung zurücknehmen » qui reprend une liberation (« für Lohn freigegeben » → « geklärt »), et sa confirmation (l.521)"
-   },
-   "vocabulaire": "fiche"
-  },
   "lohn-abzuege-kraftstoff-storno": {
    "proposition": "resolu",
    "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnabzuegeTab.jsx:165), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme — src/modules/lohn/components/LohnabzuegeTab.jsx:164. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
@@ -2229,17 +2199,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "teamleiter-entscheidung-umsetzen": {
-   "proposition": "ancre-a-poser",
-   "motif": "LA FICHE LE DIT ELLE-MEME : « Entscheidungen umsetzen — UN DROIT SANS ECRAN ATTEIGNABLE ». Le lecteur lit ce nom sur l'ecran `rentab`, qui se resout vers `StatistikBereich.jsx`, et le Wirtschafts-Cockpit y rend bien le cycle d'une Entscheidung — proposer (src/modules/statistik/components/WirtschaftCockpit.jsx:711), corriger (l.767 et l.771), mesurer. MAIS LA MISE EN OEUVRE N'A PAS DE COMMANDE : aucun bouton du module ne porte cette etiquette, et la fiche l'ecrit sans detour. Ce n'est donc pas une ancre qui manque sur un bouton : C'EST LE BOUTON QUI MANQUE, et le lecteur le lit quand meme. Je le range en « ancre a poser » parce que l'ecran et le cycle existent, MAIS LA POSE SUPPOSE D'ABORD QU'UN GESTE SOIT ECRIT — et cela depasse une fenetre d'ancres. CONSTAT DU MODULE STATISTIK : `StatistikBereich.jsx` compte 1 915 lignes et TROIS ancres — `renta-ohne-lohn` (l.1163), `renta-aus-agregat` (l.1172) et `statistik.wirtschaft` (l.1909) — qui nomment toutes trois un ETAT ou une SECTION, aucune un geste. `WirtschaftCockpit.jsx` en porte sept, dont une seule sur un geste (`entscheidung.wirkung-korrigieren`, l.767). Sur les treize noms de lecteur des trois ecrans de ce module, UN SEUL trouve son ancre.",
-   "poser": {
-    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "komponente": "WirtschaftCockpit",
-    "von": 711,
-    "quoi": "la mise en oeuvre d'une Entscheidung, a cote de « + Entscheidung vorschlagen » (l.711) et de « Messung korrigieren » (l.767) — MAIS LE GESTE LUI-MEME N'EXISTE PAS ENCORE DANS L'ECRAN : a confirmer avant de poser"
-   },
-   "vocabulaire": "fiche"
-  },
   "pm-nachtrag-candidat": {
    "proposition": "resolu",
    "anker": [
@@ -2424,17 +2383,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "teamleiter-aufgabe-kommentare": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💬 Kommentare » qui ouvre le fil d'une tache — LE CHAMP du fil EST ancre (`koordination.koordination.todo-nachricht`, l.864), le bouton qui l'ouvre ne l'est pas : le lecteur peut ecrire sans pouvoir ouvrir — src/modules/koordination/components/TeamleiterBereich.jsx:833. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
-   "poser": {
-    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-    "komponente": "TeamleiterBereich",
-    "von": 833,
-    "quoi": "le bouton « 💬 Kommentare » qui ouvre le fil d'une tache — LE CHAMP du fil EST ancre (`koordination.koordination.todo-nachricht`, l.864), le bouton qui l'ouvre ne l'est pas : le lecteur peut ecrire sans pouvoir ouvrir"
-   },
-   "vocabulaire": "fiche"
-  },
   "teamleiter-aufgabe-loeschen": {
    "proposition": "ancre-a-poser",
    "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de suppression d'une tache (`aufgabeLoeschenMitFrage`), nu entre deux voisins ancres — l'aufhebung de l'Endabnahme (l.821) et le champ du fil (l.864) — src/modules/koordination/components/TeamleiterBereich.jsx:852. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
@@ -2568,17 +2516,6 @@
    ],
    "vocabulaire": "fiche"
   },
-  "master-sperrregel": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la regle de blocage de la planification (« Sperrregel für die Planung ändern? ») dans les Stammdaten › Nachweise — src/legacy/App.jsx:18273.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "App",
-    "von": 18273,
-    "quoi": "la regle de blocage de la planification (« Sperrregel für die Planung ändern? ») dans les Stammdaten › Nachweise"
-   },
-   "vocabulaire": "fiche"
-  },
   "mitarbeiter-sakra-team": {
    "proposition": "ancre-a-poser",
    "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le geste « ⭐ Team melden (Sakra) » de l'onglet Plan du Mitarbeiter — src/legacy/App.jsx:20865.",
@@ -2620,17 +2557,6 @@
    "anker": [
     "verwaltung-verfall-aufheben"
    ],
-   "vocabulaire": "fiche"
-  },
-  "einsatzleiter-plan-kasten-nommer": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le nommage du chantier et de son adresse dans un Baustellenkasten — la rangee de commandes du Kasten est tres ancree (`kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.soll`, l.9884-9940), mais les CHAMPS de titre et d'adresse ne le sont pas — src/legacy/App.jsx:9884.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "App",
-    "von": 9884,
-    "quoi": "le nommage du chantier et de son adresse dans un Baustellenkasten — la rangee de commandes du Kasten est tres ancree (`kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.soll`, l.9884-9940), mais les CHAMPS de titre et d'adresse ne le sont pas"
-   },
    "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-kasten-poser": {
@@ -2786,16 +2712,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "qmcockpit.nachfassen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran qmcockpit n'est rendu que par UN fichier dans l'arbre, src/modules/audit/components/QmUebersicht.jsx (249 lignes, lues en entier), et le seul nom en `qmcockpit.*` que l'app pose est la porte de la vue : `qmcockpit.tor`, a src/legacy/App.jsx:5731, qui enveloppe justement ce composant. Le composant, lui, a son propre vocabulaire d'ancres, en `qm.*` — qm.schirm, qm.kopf, qm.summe, qm.fakt, qm.fakt.oeffnen, qm.phase, qm.raum, qm.stumm.punkt. Ce nom-ci n'est donc dans aucun releve du code : c'est du vocabulaire de FICHE, comme 155 autres noms de ce lot. ET LE GESTE N'A PAS ENCORE DE BOUTON, ce qui est la vraie raison de la pose : hors bancs, AUCUN fichier de src/ n'appelle nachfassenRepository.nachfassen (0 occurrence mesuree) — la porte ne se joue que par le repository, et le QM n'a rien a cliquer. L'ancre se pose donc AVEC le bouton qui la portera, pas avant. UNE REMARQUE POUR QUI LA POSERA, et elle n'est pas une decision de plus : par le vocabulaire de cet ecran, le nom serait `qm.nachfassen`. S'il est pose ainsi, le champ `anker` de la fiche FAKTEN de nachfassenRepository.nachfassen doit suivre dans le meme commit — « une seule autorite de mot pour un seul fait » (n°326) ; deux noms pour cette ancre divergeraient comme le reste.",
-   "poser": {
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "komponente": "QmUebersicht",
-    "quoi": "le geste « nachfassen » d'une demande ouverte, sur la ligne que le QM lit dans sa vue d'ensemble (QM-Übersicht)"
-   },
-   "vocabulaire": "fiche"
-  },
   "dispoteam.zuruecknehmen.dm-lauf4-01": {
    "proposition": "resolu",
    "anker": [
@@ -2807,6 +2723,15 @@
     "ort": "src/modules/dispoteam/components/DispoTeamPanel.jsx:71",
     "praefix": "dispoteam.zuruecknehmen."
    }
+  },
+  "verwaltung.dokumentregel.auch_fehlend": {
+   "proposition": "resolu",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/legacy/App.jsx:19210",
+    "praefix": "verwaltung.dokumentregel."
+   },
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/legacy/App.jsx:19210 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel."
   }
  },
  "ce_qui_reste": {

@@ -1439,25 +1439,6 @@
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"
    }
   },
-  "verwaltung-bestaetigungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet porte deux `data-testid` et aucun ne couvre la lecture : `bestaetigungen-ma` (BestaetigungenTab.jsx:82) est le SELECTEUR de personne et `bestaetigungen-vertreten` (:107) un COMPTE. Ce que le lecteur lit est la ligne « qui a confirme pour qui » (« Oliver Grant, 5 Schichten, source app, sans procuration »), qui n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/BestaetigungenTab.jsx",
-    "komponente": "BestaetigungenTab",
-    "quoi": "la ligne « wer hat fuer wen bestaetigt » : personne, nombre de Schichten, source, procuration"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 88,
-    "ecrans": [
-     "bestaetigungen"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
   "mitarbeiter-vorschuss": {
    "proposition": "resolu",
    "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Le Vorschuss est du cote ancre : la carte porte le type, le nom, la puce du montant (`a.typ === \"vorschuss\" && a.betrag`, :168) et la puce d'etat — exactement les « 250,00 € » et les etats beantragt/genehmigt/abgezogen que ce lecteur lit.",
@@ -1496,26 +1477,6 @@
     "citations": 7,
     "ecrans": [
      "diagnose"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
-  "mitarbeiter-fahrzeug": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme onglet Profil, bloc « Mein Fahrzeug » : aucune des ancres de l'app du Mitarbeiter ne le couvre. Le releve n'a AUCUNE ancre portant « fahrzeug » hors du module fuhrpark (fp.fahrzeug, fp.fahrzeuge, fp.fahrzeug-bearbeiten), qui est l'ecran du gestionnaire, pas celui du salarie. L'immatriculation lue et sa periode n'ont pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaProfil",
-    "von": 21439,
-    "quoi": "la carte « Mein Fahrzeug » : immatriculation, periode d'attribution, etat (uebernommen / Panne / kein Fahrzeug)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 10,
-    "ecrans": [
-     "ma-tab:profil"
     ],
     "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
    }
@@ -1925,25 +1886,6 @@
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"
    }
   },
-  "teamleiter-unbest-board": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme tableau que einsatzleiter-unbest-board-lecture, lu par le teamleiter qui surveille sans signer : `UnbestaetigtBoard.jsx` ne porte aucune ancre. Une seule pose sert les deux lecteurs, et le nom de l'app (`einsatzleiter-unbest-board-lecture`) est celui qui fait foi pour la racine.",
-   "poser": {
-    "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "komponente": "UnbestaetigtBoard",
-    "quoi": "la ligne d'une personne et le compteur « n offen » de la semaine"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "unbest"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
   "verwaltung-unterkunft-vertrag": {
    "proposition": "resolu",
    "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois : `unterkunft_fehlt` (entscheidungen.js:887) et la source `unterkunft` de REF_TABELLEN (aufgabe.js:109). Le module unterkunft est pourtant l'un des mieux ancres de la maison (110 ancres) : l'onglet est `unterkunft.seg-vertraege` (UnterkunftBereich.jsx:301) et la carte de paiement `unterkunft.haeuser.karte.zahlung`. Ce qui manque est la LIGNE de contrat payee que ce lecteur lit (« VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 € »).\n\nPOSÉE LE 14.10, ET LA DÉCISION PASSE DE « À POSER » À « RÉSOLU ». La fenêtre « Ancres d'app » a posé ce nom (commit `ee5c40a3c`, paquet « noms fixes », sur la liste de cette table et la réserve 2 de la coordination). Le nom n'a pas été CHOISI : c'est celui que les deux registres de l'app écrivaient déjà, et il est posé sur l'élément que l'escalade doit MONTRER. Le motif ci-dessus reste vrai au mot près — il dit pourquoi cette ancre devait exister ; ce qui a changé, c'est qu'elle existe. La preuve n'est pas recopiée : `leser-anker.mjs --pruefen` la rejoue sur l'arbre, et elle sort 1 si elle bouge.",
@@ -2125,25 +2067,6 @@
     "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
    }
   },
-  "mitarbeiter-ganze-woche": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bouton « Ganze Woche bestaetigen » vit dans `GanzeWocheLeiste.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`, alors que ses deux voisins du meme dossier en portent trois et zero. Les comptes lus (« 5 », « 4 ») sont ceux de cette barre.",
-   "poser": {
-    "datei": "src/modules/bestaetigung/components/GanzeWocheLeiste.jsx",
-    "komponente": "GanzeWocheLeiste",
-    "quoi": "la barre « ganze Woche », son compte de Schichten restantes et son bouton"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "ma-tab:plan"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
   "einsatzleiter-msgs-envoyer": {
    "proposition": "ancre-a-poser",
    "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Ici : le fil d'un destinataire et la ligne d'un message envoye.",
@@ -2268,25 +2191,6 @@
     "citations": 14,
     "ecrans": [
      "verlauf"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
-  "statistiker-mitteilungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran msgs ne porte, en tout et pour tout, que `antrag.<id>` (venu des Antraege) et le `.blatt` de la coque : ni MsgsView (monolithe) ni DispoChatFaeden ni DispoPosteingang ne posent d'ancre. Le refus lu n'a pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MsgsView",
-    "quoi": "l'onglet d'un sujet de Mitteilungen et sa ligne de refus"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "msgs"
     ],
     "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
    }
@@ -2668,44 +2572,6 @@
     "fg-nicht-optimiert"
    ],
    "vocabulaire": "fiche"
-  },
-  "einsatzleiter-uk-vertraege": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme manque que verwaltung-unterkunft-vertrag, lu par l'Einsatzleiter : l'onglet est ancre (`unterkunft.seg-vertraege`, UnterkunftBereich.jsx:301) et la carte de paiement d'un logement aussi (`unterkunft.haeuser.karte.zahlung`), mais pas la LIGNE d'echeancier (« VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 € »). Une seule pose sert les deux noms, et c'est celle que l'app nomme deja « verwaltung-unterkunft-vertrag ».",
-   "poser": {
-    "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
-    "komponente": "onglet Vertraege",
-    "quoi": "la ligne d'echeance d'un contrat : logement, mois, montant, etat de paiement"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "unterkunft"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
-  "einsatzleiter-brett-publier": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Ici : le formulaire de publication d'un Anschlag et la ligne publiee.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MsgsView",
-    "quoi": "le formulaire de publication d'un Anschlag et la ligne publiee"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "msgs"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
   },
   "teamleiter-praesenz-kontrolle": {
    "proposition": "resolu",
@@ -4361,36 +4227,6 @@
    ],
    "vocabulaire": "fiche"
   },
-  "hoch474-notation": {
-   "proposition": "ancre-a-poser",
-   "motif": "`src/modules/notation/components/StellungnahmeBereich.jsx` ne porte AUCUNE ancre — verifie par comptage : zero `data-anker`, zero `data-testid`. Le module entier n'en a pas une seule. Les notes lues (« Jonas Weber -5 », « Tobias Reim · puenktlich ») n'ont aucune surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
-   "poser": {
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "komponente": "StellungnahmeBereich",
-    "quoi": "la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "telefon-hochformat-474"
-    ],
-    "verifie": "TRANSPORTÉE AVEC SA DÉRIVE : la preuve se rejoue, mais la pose ne tient pas sur l'écran que ce lot cite. À trancher au Drehbuch, pas ici."
-   },
-   "derive": "le fichier de pose « src/modules/notation/components/StellungnahmeBereich.jsx » n'est pas dans l'arbre de rendu de telefon-hochformat-474 — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit",
-   "deriveSchirme": [
-    "sicht:notation — profondeur 0, portée 3 fichiers (lu « notation »)",
-    "ma-tab:heute — profondeur 1, portée 179 fichiers (lu « ma:heute › mobbar »)",
-    "p5:menue — profondeur 1, portée 179 fichiers (lu « menue »)",
-    "p5:mobbar — profondeur 1, portée 179 fichiers (lu « mobbar »)",
-    "p5:nav-favoriten — profondeur 1, portée 179 fichiers (lu « nav-favoriten »)",
-    "p5:stammdaten-kombinationen — profondeur 1, portée 179 fichiers (lu « stammdaten-kombinationen »)",
-    "… et 2 écran(s) de plus grande portée, laissés"
-   ],
-   "poserFuerSchirm": "notation"
-  },
   "kfm-r1": {
    "proposition": "resolu",
    "motif": "CE NOM N'EST PAS UNE ANCRE, ET PAS NON PLUS DU VOCABULAIRE DE FICHE : c'est l'ID D'UNE RECETTE d'ecran P5 (la forme `<ecran>-r<N>`), que le lecteur a ecrit dans sa colonne `anker`. La recette nomme un PARCOURS, pas un element du DOM. L'ecran qu'elle vise existe pourtant et porte sa racine : c'est cette racine qui est la surface lisible, et c'est elle que je propose. Ecran P5 `kraftstoff-meine-woche` : `kraftstoff.meine-woche` (VerbrauchMeineWoche.jsx:44) est la section de la semaine du salarie. Le registre signe du LAUF 3 avait deja tranche ce passage de nom (`kraftstoff-meine-woche` -> `kraftstoff.meine-woche`), ce qui confirme la lecture.",
@@ -4759,26 +4595,6 @@
     "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
    }
   },
-  "teamleiter-aufgabe-kommentare": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💬 Kommentare » qui ouvre le fil d'une tache — LE CHAMP du fil EST ancre (`koordination.koordination.todo-nachricht`, l.864), le bouton qui l'ouvre ne l'est pas : le lecteur peut ecrire sans pouvoir ouvrir — src/modules/koordination/components/TeamleiterBereich.jsx:833. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
-   "poser": {
-    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-    "komponente": "TeamleiterBereich",
-    "von": 833,
-    "quoi": "le bouton « 💬 Kommentare » qui ouvre le fil d'une tache — LE CHAMP du fil EST ancre (`koordination.koordination.todo-nachricht`, l.864), le bouton qui l'ouvre ne l'est pas : le lecteur peut ecrire sans pouvoir ouvrir"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "todosall"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
-  },
   "teamleiter-aufgabe-organisation": {
    "proposition": "ancre-a-poser",
    "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↺ Organisation » d'acceptation d'une organisation de tache — src/modules/koordination/components/TeamleiterBereich.jsx:1342.",
@@ -4911,18 +4727,6 @@
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « berichte » (sicht:berichte), et SA RACINE PORTE DEJA UNE ANCRE : `<section data-anker=\"gf.aufgabe\">` dans son propre fichier (src/modules/koordination/components/GfCockpit.jsx:352).",
    "vocabulaire": "recette-d-ecran-p5"
   },
-  "hoch474-ma-stunden": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « ma-stunden » (ma-tab:stunden), ET SA RACINE EST NUE : l'element racine de App.jsx#MA (`<le>`, l.19572) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 19572,
-    "quoi": "l'ELEMENT RACINE de l'ecran « ma-stunden », avec le nom de la vue lui-meme (`data-anker=\"ma-stunden\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "ma-stunden"
-  },
   "hoch474-abweichungen": {
    "proposition": "resolu",
    "anker": [
@@ -4938,18 +4742,6 @@
    ],
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « auditmappe », ET SA RACINE PORTE DEJA UNE ANCRE — mais PAS LA OU MA PREMIERE MESURE LA CHERCHAIT. Le composant racine du registre est un ALIAS D'IMPORT (`Lage as LageSchirm`, App.jsx:225) et non une definition locale : l'arbre s'arretait donc avant lui, et la racine paraissait nue. L'ancre est SUR LE DISPATCH lui-meme : `{view===\"auditmappe\"&&<div data-anker=\"auditmappe.tor\">`, dans App.jsx. Mesure : SIX dispatchs du monolithe portent ainsi une ancre sur leur div d'enveloppe, et cinq suivent la meme convention `<ecran>.tor` — la porte de l'ecran. C'est elle, la surface lisible.",
    "vocabulaire": "recette-d-ecran-p5"
-  },
-  "hoch474-cockpit": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « cockpit » (sicht:cockpit), ET SA RACINE EST NUE : l'element racine de App.jsx#Cockpit (`<div>`, l.6361) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Cockpit",
-    "von": 6361,
-    "quoi": "l'ELEMENT RACINE de l'ecran « cockpit », avec le nom de la vue lui-meme (`data-anker=\"cockpit\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "cockpit"
   },
   "hoch474-datencenter": {
    "proposition": "ancre-a-poser",
@@ -5043,30 +4835,6 @@
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "fuel"
   },
-  "hoch474-fzkosten": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « fzkosten » (sicht:fzkosten), ET SA RACINE EST NUE : l'element racine de FuhrparkBereich.jsx (`<section>`, l.114) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 114,
-    "quoi": "l'ELEMENT RACINE de l'ecran « fzkosten », avec le nom de la vue lui-meme (`data-anker=\"fzkosten\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "fzkosten"
-  },
-  "hoch474-fzliste": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « fzliste » (sicht:fzliste), ET SA RACINE EST NUE : l'element racine de FuhrparkBereich.jsx (`<section>`, l.114) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 114,
-    "quoi": "l'ELEMENT RACINE de l'ecran « fzliste », avec le nom de la vue lui-meme (`data-anker=\"fzliste\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "fzliste"
-  },
   "hoch474-fzprotokoll": {
    "proposition": "ancre-a-poser",
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « fzprotokoll » (sicht:fzprotokoll), ET SA RACINE EST NUE : l'element racine de FuhrparkBereich.jsx (`<section>`, l.114) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
@@ -5110,18 +4878,6 @@
    },
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "koord"
-  },
-  "hoch474-ln": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « ln » (sicht:ln), ET SA RACINE EST NUE : l'element racine de LnManagementView.jsx (`<section>`, l.80) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 80,
-    "quoi": "l'ELEMENT RACINE de l'ecran « ln », avec le nom de la vue lui-meme (`data-anker=\"ln\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "ln"
   },
   "hoch474-loehne": {
    "proposition": "ancre-a-poser",
@@ -5182,18 +4938,6 @@
    },
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "ma-antr"
-  },
-  "hoch474-ma-heute": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « ma-heute » (ma-tab:heute), ET SA RACINE EST NUE : l'element racine de App.jsx#MA (`<le>`, l.19572) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 19572,
-    "quoi": "l'ELEMENT RACINE de l'ecran « ma-heute », avec le nom de la vue lui-meme (`data-anker=\"ma-heute\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "ma-heute"
   },
   "hoch474-ma-plan": {
    "proposition": "ancre-a-poser",
@@ -5359,30 +5103,6 @@
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "unterkunft"
   },
-  "hoch474-urlaubverw": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « urlaubverw » (sicht:urlaubverw), ET SA RACINE EST NUE : l'element racine de VerwaltungBereich.jsx (`<span>`, l.99) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 99,
-    "quoi": "l'ELEMENT RACINE de l'ecran « urlaubverw », avec le nom de la vue lui-meme (`data-anker=\"urlaubverw\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "urlaubverw"
-  },
-  "hoch474-verlauf": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « verlauf » (sicht:verlauf), ET SA RACINE EST NUE : l'element racine de VerlaufView.jsx (`<div>`, l.155) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/verlauf/components/VerlaufView.jsx",
-    "komponente": "VerlaufView",
-    "von": 155,
-    "quoi": "l'ELEMENT RACINE de l'ecran « verlauf », avec le nom de la vue lui-meme (`data-anker=\"verlauf\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "verlauf"
-  },
   "hoch474-ziele": {
    "proposition": "ancre-a-poser",
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « ziele » (sicht:ziele), ET SA RACINE EST NUE : l'element racine de TeamleiterBereich.jsx (`<BerichtLeser>`, l.263) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
@@ -5414,18 +5134,6 @@
    ],
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « assistent », ET SA RACINE PORTE DEJA UNE ANCRE — mais PAS LA OU MA PREMIERE MESURE LA CHERCHAIT. Le composant racine du registre est un ALIAS D'IMPORT (`Lage as LageSchirm`, App.jsx:225) et non une definition locale : l'arbre s'arretait donc avant lui, et la racine paraissait nue. L'ancre est SUR LE DISPATCH lui-meme : `{view===\"assistent\"&&<div data-anker=\"assistent.tor\">`, dans App.jsx. Mesure : SIX dispatchs du monolithe portent ainsi une ancre sur leur div d'enveloppe, et cinq suivent la meme convention `<ecran>.tor` — la porte de l'ecran. C'est elle, la surface lisible.",
    "vocabulaire": "recette-d-ecran-p5"
-  },
-  "hoch474-ma-profil": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « ma-profil » (ma-tab:profil), ET SA RACINE EST NUE : l'element racine de App.jsx#MA (`<le>`, l.19572) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 19572,
-    "quoi": "l'ELEMENT RACINE de l'ecran « ma-profil », avec le nom de la vue lui-meme (`data-anker=\"ma-profil\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "ma-profil"
   },
   "hoch474-showroom": {
    "proposition": "ancre-a-poser",
@@ -5475,30 +5183,6 @@
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "bestaetigungen"
   },
-  "hoch474-bilanz": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « bilanz » (sicht:bilanz), ET SA RACINE EST NUE : l'element racine de App.jsx#Bilanz (`<div>`, l.12239) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Bilanz",
-    "von": 12239,
-    "quoi": "l'ELEMENT RACINE de l'ecran « bilanz », avec le nom de la vue lui-meme (`data-anker=\"bilanz\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "bilanz"
-  },
-  "hoch474-dokumentation": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « dokumentation » (sicht:dokumentation), ET SA RACINE EST NUE : l'element racine de DokumentationBereich.jsx (`<section>`, l.47) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
-    "komponente": "DokumentationBereich",
-    "von": 47,
-    "quoi": "l'ELEMENT RACINE de l'ecran « dokumentation », avec le nom de la vue lui-meme (`data-anker=\"dokumentation\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "dokumentation"
-  },
   "hoch474-finanzen": {
    "proposition": "ancre-a-poser",
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « finanzen » (sicht:finanzen), ET SA RACINE EST NUE : l'element racine de App.jsx#FinanzenView (`<div>`, l.17160) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
@@ -5510,30 +5194,6 @@
    },
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "finanzen"
-  },
-  "hoch474-fzadac": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « fzadac » (sicht:fzadac), ET SA RACINE EST NUE : l'element racine de FuhrparkBereich.jsx (`<section>`, l.114) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 114,
-    "quoi": "l'ELEMENT RACINE de l'ecran « fzadac », avec le nom de la vue lui-meme (`data-anker=\"fzadac\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "fzadac"
-  },
-  "hoch474-fzereignis": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « fzereignis » (sicht:fzereignis), ET SA RACINE EST NUE : l'element racine de FuhrparkBereich.jsx (`<section>`, l.114) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 114,
-    "quoi": "l'ELEMENT RACINE de l'ecran « fzereignis », avec le nom de la vue lui-meme (`data-anker=\"fzereignis\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "fzereignis"
   },
   "hoch474-fzfuehrerschein": {
    "proposition": "ancre-a-poser",
@@ -5559,42 +5219,6 @@
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "fzpostfach"
   },
-  "hoch474-fzversicherung": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « fzversicherung » (sicht:fzversicherung), ET SA RACINE EST NUE : l'element racine de FuhrparkBereich.jsx (`<section>`, l.114) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 114,
-    "quoi": "l'ELEMENT RACINE de l'ecran « fzversicherung », avec le nom de la vue lui-meme (`data-anker=\"fzversicherung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "fzversicherung"
-  },
-  "hoch474-fzwartung": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « fzwartung » (sicht:fzwartung), ET SA RACINE EST NUE : l'element racine de FuhrparkBereich.jsx (`<section>`, l.114) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 114,
-    "quoi": "l'ELEMENT RACINE de l'ecran « fzwartung », avec le nom de la vue lui-meme (`data-anker=\"fzwartung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "fzwartung"
-  },
-  "hoch474-konto": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « konto » (sicht:konto), ET SA RACINE EST NUE : l'element racine de App.jsx#KontoView (`<div>`, l.17868) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "KontoView",
-    "von": 17868,
-    "quoi": "l'ELEMENT RACINE de l'ecran « konto », avec le nom de la vue lui-meme (`data-anker=\"konto\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "konto"
-  },
   "hoch474-kosten": {
    "proposition": "ancre-a-poser",
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « kosten » (sicht:kosten), ET SA RACINE EST NUE : l'element racine de VerwaltungBereich.jsx (`<span>`, l.99) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
@@ -5614,18 +5238,6 @@
    ],
    "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « lage », ET SA RACINE PORTE DEJA UNE ANCRE — mais PAS LA OU MA PREMIERE MESURE LA CHERCHAIT. Le composant racine du registre est un ALIAS D'IMPORT (`Lage as LageSchirm`, App.jsx:225) et non une definition locale : l'arbre s'arretait donc avant lui, et la racine paraissait nue. L'ancre est SUR LE DISPATCH lui-meme : `{view===\"lage\"&&<div data-anker=\"lage.tor\">`, dans App.jsx. Mesure : SIX dispatchs du monolithe portent ainsi une ancre sur leur div d'enveloppe, et cinq suivent la meme convention `<ecran>.tor` — la porte de l'ecran. C'est elle, la surface lisible.",
    "vocabulaire": "recette-d-ecran-p5"
-  },
-  "hoch474-ma-chat": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « ma-chat » (ma-tab:chat), ET SA RACINE EST NUE : l'element racine de App.jsx#MA (`<le>`, l.19572) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 19572,
-    "quoi": "l'ELEMENT RACINE de l'ecran « ma-chat », avec le nom de la vue lui-meme (`data-anker=\"ma-chat\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "ma-chat"
   },
   "hoch474-ma-material": {
    "proposition": "ancre-a-poser",
@@ -5650,30 +5262,6 @@
    },
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "monat"
-  },
-  "hoch474-msgs": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « msgs » (sicht:msgs), ET SA RACINE EST NUE : l'element racine de DispoChatFaeden.jsx (`<DispoFaden>`, l.105) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-    "komponente": "DispoChatFaeden",
-    "von": 105,
-    "quoi": "l'ELEMENT RACINE de l'ecran « msgs », avec le nom de la vue lui-meme (`data-anker=\"msgs\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "msgs"
-  },
-  "hoch474-psakleidung": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette, le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE — cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. L'app met d'ailleurs le Wortlaut 474 en oeuvre PAR LA MISE EN PAGE et non par des ancres (PlanungsPanel.jsx:76, App.jsx:521, :4255, :6946). La surface lisible est donc LA RACINE DE L'ECRAN VISE, et elle se lit dans le fichier de cet ecran — jamais la premiere ancre venue du fichier, qui nommerait un bouton ou un onglet et non l'ecran. MESURE SUR LES 75 NOMS DE CETTE FAMILLE : six ecrans vises portent une ancre sur leur element racine et 69 n'en portent pas ; les deux qui ne resolvaient aucune racine (`hoch474-wochenplan-reihe`, `hoch474-wochenplan-woche`) sont tranches le 14.10 — leur suffixe nomme une REGION du Wochenplan et non une vue, et la porte de la recette donne `sicht: plan`. ICI L'ECRAN VISE EST « psakleidung » (sicht:psakleidung), ET SA RACINE EST NUE : l'element racine de VerwaltungBereich.jsx (`<span>`, l.99) ne porte aucun attribut d'ancre. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. La proposition est de suivre cette convention pour cet ecran-ci.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 99,
-    "quoi": "l'ELEMENT RACINE de l'ecran « psakleidung », avec le nom de la vue lui-meme (`data-anker=\"psakleidung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "psakleidung"
   },
   "hoch474-quartal": {
    "proposition": "ancre-a-poser",
@@ -5734,18 +5322,6 @@
    },
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "wa"
-  },
-  "hoch474-wochenplan-reihe": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5 « telefon-hochformat-474 » (Wortlaut 474 : « le telephone en portrait : chaque ecran tient dans sa largeur »), ecrit dans la colonne `anker` du lecteur. LA FORME `hoch474-<ecran>` NE VAUT PAS ICI, ET C'EST TOUT LE SUJET : les 75 recettes de la famille naissent de deux `.map()` de `scripts/v10/register-schirme-p5.mjs` (`HOCH474_DISPO` l.2580-2603, deplie l.2639 en `hoch474-<vue>` ; `HOCH474_MA` l.2604, deplie l.2645 en `hoch474-ma-<onglet>`), et `hoch474-wochenplan-reihe` et `hoch474-wochenplan-woche` sont LES DEUX SEULES ecrites a la main, en tete du tableau `rezepte` (l.2622 et l.2634). Leur suffixe ne nomme donc pas une vue : il nomme UNE REGION du Wochenplan — l'ordre des rangees pour l'une, la barre de la semaine pour l'autre. LE REGISTRE NE LES RESOLVAIT PAS PARCE QU'IL N'Y AVAIT RIEN A Y RESOUDRE : ce n'etait pas un trou d'APP-STRUKTUR-LAUF-4.json, c'etait la regle de lecture du suffixe qui ne s'applique pas a deux ids ecrits a la main. L'ECRAN VISE SE LIT A LA PORTE DE LA RECETTE ELLE-MEME : `{ weg: \"PLANUNG > Wochenplan, au telephone en portrait\", sicht: \"plan\", wirt: \"src/legacy/App.jsx\", anker: [\"wochenplan.raster\"] }` (register-schirme-p5.mjs:2614). L'ecran vise est donc `plan` ; IL EST INVENTORIE ET IL SE RESOUT (src/legacy/App.jsx#PlanEdit), ET SA RACINE EST NUE — l'element racine de PlanEdit (l.9800) ne porte aucun attribut d'ancre. C'EST LA MEME RACINE QUE `hoch474-plan` ET QUE `plan` : CES TROIS NOMS NE FONT QU'UNE SEULE POSE, pas trois. Les ancres que la recette lit dans son corps existent toutes (`dispo.falten` DispoFalten.jsx:58, `dispo.falte` :29, `wochenplan.raster` App.jsx:6792, `planung.tiroir` PlanungsPanel.jsx:256) : une fois la racine de `plan` posee, la recette se lit de bout en bout. RIEN N'EST INVENTE : l'app fait DEJA cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine. CE NOM-CI vise la rangee : « Au telephone, la Dispo vient d'abord, repliee, la grille apres (502) ».",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "PlanEdit",
-    "von": 9800,
-    "quoi": "l'ELEMENT RACINE de l'ecran « plan », avec le nom de la vue lui-meme (`data-anker=\"plan\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja — LA MEME POSE que `plan` et `hoch474-plan`"
-   },
-   "vocabulaire": "recette-d-ecran-p5",
-   "poserFuerSchirm": "plan"
   },
   "hoch474-wochenplan-woche": {
    "proposition": "ancre-a-poser",
@@ -6153,17 +5729,6 @@
    ],
    "vocabulaire": "fiche"
   },
-  "mitarbeiter-wecker": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le chargement du reveil (.ics) et le rappel du navigateur (« 🔔 Erinnerung aktiv — solange App offen ») — src/legacy/App.jsx:20635. CONSTAT DU COTE MITARBEITER (App.jsx:19445-21500) : le shell `MA` ancre son bandeau et sa barre d'onglets (`ma-gruss`, `ma-tutorial`, `ma-tabbar`, `ma-tab-`), et les trois portes `lage-ma.tor`, `heute.abweichung.tor`, `ma-dokument-tor`. Les GESTES des onglets, eux, sont nus.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 20635,
-    "quoi": "le chargement du reveil (.ics) et le rappel du navigateur (« 🔔 Erinnerung aktiv — solange App offen »)"
-   },
-   "vocabulaire": "fiche"
-  },
   "teamleiter-plan-kasten": {
    "proposition": "ancre-a-poser",
    "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la pose d'un Kasten par le Teamleiter — meme surface que pour l'Einsatzleiter, et le droit est rarement exerce ; la rangee de commandes est ancree, la POSE d'un nouveau Kasten ne l'est pas — src/legacy/App.jsx:9884. CONSTAT DU KASTEN : la rangee de commandes du Baustellenkasten est l'une des surfaces les MIEUX ancrees de la maison — `kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.rund-um-die-uhr`, `.soll`, `.luecken`, `.tag-duplizieren` (App.jsx:9884-9968) — et la table du materiel qu'il porte l'est de bout en bout (`wochenplan.material*`, dix ancres, l.10897-10948).",
@@ -6249,17 +5814,6 @@
     "komponente": "LeitstandZuordnung",
     "von": 148,
     "quoi": "« 🔗 Vorschlag übernehmen » (l.148) et « Alle automatischen Vorschläge übernehmen » (l.196)"
-   },
-   "vocabulaire": "fiche"
-  },
-  "chefin-fuel-annehmen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Annehmen » d'une Anfrage — IL EST ANCRE (`kraftstoff.anfrage.annehmen`), mais le lecteur de CE lot le lit sous le nom de la CHEFIN alors que la fiche de `kontrolle` le lit sous `kraftstoff-annehmen` : meme bouton, deux noms de fiche. Je le range a poser plutot que de resoudre deux fiches vers une seule ancre sans que la passerelle soit signee — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:441. CONSTAT DU KRAFTSTOFF : `LeitstandZuordnung.jsx` ne porte AUCUNE ancre sur ses sept commandes, et le volet Auswertung du legacy (App.jsx:15186-15243) n'en porte aucune non plus.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "komponente": "LeitstandAnfragen",
-    "von": 441,
-    "quoi": "le bouton « Annehmen » d'une Anfrage — IL EST ANCRE (`kraftstoff.anfrage.annehmen`), mais le lecteur de CE lot le lit sous le nom de la CHEFIN alors que la fiche de `kontrolle` le lit sous `kraftstoff-annehmen` : meme bouton, deux noms de fiche. Je le range a poser plutot que de resoudre deux fiches vers une seule ancre sans que la passerelle soit signee"
    },
    "vocabulaire": "fiche"
   },
@@ -6458,17 +6012,6 @@
    "anker": [
     "chefin-nachtrag"
    ],
-   "vocabulaire": "fiche"
-  },
-  "chefin-monat-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`) — src/modules/abschluss/components/MonatsAbschluss.jsx:313.",
-   "poser": {
-    "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "komponente": "MonatsAbschluss",
-    "von": 313,
-    "quoi": "la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`)"
-   },
    "vocabulaire": "fiche"
   },
   "chefin-einsatzfreigabe-zurueck": {
@@ -6775,17 +6318,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "master-schreibrecht-case": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la case a cocher d'un Schreibrecht (l.18333) — src/legacy/App.jsx:18333.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Stammdaten",
-    "von": 18333,
-    "quoi": "la case a cocher d'un Schreibrecht (l.18333)"
-   },
-   "vocabulaire": "fiche"
-  },
   "einsatzleiter-cockpit-ist-zeiten": {
    "proposition": "ancre-a-poser",
    "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la confirmation des Ist-Zeiten hors tournee (« Ist-Zeiten bestätigen? », l.6457) — src/legacy/App.jsx:6457.",
@@ -6952,17 +6484,6 @@
    },
    "vocabulaire": "fiche"
   },
-  "adm-konten-rechte": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. (pas de fiche) les droits de compte, au meme endroit que la case de Schreibrecht (l.18333) — src/legacy/App.jsx:18333.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Stammdaten",
-    "von": 18333,
-    "quoi": "(pas de fiche) les droits de compte, au meme endroit que la case de Schreibrecht (l.18333)"
-   },
-   "vocabulaire": "fiche"
-  },
   "einsatzleiter-plan-stellungnahme-banner": {
    "proposition": "ancre-a-poser",
    "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bandeau « Stellungnahme ouverte » du Kasten : le fichier ancre ses GESTES (`notation.notation.schuld-entscheiden` l.377, `.stellungnahme-antworten` l.405, `.bewertung-loeschen` l.467) et pas son bandeau — src/modules/notation/components/StellungnahmeBereich.jsx:71.",
@@ -6982,17 +6503,6 @@
     "komponente": "QuartalView",
     "von": 12609,
     "quoi": "la lecture de la Wochen-Übersicht et de la Wochenbilanz (huit blocs sur neuf) — `QuartalView` (l.12609) ne porte aucune ancre sur son element racine"
-   },
-   "vocabulaire": "fiche"
-  },
-  "chefin-bestaetigung-stellvertretend": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la reponse « stellvertretend » (a la place d'un autre) dans les Bestätigungen — l'ecran resout vers `VerwaltungBereich.jsx` et rien n'y nomme ce geste — src/modules/verwaltung/components/VerwaltungBereich.jsx:2426.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 2426,
-    "quoi": "la reponse « stellvertretend » (a la place d'un autre) dans les Bestätigungen — l'ecran resout vers `VerwaltungBereich.jsx` et rien n'y nomme ce geste"
    },
    "vocabulaire": "fiche"
   },
@@ -7033,6 +6543,42 @@
     "quoi": "la ligne des favoris du menu, sur le modele de la barre mobile voisine (`data-anker=\"mobbar\"` plus `data-anker={\"mobbar-\"+id}` par bouton)"
    },
    "vocabulaire": "nom-du-code"
+  },
+  "ma-tab-profil": {
+   "proposition": "resolu",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/legacy/App.jsx:19916",
+    "praefix": "ma-tab-"
+   },
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `id` parcourt la LISTE LITTÉRALE des onglets du Mitarbeiter, écrite une ligne plus haut (src/legacy/App.jsx:19915 : [[\"heute\",…],[\"plan\",…],[\"stunden\",…],[\"chat\",…],[\"material\",…],[\"antr\",…],[\"profil\",…]]) ; la ligne 19916 rend data-anker={\"ma-tab-\"+id}, donc « ma-tab-profil » existe pour l'onglet Profil. Remap relu le 05.11.2026 de hoch474-ma-profil (id de recette, interdit comme ancre par leser-anker-poser ⑲)."
+  },
+  "pflichten.geste-0": {
+   "proposition": "resolu",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/pflichten/components/PflichtenDeckung.jsx:271",
+    "praefix": "pflichten.geste-"
+   },
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `i` est l'index de la ligne dans deckungen.liste.map((x, i) => …) (src/modules/pflichten/components/PflichtenDeckung.jsx) ; la ligne 271 rend data-anker={\"pflichten.geste-\" + i} sur le bouton « Nachweis anlegen » d'un document attendu non couvert. « pflichten.geste-0 » est donc le geste de la PREMIÈRE ligne listée : la valeur 0 se lit dans le geste (pfl-r2, première ligne), pas dans le code. Remap relu le 05.11.2026 de pfl-r2."
+  },
+  "ma-tab-chat": {
+   "proposition": "resolu",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/legacy/App.jsx:19916",
+    "praefix": "ma-tab-"
+   },
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `id` parcourt la LISTE LITTÉRALE des onglets du Mitarbeiter (src/legacy/App.jsx:19915, dont [\"chat\",tt(\"Chat\"),I.chat]) ; la ligne 19916 rend data-anker={\"ma-tab-\"+id}, donc « ma-tab-chat » existe pour l'onglet Chat. Remap relu le 05.11.2026 de hoch474-ma-chat (id de recette, interdit comme ancre par leser-anker-poser ⑲)."
+  },
+  "nav.faden-schirm": {
+   "proposition": "resolu",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/navigation/NavFaden.jsx:35",
+    "praefix": "nav.faden-"
+   },
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `t.art` est l'art d'un maillon du fil d'Ariane ; NavFaden.jsx:16 nomme les arts « gruppe » et « schirm » (wort(t) traduit leur texte), et la ligne 35 rend data-anker={\"nav.faden-\" + t.art} sur chaque maillon qui n'est pas la page courante. « nav.faden-schirm » est donc le maillon de l'écran. Remap relu le 05.11.2026 de faden-r2."
   }
  }
 }

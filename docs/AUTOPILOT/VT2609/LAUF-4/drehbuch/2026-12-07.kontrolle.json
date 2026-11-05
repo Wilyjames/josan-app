@@ -4643,7 +4643,7 @@
     {
      "profil": "verwaltung",
      "schirm": "Stammdaten",
-     "anker": "master-sperrregel",
+     "anker": "verwaltung.dokumentregel.auch_fehlend",
      "ort": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »"
     }
    ],
@@ -4678,9 +4678,9 @@
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
-     "master-sperrregel"
+     "verwaltung.dokumentregel.auch_fehlend"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « master-sperrregel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « verwaltung.dokumentregel.auch_fehlend » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|master|master-sperrregel"
@@ -5048,7 +5048,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen",
+     "anker": "verwaltung.dokument-neu",
      "ort": "Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen"
     }
    ],
@@ -5082,10 +5082,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentSpeichern : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokument-hinzufuegen"
+    "anker": [
+     "verwaltung.dokument-neu"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen » ; ancre non trouvée dans le code : « verwaltung-dokument-hinzufuegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1320 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-hinzufuegen",
@@ -5306,7 +5306,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-pflicht",
+     "anker": "verwaltung.verwaltung.dokument-typ-pflicht-umschalten",
      "ort": "Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht"
     }
    ],
@@ -5340,10 +5340,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypPflichtUmschalten : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-pflicht"
+    "anker": [
+     "verwaltung.verwaltung.dokument-typ-pflicht-umschalten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypPflichtUmschalten : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-pflicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:894 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypPflichtUmschalten : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-pflicht"
@@ -5393,7 +5393,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-warnung",
+     "anker": "dokumenttyp-warnstufen",
      "ort": "Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf)"
     }
    ],
@@ -5427,10 +5427,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypSpeichern : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-warnung"
+    "anker": [
+     "dokumenttyp-warnstufen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf) » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-warnung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:774 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-warnung",

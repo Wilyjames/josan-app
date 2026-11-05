@@ -1945,7 +1945,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -1980,7 +1980,7 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:432 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
@@ -5191,7 +5191,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-klaerung-freigabe-zurueck",
+     "anker": "lohn-freigabe-zurueck",
      "ort": "Lohn (automatisch) › Klärung"
     }
    ],
@@ -5225,10 +5225,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.freigabeZuruecknehmen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-klaerung-freigabe-zurueck"
+    "anker": [
+     "lohn-freigabe-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -6609,7 +6609,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-durch-alle-bestaetigen",
+     "anker": "df.alle-bestaetigen",
      "ort": "Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen"
     }
    ],
@@ -6641,10 +6641,10 @@
    "text": "Marek Wolf écrit durchfuehrungRepository.alleDurchgefuehrt daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "einsatzleiter-durch-alle-bestaetigen"
+    "anker": [
+     "df.alle-bestaetigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleDurchgefuehrt : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen » ; ancre non trouvée dans le code : « einsatzleiter-durch-alle-bestaetigen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleDurchgefuehrt : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen"
@@ -6685,7 +6685,7 @@
     {
      "profil": "teamleiter",
      "schirm": "durchfuehrung",
-     "anker": "teamleiter-durchfuehrung-abschluss",
+     "anker": "df.nicht-durchgefuehrt",
      "ort": "Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt"
     }
    ],
@@ -9913,7 +9913,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-buero-bearbeiten",
+     "anker": "lohn.buero.bearbeiten",
      "ort": "Lohn (automatisch) › Büro"
     }
    ],
@@ -9945,10 +9945,10 @@
    "text": "Sabine Krug écrit bueroRepository.bearbeiten daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-buero-bearbeiten"
+    "anker": [
+     "lohn.buero.bearbeiten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-bearbeiten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:798 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -11302,7 +11302,7 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "wi-r2",
+     "anker": "wirtschaft.befund.anlegen",
      "ort": "Wirtschaft › Befunde und Aufgaben › Befund anlegen"
     }
    ],
@@ -11334,10 +11334,10 @@
    "text": "Jonas Reuter écrit befundRepository.befundAnlegen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "defizit",
-    "ankerVorschlag": [
-     "wi-r2"
+    "anker": [
+     "wirtschaft.befund.anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -13848,7 +13848,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     }
    ],
@@ -13880,10 +13880,10 @@
    "text": "Sabine Krug écrit sonstigeAntraegeRepository.abzugStornieren daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-abzuege-vorschuss-storno"
+    "anker": [
+     "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -14608,7 +14608,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzereignis",
-     "anker": "fuhrpark-ereignis-loeschen",
+     "anker": "fuhrpark.fuhrpark.ereignis-loeschen",
      "ort": "Ereignisse › 🗑 Ereignis entfernen"
     }
    ],
@@ -14640,10 +14640,10 @@
    "text": "Dennis Baum écrit fuhrparkRepository.ereignisLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fzereignis",
-    "ankerVorschlag": [
-     "fuhrpark-ereignis-loeschen"
+    "anker": [
+     "fuhrpark.fuhrpark.ereignis-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen » ; ancre non trouvée dans le code : « fuhrpark-ereignis-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-loeschen"
@@ -14674,7 +14674,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "fuhrpark-kfzkosten-loeschen",
+     "anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
      "ort": "Kfz-Kosten › 🗑 Kostenposition entfernen"
     }
    ],
@@ -14707,7 +14707,7 @@
    "rezept": {
     "schirm": "fzkosten",
     "anker": [
-     "fuhrpark-kfzkosten-loeschen"
+     "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
@@ -16268,7 +16268,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-buero-pruefung-aufheben",
+     "anker": "lohn.buero.pruefung-aufheben",
      "ort": "Lohn (automatisch) › Büro"
     }
    ],
@@ -16300,10 +16300,10 @@
    "text": "Sabine Krug écrit bueroRepository.pruefungAufheben daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-buero-pruefung-aufheben"
+    "anker": [
+     "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:713 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -16410,7 +16410,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-klaerung-freigabe-zurueck",
+     "anker": "lohn-freigabe-zurueck",
      "ort": "Lohn (automatisch) › Klärung"
     }
    ],
@@ -16442,10 +16442,10 @@
    "text": "Sabine Krug écrit lohnKlaerungRepository.freigabeZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-klaerung-freigabe-zurueck"
+    "anker": [
+     "lohn-freigabe-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -20183,7 +20183,7 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -20216,7 +20216,7 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:432 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
@@ -20261,7 +20261,7 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     },
     {
@@ -20386,7 +20386,7 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:432 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
@@ -20440,7 +20440,7 @@
     {
      "profil": "qm",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -20475,7 +20475,7 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:432 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
@@ -20537,13 +20537,13 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     },
     {
      "profil": "gf",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -20583,7 +20583,7 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:432 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },

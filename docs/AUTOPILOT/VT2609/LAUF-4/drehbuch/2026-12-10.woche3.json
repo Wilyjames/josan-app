@@ -1567,13 +1567,13 @@
     {
      "profil": "gf",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "wert": "150 SA 58 €/h"
     },
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "150 SA 58 €/h"
     }
    ],
@@ -1606,12 +1606,12 @@
     "schirm": "projekte",
     "schritte": [
      {
-      "klick": "pm-katalog-preis"
+      "klick": "projekte.preiskatalog."
      }
     ],
     "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
     "ankerVorschlag": [
-     "pm-katalog-preis"
+     "projekte.preiskatalog."
     ]
    }
   },
@@ -1651,13 +1651,13 @@
     {
      "profil": "gf",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "wert": "175 SA W 60 €/h"
     },
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "175 SA W 60 €/h"
     }
    ],
@@ -1690,12 +1690,12 @@
     "schirm": "projekte",
     "schritte": [
      {
-      "klick": "pm-katalog-preis"
+      "klick": "projekte.preiskatalog."
      }
     ],
     "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
     "ankerVorschlag": [
-     "pm-katalog-preis"
+     "projekte.preiskatalog."
     ]
    }
   },
@@ -1735,13 +1735,13 @@
     {
      "profil": "gf",
      "schirm": "projekte",
-     "anker": "pm-katalog-preis",
+     "anker": "projekte.preiskatalog.",
      "wert": "200 ARB 52 €/h"
     },
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "200 ARB 52 €/h"
     }
    ],
@@ -1774,12 +1774,12 @@
     "schirm": "projekte",
     "schritte": [
      {
-      "klick": "pm-katalog-preis"
+      "klick": "projekte.preiskatalog."
      }
     ],
     "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
     "ankerVorschlag": [
-     "pm-katalog-preis"
+     "projekte.preiskatalog."
     ]
    }
   },
@@ -2129,7 +2129,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "14 500,00 €"
     },
     {

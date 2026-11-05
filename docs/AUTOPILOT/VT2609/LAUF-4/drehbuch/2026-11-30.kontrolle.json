@@ -8552,7 +8552,7 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "wi-r2",
+     "anker": "wirtschaft.befund.anlegen",
      "ort": "Wirtschaft › Befunde und Aufgaben › Befund anlegen"
     },
     {
@@ -8654,10 +8654,10 @@
    "text": "Jonas Reuter : un Befund (suggestion suivie avec titre, Baustelle, propriétaire, délai, preuve de correction) dans state:statistik_befunde (befundRepository.befundAnlegen), passage du geste",
    "rezept": {
     "schirm": "defizit",
-    "ankerVorschlag": [
-     "wi-r2"
+    "anker": [
+     "wirtschaft.befund.anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -8713,7 +8713,7 @@
     {
      "profil": "qm",
      "schirm": "defizit",
-     "anker": "wi-r2",
+     "anker": "wirtschaft.befund.anlegen",
      "ort": "Wirtschaft › Befunde und Aufgaben › Befund anlegen"
     }
    ],
@@ -8747,10 +8747,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundAnlegen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "defizit",
-    "ankerVorschlag": [
-     "wi-r2"
+    "anker": [
+     "wirtschaft.befund.anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -8820,13 +8820,13 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "wi-r2",
+     "anker": "wirtschaft.befund.anlegen",
      "ort": "Wirtschaft › Befunde und Aufgaben › Befund anlegen"
     },
     {
      "profil": "gf",
      "schirm": "defizit",
-     "anker": "wi-r2",
+     "anker": "wirtschaft.befund.anlegen",
      "ort": "Wirtschaft › Befunde und Aufgaben › Befund anlegen"
     }
    ],
@@ -8863,10 +8863,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit befundRepository.befundAnlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "defizit",
-    "ankerVorschlag": [
-     "wi-r2"
+    "anker": [
+     "wirtschaft.befund.anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -14255,7 +14255,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     }
    ],
@@ -14289,10 +14289,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente sonstigeAntraegeRepository.abzugStornieren : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-abzuege-vorschuss-storno"
+    "anker": [
+     "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -18147,7 +18147,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzereignis",
-     "anker": "fuhrpark-ereignis-loeschen",
+     "anker": "fuhrpark.fuhrpark.ereignis-loeschen",
      "ort": "Ereignisse › 🗑 Ereignis entfernen"
     }
    ],
@@ -18181,10 +18181,10 @@
    "text": "Dennis Baum, droit retiré dans la même session, tente fuhrparkRepository.ereignisLoeschen : refus",
    "rezept": {
     "schirm": "fzereignis",
-    "ankerVorschlag": [
-     "fuhrpark-ereignis-loeschen"
+    "anker": [
+     "fuhrpark.fuhrpark.ereignis-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen » ; ancre non trouvée dans le code : « fuhrpark-ereignis-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-loeschen"
@@ -18754,7 +18754,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "fuhrpark-kfzkosten-loeschen",
+     "anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
      "ort": "Kfz-Kosten › 🗑 Kostenposition entfernen"
     }
    ],
@@ -18789,7 +18789,7 @@
    "rezept": {
     "schirm": "fzkosten",
     "anker": [
-     "fuhrpark-kfzkosten-loeschen"
+     "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
@@ -20360,7 +20360,7 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "wi-r2",
+     "anker": "wirtschaft.befund.anlegen",
      "ort": "Wirtschaft › Befunde und Aufgaben › Befund anlegen"
     }
    ],
@@ -20394,10 +20394,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente befundRepository.befundAnlegen : refus",
    "rezept": {
     "schirm": "defizit",
-    "ankerVorschlag": [
-     "wi-r2"
+    "anker": [
+     "wirtschaft.befund.anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -27820,7 +27820,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     }
    ],
@@ -27852,10 +27852,10 @@
    "text": "Sabine Krug tente sonstigeAntraegeRepository.abzugStornieren sans motif : refus (la ligne d'Abzug d'un Vorschuss déjà coupé : retirée de abzuege, gardée dans abzugStornos ; le Vorschuss redevient genehmigt et l'échéance repart au 15 du mois suivant)",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-abzuege-vorschuss-storno"
+    "anker": [
+     "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -27906,7 +27906,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     },
     {
@@ -28045,10 +28045,10 @@
    "text": "Sabine Krug : la ligne d'Abzug d'un Vorschuss déjà coupé : retirée de abzuege, gardée dans abzugStornos ; le Vorschuss redevient genehmigt et l'échéance repart au 15 du mois suivant (sonstigeAntraegeRepository.abzugStornieren), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-abzuege-vorschuss-storno"
+    "anker": [
+     "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -28099,7 +28099,7 @@
     {
      "profil": "qm",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     }
    ],
@@ -28133,10 +28133,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente sonstigeAntraegeRepository.abzugStornieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-abzuege-vorschuss-storno"
+    "anker": [
+     "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -28196,13 +28196,13 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     },
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     }
    ],
@@ -28241,10 +28241,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit sonstigeAntraegeRepository.abzugStornieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-abzuege-vorschuss-storno"
+    "anker": [
+     "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
