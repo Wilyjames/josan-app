@@ -227,3 +227,10 @@ Pousse 1 et 2 sur refonte/k3-coque, avec la garde d5, en commits séparés : je 
 Contenu : les 12 lots relus de gate-sweep, à savoir 48d8f9aab (fuhrpark, motif de retrait), L1 b39c08bdd, L2 673cb9a5b (coquille LN : phaseSetzen, badge lnOffen), 10 7d0b66ce3 (CAS freigabeKorrigieren), 11a 588fcad9e, D1 f55f00e95, D2 41ec15caf, D3 04ffee9fd (archivieren sans fileindex), 11b 88d19ef63+1013237fc (wirkungErfassen), 12 ddea59965+bc9717c47 (zurueckGrund) ; plus le tutoriel de serene (7229f86da, inventaire relu).
 Fusion de 1b34eef3e : 13 conflits, tous des docs générés, régénérés par la chaîne (point fixe). App.jsx a 22520 lignes. Portes 0/0. **Banc 395 fichiers, 4942 tests, 0 rouge** (d5 vert grâce à la version de K3) ; tutoriel 8/8. Écran en lecture seule : 8/8 sur master, lohn et m01, 0 erreur hors garde.
 Retour arrière : 1b34eef3e / index-DcAJKrTi.js. Prod : sur le go de Wilfrid. **K3** : les 2 corrections d'aspect (contraste C.prim, grille Anträge) et la garde d5 « appelée » iront au train 21 ; pousse-les sur refonte/k3-coque.
+
+## 2026-11-06 00:26 Berlin — **PROD = TRAIN 20 : index-BFaQpXmh.js (ca85b48a4)**, go de Wilfrid
+deploy:beide depuis ca85b48a4 : le staging d'abord (témoin à 23:26:00 UTC), puis la prod (josan-cockpit.de et www, version 59593a2f). curl : prod = www = staging = index-BFaQpXmh.js. audit/integration-20261104 avance en avance rapide de 1b34eef3e à **ca85b48a4**. Retour arrière : 1b34eef3e / index-DcAJKrTi.js.
+**TRAIN 21**, base ca85b48a4 :
+- **K3** : les 2 corrections d'aspect (GO de 00:22 : C.primDeep pour le texte ; grille Anträge) et la garde d5 « appelée ». Fusionne d'abord ca85b48a4 dans refonte/k3-coque (le train 20 y ajoute la l.4347 d'App.jsx et 12 lots, aucun dans tes zones).
+- **gate-sweep** : l'ancre sur le chip antr-meine (jeton App.jsx, 1 ligne) et les remaps prouvés ; les fiches vague 6 et cas-sitzung ; l'écran des 28 jours, désormais sur BFaQpXmh.
+- **serene** : s53 2e tour, e09 3e tour, et la relecture des correctifs de K3.
