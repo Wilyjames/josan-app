@@ -53,6 +53,7 @@ import { akteurAus, akteurVonDrole, alsSitzung, falscherProfil, ALLE_PROFILE } f
 import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs";
 import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
+import { teamAn, serverAlsMem, fileLeeren } from "./teamspeicher.mjs";
 import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie, kopieDerArgumente, rechteVon } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
 // 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
@@ -139,6 +140,66 @@ function standVon(k, kontrolle) {
 }
 
 /** Attendre que les écritures non attendues (trace de refus, cloche) se posent. */
+// ------------------------------------------------------------
+//  05.11.2026 · STALE VERSION/CAS mesuré sur le magasin d'équipe simulé.
+// ------------------------------------------------------------
+const NEBENSCHLUESSEL = /^(state:notifv2|state:eventlog|state:verlauf|verlauf:|notif)/;
+async function kasMessen(k, b2, zweiter) {
+  const SEED = 0x5eed2609, SEED_B = 0x0b0b2609;
+  // ① L'AUTRE ONGLET, seul, depuis l'état d'avant : ce qu'il écrit.
+  await zustandSetzen(k.vor);
+  const hB = await mitZufall(SEED_B, () => alsSitzung(zweiter, async () => { const h = await rufenRoh(k.tor, b2); await ruhe(); return h; }));
+  if (hB.ergebnis !== "ok") return { ns: `l'écriture de l'autre onglet est refusée seule (${hB.motif}) : il n'y a pas de version concurrente à poser` };
+  const SB = await zustandNehmen();
+  const vorMem = k.vor.mem || {};
+  const kb = Object.keys(SB.mem).filter((x) => !NEBENSCHLUESSEL.test(x) && JSON.stringify(SB.mem[x]) !== JSON.stringify(vorMem[x]));
+  for (const x of Object.keys(vorMem)) if (!(x in SB.mem) && !NEBENSCHLUESSEL.test(x)) kb.push(x);
+  if (!kb.length) return { ns: "l'écriture de l'autre onglet ne change aucune clé : il n'y a pas de version concurrente à poser" };
+  // ② LA RÉFÉRENCE : l'autre onglet d'abord, puis le mien, en série.
+  const hBA = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
+    const v = await vorlaufSpielen(k.built); if (v) return v;
+    const h = await rufenRoh(k.tor, k.built, { ohneVorlauf: true }); await ruhe(); return h; }));
+  const SBA = await zustandNehmen();
+  // ③ LE CONFLIT, sur le serveur à versions : je lis l'état d'avant, l'autre
+  //    onglet écrit, puis j'écris.
+  await zustandSetzen(k.vor);
+  const wert = {}; for (const x of kb) wert[x] = SB.mem[x];
+  const team = teamAn(vorMem, { schluessel: kb, wert });
+  let hT;
+  try {
+    hT = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
+      const v = await vorlaufSpielen(k.built); if (v) return v;
+      const h = await rufenRoh(k.tor, k.built, { ohneVorlauf: true }); await fileLeeren(); return h; }));
+    await fileLeeren();
+  } finally { await team.aus(); }
+  const fin = serverAlsMem(team.server);
+  const mesure = { cles: kb.slice(0, 8), piege: team.stats.falleGezogen, kollisionen: team.stats.kollisionen,
+    moi: hT.ergebnis, motif: hT.motif || null, reference: hBA.ergebnis };
+  if (!team.stats.falleGezogen.length)
+    return { verdict: PASS, motif: `aucune clé commune : mon écriture ne touche aucune des clés que l'autre onglet écrit (${kb.slice(0, 3).join(", ")}), une perte est impossible`, mesure };
+  // L'écriture de l'autre onglet doit survivre, clé par clé.
+  const verloren = kb.filter((x) => {
+    const b = SB.mem[x]; const f = fin[x];
+    if (hT.ergebnis !== "ok") return JSON.stringify(kanonisch(f)) !== JSON.stringify(kanonisch(b));
+    return false;
+  });
+  if (hT.ergebnis !== "ok") {
+    if (verloren.length) return { verdict: FAIL, motif: `mon écriture est refusée (${hT.motif}), mais l'écriture de l'autre onglet n'est plus au serveur : ${verloren.slice(0, 3).join(", ")}`, mesure };
+    return istKollisionsMotif(hT)
+      ? { verdict: PASS, motif: `collision nommée (${hT.motif}) ; l'écriture de l'autre onglet est intacte`, mesure }
+      : { verdict: PASS, motif: `mon écriture est refusée sur l'état frais (${hT.motif}) ; l'écriture de l'autre onglet est intacte`, mesure };
+  }
+  // Mon écriture est passée : le serveur doit porter les DEUX, comme en série.
+  if (hBA.ergebnis !== "ok") return { ns: `en série, mon écriture après l'autre onglet est refusée (${hBA.motif}) alors qu'en conflit elle passe : la référence manque`, mesure };
+  const pruefKeys = new Set(kb);
+  for (const x of Object.keys(SBA.mem)) if (!NEBENSCHLUESSEL.test(x) && JSON.stringify(SBA.mem[x]) !== JSON.stringify(SB.mem[x])) pruefKeys.add(x);
+  const a = { mem: {}, meldungen: [] }, b = { mem: {}, meldungen: [] };
+  for (const x of pruefKeys) { a.mem[x] = SBA.mem[x]; b.mem[x] = fin[x]; }
+  const ab = abweichung(a, b, { mitMeldungen: false });
+  if (!ab.keys.length) return { verdict: PASS, motif: `collision ${team.stats.kollisionen ? "détectée, mutation rejouée sur l'état frais" : "absorbée"} : le serveur porte les deux écritures, comme en série`, mesure };
+  return { verdict: FAIL, motif: `après la collision, le serveur ne porte pas les deux écritures : ${ab.details.join(" ; ")}`, mesure: { ...mesure, ecart: ab.keys } };
+}
+
 export async function ruhe() { for (let i = 0; i < 3; i++) await new Promise((res) => setImmediate(res)); }
 
 /** Les portes que l'écran appelle avant celle du bouton (adaptateur, `vorlauf`). */
@@ -661,8 +722,18 @@ export const PRUEFER = {
     // En démo, le magasin ne tient pas de version (src/lib/storage.js:691 : `if(DEMO){…return;}`
     // avant `window.storage.set(key, json, version)`) : la collision du magasin ne se
     // produit qu'en mode équipe. Le banc le dit au lieu de le colorer.
-    return r("STALE VERSION/CAS", NS, s.text,
-      `la seconde écriture ${h2.ergebnis === "ok" ? "passe" : `est refusée sans collision (${h2.motif})`} : en MEM la version du magasin est inerte (storage.js:691), l'essai se juge à l'écran`, mesure);
+    // 05.11.2026 — LA VERSION SE MESURE AU BANC, SUR UN MAGASIN D'ÉQUIPE
+    //  SIMULÉ (teamspeicher.mjs). En démo la version est inerte : on ne
+    //  pouvait que se déclarer injouable. Désormais : l'autre onglet (la
+    //  seconde écriture, `b2` sous `zweiter`) écrit ENTRE la lecture et
+    //  l'écriture du premier ; le magasin de la maison, en mode équipe, doit
+    //  soit refuser en nommant la collision, soit rejouer sa mutation sur
+    //  l'état frais. Une écriture de l'autre onglet qui DISPARAÎT est la
+    //  perte que ce contrôle existe pour attraper.
+    const kas = await kasMessen(k, b2, zweiter);
+    await zustandSetzen(k.vor);
+    if (kas.ns) return r("STALE VERSION/CAS", NS, s.text, kas.ns, { ...mesure, kas: kas.mesure || null });
+    return r("STALE VERSION/CAS", kas.verdict, s.text, kas.motif, { ...mesure, kas: kas.mesure });
   },
 
   async "DOUBLE CLICK"(k) {
