@@ -1163,7 +1163,7 @@ function NachtragBearbeiten({ n, akteur, toast }) {
     <div className="kf-lt-akt no-print">
       <button className="btn-ghost sm" data-anker="projekte.nachtrag-aendern" onClick={() => {
         setF({ betreff: n.betreff || "", menge: n.menge ? String(n.menge) : "", einheit: n.einheit || "",
-          betrag: n.betrag != null ? String(n.betrag) : "",   // ZahlFeld : la valeur en forme JavaScript (« 7.5 ») begruendung: n.begruendung || "" });
+          betrag: n.betrag != null ? String(n.betrag) : "", begruendung: n.begruendung || "" });   // ZahlFeld : la valeur en forme JavaScript (« 7.5 »)
         setOffen(true);
       }}>✎ {tt("Bearbeiten")}</button>
     </div>);
