@@ -387,16 +387,18 @@ export const GENERISCHE_BASIS_TABELLEN = Object.freeze(["app_state"]);
  *    en mode `tables` avec schreib_zeile.plan_week, la semaine part par
  *    `plan_woche_schreiben_zeile`, et ne retombe sur `plan_woche_schreiben`
  *    que si la porte manque (PGRST202, 42883, 404). 22 gestes portent cette basis.
- *  · admin_accounts_invite → la fonction serveur admin-accounts :
- *    src/legacy/App.jsx:17796 et :18741 (`supabase.functions.invoke("admin-accounts", {body})`),
- *    action « invite » à :17817, :18754, :18866. Aucune rpc de ce nom n'est
- *    appelée dans src/. Le fil ne porte pas le corps : un « list » (lecture,
- *    leseAufrufe.js:45) sur la même fonction compterait aussi — dans le doute,
- *    sur la MÊME porte, l'écriture compte.
+ *  · PAS admin_accounts_invite → /functions/v1/admin-accounts (retiré, relecture
+ *    adverse de 82d8f7d0e) : l'invitation part bien par
+ *    `supabase.functions.invoke("admin-accounts", {body})` (App.jsx:17796,
+ *    :18741), mais la LISTE des comptes aussi (leseAufrufe.js:45, une
+ *    lecture), même méthode, même chemin. Le fil ne garde que méthode et
+ *    chemin (spielen.mjs, écouteur « request ») — y garder le corps y
+ *    mettrait des adresses : rien n'y distingue un invite d'un list. Un clic
+ *    qui ne fait qu'un list rendait FAIL « angenommen ». Sans preuve, le cas
+ *    reste NON CONCLUANT (geklickt-ohne-schreiben, BLOCKED).
  */
 export const BASIS_ALIASE = Object.freeze({
   plan_woche_schreiben: Object.freeze(["/rest/v1/rpc/plan_woche_schreiben_zeile"]),
-  admin_accounts_invite: Object.freeze(["/functions/v1/admin-accounts"]),
 });
 
 /**

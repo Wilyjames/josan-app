@@ -286,13 +286,16 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
     // une écriture ÉTRANGÈRE ne compte pas : pas de repli « toute écriture »
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/lohnsatz_schreiben" }], plan)).toBe(false);
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/plan_woche_schreiben_zeile_x" }], plan)).toBe(false);
-    // App.jsx:17796/:18741 : l'invitation part par supabase.functions.invoke("admin-accounts", {action:"invite"})
-    const inv = { eingabe: { basis: { art: "rpc", rpc: "admin_accounts_invite" } } };
-    expect(torGeschrieben([{ methode: "POST", pfad: "/functions/v1/admin-accounts" }], inv)).toBe(true);
-    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_eintraege_setzen" }], inv)).toBe(false);
     // la table ne nomme que des écritures appelées dans src/
     expect(BASIS_ALIASE.plan_woche_schreiben).toEqual(["/rest/v1/rpc/plan_woche_schreiben_zeile"]);
-    expect(BASIS_ALIASE.admin_accounts_invite).toEqual(["/functions/v1/admin-accounts"]);
+  });
+  it("verif4 (relecture de 82d8f7d0e) : POST /functions/v1/admin-accounts n'est PAS un invite prouvé — le « list » (leseAufrufe.js:45) part par le même chemin", () => {
+    // le fil ne porte que méthode et chemin (spielen.mjs, écouteur « request ») :
+    // rien n'y distingue { action: "invite" } de { action: "list" }.
+    const inv = { eingabe: { basis: { art: "rpc", rpc: "admin_accounts_invite" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/functions/v1/admin-accounts" }], inv)).toBe(false);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/admin_accounts_invite" }], inv)).toBe(true);
+    expect(BASIS_ALIASE.admin_accounts_invite).toBeUndefined();
   });
   it("relecture E2 : la basis GÉNÉRIQUE (app_state PATCH) ne cache pas une écriture interdite faite par rpc", () => {
     // 215/224 essais portent cette basis ; l'app écrit ses clés par rpc

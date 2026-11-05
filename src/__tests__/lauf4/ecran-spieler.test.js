@@ -862,6 +862,23 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(t.statut).not.toBe("FAIL");
   });
 
+  it("verif4 ③bis basis admin_accounts_invite, le clic ne fait qu'un « list » sur /functions/v1/admin-accounts : NON CONCLUANT, pas FAIL « angenommen »", async () => {
+    const g = REFUS({
+      id: "2026-11-26|statistiker|falscher-akteur|adminAccounts.invite#kontrolle", tor: "adminAccounts.invite",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: { basis: { art: "rpc", rpc: "admin_accounts_invite" } },
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    // leseAufrufe.js:45 : la liste des comptes est un POST sur la même fonction ; le fil n'en garde pas le corps
+    const list = (s2, page) => { page.context().__lauf4.schreibungen.push({ methode: "POST", pfad: "/functions/v1/admin-accounts" }); };
+    const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Konten", onClick: list }] } }) } });
+    const r = await b.spieler.geste(g);
+    await b.spieler.pool.alleSchliessen();
+    expect(r.verbot.ui.art).toBe("geklickt-ohne-schreiben");
+    expect(r.statut).not.toBe("FAIL");
+    expect(r.statut).toBe("BLOCKED");
+  });
+
   it("26.11 ⑤ la cloche : on OUVRE le panneau, et l'avis s'y lit « contenu dans » (rechte-entzug|anschlaege|projektmanager)", async () => {
     const glocke = () => neueSzene({ menue: ["statistik"], anker: {
       "schale-glocke": [{ tag: "div", text: "3", kinder: [{ anker: "schale-glocke-knopf", text: "🔔",
