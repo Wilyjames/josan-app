@@ -3192,7 +3192,9 @@ function hinweise(phrase) {
   // 05.11.2026 : « {typ:NOM} » et « {typ:NOM, au Papierkorb} » nomment un
   // Dokumenttyp par son NOM (le registre des types n'a pas d'autre clef
   // lisible) ; sans cet indice, la phrase prenait le dernier type de la liste.
-  const ty = phrase.match(/^\s*\{typ:\s*([^,}]{3,60})/i); if (ty && !h.name) h.name = ty[1].trim();
+  // Même forme pour une Kostenposition, nommée par sa `bezeichnung` :
+  // « {kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb} ».
+  const ty = phrase.match(/^\s*\{(?:typ|kosten):\s*([^,}]{3,80})/i); if (ty && !h.name) h.name = ty[1].trim();
   // 05.11.2026 : le DÉBUT nommé (« von 2026-12-15 », « commençant le
   // 2026-11-01 ») départage deux contrats d'une même maison.
   const v = phrase.match(/\b(?:von|commençant le|ab|débutant le)\s+(\d{4}-\d{2}-\d{2})\b/i); if (v) h.von = v[1];
@@ -3387,6 +3389,37 @@ function satzWaehlen(liste, phrase, feld = "id", karte = null) {
   return { ...choisi.satz, _sammlung: sous.nom, _hote: (choisi.wirt && choisi.wirt.name) || null };
 }
 
+/** 05.11.2026 — « {dokument:mNN/Typ[, archivé…|, créé par l'essai]} » : la
+ *  pièce de l'homme mNN dont le type porte ce nom, dans le magasin de la
+ *  porte (`uebersicht`, verwaltung/repository.js). Une phrase qui dit la
+ *  pièce archivée (« archivé », « entfernt », « Papierkorb ») la cherche parmi
+ *  les pièces retirées (`deletedAt`), sinon parmi les vivantes ; la dernière
+ *  posée gagne. Rend `undefined` quand la phrase n'a pas cette forme ou que la
+ *  porte ne tient pas ce magasin (le résolveur ordinaire reprend), `null`
+ *  quand aucune pièce ne répond (la phrase reste ouverte, nommée). */
+async function dokumentAusPhrase(ctx, phrase) {
+  const m = String(phrase || "").match(/^\s*\{dokument:\s*(m\d\d)\s*\/\s*([^,}]+?)\s*(?:,([^}]*))?\}\s*$/i);
+  if (!m) return undefined;
+  const o = ctx && ctx.tor && ctx.tor.objekt;
+  if (!o || typeof o.uebersicht !== "function") return undefined;
+  let S = null;
+  try { S = await o.uebersicht(); } catch { return undefined; }
+  if (!S || !Array.isArray(S.maDokumente) || !Array.isArray(S.dokumentTypen)) return undefined;
+  const typName = m[2].trim().toLowerCase();
+  const typen = [...S.dokumentTypen, ...(S.dokumentTypenPapierkorb || [])].filter((t) => t && String(t.name || "").trim().toLowerCase() === typName);
+  const ids = new Set(typen.map((t) => t.id));
+  const archiviert = /archiv|entfernt|papierkorb|retir/i.test(m[3] || "");
+  const kandidaten = S.maDokumente.filter((d) => d && String(d.mitarbeiterId || "").toLowerCase() === m[1].toLowerCase()
+    && ids.has(d.typId) && (archiviert ? !!d.deletedAt : !d.deletedAt));
+  // « remise au dossier » : la pièce que le retour vient de rendre (la plus
+  // récente `wiederhergestelltAm`), pas la dernière du tableau.
+  if (!archiviert && /remis|rendu|wiederhergestellt/i.test(m[3] || "")) {
+    const rendus = kandidaten.filter((d) => d.wiederhergestelltAm).sort((x, y) => String(x.wiederhergestelltAm).localeCompare(String(y.wiederhergestelltAm)));
+    return rendus.length ? rendus[rendus.length - 1] : null;
+  }
+  return kandidaten.length ? kandidaten[kandidaten.length - 1] : null;
+}
+
 /** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
  *  Rend { eingabe, aufgeloest[], offen[] } : `offen` nomme ce qui n'a pas pu
  *  se résoudre, et c'est au geste qu'il manque, pas au monde. */
@@ -3403,6 +3436,16 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
     // La carte des maisons ne se lit que si la phrase nomme une clef : une
     // lecture du parc par geste serait payée par tous pour servir 138 d'entre eux.
     if (!karteGelesen && /vt2609-uk-\d/i.test(phrase)) { karte = await hausKarte(); karteGelesen = true; }
+    // 05.11.2026 : une pièce de la Personalakte se nomme par son homme et
+    // son TYPE (« {dokument:m15/Aufenthaltstitel und Arbeitserlaubnis,
+    // archivé le 2026-11-26} ») ; la pièce porte `typId`, pas le nom du type.
+    const dok = await dokumentAusPhrase(ctx, phrase);
+    if (dok !== undefined) {
+      if (!dok) { offen.push({ feld: k, phrase }); continue; }
+      sortie[k] = dok.id;
+      aufgeloest.push({ feld: k, phrase, gewaehlt: dok.id, ausSammlung: "maDokumente" });
+      continue;
+    }
     const satz = liste && liste.length ? satzWaehlen(liste, phrase, k, karte) : null;
     const id = satz && (satz.id ?? satz.key ?? satz.sid);
     if (id == null) { offen.push({ feld: k, phrase }); continue; }
