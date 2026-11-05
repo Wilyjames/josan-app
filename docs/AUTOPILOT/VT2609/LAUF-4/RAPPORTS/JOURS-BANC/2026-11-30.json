@@ -11,9 +11,10 @@
   },
   "schirm": {
     "spielbar": 405,
-    "ausgeschlossen": 168,
-    "fehlerhaft": 172,
+    "ausgeschlossen": 165,
+    "fehlerhaft": 175,
     "ursachen": {
+      "lecteur sans konto": 3,
       "essai interdit sans ancre": 72,
       "aucune recette": 97,
       "basis fautif": 3,
@@ -23,19 +24,19 @@
   "gespielt": 679,
   "summe": {
     "PASS": 447,
-    "FAIL": 111,
-    "NICHT_SPIELBAR": 99,
+    "FAIL": 109,
+    "NICHT_SPIELBAR": 101,
     "MONDE": 20,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 63,
-    "gesten_ms": 121409,
-    "gesamt_ms": 121472
+    "aufbau_ms": 76,
+    "gesten_ms": 105554,
+    "gesamt_ms": 105630
   },
   "klassen": {
-    "FAIL": 111,
-    "NICHT_SPIELBAR": 99,
+    "FAIL": 109,
+    "NICHT_SPIELBAR": 101,
     "MONDE": 20,
     "FEHLER": 2
   },
@@ -241,21 +242,21 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 3 · OCR correct » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-30|mitarbeiter|kraftstoff-anfrage|nr18#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B05 · Anfrage 18 · Beleg inférieur → Lohnabzug » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-30|mitarbeiter|kraftstoff-anfrage|nr27#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 27 · Umweg » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-30|mitarbeiter|tausch-antworten|M07-M14#v3",
@@ -666,9 +667,9 @@
     {
       "id": "2026-11-30|einsatzleiter|funktion|kontrolle-vorbereiten-r4#v3",
       "tor": "dokumentAblage.nachfuehren",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+      "zitat": "Dokumentablage : le geste ne nomme ni l'Akte ni la Baustelle dont la chaîne se nachführt"
     },
     {
       "id": "2026-11-30|gf|funktion|chefin-einsatzfreigabe-zurueck#v3",
@@ -701,9 +702,9 @@
     {
       "id": "2026-11-30|einsatzleiter|kontrolle-vorbereiten|B01#v3",
       "tor": "dokumentAblage.nachfuehren",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+      "zitat": "Dokumentablage : le geste ne nomme pas le modèle (vorlage) que la porte exige"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
@@ -899,7 +900,7 @@
       "tor": "lohnRepository.konfigSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : weg_toleranz_gespeichert, zugriff_verweigert, verbrauch_schwelle_gespeichert, durchfuehrung_durchgefuehrt, verbrauch_einstellungen_gespeichert, status_gesetzt))"
+      "zitat": "relecture en échec : verlauf (474 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : weg_toleranz_gespeichert, zugriff_verweigert, verbrauch_schwelle_gespeichert, durchfuehrung_durchgefuehrt, verbrauch_einstellungen_gespeichert, status_gesetzt))"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M10-B02-0600#v3",
@@ -1473,7 +1474,7 @@
       "tor": "befundRepository.aufgabeTrennen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « befund_aufgabe_getrennt » (états vus : artikel_geloescht, zugriff_verweigert, datei_geloescht, zuordnung_periode_geloescht, fahrzeug_anfrage_gestellt, bestaetigung_aufgehoben))"
+      "zitat": "relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « befund_aufgabe_getrennt » (états vus : artikel_geloescht, zugriff_verweigert, datei_geloescht, zuordnung_periode_geloescht, fahrzeug_anfrage_gestellt, bestaetigung_aufgehoben))"
     },
     {
       "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundWiedereroeffnen#kontrolle",
@@ -1487,7 +1488,7 @@
       "tor": "befundRepository.befundWiedereroeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « befund_wiedereroeffnet » (états vus : zugriff_verweigert, artikel_geloescht, datei_geloescht, zuordnung_periode_geloescht, fahrzeug_anfrage_gestellt, bestaetigung_aufgehoben))"
+      "zitat": "relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « befund_wiedereroeffnet » (états vus : zugriff_verweigert, artikel_geloescht, datei_geloescht, zuordnung_periode_geloescht, fahrzeug_anfrage_gestellt, bestaetigung_aufgehoben))"
     },
     {
       "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
@@ -1508,7 +1509,7 @@
       "tor": "unterkunftVertragRepository.wiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (475 ligne(s) au journal, aucune ne porte « vertrag_wieder_geoeffnet » (états vus : zugriff_verweigert, unterkunft_entscheidung_zurueckgenommen, kosten_zuordnungen_zurueckgesetzt, kosten_zuordnung, befund_zurueckgenommen, artikel_geloescht)) ; glocke (19 ligne(s) au cloche, aucune ne porte « unterkunft_vertrag_wieder_geoeffnet » (états vus : gelesen, ungelesen)) ; glocke (41 ligne(s) au cloche, aucune ne porte « unterkunft_vertrag_wieder_geoeffnet » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (477 ligne(s) au journal, aucune ne porte « vertrag_wieder_geoeffnet » (états vus : zugriff_verweigert, unterkunft_entscheidung_zurueckgenommen, kosten_zuordnungen_zurueckgesetzt, kosten_zuordnung, befund_zurueckgenommen, artikel_geloescht)) ; glocke (19 ligne(s) au cloche, aucune ne porte « unterkunft_vertrag_wieder_geoeffnet » (états vus : gelesen, ungelesen)) ; glocke (41 ligne(s) au cloche, aucune ne porte « unterkunft_vertrag_wieder_geoeffnet » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-grund|unterkunftZahlungRepository.korrigieren#kontrolle",
@@ -1697,12 +1698,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 107,
+    "A": 108,
     "B": 0,
     "C": 0,
-    "K": 4,
+    "K": 1,
     "I": 2,
     "M": 20,
-    "OFFEN": 612
+    "OFFEN": 614
   }
 }

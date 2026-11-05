@@ -10,10 +10,11 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 331,
-    "ausgeschlossen": 138,
-    "fehlerhaft": 89,
+    "spielbar": 353,
+    "ausgeschlossen": 112,
+    "fehlerhaft": 93,
     "ursachen": {
+      "lecteur sans konto": 4,
       "aucune recette": 59,
       "essai interdit sans ancre": 16,
       "basis fautif": 11,
@@ -24,19 +25,19 @@
   },
   "gespielt": 506,
   "summe": {
-    "PASS": 305,
+    "PASS": 306,
     "NICHT_SPIELBAR": 73,
-    "FAIL": 97,
+    "FAIL": 96,
     "MONDE": 31
   },
   "dauer": {
-    "aufbau_ms": 39,
-    "gesten_ms": 41221,
-    "gesamt_ms": 41261
+    "aufbau_ms": 31,
+    "gesten_ms": 54247,
+    "gesamt_ms": 54278
   },
   "klassen": {
     "NICHT_SPIELBAR": 73,
-    "FAIL": 97,
+    "FAIL": 96,
     "MONDE": 31
   },
   "ecarts": [
@@ -87,28 +88,28 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 4 · Beleg multiple » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr6#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 6 · Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr14#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B04 · Anfrage 14 · Beleg perdu puis nachgereicht, inférieur → Lohnabzug » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr25#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 25 · Beleg inférieur → Lohnabzug » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-27|mitarbeiter|tausch-beantragen|M07-M14#v3",
@@ -857,7 +858,7 @@
       "tor": "backup.backupWiederherstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur der Administrator (Master) darf das."
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ungültige Datei (kein JSON-Objekt)."
     },
     {
       "id": "2026-11-27|master|veraltet|backup.backupWiederherstellen#kontrolle",
@@ -1364,13 +1365,6 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id d'une Belegung fällig dans vt2609-uk-01>"
     },
     {
-      "id": "2026-11-27|verwaltung|ohne-r2|verwaltungRepository.urlaubSpeichern#kontrolle",
-      "tor": "verwaltungRepository.urlaubSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.urlaubSpeichern ne remet pas ce que l'écran relit : urlaubverw (wert 30 → 28))"
-    },
-    {
       "id": "2026-11-27|lnb|ohne-r0|lnManagementRepository.tankbelegDateiLoeschen#kontrolle",
       "tor": "lnManagementRepository.tankbelegDateiLoeschen",
       "verdict": "FAIL",
@@ -1480,12 +1474,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 92,
+    "A": 96,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 0,
     "I": 0,
     "M": 31,
-    "OFFEN": 430
+    "OFFEN": 431
   }
 }

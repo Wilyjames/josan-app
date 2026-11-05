@@ -25,20 +25,20 @@
   },
   "gespielt": 954,
   "summe": {
-    "PASS": 573,
+    "PASS": 576,
     "NICHT_SPIELBAR": 151,
-    "FAIL": 203,
+    "FAIL": 200,
     "MONDE": 25,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 116,
-    "gesten_ms": 55356,
-    "gesamt_ms": 55472
+    "aufbau_ms": 107,
+    "gesten_ms": 69864,
+    "gesamt_ms": 69971
   },
   "klassen": {
     "NICHT_SPIELBAR": 151,
-    "FAIL": 203,
+    "FAIL": 200,
     "MONDE": 25,
     "FEHLER": 2
   },
@@ -216,49 +216,49 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 1 · Beleg inférieur, dette → Lohnabzug » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr5#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 5 · exact » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr8#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 8 · FG » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr9#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B03 · Anfrage 9 · exact » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr13#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B04 · Anfrage 13 · exact » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr17#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B05 · Anfrage 17 · exact » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr20#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B06 · Anfrage 20 · exact » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung",
@@ -867,7 +867,7 @@
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "relecture en échec : verlauf (461 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen » (états vus : zugriff_verweigert, durchfuehrung_durchgefuehrt, schicht_bestaetigt, checkin_gebucht, notenvorschlag_erstellt, antrag_gestellt))"
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzVerlassen#kontrolle",
@@ -952,13 +952,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
-    },
-    {
-      "id": "2026-11-26|lohn|passage|lohnExportRepository.hinterlegen#kontrolle",
-      "tor": "lohnExportRepository.hinterlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:lohnexporte.items : [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e → [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e)"
     },
     {
       "id": "2026-11-26|teamleiter|ohne-grund|durchfuehrungRepository.setzen#kontrolle",
@@ -1539,7 +1532,7 @@
       "tor": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « dokumenttypen_dubletten_zusammengefuehrt » (états vus : dokument_erfasst, zugriff_verweigert, dokument_geprueft, dokument_unklar, tag_gesetzt, wirtschaftregeln_geaendert))"
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
@@ -1925,13 +1918,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : verlauf (477 ligne(s) au journal, aucune ne porte « anfrage_tuev_abgelehnt » (états vus : ziel_geloescht, bericht_geloescht, zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen)) ; glocke (2 ligne(s) au cloche, aucune ne porte « fahrzeug_tuev » (états vus : gelesen))"
-    },
-    {
-      "id": "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle",
-      "tor": "lnDossierRepository.phaseZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-11-26|lohn|passage|azkEinstellungenRepository.zuruecknehmen#kontrolle",
@@ -2424,13 +2410,6 @@
       "zitat": "aucune demande « undefined » de Jonas Weber"
     },
     {
-      "id": "2026-11-26|verwaltung|ohne-r2|bestaetigungNamenRepository.umhaengen#kontrolle",
-      "tor": "bestaetigungNamenRepository.umhaengen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (bestaetigungNamenRepository.umhaengen ne remet pas l'état d'avant : state:conf2.23.11-29.11.26_camille perrin-roth : absent → {\"schichten\":{}})"
-    },
-    {
       "id": "2026-11-26|mitarbeiter|ohne-r2|chatRepository.nachrichtBearbeiten#kontrolle",
       "tor": "chatRepository.nachrichtBearbeiten",
       "verdict": "NICHT_SPIELBAR",
@@ -2743,12 +2722,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 191,
+    "A": 200,
     "B": 0,
     "C": 0,
-    "K": 12,
+    "K": 0,
     "I": 2,
     "M": 25,
-    "OFFEN": 807
+    "OFFEN": 810
   }
 }

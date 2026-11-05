@@ -14,27 +14,28 @@
     "ausgeschlossen": 9,
     "fehlerhaft": 81,
     "ursachen": {
-      "essai interdit sans ancre": 73,
+      "essai interdit sans ancre": 72,
       "aucune recette": 7,
+      "autre": 1,
       "basis fautif": 1,
       "WRONG ACTOR sans basis": 1
     }
   },
   "gespielt": 497,
   "summe": {
-    "PASS": 274,
-    "FAIL": 124,
+    "PASS": 280,
+    "FAIL": 118,
     "MONDE": 13,
     "NICHT_SPIELBAR": 83,
     "FEHLER": 3
   },
   "dauer": {
-    "aufbau_ms": 84,
-    "gesten_ms": 264499,
-    "gesamt_ms": 264583
+    "aufbau_ms": 67,
+    "gesten_ms": 277575,
+    "gesamt_ms": 277642
   },
   "klassen": {
-    "FAIL": 124,
+    "FAIL": 118,
     "MONDE": 13,
     "NICHT_SPIELBAR": 83,
     "FEHLER": 3
@@ -279,46 +280,11 @@
       "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (15 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « wartet auf Klärung »)"
     },
     {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M05#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M11#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M13#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M01#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
       "id": "2026-12-03|lohn|lohnsatz-gueltig-ab|M03#v3",
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|fg-antworten|M07#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-03|mitarbeiter|fg-antworten|M15#v3",
@@ -382,13 +348,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "Chat : « undefined » ne nomme ni le fil de groupe ni un privé"
-    },
-    {
-      "id": "2026-12-03|lohn|t8-3-lohnmonat-schliessen|2026-11#v3",
-      "tor": "abschlussRepository.schliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-dldzjbx : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-scylsxu : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-03|lohn|t8-4-bueromonat-schliessen|2026-11#v3",
@@ -1592,7 +1551,7 @@
       "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « nichtkonformitaet » (états vus : ungelesen))"
     },
     {
       "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -1608,12 +1567,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 117,
+    "A": 118,
     "B": 0,
     "C": 0,
-    "K": 7,
+    "K": 0,
     "I": 3,
     "M": 13,
-    "OFFEN": 357
+    "OFFEN": 363
   }
 }

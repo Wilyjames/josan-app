@@ -11,9 +11,10 @@
   },
   "schirm": {
     "spielbar": 146,
-    "ausgeschlossen": 64,
-    "fehlerhaft": 17,
+    "ausgeschlossen": 63,
+    "fehlerhaft": 18,
     "ursachen": {
+      "lecteur sans konto": 1,
       "aucune recette": 13,
       "basis fautif": 1,
       "WRONG ACTOR sans basis": 1,
@@ -29,9 +30,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 87,
-    "gesten_ms": 32681,
-    "gesamt_ms": 32768
+    "aufbau_ms": 73,
+    "gesten_ms": 38158,
+    "gesamt_ms": 38231
   },
   "klassen": {
     "NICHT_SPIELBAR": 43,
@@ -129,21 +130,21 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 7 · OCR erroné, montant saisi prioritaire » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr11#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B03 · Anfrage 11 · Beleg supérieur puis Betrag corrigé » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr26#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 26 · exact » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-12-01|mitarbeiter|krank-und-checkin|M05#v3",
@@ -269,7 +270,7 @@
       "tor": "verwaltungRepository.dokumentAblaufMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 832 → 826 avis)"
+      "zitat": "relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)"
     },
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
@@ -871,10 +872,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 54,
+    "A": 58,
     "B": 0,
     "C": 0,
-    "K": 4,
+    "K": 0,
     "I": 1,
     "M": 12,
     "OFFEN": 156

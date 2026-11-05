@@ -20,18 +20,18 @@
   },
   "gespielt": 194,
   "summe": {
-    "PASS": 98,
-    "FAIL": 54,
+    "PASS": 99,
+    "FAIL": 53,
     "NICHT_SPIELBAR": 26,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 84,
-    "gesten_ms": 29070,
-    "gesamt_ms": 29155
+    "aufbau_ms": 64,
+    "gesten_ms": 33934,
+    "gesamt_ms": 33998
   },
   "klassen": {
-    "FAIL": 54,
+    "FAIL": 53,
     "NICHT_SPIELBAR": 26,
     "MONDE": 16
   },
@@ -153,7 +153,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 28 · adresse invalide → refus » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
@@ -371,13 +371,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "Unterkunft : le geste ne nomme pas « von », que la porte exige"
-    },
-    {
-      "id": "2026-12-02|unterkunft|auszug|U03#v3",
-      "tor": "unterkunftRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
@@ -741,12 +734,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 52,
+    "A": 53,
     "B": 0,
     "C": 0,
-    "K": 2,
+    "K": 0,
     "I": 0,
     "M": 16,
-    "OFFEN": 136
+    "OFFEN": 137
   }
 }
