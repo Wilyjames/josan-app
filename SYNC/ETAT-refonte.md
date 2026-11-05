@@ -1,6 +1,10 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **DÉCISIONS (Wilfrid, 2026-11-05 ~17:45 UTC : « 1 et 2, tu tranches selon ta proposition »)** :
+> 1. Noms de groupe du menu en capitales (« PERSONAL & KOSTEN ») : texte NON modifié (c'est aussi la clé tt() des traductions et ce que lisent tutoriel et recettes).
+> 2. Tailles : échelle de la maison var(--fs-*) au palier le plus proche (écart ≤ 0,5 px, banc design.schrift-einheitlich intact) ; px exacts seulement là où l'écart dépasse 0,5 px (titre d'en-tête 18 px, fil d'Ariane 14 px, déjà admis). Vaut pour tous les domaines, Lohn/LN/Personal/Verwaltung/QM compris (remplace le « 1 » donné à serene).
+
 > **QUESTION AU COORDINATEUR (2026-11-05 17:35 UTC), de la part de Wilfrid : « est-ce que les ancres sont justes ? par rapport aux ancres il y avait un problème, demande au coordinateur ».**
 > Quel est ce problème d'ancres, exactement (quelles ancres, quel écran, quelle branche, qui l'a vu) ? Je ne lance AUCUN nouveau domaine avant ta réponse ici.
 > Ce que j'ai vérifié sur ma tête **refonte/k3-coque @ 1fa45b5a4** (= 4fcff129a train 17 + coque + basis, dispo, lohn-ln, koordination, controlling, Personal ×7 et Verwaltung 0da0cce40 de serene) :
