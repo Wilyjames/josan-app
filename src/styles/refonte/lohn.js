@@ -13,7 +13,7 @@
 // l'impression garde son papier blanc.
 
 const R61 = 'div:has(> [data-anker="lohn-zustaendig-loehne"])';
-const PORTEES = [".rf-lohn-monat"];
+const PORTEES = [".rf-lohn-monat", '[data-anker="lohnauto"]'];
 
 // Préfixe chaque sélecteur de la liste par la portée, en clair ET sous [data-theme=dark]
 // (les couches sombres de styles.js portent [data-theme=dark] : la variante préfixée les dépasse).
@@ -100,6 +100,22 @@ ${k("tr.lm-det td")}{background:var(--grund)}
 `;
 };
 
+// — 59 · Lohn-Automatik : le Prüfassistent (chiffres = .kpi v32, causes = lignes .drow) —
+const auto = (() => {
+  const k = (sel) => pre('[data-anker="lohnauto"]', sel);
+  return `
+${k(".lohn-pruef .kf-zahl")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:14px 16px;box-shadow:none}
+${k(".lohn-pruef .kf-zahl b")}{font-size:22px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--tinte)}
+${k(".lohn-pruef .kf-zahl b.red")}{color:var(--st-gefahr)}
+${k(".lohn-pruef .kf-zahl b.green")}{color:var(--st-ok)}
+${k(".lohn-pruef .kf-zahl small")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+${k(".lohn-pruef .kf-item")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;box-shadow:none}
+${k(".lohn-pruef .kf-item.orange")}{background:var(--akzent-weich)}
+${k(".lohn-pruef .kf-item.rot")}{background:var(--st-gefahr-fl)}
+${k(".lohn-pruef .kf-item-t")}{font-weight:650;color:var(--tinte)}
+`;
+})();
+
 // — le bandeau 🔒 « Beträge … » posé AU-DESSUS des quatre écrans (hors racine) : une mention discrète —
 const hinweis = `
 [data-anker="lohn.betrag_hinweis"],[data-theme=dark] [data-anker="lohn.betrag_hinweis"]{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:12.5px}
@@ -107,5 +123,5 @@ const hinweis = `
 
 export const REFONTE_LOHN_CSS = `
 @media screen{
-${PORTEES.map(bloc).join("")}${hinweis}}
+${PORTEES.map(bloc).join("")}${auto}${hinweis}}
 `;
