@@ -9,7 +9,7 @@
 import { BACKUP_KEYS } from "../../lib/backup.js";
 import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "../../lib/geraete-schluessel.js";
 import { MERK_KEY } from "../../lib/navigation/merkliste.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt } from "../../lib/weekEinsaetzeCache.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; const SCHICHTEN_MERK = new WeakMap();   // 05.11.2026 · PERF Diagnose : l'auto-contrôle se recalcule à CHAQUE source arrivée (≈ 10 fois à l'ouverture) — les Schichten de toutes les semaines ne se déplient qu'une fois par plan
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 
@@ -162,11 +162,11 @@ export function diagnoseDaten(q = {}) {
 
   // les Schichten de toutes les semaines chargées : doublons et
   // contradictions se voient dans le temps, pas dans une seule semaine.
-  if (q.weeks) {
-    const schichten = [];
+  if (q.weeks) { const merk = Array.isArray(q.weeks) ? SCHICHTEN_MERK.get(q.weeks) : null, stand = einsatzWeltStand();   // même plan (mêmes objets semaine), même monde → même liste ; une copie par appel
+    const schichten = []; if (merk && merk.stand === stand && merk.wochen.length === q.weeks.length && merk.wochen.every((w, i) => w === q.weeks[i])) { daten.schichten = merk.schichten.map((s) => ({ ...s })); } else {
     for (const w of q.weeks || []) {
       if (!w || !w.monday) continue;
-      for (const e of weekEinsaetze(w) || []) {
+      for (const e of weekEinsaetzeGemerkt(w) || []) {
         if (!e || !clean(e.name)) continue;
         // weekEinsaetze rend l'INDICE du jour ; la date se calcule depuis
         // le lundi de la semaine — sans elle, deux semaines différentes
@@ -176,7 +176,7 @@ export function diagnoseDaten(q = {}) {
           von: e.von || "", bis: e.bis || "", baustelle: e.baustelle || "" });
       }
     }
-    daten.schichten = schichten;
+    daten.schichten = schichten; if (Array.isArray(q.weeks)) SCHICHTEN_MERK.set(q.weeks, { stand, wochen: [...q.weeks], schichten: schichten.map((s) => ({ ...s })) }); }
   }
 
   if (q.meldungen) {
