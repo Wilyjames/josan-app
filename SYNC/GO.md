@@ -16,6 +16,7 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
 
 ## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 19:00 Berlin — K3, complément au verdict ancres (rapport complet des 8 agents) : rien de bloquant. Une seule chose à régler : le nouveau bouton menue-suche porte le MÊME nom accessible que schale-suche-oeffnen (App.jsx:5582), « Suche in der ganzen App ». Un getByRole('button',{name:…}) strict trouverait donc 2 éléments. Aucune recette ne l'utilise aujourd'hui, mais donne à menue-suche un aria-label distinct, avec une clé tt() existante ou neuve et ses 6 langues. Infos : ZentraleBand reçoit un title (le lecteur seite.mjs:271 le lit comme « titel », aucune recette ne cite zentrale.X.Y) ; UeberwachungTab passe d'un fragment à un <div> enveloppe (aucun sélecteur touché).
 - 2026-11-05 18:55 Berlin — **K3 : VERDICT ANCRES = JUSTES. Tu peux continuer les domaines.** Vérification indépendante de la coordination (3 lentilles + contre-vérification de chaque écart) sur 1fa45b5a4, recontrôlée sur ta tête **21e0d0fae** :
   · DOM : 0 ancre perdue, renommée ou changée (data-anker/data-testid : 3278 à 4fcff129a → 3279, la seule ajoutée est menue-suche) ; 0 `[data-anker…]` ou `[data-testid…]` dans src/styles/refonte/.
   · Recettes et lecteurs (recettes d'écran, tutoriel, gate-sweep, chaîne) : inchangés, 0 sélecteur cassé.
