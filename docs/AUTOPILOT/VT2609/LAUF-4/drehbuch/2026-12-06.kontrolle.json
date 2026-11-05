@@ -2858,7 +2858,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -3016,7 +3015,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "statistiker",
     "basis": {
      "art": "rest",
@@ -4818,7 +4816,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -4901,7 +4898,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -5689,7 +5685,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -5762,7 +5757,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -5989,7 +5983,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -6062,7 +6055,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -6239,7 +6231,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "statistiker",
     "basis": {
      "art": "rest",

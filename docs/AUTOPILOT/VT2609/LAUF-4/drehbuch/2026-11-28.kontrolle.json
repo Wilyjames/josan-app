@@ -2348,7 +2348,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:241"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:247"
      },
      {
       "was": "état final",
@@ -2372,7 +2372,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:241"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:247"
      },
      "endzustand": "la porte relit le registre après la collision et y ajoute la seconde fiche : les deux fiches sont présentes, rien de perdu"
     }
@@ -2681,7 +2681,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:320"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:326"
      },
      {
       "was": "état final",
@@ -2705,7 +2705,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:320"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:326"
      },
      "endzustand": "le lot est rejoué sur le registre frais relu après la collision : les deux fiches sont présentes, rien de perdu"
     }
@@ -2990,7 +2990,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:525"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:531"
      },
      {
       "was": "état final",
@@ -3014,7 +3014,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:525"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:531"
      },
      "endzustand": "le lot est rejoué sur les Zeiger frais relus après la collision : les deux Zeiger sont présents, rien de perdu"
     }
@@ -4940,6 +4940,7 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}",
     "ja": false,
     "akteur": "Bettina Rau",
+    "schichtStatus": null,
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle"
     }
@@ -6108,7 +6109,6 @@
     "titel": "Fahrzeugschein AB-VT 2608",
     "dateiId": "file-lauf4-fz08-schein",
     "dateiName": "fahrzeugschein-AB-VT-2608.pdf",
-    "wer": "Fuhrpark-Manager",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6264,7 +6264,6 @@
     "titel": "Fahrzeugschein AB-VT 2608",
     "dateiId": "file-lauf4-fz08-schein",
     "dateiName": "fahrzeugschein-AB-VT-2608.pdf",
-    "wer": "Fuhrpark-Manager",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6356,7 +6355,6 @@
     "titel": "Versicherungsschein AB-VT 2608",
     "dateiId": "file-lauf4-fz08-vers",
     "dateiName": "versicherung-AB-VT-2608.pdf",
-    "wer": "Fuhrpark-Manager",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
     }
@@ -7080,7 +7078,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1400"
+      "clefQuelle": "src/modules/koordination/repository.js:1407"
      },
      {
       "was": "état final",
@@ -7117,7 +7115,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1400"
+      "clefQuelle": "src/modules/koordination/repository.js:1407"
      },
      "endzustand": "le rapport est archivé une seule fois, avec la main et la date de la première écriture (chefin) ; la seconde, rejouée sur l'état frais, voit le rapport déjà archivé et le rend sans écrire : une ligne de Verlauf"
     }
@@ -7506,7 +7504,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1740"
+      "clefQuelle": "src/modules/koordination/repository.js:1747"
      },
      {
       "was": "état final",
@@ -7545,7 +7543,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1740"
+      "clefQuelle": "src/modules/koordination/repository.js:1747"
      },
      "endzustand": "le fait est clos une seule fois, avec la main et le motif du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
     }
@@ -7927,7 +7925,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1806"
+      "clefQuelle": "src/modules/koordination/repository.js:1813"
      },
      {
       "was": "état final",
@@ -7964,7 +7962,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1806"
+      "clefQuelle": "src/modules/koordination/repository.js:1813"
      },
      "endzustand": "les deux reports (bis 01.12 et bis 02.12) sont au registre sous deux lfd distincts : la seconde écriture, rejouée sur l'état frais, s'ajoute après la première ; deux lignes de Verlauf, deux cloches ; rien de perdu"
     }
@@ -8335,7 +8333,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:489"
+      "clefQuelle": "src/modules/koordination/repository.js:496"
      },
      {
       "was": "état final",
@@ -8372,7 +8370,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:489"
+      "clefQuelle": "src/modules/koordination/repository.js:496"
      },
      "endzustand": "la seconde écriture (« In Arbeit » lu sur l'état périmé offen) est rejouée sur l'état frais erledigt : statusVerlauf porte offen→erledigt puis erledigt→in_arbeit ; statut final in_arbeit, erledigtAm null, cloche de Rückmeldung retirée chez le Teamleiter (l.505) ; le dernier écrit l'emporte, aucune ligne perdue"
     }
@@ -11555,7 +11553,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1574"
+      "clefQuelle": "src/lib/dokument/ablage.js:1581"
      },
      {
       "was": "état final",
@@ -11594,7 +11592,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1574"
+      "clefQuelle": "src/lib/dokument/ablage.js:1581"
      },
      "endzustand": "une seule décision angenommen, celle du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la décision déjà inscrite et ne l'écrit pas"
     }
@@ -11807,7 +11805,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1507"
+     "quelle": "src/lib/dokument/ablage.js:1514"
     }
    },
    "erwartet": {
@@ -11908,7 +11906,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1507"
+      "clefQuelle": "src/lib/dokument/ablage.js:1514"
      },
      {
       "was": "état final",
@@ -11945,7 +11943,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1507"
+      "clefQuelle": "src/lib/dokument/ablage.js:1514"
      },
      "endzustand": "deux Papier-LN sont au magasin, un par scan : la seconde écriture, rejouée sur la liste fraîche, ajoute sa fiche à côté de la première, rien n'est perdu"
     }
@@ -12339,7 +12337,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1409"
+      "clefQuelle": "src/lib/dokument/ablage.js:1416"
      },
      {
       "was": "état final",
@@ -12378,7 +12376,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1409"
+      "clefQuelle": "src/lib/dokument/ablage.js:1416"
      },
      "endzustand": "le LN reste rangé sous B01, comme l'a écrit le premier onglet ; la seconde écriture, rejouée sur l'état frais, voit que la révision lue n'est plus la sienne et refuse en nommant la révision trouvée, il faut relire"
     }
@@ -32884,7 +32882,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:277"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:283"
      },
      {
       "was": "état final",
@@ -32908,7 +32906,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:277"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:283"
      },
      "endzustand": "la porte relit le registre après la collision et en retire la seconde fiche : les deux fiches sont retirées, la première n'est pas rétablie"
     }
@@ -35152,7 +35150,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1686"
+      "clefQuelle": "src/modules/koordination/repository.js:1693"
      },
      {
       "was": "état final",
@@ -35188,7 +35186,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1686"
+      "clefQuelle": "src/modules/koordination/repository.js:1693"
      },
      "endzustand": "le rapport est supprimé une seule fois (motif du premier clic, titre et Abteilung au Verlauf) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus le rapport et ne laisse que la ligne {unbekannt: true}"
     }
@@ -35570,7 +35568,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1428"
+      "clefQuelle": "src/modules/koordination/repository.js:1435"
      },
      {
       "was": "état final",
@@ -35607,7 +35605,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1428"
+      "clefQuelle": "src/modules/koordination/repository.js:1435"
      },
      "endzustand": "le rapport est dans les listes courantes ; la seconde écriture, rejouée sur l'état frais (déjà restauré), repasse et remplace wiederhergestelltAm et wiederhergestelltGrund par les siens ; deux lignes de Verlauf, rien de perdu"
     }
@@ -35673,7 +35671,14 @@
     "motif": "Ohne Grund wird nichts abgelehnt",
     "quelle": "src/modules/koordination/repository.js:1825"
    },
-   "lesen": [],
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
    "kontrollen": [
     "MISSING REASON"
    ],
@@ -35697,10 +35702,13 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
-   "text": "Tim Reuter tente koordinationRepository.entscheidungAblehnen sans motif : refus (un refus motivé d'un fait de la file au registre entscheidungAufschuebe (art abgelehnt, sans date ni empreinte) : il ne ferme rien, le fait reste dans la file et le refus répété se compte)"
+   "text": "Tim Reuter tente koordinationRepository.entscheidungAblehnen sans motif : refus (un refus motivé d'un fait de la file au registre entscheidungAufschuebe (art abgelehnt, sans date ni empreinte) : il ne ferme rien, le fait reste dans la file et le refus répété se compte)",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   }
   },
   {
    "id": "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle",
@@ -35746,6 +35754,12 @@
     ]
    },
    "lesen": [
+    {
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -35829,10 +35843,13 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
    "text": "Tim Reuter : un refus motivé d'un fait de la file au registre entscheidungAufschuebe (art abgelehnt, sans date ni empreinte) : il ne ferme rien, le fait reste dans la file et le refus répété se compte (koordinationRepository.entscheidungAblehnen), passage du geste",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   },
    "nach": [
     "2026-11-28|material|ohne-grund|koordinationRepository.entscheidungAblehnen#kontrolle"
    ]
@@ -35872,7 +35889,14 @@
     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
     "quelle": null
    },
-   "lesen": [],
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -35899,10 +35923,13 @@
     "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le corps de la porte ne compare aucun profil et aucun écran ne l'appelle : tout profil de bureau qui l'atteint par le hook écrit son refus"
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente koordinationRepository.entscheidungAblehnen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   },
    "nach": [
     "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle"
    ],
@@ -35947,7 +35974,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1858"
+      "clefQuelle": "src/modules/koordination/repository.js:1865"
      },
      {
       "was": "état final",
@@ -35955,7 +35982,20 @@
      }
     ]
    },
-   "lesen": [],
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -35971,7 +36011,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1858"
+      "clefQuelle": "src/modules/koordination/repository.js:1865"
      },
      "endzustand": "les deux refus sont au registre sous deux lfd distincts (la seconde écriture, rejouée sur l'état frais, s'ajoute après la première) ; le fait reste ouvert dans la file ; deux lignes de Verlauf avec bleibtOffen, deux cloches"
     }
@@ -35984,10 +36024,13 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit koordinationRepository.entscheidungAblehnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   },
    "nach": [
     "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle"
    ]
@@ -36345,7 +36388,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1889"
+      "clefQuelle": "src/modules/koordination/repository.js:1896"
      },
      {
       "was": "état final",
@@ -36382,7 +36425,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1889"
+      "clefQuelle": "src/modules/koordination/repository.js:1896"
      },
      "endzustand": "le report est retiré une seule fois, avec le motif et la main du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
     }
@@ -36770,7 +36813,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1915"
+      "clefQuelle": "src/modules/koordination/repository.js:1922"
      },
      {
       "was": "état final",
@@ -36809,7 +36852,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1915"
+      "clefQuelle": "src/modules/koordination/repository.js:1922"
      },
      "endzustand": "le fait est rouvert une seule fois (motif et main du premier au Verlauf, avec le motif de la clôture d'hier) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la décision et est refusée"
     }
@@ -37029,7 +37072,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:673"
+      "clefQuelle": "src/modules/koordination/repository.js:680"
      },
      {
       "was": "état final",
@@ -37068,7 +37111,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:673"
+      "clefQuelle": "src/modules/koordination/repository.js:680"
      },
      "endzustand": "l'acceptation est retirée une seule fois (par la GF, motif du premier) ; la seconde écriture, rejouée sur l'état frais, voit l'organisation déjà vorgeschlagen et est refusée"
     }
@@ -37462,7 +37505,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:729"
+      "clefQuelle": "src/modules/koordination/repository.js:736"
      },
      {
       "was": "état final",
@@ -37501,7 +37544,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:729"
+      "clefQuelle": "src/modules/koordination/repository.js:736"
      },
      "endzustand": "la Prüfung est levée une seule fois (par la GF, avec son motif, archivée dans pruefungVerlauf) ; la seconde écriture, rejouée sur l'état frais, voit la tâche déjà erledigt et est refusée"
     }
@@ -47559,18 +47602,7 @@
    "text": "RÜCKWEG (R2) de dokumentregisterZeigerRepository.zeigerSetzenViele : R2 : poser les Zeiger du lot puis clore l'un d'eux par zeigerSchliessen (le semis ne remplace rien) et relire : le Zeiger est clos avec son motif",
    "nach": [
     "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
-     "eingabe": {
-      "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-      "von": "Wilfrid Nya",
-      "jetzt": "2026-11-28T09:40:00.000Z",
-      "grund": "LAUF 4, essai R2 : semis annulé"
-     }
-    }
-   }
+   ]
   },
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
@@ -47954,7 +47986,8 @@
      "eingabe": {
       "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}",
       "ja": false,
-      "akteur": "Nils Broder"
+      "akteur": "Nils Broder",
+      "schichtStatus": null
      }
     }
    }
@@ -48061,7 +48094,6 @@
     "titel": "Fahrzeugschein AB-VT 2608",
     "dateiId": "file-lauf4-fz08-schein",
     "dateiName": "fahrzeugschein-AB-VT-2608.pdf",
-    "wer": "Fuhrpark-Manager",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -50190,7 +50222,7 @@
      "tor": "unterkunftRepository.freigeben",
      "eingabe": {
       "id": "vt2609-uk-02",
-      "belegungId": "<id de la Belegung de m05 posée>",
+      "belegungId": "<id de la Belegung de m05 posée dans vt2609-uk-02>",
       "bis": "2026-11-30",
       "akteur": "Rita Falk"
      }
@@ -50586,7 +50618,14 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [],
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -50610,10 +50649,13 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
    "text": "RÜCKWEG (R0) de koordinationRepository.entscheidungAblehnen : le refus posé se retire par entscheidungAufschubZuruecknehmen, que la façade nomme son chemin de retour : la ligne abgelehnt reste au registre marquée zurueckgezogen avec son motif et sa main, le Kompass ne la compte plus ; l'eingabe porte le lfd rendu par le refus",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   },
    "nach": [
     "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle"
    ],

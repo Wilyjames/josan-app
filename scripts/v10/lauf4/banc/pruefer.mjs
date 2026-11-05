@@ -305,6 +305,9 @@ const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "ae
 const monatDes = (k) => {
   const e = k.geste.eingabe || {};
   if (e.datum) return String(e.datum).slice(0, 7);
+  // le jour de l'acte sous `tag` (Zeitbefund : « tag: 2026-11-26 ») — la forme
+  // ISO seulement ; un `tag` de semaine (« 23.11-29.11.26 ») n'est pas un jour
+  if (/^\d{4}-\d{2}-\d{2}/.test(String(e.tag || ""))) return String(e.tag).slice(0, 7);
   if (/^\d{4}-\d{2}$/.test(String(e.monat || ""))) return e.monat;
   const ausKey = typeof e.key === "string" ? lnMonatAusKey(e.key) : null;
   return ausKey || String(k.tag).slice(0, 7);
@@ -705,6 +708,10 @@ export const PRUEFER = {
   async IDEMPOTENCE(k) {
     const s = standVon(k, "IDEMPOTENCE");
     if (k.haupt.ergebnis !== "ok") return r("IDEMPOTENCE", NS, s.text, "le geste est refusé : rien à rejouer");
+    // 05.11.2026 — une porte qui VERSIONNE par dessein (D3/D5 au DOUBLE CLICK) :
+    // un rejeu est une seconde sortie réelle, pas un doublon.
+    const dcI = standVon(k, "DOUBLE CLICK");
+    if (["D3", "D5"].includes(dcI.code)) return r("IDEMPOTENCE", NS, s.text, `code ${dcI.code} (DOUBLE CLICK) : la porte versionne par dessein, un rejeu est une seconde sortie réelle`);
     await zustandSetzen(k.nach);
     // ------------------------------------------------------------
     //  18.10.2026 · train 4 — LE REJEU EST LE MÊME APPEL, PAS UN APPEL REFAIT.
@@ -815,6 +822,23 @@ export const PRUEFER = {
         : r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure))
       : r("NOTIFICATION", PASS, s.text, "refus : aucun avis", mesure);
     if (!neu.length) {
+      // 05.11.2026 — LA PORTE DE RETRAIT. Une porte dont toutes les cloches
+      // déclarées sont un RETRAIT (`wirkung: "retrait …"`) n'émet pas : elle
+      // retire. On juge donc ce qui a DISPARU du monde, pas ce qui est apparu.
+      const fakt = FAKTEN[k.torName] || {};
+      const retraits = [].concat(fakt.glocke || []).filter((g) => g && /^retrait/i.test(String(g.wirkung || "")));
+      if (retraits.length && retraits.length === [].concat(fakt.glocke || []).length) {
+        const typen = new Set(retraits.map((g) => String(g.typ || "*").split(/[\s(]/)[0]));
+        const nachIds = new Set((k.nach.meldungen || []).filter(Boolean).map((n) => n.id));
+        const weg = (k.vor.meldungen || []).filter((n) => n && !nachIds.has(n.id) && (typen.has("*") || typen.has(n.typ)));
+        mesure.retire = weg.map((n) => ({ id: n.id, an: n.an, typ: n.typ }));
+        return weg.length
+          ? r("NOTIFICATION", PASS, s.text, `porte de retrait : ${weg.length} cloche(s) retirée(s) (${[...new Set(weg.map((n) => n.typ))].join(", ")}), aucun avis neuf`, mesure)
+          : r("NOTIFICATION", NS, s.text, "porte de retrait : aucune cloche de ce type dans le monde d'avant, rien à retirer, rien d'éprouvé", mesure);
+      }
+      // la fiche déclare EXPRESSÉMENT qu'aucune cloche ne part (`glocke: []`)
+      if (Array.isArray(fakt.glocke) && fakt.glocke.length === 0)
+        return r("NOTIFICATION", PASS, s.text, "la fiche déclare glocke: [] et aucun avis ne part", mesure);
       // La fiche déclare parfois l'avis AVEC sa condition (« delta ≠ 0 »,
       // « une Anfrage ouverte nomme le véhicule ») : un essai qui n'a pas
       // joué la condition n'a rien éprouvé. Une glocke déclarée SANS
@@ -862,6 +886,9 @@ export const PRUEFER = {
     const p = k.param("RÜCKWEG");
     if (!p.tor && s.code) return r("RÜCKWEG", NS, s.text, `code ${s.code} : le geste inverse se nomme dans kontrollParameter`);
     if (k.haupt.ergebnis !== "ok") return r("RÜCKWEG", NS, s.text, "le geste est refusé : rien à défaire");
+    // 05.11.2026 — un aller qui n'a rien écrit n'a rien à défaire.
+    const rienR = ohneWirkung(k);
+    if (rienR) return r("RÜCKWEG", NS, s.text, `${rienR} : rien à défaire`);
     const inverse = p.tor || rueckwegTor(k.torName);
     if (!inverse) return r("RÜCKWEG", NS, s.text, "aucune porte de Rückweg nommée");
     const eingabe = { ...(p.eingabe || k.geste.eingabe || {}) };

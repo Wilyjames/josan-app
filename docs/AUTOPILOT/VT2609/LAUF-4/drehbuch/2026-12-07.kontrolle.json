@@ -504,6 +504,12 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "dokument_archiviert"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "*"
     }
    ],
    "kontrollen": [
@@ -548,8 +554,11 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/modules/verwaltung/repository.js:1093",
-     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
-     "ergebnis": "ok"
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "ma:{mitarbeiterId}"
+     ]
     },
     {
      "porte": "verwaltungRepository.mitarbeiterEntfernt",

@@ -1334,7 +1334,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:856"
+      "clefQuelle": "src/modules/lohn/repository.js:865"
      },
      {
       "was": "état final",
@@ -1371,7 +1371,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:856"
+      "clefQuelle": "src/modules/lohn/repository.js:865"
      },
      "endzustand": "les deux versions (m03 à 48,00 et m08 à 44,40) sont là : la porte relit la liste fraîche avant d'écrire, rien de perdu"
     }
@@ -20948,6 +20948,12 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_erklaerung_zurueckgezogen"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -21007,8 +21013,11 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "ma:{maId}"
+     ]
     },
     {
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
@@ -21417,7 +21426,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:906"
+      "clefQuelle": "src/modules/lohn/repository.js:915"
      },
      {
       "was": "état final",
@@ -21456,7 +21465,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:906"
+      "clefQuelle": "src/modules/lohn/repository.js:915"
      },
      "endzustand": "la version est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la version déjà reprise"
     }

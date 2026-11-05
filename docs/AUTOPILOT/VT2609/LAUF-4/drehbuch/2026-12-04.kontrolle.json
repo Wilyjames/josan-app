@@ -58,13 +58,13 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "dokumentregister_vorschlag (la question posée par zeigerSetzen est RETIRÉE de la cloche, aucun avis neuf)"
+     "wert": "dokumentregister_vorschlag"
     },
     {
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "dokumentregister_vorschlag (la question posée par zeigerSetzen est RETIRÉE de la cloche, aucun avis neuf) (l'Administrator lit toute adresse dispo)"
+     "wert": "dokumentregister_vorschlag"
     }
    ],
    "kontrollen": [
@@ -277,7 +277,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:478"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:484"
      },
      {
       "was": "état final",
@@ -314,7 +314,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:478"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:484"
      },
      "endzustand": "la porte relit les Zeiger après la collision et confirme le second : les deux Zeiger sont confirmés, rien de perdu"
     }
@@ -651,7 +651,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:398"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:404"
      },
      {
       "was": "état final",
@@ -677,7 +677,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:398"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:404"
      },
      "endzustand": "le Zeiger est clos une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -1002,7 +1002,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:371"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:377"
      },
      {
       "was": "état final",
@@ -1039,7 +1039,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:371"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:377"
      },
      "endzustand": "la porte relit les Zeiger après la collision et ajoute le second : deux Zeiger proposés, deux cloches distinctes, rien de perdu"
     }
@@ -4578,7 +4578,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1781"
+     "quelle": "src/lib/dokument/ablage.js:1788"
     }
    },
    "erwartet": {
@@ -4661,7 +4661,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1008"
+     "quelle": "src/lib/dokument/ablage.js:1011"
     }
    },
    "erwartet": {
@@ -5046,7 +5046,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1507"
+     "quelle": "src/lib/dokument/ablage.js:1514"
     }
    },
    "erwartet": {
@@ -5138,7 +5138,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1740"
+     "quelle": "src/lib/dokument/ablage.js:1747"
     }
    },
    "erwartet": {
@@ -13176,8 +13176,7 @@
     "art": "adac",
     "titel": "ADAC-Ausweis AB-VT 2608",
     "dateiId": "file-lauf4-fz08-adac",
-    "dateiName": "adac-AB-VT-2608.pdf",
-    "wer": "Fuhrpark-Manager"
+    "dateiName": "adac-AB-VT-2608.pdf"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -24725,9 +24724,8 @@
     "rolle": "chefin"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-    "quelle": null
+    "ergebnis": "ok",
+    "zaehlt": "Entscheid 40 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md ; zeitbefund/abrechnung.js:116-136) : le Nachtrag est la porte de rattrapage APRÈS la clôture, réservée à la Geschäftsführung ; il écrit dans le mois clos et se marque `nachtrag`"
    },
    "lesen": [
     {
@@ -24747,9 +24745,7 @@
      "stand": "gruen",
      "zeile": "src/modules/zeitbefund/repository.js:152",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-     "quelle": null
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -24762,7 +24758,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau écrit zeitbefundRepository.abrechnungNachtragen daté de novembre après la clôture : refus",
+   "text": "Bettina Rau écrit zeitbefundRepository.abrechnungNachtragen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -26890,7 +26886,14 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [],
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -26913,10 +26916,13 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de koordinationRepository.entscheidungAblehnen : M2 : le 04.12, après la clôture de novembre du 03.12 par Lohn, le geste passe encore ; la porte n'écrit aucune date de mois et n'appelle aucun verrou de mois ; un refus motivé est encore posé ; le fait reste ouvert dans la file"
+   "text": "CLOSED MONTH (M2) de koordinationRepository.entscheidungAblehnen : M2 : le 04.12, après la clôture de novembre du 03.12 par Lohn, le geste passe encore ; la porte n'écrit aucune date de mois et n'appelle aucun verrou de mois ; un refus motivé est encore posé ; le fait reste ouvert dans la file",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   }
   },
   {
    "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
@@ -30937,7 +30943,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:432"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:438"
      },
      {
       "was": "état final",
@@ -30961,7 +30967,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:432"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:438"
      },
      "endzustand": "le Zeiger est rouvert une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà ouvert et ne change rien"
     }

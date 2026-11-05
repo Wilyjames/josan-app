@@ -10,33 +10,35 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 569,
-    "ausgeschlossen": 184,
-    "fehlerhaft": 284,
+    "spielbar": 579,
+    "ausgeschlossen": 169,
+    "fehlerhaft": 289,
     "ursachen": {
-      "aucune recette": 214,
+      "lecteur sans konto": 7,
+      "aucune recette": 209,
       "basis fautif": 9,
       "WRONG ACTOR sans basis": 9,
-      "essai interdit sans ancre": 60,
-      "gabarit sans valeurs": 1
+      "essai interdit sans ancre": 58,
+      "gabarit sans valeurs": 4,
+      "autre": 2
     }
   },
   "gespielt": 954,
   "summe": {
-    "PASS": 570,
+    "PASS": 573,
     "NICHT_SPIELBAR": 151,
-    "FAIL": 206,
+    "FAIL": 203,
     "MONDE": 25,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 111,
-    "gesten_ms": 50242,
-    "gesamt_ms": 50353
+    "aufbau_ms": 116,
+    "gesten_ms": 55356,
+    "gesamt_ms": 55472
   },
   "klassen": {
     "NICHT_SPIELBAR": 151,
-    "FAIL": 206,
+    "FAIL": 203,
     "MONDE": 25,
     "FEHLER": 2
   },
@@ -574,20 +576,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Regeln stehen bereits auf dem Haus-Standard."
     },
     {
-      "id": "2026-11-26|lohn|funktion|lohn-freigeben#v3",
-      "tor": "lohnRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Lohn · Sabine Krug » (vus : p-rolle-lohn))"
-    },
-    {
-      "id": "2026-11-26|lohn|funktion|lohn-freigabe-zurueck#v3",
-      "tor": "lohnRepository.freigabeZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Lohn · Sabine Krug » (vus : p-rolle-lohn))"
-    },
-    {
       "id": "2026-11-26|lohn|buero-eintragen|M01#v3",
       "tor": "bueroRepository.eintragen",
       "verdict": "FAIL",
@@ -886,7 +874,7 @@
       "tor": "planungRepository.praesenzVerlassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « plan_kasten_freigegeben » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, checkin_gebucht, notenvorschlag_erstellt, antrag_gestellt))"
     },
     {
       "id": "2026-11-26|mitarbeiter|antrag-urlaub|M02#v3",
@@ -1386,13 +1374,6 @@
       "zitat": "relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « baustellen_qr_entzogen » (états vus : lohn_sonderfall_gesetzt, zugriff_verweigert, lohn_freigegeben, buero_monat_geschlossen, azk_korrektur_gesetzt, azk_einstellung_gesetzt))"
     },
     {
-      "id": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
-      "tor": "baustellenQrRepository.baustellenQrErzeugen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:material.audit[7].nachher.token : \"…uzgw\" → \"…6ge5\" ; state:material.baustellenQr.vt2609-b03 karlsruhe.token : \"qu9zbnuzgw\" → \"z74tjp6ge5\")"
-    },
-    {
       "id": "2026-11-26|material|ohne-grund|materialRepository.bewegungBuchen#kontrolle",
       "tor": "materialRepository.bewegungBuchen",
       "verdict": "NICHT_SPIELBAR",
@@ -1537,7 +1518,7 @@
       "tor": "verwaltungRepository.dokumentAblaufMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 310 → 292 avis)"
+      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « dokument_ablauf » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « dokument_ablauf » (états vus : ungelesen)) ; verlauf (460 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : tag_gesetzt, zugriff_verweigert, wirtschaftregeln_geaendert, eigene_kosten_erfasst, entscheidung_vorgeschlagen, bilanz_momentaufnahme_angelegt))"
     },
     {
       "id": "2026-11-26|verwaltung|ohne-s3|verwaltungRepository.dokumentAblaufMelden#kontrolle",
@@ -2762,12 +2743,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 189,
+    "A": 191,
     "B": 0,
     "C": 0,
-    "K": 17,
+    "K": 12,
     "I": 2,
     "M": 25,
-    "OFFEN": 804
+    "OFFEN": 807
   }
 }
