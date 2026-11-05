@@ -2313,7 +2313,17 @@ const kv = {
     const ruf = clean(clientRequestId) || null;
     const gesehen = Array.isArray(b.erinnerungRufIds) ? b.erinnerungRufIds
       : (b.erinnerungRufId ? [b.erinnerungRufId] : []);
-    if (ruf && gesehen.includes(ruf)) return { belegId, stufe: b.erinnerungsStufe || 1, schon: true };
+    // §11.1 — un id DÉTERMINISTE : sans lui, la relance s'empile à chaque
+    // rappel et surtout personne ne peut la retirer quand le beleg arrive.
+    const glocke = { an: "ma:" + a.maId, typ: "tankbeleg_fehlt", prioritaet: "wichtig",
+      id: "beleg-fehlt:" + belegId,
+      titel: "Tankbeleg fehlt — bitte einreichen",
+      text: `Für die Zahlung von ${euro(b.betragGesendet)} fehlt noch der Beleg. Bitte Foto + Betrag einreichen.`,
+      ziel: { tab: "antr" } };
+    // Le rejeu renvoie la cloche (id fixe : une réémission identique ne touche
+    // rien) — si l'envoi d'origine a posé le cran mais perdu la cloche (melde
+    // est best-effort), le rejeu la rattrape, sans cran ni Verlauf.
+    if (ruf && gesehen.includes(ruf)) { await melde(glocke); return { belegId, stufe: b.erinnerungsStufe || 1, schon: true }; }
     const stufe = (b.erinnerungsStufe || 1) + 1;
     const rufIds = ruf ? [...gesehen, ruf].slice(-ERINNERUNG_RUF_MAX) : gesehen;
     await sSet(FUELREQ_KEY, {
@@ -2321,13 +2331,7 @@ const kv = {
       belege: S.belege.map((x) => x.id === belegId
         ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt, erinnerungRufId: ruf, erinnerungRufIds: rufIds } : x),
     });
-    // §11.1 — un id DÉTERMINISTE : sans lui, la relance s'empile à chaque
-    // rappel et surtout personne ne peut la retirer quand le beleg arrive.
-    await melde({ an: "ma:" + a.maId, typ: "tankbeleg_fehlt", prioritaet: "wichtig",
-      id: "beleg-fehlt:" + belegId,
-      titel: "Tankbeleg fehlt — bitte einreichen",
-      text: `Für die Zahlung von ${euro(b.betragGesendet)} fehlt noch der Beleg. Bitte Foto + Betrag einreichen.`,
-      ziel: { tab: "antr" } });
+    await melde(glocke);
     // 03.09.2026 — n°158 (banc SPUR). La relance MONTE d'un cran sur le Beleg
     // et l'écrit dans le magasin : c'est un état durable, pas une cloche de
     // passage. Sans cette ligne, une troisième relance ne se distinguait plus
