@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "05358ca24a1f10a5d68fd97213e7eea349e85d24",
-    "kopfKurz": "05358ca24",
+    "kopf": "808768b60fc6a0c497b3d8a282cb8484d7e2d40d",
+    "kopfKurz": "808768b60",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -12,7 +12,7 @@
   "erzeugt": "2026-12-03T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-03.jsonl",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-03.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 154,
+    "A": 158,
     "B": 0,
     "C": 0,
-    "K": 21,
+    "K": 31,
     "I": 3,
     "M": 13,
-    "OFFEN": 294
+    "OFFEN": 290
   },
-  "offen": 191,
+  "offen": 205,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1661,13 +1661,13 @@
     },
     {
       "id": "2026-12-03|lohn|lohn-freigeben|M01#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Brutto M01 novembre » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1683,7 +1683,11 @@
             "soll": 3422.2
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Brutto M01 novembre"
+      ]
     },
     {
       "id": "2026-12-03|lohn|lohn-freigeben-gesperrt|M06#v3",
@@ -2692,11 +2696,11 @@
             "orakelGefunden": true,
             "orakelWert": {
               "2026-11": 0,
-              "2026-12": 787.2
+              "2026-12": 393.6
             },
             "soll": {
               "2026-11": 0,
-              "2026-12": 787.2
+              "2026-12": 393.6
             }
           }
         ]
@@ -2786,7 +2790,7 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M01#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M01#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M01 » : ces valeurs se relisent à l'écran",
@@ -2876,7 +2880,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M02#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M02#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M02 » : ces valeurs se relisent à l'écran",
@@ -2932,7 +2936,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M04#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M04#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M04 » : ces valeurs se relisent à l'écran",
@@ -2988,7 +2992,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M05#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M05#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M05 » : ces valeurs se relisent à l'écran",
@@ -3044,7 +3048,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M06#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M06#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M06 » : ces valeurs se relisent à l'écran",
@@ -3470,7 +3474,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M07#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M07#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M07 » : ces valeurs se relisent à l'écran",
@@ -3556,7 +3560,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M08#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M08#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M08 » : ces valeurs se relisent à l'écran",
@@ -3612,7 +3616,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M10#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M10#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M10 » : ces valeurs se relisent à l'écran",
@@ -3668,7 +3672,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M11#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M11#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M11 » : ces valeurs se relisent à l'écran",
@@ -3780,7 +3784,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M12#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M12#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M12 » : ces valeurs se relisent à l'écran",
@@ -3866,7 +3870,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M13#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M13#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M13 » : ces valeurs se relisent à l'écran",
@@ -3952,7 +3956,7 @@
       ]
     },
     {
-      "id": "2026-12-03|lohn|buero-pruefen|M15#v3",
+      "id": "2026-12-03|gf|buero-pruefen|M15#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc n'a rien à chiffrer pour « Bürotag M15 » : ces valeurs se relisent à l'écran",
@@ -4204,7 +4208,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-lpycgjf : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-nnfcumb : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-chzoqfy : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-jmucrbl : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
       },
       "ecran": null,
       "orakel": {
@@ -5141,7 +5145,7 @@
       }
     },
     {
-      "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.schliessen#kontrolle",
+      "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.schliessen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -5509,7 +5513,7 @@
       }
     },
     {
-      "id": "2026-12-03|statistiker|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
+      "id": "2026-12-03|qm|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -5837,13 +5841,13 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.einreichen#kontrolle",
+      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : clientRequestId = {clientRequestId} ; schichtId = {schichtId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : versuchId = {versuchId}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : clientRequestId = {clientRequestId} ; schichtId = {schichtId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : versuchId = {versuchId}"
       },
       "ecran": null,
       "orakel": {
@@ -5869,6 +5873,38 @@
       }
     },
     {
+      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : versuchId = {versuchId}",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : versuchId = {versuchId}"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.einreichen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : clientRequestId = {clientRequestId} ; schichtId = {schichtId}",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : clientRequestId = {clientRequestId} ; schichtId = {schichtId}"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -5883,6 +5919,30 @@
         "werte": []
       },
       "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten SB-VT 2604",
+            "wert": "Kfz-Steuer 50,00 € (30.11), Versicherung Q4 100,00 € (01.12)",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Kfz-Steuer 50,00 € (30.11), Versicherung Q4 100,00 € (01.12)"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.freigabeKorrigieren#kontrolle",
@@ -5914,30 +5974,6 @@
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Kfz-Kosten SB-VT 2604",
-            "wert": "Kfz-Steuer 50,00 € (30.11), Versicherung Q4 100,00 € (01.12)",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "Kfz-Steuer 50,00 € (30.11), Versicherung Q4 100,00 € (01.12)"
-          }
-        ]
       }
     },
     {
@@ -5989,6 +6025,30 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-12-03|gf|abschluss-lesen|2026-11#stoerung",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Monatsabschluss 2026-11",
+            "wert": "geschlossen le 03.12.2026 ; seul le Master le rouvre, avec motif",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "geschlossen le 03.12.2026 ; seul le Master le rouvre, avec motif"
+          }
+        ]
+      }
+    },
+    {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -6019,30 +6079,6 @@
         "werte": []
       },
       "fehlt": "banc"
-    },
-    {
-      "id": "2026-12-03|gf|abschluss-lesen|2026-11#stoerung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 13 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Monatsabschluss 2026-11",
-            "wert": "geschlossen le 03.12.2026 ; seul le Master le rouvre, avec motif",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "geschlossen le 03.12.2026 ; seul le Master le rouvre, avec motif"
-          }
-        ]
-      }
     },
     {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -6093,6 +6129,30 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-12-03|statistiker|fuhrpark-quelle-lesen|B04-november#stoerung",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Kfz-Steuer 50,00 € → VT2609-B04 Saarbrücken » (états vus : abgelehnt)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Kfz-Steuer 50,00 € → VT2609-B04 Saarbrücken » (états vus : abgelehnt)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Statistik source fuhrpark, B04",
+            "wert": "Kfz-Steuer SB-VT 2604 50,00 € (novembre) inchangée",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Kfz-Steuer SB-VT 2604 50,00 € (novembre) inchangée"
+          }
+        ]
+      }
+    },
+    {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
       "klasse": "A",
       "stand": "A",
@@ -6125,30 +6185,6 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-12-03|statistiker|fuhrpark-quelle-lesen|B04-november#stoerung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Kfz-Steuer 50,00 € → VT2609-B04 Saarbrücken » (états vus : abgelehnt)",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Kfz-Steuer 50,00 € → VT2609-B04 Saarbrücken » (états vus : abgelehnt)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Statistik source fuhrpark, B04",
-            "wert": "Kfz-Steuer SB-VT 2604 50,00 € (novembre) inchangée",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "Kfz-Steuer SB-VT 2604 50,00 € (novembre) inchangée"
-          }
-        ]
-      }
-    },
-    {
       "id": "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -6163,6 +6199,62 @@
         "werte": []
       },
       "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.setzen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|kraftstoff|kfzkosten-lesen|SB-VT2604#stoerung",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten SB-VT 2604 (vue Kraftstoff)",
+            "wert": "Kfz-Steuer 50,00 € au 30.11",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Kfz-Steuer 50,00 € au 30.11"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-03|lohn|recht-entzogen|azkKorrekturRepository.korrigieren#kontrolle",
@@ -6229,30 +6321,6 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-12-03|kraftstoff|kfzkosten-lesen|SB-VT2604#stoerung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Kfz-Kosten SB-VT 2604 (vue Kraftstoff)",
-            "wert": "Kfz-Steuer 50,00 € au 30.11",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "Kfz-Steuer 50,00 € au 30.11"
-          }
-        ]
-      }
-    },
-    {
       "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle",
       "klasse": "A",
       "stand": "A",
@@ -6267,6 +6335,34 @@
         "ergebnis": "refus",
         "werte": []
       }
+    },
+    {
+      "id": "2026-12-03|projektmanager|rentab-lesen|B04#stoerung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Rentabilität B04 » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Rentabilität B04",
+            "wert": "inchangée par les deux refus",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "inchangée par les deux refus"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Rentabilität B04"
+      ]
     },
     {
       "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
@@ -6333,51 +6429,7 @@
       }
     },
     {
-      "id": "2026-12-03|projektmanager|rentab-lesen|B04#stoerung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « Rentabilität B04 » : ces valeurs se relisent à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": null,
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Rentabilität B04",
-            "wert": "inchangée par les deux refus",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "inchangée par les deux refus"
-          }
-        ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "Rentabilität B04"
-      ]
-    },
-    {
       "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Dieser Lohn ist nicht freigegeben »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Dieser Lohn ist nicht freigegeben »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen »",
@@ -6385,54 +6437,6 @@
         "verdict": "FAIL",
         "ergebnis": "refus",
         "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -6801,6 +6805,70 @@
       ]
     },
     {
+      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
       "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.nachweisErzeugt#kontrolle",
       "klasse": "A",
       "stand": "A",
@@ -6818,6 +6886,38 @@
     },
     {
       "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.vmaRegelSetzen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|lohn|recht-entzogen|lohnSammelRepository.sammelFreigeben#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben », obtenu « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|lohn|recht-entzogen|sonderfallNamenRepository.umhaengen#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -6879,23 +6979,6 @@
         "werte": []
       },
       "fehlt": "banc"
-    },
-    {
-      "id": "2026-12-03|master|ohne-m3|anschlaegeRepository.migriereVomLegacy#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": []
-      },
-      "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
@@ -6964,86 +7047,6 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.aendern#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : Fahrgemeinschaft : le geste ne nomme aucun conducteur, et la porte ne le devine pas",
-      "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "Fahrgemeinschaft : le geste ne nomme aucun conducteur, et la porte ne le devine pas"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      },
-      "fehlt": "banc"
-    },
-    {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Fahrgemeinschaft nicht gefunden. »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Fahrgemeinschaft nicht gefunden. »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
       "id": "2026-12-03|einsatzleiter|durchfuehrung|M01#v3",
       "klasse": "A",
       "stand": "A",
@@ -7068,21 +7071,20 @@
       }
     },
     {
-      "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.aendern#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-03|einsatzleiter|durchfuehrung|M02#v3",
@@ -7109,7 +7111,7 @@
       }
     },
     {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -7149,13 +7151,13 @@
       }
     },
     {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.aendern#kontrolle",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
+      "motif": "le banc ne sait pas jouer ce geste : Fahrgemeinschaft : le geste ne nomme aucun conducteur, et la porte ne le devine pas",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}"
+        "motif": "Fahrgemeinschaft : le geste ne nomme aucun conducteur, et la porte ne le devine pas"
       },
       "ecran": null,
       "orakel": {
@@ -7189,13 +7191,14 @@
       }
     },
     {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.anlegen#kontrolle",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun conducteur « undefined » dans le monde",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Fahrgemeinschaft nicht gefunden. »",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucun conducteur « undefined » dans le monde"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Fahrgemeinschaft nicht gefunden. »"
       },
       "ecran": null,
       "orakel": {
@@ -7228,20 +7231,20 @@
       }
     },
     {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.einsteigen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
+      "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-03|einsatzleiter|durchfuehrung|M07#v3",
@@ -7268,7 +7271,7 @@
       }
     },
     {
-      "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+      "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -7309,7 +7312,7 @@
       }
     },
     {
-      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fgVorschlagRepository.speichern#kontrolle",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -7349,21 +7352,20 @@
       }
     },
     {
-      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.ereignisSpeichern#kontrolle",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.aendern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-03|einsatzleiter|durchfuehrung|M11#v3",
@@ -7390,21 +7392,19 @@
       }
     },
     {
-      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.kfzKostenSpeichern#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.anlegen#kontrolle",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucun conducteur « undefined » dans le monde",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+        "verdict": "MONDE",
+        "motif": "aucun conducteur « undefined » dans le monde"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-03|einsatzleiter|durchfuehrung|M12#v3",
@@ -7431,20 +7431,20 @@
       }
     },
     {
-      "id": "2026-12-03|mitarbeiter|monat-zu|fuhrparkRepository.panneMelden#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.einsteigen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-03|einsatzleiter|durchfuehrung|M13#v3",
@@ -7471,20 +7471,21 @@
       }
     },
     {
-      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.panneStatusSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen. », obtenu « Ereignis nicht gefunden »",
+      "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen. », obtenu « Ereignis nicht gefunden »"
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|einsatzleiter|durchfuehrung|M15#v3",
@@ -7508,6 +7509,88 @@
             "soll": "durchgeführt"
           }
         ]
+      }
+    },
+    {
+      "id": "2026-12-03|fahrgemeinschaft|monat-zu|fgVorschlagRepository.speichern#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.ereignisSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.kfzKostenSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-03|mitarbeiter|monat-zu|fuhrparkRepository.panneMelden#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.panneStatusSetzen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen. », obtenu « Ereignis nicht gefunden »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen. », obtenu « Ereignis nicht gefunden »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
       }
     },
     {
@@ -7721,37 +7804,41 @@
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.alsErhalten#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxAkzeptieren#kontrolle",
@@ -7764,7 +7851,7 @@
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
       "fehlt": "banc"
@@ -7780,27 +7867,29 @@
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
       "fehlt": "banc"
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxNeuZuordnen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.lnHochladen#kontrolle",
@@ -7813,27 +7902,29 @@
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
       "fehlt": "banc"
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.neuZuordnen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
@@ -7842,50 +7933,73 @@
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
         "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
       "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|mitarbeiter|monat-zu|lnRepository.einreichen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
     },
     {
       "id": "2026-12-03|lnb|monat-zu|rechnungRepository.bestaetigen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|lnb|monat-zu|rechnungRepository.zeitraumZuordnen#kontrolle",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
+    },
+    {
+      "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.setzen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -7953,23 +8067,22 @@
     },
     {
       "id": "2026-12-03|lohn|monat-zu|bueroRepository.konditionSetzen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
-      "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle",
+      "id": "2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -8003,7 +8116,7 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle",
+      "id": "2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle",
       "klasse": "I",
       "stand": "I",
       "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : Cannot read properties of undefined (reading 'id')",
@@ -8053,6 +8166,23 @@
     },
     {
       "id": "2026-12-03|lohn|monat-zu|lohnRepository.vmaRegelSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-03|lohn|monat-zu|lohnSammelRepository.sammelFreigeben#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -8462,20 +8592,19 @@
     },
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.aendern#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.anlegen#kontrolle",
@@ -8577,20 +8706,19 @@
     },
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.anlegen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Diese Zuordnung besteht bereits (VT2609-B07 Kaiserslautern, 2026-11-28 → 2026-12-09, 1 geplant) — bitte die bestehende ändern statt eine zweite anzulegen. »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Diese Zuordnung besteht bereits (VT2609-B07 Kaiserslautern, 2026-11-28 → 2026-12-09, 1 geplant) — bitte die bestehende ändern statt eine zweite anzulegen. »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.beenden#kontrolle",
@@ -9220,93 +9348,118 @@
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
         "verdict": "PASS",
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
       },
       "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxZuordnungAufheben#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.entkoppeln#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
-      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.aufheben#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
+    },
+    {
+      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxZuordnungAufheben#kontrolle",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
+    },
+    {
+      "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.entkoppeln#kontrolle",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
+    },
+    {
+      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : CLOSED MONTH",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : CLOSED MONTH (2026-12 clos, l'écriture datée de 2026-12 passe)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "kontrollen": [
+        "CLOSED MONTH"
+      ]
+    },
+    {
+      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.aufheben#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Diese Einstellung ist bereits zurückgenommen »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Diese Einstellung ist bereits zurückgenommen »"
       },
       "ecran": null,
       "orakel": {
@@ -9427,19 +9580,20 @@
     },
     {
       "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabeZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Der Monat {monat} ist geschlossen.{} Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -9483,6 +9637,38 @@
         "verdict": "FAIL",
         "ergebnis": "refus",
         "motif": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Ausgabe nicht gefunden »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|gf|monat-zu|materialRepository.bewegungenLeeren#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-03|material|monat-zu|materialRepository.bewegungLoeschen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -9865,6 +10051,62 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-12-03|mitarbeiter|check-in|M03#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Check-in M03 » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Check-in M03",
+            "wert": "22:00",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "22:00"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Check-in M03"
+      ]
+    },
+    {
+      "id": "2026-12-03|mitarbeiter|check-in|M14#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Check-in M14 » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Check-in M14",
+            "wert": "22:00",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "22:00"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Check-in M14"
+      ]
+    },
+    {
       "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
       "klasse": "A",
       "stand": "A",
@@ -10026,62 +10268,6 @@
       }
     },
     {
-      "id": "2026-12-03|mitarbeiter|check-in|M03#v3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « Check-in M03 » : ces valeurs se relisent à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Check-in M03",
-            "wert": "22:00",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "22:00"
-          }
-        ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "Check-in M03"
-      ]
-    },
-    {
-      "id": "2026-12-03|mitarbeiter|check-in|M14#v3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « Check-in M14 » : ces valeurs se relisent à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Check-in M14",
-            "wert": "22:00",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "22:00"
-          }
-        ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "Check-in M14"
-      ]
-    },
-    {
       "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.korrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -10181,19 +10367,20 @@
     },
     {
       "id": "2026-12-03|lnb|monat-zu|rechnungRepository.vorschlagWiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|lohn|monat-zu|bueroRepository.wiederherstellen#kontrolle",
@@ -10387,7 +10574,7 @@
       }
     },
     {
-      "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
+      "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",

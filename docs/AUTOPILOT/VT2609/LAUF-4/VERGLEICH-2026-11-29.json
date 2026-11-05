@@ -1,9 +1,13 @@
 {
   "herkunft": {
-    "kopf": "9092c96f2786e958d208a60efe035fc4d3fbc174",
-    "kopfKurz": "9092c96f2",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "5616c24eb22d72bdffc2ef5dda6b7ffe08217959",
+    "kopfKurz": "5616c24eb",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/ecran/uhr.mjs",
+      "scripts/v10/schirm/schirm.mjs",
+      "src/__tests__/lauf4/ecran-uhr.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-11-29T22:59:00.000Z"
@@ -12,7 +16,7 @@
   "erzeugt": "2026-11-29T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-29.jsonl",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-11-29.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -7606,11 +7610,11 @@
       "id": "2026-11-29|einsatzleiter|passage|rueckRepository.fallErledigt#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitarbeiter_entfernt, mitfahrer_entfallen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitarbeiter_entfernt, mitfahrer_entfallen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitarbeiter_entfernt, mitfahrer_entfallen))"
+        "motif": "relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitarbeiter_entfernt, mitfahrer_entfallen))"
       },
       "ecran": null,
       "orakel": {
@@ -10101,17 +10105,21 @@
       ]
     },
     {
-      "id": "2026-11-29|mitarbeiter|falscher-akteur|dokumentAblage.geteilt#kontrolle",
+      "id": "2026-11-29|qm|falscher-akteur|dokumentAblage.geteilt#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-29|gf|veraltet|dokumentAblage.geteilt#kontrolle",
@@ -10463,17 +10471,21 @@
       }
     },
     {
-      "id": "2026-11-29|mitarbeiter|falscher-akteur|dokumentAblage.versenden#kontrolle",
+      "id": "2026-11-29|qm|falscher-akteur|dokumentAblage.versenden#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-29|gf|veraltet|dokumentAblage.versenden#kontrolle",
@@ -10867,7 +10879,7 @@
       }
     },
     {
-      "id": "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle",
+      "id": "2026-11-29|qm|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -11519,10 +11531,10 @@
         "werte": [
           {
             "was": "collision du magasin",
-            "wert": "Kollision: state:tankbelegzuordnung",
+            "wert": "Kollision: {key}",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "Kollision: state:tankbelegzuordnung"
+            "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
@@ -11608,10 +11620,10 @@
         "werte": [
           {
             "was": "collision du magasin",
-            "wert": "Kollision: state:tankbelegzuordnung",
+            "wert": "Kollision: {key}",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "Kollision: state:tankbelegzuordnung"
+            "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
@@ -11692,10 +11704,10 @@
         "werte": [
           {
             "was": "collision du magasin",
-            "wert": "Kollision: state:tankbelegzuordnung",
+            "wert": "Kollision: {key}",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "Kollision: state:tankbelegzuordnung"
+            "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
@@ -12629,7 +12641,7 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-11-29|statistiker|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
+      "id": "2026-11-29|qm|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -13671,11 +13683,11 @@
       "id": "2026-11-29|einsatzleiter|passage|rueckRepository.verwerfen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (476 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (488 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (476 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt))"
+        "motif": "relecture en échec : verlauf (488 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt))"
       },
       "ecran": null,
       "orakel": {
@@ -13859,11 +13871,11 @@
       "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (478 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (490 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (478 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen))"
+        "motif": "relecture en échec : verlauf (490 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen))"
       },
       "ecran": null,
       "orakel": {
@@ -15297,11 +15309,11 @@
       "id": "2026-11-29|lnb|passage|lnManagementRepository.tankbelegAufheben#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (496 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (458 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (496 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
+        "motif": "relecture en échec : verlauf (458 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
       },
       "ecran": null,
       "orakel": {
@@ -15309,6 +15321,13 @@
         "werte": [
           {
             "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          },
+          {
+            "was": "écritures après la répétition du geste",
             "wert": 1,
             "orakel": null,
             "orakelDokument": null,
@@ -15363,10 +15382,10 @@
         "werte": [
           {
             "was": "collision du magasin",
-            "wert": "Kollision: state:tankbelegzuordnung",
+            "wert": "Kollision: {key}",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "Kollision: state:tankbelegzuordnung"
+            "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
@@ -15543,10 +15562,10 @@
         "werte": [
           {
             "was": "collision du magasin",
-            "wert": "Kollision: state:tankbelegzuordnung",
+            "wert": "Kollision: {key}",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "Kollision: state:tankbelegzuordnung"
+            "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
@@ -15597,11 +15616,11 @@
       "id": "2026-11-29|mitarbeiter|passage|lnRepository.entfernen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (499 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (461 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (499 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
+        "motif": "relecture en échec : verlauf (461 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
       },
       "ecran": null,
       "orakel": {
@@ -17606,11 +17625,11 @@
       "id": "2026-11-29|einsatzleiter|rueckweg|dokumentAblage.korrekturAnfordern#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (15 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « l'état d'avant le passage » (états vus : bestätigt, offen))",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ohne bestätigte Baustelle und bestätigten Leistungszeitraum wird nichts angenommen — bitte zuerst zuordnen. · zuordnung_fehlt)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : plan (15 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « l'état d'avant le passage » (états vus : bestätigt, offen))"
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ohne bestätigte Baustelle und bestätigten Leistungszeitraum wird nichts angenommen — bitte zuerst zuordnen. · zuordnung_fehlt"
       },
       "ecran": null,
       "orakel": {

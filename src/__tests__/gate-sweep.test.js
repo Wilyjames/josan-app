@@ -1891,10 +1891,18 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(temoin.summe.banc.nichtGespielt, "une preuve d'écran a coloré le banc").toBe(TORE.length * KONTROLLEN.length);
     rmSync(bac, { recursive: true, force: true });
 
-    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST : zéro vert à l'écran, et aucune
-    // ligne d'écran perdue en silence (celles qui existent nomment des ancres,
-    // pas des portes — elles comptent dans l'autre registre).
-    expect(SPALTEN.summe.ecran.pass, "la colonne écran est verte sans que le jeu l'ait remplie").toBe(0);
+    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST. Jusqu'au 05.11.2026 l'écran n'avait
+    // pas été joué et ce banc exigeait zéro vert. Depuis le jeu réel (Inhaber,
+    // « tu dois tout rejouer » : BEWEIS-<jour>.jsonl de spielen.mjs), la colonne
+    // se remplit : chaque vert doit porter SA preuve, et la ligne citée doit
+    // porter le geste cité, vérifié sur l'octet du fichier — jamais un vert nu.
+    // Et aucune ligne d'écran perdue en silence.
+    const verts = SPALTEN.tore.flatMap((t) => Object.values(t.kontrollen).map((k) => k.ecran)).filter((c) => c && c.stand === PASS);
+    expect(verts.length, "le compte des verts d'écran diffère de la somme").toBe(SPALTEN.summe.ecran.pass);
+    for (const c of verts) {
+      expect(gruenMitBeweis(c), "une cellule d'écran est verte sans porter sa preuve entière").toBe(true);
+      expect(beweisTraegtSeinGeste(c.beweis), "la ligne d'écran citée ne porte pas le geste cité").toBe(true);
+    }
     expect(SPALTEN.quellen.ecran.nichtZuordenbar, "une ligne d'écran ne se range nulle part").toBe(0);
     expect(SPALTEN.quellen.ecran.unlesbar).toBe(0);
   });

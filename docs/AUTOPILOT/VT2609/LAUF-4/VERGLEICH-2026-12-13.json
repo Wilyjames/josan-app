@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "57584d26410bb0c886734d89868657173c1ea3eb",
-    "kopfKurz": "57584d264",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "b87b735558a477c6f14a06821e5e1ef61e769a9a",
+    "kopfKurz": "b87b73555",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-13T22:59:00.000Z"
@@ -14,7 +12,7 @@
   "erzeugt": "2026-12-13T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-13.jsonl",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-13.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -144,11 +142,11 @@
       "id": "2026-12-13|gf|lage-kompass|KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 91 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 104 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 104 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "91 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
+        "motif": "104 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 104 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -182,11 +180,11 @@
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 91 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 104 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 104 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 104 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "91 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
+        "motif": "104 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 104 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 104 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1581,11 +1579,11 @@
       "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (472 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (493 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (472 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))"
+        "motif": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (493 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))"
       },
       "ecran": null,
       "orakel": {
@@ -2197,11 +2195,11 @@
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 475 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 496 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 496 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "475 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+        "motif": "496 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 496 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
       },
       "ecran": null,
       "orakel": {

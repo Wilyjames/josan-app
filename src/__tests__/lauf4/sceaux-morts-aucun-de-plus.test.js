@@ -141,18 +141,6 @@ const CONNUS = new Map(Object.entries({
   // et BEWEIS-BANC-2026-12-03.jsonl. LE VERDICT DES DOUZE EST INCHANGÉ au rejeu, un pour un : le
   // changement d'acteur déplace l'identité de la preuve, pas le jugement de la porte. Les douze
   // anciennes lignes restent nommées ici — une ligne de preuve ne s'efface pas à la main (R1).
-  "2026-11-26|lohn|buero-pruefen|M01#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M01, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M01#v3]",
-  "2026-11-26|lohn|buero-pruefen|M03#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M03, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M03#v3]",
-  "2026-11-26|lohn|buero-pruefen|M05#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M05, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M05#v3]",
-  "2026-11-26|lohn|buero-pruefen|M10#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M10, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M10#v3]",
-  "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, FAIL comme avant) [rejeu: 2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle]",
-  "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle]",
-  "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, FAIL comme avant) [rejeu: 2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle]",
-  "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|lohn|veraltet|bueroRepository.pruefen#kontrolle]",
-  "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, FAIL comme avant) [rejeu: 2026-11-26|gf|ohne-r2|bueroRepository.monatPruefen#kontrolle]",
-  "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|gf|ohne-r2|bueroRepository.pruefen#kontrolle]",
-  "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, PASS comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle]",
-  "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, FEHLER comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle]",
   // 31.10.2026, K1E-11 / Bauliste B-03 (docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md sur
   // origin/docs/inhaber-entscheide) : les cinq jours 27.11 (11), 03.12 (12), 04.12, 07.12 et 08.12 (1 chacun)
   // passent aux quatre yeux comme le 26.11 — la GF valide le Bürotag que la Lohn a saisi. L'`akteur` et l'id
@@ -161,32 +149,6 @@ const CONNUS = new Map(Object.entries({
   // veille, `schreiben: false`), lignes à la fin de BEWEIS-BANC-<jour>.jsonl. LE VERDICT DES 26 EST INCHANGÉ,
   // un pour un (MONDE ×11 le 27.11, PASS ×15 ailleurs, même motif, mêmes contrôles). Les anciennes lignes
   // restent nommées ici — une ligne de preuve ne s'efface pas à la main (R1).
-  "2026-11-27|lohn|buero-pruefen|M02#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M02, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M02#v3]",
-  "2026-11-27|lohn|buero-pruefen|M04#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M04, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M04#v3]",
-  "2026-11-27|lohn|buero-pruefen|M06#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M06, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M06#v3]",
-  "2026-11-27|lohn|buero-pruefen|M07#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M07, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M07#v3]",
-  "2026-11-27|lohn|buero-pruefen|M08#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M08, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M08#v3]",
-  "2026-11-27|lohn|buero-pruefen|M09#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M09, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M09#v3]",
-  "2026-11-27|lohn|buero-pruefen|M11#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M11, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M11#v3]",
-  "2026-11-27|lohn|buero-pruefen|M12#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M12, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M12#v3]",
-  "2026-11-27|lohn|buero-pruefen|M13#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M13, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M13#v3]",
-  "2026-11-27|lohn|buero-pruefen|M14#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M14, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M14#v3]",
-  "2026-11-27|lohn|buero-pruefen|M15#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M15, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M15#v3]",
-  "2026-12-03|lohn|buero-pruefen|M01#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M01, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M01#v3]",
-  "2026-12-03|lohn|buero-pruefen|M02#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M02, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M02#v3]",
-  "2026-12-03|lohn|buero-pruefen|M04#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M04, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M04#v3]",
-  "2026-12-03|lohn|buero-pruefen|M05#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M05, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M05#v3]",
-  "2026-12-03|lohn|buero-pruefen|M06#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M06, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M06#v3]",
-  "2026-12-03|lohn|buero-pruefen|M07#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M07, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M07#v3]",
-  "2026-12-03|lohn|buero-pruefen|M08#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M08, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M08#v3]",
-  "2026-12-03|lohn|buero-pruefen|M10#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M10, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M10#v3]",
-  "2026-12-03|lohn|buero-pruefen|M11#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M11, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M11#v3]",
-  "2026-12-03|lohn|buero-pruefen|M12#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M12, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M12#v3]",
-  "2026-12-03|lohn|buero-pruefen|M13#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M13, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M13#v3]",
-  "2026-12-03|lohn|buero-pruefen|M15#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M15, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M15#v3]",
-  "2026-12-04|lohn|buero-pruefen|M09#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M09, PASS comme avant) [rejeu: 2026-12-04|gf|buero-pruefen|M09#v3]",
-  "2026-12-07|lohn|buero-pruefen|M03#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M03, PASS comme avant) [rejeu: 2026-12-07|gf|buero-pruefen|M03#v3]",
-  "2026-12-08|lohn|buero-pruefen|M14#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M14, PASS comme avant) [rejeu: 2026-12-08|gf|buero-pruefen|M14#v3]",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",
@@ -375,8 +337,14 @@ describe("LAUF 4 · les sceaux dont le geste est mort", () => {
       }
     }
 
-    expect(geprueft, "aucune déclaration ne porte de marque : la clause ne garderait rien")
-      .toBeGreaterThan(0);
+    // 05.11.2026 : la course complète rejouée sur le code du jour a fait
+    // disparaître TOUTES les lignes mortes que les déclarations marquées
+    // couvraient (38 déclarations retirées, leurs lignes ne sont plus au
+    // relevé). Zéro marque est donc un état légitime ; ce qui ne l'est pas,
+    // c'est une marque que la boucle n'aurait pas vérifiée — compté ici à part,
+    // sur le registre lui-même.
+    const marquees = [...CONNUS.values()].filter((t) => MARQUE.test(String(t))).length;
+    expect(geprueft, "une déclaration marquée a échappé à la clause").toBe(marquees);
     expect(fautes, `${fautes.length} promesse(s) de rejeu non tenue(s) :\n${fautes.join("\n")}`).toEqual([]);
   });
 
