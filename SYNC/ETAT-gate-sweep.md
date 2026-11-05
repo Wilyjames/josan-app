@@ -1,3 +1,10 @@
+# ÉTAT gate-sweep — 2026-11-05 19:26 UTC
+- branche : poussée @ 6088c0dc1 ; local : + vague 5 COMPLÈTE (S2 fb5a9e030 ; S1 portes de lecture sur ids lus du monde, refus/null = BLOCKED, relecture : tient ; L1 instrument gate-sweep.mjs : 27 portes « L » reclassées écrivantes par mesure, 25 fiches, relecture : 2 citations corrigées 53d6a6fa5). Chaîne + ERZEUGEN + suite lauf4 en cours, push ensuite.
+- TRAIN 18 (0b5744610) : lot épingles gs0-d1/d2 + m4 + PRODUIT nacheinander async function (test d'exécution) en cours ; puis report sur 0b5744610 + sceau mort erinnern ohne-r2 inscrit connu (test seul). Bancs erinnern : laissés au coordinateur.
+- COURSE 10 (6088c0dc1) : 12/28 jours joués.
+- ÉCRAN 26.11 (en cours, index-_QzisGY6) : 247 gestes notés : 2 PASS, 5 FAIL, 240 BLOCKED, 0 × 23514. Le jeu sur la prod bloque massivement : classement des causes et correction (recettes/banc) lancés maintenant.
+- DISQUE : saturé à 19:15 (72 Mo) → nettoyé (worktrees fusionnés, copies de scratch) : 7 Go libres.
+
 # ÉTAT gate-sweep — 2026-11-05 18:54 UTC
 - branche : claude/epic-hamilton-bfiuy1 @ 6088c0dc1 (poussé) ; local fb5a9e030 = + vague 5 S2 (résolveur des gabarits, relecture : tient) — poussé après la chaîne.
 - TRAIN 18 (audit/train18 @ 5b3ffa4c2) : 4 fichiers de mon banc rouges sur le train (gs0-d1/d2, banc-kraftstoff-erinnern-veraltet/zweites-onglet) → commits NEUFS banc/tests seulement en cours (relecture adverse), poussés sur ma branche, hashes au coordinateur.
