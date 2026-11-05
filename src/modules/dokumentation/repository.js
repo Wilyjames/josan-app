@@ -1185,9 +1185,10 @@ const _dokumentationRepositoryRoh = {
     // porte déjà la même empreinte rend désormais cette pièce (neu:false,
     // comme la reconnaissance du début) ; et notre dépôt, que le registre ne
     // nommera pas, est retiré — au second clic comme à la vraie collision.
-    let schon = null;
+    let schon = null; let nenntUns = false;
     const konflikt = await sSeriell(DOKUMENTATIONEN_KEY, async () => {
       const frisch = await sGet(DOKUMENTATIONEN_KEY, null);
+      nenntUns = !!dateiId && (normArchiv(frisch).eintraege || []).some((e) => e && e.dateiId === dateiId);
       const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: fertig });
       if (!r.konflikt) await sSet(DOKUMENTATIONEN_KEY, r.archiv);
       if (!r.konflikt) return null;
@@ -1200,8 +1201,15 @@ const _dokumentationRepositoryRoh = {
     // nomme ce dépôt et partira au retour du réseau. Tant qu'une entrée du
     // carnet attend (elle seule, ou mise de côté), le dépôt reste ; l'entrée
     // retenue n'est jamais levée ici (revue du train 17).
+    // 05.11.2026 — NI SI LE CARNET RELU LE NOMME (revue du train 17, réserve
+    // sur f69aac0cf). Entre l'essai qui a mis notre carnet en file et la
+    // relecture suivante, la file a pu partir (Leiste « bestätigen ») et
+    // la vider : la pièce retrouvée est alors la NÔTRE, et le registre du
+    // serveur nomme ce dépôt. Un dépôt que l'entrée retrouvée ou le carnet
+    // relu nomme ne se retire jamais.
     const inSchlange = ausstandEintrag(DOKUMENTATIONEN_KEY);
-    if ((konflikt || schon) && dateiId && !inSchlange) {
+    const unserer = nenntUns || (schon && schon.dateiId === dateiId);
+    if ((konflikt || schon) && dateiId && !inSchlange && !unserer) {
       try { const { dateiEntfernen } = await import("../../lib/files.js"); await dateiEntfernen(dateiId); }
       catch (e) { console.warn("[dokumentation] verwaiste Pièce bleibt", dateiId, e); }
     }
