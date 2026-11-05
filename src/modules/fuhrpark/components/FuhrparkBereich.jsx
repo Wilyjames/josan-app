@@ -347,7 +347,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
     }
   };
   return (
-    <div className="kf-item blau" data-anker="fuhrpark-fahrzeug-anlegen">
+    <div className="kf-item blau rf-fuhrpark-form" data-anker="fuhrpark-fahrzeug-anlegen">
       <div className="kf-item-h"><b className="kf-item-t">
         {f.id ? "✎ " + tt("Fahrzeug bearbeiten") : "＋ " + tt("Fahrzeug hinzufügen")}</b></div>
       <div className="fp-form">
@@ -502,7 +502,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   }, [fp.fahrzeuge, effizienzDaten]);
 
   return (
-    <div className="kf-lt" data-anker="fzliste">
+    <div className="kf-lt rf-fuhrpark rf-fuhrpark-liste" data-anker="fzliste">
       {unnoetig.length > 0 &&
         <section className="sec" data-anker="fp.unnoetig">
           <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
@@ -974,7 +974,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
             {bestand.verwaist} {tt("Einträge ohne Mitarbeiter")}</span>}
         </div>
         <LeseFeld className="inp search" style={{ margin: "8px 0" }} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={(e) => setQ(e.target.value)} />
-        {edit && <div className="kf-item blau" style={{ marginBottom: 8 }}>
+        {edit && <div className="kf-item blau rf-fuhrpark-form" style={{ marginBottom: 8 }}>
           <div className="fp-form">
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
             <label className="lbl">{tt("Klasse")}<JosanWahl className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
@@ -1388,7 +1388,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
 function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
   const [postfach, setPostfach] = useState(null);
   return (<>
-    <section className="sec">
+    <section className="sec rf-fuhrpark rf-fuhrpark-postfach">
       <div className="sec-h"><span className="sec-n">{secIkone("📮")}</span>
         <span className="sec-t">{tt("FAHRZEUGPOSTFACH — JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
@@ -1569,7 +1569,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   };
 
   return (
-    <div className="kf-lt" data-anker="fzwartung">
+    <div className="kf-lt rf-fuhrpark rf-fuhrpark-wartung" data-anker="fzwartung">
       <section className="sec" data-anker="fp.tuev-faellig">
         <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
@@ -1791,7 +1791,7 @@ function EreignisseTab({ fp, toast }) {
   };
 
   return (
-    <section className="sec" data-anker="fzereignis">
+    <section className="sec rf-fuhrpark rf-fuhrpark-ereignis" data-anker="fzereignis">
       <div className="sec-h"><span className="sec-n">{secIkone("⚠️")}</span>
         <span className="sec-t">{tt("EREIGNISSE")} ({fp.ereignisse.length})</span>
         <span className="grow" />
@@ -1811,7 +1811,7 @@ function EreignisseTab({ fp, toast }) {
         </div>
 
         {form && (
-          <div className="kf-item blau" style={{ marginBottom: 10 }} data-anker="fuhrpark-ereignis-anlegen">
+          <div className="kf-item blau rf-fuhrpark-form" style={{ marginBottom: 10 }} data-anker="fuhrpark-ereignis-anlegen">
             <div className="fp-form">
               <label className="lbl">{tt("Fahrzeug")} *
                 <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
@@ -1930,7 +1930,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
     : periodenLabel(periodenKey(ankerIso, periode), periode);
 
   return (
-    <div className="kf-lt" data-anker="fzfahrten">
+    <div className="kf-lt rf-fuhrpark rf-fuhrpark-fahrten" data-anker="fzfahrten">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")}</span>
@@ -2043,13 +2043,13 @@ function VersicherungTab({ fp, toast }) {
     // place sans un mot. La porte se nomme, comme `speichern` juste au-dessus.
     try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));}
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
-  return <section className="sec" data-anker="fzversicherung">
+  return <section className="sec rf-fuhrpark rf-fuhrpark-versicherung" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
     <div className="sec-b">
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
-      {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}} data-anker="fuhrpark-versicherung-anlegen"><div className="fp-form">
+      {form&&<div ref={vsRef} className="kf-item blau rf-fuhrpark-form" style={{margin:"12px 0"}} data-anker="fuhrpark-versicherung-anlegen"><div className="fp-form">
         <label className="lbl">{tt("Fahrzeug")} *<JosanWahl className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</JosanWahl></label>
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
@@ -2119,7 +2119,7 @@ function KfzKostenTab({ fp, toast }) {
   };
 
   return (
-    <section className="sec" data-anker="fzkosten">
+    <section className="sec rf-fuhrpark rf-fuhrpark-kosten" data-anker="fzkosten">
       <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
         <span className="sec-t">{tt("KFZ-KOSTEN")} ({fp.kfzKosten.length})</span>
         <span className="grow" />
@@ -2142,7 +2142,7 @@ function KfzKostenTab({ fp, toast }) {
         </div>
 
         {form && (
-          <div ref={kkRef} className="kf-item blau" style={{ margin: "12px 0" }} data-anker="fuhrpark-kfzkosten-erfassen">
+          <div ref={kkRef} className="kf-item blau rf-fuhrpark-form" style={{ margin: "12px 0" }} data-anker="fuhrpark-kfzkosten-erfassen">
             <div className="fp-form">
               <label className="lbl">{tt("Kostenart")} *
                 <JosanWahl className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>
@@ -2318,12 +2318,12 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   // ============================================================
   const inhalt = (() => {
     switch (view) {
-    case "fzzuord":    return <div className="jt-tor" data-anker="fzzuord"><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
+    case "fzzuord":    return <div className="jt-tor rf-fuhrpark rf-fuhrpark-zuord" data-anker="fzzuord"><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
-    case "fzprotokoll": return <div className="jt-tor" data-anker="fzprotokoll"><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
+    case "fzprotokoll": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-protokoll" data-anker="fzprotokoll"><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
     case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
-    case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
-    case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
+    case "fzfuehrerschein": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-fuehrerschein" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
+    case "fzadac":     return <div className="jt-tor rf-fuhrpark rf-fuhrpark-adac" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
