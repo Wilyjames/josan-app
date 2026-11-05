@@ -54,7 +54,7 @@ import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs
 import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
 import { teamAn, serverAlsMem, fileLeeren } from "./teamspeicher.mjs";
-import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie, kopieDerArgumente, rechteVon } from "./sandkasten.mjs";
+import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie, kopieDerArgumente, rechteVon, JOURNAL } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
 // 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
 // AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
@@ -1316,3 +1316,88 @@ export const PRUEFER = {
 /** L'ordre de jeu : d'abord les essais sur l'état d'avant, puis le geste, puis ceux d'après. */
 export const VOR = ["WRONG ACTOR", "LIVE RIGHT REMOVED", "CLOSED MONTH", "MISSING REASON", "STALE VERSION/CAS"];
 export const NACH = ["GOOD ACTOR", "AUDIT", "NOTIFICATION", "DOUBLE CLICK", "IDEMPOTENCE", "RÜCKWEG"];
+
+// ------------------------------------------------------------
+//  LE JUGE D'UNE PORTE DE LECTURE (05.11.2026, LAUF 4 S1)
+// ------------------------------------------------------------
+//  Le registre dit « L : Nur Lesen, dieses Tor schreibt nichts in den
+//  Speicher » pour ses onze contrôles. Ce juge MESURE cette phrase, sur l'appel
+//  réel de la porte au monde du jour, et rend l'un des trois verdicts :
+//
+//  ① ELLE N'ÉCRIT RIEN ET REND UNE VALEUR : la ligne est PASS et ne NOMME
+//    aucun contrôle. Le registre (register-spalten.mjs, règle 4) range alors
+//    les onze cases en « ohne Objekt » en citant CETTE ligne : une lecture n'a
+//    ni mauvais acteur à refuser, ni mois à clore, ni motif à exiger, ni
+//    cloche, ni Rückweg. Nommer un contrôle PASS ici serait peindre en vert
+//    onze essais qu'on n'a pas joués : « nommer n'est pas repeindre ».
+//  ② ELLE ÉCRIT (le magasin, la cloche ou le journal ont bougé) : c'est un
+//    défaut, la phrase « L » est fausse. La ligne est FAIL et NOMME les onze
+//    contrôles FAIL, avec les clefs écrites : nommé vaut mesuré, et le rouge
+//    se pose sur les cases mêmes que « L » prétendait sans objet.
+//  ③ ELLE NE REND RIEN (exception, refus, `undefined`) sans rien écrire : la
+//    question « rend-elle une valeur ? » n'a pas de réponse. La ligne nomme
+//    les onze contrôles NICHT_SPIELBAR avec le motif : un BLOCKED nommé,
+//    jamais un « ohne Objekt » emprunté.
+//
+//  Le relevé compte TOUT : le magasin (journaux exclus de l'empreinte, donc
+//  comptés à part), les avis (mitMeldungen: true — une lecture ne sonne pas),
+//  et le journal `state:eventlog`.
+// ------------------------------------------------------------
+const LESUNG_KONTROLLEN = Object.freeze([...VOR, ...NACH].sort((a, b) => a.localeCompare(b)));
+const wertForm = (w) => (w === null ? "null" : Array.isArray(w) ? `liste de ${w.length}` : typeof w === "object" ? `objet de ${Object.keys(w).length} clef(s)` : typeof w);
+
+/** Les onze contrôles NOMMÉS d'une lecture qui n'a pas pu être mesurée (monde,
+ *  banc, porte introuvable) : un BLOCKED avec son motif, jamais un « ohne
+ *  Objekt » emprunté à une ligne qui n'a rien mesuré. */
+export const lesungNichtGemessen = (verdict, motif) => LESUNG_KONTROLLEN.map((k) => r(k, verdict, "L", motif));
+
+/** { verdict, motif, kontrollen, messung } pour un appel de lecture mesuré entre `vor` et `nach`. */
+export function lesungPruefen({ vor, nach, haupt, wirkung = null, zeugen = [] }) {
+  const ab = abweichung(vor, nach, { mitMeldungen: true });
+  const journal = neueJournalEintraege(vor, nach);
+  // Les clefs que l'empreinte tient pour des TÉMOINS (journal, marques de
+  //  lecture des avis : state:notifstatus, notifv2, kaskade_journal) sont
+  //  hors de `abweichung` par construction. Pour une lecture, elles comptent :
+  //  marquer un avis lu, c'est écrire. On les compare donc ici, une à une.
+  const jk = new Set([...Object.keys(vor.mem || {}), ...Object.keys(nach.mem || {})].filter((k) => JOURNAL.test(k)));
+  const zeugen_ = [...jk].filter((k) => k !== "state:eventlog" || !journal.length)
+    .filter((k) => JSON.stringify((vor.mem || {})[k]) !== JSON.stringify((nach.mem || {})[k])).sort();
+  // Les avis se comparent ICI tels quels : l'empreinte canonique écarte ce
+  //  qu'elle tient pour du bruit (horodatages, marques du lecteur), et une
+  //  marque « lu » posée par une lecture est justement ce qu'on cherche.
+  const avisRoh = (z) => JSON.stringify([...(z.meldungen || [])].filter(Boolean).sort((a, b) => String(a.id).localeCompare(String(b.id))));
+  if (!ab.keys.includes("<meldungen>") && avisRoh(vor) !== avisRoh(nach)) zeugen_.push("<meldungen> (champs bruts : marques de lecture, horodatages)");
+  for (const z of zeugen) if (z.vor !== z.nach) zeugen_.push(`témoin ${z.tor} : ${String(z.vor).slice(0, 60)} → ${String(z.nach).slice(0, 60)}`);
+  const geschrieben = [...ab.keys, ...(journal.length ? [`state:eventlog (+${journal.length})`] : []), ...zeugen_];
+  const messung = {
+    abweichung: geschrieben,
+    details: [...ab.details, ...journal.slice(0, 3).map((e) => `journal : ${e.aktion || e.typ || "?"}${e.ref ? ` (${e.ref})` : ""}`)],
+    ergebnis: haupt.ergebnis, art: haupt.art || null,
+    wert: haupt.wert === undefined ? "undefined" : wertForm(haupt.wert),
+    ...(zeugen.length ? { zeugen } : {}),
+  };
+  const alle = (verdict, motif) => LESUNG_KONTROLLEN.map((k) => r(k, verdict, "L", motif, messung));
+  if (geschrieben.length) {
+    const motif = `la porte rangée « L » (lecture) ÉCRIT : ${geschrieben.join(", ")}${ab.details.length ? ` — ${ab.details.join(" ; ")}` : ""}`;
+    return { verdict: FAIL, motif, kontrollen: alle(FAIL, motif), messung };
+  }
+  // ④ UN NOM D'ÉCRITURE QUI N'A RIEN ÉCRIT NE PROUVE PAS « L ». La recette
+  //  d'une porte dont le nom dit un acte (`wirkung`, posé par lesungen.mjs)
+  //  vise cet acte ; s'il n'a pas eu lieu, l'affirmation « L » n'est ni
+  //  confirmée ni démentie — même règle que `passageOhneSchrift` plus haut.
+  if (wirkung) {
+    const motif = `la porte porte un nom d'écriture (${wirkung}) et l'appel n'a RIEN écrit sur ce monde (${haupt.ergebnis}${haupt.motif ? ` : ${haupt.motif}` : ""}) : « L » n'est ni confirmé ni démenti`;
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  // Une EXCEPTION n'est pas une valeur ; un refus RENDU (`{ refus }`,
+  // `{ ok: false }`) en est une : la lecture a répondu, sans écrire.
+  if (haupt.ergebnis !== "ok" && (haupt.art === "exception" || haupt.art === "kollision" || haupt.wert == null)) {
+    const motif = `la lecture ne rend pas de valeur (${haupt.ergebnis}${haupt.art ? `, ${haupt.art}` : ""}) : ${haupt.motif || "sans motif"}`;
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  if (haupt.wert === undefined) {
+    const motif = "la lecture rend « undefined » : aucune valeur à lire";
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  return { verdict: PASS, motif: `lecture mesurée : rien d'écrit (magasin, avis, journal), valeur rendue (${messung.wert})`, kontrollen: [], messung };
+}

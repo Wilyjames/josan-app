@@ -47,6 +47,7 @@ import { inventarLesen } from "./ecran/p5.mjs";
 import { basisFuer } from "./basis-tabelle.mjs";
 import { ankerPruefen, codeAnker } from "./code-anker.mjs";
 import * as ROLLEN from "../../../src/lib/roles.js";
+import { lesungGesten } from "./lesungen.mjs";
 
 export const SWEEP_PFAD = join(RACINE, "src", "diagnose", "gate-sweep.json");
 export const QUELLE = "kontrolle";
@@ -1764,6 +1765,13 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     }
     if (!bouge) break;
   }
+  // 05.11.2026 · LAUF 4 S1 — LES PORTES DE LECTURE SONT JOUÉES AUSSI. Un geste
+  //  `lesung` par porte « L » du registre (scripts/v10/lauf4/lesungen.mjs) :
+  //  le banc l'appelle, mesure qu'elle n'écrit rien et rend une valeur. Ces
+  //  gestes ne portent AUCUN contrôle (pruefungen vides) : ③ ne couvre que les
+  //  portes d'écriture, et c'est le juge qui nommera les onze s'il trouve un
+  //  défaut. Ni `nach` ni producteur : une lecture ne dépend d'aucun geste.
+  for (const g of lesungGesten(sweep)) (aus[g.tag] ??= []).push(g);
   // l'heure a pu bouger : on re-trie chaque jour pour que le fichier reste lisible
   for (const tag of Object.keys(aus)) {
     const idx = new Map(aus[tag].map((g, i) => [g.id, i]));

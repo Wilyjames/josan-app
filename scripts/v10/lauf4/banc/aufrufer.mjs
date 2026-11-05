@@ -3980,3 +3980,92 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   if (einzig) return { args: [gabaritAufloesen(einzig.wert, ctx)], modus: "einzig", aufgeloest: aufl.aufgeloest };
   return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(sauber, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
 }
+
+// ------------------------------------------------------------
+//  LES PORTES DE LECTURE, APPELÉES POUR ÊTRE MESURÉES (05.11.2026, LAUF 4 S1)
+// ------------------------------------------------------------
+//  Le registre (gate-sweep.json) range ~170 portes en « L » : elles ne
+//  feraient que LIRE. Aucune fiche de faits, aucun geste : leurs 1 705
+//  cellules du banc restaient « nicht gespielt ». Un geste de la famille
+//  `lesung` (scripts/v10/lauf4/lesungen.mjs) les APPELLE maintenant sur le
+//  monde du jour, et le juge (pruefer.mjs, `lesungPruefen`) mesure qu'elles
+//  n'écrivent rien et rendent une valeur.
+//
+//  L'APPEL EST EXPLICITE, JAMAIS DEVINÉ. `eingabe.lesung` est la liste des
+//  arguments, position par position. Une valeur s'y écrit telle quelle, ou
+//  par un gabarit du jour :
+//    « {{tag}} » « {{monat}} » (le mois du jour, AAAA-MM) « {{uhr}} » (l'ISO
+//    de l'horloge) « {{woche}} » « {{kw}} » « {{akteur.name}} »
+//    « {{ma:m03.id}} » « {{ma:m03.name}} » « {{baustelle:B01}} »
+//  ou par un objet `{ $aus: "<porte de lecture>", args: […], feld: "id",
+//  wo: { champ: valeur }, ganz?: true }` : la valeur est LUE dans le monde par une autre
+//  porte de lecture (le premier élément de sa liste — ou des valeurs de son
+//  objet — qui répond à `wo`, puis son `feld`). Une lecture qui ne trouve
+//  rien rend `monde` avec sa phrase : on n'invente pas un identifiant.
+//  `ganz: true` prend la valeur rendue ENTIÈRE (une pièce composée qu'une
+//  porte pure reçoit telle quelle) ; dans `wo`, « * » veut dire « présent »,
+//  null « absent », « !x » « différent de x ».
+// ------------------------------------------------------------
+const kwVon = (iso) => {
+  const d = D(iso); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
+  const j1 = new Date(d.getFullYear(), 0, 4);
+  return 1 + Math.round(((d - j1) / 86400000 - 3 + ((j1.getDay() + 6) % 7)) / 7);
+};
+function lesungGabarit(x, ctx) {
+  if (typeof x !== "string" || !x.includes("{{")) return x;
+  const wert = (a) => {
+    const s = a.trim();
+    if (s === "monat") return String(ctx.tag).slice(0, 7);
+    if (s === "uhr") return new Date().toISOString();
+    if (s === "kw") return kwVon(ctx.tag);
+    const [kopf, feld] = s.split(".");
+    if (kopf.startsWith("baustelle:")) return feld === "key" ? kopf.slice(10) : baustelleName(kopf.slice(10));
+    return gabaritAufloesen(`{{${s}}}`, ctx);
+  };
+  const ganz = x.match(/^\{\{([^}]+)\}\}$/);
+  if (ganz) return wert(ganz[1]);
+  return x.replace(/\{\{([^}]+)\}\}/g, (_, a) => String(wert(a)));
+}
+const elementeVon = (v) => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.entries(v).map(([k, x]) => (x && typeof x === "object" && !Array.isArray(x) ? { _key: k, ...x } : { _key: k, wert: x })) : []);
+const pfadWert = (o, pfad) => String(pfad || "").split(".").filter(Boolean).reduce((a, k) => (a == null ? a : a[k]), o);
+
+/** Rend { args, aufgeloest } ou { monde } ; `torAufloesen` est passé pour lire les sources. */
+export async function lesungArgumente(eingabe, ctx, { torAufloesen: aufl }) {
+  const roh = (eingabe && eingabe.lesung) || [];
+  if (!Array.isArray(roh)) return { unspielbar: `eingabe.lesung est une liste d'arguments ; reçu : ${JSON.stringify(roh)}` };
+  const aufgeloest = [];
+  let fehlt = null;
+  const aufloesen = async (x) => {
+    if (Array.isArray(x)) { const out = []; for (const v of x) out.push(await aufloesen(v)); return out; }
+    if (x && typeof x === "object" && typeof x.$aus === "string") {
+      const t = await aufl(x.$aus);
+      const args = await aufloesen(x.args || []);
+      const quelle = await t.fn(...args);
+      if (x.ganz) { aufgeloest.push({ feld: x.$aus, gewaehlt: "valeur entière" }); return x.pfad ? pfadWert(quelle, x.pfad) : quelle; }
+      const liste = elementeVon(x.pfad ? pfadWert(quelle, x.pfad) : quelle);
+      const wo = x.wo || {};
+      const passt = liste.find((e) => e && Object.entries(wo).every(([k, v]) => {
+        const w = pfadWert(e, k);
+        if (typeof v === "string" && v.startsWith("!")) return w !== lesungGabarit(v.slice(1), ctx);
+        return v === null ? w == null : v === true ? !!w : v === "*" ? w != null : w === lesungGabarit(v, ctx);
+      }));
+      if (!passt) { fehlt = fehlt || `${x.$aus} ne rend aucun élément${Object.keys(wo).length ? ` où ${JSON.stringify(wo)}` : ""} dans le monde du ${ctx.tag}`; return null; }
+      const v = x.feld ? pfadWert(passt, x.feld) : passt;
+      aufgeloest.push({ feld: x.$aus, gewaehlt: typeof v === "object" ? (v && (v.id || v._key)) || null : v });
+      return v;
+    }
+    // Le crayon de l'APPELANT : une porte « qui n'écrit jamais seule » reçoit
+    //  l'écrivain de l'écran (`schreibe`). Le banc lui passe un crayon qui
+    //  NOTE ce qu'on lui confie et n'écrit rien : ce qui se mesure ensuite est
+    //  l'effet de la porte elle-même.
+    if (x && typeof x === "object" && x.$schreiber === true) {
+      return async (liste) => { aufgeloest.push({ feld: "$schreiber", gewaehlt: Array.isArray(liste) ? `liste de ${liste.length}` : typeof liste }); return true; };
+    }
+    if (x && typeof x === "object") { const o = {}; for (const [k, v] of Object.entries(x)) o[k] = await aufloesen(v); return o; }
+    return lesungGabarit(x, ctx);
+  };
+  const args = [];
+  for (const a of roh) args.push(await aufloesen(a));
+  if (fehlt) return { monde: fehlt, aufgeloest };
+  return { args, modus: "lesung", aufgeloest };
+}
