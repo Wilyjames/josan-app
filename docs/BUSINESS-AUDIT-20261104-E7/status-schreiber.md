@@ -34,8 +34,8 @@ que l'app n'écrit que la liste, (2) une mesure lecture seule staging + prod à 
 `src/modules/kraftstoff/repository.js:794` (le dépôt du Mitarbeiter avec Baustellen),
 `src/modules/ln/managementRepository.js:1171` (`tankbelegZuordnen`) et `:1222` (`tankbelegMehrfachZuordnen`).
 Correctif : `logic.js#zuordnungMitStatus` (liste fermée `ZUORDNUNG_STATUS = vorschlag | freigegeben`) appliqué
-dans les deux files d'écriture (`repository.js:3199`, `managementRepository.js:1520`) + `status: "freigegeben"`
-explicite à `repository.js:794`. Le statut posé = la lecture d'`istZuordnungFreigegeben` (geste humain →
+dans les deux files d'écriture (`repository.js:3199`, `managementRepository.js:1520`) : `status: "freigegeben"` posé
+via la file (le texte de `repository.js:794` reste mot pour mot : banc r34-k2-k3 le lit). Le statut posé = la lecture d'`istZuordnungFreigegeben` (geste humain →
 `freigegeben`, proposition → `vorschlag`) : aucun calcul ne change. Banc
 `src/modules/kraftstoff/__tests__/e7-g6-013-zuordnung-status.test.js` ; comptage lecture seule
 `scripts/kraftstoff-status-leer-trocken.mjs`. Les collections sans statut dans le modèle (transaktionen,

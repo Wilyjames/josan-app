@@ -791,7 +791,7 @@ const kv = {
       // ------------------------------------------------------------
       const antragsteller = clean((S.anfragen.find((x) => x.id === tx.anfrageId) || {}).name) || "Mitarbeiter";
       const vorgeschlagen = new Set(((aBeleg && aBeleg.baustellen) || []).map((b) => b && b.schichtId).filter(Boolean).concat(aBeleg && aBeleg.schichtId ? [aBeleg.schichtId] : [])); const gewaehlt = new Set((Array.isArray(baustellen) ? baustellen : []).map((b) => b && b.schichtId).filter(Boolean)); const modus = gewaehlt.size === vorgeschlagen.size && [...gewaehlt].every((x) => vorgeschlagen.has(x)) ? "automatisch" : "manuell";   // R3.4 K3 : les Baustellen de la demande reprises telles quelles = « automatisch zugeordnet » (compte comme avant) ; « manuell » seulement quand le Mitarbeiter a changé le choix
-      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus, von: antragsteller, ts: jetzt, status: "freigegeben" })); // 27.10.2026 (audit, défaut 8) · E7 G6-013 : le dépôt du Mitarbeiter est un geste humain → « freigegeben » (liste fermée, `zuordnungMitStatus`)
+      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus, von: antragsteller, ts: jetzt })); // 27.10.2026 (audit, défaut 8) · E7 G6-013 : le dépôt du Mitarbeiter est un geste humain : la file pose « freigegeben » (`zuordnungMitStatus`, liste fermée)
     }
     // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
     // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la
