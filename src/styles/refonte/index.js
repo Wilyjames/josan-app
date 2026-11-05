@@ -32,4 +32,21 @@ const MIT_SCHRIFTGROESSE = (css) => css.replace(/font-size:\s*(\d+(?:\.\d+)?)px/
   const p = PALIER(+n);
   return p ? `font-size:max(${exakt},var(${p}))` : `font-size:${exakt}`;
 });
-export const REFONTE_CSS = MIT_SCHRIFTGROESSE(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS);
+// LA DIGUE DES COULEURS (wortlaut-444) : chaque valeur de la palette validée (canvas v32) n'est
+// écrite qu'UNE fois, en jeton --rfp-<hex> sur :root ; les règles la lisent par var(). Rendu identique
+// (personne ne redéfinit --rfp-*), mais 246 hex et 41 rgba deviennent 64 + 15 déclarations.
+const LANG = (h) => (h.length === 4 ? "#" + [...h.slice(1)].map((c) => c + c).join("") : h).toLowerCase();
+const MIT_PALETTE_JETONS = (css) => {
+  const jetons = new Map();
+  const corps = css.replace(/#[0-9a-fA-F]{3,8}\b/g, (h) => {
+    const n = "--rfp-" + LANG(h).slice(1);
+    if (!jetons.has(n)) jetons.set(n, LANG(h).toUpperCase());
+    return `var(${n})`;
+  }).replace(/rgba?\([^()]*\)/g, (r) => {
+    const n = "--rfp-a" + r.replace(/\s/g, "").replace(/^rgba?\(|\)$/g, "").split(",").map((x) => "-" + x.replace(".", "p")).join("");
+    if (!jetons.has(n)) jetons.set(n, r);
+    return `var(${n})`;
+  });
+  return `:root{${[...jetons].map(([n, v]) => `${n}:${v}`).join(";")}}` + corps;
+};
+export const REFONTE_CSS = MIT_PALETTE_JETONS(MIT_SCHRIFTGROESSE(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS));
