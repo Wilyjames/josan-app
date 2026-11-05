@@ -25,7 +25,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
 import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
-import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
+import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -1014,7 +1014,7 @@ export function bueroSchnappschuss(lohn, sd, monat) {
     const stunden = fr2(k && k.stunden) || 0;
     // Heures validées, aucun euro, et pas de Fixgehalt : le taux n'a pas été
     // lu. On fige l'inconnu, pas un zéro (n°240/n°392).
-    const lesbar = fix || !(stunden > 0) || +(k && k.betrag) > 0;
+    const lesbar = fix || !(stunden > 0) || +(k && k.betrag) > 0 || !!+(k && k.ausgleich);   // LN-ABGLEICH : 0 € durch den Büro-Ausgleich ist gelesen, nicht unbekannt
     const betrag = lesbar ? fr2(k && k.betrag) : null;
     if (betrag == null) unlesbar++;
     else betragSum = fr2(betragSum + betrag);
@@ -1026,7 +1026,7 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       stunden,
       betrag,
       brutto: betrag,
-      fix, ...(k && k.abwesenheit && +k.abwesenheit.stunden > 0 ? { abwesenheitStunden: fr2(k.abwesenheit.stunden) } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
+      fix, ...(k && +k.ausgleich ? { ausgleich: fr2(k.ausgleich) } : {}), ...(k && k.abwesenheit && +k.abwesenheit.stunden > 0 ? { abwesenheitStunden: fr2(k.abwesenheit.stunden) } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
     });
   }
   je.sort((a, b) => String(a.name || a.maId).localeCompare(String(b.name || b.maId), "de"));
@@ -1087,9 +1087,9 @@ export function bueroDatevZeilen(lohn, sd, monat) {
   const zeilen = [];
   const mas = (sd && sd.mitarbeiter) || [];
   for (const [maId, k] of Object.entries(lohn || {})) {
-    if (!k || !(+k.betrag > 0)) continue; // rien de validé = rien à déclarer
+    const ausgleich = Math.round((+(k && k.ausgleich) || 0) * 100) / 100; if (!k || (!(+k.betrag - ausgleich > 0) && !ausgleich)) continue; // rien de validé = rien à déclarer
     const ma = mas.find((m) => m.id === maId) || {};
-    zeilen.push({
+    if (ausgleich) zeilen.push({ personalnr: datevPnr(ma), name: ma.name || maId, steuerklasse: ma.steuerklasse || "", monat, lohnart: BUERO_AUSGLEICH_LOHNART, bezeichnung: BUERO_AUSGLEICH_BEZEICHNUNG, stunden: 0, betrag: ausgleich }); if (!(+k.betrag - ausgleich > 0)) continue; zeilen.push({
       personalnr: datevPnr(ma),   // EXT-06b : nur die DATEV-Personalnummer
       name: ma.name || maId,
       steuerklasse: ma.steuerklasse || "",
@@ -1099,7 +1099,7 @@ export function bueroDatevZeilen(lohn, sd, monat) {
       lohnart: k.fix ? 1011 : 1010,
       bezeichnung: k.fix ? "Bürolohn (Fixgehalt)" : "Bürolohn",
       stunden: k.fix ? 0 : Math.round(((+k.stunden || 0) + (+(k.abwesenheit && k.abwesenheit.stunden) || 0)) * 100) / 100,   // F0 (R354) : bezahlte Abwesenheitsstunden mit
-      betrag: Math.round((+k.betrag || 0) * 100) / 100,
+      betrag: Math.round(((+k.betrag || 0) - ausgleich) * 100) / 100,
     });
   }
   return zeilen.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
@@ -1341,7 +1341,7 @@ export function bueroMitFoto(lohn, foto) {
   for (const z of je) {
     if (!z || !z.maId || z.betrag == null) continue;   // unlesbar gegraben : die Rechnung bleibt
     const alt = out[z.maId] || {};
-    out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, abwesenheit: +z.abwesenheitStunden > 0 ? { stunden: fr2(z.abwesenheitStunden), betrag: null, je: null } : undefined, ausFoto: true };
+    out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, ausgleich: +z.ausgleich ? fr2(z.ausgleich) : 0, abwesenheit: +z.abwesenheitStunden > 0 ? { stunden: fr2(z.abwesenheitStunden), betrag: null, je: null } : undefined, ausFoto: true };
   }
   return out;
 }
