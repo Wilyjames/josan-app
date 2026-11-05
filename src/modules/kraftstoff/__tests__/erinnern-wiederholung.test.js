@@ -5,8 +5,10 @@
 //  relances qu'on produit le jour où la somme part en retenue sur salaire.
 //  Un double clic, ou la même demande rejouée (file hors ligne, réponse
 //  perdue), ne doit pas compter deux relances : une relance réelle = un cran.
-//  Garde : même clef d'envoi (clientRequestId) → rien de ré-appliqué ; et
-//  pas de second cran le même jour (Berlin) pour le même Tankbeleg.
+//  Garde : même clef d'envoi (clientRequestId) → rien de ré-appliqué.
+//  (05.11.2026, revue du coordinateur : la règle « pas de second cran le même
+//  jour à Berlin » est RETIRÉE — elle avalait une relance volontaire réelle ;
+//  voir erinnern-ruf-schluessel.test.js. L'écran frappe une clef par clic.)
 // ============================================================
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
@@ -27,13 +29,13 @@ async function fehlenderBeleg() {
 const stufe = async () => (await sGet(FUELREQ_KEY, null)).belege.find((b) => b.id === "b1").erinnerungsStufe;
 
 describe("erinnern — garde de répétition (le cran mène à la retenue sur salaire)", () => {
-  it("un double clic le même jour ne monte qu'UN cran", async () => {
+  it("un double clic (même clef d'envoi) ne monte qu'UN cran", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-11-26T09:00:00.000Z"));
     await fehlenderBeleg();
-    const r1 = await kraftstoffRepository.erinnern({ belegId: "b1" });
+    const r1 = await kraftstoffRepository.erinnern({ belegId: "b1", clientRequestId: "klick-1" });
     vi.setSystemTime(new Date("2026-11-26T09:00:01.000Z"));
-    const r2 = await kraftstoffRepository.erinnern({ belegId: "b1" });
+    const r2 = await kraftstoffRepository.erinnern({ belegId: "b1", clientRequestId: "klick-1" });
     expect(r1.stufe).toBe(2);
     expect(r2.stufe).toBe(2);
     expect(await stufe()).toBe(2);
