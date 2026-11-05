@@ -573,7 +573,11 @@
   "20261105050000",
   "20261105050100",
   "20261105060000",
-  "20261105070000"
+  "20261105070000",
+  "20261105080000",
+  "20261105090000",
+  "20261105090100",
+  "20261105090200"
  ],
  "schema": {
   "constraint": {
@@ -701,6 +705,7 @@
    "bestaetigung_erinnerungen.bestaetigung_erinnerungen_woche_tag_namens_schluessel_erinn_key": "UNIQUE (woche_tag, namens_schluessel, erinnert_am)",
    "bestaetigung_kv_eintraege.bestaetigung_kv_eintraege_pkey": "PRIMARY KEY (quelle, teil, eintrag_id)",
    "bestaetigung_kv_rueckmeldungen.bestaetigung_kv_rueckmeldungen_pkey": "PRIMARY KEY (quelle, teil, eintrag_id)",
+   "bestaetigung_kv_rueckmeldungen.bestaetigung_kv_rueckmeldungen_status_liste": "CHECK (((status IS NULL) OR (status = ANY (ARRAY['offen'::text, 'validiert'::text, 'verworfen'::text, 'zurueckgenommen'::text]))))",
    "buero_abschluss_verlauf.buero_abschluss_verlauf_akteur_id_fkey": "FOREIGN KEY (akteur_id) REFERENCES profiles(id) ON DELETE SET NULL",
    "buero_abschluss_verlauf.buero_abschluss_verlauf_aktion": "CHECK ((aktion = ANY (ARRAY['geschlossen'::text, 'wieder_geoeffnet'::text])))",
    "buero_abschluss_verlauf.buero_abschluss_verlauf_monat_fkey": "FOREIGN KEY (monat) REFERENCES buero_monatsabschluss(monat) ON DELETE CASCADE",
@@ -777,6 +782,7 @@
    "dokumentationen.dokumentation_empreinte_je_linie": "UNIQUE (schluessel_linie, fingerprint)",
    "dokumentationen.dokumentation_stand_katalog": "CHECK ((stand = ANY (ARRAY['vorlaeufig'::text, 'endgueltig'::text])))",
    "dokumentationen.dokumentation_version_je_linie": "UNIQUE (schluessel_linie, version)",
+   "dokumentationen.dokumentationen_art_liste": "CHECK ((art = ANY (ARRAY['tag'::text, 'woche'::text, 'monat'::text, 'jahr'::text, '?'::text])))",
    "dokumentationen.dokumentationen_erstellt_von_fkey": "FOREIGN KEY (erstellt_von) REFERENCES profiles(id) ON DELETE SET NULL",
    "dokumentationen.dokumentationen_kv_id_key": "UNIQUE (kv_id)",
    "dokumentationen.dokumentationen_pkey": "PRIMARY KEY (id)",
@@ -840,6 +846,7 @@
    "fahrgemeinschaft_probleme.fahrgemeinschaft_probleme_fahrgemeinschaft_id_fkey": "FOREIGN KEY (fahrgemeinschaft_id) REFERENCES fahrgemeinschaften(id) ON DELETE SET NULL",
    "fahrgemeinschaft_probleme.fahrgemeinschaft_probleme_pkey": "PRIMARY KEY (id)",
    "fahrgemeinschaft_probleme.fahrgemeinschaft_probleme_source_key_key": "UNIQUE (source_key)",
+   "fahrgemeinschaft_probleme.fahrgemeinschaft_probleme_typ_liste": "CHECK ((typ = ANY (ARRAY['sonstiges'::text, 'adresse_pruefen'::text, 'passagier_offen'::text, 'fahrer_ausgefallen'::text, 'fahrzeug_problem'::text])))",
    "fahrgemeinschaft_probleme.fg_problem_status": "CHECK ((status = ANY (ARRAY['offen'::text, 'geklaert'::text])))",
    "fahrgemeinschaft_regeln.fahrgemeinschaft_regeln_geaendert_von_fkey": "FOREIGN KEY (geaendert_von) REFERENCES profiles(id) ON DELETE SET NULL",
    "fahrgemeinschaft_regeln.fahrgemeinschaft_regeln_pkey": "PRIMARY KEY (schluessel)",
@@ -938,6 +945,7 @@
    "kaskade_zweige.kaskade_zweige_kaskade_id_zweig_key": "UNIQUE (kaskade_id, zweig)",
    "kaskade_zweige.kaskade_zweige_pkey": "PRIMARY KEY (id)",
    "kaskaden.kaskade_offen_ohne_ende": "CHECK (((NOT offen) OR (beendet_am IS NULL)))",
+   "kaskaden.kaskaden_art_liste": "CHECK (((art IS NULL) OR (art = 'baustelle_geloescht'::text)))",
    "kaskaden.kaskaden_pkey": "PRIMARY KEY (id)",
    "kaskaden.kaskaden_source_key_key": "UNIQUE (source_key)",
    "kaskaden.kaskaden_wer_id_fkey": "FOREIGN KEY (wer_id) REFERENCES profiles(id) ON DELETE SET NULL",
@@ -1146,6 +1154,7 @@
    "lohn_abrechnungsstand.lohn_abrechnungsstand_pkey": "PRIMARY KEY (id)",
    "lohn_abrechnungsstand.lohn_abrechnungsstand_source_key_key": "UNIQUE (source_key)",
    "lohn_abrechnungsstand.lohn_abrechnungsstand_zurueckgenommen_von_fkey": "FOREIGN KEY (zurueckgenommen_von) REFERENCES profiles(id) ON DELETE SET NULL",
+   "lohn_exporte.lohn_exporte_art_liste": "CHECK (((art IS NULL) OR (art = ANY (ARRAY['csv'::text, 'datev'::text, 'gesamt'::text, 'pdf'::text, 'excel'::text]))))",
    "lohn_exporte.lohn_exporte_created_by_fkey": "FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE SET NULL",
    "lohn_exporte.lohn_exporte_ersetzt_durch_fkey": "FOREIGN KEY (ersetzt_durch) REFERENCES lohn_exporte(id)",
    "lohn_exporte.lohn_exporte_ersetzt_fkey": "FOREIGN KEY (ersetzt) REFERENCES lohn_exporte(id)",
@@ -11065,5 +11074,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-05T09:56:42.484Z"
+ "gelesen_am": "2026-11-05T14:07:36.921Z"
 }
