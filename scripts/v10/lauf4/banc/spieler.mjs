@@ -44,6 +44,7 @@ import { torAufloesen } from "./tore.mjs";
 import { motifVergleich, gekuerzt } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
 import { zustandNehmen, zustandSetzen } from "./sandkasten.mjs";
+import { istGlobalDemo, setGlobalDemo } from "../../../../src/lib/storage.js";
 import { PRUEFER, VOR, NACH, rufen } from "./pruefer.mjs";
 import { lesenPruefen } from "./leser.mjs";
 import { wertGleich } from "../vergleich.mjs";
@@ -413,6 +414,14 @@ export async function tagSpielen({ tag, dirs = [], gesten: liste = null, aus, st
     const vorher = destruktiv ? await zustandNehmen() : null;
     zeilen.push(await gesteSpielen(g, { tag }));
     if (vorher) { await zustandSetzen(vorher); zeilen[zeilen.length - 1].weltZurueck = "porte destructrice : le monde d'avant le geste est rendu à la suite du jour"; }
+    // 05.11.2026 — LE MODE DÉMO GLOBAL NE FUIT PLUS D'UN GESTE À L'AUTRE. Le
+    //  Master qui active la démo (modules/demo/global.js) bascule le magasin
+    //  sur les clés « demo:* » ; le banc ne le rendait qu'au prochain
+    //  `zustandSetzen`. D'ici là, chaque geste écrivait sous « demo: », et ses
+    //  objets étaient invisibles au monde réel (vt2609-av-m01-vorschuss, et le
+    //  reste de la journée). Le geste de démo est joué et jugé ; le monde réel
+    //  reprend la main pour le suivant.
+    if (istGlobalDemo()) { setGlobalDemo(false); zeilen[zeilen.length - 1].demoAus = "le mode démo global allumé par ce geste est éteint avant le geste suivant"; }
   }
   vi.setSystemTime(new Date(`${tag}T23:59`));
   const ende = await zustandNehmen();
