@@ -522,7 +522,16 @@ export const PRUEFER = {
       const b = await aufrufen((...x) => bueroRepository.monatSchliessen(...x), [monat, m.name, "master"]);
       return { abschluss: a, buero: b };
     });
-    if (zu.abschluss.ergebnis !== "ok") {
+    // 05.11.2026 — UN MOIS DÉJÀ CLOS EST LE MONDE QU'ON CHERCHAIT. Mesuré sur
+    //  29 cellules du parcours (dokumentation, statistik, azk… le 06.12 et
+    //  après) : le scénario avait déjà refermé novembre, la clôture du banc
+    //  répondait « Monat ist bereits geschlossen » et le contrôle se déclarait
+    //  injouable. Or le monde d'avant porte déjà la clôture : la MAISON le
+    //  confirme (`abschlussRepository.istGeschlossen`), et c'est sur ce monde-
+    //  là que la porte est éprouvée. Sans cette confirmation, rien ne change.
+    const dejaClos = zu.abschluss.ergebnis !== "ok" && /bereits geschlossen/.test(String(zu.abschluss.motif || ""))
+      && await alsSitzung(m, () => abschlussRepository.istGeschlossen(monat)).catch(() => false);
+    if (zu.abschluss.ergebnis !== "ok" && !dejaClos) {
       vi.setSystemTime(new Date(k.geste.uhr));
       await zustandSetzen(k.vor);
       return r("CLOSED MONTH", NS, s.text, `le mois ${monat} ne se clôt pas au banc : ${zu.abschluss.motif}`);
