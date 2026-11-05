@@ -45,7 +45,7 @@ import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -517,9 +517,23 @@ export class Spieler {
     const start = g.rezept && g.rezept.schirm;
     const z = await this.zumSchirm(e, start || null, g);
     if (!z.ok) return { ok: false, ursache: z.ursache, grund: z.grund };
+    // LES PAS SONT RÉSOLUS ICI COMME DANS LE PASSAGE (journal du 26.11 :
+    // fuhrpark et lnb envoyaient `[data-id="${eingabe.fahrzeugId}"]` tel quel
+    // à la page). Quand le geste ne porte pas toutes les valeurs que cite le
+    // gabarit — un essai interdit n'a pas à les porter (pruefen.mjs:153) —,
+    // chaque sélecteur à trou se réduit à SA FAMILLE (`familienAufloesen`) :
+    // assez pour juger si l'écran OFFRE l'action, jamais pour la jouer.
+    const rezept = schritteFuer(g, this.katalog, rezeptFuerGeste);
+    const roh = ((rezept && rezept.schritte) || []).filter((x) => schrittArt(x) !== "geh");
+    let pas, luecken = [];
+    try { pas = schritteAufloesen(roh, g.eingabe); }
+    catch { const f = familienAufloesen(roh, g.eingabe); pas = f.schritte; luecken = f.luecken; }
     let anker;
     try { anker = aktionsAnker(g, this.katalog, rezeptFuerGeste); }
-    catch (err) { return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` }; }
+    catch (err) {
+      anker = luecken.length ? schreibAnker(pas) : null;
+      if (!anker) return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` };
+    }
     if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)" };
     // DEUX ANCRES POUR DEUX QUESTIONS, et c'est la réparation du relevé de CET
     // du 15.10 : ce qui OFFRE l'action (le premier clic de la recette) décide
@@ -528,8 +542,6 @@ export class Spieler {
     // gabarits « clic puis boîte de question » est le CHAMP d'une boîte
     // fermée, introuvable sur l'écran, et le refus passait pour prouvé alors
     // qu'il ne prouvait que la fermeture de la boîte.
-    const rezept = schritteFuer(g, this.katalog, rezeptFuerGeste);
-    const pas = ((rezept && rezept.schritte) || []).filter((x) => schrittArt(x) !== "geh");
     const angebot = angebotsAnker(pas) || anker;
     this.letzterAnker = angebot;
     const aktion = await aktionLesen(e.page, angebot, { timeoutMs: Math.min(this.timeoutMs, 8000) });
@@ -556,6 +568,10 @@ export class Spieler {
         if (zahlAnker !== null) { ui = portaeUrteil({ ...portae, zahlAnker, zahlFamilie }); portae.zahlAnker = zahlAnker; portae.zahlFamilie = zahlFamilie; }
         wiePortae = portae;
       }
+    } else if (luecken.length) {
+      // L'action est OFFERTE, mais les valeurs pour la jouer manquent : on ne
+      // clique pas une ligne au hasard dans la famille. Non concluant, et dit.
+      ui = { verweigert: null, art: "werte-fehlen", motif: `l'action est offerte (« ${String(angebot).slice(0, 80)} »), mais le geste ne porte pas les valeurs que le gabarit cite pour la jouer : ${luecken.join(", ")}` };
     } else {
       await toastsHolen(e.page);
       const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
@@ -705,7 +721,13 @@ export class Spieler {
     // qu'elles sont là, sans toucher à rien (trockenSchritte). Le jeu réel,
     // lui, exige une recette : un clic ne se devine pas.
     const gefunden = schritteFuer(g, this.katalog, rezeptFuerGeste);
-    if (gefunden && gefunden.fehlt.length) {
+    // LE JOUEUR SUIT LE JUGE (pruefen.mjs:153, depuis a964b4128) : un essai
+    // interdit n'a pas à porter les valeurs du gabarit. `verbotSpielen` réduit
+    // alors les sélecteurs à trou à leur famille pour juger si l'action est
+    // offerte. Journal du 26.11 : huit gestes k10 #deckung BLOCKED « rezept »
+    // que le juge disait jouables.
+    const refusErwartet = !!(g.erwartet && g.erwartet.ergebnis === "refus");
+    if (gefunden && gefunden.fehlt.length && !refusErwartet) {
       return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}` });
     }
     const abgeleitet = this.trocken && !gefunden ? trockenSchritte(g) : null;
@@ -714,9 +736,16 @@ export class Spieler {
     // une exception au milieu du geste : `schritteAufloesen` lève, et c'est
     // ici qu'on le transforme en cause `rezept` (classe I).
     let schritte;
+    // `familie` : les pas d'un essai interdit réduits à leur famille — ils ne
+    // se jouent pas (verbotSpielen), donc on ne leur demande pas d'être jouables.
+    let familie = false;
     try { schritte = gefunden ? schritteAufloesen(gefunden.schritte, g.eingabe) : abgeleitet; }
-    catch (err) { return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas non résolus : ${err.message}` }); }
-    const sf = schritte ? pruefeSchritte(schritte, g.eingabe) : [];
+    catch (err) {
+      if (!refusErwartet) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas non résolus : ${err.message}` });
+      schritte = familienAufloesen(gefunden.schritte, g.eingabe).schritte;
+      familie = true;
+    }
+    const sf = schritte && !familie ? pruefeSchritte(schritte, g.eingabe) : [];
     if (sf.length) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas illisibles : ${sf.join(" ; ")}` });
     if (this.bancAnker) {
       const anker = [...trockenAnker(schritte || []).geprueft, ...(g.rezept && g.rezept.anker) || []];

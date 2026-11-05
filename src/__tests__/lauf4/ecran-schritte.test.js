@@ -26,6 +26,7 @@ import { rezeptFuerGeste, fehlendeWerte } from "../../../scripts/v10/lauf4/ecran
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { familienAufloesen, familienWaehler, letzterSchreibIndex } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
 const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
@@ -654,5 +655,32 @@ describe("⓬ la mesure d'un pas", () => {
     // et la relecture finale exige une ligne de cet homme DE PLUS qu'avant
     expect(s[s.length - 1]).toMatchObject({ soll: "$mess.maVorher", plus: 1 });
     expect(s[s.length - 1].miss).toBe(vor.find((x) => x.als === "maVorher").miss);
+  });
+});
+
+describe("26.11 · la famille d'un sélecteur à trou (essais interdits k10 #deckung)", () => {
+  it("réduit chaque sélecteur à ce qui ne désigne pas la ligne, et nomme les chemins manquants", () => {
+    const f = familienAufloesen([
+      { klick: '[data-testid="fnl-wahl-${eingabe.maId}-${eingabe.codes.0}"]' },
+      { klick: '[data-anker="nk.dossier"][data-nk="${eingabe.id}"] [data-anker="nk.geste.schliessen"]', nav: true },
+      { fuelle: '[data-anker="nk.panel.schliessen-text"] textarea', wert: "$eingabe.text" },
+      { klick: '.rg-card.vorschlag:has-text("${eingabe.baustelle}"):has-text("${eingabe.nr}") button' },
+      { klick: "mlv-storno-${eingabe.id}" },
+      { klick: '[data-x="${eingabe.da}"]' },
+    ], { da: 7 });
+    expect(f.schritte.map((s) => s.klick || s.fuelle)).toEqual([
+      '[data-testid^="fnl-wahl-"]',
+      '[data-anker="nk.dossier"] [data-anker="nk.geste.schliessen"]',
+      '[data-anker="nk.panel.schliessen-text"] textarea',
+      ".rg-card.vorschlag button",
+      '[data-x="7"]',
+    ]);
+    expect(f.schritte[2]).toMatchObject({ luecke: true, wert: undefined });
+    expect(f.luecken.sort()).toEqual(["baustelle", "codes.0", "id", "maId", "nr", "text"]);
+    expect(familienWaehler("ohne-trou")).toBe("ohne-trou");
+  });
+  it("le dernier pas qui écrit se compte sans les pas de navigation", () => {
+    expect(letzterSchreibIndex([{ klick: "a" }, { klick: "b" }, { klick: "c", nav: true }])).toBe(1);
+    expect(letzterSchreibIndex([{ klick: "c", nav: true }])).toBe(-1);
   });
 });

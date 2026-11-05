@@ -665,4 +665,57 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(rot.grund).toMatch(/vaut 2, attendu 3/);
     expect(st.zeilen.every((z) => z.zeile !== 1 || z.funktion === "")).toBe(true);
   });
+
+  // ------------------------------------------------------------
+  //  JOURNAL DU 26.11 (copie figée de la prod, train 17) : les essais
+  //  interdits que le lecteur jugeait mal. Chaque test est rouge sur
+  //  df6d4b4cd et vert après la correction du joueur.
+  // ------------------------------------------------------------
+  const REFUS = (extra) => ({
+    ...GESTE, akteur: { profil: "fuhrpark", konto: "p-rolle-fuhrpark" }, lesen: [], kontrollen: [],
+    erwartet: { ergebnis: "refus", motif: "fährt bereits" }, ...extra,
+  });
+
+  it("26.11 ① l'essai interdit RÉSOUT ${eingabe.*} comme le passage (fuhrpark ohne-grund)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|fuhrpark|ohne-grund|fuhrparkRepository.zuordnen#kontrolle", tor: "fuhrparkRepository.zuordnen",
+      eingabe: { fahrzeugId: "vt2609-fz-02", mitarbeiterId: "m03", grund: "" },
+      rezept: { schirm: "fuhrpark", schritte: [{ klick: '[data-anker="fuhrpark-zuordnen-sofort"][data-id="${eingabe.fahrzeugId}"] .jw-knopf' }] },
+    });
+    const sz = neueSzene({ menue: ["fuhrpark"], anker: {
+      "fuhrpark-zuordnen-sofort": [{ tag: "div", attrs: { "data-id": "vt2609-fz-02" }, kinder: [{ klassen: ["jw-knopf"], text: "Zuordnen",
+        onClick: (s2) => { s2.toastsJetzt = [{ typ: "err", text: "Emre fährt bereits KA-VT 101 — dort zuerst freigeben oder Grund angeben" }]; } }] }],
+    } });
+    const b = buehne({ szenen: { "p-rolle-fuhrpark": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.angebot).not.toContain("${");
+    expect(r.angebot).toContain('[data-id="vt2609-fz-02"]');
+    expect(r.verbot.ui.art).toBe("meldung");
+    expect(r.statut).toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ③ l'essai interdit sans les valeurs du gabarit : jugé sur la FAMILLE, jamais BLOCKED « rezept » à la porte (k10 #deckung)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|k10-statistiker-refus-kondition#deckung", tor: "bueroRepository.konditionEntfernen",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: {},
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: '[data-anker="kondition.aktionen"][data-id="${eingabe.id}"]' }, { fuelle: ".frage-box .frage-voll", wert: "$eingabe.grund" }] },
+    });
+    // l'écran n'offre l'action sur AUCUNE ligne : refus prouvé par la famille
+    const leer = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.zeile": [{ text: "Kondition 1" }] } }) } });
+    const r = await leer.spieler.geste(g);
+    expect(r.grund || "").not.toMatch(/exige des valeurs|pas non résolus|ancre d'action non résolue/);
+    expect(r.angebot).toBe('[data-anker="kondition.aktionen"]');
+    expect(r.verbot.ui.verweigert).toBe(true);
+    await leer.spieler.pool.alleSchliessen();
+    // l'écran l'OFFRE : on ne clique pas une ligne au hasard, non concluant et dit
+    const voll = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Entfernen", attrs: { "data-id": "k1" } }] } }) } });
+    const r2 = await voll.spieler.geste(g);
+    expect(r2.statut).toBe("BLOCKED");
+    expect(r2.verbot.ui.art).toBe("werte-fehlen");
+    expect(r2.verbot.ui.motif).toMatch(/id/);
+    await voll.spieler.pool.alleSchliessen();
+  });
 });
+
