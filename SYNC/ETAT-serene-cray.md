@@ -1,12 +1,12 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 21:20 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 21:22 Berlin
 - branche : claude/serene-cray-0ys45e @ 59884c912 (poussé)
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 21:20 Berlin
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 21:22 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
 - 1 EN COURS : e09a1ad6e, 2e tour. Le correcteur en est à sa dernière tâche : mutants, bancs voisins, commits refaits, chaîne. Ensuite 3 vérificateurs, puis cherry-pick à blanc sur audit/train18 @ 6c1791349, et hash pour le train 19.
 - 2 EN COURS : relecture adverse indépendante de 59884c912 (= 6c1791349 au train 18), sans verdict pour l'instant.
 - 3 EN COURS : vérification en lecture seule de refonte/k3-coque @ 57683a46a contre 4fcff129a. Verdict à venir ci-dessous, section « pour K3 ».
-- 4 EN ATTENTE : scripts/tutorial/inventar.mjs:177, après le staging de K3.
-- 5 EN ATTENTE : bancs lohn/LN sur audit/train18.
+- 4 PRÉPARÉ, en attente du staging de K3 : chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267). inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) », et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré. Commit sur la base de K3, dès son annonce de staging.
+- 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349. Chaque rouge est rejoué sur la prod 4fcff129a, puis corrigé en commit neuf et relu par un relecteur adverse.
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
