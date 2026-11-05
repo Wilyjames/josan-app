@@ -55,7 +55,7 @@ import { rentabilitaetJeBaustelle } from "../../../../src/modules/statistik/logi
 import { MEM } from "../../../../src/lib/storage.js";
 import { stammdatenLesenNorm, maVon, baustelleName } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { lohnMonat, bueroMonatJeMitarbeiter } from "../../../../src/__tests__/vt2609/welt/messung.js";
-import { DROLE_VON_PROFIL } from "./akteure.mjs";
+import { DROLE_VON_PROFIL, maAusKonto } from "./akteure.mjs";
 import { einsatzFinden, wocheVon } from "./aufrufer.mjs";
 import { schirmRendern, ankerFinden, sichtbar, zeilenMit } from "./schirme.mjs";
 import { wertGleich, alsZahl } from "../vergleich.mjs";
@@ -371,7 +371,10 @@ Object.assign(LESER, {
   // tiroir des avis.
   async lage(l, ctx) {
     const z = zielVon(l, ctx);
-    const who = l.profil === "mitarbeiter" ? { art: "ma", id: z.maId }
+    // 05.11.2026 — LA LIGNE NOMME LE COMPTE DE L'HOMME (`konto`), ET LE GESTE
+    // PAS TOUJOURS SON `maId` (nachweisErzeugt porte `mitarbeiterId`) : sans
+    // homme, la liste était celle de `ma:undefined`, les seuls avis `ma:*`.
+    const who = l.profil === "mitarbeiter" ? { art: "ma", id: z.maId || (maAusKonto(l.konto) || {}).id }
       : { art: "dispo", drole: DROLE_VON_PROFIL[l.profil] || l.profil };
     const liste = await notificationsRepository.list(who);
     return zeileSuchen(liste, l.wert ?? l.zustand, (n) => ({
