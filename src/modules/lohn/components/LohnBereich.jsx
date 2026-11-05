@@ -1305,7 +1305,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} />{/* QCM B5 */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-          lohnRes={resA} drole={drole} toast={toast} goto={goto}
+          lohnRes={resA} drole={drole} toast={toast} goto={goto} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
           schreibRechte={(sd && sd.schreibrechte) || null} />}
     </div>
   );
