@@ -2761,7 +2761,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
   return (
-    <div data-anker="lohnauto">
+    <div className="rf-lohn-auto" data-anker="lohnauto">
       {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde
           `plan-toolbar` et `seg2` (les sondes les lisent). La règle de
           territoire donne au pouce ses 44 px et fait passer la recherche

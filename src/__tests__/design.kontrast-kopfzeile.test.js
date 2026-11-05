@@ -99,7 +99,8 @@ describe("aucun texte blanc dans un en-tête de section devenu clair", () => {
   it("la cascade est lue jusqu'au bout : .sec-t finit sombre, pas blanc", () => {
     // ce garde-fou protège le banc lui-même : .sec-t EST déclaré blanc plus
     // haut. Si on ne lisait que la première règle, tout le dépôt sonnerait.
-    expect(letzteFarbe("sec-t").farbe).toBe("#1C2027"); // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé ») : encre #1C2027
+    // refonte (K3, 05.11.2026) : la dernière déclaration est désormais le JETON var(--tinte) (basis.js), sombre en clair.
+    expect(["#1C2027", "var(--tinte)"]).toContain(letzteFarbe("sec-t").farbe); // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé ») : encre #1C2027
   });
 
   it("aucune classe posée dans un .sec-h ne s'écrit en blanc sans fond à elle", () => {

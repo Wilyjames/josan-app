@@ -278,7 +278,7 @@ export default function LnwVorbereitung({
               pas `typQuelle`. Deux fenêtres avaient écrit la même clause avec
               deux noms ; c'est la porte qui tranche, l'écran la cite. */}
           {kunde && kunde.lnwTyp &&
-            <span className={"wchip " + (entscheidung.quelle === "name" || vorlaeufig ? "amber" : "blue")}
+            <span className={"wchip " + (entscheidung.quelle === "name" || vorlaeufig ? "amber" : "blue") + " rf-lnwv-vorlage"}
               data-anker="lnwv.vorlage" data-quelle={entscheidung.quelle || (vorlaeufig ? vorlaeufig.vorgabe : "")}
               title={vorlaeufig ? tt("Standard-Vorlage, vorläufig — LNW-Typ in den Kundenstammdaten bestätigen") : entscheidung.quelle === "name"
                 ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
@@ -351,7 +351,7 @@ export default function LnwVorbereitung({
             {tt("Ein Nachweis je Baustelle, für den gesamten Leistungszeitraum")}
             {lage.periodizitaet.herkunft === "kunde" && <>
               {" · "}
-              <span className="lnwv-fehlt" data-testid="lnwv-periodizitaet-ohne-wirkung"
+              <span className="lnwv-fehlt rf-lnwv-periodizitaet" data-testid="lnwv-periodizitaet-ohne-wirkung"
                 title={tt(lage.periodizitaet.hinweis)}>
                 {tt("Hinterlegte Periodizität")}
                 {": "}

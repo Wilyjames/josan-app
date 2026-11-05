@@ -6,9 +6,9 @@
 //   .dispo-plan                           Wochenplan (planche 19, 83) — classe posée sur la racine, App.jsx
 //   .dispo-quartal                        Wochen-Übersicht (planche 21) — classe posée sur la racine, App.jsx
 //   .wb-bilanz                            Wochenbilanz (planche 22) — classe existante
-//   .ln-mgmt[data-anker="postfach"]       Baustellen-Postfach (planche 23) — classe + ancre existantes
-//   .kf-lt[data-anker="datencenter"]      Datencenter (planche 24) — classe + ancre existantes
-//   .kf-lt[data-anker="notation"]         Notation & Stellungnahme (planche 25) — classe + ancre existantes
+//   .ln-mgmt.rf-dispo-postfach       Baustellen-Postfach (planche 23) — classe existante + classe rf- ajoutée
+//   .kf-lt.rf-dispo-datencenter      Datencenter (planche 24) — classe existante + classe rf- ajoutée
+//   .kf-lt.rf-dispo-notation         Notation & Stellungnahme (planche 25) — classe existante + classe rf- ajoutée
 //
 // Jetons seuls (aucune couleur en dur, aucun rgba, aucun !important, aucune graisse 900,
 // tailles par var(--fs-*)) : le clair et le sombre suivent les variables de la maison.
@@ -20,9 +20,9 @@ const KIT = [
   ".dispo-cockpit",
   ".dispo-quartal",
   ".wb-bilanz",
-  '.ln-mgmt[data-anker="postfach"]',
-  '.kf-lt[data-anker="datencenter"]',
-  '.kf-lt[data-anker="notation"]',
+  '.ln-mgmt.rf-dispo-postfach',
+  '.kf-lt.rf-dispo-datencenter',
+  '.kf-lt.rf-dispo-notation',
 ];
 
 /** Une règle posée sous chaque racine du jeu : « R sous{corps} ». */
@@ -116,17 +116,17 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 .wb-bilanz .dayname{color:var(--tx-muted);font-size:var(--fs-xs);font-weight:600;letter-spacing:.07em;text-transform:uppercase}
 
 /* ---- Baustellen-Postfach (planche 23) : la fiche du chantier en carte ---- */
-.ln-mgmt[data-anker="postfach"]{display:flex;flex-direction:column;gap:16px}
-.ln-mgmt[data-anker="postfach"]>*{margin-top:0;margin-bottom:0}
-.ln-mgmt[data-anker="postfach"] .ln-card{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN};padding:18px 20px}
-.ln-mgmt[data-anker="postfach"] .ln-card-h{gap:10px}
-.ln-mgmt[data-anker="postfach"] .ln-card-g{color:var(--tx-muted)}
-.ln-mgmt[data-anker="postfach"] .team-pill{border-radius:999px}
+.ln-mgmt.rf-dispo-postfach{display:flex;flex-direction:column;gap:16px}
+.ln-mgmt.rf-dispo-postfach>*{margin-top:0;margin-bottom:0}
+.ln-mgmt.rf-dispo-postfach .ln-card{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN};padding:18px 20px}
+.ln-mgmt.rf-dispo-postfach .ln-card-h{gap:10px}
+.ln-mgmt.rf-dispo-postfach .ln-card-g{color:var(--tx-muted)}
+.ln-mgmt.rf-dispo-postfach .team-pill{border-radius:999px}
 
 /* ---- Datencenter (planche 24) et Notation (planche 25) : la pile de cartes ---- */
-.kf-lt[data-anker="datencenter"]{gap:16px}
-.kf-lt[data-anker="notation"]{gap:16px}
-.kf-lt[data-anker="datencenter"] .dc-zahl{font-variant-numeric:tabular-nums}
+.kf-lt.rf-dispo-datencenter{gap:16px}
+.kf-lt.rf-dispo-notation{gap:16px}
+.kf-lt.rf-dispo-datencenter .dc-zahl{font-variant-numeric:tabular-nums}
 
 /* ---- Wochenplan (planche 19) : les commutateurs de vue en segments, au bureau ---- */
 @media screen and (min-width:1024px){
@@ -160,6 +160,6 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-cockpit .cock-head{flex-wrap:wrap;align-items:flex-start}
 .dispo-cockpit .cock-date{font-size:var(--fs-3xl)}
 .dispo-quartal .matrix-scroll{border-radius:16px}
-.ln-mgmt[data-anker="postfach"] .ln-card{border-radius:16px;padding:14px}
+.ln-mgmt.rf-dispo-postfach .ln-card{border-radius:16px;padding:14px}
 }
 `;

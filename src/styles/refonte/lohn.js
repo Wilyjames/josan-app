@@ -3,9 +3,9 @@
 //
 // PORTÉES (rien ne sort de ces quatre racines) :
 //   58  .rf-lohn-monat            LohnBereich/MonatTab (onglet « Lohn-Monat ») et App.jsx#LohnMonatView (.rf-lohn-monat-alt)
-//   59  [data-anker='lohnauto']   racine de LohnBereich (ancre existante, aucune classe ajoutée)
+//   59  .rf-lohn-auto   racine de LohnBereich (ancre existante, aucune classe ajoutée)
 //   60  .rf-lohnabr               App.jsx#LohnView (racine ; posée avec le marqueur de domaine .rf-lohn, sans règle propre)
-//   61  div:has(> [data-anker='lohn-zustaendig-loehne'])   App.jsx#LohnSaetzeView, SANS classe : ext08/ext08b épinglent son JSX
+//   61  div:has(> .rf-a-lohn-zustaendig-loehne)   App.jsx#LohnSaetzeView (classe rf- ajoutée sur le hint, la racine reste sans classe : ext08/ext08b)
 //
 // Les sélecteurs d'ancre s'écrivent entre apostrophes : le compteur des ancres littérales (wortlaut-abdeckung) ne compte que les poses
 // d'ancre dans le JSX, et une feuille qui LIT une ancre ne doit pas le faire monter.
@@ -15,8 +15,8 @@
 // garde le dernier mot (paddings de tableau seulement au-dessus de 620 px). Tout est sous @media screen :
 // l'impression garde son papier blanc.
 
-const R61 = "div:has(> [data-anker='lohn-zustaendig-loehne'])";
-const PORTEES = [".rf-lohn-monat", "[data-anker='lohnauto']", ".rf-lohnabr", R61];
+const R61 = "div:has(> .rf-a-lohn-zustaendig-loehne)";
+const PORTEES = [".rf-lohn-monat", ".rf-lohn-auto", ".rf-lohnabr", R61];
 
 // Préfixe chaque sélecteur de la liste par la portée, en clair ET sous [data-theme=dark]
 // (les couches sombres de styles.js portent [data-theme=dark] : la variante préfixée les dépasse).
@@ -35,7 +35,7 @@ ${k(".sec>.sec-h")}{background:var(--flaeche);background-image:none;border-botto
 ${k(".sec>.sec-h:after")}{display:none}
 ${k(".sec-h>.sec-n")}{background:transparent;color:var(--akzent-tx);box-shadow:none;border-radius:0;font-size:var(--fs-lg);padding:14px 2px 14px 18px}
 ${k(".sec-h>.sec-t")}{color:var(--tinte);font-size:var(--fs-lg);font-weight:650;letter-spacing:.02em;text-shadow:none;padding:14px 12px 14px 8px}
-${k(".sec>.sec-sub")}{font-size:var(--fs-xs);color:var(--tx-muted)}
+${k(".sec>.sec-sub")}{font-size:var(--fs-xs)}
 /* — puces (.chip v32 : pilule 12 px/600, casse de la source) — */
 ${k(".wchip,.kf-chip")}{border-radius:999px;font-size:var(--fs-xs);font-weight:600;line-height:1.5;text-transform:none;letter-spacing:0;box-shadow:none;padding:2px 10px;filter:none}
 ${k(".wchip.green")}{background:var(--st-ok-fl);color:var(--st-ok)}
@@ -105,7 +105,7 @@ ${k("tr.lm-det td")}{background:var(--grund)}
 
 // — 59 · Lohn-Automatik : le Prüfassistent (chiffres = .kpi v32, causes = lignes .drow) —
 const auto = (() => {
-  const k = (sel) => pre("[data-anker='lohnauto']", sel);
+  const k = (sel) => pre(".rf-lohn-auto", sel);
   return `
 ${k(".lohn-pruef .kf-zahl")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:14px 16px;box-shadow:none}
 ${k(".lohn-pruef .kf-zahl b")}{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--tinte)}
@@ -146,7 +146,7 @@ ${k(".empty")}{background:transparent;border:1px dashed var(--linie-stark);borde
 const saetze = (() => {
   const k = (sel) => pre(R61, sel);
   return `
-${k(">.hint:not([data-anker])")}{border:1px dashed var(--linie-stark);border-radius:12px;padding:12px 14px;font-size:var(--fs-xs)}
+${k(">.hint:not(.rf-lohn-betrag-hinweis):not([class*=rf-a-])")}{border:1px dashed var(--linie-stark);border-radius:12px;padding:12px 14px;font-size:var(--fs-xs)}
 ${k(".tbl.loehne .inp.cell")}{border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);color:var(--tinte)}
 ${k(".tbl.loehne .inp.cell:disabled")}{background:transparent;border-color:transparent}
 ${k(".tbl.loehne .linkbtn")}{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);font-size:var(--fs-xs);font-weight:600}
@@ -161,7 +161,7 @@ ${k(".kge-version")}{border-top-color:var(--linie-weich)}
 
 // — le bandeau 🔒 « Beträge … » posé AU-DESSUS des quatre écrans (hors racine) : une mention discrète —
 const hinweis = `
-[data-anker='lohn.betrag_hinweis'],[data-theme=dark] [data-anker='lohn.betrag_hinweis']{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:var(--fs-xs)}
+.rf-lohn-betrag-hinweis,[data-theme=dark] .rf-lohn-betrag-hinweis{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:var(--fs-xs)}
 `;
 
 export const REFONTE_LOHN_CSS = `

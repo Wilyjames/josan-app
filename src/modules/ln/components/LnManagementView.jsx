@@ -89,7 +89,7 @@ const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akze
 // contenu. Facultatif : sans `anker`, la section rend ce qu'elle rendait.
 function Sec({ n, t, sub, actions, children, anker }) {
   return (
-    <section className="sec" data-anker={anker || undefined}>
+    <section className={"sec" + (anker ? " rf-a-" + String(anker).replace(/[^a-z0-9]+/gi, "-") : "")} data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{tt(t)}</span>
         {actions && <span className="sec-act">{actions}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
@@ -1143,7 +1143,7 @@ export default function LnManagementView(props) {
   };
 
   return (
-    <div className="ln-mgmt" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={ar.rueckgabe.filter((e) => e.status === "zurueck").length} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
+    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={ar.rueckgabe.filter((e) => e.status === "zurueck").length} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}

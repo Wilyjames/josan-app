@@ -66,37 +66,34 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar{padding-left:24px;padding-right:24px}
 }
 /* ⑥ LE FIL D'ARIANE SUR LA LIGNE DU TITRE — choix « A » de Wilfrid (05.11.2026), Kopf.dc.html :
-   au bureau, « Ressort › Modul » à gauche de la barre, en une seule ligne de 56 px.
-   Rien ne change dans le DOM : la page devient une grille dont la PREMIÈRE ligne porte
-   le fil (colonne 1) puis la barre (colonne 2) ; tout le reste prend la largeur entière.
-   Le dernier morceau du fil (« hier », aria-current) devient le titre à 18 px ; le titre
-   de la barre (.mainbar-t, ancre schale-schirm-titel) reste dans le DOM et pour les
-   lecteurs d'écran, masqué à l'œil seulement (même texte, il ne se lit pas deux fois à
-   l'écran). L'étoile et « Link kopieren » suivent le titre, en icônes. Sans fil (moins
-   de deux morceaux) la barre garde son titre. Téléphone et tablette : inchangés. */
+   au bureau, « Ressort › Modul » en une seule ligne de 56 px. Rien ne change dans le DOM et
+   AUCUN élément ancré n'est masqué : la page devient une grille dont la première ligne porte
+   la liste du fil (colonne 1 : « Ressort › »), la barre avec SON titre visible (.mainbar-t,
+   ancre schale-schirm-titel, colonne 2), puis l'étoile et « Link kopieren » (colonnes 3 et 4).
+   Le fil devient « transparent » (display:contents) pour que ses morceaux prennent leur
+   place dans la grille. Seul le dernier morceau du fil (.nav-faden-hier, sans ancre, même
+   texte que le titre) est retiré de l'œil : il ne se lit pas deux fois. Sans fil (moins de
+   deux morceaux), la barre reste telle quelle. Téléphone et tablette : inchangés. */
 @media screen and (min-width:1021px){
- .shell .main:has(>.mainbar+.nav-faden){display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);align-content:start}
+ .shell .main:has(>.mainbar+.nav-faden){display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;align-content:start}
  .shell .main:has(>.mainbar+.nav-faden)>*{grid-column:1/-1;min-width:0}
- .shell .main>.mainbar:has(+.nav-faden){grid-column:2;grid-row:1;padding-left:14px;border-bottom:1px solid var(--linie)}
- .shell .main>.mainbar:has(+.nav-faden)>.mainbar-t{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
- .shell .main>.mainbar+.nav-faden{grid-column:1;grid-row:1;position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:56px;box-sizing:border-box;margin:0;padding:0 0 0 24px;border-bottom:1px solid var(--linie);background:var(--flaeche);font-size:14px}
- .shell .main>.mainbar+.nav-faden .nav-faden-zurueck{display:none}
-}
-@media screen and (min-width:1500px){.shell .main>.mainbar+.nav-faden{padding-left:30px}}
-@media screen and (min-width:1900px){.shell .main>.mainbar+.nav-faden{padding-left:36px}}
-@media screen and (min-width:2400px){.shell .main>.mainbar+.nav-faden{padding-left:44px}}
-@media screen and (min-width:1021px){
- .shell .main>.mainbar+.nav-faden .nav-faden-liste{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:0;padding:0;list-style:none;min-width:0}
+ .shell .main>.mainbar+.nav-faden{display:contents}
+ .shell .main>.mainbar:has(+.nav-faden){grid-column:2;grid-row:1;padding-left:10px;padding-right:8px;border-bottom:1px solid var(--linie)}
+ .shell .main>.mainbar+.nav-faden>:is(.nav-faden-liste,.nav-faden-stern,.nav-faden-link){grid-row:1;position:sticky;top:0;z-index:20;align-self:stretch;box-sizing:border-box;min-height:56px;margin:0;background:var(--flaeche);border-bottom:1px solid var(--linie)}
+ .shell .main>.mainbar+.nav-faden>.nav-faden-liste{grid-column:1;display:flex;flex-wrap:nowrap;align-items:center;gap:0;padding:0 0 0 24px;list-style:none;font-size:14px}
+ .shell .main>.mainbar+.nav-faden>.nav-faden-stern{grid-column:3;display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 6px;border-top:0;border-left:0;border-right:0;border-radius:0;color:var(--tx-muted)}
+ .shell .main>.mainbar+.nav-faden>.nav-faden-link{grid-column:4;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 24px 0 6px;border-top:0;border-left:0;border-right:0;border-radius:0;color:var(--tx-muted);font-size:var(--fs-sm)}
+ .shell .main>.mainbar+.nav-faden>:is(.nav-faden-stern,.nav-faden-link):hover{color:var(--tinte)}
+ .shell .main>.mainbar+.nav-faden>.nav-faden-stern.an{color:var(--akzent-tx)}
  .shell .main>.mainbar+.nav-faden .nav-faden-liste li{display:inline-flex;align-items:center;min-width:0}
- .shell .main>.mainbar+.nav-faden .nav-faden-sep{margin:0 8px;color:var(--tx-muted)}
+ .shell .main>.mainbar+.nav-faden .nav-faden-sep{margin:0 8px;opacity:1;color:var(--tx-muted)}
  .shell .main>.mainbar+.nav-faden .nav-faden-teil{padding:0;border:0;background:transparent;color:var(--tx-muted);font-size:14px;font-weight:400;white-space:nowrap}
- .shell .main>.mainbar+.nav-faden .nav-faden-teil:hover{color:var(--tinte);text-decoration:underline}
- .shell .main>.mainbar+.nav-faden .nav-faden-hier{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--tinte)}
- .shell .main>.mainbar+.nav-faden .nav-faden-stern,.shell .main>.mainbar+.nav-faden .nav-faden-link{flex:none;width:28px;height:28px;min-width:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--tx-muted);display:inline-flex;align-items:center;justify-content:center}
- .shell .main>.mainbar+.nav-faden .nav-faden-stern:hover,.shell .main>.mainbar+.nav-faden .nav-faden-link:hover{background:var(--flaeche-tief);color:var(--tinte)}
- .shell .main>.mainbar+.nav-faden .nav-faden-stern.an{color:var(--akzent-tx)}
- .shell .main>.mainbar+.nav-faden .nav-faden-link-wort{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
- .shell .main>.mainbar+.nav-faden :is(.nav-faden-teil,.nav-faden-stern,.nav-faden-link):focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+ .shell .main>.mainbar+.nav-faden .nav-faden-teil:hover{color:var(--tinte)}
+ .shell .main>.mainbar+.nav-faden .nav-faden-hier{display:none}
+ .shell .main>.mainbar+.nav-faden :is(.nav-faden-teil,.nav-faden-stern,.nav-faden-link):focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 }
+@media screen and (min-width:1500px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:30px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:30px}}
+@media screen and (min-width:1900px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:36px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:36px}}
+@media screen and (min-width:2400px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:44px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:44px}}
 /* ---- fin REFONTE · KOPF ---- */
 `;

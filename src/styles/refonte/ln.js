@@ -1,17 +1,17 @@
 // REFONTE 2026-11 · domaine Leistungsnachweise — canvas v32, planches 26 (Eingang & Prüfung) et 27 (LNW-Vorbereitung).
 // ASPECT SEULEMENT : aucune règle métier, aucun texte, aucune ancre changés. Jetons de la maison uniquement
 // (src/styles.js / tokens.js : --flaeche, --tinte, --linie, --akzent, --st-* …), qui basculent seuls en sombre.
-// Portée stricte : .ln-mgmt[data-anker=ln] + la Sec de l'onglet, ou les classes .rf-ln-* posées dans LnZentrale.jsx.
+// Portée stricte : .ln-mgmt.rf-ln + la Sec de l'onglet, ou les classes .rf-ln-* posées dans LnZentrale.jsx.
 // Les classes partagées (.sec, .ln-card, .wchip, .btn-mini, .btn-prim, .btn-ghost, .empty, .lnwv*) ne sont JAMAIS stylées nues.
 // Règle du module (banc ln-navigation-bleibt-fest) : ni position fixe/collante, ni z-index, ni filter, ni transform.
 // Branchement : à ajouter par la coordination dans src/styles/refonte/index.js (+ REFONTE_LN_CSS).
-// les sélecteurs d'ancre sont fabriqués ici : la feuille ne pose aucune ancre (le compteur LAUF 4 des data-anker littéraux reste juste)
-const ANK = (v) => `[data-anker=${JSON.stringify(v)}]`;
+// 05.11.2026 (K3, GO 18:25) : aucune ancre ne porte le style — ANK rend la CLASSE rf- ajoutée sur le même élément.
+const ANK = (v) => "." + ({ ln: "rf-ln", "ln.ausgabe-rueckgabe": "rf-a-ln-ausgabe-rueckgabe", "ln.lnw-vorbereitung": "rf-a-ln-lnw-vorbereitung", "lnw.pflicht-offen": "rf-lnw-pflicht-offen", "lnwv.vorlage": "rf-lnwv-vorlage" })[v];
 const LN = `.ln-mgmt${ANK("ln")}`;
 const S26 = `${LN} .sec${ANK("ln.ausgabe-rueckgabe")}`;
 const S27 = `${LN} .sec${ANK("ln.lnw-vorbereitung")}`;
 const Z = `${LN} .lnz.rf-ln-eingang`;
-const W = `${LN} .lnw-tab${ANK("lnw.schirm")}`;
+const W = `${LN} .lnw-tab`;
 const V = `${W} .lnwv`;
 // ombre de carte de la maquette (--shadow-card), traduite sur la tinte de la maison
 const SH_KARTE = "0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 14px 36px -24px color-mix(in srgb,var(--tinte) 24%,transparent)";
@@ -134,7 +134,7 @@ ${V}>.lnwv-empf .lnwv-quelle{font-size:var(--fs-sm);color:var(--tx-muted)}
 ${V}>.lnwv-empf.lnwv-empf-offen{background:var(--st-warn-fl);border-color:var(--st-warn-fl)}
 ${V}>.lnwv-empf .lnwv-fehlt{color:var(--st-warn)}
 ${V}>.lnwv-quelle{font-size:var(--fs-sm);color:var(--tx-muted)}
-${V} .lnwv-fehlt[data-testid="lnwv-periodizitaet-ohne-wirkung"]{${PILLE};background:var(--st-neutral-fl);color:var(--st-neutral)}
+${V} .lnwv-fehlt.rf-lnwv-periodizitaet{${PILLE};background:var(--st-neutral-fl);color:var(--st-neutral)}
 /* une carte par période (l'équivalent le plus proche de la carte « Zeilen ») */
 ${V} .lnwv-periode{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;padding:14px 18px;gap:8px;box-shadow:none}
 ${V} .lnwv-p-kopf{gap:10px;align-items:center;flex-wrap:wrap}
@@ -195,7 +195,7 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   ${V}>*{margin-left:14px;margin-right:14px}
   ${V}>.lnwv-kopf{margin:0;padding:12px 14px}
   ${V} .lnwv-periode{padding:12px 14px}
-  ${V} .lnwv-meta>.wchip${ANK("lnwv.vorlage")},${V} .lnwv-fehlt[data-testid="lnwv-periodizitaet-ohne-wirkung"],${V} .lnwv-p-kopf>.wchip{max-width:100%;white-space:normal;height:auto;min-height:24px;padding:4px 10px;line-height:1.3}
+  ${V} .lnwv-meta>.wchip${ANK("lnwv.vorlage")},${V} .lnwv-fehlt.rf-lnwv-periodizitaet,${V} .lnwv-p-kopf>.wchip{max-width:100%;white-space:normal;height:auto;min-height:24px;padding:4px 10px;line-height:1.3}
   ${V} .btn-prim,${V} .btn-ghost,${W}>.lnw-akte-fehlt .btn-prim{min-height:var(--tap)}
   ${V} ${ANK("lnw.pflicht-offen")}>.lnwv-warn-zeile,${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li{padding:10px 14px}
 }

@@ -37,7 +37,7 @@ ${R} .tbl td.r,${R} .tbl .tnum,${R} .tbl .kos-datum{font-variant-numeric:tabular
 ${R} .kf-lt-betraege>.kf-lt-b{background:var(--flaeche);border:var(--bd);border-radius:16px;padding:14px 16px;gap:6px;box-shadow:var(--sh-1)}
 ${R} .kf-lt-betraege>.kf-lt-b.frei{background:var(--flaeche);border-left:3px solid var(--akzent)}
 ${R} .kf-lt-betraege>.kf-lt-b .lbl{font-size:var(--fs-3xs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
-${R} .kf-lt-betraege>.kf-lt-b>b{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--tinte);font-variant-numeric:tabular-nums}
+${R} .kf-lt-betraege>.kf-lt-b>b{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;color:var(--tinte);font-variant-numeric:tabular-nums}
 ${R} .kf-lt-betraege>.kf-lt-b .fns{color:var(--tx-muted)}
 ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 @media (max-width:640px){
@@ -45,7 +45,7 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
  ${SEC(">.sec-b")}{padding:12px 14px}
  ${R} .kf-liste>.kf-item:not(.blau){padding:12px 8px 12px 12px}
  ${R} .kf-lt-betraege>.kf-lt-b{min-width:0;flex:1 1 140px}
- ${R} .kf-lt-betraege>.kf-lt-b>b{font-size:19px}
+ ${R} .kf-lt-betraege>.kf-lt-b>b{font-size:var(--fs-2xl)}
  ${R} .tbl.tbl-karten.vw-tbl tbody tr{background:var(--flaeche);border-color:var(--linie);border-left-color:var(--akzent)}
 }
 @media print{${SEC()}{box-shadow:none}}
@@ -82,7 +82,7 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-best .sec>.sec-h.vw-abstand{border-top:var(--bd-soft)}
 .rf-personal-best .tbl td.b{font-weight:600;color:var(--tinte)}
 .rf-personal-best .vw-tbl td>.kf-chip{min-height:24px;font-size:var(--fs-xs)}
-@media (max-width:640px){.rf-personal-best .sec-h [data-testid="bestaetigungen-ma"]{flex:1 1 100%;max-width:100%;min-width:0}}
+@media (max-width:640px){.rf-personal-best .sec-h .rf-personal-best-ma{flex:1 1 100%;max-width:100%;min-width:0}}
 
 /* == écran : 55 Personalkosten == */
 .rf-personal-kosten .kf-liste>.kf-item:not(.blau){background:var(--flaeche);border:var(--bd);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-1)}

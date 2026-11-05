@@ -1190,7 +1190,7 @@ export default function BaustellenPostfach(props) {
     : "";
 
   const body = (
-    <div className="ln-mgmt" data-anker="postfach">
+    <div className="ln-mgmt rf-dispo-postfach" data-anker="postfach">
       {refusZeile}
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&

@@ -410,7 +410,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
      forme K16), comme `BilanzSchirm.jsx:39`. `datencenter` (14 cit., KONTROLLE)
      et `hoch474-datencenter` (4 cit., V3) demandent la MÊME valeur : une pose. */
   return (
-    <div className="kf-lt" data-anker="datencenter">
+    <div className="kf-lt rf-dispo-datencenter" data-anker="datencenter">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🗄")}</span>
           {/* CORRECTION 25.07 (démo) : le titre comptait TOUT le centre alors que
