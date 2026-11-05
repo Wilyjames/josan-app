@@ -30,7 +30,7 @@ const KAI = { id: "ln-kai", name: "LN-Kai", vertrag: "geringfuegig_36" };
 const OLE = { id: "ln-ole", name: "LN-Ole", vertrag: "geringfuegig_36" };
 const PIA = { id: "ln-pia", name: "LN-Pia", vertrag: "geringfuegig_36" };
 const ALLE = [BERT, KAI, OLE, PIA];
-const ROH = { mitarbeiter: ALLE, loehne: { [BERT.id]: { std: 15 }, [KAI.id]: { std: 15, "100 SI": 5 }, [OLE.id]: { std: 15 }, [PIA.id]: { std: 15 } } };
+const ROH = { bereitsAusgezahltAlt: ["2026-09", "2026-10"], mitarbeiter: ALLE, loehne: { [BERT.id]: { std: 15 }, [KAI.id]: { std: 15, "100 SI": 5 }, [OLE.id]: { std: 15 }, [PIA.id]: { std: 15 } } };
 normSd(ROH);   // die Pausenregel der neuen Rechnung, bevor die Einsätze ihr Netto bekommen
 const schicht = (ma, iso, von, bis) => {
   const d = new Date(iso + "T00:00:00.000Z"); const tag = (d.getUTCDay() + 6) % 7;
@@ -70,8 +70,9 @@ const ALT = { "2026-09": rechneAlt("2026-09"), "2026-10": rechneAlt("2026-10") }
 const NEU = { "2026-09": rechneNeu("2026-09"), "2026-10": rechneNeu("2026-10"), "2026-11": rechneNeu("2026-11") };   // geschuldet : jeder Monat für sich nach den neuen Regeln
 
 describe("LN-ABGLEICH · die Liste « nach der alten Regel ausgezahlt »", () => {
-  it("Standard : September und Oktober 2026 (Konstante) ; Stammdaten ersetzen sie ; « aus » schaltet ab", () => {
-    expect(LN_BEREITS_AUSGEZAHLT_ALT).toEqual(["2026-09", "2026-10"]);
+  it("Standard (05.11.2026, Inhaber « rien n'a encore été versé de l'application ») : KEIN Monat ; die Stammdaten setzen die Liste ; « aus » schaltet ab", () => {
+    expect(LN_BEREITS_AUSGEZAHLT_ALT).toEqual([]);
+    expect(bereitsAusgezahltAltMonate({})).toEqual([]);
     expect(BEZAHLT).toEqual(["2026-09", "2026-10"]);
     expect(bereitsAusgezahltAltMonate({ bereitsAusgezahltAlt: ["2026-10", "x", "2026-09", "2026-10"] })).toEqual(["2026-09", "2026-10"]);
     expect(bereitsAusgezahltAltMonate({ bereitsAusgezahltAlt: "2026-10" })).toEqual(["2026-10"]);
@@ -150,7 +151,7 @@ describe("LN-ABGLEICH · « aus » und die Photo", () => {
 });
 
 describe("LN-ABGLEICH · die Tür des Schirms (lohnAusgleichBauer) rechnet dasselbe", () => {
-  it("ohne Abschluss, mit der Konstante : derselbe Ausgleich, derselbe November, auf den Cent ; « eigen » zeigt den Oktober", () => {
+  it("ohne Abschluss, mit der Liste der Stammdaten : derselbe Ausgleich, derselbe November, auf den Cent ; « eigen » zeigt den Oktober", () => {
     const sd = normSd(ROH);
     const kategorienJeMaFuer = kategorienJeMaBauer({ sd, einsaetze: EINS });
     const azkAuszahlungFuer = azkAuszahlungBauer({ sd, einsaetze: EINS, kategorienJeMaFuer, ist: {} });

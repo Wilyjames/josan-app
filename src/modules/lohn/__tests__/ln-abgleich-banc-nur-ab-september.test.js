@@ -43,7 +43,8 @@ for (let t = Date.UTC(2026, 5, 1); t <= Date.UTC(2026, 10, 30); t += 86400000) {
   KEYS["state:buero"].push({ id: "b-" + t, maId: BEA.id, datum: d.toISOString().slice(0, 10), von: "08:00", bis: "16:30", stunden: 8, geprueft: true });
 }
 const MONATE = ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"];
-const ERG = lnAbgleichVergleich({ keys: KEYS, monate: MONATE, bezahltAlt: [] });   // ohne « bezahlt alt » (der Standard folgt der App : Sep. + Okt.)
+const ERG = lnAbgleichVergleich({ keys: KEYS, monate: MONATE, bezahltAlt: [] });   // ohne « bezahlt alt »
+const KEYS_ALT = { ...KEYS, "app:stammdaten": { ...KEYS["app:stammdaten"], bereitsAusgezahltAlt: ["2026-09", "2026-10"] } };   // 05.11.2026 : der Standard ist leer — die Liste steht ausdrücklich in den Stammdaten
 const zeile = (monat, name) => ERG.zeilen.find((z) => z.monat === monat && z.name === name);
 const FELDER = ["stunden", "grundlohn", "zuschlaege", "abwesenheiten", "aufstockung", "azk", "brutto", "vma"];
 
@@ -92,13 +93,14 @@ describe("LN-ABGLEICH · Banc — September, Oktober, November : nach den Regeln
   });
 });
 
-describe("LN-ABGLEICH · Banc — Sep. + Okt. alt ausgezahlt (Standard der App, ohne Photo) : bereits ausgezahlt = Brutto alt, JEDE Zeile", () => {
-  const S = lnAbgleichVergleich({ keys: KEYS, monate: MONATE });   // ohne Angabe : LN_BEREITS_AUSGEZAHLT_ALT
+describe("LN-ABGLEICH · Banc — Sep. + Okt. alt ausgezahlt (Liste in den Stammdaten, ohne Photo) : bereits ausgezahlt = Brutto alt, JEDE Zeile", () => {
+  const S = lnAbgleichVergleich({ keys: KEYS_ALT, monate: MONATE });   // ohne Angabe : die Liste der Stammdaten
+  it("Standard (ohne Liste) : kein Monat « alt ausgezahlt »", () => { expect(lnAbgleichVergleich({ keys: KEYS, monate: MONATE }).bezahltAlt).toEqual([]); });
   const ct = (x) => Math.round((+x || 0) * 100);
   const zs = (monat, name) => S.zeilen.find((z) => z.monat === monat && z.name === name);
   it("die Liste ist die der App ; « aus » und [] schalten sie ab", () => {
     expect(S.bezahltAlt).toEqual(["2026-09", "2026-10"]);
-    expect(lnAbgleichVergleich({ keys: KEYS, monate: MONATE, bezahltAlt: "aus" }).bezahltAlt).toEqual([]);
+    expect(lnAbgleichVergleich({ keys: KEYS_ALT, monate: MONATE, bezahltAlt: "aus" }).bezahltAlt).toEqual([]);
   });
   it("Befund prod (Okt. Brutto alt ≠ bereits ausgezahlt) : jede Zeile — Baustelle UND Büro, mit und ohne Bewegung — trägt bereits ausgezahlt = Brutto alt ; die Summen sind gleich", () => {
     for (const m of ["2026-09", "2026-10"]) {
