@@ -10,8 +10,8 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 311,
-    "ausgeschlossen": 30,
+    "spielbar": 312,
+    "ausgeschlossen": 29,
     "fehlerhaft": 226,
     "ursachen": {
       "aucune recette": 205,
@@ -20,19 +20,19 @@
   },
   "gespielt": 566,
   "summe": {
-    "PASS": 374,
-    "FAIL": 132,
+    "PASS": 376,
+    "FAIL": 130,
     "MONDE": 19,
     "NICHT_SPIELBAR": 40,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 180,
-    "gesten_ms": 578558,
-    "gesamt_ms": 578739
+    "aufbau_ms": 125,
+    "gesten_ms": 564184,
+    "gesamt_ms": 564309
   },
   "klassen": {
-    "FAIL": 132,
+    "FAIL": 130,
     "MONDE": 19,
     "NICHT_SPIELBAR": 40,
     "FEHLER": 1
@@ -249,13 +249,6 @@
       "zitat": "aucune position de coûts « Reparatur nach Panne — Getriebe » au registre (0 en tout)"
     },
     {
-      "id": "2026-12-04|lohn|datev-november|2026-11#v3",
-      "tor": "lohnExportRepository.hinterlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:lohnexporte.items : [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e → [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e)"
-    },
-    {
       "id": "2026-12-04|k10-mitarbeiter-refus-material-planungrepository-writeweekzusammengefue#deckung",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
       "verdict": "FAIL",
@@ -330,7 +323,7 @@
       "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : glocke (45 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen)) ; glocke (606 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
@@ -344,7 +337,7 @@
       "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (46 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (607 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (46 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (607 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-04|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
@@ -694,7 +687,7 @@
       "tor": "backup.backupWiederherstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur der Administrator (Master) darf das."
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ungültige Datei (kein JSON-Objekt)."
     },
     {
       "id": "2026-12-04|master|ohne-m2|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
@@ -1040,13 +1033,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dokument ist nicht medizinisch — normaler Zugriff"
     },
     {
-      "id": "2026-12-04|gf|monat-zu|zeitbefundRepository.abrechnungNachtragen#kontrolle",
-      "tor": "zeitbefundRepository.abrechnungNachtragen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-04|einsatzleiter|ohne-m2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
       "tor": "zeitbefundRepository.durchfuehrungSetzen",
       "verdict": "FAIL",
@@ -1331,7 +1317,7 @@
       "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : glocke (49 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (640 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
@@ -1395,12 +1381,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 129,
+    "A": 130,
     "B": 0,
     "C": 0,
-    "K": 3,
+    "K": 0,
     "I": 1,
     "M": 19,
-    "OFFEN": 415
+    "OFFEN": 417
   }
 }
