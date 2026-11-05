@@ -12611,6 +12611,7 @@
    "torOrt": "src/modules/koordination/repository.js:1992",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "titel": "Tageslage 26.11. Einsatzleitung",
     "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
@@ -12765,6 +12766,7 @@
    "torOrt": "src/modules/koordination/repository.js:1992",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "titel": "Tageslage 26.11. Einsatzleitung",
     "akteur": "Jonas Reuter",
     "rolle": "statistiker",
     "basis": {
@@ -12853,6 +12855,7 @@
    "torOrt": "src/modules/koordination/repository.js:1992",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "titel": "Tageslage 26.11. Einsatzleitung",
     "akteur": "Bettina Rau",
     "rolle": "chefin",
     "_zweitesOnglet": {
