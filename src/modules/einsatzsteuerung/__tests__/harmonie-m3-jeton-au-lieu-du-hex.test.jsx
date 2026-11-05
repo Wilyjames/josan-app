@@ -33,7 +33,7 @@ const ADRESSEN = lies("AdressenErfassen.jsx");
 
 describe("M3-HARMONIE chantier D · GeoLauf — le rouge du bandeau sort du jeton, pas d'un hex", () => {
   it("la couleur du jeton est bien celle que le hex portait (rien ne change à l'écran)", () => {
-    expect(C.red).toBe("#A2332F");
+    expect(C.red).toBe("#8E2A2A"); // palette canvas v32 validée par Wilfrid le 05.11.2026
   });
 
   it("le hex a disparu de la source, remplacé par C.red", () => {
@@ -77,7 +77,8 @@ describe("M3-HARMONIE chantier D · AdressenErfassen — les deux en-têtes « o
     expect(html).toContain("Mitarbeiter ohne Startadresse");
     // ...et portent la couleur RÉSOLUE du jeton (identique au hex d'avant :
     // C.blue vaut toujours "#3C6598", seule la source a changé).
-    const occ = (html.match(/color:#3c6598/gi) || []).length;
+    // palette canvas v32 validée par Wilfrid le 05.11.2026 : C.blue vaut #2E5C8A ; le rendu suit le jeton.
+    const occ = (html.match(/color:#2e5c8a/gi) || []).length;
     expect(occ).toBe(2);
   });
 });

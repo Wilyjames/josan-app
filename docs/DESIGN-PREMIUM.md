@@ -95,19 +95,19 @@ Vingt quatre jetons de rôle, déclarés dans les deux thèmes. **La palette cla
 
 | Jeton | Clair | Sombre | Ce que c'est |
 |---|---|---|---|
-| `--grund` | `#FAF8F4` | `#141922` | le fond de page, valeur **plate** sous le dégradé de `.app-bg` ; c'est elle qu'on mesure un contraste contre |
+| `--grund` | `#F6F4EE` | `#141922` | le fond de page, valeur **plate** sous le dégradé de `.app-bg` ; c'est elle qu'on mesure un contraste contre |
 | `--flaeche` | `#FFFFFF` | `#1B222D` | la surface d'une carte, d'un tableau |
 | `--flaeche-hoch` | `#FFFFFF` | `#232C39` | la surface qui monte : modale, panneau |
-| `--flaeche-tief` | `#F1ECE2` | `#161C26` | la surface qui rentre : en tête collant, zébrage, ligne décidée |
-| `--tinte` | `#1A2738` | `#E4EAF2` | l'encre principale |
-| `--linie` | `#EAE5DB` | `#28323F` | le liseré ordinaire |
-| `--linie-weich` | `#F1ECE2` | `#242E3B` | le filet qui sépare sans découper |
+| `--flaeche-tief` | `#EEEAE1` | `#161C26` | la surface qui rentre : en tête collant, zébrage, ligne décidée |
+| `--tinte` | `#1C2027` | `#E4EAF2` | l'encre principale |
+| `--linie` | `#E6E1D6` | `#28323F` | le liseré ordinaire |
+| `--linie-weich` | `#EEEAE1` | `#242E3B` | le filet qui sépare sans découper |
 | `--linie-stark` | `#E2D9C8` | `#3A4656` | le liseré d'un contrôle |
-| `--akzent` | `#B0893C` | `#D4BC85` | l'or de la **marque** : liserés, filets, fonds |
-| `--akzent-weich` | `#F4EBD6` | `#26221A` | le fond d'accent |
+| `--akzent` | `#C9A44C` | `#D4BC85` | l'or de la **marque** : liserés, filets, fonds |
+| `--akzent-weich` | `#F8EFD8` | `#26221A` | le fond d'accent |
 | `--akzent-tinte` | `#221A08` | `#221A08` | l'encre qui se pose **sur** l'or plein |
 | `--akzent-tx` | `#6F5926` | `#D4BC85` | l'or qui porte du **texte**. Il vaut `--tx-gold` en clair, et il l'**écrit** au lieu de le citer : une garde de la charte 4B veut qu'aucune déclaration autre qu'un `color:` ne cite un jeton de texte. L'égalité est prouvée au banc plutôt que portée par un renvoi |
-| `--fokus` | `#B0893C` | `#D4BC85` | l'anneau de focus |
+| `--fokus` | `#8A6A1F` | `#D4BC85` | l'anneau de focus | (or foncé en clair depuis la palette canvas v32 validée par Wilfrid le 05.11.2026 : l or de marque rend 2,15:1 sur le fond, sous le 3:1 d un contour)
 | `--st-voll-tx` | `#FFFFFF` | `#141922` | l'encre qui se pose sur un statut **plein** |
 
 ### L'or de la marque n'est pas l'or du texte

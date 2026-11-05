@@ -68,7 +68,7 @@ describe("M3 · 84× — `.sec-sub` rendait 2,72 de contraste en sombre", () => 
         ctx: { thema: "hell", breite }, ref: AVANT,
       });
       expect(l.vorher.wert, `clair à ${breite}px`).toBe("#5F656F");
-      expect(l.nachher.wert, `clair à ${breite}px`).toBe("#5F656F");
+      expect(l.nachher.wert, `clair à ${breite}px`).toBe("#5F6672"); // palette canvas v32 validée par Wilfrid le 05.11.2026
       expect(l.geaendert).toBe(false);
     }
   });
