@@ -1136,29 +1136,56 @@ const _dokumentationRepositoryRoh = {
     const { neu, eintrag, archiv } = archivEintragBauen(alt, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
     const dokMitNummer = mitNummer(dok, eintrag);
     if (!neu) return { neu: false, eintrag, dok: dokMitNummer };
+    // Le carnet RELU contre notre entrée — la même règle dans la garde d'avant
+    // le dépôt et dans la file (plus bas) : `konflikt` (refus), `schon` (la
+    // même empreinte est déjà rangée : on rend cette pièce) ou `archiv`.
+    const gegenFrisch = (frisch, e) => {
+      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: e });
+      if (!r.konflikt) return { archiv: r.archiv };
+      const nochmal = archivEintragBauen(normArchiv(frisch), { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
+      return nochmal.neu ? { konflikt: r.konflikt } : { schon: nochmal.eintrag };
+    };
+    const kollision = (grund) => { const e = new Error(KOLLISION_MELDUNG); e.kollision = true; e.grund = grund; return e; };
     // La pièce : le PDF, déposé AVANT que le registre ne le nomme (une entrée
     // qui pointe sur un fichier absent serait pire que pas d'entrée).
-    let dateiId, dateiName = eintrag.dateiName || dokMitNummer.dateiname || "Josan_Dokumentation.pdf";
+    let dateiId = null, dateiName = eintrag.dateiName || dokMitNummer.dateiname || "Josan_Dokumentation.pdf";
     let stueckAbgelegt = null;
+    let stueck = null;
     try {
-      const { saveFile } = await import("../../lib/files.js");
       // ⑮ : la pièce déposée porte SON numéro. Les octets qu'on nous tend ne
       // valent que si la pièce dessinée le portait déjà ; sinon on redessine
       // depuis la pièce numérotée. (Mesure 197 bis du 12.09 : le Teamleiter
       // recevait et l'archive gardait un PDF sans numéro, pendant que le
       // registre annonçait DOK-2026-LO-0001.)
-      let stueck = datei && datei.data && nummerVon(dok) ? datei : null;
+      stueck = datei && datei.data && nummerVon(dok) ? datei : null;
       if (!stueck) {
         const { pdfDatenUrl } = await import("../../lib/export/pdf.js");
         stueck = await pdfDatenUrl(dokMitNummer);
       }
-      dateiId = "doku-" + uid();
-      await saveFile(dateiId, { name: stueck.name || dateiName, type: stueck.type || "application/pdf", data: stueck.data });
-      dateiName = stueck.name || dateiName;
-      stueckAbgelegt = stueck;
     } catch (e) {
       console.warn("[dokumentation] Pièce nicht abgelegt", e);
-      dateiId = null;
+      stueck = null;
+    }
+    // LAUF 4 · D3 — LA GARDE AVANT LE DÉPÔT. Mesuré au banc (STALE
+    // VERSION/CAS, 06.12) : une collision déjà au carnet n'était dite
+    // qu'APRÈS le dépôt ; monatArchivieren, erstellen et senden refusés
+    // laissaient chacun une ligne neuve au fileindex. Le carnet est relu ici,
+    // juste avant le dépôt : refus ou pièce déjà rangée, RIEN n'est déposé.
+    // Ce qui arrive PENDANT le dépôt reste à la file (plus bas).
+    const vorab = gegenFrisch(await sGet(DOKUMENTATIONEN_KEY, null), eintrag);
+    if (vorab.schon) return { neu: false, eintrag: vorab.schon, dok: mitNummer(dok, vorab.schon) };
+    if (vorab.konflikt) throw kollision(vorab.konflikt);
+    if (stueck) {
+      try {
+        const { saveFile } = await import("../../lib/files.js");
+        dateiId = "doku-" + uid();
+        await saveFile(dateiId, { name: stueck.name || dateiName, type: stueck.type || "application/pdf", data: stueck.data });
+        dateiName = stueck.name || dateiName;
+        stueckAbgelegt = stueck;
+      } catch (e) {
+        console.warn("[dokumentation] Pièce nicht abgelegt", e);
+        dateiId = null;
+      }
     }
     const fertig = { ...eintrag, dateiId, dateiName, dateiFehler: dateiId ? null : "Datei nicht abgelegt" };
     // 29.09.2026 — L'ÉCRITURE ENTRE DANS LA FILE DU CARNET. Ce carnet a un
@@ -1190,21 +1217,13 @@ const _dokumentationRepositoryRoh = {
     // dateiEntfernen ici sans un mot du propriétaire.
     let schon = null;
     const konflikt = await sSeriell(DOKUMENTATIONEN_KEY, async () => {
-      const frisch = await sGet(DOKUMENTATIONEN_KEY, null);
-      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: fertig });
-      if (!r.konflikt) await sSet(DOKUMENTATIONEN_KEY, r.archiv);
-      if (!r.konflikt) return null;
-      const nochmal = archivEintragBauen(normArchiv(frisch), { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
-      if (!nochmal.neu) { schon = nochmal.eintrag; return null; }
-      return r.konflikt;
+      const g = gegenFrisch(await sGet(DOKUMENTATIONEN_KEY, null), fertig);
+      if (g.archiv) { await sSet(DOKUMENTATIONEN_KEY, g.archiv); return null; }
+      if (g.schon) { schon = g.schon; return null; }
+      return g.konflikt;
     });
     if (schon) return { neu: false, eintrag: schon, dok: mitNummer(dok, schon) };
-    if (konflikt) {
-      const e = new Error(KOLLISION_MELDUNG);
-      e.kollision = true;
-      e.grund = konflikt;
-      throw e;
-    }
+    if (konflikt) throw kollision(konflikt);
     await spure({ aktion: "dokumentation_archiviert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
       ref: fertig.nummer, dateien: dateiId ? [dateiId] : [],
       details: { abteilung: abteilung ? abteilung.label : abteilungId, zeitraum: spanne.label, nummer: fertig.nummer, version: fertig.version,
