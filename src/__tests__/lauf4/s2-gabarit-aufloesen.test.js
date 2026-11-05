@@ -230,6 +230,13 @@ describe("⑤ les autres modules, par leur porte de lecture", () => {
       phrase: "<id de la Belegung de m09 dans vt2609-uk-01>" })).monde).toMatch(/vt2609-uk-01 \(VT2609-U01 Mannheim\) n'est pas au parc/);
     expect((await gabaritImMonde({ torName: "unterkunftZuordnungRepository.aendern", feld: "id",
       phrase: "<id de la Zuordnung B03 de vt2609-uk-02>" })).id).toBe("zu-1");
+    const { UNTERKUNFT_VERTRAG_KEY } = await import("../../modules/unterkunft/repository.js");
+    await S.sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: [{ id: "v-1", unterkunftId: "h2", von: "2026-11-01", createdAt: "2026-11-25T05:00:00.000Z" },
+      { id: "v-2", unterkunftId: "h2", von: "2026-12-17", createdAt: "2026-12-04T05:00:00.000Z" }] });
+    expect((await gabaritImMonde({ torName: "unterkunftVertragRepository.stornieren", feld: "id",
+      phrase: "<id du contrat de vt2609-uk-02 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-01>" })).monde).toMatch(/aucun bail de vt2609-uk-02 commençant le 2026-12-01/);
+    expect((await gabaritImMonde({ torName: "unterkunftVertragRepository.stornieren", feld: "id",
+      phrase: "<id du contrat de vt2609-uk-02 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-17>" })).id).toBe("v-2");
     // « fällig » : l'échéance ne se lit pas ici, le résolveur d'avant reprend
     expect(await gabaritImMonde({ torName: "unterkunftRepository.nachfassBestaetigen", feld: "belegungId",
       phrase: "<id d'une Belegung fällig dans vt2609-uk-02>" })).toBe(undefined);
@@ -254,6 +261,48 @@ describe("⑤ les autres modules, par leur porte de lecture", () => {
   });
 });
 
+describe("⑤bis Lohn-Klärung, Zeitbefund, Anträge, Nachfassen", () => {
+  it("Lohn-Klärung : par le statut nommé, par le numéro, par la mise à l'écart", async () => {
+    const { LOHN_KLAERUNG_KEY } = await import("../../modules/lohn/klaerung.js");
+    await S.sSet(LOHN_KLAERUNG_KEY, [
+      { id: "k1", nummer: "K-2026-11-001", status: "Frage gesendet", createdAt: "2026-11-29T08:00:00.000Z" },
+      { id: "k2", nummer: "K-2026-11-002", status: "Klärung erforderlich", createdAt: "2026-11-29T09:00:00.000Z" },
+      { id: "k3", nummer: "K-2026-11-003", status: "Klärung erforderlich", verworfen: true, createdAt: "2026-11-29T10:00:00.000Z" }]);
+    const los = (m, phrase) => gabaritImMonde({ torName: `lohnKlaerungRepository.${m}`, feld: "id", phrase });
+    expect((await los("antworten", "<id du cas au statut « Frage gesendet »>")).id).toBe("k1");
+    expect((await los("fallVerwerfen", "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>")).id).toBe("k2");
+    expect((await los("verwerfenZuruecknehmen", "<id d'un cas écarté par fallVerwerfen>")).id).toBe("k3");
+    expect((await los("fragen", "<id du cas ouvert par anlegen (K-2026-11-002)>")).id).toBe("k2");
+    expect((await los("freigeben", "<id du cas au statut « geklärt »>")).monde).toMatch(/aucun cas au statut « geklärt » \(3 en tout\)/);
+  });
+  it("Zeitbefund : le décompte vivant du Befund que l'entrée nomme ; l'Antrag posé par le Büro", async () => {
+    await S.sSet("state:zeitbefunde", { "t:2026-11-26|p:jonas-weber": { tag: "2026-11-26", korrekturen: [
+      { id: "ab-1", art: "abrechnung", createdAt: "2026-12-03T08:00:00.000Z", zurueckgenommen: true },
+      { id: "ab-2", art: "abrechnung", createdAt: "2026-12-03T09:00:00.000Z" },
+      { id: "no-1", art: "notiz", createdAt: "2026-12-03T10:00:00.000Z" }] } });
+    const r = await gabaritImMonde({ torName: "zeitbefundRepository.abrechnungZuruecknehmen", feld: "abrechnungId",
+      phrase: "<id du décompte posé par abrechnungSetzen>", eingabe: { id: "t:2026-11-26|p:jonas-weber" } });
+    expect(r.id).toBe("ab-2");
+    await S.sSet("state:antraege", [{ id: "an-1", typ: "krank", quelle: "buero", createdAt: "2026-12-01T08:00:00.000Z" },
+      { id: "an-2", typ: "urlaub", createdAt: "2026-12-01T09:00:00.000Z" }]);
+    expect((await gabaritImMonde({ torName: "zeitbefundRepository.abwesenheitZuruecknehmen", feld: "antragId",
+      phrase: "<id de l'Antrag posé par abwesenheitEintragen>" })).id).toBe("an-1");
+  });
+  it("Verwaltung « {antrag:Urlaub m01 du 2026-12-01[, décidé]} » : l'Antrag de l'homme, du type et du jour", async () => {
+    await S.sSet("state:antraege", [{ id: "u-1", typ: "urlaub", mitarbeiterId: "m01", von: "2026-12-01", createdAt: "2026-11-26T08:00:00.000Z" },
+      { id: "u-2", typ: "urlaub", mitarbeiterId: "m02", von: "2026-12-01", createdAt: "2026-11-26T09:00:00.000Z" }]);
+    expect((await gabaritImMonde({ torName: "verwaltungRepository.einsatzFreigabeAnfordern", feld: "antragId",
+      phrase: "{antrag:Urlaub m01 du 2026-12-01}" })).id).toBe("u-1");
+    expect((await gabaritImMonde({ torName: "verwaltungRepository.einsatzFreigabeZurueckziehen", feld: "antragId",
+      phrase: "{antrag:Urlaub m01 du 2026-12-01, décidé}" })).monde).toMatch(/aucun Antrag Urlaub de m01/);
+  });
+  it("Nachfassen « <id de la Kraftstoff-Anfrage nr 1 de M03 …> » : la demande, au Leitstand", async () => {
+    await S.sSet(FUELREQ_KEY, { anfragen: [anfrage("a1", "m03", 1, "angenommen"), anfrage("a9", "m03", 9, "angenommen")] });
+    expect((await gabaritImMonde({ torName: "nachfassenRepository.nachfassen", feld: "refId",
+      phrase: "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>" })).id).toBe("a1");
+  });
+});
+
 describe("⑥ dans le banc : le geste se construit avec l'id réel, ou devient MONDE nommé", () => {
   const CTX = (akteur) => ({ tag: "2026-11-26", akteur, geste: { id: "s2-geste", eingabe: {} } });
   it("kraftstoffRepository.annehmen « {anfrageId} » : la porte reçoit l'id de la demande en attente", async () => {
@@ -272,6 +321,14 @@ describe("⑥ dans le banc : le geste se construit avec l'id réel, ou devient M
       CTX({ name: "Hakan Öz", drole: "kraftstoff" }), "kraftstoffRepository.annehmen");
     expect(r.eingabe.anfrageId).toBe("a2");
     expect(r.eingabe.liste).toEqual([{ anfrageId: "a2" }, { anfrageId: "{autre}" }]);
+  });
+  it("« <même id> » : le gabarit que l'entrée principale du geste porte au même champ", async () => {
+    const { beschreibungenAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    await S.sSet("state:zeitbefunde", { "t:x": { korrekturen: [{ id: "ab-9", art: "abrechnung", createdAt: "2026-12-03T09:00:00.000Z" }] } });
+    const ctx = { ...CTX({ name: "Marco Lenz", drole: "teamleiter" }),
+      geste: { id: "g", eingabe: { id: "t:x", korrekturId: "<id du décompte posé par abrechnungSetzen>" } } };
+    const r = await beschreibungenAufloesen({ id: "t:x", korrekturId: "<même id>" }, ctx, "zeitbefundRepository.korrekturAlsGelesen");
+    expect(r.eingabe.korrekturId).toBe("ab-9");
   });
   it("une tâche absente du monde : MONDE, avec la lecture faite — plus « décrit sa donnée »", async () => {
     await S.sSet(KOORD_KEY, { todos: [], ziele: [], berichte: [] });

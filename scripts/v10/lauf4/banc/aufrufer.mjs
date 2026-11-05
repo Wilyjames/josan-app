@@ -3898,7 +3898,12 @@ export async function beschreibungenAufloesen(eingabe, ctx, torName = null) {
     //  monde par les portes de lecture du module, dans la SESSION du geste,
     //  et ne choisit que ce que le gabarit nomme (gabarit-aufloesen.mjs).
     //  `undefined` : pas de son ressort, le résolveur d'ici reprend.
-    const g = torName ? await gabaritImMonde({ torName, feld: k, phrase, eingabe: e,
+    // « <même id> », « <le MEME fil> » (l'entrée d'un second onglet ou d'un
+    //  rejeu) : le gabarit que l'entrée PRINCIPALE du geste porte au même
+    //  champ, résolu de la même façon.
+    const roh0 = ctx && ctx.geste && ctx.geste.eingabe ? beschreibungVon(ctx.geste.eingabe[k]) : null;
+    const ziel = /^<\s*(?:le\s+)?m[êe]me\b/i.test(phrase) && roh0 && roh0 !== phrase ? roh0 : phrase;
+    const g = torName ? await gabaritImMonde({ torName, feld: k, phrase: ziel, eingabe: e,
       sitzung: ctx && ctx.akteur ? { name: ctx.akteur.name, drole: ctx.akteur.drole } : null,
       gesteId: ctx && ctx.geste ? ctx.geste.id : null, hilfen: { einsatzFinden, personVon } }) : undefined;
     if (g && g.id != null) { sortie[k] = g.id; aufgeloest.push({ feld: k, phrase, gewaehlt: g.id, gabarit: g.wahl }); continue; }

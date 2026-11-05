@@ -35,6 +35,9 @@
 // ============================================================
 import { kraftstoffRepository, FUELREQ_KEY } from "../../../src/modules/kraftstoff/repository.js";
 import { sGet } from "../../../src/lib/storage.js";
+import { lohnKlaerungRepository, LOHN_KLAERUNG_STATUS } from "../../../src/modules/lohn/klaerung.js";
+import { zeitbefundRepository } from "../../../src/modules/zeitbefund/repository.js";
+import { ABRECHNUNG_ART } from "../../../src/modules/zeitbefund/abrechnung.js";
 import { koordinationRepository } from "../../../src/modules/koordination/repository.js";
 import { bueroRepository } from "../../../src/modules/lohn/buero.js";
 import { anschlaegeRepository } from "../../../src/modules/anschlaege/repository.js";
@@ -42,7 +45,7 @@ import { fuhrparkRepository } from "../../../src/modules/fuhrpark/repository.js"
 import { verwaltungRepository } from "../../../src/modules/verwaltung/repository.js";
 import { materialRepository } from "../../../src/modules/material/repository.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../../../src/modules/fahrgemeinschaft/repository.js";
-import { unterkunftRepository, unterkunftZuordnungRepository } from "../../../src/modules/unterkunft/repository.js";
+import { unterkunftRepository, unterkunftZuordnungRepository, unterkunftVertragRepository } from "../../../src/modules/unterkunft/repository.js";
 import { baustelleName, maVon, DATENSATZ } from "../../../src/__tests__/vt2609/welt/welt.js";
 
 // ------------------------------------------------------------
@@ -540,7 +543,8 @@ async function unterkunftAufloesen(repo, methode, feld, form) {
   const k = { ...form.kriterien };
   const zuordnung = repo === "unterkunftZuordnungRepository" && feld === "id" && /Zuordnung/.test(form.text || "");
   const belegung = feld === "belegungId" && /Belegung/.test(form.text || "");
-  if (!zuordnung && !belegung) return undefined;
+  const vertrag = (repo === "unterkunftVertragRepository" && feld === "id") || feld === "vertragId";
+  if (!zuordnung && !belegung && !(vertrag && /contrat|Vertrag/i.test(form.text || ""))) return undefined;
   const haeuser = await unterkunftRepository.liste();
   let imHaus = haeuser;
   if (k.haus) {
@@ -548,6 +552,17 @@ async function unterkunftAufloesen(repo, methode, feld, form) {
     const u = name ? haeuser.find((h) => h.name === name) : null;
     if (!u) return { monde: `unterkunftRepository.liste() : la maison ${k.haus}${name ? ` (${name})` : ""} n'est pas au parc (${haeuser.length} maisons)` };
     imHaus = [u];
+  }
+  if (vertrag) {
+    // « <id du contrat de vt2609-uk-04 posé … von 2026-12-17> » : le bail de
+    // la maison, par son début (`von`) quand le gabarit le nomme.
+    const alle = await unterkunftVertragRepository.liste();
+    const ids = new Set(imHaus.map((h) => h.id));
+    const kand = alle.filter((v) => ids.has(v.unterkunftId) && erfuellt(v, { datum: k.datum }, { datum: (v2) => [v2.von] }));
+    const w = eindeutigWaehlen(kand, { was: "bail", darfJuengster: true });
+    if (w.leer) return { monde: `unterkunftVertragRepository.liste() : aucun bail ${k.haus ? `de ${k.haus} ` : ""}${k.datum ? `commençant le ${k.datum} ` : ""}(${alle.length} en tout)` };
+    if (w.refus) return { refus: `unterkunftVertragRepository.liste() : ${w.refus}` };
+    return { id: w.satz.id, wahl: `unterkunftVertragRepository.liste() : ${w.wahl}` };
   }
   if (zuordnung) {
     const alle = await unterkunftZuordnungRepository.liste();
@@ -568,6 +583,78 @@ async function unterkunftAufloesen(repo, methode, feld, form) {
   if (w.leer) return { monde: `${quelle} : aucune Belegung ne répond à « ${form.roh.slice(0, 120)} » (${alle.length} en tout)` };
   if (w.refus) return { refus: `${quelle} : ${w.refus}` };
   return { id: w.satz.id, wahl: `${quelle} : ${w.wahl}` };
+}
+
+/** « <id du cas au statut « Frage gesendet »> », « <id du cas ouvert par
+ *  anlegen (K-2026-11-001)> », « <id d'un cas écarté par fallVerwerfen> » :
+ *  un cas de la Lohn-Klärung, par son statut (lohn/klaerung.js:40), son
+ *  numéro (`nummer`, l.499) ou sa mise à l'écart (`verworfen`). */
+async function klaerungAufloesen(methode, feld, form) {
+  if (feld !== "id") return undefined;
+  const alle = await lohnKlaerungRepository.liste();
+  const text = form.text || "";
+  const status = LOHN_KLAERUNG_STATUS.find((st) => form.kriterien.titel && st.toLowerCase() === form.kriterien.titel.toLowerCase())
+    || (/ouvert par anlegen|rendu par lohnKlaerungRepository\.anlegen/i.test(text) ? "Klärung erforderlich" : null);
+  const verworfen = /écarté|verworfen/i.test(text);
+  const nummer = (text.match(/\bK-\d{4}-\d{2}-\d{3}\b/) || [])[0] || null;
+  if (!status && !verworfen && !nummer) return { refus: "lohnKlaerungRepository.liste() : le gabarit ne nomme ni statut, ni numéro, ni mise à l'écart" };
+  const kand = alle.filter((f) => f && (verworfen ? !!f.verworfen : !f.verworfen)
+    && (!status || f.status === status) && (!nummer || f.nummer === nummer));
+  const dit = [status && `au statut « ${status} »`, verworfen && "écarté", nummer && `n° ${nummer}`].filter(Boolean).join(", ");
+  const w = eindeutigWaehlen(kand, { was: "cas", darfJuengster: true });
+  if (w.leer) return { monde: `lohnKlaerungRepository.liste() : aucun cas ${dit} (${alle.length} en tout)` };
+  if (w.refus) return { refus: `lohnKlaerungRepository.liste() : ${w.refus}` };
+  return { id: w.satz.id, wahl: `lohnKlaerungRepository.liste() : ${w.wahl} (${dit})` };
+}
+
+/** « <id du décompte posé par abrechnungSetzen> » : le décompte vivant
+ *  (`art: abrechnung`, non repris) du Zeitbefund que l'entrée nomme par son
+ *  `id` (zeitbefund/repository.js:915). */
+async function zeitbefundAufloesen(methode, feld, form, eingabe) {
+  if ((feld === "abrechnungId" || feld === "korrekturId") && /décompte/i.test(form.text || "")) {
+    const S = (await zeitbefundRepository.list()) || {};
+    const befundId = eingabe && typeof eingabe.id === "string" ? eingabe.id : null;
+    if (!befundId || !S[befundId]) return { monde: `zeitbefundRepository.list() : aucun Zeitbefund « ${befundId} » (${Object.keys(S).length} en tout)` };
+    const alle = (S[befundId].korrekturen || []).filter((k) => k && k.art === ABRECHNUNG_ART);
+    const kand = alle.filter((k) => !k.zurueckgenommen);
+    const w = eindeutigWaehlen(kand, { was: "décompte", darfJuengster: true });
+    if (w.leer) return { monde: `zeitbefundRepository.list() › ${befundId} › korrekturen : aucun décompte vivant (${alle.length} décompte(s) en tout)` };
+    if (w.refus) return { refus: `zeitbefundRepository.list() › ${befundId} : ${w.refus}` };
+    return { id: w.satz.id, wahl: `zeitbefundRepository.list() › ${befundId} › korrekturen : ${w.wahl}, vivant` };
+  }
+  if (feld === "antragId" && /abwesenheitEintragen/.test(form.text || "")) {
+    // La porte cherche dans `state:antraege` l'Antrag que le Büro a posé
+    // (`quelle: "buero"`, zeitbefund/repository.js:1212) : on lit là.
+    const roh = await sGet("state:antraege", []);
+    const alle = (Array.isArray(roh) ? roh : []).filter((a) => a && a.quelle === "buero");
+    const w = eindeutigWaehlen(alle, { was: "Antrag du Büro", darfJuengster: true });
+    if (w.leer) return { monde: "state:antraege : aucun Antrag posé par le Büro (quelle « buero »)" };
+    if (w.refus) return { refus: `state:antraege : ${w.refus}` };
+    return { id: w.satz.id, wahl: `state:antraege : ${w.wahl} (quelle « buero »)` };
+  }
+  return undefined;
+}
+
+/** « {antrag:Urlaub m01 du 2026-12-01[, décidé]} » : l'Antrag de l'homme, de
+ *  ce type, qui commence ce jour-là ; « décidé » : la saisine de
+ *  l'Einsatzleitung déjà tranchée (`urlaubFreigaben`, verwaltung l.2266). */
+async function antragAufloesen(methode, feld, form) {
+  const m = form.roh.match(/^\{antrag:\s*(\S+)\s+(m\d{2})\s+du\s+(\d{4}-\d{2}-\d{2})\s*(?:,([^}]*))?\}$/i);
+  if (!m || feld !== "antragId") return undefined;
+  const roh = await sGet("state:antraege", []);
+  const alle = Array.isArray(roh) ? roh : [];
+  const typ = m[1].toLowerCase(); const maId = m[2].toLowerCase(); const von = m[3];
+  let kand = alle.filter((a) => a && String(a.typ || "").toLowerCase() === typ
+    && String(a.mitarbeiterId || a.maId || "").toLowerCase() === maId && String(a.von || "").slice(0, 10) === von);
+  if (/décidé|entschieden/i.test(m[4] || "")) {
+    const S = await verwaltungRepository.uebersicht();
+    const fr = (S && S.urlaubFreigaben) || {};
+    kand = kand.filter((a) => fr[a.id] && fr[a.id].status && fr[a.id].status !== "offen");
+  }
+  const w = eindeutigWaehlen(kand, { was: "Antrag", darfJuengster: true });
+  if (w.leer) return { monde: `state:antraege : aucun Antrag ${m[1]} de ${maId} commençant le ${von}${m[4] ? ` (${m[4].trim()})` : ""} (${alle.length} en tout)` };
+  if (w.refus) return { refus: `state:antraege : ${w.refus}` };
+  return { id: w.satz.id, wahl: `state:antraege : ${w.wahl} (${m[1]} de ${maId} du ${von})` };
 }
 
 // ------------------------------------------------------------
@@ -631,9 +718,17 @@ export async function gabaritImMonde({ torName, feld, phrase, eingabe = {}, sitz
       case "fahrgemeinschaftRepository": case "fahrgemeinschaftenRepository": case "fgProblemRepository":
         return await fahrtAufloesen(repo, methode, feld, form);
       case "unterkunftRepository": case "unterkunftZuordnungRepository": case "aufenthaltRepository":
+      case "unterkunftVertragRepository": case "unterkunftZahlungRepository":
         return await unterkunftAufloesen(repo, methode, feld, form);
       case "verwaltungRepository":
-        return (await verwaltungKostenAufloesen(methode, feld, form)) ?? (await verwaltungTypAufloesen(methode, feld, form));
+        return (await verwaltungKostenAufloesen(methode, feld, form)) ?? (await verwaltungTypAufloesen(methode, feld, form))
+          ?? (await antragAufloesen(methode, feld, form));
+      case "lohnKlaerungRepository": return await klaerungAufloesen(methode, feld, form);
+      case "zeitbefundRepository": return await zeitbefundAufloesen(methode, feld, form, eingabe);
+      case "nachfassenRepository":
+        // « <id de la Kraftstoff-Anfrage nr 1 de M03, …> » : la demande, au Leitstand.
+        return feld === "refId" && /Kraftstoff-Anfrage/i.test(form.text || "")
+          ? await kraftstoffAufloesen("nachfassen", "anfrageId", form) : undefined;
       default: return undefined;
     }
   } catch (e) {
@@ -642,4 +737,4 @@ export async function gabaritImMonde({ torName, feld, phrase, eingabe = {}, sitz
 }
 
 /** Les portes dont ce module résout les gabarits (pour qui mesure). */
-export const GABARIT_MODULE = Object.freeze(["kraftstoffRepository", "koordinationRepository", "bueroRepository", "anschlaegeRepository", "fuhrparkRepository", "verwaltungRepository", "materialRepository", "fahrgemeinschaftRepository", "fahrgemeinschaftenRepository", "fgProblemRepository", "unterkunftRepository", "unterkunftZuordnungRepository", "aufenthaltRepository"]);
+export const GABARIT_MODULE = Object.freeze(["kraftstoffRepository", "koordinationRepository", "bueroRepository", "anschlaegeRepository", "fuhrparkRepository", "verwaltungRepository", "materialRepository", "fahrgemeinschaftRepository", "fahrgemeinschaftenRepository", "fgProblemRepository", "unterkunftRepository", "unterkunftZuordnungRepository", "aufenthaltRepository", "unterkunftVertragRepository", "unterkunftZahlungRepository", "lohnKlaerungRepository", "zeitbefundRepository", "nachfassenRepository"]);
