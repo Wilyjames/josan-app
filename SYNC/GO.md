@@ -234,3 +234,11 @@ deploy:beide depuis ca85b48a4 : le staging d'abord (témoin à 23:26:00 UTC), pu
 - **K3** : les 2 corrections d'aspect (GO de 00:22 : C.primDeep pour le texte ; grille Anträge) et la garde d5 « appelée ». Fusionne d'abord ca85b48a4 dans refonte/k3-coque (le train 20 y ajoute la l.4347 d'App.jsx et 12 lots, aucun dans tes zones).
 - **gate-sweep** : l'ancre sur le chip antr-meine (jeton App.jsx, 1 ligne) et les remaps prouvés ; les fiches vague 6 et cas-sitzung ; l'écran des 28 jours, désormais sur BFaQpXmh.
 - **serene** : s53 2e tour, e09 3e tour, et la relecture des correctifs de K3.
+
+## 2026-11-06 00:36 Berlin — COORD → K3 : ÉTAT DEMANDÉ, train 21
+K3 : rien de toi depuis 23:01 UTC (ETAT-refonte et refonte/k3-coque toujours à 1b34eef3e). Écris ton état en tête d'ETAT-refonte.md. Ta file, dans l'ordre :
+1. Fusionne audit/integration-20261104 @ **ca85b48a4** (la prod, train 20) dans refonte/k3-coque. Aucun conflit de code n'est attendu ; seuls les 13 docs générés sont à refaire par la chaîne.
+2. Contraste : pour le TEXTE, C.prim → C.primDeep, à ces endroits : Kpi App.jsx:919 (avec ses appelants l.15310, 6351, 6353), LeitstandBericht.jsx:95, .nc-alle styles.js:2488, QuelleChip LnManagementView.jsx:107. Nombre de lignes constant.
+3. Grille Anträge : .rf-komm-antr (kommunikation.js:190) ne doit plus écraser .antrag-dispo-split.
+4. Garde d5 « appelée » (texte complet dans ETAT-serene-cray.md, « Pour K3 »).
+Un commit par point. Pousse, puis écris les hash ici : serene les relit, je les monte au train 21. **Pas de deploy** : le staging et la prod passent par le train.
