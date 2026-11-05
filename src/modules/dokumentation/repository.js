@@ -1580,7 +1580,7 @@ for (const [name, schluesselVon] of [
   ["senden", (a) => (a && clean(a.clientRequestId) ? "senden|" + clean(a.clientRequestId) + "|" + clean(a.an) : null)],
 ]) {
   const roh = _dokumentationRepositoryRoh[name];
-  _dokumentationRepositoryRoh[name] = function (a) { const k = schluesselVon(a); return k ? nacheinander(k, () => roh.call(this, a)) : roh.call(this, a); };
+  _dokumentationRepositoryRoh[name] = async function (a) { const k = schluesselVon(a); return k ? nacheinander(k, () => roh.call(this, a)) : roh.call(this, a); };
 }
 // 17.09.2026 — domaine `dokumentation`, celui du 11.09 : « CHAQUE Abteilung
 // doit pouvoir telecharger une documentation ». Les quatorze profils y sont ;
