@@ -5,7 +5,7 @@ Tu reprends le rôle de coordinateur (trains, déploiements, base, synchronisati
 ## 1. Les 4 fenêtres et la règle de synchronisation (consigne de Wilfrid)
 - **Toi, coordinateur** : seul à fusionner dans `audit/integration-20261104`, déployer (staging puis prod), poser les migrations et écrire en base.
 - **serene-cray** (`session_013TyqLHiDLC7VSZ36ZGgRgz`, branche `claude/serene-cray-0ys45e`) : paie, LN, Lohn, tutoriel, Verwaltung. Aucun sous-agent actif. Prochain travail : recâbler le tutoriel (`src/lib/tutorial/seiten.js`) sur les écrans livrés par Fable.
-- **gate-sweep / epic-hamilton** (`session_013TyqLGzFx4iA3D7s4vzo9N`, branche `claude/epic-hamilton-bfiuy1`) : bancs LAUF 4 et campagne d'écran de 28 jours sur staging (26.11 → 07.01) avec les comptes `p-rolle-*` et `p-vt2609-m01…m15`. On ne prend JAMAIS sa branche entière : seulement les hunks produit qu'il désigne (ancres `data-anker`, correctifs isolés), plus ses recettes `scripts/v10/lauf4/ecran/rezepte/*`. Jamais les drehbuch, JOURS-BANC, BEWEIS ni JOUBAR.
+- **gate-sweep / epic-hamilton** (`session_013TyqLGzFx4iA3D7s4vzo9N`, branche `claude/epic-hamilton-bfiuy1`) : bancs LAUF 4 et campagne d'écran de 28 jours sur staging (26.11 → 07.01) avec les comptes `p-rolle-*` et `p-vt2609-m01…m15`. On ne prend JAMAIS sa branche entière : seulement les hunks produit qu'il désigne (ancres `data-anker`, correctifs isolés), plus ses recettes `scripts/v10/lauf4/ecran/rezepte/*`. Jamais les drehbuch, JOURS-BANC, BEWEIS ni JOUBAR. **Depuis le 05.11 à 08:45 UTC, cette session est arrêtée : son travail passe au compte K2 (voir section 9).** Si tu le confies à une autre fenêtre, donne-lui la section 9 et la note de relais telles quelles.
 - **refonte front-end (Fable)** : NOUVELLE session `session_013TyqLHnK9LzMGqipRcwTKC` (l'ancienne `…J5Q3TUCN8dXxswe1q` est archivée). Branche `claude/konzept-frontend-refonte-2026-11` @ 6da7a7fc, note de relais `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/UEBERGABE-K2.md`. Rien dans `src/` ; ni fusion ni PR sans le mot de Wilfrid. Mandat : « un concept de refonte profonde et complète du front end… non régressif… va dans le même sens… pousser la réflexion très très loin… quand tu auras fini, les autres fenêtres devront se synchroniser à ton concept ». Couleur tranchée (pas de choix A/B en attente) : en-têtes bleu nuit + or sur tous les modules sans exception. Prochain : en-tête complet sur chaque module, navigation allégée, Wochenplan plus premium, maquette v3. Wilfrid a décidé que la refonte n'a pas à respecter les ancres tutoriel `data-anker` : elle peut les supprimer ou les renommer, serene-cray recâble ensuite.
 - **Règles** :
   1. chaque fenêtre envoie « ÉTAT <fenêtre> : fait / en cours / prochain / besoin » aux 3 autres (outil `send_message` du serveur claude-code-remote) au début d'un gros travail, à chaque livraison (branche + hash) et au moins toutes les 30 min ;
@@ -86,24 +86,91 @@ Délégation de Wilfrid : « les questions comme ça tu tranches selon ton Vorsc
 3. Poser 070000 sur staging, déployer staging, contrôle d'écran.
 4. Présenter E8 à Wilfrid (0 violation en staging et en prod) et demander « go prod » pour le train 13.
 5. Sur « go prod » : 070000 en prod, `deploy:beide`, manifeste, ÉTAT.
+6. En parallèle, ou confié à une fenêtre libre : reprendre le travail gate-sweep à la section 9.3 (chaîne, course 5, 32 tests, écran sur index-C0rKbYKK). Les 4 correctifs produit de 9.1 entrent dans un train seulement avec leurs tests mis à jour.
 
-## 8. Dernier ÉTAT reçu de gate-sweep (05.11, 08:30 UTC)
-- Course 4 (28 jours) installée sur `claude/epic-hamilton-bfiuy1` (7120cc731) : banc 3004 PASS / 49 FAIL, rot 0. Copie d'écran figée sur 8773a967b (index-C0rKbYKK, identique au staging).
-- Il prépare 4 correctifs produit, chacun dans un commit séparé, à prendre hunk par hunk dans un train :
-  - kraftstoff : le motif va au journal ;
-  - « azk zuruecknehmen » : verrou du mois sur une ligne Monatsentscheid ;
-  - `ablage.korrekturAnfordern` : la garde « manager » était inerte ;
-  - cloches et statuts : todoStatus, re-Freigabe Lohn, Zeiger geöffnet/geschlossen.
-- Ne prends pas sa branche entière : ses comptes gs0/m4 restent rouges tant que sa course n'est pas installée.
+## 8. gate-sweep : les mesures de référence
+- **Course 4** (28 jours, installée en 7120cc731) : banc **3004 PASS / 49 FAIL** (59 avant), `rot` 0, `ohne` 3407, 716 portes. Écran : 19 PASS / 73 FAIL (campagne non finie).
+- Les 49 rouges se lisent dans `src/diagnose/gate-sweep.json` (cellules `tore[].kontrollen[k].banc.stand === "FAIL"`, avec `beweis.geste`, `beweis.datei` et `beweis.grund`). Par famille :
+  - DOUBLE CLICK 10 ;
+  - RÜCKWEG 7 ;
+  - AUDIT 10 ;
+  - IDEMPOTENCE 4 ;
+  - NOTIFICATION 10 ;
+  - GOOD ACTOR 2 ;
+  - WRONG ACTOR 1 ;
+  - LIVE RIGHT REMOVED 2 ;
+  - CLOSED MONTH 3.
+- **Pas encore mesuré** : l'effet des correctifs du banc et du produit (section 9). Il faut d'abord régénérer la chaîne, puis faire la course 5.
 
-## 9. Relais gate-sweep (05.11, 08:35 UTC)
-- gate-sweep passe lui aussi la main au compte K2. Tout est poussé sur `claude/epic-hamilton-bfiuy1` (tête **a48b9bf7c**). Note de relais : `docs/AUTOPILOT/VT2609/LAUF-4/RELAIS-K2-GATE-SWEEP-2026-11-05.md`.
-- 4 correctifs produit, à prendre hunk par hunk, banc par banc : ff7670385 (kraftstoff, motif au journal), 56f21ad2a (azk, mois clos), af7328f98 (ablage.korrekturAnfordern, garde manager), 53ddac151 (cloches/statuts).
-- La branche n'est PAS prête pour un train : 32 tests lauf4/modules rouges, épingles et artefacts à régénérer, chaîne et course à refaire. Le banc est en cours de correction (0c639d356).
-- Le jeu d'écran est arrêté : il est à relancer sur la copie index-C0rKbYKK. Tant que la course de 28 jours n'est pas finie, laisse E4 030100 hors du staging et les interrupteurs E6 sur « aus ».
-- **Copie d'écran à reconstruire** : elle vivait dans `/root/JosanV10/lauf4-kopie` et disparaît avec le conteneur de gate-sweep. Reconstruis depuis 8773a967b : `npx vite build`, puis `node scripts/v10/lauf4/ecran/kopie.mjs einfrieren --von dist --erwartet index-C0rKbYKK.js` (le build est reproductible).
-- **Épingles à mettre à jour avec les correctifs** :
-  - af7328f98 → `src/lib/dokument/__tests__/dokument.ablage-wache-doublon.test.js` ① (trois gardes désormais, wacheManager) et `src/__tests__/lauf4/gs0-la-garde-ecartee-ne-juge-rien.test.js` ②④ ;
-  - ff7670385 → `src/__tests__/lauf4/gs0-d1-le-motif-sappelle-motiv-et-le-verrou-tuev-veut-un-fahrzeugid.test.js` ① ;
-  - 56f21ad2a et 53ddac151 → vérifier `src/__tests__/lauf4/t10-gs-notifications-die-vierzehn-glocken.test.js` ② (zeigerWiederOeffnen) avant le train.
+## 9. Relais gate-sweep → K2 (05.11, 08:45 UTC) — TOUT ce qu'il faut pour continuer
+**Tête de `claude/epic-hamilton-bfiuy1` : a48b9bf7c.** Tout est poussé. Rien ne tourne plus nulle part : les jeux de banc et d'écran ont été arrêtés.
+
+Note détaillée : `docs/AUTOPILOT/VT2609/LAUF-4/RELAIS-K2-GATE-SWEEP-2026-11-05.md`, sur cette branche. Elle liste, fichier par fichier, ce qui a changé et les 32 tests à traiter.
+
+### 9.1 Correctifs produit, un commit chacun, à prendre hunk par hunk avec leurs tests
+| commit | quoi | tests à mettre à jour avec lui (ils épinglaient l'ancien défaut) |
+|---|---|---|
+| ff7670385 | kraftstoff `einreichen` : le motif (`grund` / `besonderheitGrund`) va au journal | `src/__tests__/lauf4/gs0-d1-le-motif-sappelle-motiv-et-le-verrou-tuev-veut-un-fahrzeugid.test.js` ① |
+| 56f21ad2a | azk `zuruecknehmen` : une ligne Monatsentscheid (`monat`, pas `ab`) respecte le mois clos | à vérifier : `src/__tests__/lauf4/gs0-la-copie-du-rejeu-avale-l-ecrivain-de-la-porte.test.js` ⑥ |
+| af7328f98 | `ablage.korrekturAnfordern` : la garde de l'art « manager » était inerte → `wacheManager` | `src/lib/dokument/__tests__/dokument.ablage-wache-doublon.test.js` ① (exige DEUX gardes, il y en a trois) ; `src/__tests__/lauf4/gs0-la-garde-ecartee-ne-juge-rien.test.js` ②④ ; à vérifier : `src/__tests__/lauf4/profile.test.js` ⑦ |
+| 53ddac151 | `koordination.todoStatus` : même statut sans doublon ; `lohn.freigeben` après reprise : retire les anciennes cloches ; Zeiger : chaque fait retire la cloche de son contraire | `src/__tests__/lauf4/gs0-d3-un-avis-reposes-sous-son-propre-id-est-invisible-a-la-difference.test.js` ② ; `src/__tests__/lauf4/t10-gs-notifications-die-vierzehn-glocken.test.js` ② (zeigerWiederOeffnen, Zeiger confirmé) |
+
+Ces quatre commits sont **testés au niveau des modules** (lohn, koordination, datencenter, dokument, kraftstoff, notation : verts, hors les épingles ci-dessus). Ils ne sont **pas encore rejoués au banc**.
+
+### 9.2 Banc en cours (commits 18e08856d + 0c639d356, fusionnés sur la branche) — PAS prêt pour un train
+- **Adaptateurs** (`scripts/v10/lauf4/banc/aufrufer.mjs`) :
+  - `datenTor` prend l'acteur de la session d'abord ;
+  - `kanalRepository.senden` : vonName/vonRolle/vonId de la session (comme ln/hooks.js:1360) ;
+  - `kraftstoff.einreichen` : `fahrzeugId` tiré du Kennzeichen (verrou TÜV) ;
+  - `backup` passe `rolle` ;
+  - `akten.konsolidieren` : `schreibRechte` vivants ;
+  - `unterkunft.freigeben` : Belegung de l'homme nommé, dans la bonne maison ;
+  - nouvel adaptateur `dokumentAblage.nachfuehren` (Akte « AKTE-2026-VT2609-Bnn » tirée de la prose) ;
+  - identité « Nom (Mnn) » ;
+  - un compte `p-…` est remplacé par la personne dans l'objet.
+- **Juge** (`pruefer.mjs`) :
+  - NOTIFICATION : une porte de retrait (`wirkung: "retrait…"`) est jugée sur ce qui disparaît ; `glocke: []` donne PASS ;
+  - RÜCKWEG : un aller sans effet donne NS ;
+  - IDEMPOTENCE : NS sous DOUBLE CLICK D3/D5 ;
+  - CLOSED MONTH : `monatDes` lit `datum`, puis `tag` ISO, `monat`, la clé LN ; décision du propriétaire = M2 ;
+  - DOUBLE CLICK : référence rejouée sous la même graine (`mitZufall`).
+- **Fiches** (`scripts/v10/lauf4/kontrollen.mjs` FAKTEN) :
+  - `bedingung` / `wirkung` / `audit.wenn` sur empfangBestaetigen, vorschlagBestaetigen, alleDurchgefuehrt, erklaerungZurueckziehen, mitarbeiterEntfernt, praesenzSetzen, praesenzVerlassen et dokumentTypenDublettenZusammenfuehren ;
+  - `keinInverse` sur umhaengen et zeigerSetzenViele ;
+  - `ansicht` d'entscheidungAblehnen ;
+  - `schichtStatus` pour durchgefuehrtSetzen ;
+  - belegungId de unterkunft.belegen ;
+  - Entscheid 40 (Nachtrag GF après clôture) sur abrechnungNachtragen ;
+  - `wer: "Fuhrpark-Manager"` et `von: "Qualitätsmanagement VT2609"` retirés des gestes.
+- **Drehbuch 2026-12-06** : t11-5 devient `2026-12-06|gf|t11-5-stellungnahme|M13#v3` (la Stellungnahme se pose sous la GF).
+- **Tests déjà mis à jour** : gs0-d2 ③ (monatDes), gs0-d2 kanal ③, gs0-d3 QM ④.
+
+### 9.3 La suite, dans l'ordre (sur `claude/epic-hamilton-bfiuy1`)
+1. **Chaîne complète** : la passe de gate-sweep a été interrompue, les artefacts sont à moitié régénérés et `LIENS-LAUF-4.json` a été pris `--ours` au merge. Procédure de la section 5, plus `leser-anker.mjs --tabelle` (et `--lots v3`, `--lots kontrolle`), `liens.mjs --plan --controle` et `refus-motif-leer.mjs`.
+2. **Course 5** : `TZ=Europe/Berlin node scripts/v10/lauf4/course.mjs --aus <dossier hors dépôt>`, environ 50 min, un vitest par jour. Ne pas toucher scripts, src ni drehbuch pendant la course : chaque jour les relit. Copier ensuite les `BEWEIS-BANC-*.jsonl` dans `docs/AUTOPILOT/VT2609/LAUF-4/`, puis lancer : chaîne → `ERZEUGEN=1 TZ=Europe/Berlin npx vitest run src/__tests__/gate-sweep.test.js` → chaîne.
+3. **Les 32 tests rouges** du dernier passage (liste complète dans la note de relais) :
+   - environ 20 épingles d'un rouge réparé, à réécrire pour documenter la réparation : gs0-d1 dix-cellules ①② (comptes), le-droit-se-demande ④, un-caractere-de-moins ④, un-dossier-en-prose ③, gs0-d2 une-annotation ③④, gs0-d3 le-rueckweg-choisit ①, plus ceux de 9.1 ;
+   - environ 8 artefacts qui reverdissent après les étapes 1 et 2 : kontrollen ①⑦, liens ⑦⑨, profil-tage ⑤, leser-anker-poser ⑬, sceaux-morts ②, m4-rejeu ;
+   - **à juger** : `banc-spielen.test.js` A①/A② (covoiturage) et « conduite des chantiers » A①, rougis par `datenTor` session d'abord. Soit épingler le nom de session, soit revenir à « geste puis session » et ne forcer la session que pour `distanzRepository.adresseGeaendert`.
+4. **Rouges probablement encore ouverts après la course 5** :
+   - DOUBLE CLICK `verwaltungRepository.dokumentAblaufMelden` (« 832 → 826 avis ») : remesurer à partir de serene 5f0997c55 ; s'il reste un défaut produit, commit produit séparé ;
+   - DOUBLE CLICK `unterkunftVertragRepository.anlegen` ;
+   - `todoRepository.aufgabeErinnerungenSenden` : il faut une tâche due au monde le 07.12 ;
+   - geste 12-03 `lohn|nachweise-erzeugen` (`maenner: 15`) : geste de masse sans adaptateur ;
+   - `zeitbefundRepository.abrechnungNachtragen` essai `einsatzleiter|veraltet` : refus normal, réservé à la GF ; l'oracle est à corriger.
+5. **Écran (campagne de 28 jours, comptes de campagne : annoncer, puis « go »)** :
+   - la copie figée était dans le conteneur de gate-sweep et elle est perdue. Il faut la refaire depuis 8773a967b : worktree, `ln -s <repo>/node_modules`, `npx vite build`, puis `node scripts/v10/lauf4/ecran/kopie.mjs einfrieren --von dist --erwartet index-C0rKbYKK.js`. Le build est reproductible et redonne index-C0rKbYKK ;
+   - la servir : `node scripts/v10/lauf4/ecran/kopie.mjs servieren --kopie /root/JosanV10/lauf4-kopie/index-C0rKbYKK --port 4609` ;
+   - jouer chaque jour : `TZ=Europe/Berlin node scripts/v10/lauf4/ecran/spielen.mjs --tag <jour> --kanal chromium --ohne-trace --fortsetzen --kopie <copie>`, pour les 28 jours 2026-11-26…2027-01-07 (même liste que course.mjs) ;
+   - le joueur vise **les copies staging uniquement** (`lauf4.staging.localhost:4609`), jamais la prod ;
+   - 11-29 n'a été joué qu'en partie : ses preuves sont commitées jusqu'à a48b9bf7c ;
+   - recettes : `scripts/v10/lauf4/ecran/rezepte/` (`rz-*` par famille, `tor-<porte>.json` par porte) ; juge `pruefen.mjs --tag`.
+6. **Seiten-Abdeckung à 100 %** : les lignes non vertes viennent des campagnes LAUF-2/3 (« ausgelassen », « braucht Staging »). Elles sont à rejouer au niveau écran, après le point 5.
+7. **Fin de course** : seulement à ce moment, poser E4 `20261105030100` sur staging puis en prod, et rallumer les interrupteurs E6 (`dokumente:fristen_server`, `unterweisung:fristen_server`, `ln:unterschrift_server`). Jusque-là, laisse 030100 hors du staging et les E6 sur « aus ».
+
+### 9.4 Règles propres à ce travail
 - Le rappel planifié de serene-cray (09:04 UTC) appartient à sa session : ignore-le s'il t'arrive.
+- Seuls les hunks produit désignés (9.1) et les recettes d'écran vont dans un train : jamais la branche entière, jamais les drehbuch, JOURS-BANC, BEWEIS ni JOUBAR.
+- `App.jsx` reste à 22520 lignes. Les ancres se posent en ligne, à nombre de lignes inchangé.
+- Le stop-hook exige que les preuves en cours soient commitées et poussées à chaque arrêt.
+- Le drehbuch v3 se réécrit en JSON `indent=1`, avec vérification de l'aller-retour et écriture atomique (fichier temporaire puis `os.replace`).
