@@ -1577,7 +1577,7 @@ function nacheinander(schluessel, fn) {
 }
 for (const [name, schluesselVon] of [
   ["archivieren", (a) => (a && a.spanne ? "archiv|" + archivSchluessel({ abteilungId: a.abteilungId, art: a.spanne.art, schluessel: a.spanne.schluessel, fokus: a.fokus || "", variante: a.variante || "" }) : null)],
-  ["senden", (a) => (a && clean(a.clientRequestId) ? "senden|" + clean(a.clientRequestId) + "|" + clean(a.an) : null)],
+  ["senden", (a) => (a && clean(a.clientRequestId) ? "senden|" + clean(a.clientRequestId) + "|" + clean(a.an) : null)],  // PIÈGE : clean(an) vaut ziel.an tant qu'empfaengerVon (logic.js) compare l'id à l'identique ; si elle normalise un jour (casse, espaces, alias), aligner CETTE clé dans le même commit.
 ]) {
   const roh = _dokumentationRepositoryRoh[name];
   _dokumentationRepositoryRoh[name] = async function (a) { const k = schluesselVon(a); return k ? nacheinander(k, () => roh.call(this, a)) : roh.call(this, a); };
