@@ -2291,7 +2291,7 @@ const kv = {
 
   /** Relance « Tankbeleg fehlt » — SANS blocage (§2.3) : notification au MA,
    *  stufe +1 sur le Beleg. Le MA peut toujours soumettre d'autres Anfragen. */
-  async erinnern({ belegId }) {
+  async erinnern({ belegId, clientRequestId = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
@@ -2300,11 +2300,18 @@ const kv = {
     const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
     if (!a) throw new Error("Anfrage zum Tankbeleg nicht gefunden");
     const jetzt = new Date().toISOString();
+    // 05.11.2026 (Gate Sweep) — GARDE DE RÉPÉTITION. Le cran mène à la retenue
+    // sur salaire : un double clic ou un rejeu (même clef d'envoi, ou une
+    // seconde relance le même jour Berlin) rend le cran posé, sans le remonter.
+    const ruf = clean(clientRequestId) || null;
+    const schon = (ruf && b.erinnerungRufId === ruf)
+      || (b.letzteErinnerungAm && berlinTag(b.letzteErinnerungAm) === berlinTag(jetzt));
+    if (schon) return { belegId, stufe: b.erinnerungsStufe || 1, schon: true };
     const stufe = (b.erinnerungsStufe || 1) + 1;
     await sSet(FUELREQ_KEY, {
       ...S,
       belege: S.belege.map((x) => x.id === belegId
-        ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt } : x),
+        ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt, erinnerungRufId: ruf } : x),
     });
     // §11.1 — un id DÉTERMINISTE : sans lui, la relance s'empile à chaque
     // rappel et surtout personne ne peut la retirer quand le beleg arrive.

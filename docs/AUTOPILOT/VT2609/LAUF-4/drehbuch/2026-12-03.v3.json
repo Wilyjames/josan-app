@@ -1915,7 +1915,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/0",
    "prosa": "TÜV du Kombi Saarbrücken (SB-VT 2604) expiré le 03.12. : Kraftstoff refuse (nr 29) ; Fahrzeug-Anfrage",
-   "text": "Le Fuhrpark voit au radar le TÜV du Kombi Saarbrücken (SB-VT 2604) expiré ce jour",
+   "text": "Le Fuhrpark voit au radar le TÜV du Kombi Saarbrücken (SB-VT 2604) qui tombe ce soir (bis 03.12, valable le 03.12 inclus)",
    "tor": null,
    "eingabe": {
     "kennzeichen": "SB-VT 2604",
@@ -1927,7 +1927,7 @@
     "werte": [
      {
       "was": "SB-VT 2604",
-      "wert": "TÜV abgelaufen"
+      "wert": "TÜV dringend (bis 03.12)"
      }
     ]
    },
@@ -2775,7 +2775,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/einsatzleiter/17",
    "prosa": "Kraftstoff-Anfrage nr 29 pour M13, VT2609-B04 Saarbrücken · véhicule TÜV expiré → refus",
-   "text": "M13 tente la Kraftstoff-Anfrage nr 29 pour VT2609-B04 Saarbrücken : le véhicule a son TÜV expiré, la porte refuse",
+   "text": "M13 dépose la Kraftstoff-Anfrage nr 29 pour VT2609-B04 Saarbrücken : le TÜV du Kombi SB-VT 2604 court « bis 03.12 », il vaut encore ce jour-là (inclus), la porte accepte",
    "tor": "kraftstoffRepository.einreichen",
    "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
@@ -2784,16 +2784,20 @@
     "maId": "m13",
     "baustelle": "B04",
     "kennzeichen": "SB-VT 2604",
-    "fall": "véhicule TÜV expiré → refus",
+    "fall": "véhicule TÜV « bis 03.12 » : encore valable le 03.12 (inclus) → acceptée",
     "ecranBaustelle": "VT2609-B04 Saarbrücken",
     "ecranDatum": "2026-12-03",
     "startAdresse": "Bahnhofstraße 1, 66111 Saarbrücken",
     "zielAdresse": "Bahnhofstraße 1, 66111 Saarbrücken"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "SB-VT 2604 · TÜV abgelaufen seit 03.12.2026 — Kraftstoff-Anfrage nicht möglich",
-    "motifOrt": "src/modules/fuhrpark/logic.js:161 (porte kraftstoffRepository.tuevAbweisen appelée par einreichen)"
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Anfrage nr 29",
+      "wert": "eingereicht (TÜV bis 03.12 : valable le 03.12 inclus, « dringend » au radar)"
+     }
+    ]
    },
    "lesen": [
     {
@@ -2801,13 +2805,6 @@
      "schirm": "ma-tab:antr › Kraftstoff",
      "anker": "kraftstoff.meine-anfragen",
      "ankerArt": "data-anker"
-    },
-    {
-     "profil": "fuhrpark",
-     "schirm": "fzliste",
-     "anker": "schale-glocke",
-     "ankerArt": "data-anker",
-     "was": "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen"
     },
     {
      "profil": "fuhrpark",
@@ -2830,8 +2827,7 @@
     "tor:kraftstoffRepository.einreichen",
     "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage",
     "funktion:BE|fuhrpark|fuhrpark-tuev-radar",
-    "funktion:BE|fuhrpark|fuhrpark-tuev-waechter",
-    "tor:kraftstoffRepository.tuevAbweisen"
+    "funktion:BE|fuhrpark|fuhrpark-tuev-waechter"
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
@@ -2846,7 +2842,7 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "Le refus est rendu À LA CRÉATION par tuevAbweisen (relevé S2) : la décision « REFUSÉE » du Kraftstoff est une relecture de ce refus."
+   "notiz": "Décision SYNC GO du 05.11.2026 : un TÜV « bis 03.12 » est valable le 03.12 inclus (tuevInfo, tage 0 = « dringend »). La demande passe le 03.12 ; le refus TÜV (tuevAbweisen) se mesure le 04.12 par la fiche de contrôle (tagCode 2026-12-04). Le Kraftstoff refuse ensuite nr 29 lui-même, motif TÜV nommé (geste anfrage-ablehnen nr29)."
   },
   {
    "id": "2026-12-03|mitarbeiter|fahrzeug-anfrage|M13#v3",
@@ -2998,18 +2994,19 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/1",
    "prosa": "T10 ⑤ Le TÜV du Kombi SB-VT 2604 expire le 03.12. : le radar l'annonce, le Wächter le voit sans qu'on ouvre l'écran, et le Kraftstoff REFUSE la demande nr 29 en nommant le TÜV",
-   "text": "Le Wächter a annoncé le TÜV expiré sans qu'on ouvre l'écran, et le refus de l'Anfrage nr 29 nomme le TÜV",
+   "text": "Le Wächter annonce sans qu'on ouvre l'écran le TÜV du Kombi SB-VT 2604 qui tombe ce soir (bis 03.12, valable le 03.12 inclus) ; l'Anfrage nr 29 attend la décision du Kraftstoff",
    "tor": null,
    "eingabe": {
     "kennzeichen": "SB-VT 2604",
-    "nr": 29
+    "nr": 29,
+    "maId": "m13"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "cloche du Fuhrpark",
-      "wert": "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen"
+      "was": "SB-VT 2604",
+      "wert": "TÜV dringend (bis 03.12)"
      }
     ]
    },
@@ -3031,7 +3028,7 @@
      "schirm": "fuel › Anfragen",
      "anker": "kraftstoff.reiter-anfragen",
      "ankerArt": "data-anker",
-     "zustand": "aucune Anfrage nr 29"
+     "zustand": "eingereicht"
     }
    ],
    "kontrollen": [],
@@ -4227,19 +4224,21 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/7",
    "prosa": "Anfrage nr 29 REFUSÉE : véhicule TÜV expiré → refus",
-   "text": "Le Kraftstoff relit le refus de l'Anfrage nr 29 de M13 (véhicule TÜV expiré → refus) : aucune Anfrage n'est née, la trace et la cloche le disent",
-   "tor": null,
+   "text": "Le Kraftstoff refuse l'Anfrage nr 29 de M13 avec son motif : le TÜV du Kombi SB-VT 2604 tombe ce soir, pas de plein sur ce véhicule",
+   "tor": "kraftstoffRepository.ablehnen",
+   "torOrt": "src/modules/kraftstoff/repository.js:1524",
+   "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:536 « ✕ Ablehnen » (Ablehnungsgrund Pflicht)",
    "eingabe": {
     "nr": 29,
     "maId": "m13",
-    "motif": "véhicule TÜV expiré → refus"
+    "motif": "SB-VT 2604 · TÜV nur bis 03.12. — bitte Ersatzfahrzeug anfragen"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Anfrage nr 29",
-      "wert": "absente du Leitstand, refus tracé"
+      "wert": "abgelehnt"
      }
     ]
    },
@@ -4249,13 +4248,7 @@
      "schirm": "fuel › Anfragen",
      "anker": "kraftstoff.reiter-anfragen",
      "ankerArt": "data-anker",
-     "zustand": "aucune Anfrage nr 29"
-    },
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf.liste",
-     "ankerArt": "data-anker"
+     "zustand": "abgelehnt"
     },
     {
      "profil": "mitarbeiter",
@@ -4263,12 +4256,57 @@
      "anker": "kraftstoff.meine-anfragen",
      "ankerArt": "data-anker",
      "konto": "p-vt2609-m13"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:heute",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker",
+     "konto": "p-vt2609-m13"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "ankerArt": "data-anker"
     }
    ],
-   "kontrollen": [],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
    "deckt": [
+    "tor:kraftstoffRepository.ablehnen",
+    "funktion:BE|kraftstoff|kraftstoff-ablehnen",
     "ansicht:fuel"
    ],
+   "rezept": {
+    "familie": "rz-ks-ablehnen",
+    "anker": [
+     "kraftstoff.reiter-anfragen"
+    ],
+    "schirm": "fuel › Anfragen",
+    "schritte": [
+     {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+     },
+     {
+      "klick": "kraftstoff.anfrage.ablehnen",
+      "nav": true
+     },
+     {
+      "fuelle": ".kf-lt-form textarea.inp.ta",
+      "wert": "$eingabe.motif"
+     },
+     {
+      "klick": ".kf-lt-form .bst-nein.solid"
+     }
+    ]
+   },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr29#v3"
    ],
@@ -4278,7 +4316,7 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "La porte a refusé à la création (relevé S2) : il n'y a rien à refuser au Leitstand, le geste du Kraftstoff est une lecture."
+   "notiz": "Décision SYNC GO du 05.11.2026 : le TÜV « bis 03.12 » vaut encore le 03.12, la porte a donc accepté nr 29 ; le refus est celui du Kraftstoff, au Leitstand, motif TÜV nommé (même recette que nr 31)."
   },
   {
    "id": "2026-12-03|material|verlust|M13-funkgeraet#v3",
