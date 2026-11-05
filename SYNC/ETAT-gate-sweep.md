@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-05 18:22 UTC
+- branche POUSSÉE : claude/epic-hamilton-bfiuy1 @ 5320ab759 (train 17 fusionné sans rebase ; course 9 installée ; vague 4 ; écran C1/B1/B2/E1 ; erinnern ag-R1 ; archivieren ag-R2 SANS retrait).
+- TRAIN 18 (mes candidats) : archivieren 522cadc6a (+ banc ac2d11d93) ; erinnern dcd674fe5 + faf9a1fda (+ 9e889c1f4, e8cdad4a7, e34e2ad57) ; bestätigung 2171620ea. Essai à blanc sur 4fcff129a : produit sans conflit ; banc : prendre ed6b179b2 avant 4121a8004, aufrufer.mjs à prendre de ma tête (détail envoyé au coordinateur).
+- ROUGE CONNU : gate-sweep ⑳ — la famille EINZELPARAMETER-HUELLE est VIDE avec la course 9 (psaBestellungLiefern joué en adaptateur) : dette soldée par la mesure ; clôture mesurée + relecture adverse en cours (ag-D1).
+- Prochain : clôture dette → chaîne → suite lauf4 → push ; copie d'écran sur index-_QzisGY6.js ; écran ensemble minimal jour par jour ; vagues 5/6.
+
 # ÉTAT gate-sweep — 2026-11-05 17:45 UTC
 - TRAIN 17 (4fcff129a) fusionné sans rebase dans ma branche ; chaîne au point fixe, gate-sweep.json 40/40 ; suite lauf4 203 fichiers : 202 verts, 1 rouge = sceaux-morts (attendait la course 9).
 - COURSE 9 FINIE : 26 jours joués (97 min, EXIT 0). Preuves installées ; chaîne + ERZEUGEN + suite ciblée en cours, push à la suite.
