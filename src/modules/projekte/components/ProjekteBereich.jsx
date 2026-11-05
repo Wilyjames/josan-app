@@ -424,7 +424,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
   // ============ ÉTAGE 1 — les cartes projets ============
   if (!projekt) { const pjGruppe = bereichVonSeg(PJ_BEREICHE, pjSeg, "projekte"); const nOffen = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)).length; const nOhne = darfSchreiben ? vorschlaege.length : 0; return (
-    <div className="kf-lt stk" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfSchreiben && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />
+    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfSchreiben && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
@@ -662,7 +662,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
      (`hoch474-projekte`, 4 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk" data-anker="projekte">
+    <div className="kf-lt stk rf-qm-projekte" data-anker="projekte">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t" data-anker="projekte.titel">{projekt.titel || projekt.pnr}</span>
