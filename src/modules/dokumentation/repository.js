@@ -1189,7 +1189,8 @@ const _dokumentationRepositoryRoh = {
     const konflikt = await sSeriell(DOKUMENTATIONEN_KEY, async () => {
       const frisch = await sGet(DOKUMENTATIONEN_KEY, null);
       const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: fertig });
-      if (!r.konflikt) { await sSet(DOKUMENTATIONEN_KEY, r.archiv); return null; }
+      if (!r.konflikt) await sSet(DOKUMENTATIONEN_KEY, r.archiv);
+      if (!r.konflikt) return null;
       const nochmal = archivEintragBauen(normArchiv(frisch), { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
       if (!nochmal.neu) { schon = nochmal.eintrag; return null; }
       return r.konflikt;
