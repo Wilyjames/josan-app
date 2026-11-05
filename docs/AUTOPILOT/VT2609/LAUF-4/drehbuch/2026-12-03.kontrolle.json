@@ -15560,9 +15560,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:190)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:194)",
    "tor": "lnDossierRepository.phaseZuruecknehmen",
-   "torOrt": "src/modules/ln/dossierRepository.js:190",
+   "torOrt": "src/modules/ln/dossierRepository.js:194",
    "eingabe": {
     "key": "30.11-06.12.26|1|3",
     "akteur": "Carla Ihde",
@@ -15572,7 +15572,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-    "quelle": "src/modules/ln/dossierRepository.js:195"
+    "quelle": "src/modules/ln/dossierRepository.js:199"
    },
    "lesen": [
     {
@@ -15590,11 +15590,11 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:194",
+     "zeile": "src/modules/ln/dossierRepository.js:198",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-     "quelle": "src/modules/ln/dossierRepository.js:195"
+     "quelle": "src/modules/ln/dossierRepository.js:199"
     }
    ],
    "deckt": [
