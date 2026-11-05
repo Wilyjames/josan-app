@@ -617,9 +617,13 @@ const _lohnRepositoryRoh = {
         await notificationsRepository.zurueckziehen(`lohn-freigabe:${k}`);
       } catch { /* retirer une cloche ne défait pas la Freigabe */ }
     }
+    // 05.11.2026 (banc LAUF 4, 06.12) — la cloche reposée portait le MÊME avis
+    // que celle d'avant la reprise : pour `meldungUnveraendert`, rien de neuf.
+    // La Freigabe rétablie le dit dans son texte.
+    const erneut = !!(alt && alt.status === ZURUECKGENOMMEN);
     await freigabeMelde({ an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe",
       prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
-      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`,
+      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}` + (erneut ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""),
       ziel: { tab: "stunden" } });
     freigabeInvalidiere();
     return rec;
