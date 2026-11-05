@@ -155,10 +155,11 @@ describe("E6 ① · dok_ablauf_ma_soll = le lot du porteur", () => {
     const sql = (await q(`select quelle_id, an, typ, prioritaet, titel, text, ziel, daten from public.dok_ablauf_ma_soll($1::date)`, [TAG])).sort(vgl);
     expect(sql).toEqual(alsSoll(js));
     const ids = js.map((n) => n.id).sort();
-    // d3 : le renouvellement d3b (contrôlé, 2028) vient APRÈS lui dans la liste ; la règle de laeuftAbListe
-    // ne le préfère pas (les deux couvrent, l'un alarme) — le serveur dit ce que dit la passe (voir le rapport E6).
+    // d3 : le renouvellement d3b (contrôlé, 2028) vient APRÈS lui dans la liste. Constat E6 : la règle de
+    // laeuftAbListe ne le préférait pas (les deux couvrent, l'un alarme). Corrigé le 05.11 (20261105050000) :
+    // entre deux exemplaires qui couvrent, celui qui couvre le plus loin fait foi — d3 se tait.
     expect(ids).toEqual(["dok-ablauf-ma:d10:2026-11-05:7", "dok-ablauf-ma:d1:2026-11-30:30",
-      "dok-ablauf-ma:d2:2026-11-01:abgelaufen", "dok-ablauf-ma:d3:2026-11-08:7", "dok-ablauf-ma:d4:2026-11-10:7",
+      "dok-ablauf-ma:d2:2026-11-01:abgelaufen", "dok-ablauf-ma:d4:2026-11-10:7",
       "dok-ablauf-ma:d6:2026-11-05:7", "dok-ablauf-ma:d9:2026-11-20:30"]);
     expect(js.find((n) => n.id.includes(":d9:")).text.startsWith("? — gültig bis 20.11.2026")).toBe(true);
     expect(js.find((n) => n.id.includes(":d1:")).text.startsWith("Bahnarzt-Untersuchung — gültig bis 30.11.2026")).toBe(true);
@@ -168,6 +169,46 @@ describe("E6 ① · dok_ablauf_ma_soll = le lot du porteur", () => {
       const sql = (await q(`select quelle_id, an, typ, prioritaet, titel, text, ziel, daten from public.dok_ablauf_ma_soll($1::date)`, [tag])).sort(vgl);
       expect(sql, tag).toEqual(alsSoll(maLotWieClient(WELT, MITARBEITER, tag)));
     }
+  });
+});
+
+describe("E6 ① bis · le renouvellement fait taire l'alarme quel que soit l'ordre de la liste (20261105050000)", () => {
+  // Constat du lot E6 : d3 (contrôlé, 08.11, dans la fenêtre) suivi de d3b (contrôlé, 2028) — l'alarme restait ;
+  // dans l'ordre inverse elle se taisait. Règle : par personne|type, l'exemplaire VALABLE ET CONTRÔLÉ qui couvre
+  // le plus loin fait foi ; à portée égale, le plus récent (createdAt, puis id) — sans dépendre de l'ordre.
+  const D3 = { id: "d3", mitarbeiterId: "m2", typId: "t1", ablaufAm: "2026-11-08", createdAt: "2026-07-01" };
+  const D3B = { id: "d3b", mitarbeiterId: "m2", typId: "t1", ablaufAm: "2028-01-01", createdAt: "2026-11-01", pruefung: { status: "geprueft" } };
+  // deux exemplaires périmés le même jour (aucun ne couvre) : le plus récent parle, dans les deux ordres
+  const E1 = { id: "e1", mitarbeiterId: "m1", typId: "t2", ablaufAm: "2026-11-01", createdAt: "2026-06-01" };
+  const E2 = { id: "e2", mitarbeiterId: "m1", typId: "t2", ablaufAm: "2026-11-01", createdAt: "2026-07-01" };
+  // deux qui couvrent, même date : le plus récent ; l'ancien ne sonne pas
+  const F1 = { id: "f1", mitarbeiterId: "m1", typId: "t1", ablaufAm: "2026-11-20", createdAt: "2026-06-01" };
+  const F2 = { id: "f2", mitarbeiterId: "m1", typId: "t1", ablaufAm: "2026-11-20", createdAt: "2026-07-01" };
+  const soll = async (tag = TAG) => (await q(`select quelle_id, an, typ, prioritaet, titel, text, ziel, daten from public.dok_ablauf_ma_soll($1::date)`, [tag])).sort(vgl);
+  for (const [name, liste, erwartet] of [
+    ["d3 puis d3b", [D3, D3B], []],
+    ["d3b puis d3", [D3B, D3], []],
+    ["e1 puis e2", [E1, E2], ["dok-ablauf-ma:e2:2026-11-01:abgelaufen"]],
+    ["e2 puis e1", [E2, E1], ["dok-ablauf-ma:e2:2026-11-01:abgelaufen"]],
+    ["f1 puis f2", [F1, F2], ["dok-ablauf-ma:f2:2026-11-20:30"]],
+    ["f2 puis f1", [F2, F1], ["dok-ablauf-ma:f2:2026-11-20:30"]],
+  ]) {
+    it(`${name} : le client et le serveur disent la même chose, indépendamment de l'ordre`, async () => {
+      const welt = { ...WELT, maDokumente: liste };
+      const js = maLotWieClient(welt, MITARBEITER, TAG);
+      expect(js.map((n) => n.id).sort(), "client").toEqual(erwartet);
+      await kv("state:verwaltung", welt);
+      try {
+        expect(await soll(), "serveur").toEqual(alsSoll(js));
+      } finally { await kv("state:verwaltung", WELT); }
+    });
+  }
+  it("sans renouvellement, d3 alarme toujours (on ne masque rien)", async () => {
+    const welt = { ...WELT, maDokumente: [D3] };
+    expect(maLotWieClient(welt, MITARBEITER, TAG).map((n) => n.id)).toEqual(["dok-ablauf-ma:d3:2026-11-08:7"]);
+    await kv("state:verwaltung", welt);
+    try { expect((await soll()).map((x) => x.quelle_id)).toEqual(["dok-ablauf-ma:d3:2026-11-08:7"]); }
+    finally { await kv("state:verwaltung", WELT); }
   });
 });
 
