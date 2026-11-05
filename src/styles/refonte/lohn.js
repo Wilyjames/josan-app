@@ -3,17 +3,19 @@
 //
 // PORTÉES (rien ne sort de ces quatre racines) :
 //   58  .rf-lohn-monat            LohnBereich/MonatTab (onglet « Lohn-Monat ») et App.jsx#LohnMonatView (.rf-lohn-monat-alt)
-//   59  [data-anker="lohnauto"]   racine de LohnBereich (ancre existante, aucune classe ajoutée)
+//   59  [data-anker='lohnauto']   racine de LohnBereich (ancre existante, aucune classe ajoutée)
 //   60  .rf-lohnabr               App.jsx#LohnView (racine ; posée avec le marqueur de domaine .rf-lohn, sans règle propre)
-//   61  div:has(> [data-anker="lohn-zustaendig-loehne"])   App.jsx#LohnSaetzeView, SANS classe : ext08/ext08b épinglent son JSX
+//   61  div:has(> [data-anker='lohn-zustaendig-loehne'])   App.jsx#LohnSaetzeView, SANS classe : ext08/ext08b épinglent son JSX
 //
+// Les sélecteurs d'ancre s'écrivent entre apostrophes : le compteur des ancres littérales (wortlaut-abdeckung) ne compte que les poses
+// d'ancre dans le JSX, et une feuille qui LIT une ancre ne doit pas le faire monter.
 // LOIS DU TERRITOIRE LOHN (styles.js « lohn — premium 05.09 ») tenues : le padding de .sec-b n'est pas touché,
 // 44 px au pouce gardés (toute hauteur réduite vit sous @media(min-width:…)), le régime en cartes sous 620 px
 // garde le dernier mot (paddings de tableau seulement au-dessus de 620 px). Tout est sous @media screen :
 // l'impression garde son papier blanc.
 
-const R61 = 'div:has(> [data-anker="lohn-zustaendig-loehne"])';
-const PORTEES = [".rf-lohn-monat", '[data-anker="lohnauto"]', ".rf-lohnabr", R61];
+const R61 = "div:has(> [data-anker='lohn-zustaendig-loehne'])";
+const PORTEES = [".rf-lohn-monat", "[data-anker='lohnauto']", ".rf-lohnabr", R61];
 
 // Préfixe chaque sélecteur de la liste par la portée, en clair ET sous [data-theme=dark]
 // (les couches sombres de styles.js portent [data-theme=dark] : la variante préfixée les dépasse).
@@ -102,7 +104,7 @@ ${k("tr.lm-det td")}{background:var(--grund)}
 
 // — 59 · Lohn-Automatik : le Prüfassistent (chiffres = .kpi v32, causes = lignes .drow) —
 const auto = (() => {
-  const k = (sel) => pre('[data-anker="lohnauto"]', sel);
+  const k = (sel) => pre("[data-anker='lohnauto']", sel);
   return `
 ${k(".lohn-pruef .kf-zahl")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:14px 16px;box-shadow:none}
 ${k(".lohn-pruef .kf-zahl b")}{font-size:22px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--tinte)}
@@ -158,7 +160,7 @@ ${k(".kge-version")}{border-top-color:var(--linie-weich)}
 
 // — le bandeau 🔒 « Beträge … » posé AU-DESSUS des quatre écrans (hors racine) : une mention discrète —
 const hinweis = `
-[data-anker="lohn.betrag_hinweis"],[data-theme=dark] [data-anker="lohn.betrag_hinweis"]{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:12.5px}
+[data-anker='lohn.betrag_hinweis'],[data-theme=dark] [data-anker='lohn.betrag_hinweis']{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:12.5px}
 `;
 
 export const REFONTE_LOHN_CSS = `
