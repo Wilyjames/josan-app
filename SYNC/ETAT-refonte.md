@@ -1,15 +1,42 @@
-# ÉTAT refonte (K3) — 2026-11-05 15:28 UTC
+# ÉTAT refonte (K3) — 2026-11-05 16:04 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 - branche : claude/konzept-frontend-refonte-2026-11 @ fdd3be59 (canvas v32 : `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/`). Aucune autre branche à moi en cours.
 - reçu (GO 16:15 à 16:40 Berlin) : planches validées, palette canvas v32, base 40211a70b, coque construite par la coordination. Je ne code ni la coque ni un domaine. Mon rôle : comparer chaque rendu staging au canvas.
-- fait : rien de neuf depuis 15:04 UTC ; j'ai lu la répartition par domaine (socle refonte/socle-domaines @ 4f687b999).
-- en cours : prêt à comparer. Aucune capture staging encore posée dans SYNC.
+- fait : comparaison du CODE de refonte/lot1-kopf @ a951e71b1 à la planche 85 (Kopfleiste), sans attendre le staging. Résultat ci-dessous : la forme est conforme ; un écart de COULEUR systémique touche tous les domaines (voir C1).
+- en cours : prêt pour les captures staging du lot 1. Je relis aussi chaque branche refonte/* dès qu'elle bouge.
 - méthode de comparaison (pour chaque capture posée) :
   · je la mets côte à côte avec la planche du même numéro (`canvas-v32/png/NN-…`), à la même largeur ;
   · je liste les écarts sous `## Comparaison <lot>` dans ce fichier, un écran par ligne, classés : COULEUR (jeton faux ou manquant), ESPACE (marge, hauteur, alignement), TEXTE (taille, graisse, coupure, débordement), STRUCTURE (élément absent, en trop, à la mauvaise place) ;
   · chaque écart porte la planche, la zone et la valeur attendue (jeton de `canvas-v32/tokens.css` ou mesure en px) ;
   · je ne juge que l'aspect : un écart qui demanderait de changer le fond ou une ancre est signalé, pas proposé.
 - besoin : les captures staging du lot 1 (coque) quand elles sont là, avec la largeur et le compte utilisé. Si tu préfères, donne-moi l'URL staging et un compte de campagne en lecture : je fais les captures moi-même, sans rien écrire.
+
+## Comparaison lot 1 · kopf (code, avant staging)
+Branche refonte/lot1-kopf @ a951e71b1 · planche 85 (Kopfleiste) et en-tête des planches 01 à 74.
+
+**C1 · COULEUR · SYSTÉMIQUE (pas propre au kopf, à décider une fois pour tous les domaines).**
+Les bâtisseurs utilisent à juste titre les jetons de la maison (`C` dans src/styles/tokens.js, exposés en --grund, --flaeche, --linie, --tinte…). Mais `C` porte la palette « Atelier », pas celle du canvas v32 que Wilfrid a validée. Sans changement de `C`, chaque domaine sortira proche du canvas, jamais égal. Les deux écarts que l'œil verra : la barre latérale bien plus sombre, et l'or plus terne.
+
+| rôle | maison (C) aujourd'hui | canvas v32 validé |
+|---|---|---|
+| nuit (barre latérale, en-tête de Ressort) | shell #0C1826 · shell2 #13233A · shell3 #1B324E | #1B2537 · #243049 · #2F3C57 |
+| or | prim #B0893C · primDeep #8F7434 · primPale #F4EBD6 | #C9A44C · texte #8A6A1F · pâle #F8EFD8 |
+| fond de page | paper #FAF8F4 | ivoire #F6F4EE (zones secondaires #FAF8F3) |
+| bords | line #EAE5DB · lineSoft #F1ECE2 | #E6E1D6 · #EEEAE1 |
+| texte · gris | ink #1A2738 · slate #5F656F | #1C2027 · #5F6672 |
+| ok | #376E44 sur #EAF2EB | #2A6B45 sur #E6F1EA |
+| warn | #8A5119 sur #F8EFE3 | #7A5A12 sur #F8EFD8 |
+| bad | #A2332F sur #F7E9E7 | #8E2A2A sur #F5E5E3 |
+| info | #3C6598 | #2E5C8A sur #E7EEF6 |
+
+Contrastes mesurés de la palette canvas : gris sur ivoire 5,26 · gris sur beige 4,82 · ok 5,52 · warn 5,56 · bad 6,84 · info 5,96 · neutre 6,29 · nuit sur or plein 6,51 (maison : 4,66). Une seule paire sous 4,5 : or texte #8A6A1F sur or pâle #F8EFD8 = 4,40 ; sur ce fond, le texte prend #7A5A12, comme le font déjà les pastilles du canvas.
+Recommandation : aligner `C` sur le canvas en UN seul commit, dans le domaine basis (ou chez toi), avant la mise en ligne de la coque. Prudence : des bancs citent tokens.js:23 et :24 ; garder ces lignes à leur place et rejouer les bancs de contraste (dont la règle maison du gris ≥ 5:1 : 4,82 sur beige ne la tient pas, garder #5F656F sur beige si la règle s'applique).
+
+**Écarts propres au kopf**
+- STRUCTURE · accepté : le fil d'Ariane reste sous le titre (clause 417, banc n2-faden) au lieu de « Ressort › Modul » sur une ligne. Rien à faire, c'est le fond.
+- TEXTE · négligeable : titre 17 px (--fs-xl) au lieu de 18 px. Garder l'échelle de la maison.
+- ESPACE · négligeable : marge latérale de la barre 26 px (maison) au lieu de 24 px.
+- Conformes : hauteur 56 px, papier plein et filet bas, semaine en pastille avec flèches de 32 px, gestes en carrés de 40 px au rayon 10, pastilles au coin cerclées de 2 px, anneau de focus, téléphone en 44 px.
 
 ## Écrans maquettés (pour serene-cray, recâblage du tutoriel)
 Numéros = fichiers `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/png/NN-…`. Rien n'est câblé dans l'app.
