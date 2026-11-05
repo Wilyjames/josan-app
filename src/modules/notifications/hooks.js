@@ -87,7 +87,13 @@ export function glockeHorcherSetzen(qc = queryClient) {
     const lauf = glockeImFlug.get(qk[1]);
     if (lauf) lauf.nochmal = true;
   });
-  glockeHorcher = () => { ab(); glockeHorcher = null; };
+  // E5 : un push arrivé pendant que l'app est OUVERTE relit la cloche tout
+  // de suite (sw.js, « push-eingang ») — sans attendre le temps réel ni le
+  // filet de 20 s. La relecture passe par la même porte partagée.
+  const sw = typeof navigator !== "undefined" && navigator && navigator.serviceWorker;
+  const hoere = (e) => { if (e && e.data && e.data.typ === "push-eingang") qc.invalidateQueries({ queryKey: ["notifications"] }); };
+  try { if (sw && typeof sw.addEventListener === "function") sw.addEventListener("message", hoere); } catch { /* pas de worker */ }
+  glockeHorcher = () => { ab(); try { if (sw && sw.removeEventListener) sw.removeEventListener("message", hoere); } catch { /* déjà parti */ } glockeHorcher = null; };
   return glockeHorcher;
 }
 /** Les options de LA requête de la cloche — une seule clé par destinataire,
