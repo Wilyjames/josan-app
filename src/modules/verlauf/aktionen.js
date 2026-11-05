@@ -707,7 +707,7 @@ export const AKTION_LABEL = {
   // 12.09.2026 — l'archivage des anciennes conversations (ordre de Wilfrid).
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
-  nachtrag_erfasst: "Nachtrag erfasst",
+  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",

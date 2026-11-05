@@ -10,7 +10,10 @@
 //
 //  LA RÈGLE : un champ à lui, `datevPersonalnr`, dans la fiche Stammdaten
 //  (aucune migration : le bloc garde les champs inconnus). Saisi à la main
-//  (Stundenlöhne, colonne « DATEV-PNr. »), jamais attribué ni converti. Le
+//  (Stundenlöhne, colonne « DATEV-PNr. ») OU confirmé ligne par ligne depuis
+//  une liste DATEV collée (« DATEV-PNr. übernehmen », décision du 05.11.2026 :
+//  seules les lignes cochées, même garde, même trace) — jamais attribué
+//  automatiquement ni converti. Le
 //  fichier ne lit QUE ce champ — aucun repli. Avant chaque téléchargement,
 //  la Prüfliste : une seule entrée manquante, invalide ou en double, et
 //  AUCUN fichier ne sort ; la liste nomme la personne, la raison, et ouvre

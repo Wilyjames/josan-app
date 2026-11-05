@@ -12,7 +12,7 @@ import { euro } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { useVerbrauchsWochen, useKraftstoff } from "../hooks.js";
-import { wochenTage, zeileDesMitarbeiters } from "../verbrauchSchaetzung.js";
+import { wochenTage, zeileDesMitarbeiters } from "../verbrauchSchaetzung.js"; import { heuteZuerst } from "../meineWocheReihenfolge.js";   // AUD-D11-410 (05.11.2026)
 import { Quelle, Schaetzung, Rest } from "./VerbrauchWoche.jsx";
 
 // ------------------------------------------------------------
@@ -50,7 +50,7 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
     queryKey: ["kraftstoff", "meine-woche", heute],
     queryFn: async () => {
       const tags = nachKw((await planungRepository.listWeeks()) || []);
-      for (const tag of tags) {
+      for (const tag of heuteZuerst(tags, heute)) {   // AUD-D11-410 (05.11.2026) : la semaine d'aujourd'hui d'abord (meineWocheReihenfolge.js)
         // BUGS-947 S149-6 (second volet) : une seule semaine illisible
         // (droit, reseau, sidecar casse) rejetait TOUTE la requete, et
         // l ecran disait « Keine Woche im Plan. » — un mensonge. Une

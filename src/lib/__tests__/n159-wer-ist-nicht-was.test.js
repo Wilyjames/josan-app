@@ -71,12 +71,10 @@ describe("n°159 · UNIT — qui n'est pas quoi", () => {
   });
 
   it("⑤ avec une session, c'est la PERSONNE qui est écrite — le rôle ne l'écrase plus", async () => {
-    // 05.11.2026 · AUD-E1 : une ADRESSE n'est jamais l'auteur écrit (eintragBauen → autorAnzeige) ;
-    // la personne de la session est donc nommée par son nom de profil, « Wilfried ».
-    setVerlaufAkteur({ name: "Wilfried", rolle: "master" });
+    setVerlaufAkteur({ name: "Wilfried R.", rolle: "master" });
     await logEreignis({ domaene: "unterkunft", aktion: "angelegt", akteur: "Administrator" });
     const e = (await verlaufListe("unterkunft"))[0];
-    expect(e.akteur).toBe("Wilfried");
+    expect(e.akteur).toBe("Wilfried R.")   // AUD-E1 (05.11) : une ADRESSE ne signe plus le journal (le profil la remplace) — la personne est donc donnée par son nom;
     expect(e.rolle).toBe("master");
   });
 
@@ -95,11 +93,11 @@ const APP = NETT("../../legacy/App.jsx");
 
 describe("n°159 · KETTE — de l'écran au journal, la personne survit", () => {
   it("⑦ module → journal → lecteur : un acte réel nomme la personne, pas son rôle", async () => {
-    setVerlaufAkteur({ name: "Wilfried", rolle: "master" });
+    setVerlaufAkteur({ name: "Wilfried R.", rolle: "master" });
     const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "P-Bank-159", kategorie: "sonstiges", bestand: 1 });
     const e = (await verlaufListe()).find((x) => x.ref === a.id);
     expect(e, "l'acte n'a pas tracé").toBeTruthy();
-    expect(e.akteur).toBe("Wilfried");
+    expect(e.akteur).toBe("Wilfried R.");
     expect(e.rolle).toBe("master");
     // la case QUI ne contient jamais un libellé de rôle connu
     expect(Object.values(DROLE_LABEL)).not.toContain(e.akteur);

@@ -62,7 +62,7 @@ import { pdfTeilen, pdfHerunterladen, pdfAnsehen, linkOeffnen } from "../../lib/
 import { darfZoneUnterschreiben } from "../../lib/dokument/unterschrift.js";
 import { fassungUeberholt } from "../../lib/dokument/fassungStand.js";
 import { sammelKandidaten } from "../../lib/dokument/vertrauen.js";
-import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
+import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js"; import { zurUnterschriftMelden } from "../ln/zurUnterschrift.js";   // AUD E6 ③
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -722,7 +722,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       einsaetze: (dok && einsaetzeVon(dok)) || null, empfaenger: dokEmpfaenger || null,
       profile: null, ...o,
     });
-    frisch();
+    frisch(); await zurUnterschriftMelden(r, { empfaenger: dokEmpfaenger || null });   // AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung
     return r;
   };
   const lnwKorrekturAnfordernGeste = async (id, o = {}) => {
@@ -899,7 +899,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       />
     );
   } else if (schirm === PHASEC_SCHIRME.AKTE) {
-    inhalt = <AkteAnsicht data={data} baustelleKey={ziel.baustelleKey} onSchliessen={zu} />;
+    inhalt = <AkteAnsicht data={data} baustelleKey={ziel.baustelleKey} onSchliessen={zu} drole={drole} />;   // AUD-D18-003 (05.11.2026) : le profil, pour « Offene Aufgaben »
   } else if (schirm === PHASEC_SCHIRME.CHECKLISTE) {
     if (!gruppe) return leer(
       tt("Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte."),

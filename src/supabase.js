@@ -585,20 +585,13 @@ else if (window.storage !== SUPABASE_SPEICHER) {
 
 console.log("✅ Supabase — Mode Team + Temps réel aktiv");
 
-// Temps réel v2 : abonnements aux TABLES elles-mêmes. COUPÉ par le rollback
-// du 24.07 — tout est redevenu centralisé sur le KV (dont le canal temps réel
-// app_state_rt ci-dessus assure déjà la synchronisation entre navigateurs).
-// Se réactive avec le miroir d'écriture : localStorage v2:write_to = "tables".
-try {
-  const tabellenModus = (() => {
-    try { return localStorage.getItem("v2:write_to") === "tables"; } catch { return false; }
-  })();
-  if (tabellenModus && !/[?&]dev=/.test(window.location.search)) {
-    import("./data/realtimeTabellen.js")
-      .then((m) => m.starteTabellenRealtime(supabase))
-      .catch((e) => console.warn("[realtime v2]", e));
-  }
-} catch { /* environnement sans window : rien à faire */ }
+// Temps réel v2 : abonnements aux TABLES elles-mêmes (canal tabellen_rt,
+// src/data/realtimeTabellen.js). COUPÉ par le rollback du 24.07, puis
+// STILLGELEGT — AUD-BACK-G6-022 (Lot E4, 05.11.2026, décision du propriétaire) :
+// la branche qui l'allumait sous la drapeau manuel localStorage
+// v2:write_to = "tables" est retirée, et les onze tables de KARTE quittent la
+// publication (migration 20261105030400_audit_e4_g6_022_realtime_publikation.sql).
+// Le canal app_state_rt ci-dessus synchronise les navigateurs ; rechte_rt plus bas.
 
 // W4 · 27.10.2026 — la table des droits (role_permissions) : lue à la connexion,
 // relue à chaque changement (Realtime). Sans elle, chaque porte garde la règle

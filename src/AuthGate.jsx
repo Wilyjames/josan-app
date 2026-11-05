@@ -33,7 +33,7 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import L
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
 // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
 // module et jamais recopiees : un nom en dur divergerait au premier
 // renommage, et la demonstration survivrait de nouveau en silence.
@@ -50,6 +50,7 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js";
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 import { imLeerlauf } from "./lib/imLeerlauf.js";
+import { abmeldeGrundNehmen } from "./lib/abmeldeGrund.js";
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
 import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js";
 
@@ -340,7 +341,7 @@ export default function AuthGate() {
   //                           PREMIÈRE fois s'entendrait dire que sa
   //                           session a expiré — l'inverse du service rendu.
   // ============================================================
-  const abmeldungGewollt = useRef(false);
+  const abmeldungGewollt = useRef(false); const notausgangRef = useRef(false); useStartWache({ session, aktiv: !!(session && profile && zustand === "ok"), notausgang: notausgangRef, onAbmelden: () => signOut(), onZurAnmeldung: () => { notausgangRef.current = false; sitzungOertlichSchliessen(); profilVergessen(); weltVergessen(); weltRef.current = null; setWelt(null); startseiteBeiAbmeldung(); setInfo(tt(START_WACHE_TEXT)); setProfile(null); setZustand("laedt"); setSession(null); } });   // 05.11 URGENT (lib/startWache.js) : « wird geladen » sans fin sur une session INCERTAINE (entrée par la mémoire de l'appareil, jeton échu) → la porte, la session locale effacée ; session confirmée → « Abmelden » offert
   const sitzungWarDa = useRef(false);
   // BUGS-947 · L16 #37 — POUR QUI LE PROFIL EN PLACE A-T-IL ETE LU.
   // Le `user.id` de la derniere session pour laquelle l'effet de chargement
@@ -415,7 +416,7 @@ export default function AuthGate() {
       if (event === "SIGNED_OUT") {
         // S57 — la mémoire hors ligne appartient à la SESSION qui l'a écrite.
         // Un départ, voulu ou subi, l'emporte : l'appareil suivant repart nu.
-        profilVergessen();
+        profilVergessen(); startseiteBeiAbmeldung();   // 05.11 (Inhaber) : nach der Abmeldung immer erst die Startseite (lib/startAnsicht.js)
         weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — le monde part avec la session
         const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
         abmeldungGewollt.current = false;
@@ -442,7 +443,7 @@ export default function AuthGate() {
       const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
       abmeldungGewollt.current = false;
       sitzungWarDa.current = false;
-      profilVergessen();   // S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
+      profilVergessen(); startseiteBeiAbmeldung();   // 05.11 : Startseite (lib/startAnsicht.js) · S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
       weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
       setSession(null); setProfile(null); setZustand("laedt"); cacheIdentitaet(null);   // W2 A04
       if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
@@ -581,7 +582,7 @@ export default function AuthGate() {
         const w = weltDerSitzung(session, gemerkt.role);
         const zugang = weltZugang({ welt: w, role: gemerkt.role });
         if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
-        durchDenNotausgang = true;
+        durchDenNotausgang = true; notausgangRef.current = true;
         setWelt(w); setProfile(gemerkt); setZustand("ok");
       } else { setLadeGrundS(ausgang === "sitzung" ? "sitzung" : "server"); setProfile(null); setZustand("fehler"); }
     }, profilWartefrist({ online: netzDa() }));
@@ -641,7 +642,7 @@ export default function AuthGate() {
           // S57 : c'est ICI, et seulement ici, que l'appareil apprend le rôle —
           // sur une lecture RÉUSSIE, sous le `user.id` qui l'a obtenue.
           profilMerken(session.user.id, voll);
-          setWelt(w); setProfile(voll); setZustand("ok");
+          setWelt(w); setProfile(voll); setZustand("ok"); notausgangRef.current = false;
         }
       })
       // Un rejet (fetch coupé) ne renvoie PAS `{error}` : il jette. Sans ce
@@ -828,7 +829,10 @@ export default function AuthGate() {
     //  jamais sur le push. Sans cle VAPID dans le build ni service worker,
     //  rien n est tente, et rien n attend.
     // ----------------------------------------------------------
-    if (pushImSpiel() && !weltGrund) {
+    //  05.11.2026 · E5 (AUD G30) : une fermeture pour INACTIVITÉ n'est pas un
+    //  départ de la personne — son téléphone reste abonné (lib/abmeldeGrund.js).
+    const inaktiv = abmeldeGrundNehmen() === "inaktiv";
+    if (pushImSpiel() && !weltGrund && !inaktiv) {
       await Promise.race([
         import("./modules/notifications/push.js").then((m) => m.pushAbmelden(), () => null),
         new Promise((fertig) => setTimeout(fertig, 2500)),
@@ -882,7 +886,7 @@ export default function AuthGate() {
     // ----------------------------------------------------------
     try {
       sessionStorage.removeItem(DEMO_KEY);
-      sessionStorage.removeItem(AUFTRAG_KEY); ankunftVergessen();   // 04.11 : Abmelden oublie aussi l'arrivée par lien
+      sessionStorage.removeItem(AUFTRAG_KEY); ankunftVergessen(); startseiteBeiAbmeldung();   // 04.11 : Abmelden oublie aussi l'arrivée par lien · 05.11 (Inhaber) : la reconnexion commence à l'accueil (lib/startAnsicht.js)
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
@@ -959,7 +963,7 @@ export default function AuthGate() {
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
     setRecovery(false); setNp(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
-    try { window.history.replaceState(null, "", window.location.pathname); } catch {}
+    try { window.history.replaceState(null, "", "/");   /* 05.11 : nach dem neuen Passwort die Startseite */ } catch {}
     // 24.09.2026, DÉCISION DE WILFRID (« Abmelden » : appareil courant) : CETTE
     // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
     // c'est la fin d'un changement de mot de passe (lien d'invitation ou de
@@ -1101,7 +1105,7 @@ export default function AuthGate() {
     // `weltZugang` ci-dessus le renvoie au formulaire).
     const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
     if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
-    const Einstieg = schaleNehmen({ role: profile.role, konto: profile.id, appBereit }) ? MaSchlank : App;   // K4 29.10. : einmal Schale, bleibt Schale (kein Remount, lib/maSchlank.js)   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
+    startseiteBeiAnmeldung(profile.id);   /* 05.11 (Inhaber) : erste Ansicht nach jeder Anmeldung = Startseite, einmal je Anmeldung, vor dem Montieren (lib/startAnsicht.js) */ const Einstieg = schaleNehmen({ role: profile.role, konto: profile.id, appBereit }) ? MaSchlank : App;   // K4 29.10. : einmal Schale, bleibt Schale (kein Remount, lib/maSchlank.js)   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
     return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 

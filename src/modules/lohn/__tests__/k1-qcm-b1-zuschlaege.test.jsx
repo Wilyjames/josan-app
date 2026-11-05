@@ -18,6 +18,7 @@
 //        ein markierter Entzug wird nicht gelockert. Klausel ② prüft darum den VORLÄUFIGEN
 //        Zustand; die übrigen B1.7-Klauseln sind unberührt.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

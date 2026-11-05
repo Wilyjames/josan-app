@@ -338,7 +338,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     //     déjà déposé, même si elle ne peut pas en déposer, en remplacer ni en
     //     retirer un (c'est toute la ligne de partage du n°303) ;
     //   · et le bouton qui le déclenche ne porte aucun `disabled`.
-    expect(LN).toMatch(/nurLesen = false \}\) \{/);
+    expect(LN).toMatch(/nurLesen = false(?:, \w+ = [^,}]+)* \}\) \{/);   // AUD-E5 4b (05.11) : « antraege = null » suit le drapeau, il n'ouvre rien
     const geste = LN.slice(LN.indexOf("const oeffnen = "), LN.indexOf("// =====", LN.indexOf("const oeffnen = ")));
     expect(LN.indexOf("const oeffnen = "), "le geste d'ouverture existe toujours").toBeGreaterThan(0);
     expect(geste, "n°303 : ouvrir un Nachweis déjà déposé n'est PAS derrière `nurLesen`")

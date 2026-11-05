@@ -33,6 +33,7 @@ describe("AUD-D15-009 · les sources de la Mappe se lisent en parallèle", () =>
     expect(q.weeks.map((w) => w.tag)).toEqual(TAGS);
     expect(dauer, `ouverture ${dauer} ms (série : ≥ ${31 * LAT + LAT} ms)`).toBeLessThan(600);
     expect(maxOffen).toBeGreaterThan(1);
-    expect(maxOffen).toBeLessThanOrEqual(6 + 4);
+    // AUD-D15-009 (05.11.2026, lot E2) : un cinquième magasin (state:qualis, la Befähigung) part avec les quatre autres.
+    expect(maxOffen).toBeLessThanOrEqual(6 + 5);
   });
 });

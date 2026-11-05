@@ -58,7 +58,17 @@ const BEFUNDE = {
   // Le constat lui-même n'a pas bougé d'un mot : il se mesure désormais sur
   // une pose RÉELLE (`M03-B01` à 20:00-23:00, une Schicht que le J0 ne porte
   // pas), et c'est elle qui montre le journal muet.
-  "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
+  // 05.11.2026 — CE CONSTAT QUITTE LA LISTE PAR REQUALIFICATION, pas par
+  // fermeture d'un défaut. La ligne d'ACTE de la pose est écrite par l'écran
+  // (`schicht_zugewiesen`, src/legacy/App.jsx:9773), jamais par la porte ; la
+  // seule trace propre à la porte est celle de la FUSION
+  // (`planung_zusammengefuehrt`, planung.js:968), qui n'existe que si le
+  // serveur a bougé entre la base de la page et l'écriture. Le fait AUDIT de
+  // writeWeekZusammengefuehrt le dit depuis c55093f63 (`audit.wenn`,
+  // kontrollen.mjs) : sur une pose sans concurrence l'essai est injouable au
+  // banc (NS), et la ligne d'acte se lit À L'ÉCRAN, par la recette
+  // rz-el-schicht. Un écart nommé est un écart qui existe : celui-ci n'est
+  // pas celui de la porte.
   // 16.10.2026 — CE CONSTAT EST FERMÉ (BUGS-947, L12), et il quitte la liste
   // par le haut, comme le précédent du 14.10 : « l'entrée est RETIRÉE de la
   // liste, pas mise à vide — un écart nommé est un écart qui existe, et
@@ -167,7 +177,12 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // durchfuehrung|M01 (l'instrument voyait M2 là où la porte refusait ; le
     // monatSoeur de L15 et le bloc de L10 rendent l'essai juste). Le seul FAIL
     // restant est schicht-setzen|M03-B01, le journal muet de la pose (AUDIT).
-    expect(TAG1.summe).toEqual({ PASS: 13, FAIL: 1 });
+    // 05.11.2026 : 13 → 14 PASS, 1 → 0 FAIL. schicht-setzen|M03-B01 quitte
+    // BEFUNDE par requalification (la ligne d'acte de la pose est celle de
+    // l'écran, l'AUDIT de la porte est conditionnel), et son lecteur lit enfin
+    // la Schicht posée (20:00-23:00, la valeur 13:00-19:00 restait de l'ancien
+    // geste du 12.10).
+    expect(TAG1.summe).toEqual({ PASS: 14 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {

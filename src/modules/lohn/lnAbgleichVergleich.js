@@ -30,6 +30,7 @@ import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { namensSchluessel } from "../../lib/format.js";
 import { sdOhneAbgleich, bereitsAusgezahltAltMonate } from "../../lib/lnAbgleich.js";
 import { lohnAusgleich, altRegelAbschluss } from "./lohnAusgleich.js";
+import { bueroAusgleich, bueroMitAusgleich } from "./bueroAusgleich.js";   // 05.11.2026 : der Büro-Ausgleich (1014)
 
 const monatDavor = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 1 ? `${+t[1] - 1}-12` : `${t[1]}-${String(+t[2] - 1).padStart(2, "0")}`; };
 
@@ -38,7 +39,7 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 /** Die Stammdaten der Rechnung « alt » : lebt in lib/lnAbgleich.js (auch « bereits ausgezahlt (alte Regel) » liest sie). */
 export { sdOhneAbgleich };
 
-function rechne(keys, sdRoh, monate, heute, standFuer = null) {
+function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = null) {
   const sd = normSd(sdRoh);   // setzt auch die Pausenregel und ihren Stichtag (global) — vor dem Entpacken der Wochen
   const weeks = (keys["plan:index"] || []).map((t) => keys["plan:week:" + t]).filter(Boolean).map((w) => (w.blocks && w.blocks[0] && w.blocks[0].days ? w : unpackWeek(w)));
   const data = { weeks, stammdaten: sd };
@@ -87,11 +88,12 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null) {
         azk: R2(A.azkAuszahlung), brutto: R2(A.brutto), vma: R2(A.vma), ausgleichAusVormonat: R2(A.ausgleich), ausgleichOffen: R2(A.ausgleichOffen) };
     }
     const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze: gezaehlt });
-    const bl = bueroLohnMonat(buero, sd, monat, bkonfig, bk);
+    const bAus = bueroBezahlt && bueroBezahlt.length ? bueroAusgleich({ monat, bezahltAlt: bueroBezahlt, eintraege: buero, sd, konfig: bkonfig, antraege, schulungen, einsaetze: gezaehlt }) : null;   // derselbe Bauer wie der Büro-Schirm
+    const bl = bueroMitAusgleich(bueroLohnMonat(buero, sd, monat, bkonfig, bk), bAus, sd);
     for (const [maId, b] of Object.entries(bl || {})) {
       const ma = (sd.mitarbeiter || []).find((m) => m && m.id === maId);
-      zeilen["buero|" + maId] = { bereich: "buero", name: (ma && ma.name) || maId, stunden: R2(b.stunden), grundlohn: R2(b.betrag - ((b.abwesenheit && b.abwesenheit.betrag) || 0)),
-        zuschlaege: 0, abwesenheiten: R2(b.abwesenheit && b.abwesenheit.betrag), aufstockung: 0, azk: 0, brutto: R2(b.betrag), vma: 0, fix: !!b.fix };
+      zeilen["buero|" + maId] = { bereich: "buero", name: (ma && ma.name) || maId, stunden: R2(b.stunden), grundlohn: R2(b.betrag - ((b.abwesenheit && b.abwesenheit.betrag) || 0) - (+b.ausgleich || 0)),
+        zuschlaege: 0, abwesenheiten: R2(b.abwesenheit && b.abwesenheit.betrag), aufstockung: 0, azk: 0, brutto: R2(b.betrag), vma: 0, fix: !!b.fix, ausgleichAusVormonat: R2(b.ausgleich), ausgleichOffen: R2(b.ausgleichOffen) };
     }
     out[monat] = zeilen;
   }
@@ -123,7 +125,7 @@ export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10",
     if (bezahlt.has(m) && altR.res[m]) return altRegelAbschluss(m, altR.res[m]);   // dieselbe Tür wie die App (lohnAusgleich.js)
     return null;
   };
-  const neuR = rechne(keys, sdRoh, monate, heute, standFuer);
+  const neuR = rechne(keys, sdRoh, monate, heute, standFuer, [...bezahlt]);
   const alt = altR.zeilen, neu = neuR.zeilen;
   normSd(sdRoh);   // der globale Zustand (Pausenregel) wieder auf « neu »
   const FELDER = ["stunden", "grundlohn", "zuschlaege", "abwesenheiten", "aufstockung", "azk", "brutto", "vma"];
@@ -135,10 +137,11 @@ export function lnAbgleichVergleich({ keys = {}, monate = ["2026-09", "2026-10",
       const z = { monat, bereich: (a || n).bereich, name: (a || n).name };
       for (const f of FELDER) { z[f + "Alt"] = a ? a[f] || 0 : 0; z[f + "Neu"] = n ? n[f] || 0 : 0; }
       z.bereitsAusgezahlt = n && n.bereitsAusgezahlt != null ? n.bereitsAusgezahlt : "";   // leer : der Monat ist (noch) nicht ausgezahlt
-      // Büro (Lohn › Büro, keine Regel des Abgleichs, kein Ausgleich) : in einem Monat « alt ausgezahlt » ist ausgezahlt, was « alt » sagt —
+      // Büro (Lohn › Büro) : in einem Monat « alt ausgezahlt » ist ausgezahlt, was « alt » sagt (Ausgleich : bueroAusgleich.js, 1014) —
       // vorher leer, und die Summe « bereits ausgezahlt » lag um das Büro-Brutto unter « Brutto alt »
       if (z.bereich === "buero" && bezahlt.has(monat) && !(abschluesse[monat] && abschluesse[monat].schnappschuss)) z.bereitsAusgezahlt = z.bruttoAlt;
       z.ausgleichFolgemonat = n && n.ausgleichFolgemonat != null ? n.ausgleichFolgemonat : 0;
+      if (z.bereich === "buero" && bezahlt.has(monat)) z.ausgleichFolgemonat = R2(z.bruttoNeu - z.bruttoAlt);   // 05.11.2026 : der Büro-Ausgleich — im ersten nicht ausgezahlten Monat (Lohnart 1014, bueroAusgleich.js)
       z.azkBereitsAusgezahltStunden = n && n.azkBereitsAusgezahltStunden ? n.azkBereitsAusgezahltStunden : 0;
       z.ausgleichAusVormonat = n && n.ausgleichAusVormonat ? n.ausgleichAusVormonat : 0;
       z.ausgleichOffen = n && n.ausgleichOffen ? n.ausgleichOffen : 0;

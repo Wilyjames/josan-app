@@ -598,12 +598,25 @@ export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new
     // (n°180). Quand AUCUN ne couvre, celui qui ALARME parle — sinon un
     // exemplaire non contrôlé, valable sur le papier, masquerait le périmé —
     // et entre deux qui alarment, le plus récent (n°180 ④).
+    // 05.11.2026, audit E6 (migration 20261105050000, même règle côté serveur
+    // dans dok_ablauf_ma_soll) : entre deux exemplaires qui COUVRENT, l'égalité
+    // d'alarme était exigée — un renouvellement placé APRÈS l'ancien (qui, lui,
+    // alarmait) ne l'emportait donc pas, et l'alarme restait ; dans l'ordre
+    // inverse elle se taisait. Désormais, entre deux qui couvrent : le plus
+    // loin ; à portée égale, le plus récent (createdAt, puis id) — le résultat
+    // ne dépend plus de l'ordre de la liste.
+    const neu = d.createdAt ? String(d.createdAt) : "";
+    const kennung = d.id ? String(d.id) : "";
+    const juenger = !bisher ? false
+      : neu > bisher.neu || (neu === bisher.neu && kennung > bisher.kennung);
     const besser = !bisher
       || (deckt && !bisher.deckt)
-      || (deckt === bisher.deckt && !deckt && alarmiert && !bisher.alarmiert)
-      || (deckt === bisher.deckt && alarmiert === bisher.alarmiert
-        && reichweite > bisher.reichweite);
-    if (besser) massgeblich.set(k, { dok: d, deckt, alarmiert, reichweite });
+      || (deckt && bisher.deckt
+        && (reichweite > bisher.reichweite || (reichweite === bisher.reichweite && juenger)))
+      || (!deckt && !bisher.deckt && alarmiert && !bisher.alarmiert)
+      || (!deckt && !bisher.deckt && alarmiert === bisher.alarmiert
+        && (reichweite > bisher.reichweite || (reichweite === bisher.reichweite && juenger)));
+    if (besser) massgeblich.set(k, { dok: d, deckt, alarmiert, reichweite, neu, kennung });
   }
   return [...massgeblich.values()]
     .map(({ dok: d }) => {

@@ -21,7 +21,7 @@ import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, ZIEL_STANDARD, monatOk, feldPruefen, azkEinstellungAm } from "./azkEinstellungenRegel.js";
+import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, ZIEL_STANDARD, monatOk, feldPruefen, azkEinstellungAm } from "./azkEinstellungenRegel.js"; import { AZK_ENTSCHEID_ART, entscheidPruefen } from "./azkMonatsentscheidRegel.js";   // 05.11.2026 · AZK-Monatsentscheid
 
 export { AZK_EINSTELLUNGEN_KEY } from "./azkEinstellungenRegel.js";
 
@@ -131,7 +131,49 @@ const _roh = {
     }
     return { id: alt.id, zurueckgenommen: marke };
   },
+
+  /** 05.11.2026 · Der Monatsentscheid des Lohnmanagers (AZK-Aufbau des Vormonats / Abbau) — eine neue Zeile. */
+  async entscheiden({ maId, name = "", monat, werte, grund = "", akteur } = {}) {
+    const p = entscheidPruefen({ maId, monat, werte });
+    if (p.fehler) throw new Error(p.fehler.join(" · "));
+    const alle = await liste();
+    const abschluss = ((await abschlussRepository.list()) || {})[monat];
+    if (abschluss && abschluss.status === "geschlossen") throw new Error(`${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`);
+    const z = clean(String(maId));
+    const eintrag = {
+      id: `azkm-${monat}-${z}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      art: AZK_ENTSCHEID_ART, ziel: z, name: clean(name), monat, werte: p.werte, grund: clean(grund), akteur: akteurVon(akteur),
+      ts: new Date().toISOString(), zurueckgenommen: null,
+    };
+    const jetztMs = Date.parse(eintrag.ts), werteJson = JSON.stringify(p.werte);
+    const gleicherInhalt = alle.find((x) => x && x.art === AZK_ENTSCHEID_ART && !x.zurueckgenommen && Math.abs(jetztMs - Date.parse(x.ts)) <= 60000
+      && String(x.ziel) === z && x.monat === monat && JSON.stringify(x.werte) === werteJson && x.grund === eintrag.grund && x.akteur === eintrag.akteur);
+    if (gleicherInhalt) return { ...gleicherInhalt, wiederholung: true };
+    await sSet(AZK_EINSTELLUNGEN_KEY, [...alle, eintrag]);
+    const text = Object.entries(p.werte).map(([f, w]) => entWertText(f, w)).join(" · ");
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "azk_monatsentscheid", akteur: eintrag.akteur,
+        ref: { ziel: z, monat }, vorher: null, nachher: text, ...(eintrag.grund ? { grund: eintrag.grund } : {}),
+        details: { ziel: z, name: eintrag.name, monat, werte: p.werte } });
+    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    try {
+      await notificationsRepository.sende({ an: "ma:" + z, typ: "azk_einstellung", prioritaet: "info",
+        id: `azk-monatsentscheid:${eintrag.id}`, titel: tt("AZK-Entscheid"), text: `${monat}: ${text}`, ziel: { tab: "stunden" } });
+    } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
+    return eintrag;
+  },
 };
+
+// ============================================================
+//  05.11.2026 · AZK-MONATSENTSCHEID — die Porte (Regel : azkMonatsentscheidRegel.js).
+//  Inhaber : « tu dois créer une fonctionnalité où le lohnmanager décide mois après mois ».
+//  Dieselbe Liste, dieselbe Wache (« lohn »), dieselbe Lehre : jede Wahl ist eine NEUE Zeile
+//  (append-only, Autor + Zeit), « zurück zum Vorschlag » ist eine Zeile mit `null` ; ein
+//  GESCHLOSSENER Wirkungsmonat verweigert (der Entscheid ist mit dem Abschluss eingefroren).
+// ============================================================
+const ENT_TEXT = { auszahlen: "auszahlen", vortragen: "vortragen", ausgleichen: "ausgleichen" };
+const entWertText = (f, w) => `${f === "abbau" ? "AZK-Abbau" : "AZK-Aufbau Vormonat"}: ${w == null ? "Vorschlag" : ENT_TEXT[w] || `${String(w).replace(".", ",")} h`}`;
+
 
 export const azkEinstellungenRepository = seriellesRepository(AZK_EINSTELLUNGEN_KEY, _roh, {
   nurLesen: ["alle"],

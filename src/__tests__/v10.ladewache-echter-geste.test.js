@@ -543,6 +543,12 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     expect(gefunden).toEqual({
       // Celui qu on veut declencher (la fenetre de chargement).
       "lib/sentinelle.js": ["pointerdown"],
+      // 05.11.2026 · hotfix démarrage : le clic du bouton « Abmelden » du bandeau StartWache, posé sur CE bouton
+      // seulement (pas sur window/document) ; il n arrête rien. Fond neutre relu.
+      "lib/startWache.js": ["click"],
+      // 05.11.2026 · AUD-E5 : tirer pour actualiser, seulement dans l app installée ; écouteurs { passive: true },
+      // aucun preventDefault, aucun stopPropagation : il LIT le toucher et n en arrête aucun. Fond neutre relu.
+      "modules/pwa/ziehenZumAktualisieren.js": ["touchend", "touchstart"],
       // Pose seulement cloche ouverte ; le geste refuse quand `.nbell-panel` est la.
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.

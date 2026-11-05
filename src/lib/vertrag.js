@@ -1,3 +1,4 @@
+import { lnAbgleichGilt } from "./lnAbgleich.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag)
 // ============================================================
 //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
 //
@@ -71,9 +72,29 @@ export function vertragMitVolumen(ma, sd) {
 
 /** Ce contrat calcule-t-il des Zuschläge ? Sans contrat réglé : OUI —
  *  le comportement historique de l'app ne change pas en douce. */
-export function zuschlaegeErlaubt(ma) {
+export function zuschlaegeErlaubt(ma, sd = null, datum = null) {
   const v = vertragVon(ma);
+  if (v && datum != null && datum !== "" && zuschlagVertragGesperrt(ma, sd, datum)) return false;   // LN-KONFORMITÄT
   return v ? v.zuschlaege !== false : true;
+}
+
+// ============================================================
+//  05.11.2026 · LN-KONFORMITÄT — WER ZUSCHLÄGE UND VMA BEKOMMT, NACH DEN LOHNNACHWEISEN.
+//  Rejeu aller Nachweise 2025/2026 : kein Blatt eines Geringfügig- oder Teilzeit-Vertrags trägt je
+//  ÜZ, NZ, SZ, FZ oder VMA (Nachtschichten 22:00–06:30, Sonntage : Spalten leer, Lohnkosten = Soll ×
+//  Grundlohn) ; Vollzeit und Werkstudent tragen sie. Ab `sd.zuschlagVertragAb` / `sd.vmaVertragAb`
+//  (sonst sd.lnAbgleichAb, Standard 01.09.2026 ; « aus » = nie). Ohne Vertrag : wie bisher.
+// ============================================================
+const vertragId = (ma) => String((ma && ma.vertrag) || "");
+const ohneZulagenVertrag = (ma) => /^(geringfuegig|teilzeit)/.test(vertragId(ma));
+export function zuschlagVertragGesperrt(ma, sd, datum) {
+  return !!vertragVon(ma) && ohneZulagenVertrag(ma) && lnAbgleichGilt(sd, "zuschlagVertragAb", datum);
+}
+/** Bekommt dieser Vertrag an diesem Tag VMA ? Nur Vollzeit und Werkstudent (ab dem Stichtag). */
+export function vmaVertragErlaubt(ma, sd, datum) {
+  if (!vertragVon(ma) || datum == null || datum === "") return true;
+  if (!lnAbgleichGilt(sd, "vmaVertragAb", datum)) return true;
+  return /^(vollzeit|werkstudent)/.test(vertragId(ma));
 }
 
 // ---------- Überzeit — UNE seule règle, plus aucun réglage ----------

@@ -70,3 +70,9 @@ export const AUSGLEICH_AZK_LOHNART = 1012;
 export const AUSGLEICH_AZK_BEZEICHNUNG = "AZK-Aufbau Vormonat bereits ausgezahlt (Verrechnung)";
 export const AUSGLEICH_VORMONAT_LOHNART = 1013;
 export const AUSGLEICH_VORMONAT_BEZEICHNUNG = "Ausgleich Vormonat (Nachberechnung, bereits ausgezahlt verrechnet)";
+// 05.11.2026 · LN-ABGLEICH — der Ausgleich des BÜRO (modules/lohn/bueroAusgleich.js) : in einem Monat der Liste
+// « nach der alten Regel ausgezahlt » (sd.bereitsAusgezahltAlt) ist das Büro-Brutto alt ausgezahlt ; der erste nicht
+// ausgezahlte Folgemonat trägt « Büro neu − Büro alt » auf der Büro-Zeile der Person. Die nächste freie Nummer nach
+// 1013 (1010/1011 = Bürolohn, 1012/1013 = Ausgleich Baustelle).
+export const BUERO_AUSGLEICH_LOHNART = 1014;
+export const BUERO_AUSGLEICH_BEZEICHNUNG = "Büro-Ausgleich Vormonat (Nachberechnung, bereits ausgezahlt verrechnet)";
