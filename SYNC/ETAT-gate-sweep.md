@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-05 16:01 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 7e186b12f (poussé ; vague 3 + archivieren f69aac0cf/e0217ac93).
+- DROITS STAGING : schreiben.plan rendu à l'Einsatzleiter (décision de Wilfrid), puis go A : 22 droits manquants posés par le coordinateur ; 18 en plus restent = écarts staging. États de session de campagne nettoyés (josan:rechte-stand).
+- MACHINE : OOM à 16 Go (course 9 tombée deux fois au 28.11, Chrome tué). Vague 6 réduite (4 lots, 1 worker de test chacun). Course 9 relancée au 28.11 (26 et 27.11 joués).
+- ÉCRAN 26.11 (copie locale de branche, base staging) : aucun résidu de l'essai interrompu ; recette du plan (rz-el-schicht) bloquée au pas 7 — data-ma posé seulement quand l'homme est choisi dans NamensWahl ; correction en cours. Aucun 23514.
+- REFONTE : relevés AVANT écrits pour COQUE (103 + 14 dormantes), LOHN (139 + 109 testid), LN (390), DISPO, FUHRPARK ; 10 autres domaines en cours → docs/AUTOPILOT/VT2609/LAUF-4/REFONTE-RELEVE/ (commit à la fin des 12).
+- VAGUES : 4 (rouges banc), 5 (portes de lecture L : 1705 cellules ; entrées-gabarits : 551), 6 (refus 429, sans écriture 341, STALE 248) en cours.
+- Prochain : course 9 → installation → registre ; écran 26.11 puis jours suivants ; fusion des vagues.
+
 # ÉTAT gate-sweep — 2026-11-05 15:29 UTC
 - branche : claude/epic-hamilton-bfiuy1 @ 7e186b12f (poussé) : vague 3 fusionnée (4 correctifs produit rouge→vert : e79347f05, 00b1c36dd, 2bacdb749, 556634dee) ; archivieren BLOQUANT corrigé f69aac0cf + recalage e0217ac93 (remplacent f7214c247 + 1891b4146 au train 17).
 - Suite sur la tête vague 3 : 11 894 verts / 2 rouges (gs0-d1 épingle littérale → corrigée ; sceaux-morts → course 9). Chaîne + bancs ciblés en cours sur 7e186b12f.
