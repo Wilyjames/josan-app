@@ -51,7 +51,6 @@ export const REFONTE_KOPF_CSS = `
 @media screen and (min-width:621px){
  .shell .main>.mainbar{min-height:56px;padding-top:var(--sp-2);padding-bottom:var(--sp-2);column-gap:14px;flex-wrap:wrap;row-gap:var(--sp-2)}
  .shell .main>.mainbar>.mainbar-t{flex:0 1 auto;min-width:0;font-size:18px}
- .shell .main>.mainbar{padding-left:24px;padding-right:24px}
  .shell .main>.mainbar>.wp{flex:0 0 auto}
  .shell .main>.mainbar>.wp>button{width:32px;min-width:32px;height:32px;font-size:var(--fs-lg)}
  .shell .main>.mainbar>.wp .jw{flex:0 0 auto;min-width:0}
@@ -60,6 +59,11 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar .mainbar-tools .mbt,.shell .main>.mainbar .mainbar-tools .nbell.nbell{width:40px;height:40px;min-width:40px;min-height:40px}
  .shell .main>.mainbar .mainbar-tools .tut-anstoss{min-width:40px;min-height:40px}
  .shell .main>.mainbar .mainbar-tools button.mbt.dt-kopf{width:auto;aspect-ratio:1}
+}
+/* la marge de 24 px de Kopf.dc.html (planche à 1440 px, validée par Wilfrid) ; au-delà de
+   1500 px l'en-tête reprend la gouttière du contenu (30/36/44 px), que la planche ne dit pas */
+@media screen and (min-width:621px) and (max-width:1499px){
+ .shell .main>.mainbar{padding-left:24px;padding-right:24px}
 }
 /* ⑥ LE FIL D'ARIANE SUR LA LIGNE DU TITRE — choix « A » de Wilfrid (05.11.2026), Kopf.dc.html :
    au bureau, « Ressort › Modul » à gauche de la barre, en une seule ligne de 56 px.
@@ -77,6 +81,11 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar:has(+.nav-faden)>.mainbar-t{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
  .shell .main>.mainbar+.nav-faden{grid-column:1;grid-row:1;position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:56px;box-sizing:border-box;margin:0;padding:0 0 0 24px;border-bottom:1px solid var(--linie);background:var(--flaeche);font-size:14px}
  .shell .main>.mainbar+.nav-faden .nav-faden-zurueck{display:none}
+}
+@media screen and (min-width:1500px){.shell .main>.mainbar+.nav-faden{padding-left:30px}}
+@media screen and (min-width:1900px){.shell .main>.mainbar+.nav-faden{padding-left:36px}}
+@media screen and (min-width:2400px){.shell .main>.mainbar+.nav-faden{padding-left:44px}}
+@media screen and (min-width:1021px){
  .shell .main>.mainbar+.nav-faden .nav-faden-liste{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:0;padding:0;list-style:none;min-width:0}
  .shell .main>.mainbar+.nav-faden .nav-faden-liste li{display:inline-flex;align-items:center;min-width:0}
  .shell .main>.mainbar+.nav-faden .nav-faden-sep{margin:0 8px;color:var(--tx-muted)}
