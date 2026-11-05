@@ -32,6 +32,7 @@ import { sonstigeAntraegeRepository } from "../../../../src/modules/antraege/rep
 import { verlaufListe } from "../../../../src/lib/verlauf.js";
 import { notificationsRepository } from "../../../../src/modules/notifications/repository.js";
 import { kraftstoffRepository } from "../../../../src/modules/kraftstoff/repository.js";
+import { statusInfo, belegFehlt } from "../../../../src/modules/kraftstoff/logic.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
@@ -118,6 +119,28 @@ export function zielVon(l, ctx) {
   if (!e.maId && ctx.akteur && ctx.akteur.maId) e.maId = ctx.akteur.maId;
   if (!e.datum) e.datum = ctx.tag;
   return e;
+}
+
+/** Le numéro d'une demande de carburant tel que le Drehbuch l'écrit (« nr 7 ») :
+ *  son champ `nr` (demandes de décembre), sinon la désignation « … · Anfrage 7 · … »
+ *  que portent celles du semis de novembre. */
+function nrDerAnfrage(a) {
+  if (a.nr != null && a.nr !== "") return `nr ${a.nr}`;
+  const m = String(a.grund || a.bezeichnung || "").match(/Anfrage\s+(\d+)(?!\d)/);
+  return m ? `nr ${m[1]}` : null;
+}
+
+/** L'homme d'un relevé du carburant (05.11.2026) : le compte qui regarde
+ *  (`konto` du relevé), sinon celui que `zielVon` a lu, sinon le code « M07 »
+ *  d'un `mitarbeiter: "M07 Kamil Nowak"` — forme que `maVon` (égalité exacte)
+ *  ne reconnaît pas. Rend un id ou null. */
+function maVonGeste(l, z) {
+  const k = l && l.konto ? maAusKonto(l.konto) : null;
+  if (k) return k.id;
+  if (z.maId) return z.maId;
+  const code = String(z.mitarbeiter || "").match(/\bM\d{2,}\b/i);
+  const m = code ? maVon(code[0].toLowerCase()) : null;
+  return m ? m.id : null;
 }
 
 // ------------------------------------------------------------
@@ -254,8 +277,32 @@ LESER.antraege = LESER.vorschuss;
 //  `sonstigeAntraege`. Un lecteur qui n'en lit qu'un déclare absente une
 //  demande que l'écran montre : c'est ce qui est arrivé à l'Urlaub de M02 du
 //  26.11, posé par `abwesenheitTor.erfassen` et cherché chez les Vorschüsse.
+// 05.11.2026 — LA CARTE ⛽ DU MITARBEITER (MeineAnfragen.jsx:470, ancre
+//  `mitarbeiter-kraftstoff-beleg`) : le statut de la demande (`statusInfo`)
+//  et le badge rouge « Tankbeleg fehlt » (`belegFehlt`, kraftstoff/logic.js:278).
+//  Ces cartes vivent au magasin du carburant, ni chez les Abwesenheiten ni chez
+//  les Anträge « sonstige » : le lecteur y cherchait « Tankbeleg fehlt » parmi
+//  29 Urlaube et Vorschüsse (S09, nr 22 de M07, le 04.12).
+async function kraftstoffKartenDesMa(l, z) {
+  const { anfragen = [] } = await kraftstoffRepository.uebersicht(z.maId);
+  return zeileSuchen(anfragen, l.wert ?? l.zustand, (a) => {
+    const st = statusInfo(a.status);
+    const fehlt = belegFehlt(a);
+    return { wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
+      zustand: { code: st.key, label: st.label },
+      felder: { art: "Kraftstoff", nr: nrDerAnfrage(a), name: a.maName || a.name,
+        baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || null, status: a.status,
+        beleg: fehlt ? "Tankbeleg fehlt" : (a.beleg && a.beleg.status) || null },
+    };
+  }, `écran ⛽ Kraftstoff de ${z.maId}`);
+}
+
 LESER.antr = async (l, ctx) => {
   const z = zielVon(l, ctx);
+  if (l.anker === "mitarbeiter-kraftstoff-beleg") {
+    const ma = maVonGeste(l, z);
+    if (ma) return kraftstoffKartenDesMa(l, { ...z, maId: ma });
+  }
   const soll = l.wert ?? l.zustand;
   const abw = (await abwesenheitTor.liste()).filter((a) => a && (!z.maId || a.mitarbeiterId === z.maId));
   const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
@@ -417,9 +464,20 @@ Object.assign(LESER, {
   //  module (la différence fait le Lohnabzug). Le Leitstand affiche les deux
   //  lignes ; le lecteur en rend donc deux, chacune avec son montant, et un
   //  geste qui lit « Tankbeleg nr 1 » trouve la sienne.
+  //
+  // 05.11.2026 — L'HOMME NOMMÉ COMME L'ÉCRAN LE MONTRE. `uebersicht(maId)` ne
+  //  rend que les demandes d'UN homme (repository.js:515) ; un
+  //  `mitarbeiter: "M07 Kamil Nowak"` (Störung S09) ne se reconnaissait pas
+  //  (`maVon` veut l'égalité exacte), et le lecteur lisait « 0 ligne ». La
+  //  carte d'un Beleg porte aussi ce que l'écran y écrit : son numéro de
+  //  demande et le « N× erinnert » du bouton (LeitstandBelege.jsx:354,
+  //  Stufe − 1). Sans homme nommé, le lecteur reste tel quel : le Leitstand
+  //  entier (`leitstand()`) ferait lire des gestes dont l'ancre n'existe pas
+  //  (« kraftstoff-tankbeleg-pruefen », 28.11) sur une ligne prise au hasard
+  //  d'un montant — mesuré : deux MONDE devenaient des FAIL sans cause sûre.
   async fuel(l, ctx) {
     const z = zielVon(l, ctx);
-    const u = await kraftstoffRepository.uebersicht(z.maId || null);
+    const u = await kraftstoffRepository.uebersicht(maVonGeste(l, z));
     const lignes = [];
     for (const a of u.anfragen || []) {
       lignes.push({ art: "anfrage", a });
@@ -428,6 +486,7 @@ Object.assign(LESER, {
     return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => {
       const a = x.a;
       const gemein = { name: a.maName || a.name, status: a.status, grund: a.grund, anr: a.anr,
+        nr: nrDerAnfrage(a),
         betragVorschlag: a.betragVorschlag, betragFreigegeben: a.betragFreigegeben };
       if (x.art === "beleg") {
         const b = x.b;
@@ -435,7 +494,8 @@ Object.assign(LESER, {
           zustand: { code: b.status || "beleg", label: b.status || "Tankbeleg" },
           felder: { ...gemein, art: "Tankbeleg", belegBetrag: b.belegBetrag ?? null,
             ocrBetrag: b.ocrBetrag ?? null, betragFinal: b.betragFinal ?? null,
-            geprueftVon: b.geprueftVon || null, tankstelle: b.tankstelle || null },
+            geprueftVon: b.geprueftVon || null, tankstelle: b.tankstelle || null,
+            erinnert: (b.erinnerungsStufe || 1) > 1 ? `${b.erinnerungsStufe - 1}× erinnert` : null },
         };
       }
       // Le montant du BELEG ne reste PAS dans les champs de la demande : les
