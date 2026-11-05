@@ -312,6 +312,24 @@ const monatDes = (k) => {
 const folgeMonat3 = (monat) => { const [y, m] = monat.split("-").map(Number); return new Date(y, m, 3, 9, 0); };
 const MASTER = () => akteurVonDrole("master");
 
+/** Joue `fn` sous un hasard FIXÉ (xorshift32 sur Math.random et
+ *  crypto.randomUUID), puis rend le hasard d'avant, quoi qu'il arrive. */
+export async function mitZufall(seed, fn) {
+  let x = (seed >>> 0) || 1;
+  const naechste = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  const altRandom = Math.random;
+  const c = globalThis.crypto;
+  const altUuid = c && c.randomUUID;
+  Math.random = naechste;
+  const hex = () => Math.floor(naechste() * 16).toString(16);
+  try { if (altUuid) c.randomUUID = () => "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, hex); } catch { /* lecture seule : on garde l'original */ }
+  try { return await fn(); }
+  finally {
+    Math.random = altRandom;
+    try { if (altUuid) c.randomUUID = altUuid; } catch { /* idem */ }
+  }
+}
+
 // ------------------------------------------------------------
 //  Les exécuteurs
 // ------------------------------------------------------------
@@ -648,17 +666,35 @@ export const PRUEFER = {
     const s = standVon(k, "DOUBLE CLICK");
     if (["D3", "D5"].includes(s.code)) return r("DOUBLE CLICK", NS, s.text, `code ${s.code} : un second clic est une seconde sortie réelle, qui doit sa ligne`);
     if (k.haupt.ergebnis !== "ok") return r("DOUBLE CLICK", NS, s.text, "le geste est refusé : il n'y a pas d'écriture à doubler");
+    // 05.11.2026 — LA RÉFÉRENCE EST REJOUÉE, AVEC LE MÊME HASARD. On comparait
+    //  le double appel à `k.nach`, l'état laissé par l'appel PRINCIPAL : une
+    //  autre exécution, donc un autre tirage. Toute porte qui tire un jeton
+    //  ou un id au hasard rougissait sans défaut (baustellenQrErzeugen :
+    //  « token rcfje7nka5 → d2ewe6qk3n », alors que la porte est sérialisée
+    //  et que son second clic rend l'entrée en vigueur). On rejoue donc UN
+    //  appel depuis `k.vor`, puis les DEUX en vol depuis `k.vor`, chacun sous
+    //  la même graine : ce qui diffère encore est l'effet du second clic.
+    const SEED = 0x5eed2609;
     await zustandSetzen(k.vor);
-    const [h1, h2] = await alsSitzung(k.akteur, async () => {
+    const ref = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
+      const v = await vorlaufSpielen(k.built);
+      if (v) return v;
+      const h = await rufenRoh(k.tor, k.built, { ohneVorlauf: true });
+      await ruhe();
+      return h;
+    }));
+    const einmal = await zustandNehmen();
+    await zustandSetzen(k.vor);
+    const [h1, h2] = await mitZufall(SEED, () => alsSitzung(k.akteur, async () => {
       // Le double clic porte sur le bouton, pas sur la création de la semaine qui le précède.
       const v = await vorlaufSpielen(k.built);
       if (v) return [v, v];
       const both = await Promise.all([rufenRoh(k.tor, k.built, { ohneVorlauf: true }), rufenRoh(k.tor, k.built, { ohneVorlauf: true })]);
       await ruhe();
       return both;
-    });
+    }));
     const nach = await zustandNehmen();
-    const ab = abweichung(k.nach, nach);
+    const ab = ref.ergebnis === "ok" ? abweichung(einmal, nach) : abweichung(k.nach, nach);
     await zustandSetzen(k.nach);
     const mesure = { erste: h1.ergebnis, zweite: h2.ergebnis, motif: h2.motif || h1.motif, abweichung: ab.keys };
     if (h1.ergebnis !== "ok" && h2.ergebnis !== "ok") return r("DOUBLE CLICK", FAIL, s.text, "deux appels en vol, aucun n'écrit", mesure);

@@ -998,6 +998,15 @@ const IDENTITAET = Object.freeze([
 function mitSitzung(x, ctx) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return x;
   const out = { ...x };
+  // 05.11.2026 — UN COMPTE N'EST PAS UN HOMME, AUSSI DANS L'OBJET. La règle
+  //  « la session l'emporte » (SITZUNGSFELD, plus haut) ne valait que pour
+  //  les signatures positionnelles ; une porte à objet recevait tel quel
+  //  `akteur: "p-rolle-lohn"`, et c'est ce compte qui signait le journal
+  //  (lohnRepository.freigeben, AUDIT : « aucune entrée au nom de VT2609 Lohn ·
+  //  Sabine Krug »). L'écran passe toujours le NOM de la personne connectée.
+  for (const k of ["akteur", "wer", "bearbeiter"]) {
+    if (typeof out[k] === "string" && /^p-[a-z0-9-]+$/.test(out[k])) out[k] = ctx.akteur.name;
+  }
   for (const k of SITZUNG_IM_OBJEKT) {
     if (Object.prototype.hasOwnProperty.call(out, k)) continue;
     // 18.10.2026 — les droits VIVANTS (pas null : l'écran passe sa prop, qui
