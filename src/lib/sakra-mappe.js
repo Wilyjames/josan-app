@@ -70,6 +70,7 @@ import { istLnwVorlage } from "./lnwVordruck.js";
 // reçoit `istSakra(data, name)`) : les avis réservés aux Sakra se lisent sous
 // les mêmes jetons dans la Mappe et dans le Schwarzes Brett.
 import { istSakra as istSakraVon } from "../modules/ln/logic.js";
+import { lnRecMitInhalt } from "../modules/ln/logic.js";
 
 /** Le mot que l'écran écrit quand une source ne s'est pas exprimée. Il est le
  *  MÊME que celui de la file unique : deux mots pour une seule idée finiraient
@@ -310,7 +311,7 @@ export function nachweisDerSchicht(e, lnState) {
   if (!lnState || typeof lnState !== "object") return nichtGemessen();
   if (!e) return nichtGemessen();
   const key = `${e.weekTag}|${e.block}|${e.tag}`;
-  const rec = lnState[key];
+  const rec = lnRecMitInhalt(lnState[key]);   // la coquille vide = case jamais touchée
   // Une case JAMAIS touchée n'est pas une case sans Nachweis dû : c'est une
   // case dont personne n'a encore parlé. On rend son absence telle quelle.
   return { gemessen: true, key, zustand: rec ? txt(rec.st) || "offen" : null, pflichtig: e.ln !== true };
