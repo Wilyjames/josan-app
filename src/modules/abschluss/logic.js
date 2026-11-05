@@ -19,7 +19,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
-import { lnKey } from "../ln/logic.js";
+import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
@@ -168,7 +168,7 @@ export function abschlussPruefung({
   (nachweisTage || []).forEach((t) => {
     if (!t || !t.key || !t.date || mitNamen.has(t.key)) return;
     if (!monatOk || monatVon(t.date) !== monat) return;
-    const rec = lnState[t.key];
+    const rec = lnRecMitInhalt(lnState[t.key]);   // la coquille vide = pas de rec
     // Pas de rec = personne n'a rien déposé et personne n'a rien promis : on
     // ne fabrique pas un manque là où la maison ne tient rien.
     if (rec && lnOffen(rec)) ohneSchicht.add(t.key);

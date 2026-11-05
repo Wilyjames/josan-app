@@ -449,6 +449,13 @@ export const sakraZielKey = (eintrag) => (eintrag && (eintrag.gedecktVon || eint
 // VENIR (après aujourd'hui ; aujourd'hui reste, le LN se dépose le soir) ou
 // d'un jour d'absence approuvée (Urlaub/Krank, `buildAbsences`) n'est pas
 // demandée — sauf si une pièce y est déjà (elle reste visible et ouvrable).
+// 05.11.2026 · La coquille vide. `phaseZuruecknehmen` laisse un `{}` sous sa
+// clé quand la pose de phase avait fait naître l'enregistrement. DÉCISION : la
+// coquille est GARDÉE (aucun retrait de clé) ; ce sont les lecteurs qui la
+// lisent comme l'absence de rec. Vide = aucun champ : un rec qui porte un
+// champ quelconque, même vide de sens, reste lu.
+export const lnRecLeer = (rec) => !!rec && typeof rec === "object" && !Array.isArray(rec) && Object.keys(rec).length === 0;
+export const lnRecMitInhalt = (rec) => (rec && !lnRecLeer(rec) ? rec : null);
 const lnSchichtFaellig = (s, rec, heuteIso, abs, name) => {
   if (rec) return true;
   const iso = s.dd ? isoDay(s.dd) : "";
@@ -466,8 +473,8 @@ export function lnEintraege(data, name, lnState = {}, { heute = new Date(), antr
   // E5 4b : le portail du salarié tient ses Anträge À CÔTÉ du monde (`data` = weltFuerMa, sans `antraege`) — l'appelant les passe.
   const antr = Array.isArray(antraege) ? antraege : (data && Array.isArray(data.antraege) ? data.antraege : null);
   const abs = antr ? buildAbsences(antr) : null;
-  const eintraege = sakraSchichten(data, name).filter((s) => lnSchichtFaellig(s, lnState[s.key] || deckenderLn(lnState, s), heuteIso, abs, name)).map((s) => {
-    const eigen = lnState[s.key] || null;
+  const eintraege = sakraSchichten(data, name).filter((s) => lnSchichtFaellig(s, lnRecMitInhalt(lnState[s.key]) || deckenderLn(lnState, s), heuteIso, abs, name)).map((s) => {
+    const eigen = lnRecMitInhalt(lnState[s.key]);
     // Sa propre ligne d'abord ; à défaut, celle qui le couvre déjà.
     const deckung = eigen ? null : deckenderLn(lnState, s);
     const rec = eigen || (deckung && deckung.rec) || null;

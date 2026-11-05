@@ -42,6 +42,7 @@
 //  arrive de l'appelant, et `null` y veut dire « pas lu », jamais « vide ».
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
+import { lnRecLeer } from "./logic.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -178,6 +179,7 @@ export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
   for (const key of Object.keys(lnState)) {
     const rec = lnState[key];
     if (!rec || typeof rec !== "object") { unlesbar += 1; continue; }
+    if (lnRecLeer(rec)) continue;   // 05.11.2026 : la coquille gardée n'est ni un dossier ni une pièce illisible
     const s = klassischSchluessel(key);
     if (!s) { unlesbar += 1; continue; }
     if (s.art === "box") { boxen += 1; continue; }

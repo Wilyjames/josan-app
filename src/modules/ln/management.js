@@ -27,7 +27,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
@@ -118,7 +118,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
     }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagZaehltAlsBaustellentag(b, d) || (tagNachweisbar(b, d) && (lnState[lnKey(week.tag, bi, d)] || deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: lnKey(week.tag, bi, d) }) || abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)))))) continue;   // R35 W1-Rest : une personne posée, ou un LN/RE déjà là (plan, rec, Zeitraum, document)
+      if (!(tagZaehltAlsBaustellentag(b, d) || (tagNachweisbar(b, d) && (lnRecMitInhalt(lnState[lnKey(week.tag, bi, d)]) || deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: lnKey(week.tag, bi, d) }) || abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)))))) continue;   // R35 W1-Rest : une personne posée, ou un LN/RE déjà là (plan, rec, Zeitraum, document)
       const team = eins.filter((e) => e.block === bi && e.tag === d);
       const sak = traegerVor(team);
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
@@ -128,7 +128,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // le Nachweis d une autre journee de cette box dont la periode englobe
       // ce jour fait foi — sinon les deux ecrans se contredisent, ce qui est
       // le defaut que la correction repare.
-      const eigenRec = lnState[key] || null;
+      const eigenRec = lnRecMitInhalt(lnState[key]);
       const deckung = eigenRec ? null
         : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key });
       const rec = eigenRec || (deckung && deckung.rec) || null;
@@ -494,7 +494,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const tage = aktiveTage.map((d) => {
       const D = (b.days && b.days[d]) || {};
       const dK = lnKey(week.tag, bi, d);
-      const dEigen = lnState[dK] || null;
+      const dEigen = lnRecMitInhalt(lnState[dK]);
       const dDeck = dEigen ? null
         : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: dK });
       const rec = dEigen || (dDeck && dDeck.rec) || null;

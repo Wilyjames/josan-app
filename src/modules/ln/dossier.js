@@ -43,7 +43,7 @@ import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
 // `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
 // propre lecture (`dossierStatusVonRec`, plus stricte sur `planX`). Le banc
 // UNIT, lui, importe les deux et prouve que l'ancien lecteur ne bouge pas.
-import { lnKey, LN_AKZEPTIERT_ST } from "./logic.js";
+import { lnKey, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
 import { boxKey } from "./management.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -329,7 +329,7 @@ export function lnDossier(week, bi, lnState = {}, opt = {}) {
 
   const tageStatus = tage.map((t) => {
     const key = lnKey(week.tag, bi, t.d);
-    const rec = (lnState && lnState[key]) || null;
+    const rec = lnRecMitInhalt(lnState && lnState[key]);   // la coquille vide se lit comme pas de rec
     const planX = isX(t.D.ln);
     const pflichtig = clean(t.D.status) !== "Storniert";
     return {
