@@ -15,10 +15,11 @@ Règles permanentes : pas de main, pas de PR, pas de force-push, pas de git stas
 ## serene-cray (hors front : paie, LN, Lohn, Verwaltung, tutoriel)
 1. EN COURS — e09a1ad6e 2e tour (minutage, homonymes, filtres profil×écran), cherry-pick à blanc sur audit/train18 @ 6c1791349, hash → train 19.
 2. FAIT — 59884c912 et son suivi 38e64804d sont au train 18 (6c1791349, df662f08e).
-3. VÉRIFICATION EN LECTURE SEULE de la refonte de K3 (refonte/k3-coque @ sa dernière tête, 91af0257b ou plus récente). Tu ne construis rien et tu ne modifies pas l'aspect. Contrôle : comptes de lignes (App.jsx 22520, styles.js 21440, roles.js 1901, qualitaet.js 178, lohn.js 1441) ; toutes les data-anker/data-testid de 4fcff129a présentes, aucune ancre dans src/styles/refonte/ ; bancs Lohn/LN/Personal/Verwaltung verts sur sa tête ; aucun fichier serveur ni migration touché. Verdict dans SYNC/ETAT-serene-cray.md, section « pour K3 », avec les écarts précis (fichier:ligne).
+3. FAIT (22:38 Berlin, 696/696 verts ; verdict dans « Pour K3 ») — VÉRIFICATION EN LECTURE SEULE de la refonte de K3 (refonte/k3-coque @ sa dernière tête, 91af0257b ou plus récente). Tu ne construis rien et tu ne modifies pas l'aspect. Contrôle : comptes de lignes (App.jsx 22520, styles.js 21440, roles.js 1901, qualitaet.js 178, lohn.js 1441) ; toutes les data-anker/data-testid de 4fcff129a présentes, aucune ancre dans src/styles/refonte/ ; bancs Lohn/LN/Personal/Verwaltung verts sur sa tête ; aucun fichier serveur ni migration touché. Verdict dans SYNC/ETAT-serene-cray.md, section « pour K3 », avec les écarts précis (fichier:ligne).
 4. Tutoriel : scripts/tutorial/inventar.mjs:177 à réaligner sur l'ordre de la coque de K3 (bouton menue-suche). À faire APRÈS le staging de K3, sur sa base, en commit hors aspect.
 5. EN COURS — Paie : rejouer les bancs lohn/LN sur audit/train18 et rapporter tout rouge (les rouges lauf4/gs0/m4/sceaux/waechter/ancres vont à gate-sweep). Aucune donnée personnelle de paie dans le dépôt.
-6. Épingles textuelles déjà rouges sur la prod : s53 ③ (bouton addB) et d5-menue-kette (import lokalesMenue). Bancs seuls, même méthode que 59884c912, pour le train 18 ou le 19.
+7. Fusion À BLANC d'audit/train18 dans refonte/k3-coque (rien de poussé) : conflits, résolutions proposées, comptes de lignes, bancs → « Pour K3 ».
+6. EN COURS (s53 28b61cb73 accepté, d5 96ee7c9e5 en relecture) — Épingles textuelles déjà rouges sur la prod : s53 ③ (bouton addB) et d5-menue-kette (import lokalesMenue). Bancs seuls, même méthode que 59884c912, pour le train 18 ou le 19.
 
 ## K3 (refonte, joignable par ce canal seulement)
 1. EN COURS — px exacts (décision de Wilfrid), puis suite complète, puis chaîne LAUF 4.
