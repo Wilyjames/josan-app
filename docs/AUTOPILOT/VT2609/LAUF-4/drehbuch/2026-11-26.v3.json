@@ -86,7 +86,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "13:00-19:00"
     },
     {
@@ -160,7 +160,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -234,7 +234,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "13:00-19:00"
     },
     {
@@ -308,7 +308,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-12:00"
     },
     {
@@ -382,7 +382,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "13:00-19:00"
     },
     {
@@ -456,7 +456,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "13:00-19:00"
     },
     {
@@ -530,7 +530,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -604,7 +604,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -678,7 +678,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -752,7 +752,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:08"
     },
     {
@@ -826,7 +826,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "13:00-19:00"
     },
     {
@@ -888,7 +888,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-12:00"
     },
     {
@@ -975,7 +975,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -1049,7 +1049,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -1123,7 +1123,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -1197,7 +1197,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-18:00"
     },
     {
@@ -1271,7 +1271,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
+     "anker": "wochenplan.karte",
      "wert": "06:00-17:58"
     },
     {
