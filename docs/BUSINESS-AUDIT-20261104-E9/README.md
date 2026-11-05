@@ -11,8 +11,11 @@ décision du propriétaire — comme E8.
 `supabase/migrations/20261105090000_audit_e9_status_check_4.sql` (4 CHECK NOT VALID, aucun VALIDATE), inscrite
 « ausstehend » au manifeste (`db-manifest vergleich` : 0 écart) ; mesure `node scripts/status-check-e9-trocken.mjs`
 (`--validate` : les VALIDATE en commentaire) ; banc `src/__tests__/audit-e9/e9-status-check-4-pglite.test.js` (14).
-Le défaut warueck est confirmé des deux côtés (status NULL sur 3 + 39 lignes) : proposition à part, non fusionnable
-avant le mot du propriétaire.
+Le défaut warueck est confirmé des deux côtés (status NULL sur 3 + 39 lignes). **Décidé par la coordination**
+(délégation du propriétaire) : `supabase/migrations/20261105090100_audit_e9_warueck_status_st.sql` (préparée, pas
+posée) redéfinit la colonne sur `daten ->> 'st'` (drop + add, rejouable, sans perte : colonne générée) et ajoute
+un CHECK NOT VALID ; inscrite « ausstehend » ; banc `src/__tests__/audit-e9/e9-warueck-proposition-pglite.test.js`.
+Effet de bord : la colonne `status` passe en dernière position de la table (aucun lecteur ne dépend de l'ordre).
 
 Un seul correctif de code : l'écrivain des FG-Probleme est borné (ligne modifiée sur place, le nombre de lignes
 de `fahrgemeinschaft/repository.js` reste 1845).
