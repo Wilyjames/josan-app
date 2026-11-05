@@ -1,5 +1,5 @@
-# ÉTAT serene-cray — 2026-11-05 14:13 Berlin
-- branche : claude/serene-cray-0ys45e @ 573f3dae6 (intégration 7ee1b339b fusionnée, sans rebase) (base intégration 0598b1e1f, fusionnée sans rebase). Code seulement, invariants de lignes tenus, aucune écriture en base, aucun déploiement.
+# ÉTAT serene-cray — 2026-11-05 14:30 Berlin
+- branche : claude/serene-cray-0ys45e @ 72a016ec6 (intégration 7ee1b339b fusionnée, sans rebase) (base intégration 0598b1e1f, fusionnée sans rebase). Code seulement, invariants de lignes tenus, aucune écriture en base, aucun déploiement.
 - fait — LENTEUR, un commit par cause, pour le train 16 :
   1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
   2. cbddc854a perf(diagnose) — GateSweepTafel.jsx : tableaux Gate Sweep / Seiten-Abdeckung en memo (export par défaut gardé en fonction). ~20 ms prod / 30–60 ms dev évités par re-rendu, ~10 re-rendus à l'ouverture. Banc perf-0511/diagnose-tafel-gemerkt.test.js.
@@ -10,6 +10,7 @@
 - constat (non corrigé, à décider) : Dispo à froid einsatzleiter = 4,5 s desktop, 6,2 s téléphone 390 (seuil 5 s). Fil principal ~5 s dont ~2,3 s analyse/compilation du JS (2,26 Mo gz / 7,4 Mo bruts), 268 ms appStilEinsetzen (feuille globale), 0,4 s de recalcul de style (145×). Ce reste est structurel (découpage du bundle, CSS) : chantier à part, pas fait.
 - fait (S0/S1/S3, demande coordinateur) : mesurés, AUCUN commit pris — S1 rendu identique prouvé mais 0 ms d'analyse gagnée (−2,6 ko gz), patch gardé docs/BUSINESS-AUDIT-20261104/S1-css-ueberschrieben.patch ; S3 inutile (Chromium ignore les écritures identiques). PROPOSITION §3 bis.
 - fait (revue train 16) : bancs renforcés en nouveaux commits — ae3666779 (diagnose-schichten : lecture zéro par Proxy, garde par semaine sur le MÊME tableau, copie au rangement ; mutants rouges), 573f3dae6 (dispo-menue-zentrale : ④ sans chronomètre, rouge sur l'ancien code ; le chronomètre part dans perf-0511/*-zeit.test, inscrit dans ZEITBAENKE).
-- en cours : S2 — le thème sombre paie-t-il un recalcul complet au démarrage (applyUi seulement après await vorab.ui(), alors que la préférence vit dans le localStorage de l'appareil) ; trace + mesure boot-zeit en parallèle, correctif seulement si design inchangé.
+- fait (S2) : mesuré, pas de correctif — le sombre ne paie aucun recalcul au démarrage (une bascule de 3–5 ms sur l'écran .boot). Défauts annexes notés pour décision (Kundensperre claire, DEMO sans applyUi). PROPOSITION §3 ter (72a016ec6).
+- en cours : rien.
 - prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
 - besoin : rien. 2 bancs E9 rouges attendus non touchés (manifeste après pose prod).
