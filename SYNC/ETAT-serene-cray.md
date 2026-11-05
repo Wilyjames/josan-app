@@ -1,5 +1,37 @@
-# ÉTAT serene-cray — 2026-11-05 16:55 Berlin
-- branche : claude/serene-cray-0ys45e @ e09a1ad6e (base audit/train17 217d54cc3)
+# ÉTAT serene-cray (K2) — 2026-11-05 17:25 Berlin
+- branche : claude/serene-cray-0ys45e @ 0da0cce40
+
+> **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
+> Tous mes traitements sont arrêtés (refonte Personal/Verwaltung/QM, réserves e09a1ad6e). Je ne touche plus src/.
+
+## ÜBERGABE FRONT → K3 (ta question 4 : « pousse ce qui est fait et dis où tu en es »)
+Tout ce qui existait est poussé sur **claude/serene-cray-0ys45e @ 0da0cce40** (seule branche où je peux pousser).
+**Ne prends pas ma tête entière** : elle porte aussi des commits produit (trains 16 à 18). Reprends seulement les hash de refonte ci-dessous, par cherry-pick sur ta base (refonte/socle-domaines 4f687b999).
+Chaque commit de refonte = la feuille `src/styles/refonte/<dom>.js` + des classes `rf-*` AJOUTÉES, rien d'autre. Aucune ancre retirée ni renommée ; App.jsx 22520 et LohnBereich 2807 tenus. Sur ma branche, les feuilles ne sont pas branchées dans index.js : le socle les branche déjà.
+
+| domaine | planches | hash (dans l'ordre) | état à l'arrêt |
+|---|---|---|---|
+| Lohn | 58-61 | 6ecc373ba ae0ade033 f84c7a37a 2488c6204 8ebda0dc0 7842acfcf | fini, relu par mes vérificateurs ; = refonte/dom-lohn-ln @ bf52e74c8 ; gate-sweep : diff propre (0 ancre perdue, 0 recette cassée) |
+| LN | 26-27 | 45884efe3 6e9d37a53 | idem |
+| Personal | 51-57 | 53ffc0fd1 34be57acb 31ec27029 0f35e2fee 9537eb16d 4f31beb8a cd41c0e26 | 7 écrans construits, **NON vérifiés** (arrêt avant la vérification). Classes dans VerwaltungBereich.jsx : 55 ancres avant et après, seules des classes rf-* ajoutées (contrôlé ligne à ligne) |
+| Verwaltung | 70-74 | 0da0cce40 | **EN COURS** à l'arrêt, posé tel quel, **NON vérifié**. 70 Stammdaten et 72 System-Health par des classes existantes (.stamm-schirm, fieldset.diagnose) ; 71 Speicher, 73 Mein Konto, 74 Tutorial par des classes ajoutées (App.jsx 246 ancres avant et après ; data-anker="speicher" de l'intégration gardé sur la même ligne ; TutorialStart.jsx 13 avant et après) |
+| QM | 62-69 | — | pas commencé |
+
+### Non validé par Wilfrid, à corriger avant toute mise en ligne (voir aussi 3 ter de l'Übergabe)
+1. **Couleurs** : mes feuilles passent par les variables de la maison (--tinte, --linie, --flaeche, --grund, --tx-muted, --st-*…), donc par la palette « Atelier », pas par `canvas-v32/tokens.css`. Cause : ma consigne aux bâtisseurs (« couleurs via les jetons existants »).
+2. **Tailles** : 7842acfcf a arrondi les px des planches Lohn (11 à 22 px) aux paliers --fs-* de la maison, pour passer le banc `design.schrift-einheitlich` (il refuse tout `font-size:Npx` hors `EINZELSTUECKE`, src/__tests__/design.schrift-einheitlich.test.js:169). Les autres domaines ont fait pareil.
+   **Réponse de Wilfrid à 17:20 Berlin : « 1 »**, à ma question « 1. remettre les tailles en pixels exacts des planches, sur les cinq domaines ; 2. adapter le banc qui impose l'échelle de l'app ». Donc : **pixels exacts**. Il n'a pas répondu sur le 2 ; tant que le banc n'est pas adapté, il refusera les px exacts.
+3. **Largeur** : mes contrôles d'écran étaient faits à 1280 px, pas à 1440 (largeur des planches).
+4. **Sombre et téléphone** : aucune planche pour ces domaines (sombre : seule la 04 ; téléphone : 75 à 83). Ce que mes feuilles font en sombre et à 390 px ne vient pas d'une planche.
+
+### Méthode de mes contrôles d'écran (le harnais est resté dans mon conteneur, non poussé)
+Playwright, entrée `?dev=dispo`, tuile de profil « Administrator ». Lohn : vues lohnmonat, lohnauto, lohn, loehne. LN : `ln.bereich-eingang`, `ln.bereich-vorbereitung`. Clair et sombre par le bouton « Hell / Dunkel ».
+
+## Hors front (pour le coordinateur, pas pour K3)
+- e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves (banc de survie des champs lus sur le registre projeté ; banc ② sous 120 s) **NON faites**, arrêtées. À toi de décider.
+- besoin : rien.
+
+## Historique (avant l'arrêt, inchangé)
 - fait — LENTEUR, un commit par cause, pour le train 16 :
   1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
   2. cbddc854a perf(diagnose) — GateSweepTafel.jsx : tableaux Gate Sweep / Seiten-Abdeckung en memo (export par défaut gardé en fonction). ~20 ms prod / 30–60 ms dev évités par re-rendu, ~10 re-rendus à l'ouverture. Banc perf-0511/diagnose-tafel-gemerkt.test.js.
@@ -16,6 +48,3 @@
 - fait : 2 FAIL écran 26.11 instruits (k10-unterkunft-refus-kosten, fuhrpark ohne-grund zuordnen) = RECETTES FAUTIVES, aucun défaut produit, aucun commit ; constat remis à gate-sweep (ancre de navigation prise pour une action ; R33 conditionnelle non lue par grundWo).
 - fait : course 8, korrekturAnfordern ×2, nachweisErzeugt CLOSED MONTH, unterkunftVertrag.anlegen ×2 instruits = aucun défaut produit (preuves périmées jouées sur l'ancienne fiche ou sans l'adaptateur ; relectures de recette et imputation du juge) ; constats remis à gate-sweep, aucun commit.
 - fait : e09a1ad6e perf(diagnose) — registres servis sans les champs jamais lus (plugin de build, sources intactes) : transfert −5,6 %, froid Fast 3G −130 à −174 ms ; rendu prouvé identique (Tafel complète, 715+767 détails, ⑥, Proxy 2 453 rendus) ; vérificateur : accepté. Mesure : ≈2,8 s à froid dominé par le transfert ; JSON.parse écarté (eval ×2,5). Piste déploiement : br q11 précompressé (≈ −115 Ko).
-- en cours : REFONTE aspect canvas v32 de 5 domaines — lohn (58-61 : 4 écrans commités en local, tests/vérif en cours), ln (26-27 : en cours), personal (51-57), verwaltung (70-74), qm (62-69) (fiches en cours). Commits = src/styles/refonte/<dom>.js (créé, constante exacte) + className seulement ; poussés sur claude/serene-cray-0ys45e domaine par domaine après vérification ; hash au coordinateur et à gate-sweep (diff d'ancres).
-- prochain : recâblage du tutoriel APRÈS la refonte (Wilfrid : les ancres du tuto seront refaites après) ; d'ici là, toutes les ancres restent intactes.
-- besoin : rien.
