@@ -879,7 +879,7 @@ function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?v
 // pas seulement son contenu ; et les onglets de Stammdaten (Kunden) comme
 // ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
 // une section qui n'en passe pas rend exactement ce qu'elle rendait.
-function Sec({n,t,sub,children,actions,anker,ordnung,sprung}){return(<section className={"sec"+(anker?" rf-a-"+String(anker).replace(/[^a-z0-9]+/gi,"-"):"")} id={sprung?sprungId(sprung):undefined} style={ordnung!=null?{order:ordnung}:undefined} data-anker={anker||undefined}>
+function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")} id={sprung?sprungId(sprung):undefined} style={ordnung!=null?{order:ordnung}:undefined} data-anker={anker||undefined}>
   <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
   {sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}   /* X16 : `ttSatz` et non `tt` — un titre de section porte parfois un nombre (« MITARBEITER (5) — … »), et une phrase qui porte un nombre n'est pas une clef ; sans gabarit, `ttSatz` retombe exactement sur `tt`. */
@@ -14239,7 +14239,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
 function LohnZustaendig({view}){
   const e=LOHN_EINGAENGE.find((x)=>x.view===view);
   if(!e)return null;
-  return(<div className={"hint"+" rf-a-lohn-zustaendig-"+view} data-anker={`lohn-zustaendig-${view}`}>
+  return(<div className={"hint"+" rf-lohn-zustaendig"+(view==="loehne"?" rf-lohn-zustaendig-loehne":"")} data-anker={`lohn-zustaendig-${view}`}>
     <b>{tt(e.titel)}</b>{` — ${tt("Zuständig hier")}: `}
     {e.zustaendig.map((z)=>tt(z)).join(" · ")}</div>);}
 
@@ -18032,7 +18032,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         appareil, et ses cloches `dispo:<profil>` ne partaient jamais en push.
         La même carte, la même porte serveur (push_geraet_eintragen, ouverte à
         tout profil actif) ; rien en démo, qui n'a pas de serveur. */}
-    {!demoOn&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="konto.benachrichtigungen"
+    {!demoOn&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="konto.benachrichtigungen" rf="rf-verwaltung-konto-benachrichtigungen"
       sub={tt("Benachrichtigungen auf diesem Gerät, auch wenn die App geschlossen ist.")}>
       <PushOptIn toast={toast}/></Sec>}
     {/* 12.09.2026 : « seul l'admin master ». Pas `isAdmin`, qui vaut aussi

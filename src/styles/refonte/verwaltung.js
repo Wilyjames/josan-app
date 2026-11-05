@@ -155,7 +155,7 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 .rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp{min-height:38px;padding:0 12px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:400}
 .rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp:focus{border-color:var(--akzent)}
 .rf-verwaltung-konto .rf-verwaltung-konto-rolle{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;box-shadow:none}
-.rf-verwaltung-konto .rf-a-konto-benachrichtigungen .drow{padding:12px 0;border-top:1px solid var(--linie-weich)}
+.rf-verwaltung-konto .rf-verwaltung-konto-benachrichtigungen .drow{padding:12px 0;border-top:1px solid var(--linie-weich)}
 .rf-verwaltung-konto .sec-b .hint{background:var(--rf-vw-hell);color:var(--tx-muted);border-radius:var(--r-s)}
 .rf-verwaltung-konto .konto-suche .inp{min-height:38px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s)}
 .rf-verwaltung-konto .sec-b .rowbtns .btn-ghost{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}

@@ -6,7 +6,7 @@
 // Règle du module (banc ln-navigation-bleibt-fest) : ni position fixe/collante, ni z-index, ni filter, ni transform.
 // Branchement : à ajouter par la coordination dans src/styles/refonte/index.js (+ REFONTE_LN_CSS).
 // 05.11.2026 (K3, GO 18:25) : aucune ancre ne porte le style — ANK rend la CLASSE rf- ajoutée sur le même élément.
-const ANK = (v) => "." + ({ ln: "rf-ln", "ln.ausgabe-rueckgabe": "rf-a-ln-ausgabe-rueckgabe", "ln.lnw-vorbereitung": "rf-a-ln-lnw-vorbereitung", "lnw.pflicht-offen": "rf-lnw-pflicht-offen", "lnwv.vorlage": "rf-lnwv-vorlage" })[v];
+const ANK = (v) => "." + ({ ln: "rf-ln", "ln.ausgabe-rueckgabe": "rf-ln-ausgabe-rueckgabe", "ln.lnw-vorbereitung": "rf-ln-lnw-vorbereitung", "lnw.pflicht-offen": "rf-lnw-pflicht-offen", "lnwv.vorlage": "rf-lnwv-vorlage" })[v];
 const LN = `.ln-mgmt${ANK("ln")}`;
 const S26 = `${LN} .sec${ANK("ln.ausgabe-rueckgabe")}`;
 const S27 = `${LN} .sec${ANK("ln.lnw-vorbereitung")}`;

@@ -5,7 +5,7 @@
 //   58  .rf-lohn-monat            LohnBereich/MonatTab (onglet « Lohn-Monat ») et App.jsx#LohnMonatView (.rf-lohn-monat-alt)
 //   59  .rf-lohn-auto   racine de LohnBereich (ancre existante, aucune classe ajoutée)
 //   60  .rf-lohnabr               App.jsx#LohnView (racine ; posée avec le marqueur de domaine .rf-lohn, sans règle propre)
-//   61  div:has(> .rf-a-lohn-zustaendig-loehne)   App.jsx#LohnSaetzeView (classe rf- ajoutée sur le hint, la racine reste sans classe : ext08/ext08b)
+//   61  div:has(> .rf-lohn-zustaendig-loehne)   App.jsx#LohnSaetzeView (classe rf- écrite en dur sur le hint, la racine reste sans classe : ext08/ext08b)
 //
 // Les sélecteurs d'ancre s'écrivent entre apostrophes : le compteur des ancres littérales (wortlaut-abdeckung) ne compte que les poses
 // d'ancre dans le JSX, et une feuille qui LIT une ancre ne doit pas le faire monter.
@@ -15,7 +15,7 @@
 // garde le dernier mot (paddings de tableau seulement au-dessus de 620 px). Tout est sous @media screen :
 // l'impression garde son papier blanc.
 
-const R61 = "div:has(> .rf-a-lohn-zustaendig-loehne)";
+const R61 = "div:has(> .rf-lohn-zustaendig-loehne)";
 const PORTEES = [".rf-lohn-monat", ".rf-lohn-auto", ".rf-lohnabr", R61];
 
 // Préfixe chaque sélecteur de la liste par la portée, en clair ET sous [data-theme=dark]
@@ -146,7 +146,7 @@ ${k(".empty")}{background:transparent;border:1px dashed var(--linie-stark);borde
 const saetze = (() => {
   const k = (sel) => pre(R61, sel);
   return `
-${k(">.hint:not(.rf-lohn-betrag-hinweis):not([class*=rf-a-])")}{border:1px dashed var(--linie-stark);border-radius:12px;padding:12px 14px;font-size:12.5px}
+${k(">.hint:not(.rf-lohn-betrag-hinweis):not(.rf-lohn-zustaendig)")}{border:1px dashed var(--linie-stark);border-radius:12px;padding:12px 14px;font-size:12.5px}
 ${k(".tbl.loehne .inp.cell")}{border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);color:var(--tinte)}
 ${k(".tbl.loehne .inp.cell:disabled")}{background:transparent;border-color:transparent}
 ${k(".tbl.loehne .linkbtn")}{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);font-size:12px;font-weight:600}
