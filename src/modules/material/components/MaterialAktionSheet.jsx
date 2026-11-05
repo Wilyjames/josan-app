@@ -230,7 +230,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
             <div className="kf-item" style={{ marginTop: 10 }}>
               <div className="fns">{tt("Aktuell auf Baustellen")}:</div>
               {draussenListe.map(([b, m]) => (
-                <div key={b} className="drow">
+                <div key={b} className="drow" data-anker="material.draussen" data-baustelle={b}>
                   {/* 04.09.2026, audit des cadres (B, point 4) : sous 720 px le
                       modal a `overflow-x:hidden` — un nom de chantier en un
                       seul mot y était coupé SANS un signe. `.drow > .grow`
@@ -259,7 +259,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   la serrure dit « Fehlt: Baustelle » tant qu'il est vide. Avec
                   une vorgabe du plan, le préremplissage reste : il vient d'une
                   décision. */}
-              <button className="btn-prim" disabled={!!einheitAusgabeFehler}
+              <button className="btn-prim" data-anker="material.ausgabe-starten" disabled={!!einheitAusgabeFehler}
                 title={einheitAusgabeFehler ? tt(einheitAusgabeFehler) : ""}
                 onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
               <button className="btn-ghost" disabled={!draussenListe.length || !!einheitRueckgabeFehler}
@@ -273,13 +273,13 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
             <div className="fp-form" style={{ marginTop: 10 }}>
               {vorgabe && <div className="okrow" style={{gridColumn:"1 / -1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge} {artikel.einheit || tt("Stück")}</span></div>}
               <label className="lbl">{tt("Baustelle (aus der Einsatzplanung)")} *
-                <JosanWahl className="inp" value={baustelleGueltig ? baustelle : ""} onChange={(e) => setBaustelle(e.target.value)}>
+                <JosanWahl className="inp" data-anker="material.ausgabe.baustelle" value={baustelleGueltig ? baustelle : ""} onChange={(e) => setBaustelle(e.target.value)}>
                   <option value="">{tt("Baustelle wählen")}</option>
                   {baustellen.map((b) => <option key={b} value={b}>{b}</option>)}
                 </JosanWahl>
               </label>
               <label className="lbl">{tt("Menge")} *
-                <ZahlFeld className="inp" min="0" value={menge} readOnly={!!einheitNr}
+                <ZahlFeld className="inp" data-anker="material.ausgabe.menge" min="0" value={menge} readOnly={!!einheitNr}
                   placeholder={"max " + stand.imLager} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Übergabeart")}
                 <JosanWahl className="inp" value={uebergabeArt} onChange={(e)=>setUebergabeArt(e.target.value)}>
@@ -294,7 +294,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                      ni le clic ni le clavier ne choisissent, et dont la valeur
                      ne peut etre celle d'aucun nom. Meme valeur, meme
                      gestionnaire, meme classe. */
-                  <JosanWahl className="inp" value={empfaenger} onChange={(e) => setEmpfaenger(e.target.value)}>
+                  <JosanWahl className="inp" data-anker="material.ausgabe.empfaenger" value={empfaenger} onChange={(e) => setEmpfaenger(e.target.value)}>
                     <option value="">{tt("Empfänger wählen")}…</option>
                     {geplant.length > 0 && <option value="__gruppe_geplant" disabled>{tt("Auf dieser Baustelle eingeplant")}</option>}
                     {geplant.map((n) => <option key={"g" + n} value={n}>{n}</option>)}
@@ -343,7 +343,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               {/* S41 : le motif de la serrure — les six causes, plus seulement une. */}
               {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
+                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} data-anker="material.ausgabe-buchen" onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>

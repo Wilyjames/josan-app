@@ -1,0 +1,24 @@
+{
+  "familie": "tor-bueroRepository-pruefen",
+  "schirm": "lohnauto",
+  "braucht": [
+    "maId",
+    "datum"
+  ],
+  "toren": [
+    "bueroRepository.pruefen"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Büro\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"lohn.buero.pruefen\"][data-ma=\"${eingabe.maId}\"][data-datum=\"${eingabe.datum}\"]"
+    },
+    {
+      "warte": "[data-anker=\"lohn.buero.geprueft\"][data-ma=\"${eingabe.maId}\"][data-datum=\"${eingabe.datum}\"]"
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep — Lohn (automatisch) › Büro, tableau des lignes du mois (BueroTab.jsx). La colonne « Validiert » rend, pour une ligne non validée, le bouton `lohn.buero.pruefen` (BueroTab.jsx ~724, rendu si darfBuchen && !geschlossen ; darfBuchen = darfSchreiben(\"buero\", drole), l.102) et, une fois validée, la puce verte `lohn.buero.geprueft` (~703). Les deux portent depuis le 05.11 `data-ma` (e.maId) et `data-datum` (e.datum, ISO) : la ligne est visée par l'homme et le jour du geste, jamais par son id interne (`data-buero-key`) que le geste ne connaît pas. Le second pas LIT la puce verte : un clic refusé ne se dit pas vert. Joué sur la démo : le bouton est trouvé par homme et jour ; la démo n'a qu'une session, donc la porte refuse par le Vier-Augen-Prinzip (« Wer Büro-Stunden erfasst … kann sie nicht selbst validieren ») — sur staging, la Lohn saisit et la GF valide, deux personnes. Les gestes kontrolle de cette porte nomment la ligne par son id (« <id de la ligne Büro … rendue par eintragen> ») : sans maId ni datum, le gabarit les refuse (cause rezept), il ne devine pas."
+}
