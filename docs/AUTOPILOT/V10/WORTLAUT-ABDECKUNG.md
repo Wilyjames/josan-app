@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-04 22:45.
+Compile le 2026-11-05 04:40.
 
 ## Le compte
 
@@ -560,7 +560,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 397 | LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX », | Revier seul | FENSTER-Wochenplan (Dispo-Leser fuer diese Datei; Beweis wortlaut-377-dieses-blatt) | 0 | — |
 | 398 | TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS. | Revier seul | FENSTER-Koordination (Regel der Kette: alle Roten vor der Kette) | 0 | — |
 | 399 | LE WOCHENPLAN DISPOSE COMME LE CLASSEUR EXCEL : MINIATURES À ÉCART IDENTIQUE, DE MÊME TAILLE, PLUS PREMIUM, ET | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 2 | — |
-| 400 | LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
+| 400 | LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 2 | — |
 | 401 | LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN EN HAUT. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 402 | LE WOCHENPLAN A UNE NAVIGATION POUR REMONTER EN HAUT ET DESCENDRE TOUT EN BAS SANS TROP FAIRE DÉFILER. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 403 | L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE | Revier seul | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 0 | — |
@@ -629,7 +629,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 466 | « HELFER ATWS » ET « ATWS HELFER » SONT ARBEITER, CODE 200 ARB. Reçu | code | FENSTER-Import (w440-import: Helfer ATWS ist Arbeiter, 200 ARB) | 4 | — |
 | 467 | L'ARBEITER (200 ARB, 225 ARB W, DONC AUSSI « HELFER ATWS » PAR LA | Revier seul | FENSTER-Import (w440-import: der Arbeiter steigt nicht in den Leistungsnachweis, aber in den Lohn) | 0 | — |
 | 468 | LE LOT A DE LA COUVERTURE EST ANNULÉ : LA DÉCLARATION DB DU 13.10 | Revier seul | FENSTER-Koordination (Lot A der Abdeckung annulliert) | 0 | — |
-| 469 | DANS LE WOCHENPLAN, CHAQUE MINIATURE DE BAUSTELLENKASTEN A LA MÊME | code | FENSTER-Wochenplan (jede Miniatur eines Baustellenkastens gleich hoch, die Liste scrollt darin) | 2 | — |
+| 469 | DANS LE WOCHENPLAN, CHAQUE MINIATURE DE BAUSTELLENKASTEN A LA MÊME | code | FENSTER-Wochenplan (jede Miniatur eines Baustellenkastens gleich hoch, die Liste scrollt darin) | 3 | — |
 | 470 | LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE. Reçu le 08.10.2026 : | Revier seul | FENSTER-Koordination (Kette 7 startet, sobald Kette 6 fertig ist, mit der Eingangstuer im Staging) | 0 | — |
 | 471 | LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le | Revier seul | FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt) | 0 | — |
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | Revier seul | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
