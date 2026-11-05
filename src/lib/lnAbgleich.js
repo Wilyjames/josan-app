@@ -37,7 +37,11 @@ export const LN_ABGLEICH_FELDER = Object.freeze(["zuschlagBasisAb", "zuschlagReg
   //   pause6hAb              — bis 6 h brutto keine Pause (30 min erst über 6 h)
   //   pauseNachMitternachtAb — über Mitternacht : die Pause liegt nach 00:00 ; ein Zuschlagsfenster verliert sie
   //                            nur aus seinem Teil nach Mitternacht (Sonntag 20:00–05:45, 45 min : SZ 4 h, NZ 6 h)
-  //   azkImKontoAb           — AZK-Aufbau bleibt im Konto (keine Auszahlung im Folgemonat) ; Geld nur als Abbau
+  //   azkImKontoAb           — AZK-Aufbau bleibt im Konto (keine Auszahlung im Folgemonat) ; Geld nur als Abbau.
+  //                            05.11.2026 · ENTSCHEID DES INHABERS (« B : on garde ta règle, les heures AZK sont payées
+  //                            le mois suivant ») : im Standard « aus » (LN_FELD_STANDARD) — der Aufbau wird im Folgemonat
+  //                            ausgezahlt (1008) ; per Stammdaten-Feld wieder einschaltbar. Der Lohnmanager entscheidet je
+  //                            Monat und Mitarbeiter (modules/lohn/azkMonatsentscheidRegel.js).
   //   mindestAusAb           — keine 8-h-Mindestvergütung (die Nachweise zahlen 2-h-Schichten mit 2 h)
   "zuschlagVertragAb", "vmaVertragAb", "pause6hAb", "pauseNachMitternachtAb", "azkImKontoAb", "mindestAusAb"]);
 
@@ -59,11 +63,16 @@ let KONFORMITAET_STANDARD = "";
  *  ein eigenes Feld der Stammdaten geht weiter vor. `null` : wie die übrigen Regeln. */
 export function setLnKonformitaetStandard(ab) { KONFORMITAET_STANDARD = lesbar(ab); }
 
-/** Der Stichtag einer Regel : eigenes Feld → `sd.lnAbgleichAb` → Standard (01.09.2026). « aus » = nie. */
+/** 05.11.2026 · Der eigene Standard einzelner Felder (vor `sd.lnAbgleichAb`) : `azkImKontoAb` « aus » — Entscheid des
+ *  Inhabers vom 05.11.2026 über die Dokumente (docs/LN-ABGLEICH/KONFORMITAET.md). */
+export const LN_FELD_STANDARD = Object.freeze({ azkImKontoAb: "aus" });
+
+/** Der Stichtag einer Regel : eigenes Feld → (Prüfwelten) → Feld-Standard → `sd.lnAbgleichAb` → Standard (01.09.2026). « aus » = nie. */
 export function lnAbgleichAb(sd, feld) {
   const eigen = lesbar(sd && feld ? sd[feld] : "");
   if (eigen) return eigen;
   if (KONFORMITAET_STANDARD && LN_KONFORMITAET_FELDER.includes(feld)) return KONFORMITAET_STANDARD;
+  if (feld && LN_FELD_STANDARD[feld]) return lesbar(LN_FELD_STANDARD[feld]);
   return lesbar(sd && sd.lnAbgleichAb) || STANDARD;
 }
 
