@@ -11,28 +11,28 @@
   },
   "schirm": {
     "spielbar": 201,
-    "ausgeschlossen": 1,
-    "fehlerhaft": 19,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 20,
     "ursachen": {
       "aucune recette": 11,
       "gabarit sans valeurs": 1,
-      "essai interdit sans ancre": 7
+      "essai interdit sans ancre": 8
     }
   },
   "gespielt": 206,
   "summe": {
-    "PASS": 138,
-    "FAIL": 41,
+    "PASS": 139,
+    "FAIL": 40,
     "NICHT_SPIELBAR": 6,
     "MONDE": 21
   },
   "dauer": {
-    "aufbau_ms": 586,
-    "gesten_ms": 176893,
-    "gesamt_ms": 177478
+    "aufbau_ms": 524,
+    "gesten_ms": 226198,
+    "gesamt_ms": 226722
   },
   "klassen": {
-    "FAIL": 41,
+    "FAIL": 40,
     "NICHT_SPIELBAR": 6,
     "MONDE": 21
   },
@@ -420,7 +420,7 @@
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (461 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (37 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (37 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -493,13 +493,6 @@
       "zitat": "refus attendu pour « Kollision: {key} », obtenu « Für diese Aufgabe steht keine Erinnerung offen »"
     },
     {
-      "id": "2026-12-08|teamleiter|ohne-r3|todoRepository.aufgabeErinnerungenSenden#kontrolle",
-      "tor": "todoRepository.aufgabeErinnerungenSenden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (todoRepository.aufgabeErinnerungenZuruecknehmen refuse : Für diese Aufgabe steht keine Erinnerung offen)"
-    },
-    {
       "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "tor": "lehrenRepository.lehreWiederoeffnen",
       "verdict": "FAIL",
@@ -549,9 +542,9 @@
     "A": 40,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 21,
-    "OFFEN": 159
+    "OFFEN": 160
   }
 }

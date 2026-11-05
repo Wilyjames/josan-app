@@ -19,18 +19,18 @@
   },
   "gespielt": 220,
   "summe": {
-    "PASS": 169,
-    "FAIL": 41,
+    "PASS": 174,
+    "FAIL": 36,
     "NICHT_SPIELBAR": 1,
     "MONDE": 9
   },
   "dauer": {
-    "aufbau_ms": 504,
-    "gesten_ms": 212279,
-    "gesamt_ms": 212783
+    "aufbau_ms": 438,
+    "gesten_ms": 280082,
+    "gesamt_ms": 280521
   },
   "klassen": {
-    "FAIL": 41,
+    "FAIL": 36,
     "NICHT_SPIELBAR": 1,
     "MONDE": 9
   },
@@ -132,41 +132,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
-    },
-    {
-      "id": "2026-12-09|mitarbeiter|fg-antworten|M03#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-09|mitarbeiter|fg-antworten|M09#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-09|mitarbeiter|fg-antworten|M11#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-09|mitarbeiter|fg-antworten|M01#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-09|mitarbeiter|fg-antworten|M14#v3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-09|mitarbeiter|fg-antworten|M07#v3",
@@ -428,9 +393,9 @@
     "A": 36,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 0,
     "I": 0,
     "M": 9,
-    "OFFEN": 185
+    "OFFEN": 190
   }
 }
