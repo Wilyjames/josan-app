@@ -1,5 +1,5 @@
-# ÉTAT serene-cray — 2026-11-05 14:47 Berlin
-- branche : claude/serene-cray-0ys45e @ 8fb1e16b3 (train 16 final 1b043f71b fusionné, sans rebase)
+# ÉTAT serene-cray — 2026-11-05 15:15 Berlin
+- branche : claude/serene-cray-0ys45e @ 4548ce6c4 (train 16 final 1b043f71b fusionné, sans rebase)
 - fait — LENTEUR, un commit par cause, pour le train 16 :
   1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
   2. cbddc854a perf(diagnose) — GateSweepTafel.jsx : tableaux Gate Sweep / Seiten-Abdeckung en memo (export par défaut gardé en fonction). ~20 ms prod / 30–60 ms dev évités par re-rendu, ~10 re-rendus à l'ouverture. Banc perf-0511/diagnose-tafel-gemerkt.test.js.
@@ -12,6 +12,7 @@
 - fait (revue train 16) : bancs renforcés en nouveaux commits — ae3666779 (diagnose-schichten : lecture zéro par Proxy, garde par semaine sur le MÊME tableau, copie au rangement ; mutants rouges), 573f3dae6 (dispo-menue-zentrale : ④ sans chronomètre, rouge sur l'ancien code ; le chronomètre part dans perf-0511/*-zeit.test, inscrit dans ZEITBAENKE).
 - fait (S2) : mesuré, pas de correctif — le sombre ne paie aucun recalcul au démarrage (une bascule de 3–5 ms sur l'écran .boot). Défauts annexes notés pour décision (Kundensperre claire, DEMO sans applyUi). PROPOSITION §3 ter (72a016ec6).
 - fait (train 17) : 8fb1e16b3 fix(ui) mode DEMO — thème/taille/police de l'appareil posés dès le démarrage (1 ligne App.jsx sur place, banc rouge avant, vérificateur : accepté).
-- en cours : (c) reconnexion dans le même onglet — 1re version 4d3b02745 REFUSÉE par le vérificateur (matchMedia 640 px écrase le propriétaire par null → B voit l'affichage de A) ; correction + banc étendu + nouveau vérificateur en cours.
+- fait (train 17) : 4548ce6c4 fix(ui) reconnexion dans le même onglet — le compte qui arrive voit son affichage dès sa connexion ; banc 10 cas (rouge avant), 2 vérificateurs : acceptés.
+- en cours : rien.
 - prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
 - besoin : rien. 2 bancs E9 rouges attendus non touchés (manifeste après pose prod).
