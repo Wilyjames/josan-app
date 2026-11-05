@@ -879,6 +879,25 @@ Object.assign(LESER, {
       };
     }, "tableau des PSA-Bestellungen");
   },
+  // 05.11.2026 — « Kosten » : la table des Kostenpositionen et son Papierkorb
+  // (Kosten › Papierkorb). La ligne est celle que le geste nomme par sa
+  // `bezeichnung` (champ de l'entrée, ou nom de la phrase « {kosten:…} ») ;
+  // son état dit où l'écran la montre : au registre ou au Papierkorb.
+  async kosten(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const phrase = typeof z.id === "string" ? z.id.match(/^\s*\{kosten:\s*([^,}]+)/i) : null;
+    const name = String(z.bezeichnung || (phrase && phrase[1]) || "").trim();
+    const zeilen = [...(u.kostenPositionen || []).map((k) => ({ k, korb: false })),
+      ...(u.kostenPapierkorb || []).map((k) => ({ k, korb: true }))]
+      .filter(({ k }) => k && (!name || String(k.bezeichnung || "").trim() === name));
+    return zeileSuchen(zeilen, l.wert ?? l.zustand, ({ k, korb }) => ({
+      wert: k.bezeichnung || null,
+      zustand: { code: korb ? "papierkorb" : "aktiv", label: korb ? "Papierkorb" : "aktiv" },
+      felder: { bezeichnung: k.bezeichnung || null, kategorie: k.kategorie || null, betrag: k.betrag ?? null,
+        datum: k.datum || null, baustelle: k.baustelle || null, papierkorb: korb },
+    }), "registre des Kostenpositionen");
+  },
   // Les formations (Schulungen) que la Verwaltung a posées.
   async schulungen(l, ctx) {
     const z = zielVon(l, ctx);

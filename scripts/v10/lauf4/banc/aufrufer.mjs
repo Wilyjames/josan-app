@@ -3138,6 +3138,16 @@ async function listeDerTor(tor, feld = null, phrase = "") {
           const genau2 = arr2.filter(([n]) => formenVon(st).some((f) => n === (korb ? f + "papierkorb" : f)));
           if (genau2.length === 1) return genau2[0][1];
         }
+        // Hors Papierkorb, une liste et son Papierkorb (`kostenPositionen`,
+        // `kostenPapierkorb`) répondaient TOUTES DEUX au premier mot : la
+        // lecture retombait sur la liste la plus longue de la porte (240
+        // pièces de la Personalakte pour une Kostenposition). L'étagère du
+        // Papierkorb n'est pas la liste vivante.
+        if (!korb && methStamm) {
+          const lebend = arr2.filter(([n]) => n.startsWith(methStamm) && !n.endsWith("papierkorb"));
+          const mitKorb = arr2.filter(([n]) => n.startsWith(methStamm) && n.endsWith("papierkorb"));
+          if (lebend.length === 1 && mitKorb.length) return lebend[0][1];
+        }
       }
       const stamm = feld && feld !== "id" ? String(feld).replace(/Id$/, "").toLowerCase() : (methStamm && methStamm.length >= 3 ? methStamm : null);
       if (stamm) {
