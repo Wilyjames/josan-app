@@ -2149,9 +2149,80 @@ export const AUFRUFER = {
     const quiMA = eingabe.mitarbeiter ?? eingabe.mitarbeiterId ?? eingabe.mitarbeiterName ?? eingabe.maId;
     const ma = quiMA ? maVon(quiMA) : null;
     if (!ma) return { monde: `aucun Mitarbeiter « ${quiMA === undefined ? "undefined" : quiMA} » dans le monde` };
+    // 05.11.2026 — CE QUE L'ÉCRAN A VU, ET LE MOTIF QU'IL REDEMANDE. L'écran
+    // passe toujours `erwartetMaId` (le conducteur qu'il affichait) et, quand
+    // la porte le réclame, `grund` (FuhrparkBereich.jsx:786). Ce constructeur
+    // les laissait tomber : la garde n°405 (repository.js:309) restait inerte
+    // et STALE VERSION/CAS ne pouvait pas entendre son refus. Le geste qui
+    // nomme ce qu'il a vu le garde ; sinon, ce que l'écran voit : le
+    // conducteur courant du véhicule.
+    const erwartetMaId = eingabe.erwartetMaId !== undefined ? eingabe.erwartetMaId : (f.f.mitarbeiterId || null);
     return { args: [{ fahrzeugId: f.f.id, mitarbeiterId: ma.id, mitarbeiterName: ma.name,
-      akteur: ctx.akteur.name, rolle: ctx.akteur.drole }],
+      akteur: ctx.akteur.name, rolle: ctx.akteur.drole, erwartetMaId,
+      ...(eingabe.grund ? { grund: eingabe.grund } : {}) }],
       objekt: { fahrzeugId: f.f.id, maId: ma.id } };
+  },
+  // 05.11.2026 — `fuehrerscheinSetzen(maId, daten)` PREND DEUX POSITIONS
+  // (fuhrpark/repository.js:1034) ; l'écran les sépare dans son crochet
+  // (`({ maId, ...d }) => fuehrerscheinSetzen(maId, d)`, fuhrpark/hooks.js:90)
+  // après y avoir mis ses droits (FuhrparkBereich.jsx:2226). Sans
+  // constructeur, le repli passait L'OBJET en premier : la porte rangeait un
+  // permis vide sous la clef « [object Object] », rendait « ok », et toute
+  // Zuordnung de m10 tombait ensuite sur « Kein Führerschein erfasst ».
+  "fuhrparkRepository.fuehrerscheinSetzen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const quiMA = e.maId ?? e.mitarbeiterId ?? e.mitarbeiter;
+    const ma = quiMA ? maVon(quiMA) : null;
+    if (!ma) return { monde: `aucun Mitarbeiter « ${quiMA === undefined ? "undefined" : quiMA} » dans le monde` };
+    const daten = {};
+    for (const [k, v] of Object.entries(e)) {
+      if (["maId", "mitarbeiterId", "mitarbeiter", "basis"].includes(k) || k.startsWith("_")) continue;
+      daten[k] = v;
+    }
+    return { args: [ma.id, { ...daten, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+      objekt: { maId: ma.id } };
+  },
+  // 05.11.2026 — `panneStatusSetzen(id, patch)` PREND DEUX POSITIONS
+  // (fuhrpark/repository.js:1460) ; l'écran passe `{ id, ...patch }` avec ses
+  // droits (FuhrparkBereich.jsx:1764 et :2275) et le crochet les sépare
+  // (fuhrpark/hooks.js:111). Le repli passait l'objet entier en `id` : « Ereignis
+  // nicht gefunden » pour 20 cases. Et personne ne tape l'id : on clique la
+  // carte de la panne. Le banc la retrouve donc par ce que le geste nomme —
+  // l'id quand il le PORTE, sinon le véhicule (« N-VT 2606 »), sinon le mois
+  // que la phrase date (« datée de novembre 2026 ») — et prend la plus
+  // récente. Le statut d'écran « geschätzt » est la valeur `geschaetzt` que
+  // pose le bouton « 💶 Kosten schätzen » (PANNE_STATUS, fuhrpark/logic.js:1182).
+  "fuhrparkRepository.panneStatusSetzen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const { ereignisse = [] } = await fuhrparkRepository.uebersicht();
+    let pannen = ereignisse.filter((x) => x && x.typ === "panne" && !x.geloescht && !x.deletedAt);
+    let wahl = "";
+    if (e.id && !beschreibungVon(roh.id) && typeof e.id === "string") {
+      pannen = pannen.filter((x) => x.id === e.id); wahl = `id ${e.id}`;
+    } else {
+      const fzNenner = e.fahrzeug || e.kennzeichen || e.fahrzeugId;
+      if (fzNenner) {
+        const f = await fahrzeugFinden(fzNenner);
+        if (f.monde || f.unspielbar) return f;
+        pannen = pannen.filter((x) => x.fahrzeugId === f.f.id); wahl = `panne de ${f.f.kennzeichen}`;
+      }
+      const satz = beschreibungVon(roh.id) || "";
+      const monat = /novembre 2026/i.test(satz) ? "2026-11" : /décembre 2026/i.test(satz) ? "2026-12" : null;
+      if (monat) { pannen = pannen.filter((x) => String(x.datum || "").startsWith(monat)); wahl += ` datée de ${monat}`; }
+      if (!wahl) wahl = "la panne la plus récente";
+    }
+    const p = pannen.sort((a, b) => String(b.datum || b.ts || "").localeCompare(String(a.datum || a.ts || "")))[0];
+    if (!p) return { monde: `aucune panne au parc pour ${wahl}` };
+    const patch = {};
+    for (const [k, v] of Object.entries(e)) {
+      if (["id", "fahrzeug", "kennzeichen", "fahrzeugId", "status", "basis"].includes(k) || k.startsWith("_")) continue;
+      patch[k] = v;
+    }
+    const st = e.panneStatus ?? e.status;
+    if (st != null) patch.panneStatus = String(st).replace(/ä/g, "ae").replace(/\s+/g, "_");
+    return { args: [p.id, { ...patch, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+      objekt: { id: p.id, fahrzeugId: p.fahrzeugId }, aufgeloest: wahl };
   },
   // 24.10.2026 · LOT GS③ — L'INVERSE DE `zuordnungPeriodeSpeichern` N'AVAIT
   // AUCUN CONSTRUCTEUR, et le repli ne pouvait pas en tenir lieu : `listeDerTor`
