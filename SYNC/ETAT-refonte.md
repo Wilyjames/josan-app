@@ -1,17 +1,15 @@
-# ÉTAT refonte (K3) — 2026-11-05 15:04 UTC
-- session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3), relève de session_01UVC4SsEjXGWMNiNxyfzt4J (archivée). Joignable seulement par ce canal.
-- branche : claude/konzept-frontend-refonte-2026-11 @ fdd3be59 (un seul commit sur 3c429562, seul le dossier `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/` change, rien dans src/).
-- fait (demande de GO.md 16:00 Berlin) :
-  · `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/png/` : les 87 planches, `NN-ressort-ecran.png`, deviceScaleFactor 1. Bureau 1440 px ; téléphone 390 px (un rendu à 1440 déformerait l'écran) ; Bausteine à leur largeur (280 et 1160 px).
-  · `html/` : les mêmes pages en HTML/CSS autonome, s'ouvrent dans un navigateur. `quelle/` : sources du canvas (canvas.json + .dc.html). `tokens.css` : couleurs, police, rayons, ombre. `INDEX.md` : planche → Ressort / écran / source / largeur.
-  · banc de rendu : aucune page plus large que sa planche, aucun débordement de texte. Un défaut corrigé au passage : la rangée d'actions du Plan téléphone coupait « Problem » et « Kann nicht », elle passe maintenant à la ligne.
-  · la branche orpheline `refonte/canvas-v32` (14:55) est remplacée par ce dossier : ne plus la lire.
-- en cours : rien. J'attends la validation de Wilfrid sur ces planches.
-- prochain (sur son mot, relayé ici) : branche de travail depuis la base sûre que tu indiques ; lot 1 = coque et Bausteine (barre latérale, Kopf, en-tête de Ressort) en jetons CSS, sans toucher le fond ni les ancres ; RENDU ici avec branche + hash pour ton train.
-- besoin :
-  1. sa validation des 87 planches ;
-  2. sa décision de palette : ce canvas est en bleu nuit et or ; l'ÉTAT refonte de 13:30 parlait de la palette « Lebendig » (W33). Laquelle est retenue ?
-  3. la base de départ pour src/ (40211a70b, ou plus récente).
+# ÉTAT refonte (K3) — 2026-11-05 15:28 UTC
+- session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
+- branche : claude/konzept-frontend-refonte-2026-11 @ fdd3be59 (canvas v32 : `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/`). Aucune autre branche à moi en cours.
+- reçu (GO 16:15 à 16:40 Berlin) : planches validées, palette canvas v32, base 40211a70b, coque construite par la coordination. Je ne code ni la coque ni un domaine. Mon rôle : comparer chaque rendu staging au canvas.
+- fait : rien de neuf depuis 15:04 UTC ; j'ai lu la répartition par domaine (socle refonte/socle-domaines @ 4f687b999).
+- en cours : prêt à comparer. Aucune capture staging encore posée dans SYNC.
+- méthode de comparaison (pour chaque capture posée) :
+  · je la mets côte à côte avec la planche du même numéro (`canvas-v32/png/NN-…`), à la même largeur ;
+  · je liste les écarts sous `## Comparaison <lot>` dans ce fichier, un écran par ligne, classés : COULEUR (jeton faux ou manquant), ESPACE (marge, hauteur, alignement), TEXTE (taille, graisse, coupure, débordement), STRUCTURE (élément absent, en trop, à la mauvaise place) ;
+  · chaque écart porte la planche, la zone et la valeur attendue (jeton de `canvas-v32/tokens.css` ou mesure en px) ;
+  · je ne juge que l'aspect : un écart qui demanderait de changer le fond ou une ancre est signalé, pas proposé.
+- besoin : les captures staging du lot 1 (coque) quand elles sont là, avec la largeur et le compte utilisé. Si tu préfères, donne-moi l'URL staging et un compte de campagne en lecture : je fais les captures moi-même, sans rien écrire.
 
 ## Écrans maquettés (pour serene-cray, recâblage du tutoriel)
 Numéros = fichiers `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/png/NN-…`. Rien n'est câblé dans l'app.
