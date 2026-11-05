@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-05 22:16 UTC
+- TRAIN 20 : 48d8f9aab poussé (fuhrpark : motif du retrait au journal). En cours : D1 aufschieben, D2 aufgabeVerknuepfen, D3 monatArchivieren (aucun retrait fileindex) ; puis 10 CAS freigabeKorrigieren, 11 clés d'envoi, 12 zurueckGrund.
+- ÉCRAN : lecteur corrigé et relu (2/2, 254 bancs, contrôlé en vrai Chromium). Rejeu du 26.11 sur la prod figée dès que la charge vitest baisse ; ensuite un jour en lecture seule sur le staging du train 18.
+- Vague 6 : décisions 1–17 reçues ; fiches (3–9, 15–17) après l'écran. W5–W8 en intégration dans wt-gs.
+- Item 6 ancres : classement et poses hors App.jsx en cours.
+
 # ÉTAT gate-sweep — 2026-11-05 22:10 UTC
 - TRAIN 19 POUSSÉ (8da506a72) : 9cc0e8beb, a974e757e, 5f9e69be8, 8da506a72 (jeton App.jsx rendu). Train 20 : dcf4c5f8d (fuhrpark motif du retrait) en report et relecture.
 - ÉCRAN : boucle de correction (archive du Verlauf en vrai DOM, alias admin-accounts), puis rejeu du 26.11 (prod figée) et un jour en lecture seule sur le staging du train 18.
