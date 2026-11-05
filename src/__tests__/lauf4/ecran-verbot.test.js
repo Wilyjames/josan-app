@@ -297,6 +297,26 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/admin_accounts_invite" }], inv)).toBe(true);
     expect(BASIS_ALIASE.admin_accounts_invite).toBeUndefined();
   });
+  it("verif5 (relecture de 90a3900d3) : le chemin GÉNÉRIQUE ne compte aucune lecture déclarée par leseAufrufe.js comme écriture", () => {
+    // istLeseAnfrage rendait false pour tout chemin hors rpc, et ignorait LESE_RPCS / LESE_FUNKTIONEN :
+    // un clic qui ouvre Stammdaten ou Verwaltung lance `admin-accounts list` (kontenCache.js) ⇒ FAIL « angenommen ».
+    const app = { eingabe: { basis: { art: "rest", tabelle: "app_state" } } };
+    const fn = [{ methode: "POST", pfad: "/functions/v1/admin-accounts" }];
+    expect(istLeseAnfrage(fn[0])).toBe(true);
+    expect(torGeschrieben(fn, app)).toBe(false);
+    expect(torGeschrieben(fn, {})).toBe(false);
+    for (const rpc of ["app_speicher_statistik", "app_state_praefix_marken", "eigene_mitarbeiter_id", "baustelle_lohnmonate_gesperrt", "baustelle_loeschen_vorschau",
+      "dokument_lesen", "dokument_kette_lesen", "meine_schichten"]) {
+      expect(istLeseAnfrage({ methode: "POST", pfad: `/rest/v1/rpc/${rpc}` }), rpc).toBe(true);
+      expect(torGeschrieben([{ methode: "POST", pfad: `/rest/v1/rpc/${rpc}` }], app), rpc).toBe(false);
+    }
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: torGeschrieben(fn, app) }, "Keine Berechtigung");
+    expect(ui.art).toBe("geklickt-ohne-schreiben");
+    // témoins : une fonction SANS action de lecture déclarée et une rpc d'écriture comptent toujours
+    expect(torGeschrieben([{ methode: "POST", pfad: "/functions/v1/push-senden" }], app)).toBe(true);
+    expect(torGeschrieben([...fn, { methode: "POST", pfad: "/rest/v1/rpc/kv_eintraege_setzen" }], app)).toBe(true);
+    expect(torGeschrieben([{ methode: "PATCH", pfad: "/rest/v1/app_state" }], app)).toBe(true);
+  });
   it("relecture E2 : la basis GÉNÉRIQUE (app_state PATCH) ne cache pas une écriture interdite faite par rpc", () => {
     // 215/224 essais portent cette basis ; l'app écrit ses clés par rpc
     // (supabase.js:1036, :829-836, schreibZeile.js:102, kvEigen.js:151,

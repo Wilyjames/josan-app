@@ -30,6 +30,7 @@
 //  permis expressément (--basis-loeschen) : une fuite ne doit pas effacer le
 //  monde du test (donnees-de-test-ne-pas-effacer).
 // ============================================================
+import { istLeseRpc, LESE_FUNKTIONEN } from "../../../../src/lib/leseAufrufe.js";
 
 const METHODEN = new Set(["POST", "PATCH", "DELETE"]);
 const NAME = /^[a-z_][a-z0-9_]{0,62}$/i;
@@ -346,7 +347,15 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
 
 /** 05.11.2026 — une requête du fil est-elle une LECTURE ? Les lectures de la
  *  maison passent par des rpc nommées *_lesen, *_seite, *_bereit… ; tout autre
- *  POST, PATCH ou DELETE compte comme une écriture. */
+ *  POST, PATCH ou DELETE compte comme une écriture.
+ *  Relecture de 90a3900d3 : la liste de la maison (src/lib/leseAufrufe.js,
+ *  « die EINE Stelle, an der die Maison sagt, welcher POST nur liest ») fait
+ *  foi aussi ici — `istLeseRpc` (règle des noms, LESE_RPCS, VOLATILE_LESER)
+ *  et LESE_FUNKTIONEN. Le fil ne porte pas le corps : une Edge-Funktion qui a
+ *  une action de lecture déclarée (admin-accounts : `list`, lancé par
+ *  kontenCache.js à l'ouverture de Stammdaten ou Verwaltung) ne PROUVE aucune
+ *  écriture ; elle compte comme lecture, et l'essai reste non concluant
+ *  plutôt que FAIL « angenommen ». */
 export function istLeseAnfrage(x) {
   const pfad = String((x && x.pfad) || "");
   // LA COQUE TOURNE EN FOND (journal du 26.11, k10-unterkunft-refus-kosten) :
@@ -356,9 +365,12 @@ export function istLeseAnfrage(x) {
   // partent pendant n'importe quel geste. Les compter comme écritures du clic
   // rendait « angenommen » sur un clic de navigation.
   if (/^\/auth\/v1\//.test(pfad)) return true;
+  const f = pfad.match(/^\/functions\/v1\/([a-z0-9_-]+)\/?$/i);
+  if (f) return Object.prototype.hasOwnProperty.call(LESE_FUNKTIONEN, f[1]);
   const m = pfad.match(/\/rpc\/([a-z0-9_]+)/i);
   if (!m) return false;
   if (HINTERGRUND_RPC.includes(m[1].toLowerCase())) return true;
+  if (istLeseRpc(m[1])) return true;
   return /(lesen|seite|bereit|richtigstellungen|koepfe|meldungen|_stand$|zaehlen$)/i.test(m[1]);
 }
 

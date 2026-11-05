@@ -879,6 +879,24 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(r.statut).toBe("BLOCKED");
   });
 
+  it("verif5 ③ter basis GÉNÉRIQUE app_state, le clic ne fait qu'une lecture (admin-accounts list, ou eigene_mitarbeiter_id) : NON CONCLUANT, pas FAIL « angenommen »", async () => {
+    for (const pfad of ["/functions/v1/admin-accounts", "/rest/v1/rpc/eigene_mitarbeiter_id"]) {
+      const g = REFUS({
+        id: `2026-11-26|statistiker|falscher-akteur|stammdaten#lecture-${pfad}`, tor: "stammdaten.speichern",
+        akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+        eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH", filter: { key: "eq.state:x" }, body: { value: {} } } },
+        erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+        rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+      });
+      const lesen = (s2, page) => { page.context().__lauf4.schreibungen.push({ methode: "POST", pfad }); };
+      const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Stammdaten", onClick: lesen }] } }) } });
+      const r = await b.spieler.geste(g);
+      await b.spieler.pool.alleSchliessen();
+      expect(r.verbot.ui.art, pfad).toBe("geklickt-ohne-schreiben");
+      expect(r.statut, pfad).not.toBe("FAIL");
+    }
+  });
+
   it("26.11 ⑤ la cloche : on OUVRE le panneau, et l'avis s'y lit « contenu dans » (rechte-entzug|anschlaege|projektmanager)", async () => {
     const glocke = () => neueSzene({ menue: ["statistik"], anker: {
       "schale-glocke": [{ tag: "div", text: "3", kinder: [{ anker: "schale-glocke-knopf", text: "🔔",
