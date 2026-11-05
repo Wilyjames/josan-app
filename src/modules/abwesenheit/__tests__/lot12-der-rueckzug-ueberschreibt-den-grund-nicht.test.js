@@ -92,3 +92,33 @@ describe("Lot 12 — les lecteurs : `zurueckGrund`, avec repli pour les retraits
       "plus de lecture brute de `a.grund`").toBe(false);
   });
 });
+
+describe("Lot 12 · tour 1 — le retrait ne se lit que s'il est le DERNIER acte", () => {
+  it("cas 1 : retrait → « → offen » → genehmigt : plus de « zurückgezogen » sur un Antrag accordé", () => {
+    const { antragGruende } = regeln;
+    // `entscheiden` pose `entschieden` et n'efface ni zurueckgezogenVon ni zurueckGrund
+    const a = Object.freeze({ grund: "Urlaubsantrag", status: "genehmigt", zurueckgezogenVon: "A",
+      zurueckgezogenAm: "2026-11-01T10:00:00.000Z", zurueckGrund: "erledigt",
+      entschieden: "2026-11-02T10:00:00.000Z" });
+    expect(antragGruende(a)).toEqual({ grund: "Urlaubsantrag", rueckzug: null });
+    // rouvert seulement (eingereicht) : pas de motif de retrait non plus
+    expect(antragGruende({ ...a, status: "eingereicht" })).toEqual({ grund: "Urlaubsantrag", rueckzug: null });
+    // retrait → offen → storniert par la Disposition : le grund est celui de la Disposition
+    expect(antragGruende({ ...a, status: "storniert", grund: "falsch erfasst",
+      entschieden: "2026-11-03T10:00:00.000Z" })).toEqual({ grund: "falsch erfasst", rueckzug: null });
+  });
+
+  it("cas 2 : repli d'avant le lot — un motif de Disposition ne passe pas pour un retrait", () => {
+    const { antragGruende } = regeln;
+    expect(antragGruende(Object.freeze({ grund: "passt", status: "genehmigt", zurueckgezogenVon: "A" })))
+      .toEqual({ grund: "passt", rueckzug: null });
+    // ancien retrait suivi d'une décision : `grund` est celui de la décision
+    expect(antragGruende({ grund: "falsch erfasst", status: "storniert", zurueckgezogenVon: "A",
+      zurueckgezogenAm: "2026-11-01T10:00:00.000Z", entschieden: "2026-11-02T10:00:00.000Z" }))
+      .toEqual({ grund: "falsch erfasst", rueckzug: null });
+    // ancien retrait resté le dernier acte : le repli tient
+    expect(antragGruende({ grund: "erledigt", status: "storniert", zurueckgezogenVon: "A",
+      zurueckgezogenAm: "2026-11-02T10:00:00.000Z", entschieden: "2026-11-01T10:00:00.000Z" }))
+      .toEqual({ grund: null, rueckzug: "erledigt" });
+  });
+});
