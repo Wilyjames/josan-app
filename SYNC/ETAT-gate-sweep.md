@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-05 21:10 UTC
+- TRAIN 18 : tête ag-PUB 6de8efaad prête ; le commit neuf m4 senden (épingle conditionnée à la graine) est encore en rejeu ×5. Ensuite : cherry-pick, push, hash.
+- TRAIN 19 (item 5) : 6244bed39 (Unterkunft) et e0a0911d3 (Notifications démo) ; relecture adverse : tiennent. LN-Dossier : coquille GARDÉE (décision coord) ; adfc5a486 garé, hors train. Un lot vérifie si un lecteur montre la coquille ; s'il y en a un, correctif du LECTEUR.
+- ÉCRAN : 3 commits lecteur faits (ag-E2 e7cf6cd5f) ; portaeWaehler en relecture ; puis rejeu du 26.11 (sans vitest en parallèle).
+- wt-gs 958c0eb90 : vague 5 intégrée, chaîne refaite ; suite lauf4 puis push. Vague 6 W1–W8 en cours.
+
 # ÉTAT gate-sweep — 2026-11-05 20:38 UTC
 - branche : poussée @ 6088c0dc1 ; local wt-gs 958c0eb90 = vague 5 intégrée (S1×L1 croisés, sceaux course 10 déclarés, chaîne refabriquée, liens sans rc=1) ; suite lauf4 + push en cours.
 - TRAIN 18 : tête ag-PUB 6de8efaad prête (a64f12fc4, 88529a6ca, 40020c5c1, 3f64215bd, 2ab54bc4e + aufrufer/sceau/commentaire) ; la relecture a trouvé l'épingle m4 senden « RÉPARÉ » instable sans graine → commit neuf en cours, puis push + hash.
