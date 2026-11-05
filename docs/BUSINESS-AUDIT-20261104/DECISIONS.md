@@ -57,3 +57,7 @@
 - Le propriétaire : « les questions comme ça tu tranches selon ton Vorschlag ».
 - Eintritt : champ ajouté à la fiche Mitarbeiter, éditable, avec une entrée Verlauf (lot E2).
 - Verlauf, anciennes entrées : l'e-mail en petit reste affiché (demande du 06.09, seule identité connue pour ces entrées).
+- Cloche ×72 : pas d'assouplissement de la règle « résultat terminé » ; lectures en vol partagées (E5, 72 → ≤ 2).
+- Heute vs Anträge : une seule fonction lnOffenFuerMa (E5).
+- Document qui expire : cloche MA par tâche serveur quotidienne (pg_cron), interrupteur read_from (E6).
+- Unterweisung fällig : cloche MA à J-14, J-3 et le jour J. LN zur Unterschrift : cloche à la demande, rappel à J+2 puis J+4, deux rappels au plus (E6).
