@@ -69,6 +69,14 @@ const LOHNEXPORT = "src/modules/dateien/lohnexport.js";
 const REGISTRE = JSON.parse(readFileSync("src/diagnose/gate-sweep.json", "utf8"));
 const colonne = (porte, k) => REGISTRE.tore.find((x) => x.porte === porte).kontrollen[k];
 
+/** 05.11.2026 (train 18) — LA RÉPARATION SE MESURE AVANT DE S'AFFIRMER. ③ et ④
+ *  disent RÉPARÉ quand le juge porte `zweiteSortie` (97a4ed276, fusion
+ *  a5ec7d036). Un train monté sans ces commits porte encore le juge d'avant :
+ *  ce sont alors les épingles du DÉFAUT PRÉSENT, inchangées, qui jouent. Jamais
+ *  un vert qui affirmerait une réparation absente, jamais un rouge sur un
+ *  défaut réparé. */
+const JUGE_COMPTE_D5 = readFileSync(PRUEFER, "utf8").includes("async function zweiteSortie(k, s, name)");
+
 const EXPORT = { typ: "DATEV", art: "datev", modul: "Lohn-Monat", monat: "2026-12",
   kanal: "baustelle", datei: "DATEV_Lohn_monat_2026-12.csv", pruefsumme: "abc123" };
 const items = async () => (((await S.sGet(LOHNEXPORT_KEY, {})) || {}).items) || [];
@@ -104,7 +112,7 @@ describe("LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'avait pas de code p
     expect(src).toContain('{ ...e, status: "archiviert", ersetztAm: jetzt, ersetztDurch: id }');
   });
 
-  it("③ RÉPARÉ (05.11.2026) — les deux colonnes voisines ne la décrivent toujours pas pareil, mais le juge compte D5", () => {
+  it.runIf(JUGE_COMPTE_D5)("③ RÉPARÉ (05.11.2026) — les deux colonnes voisines ne la décrivent toujours pas pareil, mais le juge compte D5", () => {
     // Le registre n'a pas bougé : D5 en DOUBLE CLICK, `gruen` sans code en IDEMPOTENCE.
     expect(colonne("lohnExportRepository.hinterlegen", "DOUBLE CLICK").grund).toBe("D5");
     expect(colonne("lohnExportRepository.hinterlegen", "IDEMPOTENCE").stand).toBe("gruen");
@@ -126,7 +134,7 @@ describe("LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'avait pas de code p
     expect(readFileSync(SWEEP, "utf8")).toMatch(/I0: "Das Tor schreibt den Schlüssel als Ganzes/);
   });
 
-  it("④ RÉPARÉ (05.11.2026) — le contrôle IDEMPOTENCE a désormais une branche de code : il emprunte D3/D5 au DOUBLE CLICK et compte", () => {
+  it.runIf(JUGE_COMPTE_D5)("④ RÉPARÉ (05.11.2026) — le contrôle IDEMPOTENCE a désormais une branche de code : il emprunte D3/D5 au DOUBLE CLICK et compte", () => {
     // HISTOIRE (05.11.2026). On épinglait que le corps d'IDEMPOTENCE n'avait
     //  aucune sortie par code, là où AUDIT et DOUBLE CLICK en avaient une : une
     //  porte qui versionne par dessein était jugée comme un doublon. Le commit
@@ -147,6 +155,36 @@ describe("LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'avait pas de code p
     // les voisins gardent leur branche
     expect(p).toContain('if (s.code) return r("AUDIT", NS, s.text');
     // la seconde cellule de même structure, lue au registre (inchangée)
+    expect(colonne("dokumentAblage.nachfuehren", "DOUBLE CLICK").grund).toBe("D2");
+    expect(colonne("dokumentAblage.nachfuehren", "IDEMPOTENCE").stand).toBe("gruen");
+  });
+
+  // ---- le DÉFAUT PRÉSENT, tant que le juge ne porte pas `zweiteSortie` ----
+  it.runIf(!JUGE_COMPTE_D5)("③ DÉFAUT PRÉSENT — les deux colonnes voisines de la MÊME porte ne la décrivent pas pareil", () => {
+    expect(colonne("lohnExportRepository.hinterlegen", "DOUBLE CLICK").grund).toBe("D5");
+    expect(colonne("lohnExportRepository.hinterlegen", "IDEMPOTENCE").stand).toBe("gruen");
+    expect(colonne("lohnExportRepository.hinterlegen", "IDEMPOTENCE").grund == null).toBe(true);
+    // D5 a ses mots dans le banc, et ils décrivent exactement cette porte
+    expect(readFileSync(PRUEFER, "utf8"))
+      .toContain("un second clic est une seconde sortie réelle, qui doit sa ligne");
+    // le seul code d'IDEMPOTENCE du balayage dit l'inverse de ce que fait la porte
+    expect(readFileSync(SWEEP, "utf8")).toMatch(/I0: "Das Tor schreibt den Schlüssel als Ganzes/);
+  });
+
+  it.runIf(!JUGE_COMPTE_D5)("④ DÉFAUT PRÉSENT — le contrôle IDEMPOTENCE n'a aucune branche de code, là où ses voisins en ont", () => {
+    const p = readFileSync(PRUEFER, "utf8");
+    // le corps d'IDEMPOTENCE SEUL : jusqu'à la méthode suivante, sinon la
+    // clause lirait la branche de code de sa voisine et se croirait démentie.
+    const i = p.indexOf("async IDEMPOTENCE(k)");
+    const fin = p.indexOf("\n  async ", i + 10);
+    expect(fin).toBeGreaterThan(i);
+    const corps = p.slice(i, fin);
+    expect(corps).not.toMatch(/if \(s\.code\)/);                // aucune sortie par code
+    expect(corps).not.toContain('const dcI = ');                  // ni emprunt au DOUBLE CLICK
+    // ses voisins, eux, en ont une
+    expect(p).toContain('if (["D3", "D5"].includes(s.code))');  // DOUBLE CLICK
+    expect(p).toContain('if (s.code) return r("AUDIT", NS, s.text');
+    // et la même anomalie de structure sur une seconde cellule, lue au registre
     expect(colonne("dokumentAblage.nachfuehren", "DOUBLE CLICK").grund).toBe("D2");
     expect(colonne("dokumentAblage.nachfuehren", "IDEMPOTENCE").stand).toBe("gruen");
   });
