@@ -40,7 +40,7 @@ export const URSACHEN = Object.freeze(["sitzung", "schirm", "schicht", "objekt",
 // `umgebung` (journal du 26.11) : la page Chrome a planté sous la pression
 // mémoire de la machine. Ni l'app ni la recette : classe I, BLOCKED, et le
 // contexte est rouvert au geste suivant (konten.mjs).
-const KLASSE = { sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", umgebung: "I", objekt: "M", welt: "M", wert: "ecart" };
+const KLASSE = { sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", umgebung: "I", "verlauf-archiv": "I", objekt: "M", welt: "M", wert: "ecart" };
 
 /**
  * La cause d'un échec, à partir du relevé de la page (voir `befundQuelle`).

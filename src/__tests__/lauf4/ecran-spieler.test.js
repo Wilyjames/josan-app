@@ -836,8 +836,28 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     const b = buehne({ szenen: sz });
     const r = await b.spieler.geste(g);
     const l = r.gelesen.find((x) => x.anker === "verlauf-zeile");
-    expect(l.ok).toBe(true);
+    // une ligne trouvée SEULEMENT dans l'archive ne prouve pas que CE geste
+    // a écrit (l'archive porte tout l'historique, même code) : non concluant.
+    expect(l.ok).toBe(false);
+    expect(l.ursache).toBe("verlauf-archiv");
     expect(l.archiv).toMatch(/archive du Verlauf dépliée/);
+    expect(r.statut).toBe("BLOCKED");
+    expect(r.ursache).toBe("verlauf-archiv");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif2 ② une VIEILLE ligne d'archive du même code, sans écriture du geste, ne donne PAS PASS", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: {
+      "verlauf.liste": [{ tag: "section", text: "0+ Einträge (aktuell) · 3 im Archiv", kinder: [{ tag: "button", klassen: ["btn-ghost", "sm"], text: "🗄 Archiv einblenden (3)",
+        onClick: (s2) => { s2.anker["verlauf-zeile"] = [{ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · Bestätigung · M03 (ancienne course)" }]; } }] }],
+    } });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r = await b.spieler.geste(g);
+    expect(r.statut).not.toBe("PASS");
+    expect(r.statut).toBe("BLOCKED");
+    expect(r.grund).toMatch(/verlauf-archiv/);
     await b.spieler.pool.alleSchliessen();
   });
 });

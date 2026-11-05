@@ -55,7 +55,7 @@ import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, servierteP
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
-const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung"]);
+const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung", "verlauf-archiv"]);
 export const statutVonUrsache = (u) => (BLOCKIEREND.has(u) ? "BLOCKED" : "FAIL");
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -663,11 +663,20 @@ export class Spieler {
           : await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs }))
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
       // LA LIGNE DU VERLAUF PEUT ÊTRE DANS L'ARCHIVE (seite.mjs, VERLAUF_ARCHIV) :
-      // on la déplie une fois, puis on relit.
+      // on la déplie une fois, puis on relit — MAIS une ligne trouvée là ne
+      // prouve rien (seconde relecture adverse) : l'archive porte tout
+      // l'historique, et une ligne ne dit que son code d'action (data-wert),
+      // donc une ligne d'une course passée, ou d'un autre jour, ferait PASS
+      // sans que CE geste ait écrit. Sans delta avant/après ni ligne datée,
+      // la lecture reste NON CONCLUANTE : BLOCKED « verlauf-archiv ».
       let archiv = null;
+      let nurArchiv = false;
       if (!w.ok && !absence && !this.trocken && leser.anker === "verlauf-zeile") {
         archiv = await verlaufArchivOeffnen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
-        if (archiv.ok) w = await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
+        if (archiv.ok) {
+          const nach = await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
+          if (nach.ok) { nurArchiv = true; w = { ...nach, ok: false }; } else w = nach;
+        }
       }
       // `was` NOMME LA VALEUR ATTENDUE QUE CE LECTEUR MESURE, et c'est le
       // Drehbuch qui le déclare : sans lui, la lecture ne peut pas être
@@ -689,7 +698,12 @@ export class Spieler {
         gelesen.push(x);
         continue;
       }
-      if (!w.ok) {
+      if (nurArchiv) {
+        x.ursache = "verlauf-archiv";
+        x.grund = `verlauf-archiv : ${leser.anker} « ${JSON.stringify(leser.wert)} » n'est lu que dans l'ARCHIVE du Verlauf,`
+          + " qui porte tout l'historique du même code : rien ne prouve que CE geste a écrit (ni delta avant/après, ni ligne datée)";
+        erste = erste || x;
+      } else if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
         x.ursache = this.trocken && u.ursache === "wert" ? "objekt" : u.ursache;
         x.grund = u.ursache === "wert"

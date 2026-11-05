@@ -424,7 +424,7 @@ Un geste qui attend un refus (`erwartet.ergebnis: "refus"`) se joue d'abord par 
 - Seule l'écriture de la porte compte comme écriture du clic (`torGeschrieben`) ; la coque qui tourne en fond (jeton, cloche, montre, usage) n'en est pas une.
 - Le motif attendu se compare tirets ramenés à « - » et gabarits `{nom}` lus comme des trous (`motifPasst`).
 - La cloche s'ouvre par son panneau (`schale-glocke-panel`) et une valeur en chaîne s'y lit « contenu dans ».
-- Une ligne du Verlauf absente de la fenêtre vive est cherchée dans l'archive (« Archiv einblenden »).
+- Une ligne du Verlauf absente de la fenêtre vive est cherchée dans l'archive (« Archiv einblenden »), mais une ligne trouvée SEULEMENT là est non concluante : BLOCKED « verlauf-archiv » (l'archive porte tout l'historique du même code, rien ne prouve que ce geste a écrit).
 
 ## La cause d'un rouge
 
