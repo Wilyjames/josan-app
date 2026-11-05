@@ -1,0 +1,2538 @@
+{
+ "desktop": {
+  "lage": {
+   "ok": true,
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "assistent": {
+   "ok": true,
+   "title": "Josan-Assistent",
+   "h": 15877,
+   "w": 1440,
+   "url": "/assistent",
+   "secs": [],
+   "tabs": []
+  },
+  "entscheidungen": {
+   "ok": true,
+   "title": "Entscheidungen",
+   "h": 1230,
+   "w": 1440,
+   "url": "/entscheidungen",
+   "secs": [],
+   "tabs": []
+  },
+  "gfcockpit": {
+   "ok": true,
+   "title": "Zahlen-Cockpit",
+   "h": 4104,
+   "w": 1440,
+   "url": "/gfcockpit",
+   "secs": [
+    "ZAHLEN-COCKPIT — GESAMTLAGE",
+    "MORGEN-DIGEST (23)",
+    "DASHBOARDS JE ABTEILUNG",
+    "MITARBEITER-DASHBOARD (5)",
+    "AUFGABE ZUWEISEN"
+   ],
+   "tabs": []
+  },
+  "berichte": {
+   "ok": true,
+   "title": "Berichte",
+   "h": 1976,
+   "w": 1440,
+   "url": "/berichte",
+   "secs": [
+    "BERICHTE DER ABTEILUNGEN (4)",
+    "ALLE BERICHTE",
+    "ARCHIV (0)"
+   ],
+   "tabs": []
+  },
+  "koord": {
+   "ok": true,
+   "title": "Koordination",
+   "h": 2516,
+   "w": 1440,
+   "url": "/koord",
+   "secs": [
+    "KOORDINATION — LAGE HEUTE",
+    "ESKALATIONEN & RADAR (19)",
+    "BERICHTE DER ABTEILUNGEN (4)",
+    "ARCHIV (0)"
+   ],
+   "tabs": []
+  },
+  "todosall": {
+   "ok": true,
+   "title": "Alle Aufgaben",
+   "h": 1632,
+   "w": 1440,
+   "url": "/todosall",
+   "secs": [
+    "ALLE AUFGABEN — ALLE ABTEILUNGEN"
+   ],
+   "tabs": []
+  },
+  "ziele": {
+   "ok": true,
+   "title": "Ziele",
+   "h": 1364,
+   "w": 1440,
+   "url": "/ziele",
+   "secs": [
+    "＋",
+    "ZIELE — TAG & WOCHE",
+    "TAGESZIELE HEUTE (1)",
+    "WOCHENZIELE (1)"
+   ],
+   "tabs": []
+  },
+  "ueberwachung": {
+   "ok": true,
+   "title": "Überwachung",
+   "h": 2528,
+   "w": 1440,
+   "url": "/ueberwachung",
+   "secs": [
+    "KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet) (7)",
+    "ÜBERWACHUNG — ALLE ABTEILUNGEN (8)",
+    "ÜBERWACHUNG — ZUGEWIESENE AUFGABEN (4)"
+   ],
+   "tabs": []
+  },
+  "cockpit": {
+   "ok": true,
+   "title": "Cockpit",
+   "h": 2238,
+   "w": 1440,
+   "url": "/cockpit",
+   "secs": [
+    "HEUTE IM EINSATZ",
+    "WARNUNGEN & KONFLIKTE",
+    "WOCHEN-ABSCHLUSS · 02.11-08.11.26",
+    "IST-ZEITEN BESTÄTIGEN (1)",
+    "TREND — LETZTE 3 WOCHEN"
+   ],
+   "tabs": []
+  },
+  "monat": {
+   "ok": true,
+   "title": "Monat & Statistik",
+   "h": 1930,
+   "w": 1440,
+   "url": "/monat",
+   "secs": [
+    "MA",
+    "MITARBEITER (3) — STUNDEN",
+    "FN",
+    "FUNKTIONEN",
+    "BST",
+    "TOP BAUSTELLEN",
+    "ST",
+    "STATUS",
+    "MONATSABSCHLUSS — November 2026"
+   ],
+   "tabs": [
+    "Monat",
+    "Gesamt"
+   ]
+  },
+  "finanzen": {
+   "ok": true,
+   "title": "Kosten & Erlöse",
+   "h": 3460,
+   "w": 1440,
+   "url": "/finanzen",
+   "secs": [
+    "ERLÖS JE BAUSTELLE · NOVEMBER 2026"
+   ],
+   "tabs": [
+    "Baustellen",
+    "Überblick",
+    "Zeit & Trend",
+    "Rentabilität",
+    "Bericht",
+    "Stammdaten",
+    "Woche",
+    "Monat"
+   ]
+  },
+  "rentab": {
+   "ok": true,
+   "title": "Rentabilität je Baustelle",
+   "h": 3796,
+   "w": 1440,
+   "url": "/rentab",
+   "secs": [
+    "WIRTSCHAFTS-ALARME (8)",
+    "BAUSTELLEN-PILOTAGE — 🔴 3 · 🟠 0 · ⚪ 10 · 🟢 2",
+    "WIRTSCHAFTS-REGELN",
+    "RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG)",
+    "RENTABILITÄT JE BAUSTELLE",
+    "RENTABILITÄT JE KUNDE"
+   ],
+   "tabs": [
+    "Tag",
+    "Woche",
+    "Monat",
+    "Quartal",
+    "Jahr"
+   ]
+  },
+  "statzuord": {
+   "ok": true,
+   "title": "Kosten-Zuordnung",
+   "h": 3018,
+   "w": 1440,
+   "url": "/statzuord",
+   "secs": [
+    "KOSTEN-INVENTAR (9)",
+    "KOSTEN-ZUORDNUNG — VORSCHLÄGE (45)",
+    "BEREITS ZUGEORDNET (12)"
+   ],
+   "tabs": []
+  },
+  "statkosten": {
+   "ok": true,
+   "title": "Kostenmodell",
+   "h": 1981,
+   "w": 1440,
+   "url": "/statkosten",
+   "secs": [
+    "EIGENE KOSTEN ERFASSEN",
+    "EIGENE KOSTEN (1)",
+    "KOSTEN AUS DEN ABTEILUNGEN (28)"
+   ],
+   "tabs": []
+  },
+  "defizit": {
+   "ok": true,
+   "title": "Wirtschaft",
+   "h": 4293,
+   "w": 1440,
+   "url": "/defizit",
+   "secs": [
+    "€",
+    "ERLÖS JE SCHICHT — RECHNUNGSAUSGANG → SCHICHT, GELDEINGANG → BAUSTELLE"
+   ],
+   "tabs": []
+  },
+  "plan": {
+   "ok": true,
+   "title": "Wochenplan",
+   "h": 5892,
+   "w": 1440,
+   "url": "/plan/kw45-2026",
+   "secs": [],
+   "tabs": []
+  },
+  "quartal": {
+   "ok": true,
+   "title": "Wochen-Übersicht",
+   "h": 1057,
+   "w": 1440,
+   "url": "/quartal",
+   "secs": [],
+   "tabs": []
+  },
+  "bilanz": {
+   "ok": true,
+   "title": "Wochenbilanz",
+   "h": 5468,
+   "w": 1440,
+   "url": "/bilanz/kw45-2026",
+   "secs": [
+    "01",
+    "WOCHENÜBERSICHT",
+    "02",
+    "STUNDEN PRO FUNKTION",
+    "03",
+    "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
+    "04",
+    "AUTO · KRAFTSTOFF",
+    "05",
+    "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
+    "06",
+    "MATERIAL IM EINSATZ",
+    "07",
+    "OHNE LEISTUNGSNACHWEIS (LN)"
+   ],
+   "tabs": []
+  },
+  "postfach": {
+   "ok": true,
+   "title": "Baustellen-Postfach",
+   "h": 4542,
+   "w": 1440,
+   "url": "/postfach",
+   "secs": [
+    "DOKUMENT HINZUFÜGEN",
+    "LEISTUNGSNACHWEISE & RECHNUNG",
+    "KRAFTSTOFF & TANKBELEGE",
+    "MATERIAL",
+    "MATERIAL AKTUELL VOR ORT (QR)",
+    "FOTOS",
+    "EREIGNISSE",
+    "KOMMUNIKATION",
+    "KLÄRUNGEN (LN ↔ EINSATZLEITUNG)",
+    "UNTERKUNFT",
+    "FAHRGEMEINSCHAFTEN",
+    "LOHNSPERREN DIESER BAUSTELLE"
+   ],
+   "tabs": [
+    "✅ Leistungsnachweis",
+    "🧾 Rechnung",
+    "⛽ Tankbeleg",
+    "📷 Foto",
+    "Zu tun",
+    "Nach Zeitraum",
+    "Deckung",
+    "Eingang"
+   ]
+  },
+  "datencenter": {
+   "ok": true,
+   "title": "Datencenter",
+   "h": 2008,
+   "w": 1440,
+   "url": "/datencenter",
+   "secs": [
+    "DATENCENTER (28)",
+    "PRÜFUNG"
+   ],
+   "tabs": []
+  },
+  "ln": {
+   "ok": true,
+   "title": "Leistungsnachweise",
+   "h": 1873,
+   "w": 1440,
+   "url": "/ln/kw45-2026",
+   "secs": [
+    "WOMIT ANFANGEN",
+    "06",
+    "BAUSTELLEN­BOXEN OHNE LN · 02.11-08.11.26"
+   ],
+   "tabs": [
+    "⇄ Ausgabe · Rückgabe 4",
+    "Ohne LN (Zeitraum)4",
+    "Nach Tag",
+    "Präsenz",
+    "Rechnungen4",
+    "Tankbelege2",
+    "LNW-Vorbereitung",
+    "Postfach",
+    "Sakra-Kanal",
+    "Sakra-Qualität",
+    "Dateien",
+    "Verlauf",
+    "LN-Dossier",
+    "Klassisch"
+   ]
+  },
+  "notation": {
+   "ok": true,
+   "title": "Notation & Stellungnahme",
+   "h": 2069,
+   "w": 1440,
+   "url": "/notation",
+   "secs": [
+    "STELLUNGNAHMEN (1 offen)",
+    "NOTEN-ÜBERSICHT (3)"
+   ],
+   "tabs": []
+  },
+  "material": {
+   "ok": true,
+   "title": "Material",
+   "h": 5327,
+   "w": 1440,
+   "url": "/material/kw45-2026",
+   "secs": [
+    "01",
+    "KAISERSLAUTERN HBF",
+    "02",
+    "KARLSRUHE GBF",
+    "03",
+    "HOMBURG (SAAR)",
+    "04",
+    "MANNHEIM RBF",
+    "05",
+    "SPEYER BF",
+    "06",
+    "BF BRUCHSAL",
+    "07",
+    "LUDWIGSHAFEN RBF"
+   ],
+   "tabs": [
+    "Woche (bearbeiten)",
+    "Verlauf",
+    "Bestand & Radar",
+    "Material-Lage mit Verbrauch",
+    "📷 QR-Verfolgung",
+    "📉 Lage & Analyse",
+    "⚖️ Lager-Abgleich"
+   ]
+  },
+  "matverfolgung": {
+   "ok": true,
+   "title": "Material-QR",
+   "h": 3334,
+   "w": 1440,
+   "url": "/matverfolgung",
+   "secs": [
+    "MATERIAL JE BAUSTELLE (6 · 3 mit Material draußen)",
+    "ECHTZEIT-ÜBERSICHT — MATERIAL (47)",
+    "RÜCKGABEN OFFEN (3)"
+   ],
+   "tabs": [
+    "📊 Übersicht",
+    "✅ Prüfung (1)",
+    "🤖 Vorschläge (3)",
+    "📋 Bericht",
+    "🕓 Journal",
+    "📦 Artikel"
+   ]
+  },
+  "fuel": {
+   "ok": true,
+   "title": "Kraftstoff",
+   "h": 2196,
+   "w": 1440,
+   "url": "/fuel/kw45-2026",
+   "secs": [
+    "ANFRAGEN — FREIGABE (3 offen)"
+   ],
+   "tabs": [
+    "Leitstand (Anfragen & Belege)",
+    "Auswertung (Wochen-Tabelle)",
+    "⇄ Ausgabe · Rückgabe",
+    "⛽ Anfragen3",
+    "🧾 Belege & Konten3",
+    "🛠 Zuordnung2",
+    "↩ Rückzahlungen",
+    "📈 Verbrauch",
+    "🧭 Navigation",
+    "Σ Bericht",
+    "⚙ Einstellungen"
+   ]
+  },
+  "wa": {
+   "ok": true,
+   "title": "WhatsApp",
+   "h": 1818,
+   "w": 1440,
+   "url": "/wa/kw45-2026",
+   "secs": [],
+   "tabs": []
+  },
+  "unbest": {
+   "ok": true,
+   "title": "Bestätigungen",
+   "h": 2671,
+   "w": 1440,
+   "url": "/unbest/kw45-2026",
+   "secs": [
+    "Stand der ganzen Woche",
+    "!",
+    "WER HAT NICHT BESTÄTIGT (4)",
+    "ENTSCHIEDEN (0)",
+    "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (2)",
+    "PLANUNGS-FÄLLE (0)"
+   ],
+   "tabs": []
+  },
+  "durchfuehrung": {
+   "ok": true,
+   "title": "Durchführung",
+   "h": 4109,
+   "w": 1440,
+   "url": "/durchfuehrung/kw45-2026",
+   "secs": [
+    "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
+    "KLÄRUNGEN DES LOHNBÜROS (1)",
+    "DURCHFÜHRUNG DER SCHICHTEN",
+    "BEENDETE SCHICHTEN (15)",
+    "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
+   ],
+   "tabs": [
+    "✅ Durchführungs-Board",
+    "🕐 Zeiterfassung"
+   ]
+  },
+  "msgs": {
+   "ok": true,
+   "title": "Mitteilungen",
+   "h": 1669,
+   "w": 1440,
+   "url": "/msgs/kw45-2026",
+   "secs": [
+    "BAUSTELLEN-CHAT",
+    "SCHWARZES BRETT"
+   ],
+   "tabs": []
+  },
+  "antr": {
+   "ok": true,
+   "title": "Anträge",
+   "h": 3371,
+   "w": 1440,
+   "url": "/antr",
+   "secs": [
+    "TELEFONISCH GEMELDET — ABSENZ ERFASSEN",
+    "!",
+    "OFFEN (2)",
+    "·",
+    "IN PRÜFUNG (0)",
+    "·",
+    "RÜCKFRAGE (0)",
+    "·",
+    "GENEHMIGT (1)",
+    "·",
+    "ABGELEHNT (0)",
+    "·",
+    "STORNIERT (0)",
+    "🔄"
+   ],
+   "tabs": []
+  },
+  "abwesenheiten": {
+   "ok": true,
+   "title": "Abwesenheiten",
+   "h": 1733,
+   "w": 1440,
+   "url": "/abwesenheiten",
+   "secs": [
+    "ABWESENHEITEN — WER FEHLT WANN",
+    "🏖",
+    "URLAUB (GENEHMIGT) (1)",
+    "🤒",
+    "KRANK (BESTÄTIGT) (0)",
+    "⛔",
+    "NICHT VERFÜGBAR (SELBST GEMELDET) (0)"
+   ],
+   "tabs": [
+    "👥 Übersicht",
+    "🕐 Zeiterfassung"
+   ]
+  },
+  "todos": {
+   "ok": true,
+   "title": "Meine Aufgaben",
+   "h": 3973,
+   "w": 1440,
+   "url": "/todos",
+   "secs": [
+    "MEINE AUFGABEN — Administrator",
+    "SYSTEM-VORSCHLÄGE (30)",
+    "MEINE ZIELE",
+    "TAGESZIELE HEUTE (0)",
+    "WOCHENZIELE (0)",
+    "BERICHT AN DIE LEITUNG",
+    "☀️",
+    "HEUTE ZU ERLEDIGEN (inkl. überfällig) (0)",
+    "⏳",
+    "MIT FRIST — BIS ZUM ERLEDIGEN (0)",
+    "•",
+    "OHNE FRIST / SONSTIGE (0)"
+   ],
+   "tabs": [
+    "🗒️ Meine Aufgaben",
+    "☀ Mein Arbeitstag",
+    "⏳ Fristen"
+   ]
+  },
+  "unterkunft": {
+   "ok": true,
+   "title": "Unterkunft",
+   "h": 2350,
+   "w": 1440,
+   "url": "/unterkunft",
+   "secs": [],
+   "tabs": [
+    "🧭 Entscheidung",
+    "📊 Übersicht",
+    "🏠 Unterkünfte",
+    "🏗 Baustellen",
+    "📄 Verträge & Zahlungen",
+    "📅 Woche",
+    "📍 Baustellen-Adressen",
+    "🛏 Bedarf"
+   ]
+  },
+  "fahrgemeinschaft": {
+   "ok": true,
+   "title": "Fahrgemeinschaft",
+   "h": 1211,
+   "w": 1440,
+   "url": "/fahrgemeinschaft",
+   "secs": [
+    "VORSCHLÄGE (0)"
+   ],
+   "tabs": [
+    "Vorschläge",
+    "Fahrten",
+    "Nicht optimiert",
+    "Probleme",
+    "Statistik"
+   ]
+  },
+  "fzliste": {
+   "ok": true,
+   "title": "Fahrzeugliste",
+   "h": 1725,
+   "w": 1440,
+   "url": "/fzliste",
+   "secs": [
+    "EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)",
+    "FUHRPARK — FAHRZEUGE (4)"
+   ],
+   "tabs": []
+  },
+  "fzzuord": {
+   "ok": true,
+   "title": "Auto ↔ Mitarbeiter",
+   "h": 2182,
+   "w": 1440,
+   "url": "/fzzuord",
+   "secs": [
+    "FÜHRERSCHEIN-DATENBANK (5/5)",
+    "WELCHES FAHRZEUG",
+    "ZUORDNUNG — AUTO ↔ MITARBEITER (4)"
+   ],
+   "tabs": []
+  },
+  "fzprotokoll": {
+   "ok": true,
+   "title": "Übergabe-Protokolle",
+   "h": 1424,
+   "w": 1440,
+   "url": "/fzprotokoll",
+   "secs": [
+    "ÜBERGABE / RÜCKGABE JE FAHRZEUG (4)"
+   ],
+   "tabs": []
+  },
+  "fzpostfach": {
+   "ok": true,
+   "title": "Fahrzeugpostfach",
+   "h": 1229,
+   "w": 1440,
+   "url": "/fzpostfach",
+   "secs": [
+    "FAHRZEUGPOSTFACH — JE FAHRZEUG (4)"
+   ],
+   "tabs": []
+  },
+  "fzfuehrerschein": {
+   "ok": true,
+   "title": "Führerscheine",
+   "h": 1271,
+   "w": 1440,
+   "url": "/fzfuehrerschein",
+   "secs": [
+    "FÜHRERSCHEIN-DATENBANK (5/5)"
+   ],
+   "tabs": []
+  },
+  "fzadac": {
+   "ok": true,
+   "title": "ADAC",
+   "h": 1345,
+   "w": 1440,
+   "url": "/fzadac",
+   "secs": [
+    "ADAC-SCHUTZ — ÜBERSICHT (0/4)"
+   ],
+   "tabs": []
+  },
+  "fzwartung": {
+   "ok": true,
+   "title": "TÜV & Wartung",
+   "h": 1642,
+   "w": 1440,
+   "url": "/fzwartung",
+   "secs": [
+    "TÜV FÄLLIG / DEMNÄCHST (1)",
+    "ALLE TÜV-TERMINE (4)",
+    "WARTUNGEN & TÜV-EREIGNISSE (3)"
+   ],
+   "tabs": []
+  },
+  "fzereignis": {
+   "ok": true,
+   "title": "Ereignisse",
+   "h": 1405,
+   "w": 1440,
+   "url": "/fzereignis",
+   "secs": [
+    "EREIGNISSE (5)"
+   ],
+   "tabs": []
+  },
+  "fzfahrten": {
+   "ok": true,
+   "title": "Fahrten je Fahrzeug",
+   "h": 2436,
+   "w": 1440,
+   "url": "/fzfahrten",
+   "secs": [
+    "FAHRTEN JE FAHRZEUG",
+    "GG-JS 88 · VW Crafter (Bus) (4)",
+    "GG-JS 152 · MB Sprinter (Bus) (0)",
+    "GG-JS 214 · VW Caddy (7)",
+    "GG-JS 305 · Opel Corsa (4)"
+   ],
+   "tabs": [
+    "Tag",
+    "Woche",
+    "Monat",
+    "Alle"
+   ]
+  },
+  "fzversicherung": {
+   "ok": true,
+   "title": "Versicherung",
+   "h": 1126,
+   "w": 1440,
+   "url": "/fzversicherung",
+   "secs": [
+    "FAHRZEUGVERSICHERUNG (2)"
+   ],
+   "tabs": []
+  },
+  "fzkosten": {
+   "ok": true,
+   "title": "Kfz-Kosten",
+   "h": 1333,
+   "w": 1440,
+   "url": "/fzkosten",
+   "secs": [
+    "KFZ-KOSTEN (7)"
+   ],
+   "tabs": []
+  },
+  "dokumente": {
+   "ok": true,
+   "title": "Dokumente & Befähigungen",
+   "h": 3033,
+   "w": 1440,
+   "url": "/dokumente",
+   "secs": [
+    "WER IST NICHT PLANBAR (1)",
+    "LÄUFT DEMNÄCHST AB (3)",
+    "Nachweise, die vor einer geplanten Schicht ablaufen (1)",
+    "ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN",
+    "DOKUMENTTYPEN — REGISTER (22)",
+    "UNTERLAGENKASTEN — JE MITARBEITER"
+   ],
+   "tabs": []
+  },
+  "schulungen": {
+   "ok": true,
+   "title": "Schulungen",
+   "h": 1207,
+   "w": 1440,
+   "url": "/schulungen",
+   "secs": [
+    "AUSBILDUNG & SCHULUNGEN (4)"
+   ],
+   "tabs": []
+  },
+  "urlaubverw": {
+   "ok": true,
+   "title": "Urlaub",
+   "h": 1439,
+   "w": 1440,
+   "url": "/urlaubverw",
+   "secs": [
+    "URLAUB-VERWALTUNG"
+   ],
+   "tabs": []
+  },
+  "bestaetigungen": {
+   "ok": true,
+   "title": "Bestätigungen",
+   "h": 1022,
+   "w": 1440,
+   "url": "/bestaetigungen",
+   "secs": [
+    "BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT"
+   ],
+   "tabs": []
+  },
+  "kosten": {
+   "ok": true,
+   "title": "Kosten",
+   "h": 2252,
+   "w": 1440,
+   "url": "/kosten",
+   "secs": [
+    "KOSTEN (8)"
+   ],
+   "tabs": []
+  },
+  "psakleidung": {
+   "ok": true,
+   "title": "PSA & Kleidung",
+   "h": 1673,
+   "w": 1440,
+   "url": "/psakleidung",
+   "secs": [
+    "PSA UNTER MINDESTBESTAND (1)",
+    "PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG) (5)",
+    "BESTELLUNGEN (3)"
+   ],
+   "tabs": []
+  },
+  "medizinisch": {
+   "ok": true,
+   "title": "Medizin. Unterlagen",
+   "h": 1272,
+   "w": 1440,
+   "url": "/medizinisch",
+   "secs": [
+    "MEDIZINISCHE UNTERLAGEN (2)",
+    "ZUGRIFFSPROTOKOLL (0)"
+   ],
+   "tabs": []
+  },
+  "lohnauto": {
+   "ok": true,
+   "title": "Lohn (automatisch)",
+   "h": 3164,
+   "w": 1440,
+   "url": "/lohnauto",
+   "secs": [
+    "PRÜFASSISTENT · 2026-11",
+    "€",
+    "LOHN-MONAT — AUTOMATISCH",
+    "AZK-ENTSCHEID · November 2026",
+    "MONATSABSCHLUSS — November 2026"
+   ],
+   "tabs": [
+    "Lohn-Monat",
+    "Mitarbeiter-Verlauf",
+    "Nachweis",
+    "Büro",
+    "Abzüge",
+    "Klärung",
+    "Konditionen",
+    "AZK-Einstellungen"
+   ]
+  },
+  "lohn": {
+   "ok": true,
+   "title": "Lohnabrechnungen",
+   "h": 1157,
+   "w": 1440,
+   "url": "/lohn",
+   "secs": [
+    "LOHNABRECHNUNG HOCHLADEN",
+    "ABGELEGTE ABRECHNUNGEN (0)"
+   ],
+   "tabs": []
+  },
+  "lohnmonat": {
+   "ok": true,
+   "title": "Lohn-Monat",
+   "h": 1999,
+   "w": 1440,
+   "url": "/lohnmonat",
+   "secs": [
+    "€",
+    "LOHN-GRUNDLAGE NOVEMBER 2026 — ALLE MITARBEITER",
+    "LO",
+    "LOHN-FREIGABE (LO) — OFFEN IM NOVEMBER 2026"
+   ],
+   "tabs": [
+    "Alle Mitarbeiter",
+    "Mitarbeiter-Verlauf",
+    "Zuschläge & Feiertage",
+    "🕐 Zeiterfassung"
+   ]
+  },
+  "loehne": {
+   "ok": true,
+   "title": "Stundenlöhne",
+   "h": 2975,
+   "w": 1440,
+   "url": "/loehne",
+   "secs": [
+    "+€",
+    "FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL",
+    "h/M",
+    "VERTRAGSVOLUMEN (STD./MONAT) — JE VERTRAGSART",
+    "h/W",
+    "VERTRAGLICHE WOCHENSTUNDEN — JE MITARBEITER (STUNDENKONTO)"
+   ],
+   "tabs": []
+  },
+  "speicher": {
+   "ok": true,
+   "title": "Speicher",
+   "h": 1240,
+   "w": 1440,
+   "url": "/speicher",
+   "secs": [
+    "SPEICHER-ÜBERSICHT",
+    "WARTUNG · CACHE & UPLOADS"
+   ],
+   "tabs": []
+  },
+  "stamm": {
+   "ok": true,
+   "title": "Stammdaten",
+   "h": 21746,
+   "w": 1440,
+   "url": "/stamm",
+   "secs": [
+    "DEMO-MODUS",
+    "EXCEL · EXPORT / IMPORT · APP-WEITERGABE",
+    "€",
+    "PARAMETER",
+    "JOSAN — SOZIALE MEDIEN",
+    "PAUSENREGEL — FREI WÄHLBAR",
+    "FUNKTIONEN — EIGENE ERGÄNZEN",
+    "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ",
+    "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR",
+    "KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT",
+    "BAUSTELLEN-ADRESSEN",
+    "NACHWEISE — SPERRREGEL FÜR DIE PLANUNG",
+    "VORSCHAU — HORIZONT",
+    "SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
+   ],
+   "tabs": []
+  },
+  "projekte": {
+   "ok": true,
+   "title": "Projekte & Nachträge",
+   "h": 1009,
+   "w": 1440,
+   "url": "/projekte",
+   "secs": [
+    "PROJEKTE & NACHTRÄGE (2)"
+   ],
+   "tabs": []
+  },
+  "qmcockpit": {
+   "ok": true,
+   "title": "QM-Übersicht",
+   "h": 3399,
+   "w": 1440,
+   "url": "/qmcockpit",
+   "secs": [],
+   "tabs": []
+  },
+  "abweichungen": {
+   "ok": true,
+   "title": "Abweichungen & Maßnahmen",
+   "h": 1768,
+   "w": 1440,
+   "url": "/abweichungen",
+   "secs": [],
+   "tabs": []
+  },
+  "auditmappe": {
+   "ok": true,
+   "title": "Audit-Mappe",
+   "h": 3246,
+   "w": 1440,
+   "url": "/auditmappe",
+   "secs": [],
+   "tabs": []
+  },
+  "dokumentation": {
+   "ok": true,
+   "title": "Dokumentation",
+   "h": 1242,
+   "w": 1440,
+   "url": "/dokumentation",
+   "secs": [
+    "DOKUMENTATION DER ABTEILUNG"
+   ],
+   "tabs": []
+  },
+  "verlauf": {
+   "ok": true,
+   "title": "Verlauf (wer hat was getan)",
+   "h": 1601,
+   "w": 1440,
+   "url": "/verlauf",
+   "secs": [
+    "VERLAUF — WER HAT WAS GETAN"
+   ],
+   "tabs": []
+  },
+  "diagnose": {
+   "ok": true,
+   "title": "System-Health",
+   "h": 7744,
+   "w": 1440,
+   "url": "/diagnose",
+   "secs": [
+    "AUTOMATISCHE PRÜFUNGEN",
+    "MASTER-SCHALTER",
+    "System-Health / Diagnose",
+    "🐛",
+    "FEHLER & BUGS",
+    "⚠️",
+    "WARNUNGEN ALLER BEREICHE",
+    "📋",
+    "ZUSAMMENFASSUNG FEHLER-JOURNAL",
+    "👁",
+    "SENTINELLE — KONSTATE",
+    "🗂",
+    "DATEI-INTEGRITÄT",
+    "📬"
+   ],
+   "tabs": []
+  },
+  "konto": {
+   "ok": true,
+   "title": "Mein Konto",
+   "h": 1938,
+   "w": 1440,
+   "url": "/konto",
+   "secs": [
+    "Mein Zugang",
+    "BENACHRICHTIGUNGEN",
+    "ANZEIGE — STANDARD FÜR ALLE",
+    "TEAM & ROLLEN"
+   ],
+   "tabs": []
+  },
+  "showroom": {
+   "ok": true,
+   "title": "Showroom",
+   "h": 1853,
+   "w": 1440,
+   "url": "/showroom",
+   "secs": [
+    "NEUE NACHRICHT",
+    "Angepinnte Mitteilungen",
+    "TEAM-FEED"
+   ],
+   "tabs": [
+    "💬 Team-Feed",
+    "📥 Privat (2)"
+   ]
+  }
+ },
+ "phone": {
+  "lage": {
+   "ok": true,
+   "title": "Lage",
+   "h": 2479,
+   "w": 390,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "assistent": {
+   "ok": true,
+   "title": "Josan-Assistent",
+   "h": 23654,
+   "w": 390,
+   "url": "/assistent",
+   "secs": [],
+   "tabs": []
+  },
+  "entscheidungen": {
+   "ok": true,
+   "title": "Entscheidungen",
+   "h": 1317,
+   "w": 390,
+   "url": "/entscheidungen",
+   "secs": [],
+   "tabs": []
+  },
+  "gfcockpit": {
+   "ok": true,
+   "title": "Zahlen-Cockpit",
+   "h": 6532,
+   "w": 390,
+   "url": "/gfcockpit",
+   "secs": [
+    "ZAHLEN-COCKPIT — GESAMTLAGE",
+    "MORGEN-DIGEST (23)",
+    "DASHBOARDS JE ABTEILUNG",
+    "MITARBEITER-DASHBOARD (5)",
+    "AUFGABE ZUWEISEN"
+   ],
+   "tabs": []
+  },
+  "berichte": {
+   "ok": true,
+   "title": "Berichte",
+   "h": 2545,
+   "w": 390,
+   "url": "/berichte",
+   "secs": [
+    "BERICHTE DER ABTEILUNGEN (4)",
+    "ALLE BERICHTE",
+    "ARCHIV (0)"
+   ],
+   "tabs": []
+  },
+  "koord": {
+   "ok": true,
+   "title": "Koordination",
+   "h": 3299,
+   "w": 390,
+   "url": "/koord",
+   "secs": [
+    "KOORDINATION — LAGE HEUTE",
+    "ESKALATIONEN & RADAR (19)",
+    "BERICHTE DER ABTEILUNGEN (4)",
+    "ARCHIV (0)"
+   ],
+   "tabs": []
+  },
+  "todosall": {
+   "ok": true,
+   "title": "Alle Aufgaben",
+   "h": 2363,
+   "w": 390,
+   "url": "/todosall",
+   "secs": [
+    "ALLE AUFGABEN — ALLE ABTEILUNGEN"
+   ],
+   "tabs": []
+  },
+  "ziele": {
+   "ok": true,
+   "title": "Ziele",
+   "h": 1309,
+   "w": 390,
+   "url": "/ziele",
+   "secs": [
+    "＋",
+    "ZIELE — TAG & WOCHE",
+    "TAGESZIELE HEUTE (1)",
+    "WOCHENZIELE (1)"
+   ],
+   "tabs": []
+  },
+  "ueberwachung": {
+   "ok": true,
+   "title": "Überwachung",
+   "h": 4226,
+   "w": 390,
+   "url": "/ueberwachung",
+   "secs": [
+    "KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet) (7)",
+    "ÜBERWACHUNG — ALLE ABTEILUNGEN (8)",
+    "ÜBERWACHUNG — ZUGEWIESENE AUFGABEN (4)"
+   ],
+   "tabs": []
+  },
+  "cockpit": {
+   "ok": true,
+   "title": "Cockpit",
+   "h": 3195,
+   "w": 390,
+   "url": "/cockpit",
+   "secs": [
+    "HEUTE IM EINSATZ",
+    "WARNUNGEN & KONFLIKTE",
+    "WOCHEN-ABSCHLUSS · 02.11-08.11.26",
+    "IST-ZEITEN BESTÄTIGEN (1)",
+    "TREND — LETZTE 3 WOCHEN"
+   ],
+   "tabs": []
+  },
+  "monat": {
+   "ok": true,
+   "title": "Monat & Statistik",
+   "h": 2742,
+   "w": 390,
+   "url": "/monat",
+   "secs": [
+    "MA",
+    "MITARBEITER (3) — STUNDEN",
+    "FN",
+    "FUNKTIONEN",
+    "BST",
+    "TOP BAUSTELLEN",
+    "ST",
+    "STATUS",
+    "MONATSABSCHLUSS — November 2026"
+   ],
+   "tabs": [
+    "Monat",
+    "Gesamt"
+   ]
+  },
+  "finanzen": {
+   "ok": true,
+   "title": "Kosten & Erlöse",
+   "h": 6250,
+   "w": 390,
+   "url": "/finanzen",
+   "secs": [
+    "ERLÖS JE BAUSTELLE · NOVEMBER 2026"
+   ],
+   "tabs": [
+    "Baustellen",
+    "Überblick",
+    "Zeit & Trend",
+    "Rentabilität",
+    "Bericht",
+    "Stammdaten",
+    "Woche",
+    "Monat"
+   ]
+  },
+  "rentab": {
+   "ok": true,
+   "title": "Rentabilität je Baustelle",
+   "h": 8559,
+   "w": 390,
+   "url": "/rentab",
+   "secs": [
+    "WIRTSCHAFTS-ALARME (8)",
+    "BAUSTELLEN-PILOTAGE — 🔴 3 · 🟠 0 · ⚪ 10 · 🟢 2",
+    "WIRTSCHAFTS-REGELN",
+    "RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG)",
+    "RENTABILITÄT JE BAUSTELLE",
+    "RENTABILITÄT JE KUNDE"
+   ],
+   "tabs": [
+    "Tag",
+    "Woche",
+    "Monat",
+    "Quartal",
+    "Jahr"
+   ]
+  },
+  "statzuord": {
+   "ok": true,
+   "title": "Kosten-Zuordnung",
+   "h": 4323,
+   "w": 390,
+   "url": "/statzuord",
+   "secs": [
+    "KOSTEN-INVENTAR (9)",
+    "KOSTEN-ZUORDNUNG — VORSCHLÄGE (45)",
+    "BEREITS ZUGEORDNET (12)"
+   ],
+   "tabs": []
+  },
+  "statkosten": {
+   "ok": true,
+   "title": "Kostenmodell",
+   "h": 2409,
+   "w": 390,
+   "url": "/statkosten",
+   "secs": [
+    "EIGENE KOSTEN ERFASSEN",
+    "EIGENE KOSTEN (1)",
+    "KOSTEN AUS DEN ABTEILUNGEN (28)"
+   ],
+   "tabs": []
+  },
+  "defizit": {
+   "ok": true,
+   "title": "Wirtschaft",
+   "h": 5583,
+   "w": 390,
+   "url": "/defizit",
+   "secs": [
+    "€",
+    "ERLÖS JE SCHICHT — RECHNUNGSAUSGANG → SCHICHT, GELDEINGANG → BAUSTELLE"
+   ],
+   "tabs": []
+  },
+  "plan": {
+   "ok": true,
+   "title": "Wochenplan",
+   "h": 4610,
+   "w": 390,
+   "url": "/plan/kw45-2026",
+   "secs": [],
+   "tabs": []
+  },
+  "quartal": {
+   "ok": true,
+   "title": "Wochen-Übersicht",
+   "h": 909,
+   "w": 390,
+   "url": "/quartal",
+   "secs": [],
+   "tabs": []
+  },
+  "bilanz": {
+   "ok": true,
+   "title": "Wochenbilanz",
+   "h": 6700,
+   "w": 390,
+   "url": "/bilanz/kw45-2026",
+   "secs": [
+    "01",
+    "WOCHENÜBERSICHT",
+    "02",
+    "STUNDEN PRO FUNKTION",
+    "03",
+    "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
+    "04",
+    "AUTO · KRAFTSTOFF",
+    "05",
+    "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
+    "06",
+    "MATERIAL IM EINSATZ",
+    "07",
+    "OHNE LEISTUNGSNACHWEIS (LN)"
+   ],
+   "tabs": []
+  },
+  "postfach": {
+   "ok": true,
+   "title": "Baustellen-Postfach",
+   "h": 5912,
+   "w": 390,
+   "url": "/postfach",
+   "secs": [
+    "DOKUMENT HINZUFÜGEN",
+    "LEISTUNGSNACHWEISE & RECHNUNG",
+    "KRAFTSTOFF & TANKBELEGE",
+    "MATERIAL",
+    "MATERIAL AKTUELL VOR ORT (QR)",
+    "FOTOS",
+    "EREIGNISSE",
+    "KOMMUNIKATION",
+    "KLÄRUNGEN (LN ↔ EINSATZLEITUNG)",
+    "UNTERKUNFT",
+    "FAHRGEMEINSCHAFTEN",
+    "LOHNSPERREN DIESER BAUSTELLE"
+   ],
+   "tabs": [
+    "✅ Leistungsnachweis",
+    "🧾 Rechnung",
+    "⛽ Tankbeleg",
+    "📷 Foto",
+    "Zu tun",
+    "Nach Zeitraum",
+    "Deckung",
+    "Eingang"
+   ]
+  },
+  "datencenter": {
+   "ok": true,
+   "title": "Datencenter",
+   "h": 17355,
+   "w": 390,
+   "url": "/datencenter",
+   "secs": [
+    "DATENCENTER (28)",
+    "PRÜFUNG"
+   ],
+   "tabs": []
+  },
+  "ln": {
+   "ok": true,
+   "title": "Leistungsnachweise",
+   "h": 2694,
+   "w": 390,
+   "url": "/ln/kw45-2026",
+   "secs": [
+    "WOMIT ANFANGEN",
+    "06",
+    "BAUSTELLEN­BOXEN OHNE LN · 02.11-08.11.26"
+   ],
+   "tabs": [
+    "⇄ Ausgabe · Rückgabe 4",
+    "Ohne LN (Zeitraum)\n4",
+    "Nach Tag",
+    "Präsenz",
+    "Rechnungen4",
+    "Tankbelege2",
+    "LNW-Vorbereitung",
+    "Postfach",
+    "Sakra-Kanal",
+    "Sakra-Qualität",
+    "Dateien",
+    "Verlauf",
+    "LN-Dossier",
+    "Klassisch"
+   ]
+  },
+  "notation": {
+   "ok": true,
+   "title": "Notation & Stellungnahme",
+   "h": 3320,
+   "w": 390,
+   "url": "/notation",
+   "secs": [
+    "STELLUNGNAHMEN (1 offen)",
+    "NOTEN-ÜBERSICHT (3)"
+   ],
+   "tabs": []
+  },
+  "material": {
+   "ok": true,
+   "title": "Material",
+   "h": 6310,
+   "w": 390,
+   "url": "/material/kw45-2026",
+   "secs": [
+    "01",
+    "KAISERSLAUTERN HBF",
+    "02",
+    "KARLSRUHE GBF",
+    "03",
+    "HOMBURG (SAAR)",
+    "04",
+    "MANNHEIM RBF",
+    "05",
+    "SPEYER BF",
+    "06",
+    "BF BRUCHSAL",
+    "07",
+    "LUDWIGSHAFEN RBF"
+   ],
+   "tabs": [
+    "Woche (bearbeiten)",
+    "Verlauf",
+    "Bestand & Radar",
+    "Material-Lage mit Verbrauch",
+    "📷 QR-Verfolgung",
+    "📉 Lage & Analyse",
+    "⚖️ Lager-Abgleich"
+   ]
+  },
+  "matverfolgung": {
+   "ok": true,
+   "title": "Material-QR",
+   "h": 18360,
+   "w": 390,
+   "url": "/matverfolgung",
+   "secs": [
+    "MATERIAL JE BAUSTELLE (6 · 3 mit Material draußen)",
+    "ECHTZEIT-ÜBERSICHT — MATERIAL (47)",
+    "RÜCKGABEN OFFEN (3)"
+   ],
+   "tabs": [
+    "📊 Übersicht",
+    "✅ Prüfung (1)",
+    "🤖 Vorschläge (3)",
+    "📋 Bericht",
+    "🕓 Journal",
+    "📦 Artikel"
+   ]
+  },
+  "fuel": {
+   "ok": true,
+   "title": "Kraftstoff",
+   "h": 2722,
+   "w": 390,
+   "url": "/fuel/kw45-2026",
+   "secs": [
+    "ANFRAGEN — FREIGABE (3 offen)"
+   ],
+   "tabs": [
+    "Leitstand (Anfragen & Belege)",
+    "Auswertung (Wochen-Tabelle)",
+    "⇄ Ausgabe · Rückgabe",
+    "⛽ Anfragen\n3",
+    "🧾 Belege & Konten3",
+    "🛠 Zuordnung2",
+    "↩ Rückzahlungen",
+    "📈 Verbrauch",
+    "🧭 Navigation",
+    "Σ Bericht",
+    "⚙ Einstellungen"
+   ]
+  },
+  "wa": {
+   "ok": true,
+   "title": "WhatsApp",
+   "h": 2398,
+   "w": 390,
+   "url": "/wa/kw45-2026",
+   "secs": [],
+   "tabs": []
+  },
+  "unbest": {
+   "ok": true,
+   "title": "Bestätigungen",
+   "h": 3190,
+   "w": 390,
+   "url": "/unbest/kw45-2026",
+   "secs": [
+    "Stand der ganzen Woche",
+    "!",
+    "WER HAT NICHT BESTÄTIGT (4)",
+    "ENTSCHIEDEN (0)",
+    "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (2)",
+    "PLANUNGS-FÄLLE (0)"
+   ],
+   "tabs": []
+  },
+  "durchfuehrung": {
+   "ok": true,
+   "title": "Durchführung",
+   "h": 6395,
+   "w": 390,
+   "url": "/durchfuehrung/kw45-2026",
+   "secs": [
+    "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
+    "KLÄRUNGEN DES LOHNBÜROS (1)",
+    "DURCHFÜHRUNG DER SCHICHTEN",
+    "BEENDETE SCHICHTEN (15)",
+    "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
+   ],
+   "tabs": [
+    "✅ Durchführungs-Board",
+    "🕐 Zeiterfassung"
+   ]
+  },
+  "msgs": {
+   "ok": true,
+   "title": "Mitteilungen",
+   "h": 1925,
+   "w": 390,
+   "url": "/msgs/kw45-2026",
+   "secs": [
+    "BAUSTELLEN-CHAT",
+    "SCHWARZES BRETT"
+   ],
+   "tabs": []
+  },
+  "antr": {
+   "ok": true,
+   "title": "Anträge",
+   "h": 4554,
+   "w": 390,
+   "url": "/antr",
+   "secs": [
+    "TELEFONISCH GEMELDET — ABSENZ ERFASSEN",
+    "!",
+    "OFFEN (2)",
+    "·",
+    "IN PRÜFUNG (0)",
+    "·",
+    "RÜCKFRAGE (0)",
+    "·",
+    "GENEHMIGT (1)",
+    "·",
+    "ABGELEHNT (0)",
+    "·",
+    "STORNIERT (0)",
+    "🔄"
+   ],
+   "tabs": []
+  },
+  "abwesenheiten": {
+   "ok": true,
+   "title": "Abwesenheiten",
+   "h": 1882,
+   "w": 390,
+   "url": "/abwesenheiten",
+   "secs": [
+    "ABWESENHEITEN — WER FEHLT WANN",
+    "🏖",
+    "URLAUB (GENEHMIGT) (1)",
+    "🤒",
+    "KRANK (BESTÄTIGT) (0)",
+    "⛔",
+    "NICHT VERFÜGBAR (SELBST GEMELDET) (0)"
+   ],
+   "tabs": [
+    "👥 Übersicht",
+    "🕐 Zeiterfassung"
+   ]
+  },
+  "todos": {
+   "ok": true,
+   "title": "Meine Aufgaben",
+   "h": 4224,
+   "w": 390,
+   "url": "/todos",
+   "secs": [
+    "MEINE AUFGABEN — Administrator",
+    "SYSTEM-VORSCHLÄGE (30)",
+    "MEINE ZIELE",
+    "TAGESZIELE HEUTE (0)",
+    "WOCHENZIELE (0)",
+    "BERICHT AN DIE LEITUNG",
+    "☀️",
+    "HEUTE ZU ERLEDIGEN (inkl. überfällig) (0)",
+    "⏳",
+    "MIT FRIST — BIS ZUM ERLEDIGEN (0)",
+    "•",
+    "OHNE FRIST / SONSTIGE (0)"
+   ],
+   "tabs": [
+    "🗒️ Meine Aufgaben",
+    "☀ Mein Arbeitstag",
+    "⏳ Fristen"
+   ]
+  },
+  "unterkunft": {
+   "ok": true,
+   "title": "Unterkunft",
+   "h": 3373,
+   "w": 390,
+   "url": "/unterkunft",
+   "secs": [],
+   "tabs": [
+    "🧭 Entscheidung",
+    "📊 Übersicht",
+    "🏠 Unterkünfte",
+    "🏗 Baustellen",
+    "📄 Verträge & Zahlungen",
+    "📅 Woche",
+    "📍 Baustellen-Adressen",
+    "🛏 Bedarf"
+   ]
+  },
+  "fahrgemeinschaft": {
+   "ok": true,
+   "title": "Fahrgemeinschaft",
+   "h": 1752,
+   "w": 390,
+   "url": "/fahrgemeinschaft",
+   "secs": [
+    "VORSCHLÄGE (0)"
+   ],
+   "tabs": [
+    "Vorschläge",
+    "Fahrten",
+    "Nicht optimiert",
+    "Probleme",
+    "Statistik"
+   ]
+  },
+  "fzliste": {
+   "ok": true,
+   "title": "Fahrzeugliste",
+   "h": 1614,
+   "w": 390,
+   "url": "/fzliste",
+   "secs": [
+    "EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)",
+    "FUHRPARK — FAHRZEUGE (4)"
+   ],
+   "tabs": []
+  },
+  "fzzuord": {
+   "ok": true,
+   "title": "Auto ↔ Mitarbeiter",
+   "h": 3749,
+   "w": 390,
+   "url": "/fzzuord",
+   "secs": [
+    "FÜHRERSCHEIN-DATENBANK (5/5)",
+    "WELCHES FAHRZEUG",
+    "ZUORDNUNG — AUTO ↔ MITARBEITER (4)"
+   ],
+   "tabs": []
+  },
+  "fzprotokoll": {
+   "ok": true,
+   "title": "Übergabe-Protokolle",
+   "h": 1233,
+   "w": 390,
+   "url": "/fzprotokoll",
+   "secs": [
+    "ÜBERGABE / RÜCKGABE JE FAHRZEUG (4)"
+   ],
+   "tabs": []
+  },
+  "fzpostfach": {
+   "ok": true,
+   "title": "Fahrzeugpostfach",
+   "h": 1213,
+   "w": 390,
+   "url": "/fzpostfach",
+   "secs": [
+    "FAHRZEUGPOSTFACH — JE FAHRZEUG (4)"
+   ],
+   "tabs": []
+  },
+  "fzfuehrerschein": {
+   "ok": true,
+   "title": "Führerscheine",
+   "h": 2711,
+   "w": 390,
+   "url": "/fzfuehrerschein",
+   "secs": [
+    "FÜHRERSCHEIN-DATENBANK (5/5)"
+   ],
+   "tabs": []
+  },
+  "fzadac": {
+   "ok": true,
+   "title": "ADAC",
+   "h": 1203,
+   "w": 390,
+   "url": "/fzadac",
+   "secs": [
+    "ADAC-SCHUTZ — ÜBERSICHT (0/4)"
+   ],
+   "tabs": []
+  },
+  "fzwartung": {
+   "ok": true,
+   "title": "TÜV & Wartung",
+   "h": 1995,
+   "w": 390,
+   "url": "/fzwartung",
+   "secs": [
+    "TÜV FÄLLIG / DEMNÄCHST (1)",
+    "ALLE TÜV-TERMINE (4)",
+    "WARTUNGEN & TÜV-EREIGNISSE (3)"
+   ],
+   "tabs": []
+  },
+  "fzereignis": {
+   "ok": true,
+   "title": "Ereignisse",
+   "h": 1291,
+   "w": 390,
+   "url": "/fzereignis",
+   "secs": [
+    "EREIGNISSE (5)"
+   ],
+   "tabs": []
+  },
+  "fzfahrten": {
+   "ok": true,
+   "title": "Fahrten je Fahrzeug",
+   "h": 5043,
+   "w": 390,
+   "url": "/fzfahrten",
+   "secs": [
+    "FAHRTEN JE FAHRZEUG",
+    "GG-JS 88 · VW Crafter (Bus) (4)",
+    "GG-JS 152 · MB Sprinter (Bus) (0)",
+    "GG-JS 214 · VW Caddy (7)",
+    "GG-JS 305 · Opel Corsa (4)"
+   ],
+   "tabs": [
+    "Tag",
+    "Woche",
+    "Monat",
+    "Alle"
+   ]
+  },
+  "fzversicherung": {
+   "ok": true,
+   "title": "Versicherung",
+   "h": 1646,
+   "w": 390,
+   "url": "/fzversicherung",
+   "secs": [
+    "FAHRZEUGVERSICHERUNG (2)"
+   ],
+   "tabs": []
+  },
+  "fzkosten": {
+   "ok": true,
+   "title": "Kfz-Kosten",
+   "h": 3724,
+   "w": 390,
+   "url": "/fzkosten",
+   "secs": [
+    "KFZ-KOSTEN (7)"
+   ],
+   "tabs": []
+  },
+  "dokumente": {
+   "ok": true,
+   "title": "Dokumente & Befähigungen",
+   "h": 9878,
+   "w": 390,
+   "url": "/dokumente",
+   "secs": [
+    "WER IST NICHT PLANBAR (1)",
+    "LÄUFT DEMNÄCHST AB (3)",
+    "Nachweise, die vor einer geplanten Schicht ablaufen (1)",
+    "ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN",
+    "DOKUMENTTYPEN — REGISTER (22)",
+    "UNTERLAGENKASTEN — JE MITARBEITER"
+   ],
+   "tabs": []
+  },
+  "schulungen": {
+   "ok": true,
+   "title": "Schulungen",
+   "h": 2156,
+   "w": 390,
+   "url": "/schulungen",
+   "secs": [
+    "AUSBILDUNG & SCHULUNGEN (4)"
+   ],
+   "tabs": []
+  },
+  "urlaubverw": {
+   "ok": true,
+   "title": "Urlaub",
+   "h": 2561,
+   "w": 390,
+   "url": "/urlaubverw",
+   "secs": [
+    "URLAUB-VERWALTUNG"
+   ],
+   "tabs": []
+  },
+  "bestaetigungen": {
+   "ok": true,
+   "title": "Bestätigungen",
+   "h": 890,
+   "w": 390,
+   "url": "/bestaetigungen",
+   "secs": [
+    "BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT"
+   ],
+   "tabs": []
+  },
+  "kosten": {
+   "ok": true,
+   "title": "Kosten",
+   "h": 4322,
+   "w": 390,
+   "url": "/kosten",
+   "secs": [
+    "KOSTEN (8)"
+   ],
+   "tabs": []
+  },
+  "psakleidung": {
+   "ok": true,
+   "title": "PSA & Kleidung",
+   "h": 3087,
+   "w": 390,
+   "url": "/psakleidung",
+   "secs": [
+    "PSA UNTER MINDESTBESTAND (1)",
+    "PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG) (5)",
+    "BESTELLUNGEN (3)"
+   ],
+   "tabs": []
+  },
+  "medizinisch": {
+   "ok": true,
+   "title": "Medizin. Unterlagen",
+   "h": 1262,
+   "w": 390,
+   "url": "/medizinisch",
+   "secs": [
+    "MEDIZINISCHE UNTERLAGEN (2)",
+    "ZUGRIFFSPROTOKOLL (0)"
+   ],
+   "tabs": []
+  },
+  "lohnauto": {
+   "ok": true,
+   "title": "Lohn (automatisch)",
+   "h": 4396,
+   "w": 390,
+   "url": "/lohnauto",
+   "secs": [
+    "PRÜFASSISTENT · 2026-11",
+    "€",
+    "LOHN-MONAT — AUTOMATISCH",
+    "AZK-ENTSCHEID · November 2026",
+    "MONATSABSCHLUSS — November 2026"
+   ],
+   "tabs": [
+    "Lohn-Monat",
+    "Mitarbeiter-Verlauf",
+    "Nachweis",
+    "Büro",
+    "Abzüge",
+    "Klärung",
+    "Konditionen",
+    "AZK-Einstellungen"
+   ]
+  },
+  "lohn": {
+   "ok": true,
+   "title": "Lohnabrechnungen",
+   "h": 1280,
+   "w": 390,
+   "url": "/lohn",
+   "secs": [
+    "LOHNABRECHNUNG HOCHLADEN",
+    "ABGELEGTE ABRECHNUNGEN (0)"
+   ],
+   "tabs": []
+  },
+  "lohnmonat": {
+   "ok": true,
+   "title": "Lohn-Monat",
+   "h": 2385,
+   "w": 390,
+   "url": "/lohnmonat",
+   "secs": [
+    "€",
+    "LOHN-GRUNDLAGE NOVEMBER 2026 — ALLE MITARBEITER",
+    "LO",
+    "LOHN-FREIGABE (LO) — OFFEN IM NOVEMBER 2026"
+   ],
+   "tabs": [
+    "Alle Mitarbeiter",
+    "Mitarbeiter-Verlauf",
+    "Zuschläge & Feiertage",
+    "🕐 Zeiterfassung"
+   ]
+  },
+  "loehne": {
+   "ok": true,
+   "title": "Stundenlöhne",
+   "h": 4078,
+   "w": 390,
+   "url": "/loehne",
+   "secs": [
+    "+€",
+    "FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL",
+    "h/M",
+    "VERTRAGSVOLUMEN (STD./MONAT) — JE VERTRAGSART",
+    "h/W",
+    "VERTRAGLICHE WOCHENSTUNDEN — JE MITARBEITER (STUNDENKONTO)"
+   ],
+   "tabs": []
+  },
+  "speicher": {
+   "ok": true,
+   "title": "Speicher",
+   "h": 1475,
+   "w": 390,
+   "url": "/speicher",
+   "secs": [
+    "SPEICHER-ÜBERSICHT",
+    "WARTUNG · CACHE & UPLOADS"
+   ],
+   "tabs": []
+  },
+  "stamm": {
+   "ok": true,
+   "title": "Stammdaten",
+   "h": 40938,
+   "w": 390,
+   "url": "/stamm",
+   "secs": [
+    "DEMO-MODUS",
+    "EXCEL · EXPORT / IMPORT · APP-WEITERGABE",
+    "€",
+    "PARAMETER",
+    "JOSAN — SOZIALE MEDIEN",
+    "PAUSENREGEL — FREI WÄHLBAR",
+    "FUNKTIONEN — EIGENE ERGÄNZEN",
+    "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ",
+    "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR",
+    "KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT",
+    "BAUSTELLEN-ADRESSEN",
+    "NACHWEISE — SPERRREGEL FÜR DIE PLANUNG",
+    "VORSCHAU — HORIZONT",
+    "SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
+   ],
+   "tabs": []
+  },
+  "projekte": {
+   "ok": true,
+   "title": "Projekte & Nachträge",
+   "h": 1434,
+   "w": 390,
+   "url": "/projekte",
+   "secs": [
+    "PROJEKTE & NACHTRÄGE (2)"
+   ],
+   "tabs": []
+  },
+  "qmcockpit": {
+   "ok": true,
+   "title": "QM-Übersicht",
+   "h": 6441,
+   "w": 390,
+   "url": "/qmcockpit",
+   "secs": [],
+   "tabs": []
+  },
+  "abweichungen": {
+   "ok": true,
+   "title": "Abweichungen & Maßnahmen",
+   "h": 3503,
+   "w": 390,
+   "url": "/abweichungen",
+   "secs": [],
+   "tabs": []
+  },
+  "auditmappe": {
+   "ok": true,
+   "title": "Audit-Mappe",
+   "h": 4959,
+   "w": 390,
+   "url": "/auditmappe",
+   "secs": [],
+   "tabs": []
+  },
+  "dokumentation": {
+   "ok": true,
+   "title": "Dokumentation",
+   "h": 2011,
+   "w": 390,
+   "url": "/dokumentation",
+   "secs": [
+    "DOKUMENTATION DER ABTEILUNG"
+   ],
+   "tabs": []
+  },
+  "verlauf": {
+   "ok": true,
+   "title": "Verlauf (wer hat was getan)",
+   "h": 2003,
+   "w": 390,
+   "url": "/verlauf",
+   "secs": [
+    "VERLAUF — WER HAT WAS GETAN"
+   ],
+   "tabs": []
+  },
+  "diagnose": {
+   "ok": true,
+   "title": "System-Health",
+   "h": 10753,
+   "w": 390,
+   "url": "/diagnose",
+   "secs": [
+    "AUTOMATISCHE PRÜFUNGEN",
+    "MASTER-SCHALTER",
+    "System-Health / Diagnose",
+    "🐛",
+    "FEHLER & BUGS",
+    "⚠️",
+    "WARNUNGEN ALLER BEREICHE",
+    "📋",
+    "ZUSAMMENFASSUNG FEHLER-JOURNAL",
+    "👁",
+    "SENTINELLE — KONSTATE",
+    "🗂",
+    "DATEI-INTEGRITÄT",
+    "📬"
+   ],
+   "tabs": []
+  },
+  "konto": {
+   "ok": true,
+   "title": "Mein Konto",
+   "h": 2573,
+   "w": 390,
+   "url": "/konto",
+   "secs": [
+    "Mein Zugang",
+    "BENACHRICHTIGUNGEN",
+    "ANZEIGE — STANDARD FÜR ALLE",
+    "TEAM & ROLLEN"
+   ],
+   "tabs": []
+  },
+  "showroom": {
+   "ok": true,
+   "title": "Showroom",
+   "h": 2086,
+   "w": 390,
+   "url": "/showroom",
+   "secs": [
+    "NEUE NACHRICHT",
+    "Angepinnte Mitteilungen",
+    "TEAM-FEED"
+   ],
+   "tabs": [
+    "💬 Team-Feed",
+    "📥 Privat (2)"
+   ]
+  }
+ },
+ "profile": {
+  "master": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "chefin": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "teamleiter": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "einsatzleiter": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "unterkunft": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "fahrgemeinschaft": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "lohn": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "verwaltung": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "lnb": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "statistiker": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "projektmanager": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "kraftstoff": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "fuhrpark": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "material": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  },
+  "qm": {
+   "title": "Lage",
+   "h": 1673,
+   "w": 1440,
+   "url": "/lage",
+   "secs": [],
+   "tabs": []
+  }
+ },
+ "profileNav": {
+  "master": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "chefin": [
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "teamleiter": [
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "einsatzleiter": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "unterkunft": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "fahrgemeinschaft": [
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 1",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "lohn": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "verwaltung": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 1",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 4",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "lnb": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "statistiker": [
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement 2",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "projektmanager": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement 2",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "kraftstoff": [
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "fuhrpark": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "material": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement 2",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ],
+  "qm": [
+   "lage|Assistenz",
+   "koord|Koordination",
+   "rentab|Controlling",
+   "plan|Disposition 20",
+   "ln|Leistungsnachweise 8",
+   "material|Material 3",
+   "fuel|Kraftstoff 4",
+   "msgs|Kommunikation 12",
+   "unterkunft|Unterkunft 3",
+   "fahrgemeinschaft|Fahrgemeinschaften",
+   "fzliste|Fuhrpark 1",
+   "dokumente|Personal 2",
+   "lohnauto|Lohn & Gehalt",
+   "stamm|Verwaltung & System 4",
+   "projekte|Projekte",
+   "qmcockpit|Qualitätsmanagement",
+   "dokumentation|Protokoll & Archiv",
+   "konto|Mein Konto"
+  ]
+ },
+ "ma": {
+  "ma-heute": {
+   "h": 3447,
+   "w": 390
+  },
+  "ma-plan": {
+   "h": 2633,
+   "w": 390
+  },
+  "ma-stunden": {
+   "h": 1656,
+   "w": 390
+  },
+  "ma-chat": {
+   "h": 2210,
+   "w": 390
+  },
+  "ma-material": {
+   "h": 1355,
+   "w": 390
+  },
+  "ma-antr": {
+   "h": 961,
+   "w": 390
+  },
+  "ma-profil": {
+   "h": 5617,
+   "w": 390
+  },
+  "mad-heute": {
+   "h": 2349,
+   "w": 1440
+  },
+  "mad-plan": {
+   "h": 1839,
+   "w": 1440
+  },
+  "mad-stunden": {
+   "h": 1415,
+   "w": 1440
+  },
+  "mad-chat": {
+   "h": 1653,
+   "w": 1440
+  },
+  "mad-material": {
+   "h": 1268,
+   "w": 1440
+  },
+  "mad-antr": {
+   "h": 1009,
+   "w": 1440
+  },
+  "mad-profil": {
+   "h": 4480,
+   "w": 1440
+  }
+ }
+}
