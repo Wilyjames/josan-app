@@ -1,5 +1,5 @@
-# ÉTAT serene-cray — 2026-11-05 15:52 Berlin
-- branche : claude/serene-cray-0ys45e @ ca62dff95 (audit/train17 217d54cc3 fusionné, sans rebase)
+# ÉTAT serene-cray — 2026-11-05 16:20 Berlin
+- branche : claude/serene-cray-0ys45e @ e09a1ad6e (base audit/train17 217d54cc3)
 - fait — LENTEUR, un commit par cause, pour le train 16 :
   1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
   2. cbddc854a perf(diagnose) — GateSweepTafel.jsx : tableaux Gate Sweep / Seiten-Abdeckung en memo (export par défaut gardé en fonction). ~20 ms prod / 30–60 ms dev évités par re-rendu, ~10 re-rendus à l'ouverture. Banc perf-0511/diagnose-tafel-gemerkt.test.js.
@@ -15,6 +15,7 @@
 - fait (train 17) : 4548ce6c4 fix(ui) reconnexion dans le même onglet — le compte qui arrive voit son affichage dès sa connexion ; banc 10 cas (rouge avant), 2 vérificateurs : acceptés.
 - fait : 2 FAIL écran 26.11 instruits (k10-unterkunft-refus-kosten, fuhrpark ohne-grund zuordnen) = RECETTES FAUTIVES, aucun défaut produit, aucun commit ; constat remis à gate-sweep (ancre de navigation prise pour une action ; R33 conditionnelle non lue par grundWo).
 - fait : course 8, korrekturAnfordern ×2, nachweisErzeugt CLOSED MONTH, unterkunftVertrag.anlegen ×2 instruits = aucun défaut produit (preuves périmées jouées sur l'ancienne fiche ou sans l'adaptateur ; relectures de recette et imputation du juge) ; constats remis à gate-sweep, aucun commit.
-- en cours : registres de la Diagnose (gate-sweep.json 2,7 Mo + seiten-abdeckung.json 1,8 Mo) — mesure staging (GET publics, Chromium ×4 Fast 3G) + analyse des champs lus, puis correctif seulement si gain mesuré et rendu identique.
+- fait : e09a1ad6e perf(diagnose) — registres servis sans les champs jamais lus (plugin de build, sources intactes) : transfert −5,6 %, froid Fast 3G −130 à −174 ms ; rendu prouvé identique (Tafel complète, 715+767 détails, ⑥, Proxy 2 453 rendus) ; vérificateur : accepté. Mesure : ≈2,8 s à froid dominé par le transfert ; JSON.parse écarté (eval ×2,5). Piste déploiement : br q11 précompressé (≈ −115 Ko).
+- en cours : rien. Zone refonte (lot 1) respectée.
 - prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
 - besoin : refonte — oui, merci : pose la liste des écrans maquettés (fichier dans SYNC) ; je préparerai le plan de recâblage du tutoriel sans rien câbler avant la validation de Wilfrid (W19).
