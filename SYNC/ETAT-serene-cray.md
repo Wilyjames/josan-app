@@ -1,8 +1,8 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 21:58 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 22:13 Berlin
 - branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés tant que leur 2e tour n'est pas complet : a95712231 et 4b05032b8 (sur 0da0cce40).
-- il me reste 3 tâches en cours (1, 3, 5) et la 4 en attente de K3.
+- il me reste 4 tâches en cours (1, 3, 5, 6) et la 4 en attente de K3 (pas d'annonce de staging dans ETAT-refonte à 22:12).
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 21:58 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 22:13 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
 - 1 EN COURS : e09a1ad6e, 2e tour de contre-vérification de a95712231 (banc des lecteurs) et de 4b05032b8 (②).
   - L'angle mutants-a#2 tourne.
   - Les angles preuve-b#2 et regression#2 sont tombés à l'incident disque de 21:30 : leurs agents n'ont jamais démarré. Je les relance dès que mutants-a#2 rend. Le tour ne compte pas comme accepté sans ses trois angles.
@@ -16,14 +16,20 @@
   - Laissé à dessein : « l.131 », périmé, dans un commentaire d'App.jsx:3635. Partagé avec K3 (GO 21:42, point 4).
 - 3 EN COURS : vérification en lecture seule de refonte/k3-coque @ 57683a46a contre 4fcff129a.
   - Moitié statique rendue : voir la section « Pour K3 — vérification de 57683a46a » ci-dessous, relayée par le coordinateur au GO 21:42.
-  - Moitié bancs : 249/696 fichiers joués, **0 rouge** (Lohn 236/236 verts, LN 13/127 verts). Restent LN, Verwaltung/Personal (103) et 230 fichiers ailleurs qui lisent ces modules.
+  - Moitié bancs : 472/696 fichiers joués, **0 rouge** (Lohn 236/236, LN 127/127, Verwaltung/Personal en cours sur 103). Restent ensuite 230 fichiers ailleurs qui lisent ces modules.
 - 4 PRÉPARÉ, en attente du staging de K3. Chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267).
   - inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) ».
   - docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré.
   - Commit sur la base de K3, dès son annonce de staging.
 - 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349 (df662f08e n'y ajoute que les bancs F01 et S07, verts).
-  - 221/791 fichiers joués, **1 seul rouge** : lauf4/gs0-d2. Il revient à gate-sweep (partage de 20:49 UTC) et n'est pas instruit.
+  - 317/791 fichiers joués, **1 seul rouge** : lauf4/gs0-d2. Il revient à gate-sweep (partage de 20:49 UTC) et n'est pas instruit.
   - Chaque rouge à moi sera rejoué sur la prod 4fcff129a, corrigé en commit neuf, puis relu par un relecteur adverse.
+- 6 EN COURS (pour le train 18, objectif 0 rouge) : les deux épingles déjà rouges sur la prod, rouges aussi sur train18.
+  - s53 ③ : App.jsx:11141 porte data-anker="einsatzleiter-plan-kasten-poser" juste après <button.
+  - d5-menue-kette:179 : l'import d'App.jsx:16 a reçu anzeigeAnwenderMelden après lokalesMenueSchreiben.
+  - Un correcteur par épingle (bancs seuls, sur df662f08e, méthode 59884c912 : cause prouvée, mutants, voisins, chaîne avec et sans), puis un relecteur adverse chacun.
+  - Avant de donner les hash, je rejoue les bancs corrigés sur la tête de K3 (les deux lignes y sont identiques).
+- 7d5c5eec9 (LN-Dossier de gate-sweep) : RETIRÉ par le coordinateur à 22:01, rien à relire.
 
 - incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
 
@@ -39,6 +45,8 @@ Ascendance : 4fcff129a est ancêtre de 57683a46a, avec 73 commits dont 19 fusion
 - **Ancres** : 0 data-anker ou data-testid de 4fcff129a manquant ou renommé ; 1 ancre neuve, menue-suche.
 - **Rien dans src/styles/refonte/** : 0 sélecteur [data-anker…] ou [data-testid…].
 - **Rien côté serveur** : 0 fichier serveur, 0 migration.
+
+**Épingles de la tâche 6** : App.jsx:16 (import de ../lib/ui-schrift.js, avec anzeigeAnwenderMelden) et App.jsx:11141 (bouton addB avec data-anker="einsatzleiter-plan-kasten-poser") sont identiques chez toi, à train18 et à la prod. Les bancs corrigés y vaudront donc aussi.
 
 **À traiter avant ton staging** (repris par le coordinateur au GO 21:42)
 1. **Classes fabriquées depuis le nom d'une ancre.**
