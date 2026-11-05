@@ -1285,7 +1285,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // (Wortlaut 25.07, §34) : libérer, ou écarter avec un motif.
       tankbelegZuordnungFreigeben, tankbelegZuordnungVerwerfen,
       verlauf: verlaufQ.data || [],
-      laedt: verlaufQ.isLoading,
+      laedt: verlaufQ.isLoading, zaehlerLaedt: !!dokQ.isLoading,   // AUD-D08-410 (05.11.2026) : les compteurs (bilanz, boxBilanz) attendent la Dokumentenablage — sans elle un LN dérivé du plan compte « ohne LN » (9 → 5 au premier rendu)
       akzeptieren, akzeptanzZurueck, entkoppeln, ablehnen, neuZuordnen, alsErhalten, reSetzen,
       sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen,
       // Rechnung
