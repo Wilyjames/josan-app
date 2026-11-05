@@ -15901,7 +15901,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "la porte n'a pas de garde de répétition : deux clics donnent deux crans (stufe 2 puis 3) et deux lignes tankbeleg_erinnert, mais une seule cloche au Mitarbeiter (id fixe beleg-fehlt:{belegId}, remplacée)"
+     "gelesen": "garde de répétition (05.11.2026, revue du coordinateur) : le double clic porte la MÊME clef d'envoi (l'écran Leitstand en frappe une par relance) ; le second appel rend le cran posé (schon: true) sans écrire ; un seul cran (stufe 2), une seule ligne tankbeleg_erinnert, une seule cloche au Mitarbeiter (id fixe beleg-fehlt:{belegId})"
     },
     {
      "porte": "kraftstoffRepository.erinnern",
@@ -15910,8 +15910,8 @@
      "zeile": "src/modules/kraftstoff/repository.js:2298",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "pas idempotente : chaque appel monte erinnerungsStufe d'un cran ; la cloche a un id déterministe (beleg-fehlt:{belegId}), remplacée et non doublée ; dès que le Beleg est déposé, la porte refuse « Beleg liegt bereits vor »",
-     "quelle": "src/modules/kraftstoff/repository.js:2232"
+     "gelesen": "idempotente par la clef d'envoi seule : la même demande rejouée (même clientRequestId, gardée en courte liste bornée sur le Beleg) rend le cran posé sans le remonter, même le lendemain ou après une autre relance (A, B, A rejoué : deux crans) ; une relance RÉELLE, même le même jour, porte une clef neuve et monte d'un cran ; la cloche a un id déterministe (beleg-fehlt:{belegId}), remplacée et non doublée ; dès que le Beleg est déposé, la porte refuse « Beleg liegt bereits vor »",
+     "quelle": "src/modules/kraftstoff/repository.js:2326"
     },
     {
      "porte": "kraftstoffRepository.erinnern",
@@ -15921,7 +15921,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_erinnert",
-     "quelle": "src/modules/kraftstoff/repository.js:2160"
+     "quelle": "src/modules/kraftstoff/repository.js:2340"
     },
     {
      "porte": "kraftstoffRepository.erinnern",
@@ -15950,7 +15950,7 @@
      "grund": "R3",
      "bedeutung": "Das Tor folgt einem Ereignis (Abgleich, Erinnerung, Migration, Prüfung) oder stellt einen Fakt fest, der das Haus verlassen hat (@feststellung: geöffnet, heruntergeladen, geteilt, exportiert, versendet): es schafft nichts, was zurückzunehmen wäre",
      "ergebnis": "ok",
-     "erwartung": "R2 : la relance ne prend aucune valeur, chaque appel monte erinnerungsStufe d'un cran (2 puis 3) et refait sonner la même cloche ; l'écran relit « 1× erinnert » puis « 2× erinnert », la porte ne rend pas le cran d'avant"
+     "erwartung": "R2 : la relance ne prend aucune valeur, chaque relance réelle monte erinnerungsStufe d'un cran (2 le 26.11, 3 à la relance réelle suivante, le jour même ou un autre) et refait sonner la même cloche ; l'écran relit « 1× erinnert » puis « 2× erinnert », la porte ne rend pas le cran d'avant"
     }
    ],
    "deckt": [
@@ -16097,7 +16097,7 @@
      },
      {
       "was": "état final",
-      "wert": "les deux relances comptent : la seconde écriture, rejouée sur l'état frais après la collision, relit erinnerungsStufe et la monte encore (stufe 3), rien n'est perdu"
+      "wert": "deux relances réelles : la seconde (autre onglet, Bettina Rau, autre clef d'envoi), relue sur l'état frais, monte d'un cran de plus (stufe 3) avec sa ligne tankbeleg_erinnert ; rien n'est perdu, et un rappel réel n'est jamais avalé (la règle « même jour à Berlin » de la première garde est retirée)"
      }
     ]
    },
@@ -16113,6 +16113,16 @@
      "schirm": "fuel",
      "anker": "kraftstoff-erinnern",
      "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "fuel",
+     "anker": "kraftstoff-erinnern",
+     "ort": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)",
+     "wert": "2× erinnert",
+     "ref": {
+      "mitarbeiter": "M03"
+     }
     }
    ],
    "kontrollen": [
@@ -16132,7 +16142,7 @@
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:2329"
      },
-     "endzustand": "les deux relances comptent : la seconde écriture, rejouée sur l'état frais après la collision, relit erinnerungsStufe et la monte encore (stufe 3), rien n'est perdu"
+     "endzustand": "deux relances réelles : la seconde (autre onglet, Bettina Rau, autre clef d'envoi), relue sur l'état frais, monte d'un cran de plus (stufe 3) avec sa ligne tankbeleg_erinnert ; rien n'est perdu, et un rappel réel n'est jamais avalé (la règle « même jour à Berlin » de la première garde est retirée)"
     }
    ],
    "deckt": [
@@ -16158,7 +16168,19 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "STALE VERSION/CAS": {
+     "eingabe": {
+      "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
+      "bearbeiter": "Bettina Rau",
+      "_zweitesOnglet": {
+       "gelesenVor": "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle"
+      },
+      "clientRequestId": "lauf4:erinnern:zweites-onglet"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|passage|kanalRepository.alsGelesen#kontrolle",
