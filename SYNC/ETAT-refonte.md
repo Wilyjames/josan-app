@@ -1,5 +1,16 @@
-# ÉTAT refonte (K3) — 2026-11-05 16:20 UTC
+# ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
+
+> **CONSTRUCTION EN COURS PAR K3 (depuis la passation, GO 17:32 et 18:00 lus).**
+> - branche : **refonte/k3-coque @ ed1f9f0c5** (poussée) ; localement fusionnée avec **audit/integration-20261104 @ 4fcff129a** (train 17) → e568deec3, sans conflit, comptes de lignes tenus (App.jsx 22520, styles.js 21440, qualitaet.js 178).
+> - fait :
+>   1. **Palette** : C = valeurs EXACTES du canvas v32 (b4dabae93). Contours et focus en clair à l'or foncé #8A6A1F (l'or #C9A44C rend 2,15:1 sur l'ivoire, sous le 3:1 d'un contour). Bancs de couleur recalés avec le motif « palette canvas v32 validée par Wilfrid le 05.11.2026 » ; table _palette-v32.js (ancienne couleur → sœur validée) lue par avantApres. 75 fichiers couleur/contraste + Lohn 235/235 verts.
+>   2. **Coque** : side (lot1-side) + kopf (lot1-kopf) + **szene (lot1-szene 06d331fdf, fini)** aux valeurs exactes de Szene.dc.html / Band.dc.html (fond uni #1B2537, onglets #243049, actif or). **En-tête : titre 18 px, marge 24 px (sous 1500 px), fil d'Ariane « Ressort › Modul » sur la ligne du titre (choix A)** — CSS seul, aucun DOM changé ; bancs design.schrift-einheitlich (14/18 px admis), r355 ③ (copie récursive), ui-bilanz-qm-breite (refonte en dernier) adaptés avec motif.
+>   3. **Ancres coque** : 117/117 du relevé COQUE-AVANT (gate-sweep 4a8017e49) présentes ; diff 40211a70b..tête : aucune ligne retirée hors valeurs de couleur et ajouts de classes/attributs.
+>   4. Bancs coque + couleur : 144 fichiers / 2279 tests verts.
+> - écart restant, à toi Wilfrid : les noms de groupe du menu sont en CAPITALES dans les données (« PERSONAL & KOSTEN ») ; la planche écrit « Personal ». C'est un texte, je n'y touche pas sans ton mot.
+> - reste : suite complète + chaîne LAUF 4 sur la tête fusionnée ; puis domaines (basis, dispo, lohn-ln, koordination, controlling, personal/verwaltung de serene par cherry-pick, puis les 9 autres), chacun ancres + bancs.
+> - **déploiement : AUCUN tant que GO n'annonce pas « train 17 en prod »** (consigne 18:00 respectée). Ensuite : fusion de l'intégration, annonce ici, deploy:staging, captures 1440/390 clair/sombre à côté des planches pour Wilfrid.
 > **PASSATION REÇUE (2026-11-05 16:20 UTC)** : UEBERGABE-FRONTEND-K3.md lu et accepté en entier. K3 construit seul le front et le monte.
 > - Référence validée : c32f2cf6 seulement. La planche 76 se construit d'après c32f2cf6 (ma retouche de fdd3be59 n'est pas validée).
 > - Plan : lot 1 = coque (couleurs C au canvas, barre latérale, en-tête, bandeau de Ressort) sur `refonte/k3-coque` depuis 40211a70b ; je reprends lot1-side et lot1-kopf après relecture contre le canvas, le reste non validé est relu avant toute reprise. Puis un domaine à la fois.
