@@ -4208,9 +4208,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:657)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:661)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:657",
+   "torOrt": "src/modules/lohn/repository.js:661",
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": true
@@ -4266,7 +4266,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1009",
+     "zeile": "src/modules/lohn/repository.js:1013",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4274,7 +4274,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:660",
+     "zeile": "src/modules/lohn/repository.js:664",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4288,17 +4288,17 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même patch, la porte compare à l'état relu, ne trouve aucun champ changé et n'écrit aucune ligne de Verlauf ; la valeur reste la même",
-     "quelle": "src/modules/lohn/repository.js:682"
+     "quelle": "src/modules/lohn/repository.js:686"
     },
     {
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:682",
+     "zeile": "src/modules/lohn/repository.js:686",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_konfig_geaendert",
-     "quelle": "src/modules/lohn/repository.js:682"
+     "quelle": "src/modules/lohn/repository.js:686"
     },
     {
      "porte": "lohnRepository.konfigSetzen",
@@ -4355,9 +4355,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:657)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:661)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:657",
+   "torOrt": "src/modules/lohn/repository.js:661",
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": true
@@ -4397,7 +4397,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1009",
+     "zeile": "src/modules/lohn/repository.js:1013",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4447,9 +4447,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:657)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:661)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:657",
+   "torOrt": "src/modules/lohn/repository.js:661",
    "eingabe": {
     "patch": {
      "rundung": "cent"
@@ -4546,9 +4546,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:970)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:974)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:970",
+   "torOrt": "src/modules/lohn/repository.js:974",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4594,7 +4594,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1009",
+     "zeile": "src/modules/lohn/repository.js:1013",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4602,11 +4602,11 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:979",
+     "zeile": "src/modules/lohn/repository.js:983",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachweis_erzeugt",
-     "quelle": "src/modules/lohn/repository.js:972"
+     "quelle": "src/modules/lohn/repository.js:976"
     },
     {
      "porte": "lohnRepository.nachweisErzeugt",
@@ -4684,9 +4684,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:970)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:974)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:970",
+   "torOrt": "src/modules/lohn/repository.js:974",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4716,7 +4716,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1009",
+     "zeile": "src/modules/lohn/repository.js:1013",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4767,9 +4767,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:970)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:974)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/lohn/repository.js:970",
+   "torOrt": "src/modules/lohn/repository.js:974",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4839,9 +4839,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:723)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:727)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:723",
+   "torOrt": "src/modules/lohn/repository.js:727",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",
@@ -4908,7 +4908,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1009",
+     "zeile": "src/modules/lohn/repository.js:1013",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4916,7 +4916,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:732",
+     "zeile": "src/modules/lohn/repository.js:736",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4926,11 +4926,11 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:749",
+     "zeile": "src/modules/lohn/repository.js:753",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vma_regel_geaendert",
-     "quelle": "src/modules/lohn/repository.js:742"
+     "quelle": "src/modules/lohn/repository.js:746"
     },
     {
      "porte": "lohnRepository.vmaRegelSetzen",
@@ -4993,9 +4993,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:723)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:727)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:723",
+   "torOrt": "src/modules/lohn/repository.js:727",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",
@@ -5035,7 +5035,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1009",
+     "zeile": "src/modules/lohn/repository.js:1013",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5079,9 +5079,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:723)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:727)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:723",
+   "torOrt": "src/modules/lohn/repository.js:727",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",
@@ -5102,7 +5102,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsaetze",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:745"
+      "clefQuelle": "src/modules/lohn/repository.js:749"
      },
      {
       "was": "état final",
@@ -5132,14 +5132,14 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:745",
+     "zeile": "src/modules/lohn/repository.js:749",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnsaetze",
-      "clefQuelle": "src/modules/lohn/repository.js:745"
+      "clefQuelle": "src/modules/lohn/repository.js:749"
      },
      "endzustand": "le régime porte auszahlung dès le 01.12 (premier onglet) ET le seuil 9 h (second onglet) : la règle se fusionne sur state:lohnsaetze relu frais, rien de perdu"
     }
@@ -18440,10 +18440,10 @@
    "text": "Dennis Baum, droit retiré dans la même session, tente fuhrparkRepository.fahrzeugAnfrageStellen : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-anfrage-ma"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageStellen : ansicht « ma », chemin « Profil › Mein Fahrzeug › 🙋 Fahrzeug anfragen » ; ancre non trouvée dans le code : « fuhrpark-anfrage-ma » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageStellen : ansicht « ma », chemin « Profil › Mein Fahrzeug › 🙋 Fahrzeug anfragen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-ma",
@@ -19048,10 +19048,10 @@
    "text": "Dennis Baum, droit retiré dans la même session, tente fuhrparkRepository.panneMelden : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-panne-melden-ma"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneMelden : ansicht « ma », chemin « Profil › Mein Fahrzeug › ⚠ Panne melden » ; ancre non trouvée dans le code : « fuhrpark-panne-melden-ma » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20441 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneMelden : ansicht « ma », chemin « Profil › Mein Fahrzeug › ⚠ Panne melden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-melden-ma",
@@ -23562,10 +23562,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente lnRepository.einreichen : refus",
    "rezept": {
     "schirm": "ma:plan",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen » ; ancre non trouvée dans le code : « mitarbeiter-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -23647,10 +23647,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente lnRepository.entfernen : refus",
    "rezept": {
     "schirm": "ma:plan",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen » ; ancre non trouvée dans le code : « mitarbeiter-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -37166,9 +37166,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:657)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:661)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:657",
+   "torOrt": "src/modules/lohn/repository.js:661",
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": true
@@ -37251,9 +37251,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:970)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:974)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:970",
+   "torOrt": "src/modules/lohn/repository.js:974",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -37327,9 +37327,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:723)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:727)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:723",
+   "torOrt": "src/modules/lohn/repository.js:727",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",

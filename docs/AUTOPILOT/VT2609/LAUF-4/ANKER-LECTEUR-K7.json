@@ -261,25 +261,19 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-lohnabrechnung": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bloc Lohnabrechnungen de MaProfil (App.jsx:21439+) n'est pas ancre : la seule chose en portee est son voisin `ma-profil.benachrichtigungen` (:21732). Le mois lu (« November 2026 ») et le montant (« 45,60 € ») n'ont pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaProfil",
-    "von": 21439,
-    "quoi": "la ligne d'un bulletin depose (mois, montant, lien de telechargement)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21679), passée de « ancre à poser » à « resolu ».] Le bloc Lohnabrechnungen de MaProfil (App.jsx:21439+) n'est pas ancre : la seule chose en portee est son voisin `ma-profil.benachrichtigungen` (:21732). Le mois lu (« November 2026 ») et le montant (« 45,60 € ») n'ont pas de surface.",
+   "anker": [
+    "mitarbeiter-lohnabrechnung"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-nachweise": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme onglet Profil : les Nachweise du salarie n'y ont pas d'ancre. Les `sakra-mappe-nachweis*` existent mais appartiennent a l'ecran P5 Sakra-Mappe, et `lohn-nachweis-azk` a l'onglet Nachweis du bureau de paie.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaProfil",
-    "von": 21439,
-    "quoi": "la liste des Nachweise du salarie et leur etat"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21769), passée de « ancre à poser » à « resolu ».] Meme onglet Profil : les Nachweise du salarie n'y ont pas d'ancre. Les `sakra-mappe-nachweis*` existent mais appartiennent a l'ecran P5 Sakra-Mappe, et `lohn-nachweis-azk` a l'onglet Nachweis du bureau de paie.",
+   "anker": [
+    "mitarbeiter-nachweise"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-stunden": {
@@ -1230,13 +1224,11 @@
    "vocabulaire": "fiche"
   },
   "einsatzleiter-wa-rueckmeldung": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran `wa` (WhatsApp-Rueckmeldung) ne porte AUCUNE ancre : rien en portee hors le `.blatt` de la coque. « Tobias Reim » et l'etat abgelehnt n'ont pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "WhatsAppExport",
-    "quoi": "la ligne d'une personne dans la liste WhatsApp, son etat et les gestes relancer / bestaetigt / retirer"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13104), passée de « ancre à poser » à « resolu ».] L'ecran `wa` (WhatsApp-Rueckmeldung) ne porte AUCUNE ancre : rien en portee hors le `.blatt` de la coque. « Tobias Reim » et l'etat abgelehnt n'ont pas de surface.",
+   "anker": [
+    "einsatzleiter-wa-rueckmeldung"
+   ],
    "vocabulaire": "fiche"
   },
   "verwaltung-bestaetigungen": {
