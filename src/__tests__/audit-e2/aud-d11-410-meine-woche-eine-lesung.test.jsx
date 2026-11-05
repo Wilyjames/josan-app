@@ -40,7 +40,8 @@ vi.mock("../../lib/dates.js", async (importOriginal) => {
 const HEUTE = "2026-11-05";
 const HEUTE_TAG = "02.11-08.11.26";
 const { weekTagFor } = await import("../../lib/dates.js");
-const { default: VerbrauchMeineWoche, heuteZuerst } = await import("../../modules/kraftstoff/components/VerbrauchMeineWoche.jsx");
+const { default: VerbrauchMeineWoche } = await import("../../modules/kraftstoff/components/VerbrauchMeineWoche.jsx");
+const { heuteZuerst } = await import("../../modules/kraftstoff/meineWocheReihenfolge.js");
 
 beforeEach(() => {
   erfasst.length = 0; gelesen.length = 0;
