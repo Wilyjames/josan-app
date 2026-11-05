@@ -1553,7 +1553,7 @@ const kv = {
     // trace de qui avait refusé, ni quand. Un refus qu'on ne peut pas dater
     // ne se défend pas.
     await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_abgelehnt",
-      akteur: bearbeiter || "Kraftstoff", ref: anfrageId,
+      akteur: bearbeiter || "Kraftstoff", ref: anfrageId, vorher: "eingereicht", nachher: "abgelehnt", grund: clean(grund),   // 05.11.2026 (Gate Sweep, AUDIT) : le motif à sa place (verlauf.js:22), pas seulement dans details
       details: { vorher: "eingereicht", nachher: "abgelehnt", grund: clean(grund),
         // BUGS-947 S151-8 (second site) : meme champ, meme trou.
         maId: a.maId, betragBeantragt: a.betragVorschlag ?? null } });
