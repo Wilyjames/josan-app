@@ -522,6 +522,16 @@ export const PRUEFER = {
       const b = await aufrufen((...x) => bueroRepository.monatSchliessen(...x), [monat, m.name, "master"]);
       return { abschluss: a, buero: b };
     });
+    // 05.11.2026 — UN MOIS DÉJÀ CLOS EST L'ÉTAT QUE L'ESSAI DEMANDE. Les
+    //  essais du 03.12 et du 04.12 se jouent APRÈS la clôture de novembre par
+    //  Lohn (le monde la porte) : la porte de clôture refuse alors « Monat ist
+    //  bereits geschlossen » (abschluss/repository.js:204), et le banc se
+    //  déclarait injouable sur l'état même qu'il cherchait à poser. On relit
+    //  le verrou par la question de la maison (`istGeschlossen`) : clos, on
+    //  joue ; pas clos, le refus reste un injouable nommé.
+    const dejaZu = zu.abschluss.ergebnis !== "ok"
+      && await alsSitzung(m, () => abschlussRepository.istGeschlossen(monat)).catch(() => false) === true;
+    if (dejaZu) zu.abschluss = { ...zu.abschluss, ergebnis: "ok", schon: true };
     if (zu.abschluss.ergebnis !== "ok") {
       vi.setSystemTime(new Date(k.geste.uhr));
       await zustandSetzen(k.vor);
@@ -684,6 +694,17 @@ export const PRUEFER = {
             ? r("MISSING REASON", NS, s.text, `sans « ${leer} », la porte rend ok mais n'écrit rien : ${leerH}`, mesureH)
             : r("MISSING REASON", FAIL, s.text, `sans « ${leer} » (vide), l'écriture passe`, { ...mesureH, geschrieben: abH.keys });
         }
+        // 05.11.2026 — LE MOTIF QUE LA SOURCE ATTACHE AU CHAMP VIDE. Certaines
+        //  portes nomment le motif dans LEUR langue (« Ohne genannten Mangel
+        //  wird keine Korrektur angefordert · ohne_genannten_mangel »,
+        //  dokument/ablage.js:1103 : `if (!grund) return refus(...)`), que
+        //  MOTIF_WORT ne lit pas. La fiche en relève le code à sa ligne
+        //  (vérifié par kontrollen.test ⑦) et la pruefung le porte : un refus
+        //  qui rend CE code est la règle tenue, mesurée — pas un mot deviné.
+        const pM = (Array.isArray(k.geste.pruefungen) ? k.geste.pruefungen : []).find((p) => p && p.kontrolle === "MISSING REASON");
+        const codeAttendu = pM && typeof pM.motif === "string" && /^[a-z][a-z0-9_]{3,}$/.test(pM.motif) ? pM.motif : null;
+        if (codeAttendu && String(k.haupt.motif || "").split(/\s*·\s*/).includes(codeAttendu))
+          return r("MISSING REASON", PASS, s.text, `sans « ${leer} » (vide), refus au code que la source attache au motif vide (${codeAttendu}, ${pM.quelle || "fiche"}) : ${k.haupt.motif}`, mesureH);
         return MOTIF_WORT.test(k.haupt.motif || "")
           ? r("MISSING REASON", PASS, s.text, `sans « ${leer} » (vide), refus qui parle du motif : ${k.haupt.motif}`, mesureH)
           : r("MISSING REASON", NS, s.text, `sans « ${leer} » (vide), refus qui ne parle pas du motif (${k.haupt.motif}) : la règle du motif n'a pas pu être éprouvée`, mesureH);
