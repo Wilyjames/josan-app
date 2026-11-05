@@ -169,6 +169,9 @@ const wache = torWache(DOKUMENTE_BEREICH, {
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" },
 });
+// La demande de correction du MANAGER (art « manager ») : même domaine, sans
+// l'exemption des destinataires (voir `korrekturAnfordern`).
+const wacheManager = torWache(DOKUMENTE_BEREICH);
 
 // ------------------------------------------------------------
 //  04.11.2026 · AUD-D08-407 (Business-Audit) — 64 Schichten « couvertes » par
@@ -1082,7 +1085,11 @@ const _ablageRoh = {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
     }
     if (a === KORREKTUR_ANFRAGE_ART.MANAGER) {
-      const nein = wache("korrekturAnfordern");
+      // 05.11.2026 — `wache("korrekturAnfordern")` rendait TOUJOURS null : la porte
+      // est dans `ohneWache` (pour les demandes « feld », « kunde », « papier » de
+      // ceux qui ont REÇU le document). La demande du MANAGER est jugée sous
+      // « dateien », comme `korrigieren` : la garde sans exemption la juge.
+      const nein = wacheManager("korrekturAnfordern");
       if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     }
     const liste = await liesFuer(id);   // r363.8
