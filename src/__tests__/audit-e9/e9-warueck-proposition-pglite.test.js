@@ -34,7 +34,7 @@ beforeAll(async () => {
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await rueck("validiert"); await rueck("offen");
   vorher = await q(`select daten->>'st' st, status from public.bestaetigung_kv_rueckmeldungen order by eintrag_id`);
-  for (const f of alle.slice(i)) await spielen(db, f);
+  await spielen(db, MIG);   // 05.11 : 090200 (VALIDATE) suit ; on s'arrête à MIG, le VALIDATE est joué en ⑥
   await db.exec(fs.readFileSync(VORSCHLAG, "utf8"));   // rejouable
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -74,10 +74,23 @@ describe("E9 · proposition warueck", () => {
     for (const w of geschrieben) if (w !== "bestaetigt" && w !== "pendeln") expect(ZUSTAENDE, w).toContain(w);
     for (const z of ZUSTAENDE) expect(geschrieben.has(z), z).toBe(true);
   });
-  it("inscrite « ausstehend » au manifeste ; aucun VALIDATE", () => {
+  it("posée en prod (train 15) : sortie d'« ausstehend », validée au manifeste de prod ; la migration elle-même sans VALIDATE", () => {
     const m = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/baseline/manifest-abweichungen.json"), "utf8"));
-    expect(m.ausstehend["20261105090100"]).toEqual(["constraint:bestaetigung_kv_rueckmeldungen.bestaetigung_kv_rueckmeldungen_status_liste"]);
+    expect(m.ausstehend["20261105090100"]).toBeUndefined();
+    const prod = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/baseline/manifest-produktion.json"), "utf8"));
+    expect(prod.migrationen).toEqual(expect.arrayContaining(["20261105090100", "20261105090200"]));
+    const def = prod.schema.constraint["bestaetigung_kv_rueckmeldungen.bestaetigung_kv_rueckmeldungen_status_liste"];
+    expect(def).toMatch(/^CHECK /);
+    expect(def).not.toMatch(/NOT VALID/);
     const sql = fs.readFileSync(VORSCHLAG, "utf8");
     expect(sql.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n")).not.toMatch(/validate\s+constraint/i);
+  });
+  it("⑥ 20261105090200 joué ensuite : la contrainte devient VALIDE, les lignes restent", async () => {
+    const avant = await q(`select count(*)::int n from public.bestaetigung_kv_rueckmeldungen`);
+    await spielen(db, "20261105090200_audit_e9_validate.sql");
+    await spielen(db, "20261105090200_audit_e9_validate.sql");   // idempotente
+    const r = await q(`select convalidated from pg_constraint where conname = 'bestaetigung_kv_rueckmeldungen_status_liste'`);
+    expect(r.map((x) => x.convalidated)).toEqual([true]);
+    expect(await q(`select count(*)::int n from public.bestaetigung_kv_rueckmeldungen`)).toEqual(avant);
   });
 });

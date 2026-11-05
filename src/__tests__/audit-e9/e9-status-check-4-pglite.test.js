@@ -89,9 +89,16 @@ describe("① les 4 contraintes", () => {
     expect(v).toHaveLength(4);
     for (const l of v) expect(l).toMatch(/^-- alter table public\.\w+ validate constraint \w+;$/);
   });
-  it("inscrite « ausstehend » au manifeste, contrainte par contrainte", () => {
+  it("posée en prod (train 15) : sortie d'« ausstehend », les 4 au manifeste de prod, validées", () => {
     const m = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/baseline/manifest-abweichungen.json"), "utf8"));
-    expect([...m.ausstehend["20261105090000"]].sort()).toEqual(PRUEFUNGEN.map((p) => `constraint:${p.tabelle}.${p.name}`).sort());
+    expect(m.ausstehend["20261105090000"]).toBeUndefined();
+    const prod = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/baseline/manifest-produktion.json"), "utf8"));
+    expect(prod.migrationen).toEqual(expect.arrayContaining(["20261105090000", "20261105090200"]));
+    for (const p of PRUEFUNGEN) {
+      const def = prod.schema.constraint[`${p.tabelle}.${p.name}`];
+      expect(def, p.name).toMatch(/^CHECK /);
+      expect(def, p.name).not.toMatch(/NOT VALID/);
+    }
   });
 });
 
@@ -152,5 +159,22 @@ describe("④ les listes = les constantes des écrivains", () => {
   });
   it("dokumentationen.art = PERIODEN + '?'", () => {
     expect([...P.dokumentationen.werte].sort()).toEqual([...PERIODEN, "?"].sort());
+  });
+});
+
+describe("⑤ 20261105090200 — les VALIDATE posés (train 15, 05.11.2026)", () => {
+  const VAL = "20261105090200_audit_e9_validate.sql";
+  const zeilen = () => fs.readFileSync(path.join(ROOT, "supabase/migrations", VAL), "utf8")
+    .split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("--"));
+  it("suit 090000 et 090100 dans supabase/migrations", () => {
+    const alle = migrationsListe();
+    expect(alle.indexOf(VAL)).toBeGreaterThan(alle.indexOf("20261105090100_audit_e9_warueck_status_st.sql"));
+    expect(alle.indexOf(VAL)).toBeGreaterThan(alle.indexOf(E9));
+  });
+  it("= les 4 VALIDATE du script lecture seule, décommentés, + celui de warueck — rien d'autre", () => {
+    const ausSkript = validateSql().split("\n").filter((l) => l.startsWith("-- alter table")).map((l) => l.slice(3).trim());
+    expect(ausSkript).toHaveLength(4);
+    expect(zeilen()).toEqual([...ausSkript,
+      "alter table public.bestaetigung_kv_rueckmeldungen validate constraint bestaetigung_kv_rueckmeldungen_status_liste;"]);
   });
 });
