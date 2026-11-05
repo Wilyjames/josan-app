@@ -11,7 +11,11 @@
 //   ② un NAV de même contenu (autre objet) rend la même réponse ; un NAV
 //     différent (une entrée en moins, un autre libellé) une réponse neuve ;
 //   ③ chaque appel de menueZentrale rend une copie ;
-//   ④ le gain : 2 000 appels sur le même contenu ≪ 2 000 appels d'avant.
+//   ④ le mémo, SANS chronomètre : un NAV dont chaque entrée compte ses
+//     lectures — même objet NAV → 0 lecture ; même contenu, autre objet →
+//     une seule passe (la clé). La règle d'avant relisait le NAV à chaque appel.
+//  Le gain chronométré vit dans dispo-menue-zentrale-zeit.test.js (projet
+//  « zeitbaenke », vite.config.js ZEITBAENKE) — revue du train 16.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { ZENTRALEN, zentraleVon, menueZentrale, menueWorte } from "../../modules/gemeinsam/zentralen.js";
@@ -65,9 +69,19 @@ describe("PERF 05.11 · Dispo : menueZentrale / zentraleVon gemerkt", () => {
     const r = menueZentrale(v, nav); r.glieder.push("verändert"); r.kopf = "x";
     expect(menueZentrale(v, nav)).toEqual(menueZentraleVorher(v, nav));
   });
-  it("④ le gain : 2 000 appels sur un NAV reconstruit à chaque fois, contre la règle d'avant", () => {
-    const vorher = performance.now(); for (let i = 0; i < 2000; i++) menueZentraleVorher(ALLE[i % ALLE.length], navAus(ALLE)); const tVorher = performance.now() - vorher;
-    const nachher = performance.now(); for (let i = 0; i < 2000; i++) menueZentrale(ALLE[i % ALLE.length], navAus(ALLE)); const tNachher = performance.now() - nachher;
-    expect(tNachher).toBeLessThan(tVorher);
+  it("④ le mémo sans chronomètre : même NAV → aucune relecture ; même contenu → une seule passe", () => {
+    let lesungen = 0;
+    const gezaehlt = (it) => new Proxy(it, { get(t, k, r) { if (k === "0" || k === "1") lesungen += 1; return Reflect.get(t, k, r); } });
+    const navGezaehlt = () => navAus(ALLE).map(([titel, items]) => [titel, items.map(gezaehlt)]);
+    const eintraege = ALLE.length;
+    const a = navGezaehlt();
+    for (const v of ALLE) menueZentrale(v, a);
+    expect(lesungen, "témoin : le premier passage lit le NAV").toBeGreaterThan(0);
+    lesungen = 0;
+    for (const v of ALLE) { menueZentrale(v, a); zentraleVon(v, a); }
+    expect(lesungen, "même objet NAV").toBe(0);
+    const b = navGezaehlt(); lesungen = 0;
+    for (const v of ALLE) { menueZentrale(v, b); zentraleVon(v, b); }
+    expect(lesungen, "même contenu, autre objet : la clé, une fois").toBeLessThanOrEqual(2 * eintraege);
   });
 });
