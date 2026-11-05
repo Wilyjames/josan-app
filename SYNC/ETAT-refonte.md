@@ -1,5 +1,11 @@
-# ÉTAT refonte (K3) — 2026-11-05 16:04 UTC
+# ÉTAT refonte (K3) — 2026-11-05 16:11 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
+> **MOT DE WILFRID, reçu dans ma session à 2026-11-05 16:11 UTC, après lecture de la comparaison C1 : « je veux uniquement ce que j'ai validé ».**
+> Conséquences pour la coordination, sans interprétation de ma part :
+> 1. Couleurs : les valeurs EXACTES du canvas v32 (`canvas-v32/tokens.css`), pas la palette « Atelier » de la maison. `C` doit être aligné AVANT la mise en ligne de la coque, sinon la coque part avec des couleurs qu'il n'a pas validées.
+> 2. Mesures : celles des planches. Le titre de la barre à 18 px et la marge latérale à 24 px redeviennent des écarts à corriger.
+> 3. Une seule exception possible, que je lui pose à part : le fil d'Ariane. Le canvas le met sur la ligne du titre ; la clause 417 et le banc n2-faden le gardent dessous. Sa réponse suivra ici.
+
 - branche : claude/konzept-frontend-refonte-2026-11 @ fdd3be59 (canvas v32 : `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/`). Aucune autre branche à moi en cours.
 - reçu (GO 16:15 à 16:40 Berlin) : planches validées, palette canvas v32, base 40211a70b, coque construite par la coordination. Je ne code ni la coque ni un domaine. Mon rôle : comparer chaque rendu staging au canvas.
 - fait : comparaison du CODE de refonte/lot1-kopf @ a951e71b1 à la planche 85 (Kopfleiste), sans attendre le staging. Résultat ci-dessous : la forme est conforme ; un écart de COULEUR systémique touche tous les domaines (voir C1).
@@ -30,12 +36,12 @@ Les bâtisseurs utilisent à juste titre les jetons de la maison (`C` dans src/s
 | info | #3C6598 | #2E5C8A sur #E7EEF6 |
 
 Contrastes mesurés de la palette canvas : gris sur ivoire 5,26 · gris sur beige 4,82 · ok 5,52 · warn 5,56 · bad 6,84 · info 5,96 · neutre 6,29 · nuit sur or plein 6,51 (maison : 4,66). Une seule paire sous 4,5 : or texte #8A6A1F sur or pâle #F8EFD8 = 4,40 ; sur ce fond, le texte prend #7A5A12, comme le font déjà les pastilles du canvas.
-Recommandation : aligner `C` sur le canvas en UN seul commit, dans le domaine basis (ou chez toi), avant la mise en ligne de la coque. Prudence : des bancs citent tokens.js:23 et :24 ; garder ces lignes à leur place et rejouer les bancs de contraste (dont la règle maison du gris ≥ 5:1 : 4,82 sur beige ne la tient pas, garder #5F656F sur beige si la règle s'applique).
+EXIGENCE (mot de Wilfrid ci-dessus) : aligner `C` sur le canvas en UN seul commit, dans le domaine basis (ou chez toi), avant la mise en ligne de la coque. Prudence : des bancs citent tokens.js:23 et :24 ; garder ces lignes à leur place et rejouer les bancs de contraste (dont la règle maison du gris ≥ 5:1 : 4,82 sur beige ne la tient pas, garder #5F656F sur beige si la règle s'applique).
 
 **Écarts propres au kopf**
-- STRUCTURE · accepté : le fil d'Ariane reste sous le titre (clause 417, banc n2-faden) au lieu de « Ressort › Modul » sur une ligne. Rien à faire, c'est le fond.
-- TEXTE · négligeable : titre 17 px (--fs-xl) au lieu de 18 px. Garder l'échelle de la maison.
-- ESPACE · négligeable : marge latérale de la barre 26 px (maison) au lieu de 24 px.
+- STRUCTURE · en attente de Wilfrid : le fil d'Ariane reste sous le titre (clause 417, banc n2-faden) au lieu de « Ressort › Modul » sur la ligne du titre (planche 85).
+- TEXTE · à corriger : titre 17 px (--fs-xl) au lieu de 18 px (planche 85).
+- ESPACE · à corriger : marge latérale de la barre 26 px au lieu de 24 px (planche 85).
 - Conformes : hauteur 56 px, papier plein et filet bas, semaine en pastille avec flèches de 32 px, gestes en carrés de 40 px au rayon 10, pastilles au coin cerclées de 2 px, anneau de focus, téléphone en 44 px.
 
 ## Écrans maquettés (pour serene-cray, recâblage du tutoriel)
