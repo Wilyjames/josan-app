@@ -7397,9 +7397,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1832)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1874)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1832",
+   "torOrt": "src/modules/notifications/repository.js:1874",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -7412,7 +7412,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:707"
+    "quelle": "src/modules/notifications/repository.js:749"
    },
    "lesen": [
     {
@@ -7430,11 +7430,11 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:706",
+     "zeile": "src/modules/notifications/repository.js:241",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:707"
+     "quelle": "src/modules/notifications/repository.js:749"
     }
    ],
    "deckt": [
@@ -7465,9 +7465,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1832)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1874)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1832",
+   "torOrt": "src/modules/notifications/repository.js:1874",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -7482,6 +7482,10 @@
     "werte": [
      {
       "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
       "wert": 1
      }
     ]
@@ -7510,8 +7514,8 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "AUDIT",
     "IDEMPOTENCE",
+    "AUDIT",
     "NOTIFICATION",
     "RÜCKWEG"
    ],
@@ -7520,7 +7524,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7528,7 +7532,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:710",
+     "zeile": "src/modules/notifications/repository.js:752",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -7536,22 +7540,23 @@
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
-     "kontrolle": "AUDIT",
+     "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:712",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "zeile": "src/modules/notifications/repository.js:243",
+     "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "aktion": "notification_ablehnung_grund_korrigiert",
-     "quelle": "src/modules/notifications/repository.js:704"
+     "gelesen": "la même phrase réécrite laisse ag inchangé mais ajoute une seconde ligne de Verlauf ; seule une cloche non refusée est repoussée",
+     "quelle": "src/modules/notifications/repository.js:753"
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "ohne",
-     "grund": "I0",
-     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/notifications/repository.js:246",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
-     "erwartung": "ohne I0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+     "aktion": "notification_ablehnung_grund_korrigiert",
+     "quelle": "src/modules/notifications/repository.js:746"
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
@@ -7575,8 +7580,8 @@
    "deckt": [
     "kontrolle:notificationsRepository.ablehnungGrundKorrigieren|GOOD ACTOR",
     "kontrolle:notificationsRepository.ablehnungGrundKorrigieren|DOUBLE CLICK",
-    "kontrolle:notificationsRepository.ablehnungGrundKorrigieren|AUDIT",
     "kontrolle:notificationsRepository.ablehnungGrundKorrigieren|IDEMPOTENCE",
+    "kontrolle:notificationsRepository.ablehnungGrundKorrigieren|AUDIT",
     "kontrolle:notificationsRepository.ablehnungGrundKorrigieren|NOTIFICATION",
     "kontrolle:notificationsRepository.ablehnungGrundKorrigieren|RÜCKWEG",
     "tor:notificationsRepository.ablehnungGrundKorrigieren"
@@ -7613,9 +7618,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1832)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1874)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1832",
+   "torOrt": "src/modules/notifications/repository.js:1874",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -7628,7 +7633,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Meldung wurde nicht abgelehnt",
-    "quelle": "src/modules/notifications/repository.js:710"
+    "quelle": "src/modules/notifications/repository.js:752"
    },
    "lesen": [
     {
@@ -7646,11 +7651,11 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Diese Meldung wurde nicht abgelehnt",
-     "quelle": "src/modules/notifications/repository.js:710",
+     "quelle": "src/modules/notifications/repository.js:752",
      "sieht": false,
      "garde": "eigen"
     }
@@ -7693,9 +7698,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1832)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1874)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1832",
+   "torOrt": "src/modules/notifications/repository.js:1874",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -7745,7 +7750,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1462",
+     "zeile": "src/modules/notifications/repository.js:1504",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -9663,9 +9668,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2222)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2224)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2222",
+   "torOrt": "src/modules/unterkunft/repository.js:2224",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -9724,7 +9729,7 @@
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2303",
+     "zeile": "src/modules/unterkunft/repository.js:2305",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9732,7 +9737,7 @@
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2291",
+     "zeile": "src/modules/unterkunft/repository.js:2293",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9742,11 +9747,11 @@
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2293",
+     "zeile": "src/modules/unterkunft/repository.js:2295",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_entscheidung_regeln_geaendert",
-     "quelle": "src/modules/unterkunft/repository.js:2006"
+     "quelle": "src/modules/unterkunft/repository.js:2008"
     },
     {
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
@@ -9809,9 +9814,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2222)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2224)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2222",
+   "torOrt": "src/modules/unterkunft/repository.js:2224",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -9849,7 +9854,7 @@
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2303",
+     "zeile": "src/modules/unterkunft/repository.js:2305",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -9896,9 +9901,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2222)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2224)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2222",
+   "torOrt": "src/modules/unterkunft/repository.js:2224",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -9918,7 +9923,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_entscheidung_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2292"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2294"
      },
      {
       "was": "état final",
@@ -9948,14 +9953,14 @@
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2292",
+     "zeile": "src/modules/unterkunft/repository.js:2294",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_entscheidung_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2292"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2294"
      },
      "endzustand": "les deux seuils sont posés (kandidatAbKm 350 et mindestTageInFolge 3) : la seconde relit les paramètres frais avant de fusionner son patch, rien de perdu"
     }
@@ -9991,9 +9996,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2039)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2041)",
    "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
-   "torOrt": "src/modules/unterkunft/repository.js:2039",
+   "torOrt": "src/modules/unterkunft/repository.js:2041",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -10079,7 +10084,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "zeile": "src/modules/unterkunft/repository.js:2190",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10087,14 +10092,14 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2054",
+     "zeile": "src/modules/unterkunft/repository.js:2056",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für {name} ab dem {von} ist bereits eine Entscheidung festgehalten {(wahl)}. Erst zurücknehmen, dann neu entscheiden.",
-      "quelle": "src/modules/unterkunft/repository.js:2055"
+      "quelle": "src/modules/unterkunft/repository.js:2057"
      },
      "gelesen": "une seule décision vivante pour m05, B07 et le 2026-12-01, une seule ligne unterkunft_entscheidung_festgehalten, un seul avis par destinataire : le second appel trouve la décision déjà tenue et se fait refuser"
     },
@@ -10102,27 +10107,27 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2144",
+     "zeile": "src/modules/unterkunft/repository.js:2146",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse (une décision vivante existe déjà pour le même homme, la même Baustelle et le même début) : aucune seconde décision, aucun second avis",
-     "quelle": "src/modules/unterkunft/repository.js:1839"
+     "quelle": "src/modules/unterkunft/repository.js:1841"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2136",
+     "zeile": "src/modules/unterkunft/repository.js:2138",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_entscheidung_festgehalten",
-     "quelle": "src/modules/unterkunft/repository.js:1922"
+     "quelle": "src/modules/unterkunft/repository.js:1924"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2142",
+     "zeile": "src/modules/unterkunft/repository.js:2144",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10178,9 +10183,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2039)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2041)",
    "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
-   "torOrt": "src/modules/unterkunft/repository.js:2039",
+   "torOrt": "src/modules/unterkunft/repository.js:2041",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -10229,7 +10234,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "zeile": "src/modules/unterkunft/repository.js:2190",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -10280,9 +10285,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2039)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2041)",
    "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
-   "torOrt": "src/modules/unterkunft/repository.js:2039",
+   "torOrt": "src/modules/unterkunft/repository.js:2041",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
@@ -10342,7 +10347,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1890",
+     "zeile": "src/modules/unterkunft/repository.js:1892",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -10389,9 +10394,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1821)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1823)",
    "tor": "unterkunftRegelnRepository.setzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1821",
+   "torOrt": "src/modules/unterkunft/repository.js:1823",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
@@ -10448,7 +10453,7 @@
      "porte": "unterkunftRegelnRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1846",
+     "zeile": "src/modules/unterkunft/repository.js:1848",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10456,7 +10461,7 @@
      "porte": "unterkunftRegelnRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1835",
+     "zeile": "src/modules/unterkunft/repository.js:1837",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10466,11 +10471,11 @@
      "porte": "unterkunftRegelnRepository.setzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1837",
+     "zeile": "src/modules/unterkunft/repository.js:1839",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "regeln_geaendert",
-     "quelle": "src/modules/unterkunft/repository.js:1623"
+     "quelle": "src/modules/unterkunft/repository.js:1625"
     },
     {
      "porte": "unterkunftRegelnRepository.setzen",
@@ -10536,9 +10541,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1821)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1823)",
    "tor": "unterkunftRegelnRepository.setzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1821",
+   "torOrt": "src/modules/unterkunft/repository.js:1823",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
@@ -10574,7 +10579,7 @@
      "porte": "unterkunftRegelnRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1846",
+     "zeile": "src/modules/unterkunft/repository.js:1848",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -10624,9 +10629,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1821)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1823)",
    "tor": "unterkunftRegelnRepository.setzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1821",
+   "torOrt": "src/modules/unterkunft/repository.js:1823",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75,
@@ -10644,7 +10649,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1836"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1838"
      },
      {
       "was": "état final",
@@ -10674,14 +10679,14 @@
      "porte": "unterkunftRegelnRepository.setzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1836",
+     "zeile": "src/modules/unterkunft/repository.js:1838",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1836"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1838"
      },
      "endzustand": "les deux seuils sont posés (warnAuslastung 0.75 et vertragWarnTage 45) : la seconde relit les Regeln fraîches avant de fusionner son patch, rien de perdu"
     }
@@ -10720,9 +10725,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1449)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1451)",
    "tor": "unterkunftVertragRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1449",
+   "torOrt": "src/modules/unterkunft/repository.js:1451",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
@@ -10778,7 +10783,7 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10786,7 +10791,7 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1455",
+     "zeile": "src/modules/unterkunft/repository.js:1457",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10796,7 +10801,7 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1451",
+     "zeile": "src/modules/unterkunft/repository.js:1453",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même patch, le contrat garde les mêmes valeurs (remplace, n'empile rien) ; une ligne vertrag_geaendert de plus",
@@ -10806,11 +10811,11 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1457",
+     "zeile": "src/modules/unterkunft/repository.js:1459",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_geaendert",
-     "quelle": "src/modules/unterkunft/repository.js:1296"
+     "quelle": "src/modules/unterkunft/repository.js:1298"
     },
     {
      "porte": "unterkunftVertragRepository.aendern",
@@ -10864,9 +10869,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1449)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1451)",
    "tor": "unterkunftVertragRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1449",
+   "torOrt": "src/modules/unterkunft/repository.js:1451",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
@@ -10896,7 +10901,7 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -10941,9 +10946,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1449)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1451)",
    "tor": "unterkunftVertragRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1449",
+   "torOrt": "src/modules/unterkunft/repository.js:1451",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
@@ -10978,7 +10983,7 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1456",
+     "zeile": "src/modules/unterkunft/repository.js:1458",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -11019,9 +11024,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1408)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1410)",
    "tor": "unterkunftVertragRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1408",
+   "torOrt": "src/modules/unterkunft/repository.js:1410",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -11090,7 +11095,7 @@
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11098,7 +11103,7 @@
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1412",
+     "zeile": "src/modules/unterkunft/repository.js:1414",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11108,21 +11113,21 @@
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1411",
+     "zeile": "src/modules/unterkunft/repository.js:1413",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte écrit un second contrat (id neuve) ; rien n'est remplacé",
-     "quelle": "src/modules/unterkunft/repository.js:1327"
+     "quelle": "src/modules/unterkunft/repository.js:1329"
     },
     {
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1443",
+     "zeile": "src/modules/unterkunft/repository.js:1445",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_angelegt",
-     "quelle": "src/modules/unterkunft/repository.js:1337"
+     "quelle": "src/modules/unterkunft/repository.js:1339"
     },
     {
      "porte": "unterkunftVertragRepository.anlegen",
@@ -11179,9 +11184,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1408)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1410)",
    "tor": "unterkunftVertragRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1408",
+   "torOrt": "src/modules/unterkunft/repository.js:1410",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -11225,7 +11230,7 @@
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -11275,9 +11280,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1408)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1410)",
    "tor": "unterkunftVertragRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1408",
+   "torOrt": "src/modules/unterkunft/repository.js:1410",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-04",
@@ -11332,7 +11337,7 @@
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1442",
+     "zeile": "src/modules/unterkunft/repository.js:1444",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -11378,9 +11383,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1515)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1517)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1515",
+   "torOrt": "src/modules/unterkunft/repository.js:1517",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
@@ -11446,9 +11451,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1515)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1517)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1515",
+   "torOrt": "src/modules/unterkunft/repository.js:1517",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
@@ -11514,7 +11519,7 @@
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11522,7 +11527,7 @@
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1519",
+     "zeile": "src/modules/unterkunft/repository.js:1521",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11532,27 +11537,27 @@
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1517",
+     "zeile": "src/modules/unterkunft/repository.js:1519",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le contrat reste Beendet à la même date ; la porte n'a aucun test d'état, elle réécrit et ajoute une ligne vertrag_beendet",
-     "quelle": "src/modules/unterkunft/repository.js:1369"
+     "quelle": "src/modules/unterkunft/repository.js:1371"
     },
     {
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1559",
+     "zeile": "src/modules/unterkunft/repository.js:1561",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_beendet",
-     "quelle": "src/modules/unterkunft/repository.js:1371"
+     "quelle": "src/modules/unterkunft/repository.js:1373"
     },
     {
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1566",
+     "zeile": "src/modules/unterkunft/repository.js:1568",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -11600,9 +11605,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1515)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1517)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1515",
+   "torOrt": "src/modules/unterkunft/repository.js:1517",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
@@ -11638,7 +11643,7 @@
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -11689,9 +11694,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1515)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1517)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1515",
+   "torOrt": "src/modules/unterkunft/repository.js:1517",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-12-01",
@@ -11738,7 +11743,7 @@
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1558",
+     "zeile": "src/modules/unterkunft/repository.js:1560",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -11785,9 +11790,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1577)",
    "tor": "unterkunftVertragRepository.stornieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1575",
+   "torOrt": "src/modules/unterkunft/repository.js:1577",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
     "grund": "",
@@ -11804,7 +11809,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Stornierung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:1580"
+    "quelle": "src/modules/unterkunft/repository.js:1582"
    },
    "lesen": [
     {
@@ -11822,11 +11827,11 @@
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1580",
+     "zeile": "src/modules/unterkunft/repository.js:1582",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Stornierung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:1580"
+     "quelle": "src/modules/unterkunft/repository.js:1582"
     }
    ],
    "deckt": [
@@ -11857,9 +11862,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1577)",
    "tor": "unterkunftVertragRepository.stornieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1575",
+   "torOrt": "src/modules/unterkunft/repository.js:1577",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
     "grund": "LAUF 4, essai : Baustelle verschoben, Wohnung nicht bezogen",
@@ -11924,7 +11929,7 @@
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11932,7 +11937,7 @@
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1579",
+     "zeile": "src/modules/unterkunft/repository.js:1581",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11947,27 +11952,27 @@
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1577",
+     "zeile": "src/modules/unterkunft/repository.js:1579",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la MÊME clientRequestId, la porte rend le contrat storniert tel quel (l.1579) ; sans clef, le second appel est refusé « bereits storniert », jamais une seconde écriture",
-     "quelle": "src/modules/unterkunft/repository.js:1579"
+     "quelle": "src/modules/unterkunft/repository.js:1581"
     },
     {
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1586",
+     "zeile": "src/modules/unterkunft/repository.js:1588",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_storniert",
-     "quelle": "src/modules/unterkunft/repository.js:1586"
+     "quelle": "src/modules/unterkunft/repository.js:1588"
     },
     {
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1591",
+     "zeile": "src/modules/unterkunft/repository.js:1593",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12011,9 +12016,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1577)",
    "tor": "unterkunftVertragRepository.stornieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1575",
+   "torOrt": "src/modules/unterkunft/repository.js:1577",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
     "grund": "LAUF 4, essai : Baustelle verschoben, Wohnung nicht bezogen",
@@ -12048,7 +12053,7 @@
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -12095,9 +12100,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1577)",
    "tor": "unterkunftVertragRepository.stornieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1575",
+   "torOrt": "src/modules/unterkunft/repository.js:1577",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
     "grund": "second onglet, même annulation",
@@ -12115,7 +12120,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_vertraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1585"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1587"
      },
      {
       "was": "état final",
@@ -12145,7 +12150,7 @@
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1585",
+     "zeile": "src/modules/unterkunft/repository.js:1587",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Vertrag ist bereits storniert.",
@@ -12154,7 +12159,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_vertraege",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1585"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1587"
      },
      "endzustand": "le contrat est Storniert une fois ; la seconde, rejouée sur l'état frais (porte sérialisée, seriellesRepository l.1599), relit le statut Storniert et est refusée, le premier motif reste"
     }
@@ -12190,9 +12195,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1672)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1674)",
    "tor": "unterkunftZahlungRepository.erfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:1672",
+   "torOrt": "src/modules/unterkunft/repository.js:1674",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
@@ -12256,7 +12261,7 @@
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12264,7 +12269,7 @@
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1706",
+     "zeile": "src/modules/unterkunft/repository.js:1708",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12274,21 +12279,21 @@
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1675",
+     "zeile": "src/modules/unterkunft/repository.js:1677",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ajoute un second versement : betragIst monte de 350 € à 700 €, rien n'est remplacé",
-     "quelle": "src/modules/unterkunft/repository.js:1467"
+     "quelle": "src/modules/unterkunft/repository.js:1469"
     },
     {
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1712",
+     "zeile": "src/modules/unterkunft/repository.js:1714",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_erfasst",
-     "quelle": "src/modules/unterkunft/repository.js:1471"
+     "quelle": "src/modules/unterkunft/repository.js:1473"
     },
     {
      "porte": "unterkunftZahlungRepository.erfassen",
@@ -12347,9 +12352,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1672)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1674)",
    "tor": "unterkunftZahlungRepository.erfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:1672",
+   "torOrt": "src/modules/unterkunft/repository.js:1674",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
@@ -12388,7 +12393,7 @@
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -12440,9 +12445,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1672)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1674)",
    "tor": "unterkunftZahlungRepository.erfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:1672",
+   "torOrt": "src/modules/unterkunft/repository.js:1674",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
@@ -12462,7 +12467,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1711"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1713"
      },
      {
       "was": "état final",
@@ -12492,14 +12497,14 @@
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1711",
+     "zeile": "src/modules/unterkunft/repository.js:1713",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1711"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1713"
      },
      "endzustand": "les deux versements s'additionnent (350 € puis 100 €, betragIst 450 €) : la seconde, rejouée sur l'état frais, relit l'échéance avec le premier versement et y ajoute le sien"
     }
@@ -12540,9 +12545,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1721)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1723)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1721",
+   "torOrt": "src/modules/unterkunft/repository.js:1723",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
@@ -12602,9 +12607,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1721)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1723)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1721",
+   "torOrt": "src/modules/unterkunft/repository.js:1723",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
@@ -12660,7 +12665,7 @@
      "porte": "unterkunftZahlungRepository.klaerung",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12668,21 +12673,21 @@
      "porte": "unterkunftZahlungRepository.klaerung",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1723",
+     "zeile": "src/modules/unterkunft/repository.js:1725",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec an true, le statut reste « In Klärung » (remplace, n'empile rien) ; une ligne zahlung_in_klaerung de plus",
-     "quelle": "src/modules/unterkunft/repository.js:1484"
+     "quelle": "src/modules/unterkunft/repository.js:1486"
     },
     {
      "porte": "unterkunftZahlungRepository.klaerung",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1727",
+     "zeile": "src/modules/unterkunft/repository.js:1729",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_in_klaerung",
-     "quelle": "src/modules/unterkunft/repository.js:1486"
+     "quelle": "src/modules/unterkunft/repository.js:1488"
     },
     {
      "porte": "unterkunftZahlungRepository.klaerung",
@@ -12738,9 +12743,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1721)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1723)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1721",
+   "torOrt": "src/modules/unterkunft/repository.js:1723",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
@@ -12776,7 +12781,7 @@
      "porte": "unterkunftZahlungRepository.klaerung",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -12823,9 +12828,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1721)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1723)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1721",
+   "torOrt": "src/modules/unterkunft/repository.js:1723",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": false,
@@ -12842,7 +12847,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1726"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1728"
      },
      {
       "was": "état final",
@@ -12872,14 +12877,14 @@
      "porte": "unterkunftZahlungRepository.klaerung",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1726",
+     "zeile": "src/modules/unterkunft/repository.js:1728",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1726"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1728"
      },
      "endzustand": "dernier écrit gagne : la seconde relit l'échéance fraîche et lève la Klärung (statut vide) ; les deux lignes zahlung_in_klaerung puis zahlung_klaerung_aufgehoben restent au Verlauf"
     }
@@ -12915,9 +12920,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1616)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1618)",
    "tor": "unterkunftZahlungRepository.planen",
-   "torOrt": "src/modules/unterkunft/repository.js:1616",
+   "torOrt": "src/modules/unterkunft/repository.js:1618",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -12982,7 +12987,7 @@
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12990,7 +12995,7 @@
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1622",
+     "zeile": "src/modules/unterkunft/repository.js:1624",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13000,21 +13005,21 @@
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1621",
+     "zeile": "src/modules/unterkunft/repository.js:1623",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, l'id déterministe uz:{vertragId}:{monat} retrouve l'échéance existante : la porte la rend sans écrire ni tracer",
-     "quelle": "src/modules/unterkunft/repository.js:1408"
+     "quelle": "src/modules/unterkunft/repository.js:1410"
     },
     {
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1632",
+     "zeile": "src/modules/unterkunft/repository.js:1634",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_geplant",
-     "quelle": "src/modules/unterkunft/repository.js:1418"
+     "quelle": "src/modules/unterkunft/repository.js:1420"
     },
     {
      "porte": "unterkunftZahlungRepository.planen",
@@ -13071,9 +13076,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1616)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1618)",
    "tor": "unterkunftZahlungRepository.planen",
-   "torOrt": "src/modules/unterkunft/repository.js:1616",
+   "torOrt": "src/modules/unterkunft/repository.js:1618",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -13113,7 +13118,7 @@
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -13161,9 +13166,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1616)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1618)",
    "tor": "unterkunftZahlungRepository.planen",
-   "torOrt": "src/modules/unterkunft/repository.js:1616",
+   "torOrt": "src/modules/unterkunft/repository.js:1618",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -13184,7 +13189,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1631"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1633"
      },
      {
       "was": "état final",
@@ -13214,14 +13219,14 @@
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1631",
+     "zeile": "src/modules/unterkunft/repository.js:1633",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1631"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1633"
      },
      "endzustand": "les deux échéances (décembre et novembre) sont dans state:unterkunft_zahlungen : la seconde, rejouée sur l'état frais, relit la liste avec la première et s'y ajoute"
     }
@@ -13258,9 +13263,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1643)",
    "tor": "unterkunftZahlungRepository.planErzeugen",
-   "torOrt": "src/modules/unterkunft/repository.js:1641",
+   "torOrt": "src/modules/unterkunft/repository.js:1643",
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
@@ -13320,7 +13325,7 @@
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13328,7 +13333,7 @@
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1661",
+     "zeile": "src/modules/unterkunft/repository.js:1663",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13338,21 +13343,21 @@
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1642",
+     "zeile": "src/modules/unterkunft/repository.js:1644",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, les mois déjà plantés restent : chaque échéance est retrouvée par son id déterministe, rien n'est ajouté ni tracé (règle 19)",
-     "quelle": "src/modules/unterkunft/repository.js:1405"
+     "quelle": "src/modules/unterkunft/repository.js:1407"
     },
     {
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1632",
+     "zeile": "src/modules/unterkunft/repository.js:1634",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_geplant",
-     "quelle": "src/modules/unterkunft/repository.js:1418"
+     "quelle": "src/modules/unterkunft/repository.js:1420"
     },
     {
      "porte": "unterkunftZahlungRepository.planErzeugen",
@@ -13409,9 +13414,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1643)",
    "tor": "unterkunftZahlungRepository.planErzeugen",
-   "torOrt": "src/modules/unterkunft/repository.js:1641",
+   "torOrt": "src/modules/unterkunft/repository.js:1643",
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
@@ -13446,7 +13451,7 @@
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -13494,9 +13499,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1643)",
    "tor": "unterkunftZahlungRepository.planErzeugen",
-   "torOrt": "src/modules/unterkunft/repository.js:1641",
+   "torOrt": "src/modules/unterkunft/repository.js:1643",
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
@@ -13542,7 +13547,7 @@
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1631",
+     "zeile": "src/modules/unterkunft/repository.js:1633",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -26804,9 +26809,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1832)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1874)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1832",
+   "torOrt": "src/modules/notifications/repository.js:1874",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -26837,7 +26842,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -26882,9 +26887,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1800)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1842)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1800",
+   "torOrt": "src/modules/notifications/repository.js:1842",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -26922,7 +26927,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -26967,9 +26972,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1826)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1868)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1826",
+   "torOrt": "src/modules/notifications/repository.js:1868",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27006,7 +27011,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -27051,9 +27056,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1797)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1839)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1797",
+   "torOrt": "src/modules/notifications/repository.js:1839",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27089,7 +27094,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -27134,9 +27139,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1938)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1980)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1938",
+   "torOrt": "src/modules/notifications/repository.js:1980",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -27159,7 +27164,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:932"
+     "quelle": "src/modules/notifications/repository.js:974"
     }
    },
    "erwartet": {
@@ -27176,7 +27181,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -27215,9 +27220,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1986)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2028)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1986",
+   "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
     "liste": [
      {
@@ -27270,7 +27275,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:932"
+     "quelle": "src/modules/notifications/repository.js:974"
     }
    },
    "erwartet": {
@@ -27287,7 +27292,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -27326,9 +27331,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1845)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1887)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1845",
+   "torOrt": "src/modules/notifications/repository.js:1887",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
     "basis": {
@@ -27338,7 +27343,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:790"
+     "quelle": "src/modules/notifications/repository.js:832"
     }
    },
    "erwartet": {
@@ -27355,7 +27360,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -27394,9 +27399,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1867)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1909)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1867",
+   "torOrt": "src/modules/notifications/repository.js:1909",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -27410,7 +27415,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:975"
+     "quelle": "src/modules/notifications/repository.js:1017"
     }
    },
    "erwartet": {
@@ -27427,7 +27432,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -32951,9 +32956,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2154)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2156)",
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/unterkunft/repository.js:2154",
+   "torOrt": "src/modules/unterkunft/repository.js:2156",
    "eingabe": {
     "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "",
@@ -32970,7 +32975,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-    "quelle": "src/modules/unterkunft/repository.js:2158"
+    "quelle": "src/modules/unterkunft/repository.js:2160"
    },
    "lesen": [
     {
@@ -32988,11 +32993,11 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2157",
+     "zeile": "src/modules/unterkunft/repository.js:2159",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-     "quelle": "src/modules/unterkunft/repository.js:2158"
+     "quelle": "src/modules/unterkunft/repository.js:2160"
     }
    ],
    "deckt": [
@@ -33029,9 +33034,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2154)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2156)",
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/unterkunft/repository.js:2154",
+   "torOrt": "src/modules/unterkunft/repository.js:2156",
    "eingabe": {
     "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
@@ -33103,7 +33108,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "zeile": "src/modules/unterkunft/repository.js:2190",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33111,14 +33116,14 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2163",
+     "zeile": "src/modules/unterkunft/repository.js:2165",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-      "quelle": "src/modules/unterkunft/repository.js:2163"
+      "quelle": "src/modules/unterkunft/repository.js:2165"
      },
      "gelesen": "une seule reprise, une seule ligne unterkunft_entscheidung_zurueckgenommen, un seul avis par destinataire : le second appel trouve la décision déjà reprise et se fait refuser"
     },
@@ -33126,27 +33131,27 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2160",
+     "zeile": "src/modules/unterkunft/repository.js:2162",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse « Diese Entscheidung wurde bereits zurückgenommen. » : aucune seconde reprise, aucun second avis",
-     "quelle": "src/modules/unterkunft/repository.js:1949"
+     "quelle": "src/modules/unterkunft/repository.js:1951"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2173",
+     "zeile": "src/modules/unterkunft/repository.js:2175",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_entscheidung_zurueckgenommen",
-     "quelle": "src/modules/unterkunft/repository.js:1959"
+     "quelle": "src/modules/unterkunft/repository.js:1961"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2177",
+     "zeile": "src/modules/unterkunft/repository.js:2179",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -33220,9 +33225,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2154)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2156)",
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/unterkunft/repository.js:2154",
+   "torOrt": "src/modules/unterkunft/repository.js:2156",
    "eingabe": {
     "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
@@ -33257,7 +33262,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "zeile": "src/modules/unterkunft/repository.js:2190",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -33308,9 +33313,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2154)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2156)",
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/unterkunft/repository.js:2154",
+   "torOrt": "src/modules/unterkunft/repository.js:2156",
    "eingabe": {
     "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "second onglet, même reprise",
@@ -33322,7 +33327,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-    "quelle": "src/modules/unterkunft/repository.js:2163",
+    "quelle": "src/modules/unterkunft/repository.js:2165",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33358,11 +33363,11 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1890",
+     "zeile": "src/modules/unterkunft/repository.js:1892",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-     "quelle": "src/modules/unterkunft/repository.js:2163",
+     "quelle": "src/modules/unterkunft/repository.js:2165",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -33407,9 +33412,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1485)",
    "tor": "unterkunftVertragRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1483",
+   "torOrt": "src/modules/unterkunft/repository.js:1485",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "",
@@ -33444,7 +33449,7 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1488",
+     "zeile": "src/modules/unterkunft/repository.js:1490",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -33485,9 +33490,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1485)",
    "tor": "unterkunftVertragRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1483",
+   "torOrt": "src/modules/unterkunft/repository.js:1485",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
@@ -33553,7 +33558,7 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33561,7 +33566,7 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1487",
+     "zeile": "src/modules/unterkunft/repository.js:1489",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33571,27 +33576,27 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1485",
+     "zeile": "src/modules/unterkunft/repository.js:1487",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le contrat déjà Aktiv, la porte le rend tel quel : aucune trace, aucune cloche (non-geste)",
-     "quelle": "src/modules/unterkunft/repository.js:1326"
+     "quelle": "src/modules/unterkunft/repository.js:1328"
     },
     {
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1498",
+     "zeile": "src/modules/unterkunft/repository.js:1500",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_wieder_geoeffnet",
-     "quelle": "src/modules/unterkunft/repository.js:1337"
+     "quelle": "src/modules/unterkunft/repository.js:1339"
     },
     {
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1507",
+     "zeile": "src/modules/unterkunft/repository.js:1509",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -33664,9 +33669,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1485)",
    "tor": "unterkunftVertragRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1483",
+   "torOrt": "src/modules/unterkunft/repository.js:1485",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
@@ -33701,7 +33706,7 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1600",
+     "zeile": "src/modules/unterkunft/repository.js:1602",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -33752,9 +33757,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1485)",
    "tor": "unterkunftVertragRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1483",
+   "torOrt": "src/modules/unterkunft/repository.js:1485",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "second onglet, même réouverture",
@@ -33800,7 +33805,7 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1497",
+     "zeile": "src/modules/unterkunft/repository.js:1499",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -33847,9 +33852,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1749)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1751)",
    "tor": "unterkunftZahlungRepository.korrigieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1749",
+   "torOrt": "src/modules/unterkunft/repository.js:1751",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
@@ -33887,7 +33892,7 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1753",
+     "zeile": "src/modules/unterkunft/repository.js:1755",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -33925,9 +33930,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1749)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1751)",
    "tor": "unterkunftZahlungRepository.korrigieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1749",
+   "torOrt": "src/modules/unterkunft/repository.js:1751",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
@@ -33990,7 +33995,7 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33998,7 +34003,7 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1753",
+     "zeile": "src/modules/unterkunft/repository.js:1755",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34008,21 +34013,21 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1751",
+     "zeile": "src/modules/unterkunft/repository.js:1753",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même valeur, la porte reconnaît le non-geste et rend l'échéance sans trace",
-     "quelle": "src/modules/unterkunft/repository.js:1524"
+     "quelle": "src/modules/unterkunft/repository.js:1526"
     },
     {
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1771",
+     "zeile": "src/modules/unterkunft/repository.js:1773",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_korrigiert",
-     "quelle": "src/modules/unterkunft/repository.js:1531"
+     "quelle": "src/modules/unterkunft/repository.js:1533"
     },
     {
      "porte": "unterkunftZahlungRepository.korrigieren",
@@ -34088,9 +34093,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1749)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1751)",
    "tor": "unterkunftZahlungRepository.korrigieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1749",
+   "torOrt": "src/modules/unterkunft/repository.js:1751",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
@@ -34128,7 +34133,7 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -34178,9 +34183,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1749)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1751)",
    "tor": "unterkunftZahlungRepository.korrigieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1749",
+   "torOrt": "src/modules/unterkunft/repository.js:1751",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
@@ -34199,7 +34204,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1770"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1772"
      },
      {
       "was": "état final",
@@ -34229,14 +34234,14 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1770",
+     "zeile": "src/modules/unterkunft/repository.js:1772",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1770"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1772"
      },
      "endzustand": "la seconde relit l'échéance fraîche (betragIst 300 déjà posé) et y change bezahltAm : les deux corrections sont là, rien de perdu"
     }
@@ -34275,9 +34280,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1787)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1789)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1787",
+   "torOrt": "src/modules/unterkunft/repository.js:1789",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Rita Falk",
@@ -34294,7 +34299,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:1791"
+    "quelle": "src/modules/unterkunft/repository.js:1793"
    },
    "lesen": [
     {
@@ -34312,11 +34317,11 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1791",
+     "zeile": "src/modules/unterkunft/repository.js:1793",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:1791"
+     "quelle": "src/modules/unterkunft/repository.js:1793"
     }
    ],
    "deckt": [
@@ -34350,9 +34355,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1787)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1789)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1787",
+   "torOrt": "src/modules/unterkunft/repository.js:1789",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Rita Falk",
@@ -34412,7 +34417,7 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34420,7 +34425,7 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1790",
+     "zeile": "src/modules/unterkunft/repository.js:1792",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34430,21 +34435,21 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1789",
+     "zeile": "src/modules/unterkunft/repository.js:1791",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, l'échéance n'existe plus : la porte rend false sans écrire ni tracer",
-     "quelle": "src/modules/unterkunft/repository.js:1494"
+     "quelle": "src/modules/unterkunft/repository.js:1496"
     },
     {
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1794",
+     "zeile": "src/modules/unterkunft/repository.js:1796",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_geloescht",
-     "quelle": "src/modules/unterkunft/repository.js:1498"
+     "quelle": "src/modules/unterkunft/repository.js:1500"
     },
     {
      "porte": "unterkunftZahlungRepository.loeschen",
@@ -34519,9 +34524,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1787)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1789)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1787",
+   "torOrt": "src/modules/unterkunft/repository.js:1789",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Qualitätsmanagement",
@@ -34556,7 +34561,7 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1812",
+     "zeile": "src/modules/unterkunft/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -34606,9 +34611,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1787)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1789)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1787",
+   "torOrt": "src/modules/unterkunft/repository.js:1789",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Bettina Rau",
@@ -34654,7 +34659,7 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1793",
+     "zeile": "src/modules/unterkunft/repository.js:1795",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -37684,9 +37689,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2222)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2224)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2222",
+   "torOrt": "src/modules/unterkunft/repository.js:2224",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -37772,9 +37777,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1821)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1823)",
    "tor": "unterkunftRegelnRepository.setzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1821",
+   "torOrt": "src/modules/unterkunft/repository.js:1823",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
@@ -37859,9 +37864,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1449)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1451)",
    "tor": "unterkunftVertragRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1449",
+   "torOrt": "src/modules/unterkunft/repository.js:1451",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
@@ -37928,9 +37933,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1577)",
    "tor": "unterkunftVertragRepository.stornieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1575",
+   "torOrt": "src/modules/unterkunft/repository.js:1577",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
     "grund": "LAUF 4, essai : Baustelle verschoben, Wohnung nicht bezogen",
@@ -38000,9 +38005,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1672)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1674)",
    "tor": "unterkunftZahlungRepository.erfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:1672",
+   "torOrt": "src/modules/unterkunft/repository.js:1674",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
@@ -38478,9 +38483,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1408)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1410)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1408",
+   "torOrt": "src/modules/unterkunft/repository.js:1410",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
@@ -38547,9 +38552,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1721)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1723)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1721",
+   "torOrt": "src/modules/unterkunft/repository.js:1723",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": false,
@@ -38613,9 +38618,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1616)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1618)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1616",
+   "torOrt": "src/modules/unterkunft/repository.js:1618",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Rita Falk",
