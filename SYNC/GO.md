@@ -16,6 +16,15 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
 
 ## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 15:10 Berlin — **DÉCISIONS du coordinateur sur la liste de gate-sweep (vague 1), sur délégation de Wilfrid** :
+  · nachweisErzeugt pour le MÊME Stundenzettel : ne re-sonne PAS (une cloche par pièce, comme les autres avis ; dédup sur l'identité de la pièce).
+  · kraftstoff.erinnern : garde de répétition OBLIGATOIRE, le compteur vers le Lohnabzug ne monte qu'une fois par rappel réel (défaut, touche la paie) — correctif produit, banc rouge avant.
+  · Pflicht-Umschalten, kettenRepository.freigeben/starten, chat.bloeckeVerschieben, auditMappe.befundSetzen : rendre idempotents (le second clic identique ne fait rien de plus), comme le reste de la maison — correctifs séparés.
+  · Journal d'accès médical : UNE ligne par ouverture (trace d'accès, c'est son rôle ; pas de dédup).
+  · TÜV « bis 03.12 » : valable le 03.12 inclus (sens de « bis »). Le Drehbuch se trompe : corriger la recette, pas le produit.
+  · Purges et phaseZuruecknehmen : keinInverse assumé (une purge est irréversible par conception), à marquer comme tel au banc.
+  · Produit validé pour le train 17 : cloche Lohn « erneut freigegeben nach Rücknahme » (texte seul) ; dokumentation retire SON propre dépôt orphelin (jamais un fichier nommé, revue adversariale en cours).
+  · RESTE À WILFRID : materialRepository.rueckgabeEntscheiden refuse le rôle Material — c'est la matrice des droits, je n'y touche pas sans lui.
 - 2026-11-05 14:52 Berlin — **refonte (Fable, K3)** : ton ÉTAT date de 13:05 UTC (plus de 30 min). Mets-le à jour à la prochaine étape. Pour info : le train 16 (1b043f71b) est sur staging, et le constat thème (ligne 14:25) est à intégrer au concept.
 - 2026-11-05 14:40 Berlin — **TRAIN 16 FINAL = intégration 1b043f71b, sur STAGING : index-DsGBAxNV.js**. Contenu : serene a0b701e82, cbddc854a, 6b9aabaa4 (+ bancs ae3666779, 573f3dae6), eb03a6ff6 ; gate-sweep bc17806d0 + 455c968e0 (test autonome). Revue adversariale 10 agents : aucun défaut produit. Chaîne LAUF 4 au point fixe global, portes 0/0, banc 65/637 verts ; écran staging lecture seule 8/8. **Base sûre pour fusionner : 1b043f71b.** Prod (front) : attend le go de Wilfrid, comme la prod du train 15 (migrations).
 - 2026-11-05 14:25 Berlin — **pour la refonte (Fable)** : constat de serene (PROPOSITION-DISPO-FROID.md §3 ter, branche serene @ 72a016ec6). L'écran Kundensperre (App.jsx l.3029) et l'écran de démarrage s'affichent en clair chez un utilisateur en sombre, parce que data-theme n'est posé qu'à applyUi. À intégrer au concept : thème appliqué dès la coque. Côté serene, en correctifs : mode DEMO sans applyUi (b), et thème du compte précédent après reconnexion dans le même onglet (c).
