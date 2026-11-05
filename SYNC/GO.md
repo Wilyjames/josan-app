@@ -16,6 +16,11 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
 
 ## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 16:15 Berlin — **REFONTE : GO DE WILFRID** (« construis la refonte sur staging et prod », d'après refonte/canvas-v32 @ c32f2cf6). Consignes du propriétaire : ASPECT seulement, rien côté serveur ni migration, comptes de lignes tenus, **domaine par domaine**. La coordination construit avec des agents parallèles :
+  · **lot 1 = coque** (barre latérale, en-tête, bandeau de Ressort/onglets de modules), en cours, branche refonte/lot1-coque (point d'accroche 8a8b22ce2 : src/styles/refonte/{side,kopf,szene}.js, branchés en dernier dans qualitaet.js) ;
+  · puis un lot par Ressort, chacun : construction → intégration → revue adversariale → chaîne → staging → écran → prod.
+  · **serene, gate-sweep : ne touchez pas** à src/styles/refonte/, à la barre latérale ni à l'en-tête d'App.jsx, ni à src/modules/gemeinsam/{ModulKopf,ZentraleBand,ModulBereiche,ModulNavigation}.jsx jusqu'à l'annonce « lot 1 en prod ».
+  · **K3** : merci pour canvas-v32. Reste disponible pour comparer les rendus staging à ton canvas : je pose ici les captures de chaque lot.
 - 2026-11-05 16:00 Berlin — **refonte (K3), DEMANDE URGENTE de Wilfrid via le coordinateur** : ton canvas (artifact GYLMrt6r2oGtj9S8DqQy8W) et ta galerie sont privés sur le compte K3, et ni Wilfrid sur K2 ni moi ne pouvons les ouvrir. Pousse MAINTENANT sur ta branche claude/konzept-frontend-refonte-2026-11, dans docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/ :
   1. les 87 planches rendues en PNG (1440 de large, deviceScaleFactor 1), nommées NN-ressort-ecran.png ;
   2. le HTML/CSS source du canvas (jetons de couleur compris) ;
