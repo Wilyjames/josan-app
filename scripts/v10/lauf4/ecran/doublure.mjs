@@ -11,8 +11,10 @@
 //
 //  Le moteur de sélecteurs est minimal (comme hauswahl-doublure-dom.js) :
 //  listes à virgules, balise, #id, .classe, [attr], [attr=v], [attr="v"],
-//  [attr$="v"], [attr^="v"]. Tout autre sélecteur lève : la doublure ne
-//  prétend pas savoir ce qu'elle ne sait pas.
+//  [attr$="v"], [attr^="v"], la descendance « A B », et (05.11.2026, pour
+//  jouer rz-el-schicht tel qu'il est écrit) `:not(<sel>)` et `:has(<sel>)`
+//  (descendant). Tout autre sélecteur lève : la doublure ne prétend pas
+//  savoir ce qu'elle ne sait pas.
 // ============================================================
 import vm from "node:vm";
 
@@ -20,7 +22,7 @@ import vm from "node:vm";
 //  LE DOM MINIMAL
 // ------------------------------------------------------------
 export class Elt {
-  constructor(tag, { attrs = {}, klassen = [], text = "", sichtbar = true, kinder = [], disabled = false, value = undefined, onClick = null, stil = {} } = {}) {
+  constructor(tag, { attrs = {}, klassen = [], text = "", sichtbar = true, kinder = [], disabled = false, value = undefined, onClick = null, onFill = null, onWahl = null, stil = {} } = {}) {
     this.tagName = String(tag).toUpperCase();
     this.attrs = { ...attrs };
     this.klassen = new Set(klassen);
@@ -32,12 +34,16 @@ export class Elt {
     this.disabled = disabled;
     if (value !== undefined) this.value = value;
     this.onClick = onClick;
+    this.onFill = onFill;             // ce que l'app fait d'un champ rempli puis quitté (onBlur)
+    this.onWahl = onWahl;             // ce que l'app fait d'une option choisie (onChange d'un <select>)
     this.nodeType = 1;
     for (const k of kinder) this.anfuegen(k);
     const self = this;
     this.classList = { contains: (c) => self.klassen.has(c), add: (c) => self.klassen.add(c), remove: (c) => self.klassen.delete(c) };
   }
   get className() { return [...this.klassen].join(" "); }
+  /** Les options d'un <select> (ses enfants <option>), comme le DOM. */
+  get options() { return this.children.filter((c) => c.tagName === "OPTION"); }
   get id() { return this.attrs.id || ""; }
   getAttribute(n) { return Object.prototype.hasOwnProperty.call(this.attrs, n) ? String(this.attrs[n]) : null; }
   setAttribute(n, v) { this.attrs[n] = String(v); }
@@ -59,7 +65,43 @@ export class Elt {
   closest(sel) { let e = this; while (e) { if (passt(e, sel)) return e; e = e.parentElement; } return null; }
 }
 
-function einfachPasst(el, s) {
+/** Sépare `:not(…)` / `:has(…)` du reste d'un sélecteur simple. */
+function pseudosAbtrennen(s) {
+  const pseudos = [];
+  let rest = "", q = null, eckig = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { rest += ch; if (ch === "\\") { rest += s[++i] || ""; continue; } if (ch === q) q = null; continue; }
+    if (ch === '"' || ch === "'") { q = ch; rest += ch; continue; }
+    if (ch === "[") eckig++;
+    if (ch === "]") eckig--;
+    const m = eckig === 0 ? /^:(not|has)\(/.exec(s.slice(i)) : null;
+    if (m) {
+      let tiefe = 1, j = i + m[0].length, iq = null;
+      for (; j < s.length && tiefe; j++) {
+        const c = s[j];
+        if (iq) { if (c === "\\") { j++; continue; } if (c === iq) iq = null; continue; }
+        if (c === '"' || c === "'") iq = c;
+        else if (c === "(") tiefe++;
+        else if (c === ")") tiefe--;
+      }
+      if (tiefe) throw new Error(`parenthèse non fermée dans « ${s} »`);
+      pseudos.push({ art: m[1], innen: s.slice(i + m[0].length, j - 1) });
+      i = j - 1;
+      continue;
+    }
+    rest += ch;
+  }
+  return { rest, pseudos };
+}
+
+function einfachPasst(el, roh) {
+  const { rest: s, pseudos } = pseudosAbtrennen(roh);
+  for (const p of pseudos) {
+    if (p.art === "not" && passt(el, p.innen)) return false;
+    if (p.art === "has" && !el.alle().some((d) => passt(d, p.innen))) return false;
+  }
+  if (!s.trim()) { if (pseudos.length) return true; throw new Error(`sélecteur vide : « ${roh} »`); }
   const re = /^([a-zA-Z][a-zA-Z0-9-]*)?((?:[.#][A-Za-z0-9_\\.:-]+|\[[^\]]+\])*)$/;
   const m = re.exec(s.trim());
   if (!m) throw new Error(`sélecteur hors du périmètre de la doublure : « ${s} »`);
@@ -80,22 +122,25 @@ function einfachPasst(el, s) {
   }
   return true;
 }
-function teilen(sel) {
+/** Coupe `sel` sur `trenner` (une expression d'UN caractère) hors guillemets, crochets et parenthèses. */
+function schneiden(sel, trenner) {
   const out = []; let tiefe = 0, cur = "", q = null;
-  for (const ch of sel) {
-    if (q) { cur += ch; if (ch === q) q = null; continue; }
+  for (let i = 0; i < sel.length; i++) {
+    const ch = sel[i];
+    if (q) { cur += ch; if (ch === "\\") { cur += sel[++i] || ""; continue; } if (ch === q) q = null; continue; }
     if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
-    if (ch === "[") tiefe++;
-    if (ch === "]") tiefe--;
-    if (ch === "," && tiefe === 0) { out.push(cur); cur = ""; continue; }
+    if (ch === "[" || ch === "(") tiefe++;
+    if (ch === "]" || ch === ")") tiefe--;
+    if (tiefe === 0 && trenner.test(ch)) { out.push(cur); cur = ""; continue; }
     cur += ch;
   }
   out.push(cur);
   return out.map((s) => s.trim()).filter(Boolean);
 }
+const teilen = (sel) => schneiden(sel, /,/);
 export function passt(el, sel) {
   return teilen(String(sel)).some((s) => {
-    const kette = s.split(/\s+/);
+    const kette = schneiden(s, /\s/);
     if (kette.length === 1) return einfachPasst(el, s);
     // descendance simple « A B »
     if (!einfachPasst(el, kette[kette.length - 1])) return false;
@@ -121,6 +166,20 @@ export function neueSzene(s = {}) {
     menue: [], anker: {}, jw: {}, navigation: () => true, projekt: "https://abcdefgh.supabase.co", apikey: "publishable-doublure",
     toasts: [], refusAnker: null, blattOffen: null, inFlight: 0, ...s,
   };
+}
+
+/**
+ * Un enfant d'ancre, décrit comme une ancre ({ anker, tag, text, attrs,
+ * value, kinder, onClick, onFill, onWahl… }). RÉCURSIF depuis le 05.11.2026 :
+ * une carte du jour d'un Kasten porte des lignes, qui portent des champs.
+ */
+function kindBauen(k) {
+  return new Elt(k.tag || "button", {
+    attrs: { ...(k.anker ? { "data-anker": k.anker } : {}), ...(k.attrs || {}), ...(k.titel ? { title: k.titel } : {}) },
+    klassen: k.klassen || [], text: k.text || "", sichtbar: k.sichtbar !== false, disabled: !!k.aus,
+    value: k.value, onClick: k.onClick || null, onFill: k.onFill || null, onWahl: k.onWahl || null, stil: k.stil || {},
+    kinder: (k.kinder || []).map(kindBauen),
+  });
 }
 
 /** Le document d'une scène, reconstruit à chaque lecture (l'app « re-rend »). */
@@ -180,11 +239,8 @@ function dokumentBauen(szene, page) {
         // dont le geste est un enfant (`assistent.reiter` est un `nav`,
         // AssistentFrage.jsx:600-603). Chaque enfant se décrit comme une
         // ancre : { anker, tag, text, stil, attrs… }.
-        kinder: (d.kinder || []).map((k) => new Elt(k.tag || "button", {
-          attrs: { ...(k.anker ? { "data-anker": k.anker } : {}), ...(k.attrs || {}), ...(k.titel ? { title: k.titel } : {}) },
-          klassen: k.klassen || [], text: k.text || "", sichtbar: k.sichtbar !== false, disabled: !!k.aus,
-          onClick: k.onClick || null, stil: k.stil || {},
-        })),
+        kinder: (d.kinder || []).map(kindBauen),
+        onFill: d.onFill || null, onWahl: d.onWahl || null,
       });
       body.anfuegen(el);
     }
@@ -354,9 +410,9 @@ export class FakeLocator {
   }
   async click() { const e = this.tat("click"); if (e.onClick && !e.disabled) e.onClick(this.page.szene, this.page); }
   async dblclick() { const e = this.tat("dblclick"); if (e.onClick && !e.disabled) { e.onClick(this.page.szene, this.page); e.onClick(this.page.szene, this.page); } }
-  async fill(v) { const e = this.tat("fill", { wert: v }); e.value = v; const a = e.getAttribute("data-anker"); if (a && this.page.szene.felder) this.page.szene.felder[a] = v; }
+  async fill(v) { const e = this.tat("fill", { wert: v }); e.value = v; const a = e.getAttribute("data-anker"); if (a && this.page.szene.felder) this.page.szene.felder[a] = v; if (typeof e.onFill === "function") e.onFill(this.page.szene, v, this.page); }
   async blur() { this.page.journal.push({ konto: this.page.context_.konto, tat: "blur", anker: this.sel }); }
-  async selectOption({ index }) { this.tat("select", { index }); }
+  async selectOption({ index }) { const e = this.tat("select", { index }); if (typeof e.onWahl === "function") e.onWahl(this.page.szene, index, this.page); }
 }
 
 export class FakeContext {

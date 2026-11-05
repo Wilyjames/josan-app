@@ -492,6 +492,51 @@ export async function sichtbarDa(page, anker, { timeoutMs = 4000, schrittMs = 25
   }
 }
 
+/**
+ * LA MESURE D'UN PAS `miss` (schritte.mjs), dans la page : le nombre
+ * d'éléments VISIBLES du sélecteur, et, si `attr` est nommé, la plus grande
+ * valeur numérique de cet attribut parmi eux (null si aucun n'en porte).
+ * Autonome : elle part dans la page par son texte.
+ */
+export function messInDerSeite(a) {
+  let els = [];
+  try { els = Array.from(document.querySelectorAll(a.sel)); } catch (e) { return { anzahl: 0, max: null, fehler: String(e.message || e) }; }
+  const vis = els.filter((el) => el.getClientRects().length > 0);
+  let max = null;
+  if (a.attr) {
+    for (const el of vis) {
+      const v = el.getAttribute(a.attr);
+      const n = v === null || String(v).trim() === "" ? NaN : Number(v);
+      if (Number.isFinite(n) && (max === null || n > max)) max = n;
+    }
+  }
+  return { anzahl: vis.length, max };
+}
+
+/**
+ * Un pas `miss` : mesure (lecture seule), et si `soll` est un nombre, attend
+ * jusqu'à `timeoutMs` que la mesure le vaille. Rend { ok, wert, grund }.
+ * Avec `attr`, une mesure sans aucune valeur lisible est un rouge : rien ne
+ * désigne la ligne qu'on voulait viser.
+ */
+export async function messen(page, anker, { attr = null, soll = null, timeoutMs = 8000 } = {}) {
+  const sel = ankerSelektor(anker);
+  const einmal = async () => {
+    const r = await page.evaluate(messInDerSeite, { sel, attr }).catch((e) => ({ anzahl: 0, max: null, fehler: String(e.message || e) }));
+    const wert = attr ? r.max : r.anzahl;
+    const ok = r.fehler ? false : wert === null ? false : soll === null ? true : wert === soll;
+    return { ok, wert, fehler: r.fehler || null };
+  };
+  const w = soll === null ? await einmal() : await wiederholtPruefen(einmal, { timeoutMs });
+  const was = attr ? `le plus grand ${attr} visible` : "le nombre d'éléments visibles";
+  return {
+    ok: w.ok, wert: w.wert,
+    grund: w.ok ? "" : w.fehler ? `mesure illisible : ${w.fehler}`
+      : w.wert === null ? `${was} de ${anker} : aucun`
+        : `${was} de ${anker} vaut ${w.wert}, attendu ${soll}`,
+  };
+}
+
 /** Ce que l'action montre avant qu'on la touche : présente, visible, désactivée, son title. */
 export async function aktionLesen(page, anker, { timeoutMs = 8000 } = {}) {
   const el = await sichtbaresElement(page, anker, timeoutMs);
