@@ -138,19 +138,19 @@ beforeEach(async () => { for (const k of Object.keys(S.MEM)) delete S.MEM[k]; })
 
 describe("LAUF 4 · GS-0 · D3 ③ le Rückweg qui choisit sa donnée chez le voisin", () => {
   // ----------------------------------------------------------
-  it("① belegen → freigeben : la phrase est résolue CHEZ LE VOISIN, et la porte refuse à bon droit", async () => {
+  // 05.11.2026 (banc, 0c639d356) — RÉPARÉ DANS L'ADAPTATEUR :
+  // `unterkunft.freigeben` prend la Belegung de l'homme NOMMÉ, dans la maison
+  // de la recette. La muette du voisin n'est plus choisie, et la porte accepte.
+  it("① RÉPARÉ : belegen → freigeben, la Belegung est choisie DANS LA MAISON de la recette, et la porte accepte", async () => {
     await parc(H3);                                   // la muette est à Saarbrücken
     const { b } = await bauen("unterkunftRepository.freigeben", RECETTE_FREIGEBEN);
     expect(Array.isArray(b.args)).toBe(true);
-    // la trace du banc dit elle-même chez QUI il a choisi
-    const trace = (b.aufgeloest || []).find((x) => x.feld === "belegungId");
-    expect(trace.gewaehlt).toBe(MUETTE.id);
-    expect(trace.beiHote).toBe("VT2609-U03 Saarbrücken");
-    // ... alors que la maison passée en première position est celle de la recette
+    // la maison passée en première position est celle de la recette
     expect(b.args[0]).toBe(H2);
-    // et la porte, qui n'a rien à se reprocher, ne trouve pas cette Belegung chez elle
-    expect(await refus(unterkunftRepository.freigeben.bind(unterkunftRepository), b.args))
-      .toBe("Belegung nicht gefunden.");
+    // et la Belegung passée est celle que l'aller a posée, pas la muette du voisin
+    expect(JSON.stringify(b.args)).not.toContain(MUETTE.id);
+    expect(JSON.stringify(b.args)).toContain(M05_POSEE.id);
+    expect(await refus(unterkunftRepository.freigeben.bind(unterkunftRepository), b.args)).toBe(null);
   });
 
   // ----------------------------------------------------------

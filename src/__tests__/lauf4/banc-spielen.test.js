@@ -1203,7 +1203,14 @@ describe("LAUF 4 · banc · le covoiturage, un module et trois règles", () => {
     expect(r.modus).toBe("adaptateur");
     expect(r.args).toHaveLength(2);
     expect(Object.keys(r.args[0]).sort()).toEqual(["baustelle", "datum", "vorschlaege"]);
-    expect(r.args[1]).toBe("Camille Perrin");
+    // 05.11.2026 (banc 0c639d356) — L'ACTEUR EST CELUI DE LA SESSION D'ABORD :
+    // à l'écran, c'est le compte connecté qui écrit ; le nom du geste n'est
+    // plus qu'un repli quand la session n'en a pas.
+    expect(r.args[1]).toBe("Kamil Nowak");
+    const sansSession = await argumenteBauen("fgVorschlagRepository.speichern",
+      { datum: "2026-11-26", baustelle: "VT2609-B01 Frankfurt", vorschlaege: [{ uhrzeit: "13:00" }],
+        akteur: "Camille Perrin" }, { ...ctx(), akteur: null });
+    expect(sansSession.args[1]).toBe("Camille Perrin");
     // `basis` n'entre pas dans l'objet de données.
     expect(r.args[0].basis).toBeUndefined();
   });
@@ -1215,7 +1222,7 @@ describe("LAUF 4 · banc · le covoiturage, un module et trois règles", () => {
       { daten, akteur: "Marek Wolf" }, ctx());
     expect(r.args[0]).toMatchObject({ datum: "2026-11-26" });
     expect(r.args[0].eintraege).toHaveLength(1);
-    expect(r.args[1]).toBe("Marek Wolf");
+    expect(r.args[1]).toBe("Kamil Nowak");             // la session d'abord (05.11.2026)
   });
 
   it("B① l'identifiant, la personne, le motif, l'acteur — QUATRE positions", async () => {
@@ -1699,7 +1706,11 @@ describe("LAUF 4 · banc · la conduite des chantiers", () => {
         akteur: "stammdaten", basis: { art: "rest" } }, ctx());
     expect(r.args).toHaveLength(2);
     expect(Object.keys(r.args[0]).sort()).toEqual(["alt", "neu"]);
-    expect(r.args[1]).toBe("stammdaten");
+    // 05.11.2026 (banc 0c639d356) — L'ACTEUR EST CELUI DE LA SESSION D'ABORD :
+    // à l'écran, c'est le compte connecté qui écrit ; le nom du geste n'est
+    // plus qu'un repli quand la session n'en a pas.
+    // « stammdaten » est un rôle, pas une personne : la session le remplace.
+    expect(r.args[1]).toBe("Rita Falk");
   });
 
   it("D'① le cas, ses options, PUIS l'acteur — trois positions", async () => {

@@ -93,11 +93,15 @@ beforeEach(async () => {
 });
 
 describe("LAUF 4 · GS-0 · D1 ③ le motif s'appelle `motiv`, et le verrou TÜV veut un `fahrzeugId`", () => {
-  it("① la porte journalise sa demande SANS motif dans `grund` — et son motif s'appelle `motiv`", async () => {
+  // 05.11.2026 (ff7670385) — RÉPARÉ : la ligne de journal porte désormais le
+  // motif de la demande dans `grund` (son `grund`, sinon `besonderheitGrund`).
+  // Avant, la colonne que le contrôle AUDIT lit restait vide.
+  it("① RÉPARÉ : la porte journalise sa demande AVEC son motif dans `grund` — et le motif exigé s'appelle toujours `motiv`", async () => {
     expect(await motif(demande({ grund: ETIQUETTE }))).toBe(null);   // la demande passe
     const l = await journal();
     expect(l.length).toBe(1);
-    expect(l[0].grund == null || l[0].grund === "").toBe(true);      // la colonne que le contrôle lit
+    expect(l[0].grund).toBe(ETIQUETTE);                              // la colonne que le contrôle lit
+    expect(readFileSync(KRAFTSTOFF, "utf8")).toContain("grund: clean(neu.grund) || clean(neu.besonderheitGrund) || null");
     // et la demande, elle, garde l'étiquette comme texte libre
     const S0 = (await S.sGet(FUELREQ_KEY, {})) || {};
     expect((S0.anfragen || [])[0].grund).toBe(ETIQUETTE);

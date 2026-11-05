@@ -87,13 +87,17 @@ describe("LAUF 4 · GS-0 · D1 ② le droit se demande à la porte, et l'adaptat
       .toMatch(/L'acteur \(`wer`\) reste la PERSONNE pour la\s*\n\/\/\s*trace \(n°159\) ; `rolle` est le DROIT/);
   });
 
-  it("④ l'adaptateur ne porte pas `rolle`, et `registerTor` sait pourtant déjà fournir un rôle", () => {
+  // 05.11.2026 (banc, 18e08856d/0c639d356) — RÉPARÉ DANS L'ADAPTATEUR : il
+  // passe désormais `rolle`, tiré de la session (`sitzung.rolle: "drole"`) par
+  // la mécanique de `registerTor` qui existait déjà. La porte juge donc le
+  // droit du compte qui joue, et non plus un rôle absent.
+  it("④ RÉPARÉ : l'adaptateur porte `rolle`, fourni par la session au moyen de `registerTor`", () => {
     const src = readFileSync(AUFRUFER, "utf8");
     const i = src.indexOf('"backup.backupWiederherstellen": registerTor(');
     expect(i).toBeGreaterThan(-1);
     const ligne = src.slice(i, src.indexOf("\n", src.indexOf("huelle", i)) + 1);
-    expect(ligne).toContain('["schnappschuss", "wer"]');   // les deux seuls champs
-    expect(ligne).not.toContain("rolle");                  // le droit n'y est pas
+    expect(ligne).toContain('["schnappschuss", "wer", "rolle"]');   // le droit y est
+    expect(ligne).toContain('sitzung: { wer: "name", rolle: "drole" }'); // lu dans la session
     // la mécanique qui l'apporterait existe déjà dans `registerTor`
     expect(src).toContain('const dSession = source === "drole" ? (ctx.akteur && ctx.akteur.drole)');
     // et une autre porte s'en sert, trente lignes plus haut
