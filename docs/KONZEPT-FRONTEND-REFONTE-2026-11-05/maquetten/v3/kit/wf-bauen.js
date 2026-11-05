@@ -5,7 +5,10 @@ export const meta = {
 }
 const V3 = '/home/user/josan-app/docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/v3'
 const K = '/home/user/josan-app/docs/KONZEPT-FRONTEND-REFONTE-2026-11-05'
-const GRUPPEN = args.gruppen
+const LOT = { type: 'object', properties: { musterFrame: { type: 'string' }, gruppen: { type: 'array', items: { type: 'object', properties: { datei: { type: 'string' }, frames: { type: 'array', items: { type: 'string' } }, ref: { type: 'string' }, auftrag: { type: 'string' } }, required: ['datei', 'frames', 'ref', 'auftrag'] } } }, required: ['gruppen'] }
+const lot = args.lotPath ? await agent(`Lis le fichier JSON ${args.lotPath} (un lot de la campagne de maquette) et rends son contenu EXACT, sans rien changer ni résumer, comme objet structuré : musterFrame (chaîne) et gruppen (tableau d'objets datei, frames, ref, auftrag — chaque texte recopié mot pour mot).`, { label: 'lot:laden', phase: 'Bauen', schema: LOT, effort: 'low' }) : args
+if (lot && lot.musterFrame) args.musterFrame = lot.musterFrame
+const GRUPPEN = lot.gruppen
 const BAU = { type: 'object', properties: { datei: { type: 'string' }, frames: { type: 'array', items: { type: 'string' } }, bancPropre: { type: 'boolean' }, notizen: { type: 'string' }, offen: { type: 'string' } }, required: ['datei', 'frames', 'bancPropre', 'notizen'] }
 const URTEIL = { type: 'object', properties: { datei: { type: 'string' }, freigegeben: { type: 'boolean' }, bancPropre: { type: 'boolean' }, gesamt: { type: 'integer', minimum: 1, maximum: 10 }, wilfridWuerdeSagen: { type: 'string' }, maengel: { type: 'array', items: { type: 'object', properties: { frame: { type: 'string' }, wo: { type: 'string' }, was: { type: 'string' }, wie: { type: 'string' }, schwere: { type: 'string', enum: ['nogo', 'stoerend', 'fein'] } }, required: ['frame', 'wo', 'was', 'wie', 'schwere'] } } }, required: ['datei', 'freigegeben', 'bancPropre', 'gesamt', 'wilfridWuerdeSagen', 'maengel'] }
 const FIX = { type: 'object', properties: { datei: { type: 'string' }, bancPropre: { type: 'boolean' }, behoben: { type: 'integer' }, abgelehnt: { type: 'array', items: { type: 'string' } }, notizen: { type: 'string' } }, required: ['datei', 'bancPropre', 'behoben', 'abgelehnt', 'notizen'] }
