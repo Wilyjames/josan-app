@@ -189,8 +189,15 @@ export function schirmAdresse(schirm, tag, { profil = null } = {}) {
 /**
  * Autonome : s'exécute DANS la page. `a` = { schirmSel, objektSel, objektText }.
  * Rend { sitzung, schirm, schicht, objekt } au format d'ursacheBenennen.
+ * DEUX APPELS : `page.evaluate(befundInDerSeite, a)` (sélecteurs CSS purs),
+ * ou `locator.evaluateAll(befundInDerSeite, a)` — alors les éléments de
+ * l'objet arrivent en premier, trouvés par le moteur de Playwright, qui
+ * comprend `:has-text` là où `document.querySelectorAll` lève (relecture
+ * adverse de 435cd262e). `befundLesen` prend toujours le second chemin.
  */
-export function befundInDerSeite(a) {
+export function befundInDerSeite(x, y) {
+  const vorab = Array.isArray(x) ? x : null;
+  const a = vorab ? (y || {}) : x;
   const q = (s) => { try { return s ? Array.from(document.querySelectorAll(s)) : []; } catch (e) { return []; } };
   const sichtbar = (el) => !!el && el.getClientRects().length > 0;
   const norm = (x) => String(x || "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -214,7 +221,7 @@ export function befundInDerSeite(a) {
   else if (haus || profilwahl) sitzung = { lebt: true, grund: profilwahl ? "Profil wählen" : "la maison est rendue" };
   else sitzung = { lebt: false, grund: laedt ? "l'app charge encore (Wird geladen)" : "ni maison, ni formulaire : écran indécis" };
 
-  const ziele = q(a.objektSel);
+  const ziele = vorab ? vorab.slice() : q(a.objektSel);
   const schirmEl = a.schirmSel ? q(a.schirmSel).filter(sichtbar) : [];
   let schirm;
   if (profilwahl) schirm = { da: false, grund: "« Profil wählen » n'est pas traversé" };
@@ -244,17 +251,28 @@ export function befundInDerSeite(a) {
 
 /** Le relevé, du côté de Node. */
 export async function befundLesen(page, { schirmSel = null, objektSel = null, objektText = null } = {}) {
-  try { return await page.evaluate(befundInDerSeite, { schirmSel, objektSel, objektText }); }
+  // l'objet est trouvé par un LOCALISATEUR (moteur de Playwright) ; sans
+  // objet, un localisateur qui ne trouve rien (`evaluateAll` sur zéro élément)
+  const a = { schirmSel, objektSel, objektText };
+  try { return await page.locator(objektSel || "lauf4-kein-objekt").evaluateAll(befundInDerSeite, a).catch(() => page.evaluate(befundInDerSeite, a)); }
   catch (e) { return { sitzung: { lebt: false, grund: `page illisible : ${String(e.message || e).slice(0, 120)}` } }; }
 }
 
 // ------------------------------------------------------------
 //  LIRE UNE ANCRE
 // ------------------------------------------------------------
-/** Autonome : ce que montre chaque élément d'un sélecteur. */
-export function ankerInDerSeite(sel) {
+/**
+ * Autonome : ce que montre chaque élément d'un sélecteur. DEUX APPELS :
+ * `page.evaluate(ankerInDerSeite, sel)` (CSS pur seulement : dans la page,
+ * `:has-text`, `:text`, `:visible`, `>>` LÈVENT, et la lecture rendait
+ * « 0 élément » — le faux « archive repliée » de 435cd262e), ou
+ * `page.locator(sel).evaluateAll(ankerInDerSeite)`, où les éléments arrivent
+ * trouvés par Playwright. Le code de Node passe par `ankerAuswerten`.
+ */
+export function ankerInDerSeite(selOderEls) {
   let els = [];
-  try { els = Array.from(document.querySelectorAll(sel)); } catch (e) { return { anzahl: 0, fehler: String(e.message || e), elemente: [] }; }
+  if (Array.isArray(selOderEls)) els = selOderEls.slice();
+  else try { els = Array.from(document.querySelectorAll(selOderEls)); } catch (e) { return { anzahl: 0, fehler: String(e.message || e), elemente: [] }; }
   const t = (x) => String(x || "").replace(/\s+/g, " ").trim();
   return {
     anzahl: els.length,
@@ -275,9 +293,21 @@ export function ankerInDerSeite(sel) {
   };
 }
 
+/**
+ * LIRE PAR UN LOCALISATEUR, jamais par `document.querySelectorAll` : une
+ * ancre du Drehbuch peut être écrite à la Playwright
+ * (`button:has-text("Veröffentlichen")`, verbot.mjs), et le DOM la refuse.
+ * Un sélecteur que Playwright refuse retombe sur la lecture dans la page,
+ * qui rend { anzahl: 0, fehler } ; une page morte y lève, comme avant.
+ */
+export async function ankerAuswerten(page, sel) {
+  try { return await page.locator(sel).evaluateAll(ankerInDerSeite); }
+  catch { return page.evaluate(ankerInDerSeite, sel); }
+}
+
 export async function ankerLesen(page, anker) {
   const sel = ankerSelektor(anker);
-  return { sel, ...(await page.evaluate(ankerInDerSeite, sel)) };
+  return { sel, ...(await ankerAuswerten(page, sel)) };
 }
 
 const norm = (x) => String(x == null ? "" : x).normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
@@ -475,13 +505,22 @@ export async function verlaufArchivOeffnen(page, { timeoutMs = 4000 } = {}) {
  * est restée dépliée, et rien ne peut être conclu.
  */
 export const VERLAUF_ARCHIV_ZU = '[data-anker="verlauf.liste"] button:has-text("Archiv ausblenden")';
+// LE TÉMOIN DU REPLI passe par un LOCALISATEUR (relecture adverse de
+// 435cd262e) : `:has-text` évalué DANS la page lève, la lecture rendait
+// 0 élément, et la vue dépliée passait pour repliée sans clic.
+async function archivOffen(page) {
+  const loc = page.locator(VERLAUF_ARCHIV_ZU);
+  const n = await loc.count();
+  for (let i = 0; i < n; i++) if (await loc.nth(i).isVisible()) return true;
+  return false;
+}
 export async function verlaufArchivSchliessen(page, { timeoutMs = 4000 } = {}) {
-  if (!(await sichtbarDa(page, VERLAUF_ARCHIV_ZU, { timeoutMs: 0 }))) return { ok: true, geklickt: false, grund: "archive du Verlauf repliée" };
+  if (!(await archivOffen(page))) return { ok: true, geklickt: false, grund: "archive du Verlauf repliée" };
   const k = await klicken(page, VERLAUF_ARCHIV_ZU, { timeoutMs });
   if (!k.ok) return { ok: false, geklickt: false, grund: `« Archiv ausblenden » non cliqué : ${k.grund || "?"}` };
   const bis = Date.now() + timeoutMs;
   for (;;) {
-    if (!(await sichtbarDa(page, VERLAUF_ARCHIV_ZU, { timeoutMs: 0 }))) return { ok: true, geklickt: true, grund: "archive du Verlauf repliée" };
+    if (!(await archivOffen(page))) return { ok: true, geklickt: true, grund: "archive du Verlauf repliée" };
     if (Date.now() >= bis) return { ok: false, geklickt: true, grund: "« Archiv ausblenden » cliqué, l'archive reste dépliée" };
     await new Promise((ok) => setTimeout(ok, 100));
   }
@@ -584,7 +623,7 @@ export async function sichtbarDa(page, anker, { timeoutMs = 4000, schrittMs = 25
   const sel = ankerSelektor(anker);
   const bis = Date.now() + timeoutMs;
   for (;;) {
-    const r = await page.evaluate(ankerInDerSeite, sel).catch(() => ({ anzahl: 0, elemente: [] }));
+    const r = await ankerAuswerten(page, sel).catch(() => ({ anzahl: 0, elemente: [] }));
     if ((r.elemente || []).some((x) => x.sichtbar)) return true;
     if (Date.now() >= bis) return false;
     await new Promise((ok) => setTimeout(ok, schrittMs));
@@ -597,9 +636,13 @@ export async function sichtbarDa(page, anker, { timeoutMs = 4000, schrittMs = 25
  * valeur numérique de cet attribut parmi eux (null si aucun n'en porte).
  * Autonome : elle part dans la page par son texte.
  */
-export function messInDerSeite(a) {
+export function messInDerSeite(x, y) {
+  // `locator.evaluateAll(messInDerSeite, { attr })` (éléments trouvés par
+  // Playwright, `:has-text` compris) ou `page.evaluate(messInDerSeite, { sel, attr })` (CSS pur)
+  const a = Array.isArray(x) ? (y || {}) : x;
   let els = [];
-  try { els = Array.from(document.querySelectorAll(a.sel)); } catch (e) { return { anzahl: 0, max: null, fehler: String(e.message || e) }; }
+  if (Array.isArray(x)) els = x.slice();
+  else try { els = Array.from(document.querySelectorAll(a.sel)); } catch (e) { return { anzahl: 0, max: null, fehler: String(e.message || e) }; }
   const vis = els.filter((el) => el.getClientRects().length > 0);
   let max = null;
   if (a.attr) {
@@ -621,7 +664,9 @@ export function messInDerSeite(a) {
 export async function messen(page, anker, { attr = null, soll = null, timeoutMs = 8000 } = {}) {
   const sel = ankerSelektor(anker);
   const einmal = async () => {
-    const r = await page.evaluate(messInDerSeite, { sel, attr }).catch((e) => ({ anzahl: 0, max: null, fehler: String(e.message || e) }));
+    const r = await page.locator(sel).evaluateAll(messInDerSeite, { sel, attr })
+      .catch(() => page.evaluate(messInDerSeite, { sel, attr }))
+      .catch((e) => ({ anzahl: 0, max: null, fehler: String(e.message || e) }));
     const wert = attr ? r.max : r.anzahl;
     const ok = r.fehler ? false : wert === null ? false : soll === null ? true : wert === soll;
     return { ok, wert, fehler: r.fehler || null };

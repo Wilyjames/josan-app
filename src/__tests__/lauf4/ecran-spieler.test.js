@@ -986,5 +986,35 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(r.grund).toMatch(/verlauf-archiv/);
     await b.spieler.pool.alleSchliessen();
   });
-});
 
+  // RELECTURE ADVERSE DE 435cd262e : un sélecteur à la Playwright
+  // (`:has-text`) évalué DANS la page lève comme dans Chrome ; la doublure
+  // est fidèle, et les lectures de seite.mjs passent par un localisateur.
+  it("verif4 ① la doublure est FIDÈLE : dans la page, :has-text / :visible / >> lèvent ; un localisateur les comprend", async () => {
+    const b = buehne({ szenen: { "p-rolle-master": neueSzene({ menue: ["verlauf"], anker: { "verlauf.liste": [{ tag: "section", kinder: [{ tag: "button", text: "🗄 Archiv ausblenden" }] }] } }) } });
+    const e = await b.spieler.eintrag("p-rolle-master");
+    await ankommen(e.page, BASIS, "/verlauf");
+    for (const sel of ['button:has-text("Archiv")', "button:visible", "section >> button", 'button:text("Archiv")']) {
+      const r = await e.page.evaluate((s) => { try { document.querySelectorAll(s); return "ok"; } catch (x) { return x.name; } }, sel);
+      expect([sel, r]).toEqual([sel, "SyntaxError"]);
+    }
+    expect(await e.page.evaluate(() => document.querySelectorAll('[data-anker="verlauf.liste"] button').length)).toBe(1);
+    expect(await e.page.locator('[data-anker="verlauf.liste"] button:has-text("Archiv ausblenden")').count()).toBe(1);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif4 ② une ancre écrite à la Playwright (:has-text) se LIT : sichtbarDa, ankerLesen, messen, befundLesen", async () => {
+    const { sichtbarDa, ankerLesen, messen, befundLesen } = await import("../../../scripts/v10/lauf4/ecran/seite.mjs");
+    const b = buehne({ szenen: { "p-rolle-master": neueSzene({ menue: ["statistik"], anker: { "k.liste": [{ tag: "div", kinder: [{ tag: "button", text: "Veröffentlichen", attrs: { "data-n": "7" } }, { tag: "button", text: "Löschen" }] }] } }) } });
+    const e = await b.spieler.eintrag("p-rolle-master");
+    await ankommen(e.page, BASIS, "/statistik");
+    const sel = '[data-anker="k.liste"] button:has-text("Veröffentlichen")';
+    expect(await sichtbarDa(e.page, sel, { timeoutMs: 0 })).toBe(true);
+    expect(await sichtbarDa(e.page, '[data-anker="k.liste"] button:has-text("Archivieren")', { timeoutMs: 0 })).toBe(false);
+    const r = await ankerLesen(e.page, sel);
+    expect([r.anzahl, r.fehler]).toEqual([1, undefined]);
+    expect((await messen(e.page, sel, { attr: "data-n" })).wert).toBe(7);
+    expect((await befundLesen(e.page, { objektSel: sel })).objekt).toMatchObject({ da: true });
+    await b.spieler.pool.alleSchliessen();
+  });
+});

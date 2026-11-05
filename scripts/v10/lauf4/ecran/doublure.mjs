@@ -59,10 +59,35 @@ export class Elt {
   sichtbarIm() { let e = this; while (e) { if (!e.sichtbar) return false; e = e.parentElement; } return true; }
   contains(x) { while (x) { if (x === this) return true; x = x.parentElement; } return false; }
   alle() { return this.children.flatMap((c) => [c, ...c.alle()]); }
-  matches(sel) { return passt(this, sel); }
-  querySelectorAll(sel) { return this.alle().filter((e) => passt(e, sel)); }
+  // L'API DU DOM (ce que le code évalué DANS la page appelle) : un vrai
+  // navigateur ne connaît que le CSS. `:has-text`, `:text`, `:visible`,
+  // `>>`… y lèvent une SyntaxError (relecture adverse de 435cd262e : la
+  // doublure les apprenait ici et masquait un faux « archive repliée »).
+  matches(sel) { return passt(this, domSelektor(sel)); }
+  querySelectorAll(sel) { domSelektor(sel); return this.alle().filter((e) => passt(e, sel)); }
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
-  closest(sel) { let e = this; while (e) { if (passt(e, sel)) return e; e = e.parentElement; } return null; }
+  closest(sel) { domSelektor(sel); let e = this; while (e) { if (passt(e, sel)) return e; e = e.parentElement; } return null; }
+  /** Ce que voit un LOCALISATEUR Playwright (moteur élargi : `:has-text`). */
+  pwAlle(sel) { return this.alle().filter((e) => passt(e, sel)); }
+}
+
+/**
+ * Le garde du DOM : un sélecteur qui porte une syntaxe propre à Playwright
+ * (pseudo-classes `:has-text`, `:text`, `:text-is`, `:text-matches`,
+ * `:visible`, `:nth-match`, `:left-of`… ou la chaîne `>>`, ou un moteur
+ * préfixé `text=`/`css=`/`xpath=`/`internal:`) lève comme `document.querySelectorAll`
+ * le ferait. Rend le sélecteur sinon.
+ */
+const PW_PSEUDO = /:(?:has-text|text|text-is|text-matches|visible|nth-match|left-of|right-of|above|below|near)(?![-\w])/;
+export function domSelektor(sel) {
+  const s = String(sel);
+  // hors guillemets seulement
+  const nackt = s.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
+  if (PW_PSEUDO.test(nackt) || nackt.includes(">>") || /^\s*(?:text|css|xpath|id|data-testid|internal:[\w-]+)=/.test(nackt) || /^\s*\/\//.test(nackt)) {
+    const e = new SyntaxError(`Failed to execute 'querySelectorAll' on 'Document': '${s}' is not a valid selector.`);
+    throw e;
+  }
+  return s;
 }
 
 /** Sépare `:not(…)` / `:has(…)` du reste d'un sélecteur simple. */
@@ -274,6 +299,7 @@ function dokumentBauen(szene, page) {
     documentElement: html, body,
     querySelectorAll: (sel) => html.querySelectorAll(sel),
     querySelector: (sel) => html.querySelector(sel),
+    pwAlle: (sel) => html.pwAlle(sel),
     addEventListener: () => {},
     createElement: (t) => new Elt(t),
   };
@@ -388,7 +414,8 @@ export class FakeLocator {
   elemente() {
     if (!this.page.vmCtx) this.page.neuesDokument();
     const doc = vm.runInContext("document", this.page.vmCtx);
-    let basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.querySelectorAll(this.sel)) : doc.querySelectorAll(this.sel);
+    // le moteur élargi de Playwright (`:has-text`), pas l'API du DOM
+    let basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.pwAlle(this.sel)) : doc.pwAlle(this.sel);
     if (this.hatText) basis = basis.filter((e) => String(e.textContent || "").includes(this.hatText));
     return this.index === null ? basis : basis.slice(this.index, this.index + 1);
   }
@@ -411,9 +438,10 @@ export class FakeLocator {
     this.page.vmCtx.__el = e;
     return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__el)`, this.page.vmCtx) ?? null));
   }
-  async evaluateAll(fn) {
+  async evaluateAll(fn, arg) {
     this.page.vmCtx.__els = this.elemente();
-    return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__els)`, this.page.vmCtx) ?? null));
+    this.page.vmCtx.__arg = arg;
+    return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__els, __arg)`, this.page.vmCtx) ?? null));
   }
   tat(art, extra = {}) {
     const e = this.elemente()[0];

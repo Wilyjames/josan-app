@@ -43,7 +43,7 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock }
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, grauUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen, verlaufArchivSchliessen,
+  refusInDerSeite, frageOffen, ankerAuswerten, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen, verlaufArchivSchliessen,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, letzterSchreibIndex, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
@@ -575,7 +575,8 @@ export class Spieler {
       // l'ancre. À blanc on ne lit rien : il n'y a pas de page à interroger.
       const portae = ui.art === "aktion-fehlt-ankre-unter-filter" && !this.trocken ? portaeWaehler(angebot) : null;
       if (portae) {
-        const zahl = async (sel) => { try { return (await e.page.evaluate(ankerInDerSeite, sel)).anzahl; } catch { return null; } };
+        // par un LOCALISATEUR : les sélecteurs de portée portent `:has-text`
+        const zahl = async (sel) => { try { const r = await ankerAuswerten(e.page, sel); return r.fehler ? null : r.anzahl; } catch { return null; } };
         const zahlAnker = await zahl(portae.ankerWaehler);
         const zahlFamilie = portae.familie ? await zahl(portae.familie) : null;
         if (zahlAnker !== null) { ui = portaeUrteil({ ...portae, zahlAnker, zahlFamilie }); portae.zahlAnker = zahlAnker; portae.zahlFamilie = zahlFamilie; }
