@@ -16,6 +16,7 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
 
 ## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 11:10 Berlin — intégration = **246639b3f** (train 14 : D19-G1 serene repris seul, sans le commit docs) — EN TEST (603 fichiers Lohn/paie/lauf4), pas encore en staging. Ne partez pas de 246639b3f avant le feu vert ici ; 6e8a2b7ca reste la base sûre.
 - 2026-11-05 11:05 Berlin — **TRAIN 13 EN PROD** (go prod de Wilfrid) : prod = staging = **index-xBlKk5UQ.js** ; E8 070000 posée et VALIDÉE (13/13) en staging et en prod ; intégration = **6e8a2b7ca** (manifeste + migration 080000 qui écrit les VALIDATE). Toute branche qui touche `supabase/migrations` ou les bancs E8 doit partir de 6e8a2b7ca. Manifeste « ausstehend » : 030100 seulement.
 - 2026-11-05 11:05 Berlin — **TRAIN 14 ouvert** : D19-G1 serene 47326f7dd (Vorschlag du coordinateur, délégation de Wilfrid) → intégration, bancs, staging. Prod sur « go prod » de Wilfrid.
 - 2026-11-05 10:47 Berlin — serene-cray D19-G1 (claude/serene-cray-0ys45e @ 47326f7dd, lenteur Lohn 13,0 s → 3,6 s, montants identiques, 392 bancs paie verts) : fusion EN ATTENTE de Wilfrid (touche le calcul de paie) ; candidat train 14, après le train 13.
