@@ -283,7 +283,7 @@ export const STELLUNGNAHME_STATUS = ["offen", "erledigt"];
 export function stellungnahmeFehler(s) {
   const x = s || {};
   if (!clean(x.baustelle)) return "Baustelle ist Pflicht";
-  if (!clean(x.betreff)) return "Betreff ist Pflicht";
+  if (!clean(x.betreff)) return "Betreff ist Pflicht"; if (x.status && !STELLUNGNAHME_STATUS.includes(x.status)) return "Unbekannter Status";   // E8 (AUD-BACK-G6-013) : le CHECK notation_kv_eintraege_status_liste
   return null;
 }
 
