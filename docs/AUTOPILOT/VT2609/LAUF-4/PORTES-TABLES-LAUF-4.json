@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T22:47:48.734Z",
+ "erzeugtAm": "2026-11-05T22:55:42.764Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -10374,7 +10374,7 @@
   "befundRepository.aufgabeTrennen": {
    "modul": "statistik",
    "datei": "src/modules/statistik/befunde.js",
-   "zeile": 298,
+   "zeile": 307,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -10452,28 +10452,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -10492,12 +10492,12 @@
      ]
     },
     "kv:state:statistik_befunde": {
-     "ecrit": "src/modules/statistik/befunde.js:311"
+     "ecrit": "src/modules/statistik/befunde.js:320"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -10505,7 +10505,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10514,7 +10514,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10523,7 +10523,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10532,7 +10532,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10541,7 +10541,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10550,7 +10550,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10559,7 +10559,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10568,7 +10568,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10577,7 +10577,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10586,7 +10586,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10595,7 +10595,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10604,7 +10604,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10613,7 +10613,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10622,7 +10622,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10631,7 +10631,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10640,7 +10640,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10665,7 +10665,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10674,7 +10674,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10683,7 +10683,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10692,7 +10692,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10701,7 +10701,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:312",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:321",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10791,28 +10791,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -10820,7 +10820,7 @@
     "kv:state:koordination": {
      "ecrit": "src/modules/koordination/repository.js:364",
      "par": [
-      "koordinationRepository.todoSpeichern@src/modules/statistik/befunde.js:271"
+      "koordinationRepository.todoSpeichern@src/modules/statistik/befunde.js:279"
      ]
     },
     "kv:state:notifstatus": {
@@ -10837,12 +10837,12 @@
      ]
     },
     "kv:state:statistik_befunde": {
-     "ecrit": "src/modules/statistik/befunde.js:283"
+     "ecrit": "src/modules/statistik/befunde.js:292"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -10850,7 +10850,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10859,7 +10859,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10868,7 +10868,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10877,7 +10877,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10886,7 +10886,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10895,7 +10895,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10904,7 +10904,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10913,7 +10913,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10922,7 +10922,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10931,7 +10931,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10940,7 +10940,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10949,7 +10949,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10958,7 +10958,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10967,7 +10967,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10976,7 +10976,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -10985,7 +10985,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -11010,7 +11010,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -11019,7 +11019,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -11028,7 +11028,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -11037,7 +11037,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -11046,7 +11046,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:284",
+      "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:293",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -31245,7 +31245,7 @@
   "dokumentationRepository.archivMitBelegen": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1452,
+   "zeile": 1471,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -31615,7 +31615,7 @@
      ]
     },
     "kv:state:dokumentationen": {
-     "ecrit": "src/modules/dokumentation/repository.js:1195"
+     "ecrit": "src/modules/dokumentation/repository.js:1221"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -31841,7 +31841,7 @@
   "dokumentationRepository.erstellen": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1263,
+   "zeile": 1282,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -32136,7 +32136,7 @@
   "dokumentationRepository.monatArchivieren": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1226,
+   "zeile": 1245,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -32431,7 +32431,7 @@
   "dokumentationRepository.postfachArchiv": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1503,
+   "zeile": 1522,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -33027,7 +33027,7 @@
   "dokumentationRepository.senden": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1330,
+   "zeile": 1349,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -33131,14 +33131,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1417",
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1417"
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436"
      ]
     },
     "lokal:verlauf:offen": {
@@ -33296,7 +33296,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1417"
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -33304,7 +33304,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1417"
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -37244,7 +37244,7 @@
      ]
     },
     "kv:state:dossiers": {
-     "ecrit": "src/modules/smart/dossierRepository.js:161"
+     "ecrit": "src/modules/smart/dossierRepository.js:164"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -37271,13 +37271,13 @@
     "kv:state:koordination": {
      "ecrit": "src/modules/koordination/repository.js:1819",
      "par": [
-      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:158"
+      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:166"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:158",
+      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:166",
       "src/modules/koordination/repository.js#melde@src/modules/koordination/repository.js:1825",
       "notificationsRepository.sende@src/modules/koordination/repository.js:115",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
@@ -37286,7 +37286,7 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:158",
+      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:166",
       "src/modules/koordination/repository.js#melde@src/modules/koordination/repository.js:1825",
       "notificationsRepository.sende@src/modules/koordination/repository.js:115"
      ]
@@ -37446,7 +37446,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:158",
+      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:166",
       "src/modules/koordination/repository.js#melde@src/modules/koordination/repository.js:1825",
       "notificationsRepository.sende@src/modules/koordination/repository.js:115"
      ],
@@ -37456,7 +37456,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:158",
+      "koordinationRepository.entscheidungVertagen@src/modules/smart/dossierRepository.js:166",
       "src/modules/koordination/repository.js#melde@src/modules/koordination/repository.js:1825",
       "notificationsRepository.sende@src/modules/koordination/repository.js:115"
      ],
@@ -37513,7 +37513,7 @@
   "dossierRepository.entscheiden": {
    "modul": "smart",
    "datei": "src/modules/smart/dossierRepository.js",
-   "zeile": 168,
+   "zeile": 175,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -37597,7 +37597,7 @@
      ]
     },
     "kv:state:dossiers": {
-     "ecrit": "src/modules/smart/dossierRepository.js:183"
+     "ecrit": "src/modules/smart/dossierRepository.js:190"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -37624,7 +37624,7 @@
     "kv:state:koordination": {
      "ecrit": "src/modules/koordination/repository.js:1753",
      "par": [
-      "koordinationRepository.entscheidungSchliessen@src/modules/smart/dossierRepository.js:179"
+      "koordinationRepository.entscheidungSchliessen@src/modules/smart/dossierRepository.js:186"
      ]
     },
     "kv:state:notifstatus": {
@@ -37862,7 +37862,7 @@
   "dossierRepository.ketteVermerken": {
    "modul": "smart",
    "datei": "src/modules/smart/dossierRepository.js",
-   "zeile": 273,
+   "zeile": 280,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -37937,7 +37937,7 @@
      ]
     },
     "kv:state:dossiers": {
-     "ecrit": "src/modules/smart/dossierRepository.js:282"
+     "ecrit": "src/modules/smart/dossierRepository.js:289"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -38163,7 +38163,7 @@
   "dossierRepository.loesungBestaetigen": {
    "modul": "smart",
    "datei": "src/modules/smart/dossierRepository.js",
-   "zeile": 194,
+   "zeile": 201,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -38246,7 +38246,7 @@
      ]
     },
     "kv:state:dossiers": {
-     "ecrit": "src/modules/smart/dossierRepository.js:201"
+     "ecrit": "src/modules/smart/dossierRepository.js:208"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -38505,7 +38505,7 @@
   "dossierRepository.weitergeben": {
    "modul": "smart",
    "datei": "src/modules/smart/dossierRepository.js",
-   "zeile": 252,
+   "zeile": 259,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -38588,7 +38588,7 @@
      ]
     },
     "kv:state:dossiers": {
-     "ecrit": "src/modules/smart/dossierRepository.js:266"
+     "ecrit": "src/modules/smart/dossierRepository.js:273"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -38615,14 +38615,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:260",
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:267",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:260"
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:267"
      ]
     },
     "lokal:verlauf:offen": {
@@ -38780,7 +38780,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:260"
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:267"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -38788,7 +38788,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:260"
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:267"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -38843,7 +38843,7 @@
   "dossierRepository.wiederOeffnen": {
    "modul": "smart",
    "datei": "src/modules/smart/dossierRepository.js",
-   "zeile": 211,
+   "zeile": 218,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -38927,7 +38927,7 @@
      ]
     },
     "kv:state:dossiers": {
-     "ecrit": "src/modules/smart/dossierRepository.js:245"
+     "ecrit": "src/modules/smart/dossierRepository.js:252"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -38954,20 +38954,20 @@
     "kv:state:koordination": {
      "ecrit": "src/modules/koordination/repository.js:1928",
      "par": [
-      "koordinationRepository.entscheidungZuruecknehmen@src/modules/smart/dossierRepository.js:224"
+      "koordinationRepository.entscheidungZuruecknehmen@src/modules/smart/dossierRepository.js:231"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:238",
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:245",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:238"
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:245"
      ]
     },
     "lokal:verlauf:offen": {
@@ -39125,7 +39125,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:238"
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:245"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -39133,7 +39133,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:238"
+      "notificationsRepository.sende@src/modules/smart/dossierRepository.js:245"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -52757,7 +52757,7 @@
   "fuhrparkRepository.einstellungenSpeichern": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1638,
+   "zeile": 1648,
    "art": "tabelle",
    "tablesDirectes": [
     "app_config"
@@ -52767,17 +52767,17 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:561"
+     "ecrit": "src/modules/fuhrpark/repository.js:571"
     },
     "tabelle:app_config": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1591"
+     "ecrit": "src/modules/fuhrpark/repository.js:1601"
     }
    }
   },
   "fuhrparkRepository.ereignisLoeschen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1651,
+   "zeile": 1661,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -52787,14 +52787,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:687"
+     "ecrit": "src/modules/fuhrpark/repository.js:697"
     }
    }
   },
   "fuhrparkRepository.ereignisSpeichern": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1650,
+   "zeile": 1660,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -52804,14 +52804,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:656"
+     "ecrit": "src/modules/fuhrpark/repository.js:666"
     }
    }
   },
   "fuhrparkRepository.fahrzeugAnfrageErledigen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1661,
+   "zeile": 1671,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -52836,12 +52836,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1199"
+     "ecrit": "src/modules/fuhrpark/repository.js:1209"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1207",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1217",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -52849,14 +52849,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1207",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1217",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1207",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1217",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -52865,7 +52865,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1207",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1217",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -52876,7 +52876,7 @@
   "fuhrparkRepository.fahrzeugAnfrageStellen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1660,
+   "zeile": 1670,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -52901,12 +52901,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1165"
+     "ecrit": "src/modules/fuhrpark/repository.js:1175"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1176",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1186",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -52914,14 +52914,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1176",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1186",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1176",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1186",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -52930,7 +52930,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1176",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1186",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -52941,7 +52941,7 @@
   "fuhrparkRepository.fahrzeugDokumentAnlegen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1659,
+   "zeile": 1669,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -52951,14 +52951,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1101"
+     "ecrit": "src/modules/fuhrpark/repository.js:1111"
     }
    }
   },
   "fuhrparkRepository.fahrzeugDokumentLoeschen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1662,
+   "zeile": 1672,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -52968,14 +52968,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1128"
+     "ecrit": "src/modules/fuhrpark/repository.js:1138"
     }
    }
   },
   "fuhrparkRepository.fuehrerscheinSetzen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1658,
+   "zeile": 1668,
    "art": "rpc",
    "tablesParRpc": {
     "befaehigung_fuehrerschein_setzen": [
@@ -53035,178 +53035,178 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1056"
+     "ecrit": "src/modules/fuhrpark/repository.js:1066"
     },
     "kv:state:verwaltung": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1904",
+     "ecrit": "src/modules/fuhrpark/repository.js:1914",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ]
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1897",
+     "ecrit": "src/modules/fuhrpark/repository.js:1907",
      "par": [
-      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1056"
+      "src/modules/fuhrpark/repository.js#fuehrerscheinInsZiel@src/modules/fuhrpark/repository.js:1066"
      ],
      "fonctionServeur": "befaehigung_fuehrerschein_setzen",
      "definieEn": "supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:42"
@@ -53216,7 +53216,7 @@
   "fuhrparkRepository.kfzKostenLoeschen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1653,
+   "zeile": 1663,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -53226,14 +53226,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:774"
+     "ecrit": "src/modules/fuhrpark/repository.js:784"
     }
    }
   },
   "fuhrparkRepository.kfzKostenSpeichern": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1652,
+   "zeile": 1662,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -53243,14 +53243,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:747"
+     "ecrit": "src/modules/fuhrpark/repository.js:757"
     }
    }
   },
   "fuhrparkRepository.loeschen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1618,
+   "zeile": 1628,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -53275,12 +53275,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:925"
+     "ecrit": "src/modules/fuhrpark/repository.js:935"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:943",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:953",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -53288,14 +53288,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:943",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:953",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:943",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:953",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53304,7 +53304,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:943",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:953",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53315,7 +53315,7 @@
   "fuhrparkRepository.mitarbeiterEntfernt": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1622,
+   "zeile": 1632,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -53325,14 +53325,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:986"
+     "ecrit": "src/modules/fuhrpark/repository.js:996"
     }
    }
   },
   "fuhrparkRepository.panneMelden": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1667,
+   "zeile": 1677,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -53357,12 +53357,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1426"
+     "ecrit": "src/modules/fuhrpark/repository.js:1436"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1453",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1463",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -53370,14 +53370,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1453",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1463",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1453",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1463",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53386,7 +53386,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1453",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1463",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53397,7 +53397,7 @@
   "fuhrparkRepository.panneStatusSetzen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1668,
+   "zeile": 1678,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -53422,12 +53422,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1510"
+     "ecrit": "src/modules/fuhrpark/repository.js:1520"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1530",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1540",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -53435,14 +53435,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1530",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1540",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1530",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1540",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53451,7 +53451,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1530",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1540",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53462,7 +53462,7 @@
   "fuhrparkRepository.protokollAnlegen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1663,
+   "zeile": 1673,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -53487,12 +53487,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1283"
+     "ecrit": "src/modules/fuhrpark/repository.js:1293"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1303",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1313",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -53500,14 +53500,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1303",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1313",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1303",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1313",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53516,7 +53516,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1303",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1313",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53527,7 +53527,7 @@
   "fuhrparkRepository.protokollWiderrufen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1665,
+   "zeile": 1675,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -53552,12 +53552,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1373"
+     "ecrit": "src/modules/fuhrpark/repository.js:1383"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1388",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1398",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -53565,14 +53565,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1388",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1398",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1388",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1398",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53581,7 +53581,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1388",
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1398",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53592,7 +53592,7 @@
   "fuhrparkRepository.speichern": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1604,
+   "zeile": 1614,
    "art": "tabelle",
    "tablesDirectes": [
     "fahrzeuge"
@@ -53605,14 +53605,14 @@
      "ecrit": "src/modules/fuhrpark/repository.js:271"
     },
     "tabelle:fahrzeuge": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1572"
+     "ecrit": "src/modules/fuhrpark/repository.js:1582"
     }
    }
   },
   "fuhrparkRepository.versicherungLoeschen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1655,
+   "zeile": 1665,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -53622,14 +53622,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:1014"
+     "ecrit": "src/modules/fuhrpark/repository.js:1024"
     }
    }
   },
   "fuhrparkRepository.versicherungSpeichern": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1654,
+   "zeile": 1664,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -53639,14 +53639,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:840"
+     "ecrit": "src/modules/fuhrpark/repository.js:850"
     }
    }
   },
   "fuhrparkRepository.zuordnen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1624,
+   "zeile": 1634,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -53711,7 +53711,7 @@
   "fuhrparkRepository.zuordnungPeriodeBearbeiten": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1635,
+   "zeile": 1645,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -53721,14 +53721,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:499"
+     "ecrit": "src/modules/fuhrpark/repository.js:509"
     }
    }
   },
   "fuhrparkRepository.zuordnungPeriodeLoeschen": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1636,
+   "zeile": 1646,
    "art": "kv",
    "kv": [
     "state:fuhrpark"
@@ -53738,14 +53738,14 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:534"
+     "ecrit": "src/modules/fuhrpark/repository.js:544"
     }
    }
   },
   "fuhrparkRepository.zuordnungPeriodeSpeichern": {
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
-   "zeile": 1634,
+   "zeile": 1644,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -53770,12 +53770,12 @@
    ],
    "preuves": {
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:434"
+     "ecrit": "src/modules/fuhrpark/repository.js:444"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:414",
      "par": [
-      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:440",
+      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:450",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:176",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:912"
      ]
@@ -53783,14 +53783,14 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:891",
      "par": [
-      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:440",
+      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:450",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:176"
      ]
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:440",
+      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:450",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:176"
      ],
      "fonctionServeur": "glocke_senden",
@@ -53799,7 +53799,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1518",
      "par": [
-      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:440",
+      "src/modules/fuhrpark/repository.js#meldeZuordnung@src/modules/fuhrpark/repository.js:450",
       "notificationsRepository.sende@src/modules/fuhrpark/repository.js:176"
      ],
      "fonctionServeur": "glocke_senden",
@@ -150407,7 +150407,7 @@
      ]
     },
     "kv:state:fuhrpark": {
-     "ecrit": "src/modules/fuhrpark/repository.js:986",
+     "ecrit": "src/modules/fuhrpark/repository.js:996",
      "par": [
       "fuhrparkRepository.mitarbeiterEntfernt@src/modules/verwaltung/repository.js:1174"
      ]
