@@ -424,7 +424,7 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import
 // la maison l'exporte depuis `ln/logic.js` l.29 depuis longtemps. Avec elle,
 // `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
 // et les deux portes du dossier.
-import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey } from "../modules/ln/logic.js"; import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js";
+import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from "../modules/ln/logic.js"; import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
@@ -14322,7 +14322,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     for(let d=0;d<7;d++){const D=b.days[d];
       if(!(tagGeplant(D)))continue;
       const team=E.filter(e=>e.block===bi&&e.tag===d);
-      const rec0=lnState[lnKey(week.tag,bi,d)];
+      const rec0=lnRecMitInhalt(lnState[lnKey(week.tag,bi,d)]);
       // ============================================================
       //  05.09.2026 · KONF2 · S06 — LE NACHWEIS QUI EXISTAIT ET N'AVAIT
       //  PAS DE LIGNE. (Même famille que le n°50 : DEUX VUES DU MÊME JOUR.)
@@ -14616,7 +14616,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   // Verlauf über alle Wochen
   const verlauf=[];
   data.weeks.forEach((w,i)=>{w.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
-    for(let d=0;d<7;d++){const rec=lnState[lnKey(w.tag,bi,d)];
+    for(let d=0;d<7;d++){const rec=lnRecMitInhalt(lnState[lnKey(w.tag,bi,d)]);
       if(rec)verlauf.push({tag:w.tag,wi:i,bi,d,title,dd:dayDate(w.monday,d),rec});}});});
   // ohne LN / ohne RE (Woche) — direkt bearbeitbar
   const BD=week?blockDays(week):[];
@@ -21022,7 +21022,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                 // n°322 : le Sakra PERDAIT son droit de déposer le LN sur une
                 // espace. Le droit est RENDU à celui qui l'a, pas élargi.
                 const darfLn=!sak||gleicherName(sak.name,name);
-                const key=lnKey(week.tag,e.block,d);const rec=lnState[key];const lnZuGrund=dd&&lnMonatZu[monthKey(dd)]===true?lnLohnWirkungText(monthKey(dd)):"";   // R3.5.1 L-B1 : le mot, jamais une sperre
+                const key=lnKey(week.tag,e.block,d);const rec=lnRecMitInhalt(lnState[key]);const lnZuGrund=dd&&lnMonatZu[monthKey(dd)]===true?lnLohnWirkungText(monthKey(dd)):"";   // R3.5.1 L-B1 : le mot, jamais une sperre
                 // ============================================================
                 //  TEST 17 · DEFAUT n°184 — UNE SCHICHT ANNULEE GARDAIT SES
                 //  ACTIONS DANS LA VUE DU MITARBEITER.
