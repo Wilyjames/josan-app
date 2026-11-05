@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 7
   },
   "dauer": {
-    "aufbau_ms": 582,
-    "gesten_ms": 67988,
-    "gesamt_ms": 68570
+    "aufbau_ms": 561,
+    "gesten_ms": 50077,
+    "gesamt_ms": 50638
   },
   "klassen": {
     "FAIL": 19,
@@ -73,7 +73,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "792 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
+      "zitat": "809 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-14|material|woche-lesen|B08#woche3",
@@ -171,7 +171,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au profil de Nadia Schäfer, aucune ne porte « 1 Unterweisung » (états vus : stamm) ; 0 ligne(s) au registre des formations, aucune ne porte « même ligne » ; 477 ligne(s) au journal, aucune ne porte « première connexion p-vt2609-m16 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht)"
+      "zitat": "1 ligne(s) au profil de Nadia Schäfer, aucune ne porte « 1 Unterweisung » (états vus : stamm) ; 0 ligne(s) au registre des formations, aucune ne porte « même ligne » ; 498 ligne(s) au journal, aucune ne porte « première connexion p-vt2609-m16 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht)"
     },
     {
       "id": "2026-12-14|mitarbeiter|menue-mobbar|M16#woche3",
@@ -234,7 +234,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
     },
     {
       "id": "2026-12-14|lohn|konditionen-lesen|M16#woche3",
@@ -255,7 +255,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « même tableau » (états vus : offen)"
+      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « même tableau » (états vus : offen)"
     },
     {
       "id": "2026-12-14|unterkunft|uebersicht|U01-B08#woche3",
@@ -276,7 +276,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « même ligne » (états vus : summe) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
+      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « même ligne » (états vus : summe) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €)"
     },
     {
       "id": "2026-12-14|verwaltung|austritt|U310-B#woche3",
@@ -290,7 +290,7 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (482 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, aufgabe_status_geaendert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet))"
+      "zitat": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (453 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, aufgabe_status_geaendert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet))"
     },
     {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
@@ -304,14 +304,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
     },
     {
       "id": "2026-12-14|gf|rentabilitaet|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
     },
     {
       "id": "2026-12-14|fahrgemeinschaft|analyse|B08-2027-01-05#woche3",
@@ -325,7 +325,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "121 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 483 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, aufgabe_status_geaendert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet)"
+      "zitat": "121 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 454 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, aufgabe_status_geaendert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet)"
     },
     {
       "id": "2026-12-14|k10-lohn-refus-assistent-planungrepository-writeweek#deckung",
@@ -339,7 +339,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "483 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, aufgabe_status_geaendert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet)"
+      "zitat": "454 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, aufgabe_status_geaendert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet)"
     },
     {
       "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
@@ -416,7 +416,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 14.12-20.12.26 n'existe pas au plan ; 3 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)"
+      "zitat": "la semaine 14.12-20.12.26 n'existe pas au plan ; 2 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)"
     },
     {
       "id": "2026-12-14|verwaltung|radar-nicht-planbar|M16-U310-B#woche3",
@@ -472,14 +472,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+      "zitat": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · 0,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
     },
     {
       "id": "2026-12-14|statistiker|b08-ueberall|B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0,00 € » (aucun montant sur ces lignes) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
+      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0,00 € » (aucun montant sur ces lignes) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €)"
     },
     {
       "id": "2026-12-14|einsatzleiter|erinnern|B08-KW01-2027#woche3",
