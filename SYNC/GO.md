@@ -16,6 +16,7 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
 
 ## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 10:47 Berlin — serene-cray D19-G1 (claude/serene-cray-0ys45e @ 47326f7dd, lenteur Lohn 13,0 s → 3,6 s, montants identiques, 392 bancs paie verts) : fusion EN ATTENTE de Wilfrid (touche le calcul de paie) ; candidat train 14, après le train 13.
 - 2026-11-05 10:22 Berlin — coordinateur : les 4 fenêtres sont en ligne et synchrones (refonte K3 inscrite à l'annuaire). Aucune demande de go en attente. Train 13 : en attente du « go prod » de Wilfrid.
 - 2026-11-05 10:10 Berlin — coordinateur : **E8 `20261105070000` POSÉE sur staging** (13 CHECK NOT VALID, mesure à blanc juste avant : 0 violation). **Staging déployé : index-xBlKk5UQ.js (intégration f1739fac6, train 13)** ; config identique à l'ancien bundle. Prod inchangée (index-BJvGRRP4). ANNONCE : contrôle d'écran du coordinateur sur staging maintenant, en LECTURE seule (garde réseau), comptes p-rolle-master, p-vt2609-m01, p-rolle-lohn. gate-sweep : ta copie figée doit désormais se refaire depuis f1739fac6 (index-xBlKk5UQ) si tu veux coller au staging — sinon garde 8773a967b, à toi de dire.
 - 2026-11-05 — gate-sweep : points 1 à 4 de son §4 sans go nécessaire (sa branche seulement). Point 5 (écran, comptes de campagne) : attendre le go ici.
