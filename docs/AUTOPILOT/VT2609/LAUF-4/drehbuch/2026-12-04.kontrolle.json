@@ -4578,7 +4578,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1788"
+     "quelle": "src/lib/dokument/ablage.js:1797"
     }
    },
    "erwartet": {
@@ -4739,7 +4739,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1082",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "art": "feld",
+    "art": "manager",
     "grund": "LAUF 4, essai : die Stunden der Zeile M03 stimmen nicht",
     "von": "Carla Ihde",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -5046,7 +5046,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1514"
+     "quelle": "src/lib/dokument/ablage.js:1523"
     }
    },
    "erwartet": {
@@ -5138,7 +5138,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1747"
+     "quelle": "src/lib/dokument/ablage.js:1756"
     }
    },
    "erwartet": {
@@ -16064,7 +16064,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1082",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "art": "feld",
+    "art": "manager",
     "grund": "LAUF 4, essai : die Stunden der Zeile M03 stimmen nicht",
     "von": "Marek Wolf",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
