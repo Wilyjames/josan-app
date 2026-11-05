@@ -133,6 +133,8 @@ async function schreiben({ id, basis = null, von = null, jetzt = null, geste, au
   const am = jetzt || new Date().toISOString();
   const r = aendern(alt, { person, rolle, am });
   if (!r || r.refus) return r;
+  // LE MÊME ÉTAT REPOSÉ N'EST PAS UNE VERSION : rien n'est écrit, l'acte se nomme.
+  if (r.unveraendert) return { art: r.art, mappe: alt, unveraendert: true };
   const version = alt.version + 1;
   const neu = {
     ...r.neu, version,
@@ -162,7 +164,8 @@ async function schreiben({ id, basis = null, von = null, jetzt = null, geste, au
 }
 
 /** Ce que la porte rend à l'écran : l'acte et la Mappe, sans la trace. */
-const ergebnis = (r) => (r && r.refus ? r : { art: r.art, mappe: r.mappe });
+const ergebnis = (r) => (r && r.refus ? r
+  : { art: r.art, mappe: r.mappe, ...(r.unveraendert ? { unveraendert: true } : {}) });
 
 const _roh = {
   /** Toutes les Mappen, de la plus récente à la plus ancienne. */
@@ -287,6 +290,11 @@ const _roh = {
     const r1 = await schreiben({ id, basis, von, jetzt, geste: "befund" }, (alt, { person, am }) => {
       if (!alt.baustellen.some((b) => b.aNummer === an)) return amRefus("ausser_umfang");
       const jeBaustelle = { ...(alt.hand[an] || {}) };
+      const bisher = jeBaustelle[g] || null;
+      // Un constat identique (même état, même hinweis) ne fait pas de version.
+      const schon = s === MAILLON_STAND.UNGEMESSEN ? !bisher
+        : !!bisher && bisher.stand === s && (bisher.hinweis || null) === (txt(hinweis) || null);
+      if (schon) return { unveraendert: true, art: "befund" };
       const vorher = jeBaustelle[g] ? jeBaustelle[g].stand : MAILLON_STAND.UNGEMESSEN;
       if (s === MAILLON_STAND.UNGEMESSEN) delete jeBaustelle[g];
       else jeBaustelle[g] = { stand: s, hinweis: txt(hinweis) || null, von: person, am };
@@ -298,7 +306,7 @@ const _roh = {
         art: "befund",
       };
     });
-    if (r1 && !r1.refus) await spure({ aktion: "auditmappe_befund", ...r1.spur });
+    if (r1 && !r1.refus && !r1.unveraendert) await spure({ aktion: "auditmappe_befund", ...r1.spur });
     return ergebnis(r1);
   },
 
@@ -330,6 +338,9 @@ const _roh = {
         sicherungsplan: { erwartet: form(sp.erwartet) || null, vorhanden: form(sp.vorhanden) || null },
         posten: liste,
       };
+      // Une Gleissicherung identique à celle au dossier ne fait pas de version.
+      const schon = !!vorher && JSON.stringify(vorher) === JSON.stringify(neu);
+      if (schon) return { unveraendert: true, art: "gleis" };
       const kurz = (x) => (x
         ? `SiPla ${(x.sicherungsplan && x.sicherungsplan.vorhanden) || "?"}/${(x.sicherungsplan && x.sicherungsplan.erwartet) || "?"} · ${(x.posten || []).length}`
         : null);
@@ -341,7 +352,7 @@ const _roh = {
         art: "gleis",
       };
     });
-    if (r1 && !r1.refus) await spure({ aktion: "auditmappe_gleis", ...r1.spur });
+    if (r1 && !r1.refus && !r1.unveraendert) await spure({ aktion: "auditmappe_gleis", ...r1.spur });
     return ergebnis(r1);
   },
 
