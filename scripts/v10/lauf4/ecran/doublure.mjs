@@ -75,7 +75,7 @@ function pseudosAbtrennen(s) {
     if (ch === '"' || ch === "'") { q = ch; rest += ch; continue; }
     if (ch === "[") eckig++;
     if (ch === "]") eckig--;
-    const m = eckig === 0 ? /^:(not|has)\(/.exec(s.slice(i)) : null;
+    const m = eckig === 0 ? /^:(not|has-text|has)\(/.exec(s.slice(i)) : null;
     if (m) {
       let tiefe = 1, j = i + m[0].length, iq = null;
       for (; j < s.length && tiefe; j++) {
@@ -100,6 +100,8 @@ function einfachPasst(el, roh) {
   for (const p of pseudos) {
     if (p.art === "not" && passt(el, p.innen)) return false;
     if (p.art === "has" && !el.alle().some((d) => passt(d, p.innen))) return false;
+    // `:has-text("…")` de Playwright : le texte de l'élément CONTIENT la chaîne
+    if (p.art === "has-text" && !String(el.textContent || "").includes(p.innen.trim().replace(/^["']|["']$/g, ""))) return false;
   }
   if (!s.trim()) { if (pseudos.length) return true; throw new Error(`sélecteur vide : « ${roh} »`); }
   const re = /^([a-zA-Z][a-zA-Z0-9-]*)?((?:[.#][A-Za-z0-9_\\.:-]+|\[[^\]]+\])*)$/;

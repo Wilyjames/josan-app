@@ -254,7 +254,7 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // s'allonge, et le mauvais côté de la faute n'a pas changé : une option
     // nommée dans le README doit exister QUELQUE PART dans le code qu'on fait
     // taper.
-    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs"]
+    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs", "couverture-minimale.mjs"]
       .map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
     const imCode = new Set([...code.matchAll(/"(--[a-z][a-z-]+)"/g)].map((m) => m[1]));
     // LE COMPARATEUR LIT SES OPTIONS AUTREMENT, et le banc doit le lire comme

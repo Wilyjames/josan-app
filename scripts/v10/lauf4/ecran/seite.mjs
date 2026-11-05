@@ -457,12 +457,11 @@ export function glockeWert(anker, wert) {
  * ancre). Le bouton se vise par son libellé dans `verlauf.liste` ; déjà
  * déplié, il dit « Archiv ausblenden » et on n'y touche pas.
  */
-export const VERLAUF_ARCHIV = Object.freeze({ sel: '[data-anker="verlauf.liste"] button', text: "Archiv einblenden" });
+export const VERLAUF_ARCHIV = '[data-anker="verlauf.liste"] button:has-text("Archiv einblenden")';
 export async function verlaufArchivOeffnen(page, { timeoutMs = 4000 } = {}) {
-  const b = page.locator(VERLAUF_ARCHIV.sel).filter({ hasText: VERLAUF_ARCHIV.text }).first();
-  if (!(await b.count().catch(() => 0))) return { ok: false, grund: "aucun bouton « Archiv einblenden » (archive déjà dépliée, ou écran autre)" };
-  try { await b.click({ timeout: timeoutMs }); } catch (err) { return { ok: false, grund: `« Archiv einblenden » non cliqué : ${String(err.message || err).slice(0, 120)}` }; }
-  return { ok: true, grund: "archive du Verlauf dépliée" };
+  // Le clic passe par `klicken`, comme tout clic de ce fichier (banc ⑱).
+  const k = await klicken(page, VERLAUF_ARCHIV, { timeoutMs });
+  return k.ok ? { ok: true, grund: "archive du Verlauf dépliée" } : { ok: false, grund: `« Archiv einblenden » non cliqué : ${k.grund || "absent (archive déjà dépliée, ou écran autre)"}` };
 }
 
 export async function lesenPruefen(page, leser, opts = {}) {
