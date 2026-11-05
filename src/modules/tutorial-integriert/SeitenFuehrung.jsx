@@ -35,25 +35,67 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
-import { seitenTour, artVon, ankerZaehlt } from "../../lib/tutorial/seiten.js";
+import { seitenTour, artVon, ankerZaehlt, gueltigerSchritt } from "../../lib/tutorial/seiten.js";
+import { besuchMerken, besuchVergessen, fortsetzenNehmen } from "../../lib/tutorial/fortsetzen.js";
+import { eingabeBeginnt } from "../pwa/neue-version.js";
+import { laufendesBuendel } from "../../lib/versionsWache.js";
 
 const RAND = 6;            // l'air entre la zone et le halo, en px
 const TAKT_MS = 200;
 const SUCHEN_MS = 2400;    // le temps laissé à l'écran pour se construire
+const NACHMESSEN_MS = 700; // le filet sous les observateurs (transitions CSS)
+const FEHLT_MS = 450;      // une zone absente plus longtemps que cela : étape suivante
 
 const sauber = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+const tab = () => { try { return window.sessionStorage; } catch { return null; } };
+const buendel = () => { try { return laufendesBuendel(document); } catch { return null; } };
 
-/** Le premier élément VISIBLE qui porte l'ancre. */
+// ------------------------------------------------------------
+//  05.11.2026 · « LE TUTORIEL DOIT FAIRE ATTENTION AUX UPDATES DE FRONT END
+//  EN COURS » (propriétaire). L'écran se refait en continu (têtes de module,
+//  Wochenplan, balayages CSS) et chaque version se recharge seule. Donc :
+//   · LA VISITE OUVERTE COMPTE COMME UNE SAISIE EN COURS (`eingabeBeginnt`) :
+//     la Versionswache, le « neue-version » du worker et le rechargement des
+//     morceaux attendent qu'elle soit fermée (`saisieLaeuftIrgendwo`) ; le
+//     corps porte aussi `data-tutorial-offen`, pour qui regarde le DOM ;
+//   · l'écran et l'étape se notent dans le `sessionStorage` (fortsetzen.js) :
+//     après un rechargement, le bouton d'aide propose de reprendre, une fois ;
+//   · une zone ABSENTE ou INVISIBLE (taille nulle, `display:none`, repliée
+//     dans un <details> fermé, `hidden`, `inert`) se saute sans un mot, y
+//     compris quand elle disparaît EN COURS d'étape ;
+//   · le halo se remesure sur redimensionnement, défilement et mutation du
+//     DOM (ResizeObserver, MutationObserver, regroupés par image), pour suivre
+//     une zone que la mise en page déplace.
+// ------------------------------------------------------------
+
+/** Un élément vraiment visible à cet instant. */
+function istSichtbar(el) {
+  if (!el || !el.isConnected) return false;
+  const r = el.getBoundingClientRect();
+  if (!(r.width > 0 && r.height > 0)) return false;
+  if (el.closest("[hidden],[inert]")) return false;
+  // Dans un <details> fermé, seul son <summary> se voit.
+  const zu = el.closest("details:not([open])");
+  if (zu) {
+    const sum = el.closest("summary");
+    if (!sum || sum.parentElement !== zu) return false;
+  }
+  try { if (window.getComputedStyle(el).visibility === "hidden") return false; } catch { /* rien */ }
+  return true;
+}
+
+/** Le premier élément VISIBLE qui porte l'ancre. Relu à chaque fois : jamais
+ *  de liste d'ancres gardée d'une version de l'écran à l'autre. */
 function elementVon(anker) {
   if (!anker || typeof document === "undefined") return null;
   const alle = document.querySelectorAll('[data-anker="' + String(anker).replace(/"/g, "") + '"]');
   for (const el of alle) {
     if (el.closest(".tut-seite")) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) return el;
+    if (istSichtbar(el)) return el;
   }
   return null;
 }
+const ankerSichtbar = (a) => !!elementVon(a);
 
 /** Le contenu de l'écran : le corps du bureau, ou l'app du Mitarbeiter. */
 function wurzel() {
@@ -123,10 +165,19 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
     const versuchen = () => {
       if (aus) return;
       const funde = releve();
-      const t = seitenTour(profil, sicht, { sichtbar: (a) => !!elementVon(a), funde, titel: titelVon(profil, sicht) });
+      const t = seitenTour(profil, sicht, { sichtbar: ankerSichtbar, funde, titel: titelVon(profil, sicht) });
       const genug = t && t.schritte.filter((x) => x.anker).length >= 2;
       if (genug || Date.now() - seit > SUCHEN_MS) {
-        if (t) setTour(t); else setLeer(true);
+        if (t) {
+          // Reprendre là où l'on était (bouton d'aide, après un rechargement) :
+          // l'étape notée, ou la suivante qui existe ENCORE sur ce nouvel écran.
+          const ab = fortsetzenNehmen(profil, sicht);
+          if (ab != null) {
+            const j = gueltigerSchritt(t.schritte, Math.min(ab, t.schritte.length - 1), 1, ankerSichtbar);
+            if (j > 0) setIndex(j);
+          }
+          setTour(t);
+        } else setLeer(true);
         return;
       }
       setTimeout(versuchen, TAKT_MS);
@@ -145,16 +196,48 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
     if (el && typeof el.focus === "function" && document.contains(el)) { try { el.focus(); } catch { /* rien */ } }
   }, [onSchliessen]);
 
+  // Avancer et reculer sautent les zones qui ne sont plus là (refonte de
+  // l'écran, droit absent, bloc replié) : mesuré au moment du geste.
   const weiter = useCallback(() => {
     if (!tour) return;
-    if (index >= von - 1) {
+    const j = gueltigerSchritt(tour.schritte, index + 1, 1, ankerSichtbar);
+    if (j < 0) {
       setFertig(true);
       if (onFertig) onFertig(tour.id);
       return;
     }
-    setIndex((i) => i + 1);
-  }, [tour, index, von, onFertig]);
-  const zurueck = useCallback(() => { setFertig(false); setIndex((i) => Math.max(0, i - 1)); }, []);
+    setIndex(j);
+  }, [tour, index, onFertig]);
+  const zurueck = useCallback(() => {
+    if (!tour) return;
+    setFertig(false);
+    const j = gueltigerSchritt(tour.schritte, index - 1, -1, ankerSichtbar);
+    setIndex(j < 0 ? 0 : j);
+  }, [tour, index]);
+
+  // ⓪ Tant que la visite est ouverte, une mise à jour ATTEND (comme pour une
+  // saisie) ; l'écran et l'étape se notent pour une reprise après rechargement.
+  useEffect(() => {
+    const frei = eingabeBeginnt("tutorial.seite");
+    try { document.body.setAttribute("data-tutorial-offen", ""); } catch { /* rien */ }
+    return () => {
+      frei();
+      try { document.body.removeAttribute("data-tutorial-offen"); } catch { /* rien */ }
+    };
+  }, []);
+  const standRef = useRef(null);
+  useEffect(() => {
+    if (!tour) return;
+    if (fertig) { standRef.current = null; besuchVergessen(tab()); return; }
+    standRef.current = { profil, sicht, index };
+    besuchMerken(tab(), { profil, sicht, index, offen: true, buendel: buendel() });
+  }, [tour, fertig, profil, sicht, index]);
+  // Fermée en cours de route : la trace reste, marquée fermée. Elle ne sera
+  // proposée que si une NOUVELLE version se charge entre-temps.
+  useEffect(() => () => {
+    const st = standRef.current;
+    if (st) besuchMerken(tab(), { ...st, offen: false, buendel: buendel() });
+  }, []);
 
   // ② Échap ferme, toujours ; les flèches avancent et reculent.
   useEffect(() => {
@@ -170,12 +253,29 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
     return () => document.removeEventListener("keydown", taste, true);
   }, [schliessen, weiter, zurueck, tour, fertig]);
 
-  // ③ Suivre la zone montrée : elle bouge quand la page défile.
+  // ③ Suivre la zone montrée : elle bouge quand la page défile, quand la
+  // fenêtre change de taille, quand l'écran se refait autour d'elle. Une zone
+  // qui DISPARAÎT en cours d'étape cède la place à l'étape valide suivante.
   useEffect(() => {
-    if (!schritt || !schritt.anker) return undefined;
+    if (!schritt || !schritt.anker || !tour) return undefined;
+    let bild = 0, fehltSeit = null, beobachtet = null, aus = false;
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => planen()) : null;
+    const springen = () => {
+      const j = gueltigerSchritt(tour.schritte, index + 1, 1, ankerSichtbar);
+      if (j > index) setIndex(j);
+    };
     const messen = () => {
+      if (aus) return;
       const el = elementVon(schritt.anker);
-      if (!el) { setRahmen(null); return; }
+      if (!el) {
+        setRahmen(null);
+        // Un nouveau rendu remplace parfois le nœud : on laisse un battement.
+        if (fehltSeit == null) fehltSeit = Date.now();
+        else if (Date.now() - fehltSeit >= FEHLT_MS) { fehltSeit = Date.now(); springen(); }
+        return;
+      }
+      fehltSeit = null;
+      if (ro && beobachtet !== el) { if (beobachtet) ro.unobserve(beobachtet); ro.observe(el); beobachtet = el; }
       if (gerolltRef.current !== el) {
         gerolltRef.current = el;
         const gross = el.getBoundingClientRect().height > window.innerHeight * 0.55;
@@ -185,12 +285,37 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
       setRahmen((alt) => (alt && alt.anker === schritt.anker && Math.abs(alt.x - r.left) < 1 && Math.abs(alt.y - r.top) < 1 && Math.abs(alt.b - r.width) < 1 && Math.abs(alt.h - r.height) < 1
         ? alt : { anker: schritt.anker, x: r.left, y: r.top, b: r.width, h: r.height }));
     };
+    // Une mesure par image au plus, quel que soit le nombre d'événements.
+    function planen() {
+      if (aus || bild) return;
+      const raf = typeof window.requestAnimationFrame === "function" ? window.requestAnimationFrame.bind(window) : (fn) => setTimeout(fn, 16);
+      bild = raf(() => { bild = 0; messen(); });
+    }
+    // Les mutations de la surcouche elle-même ne comptent pas : elle se
+    // remesurerait sinon à chaque mouvement de son propre halo.
+    const mo = typeof MutationObserver === "function" ? new MutationObserver((liste) => {
+      const fremd = liste.some((m) => {
+        const n = m.target && m.target.nodeType === 1 ? m.target : m.target && m.target.parentElement;
+        return !(n && typeof n.closest === "function" && n.closest(".tut-seite"));
+      });
+      if (fremd) planen();
+    }) : null;
     messen();
-    const t = setInterval(messen, TAKT_MS);
-    window.addEventListener("resize", messen);
-    window.addEventListener("scroll", messen, true);
-    return () => { clearInterval(t); window.removeEventListener("resize", messen); window.removeEventListener("scroll", messen, true); };
-  }, [schritt]);
+    if (mo) mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "open", "hidden", "data-anker"] });
+    if (ro) ro.observe(document.documentElement);
+    const t = setInterval(messen, NACHMESSEN_MS);
+    window.addEventListener("resize", planen);
+    window.addEventListener("scroll", planen, true);
+    return () => {
+      aus = true;
+      clearInterval(t);
+      if (bild && typeof window.cancelAnimationFrame === "function") { try { window.cancelAnimationFrame(bild); } catch { /* rien */ } }
+      if (mo) mo.disconnect();
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", planen);
+      window.removeEventListener("scroll", planen, true);
+    };
+  }, [schritt, tour, index]);
 
   // ④ Le focus va à la carte, pour le clavier et le lecteur d'écran.
   useEffect(() => {
@@ -263,7 +388,7 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
       </div>);
   }
 
-  const erster = index === 0, letzter = index >= von - 1;
+  const erster = index === 0, letzter = gueltigerSchritt(tour.schritte, index + 1, 1, ankerSichtbar) < 0;
   return (
     <div className="tut-seite" data-anker="tutorial.seite" data-sicht={sicht}>
       {loch ? [

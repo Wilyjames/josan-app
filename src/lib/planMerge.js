@@ -469,7 +469,17 @@ function reihenfolgeFusion(lauf, kB, kM, kS, gemeinsam) {
  * chemins différents se comparent sur la MÊME forme.
  */
 export function planZusammenfuehren(basis, meins, server) {
-  const norm = (w) => unpackWeek(packWeek(w || { tag: "", monday: null, blocks: [] }));
+  // 05.11.2026 · LAUF 4 — UNE SEMAINE ABSENTE N'A PAS DÉCIDÉ D'UN TAG VIDE.
+  // L'index peut nommer une semaine que personne n'a encore écrite (l'index
+  // part avant la semaine). Le serveur rend alors `null`, normalisé ici en
+  // semaine vide : avec `tag: ""`, la fusion lisait « le collègue a vidé le
+  // tag » et l'imposait — la semaine s'écrivait SANS tag, et toutes ses
+  // confirmations (clés `${tag}_${name}`) devenaient introuvables (mesuré :
+  // 103 confirmations du 30.11 au 09.12 relues « offen »). Une semaine absente
+  // porte le tag que les deux autres connaissent ; un tag n'est jamais un
+  // choix de personne.
+  const tagBekannt = (meins && meins.tag) || (basis && basis.tag) || (server && server.tag) || "";
+  const norm = (w) => unpackWeek(packWeek(w || { tag: tagBekannt, monday: null, blocks: [] }));
   const B = norm(basis), M = norm(meins), S = norm(server);
   const lauf = neuerLauf();
 

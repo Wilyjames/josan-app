@@ -124,9 +124,9 @@ describe("LAUF 4 · une heure changée d'un seul côté", () => {
     rotMit(w, "IST-HAT-QUELLE", "13:00-19:00", "fehlt");
   });
 
-  it("DAUER-EINE-AUTORITAET : le Lohn lit 330 minutes, le Nachweis 300", () => {
+  it("DAUER-EINE-AUTORITAET : le Lohn lit 360 minutes, le Nachweis 300", () => {
     const w = mit((welt) => { welt.messungen[1].wert = 300; });
-    rotMit(w, "DAUER-EINE-AUTORITAET", 330, 300);
+    rotMit(w, "DAUER-EINE-AUTORITAET", 360, 300);   // LN-KONFORMITÄT 05.11.2026 : 13:00–19:00 = 6 h brutto, ab 01.09.2026 ohne Pause (vorher 330)
   });
 });
 

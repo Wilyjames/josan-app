@@ -20,6 +20,7 @@ import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkG
 import { namensSchluessel } from "../../lib/format.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
+import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -87,7 +88,7 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
       const katsT = (m) => { const alle = katsVon(m, key); return t.bereich === "buero" ? (auf.nurBuero ? alle : alle.filter(istBueroKategorie)) : alle.filter((k) => !istBueroKategorie(k)); };
       const vorAufbau = folge && !(probe.azk && (probe.azk.abbau > 0 || probe.azk.aufbau > 0))
         ? azkVormonatAufbauFuer({ monat, name: ma.name, sd, einsaetze: t.einsaetze, kategorienVon: katsT, bereich: t.bereich, sollStunden: t.soll, ist, befund, azkKorrekturen: kor0, azkEinstellungen: ein }) : 0;
-      if (!(probe.azk && (probe.azk.abbau > 0 || (folge && (probe.azk.aufbau > 0 || vorAufbau > 0))))) continue;
+      if (!(probe.azk && (probe.azk.abbau > 0 || (folge && (probe.azk.aufbau > 0 || vorAufbau > 0 || probe.azk.abbauOhneSaldo > 0))))) continue;   // LN-KONFORMITÄT 05.11.2026 : die Probe kennt den Vormonat nicht (0) — ihr Abbau ist auf 0 gekappt ; ein Monat UNTER dem Soll fragt die Kette trotzdem (Rejeu : Krank 64 h + Feiertag gegen Soll 168, Saldo 58,75 h — der Nachweis zahlte den Abbau, der Lohn-Monat nicht)
       const kor = (Array.isArray(azkKorrekturen) ? azkKorrekturen : []).filter((k) => k && String(k.maId) === String(ma.id) && ((k.bereich === "buero") === (t.bereich === "buero")));
       const kategorienVon = (m) => { const alle = katsVon(m, key); return t.bereich === "buero" ? (auf.nurBuero ? alle : alle.filter(istBueroKategorie)) : alle.filter((k) => !istBueroKategorie(k)); };
       const quellen = { name: ma.name, sd, einsaetze: t.einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, bereich: t.bereich, sollStunden: t.soll, azkKorrekturen: kor, azkEinstellungen: ein };
@@ -171,4 +172,57 @@ export function azkAuszahlungStatistik({ sd, einsaetze = [], antraege = [], schu
   const kategorienJeMaFuer = azkKategorienJeMaBauer({ antraege, schulungen, sd, einsaetze });
   const fuer = azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk });
   return azkAuszahlungSumme(fuer, monate);
+}
+
+/*  05.11.2026 · AZK-MONATSENTSCHEID — DIE ÜBERSICHT DES LOHN-MONATS : je Mitarbeiter der Baustelle mit
+ *  AZK-Bewegung (Aufbau, Defizit unter dem Soll, Aufbau des Vormonats zur Auszahlung, oder ein Entscheid)
+ *  die Rechnung MIT Entscheid und der Vorschlag der Regeln (dieselbe Kette ohne die Entscheide des Monats),
+ *  dazu der Entscheid über den Aufbau DIESES Monats (Wirkung im Folgemonat). Dieselbe Rechnung wie
+ *  Nachweis, Lohn-Monat und DATEV (`nachweisMonat`), keine zweite Arithmetik. */
+export function azkEntscheidUebersicht({ monat, sd, einsaetze = [], kategorienJeMaFuer = () => new Map(), ist = {}, befund = null,
+  azkEinstellungen = [], azkKorrekturen = [], merk = {}, personal = null } = {}) {
+  const out = [];
+  if (!monat || !lnAbgleichGilt(sd, "azkFolgemonatAb", monat) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
+  const folgemonat = monatVerschieben(monat, 1);
+  const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
+  for (const ma of personal || baustellenPersonal((sd && sd.mitarbeiter) || [])) {
+    if (!ma || !ma.name) continue;
+    const key = namensSchluessel(ma.name);
+    const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
+    if (auf.nurBuero) continue;
+    const einAlle = azkEinstellungenFuer(azkEinstellungen, { maId: ma.id, bereich: "baustelle" });
+    const entHier = azkMonatsentscheidAm(einAlle, monat, ma.id), entFolge = azkMonatsentscheidAm(einAlle, folgemonat, ma.id);
+    const hatEntscheid = entHier.verlauf.length > 0;
+    const kategorienVon = (m) => katsVon(m, key).filter((k) => !istBueroKategorie(k));
+    const kor = (Array.isArray(azkKorrekturen) ? azkKorrekturen : []).filter((k) => k && String(k.maId) === String(ma.id) && k.bereich !== "buero");
+    const probe = nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien: auf.baustelleKategorien, ist, befund, azkEinstellungen: einAlle });
+    const vorAufbau = azkVormonatAufbauFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, bereich: "baustelle", ist, befund, azkKorrekturen: kor, azkEinstellungen: einAlle });
+    const pa = probe.azk || {};
+    if (!(pa.aufbau > 0 || (pa.entscheid && pa.entscheid.abbau.defizit > 0) || vorAufbau > 0 || hatEntscheid || entFolge.verlauf.length)) continue;
+    const rechne = (ein) => {
+      const quellen = { name: ma.name, sd, einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, bereich: "baustelle", azkKorrekturen: kor, azkEinstellungen: ein };
+      const k = azkVormonatAuto({ monat, ...quellen, mitAufbau: true });
+      return nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien: auf.baustelleKategorien, azkVormonat: k.vormonat, azkGuthabenBezahlbar: azkGuthabenBezahlbarFuer({ monat, ...quellen }),
+        azkVormonatAufbau: k.vormonatAufbau, azkBezahlbar: k.bezahlbar, ist, befund, azkKorrekturen: kor, azkEinstellungen: ein, ohneEigenenSoll: false });
+    };
+    const n = rechne(einAlle);
+    const v = hatEntscheid ? rechne(ohneEntscheideDesMonats(einAlle, monat)) : n;
+    const a = n.azk || {}, b = v.azk || {};
+    if (!a.folgemonat) continue;
+    const geld = (x) => (x && x.auszahlung && x.auszahlung.art === "folgemonat" ? x.auszahlung : { betrag: 0, aufbauEuro: 0, abbauEuro: 0, vormonatEuro: 0 });
+    const ga = geld(a), gb = geld(b);
+    const imKontoFolge = lnAbgleichGilt(sd, "azkImKontoAb", folgemonat);
+    const einbehalten = R2(a.einbehalten != null ? a.einbehalten : a.aufbau);
+    out.push({ maId: ma.id, name: ma.name, grundlohn: +a.grundlohn || 0, soll: R2(a.soll), ist: R2(a.ist), nichtGefuehrt: !!a.nichtGefuehrt,
+      saldoVor: R2((+a.vormonat || 0) + (+a.korrektur || 0)), neu: R2(a.neu), neuVorschlag: R2(b.neu),
+      aufbau: R2(a.aufbau), einbehalten, defizit: a.entscheid ? a.entscheid.abbau.defizit : 0,
+      abbau: R2(a.abbau), abbauBezahlt: R2(a.abbauBezahlt), abbauVorschlag: R2(b.abbau), abbauBezahltVorschlag: R2(b.abbauBezahlt),
+      vormonatVerfuegbar: a.entscheid ? a.entscheid.vormonatAufbau.verfuegbar : 0, vormonatVorschlagH: a.entscheid ? a.entscheid.vormonatAufbau.vorschlag : 0, ausgezahlt: R2(a.ausgezahlt), ausgezahltVorschlag: R2(b.ausgezahlt),
+      betrag: +ga.betrag || 0, betragVorschlag: +gb.betrag || 0, abbauEuro: +ga.abbauEuro || 0, vormonatEuro: +ga.vormonatEuro || 0, aufbauEuro: +ga.aufbauEuro || 0,
+      entscheidAbbau: entHier.abbau, entscheidVormonat: entHier.vormonatAufbau,
+      folgemonat, entscheidFolge: entFolge.vormonatAufbau, folgeVorschlag: imKontoFolge ? 0 : einbehalten,
+      folgeStunden: aufbauAuszahlungStunden(entFolge.vormonatAufbau && entFolge.vormonatAufbau.wert, einbehalten, imKontoFolge ? 0 : einbehalten),
+      verlauf: [...entHier.verlauf, ...entFolge.verlauf].sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || ""))) });
+  }
+  return out;
 }

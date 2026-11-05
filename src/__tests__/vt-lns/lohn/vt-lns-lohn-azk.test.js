@@ -24,6 +24,7 @@
 //  traverse, et on dépose ce qu'elle rend, exactement comme l'écran. C'est la
 //  même écriture nommée que `welt.js` ; il n'y en a pas d'autre ici.
 // ============================================================
+import "../../_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { sSet, sGet } from "../../../lib/storage.js";
 import { azkMerkKey, azkMerkSchreiben, azkVormonatAuto, azkJournalFuer,

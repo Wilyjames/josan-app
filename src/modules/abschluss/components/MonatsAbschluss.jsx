@@ -18,7 +18,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
 // pour mot, et le module `abschluss` n'importait même pas `frage` (audit
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
-import { frage } from "../../../lib/frage.js"; import { logEreignis } from "../../../lib/verlauf.js"; import { lohnAusgleich } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
+import { frage } from "../../../lib/frage.js"; import { logEreignis } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js";
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz } from "../dialogTexte.js";   // 17-M1/M2/M3
 import { abschlussRepository, archivMeldung, ABSCHLUSS_KEY } from "../repository.js";
@@ -101,7 +101,11 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   //  elle-même. Aucun droit n'est élargi : `darfSchliessen` reste le seul juge,
   //  et sans `lohnRes` on n'offre pas un bouton qui figerait une photo vide.
   // ============================================================
-  nurZustand = false }) {
+  nurZustand = false,
+  // 05.11.2026 · LN-ABGLEICH : ein Monat der Liste « nach der alten Regel ausgezahlt » (`bezahltAlt`, sd.bereitsAusgezahltAlt)
+  // photographiert beim ERSTEN Schließen « bereits ausgezahlt » = Brutto alt (`ausgleichEigen` = lohnAusgleichBauer(...).eigen(monat)),
+  // sonst ginge der Ausgleich alt → neu mit der Photo verloren (lohnAusgleich.js#abschlussVorher).
+  ausgleichEigen = null, bezahltAlt = null }) {
   const [busy, setBusy] = useState(false); const [archivStand, setArchivStand] = useState(null); // AUDIT 17-H2 : les livres du mois après la clôture (`archivFolgen`)
   const [grund, setGrund] = useState("");
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
@@ -173,12 +177,15 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // ============================================================
   const schliessen = async (erzwungen) => {
     if (monatLaeuftNoch(monat, heuteIso())) { toast && toast(`${tt("Monat schließen")} — ${tt("erst nach dem Monatsende möglich")}`, "err"); return; }   // AUD-D16-G5-002 : la porte du geste, pas seulement le bouton
+    const altStand = abschlussVorher({ monat, abschluss: ab, bezahltAlt, eigen: ausgleichEigen });   // LN-ABGLEICH 05.11.2026 : erster Abschluss eines Monats « alte Regel » → bereits ausgezahlt = Brutto alt ; ohne Stand : verweigert, mit Grund
+    if (altStand.sperre) { toast && toast(tt(altStand.sperre), "err"); return; }
     const offen = (pruefung && pruefung.offenGesamt) || 0;
     const ja = await frage({
       titel: `${tt("Monat")} ${monatLabel} ${tt("endgültig schließen?")}`,
       text: tt("Ein Schnappschuss des Lohnstands wird festgehalten."),
       details: [
         tt("Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt."),
+        Array.isArray(bezahltAlt) && bezahltAlt.includes(monat) && !(ab && ab.schnappschuss) ? tt("Nach der alten Regel ausgezahlt: der Abschluss hält « bereits ausgezahlt » = Brutto alt je Person fest; der Ausgleich (neu − alt) bleibt für den ersten nicht ausgezahlten Folgemonat.") : "",   // LN-ABGLEICH 05.11.2026
         erzwungen && offen
           ? `${tt("Es sind noch")} ${offen} ${tt("Punkte offen — sie werden im Abschluss vermerkt.")}`
           : "",
@@ -194,8 +201,8 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
       const r = await abschlussRepository.schliessen({
         monat, akteur: akteurName(drole), rolle: drole,
         schreibRechte, hintergrund: true,
-        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung, vorher: ab && ab.schnappschuss }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten
-      }); const aus = lohnAusgleich({ monat, abschluss: ab, res: lohnRes }); if (aus && aus.summe.personen) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_ausgleich_vorgemerkt", akteur: akteurName(drole), ref: monat, vorher: `${tt("bereits ausgezahlt")} ${euro(aus.summe.bereitsAusgezahlt)}`, nachher: `${tt("neu")} ${euro(aus.summe.neu)} · ${tt("Ausgleich im Folgemonat")} ${euro(aus.summe.ausgleich)}`, grund: (ab && ab.wiedergeoeffnetGrund) || null, details: { monat, summe: aus.summe, standVom: aus.stand.erstelltAm, standVorMonatsende: aus.stand.vorMonatsende, jeMitarbeiter: [...aus.jeMa.values()].map((z) => ({ name: z.name, maId: z.maId, bereitsAusgezahlt: z.bereitsAusgezahlt, neu: z.neu, ausgleich: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden, azkBereitsAusgezahltEuro: z.azkBereitsAusgezahltEuro })) } }); } catch { /* die Spur macht die Schließung nicht ungeschehen */ } }   // LN-ABGLEICH (Inhaber « B ») : wieder geschlossen — was schon ausgezahlt war, was neu ist und was der Folgemonat ausgleicht, steht im Verlauf
+        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung, vorher: altStand.vorher }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten ; erster Abschluss eines Monats « alte Regel » : bereits ausgezahlt = Brutto alt
+      }); const aus = lohnAusgleich({ monat, abschluss: altStand.abschluss, res: lohnRes }); if (aus && aus.summe.personen) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_ausgleich_vorgemerkt", akteur: akteurName(drole), ref: monat, vorher: `${tt("bereits ausgezahlt")} ${euro(aus.summe.bereitsAusgezahlt)}`, nachher: `${tt("neu")} ${euro(aus.summe.neu)} · ${tt("Ausgleich im Folgemonat")} ${euro(aus.summe.ausgleich)}`, grund: (ab && ab.wiedergeoeffnetGrund) || null, details: { monat, summe: aus.summe, standVom: aus.stand.erstelltAm, standVorMonatsende: aus.stand.vorMonatsende, jeMitarbeiter: [...aus.jeMa.values()].map((z) => ({ name: z.name, maId: z.maId, bereitsAusgezahlt: z.bereitsAusgezahlt, neu: z.neu, ausgleich: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden, azkBereitsAusgezahltEuro: z.azkBereitsAusgezahltEuro })) } }); } catch { /* die Spur macht die Schließung nicht ungeschehen */ } }   // LN-ABGLEICH (Inhaber « B ») : wieder geschlossen — was schon ausgezahlt war, was neu ist und was der Folgemonat ausgleicht, steht im Verlauf
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
       laden(); archivFolgen(r, monat, setArchivStand, toast); // AUDIT 17-H2 : les livres suivent sans tenir l'écran, et leur résultat se DIT
     } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }

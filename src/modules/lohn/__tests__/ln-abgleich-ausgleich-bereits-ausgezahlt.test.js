@@ -13,6 +13,7 @@
 //  MONDE INVENTÉ : « LN-Bert » (Minijob 36 h, 15 €), « LN-Kai » (Minijob 36 h, Grundlohn 15 €,
 //  aber 5 € für die Funktion : der Einbehalt übersteigt sein Brutto).
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
 import { azkAuszahlungJeMa } from "../azkAuszahlungMonat.js";

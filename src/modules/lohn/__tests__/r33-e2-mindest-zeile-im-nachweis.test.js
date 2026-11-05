@@ -10,6 +10,7 @@
 //  die Zeile « Mindestvergütung 8 h (Aufstockung) · n Tage » mit demselben
 //  Wort (mindestLabel) — nur wenn es eine Aufstockung gibt.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normSd, statusWirkung, geldLinie } from "../../../lib/lohn.js";
