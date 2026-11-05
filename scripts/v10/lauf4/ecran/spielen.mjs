@@ -25,7 +25,7 @@
 //  Usage (voir README.md) :
 //    node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 [--trocken]
 //      [--basis http://lauf4.staging.localhost:4609] [--state-dir D] [--konten spec]
-//      [--maschine pc|cloud] [--drehbuch D] [--nur fragment] [--profil p] [--ab HH:MM] [--bis HH:MM]
+//      [--maschine pc|cloud] [--drehbuch D] [--nur fragment] [--liste fichier.json] [--profil p] [--ab HH:MM] [--bis HH:MM]
 //      [--kanal chrome|chromium] [--chrome-pfad P] [--sichtbar] [--trace-dir D]
 //      [--banc-anker fichier.json] [--basis-loeschen] [--fortsetzen] [--timeout-ms N]
 // ============================================================
@@ -908,9 +908,25 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
   return { zaehler, datei, exit, netz };
 }
 
-/** Le filtre de la ligne de commande : --nur, --profil, --ab, --bis. */
-export function gestenFilter({ nur = null, profil = null, ab = null, bis = null } = {}) {
+/**
+ * Les ids qu'une liste donne pour un jour (`--liste`). Deux formes : un
+ * tableau d'ids, ou l'objet de couverture-minimale.mjs, dont `jours` porte
+ * les ids de chaque jour. Rend un Set (vide si le jour n'y est pas).
+ */
+export function listeIds(inhalt, tag) {
+  if (Array.isArray(inhalt)) return new Set(inhalt.map(String).filter((id) => id.startsWith(`${tag}|`)));
+  if (inhalt && typeof inhalt === "object" && inhalt.jours && typeof inhalt.jours === "object") {
+    const l = inhalt.jours[tag];
+    if (l !== undefined && !Array.isArray(l)) throw new Error(`jours["${tag}"] n'est pas une liste d'ids`);
+    return new Set((l || []).map(String));
+  }
+  throw new Error("une liste est un tableau d'ids, ou un objet { jours: { <jour>: [ids] } }");
+}
+
+/** Le filtre de la ligne de commande : --nur, --liste, --profil, --ab, --bis. */
+export function gestenFilter({ nur = null, liste = null, profil = null, ab = null, bis = null } = {}) {
   return (g) => (!nur || g.id.includes(nur))
+    && (!liste || liste.has(g.id))
     && (!profil || (g.akteur && g.akteur.profil === profil))
     && (!ab || g.uhr.slice(11) >= ab)
     && (!bis || g.uhr.slice(11) <= bis);
@@ -923,6 +939,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const raus = (code, m) => { console.error(`SPIELEN : ${m}`); process.exit(code); };
   const tag = arg("--tag");
   if (!tag || !/^\d{4}-\d{2}-\d{2}$/.test(tag)) raus(2, "--tag AAAA-MM-JJ est obligatoire");
+  // --liste <fichier> : ne jouer que les ids de ce jour (couverture-minimale.mjs).
+  // Un id de la liste absent du plan du jour est une faute, pas un oubli muet.
+  let gesteListe = null;
+  if (arg("--liste")) {
+    try { gesteListe = listeIds(JSON.parse(readFileSync(arg("--liste"), "utf8")), tag); } catch (err) { raus(2, `--liste : ${err.message}`); }
+    if (!gesteListe.size) raus(2, `--liste : aucun geste du ${tag} dans ${arg("--liste")}`);
+    const { plan: lp } = tagesplan(tag, arg("--drehbuch", DREHBUCH_DIR));
+    const imPlan = new Set(lp.map((g) => g.id));
+    const fremd = [...gesteListe].filter((id) => !imPlan.has(id));
+    if (fremd.length) raus(2, `--liste : ${fremd.length} id(s) absent(s) du Drehbuch du ${tag}, ex. ${fremd[0]}`);
+    console.log(`  liste : ${gesteListe.size} geste(s) du ${tag} (${arg("--liste")})`);
+  }
   if (process.env.TZ !== "Europe/Berlin") console.log("  avertissement : TZ n'est pas Europe/Berlin (export TZ=Europe/Berlin) ; le joueur calcule les semaines en heure locale");
   let basis, dir;
   try {
@@ -998,7 +1026,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   console.log(`LAUF 4 · écran · ${tag} · ${modus} · ${basis} · états ${dir}${liste ? ` · comptes ${liste.length}` : ""}${traceDir ? ` · traces ${traceDir}` : ""}`);
   let r;
   try {
-    r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
+    r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), liste: gesteListe, profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
   } finally { await browser.close().catch(() => {}); }
   if (r.exit === 2) raus(2, r.grund);
   console.log(`Fin du ${tag} : ${Object.entries(r.zaehler).map(([k, v]) => `${k} ${v}`).join(", ") || "aucun geste"} → ${r.datei}${r.netz ? `, preuve réseau ${r.netz}` : ""}`);
