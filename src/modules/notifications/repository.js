@@ -201,10 +201,52 @@ const demo = {
     demoStore = demoListe().map((n) =>
       n.id === id && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
   },
+  // 05.11.2026 (W6) — LE LOT « ALLES GELESEN » SE DÉFAIT AUSSI EN DÉMO. La
+  // démo marquait sans tracer, et les deux retours de la façade partaient au
+  // KV (`notificationsBackend() === "tables" ? … : kv`) : en démo, « ↩ » et
+  // « Grund korrigieren » répondaient « Keine Lesemarkierung zum
+  // Zurücknehmen » / « Diese Meldung wurde nicht abgelehnt » sur une cloche
+  // qu'on venait de vider ou de refuser. Même trace que le magasin (le retour
+  // relit le lot au journal), même règle : un lot vide n'est pas un acte.
   async markAlleGelesen(who) {
     const jetzt = new Date().toISOString();
+    const offen = demoListe().filter((n) => wirdGeliefert(n, who) && !n.gelesen_am).map((n) => n.id);
     demoStore = demoListe().map((n) =>
       wirdGeliefert(n, who) && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
+    if (offen.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
+      vorher: String(offen.length), nachher: "0",
+      details: { anzahl: offen.length, empfaenger: nsVon(who), ids: offen } });
+    return { ids: offen };
+  },
+  async letzteLesemarkierungZuruecknehmen(who, { grund } = {}) {
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const ns = nsVon(who);
+    const { verlaufListe } = await import("../../lib/verlauf.js");
+    const log = await verlaufListe("notifications");
+    const lot = log.find((e) => e && e.aktion === "notifications_alle_gelesen" && e.ref === ns);
+    if (!lot) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    if (log.some((e) => e && e.aktion === "notifications_lesemarkierung_zurueckgenommen"
+      && e.ref === ns && e.details && e.details.lot === lot.ts))
+      throw new Error("Diese Lesemarkierung wurde bereits zurückgenommen");
+    const ids = new Set(((lot.details && lot.details.ids) || []).filter(Boolean));
+    if (!ids.size) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    demoStore = demoListe().map((n) => (ids.has(n.id) ? { ...n, gelesen_am: null } : n));
+    await spure({ aktion: "notifications_lesemarkierung_zurueckgenommen", ref: ns,
+      vorher: "0", nachher: String(ids.size), grund: clean(grund),
+      details: { anzahl: ids.size, empfaenger: ns, ids: [...ids], lot: lot.ts } });
+    return { ok: true, anzahl: ids.size };
+  },
+  async ablehnungGrundKorrigieren(who, id, { neuerGrund, grund } = {}) {
+    if (!id) throw new Error("Meldung fehlt");
+    if (!clean(neuerGrund)) throw new Error("Der neue Grund darf nicht leer sein");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const alt = demoListe().find((n) => n && n.id === id);
+    if (!alt || !alt.abgelehnt_am) throw new Error("Diese Meldung wurde nicht abgelehnt");
+    demoStore = demoListe().map((n) => (n.id === id ? { ...n, ablehnung_grund: clean(neuerGrund) } : n));
+    await spure({ aktion: "notification_ablehnung_grund_korrigiert", ref: id,
+      vorher: alt.ablehnung_grund || null, nachher: clean(neuerGrund), grund: clean(grund),
+      details: { empfaenger: nsVon(who) } });
+    return { ok: true };
   },
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
@@ -1823,13 +1865,13 @@ const _notificationsRepositoryRoh = {
   async quittungZuruecknehmen(who, id, opt) { return notificationsBackend() === "tables" ? tables.quittungZuruecknehmen(who, id, opt) : kv.quittungZuruecknehmen(who, id, opt); },
   /** 04.09.2026 — R7. Même famille, même routage : le retour du lot
    *  « alles gelesen », et la correction du motif d'un refus. */
-  async letzteLesemarkierungZuruecknehmen(who, opt) { return notificationsBackend() === "tables" ? tables.letzteLesemarkierungZuruecknehmen(who, opt) : kv.letzteLesemarkierungZuruecknehmen(who, opt); },
+  async letzteLesemarkierungZuruecknehmen(who, opt) { const b = notificationsBackend(); return b === "tables" ? tables.letzteLesemarkierungZuruecknehmen(who, opt) : b === "demo" ? demo.letzteLesemarkierungZuruecknehmen(who, opt) : kv.letzteLesemarkierungZuruecknehmen(who, opt); },
   // Corriger la PHRASE d'un refus ne décide rien de neuf : le refus reste un
   // fait daté. Le lecteur de la phrase est la cloche de celui qui a refusé
   // (R7 : « le motif se relit sur la cloche ») : `wendeStatusAn` la recolle
   // en mode kv, `zeileAlsMeldung` la rend en mode tables.
   //  @leser wendeStatusAn src/modules/notifications/repository.js
-  async ablehnungGrundKorrigieren(who, id, opt) { return notificationsBackend() === "tables" ? tables.ablehnungGrundKorrigieren(who, id, opt) : kv.ablehnungGrundKorrigieren(who, id, opt); },
+  async ablehnungGrundKorrigieren(who, id, opt) { const b = notificationsBackend(); return b === "tables" ? tables.ablehnungGrundKorrigieren(who, id, opt) : b === "demo" ? demo.ablehnungGrundKorrigieren(who, id, opt) : kv.ablehnungGrundKorrigieren(who, id, opt); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
   // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode
