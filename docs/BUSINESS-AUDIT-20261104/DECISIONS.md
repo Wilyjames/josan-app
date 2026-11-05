@@ -40,3 +40,12 @@
 - Mois déjà payés septembre / octobre 2026 : « On corrige partout staging et prod » → corriger ces mois sur staging puis prod (pas seulement une correction sur un mois suivant). Exigence de mise en œuvre : sauvegarde avant, différence avant/après par personne et par mois produite et montrée, trace Verlauf, staging d'abord.
 - 04.11.2026 ~19:30 — Octobre 2026 (déjà payé) : choix B — on rouvre octobre et on le recalcule avec les nouvelles règles ; novembre compense ce qui a déjà été versé (aucune heure AZK payée deux fois : l'AZK Aufbau d'octobre déjà versé sous l'ancienne règle est porté « bereits ausgezahlt » et retranché du versement de novembre). Préalable : correction du Brutto négatif (retenue AZK > brut du mois), banc ; tableau avant/après refait et montré avant prod.
 - 04.11.2026 ~23:20 — Paie : « ok paie » du propriétaire sur le tableau v3 (prod, lecture seule : sept. −3,80 €, oct. −5 554,12 € dont 322,25 h AZK déjà payées, Ausgleich −5 389,21 € en novembre, offen 164,91 €). VMA : « 8 € comme pour le document » → 8,00 € par jour de Baustelle ≥ 8 h nettes, même mois, pour toute personne (pas de filtre par contrat dans le code ; les 4 Vollzeit sans VMA dans les documents restent une question ouverte de saisie, pas de règle).
+
+## 05.11.2026 ~03:40 — QCM VORSCHLAG lot B (propriétaire)
+- Staging 2026-08 « geschlossen » hors KV : ALIGNER sur les données (staging seulement, trace Verlauf).
+- admin-accounts : redéployer AVEC vérification du jeton (staging puis prod, contrôle écran Comptes avant prod).
+- Miroir Stammdaten staging : ALLUMER + RÉALIGNER (staging seulement).
+- CHECK statuts : OUI, NOT VALID, seulement là où un banc prouve que l'app n'écrit que des valeurs de la liste ; staging puis prod.
+- zuweisungen : BASCULER déclencheurs/droits vers schicht_zeilen (bancs, pas de double heures/cloches), puis mettre zuweisungen à l'arrêt ; staging d'abord ; aucune suppression.
+- Cloches Unterkunft (Miete/Vertrag) : produites CÔTÉ SERVEUR (tâche quotidienne, sans doublon) ; staging puis prod.
+- fahrzeuge.aktueller_mitarbeiter_id : REMPLI par l'app à chaque attribution (historique des périodes) ; banc + staging d'abord.
