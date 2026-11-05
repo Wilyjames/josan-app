@@ -48,7 +48,8 @@ import {
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, letzterSchreibIndex, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
-import { basisPruefen } from "./anmelden.mjs";
+import { basisPruefen, kontoAnmelden } from "./anmelden.mjs";
+import { kampagneCoffreVorhanden } from "../../oeil/vt2609-anmeldung.mjs";
 import { ankerImCode } from "./ankren-im-code.mjs";
 import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
 import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
@@ -191,8 +192,11 @@ export class Spieler {
   constructor({
     browser, basis, dir, kontenErlaubt = () => true, trocken = false, maschine = null, traceDir = null,
     bancAnker = null, basisLoeschen = false, timeoutMs = 15000, ersteMs = 180000, log = console.log, apiNeu = null, kameraStarten = null,
-    kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false,
+    kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false, neuAnmelden = null,
   }) {
+    // LA PORTE DE CONNEXION DE LA MAISON, injectée (anmelden.mjs, kontoAnmelden) :
+    // (konto) => { konto, lebt, grund }. `null` = aucune reconnexion, comme avant.
+    this.neuAnmelden = neuAnmelden;
     this.katalog = katalog;                 // Map<familie, gabarit> ; null = aucun catalogue
     this.paket = null;                      // l'identité du paquet SERVI, posée par le lanceur (serviertePruefen)
     this.basis = basis;
@@ -757,8 +761,42 @@ export class Spieler {
     this.sonder = null;
   }
 
-  /** Joue UN geste. Rend ce que beweisZeile attend. */
-  async geste(g, { statusParId = new Map(), heuteIds = null } = {}) {
+  /**
+   * Joue UN geste. Rend ce que beweisZeile attend.
+   *
+   * 06.11.2026 — LA SESSION MORTE SE RECONNECTE, UNE FOIS (journal du 26.11 sur
+   * index-_QzisGY6 : six gestes de l'Einsatzleiter BLOCKED « le formulaire de
+   * connexion est à l'écran », le jeton de p-rolle-einsatzleiter ayant expiré en
+   * cours de journée). Quand l'ACTEUR tombe sur le formulaire de connexion (ou
+   * sur un état sans session) AVANT le moindre pas — rien n'a été cliqué, rien
+   * écrit —, son contexte est refermé, la porte de connexion de la maison
+   * (`neuAnmelden`, kontoAnmelden d'anmelden.mjs) réécrit son état, et le geste
+   * est rejoué depuis cet état neuf. Une seule fois : une reconnexion qui
+   * échoue laisse le geste BLOCKED « sitzung » avec le motif de la porte. Jamais
+   * à blanc (la connexion écrit un état, et un jeu à blanc n'écrit rien), jamais
+   * pour une session morte en cours de geste (le rejeu doublerait l'écriture).
+   */
+  async geste(g, opts = {}) {
+    const r = await this.gesteEinmal(g, opts);
+    const tot = r.sitzungTot;
+    delete r.sitzungTot;
+    if (!tot || this.trocken || typeof this.neuAnmelden !== "function" || r.statut !== "BLOCKED" || r.ursache !== "sitzung"
+      || r.gespielt || (Array.isArray(r.schreibungen) && r.schreibungen.length)) return r;
+    await this.pool.schliessen(tot).catch(() => {});
+    let a;
+    try { a = await this.neuAnmelden(tot); } catch (err) { a = { konto: tot, lebt: false, grund: String((err && err.message) || err).slice(0, 200) }; }
+    const neuAngemeldet = { konto: tot, lebt: !!(a && a.lebt), grund: (a && a.grund) || "" };
+    this.log(`  ${tot} : session morte, reconnexion ${neuAngemeldet.lebt ? "réussie, geste rejoué" : `échouée (${neuAngemeldet.grund})`}`);
+    if (!neuAngemeldet.lebt) return { ...r, neuAngemeldet, grund: `${r.grund} ; reconnexion de ${tot} échouée : ${neuAngemeldet.grund}` };
+    const r2 = await this.gesteEinmal(g, opts);
+    delete r2.sitzungTot;
+    // LA PREUVE LE DIT : une assertion lisible dans le BEWEIS (beweis.mjs ne
+    // garde que ses clefs), en tête de celles du geste rejoué.
+    const phrase = `session morte de ${tot} avant le premier pas (${r.grund}) : reconnecté par la porte de la maison, geste rejoué depuis l'état neuf`;
+    return { ...r2, neuAngemeldet, assertions: [{ ok: true, phrase }, ...(r2.assertions || [])] };
+  }
+
+  async gesteEinmal(g, { statusParId = new Map(), heuteIds = null } = {}) {
     const t0 = Date.now();
     this.aktuell = g.id;
     this.imGange = g;                   // la garde réseau note ses refus sous ce geste
@@ -814,7 +852,7 @@ export class Spieler {
 
     let e;
     try { e = kameraFolien(g) && !this.trocken ? await this.kameraOeffnen(g, konto) : await this.eintrag(konto); }
-    catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message }); }
+    catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message, ...((err.ursache || "sitzung") === "sitzung" ? { sitzungTot: konto } : {}) }); }
     this.schreibungenEinsammeln();      // ce qui précède ce geste ne lui appartient pas
     this.notizenEinsammeln();           // et les avis perdus d'avant non plus
 
@@ -832,7 +870,7 @@ export class Spieler {
         if (v.verdikt) {
           assertions.push({ ok: v.ok, phrase: `essai interdit : ${v.verdikt.grund}` });
           if (!v.ok) aktionsFehler = { ursache: v.verdikt.klasse === "I" ? "rezept" : "wert", klasse: v.verdikt.klasse, grund: v.verdikt.grund, statut: v.verdikt.status };
-        } else aktionsFehler = { ursache: v.ursache, grund: v.grund };
+        } else aktionsFehler = { ursache: v.ursache, grund: v.grund, ...(v.ursache === "sitzung" ? { sitzungTot: konto } : {}) };
       } else if (g.tor !== null) {
         if (!schritte) {
           // REFUS NOMMÉ, PAS D'IMPROVISATION : le même texte que le juge rend
@@ -841,7 +879,7 @@ export class Spieler {
           aktionsFehler = rezeptFehlt(g, this.katalog);
         } else {
           const z = await this.zumSchirm(e, (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm), g);
-          if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund };
+          if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund, ...(z.ursache === "sitzung" ? { sitzungTot: konto } : {}) };
           else {
             await toastsHolen(e.page);
             const spiel = (g.kontrollen || []).includes("DOUBLE CLICK") && !this.trocken ? mitDoppelklick(schritte) : schritte;
@@ -863,7 +901,7 @@ export class Spieler {
         }
       } else {
         const z = await this.zumSchirm(e, g.rezept && g.rezept.schirm, g);
-        if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund };
+        if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund, ...(z.ursache === "sitzung" ? { sitzungTot: konto } : {}) };
       }
     } catch (err) {
       const u = await this.ursache(e.page).catch(() => ({ ursache: "sitzung", grund: "page illisible" }));
@@ -900,6 +938,7 @@ export class Spieler {
     return fertig({
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
+      ...(aktionsFehler && aktionsFehler.sitzungTot && aktionsFehler.ursache === "sitzung" ? { sitzungTot: aktionsFehler.sitzungTot } : {}),
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
       bezeugt: { art: bezeugt.art, grund: bezeugt.grund },
       avis_ohne_empfaenger: avis.anzahl, webcrypto: e && "webcrypto" in e ? e.webcrypto : null,
@@ -1120,6 +1159,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), ersteMs: Number(arg("--erste-ms", 180000)), katalog: kat.rezepte, lesenOffen,
     apiNeu: () => request.newContext(),
     kameraWurzel: join(wurzel, "lauf4-kamera"),
+    // LA SESSION MORTE SE RECONNECTE (06.11.2026) : la porte de connexion de la
+    // maison, seulement au jeu réel et seulement si le coffre du mot de passe
+    // de campagne est là ; sinon le geste reste BLOCKED « sitzung », comme avant.
+    neuAnmelden: !trocken && kampagneCoffreVorhanden().da ? (konto) => kontoAnmelden(browser, { konto, basis, dir }) : null,
     kameraStarten: ({ profilDir, args: kArgs }) => chromium.launchPersistentContext(profilDir, {
       ...startOpts, args: kArgs, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 },
     }),
