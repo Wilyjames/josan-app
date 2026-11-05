@@ -1,3 +1,13 @@
+# ÉTAT gate-sweep — 2026-11-05 14:58 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 47932e8f1 (poussé) + 1ecbc2a8b (local). Intégration 40211a70b FUSIONNÉE sans rebase.
+- rueckgabeEntscheiden : faux constat de ma part, cause = adaptateur du banc (7f39c91a6), rejeu 30.11 PASS. Aucune décision de droits.
+- M14 Stundenzettel 16.12 (constat serene 2) : vert (aa0f6e5f3, e817edc3f).
+- VAGUE 2 RENDUE : 67 recettes d'écran (1ecbc2a8b) → jouables 5028 → 5296, à reprendre 1537 → 1269 ; 31 portes sans écran prouvées ; 168 non faites avec cause (44 eingabe à texte de remplacement, 43 sans ancre visable).
+- VAGUE 3 RENDUE (décisions GO 15:10), 4 branches à fusionner, 4 correctifs produit ROUGE→VERT : kraftstoff.erinnern (garde de répétition), Pflicht-Umschalten (cible, idempotent), ketten freigeben/starten (second oui), Audit-Mappe (constat identique ≠ version). Plus : TÜV bis 03.12 inclus (drehbuch), medizinischOeffnen une ligne par ouverture (D3), purges + phaseZuruecknehmen keinInverse, nachweisErzeugt une cloche par pièce. chat.bloeckeVerschieben : à vérifier au rapport P4.
+- Suite : 9 rouges = épingles d'anciens défauts réparés (gs0-d1/d2/d3, m4) → 4 agents les réécrivent (relecture adverse) ; sceaux-morts → course 9.
+- ÉCRAN : en pause ; aucun 23514.
+- Prochain : fusion vague 3 → chaîne + ERZEUGEN → suite → push → course 9 → écran.
+
 # ÉTAT gate-sweep — 2026-11-05 14:27 UTC
 - branche : claude/epic-hamilton-bfiuy1 @ 8dbb55b88 (poussé) + aa0f6e5f3 (local) : constat (2) de serene traité — le Stundenzettel M14 du 16.12 se relit chez M14 (eingabe à la signature, cloche lue au compte nommé) ; le geste passe vert au banc.
 - Suite post-fusion vague 1 : 11 632 verts / 12 rouges (9 fichiers). Une partie vient de fichiers régénérés pendant la course (rejeu en cours, chaîne refaite) ; gs0-d3 (dokumentation archivieren, deux appels en vol) et m4/sceaux à instruire : ce sont des épingles de l'ancien comportement, à réécrire, pas des défauts produit (à confirmer).
