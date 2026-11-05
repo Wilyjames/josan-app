@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 2139,
-    "gesten_ms": 120150,
-    "gesamt_ms": 122289
+    "aufbau_ms": 558,
+    "gesten_ms": 68910,
+    "gesamt_ms": 69467
   },
   "klassen": {
     "FAIL": 38,
@@ -185,35 +185,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 2 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde » (états vus : offen)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 1 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde » (états vus : offen)"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
       "tor": "projekteRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (3 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (3 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (3 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
+      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
     },
     {
       "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
@@ -234,7 +234,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
+      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
     },
     {
       "id": "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
@@ -290,14 +290,14 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (467 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (488 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)"
+      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)"
     },
     {
       "id": "2026-12-10|statistiker|zuordnung-november|B03#woche3",
@@ -339,7 +339,7 @@
       "tor": "funktionenRepository.funktionenBestaetigen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : stamm (1 ligne(s) au données de base, aucune ne porte « Nadia Schäfer · 150 SA, 200 ARB » (états vus : vollzeit_168)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « 200 ARB couvert à partir du 15.12 une fois la Machbarkeit relancée » (états vus : offen))"
+      "zitat": "relecture en échec : stamm (1 ligne(s) au données de base, aucune ne porte « Nadia Schäfer · 150 SA, 200 ARB » (états vus : vollzeit_168)) ; projekte › machbarkeit (2 ligne(s) au registre des projets, aucune ne porte « 200 ARB couvert à partir du 15.12 une fois la Machbarkeit relancée » (états vus : offen))"
     },
     {
       "id": "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3",
@@ -388,7 +388,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : loehne (121 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « taux de M16 connu pour B08 » (états vus : Defizit)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « coût 200 ARB de M16 lisible » (états vus : offen))"
+      "zitat": "relecture en échec : loehne (121 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « taux de M16 connu pour B08 » (états vus : Defizit)) ; projekte › machbarkeit (2 ligne(s) au registre des projets, aucune ne porte « coût 200 ARB de M16 lisible » (états vus : offen))"
     },
     {
       "id": "2026-12-10|lnb|ln-anfordern|B03#woche3",
@@ -437,7 +437,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.732,20 €, 1.732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.732,20 €, 1.732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
     },
     {
       "id": "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",

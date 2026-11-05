@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 4
   },
   "dauer": {
-    "aufbau_ms": 568,
-    "gesten_ms": 69906,
-    "gesamt_ms": 70474
+    "aufbau_ms": 656,
+    "gesten_ms": 47820,
+    "gesamt_ms": 48476
   },
   "klassen": {
     "MONDE": 18,
@@ -45,7 +45,7 @@
       "tor": "backupHerunterladen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
+      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (497 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (497 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
     },
     {
       "id": "2026-12-12|gf|digest|morgen#woche3",
@@ -290,7 +290,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
     },
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW01-2027#woche3",
@@ -332,14 +332,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "90 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 90 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
+      "zitat": "103 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 103 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "454 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
+      "zitat": "475 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
     }
   ],
   "injouables": {
