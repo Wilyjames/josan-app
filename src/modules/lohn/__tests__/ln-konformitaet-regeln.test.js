@@ -30,9 +30,9 @@ const schicht = (ma, von, bis, iso, fn = "100 SI") => {
 const zu = (L, typ) => R2(L.zu.list.filter((x) => (x.typ || x.name || "").toString().toLowerCase().includes(typ)).reduce((s, x) => s + x.h, 0));
 
 describe("LN-KONFORMITÄT · die Felder", () => {
-  it("sechs neue Felder, Teil der Abgleich-Felder, Standard 01.09.2026, « aus » = nie", () => {
+  it("sechs neue Felder, Teil der Abgleich-Felder, Standard 01.09.2026 (azkImKontoAb : « aus », Entscheid des Inhabers vom 05.11.2026), « aus » = nie", () => {
     expect(LN_KONFORMITAET_FELDER).toEqual(["zuschlagVertragAb", "vmaVertragAb", "pause6hAb", "pauseNachMitternachtAb", "azkImKontoAb", "mindestAusAb"]);
-    for (const f of LN_KONFORMITAET_FELDER) { expect(LN_ABGLEICH_FELDER).toContain(f); expect(lnAbgleichAb({}, f)).toBe("2026-09-01"); }
+    for (const f of LN_KONFORMITAET_FELDER) { expect(LN_ABGLEICH_FELDER).toContain(f); expect(lnAbgleichAb({}, f)).toBe(f === "azkImKontoAb" ? "9999-12-31" : "2026-09-01"); }
     expect(lnAbgleichAb({ vmaVertragAb: "aus" }, "vmaVertragAb")).toBe("9999-12-31");
   });
 });
@@ -104,8 +104,10 @@ describe("④ über Mitternacht liegt die Pause nach 00:00", () => {
   });
 });
 
-describe("⑤ AZK : der Aufbau bleibt im Konto (Nachweise : Vormonat 112,5 → 134,5 → 179,75 h, nie ausgezahlt)", () => {
-  const sd = normSd(roh());
+describe("⑤ AZK : der Aufbau bleibt im Konto (Nachweise : Vormonat 112,5 → 134,5 → 179,75 h, nie ausgezahlt) — seit dem 05.11.2026 nur noch per Stammdaten (azkImKontoAb)", () => {
+  // 05.11.2026 · Entscheid des Inhabers (« B : on garde ta règle, les heures AZK sont payées le mois suivant ») : der Standard
+  // zahlt den Aufbau im Folgemonat aus ; diese Prüfwelt schaltet die Regel der Nachweise per Feld wieder ein.
+  const sd = normSd(roh({ azkImKontoAb: "2026-09-01" }));
   const woche = (ma, mo) => [0, 1, 2, 3, 4].map((i) => { const d = new Date(mo + "T00:00:00"); d.setDate(d.getDate() + i); return schicht(ma, "07:00", "19:00", d.toISOString().slice(0, 10)); });
   // September : 4 Wochen × 5 × 11 h = 220 h gegen 168 → 52 h Aufbau ; Oktober : 1 Woche 55 h → 113 h Abbau, Saldo 52
   const EINS = [...woche(VZ, "2026-09-07"), ...woche(VZ, "2026-09-14"), ...woche(VZ, "2026-09-21"), ...woche(VZ, "2026-09-28").slice(0, 3), ...woche(VZ, "2026-10-05")];
@@ -125,8 +127,10 @@ describe("⑤ AZK : der Aufbau bleibt im Konto (Nachweise : Vormonat 112,5 → 1
     const res = berechneLohnMonat({ einsaetze: EINS, sd, konfig: { nurBestaetigt: false }, monat: "2026-10", azkAuszahlungJeMa: karte });
     expect(res.rows[0].azkAuszahlung).toBe(480);
   });
-  it("einstellbar : azkImKontoAb « aus » — der September-Aufbau steht im Oktober zur Auszahlung an (Entscheid vom 04.11.)", () => {
+  it("Standard (ohne Feld) : der September-Aufbau steht im Oktober zur Auszahlung an (Entscheid B vom 05.11.2026) — der Abbau verbraucht ihn zuerst", () => {
     expect(nw("2026-10").azk.vormonatAufbau).toBe(0);
+    const std = nw("2026-10", normSd(roh()));
+    expect(std.azk.vormonatAufbau).toBe(30); expect(std.azk.abbau).toBe(30); expect(std.azk.ausgezahlt).toBe(0); expect(std.azk.neu).toBe(0);
     expect(nw("2026-10", normSd(roh({ azkImKontoAb: "aus" }))).azk.vormonatAufbau).toBe(30);
   });
 });

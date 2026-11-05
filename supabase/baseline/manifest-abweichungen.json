@@ -21,82 +21,10 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
-    "20261105010000": [
-      "constraint:geo_cache.geo_cache_art_liste",
-      "constraint:schichten.schichten_ln_status_liste"
-    ],
-    "20261105010100": [
-      "koerper:kvs_fuhrpark_fahrzeuge(p_alt text, p_neu text, p_version bigint, p_key text)"
-    ],
-    "20261105010200": [
-      "funktion:uk_datum_de(x text)",
-      "funktion:uk_euro(n double precision)",
-      "funktion:uk_fristen_glocken(p_heute date)",
-      "funktion:uk_fristen_soll(p_heute date)",
-      "funktion:uk_js_berlin_datum(j jsonb)",
-      "funktion:uk_js_tag(s text)",
-      "funktion:uk_js_text(j jsonb)",
-      "funktion:uk_js_wahr(j jsonb)",
-      "funktion:uk_js_zahl(j jsonb)",
-      "koerper:uk_datum_de(x text)",
-      "koerper:uk_euro(n double precision)",
-      "koerper:uk_fristen_glocken(p_heute date)",
-      "koerper:uk_fristen_soll(p_heute date)",
-      "koerper:uk_js_berlin_datum(j jsonb)",
-      "koerper:uk_js_tag(s text)",
-      "koerper:uk_js_text(j jsonb)",
-      "koerper:uk_js_wahr(j jsonb)",
-      "koerper:uk_js_zahl(j jsonb)"
-    ],
-    "20261105030000": [
-      "koerper:app_state_datei_meta(p_keys text[])"
-    ],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
-    ],
-    "20261105030200": [
-      "koerper:kv_spiegel_ausloeser_bauen()",
-      "trigger:app_state.trg_19_app_state_dokumente_notbremse",
-      "trigger:app_state.trg_93_app_state_listen_papierkorb",
-      "trigger:app_state.trg_93_dokumente_papierkorb"
-    ],
-    "20261105030300": [
-      "policy:app_config.audit_e4_app_config_weissliste"
-    ],
-    "20261105040000": [
-      "funktion:dok_ablauf_ma_glocken(p_heute date)",
-      "funktion:dok_ablauf_ma_soll(p_heute date)",
-      "funktion:e6_glocke_setzen(p_an text, p_quelle text, p_typ text, p_prio text, p_titel text, p_text text, p_ziel jsonb, p_daten jsonb)",
-      "funktion:e6_js_berlin_tag(j jsonb)",
-      "funktion:e6_warn_max(w jsonb, p_fehlt boolean)",
-      "funktion:e6_warn_stufe(w jsonb, p_fehlt boolean, p_tage integer)",
-      "koerper:dok_ablauf_ma_glocken(p_heute date)",
-      "koerper:dok_ablauf_ma_soll(p_heute date)",
-      "koerper:e6_glocke_setzen(p_an text, p_quelle text, p_typ text, p_prio text, p_titel text, p_text text, p_ziel jsonb, p_daten jsonb)",
-      "koerper:e6_js_berlin_tag(j jsonb)",
-      "koerper:e6_warn_max(w jsonb, p_fehlt boolean)",
-      "koerper:e6_warn_stufe(w jsonb, p_fehlt boolean, p_tage integer)"
-    ],
-    "20261105040100": [
-      "funktion:uw_faellig_glocken(p_heute date)",
-      "funktion:uw_faellig_soll(p_heute date)",
-      "funktion:uw_massgeblich(p_heute date)",
-      "koerper:uw_faellig_glocken(p_heute date)",
-      "koerper:uw_faellig_soll(p_heute date)",
-      "koerper:uw_massgeblich(p_heute date)"
-    ],
-    "20261105040200": [
-      "funktion:ln_unterschrift_erinnern(p_heute date)",
-      "koerper:ln_unterschrift_erinnern(p_heute date)"
-    ],
-    "20261105040300": [
-      "funktion:ma_fristen_glocken(p_heute date)",
-      "koerper:ma_fristen_glocken(p_heute date)"
-    ],
-    "20261105040400": [
-      "koerper:schicht_storno_benachrichtigen()"
     ]
   }
 }

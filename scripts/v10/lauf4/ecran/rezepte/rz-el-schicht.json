@@ -1,0 +1,44 @@
+{
+  "familie": "rz-el-schicht",
+  "schirm": "plan",
+  "braucht": [
+    "datum",
+    "baustelleName",
+    "von",
+    "bis",
+    "funktion",
+    "maId",
+    "maName"
+  ],
+  "schritte": [
+    {
+      "klick": "einsatzleiter-plan-kasten-poser"
+    },
+    {
+      "fuelle": "kasten-titel",
+      "wert": "$eingabe.baustelleName"
+    },
+    {
+      "klick": "[data-anker=\"kasten.tag\"][data-datum=\"${eingabe.datum}\"]"
+    },
+    {
+      "fuelle": "kasten-uhrzeit",
+      "wert": "${eingabe.von}-${eingabe.bis}"
+    },
+    {
+      "klick": "[data-anker=\"kasten.mitarbeiter-plus\"][data-datum=\"${eingabe.datum}\"]"
+    },
+    {
+      "waehle": "k2-funktion",
+      "text": "$eingabe.funktion"
+    },
+    {
+      "fuelle": "k2-gemeldet-feld",
+      "wert": "$eingabe.maName"
+    },
+    {
+      "warte": "[data-anker=\"k2-funktion\"][data-ma=\"${eingabe.maId}\"][data-baustelle=\"${eingabe.baustelleName}\"]"
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep. Le chemin de l'écran qui pose une Schicht, joué pas à pas sur la démo locale (`?dev=dispo`, aucune requête sortante) avant d'être écrit ici : « + Baustelle » (`einsatzleiter-plan-kasten-poser`, App.jsx addB) ouvre UN Kasten neuf, le seul rendu en carte (`.bcard.k2`) — ses ancres sont donc uniques dans la page ; le nom du chantier (`kasten-titel`, StabilesFeld k2-name, App.jsx ~9892) ; la puce du jour visée par sa DATE (`kasten.tag` + `data-datum`, App.jsx ~10024) ; l'heure en UN champ « von-bis » (`kasten-uhrzeit`, GeduldigesFeld, App.jsx ~10236 ; l'interpolation `${eingabe.von}-${eingabe.bis}` existe dans schritte.mjs depuis le 12.10, le motif « sans concaténation » de l'ancien `ecran.spielbar:false` était périmé) ; « + Mitarbeiter » du MÊME jour (`kasten.mitarbeiter-plus` + `data-datum`, App.jsx ~10947) ; la Funktion, liste native (`k2-funktion`, App.jsx ~10785) ; le nom tapé en entier puis quitté — NamensWahl pose la personne unique qu'il désigne (mesuré : `data-ma` de la ligne passe à l'id). Le dernier pas LIT que la ligne porte le bon homme et le bon chantier : sans lui, un nom ambigu laisserait la cellule vide et le geste se dirait vert. Ce que le banc fait autrement : il réutilise le Kasten de (chantier, homme) s'il existe déjà dans la semaine ; l'écran en pose un neuf à chaque geste. Les lectures (homme, chantier, jour, heures) sont les mêmes ; le nombre de cartes diffère, et la différence est dite ici."
+}

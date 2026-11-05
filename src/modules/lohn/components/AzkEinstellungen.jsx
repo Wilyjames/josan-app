@@ -48,7 +48,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   const vertrag = ma ? vertragMitVolumen(ma, sd) : null;   // FEHLER 6 : Rangfolge MA > Vertrag > Standard, wie im Nachweis
   const eff = azkEinstellungAm(alle, ab, istStandard ? null : ziel, sd, { vertragStunden: vertrag && vertrag.stunden });
   const start = istStandard ? new Map() : azkStartpunkte(alle, ziel);
-  const verlauf = alle.filter((e) => e && String(e.ziel) === String(ziel)).slice().reverse();
+  const verlauf = alle.filter((e) => e && e.art !== "monatsentscheid" && String(e.ziel) === String(ziel)).slice().reverse();   // 05.11.2026 : die Monatsentscheide (Lohn-Monat) haben ihren eigenen Schirm
   const neuLaden = () => queryClient.invalidateQueries({ queryKey: ["nachweis"] });
   const setW = (f) => (e) => setWerte((w) => ({ ...w, [f]: e.target.value }));
 

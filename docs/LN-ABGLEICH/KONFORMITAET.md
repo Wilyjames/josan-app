@@ -58,7 +58,7 @@ einer Person (Vertrag), keine Regel der App. Zählung der Ursachen je Blatt (ein
 | `vmaVertragAb` | VMA nur Vollzeit und Werkstudent | VMA für jeden Vertrag | Minijob/Teilzeit : 0 VMA in allen Blättern ; Vollzeit A38 08–11/2025 : 192/160/184/168 € |
 | `pause6hAb` | bis 6 h brutto keine Pause | 30 min ab 5 h | 26 Zeilen 6 h (08:00–14:00) und 3 × 5 h ohne Pause (2026) |
 | `pauseNachMitternachtAb` | über Mitternacht liegt die Pause nach 00:00 : ein Fenster verliert sie nur aus seinem Teil nach Mitternacht | ganze Pause von jedem Fenster | A38 09/2025 : Sonntag 20:00–05:45, 45 min → SZ 4 h, NZ 6 h (10 Zeilen) ; 01/2026 Sonntag 22:00–06:30 → SZ 2 h (4 Zeilen) ; Samstag 20:00–05:00 → SZ 4,25 h |
-| `azkImKontoAb` | AZK-Aufbau bleibt im Konto, kein Geld im Folgemonat ; Geld nur als Abbau (Ist < Soll), höchstens bis zum Saldo | Aufbau im Folgemonat ausgezahlt (Entscheid 04.11.) | A38 08→11/2025 : Vormonat 112,5 → 134,5 → 179,75 → 216,25 h, nie ausgezahlt ; 01/2026 Abbau 27 h (Krank 40 + Feiertag 8 + 93 h gegen 168) |
+| `azkImKontoAb` | AZK-Aufbau bleibt im Konto, kein Geld im Folgemonat ; Geld nur als Abbau (Ist < Soll), höchstens bis zum Saldo — **seit dem Entscheid des Inhabers vom 05.11.2026 im Standard « aus »** (siehe unten), nur noch per Stammdaten-Feld | Aufbau im Folgemonat ausgezahlt (Entscheid 04.11., bestätigt 05.11.) | A38 08→11/2025 : Vormonat 112,5 → 134,5 → 179,75 → 216,25 h, nie ausgezahlt ; 01/2026 Abbau 27 h (Krank 40 + Feiertag 8 + 93 h gegen 168) |
 | `mindestAusAb` | kein 8-h-Boden | Aufstockung auf 8 h ab 22.10.2026 | A108 01+02/2026 : 20 × 2 h, bezahlt 40 h × 14 € = 560 € |
 
 Dazu ein Fehler der App selbst, behoben (keine Regel) : der Lohn-Monat fragte die AZK-Kette nur, wenn die Probe
@@ -72,12 +72,32 @@ Grundlohn ; Zusatz × Stunden des Codes ; Abwesenheiten 8 h zum Grundlohn ; Feie
 VMA 8 € je Baustellentag ≥ 8 h ; Büro 999 08:00–16:30, Pause 30, ohne Zuschläge und ohne VMA ; AZK-Soll je Vertrag,
 NEU ≥ 0, Abbau gedeckelt am Saldo.
 
+## AZK : Entscheid des Inhabers vom 05.11.2026 (geht den Dokumenten vor)
+
+Wörtlich : « B : on garde ta règle, les heures AZK sont payées le mois suivant. mais il y a des exceptions.. les AZK
+n'entrent en jeu que si le mitarbeiter a moins travaillé le mois correspondant.. sinon il continue d'être reporté...
+tu dois créer une fonctionnalité où le lohnmanager décide mois après mois » · « prend également en compte le azk abbau
+et aufbau, ils doivent pouvoir le décider ».
+
+Die Nachweise trugen den Aufbau vor (`azkImKontoAb`) ; der Inhaber entscheidet anders. Stand der App :
+
+| | Regel (Vorschlag) | Entscheid des Lohnmanagers (je Mitarbeiter, je Monat) |
+|---|---|---|
+| ① Aufbau des Monats M | in M einbehalten, in M+1 ausgezahlt (Lohnart 1008) — `azkImKontoAb` Standard « aus » | « Auszahlen im Folgemonat » · « Auf AZK-Konto vortragen » · Teil (h, höchstens der einbehaltene Aufbau) |
+| ② Abbau aus dem Konto | nur wenn Ist < Soll, höchstens bis zum Saldo ; Ist ≥ Soll : nichts entnommen, der Saldo wird vorgetragen | « Aus AZK-Konto ausgleichen » · « Nicht ausgleichen (vortragen) » · Teil (h, auch in einem Monat ≥ Soll) |
+
+Unverändert : Abbau ≤ Saldo, NEU ≥ 0, Geld nur für den bezahlbaren Teil, Einbehalt gedeckelt (Brutto nie < 0,
+`azkEinbehaltGedeckelt`). Schirm : Lohn › Lohn-Monat, Block « AZK-Entscheid ». Magazin : `state:azkeinstellungen`
+(Zeilen `art: "monatsentscheid"`, append-only, Autor + Zeit, Verlauf `azk_monatsentscheid`), Recht « lohn ». Ein
+geschlossener Monat friert den Entscheid ein (die Porte verweigert) ; wieder geöffnet, änderbar. Regel :
+`src/modules/lohn/azkMonatsentscheidRegel.js` · Bank : `src/modules/lohn/__tests__/azk-monatsentscheid.test.js`.
+
 ## Regeln der App, die in keinem Dokument vorkommen
 
 | Regel | Stand |
 |---|---|
 | 8-h-Mindestvergütung (Aufstockung) | ab 01.09.2026 aus (`mindestAusAb`) |
-| AZK-Aufbau im Folgemonat ausgezahlt (Lohnart 1008) | ab 01.09.2026 aus (`azkImKontoAb`) |
+| AZK-Aufbau im Folgemonat ausgezahlt (Lohnart 1008) | **gilt** — Entscheid des Inhabers vom 05.11.2026 über die Dokumente (`azkImKontoAb` Standard « aus ») ; je Monat und Mitarbeiter vom Lohnmanager änderbar |
 | B-13 « AZK-Abbau / Aufbau ausgezahlt » (Stichtag 01.11.2026) | tritt ab dem LN-Stichtag zurück (`azkFolgemonatAb`), also schon aus |
 | Ausgleich « bereits ausgezahlt (alte Regel) » 1012/1013 | Standard keine Monate (`LN_BEREITS_AUSGEZAHLT_ALT = []`) |
 | Samstagszuschlag 20 % | inaktiv im Standard (`z-sa`) |

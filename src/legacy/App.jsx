@@ -9889,7 +9889,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       <div className="k2-head"><span className="k2-rail"/>
         <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
-          <StabilesFeld className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
+          <StabilesFeld data-anker="kasten-titel" className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
             readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||(nurLesen?tt(NUR_LESEN_PLAN):undefined)} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
             onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
@@ -10021,7 +10021,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               {o.name}: {o.menge}{o.ueberfaellig?" ⏰":""}{o.inPruefung>0?" ⏳":""}</span>))}
           </div></div>);})()}
       <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(tagGeplant(D));
-        return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
+        return<button key={d} data-anker="kasten.tag" data-datum={isoDay(dayDate(week.monday,d))} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
       {/* Wortlaut 424 : « n oublie pas les outils de duplication ,et tt ce que
           je t ai demander..qui doit etre dans le baustellekasten..fruhschicht ,
           spaet usw ». Les outils de la ligne (clause 374 : Früh, Spät, Nacht,
@@ -10944,7 +10944,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   return c?<span className="wchip fg" title={c.titel} style={{background:c.farbe,color:"#fff",marginLeft:2}}>🚗{c.txt}</span>:null;})()}</td>
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
             </tbody></table>
-            {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}
+            {!nurLesen&&<button className="btn-addp" data-anker="kasten.mitarbeiter-plus" data-datum={isoDay(dd)} onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}
             {/* U1.3 / DEFAUT n153 — LE TIROIR, VISIBLE AVEC LE PLAN.
                 Il etait d'abord dans le panneau « Assistent », qui est REPLIE
                 par defaut : le planificateur ne voyait « cette Schicht a 2
@@ -20953,7 +20953,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                         une autre que celle du geste. */}
                     {[["unterwegs","weg"],["vorort","ort"],["feierabend","ende"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
-                        data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}
+                        data-anker={"ma-anwesenheit-"+s} data-schicht={e.id} data-baustelle={e.baustelle||""} data-uhrzeit={e.uhrzeit||""}
                         onClick={()=>{if(nurLesen)return sperrHinweis();
                           // 24.09 : par la file, et par ENTREE (voir `mutiereAnwesen`).
                           mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}><MaIcon n={ic}/>{s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
