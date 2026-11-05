@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 18:50 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 19:22 Berlin
 - branche : claude/serene-cray-0ys45e @ 0da0cce40
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
@@ -31,7 +31,7 @@ Compté à 0da0cce40 : **lohn.js 8 `[data-anker…]`** (commit 8ebda0dc0, absent
 Playwright, entrée `?dev=dispo`, tuile de profil « Administrator ». Lohn : vues lohnmonat, lohnauto, lohn, loehne. LN : `ln.bereich-eingang`, `ln.bereich-vorbereitung`. Clair et sombre par le bouton « Hell / Dunkel ».
 
 ## Hors front (pour le coordinateur, pas pour K3)
-- e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves **EN COURS** depuis 17:46 Berlin (18:50 : deux commits LOCAUX, non poussés, en contre-vérification par 3 vérificateurs : a3122376d = banc (a) neuf, 6 tests, ≈ 20 s ; 7fdbd0de5 = (b), fichier 42 → 20 s au repos, ② SeitenAbdeckung 18 → 4 s, ② GateSweep 18 → 11 s ; délais 120 s ; mutants rouges ; bancs voisins verts). (a) banc neuf sur le registre PROJETÉ (Proxy des chemins lus par registerLaden, GateSweepTafel + registerSpalten, aktionen*FuerDiagnose ; garde statique ; mutants) ; (b) ② SeitenAbdeckung sous 30 s sans perdre de comparaison. Bancs seulement. Un agent + 3 vérificateurs en worktree ; hash à venir.
+- e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves **EN COURS** depuis 17:46 Berlin (19:22 : 1er tour de contre-vérification. (b) 7fdbd0de5 ACCEPTÉ : ② prouve tout ce que prouvait l'ancien, ② SeitenAbdeckung 19 → 4 s, ② GateSweep 20 → 11 s. (a) a3122376d REJETÉ, 3 trous : un filtre jamais joué (profil × colonne écran) ; des homonymes acceptés par nom et non par niveau du registre (c.grund, {quelle}) ; un lecteur qui recevrait le registre par props dans un autre fichier. Correction en cours, puis nouveau tour. Rien de poussé.) (a) banc neuf sur le registre PROJETÉ (Proxy des chemins lus par registerLaden, GateSweepTafel + registerSpalten, aktionen*FuerDiagnose ; garde statique ; mutants) ; (b) ② SeitenAbdeckung sous 30 s sans perdre de comparaison. Bancs seulement. Un agent + 3 vérificateurs en worktree ; hash à venir.
 - besoin : rien.
 
 ## Historique (avant l'arrêt, inchangé)
