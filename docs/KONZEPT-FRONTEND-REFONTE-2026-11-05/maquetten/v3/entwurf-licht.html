@@ -127,8 +127,8 @@
 .s-modul.offen .m-tx b .pille{background:color-mix(in srgb,var(--akzent-tinte) 14%,transparent);color:var(--akzent-tinte)}
 
 /* ---------- DER WOCHENPLAN ---------- */
-.plan{display:grid;grid-template-columns:1040px 64px;column-gap:8px;margin-top:12px;flex:1;min-height:0;align-items:start}
-.p-haupt{min-width:0}
+.plan{display:grid;grid-template-columns:1040px 64px;grid-template-rows:minmax(0,1fr);column-gap:8px;margin-top:12px;flex:1;min-height:0;align-items:start}
+.p-haupt{min-width:0;min-height:0}
 .werkzeuge{display:flex;align-items:center;gap:2px;height:36px}
 .w-knopf{height:34px;padding:0 10px;font:500 var(--fs-md)/1 var(--jf);color:var(--tx-body);gap:7px;border-radius:var(--r-s)}
 .w-knopf .ic{width:15px;height:15px;color:var(--tx-muted)}
@@ -136,8 +136,9 @@
 .w-gold{margin-left:auto;height:36px;padding:0 14px 0 11px;border-radius:var(--r-knopf);background:var(--akzent);color:var(--akzent-tinte);font:600 var(--fs-md)/1 var(--jf);box-shadow:var(--sh-1),inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 40%,transparent);gap:6px}
 .w-gold .ic{width:16px;height:16px;stroke-width:2}
 .frame[data-theme=dark] .w-gold{box-shadow:none}
-.instrumente{display:flex;align-items:center;gap:8px;height:30px;margin-top:6px}
-.i-such{display:flex;align-items:center;gap:8px;height:30px;width:220px;padding:0 8px 0 10px;border-radius:var(--r-s);background:var(--flaeche);border:1px solid var(--linie-stark);color:var(--tx-muted);font:400 var(--fs-sm)/1 var(--jf);justify-content:flex-start;box-shadow:var(--sh-1)}
+.instrumente{display:flex;align-items:center;gap:8px;height:30px;margin-top:6px;white-space:nowrap}
+.instrumente>*{flex:0 0 auto}
+.i-such{display:flex;align-items:center;gap:8px;height:30px;width:212px;padding:0 8px 0 10px;border-radius:var(--r-s);background:var(--flaeche);border:1px solid var(--linie-stark);color:var(--tx-muted);font:400 var(--fs-sm)/1 var(--jf);justify-content:flex-start;box-shadow:var(--sh-1)}
 .frame[data-theme=dark] .i-such{box-shadow:none}
 .i-such .ic{width:14px;height:14px}
 .i-such span{flex:1;text-align:left}
@@ -253,7 +254,7 @@
 .wb-zeile.offen{background:var(--akzent-weich);color:var(--akzent-tx);box-shadow:inset 2px 0 0 var(--akzent)}
 .wb-zeile.offen b{color:var(--akzent-tx)}
 .wb-zeile .j{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--akzent);color:var(--akzent-tx);font:700 10px/1 var(--jf);display:inline-flex;align-items:center;justify-content:center}
-.wb-zeile.josan{margin-top:auto;border-top:1px solid var(--linie);height:36px;justify-content:center}
+.wb-zeile.frage{margin-top:auto;border-top:1px solid var(--linie);height:36px;justify-content:center}
 
 /* Die Josan-Leiste : toujours la dernière chose de l'écran */
 .josan{flex:0 0 44px;height:44px;display:flex;align-items:center;gap:10px;padding:0 24px;background:var(--flaeche);border-top:1px solid var(--linie);color:var(--tx-body);font:400 var(--fs-md)/1 var(--jf)}
@@ -474,7 +475,7 @@ function plan() {
     ${WERKBANK.map(([name, ik, z, art], i) => {
       const offen = i === 0; const letzte = ik === 'J';
       const zahl = z === 'nicht gemessen' ? '—' : z;
-      return `<button class="wb-zeile${offen ? ' offen' : ''}${letzte ? ' josan' : ''}" title="${name}${z ? ' · ' + z : ''}">${letzte ? '<span class="j">J</span>' : ic(ik)}${zahl ? `<b class="num${art === 'warn' || art === 'gefahr' ? ' ' + art : ''}">${zahl}</b>` : ''}</button>`;
+      return `<button class="wb-zeile${offen ? ' offen' : ''}${letzte ? ' frage' : ''}" title="${name}${z ? ' · ' + z : ''}">${letzte ? '<span class="j">J</span>' : ic(ik)}${zahl ? `<b class="num${art === 'warn' || art === 'gefahr' ? ' ' + art : ''}">${zahl}</b>` : ''}</button>`;
     }).join('')}
   </aside>`;
   return `<div class="plan"><div class="p-haupt">${werkzeuge}${instrumente}${tage}<div class="zeilen">${BAUSTELLEN.map(zeile).join('')}</div></div>${werkbank}</div>`;
