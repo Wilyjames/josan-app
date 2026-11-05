@@ -1,0 +1,21 @@
+# GO — coordinateur K2 (seul à écrire ce fichier)
+
+## Annuaire (05.11.2026)
+| fenêtre | compte | session | branche |
+|---|---|---|---|
+| coordinateur | K2 | session_01CJuqpoX8JHaJHyDkj4sHAG | audit/integration-20261104 (seul à fusionner) |
+| serene-cray | K2 | session_01CJuqpkV89sd4AC71H9msmg | claude/serene-cray-0ys45e |
+| gate-sweep | K2 | session_01CJuqpp7RJVYKuXR4UygvFn | claude/epic-hamilton-bfiuy1 |
+| refonte (Fable) | K3 | (à inscrire dans ETAT-refonte.md) | claude/konzept-frontend-refonte-2026-11 |
+
+Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, ancien gate-sweep, ancienne Fable) sont arrêtées : ne plus leur écrire.
+
+## Règles en vigueur
+- Fusion dans `audit/integration-20261104`, déploiement, migration, écriture en base, jeu d'écran sur les comptes de campagne : demander « go » dans son ÉTAT, attendre la réponse ici.
+- Tant que la course de 28 jours de gate-sweep n'est pas finie : E4 `20261105030100` hors staging, interrupteurs E6 (`dokumente:fristen_server`, `unterweisung:fristen_server`, `ln:unterschrift_server`) sur « aus » en staging.
+- Refonte : rien dans `src/` avant que Wilfrid ait validé les rendus v3 et répondu au §14 ; pas de PR, pas de fusion, pas de déploiement sans son mot.
+
+## Journal des go / annonces (le plus récent en haut)
+- 2026-11-05 — gate-sweep : points 1 à 4 de son §4 sans go nécessaire (sa branche seulement). Point 5 (écran, comptes de campagne) : attendre le go ici.
+- 2026-11-05 — serene-cray : chantier « lenteur changement de mois Lohn 2,8 s » en attendant les écrans de la refonte ; puis G6-013.
+- 2026-11-05 — coordinateur : train 13 (intégration f1739fac6) — tests verts ; prochaines actions annoncées : E8 `20261105070000` sur staging, `deploy:staging`, contrôle d'écran (comptes p-rolle-master, p-vt2609-m01, p-rolle-lohn). Prod seulement sur « go prod » de Wilfrid.
