@@ -102,3 +102,4 @@
 - Lot E2 (audit/lot-rest2-module2) : Kraftstoff (D11-308, fuelreq, plan ×13, D11-407), Unterkunft elMarke, AkteAnsicht Verlauf + D14-005 édition Nachtrag + D18-003 Marge/Aufgaben, D15-009 Audit-Mappe, photos AU, D10-307, Lohn mois 2,8 s (lecture seule), D19-G1-002/013.
 - serene-cray : clôture d'un mois bereitsAusgezahltAlt, Ausgleich Büro, ORAKEL-12-05/09/16.
 - Restent à DÉCISION du propriétaire (VORSCHLAG lot B) : staging 2026-08 « geschlossen » hors KV, admin-accounts --verify-jwt, miroir stammdaten staging, CHECK statuts, alimentation zuweisungen, D12-006 partie 2, aktueller_mitarbeiter_id fahrzeuge.
+- 03:45 : HOTFIX paie en production — 56ae6a41b (parent = prod 486271350) : LN_BEREITS_AUSGEZAHLT_ALT = [] (rien n'a été versé de l'app ; plus d'Ausgleich en novembre). lohn + abschluss 259 fichiers / 2717 verts. Staging index-C5C0Dkw0.js 03:40 (écran Lohn/Lohn-Monat/Disposition 0 erreur), prod 03:45 (curl vérifié). Rollback : index-Bip-DGmI.js (486271350).
