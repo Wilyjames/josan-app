@@ -28,6 +28,8 @@ const D = JSON.parse(readFileSync(datei, "utf8"));
 mkdirSync(outDir, { recursive: true });
 
 function monatVon(s) {
+  // extract.py bestimmt den Monat (M2 · Blattname · Dateiname, Wochentag des 1.) : dieser Wert gilt, wenn vorhanden.
+  if (/^\d{4}-\d{2}$/.test(s.monat_iso || "")) { const [j, m] = s.monat_iso.split("-").map(Number); return { jahr: j, m, fix: m !== MONATE[String(s.monat || "").trim().toLowerCase()] || j !== (+s.jahr || j), unsicher: !!s.monat_unsicher }; }
   const kands = [];
   const m2 = MONATE[String(s.monat || "").trim().toLowerCase()];
   const sn = /^(\d{2})/.exec(s.sheet || ""); const ms = sn ? +sn[1] : null;
@@ -52,7 +54,7 @@ function vertragVon(s, soll) {
 
 const zeilen = []; const tageZeilen = [];
 const vorher = new Map();   // Person → doc-Blatt des Vormonats (AZK-Aufbau)
-const blaetter = D.filter((s) => s.sheet && s.art !== "xls-dublette" && lk(s, "Lohnkosten-Gesamt").q);
+const blaetter = D.filter((s) => s.sheet && s.art !== "xls-dublette" && (s.blatt_art || "nachweis") === "nachweis" && lk(s, "Lohnkosten-Gesamt").q);
 for (const s of blaetter) {
   const { jahr, m, fix, unsicher } = monatVon(s);
   const monat = `${jahr}-${String(m).padStart(2, "0")}`;
