@@ -2174,12 +2174,23 @@ export const AUFRUFER = {
     const e = eingabe || {};
     const roh = (ctx.geste && ctx.geste.eingabe) || {};
     const { anfragen = [] } = await kraftstoffRepository.leitstand();
-    const satz = beschreibungVon(roh.belegId) || String(e.wer || "");
-    const nrM = satz.match(/Anfrage nr\s*(\d+)/i);
-    const mM = satz.match(/\((m\d{2})\)/i);
+    // 05.11.2026 — LA CARTE QUE LE GESTE NOMME, MÊME DÉPOSÉE. Les gestes de
+    //  la Störung S09 (04.12) nomment la demande par `anfrage: "nr 22"` et
+    //  `mitarbeiter: "M07 Kamil Nowak"`, sans `belegId` : le banc ne lisait que
+    //  la description et `wer`, et visait « le dernier Tankbeleg fehlt »
+    //  quel qu'il soit. Et la relance REFUSÉE (nr 7 de M06, Beleg déposé le
+    //  02.12, « Beleg liegt bereits vor », repository.js:2298) ne pouvait
+    //  jamais se jouer : le banc ne retenait que les Belege « fehlt », la porte
+    //  n'avait rien à refuser. La description dit « fehlt » : le banc la
+    //  croit. Une demande nommée sans ce mot : sa carte, quel que soit son
+    //  état, et la porte juge.
+    const satz = beschreibungVon(roh.belegId) || [e.wer, e.anfrage, e.mitarbeiter].filter((x) => typeof x === "string" || typeof x === "number").join(" ");
+    const nrM = satz.match(/(?:Anfrage\s+)?nr\.?\s*(\d+)/i);
+    const mM = satz.match(/\b(m\d{2})\b/i);
     const ma = mM ? personVon(mM[1].toUpperCase()) : null;
-    let mitBeleg = anfragen.filter((a) => a.beleg && a.beleg.status === "fehlt" && a.beleg.id);
-    let wahl = "le dernier Tankbeleg « fehlt »";
+    const nurFehlt = !nrM || /fehlt/i.test(satz);
+    let mitBeleg = anfragen.filter((a) => a.beleg && a.beleg.id && (!nurFehlt || a.beleg.status === "fehlt"));
+    let wahl = nurFehlt ? "le dernier Tankbeleg « fehlt »" : "le Tankbeleg";
     if (typeof e.belegId === "string" && !beschreibungVon(roh.belegId) && mitBeleg.some((a) => a.beleg.id === e.belegId)) {
       mitBeleg = mitBeleg.filter((a) => a.beleg.id === e.belegId); wahl = `id ${e.belegId}`;
     } else {
@@ -2199,13 +2210,22 @@ export const AUFRUFER = {
     return { args: [{ belegId: a.beleg.id, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
       objekt: { belegId: a.beleg.id, anfrageId: a.id }, aufgeloest: wahl };
   },
+  // 05.11.2026 — LES FREIGABEN DE DÉCEMBRE NE PASSAIENT PAS. Les gestes v3 du
+  //  03.12 au 06.12 (« anfrage-freigeben », nr 19, 22, 23, 15, 16, 24, 12)
+  //  écrivent `nr: 22, maId: "m07"` et non `anfrage: "nr 22", mitarbeiter`
+  //  comme ceux de novembre ; et leur demande, déposée par le banc sans
+  //  désignation, porte son numéro dans `nr` et non dans `grund`. Le banc ne
+  //  lisait que `anfrage` et `grund` : « le geste ne nomme pas la demande »,
+  //  aucune Freigabe, donc aucun Tankbeleg « fehlt » au monde du 04.12 — et les
+  //  relances du Leitstand (S09, nr 22 de Kamil Nowak) tombaient en MONDE.
   "kraftstoffRepository.annehmen": async (eingabe, ctx) => {
-    const nr = String(eingabe.anfrage || "").match(/(\d+)/);
+    const nr = String(eingabe.anfrage ?? eingabe.nr ?? "").match(/(\d+)/);
     if (!nr) return { unspielbar: "Kraftstoff : le geste ne nomme pas la demande par son numéro" };
-    const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : null;
+    const maRoh = eingabe.mitarbeiter ?? eingabe.maId;
+    const ma = maRoh ? (maVon(maRoh) || personVon(maRoh)) : null;
     const { anfragen = [] } = await kraftstoffRepository.uebersicht(ma ? ma.id : null);
     const marke = new RegExp(`Anfrage\\s+${nr[1]}(?!\\d)`);
-    const a = anfragen.find((x) => marke.test(String(x.grund || x.bezeichnung || ""))
+    const a = anfragen.find((x) => (String(x.nr ?? "") === nr[1] || marke.test(String(x.grund || x.bezeichnung || "")))
       && (!ma || x.maId === ma.id || x.name === ma.name));
     if (!a) return { monde: `aucune Anfrage « nr ${nr[1]} »${ma ? ` de ${ma.name}` : ""} au monde` };
     return { args: [{ anfrageId: a.id, betragFreigegeben: eingabe.betragFreigegeben,
