@@ -11116,7 +11116,7 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     },
     {
@@ -11225,10 +11225,10 @@
    "text": "Nils Broder : les Vorschläge d'un jour et d'un chantier (remplacés par le calcul frais, ids déterministes fgv:jour:chantier:conducteur) (fgVorschlagRepository.speichern), passage du geste",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -11296,7 +11296,7 @@
     {
      "profil": "qm",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     }
    ],
@@ -11330,10 +11330,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fgVorschlagRepository.speichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -11416,13 +11416,13 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     },
     {
      "profil": "gf",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     }
    ],
@@ -11459,10 +11459,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fgVorschlagRepository.speichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
