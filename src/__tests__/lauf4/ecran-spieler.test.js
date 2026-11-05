@@ -753,5 +753,21 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(r2.verbot.ui.motif).toMatch(/id/);
     await voll.spieler.pool.alleSchliessen();
   });
+
+  it("26.11 ④ un clic de navigation sous la coque qui tourne en fond : non concluant, jamais « angenommen » (k10-unterkunft-refus-kosten)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|k10-unterkunft-refus-kosten#deckung", tor: "befundRepository.aufgabeTrennen",
+      akteur: { profil: "unterkunft", konto: "p-rolle-unterkunft" }, eingabe: {},
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    const fond = (page) => { const f = page.context().__lauf4.schreibungen; for (const pfad of ["/rest/v1/rpc/glocke_meldungen", "/rest/v1/rpc/waechter_uhr_stand", "/rest/v1/rpc/verlauf_nutzung", "/auth/v1/token"]) f.push({ methode: "POST", pfad }); };
+    const sz = neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Lage", onClick: (s2, page) => fond(page) }] } });
+    const b = buehne({ szenen: { "p-rolle-unterkunft": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.art).toBe("geklickt-ohne-schreiben");
+    expect(r.statut).not.toBe("FAIL");
+    await b.spieler.pool.alleSchliessen();
+  });
 });
 

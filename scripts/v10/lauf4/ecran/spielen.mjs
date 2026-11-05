@@ -40,7 +40,7 @@ import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } 
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
-import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, istLeseAnfrage } from "./verbot.mjs";
+import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen,
@@ -613,7 +613,7 @@ export class Spieler {
         // 05.11.2026 : ce que le fil a vu depuis le début du geste — sans écriture
         // et sans refus, le clic n'a pas tenté l'action interdite (verbot.mjs).
         const fil = (e.context && e.context.__lauf4 && e.context.__lauf4.schreibungen) || null;
-        const geschrieben = Array.isArray(fil) ? fil.some((x) => !istLeseAnfrage(x)) : undefined;
+        const geschrieben = torGeschrieben(fil, g);
         ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung, geschrieben }, g.erwartet && g.erwartet.motif, { anker: angebot });
       }
     }

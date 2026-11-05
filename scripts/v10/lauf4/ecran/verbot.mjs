@@ -328,8 +328,34 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
  *  POST, PATCH ou DELETE compte comme une écriture. */
 export function istLeseAnfrage(x) {
   const pfad = String((x && x.pfad) || "");
+  // LA COQUE TOURNE EN FOND (journal du 26.11, k10-unterkunft-refus-kosten) :
+  // le jeton de session, la cloche (`glocke_meldungen`, et le retrait des avis
+  // périmés `glocke_zurueckziehen`), la montre (`waechter_uhr_stand`), le
+  // compteur d'usage (`verlauf_nutzung`) et le compteur des pièces dues
+  // partent pendant n'importe quel geste. Les compter comme écritures du clic
+  // rendait « angenommen » sur un clic de navigation.
+  if (/^\/auth\/v1\//.test(pfad)) return true;
   const m = pfad.match(/\/rpc\/([a-z0-9_]+)/i);
-  return !!(m && /(lesen|seite|bereit|richtigstellungen|koepfe)/i.test(m[1]));
+  if (!m) return false;
+  if (HINTERGRUND_RPC.includes(m[1].toLowerCase())) return true;
+  return /(lesen|seite|bereit|richtigstellungen|koepfe|meldungen|_stand$|zaehlen$)/i.test(m[1]);
+}
+
+/** Les écritures de la coque qui ne sont l'acte d'aucun geste (journal du 26.11). */
+export const HINTERGRUND_RPC = Object.freeze(["glocke_zurueckziehen", "verlauf_nutzung", "waechter_uhr_stand"]);
+
+/**
+ * Le clic a-t-il écrit ? Quand le geste nomme l'écriture de sa porte
+ * (`eingabe.basis` : la table REST ou la rpc), SEULE celle-là compte : c'est
+ * la question que pose l'essai. Sinon, toute requête qui n'est pas une
+ * lecture (`istLeseAnfrage`). `fil` non mesuré : undefined.
+ */
+export function torGeschrieben(fil, g) {
+  if (!Array.isArray(fil)) return undefined;
+  const b = g && g.eingabe && g.eingabe.basis;
+  const ziel = b && b.art === "rest" && b.tabelle ? `/rest/v1/${b.tabelle}` : b && b.art === "rpc" && b.rpc ? `/rest/v1/rpc/${b.rpc}` : null;
+  if (ziel) return fil.some((x) => { const p = String((x && x.pfad) || "").split("?")[0]; return p === ziel && String(x.methode || "POST").toUpperCase() !== "GET"; });
+  return fil.some((x) => !istLeseAnfrage(x));
 }
 
 const normMotif = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();

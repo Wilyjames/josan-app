@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
-  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage,
+  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
@@ -246,4 +246,23 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
     for (const pfad of ["/rest/v1/app_state", "/rest/v1/rpc/kv_schreiben", "/rest/v1/rpc/app_state_setzen"])
       expect(istLeseAnfrage({ methode: "PATCH", pfad }), pfad).toBe(false);
   });
+  // JOURNAL DU 26.11, k10-unterkunft-refus-kosten : le fil du geste (BEWEIS, 18:32) n'avait
+  // QUE la coque en fond, et la garde ci-dessus ne s'appliquait jamais.
+  const FOND = ["/auth/v1/token", "/rest/v1/rpc/glocke_meldungen", "/rest/v1/rpc/waechter_uhr_stand", "/rest/v1/rpc/verlauf_nutzung",
+    "/rest/v1/rpc/dokumente_offene_pflicht_zaehlen", "/rest/v1/rpc/glocke_zurueckziehen", "/rest/v1/rpc/kv_tabellen_lesen_versioniert"];
+  it("26.11 : la coque en fond (jeton, cloche, montre, usage) n'est pas une écriture du clic", () => {
+    for (const pfad of FOND) expect(istLeseAnfrage({ methode: "POST", pfad }), pfad).toBe(true);
+    const fil = FOND.map((pfad) => ({ methode: "POST", pfad }));
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: torGeschrieben(fil, {}) }, "Keine Berechtigung");
+    expect(ui.art).toBe("geklickt-ohne-schreiben");
+  });
+  it("26.11 : quand le geste nomme l'écriture de sa porte (eingabe.basis), seule celle-là compte", () => {
+    const g = { eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], g)).toBe(false);
+    expect(torGeschrieben([{ methode: "PATCH", pfad: "/rest/v1/app_state" }], g)).toBe(true);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kraftstoff_anfrage_einreichen" }], { eingabe: { basis: { art: "rpc", rpc: "kraftstoff_anfrage_einreichen" } } })).toBe(true);
+    expect(torGeschrieben(null, g)).toBe(undefined);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], {})).toBe(true);
+  });
 });
+
