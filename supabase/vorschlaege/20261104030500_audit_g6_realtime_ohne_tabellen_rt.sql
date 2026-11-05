@@ -1,4 +1,8 @@
 -- =============================================================================
+-- ÜBERNOMMEN (05.11.2026, Entscheid des Inhabers : JA) : aktiv als
+--   supabase/migrations/20261105030400_audit_e4_g6_022_realtime_publikation.sql
+--   (+ Client : Zweig tabellen_rt in src/supabase.js stillgelegt).
+-- Diese Datei bleibt nur als Verweis ; NICHT mehr einspielen.
 -- AUDIT 04.11.2026 · AUD-BACK-G6-022 — VORSCHLAG (NICHT IN supabase/migrations/) :
 -- DIE ELF TABELLEN DES SCHLAFENDEN KANALS tabellen_rt AUS DER PUBLIKATION.
 -- =============================================================================

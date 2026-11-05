@@ -406,7 +406,7 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
         <p className="tut-satz" data-anker="tutorial.seite-satz" aria-live="polite">{tt(schritt.satz)}</p>
         {schritt.anker && !loch ? <p className="tut-hinweis" data-anker="tutorial.seite-fehlt">{tt("Dieser Bereich ist gerade nicht sichtbar.")}</p> : null}
         <div className="tut-akt">
-          <button type="button" className="tut-btn" data-anker="tutorial.seite-zurueck" disabled={erster} onClick={zurueck}>{tt("Zurück")}</button>
+          <button type="button" className="tut-btn" data-anker="tutorial.seite-zurueck" disabled={erster} title={erster ? tt("Das ist der erste Schritt.") : ""} onClick={zurueck}>{tt("Zurück")}</button>
           <button type="button" className="tut-btn" data-anker="tutorial.seite-beenden" onClick={schliessen}>{tt("Beenden")}</button>
           <button type="button" className="tut-btn tut-btn-stark" ref={weiterRef} data-anker="tutorial.seite-weiter" onClick={weiter}>{letzter ? tt("Fertig") : tt("Weiter")}</button>
         </div>

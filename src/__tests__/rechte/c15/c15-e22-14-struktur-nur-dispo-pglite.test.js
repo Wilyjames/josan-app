@@ -142,7 +142,12 @@ describe("C15 · E22/38-14 · ② Schalter EIN", () => {
     }
   });
   it("die offen gelassenen Tabellen (Client braucht sie): wie heute für alle", () => {
-    for (const n of [...Object.keys(U), "ohne-anmeldung"]) for (const t of OFFEN_TAB) expect(ein[n + "|" + t], n + " " + t).toBe(heute[n + "|" + t]);
+    // AUD-E4-G6-036 (05.11.2026, décision du propriétaire) : app_config, pour une session NON Dispo, ne rend
+    // plus que les quatre clés lues par le client (read_from, kv_spiegel, kollision_spur, schreib_quittung).
+    for (const n of [...Object.keys(U), "ohne-anmeldung"]) for (const t of OFFEN_TAB) {
+      if (t === "app_config" && NICHT_DISPO.includes(n)) { expect(ein[n + "|" + t], n + " " + t).toBeLessThanOrEqual(4); expect(ein[n + "|" + t]).toBeLessThan(heute["einsatzleiter|app_config"]); continue; }
+      expect(ein[n + "|" + t], n + " " + t).toBe(heute[n + "|" + t]);
+    }
   });
 });
 

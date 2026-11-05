@@ -255,11 +255,15 @@ describe("E2 der Trigger schickt die doppelten Glocken nicht mehr", () => {
     expect(rel.length).toBeGreaterThanOrEqual(1);
   });
 
-  it("⑭ die dritte Familie bleibt: eine stornierte Baustelle klingelt weiter", async () => {
+  // AUD E6 ⑤ (05.11.2026, Entscheid des Inhabers « une cloche par fait », 20261105040400) : die dritte
+  // Familie, die QCM E2 bewusst stehen liess, fällt jetzt auch — die App sendet « Baustelle storniert »
+  // (stornoNotifikationen, mit Ziel) ; der Server löscht nur noch die Relance.
+  it("⑭ die dritte Familie (seit AUD E6 ⑤): eine stornierte Baustelle klingelt nur noch aus der App, die Relance erlischt", async () => {
     const S = await schicht();
-    await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [S, M2]);
+    const Z = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [S, M2]);
     await db.query(`update public.schichten set status = 'storniert' where id = $1`, [S]);
-    expect((await zeilen("n.typ = 'schicht_storniert'")).length).toBeGreaterThanOrEqual(1);
+    expect(await zeilen("n.typ = 'schicht_storniert'")).toHaveLength(0);
+    expect(await q(`select 1 from public.erinnerungen where ref_id = $1 and aktiv`, [Z])).toHaveLength(0);
   });
 
   it("⑮ und die App selbst klingelt weiter — „l'app seule\" heißt nicht „niemand\"", async () => {
