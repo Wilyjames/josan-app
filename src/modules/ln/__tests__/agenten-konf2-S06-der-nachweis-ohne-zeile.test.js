@@ -179,7 +179,9 @@ describe("KONF2 · S06 ② l'écran qui rendait 0 ligne", () => {
     // Un jour sans équipe, sans rec et sans haken reste dehors : on ne
     // fabrique aucune ligne « fehlt » qui n'existait pas avant.
     const g = LNVIEW.indexOf("if(!team.length&&!rec0&&!isX(D.ln))continue;");
-    const r = LNVIEW.indexOf("const rec0=lnState[lnKey(week.tag,bi,d)];");
+    // 05.11.2026 : la coquille {} gardée de phaseZuruecknehmen n'est pas un
+    // rec qu'on TIENT — rec0 se lit par lnRecMitInhalt (coquille-app-lnview.test.jsx).
+    const r = LNVIEW.indexOf("const rec0=lnRecMitInhalt(lnState[lnKey(week.tag,bi,d)]);");
     expect(r, "rec0 doit être lu AVANT la garde, sinon la garde lit undefined").toBeGreaterThan(0);
     expect(r).toBeLessThan(g);
   });

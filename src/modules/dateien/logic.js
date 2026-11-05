@@ -24,6 +24,7 @@ import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 import { dayDate } from "../../lib/dates.js";
+import { lnRecMitInhalt } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
 import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 
@@ -236,7 +237,7 @@ export function postfachLn(week, bi, lnState = {}, dokumente = null) {
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
     if (!(tagNachweisbar(b, d))) continue;
-    const rec = lnState[`${week.tag}|${bi}|${d}`] || null;
+    const rec = lnRecMitInhalt(lnState[`${week.tag}|${bi}|${d}`]);   // la coquille vide = pas de rec
     const abg = abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d));
     const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert")) || !!abg;
     tage.push({
