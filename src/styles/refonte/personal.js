@@ -1,4 +1,62 @@
-// REFONTE 2026-11 — Ressort Personal (planches 51-57).
-// Aspect seulement : sélecteurs bornés au domaine (sauf basis), aucun texte, aucune ancre retirée.
+// REFONTE 2026-11 · domaine PERSONAL — canvas v32 (planches 51 à 57).
+// ASPECT SEULEMENT : aucune règle métier, aucun texte, aucune ancre changés.
+// Chaque sélecteur est borné à la racine des écrans Personal : `.rf-personal-root`
+// (posée sur le `.jt-tor` du dispatch de VerwaltungBereich.jsx — display:contents,
+// donc simple ancêtre — et, pour Schulungen qui n'a pas de jt-tor, sur sa section),
+// plus une classe par écran `.rf-personal-<écran>`.
+// Jetons de la maison seulement (var(--…), redéfinis sous [data-theme=dark]) :
+// aucune couleur écrite en dur. Mobile : @media (max-width:640px).
+// À BRANCHER par la coordination dans src/styles/refonte/index.js (import + concaténation).
+const R = ".rf-personal-root";
+// la carte : une section sous la racine, ou la section qui EST la racine (Schulungen)
+const SEC = (x = "") => `${R} .sec${x},.sec${R}${x}`;
+
 export const REFONTE_PERSONAL_CSS = `
+/* == commun : cartes, en-têtes .sech, tableaux, pastilles, lignes, notes == */
+${SEC()}{background:var(--flaeche);border:var(--bd);border-radius:var(--r-l);box-shadow:var(--sh-2)}
+${SEC(">.sec-h")}{background:var(--flaeche);border-bottom:var(--bd-soft);min-height:52px;flex-wrap:wrap;column-gap:8px}
+${SEC(">.sec-h:after")}{display:none}
+${SEC(">.sec-h>.sec-t")}{color:var(--tinte);font-size:var(--fs-lg);font-weight:650;letter-spacing:.02em;text-shadow:none}
+${SEC(">.sec-b")}{padding:16px 18px}
+${R} .sec-b>.hint:not(.orange),${R} .kf-liste>.hint:not(.orange){background:var(--grund);border:var(--bd-soft);border-radius:var(--r-s);color:var(--tx-muted);font-size:var(--fs-xs);line-height:1.5;padding:9px 12px}
+${R} .kf-chip{display:inline-flex;align-items:center;min-height:22px;padding:0 10px;border-radius:var(--r-voll);font-size:var(--fs-3xs);font-weight:600;text-transform:none;letter-spacing:0;line-height:1.2}
+${R} .tbl td>.kf-chip{display:inline-flex;align-items:center}
+${R} .kf-chip.grau{background:var(--st-neutral-fl);color:var(--st-neutral)}
+${R} .kf-liste>.kf-item:not(.blau){background:transparent;box-shadow:none;border-style:solid;border-color:var(--linie-weich);border-width:1px 0 0 3px;border-radius:0;padding:12px 12px 12px 14px}
+${R} .kf-liste>.kf-item:not(.blau):first-child{border-top-color:transparent}
+${R} .kf-liste>.kf-item .kf-item-t{font-weight:650;color:var(--tinte)}
+${R} .kf-item.blau{border-radius:var(--r-m);background:var(--flaeche-hoch);border-color:var(--linie);border-left-color:var(--akzent)}
+${R} .empty{background:transparent;border:1px dashed var(--linie-stark);border-radius:var(--r-m);color:var(--tx-muted)}
+${R} .table-scroll{max-width:100%}
+${R} .tbl td.r,${R} .tbl .tnum,${R} .tbl .kos-datum{font-variant-numeric:tabular-nums}
+@media (min-width:621px){
+ ${R} .tbl>thead>tr>th{background:var(--grund);box-shadow:none;color:var(--tx-muted);font-size:var(--fs-3xs);font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-bottom:var(--bd);padding:10px 12px}
+ ${R} .tbl td{padding:10px 12px;border-bottom:var(--bd-soft);vertical-align:middle}
+ ${R} .tbl tbody tr:hover>td{background:var(--grund)}
+}
+${R} .kf-lt-betraege>.kf-lt-b{background:var(--flaeche);border:var(--bd);border-radius:16px;padding:14px 16px;gap:6px;box-shadow:var(--sh-1)}
+${R} .kf-lt-betraege>.kf-lt-b.frei{background:var(--flaeche);border-left:3px solid var(--akzent)}
+${R} .kf-lt-betraege>.kf-lt-b .lbl{font-size:var(--fs-3xs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+${R} .kf-lt-betraege>.kf-lt-b>b{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--tinte);font-variant-numeric:tabular-nums}
+${R} .kf-lt-betraege>.kf-lt-b .fns{color:var(--tx-muted)}
+${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
+@media (max-width:640px){
+ ${SEC()}{border-radius:16px}
+ ${SEC(">.sec-b")}{padding:12px 14px}
+ ${R} .kf-liste>.kf-item:not(.blau){padding:12px 8px 12px 12px}
+ ${R} .kf-lt-betraege>.kf-lt-b{min-width:0;flex:1 1 140px}
+ ${R} .kf-lt-betraege>.kf-lt-b>b{font-size:19px}
+ ${R} .tbl.tbl-karten.vw-tbl tbody tr{background:var(--flaeche);border-color:var(--linie);border-left-color:var(--akzent)}
+}
+@media print{${SEC()}{box-shadow:none}}
+
+/* == écran : 51 Dokumente & Befähigungen (matrice) == */
+.rf-personal-dok .kf-lt{gap:16px}
+.rf-personal-dok .vw-grid2{gap:16px}
+.rf-personal-dok .tbl .ma-dok-name>span:first-child{font-weight:600;color:var(--tinte)}
+.rf-personal-dok .vw-ma-zeile>td>.kf-chip{display:inline-flex;align-items:center;min-height:24px;padding:0 7px;border-radius:7px;font-size:var(--fs-3xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rf-personal-dok .vw-ma-zeile>td>.fns{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:7px;background:var(--st-neutral-fl);color:var(--st-neutral)}
+.rf-personal-dok .vw-ma-zeile .ma-dok-name .kf-chip{min-height:24px;font-size:var(--fs-xs)}
+.rf-personal-dok .vw-ma-zeile.on>td,.rf-personal-dok .table-scroll .tbl .vw-ma-zeile.on td.b:first-child{background:var(--akzent-weich)}
+.rf-personal-dok .kf-item .linkbtn.sm,.rf-personal-dok .kf-item .btn-ghost.sm{border-radius:8px}
 `;
