@@ -53,7 +53,7 @@ import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serv
 // `akteurPerson`, exactement comme `modules/projekte/repository.js` depuis le
 // 01.10 : « Nachtrag décidé par Frida » n'est pas « décidé par la Disposition ».
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { saveFile } from "../files.js";
+import { saveFile, dateiEntfernen } from "../files.js";
 import { clean, uid } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
 import {
@@ -1483,7 +1483,16 @@ const _ablageRoh = {
         && d.eingang.empreinte === empreinte).sort((a, b) => b.version - a.version)[0] || null
       : null;
     if (schon) {
-      return { dokument: schon, dateiId: schon.rueckgabe ? schon.rueckgabe.dateiId : null, wiederholung: true };
+      // 05.11.2026 — LE DÉPÔT D'UNE TENTATIVE PERDUE NE RESTE PAS ORPHELIN. Deux
+      // onglets déposent le même scan : celui-ci a déjà rangé son fichier
+      // (tentative 1), puis l'écriture de la fiche tombe en collision ; la
+      // reprise relit la liste et y trouve la fiche de l'autre onglet. Le
+      // fichier de la tentative 1 restait alors dans le fileindex, sans fiche
+      // (mesuré au banc, STALE VERSION/CAS, 28.11). On le retire.
+      const eigen = absicht && absicht.depot && absicht.dateiId;
+      const fremd = schon.rueckgabe ? schon.rueckgabe.dateiId : null;
+      if (eigen && eigen !== fremd) { try { await dateiEntfernen(eigen); } catch (e) { console.warn("[dokumentAblage] verwaister Upload bleibt", eigen, e); } }
+      return { dokument: schon, dateiId: fremd, wiederholung: true };
     }
     const jetzt = new Date().toISOString();
     const dateiId = absicht ? (absicht.dateiId = absicht.dateiId || "dokr-" + uid()) : "dokr-" + uid();   // W2 P07 : une id par GESTE, pas par reprise
