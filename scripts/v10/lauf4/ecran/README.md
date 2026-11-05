@@ -31,6 +31,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
+| `couverture-minimale.mjs` | L'ensemble minimal de gestes jouables qui touche chaque cellule du registre et chaque fonction une fois, dépendances `nach` comprises : `LAUF-4/ECRAN-COUVERTURE-MINIMALE.json`, joué par `spielen.mjs --tag <jour> --liste <ce fichier>` |
 
 ## Le premier jeu sur le PC
 
