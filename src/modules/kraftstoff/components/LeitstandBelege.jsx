@@ -6,7 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
@@ -236,7 +236,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       && b.refId === a.transaktion.id
       && !(lt.bewegungen || []).some((g) => g.grund === "storno_vorschuss_storno" && g.refId === b.id))
     : null;
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const rufRef = useRef(null);
   const schichtAngabe = belegSchichtAngabe(a);
   // DEFAUT n248 — §4.3 BELEGVERLUST. Le motif est OBLIGATOIRE (le repository
   // le refuse sans), donc il se saisit ICI, sur la carte, comme la correction
@@ -259,10 +259,10 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
-  const erinnere = async () => {
-    setBusy(true);
+  const erinnere = async () => { // 05.11.2026 : une clef d'envoi par relance (rejeu = même clef)
+    setBusy(true); const ruf = rufRef.current = rufRef.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36));
     try {
-      const r = await lt.erinnern({ belegId: a.beleg.id });
+      const r = await lt.erinnern({ belegId: a.beleg.id, clientRequestId: ruf }); rufRef.current = null;
       // 09.08 : le message compte comme le bouton, pas comme la base.
       // En interne, `erinnerungsStufe` vaut 1 dès la CRÉATION du Beleg, avant
       // tout rappel — le nombre de rappels envoyés est donc `stufe - 1`. Le
@@ -270,7 +270,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       // la valeur brute : au tout premier rappel il annonçait « Stufe 2 »
       // pendant que le bouton, à trois centimètres, disait « 1× erinnert ».
       // Deux compteurs pour la même chose, deux nombres différents.
-      toast && toast(`🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`);
+      toast && toast(r && r.schon ? tt("Diese Erinnerung ist schon gesendet — nichts erneut verschickt.") : `🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`);
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
