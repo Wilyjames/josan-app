@@ -77,4 +77,10 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-urlaub .tbl td.b{font-weight:600;color:var(--tinte)}
 .rf-personal-urlaub .tbl .linkbtn:not(.del){color:var(--akzent-tx)}
 @media (max-width:640px){.rf-personal-urlaub .ln-panel{padding:12px}}
+
+/* == écran : 54 Bestätigungen der Mitarbeiter == */
+.rf-personal-best .sec>.sec-h.vw-abstand{border-top:var(--bd-soft)}
+.rf-personal-best .tbl td.b{font-weight:600;color:var(--tinte)}
+.rf-personal-best .vw-tbl td>.kf-chip{min-height:24px;font-size:var(--fs-xs)}
+@media (max-width:640px){.rf-personal-best .sec-h [data-testid="bestaetigungen-ma"]{flex:1 1 100%;max-width:100%;min-width:0}}
 `;
