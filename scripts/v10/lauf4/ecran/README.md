@@ -31,6 +31,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
+| `code-servi.mjs` | Les ancres du code que la copie figée SERT (révision de `LAUF-4/CODE-SERVI.json`, ou `--code-servi <rev>`) : littéraux et préfixes bâtis, lus par `git grep`. La couverture minimale n'y prend que des gestes dont l'ancre d'action est servie |
 | `couverture-minimale.mjs` | L'ensemble minimal de gestes jouables qui touche chaque cellule du registre et chaque fonction une fois, dépendances `nach` comprises : `LAUF-4/ECRAN-COUVERTURE-MINIMALE.json`, joué par `spielen.mjs --tag <jour> --liste <ce fichier>` |
 
 ## Le premier jeu sur le PC
@@ -416,9 +417,18 @@ L'ancre se cherche sous `[data-anker]`, `[data-testid]` et `#id` (`selektorVon` 
 
 Un geste qui attend un refus (`erwartet.ergebnis: "refus"`) se joue d'abord par l'interface : l'action doit être absente, désactivée, ou refusée avec son motif (toast `err` ou `warn`, ancre `-refus`). Pour le mauvais acteur (`WRONG ACTOR`) ou quand `eingabe.basis` est posé, la même écriture part ensuite vers la base, avec le jeton lu dans la page et la clé publique vue dans son trafic, par un client de requête hors de toute trace. Elle part avec `Prefer: tx=rollback` ; si la base laisse passer (classe C), le BEWEIS dit si l'annulation a été honorée. Un `DELETE` ne part que si l'annulation a été constatée sur cette base, ou avec `--basis-loeschen`.
 
+### Ce que le journal du 26.11 a changé
+
+- Les pas d'un essai interdit se résolvent comme ceux du passage. Sans les valeurs que le gabarit cite, chaque sélecteur à trou se réduit à sa famille (`familienAufloesen`) : on juge si l'écran OFFRE l'action, on ne la joue pas (« werte-fehlen »).
+- Le bouton gris du DERNIER pas qui écrit, ou la validation grise d'une boîte de question, est le refus « aktion-deaktiviert ».
+- Seule l'écriture de la porte compte comme écriture du clic (`torGeschrieben`) ; la coque qui tourne en fond (jeton, cloche, montre, usage) n'en est pas une.
+- Le motif attendu se compare tirets ramenés à « - » et gabarits `{nom}` lus comme des trous (`motifPasst`).
+- La cloche s'ouvre par son panneau (`schale-glocke-panel`) et une valeur en chaîne s'y lit « contenu dans ».
+- Une ligne du Verlauf absente de la fenêtre vive est cherchée dans l'archive (« Archiv einblenden »).
+
 ## La cause d'un rouge
 
-Le joueur relit la page dans l'ordre et rend la première cause qui manque : `sitzung` (formulaire de connexion, jeton absent, file hors ligne), `schirm` (adresse refusée, Profil wählen non traversé), `schicht` (feuille JosanWahl ouverte, fenêtre par-dessus, avertissement de fin de session, voile de chargement), `objekt` (ancre absente, invisible, sans le texte attendu), puis `wert` (tout est là, la valeur diffère). Les quatre premières et `rezept`, `nach` font un `BLOCKED` (classe I ou M) ; `wert` fait un `FAIL`, que le comparateur classe A ou B.
+Le joueur relit la page dans l'ordre et rend la première cause qui manque : `sitzung` (formulaire de connexion, jeton absent, file hors ligne), `schirm` (adresse refusée, Profil wählen non traversé), `schicht` (feuille JosanWahl ouverte, fenêtre par-dessus, avertissement de fin de session, voile de chargement), `objekt` (ancre absente, invisible, sans le texte attendu), puis `wert` (tout est là, la valeur diffère). Le joueur pose aussi `umgebung` : la page Chrome a planté (« Target crashed », ressources de la machine) ; l'arrivée s'arrête au premier plantage et le contexte est rouvert au geste suivant. Les quatre premières, `umgebung`, `rezept` et `nach` font un `BLOCKED` (classe I ou M) ; `wert` fait un `FAIL`, que le comparateur classe A ou B.
 
 ## Les options du joueur
 
