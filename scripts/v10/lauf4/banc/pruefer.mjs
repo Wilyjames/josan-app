@@ -360,7 +360,9 @@ function motifGefordert(torName) {
   return !!(s && s.stand === "gruen");
 }
 
-const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund"];
+// 05.11.2026 — `blockGrund` : le motif du blocage d'une Aufgabe (aufgabe.js:270,
+// « Ohne Grund wird keine Aufgabe blockiert ») ; la porte l'exige sous ce nom.
+const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund", "blockGrund"];
 // 05.11.2026 : le mois que l'essai ferme est celui de l'ACTE. Une porte qui
 // prend son mois en paramètre (`monat`) ou dans une clé LN (« 23.11-29.11.26|0|4 »)
 // parle de CE mois ; fermer celui du jour joué (le 03.12 → décembre) éprouvait
