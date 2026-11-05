@@ -649,7 +649,7 @@ const kv = {
     // le Vorschlag, sinon on relit une demande sans savoir de combien elle
     // parlait.
     await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_eingereicht",
-      ref: neu.id, vorher: null, nachher: neu.status,
+      ref: neu.id, vorher: null, nachher: neu.status, grund: clean(neu.grund) || clean(neu.besonderheitGrund) || null,
       details: { mitarbeiter: clean(neu.name) || neu.maId || null,
         betrag: neu.betragVorschlag == null ? null : euro(neu.betragVorschlag),
         baustelle: (neu.schichtInfo && neu.schichtInfo.baustelle) || null,

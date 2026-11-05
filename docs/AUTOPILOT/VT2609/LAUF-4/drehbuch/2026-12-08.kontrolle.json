@@ -2141,7 +2141,14 @@
     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [],
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -2167,10 +2174,13 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.entscheidungAblehnen : refus",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],

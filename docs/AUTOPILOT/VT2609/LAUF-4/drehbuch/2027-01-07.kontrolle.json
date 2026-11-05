@@ -756,6 +756,12 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "dokument_archiviert"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "*"
     }
    ],
    "kontrollen": [],

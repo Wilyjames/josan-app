@@ -7979,22 +7979,28 @@
    }
   },
   {
-   "id": "2026-12-06|mitarbeiter|t11-5-stellungnahme|M13#v3",
+   "id": "2026-12-06|gf|t11-5-stellungnahme|M13#v3",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T12:00",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m13"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-06/gf/0",
    "prosa": "T11 ⑤ La Notation et la Schuldfrage sont posées sur un fait du lauf, avec la Stellungnahme de l'intéressé",
-   "text": "M13 donne sa Stellungnahme : il était sur le chantier",
+   "text": "La Geschäftsführung enregistre la Stellungnahme de M13 : il était sur le chantier",
    "tor": "notationRepository.stellungnahmeSpeichern",
    "torOrt": "src/modules/notation/repository.js:1007",
    "eingabe": {
-    "maId": "m13",
-    "text": "Ich war am 05.12 auf der Baustelle B04."
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "betreff": "Ausfall 05.12 (korrigiert)",
+    "text": "Ich war am 05.12 auf der Baustelle B04.",
+    "verursacher": [
+     "m13"
+    ],
+    "erstelltVon": "chefin",
+    "clientRequestId": "st-vt2609-m13-2026-12-06"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8030,7 +8036,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "le compte Mitarbeiter n'a que les sept onglets de l'app MA ; la vue notation (StellungnahmeBereich, App.jsx:6077) est un écran de bureau, et aucun onglet MA ne pose la Stellungnahme — à l'écran elle s'enregistre par « Antwort erfassen » du bureau, au banc la porte se joue sous le nom de l'homme"
+    "motif": "05.11.2026 : la Stellungnahme se pose au bureau (StellungnahmeBereich, App.jsx:6077), sous la Geschäftsführung ; le compte Mitarbeiter n'écrit pas dans la Notation (« Keine Berechtigung — das Mitarbeiterkonto schreibt keine Bewertungen »)"
    },
    "rezept": {
     "anker": [
@@ -8366,7 +8372,7 @@
     "funktion:BE|gf|chefin-schuldfrage"
    ],
    "nach": [
-    "2026-12-06|mitarbeiter|t11-5-stellungnahme|M13#v3"
+    "2026-12-06|gf|t11-5-stellungnahme|M13#v3"
    ],
    "banc": {
     "spielbar": true

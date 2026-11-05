@@ -274,12 +274,14 @@ async function gruppenFaden({ maId, baustelle = null, datum, schicht = null }) {
 /** RÈGLE A · « LES DONNÉES EN UN OBJET, L'ACTEUR EN SECOND ». La forme la plus
  *  répandue de la maison. `champs` dit ce que l'objet de données porte ;
  *  `enveloppe` nomme le champ sous lequel le geste emballe parfois cet objet
- *  déjà tout fait (`daten`). L'acteur suit le partage de la maison : celui que
- *  le geste nomme, sinon celui de la SESSION. */
+ *  déjà tout fait (`daten`). L'acteur est celui de la SESSION, comme à
+ *  l'écran (05.11.2026 : le geste nommait un service, « stammdaten », et le
+ *  journal signait d'un rôle au lieu de la personne connectée) ; le nom du
+ *  geste ne sert qu'à défaut de session. */
 function datenTor(champs, { enveloppe = null, sache = "Le geste", pflicht = [] } = {}) {
   return (eingabe, ctx) => {
     const e = eingabe || {};
-    const akteur = e.akteur || (ctx.akteur && ctx.akteur.name) || null;
+    const akteur = (ctx.akteur && ctx.akteur.name) || e.akteur || null;
     if (enveloppe && e[enveloppe] && typeof e[enveloppe] === "object")
       return { args: [e[enveloppe], akteur], objekt: { quelle: enveloppe } };
     const daten = {};
@@ -989,7 +991,8 @@ const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRec
 const IDENTITAET = Object.freeze([
   // L'homme : « mitarbeiter », « empfaengerId » → son id, son nom.
   { quellen: ["maId", "mitarbeiter", "empfaengerId", "maName"], ziele: ["maId", "name", "maName", "mitarbeiterId"],
-    wert: (v) => { const m = maVon(v); return m ? { maId: m.id, mitarbeiterId: m.id, name: m.name, maName: m.name } : null; } },
+    // 05.11.2026 : aussi la forme « Stefan Huber (M14) » des gestes de semaine.
+    wert: (v) => { const m = maVon(v) || personVon(v); return m ? { maId: m.id, mitarbeiterId: m.id, name: m.name, maName: m.name } : null; } },
   // Le sujet d'une formation ou d'une pièce : « titel » ↔ « thema ».
   { quellen: ["thema", "titel", "betreff"], ziele: ["thema", "titel"],
     wert: (v) => (v ? { thema: v, titel: v } : null) },
@@ -998,6 +1001,15 @@ const IDENTITAET = Object.freeze([
 function mitSitzung(x, ctx) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return x;
   const out = { ...x };
+  // 05.11.2026 — UN COMPTE N'EST PAS UN HOMME, AUSSI DANS L'OBJET. La règle
+  //  « la session l'emporte » (SITZUNGSFELD, plus haut) ne valait que pour
+  //  les signatures positionnelles ; une porte à objet recevait tel quel
+  //  `akteur: "p-rolle-lohn"`, et c'est ce compte qui signait le journal
+  //  (lohnRepository.freigeben, AUDIT : « aucune entrée au nom de VT2609 Lohn ·
+  //  Sabine Krug »). L'écran passe toujours le NOM de la personne connectée.
+  for (const k of ["akteur", "wer", "bearbeiter"]) {
+    if (typeof out[k] === "string" && /^p-[a-z0-9-]+$/.test(out[k])) out[k] = ctx.akteur.name;
+  }
   for (const k of SITZUNG_IM_OBJEKT) {
     if (Object.prototype.hasOwnProperty.call(out, k)) continue;
     // 18.10.2026 — les droits VIVANTS (pas null : l'écran passe sa prop, qui
@@ -1739,7 +1751,9 @@ export const AUFRUFER = {
     const daten = { gruppe: e.gruppe };
     for (const k of ["kunde", "jahr", "jetzt"]) if (e[k] !== undefined) daten[k] = e[k];
     return { args: [daten, { drole: o.drole || (ctx.akteur && ctx.akteur.drole) || null,
-      schreibRechte: o.schreibRechte ?? null,
+      // 05.11.2026 : absent = les droits VIVANTS (la porte lit la surcharge quand
+      // `schreibRechte === undefined`, projekte/repository.js:255) ; `null` la masquait.
+      ...(o.schreibRechte !== undefined ? { schreibRechte: o.schreibRechte } : {}),
       akteur: o.akteur || e.akteur || (ctx.akteur && ctx.akteur.name) || null,
       grund: o.grund ?? e.grund ?? "" }],
     objekt: { kunde: e.kunde || null } };
@@ -1766,8 +1780,10 @@ export const AUFRUFER = {
     { sache: "Klärung", pflicht: ["frage"] }),
 
   //  13/14 · LA DATENSICHERUNG (5) et LE CATALOGUE (5) — règle du registre.
-  "backup.backupWiederherstellen": registerTor("obj", ["schnappschuss", "wer"],
-    { sache: "Datensicherung", sitzung: { wer: "name" }, huelle: "optionen" }),
+  // 05.11.2026 : la porte exige le RÔLE de la session (`nurMaster(rolle)`, lib/backup.js:1654) ;
+  // le banc ne le passait pas et refusait le Master lui-même.
+  "backup.backupWiederherstellen": registerTor("obj", ["schnappschuss", "wer", "rolle"],
+    { sache: "Datensicherung", sitzung: { wer: "name", rolle: "drole" }, huelle: "optionen" }),
   "dokumentkatalogRepository.katalogBeobachten": registerTor("katalog", ["von", "jetzt"],
     { sache: "Katalog", sitzung: { von: "name" } }),
 
@@ -1977,12 +1993,60 @@ export const AUFRUFER = {
     const ma = maDes(eingabe, ctx);
     if (!ma) return maFehltMotif(eingabe, ctx, "Kraftstoff");
     const b = (eingabe.schicht && eingabe.schicht.baustelle) || eingabe.baustelle || null;
-    return { args: [{
+    // 05.11.2026 — le véhicule : l'écran passe son `fahrzeugId` (choisi au
+    // parc) ; le geste le nomme par son Kennzeichen. Sans cette lecture, le
+    // verrou TÜV (`tuevTor`, kraftstoff/repository.js:503) ne voyait aucun
+    // véhicule et la demande nr 29 (TÜV expiré) passait.
+    return { args: [await mitFahrzeug({
       ...eingabe, maId: ma.id, maName: ma.name, name: ma.name,
       besonderheit: eingabe.besonderheit === undefined ? true : eingabe.besonderheit,
       schichtInfo: eingabe.schichtInfo || (b ? { baustelle: baustelleName(b) } : undefined),
       clientRequestId: eingabe.clientRequestId || `banc:${ctx.geste.id}`,
-    }], objekt: { maId: ma.id, grund: eingabe.grund || null } };
+    })], objekt: { maId: ma.id, grund: eingabe.grund || null } };
+  },
+
+  // ③ter LA CHAÎNE D'UN DOCUMENT NACHGEFÜHRT (05.11.2026). La porte retrouve
+  //    sa chaîne par l'AKTE ou les Kästen (lib/dokument/ablage.js:641) ; l'écran
+  //    passe l'Akte qu'il tient (phasec/PhaseCSchirme.jsx:341). Les gestes de
+  //    semaine la nomment en prose (« Akte B03 › Kontrolle vorbereiten ») :
+  //    sans Akte, chaque appel fondait un document neuf, et le rejeu doublait.
+  //    Le banc lit l'Akte de la Baustelle nommée (le numéro du monde
+  //    « AKTE-2026-VT2609-Bnn ») et le code du modèle (son premier mot), et
+  //    laisse tomber les clefs d'affichage.
+  "dokumentAblage.nachfuehren": async (eingabe, ctx) => {
+    const e = { ...(eingabe || {}) };
+    const prosa = ["ansicht", "umfang", "tag", "kontrolleDatum", "geste"];
+    const text = [e.akte, e.baustelle, e.ansicht].filter((x) => typeof x === "string").join(" ");
+    let akte = typeof e.akte === "string" && /^AKTE-/.test(e.akte) ? e.akte : null;
+    if (!akte && !(Array.isArray(e.baustellen) && e.baustellen.length)) {
+      const code = (text.match(/\bB(\d{2})\b/) || [])[1];
+      if (!code) return { unspielbar: "Dokumentablage : le geste ne nomme ni l'Akte ni la Baustelle dont la chaîne se nachführt" };
+      akte = `AKTE-2026-VT2609-B${code}`;
+    }
+    const daten = {};
+    for (const [k, v] of Object.entries(e)) if (!prosa.includes(k)) daten[k] = v;
+    // « akte: A9001003 » est une A-Nummer, pas une Akte : elle va sous `anr`.
+    if (typeof e.akte === "string" && /^A\d{5,}$/.test(e.akte) && !daten.anr) daten.anr = e.akte;
+    if (akte) daten.akte = akte;
+    if (!daten.vorlage && /Leistungsnachweis/i.test(String(e.grund || "") + String(e.geste || ""))) daten.vorlage = "LNW-INFRAGO";
+    if (typeof daten.baustelle === "string" && !/^\d{2}\.\d{2}-/.test(daten.baustelle)) delete daten.baustelle;
+    if (typeof daten.vorlage === "string") daten.vorlage = daten.vorlage.trim().split(/\s+/)[0];
+    if (!daten.vorlage) return { unspielbar: "Dokumentablage : le geste ne nomme pas le modèle (vorlage) que la porte exige" };
+    if (!daten.von) daten.von = (ctx.akteur && ctx.akteur.name) || null;
+    return { args: [daten], objekt: { akte: daten.akte || null, vorlage: daten.vorlage } };
+  },
+
+  // ③bis LE MESSAGE DU SAKRA-KANAL (05.11.2026). L'écran ne demande jamais qui
+  //    écrit : le crochet pose `vonName`, `vonRolle`, `vonId` depuis la SESSION
+  //    (ln/hooks.js:1360-1365) avant ce que le formulaire saisit. Le geste en
+  //    portait d'autres (« Marco Lenz » sous la session LN-Management) : le
+  //    journal signait au nom d'un tiers. Le banc joue l'écran.
+  "kanalRepository.senden": async (eingabe, ctx) => {
+    const e = { ...(eingabe || {}) };
+    const a = ctx.akteur || {};
+    return { args: [{ ...e, vonName: a.name || e.vonName, vonRolle: a.drole || e.vonRolle,
+      vonId: a.konto || e.vonId,
+      clientRequestId: e.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : undefined) }], objekt: { vonName: a.name || e.vonName } };
   },
 
   // ④ L'ABSENCE DÉPOSÉE. La porte exige une KENNUNG (abwesenheit/repository.js:98,
@@ -2094,9 +2158,15 @@ export const AUFRUFER = {
     const phrase = beschreibungVon(brut);
     let id = !phrase && typeof brut === "string" && brut.trim() ? brut.trim() : null;
     let aufgeloest = h.aufgeloest || null;
+    // 05.11.2026 : un id résolu dans une AUTRE maison se re-choisit ici, et le
+    // geste qui nomme l'homme libère SA Belegung, pas la dernière de la maison.
+    if (id && !belegungen.some((b) => b.id === id)) id = null;
+    const ma = personVon(e.mitarbeiter ?? e.person ?? e.maId ?? e.wer);
+    const desMa = ma ? belegungen.filter((b) => b.maId === ma.id) : [];
     if (!id) {
       if (!belegungen.length) return { monde: `Unterkunft : « ${h.u.name} » ne porte aucune Belegung à libérer` };
-      const satz = phrase ? satzWaehlen(belegungen, phrase, "belegungId") : belegungen[belegungen.length - 1];
+      if (ma && !phrase && !desMa.length) return { monde: `Unterkunft : « ${h.u.name} » ne loge pas ${ma.name}` };
+      const satz = phrase ? satzWaehlen(belegungen, phrase, "belegungId") : (desMa.length ? desMa[desMa.length - 1] : belegungen[belegungen.length - 1]);
       if (!satz || !satz.id) return { monde: `Unterkunft : aucune Belegung de « ${h.u.name} » ne répond à « ${String(phrase || brut).slice(0, 70)} » (${belegungen.length} en tout)` };
       id = satz.id;
       aufgeloest = [aufgeloest, `la phrase désigne une Belegung parmi les ${belegungen.length} de « ${h.u.name} »`].filter(Boolean).join(" ; ");

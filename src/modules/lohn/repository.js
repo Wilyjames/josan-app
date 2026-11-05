@@ -608,6 +608,15 @@ const _lohnRepositoryRoh = {
       { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen" });
     // La cloche part au MITARBEITER : c'est son salaire qu'on arrête.
     // `id` déterministe — libérer deux fois le même mois ne sonne pas deux fois.
+    // 05.11.2026 — mais une Freigabe APRÈS une reprise est un fait neuf : la
+    // cloche de la reprise et l'ancienne cloche de Freigabe se retirent, sinon
+    // `sende` reconnaissait l'avis identique et l'homme n'apprenait rien.
+    if (alt && alt.status === ZURUECKGENOMMEN) {
+      try {
+        await notificationsRepository.zurueckziehen(`lohn-freigabe-zurueck:${k}`);
+        await notificationsRepository.zurueckziehen(`lohn-freigabe:${k}`);
+      } catch { /* retirer une cloche ne défait pas la Freigabe */ }
+    }
     await freigabeMelde({ an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe",
       prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
       titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`,
