@@ -3137,8 +3137,17 @@ export const AUFRUFER = {
       ablehnen: "abgelehnt", abgelehnt: "abgelehnt" };
     const status = MOT[String(eingabe.entscheidung || eingabe.status || "").toLowerCase()] || null;
     if (!status) return { unspielbar: `Rückgabe : « ${eingabe.entscheidung || eingabe.status} » n'est ni une acceptation ni un refus (material/repository.js:1508)` };
-    return { args: [{ id: r.id, status, wer: ctx.akteur.name, notiz: eingabe.notiz || eingabe.grund || null }],
-      objekt: { id: r.id, status } };
+    // 05.11.2026 — LE RÔLE QUE L'ÉCRAN PASSE. MaterialVerfolgung.jsx:653 appelle
+    //  la porte avec `rolle: drole` ; la garde (materialRechtFehler,
+    //  repository.js:161) lit ce rôle. L'adaptateur le laissait tomber : la
+    //  porte refusait « Nur die Materialverwaltung … » au Material lui-même
+    //  (dix gestes de la course 8), et WRONG ACTOR / LIVE RIGHT REMOVED
+    //  passaient sur un refus que n'importe quel rôle aurait reçu. La session
+    //  (rôle, droits vivants) entre comme pour toute porte à objet ; un rôle
+    //  ou des droits que le geste nomme lui-même l'emportent.
+    const roh = { id: r.id, status, wer: ctx.akteur.name, notiz: eingabe.notiz || eingabe.grund || null };
+    for (const k of ["rolle", "schreibRechte"]) if (Object.prototype.hasOwnProperty.call(eingabe, k)) roh[k] = eingabe[k];
+    return { args: [mitSitzung(roh, ctx)], objekt: { id: r.id, status } };
   },
 
   // ⑧ L'AFFECTATION D'UN COÛT. Le geste nomme la position par sa désignation ;
