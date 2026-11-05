@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T06:55:23.140Z",
+ "erzeugtAm": "2026-11-05T08:10:04.097Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2946,
+  "ancresDansLeCode": 2954,
   "vues": 77,
   "ancresIntrouvables": 260,
   "avecCandidate": 83,
@@ -18904,6 +18904,11 @@
     "zeile": 798
    },
    {
+    "anker": "lohn.buero.geprueft",
+    "datei": "src/modules/lohn/components/BueroTab.jsx",
+    "zeile": 702
+   },
+   {
     "anker": "lohn.buero.konto",
     "datei": "src/modules/lohn/components/BueroTab.jsx",
     "zeile": 1014
@@ -23062,9 +23067,39 @@
     "zeile": 214
    },
    {
+    "anker": "material.ausgabe-buchen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 346
+   },
+   {
     "anker": "material.ausgabe-rueckgabe",
     "datei": "src/modules/material/components/MaterialAusgabeRueckgabe.jsx",
     "zeile": 34
+   },
+   {
+    "anker": "material.ausgabe-starten",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 262
+   },
+   {
+    "anker": "material.ausgabe.baustelle",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 276
+   },
+   {
+    "anker": "material.ausgabe.empfaenger",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "material.ausgabe.menge",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 282
+   },
+   {
+    "anker": "material.draussen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 233
    },
    {
     "anker": "material.journal.liste",
@@ -23135,6 +23170,11 @@
     "anker": "material.qr-neu-ja",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 1768
+   },
+   {
+    "anker": "material.verfolgung-tab-",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+    "zeile": 833
    },
    {
     "anker": "matverfolgung",
@@ -23689,9 +23729,39 @@
     "zeile": 214
    },
    {
+    "anker": "material.ausgabe-buchen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 346
+   },
+   {
     "anker": "material.ausgabe-rueckgabe",
     "datei": "src/modules/material/components/MaterialAusgabeRueckgabe.jsx",
     "zeile": 34
+   },
+   {
+    "anker": "material.ausgabe-starten",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 262
+   },
+   {
+    "anker": "material.ausgabe.baustelle",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 276
+   },
+   {
+    "anker": "material.ausgabe.empfaenger",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "material.ausgabe.menge",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 282
+   },
+   {
+    "anker": "material.draussen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 233
    },
    {
     "anker": "material.journal.liste",
@@ -23762,6 +23832,11 @@
     "anker": "material.qr-neu-ja",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 1768
+   },
+   {
+    "anker": "material.verfolgung-tab-",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+    "zeile": 833
    },
    {
     "anker": "matverfolgung",
@@ -35856,7 +35931,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -36232,7 +36307,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
@@ -37087,7 +37162,7 @@
      "2026-12-06|lohn|erfahrung-dunkel|lohn#v3",
      "2026-12-06|lohn|erfahrung-140|lohn#v3"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -37225,7 +37300,7 @@
      "2026-12-08|material|erfahrung-dunkel|material#v3",
      "2026-12-08|material|erfahrung-140|material#v3"
     ],
-    "ancresDeLaVue": 156,
+    "ancresDeLaVue": 163,
     "candidates": [
      {
       "anker": "chefin-material-admin",
@@ -37284,8 +37359,13 @@
      "2026-12-08|material|erfahrung-dunkel|material#v3",
      "2026-12-08|material|erfahrung-140|material#v3"
     ],
-    "ancresDeLaVue": 92,
+    "ancresDeLaVue": 99,
     "candidates": [
+     {
+      "anker": "material.verfolgung-tab-",
+      "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+      "zeile": 833
+     },
      {
       "anker": "matverfolgung",
       "datei": "src/legacy/App.jsx",
@@ -38068,7 +38148,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -38128,7 +38208,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "lohn-buero-abschluss",
@@ -38181,7 +38261,7 @@
      "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
      "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "lohn.buero.pruefen",
@@ -38244,7 +38324,7 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.anlegen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.anlegen#kontrolle"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "lohn-klaerung-fragen",
@@ -38306,7 +38386,7 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.geklaert#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.geklaert#kontrolle"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "lohn-klaerung-fragen",
@@ -40127,7 +40207,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "bk-summe",
