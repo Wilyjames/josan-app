@@ -1,6 +1,22 @@
 // REFONTE 2026-11 — la feuille de la refonte, posée EN DERNIER (après toutes les feuilles de la maison) :
 // un lot par domaine, chacun dans son fichier. Branchée sur une ligne existante de qualitaet.js (178 lignes tenues).
+// Ordre : coque (side, kopf, szene), puis basis (Bausteine communs), puis un fichier par domaine.
 import { REFONTE_SIDE_CSS } from "./side.js";
 import { REFONTE_KOPF_CSS } from "./kopf.js";
 import { REFONTE_SZENE_CSS } from "./szene.js";
-export const REFONTE_CSS = REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS;
+import { REFONTE_BASIS_CSS } from "./basis.js";
+import { REFONTE_ASSISTENZ_CSS } from "./assistenz.js";
+import { REFONTE_KOORDINATION_CSS } from "./koordination.js";
+import { REFONTE_CONTROLLING_CSS } from "./controlling.js";
+import { REFONTE_DISPO_CSS } from "./dispo.js";
+import { REFONTE_LN_CSS } from "./ln.js";
+import { REFONTE_MATERIAL_CSS } from "./material.js";
+import { REFONTE_KOMMUNIKATION_CSS } from "./kommunikation.js";
+import { REFONTE_LOGISTIK_CSS } from "./logistik.js";
+import { REFONTE_FUHRPARK_CSS } from "./fuhrpark.js";
+import { REFONTE_PERSONAL_CSS } from "./personal.js";
+import { REFONTE_LOHN_CSS } from "./lohn.js";
+import { REFONTE_QM_CSS } from "./qm.js";
+import { REFONTE_VERWALTUNG_CSS } from "./verwaltung.js";
+import { REFONTE_MAAPP_CSS } from "./maapp.js";
+export const REFONTE_CSS = REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS;
