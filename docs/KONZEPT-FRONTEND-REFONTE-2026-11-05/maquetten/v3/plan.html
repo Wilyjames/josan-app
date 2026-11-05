@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josan Cockpit — Wochenplan v3 (gagnant)</title>
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/grund.css">
+<style>
+/* ============================================================
+   ENTWURF « HAUTE COUTURE TYPOGRAPHIQUE » — Wochenplan, bureau clair / sombre, téléphone.
+   Jetons seulement (var(--…) et color-mix). Inter seule ; la face 100–399 ci-dessous pointe sur LA MÊME
+   fonte du kit pour obtenir les chiffres héros en 300 (le kit ne déclare que 400–900).
+   ============================================================ */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 399;font-display:swap;src:url('kit/fonts/inter-latin.woff2') format('woff2')}
+
+/* ---------- communs ---------- */
+.frame{font-variant-numeric:tabular-nums;display:flex}
+.frame.telefon{flex-direction:column}
+.frame button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border-radius:6px;transition:background var(--tr-fix),color var(--tr-fix),opacity var(--tr-fix),border-color var(--tr-fix)}
+.frame button:focus-visible,.frame .fokus{outline:2px solid var(--fokus);outline-offset:2px}
+.raum{flex:1 1 auto}
+.brauen{font-size:var(--fs-xs);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--nacht-gold);line-height:14px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.sz-tx .brauen::before{content:"";width:22px;height:1px;background:var(--nacht-gold);opacity:.7}
+.jj{width:22px;height:22px;border-radius:50%;background:var(--navy-flach);color:var(--nacht-gold);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1;border:1px solid color-mix(in srgb,var(--nacht-gold) 45%,transparent)}
+.badge{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:var(--r-voll);font-size:9.5px;font-weight:700;line-height:16px;text-align:center}
+.badge.rot{background:var(--st-gefahr);color:var(--st-voll-tx)}
+.badge.gold{background:var(--akzent);color:var(--akzent-tinte)}
+
+/* ---------- la barre latérale (die Leiste), 280 px, contenu inchangé ---------- */
+.leiste{width:280px;flex:none;position:relative;display:flex;flex-direction:column;background:var(--shell);color:var(--nacht-elfenbein);padding:10px 14px 8px;z-index:2}
+.l-kopf{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 0 4px 2px;border-bottom:1px solid color-mix(in srgb,var(--nacht-gold) 18%,transparent)}
+.logo{width:76px;height:44px;border-radius:var(--r-s);background:var(--coque-tinte);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo img{width:62px;height:auto;display:block}
+.frame .l-chev{width:28px;height:28px;color:var(--nacht-dunst)}
+.frame .suchen{margin-top:12px;height:36px;width:100%;border-radius:var(--r-s);background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent);border:1px solid color-mix(in srgb,var(--nacht-elfenbein) 10%,transparent);justify-content:flex-start;gap:8px;padding:0 8px 0 12px;color:var(--nacht-dunst);font-size:var(--fs-md)}
+.suchen kbd{margin-left:auto;font:600 10.5px/1 var(--jf);letter-spacing:.04em;border:1px solid color-mix(in srgb,var(--nacht-elfenbein) 18%,transparent);border-radius:5px;padding:3px 5px;display:inline-flex;align-items:center;gap:2px;color:var(--nacht-dunst)}
+.suchen kbd .ic{width:11px;height:11px}
+.l-brauen{font-size:var(--fs-xxs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold);margin:6px 0 1px 10px;line-height:14px;opacity:.9}
+.l-nav{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,black 92%,transparent);mask-image:linear-gradient(180deg,black 92%,transparent)}
+.lz.an{color:var(--nacht-elfenbein)}
+.frame .lz{display:flex;align-items:center;gap:10px;height:27px;width:100%;padding:0 8px 0 10px;border-radius:8px;color:color-mix(in srgb,var(--nacht-elfenbein) 88%,transparent);font-size:var(--fs-md);font-weight:500;position:relative;justify-content:flex-start;text-align:left}
+.lz .ic{color:var(--nacht-dunst)}
+.lz .lt{flex:1;min-width:0}
+.lz:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent)}
+.lz.an{background:color-mix(in srgb,var(--nacht-gold) 12%,transparent);font-weight:600}
+.lz.an::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--nacht-gold)}
+.lz.an .ic{color:var(--nacht-gold)}
+.lz.fav .ic{color:var(--nacht-gold);opacity:.8}
+.zz{min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-voll);font-size:10.5px;font-weight:600;line-height:20px;text-align:center;background:color-mix(in srgb,var(--nacht-elfenbein) 14%,transparent);color:var(--nacht-dunst)}
+.zz.rot{background:var(--bordeaux);color:var(--coque-tinte)}
+.l-linie{border:0;border-top:1px solid color-mix(in srgb,var(--nacht-elfenbein) 10%,transparent);margin:4px 0}
+.l-fuss{margin-top:auto;border-top:1px solid color-mix(in srgb,var(--nacht-elfenbein) 10%,transparent);padding-top:6px}
+.l-f1{display:flex;align-items:center;height:34px;color:var(--nacht-dunst);padding:0 2px}
+.l-f1 button{width:30px;height:28px;color:var(--nacht-dunst)}
+.l-f1 .pz{font-size:var(--fs-sm);font-weight:600;color:var(--nacht-elfenbein);padding:0 6px}
+.frame .l-f2{height:30px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 10px;font-size:var(--fs-md);color:var(--nacht-elfenbein)}
+.l-f2 .ic{color:var(--nacht-dunst)}
+.l-f3{height:30px;display:flex;align-items:center;justify-content:space-between}
+.l-f3 button{height:28px;font-size:11.5px;color:var(--nacht-dunst);padding:0 6px;gap:5px}
+.l-f3 .ic{width:15px;height:15px}
+
+/* ---------- la scène (bureau) ---------- */
+.buehne{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--grund)}
+.kopf{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px 0 24px;background:var(--flaeche);border-bottom:1px solid var(--linie)}
+.brot{display:flex;align-items:center;gap:8px;font-size:var(--fs-md);color:var(--tx-muted);white-space:nowrap}
+.brot b{color:var(--tinte)}
+.brot i{font-style:normal;color:var(--tx-muted)}
+.periode{display:flex;align-items:center;height:32px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);white-space:nowrap}
+.periode button{width:30px;height:30px;color:var(--tx-muted);border-radius:8px}
+.periode span{padding:0 10px;font-size:var(--fs-md);font-weight:600;line-height:30px;border-left:1px solid var(--linie);border-right:1px solid var(--linie);color:var(--tinte)}
+.praesenz{display:flex;align-items:center;padding-left:6px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--navy-flach);color:var(--nacht-elfenbein);font-size:9px;font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;margin-left:-7px;border:2px solid var(--flaeche);position:relative;line-height:1}
+.av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:7px;height:7px;border-radius:50%;background:var(--st-ok);border:1.5px solid var(--flaeche)}
+.pz{margin-left:8px;font-size:var(--fs-sm);color:var(--tx-muted)}
+.frame .kb{width:36px;height:36px;border-radius:var(--r-s);position:relative;color:var(--tx-body)}
+.frame .kb:hover{background:var(--flaeche-tief)}
+.frame .konto{width:34px;height:34px;border-radius:50%;border:1px solid var(--linie-stark);font-size:var(--fs-sm);font-weight:600;color:var(--tinte)}
+
+.inhalt{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 24px 8px}
+.szene{position:relative;overflow:hidden;flex:none;border-radius:var(--r-l);background:var(--navy);border:1px solid var(--szene-rand);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-gold) 22%,transparent),var(--sh-3);padding:26px 32px 24px;color:var(--nacht-elfenbein)}
+.ring{position:absolute;width:304px;height:304px;border-radius:50%;border:1px solid color-mix(in srgb,var(--nacht-gold) 20%,transparent);right:-64px;top:-150px;pointer-events:none}
+.sz-kopf{display:flex;align-items:center;gap:20px;position:relative}
+.sz-ik{width:80px;height:80px;border-radius:18px;border:1px solid color-mix(in srgb,var(--nacht-gold) 36%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 4%,transparent);display:flex;align-items:center;justify-content:center;color:var(--nacht-gold);flex:none}
+.sz-ik .ic{width:34px;height:34px;stroke-width:1.4}
+.sz-tx{flex:1;min-width:0}
+.sz-titel{margin:4px 0 4px;font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:46px;color:var(--nacht-elfenbein)}
+.sz-satz{margin:0;font-size:15px;line-height:20px;color:var(--nacht-dunst);white-space:nowrap}
+.sz-satz span{opacity:.72}
+.sz-zahlen{display:flex;gap:0;align-items:flex-end;padding-right:6px;flex:none}
+.zahl+.zahl{border-left:1px solid color-mix(in srgb,var(--nacht-gold) 22%,transparent);padding-left:26px;margin-left:26px}
+.zahl{text-align:right}
+.zahl b{display:block;font-size:42px;font-weight:300;line-height:44px;letter-spacing:-.01em;color:var(--nacht-elfenbein)}
+.frame .sz-geste{height:40px;padding:0 18px;margin-left:22px;border-radius:var(--r-s);background:var(--nacht-gold);color:var(--akzent-tinte);font-size:var(--fs-md);font-weight:600;flex:none;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 35%,transparent)}
+.frame .sz-geste:hover{background:var(--coque-titel)}
+.zahl span{display:block;font-size:var(--fs-xxs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold);margin-top:2px;line-height:12px;white-space:nowrap}
+.filet{border:0;border-top:1px solid color-mix(in srgb,var(--nacht-gold) 24%,transparent);margin:18px 0 16px}
+.sz-module{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.frame .kachel{display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;padding:12px 14px;border-radius:var(--r-m);border:1px solid color-mix(in srgb,var(--nacht-gold) 18%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 5%,transparent);text-align:left;color:var(--nacht-elfenbein);min-height:68px;white-space:normal}
+.kachel:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 9%,transparent);border-color:color-mix(in srgb,var(--nacht-gold) 40%,transparent)}
+.k-ik{width:36px;height:36px;border-radius:10px;border:1px solid color-mix(in srgb,var(--nacht-gold) 30%,transparent);display:inline-flex;align-items:center;justify-content:center;color:var(--nacht-gold);flex:none;margin-top:1px}
+.k-ik .ic{width:18px;height:18px}
+.k-tx{flex:1;min-width:0}
+.k-t{display:flex;align-items:center;gap:8px;font-size:var(--fs-lg);font-weight:600;line-height:18px;white-space:nowrap}
+.k-z{min-width:20px;height:18px;padding:0 6px;border-radius:var(--r-voll);font-size:10.5px;font-weight:600;line-height:18px;text-align:center;background:var(--nacht-gold);color:var(--akzent-tinte)}
+.k-z.ruhig{background:color-mix(in srgb,var(--nacht-elfenbein) 14%,transparent);color:var(--nacht-dunst)}
+.k-s{display:block;font-size:var(--fs-sm);line-height:15px;color:var(--nacht-dunst);margin-top:3px}
+.kachel.gold{background:var(--nacht-gold);border-color:var(--nacht-gold);color:var(--akzent-tinte)}
+.kachel.gold .k-ik{border-color:color-mix(in srgb,var(--akzent-tinte) 30%,transparent);color:var(--akzent-tinte)}
+.kachel.gold .k-s{color:var(--akzent-tinte);opacity:.78}
+.kachel.gold .k-z{background:var(--akzent-tinte);color:var(--nacht-gold)}
+
+/* ---------- le Wochenplan : Werkzeugleiste, Instrumentenzeile, grille, rail ---------- */
+.werk{flex:1;min-height:0;display:flex;gap:8px;margin-top:8px}
+.plan{flex:1;min-width:0;display:flex;flex-direction:column}
+.wz{height:40px;flex:none;display:flex;align-items:center;gap:2px;margin-left:-7px}
+.sende{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:var(--r-voll);background:var(--st-ok-fl);color:var(--st-ok);font-size:var(--fs-sm);font-weight:600;margin-left:10px;white-space:nowrap}
+.sende .ic{width:13px;height:13px}
+.sende-t{opacity:.5;padding:0 1px}
+.frame .wb-knopf{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--linie-stark);background:var(--flaeche);font-size:var(--fs-sm);font-weight:600;color:var(--tinte);gap:7px;margin-right:6px}
+.wb-knopf .zz{background:var(--st-gefahr-fl);color:var(--st-gefahr);height:18px;line-height:18px;min-width:18px}
+.wb-knopf .ic{width:14px;height:14px;color:var(--tx-muted)}
+.frame .wzk{height:28px;padding:0 6px;font-size:var(--fs-sm);font-weight:500;color:var(--tx-body);border-radius:8px}
+.frame .wzk:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.wzk.gold{background:var(--akzent);color:var(--akzent-tinte);font-weight:600;padding:0 14px;margin-right:6px;box-shadow:var(--sh-1)}
+.wzk.stark{color:var(--tinte);font-weight:600}
+.wz-punkt{width:3px;height:3px;border-radius:50%;background:var(--linie-stark);margin:0;flex:none}
+.iz{height:28px;flex:none;display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);color:var(--tx-muted);border-top:1px solid var(--linie);white-space:nowrap}
+.iz button{height:22px;padding:0 4px;font-size:var(--fs-sm);border-radius:5px}
+.iz-f{font-weight:600;color:var(--st-gefahr)}
+.iz-l{color:var(--tx-body);font-weight:500}
+.iz button:hover{background:var(--flaeche-tief)}
+.iz-sep{width:1px;height:14px;background:var(--linie-stark);margin:0 2px;flex:none}
+.iz-m{display:inline-flex;align-items:center;gap:4px}
+.iz-m .ic{width:13px;height:13px}
+.seg{display:flex;align-items:center;height:32px;border:1px solid var(--linie-stark);border-radius:7px;background:var(--flaeche)}
+.seg button{height:30px;padding:0 10px;font-size:var(--fs-sm);color:var(--tx-muted);font-weight:500;border-radius:0;border-right:1px solid var(--linie)}
+.seg button:first-child{border-radius:6px 0 0 6px}
+.seg button:last-child{border-right:0;border-radius:0 6px 6px 0}
+.seg button.an{color:var(--tinte);font-weight:600;box-shadow:inset 0 -2px 0 var(--akzent)}
+
+.gitter{flex:1;min-height:0;overflow:hidden;border:1px solid var(--linie-stark);border-bottom:0;border-radius:var(--r-m) var(--r-m) 0 0;background:var(--flaeche)}
+.gk,.gz{display:grid;grid-template-columns:236px repeat(7,1fr)}
+.gk{height:48px;border-bottom:1px solid color-mix(in srgb,var(--akzent) 55%,transparent)}
+.frame .unv{height:20px;padding:0 8px;border-radius:var(--r-voll);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--fs-xs);font-weight:600;gap:5px}
+.frame .unv .ic{width:12px;height:12px}
+.frame .mini{width:22px;height:22px;color:var(--tx-muted);border-radius:5px;font-size:var(--fs-xs)}
+.frame .mini:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.gk>div{border-right:1px solid var(--linie);padding:4px 8px 3px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.gk>div:last-child,.gz>div:last-child{border-right:0}
+.gk-b{padding-left:10px!important}
+.gk-b .z1{display:flex;align-items:center;gap:8px}
+.frame .suche{height:24px;flex:1;border:1px solid var(--linie-stark);border-radius:7px;padding:0 5px 0 7px;gap:5px;color:var(--tx-muted);font-size:11.5px;background:var(--flaeche);justify-content:flex-start;font-weight:500}
+.suche .ic{width:13px;height:13px}
+.suche kbd{font:600 9.5px/1 var(--jf);border:1px solid var(--linie-stark);border-radius:4px;padding:2px 4px;margin-left:auto;color:var(--tx-muted)}
+.frame .inhalts{height:24px;font-size:var(--fs-xs);font-weight:600;color:var(--tinte);padding:0 4px}
+.legende{font-size:9.5px;color:var(--tx-muted);letter-spacing:.02em;line-height:12px;margin-top:1px;white-space:nowrap}
+.t1{display:flex;align-items:baseline;gap:5px;font-size:var(--fs-lg);font-weight:600;line-height:18px;color:var(--tinte);white-space:nowrap}
+.t1 span{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
+.t1 i{font-style:normal;margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--akzent-tx)}
+.t2{font-size:var(--fs-xxs);line-height:13px;color:var(--tx-muted);display:flex;gap:4px;margin-top:1px;white-space:nowrap}
+.t2 em{font-style:normal;color:var(--st-gefahr);font-weight:600}
+.heute{background:color-mix(in srgb,var(--akzent) 7%,transparent)}
+.gk>.heute{box-shadow:inset 0 2px 0 var(--akzent)}
+
+.gz{border-bottom:1px solid var(--linie);min-height:91px}
+.gz>div{border-right:1px solid var(--linie);padding:1px;min-width:0}
+.gz.st-gefahr{--lis:var(--st-gefahr)}.gz.st-ok{--lis:var(--st-ok)}.gz.st-warn{--lis:var(--st-warn)}.gz.st-neutral{--lis:var(--st-neutral)}
+.gz-b{padding:6px 8px 6px 10px!important;position:relative;display:flex;flex-direction:column}
+.gz-b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lis)}
+.z-name{font-size:14px;font-weight:600;line-height:16px;color:var(--tinte);white-space:nowrap}
+.z-meta,.z-soll{display:flex;justify-content:space-between;gap:6px;font-size:var(--fs-xs);line-height:13px;color:var(--tx-muted);white-space:nowrap;flex-wrap:wrap}
+.z-meta{margin-top:1px}
+.z-stand{font-weight:600;color:var(--lis)}
+.z-tun{display:flex;gap:8px;margin-top:2px;height:17px;align-items:center}
+.frame .tun{height:17px;font-size:var(--fs-xs);font-weight:500;color:var(--tx-body);padding:0 2px;border-radius:4px}
+.frame .tun:hover{color:var(--tinte);background:var(--flaeche-tief)}
+.frame .tun.plus{color:var(--akzent-tx);font-weight:600}
+.z-ik{display:flex;gap:2px;height:17px;align-items:center;opacity:.55;transition:opacity var(--tr)}
+.z-ik button{width:20px;height:17px;color:var(--tx-body);border-radius:4px}
+.z-ik button:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.gz.hov{background:color-mix(in srgb,var(--flaeche-tief) 55%,transparent)}
+.gz.hov .z-ik,.gz:hover .z-ik{opacity:1}
+.gz-t{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+.leer{align-items:center;justify-content:center}
+.frame .leer-plus{width:26px;height:26px;border-radius:7px;color:var(--akzent-tx);border:1px dashed color-mix(in srgb,var(--akzent) 55%,transparent);opacity:0;transition:opacity var(--tr)}
+.gz.hov .leer-plus,.gz:hover .leer-plus,.leer-plus:focus-visible{opacity:1}
+
+/* le Kasten : carte à liseré, pas à ombre */
+.kasten{position:relative;border:1px solid var(--linie-stark);border-left:3px solid var(--lis);border-radius:7px;background:var(--flaeche);padding:4px 3px 4px 5px;font-size:11.5px;line-height:14px;color:var(--tinte);cursor:pointer;text-align:left}
+.kasten.z-ok{--lis:var(--st-ok)}.kasten.z-warn{--lis:var(--st-warn)}.kasten.z-gefahr{--lis:var(--st-gefahr)}.kasten.z-storno{--lis:var(--st-neutral)}
+.ka-z{display:flex;align-items:center;justify-content:space-between;height:14px;font-size:var(--fs-sm);line-height:14px}
+.ka-z b{letter-spacing:-.01em;white-space:nowrap}
+.spur{width:15px;height:15px;border-radius:4px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
+.spur-F{background:var(--navy-flach);color:var(--nacht-gold)}
+.spur-S{background:var(--nacht-elfenbein);color:var(--navy-flach);border:1px solid color-mix(in srgb,var(--navy-flach) 30%,transparent)}
+.spur-N{background:var(--navy-flach);color:var(--nacht-elfenbein)}
+.ka-p{margin-top:1px}
+.ka-p:first-of-type{margin-top:2px}
+.rolle{display:flex;align-items:center;gap:3px;font-size:9px;font-weight:600;letter-spacing:.08em;line-height:9px;color:var(--tx-muted)}
+.rolle i{font-style:normal;color:var(--st-gefahr);letter-spacing:0;font-size:10px;line-height:9px}
+.name{display:block;font-weight:500;line-height:14px;white-space:normal;overflow-wrap:normal}
+.name.offen{color:var(--st-gefahr);font-weight:600}
+.ka-k{display:flex;justify-content:space-between;align-items:center;margin-top:2px;height:12px}
+.kf{display:flex;gap:4px;align-items:center;height:12px}
+.kf i{width:6px;height:6px;border-radius:50%;background:var(--linie-stark);display:block}
+.kf i.an{background:var(--st-ok)}
+.nm{font-size:var(--fs-xxs);font-weight:600;color:var(--tx-muted);line-height:12px}
+.z-gefahr .nm{color:var(--st-gefahr)}
+.z-ok .nm{color:var(--st-ok)}
+.z-storno{opacity:.7}
+
+/* la Werkbank nommée : treize analyses avec leur nom, Josan dernier */
+.wb{width:300px;flex:none;display:flex;flex-direction:column;border:1px solid var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);overflow:hidden}
+.wb-k{height:40px;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;border-bottom:1px solid var(--linie)}
+.wb-s{font-size:var(--fs-xs);color:var(--tx-muted);flex:1}
+.wb-l0{flex:1;display:flex;flex-direction:column}
+.frame .wb-z{height:36px;width:100%;justify-content:flex-start;gap:9px;padding:0 10px 0 12px;border-bottom:1px solid var(--linie-weich);font-size:var(--fs-md);color:var(--tinte);border-radius:0;position:relative}
+.wb-z .ic{color:var(--tx-muted)}
+.wb-z .wb-n{flex:1;text-align:left;font-weight:500}
+.wb-z .num{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
+.wb-z.gefahr .num{color:var(--st-gefahr)}
+.wb-z.warn .num{color:var(--st-warn)}
+.wb-z.offen{background:var(--akzent-weich);color:var(--akzent-tx)}
+.wb-z.offen::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--akzent)}
+.wb-z .chev{width:13px;height:13px}
+.wb-leib{padding:8px 12px 12px;border-bottom:1px solid var(--linie-weich);background:color-mix(in srgb,var(--akzent-weich) 50%,transparent)}
+.wb-l{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm);color:var(--tx-body);line-height:18px;padding:3px 0}
+.wb-l b{color:var(--tinte)}
+.wb-p{margin-left:auto;height:18px;padding:0 7px;border-radius:var(--r-voll);font-size:var(--fs-xxs);font-weight:700;line-height:18px}
+.wb-p.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wb-p.warn{background:var(--st-warn-fl);color:var(--st-warn)}
+.eng .t1 i{display:none}
+.eng .ka-z b{font-size:11px;letter-spacing:-.02em}
+.eng .kasten{padding:4px 2px 4px 4px}
+.eng .t2{letter-spacing:-.01em}
+.wb-k .wb-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame .wb-vorschlag{margin-top:8px;height:32px;padding:0 14px;border-radius:var(--r-s);background:var(--navy-flach);color:var(--nacht-elfenbein);font-size:var(--fs-sm);font-weight:600}
+/* (ancien rail, non utilisé) */
+.rail{width:64px;flex:none;display:flex;flex-direction:column;border:1px solid var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);overflow:hidden}
+.frame .rail-k{height:36px;flex:none;width:100%;border-bottom:1px solid var(--linie);color:var(--tx-muted);border-radius:0}
+.frame .rail-k:hover{background:var(--flaeche-tief)}
+.rail-l{flex:1;display:flex;flex-direction:column}
+.frame .rail-z{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 7px 0 6px;width:100%;color:var(--tx-body);font-size:10.5px;font-weight:600;position:relative;border-radius:0;gap:3px}
+.rail-z .ic{color:var(--tx-muted);width:15px;height:15px}
+.frame .rail-z:hover{background:var(--flaeche-tief)}
+.rail-z.offen{background:var(--akzent-weich);color:var(--akzent-tx)}
+.rail-z.offen .ic{color:var(--akzent-tx)}
+.rail-z.offen::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--akzent)}
+.rail-z.gefahr .num{color:var(--st-gefahr)}
+.rail-z.warn .num{color:var(--st-warn)}
+.rail-z.ruhig .num{color:var(--tx-muted);font-weight:500}
+.rail-z .jj{width:20px;height:20px;font-size:10px}
+
+/* la bande Josan : toujours dernière */
+.josan{flex:none;height:44px;margin-top:8px;display:flex;align-items:center;gap:10px;padding:0 14px 0 12px;border:1px solid var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);font-size:var(--fs-md);color:var(--tx-body);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--akzent) 35%,transparent);white-space:nowrap}
+.josan b{color:var(--tinte)}
+.josan .j-z{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
+.josan .ic{color:var(--tx-muted)}
+
+/* ---------- sombre : dessiné, pas inversé ---------- */
+.frame[data-theme=dark] .szene{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-gold) 30%,transparent),0 0 0 1px color-mix(in srgb,var(--nacht-elfenbein) 5%,transparent),var(--sh-3)}
+.frame[data-theme=dark] .kasten{background:var(--flaeche-hoch);border-color:var(--linie-stark)}
+.frame[data-theme=dark] .heute{background:color-mix(in srgb,var(--akzent) 9%,transparent)}
+.frame[data-theme=dark] .wzk.gold{box-shadow:none}
+.frame[data-theme=dark] .gz.hov{background:color-mix(in srgb,var(--flaeche-hoch) 70%,transparent)}
+.frame[data-theme=dark] .av{border-color:var(--flaeche);background:var(--flaeche-hoch);box-shadow:0 0 0 1px var(--linie-stark)}
+.frame[data-theme=dark] .sz-geste{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 35%,transparent)}
+.frame[data-theme=dark] .spur-S{border-color:transparent}
+
+/* ---------- téléphone 390 × 844 ---------- */
+.tkopf{height:56px;flex:none;display:flex;align-items:center;gap:2px;padding:0 6px 0 2px;background:var(--flaeche);border-bottom:1px solid var(--linie)}
+.frame .tk-zurueck{width:44px;height:44px;color:var(--tx-muted)}
+.tk-tx{display:flex;align-items:baseline;gap:7px;line-height:1.1;min-width:0}
+.tk-tx span{font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap}
+.tk-tx b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--tinte);white-space:nowrap}
+.frame .tk-b{width:44px;height:44px;position:relative;color:var(--tx-body)}
+.tk-b .badge{top:4px;right:4px}
+.frame .tk-konto{width:44px;height:44px}
+.tk-konto span{width:34px;height:34px;border-radius:50%;border:1px solid var(--linie-stark);display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-sm);font-weight:600;color:var(--tinte)}
+.thaupt{flex:1;min-height:0;overflow:hidden;position:relative;display:block;background:var(--grund)}
+.tszene{margin:8px 10px 0;flex:none;border-radius:var(--r-l);background:var(--navy);border:1px solid var(--szene-rand);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-gold) 22%,transparent),var(--sh-2);padding:14px;color:var(--nacht-elfenbein);position:relative;overflow:hidden}
+.tszene .ring{width:220px;height:220px;right:-90px;top:-120px}
+.ts-kopf{display:flex;align-items:center;gap:8px;position:relative}
+.ts-ik{width:36px;height:36px;border-radius:10px;border:1px solid color-mix(in srgb,var(--nacht-gold) 36%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 4%,transparent);display:flex;align-items:center;justify-content:center;color:var(--nacht-gold);flex:none}
+.ts-ik .ic{width:19px;height:19px}
+.ts-tx{flex:1;min-width:0}
+.ts-tx .brauen{font-size:9px;letter-spacing:.12em;line-height:11px;white-space:nowrap}
+.ts-titel{margin:1px 0 0;font-size:23px;font-weight:700;letter-spacing:-.025em;line-height:26px;white-space:nowrap}
+.ts-periode{display:flex;align-items:center;height:46px;border:1px solid color-mix(in srgb,var(--nacht-elfenbein) 16%,transparent);border-radius:12px;background:color-mix(in srgb,var(--nacht-elfenbein) 5%,transparent);flex:none}
+.ts-periode button{width:44px;height:44px;color:var(--nacht-dunst);border-radius:10px}
+.ts-periode span{font-size:var(--fs-sm);font-weight:600;min-width:40px;text-align:center;color:var(--nacht-elfenbein);white-space:nowrap}
+.ts-zahlen{display:flex;gap:10px;align-items:baseline;margin-top:8px;white-space:nowrap}
+.ts-zahl b{font-size:20px;font-weight:300;line-height:24px;letter-spacing:-.01em;color:var(--nacht-elfenbein)}
+.ts-zahl span{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--nacht-gold);margin-left:4px}
+.ts-module{display:flex;gap:6px;overflow:hidden;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,black 84%,transparent);mask-image:linear-gradient(90deg,black 84%,transparent)}
+.frame .ts-k{height:44px;padding:0 12px 0 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--nacht-gold) 20%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent);color:var(--nacht-elfenbein);font-size:var(--fs-sm);font-weight:600;flex:none;gap:7px}
+.ts-k .k-ik{width:24px;height:24px;margin:0;border-radius:7px}
+.ts-k .k-ik .ic{width:14px;height:14px}
+.ts-k.gold{background:var(--nacht-gold);color:var(--akzent-tinte);border-color:var(--nacht-gold)}
+.ts-k.gold .k-ik{border-color:color-mix(in srgb,var(--akzent-tinte) 30%,transparent);color:var(--akzent-tinte)}
+.ts-k .k-z{height:18px;line-height:18px}
+.ts-k.gold .k-z{background:var(--akzent-tinte);color:var(--nacht-gold)}
+.twz{display:flex;gap:6px;padding:8px 10px 0;overflow:hidden;flex:none;align-items:center;-webkit-mask-image:linear-gradient(90deg,black 91%,transparent);mask-image:linear-gradient(90deg,black 91%,transparent)}
+.twz button{height:44px;padding:0 13px;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);font-size:var(--fs-md);font-weight:500;color:var(--tx-body);flex:none}
+.twz .gold{background:var(--akzent);color:var(--akzent-tinte);border-color:var(--akzent);font-weight:600}
+.twz .gefahr{color:var(--st-gefahr);font-weight:600}
+.twz .tseg{display:flex;align-items:center;height:46px;border:1px solid var(--linie-stark);border-radius:12px;background:var(--flaeche);flex:none}
+.twz .tseg button{height:44px;border:0;border-radius:11px;background:none;border-right:1px solid var(--linie)}
+.twz .tseg button:last-child{border-right:0}
+.twz .tseg button.an{color:var(--tinte);font-weight:600;box-shadow:inset 0 -2px 0 var(--akzent)}
+.twz .tstat{font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;padding:0 8px;display:inline-flex;align-items:center;gap:4px;flex:none}
+.ttage{display:flex;justify-content:space-between;padding:8px 10px 6px;flex:none;border-bottom:1px solid color-mix(in srgb,var(--akzent) 50%,transparent);background:var(--grund)}
+.frame .tt{width:46px;height:44px;border-radius:10px;flex-direction:column;gap:0;line-height:1;border:1px solid transparent;padding:0}
+.tt span{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
+.tt b{font-size:14px;font-weight:600;color:var(--tinte);margin-top:2px}
+.tt i{width:4px;height:4px;border-radius:50%;background:var(--linie-stark);display:block;margin-top:3px}
+.tt i.rot{background:var(--st-gefahr)}
+.tt.an{background:var(--akzent-weich);border-color:color-mix(in srgb,var(--akzent) 50%,transparent)}
+.tt.an span{color:var(--akzent-tx)}
+.tgitter{overflow:hidden;position:relative;background:var(--flaeche);max-height:300px}
+.tgk,.tgz{display:grid;grid-template-columns:100px repeat(7,116px);width:912px}
+.tgk{height:32px;border-bottom:1px solid var(--linie-stark);background:var(--flaeche-tief)}
+.tgk>div{border-right:1px solid var(--linie);padding:0 8px;display:flex;align-items:center;gap:5px;font-size:var(--fs-sm);font-weight:600;color:var(--tinte);white-space:nowrap}
+.tgk>div span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);font-weight:600}
+.tgk>div i{font-style:normal;margin-left:auto;font-size:var(--fs-xxs);font-weight:500;color:var(--tx-muted)}
+.tgk>div i em{font-style:normal;color:var(--st-gefahr);font-weight:600}
+.tgk .tg-k0{position:sticky;left:0;background:var(--flaeche-tief);z-index:1}
+.tgk .tg-k0 span{font-size:10px}
+.tgz{border-bottom:1px solid var(--linie);min-height:95px}
+.tgz>div,.tgz>button{border-right:1px solid var(--linie);padding:3px 1px;min-width:0}
+.tgz.st-gefahr{--lis:var(--st-gefahr)}.tgz.st-ok{--lis:var(--st-ok)}.tgz.st-warn{--lis:var(--st-warn)}.tgz.st-neutral{--lis:var(--st-neutral)}
+.frame .tg-b{padding:7px 6px 6px 9px;text-align:left;align-items:flex-start;flex-direction:column;justify-content:flex-start;background:var(--flaeche);gap:1px;display:flex;white-space:normal;position:sticky;left:0;z-index:1;border-radius:0}
+.tg-b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lis)}
+.tg-name{font-size:12.5px;font-weight:600;line-height:15px;color:var(--tinte)}
+.tg-anr{font-size:var(--fs-xxs);color:var(--tx-muted);line-height:13px}
+.tg-stand{font-size:var(--fs-xxs);font-weight:600;line-height:13px;color:var(--lis)}
+.tg-b .ic{position:absolute;right:3px;bottom:3px;width:14px;height:14px;color:var(--tx-muted)}
+.tg-t{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+.tg-t .kasten{width:100%}
+.frame .tleer{background:none;border-radius:0;width:100%}
+.tanalysen{padding:14px 10px 0;flex:none}
+.ta-k{display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 2px}
+.ta-k .brauen{color:var(--akzent-tx);font-size:var(--fs-xxs);letter-spacing:.14em}
+.ta-k span:last-child{font-size:var(--fs-xs);color:var(--tx-muted)}
+.ta-l{border:1px solid var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);overflow:hidden;margin-top:4px}
+.frame .ta-z{height:44px;width:100%;justify-content:flex-start;gap:10px;padding:0 10px 0 12px;border-bottom:1px solid var(--linie);font-size:var(--fs-md);color:var(--tinte);border-radius:0}
+.frame .ta-z:last-child{border-bottom:0}
+.ta-z .ic{color:var(--tx-muted)}
+.ta-z .num{margin-left:auto;font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
+.ta-z.gefahr .num{color:var(--st-gefahr)}
+.ta-z.warn .num{color:var(--st-warn)}
+.ta-z .chev{color:var(--tx-muted);width:15px;height:15px}
+.thaupt .josan{margin:12px 10px 12px}
+.daumen{flex:none;height:76px;padding:4px 4px 20px;display:flex;background:var(--flaeche);border-top:1px solid var(--linie)}
+.frame .dz{flex:1;height:52px;flex-direction:column;gap:3px;font-size:10.5px;font-weight:600;color:var(--tx-muted);position:relative;border-radius:10px}
+.dz.an{color:var(--akzent-tx)}
+.dz .badge{top:0;right:14px}
+.frame .tj{position:absolute;right:16px;bottom:88px;width:48px;height:48px;border-radius:50%;background:var(--navy-flach);color:var(--nacht-gold);font-size:16px;font-weight:800;box-shadow:var(--sh-2);border:1px solid color-mix(in srgb,var(--nacht-gold) 40%,transparent);z-index:5}
+.tj .badge{top:-4px;right:-4px;background:var(--nacht-gold);color:var(--akzent-tinte)}
+</style>
+</head>
+<body>
+<script src="kit/icons.js"></script>
+<script src="kit/ressorts.js"></script>
+<script src="kit/daten.js"></script>
+<script>
+/* Icône manquante dans le kit (même style, trait 1,7, 24 × 24) : la touche Befehl pour « ⌘K » (le symbole texte serait compté comme emoji). */
+I.cmd = '<path d="M9 9h6v6H9z"/><path d="M9 9V6.5a2.5 2.5 0 1 0-2.5 2.5H9zm6 0V6.5A2.5 2.5 0 1 1 17.5 9H15zm0 6v2.5a2.5 2.5 0 1 0 2.5-2.5H15zm-6 0v2.5A2.5 2.5 0 1 1 6.5 15H9z"/>';
+
+const SPUR = { F: 'Früh', S: 'Spät', N: 'Nacht' };
+const ROT = new Set(['disposition', 'kommunikation']); // compteurs rouges = danger réel (image validée)
+const DATUM = Object.fromEntries(KW.tage.map(([t, d]) => [t, d]));
+
+/* ---------- la barre latérale ---------- */
+function leiste() {
+  const favs = ['KW 45 · Rheinbrücke Köln', 'Lohn-Monat · November'].map((f) => `<button class="lz fav" title="${f}">${ic('star')}<span class="lt">${f}</span></button>`).join('');
+  const GRUPPEN = [[null, ['assistenz']], ['Einsatz', ['disposition', 'kommunikation', 'ln', 'material', 'kraftstoff']], ['Unterwegs', ['fuhrpark', 'unterkunft', 'fahrgemeinschaft']], ['Menschen & Geld', ['personal', 'lohn']], ['Steuerung', ['projekt', 'controlling', 'koordination', 'qm']], ['Archiv & System', ['protokoll', 'system']]];
+  const eintrag = (r) => `<button class="lz${r.id === 'disposition' ? ' an' : ''}" title="${r.t}">${ic(r.ik)}<span class="lt">${r.t}</span>${r.z ? `<span class="zz${ROT.has(r.id) ? ' rot' : ''}">${r.z}</span>` : ''}</button>`;
+  const ressorts = GRUPPEN.map(([b, ids]) => (b ? `<div class="l-brauen">${b}</div>` : '') + ids.map((id) => eintrag(RESSORTS.find((r) => r.id === id))).join('')).join('');
+  return `<nav class="leiste">
+    <div class="l-kopf"><div class="logo"><img src="kit/logo.png" alt="Josan Bahnbetrieb"></div><button class="l-chev" title="Leiste einklappen">${ic('chevL')}</button></div>
+    <button class="suchen" title="Suchen">${ic('search', 'ic k')}<span>Suchen …</span><kbd>${ic('cmd', 'ic')}K</kbd></button>
+    <div class="l-brauen">Favoriten</div>${favs}
+    <div class="l-nav">${ressorts}
+    <hr class="l-linie"><button class="lz" title="Mein Konto">${ic('person')}<span class="lt">Mein Konto</span></button><button class="lz" title="Tutorial">${ic('help')}<span class="lt">Tutorial</span></button></div>
+    <div class="l-fuss">
+      <div class="l-f1"><button title="Dunkel">${ic('moon')}</button><button title="Kleiner">${ic('minus')}</button><span class="pz">100 %</span><button title="Größer">${ic('plus')}</button><button title="Schlüssel">${ic('key')}</button></div>
+      <button class="l-f2" title="Ansicht wechseln"><span>Standard</span>${ic('chevD', 'ic k')}</button>
+      <div class="l-f3"><button title="Profil wechseln">${ic('swap', 'ic k')}Profil wechseln</button><button title="Abmelden">${ic('out', 'ic k')}Abmelden</button></div>
+    </div>
+  </nav>`;
+}
+
+/* ---------- la Kopfleiste ---------- */
+function kopfleiste() {
+  return `<header class="kopf">
+    <nav class="brot"><span>Disposition</span><i>›</i><b>Wochenplan</b></nav>
+    <div class="periode"><button title="Vorige Woche">${ic('chevL', 'ic k')}</button><span>KW ${KW.nr} · ${KW.von}–${KW.bis}</span><button title="Nächste Woche">${ic('chevR', 'ic k')}</button></div>
+    <div class="seg" title="Ansicht"><button class="an">Woche</button><button>Tag</button></div><div class="seg" title="Dichte"><button>Übersicht</button><button class="an">Normal</button><button>Detail</button></div>
+    <span class="raum"></span>
+    <button class="wb-knopf" title="Werkbank öffnen · 13 Analysen · 4 Hinweise">${ic('layers', 'ic k')}Werkbank<span class="zz">4</span></button>
+    <div class="praesenz"><span class="av">AN</span><span class="av">TH</span><span class="av">MF</span><span class="pz">3</span></div>
+    <button class="kb" title="Mitteilungen">${ic('bell')}<span class="badge rot">8</span></button>
+    <button class="kb" title="Hilfe">${ic('help')}<span class="badge gold">2</span></button>
+    <button class="konto" title="Konto · Wilfrid">W</button>
+  </header>`;
+}
+
+/* ---------- la scène pleine (lecture « module ») ---------- */
+function szene() {
+  const module = RESSORT_DISPO.module.map(([id, t, s, z, art]) => `<button class="kachel${id === 'plan' ? ' gold' : ''}" title="${t}">
+      <span class="k-ik">${ic(RESSORTS.find((r) => r.id === 'disposition').m.find((m) => m[0] === id)[2], 'ic')}</span>
+      <span class="k-tx"><span class="k-t">${t}${z ? `<span class="k-z${art === 'ruhig' ? ' ruhig' : ''}">${z}</span>` : ''}</span><span class="k-s">${s}</span></span></button>`).join('');
+  return `<section class="szene">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="sz-kopf">
+      <div class="sz-ik">${ic('plan', 'ic')}</div>
+      <div class="sz-tx">
+        <div class="brauen">Disposition · Ressort · 7 Module</div>
+        <h1 class="sz-titel">Wochenplan</h1>
+        <p class="sz-satz">Die Woche planen: Baustellen, Teams, Schichten.</p>
+      </div>
+      <div class="sz-zahlen">
+        <div class="zahl"><b>${WOCHE.baustellen}</b><span>Baustellen KW ${KW.nr}</span></div>
+        <div class="zahl"><b>${WOCHE.schichten}</b><span>Schichten · ${WOCHE.stunden}</span></div>
+        <div class="zahl"><b>${WOCHE.bestaetigt}</b><span>bestätigt</span></div>
+      </div>
+      <button class="sz-geste" title="+ Baustelle">+ Baustelle</button>
+    </div>
+    <hr class="filet">
+    <nav class="sz-module">${module}</nav>
+  </section>`;
+}
+
+/* ---------- le Kasten (commun bureau / téléphone) ---------- */
+function kasten(b, tag, k) {
+  const z = k.zustand;
+  const leute = k.leute.map(([f, n, fehlt]) => `<div class="ka-p"><span class="rolle">${f}${k.konflikt && !fehlt ? `<i title="${k.konflikt}">⚠</i>` : ''}</span><span class="name${fehlt ? ' offen' : ''}">${n}</span></div>`).join('');
+  const kf = ['LN', 'RE', 'LO'].map((w, i) => `<i${k.kf[i] ? ' class="an"' : ''} title="${w}${k.kf[i] ? ' ✓' : ' – offen'}"></i>`).join('');
+  const titel = `${b.name} · ${tag} ${DATUM[tag]}.11. · ${k.zeit} · ${SPUR[k.sp]}${k.nacht ? ' · ' + k.nacht : ''} · ${k.n} bestätigt${k.fehlt ? ` · ${k.fehlt} fehlt` : ''}${z === 'storno' ? ' · storniert' : ''}${k.mat ? ' · ' + k.mat : ''}`;
+  return `<article class="kasten z-${z}" data-emoji-erlaubt role="button" tabindex="0" title="${titel}">
+    <div class="ka-z"><b>${k.zeit}</b><span class="spur spur-${k.sp}" title="${SPUR[k.sp]}">${k.sp}</span></div>${leute}
+    <div class="ka-k"><span class="kf">${kf}</span><span class="nm">${k.n}</span></div></article>`;
+}
+
+/* ---------- la grille du bureau ---------- */
+function tageKopf() {
+  const tage = KW.tage.map(([t, d], i) => { const [s, p, u] = KW.belegung[i]; return `<div class="gk-t${i === KW.heuteIdx ? ' heute' : ''}"><div class="t1"><b>${d}</b><span>${t}</span>${i === KW.heuteIdx ? '<i>heute</i>' : ''}</div><div class="t2"><span>${s}</span><span>·</span><span>${p}</span><span>·</span><em>${u}</em></div></div>`; }).join('');
+  return `<div class="gk"><div class="gk-b"><div class="z1"><button class="suche" title="Baustelle, Name, A-Nr. suchen">${ic('search', 'ic k')}<span>Suchen</span><kbd>/</kbd></button><button class="inhalts" title="Baustellen: Sprung zur Zeile">Baustellen ▾</button><button class="mini" title="Zum Anfang">↑</button><button class="mini" title="Zum Ende">↓</button></div><div class="z1" style="margin-top:3px"><button class="unv" title="Nur unvollständige Schichten zeigen">${ic('alert', 'ic k')}${WOCHE.unvollstaendig} unvollständig</button><button class="mini" style="width:auto;padding:0 5px" title="Zur nächsten unvollständigen Schicht">Nächste ↓</button></div></div>${tage}</div>`;
+}
+function zeile(b, i) {
+  const zellen = KW.tage.map(([t], j) => {
+    const ks = b.kaesten[t] || [];
+    const heute = j === KW.heuteIdx ? ' heute' : '';
+    if (!ks.length) return `<div class="gz-t leer${heute}"><button class="leer-plus" title="+ Schicht · ${t} ${DATUM[t]}.11.">${ic('plus', 'ic k')}</button></div>`;
+    return `<div class="gz-t${heute}">${ks.map((k) => kasten(b, t, k)).join('')}</div>`;
+  }).join('');
+  const tun = ZEILE_TUN.haeufig.map((w) => `<button class="tun${w === '+ Schicht' ? ' plus' : ''}" title="${w === '24 h' ? 'Rund um die Uhr' : w}">${w}</button>`).join('');
+  const ik = ZEILE_TUN.selten.map(([n, w]) => `<button title="${w}">${ic(n, 'ic k')}</button>`).join('');
+  return `<div class="gz st-${b.stand[0]}${i === 2 ? ' hov' : ''}"><div class="gz-b"><div class="z-name">${b.name}</div><div class="z-meta"><span>${b.kunde} · ${b.anr}</span><span>${b.tage}</span></div><div class="z-soll"><span>Soll ${b.soll}</span><span class="z-stand">${b.stand[1]}</span></div><div class="z-tun">${tun}</div><div class="z-ik">${ik}</div></div>${zellen}</div>`;
+}
+function werkzeuge() {
+  const w = WERKZEUGE.map((t) => `<button class="wzk" title="${t}">${t}</button>`).join('<span class="wz-punkt"></span>');
+  return `<div class="wz">${w}<span class="wz-punkt"></span><button class="wzk stark fokus" title="Plan an alle senden">${ic('send', 'ic k')}Plan an alle senden</button><span class="sende" title="${WOCHE.gesendet} gesendet · ${WOCHE.bestaetigtGesendet} bestätigt · ${WOCHE.stundenGesendet}">${ic('send', 'ic k')}${WOCHE.gesendet}<span class="sende-t">·</span>${ic('check', 'ic k')}${WOCHE.bestaetigtGesendet}<span class="sende-t">·</span>${WOCHE.stundenGesendet}</span><span class="raum"></span></div>`;
+}
+function instrumente() {
+  return `<div class="iz">
+    <button class="iz-f" title="Nur unvollständige Schichten zeigen">${WOCHE.unvollstaendig} Schichten unvollständig</button>
+    <button class="iz-l" title="Zur nächsten unvollständigen Schicht">Nächste ↓</button><button class="iz-l" title="Zum Anfang">↑ Anfang</button><button class="iz-l" title="Zum Ende">↓ Ende</button>
+    <span class="iz-sep"></span>
+    <span class="iz-m">${ic('send', 'ic k')}${WOCHE.gesendet} gesendet</span><span class="iz-m">${ic('check', 'ic k')}${WOCHE.bestaetigtGesendet} bestätigt</span><span class="iz-m">${WOCHE.stundenGesendet}</span>
+    <span class="raum"></span>
+    <div class="seg" title="Dichte"><button>Übersicht</button><button class="an">Normal</button><button>Detail</button></div>
+    <div class="seg" title="Ansicht"><button class="an">Woche</button><button>Tag</button></div>
+  </div>`;
+}
+function werkbank() {
+  const z = WERKBANK.map(([n, i, w, s]) => `<button class="wb-z${s ? ' ' + s : ''}${n === 'Planungsassistent' ? ' offen' : ''}" title="${n}">${i === 'J' ? '<span class="jj">J</span>' : ic(i, 'ic k')}<span class="wb-n">${n}</span><span class="num">${w == null ? '' : w === 'nicht gemessen' ? 'nicht gemessen' : w}</span>${n === 'Planungsassistent' ? '' : ic('chevR', 'ic k chev')}</button>${n === 'Planungsassistent' ? `<div class="wb-leib"><div class="wb-l"><b>Mo 02.11</b> · 1 Konflikt<span class="wb-p gefahr">BÜP</span></div><div class="wb-l"><b>Sa 07.11</b> · 2 Posten offen<span class="wb-p warn">SA · SI</span></div><div class="wb-l">Milan Alder ist frei geworden (Homburg storniert)</div><button class="wb-vorschlag" title="Woche vorschlagen">Woche vorschlagen</button></div>` : ''}`).join('');
+  return `<aside class="wb"><div class="wb-k"><span class="brauen" style="color:var(--akzent-tx)">Werkbank</span><span class="wb-s">13 Analysen · eine offen</span><button class="mini" title="Werkbank schließen">${ic('chevR', 'ic k')}</button></div><div class="wb-l0">${z}</div></aside>`;
+}
+function rail() {
+  const z = WERKBANK.map(([n, i, w, s]) => `<button class="rail-z${s ? ' ' + s : ''}${n === 'Planungsassistent' ? ' offen' : ''}" title="${n}${w ? ' · ' + w : ''}">${i === 'J' ? '<span class="jj">J</span>' : ic(i, 'ic k')}<span class="num">${w == null ? '' : w === 'nicht gemessen' ? '—' : w}</span></button>`).join('');
+  return `<aside class="rail"><button class="rail-k" title="Werkbank ausklappen · 13 Analysen">${ic('chevL', 'ic k')}</button><div class="rail-l">${z}</div></aside>`;
+}
+function josan(text, zahl) {
+  return `<footer class="josan"><span class="jj">J</span><b>Josan denkt mit</b><span>· ${text}</span><span class="raum"></span><span class="j-z">${zahl}</span>${ic('chevR', 'ic k')}</footer>`;
+}
+function bureau(id, dunkel, mitWerkbank = false) {
+  return `<h2 class="lab">${id}</h2><div class="frame bureau" id="${id}"${dunkel ? ' data-theme="dark"' : ''}>${leiste()}<div class="buehne">${kopfleiste()}<div class="inhalt">${szene()}
+    <div class="werk"><div class="plan${mitWerkbank ? ' eng' : ''}">${werkzeuge()}<div class="gitter" data-scroll>${tageKopf()}${BAUSTELLEN.map(zeile).join('')}</div></div>${mitWerkbank ? werkbank() : ''}</div>
+    ${josan(RESSORT_DISPO.josan[0], RESSORT_DISPO.josan[1])}</div></div></div>`;
+}
+
+/* ---------- le téléphone ---------- */
+function telefon(id) {
+  const module = RESSORT_DISPO.module.map(([mid, t, s, z, art]) => `<button class="ts-k${mid === 'plan' ? ' gold' : ''}" title="${t}"><span class="k-ik">${ic(RESSORTS.find((r) => r.id === 'disposition').m.find((m) => m[0] === mid)[2], 'ic')}</span>${t}${z ? `<span class="k-z${art === 'ruhig' ? ' ruhig' : ''}">${z}</span>` : ''}</button>`).join('');
+  const szeneT = `<section class="tszene"><div class="ring" aria-hidden="true"></div>
+    <div class="ts-kopf"><div class="ts-ik">${ic('plan', 'ic')}</div><div class="ts-tx"><div class="brauen">Disposition · 7 Module</div><h1 class="ts-titel">Wochenplan</h1></div>
+      <div class="ts-periode"><button title="Vorige Woche">${ic('chevL', 'ic k')}</button><span>KW ${KW.nr}</span><button title="Nächste Woche">${ic('chevR', 'ic k')}</button></div></div>
+    <div class="ts-zahlen"><div class="ts-zahl"><b>${WOCHE.baustellen}</b><span>Baustellen</span></div><div class="ts-zahl"><b>${WOCHE.schichten}</b><span>Schichten</span></div><div class="ts-zahl"><b>${WOCHE.bestaetigt}</b><span>bestätigt</span></div></div>
+    <div class="ts-module" data-scroll>${module}</div></section>`;
+  const wzT = `<div class="twz" data-scroll>
+    <button class="gold" title="+ Baustelle">+ Baustelle</button>
+    <button title="Baustelle, Name, A-Nr. suchen">${ic('search', 'ic k')}Suchen</button>
+    <div class="tseg" title="Dichte"><button>Übersicht</button><button class="an">Normal</button><button>Detail</button></div>
+    <div class="tseg" title="Ansicht"><button class="an">Woche</button><button>Tag</button></div>
+    <button class="gefahr" title="Nur unvollständige Schichten zeigen">${WOCHE.unvollstaendig} Schichten unvollständig</button><button title="Zur nächsten unvollständigen Schicht">Nächste ↓</button>
+    <button title="Plan an alle senden">${ic('send', 'ic k')}Plan an alle senden</button>
+    ${WERKZEUGE.map((t) => `<button title="${t}">${t}</button>`).join('')}
+    <button title="Baustellen: Sprung zur Zeile">Baustellen ▾</button><button title="Zum Anfang">↑ Anfang</button><button title="Zum Ende">↓ Ende</button>
+    <span class="tstat">${WOCHE.stunden} geplant · ${WOCHE.gesendet} gesendet · ${WOCHE.bestaetigtGesendet} bestätigt · ${WOCHE.stundenGesendet}</span></div>`;
+  const tage = `<div class="ttage">${KW.tage.map(([t, d], i) => `<button class="tt${i === KW.heuteIdx ? ' an' : ''}" title="${t} ${d}.11. · ${KW.belegung[i][0]} Schichten · ${KW.belegung[i][2]} unvollständig"><span>${t}</span><b>${d}</b><i class="${KW.belegung[i][2] ? 'rot' : ''}"></i></button>`).join('')}</div>`;
+  const kopfG = `<div class="tgk"><div class="tg-k0"><span>Baustelle</span></div>${KW.tage.map(([t, d], i) => `<div${i === KW.heuteIdx ? ' class="heute"' : ''}><b>${d}</b><span>${t}</span><i>${KW.belegung[i][0]} · ${KW.belegung[i][1]} · <em>${KW.belegung[i][2]}</em></i></div>`).join('')}</div>`;
+  const zeilen = BAUSTELLEN.map((b) => {
+    const zellen = KW.tage.map(([t], j) => {
+      const ks = b.kaesten[t] || [];
+      const heute = j === KW.heuteIdx ? ' heute' : '';
+      if (!ks.length) return `<button class="tleer${heute}" title="+ Schicht · ${t} ${DATUM[t]}.11. · ${b.name}"></button>`;
+      return `<div class="tg-t${heute}">${ks.map((k) => kasten(b, t, k)).join('')}</div>`;
+    }).join('');
+    return `<div class="tgz st-${b.stand[0]}"><button class="tg-b" title="${b.name} · ${b.kunde} · ${b.anr} · ${b.tage} · Soll ${b.soll} · Zeile: + Schicht, Früh, Spät, Nacht, 24 h, Zeile hoch, Zeile runter, Soll, Zwilling, Zeile löschen, Baustelle löschen"><span class="tg-name">${b.name}</span><span class="tg-anr">${b.anr}</span><span class="tg-stand">${b.stand[1]}</span>${ic('more', 'ic k')}</button>${zellen}</div>`;
+  }).join('');
+  const analysen = `<section class="tanalysen"><div class="ta-k"><span class="brauen">Analysen</span><span>13 · eingeklappt</span></div><div class="ta-l">${WERKBANK.map(([n, i, w, s]) => `<button class="ta-z${s ? ' ' + s : ''}" title="${n}">${i === 'J' ? '<span class="jj">J</span>' : ic(i, 'ic')}<span>${n}</span><span class="num">${w == null ? '' : w}</span>${ic('chevD', 'ic k chev')}</button>`).join('')}</div></section>`;
+  const daumen = `<nav class="daumen">
+    <button class="dz" title="Lage">${ic('compass', 'ic g')}<span>Lage</span></button>
+    <button class="dz an" title="Wochenplan">${ic('plan', 'ic g')}<span>Wochenplan</span><span class="badge rot">${WOCHE.unvollstaendig}</span></button>
+    <button class="dz" title="Mitteilungen">${ic('chat', 'ic g')}<span>Mitteilungen</span><span class="badge rot">12</span></button>
+    <button class="dz" title="Personal">${ic('users', 'ic g')}<span>Personal</span></button>
+    <button class="dz" title="Mehr · das ganze Menü">${ic('menu', 'ic g')}<span>Mehr</span></button></nav>`;
+  return `<h2 class="lab">${id}</h2><div class="frame telefon" id="${id}">
+    <header class="tkopf"><button class="tk-zurueck" title="Zurück zu Disposition">${ic('chevL')}</button><div class="tk-tx"><span>Disposition ›</span><b>Wochenplan</b></div><span class="raum"></span>
+      <button class="tk-b" title="Mitteilungen">${ic('bell')}<span class="badge rot">8</span></button><button class="tk-konto" title="Konto · Wilfrid"><span>W</span></button></header>
+    <main class="thaupt" data-scroll>${szeneT}${wzT}${tage}<div class="tgitter" data-scroll>${kopfG}${zeilen}</div>${analysen}${josan(RESSORT_DISPO.josan[0], RESSORT_DISPO.josan[1])}</main>
+    <button class="tj" title="Frage an Josan">J<span class="badge">${RESSORT_DISPO.josan[1]}</span></button>
+    ${daumen}</div>`;
+}
+
+document.body.insertAdjacentHTML('beforeend', [
+  bureau('bureau-plan', false),
+  bureau('bureau-plan-dunkel', true),
+  bureau('bureau-plan-werkbank', false, true),
+  telefon('telefon-plan'),
+].join(''));
+</script>
+</body>
+</html>
