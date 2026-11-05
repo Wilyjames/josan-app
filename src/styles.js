@@ -9435,7 +9435,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
     les six teintes au-dessus de 3:1 sur #1B222D en les gardant
     distinguables entre elles. */
  --tc-aufhellung:79%;
- --fokus:${C.prim};
+ --fokus:${C.primDeep};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
     jamais ce qu un bouton peint. */
@@ -9506,7 +9506,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   --grund:${C.paper};--flaeche:${C.card};--flaeche-hoch:${C.card};
   --flaeche-tief:${C.lineSoft};--tinte:${C.ink};
   --linie:${C.line};--linie-weich:${C.lineSoft};--linie-stark:#E2D9C8;
-  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.prim};
+  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.primDeep};
   --st-ok:${C.green};--st-ok-fl:${C.greenSoft};
   --st-warn:${C.amber};--st-warn-fl:${C.amberSoft};
   --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
@@ -10088,7 +10088,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    commentaire y compterait comme une declaration. */
 [data-theme=dark] .ef-rot{background:${C.red};color:${C.redSoft}}
 [data-theme=dark] .ef-orange{background:${C.amber};color:${C.amberSoft}}
-[data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
+[data-theme=dark] .ef-grau{background:${C.shell3};color:var(--tx-body)}
 [data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}
 /* 01.10.2026 - S2 : le bloc des vacations touchees avait recu SON fond

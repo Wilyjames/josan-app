@@ -4,9 +4,9 @@
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
 export const C={
-  shell:"#0C1826", shell2:"#13233A", shell3:"#1B324E",
-  ink:"#1A2738", ink2:"#28384B", body:"#45505F",
-  prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
+  shell:"#1B2537", shell2:"#243049", shell3:"#2F3C57",
+  ink:"#1C2027", ink2:"#28384B", body:"#45505F",
+  prim:"#C9A44C", primSoft:"#D4BC85", primPale:"#F8EFD8", primDeep:"#8A6A1F",
   // 07.10.2026 · Wortlaut 374 : le bordeaux de la Schicht incomplète et les
   // teintes du Wochenplan en lignes, en jetons (le plafond des couleurs en
   // dur de la feuille ne monte pas).
@@ -15,13 +15,13 @@ export const C={
   nachtFlaeche:"#161C26", nachtLinie:"#28323F", nachtTief:"#12171F", nachtText:"#9AA6B4",
   nachtRot:"#2A1416", nachtRotLinie:"#C04848", nachtRotText:"#F2B8B8",
   sky:"#E4D3A6", skyPale:"#F7F1E3",
-  paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
-  slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
+  paper:"#F6F4EE", card:"#FFFFFF", line:"#E6E1D6", lineSoft:"#EEEAE1",
+  slate:"#5F6672", slate2:"#9AA0A8", muted:"#5F6672", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
   // 05.09 : #3E7A4C rendait 4,36:1 sur le beige de la maison (#F1ECE2, pastille
   // « BEREIT ») et 4,50:1 tout juste sur greenSoft — mesuré par a9-r01 à P5.
   // Un ton plus sombre, même vert : ≥ 4,9:1 sur les deux fonds.
-  green:"#376E44", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
-  amber:"#8A5119", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
+  green:"#2A6B45", greenSoft:"#E6F1EA", red:"#8E2A2A", redSoft:"#F5E5E3",
+  amber:"#7A5A12", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFD8", blue:"#2E5C8A", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
