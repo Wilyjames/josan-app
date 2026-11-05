@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-05 11:41.
+Compile le 2026-11-05 22:41.
 
 ## Le compte
 
@@ -577,7 +577,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 414 | KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ | Revier seul | FENSTER-Koordination (KW 41 und 42: Fusion schreiben in Produktion, CAS auf Versionen) | 0 | — |
 | 415 | LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour | Revier seul | FENSTER-Wochenplan (Maquette: gruenes Licht zum Bauen) | 0 | — |
 | 416 | LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE ET PAR JOUR, TIRÉE D | code | FENSTER-Koordination (Konzept Kraftstoff-Verbrauch, dann Lose) | 1 | — |
-| 417 | LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET | code | FENSTER-Reprise (Navigation: acht Antworten, Lose N1 bis N6) | 11 | — |
+| 417 | LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET | code | FENSTER-Reprise (Navigation: acht Antworten, Lose N1 bis N6) | 12 | — |
 | 418 | LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D'UNE PLANIFICATION CO | code | FENSTER-Wochenplan (der Wochenplan ist das Zentrum: ultra chic, alle Werkzeuge) | 1 | — |
 | 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MAT | code | FENSTER-Koordination (Kraftstoff: fuenf Antworten; Nutzung als Hausstatus) | 13 | — |
 | 420 | TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDESSINÉES ET RENDUES CH | code | FENSTER-Wochenplan (Josan denkt mit in jedem Modul und Profil: chic, nur Darstellung, gleiche Anker) | 1 | — |

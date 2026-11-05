@@ -87,7 +87,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
         <span className="grow" />
         {/* ronde RESPONSIVE : largeur nommee (`.inp.w-text` : 100 %, min 24ch,
             ramenee a 100 % sous 390 px) au lieu d'un maxWidth de 260 px. */}
-        <JosanWahl className="inp w-text no-print"
+        <JosanWahl className="inp w-text no-print rf-personal-best-ma"
           data-testid="bestaetigungen-ma" value={maId || ""}
           onChange={(e) => setMaId && setMaId(e.target.value)}>
           <option value="">{tt("— Mitarbeiter wählen —")}</option>

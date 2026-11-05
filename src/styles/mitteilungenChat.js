@@ -35,7 +35,7 @@ export const MITTEILUNGEN_CHAT_CSS = `
 .mc-leute{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:auto;padding:var(--sp-1) 0}
 .mc-liste .mc-leute .msgs-item{background:transparent;border-bottom:none;padding:var(--sp-2) var(--sp-3);gap:var(--sp-3);min-height:52px;border-radius:0}
 .mc-liste .mc-leute .msgs-item:not(.on):hover{background:color-mix(in srgb,var(--tinte) 4%,transparent)}
-.mc-liste .mc-leute .msgs-item.on{background:color-mix(in srgb,var(--akzent) 10%,transparent);box-shadow:inset 3px 0 0 var(--akzent)}
+.mc-liste .mc-leute .msgs-item.on{background:color-mix(in srgb,var(--akzent) 10%,transparent);box-shadow:inset 3px 0 0 var(--fokus)}
 .mc-liste .mc-leute .msgs-item:disabled{cursor:default;opacity:.6}
 .mc-liste .mi-body b{color:var(--tinte);font-weight:600}
 .mc-liste .msgs-item.on .mi-body b{font-weight:700}
@@ -82,7 +82,7 @@ export const MITTEILUNGEN_CHAT_CSS = `
 .msg-toolbar.mc-filter{gap:var(--sp-1);margin-bottom:var(--sp-3)}
 .msg-toolbar.mc-filter .tchip{padding:3px 10px;border-width:1px;background:transparent;font-size:var(--fs-xxs);font-weight:600;color:var(--tx-muted);border-color:var(--linie-weich)}
 .msg-toolbar.mc-filter .tchip:hover{color:var(--tinte);border-color:var(--linie-stark)}
-.msg-toolbar.mc-filter .tchip.on{color:var(--akzent-tx);border-color:var(--akzent);background:color-mix(in srgb,var(--akzent) 10%,transparent);box-shadow:none}
+.msg-toolbar.mc-filter .tchip.on{color:var(--akzent-tx);border-color:var(--fokus);background:color-mix(in srgb,var(--akzent) 10%,transparent);box-shadow:none}
 .msg-toolbar.mc-filter .tchip i{width:6px;height:6px}
 /* — Leeres Schwarzes Brett : eine Zeile — */
 .sec.anschlaege.an-kompakt{padding:0;margin-bottom:var(--sp-3);overflow:hidden}

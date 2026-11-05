@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-05T23:03:42.610Z",
+ "erzeugtAm": "2026-11-05T23:12:01.694Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7487,
- "releve": 3373,
+ "releve": 3374,
  "noms": 49,
  "citations": 229,
  "dossier": [
@@ -15343,6 +15343,7 @@
       "menue-oeffnen@src/legacy/App.jsx:5510",
       "menue-ordnung-schalter@src/legacy/App.jsx:5370",
       "menue-ordnung@src/legacy/App.jsx:5369",
+      "menue-suche@src/legacy/App.jsx:5264",
       "menue-tutorial@src/legacy/App.jsx:5267",
       "mitarbeiter-chat-dispo@src/modules/chat/components/MaChatSchichten.jsx:464[ausdruck]",
       "mitarbeiter-chat-schicht@src/modules/chat/components/MaChatSchichten.jsx:464[ausdruck]",

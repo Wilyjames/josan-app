@@ -980,7 +980,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
    Une ligne selectionnee se dit par sa BARRE laterale, l idiome des listes,
    qui ne recouvre aucun point : le fond reste celui du repos dans les deux
    themes. */
-.msgs-item.on{box-shadow:inset 3px 0 0 var(--akzent);font-weight:700}
+.msgs-item.on{box-shadow:inset 3px 0 0 var(--fokus);font-weight:700}
 .mi-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .mi-body b{font-size:var(--fs-md);color:${C.ink}}
 .mi-body em{font-style:normal;font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1509,7 +1509,7 @@ html{scroll-behavior:smooth}
    (bord a 1,43 sur son fond). Corrige par la POSITION et non par un gain de
    specificite : un selecteur alourdi pour gagner un duel d ordre est une
    dette, la bonne place en est la reponse. */
-.tchip.on{border-color:var(--akzent);color:var(--akzent-tx);box-shadow:inset 0 0 0 1px var(--akzent)}
+.tchip.on{border-color:var(--fokus);color:var(--akzent-tx);box-shadow:inset 0 0 0 1px var(--fokus)}
 /* 12.10.2026 : cette reprise posait l APLAT or du sombre, celui sur lequel
    les six teintes rataient. Le contour ci-dessus passe par --akzent et
    --akzent-tx, qui portent deja leurs deux themes : elle n a plus rien a
@@ -2275,7 +2275,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-state .wm-sd{width:5px;height:5px;border-radius:50%}
 .wm-state.st-g{background:#EAF2EB;color:${C.green}}.wm-state.st-g .wm-sd{background:#3E7A4C}
 .wm-state.st-b{background:#E9F0F7;color:#3C6598}.wm-state.st-b .wm-sd{background:#3C6598}
-.wm-state.st-a{background:#F8EFE3;color:#8A5119}.wm-state.st-a .wm-sd{background:#8A5119}
+.wm-state.st-a{background:#F8EFD8;color:#7A5A12}.wm-state.st-a .wm-sd{background:#7A5A12}
 .wm-state.st-r{background:#F7E9E7;color:#A2332F}.wm-state.st-r .wm-sd{background:#A2332F}
 .wm-state.st-x{background:#F1ECE2;color:var(--tx-muted)}.wm-state.st-x .wm-sd{background:#9AA0A8}
 .wm-meta{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden;margin:7px 0 9px;font-size:var(--fs-xs);color:#45505F;font-weight:500;flex-shrink:0}
@@ -2304,7 +2304,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-tick.on{color:${C.green};border-color:#BBD8BD;background:#EAF2EB}
 .wm-conf{margin-left:auto;font-size:var(--fs-xxs);font-weight:700;color:#5F656F}
 .wm-conf.done{color:#3E7A4C}
-.wm-warn{color:#8A5119;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
+.wm-warn{color:#7A5A12;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
 /* Emplacement vide raffiné */
 .wm-slot{background:transparent;border:1px dashed #E0D6C4;border-left:1px dashed #E0D6C4;border-radius:13px;height:186px;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 10px;box-shadow:none;cursor:pointer;
@@ -9435,7 +9435,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
     les six teintes au-dessus de 3:1 sur #1B222D en les gardant
     distinguables entre elles. */
  --tc-aufhellung:79%;
- --fokus:${C.prim};
+ --fokus:${C.primDeep};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
     jamais ce qu un bouton peint. */
@@ -9506,7 +9506,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   --grund:${C.paper};--flaeche:${C.card};--flaeche-hoch:${C.card};
   --flaeche-tief:${C.lineSoft};--tinte:${C.ink};
   --linie:${C.line};--linie-weich:${C.lineSoft};--linie-stark:#E2D9C8;
-  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.prim};
+  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.primDeep};
   --st-ok:${C.green};--st-ok-fl:${C.greenSoft};
   --st-warn:${C.amber};--st-warn-fl:${C.amberSoft};
   --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
@@ -10088,7 +10088,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    commentaire y compterait comme une declaration. */
 [data-theme=dark] .ef-rot{background:${C.red};color:${C.redSoft}}
 [data-theme=dark] .ef-orange{background:${C.amber};color:${C.amberSoft}}
-[data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
+[data-theme=dark] .ef-grau{background:${C.shell3};color:var(--tx-body)}
 [data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}
 /* 01.10.2026 - S2 : le bloc des vacations touchees avait recu SON fond
@@ -11386,7 +11386,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  color:var(--tinte);line-height:var(--lh-eng)}
 .suche-zeile .fns{font-size:var(--t-klein);color:var(--tx-body)}
 .suche-zeile .suche-pfeil{color:var(--tx-body);flex:0 0 auto}
-.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--fokus)}
 .suche-zeile-aktiv b,.suche-zeile-aktiv .suche-pfeil{color:var(--tinte)}
 .suche-zeile-aktiv .fns{color:var(--tx-body)}
 /* LA MESURE A CORRIGE CETTE REGLE AVANT QU ELLE N ENTRE.
@@ -11398,7 +11398,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    seul des qu on eteignait la lumiere. Voici sa jumelle, a specificite
    egale et plus bas dans la feuille. Les jetons, eux, s inversent : on ne
    reecrit pas une couleur, on redit le role. */
-[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--fokus)}
 /* L icone du resultat : une taille de l echelle, pas une valeur au jugé. */
 .suche-zeile .suche-ic{font-size:var(--t-titel);line-height:1;flex:0 0 auto}
 

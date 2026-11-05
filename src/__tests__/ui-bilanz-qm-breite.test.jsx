@@ -15,6 +15,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BREITE_FEIN_CSS, BREITE_SCHIRME } from "../styles/breiteFein.js";
 import { QUALITAET_CSS } from "../styles/qualitaet.js";
+import { REFONTE_CSS } from "../styles/refonte/index.js";
 import { kontoBand, KONTO_ABSCHNITTE } from "../modules/gemeinsam/zentralen.js";
 import ZentraleBand from "../modules/gemeinsam/ZentraleBand.jsx";
 
@@ -28,7 +29,9 @@ const regeln = (sel) => [...CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
 
 describe("Lot UI · la feuille arrive, et en dernier", () => {
   it("BREITE_FEIN_CSS est la dernière pièce de QUALITAET_CSS", () => {
-    expect(QUALITAET_CSS.endsWith(BREITE_FEIN_CSS)).toBe(true);
+    // 05.11.2026 · refonte (K3, go de Wilfrid) : la feuille de la refonte se branche en
+    // DERNIER (point d'accroche 8a8b22ce2) ; BREITE_FEIN_CSS reste la dernière pièce AVANT elle.
+    expect(QUALITAET_CSS.endsWith(BREITE_FEIN_CSS + REFONTE_CSS)).toBe(true);
   });
   it("les fichiers comptés à la ligne ne bougent pas", () => {
     expect(APP.split("\n").length - 1).toBe(22520);

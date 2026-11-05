@@ -130,6 +130,12 @@ const DRUCK = ["legacy/App.jsx", "components/QrCode.jsx", "lib/files.js",
 // Les seules tailles brutes tolérées à l'écran : le hors-échelle
 // délibéré (logo de démarrage, chiffres héros, icônes d'état vide).
 const EINZELSTUECKE = new Set([38, 42, 44, 56, 72]);
+// 05.11.2026 · Wilfrid, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
+// refonte/canvas-v32 @ c32f2cf6). Les feuilles de src/styles/refonte/ posent les tailles EXACTES
+// des planches — et SEULEMENT celles-là (relevé de toutes les font-size des .dc.html du canvas).
+// Le reste de l'app garde l'échelle FS_SKALA.
+const REFONTE_PX = new Set([8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 28, 30, 32, 34, 40]);
+const erlaubt = (rel, px) => EINZELSTUECKE.has(px) || (rel.startsWith("styles/refonte/") && REFONTE_PX.has(px));
 
 describe("les tailles de texte suivent une échelle", () => {
   it("l'échelle a des paliers strictement croissants", () => {
@@ -167,7 +173,7 @@ describe("les tailles de texte suivent une échelle", () => {
       // ============================================================
       const src = ohneKommentare(fs.readFileSync(f, "utf8"));
       for (const m of src.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g))
-        if (!EINZELSTUECKE.has(+m[1])) fautifs.push(`${rel}: font-size:${m[1]}px`);
+        if (!erlaubt(rel, +m[1])) fautifs.push(`${rel}: font-size:${m[1]}px`);
       for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g))
         if (!EINZELSTUECKE.has(+m[1])) fautifs.push(`${rel}: fontSize:${m[1]}`);
     }
