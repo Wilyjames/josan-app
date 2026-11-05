@@ -139,6 +139,24 @@ function standVon(k, kontrolle) {
   return s.stand === "gruen" ? { text: "gruen", code: null, gruen: true } : { text: `ohne:${s.grund}`, code: s.grund, gruen: false };
 }
 
+// 05.11.2026 — UN SECOND CLIC DÉCIDÉ SE COMPTE, IL NE SE ROUGIT PAS (GO
+//  coordinateur 05.11.2026 15:10, délégation Wilfrid). Même règle que
+//  `monat` (CLOSED MONTH, Inhaber-Entscheid du 28.10) : le Gate Sweep lit
+//  « gruen » sur un refus du corps (medizinischOeffnen : « Dokument nicht
+//  gefunden »), mais la maison a DÉCIDÉ qu'une ouverture tracée est un fait
+//  par ouverture, sans dédoublonnage. La fiche le dit sous `doppel` :
+//  ergebnis « ok », `zweiteSortie: true`, la décision citée dans `zaehlt`.
+//  Le contrôle se juge alors en D3 (`zweiteSortie`) : deux sorties réelles,
+//  CHACUNE sa ligne `audit.aktion` — une ligne manquante reste un FAIL. Sans
+//  décision citée, rien ne change.
+function doppelStand(k) {
+  const s0 = standVon(k, "DOUBLE CLICK");
+  const d = (FAKTEN[k.torName] || {}).doppel;
+  return s0.gruen && d && d.ergebnis === "ok" && d.zweiteSortie === true
+    && /Entscheid|GO coordinateur/.test(String(d.zaehlt || ""))
+    ? { text: "entscheid:D3", code: "D3", gruen: false } : s0;
+}
+
 /** Attendre que les écritures non attendues (trace de refus, cloche) se posent. */
 // ------------------------------------------------------------
 //  05.11.2026 · STALE VERSION/CAS mesuré sur le magasin d'équipe simulé.
@@ -827,7 +845,7 @@ export const PRUEFER = {
   },
 
   async "DOUBLE CLICK"(k) {
-    const s = standVon(k, "DOUBLE CLICK");
+    const s = doppelStand(k);
     if (["D3", "D5"].includes(s.code)) return zweiteSortie(k, s, "DOUBLE CLICK");
     if (k.haupt.ergebnis !== "ok") return r("DOUBLE CLICK", NS, s.text, "le geste est refusé : il n'y a pas d'écriture à doubler");
     // 05.11.2026 — LA RÉFÉRENCE EST REJOUÉE, AVEC LE MÊME HASARD. On comparait
@@ -871,7 +889,7 @@ export const PRUEFER = {
     if (k.haupt.ergebnis !== "ok") return r("IDEMPOTENCE", NS, s.text, "le geste est refusé : rien à rejouer");
     // 05.11.2026 — une porte qui VERSIONNE par dessein (D3/D5 au DOUBLE CLICK) :
     // un rejeu est une seconde sortie réelle, pas un doublon.
-    const dcI = standVon(k, "DOUBLE CLICK");
+    const dcI = doppelStand(k);
     if (["D3", "D5"].includes(dcI.code)) return zweiteSortie(k, { ...s, code: dcI.code }, "IDEMPOTENCE");
     await zustandSetzen(k.nach);
     // ------------------------------------------------------------
