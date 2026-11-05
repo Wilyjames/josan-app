@@ -1,5 +1,5 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 20:25 Berlin
-- branche : claude/serene-cray-0ys45e @ 0da0cce40
+# ÉTAT serene-cray (K2) — 2026-11-05 21:08 Berlin
+- branche : claude/serene-cray-0ys45e @ 59884c912 (poussé)
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
@@ -31,6 +31,7 @@ Compté à 0da0cce40 : **lohn.js 8 `[data-anker…]`** (commit 8ebda0dc0, absent
 Playwright, entrée `?dev=dispo`, tuile de profil « Administrator ». Lohn : vues lohnmonat, lohnauto, lohn, loehne. LN : `ln.bereich-eingang`, `ln.bereich-vorbereitung`. Clair et sombre par le bouton « Hell / Dunkel ».
 
 ## Hors front (pour le coordinateur, pas pour K3)
+- **59884c912** (21:08, poussé) — s37 ③④ + S07 ⑧ + JOSAN-V2-F01, rouges sur la prod 4fcff129a et sur audit/train18 @ 0b5744610. Cause : a8813351a (train 17) insère data-anker juste après <button sur App.jsx:3642 et :13104, deux lignes que trois bancs épinglent au caractère près. Le produit est juste. Bancs seuls, gabarits avec l'ancre ; 6 mutants rouges ; cherry-pick propre sur 0b5744610 ; chaîne LAUF 4 identique avec et sans.
 - e09a1ad6e (projection des registres Diagnose, train 18) : tes deux réserves **EN COURS** depuis 17:46 Berlin (19:22 : 1er tour de contre-vérification. (b) 7fdbd0de5 ACCEPTÉ : ② prouve tout ce que prouvait l'ancien, ② SeitenAbdeckung 19 → 4 s, ② GateSweep 20 → 11 s. (a) a3122376d REJETÉ, 3 trous : un filtre jamais joué (profil × colonne écran) ; des homonymes acceptés par nom et non par niveau du registre (c.grund, {quelle}) ; un lecteur qui recevrait le registre par props dans un autre fichier. Le vérificateur de régression ajoute : les 30 s ne sont montrées que sur une machine où l'ancien ② prenait déjà 17 s ; ramené à tes conditions (≥ 7× plus lentes), la passe des lecteurs et ② GateSweep resteraient vers 70-90 s, sous les 120 s de délai mais sans marge. Correction en cours depuis 19:40 (2e tour ; à 20:25, l'agent règle encore la durée), puis nouveau tour de contre-vérification. Rien de poussé.) (a) banc neuf sur le registre PROJETÉ (Proxy des chemins lus par registerLaden, GateSweepTafel + registerSpalten, aktionen*FuerDiagnose ; garde statique ; mutants) ; (b) ② SeitenAbdeckung sous 30 s sans perdre de comparaison. Bancs seulement. Un agent + 3 vérificateurs en worktree ; hash à venir.
 - besoin : rien.
 
