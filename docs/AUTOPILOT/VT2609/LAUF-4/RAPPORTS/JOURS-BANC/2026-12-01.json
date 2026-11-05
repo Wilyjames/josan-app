@@ -29,9 +29,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 114,
-    "gesten_ms": 49241,
-    "gesamt_ms": 49355
+    "aufbau_ms": 67,
+    "gesten_ms": 33109,
+    "gesamt_ms": 33177
   },
   "klassen": {
     "FAIL": 79,
@@ -381,7 +381,7 @@
       "tor": "verwaltungRepository.dokumentAblaufMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 824 → 818 avis)"
     },
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
@@ -472,7 +472,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "9 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : genehmigt, beantragt)"
+      "zitat": "10 ligne(s) au écran des Anträge, aucune ne porte « geschlossen » (états vus : eingereicht, genehmigt, beantragt)"
     },
     {
       "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
@@ -549,7 +549,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 0,00 €, 403,20 €, 412,80 €, 422,40 €, 393,60 €, 489,60 €) ; 1 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)"
+      "zitat": "8 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » (montants vus : 0,00 €, 403,20 €, 412,80 €, 422,40 €, 489,60 €, 460,80 €) ; 1 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin » (états vus : vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-01|fuhrpark|panne-an-leitung|N-VT2606#v3",
@@ -1046,10 +1046,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 68,
+    "A": 67,
     "B": 0,
     "C": 0,
-    "K": 11,
+    "K": 12,
     "I": 1,
     "M": 12,
     "OFFEN": 135

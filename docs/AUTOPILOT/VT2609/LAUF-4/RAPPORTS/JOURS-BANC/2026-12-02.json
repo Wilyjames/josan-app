@@ -26,9 +26,9 @@
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 93,
-    "gesten_ms": 44039,
-    "gesamt_ms": 44131
+    "aufbau_ms": 83,
+    "gesten_ms": 30606,
+    "gesamt_ms": 30689
   },
   "klassen": {
     "FAIL": 78,
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "200 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+      "zitat": "197 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
@@ -258,7 +258,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "200 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+      "zitat": "197 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
@@ -356,7 +356,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande de Emre Kaya au registre des absences (12 en tout)"
+      "zitat": "aucune demande de Emre Kaya au registre des absences (13 en tout)"
     },
     {
       "id": "2026-12-02|qm|nk-schliessen-zu-frueh|M08#v3",

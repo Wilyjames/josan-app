@@ -5,33 +5,34 @@
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-28.json",
   "banc": {
     "gesamt": 820,
-    "spielbar": 703,
-    "ausgeschlossen": 117,
+    "spielbar": 705,
+    "ausgeschlossen": 115,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 363,
+    "spielbar": 366,
     "ausgeschlossen": 222,
-    "fehlerhaft": 235,
+    "fehlerhaft": 232,
     "ursachen": {
-      "aucune recette": 161,
+      "aucune recette": 157,
       "essai interdit sans ancre": 64,
       "basis fautif": 15,
-      "WRONG ACTOR sans basis": 15
+      "WRONG ACTOR sans basis": 15,
+      "autre": 1
     }
   },
-  "gespielt": 703,
+  "gespielt": 705,
   "summe": {
     "FAIL": 149,
-    "PASS": 396,
+    "PASS": 398,
     "NICHT_SPIELBAR": 134,
     "MONDE": 18,
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 85,
-    "gesten_ms": 120074,
-    "gesamt_ms": 120159
+    "aufbau_ms": 80,
+    "gesten_ms": 96992,
+    "gesamt_ms": 97073
   },
   "klassen": {
     "FAIL": 149,
@@ -815,7 +816,7 @@
       "tor": "rueckRepository.fallErledigt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitarbeiter_entfernt, mitfahrer_entfallen))"
+      "zitat": "relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitarbeiter_entfernt, mitfahrer_entfallen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.validieren#kontrolle",
@@ -1634,7 +1635,7 @@
       "tor": "rueckRepository.verwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (476 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt))"
+      "zitat": "relecture en échec : verlauf (488 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt))"
     },
     {
       "id": "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
@@ -1669,7 +1670,7 @@
       "tor": "dateienRepository.fotoLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (478 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen))"
+      "zitat": "relecture en échec : verlauf (490 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen))"
     },
     {
       "id": "2026-11-29|fahrgemeinschaft|ohne-w2|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
@@ -1837,7 +1838,7 @@
       "tor": "lnManagementRepository.tankbelegAufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (496 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
+      "zitat": "relecture en échec : verlauf (458 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
     },
     {
       "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3",
@@ -1858,7 +1859,7 @@
       "tor": "lnRepository.entfernen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (499 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
+      "zitat": "relecture en échec : verlauf (461 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht))"
     },
     {
       "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.fallVerwerfen#kontrolle",
@@ -2138,7 +2139,7 @@
       "tor": "dokumentAblage.akzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan (15 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « l'état d'avant le passage » (états vus : bestätigt, offen))"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne bestätigte Baustelle und bestätigten Leistungszeitraum wird nichts angenommen — bitte zuerst zuordnen. · zuordnung_fehlt"
     },
     {
       "id": "2026-11-29|einsatzleiter|rueckweg|dokumentAblage.versionAnlegen#kontrolle",
@@ -2191,7 +2192,7 @@
     }
   ],
   "injouables": {
-    "ausgeschlossen": 117,
+    "ausgeschlossen": 115,
     "beispiele": [
       {
         "id": "2026-11-29|master|tutorial-start|alle-profile#v3",
