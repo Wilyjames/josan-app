@@ -309,7 +309,27 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
     const passt = !erwartetMotif || normMotif(befund.meldung).includes(normMotif(erwartetMotif));
     return { verweigert: true, art: passt ? "meldung" : "meldung-anders", motif: befund.meldung };
   }
+  // 05.11.2026 (gate-sweep, constat de serene sur k10-unterkunft-refus-kosten) —
+  //  UN CLIC QUI N'ÉCRIT RIEN N'EST PAS UNE ACTION ACCEPTÉE. Quand le geste
+  //  désigne une ancre de NAVIGATION (« lage », que le profil a le droit
+  //  d'ouvrir) ou le bouton qui n'ouvre qu'un formulaire, le clic passe, aucun
+  //  refus ne se lit… et rien n'est écrit : l'action interdite n'a pas été
+  //  tentée. Conclure « angenommen » en faisait un FAIL de classe B faux. Si le
+  //  joueur a MESURÉ le fil (`geschrieben` connu) et n'y a vu aucune écriture,
+  //  l'essai d'interface ne conclut pas, et le dit. Inconnu : rien ne change.
+  if (befund.geschrieben === false)
+    return { verweigert: null, art: "geklickt-ohne-schreiben",
+      motif: "l'ancre cliquée n'a rien écrit et rien refusé : ce n'est pas l'action interdite (navigation ou ouverture d'un formulaire) — la recette doit viser l'action qui écrit" };
   return { verweigert: false, art: "angenommen", motif: "l'action offerte a été jouée sans refus visible" };
+}
+
+/** 05.11.2026 — une requête du fil est-elle une LECTURE ? Les lectures de la
+ *  maison passent par des rpc nommées *_lesen, *_seite, *_bereit… ; tout autre
+ *  POST, PATCH ou DELETE compte comme une écriture. */
+export function istLeseAnfrage(x) {
+  const pfad = String((x && x.pfad) || "");
+  const m = pfad.match(/\/rpc\/([a-z0-9_]+)/i);
+  return !!(m && /(lesen|seite|bereit|richtigstellungen|koepfe)/i.test(m[1]));
 }
 
 const normMotif = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();

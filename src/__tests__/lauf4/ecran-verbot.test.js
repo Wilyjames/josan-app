@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
-  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil,
+  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
@@ -218,5 +218,32 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     expect(loeschenErlaubt(del, { rollbackBestaetigt: true }).ok).toBe(true);
     expect(loeschenErlaubt(del, { basisLoeschen: true }).ok).toBe(true);
     expect(loeschenErlaubt({ methode: "PATCH" }).ok).toBe(true);
+  });
+});
+
+describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acceptée (05.11.2026)", () => {
+  // Constat de serene sur 2026-11-26|k10-unterkunft-refus-kosten#deckung : la recette visait
+  // l'ancre de navigation « lage », que le profil a le droit d'ouvrir ; le clic passait, rien
+  // n'était écrit, et le juge concluait « angenommen » — un FAIL de classe B qui n'était pas.
+  const aktion = { da: true, sichtbar: true, deaktiviert: false };
+  it("clic, aucun refus, AUCUNE écriture mesurée ⇒ non concluant, nommé, jamais « angenommen »", () => {
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: false }, "Keine Berechtigung");
+    expect(ui.verweigert).toBe(null);
+    expect(ui.art).toBe("geklickt-ohne-schreiben");
+    expect(verbotVerdikt(ui, { verweigert: true, art: "rls-0-zeilen" }).status).toBe("BLOCKED");
+  });
+  it("clic, aucun refus, une écriture partie ⇒ « angenommen », comme avant", () => {
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: true }, "x");
+    expect(ui.art).toBe("angenommen");
+    expect(verbotVerdikt(ui, { verweigert: true }).status).toBe("FAIL");
+  });
+  it("fil non mesuré (geschrieben inconnu) ⇒ la règle d'avant, inchangée", () => {
+    expect(uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null }, "x").art).toBe("angenommen");
+  });
+  it("les lectures de la maison ne comptent pas comme écritures", () => {
+    for (const pfad of ["/rest/v1/rpc/kv_zeilen_lesen", "/rest/v1/rpc/verlauf_seite", "/rest/v1/rpc/push_kette_bereit", "/rest/v1/rpc/dokumente_ma_koepfe_lesen", "/rest/v1/rpc/verlauf_richtigstellungen"])
+      expect(istLeseAnfrage({ methode: "POST", pfad }), pfad).toBe(true);
+    for (const pfad of ["/rest/v1/app_state", "/rest/v1/rpc/kv_schreiben", "/rest/v1/rpc/app_state_setzen"])
+      expect(istLeseAnfrage({ methode: "PATCH", pfad }), pfad).toBe(false);
   });
 });
