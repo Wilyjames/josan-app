@@ -76,7 +76,10 @@ describe("LAUF 4 · K9 · l'horloge de la maison injectée par addInitScript", (
     const versatz = versatzFuer("2026-11-26T05:40");
     const { appel } = seite(uhrQuelle(versatz));
     const echt = Date.now();
-    for (const quelle of ["http://lauf4.staging.localhost:4609/assets/supabase-AbCd.js", "http://lauf4.staging.localhost:4609/assets/index-B5qs7fIN.js"])
+    for (const quelle of ["http://lauf4.staging.localhost:4609/assets/supabase-AbCd.js", "http://lauf4.staging.localhost:4609/assets/index-B5qs7fIN.js",
+      // 05.11.2026 : depuis le découpage du 30.10 (vite.config.js, groups), la bibliothèque
+      // d'authentification vit dans vendor-start-* — sans ce nom, chaque session mourait au chargement.
+      "http://lauf4.staging.localhost:4609/assets/vendor-start-BpEw5Cig.js"])
       expect(Math.abs(appel(quelle) - echt)).toBeLessThan(5000);
     const app = appel("http://lauf4.staging.localhost:4609/assets/App-XyZ.js");
     expect(new Date(app).toISOString().slice(0, 16)).toBe("2026-11-26T04:40");
