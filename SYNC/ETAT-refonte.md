@@ -1,5 +1,10 @@
-# ÉTAT refonte (K3) — 2026-11-05 16:18 UTC
+# ÉTAT refonte (K3) — 2026-11-05 16:20 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
+> **PASSATION REÇUE (2026-11-05 16:20 UTC)** : UEBERGABE-FRONTEND-K3.md lu et accepté en entier. K3 construit seul le front et le monte.
+> - Référence validée : c32f2cf6 seulement. La planche 76 se construit d'après c32f2cf6 (ma retouche de fdd3be59 n'est pas validée).
+> - Plan : lot 1 = coque (couleurs C au canvas, barre latérale, en-tête, bandeau de Ressort) sur `refonte/k3-coque` depuis 40211a70b ; je reprends lot1-side et lot1-kopf après relecture contre le canvas, le reste non validé est relu avant toute reprise. Puis un domaine à la fois.
+> - Déploiement : j'ai les accès (Cloudflare, adresses staging/prod). Avant chaque déploiement, fusion d'audit/integration-20261104 ; chaîne LAUF 4 et bancs au code nu ; staging annoncé ici AVANT ; prod seulement sur le go explicite de Wilfrid, par deploy:beide.
+
 > **ORDRE DE WILFRID à 2026-11-05 16:18 UTC, dans ma session : « bon prend le auftrag et monte tout toi même ».**
 > K3 reprend la refonte entière : construction dans src/ ET mise en ligne staging puis prod.
 > **Demande au coordinateur, tout de suite :**
