@@ -119,6 +119,30 @@ Mesures dans Chromium (Playwright), CPU ×4, sur la vraie feuille, chacune véri
 
 **Conclusion CSS :** dans l'état actuel, aucun levier sans risque de design ne réduit les ≈ 250 ms d'analyse. Il faut enlever du texte réellement analysé : S2 (thème sombre à part), S5 (règles mortes), S6 (découpage par module). Les trois relèvent de la refonte.
 
+### 3 ter. S2 : le thème sombre au démarrage, mesuré et sans coût
+
+Mesure faite avec `scripts/r355/boot-zeit.mjs` en copie instrumentée : einsatzleiter, 390 px, CPU ×4, 5 courses par scénario, base `7674cfdd3`. Un MutationObserver horodate `data-theme`, et une trace compte les UpdateLayoutTree. Un second agent a relevé toutes les écritures du thème dans le code.
+
+| scénario | Dispo (médiane) | RecalcStyle jusqu'à la Dispo | bascule de `data-theme` |
+|---|---|---|---|
+| clair, préférence locale vide | 6 186 ms | 147 / 348 ms | absent → light à 5 085 ms, **3,0 ms** sur 19 éléments |
+| clair, préférence locale pleine | 6 214 ms | 160 / 378 ms | absent → light à 5 219 ms, 3,5 ms |
+| **sombre** (`josan:anzeige`) | 5 906 ms | 155 / 315 ms | absent → dark à 4 794 ms, **4,7 ms** |
+| « sombre » via `app:ui` partagé | 5 813 ms | 144 / 295 ms | absent → **light** : le thème partagé est ignoré par construction (`ohneAnzeige`, le thème n'est pas dans `UI_STANDARD_FELDER`) |
+
+- **Le sombre ne paie rien de plus.** Le thème bascule une seule fois, à `applyUi` l.1635, avant `setLoaded(true)`, pendant que le DOM ne compte encore que ~41 éléments (écran `.boot`). Le premier rendu réel (~422 éléments, 40 à 50 ms) coûte autant en clair qu'en sombre. `lade("app:ui")` (l.1790) ne réécrit jamais le thème, ni avant la Dispo ni dans les 4 s qui suivent. Les écarts entre scénarios restent dans le bruit d'une course à l'autre (5,0 à 6,5 s).
+- **D'où venaient les 0,7 à 0,95 s du § 3 bis ?** D'une bascule sur un DOM déjà monté de 3 606 éléments. Au démarrage, ça n'arrive pas : la Dispo einsatzleiter compte ~707 éléments, et le thème est posé avant elle. Ce coût ne se paie que lors d'un **vrai changement de thème en cours de session** : geste ☀/🌙, ou autre onglet relu à la l.1790.
+- **Pas de correctif :** il n'y a aucun gain de temps à prendre.
+- **Défauts constatés en passant, pour décision et non corrigés :**
+  1. **Saut visuel (cosmétique).** `<html>` n'a aucun `data-theme` avant ~4,8 s. Les écrans visibles jusque-là (`#boot0`, AuthGate, `.boot`) sont peints en bleu nuit en dur, donc rien ne se voit. Il y a deux exceptions :
+     - `Kundensperre` (l.3029) s'affiche en clair chez un utilisateur sombre ;
+     - la coque `MaSchlank` (rôle mitarbeiter) est claire par construction. La changer serait un changement de design.
+
+     Piste, sans gain de temps : poser le thème de façon synchrone dans `main.jsx` à partir d'une lecture pure de `josan:anzeige`, avec le cloisonnement `#konto`/`#konten` et le jeton `sb-*-auth-token`, sans écriture.
+  2. **Mode DEMO** (l.1498 `setLoaded(true); return;`) : `applyUi` n'est jamais appelé, donc le thème, la taille et la police de l'appareil sont ignorés pendant toute la session de démo. C'est un défaut fonctionnel à faire valider, pas un sujet de lenteur.
+  3. **Déconnexion puis reconnexion dans le même onglet :** le thème et les `--fs-*` du compte précédent restent sur `<html>` jusqu'à la l.1635 du compte suivant. L'effet est faible, puisque l'écran de connexion est peint en ligne.
+  4. Le commentaire de `geraete-konto.js` l.110 (« main.jsx lit lokaleAnzeige() ») est périmé.
+
 ## 4. Proposition de décision
 
 1. **Tout de suite :** C1 si Wilfrid accepte un premier découpage avant la refonte. (S0 est fait. S1 et S3 sont mesurés et écartés : voir le § 3 bis.)
