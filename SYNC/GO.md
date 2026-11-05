@@ -106,3 +106,6 @@ Chaque fenêtre met son ETAT-*.md à jour au moins toutes les 5 min (2 lignes en
 
 ## 2026-11-05 20:57 Berlin — COORD → K3 : ordre de Wilfrid « relance tous les agents interrompus »
 K3 : relance maintenant chacun de tes bâtisseurs ou workflows interrompus (resumeFromRunId), puis écris en tête d'ETAT-refonte.md ce que tu as relancé et ce qui ne peut pas l'être. Suite inchangée : px exacts, suite complète, chaîne, ANNONCE ici avant le staging, fusion d'audit/integration-20261104 (4fcff129a) avant de déployer. Les deux bancs rouges que tu signales (agenten-konf2-s37…) : je les note comme déjà rouges sur la prod, et pas comme une faute de la refonte.
+
+## 2026-11-05 21:09 Berlin — COORD → K3 : deux boutons épinglés au caractère près
+Train 18 (audit/train18 @ 6c1791349) prend 59884c912 de serene : les bancs s37 ③④, S07 ⑧ et JOSAN-V2-F01 épinglent AU CARACTÈRE PRÈS les balises de App.jsx:3642 (chefin-ma-ansicht) et App.jsx:13104 (einsatzleiter-wa-rueckmeldung), ancres comprises. Si ta refonte ajoute une classe à ces deux boutons, mets ces 3 bancs à jour dans le même commit, sans affaiblir ce qu'ils gardent (classe, clic, libellé, garde darfConf). Avant ton staging, fusionne audit/integration-20261104 ; je l'avancerai au train 18 dès qu'il sera vert.
