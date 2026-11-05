@@ -180,6 +180,50 @@ const CONNUS = new Map(Object.entries({
   // le joueur du banc rejoue les gestes de remplacement à la prochaine course.
   "2026-11-26|kraftstoff|ohne-g0|kraftstoffRepository.annehmen#kontrolle": "kraftstoff (couvert avant ee62f61fb, remplacé : ohne-grund)",
   "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.anlegen#kontrolle": "unterkunft (couvert avant ee62f61fb, remplacé : rueckweg)",
+  // 05.11.2026, gate-sweep (après la course 10, preuves prises sur 6088c0dc1) — MESURÉ par
+  // `beweiseLaden`, pas compté à la main. Aucune ligne de preuve n'est effacée (R1) ; aucune ne
+  // porte `[rejeu: …]` : le remplaçant n'est rejoué QUE si une preuve le porte sur le même côté,
+  // et ce n'est le cas d'aucun (la clause ⑤ le vérifierait). Chacun nomme le commit qui l'a retiré.
+  //
+  // (a) Lot L1, 0a02a5bf4 « fiches FAKTEN des onze portes de notificationsRepository » : les fiches
+  // push (pushGeraetAbgleichen, save/deletePushSubscription, pushProbeAnfordern) sont du 09.12, domaine
+  // meldungen ; le LIVE RIGHT REMOVED se joue par domaine au jour le plus tardif de ses portes, il
+  // quitte le 30.11 pour le 09.12. Remplaçants au Drehbuch (2026-12-09|…, même suffixe), PAS ENCORE
+  // JOUÉS : la course 10 a été prise sur 6088c0dc1, avant L1. Banc et écran.
+  "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.ablehnungGrundKorrigieren#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.erinnern#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.markAlleGelesen#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.sende#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.sendeAlle#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehen#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehenAlle#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|verwaltungRepository.dokumentAblaufMelden#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|master|rechte-rueckgabe|meldungen|einsatzleiter#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  // (b) Lot L1, fb4214b63 « fiche FAKTEN de materialRepository.annahmeKorrigieren » : la porte inverse
+  // est écrivante et porte sa fiche ; le RÜCKWEG d'uebergabeBestaetigen est vert au code (« Symmetrisches
+  // Tor: annahmeKorrigieren ») et son geste « rueckweg » sort du générateur. Rien n'était scellé PASS
+  // (banc NICHT_SPIELBAR, écran BLOCKED). Sans remplaçant.
+  "2026-11-28|mitarbeiter|rueckweg|materialRepository.uebergabeBestaetigen#kontrolle": "material (L1 fb4214b63 : RÜCKWEG vert au code par annahmeKorrigieren, sans remplaçant)",
+  // (c) CÔTÉ ÉCRAN SEUL : preuves d'écran plus anciennes que le déplacement de leur geste par le
+  // générateur. Toutes BLOCKED/FAIL, aucune PASS. Le remplaçant, quand il existe, est joué au BANC
+  // seulement (le côté écran n'a pas de ligne qui le porte : pas de marque).
+  "2026-11-26|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle": "kraftstoff (écran ; 228e1ec2d : tuevAbweisen se joue le 04.12, remplaçant au banc 2026-12-04 même suffixe)",
+  "2026-11-26|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle": "kraftstoff (écran ; 228e1ec2d : tuevAbweisen se joue le 04.12, remplaçant au banc 2026-12-04 même suffixe)",
+  "2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle": "kraftstoff (écran ; ac2d11d93 : le RÜCKWEG d'erinnern est R3 au code, mesuré par le geste « passage » ; plus de geste « ohne-r2 », sans remplaçant)",
+  "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle": "ln (écran ; 3f9a15f81 : le RÜCKWEG R0 se mesure par le geste « passage », geste « ohne-r0 » sorti du générateur, sans remplaçant)",
+  "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle": "fuhrpark (écran ; 3f9a15f81 : le rueckweg change d'acteur, remplaçant au banc 2026-11-27|fuhrpark|rueckweg)",
+  "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle": "material (écran ; 0bf5b32bb : le Rückweg se joue dans le passage, vert au code par rueckgabeNeuEntscheiden, sans remplaçant)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit
