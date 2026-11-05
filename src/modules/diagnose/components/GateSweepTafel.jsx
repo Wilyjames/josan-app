@@ -46,7 +46,7 @@
 //  quand aucun contrôle n'est choisi. Les colonnes et les filtres du LAUF 4
 //  s'ajoutent APRÈS.
 // ============================================================
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // n°474 (12.10.2026, constat VT2609 n°81) — PAS `tsLabel` ICI. Il omet la
@@ -539,10 +539,10 @@ function SeitenAbdeckungInhalt({ abdeckung, start = {} }) {
   );
 }
 
-export default function GateSweepTafel() {
+export default function GateSweepTafel() { return <TafelGemerkt />; } const TafelGemerkt = memo(function TafelInhalt() {   // 05.11.2026 · PERF Diagnose : sans prop — la vue Diagnose se redessine à chaque source arrivée (≈ 10 fois à l'ouverture) ; les deux tableaux (memo) ne bougent qu'avec leurs registres
   const { gate, abdeckung } = useRegister();
   return (<>
     <GateSweep gate={gate} />
     <SeitenAbdeckung abdeckung={abdeckung} />
   </>);
-}
+});
