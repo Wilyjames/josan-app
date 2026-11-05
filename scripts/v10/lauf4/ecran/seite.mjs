@@ -700,7 +700,7 @@ export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000, 
       }
     }
     return {
-      aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
+      aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || e.getAttribute("aria-description") || e.getAttribute("aria-label") || "",
       hintergrund: e.classList.contains("modal-bg"),
       tag: e.tagName.toLowerCase(), interaktiv, zeiger, kind,
     };

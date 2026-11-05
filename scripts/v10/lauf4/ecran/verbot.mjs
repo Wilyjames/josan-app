@@ -409,6 +409,32 @@ export function motifPasst(meldung, erwartet) {
   return new RegExp(teile.join(".+?")).test(ist);
 }
 
+/**
+ * LE BOUTON GRIS DU DERNIER PAS QUI ÉCRIT (336e6f327), jugé CONTRE LE MOTIF.
+ * Seconde relecture adverse : un bouton gris n'est pas un refus de droit par
+ * nature. Sur un essai WRONG ACTOR, il peut être gris seulement parce qu'un
+ * champ obligatoire est vide, et la moitié interface passait alors pour le
+ * refus attendu sans qu'on regarde pourquoi. Deux cas, et deux seulement,
+ * concluent :
+ *   · le geste est un MISSING REASON (refus attendu SANS motif : la garde
+ *     éteint le bouton tant que le motif manque, c'est exactement le refus) ;
+ *   · le title / aria du bouton DIT le motif attendu (`motifPasst`).
+ * Sinon : non concluant, `aktion-deaktiviert-ohne-motif`.
+ */
+export function istMissingReason(g) {
+  const k = (g && g.kontrollen) || [];
+  return k.includes("MISSING REASON") || /(^|[|#-])ohne-grund([|#-]|$)/.test(String((g && g.id) || ""));
+}
+export function grauUrteil(g, titel, { anker = null } = {}) {
+  const motif = (g && g.erwartet && g.erwartet.motif) || "";
+  const t = String(titel || "");
+  if (istMissingReason(g) || (motif && t && motifPasst(t, motif)))
+    return uiUrteil({ schirm: true, aktion: { da: true, sichtbar: true, deaktiviert: true, titel: t || "l'action est désactivée" }, geklickt: false }, "", { anker });
+  return { verweigert: null, art: "aktion-deaktiviert-ohne-motif",
+    motif: `le bouton de l'action est gris (« ${t || "sans title"} »), mais rien ne dit que c'est le refus attendu`
+      + `${motif ? ` (« ${motif} »)` : ""} : un bouton gris parce qu'un champ manque n'est pas un refus de droit` };
+}
+
 // LES TIRETS SE RAMÈNENT À « - » : la règle 4 du plan interdit U+2014 dans le
 // Drehbuch, qui écrit donc « - » là où l'app écrit « — » (note de
 // 2026-11-26.stoerung.json : « le joueur compare le motif après avoir ramené

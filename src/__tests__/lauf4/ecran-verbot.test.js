@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
-  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben, motifPasst,
+  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben, motifPasst, grauUrteil, istMissingReason,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
@@ -318,3 +318,20 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
   });
 });
 
+describe("verif2 ③ le bouton gris du dernier pas se juge contre le motif", () => {
+  const WA = { id: "2026-11-26|statistiker|falscher-akteur|x.y#kontrolle", kontrollen: ["WRONG ACTOR"], erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" } };
+  it("WRONG ACTOR, title sans le motif : non concluant", () => {
+    expect(grauUrteil(WA, "Bitte Pflichtfeld ausfüllen")).toMatchObject({ verweigert: null, art: "aktion-deaktiviert-ohne-motif" });
+    expect(grauUrteil(WA, "")).toMatchObject({ verweigert: null });
+  });
+  it("WRONG ACTOR, title qui dit le motif : refus prouvé", () => {
+    expect(grauUrteil(WA, "Keine Berechtigung (Bereich X)")).toMatchObject({ verweigert: true, art: "aktion-deaktiviert" });
+  });
+  it("MISSING REASON : le gris est le refus, quel que soit le title", () => {
+    const MR = { ...WA, id: "a|b|c#kontrolle", kontrollen: ["MISSING REASON"] };
+    expect(istMissingReason(MR)).toBe(true);
+    expect(istMissingReason({ id: "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02#stoerung", kontrollen: [] })).toBe(true);
+    expect(istMissingReason(WA)).toBe(false);
+    expect(grauUrteil(MR, "")).toMatchObject({ verweigert: true, art: "aktion-deaktiviert" });
+  });
+});

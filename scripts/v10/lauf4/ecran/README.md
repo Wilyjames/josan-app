@@ -420,7 +420,7 @@ Un geste qui attend un refus (`erwartet.ergebnis: "refus"`) se joue d'abord par 
 ### Ce que le journal du 26.11 a changé
 
 - Les pas d'un essai interdit se résolvent comme ceux du passage. Sans les valeurs que le gabarit cite, chaque sélecteur à trou se réduit à sa famille (`familienAufloesen`) : on juge si l'écran OFFRE l'action, on ne la joue pas (« werte-fehlen »).
-- Le bouton gris du DERNIER pas qui écrit, ou la validation grise d'une boîte de question, est le refus « aktion-deaktiviert ».
+- Le bouton gris du DERNIER pas qui écrit, ou la validation grise d'une boîte de question, est le refus « aktion-deaktiviert » — seulement pour un MISSING REASON, ou quand son title (aria à défaut) dit le motif attendu ; sinon non concluant, « aktion-deaktiviert-ohne-motif ».
 - Seule l'écriture de la porte compte comme écriture du clic (`torGeschrieben`) ; la coque qui tourne en fond (jeton, cloche, montre, usage) n'en est pas une.
 - Le motif attendu se compare tirets ramenés à « - » et gabarits `{nom}` lus comme des trous (`motifPasst`).
 - La cloche s'ouvre par son panneau (`schale-glocke-panel`) et une valeur en chaîne s'y lit « contenu dans ».

@@ -40,7 +40,7 @@ import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } 
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
-import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
+import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, grauUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen,
@@ -607,7 +607,7 @@ export class Spieler {
         if (b.art === "deaktiviert") grau = b.titel || b.grund;
       }
       if (grau !== null) {
-        ui = uiUrteil({ schirm: true, aktion: { da: true, sichtbar: true, deaktiviert: true, titel: grau || "l'action est désactivée" }, geklickt: false }, "", { anker });
+        ui = grauUrteil(g, grau, { anker });
       } else {
         await warten(1500);
         const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);

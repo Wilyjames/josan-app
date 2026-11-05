@@ -769,6 +769,32 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     await b.spieler.pool.alleSchliessen();
   });
 
+  it("verif2 ③ un bouton GRIS au dernier pas d'un essai WRONG ACTOR, title sans rapport avec le motif : non concluant, pas PASS", async () => {
+    // le bouton est gris parce qu'un champ obligatoire est vide, pas parce que
+    // le rôle n'a pas le droit : ce n'est PAS le refus de droit attendu.
+    const g = REFUS({
+      id: "2026-11-26|statistiker|falscher-akteur|zeitbefundRepository.melden#kontrolle", tor: "zeitbefundRepository.melden",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: { grund: "" }, kontrollen: ["WRONG ACTOR"],
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "bestaetigung.nein" }, { klick: ".bst-form button.bst-nein.solid" }] },
+    });
+    const sz = (titel) => neueSzene({ menue: ["statistik"], anker: {
+      "bestaetigung.nein": [{ text: "✕ Ablehnen", onClick: (s2) => { s2.anker["bst-form"] = [{ tag: "div", klassen: ["bst-form"], kinder: [{ klassen: ["bst-nein", "solid"], text: "Senden", aus: true, titel }] }]; } }],
+    } });
+    const b = buehne({ szenen: { "p-rolle-statistiker": sz("Bitte kurz sagen, warum") } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.verweigert).toBe(null);
+    expect(r.verbot.ui.art).toBe("aktion-deaktiviert-ohne-motif");
+    expect(r.statut).not.toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+    // le title DIT le motif attendu : là, le gris est le refus de droit
+    const b2 = buehne({ szenen: { "p-rolle-statistiker": sz("Keine Berechtigung für diesen Bereich") } });
+    const r2 = await b2.spieler.geste(g);
+    expect(r2.verbot.ui.art).toBe("aktion-deaktiviert");
+    expect(r2.verbot.ui.verweigert).toBe(true);
+    await b2.spieler.pool.alleSchliessen();
+  });
+
   it("26.11 ③ l'essai interdit sans les valeurs du gabarit : jugé sur la FAMILLE, jamais BLOCKED « rezept » à la porte (k10 #deckung)", async () => {
     const g = REFUS({
       id: "2026-11-26|k10-statistiker-refus-kondition#deckung", tor: "bueroRepository.konditionEntfernen",
