@@ -7,8 +7,8 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-11-05T05:37:36.719Z",
- "kopf": "cf09c6b8517ce60e57ec7b0a18b757df9bb785e9",
+ "gemessenAm": "2026-11-05T05:58:36.259Z",
+ "kopf": "4d34891867c6b4ca2411745d15caf79a6fa9a387",
  "sockel": "71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "ligneEtat": "4450 des 7488 gestes jouables, 59,4 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "synthese": {
@@ -950,6 +950,7 @@
    "rz-abschluss-oeffnen",
    "rz-abschluss-schliessen",
    "rz-dok-lohn-senden",
+   "rz-el-schicht",
    "rz-lohn-kondition-setzen",
    "rz-nk-erklaerung-anfordern",
    "rz-nk-erklaerung-zurueckziehen",
