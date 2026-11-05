@@ -49,6 +49,13 @@ describe("E9 · proposition warueck", () => {
     const r = await q(`select daten->>'st' st, status from public.bestaetigung_kv_rueckmeldungen`);
     for (const x of r) expect(x.status).toBe(x.st);
   });
+  it("la colonne garde sa position (set expression, pas drop + add)", async () => {
+    const r = await q(`select column_name from information_schema.columns
+      where table_schema = 'public' and table_name = 'bestaetigung_kv_rueckmeldungen' order by ordinal_position`);
+    const namen = r.map((x) => x.column_name);
+    expect(namen.indexOf("status")).toBe(namen.indexOf("name") + 1);
+    expect(fs.readFileSync(VORSCHLAG, "utf8").replace(/--.*$/gm, "")).not.toMatch(/drop\s+column/i);
+  });
   it("③ rejouable : une seule contrainte, NOT VALID", async () => {
     const r = await q(`select convalidated from pg_constraint where conname = 'bestaetigung_kv_rueckmeldungen_status_liste'`);
     expect(r).toHaveLength(1);
