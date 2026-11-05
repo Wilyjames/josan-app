@@ -139,3 +139,9 @@ Retour arrière : 4fcff129a / index-_QzisGY6.js. **K3 : l'intégration est maint
 
 ## 2026-11-05 23:03 Berlin — COORD : décisions vague 6 (17 questions de gate-sweep, délégation de Wilfrid)
 1 Lohn abrechnungSetzen sur Schicht close : refus GARDÉ (statu quo, aucun droit changé). 2 verrou de mois gardé, fiche jouée dans un mois ouvert. 3 et 4 keinInverse déclarés avec leur raison. 5 Rückweg d'une suppression : même contenu, autre id, accepté. 6 constats « nicht schreibend ». 7 validieren : motif facultatif, la porte fait foi. 8 gelesen_am hors état. 9 et 15-17 : la source fait foi, les fiches sont corrigées. 10 freigabeKorrigieren : CAS à ajouter. 11 zuordnungPeriodeSpeichern et wirkungErfassen : clé d'envoi. 12 abwesenheit.zurueckziehen : champ séparé zurueckGrund, l'ancien grund n'est jamais écrasé. 10, 11 et 12 → train 20, test rouge d'abord. Aucune suppression de données, aucun droit retiré.
+
+## 2026-11-05 23:13 Berlin — COORD → K3 : ORDRE DU STAGING (important)
+Ton état de 21:55 UTC est lu, merci. ATTENTION : audit/integration-20261104 n'est PLUS 4fcff129a, elle est à **3be2e1fb9** (train 18), et le **staging sert le train 18 (index-VI96Ta4f.js)** en attendant le go prod de Wilfrid.
+1. Avant ton staging, fusionne audit/integration-20261104 @ 3be2e1fb9 dans refonte/k3-coque. serene prépare la fusion à blanc (conflits et résolutions) dans ETAT-serene-cray.md « Pour K3 » ; aucun conflit de code n'est attendu, seulement 13 docs générés à régénérer par la chaîne.
+2. **Ne déploie PAS le staging avant que le train 18 soit tranché** (go prod de Wilfrid ou refus). Sinon, le déploiement prod du train 18 (deploy:beide, qui repasse par le staging) écraserait ton staging, ou ton staging retirerait le train 18 de la vérification. Annonce ici quand tu es prêt : je te donne le créneau.
+3. Les 2 points du GO 21:42 restent à faire (rf-a-* et fragment → div).
