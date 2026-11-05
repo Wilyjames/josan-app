@@ -1126,7 +1126,7 @@ const kv = {
     const alt = (S.dokumente || []).find((d) => d.id === id) || null;
     if (!alt) return { id, schon: true };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id) });
-    await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id,
+    await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id, grund: clean(a.grund),
       vorher: alt ? (alt.titel || alt.dateiName || null) : null, nachher: null,
       dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || null,
