@@ -221,9 +221,44 @@ self.addEventListener("push", (e) => {
     data: { url: d.url || "/" },
     // kritisch (§5 : accusé obligatoire) reste affiché jusqu'à interaction.
     requireInteraction: d.prioritaet === "kritisch",
+    ...pushSignal(d),
   };
-  e.waitUntil(self.registration.showNotification(titel, opts));
+  e.waitUntil((async () => {
+    await self.registration.showNotification(titel, opts);
+    await pushNachher(d);
+  })());
 });
+
+// 05.11.2026 · Lot E5 — SON, VIBRATION, PASTILLE, CLOCHE OUVERTE.
+// Le téléphone vibrait selon son seul réglage par défaut, l'icône de l'app ne
+// portait aucun chiffre tant que l'app était fermée, et une app OUVERTE
+// apprenait l'avis par le temps réel seulement (ou 20 s plus tard). Le son
+// reste celui du système (`silent: false`) : une notification web ne peut pas
+// en choisir un autre. Le résumé (`josan-sammel`) remplace le précédent ET
+// sonne de nouveau (`renotify`). La pastille compte les avis encore dans la
+// barre de notifications (ou `anzahl` du résumé, si plus grand) ; l'app,
+// dès qu'elle s'ouvre, y pose le compte exact des non lus (NotificationBell).
+// Le banc extrait ces deux fonctions du fichier livré (e5-push-sammeln-und-sw).
+function pushSignal(d) {
+  const p = d && d.prioritaet === "hoch" ? "wichtig" : d && d.prioritaet;
+  const vibrate = p === "kritisch" ? [300, 120, 300, 120, 300] : p === "wichtig" ? [200, 100, 200] : [120];
+  const aus = { vibrate, silent: false, timestamp: Date.now() };
+  if (d && d.tag && /^josan-sammel/.test(String(d.tag))) aus.renotify = true;
+  return aus;
+}
+async function pushNachher(d) {
+  try {
+    if (self.navigator && typeof self.navigator.setAppBadge === "function") {
+      const offen = await self.registration.getNotifications();
+      const n = Math.max(offen.length, Number(d && d.anzahl) || 0);
+      await self.navigator.setAppBadge(n);
+    }
+  } catch { /* pas de pastille sur ce système : la notification suffit */ }
+  try {
+    const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const w of fenster) { try { w.postMessage({ typ: "push-eingang", id: (d && d.id) || null }); } catch { /* fermée */ } }
+  } catch { /* aucune fenêtre */ }
+}
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();

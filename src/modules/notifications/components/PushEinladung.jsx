@@ -15,6 +15,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getPushStatus, subscribeToPush } from "../push.js";
+import { iosOhneInstallation, installHinweisZeigen } from "../iosInstallation.js";   // E5 : iPhone ohne Installation
 
 export const EINLADUNG_RUHE_KEY = "josan.push.einladung.spaeter";
 export const EINLADUNG_RUHE_TAGE = 14;
@@ -30,6 +31,7 @@ export function einladungRuht(jetzt = Date.now()) {
 /** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
 export const einladungZeigen = (status, ruht) => !ruht && status === "inaktiv";
 
+
 export default function PushEinladung({ toast = null }) {
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -43,6 +45,21 @@ export default function PushEinladung({ toast = null }) {
     return () => { lebt = false; };
   }, [weg]);
 
+  if (installHinweisZeigen(status, weg, iosOhneInstallation())) return (
+    <aside className="push-einladung" data-anker="start.push-installieren" aria-label={tt("Benachrichtigungen")}>
+      <span className="push-einladung-zeichen" aria-hidden="true">📲</span>
+      <div className="push-einladung-text">
+        <b>{tt("Benachrichtigungen aufs iPhone")}</b>
+        <span>{tt("Auf dem iPhone kommen Benachrichtigungen nur in der installierten App: Teilen-Symbol → „Zum Home-Bildschirm“, dann die App vom Home-Bildschirm öffnen.")}</span>
+      </div>
+      <div className="push-einladung-knoepfe">
+        <a className="push-einladung-ja" href="/download/" data-anker="start.push-installieren.ja">{tt("So geht’s")}</a>
+        <button type="button" className="push-einladung-spaeter" onClick={() => {
+          try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster */ }
+          setWeg(true); }}>{tt("Später")}</button>
+      </div>
+    </aside>
+  );
   if (!einladungZeigen(status, weg)) return null;
 
   const spaeter = () => {

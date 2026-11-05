@@ -263,12 +263,20 @@ export function empfaengerSpur(wechsel, ort = {}) {
 /** Die bestaetigten (oder geaenderten) Einsaetze EINER Schicht, ohne die
  *  Zeile `ohnePi` (die gerade geloescht wird). `statusMap`: Map Einsatz-id ->
  *  { st }. */
-export function bestaetigteDerSchicht(einsaetze, statusMap, { block, tag, ohnePi = null } = {}) {
+// 05.11.2026 · Lot E5 — « benachrichtigt de tous les mouvements et
+// Änderungen ». Seul celui qui avait CONFIRMÉ apprenait qu'une Schicht
+// changeait : l'homme qui avait REÇU le plan (« Plan an alle senden »,
+// state:wa) sans l'avoir encore confirmé partait à l'ancienne heure, au
+// mauvais chantier. `informiert(e)` (facultatif) ajoute ceux à qui le plan de
+// la semaine est parti. La planification encore silencieuse (planStille.js)
+// ne sonne toujours pas : personne n'a rien reçu, personne n'est informé.
+export function bestaetigteDerSchicht(einsaetze, statusMap, { block, tag, ohnePi = null, informiert = null } = {}) {
   return (einsaetze || []).filter((e) => e && e.block === block && e.tag === tag
     && (ohnePi == null || e.pi !== ohnePi))
     .filter((e) => {
       const s = statusMap && typeof statusMap.get === "function" ? statusMap.get(e.id) : null;
-      return !!s && (s.st === "bestaetigt" || s.st === "geaendert");
+      if (s && (s.st === "bestaetigt" || s.st === "geaendert")) return true;
+      try { return typeof informiert === "function" && !!informiert(e); } catch { return false; }
     });
 }
 

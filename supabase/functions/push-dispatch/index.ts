@@ -32,7 +32,7 @@
 //   node scripts/v10/balayage/rz-fonction-deployer.mjs <monde> push-dispatch --no-verify-jwt
 //
 // Payload (ALIGNE sur public/sw.js et src/modules/notifications/push.js) :
-//   { titel, text, url, id, prioritaet, tag }
+//   { titel, text, url, id, prioritaet, tag }  (+ résumé E5 : anzahl, sammel)
 //
 // Env requis (secrets de la fonction, poses par push-schluessel-setzen.mjs) :
 //   VAPID_PUBLIC_KEY   — cle publique VAPID (base64url, la meme que VITE_VAPID_PUBLIC_KEY)
@@ -126,6 +126,54 @@ export function antwortKlasse(status: number | undefined): "ok" | "tot" | "abgel
   return "spaeter";
 }
 
+// <sammeln> — 05.11.2026 · Lot E5 : « pas de spam, une modification multiple
+// = une notification résumée ». Une Planänderung touche souvent plusieurs
+// Schichten d'un même homme : chaque ligne devenait UN message du téléphone,
+// cinq vibrations d'affilée. Dans un même tour, à partir de SAMMEL_AB avis
+// d'un même destinataire, un seul message part : « N neue Benachrichtigungen »,
+// les trois titres les plus récents, le lien qui ouvre la cloche. Restent
+// seuls : le kritisch (il exige l'accusé), la sonde d'un appareil (nur_abo),
+// et une ligne déjà servie en partie (rest). Le banc extrait ce bloc
+// (src/modules/notifications/__tests__/e5-push-sammeln-und-sw.test.js).
+export const SAMMEL_AB = 3;
+type SammelZeile = { id: string; empfaenger_id: string; typ: string; prioritaet: string; titel: string; quelle_id: string | null; stand: string; rest: string[] | null; nur_abo: string | null };
+export function pushSammeln<T extends SammelZeile>(faellig: T[]): { einzeln: T[]; gruppen: { empfaenger_id: string; zeilen: T[] }[] } {
+  const einzeln: T[] = [];
+  const je = new Map<string, T[]>();
+  for (const n of faellig || []) {
+    const allein = !!n.nur_abo || !!(n.rest && n.rest.length) || n.typ === "push_probe"
+      || (n.prioritaet === "hoch" ? "wichtig" : n.prioritaet) === "kritisch";
+    if (allein) { einzeln.push(n); continue; }
+    const l = je.get(n.empfaenger_id) || [];
+    l.push(n);
+    je.set(n.empfaenger_id, l);
+  }
+  const gruppen: { empfaenger_id: string; zeilen: T[] }[] = [];
+  for (const [empfaenger_id, zeilen] of je) {
+    if (zeilen.length >= SAMMEL_AB) gruppen.push({ empfaenger_id, zeilen });
+    else einzeln.push(...zeilen);
+  }
+  return { einzeln, gruppen };
+}
+export function sammelPayload(zeilen: SammelZeile[]) {
+  const neu = [...zeilen].sort((a, b) => String(b.stand || "").localeCompare(String(a.stand || "")));
+  const titel = neu.map((z) => z.titel).filter(Boolean);
+  const wichtig = zeilen.some((z) => (z.prioritaet === "hoch" ? "wichtig" : z.prioritaet) === "wichtig");
+  const erste = neu[0];
+  const id = erste ? (erste.quelle_id || erste.id) : "";
+  return {
+    titel: zeilen.length + " neue Benachrichtigungen",
+    text: titel.slice(0, 3).join(" · ") + (titel.length > 3 ? " …" : ""),
+    url: "/?notif=" + id,
+    id,
+    prioritaet: wichtig ? "wichtig" : "info",
+    tag: "josan-sammel",
+    anzahl: zeilen.length,
+    sammel: true,
+  };
+}
+// </sammeln>
+
 const ZEIT_RE = /^[0-9]{10}$/;
 const SIG_RE = /^[0-9a-f]{64}$/;
 
@@ -206,12 +254,16 @@ Deno.serve(async (req) => {
     const tote = new Set<string>();
     const refusees = new Set<string>();
     const servies = new Set<string>();
-    for (const n of faellig) {
+    //  05.11.2026 · E5 — UNE RAFALE = UNE NOTIFICATION RÉSUMÉE (voir
+    //  `pushSammeln`). Une Sendung = un message par appareil, et un compte
+    //  rendu par LIGNE : l'idempotence reste celle de la ligne.
+    type Sendung = { zeilen: Faellig[]; ziele: SubRow[]; payload: string; urgency: "high" | "normal" | "low"; topic: string; log: string };
+    const { einzeln, gruppen } = pushSammeln(faellig);
+    const sendungen: Sendung[] = [];
+    for (const n of einzeln) {
       let ziele = proProfil.get(n.empfaenger_id) || [];
       if (n.nur_abo) ziele = ziele.filter((s) => s.id === n.nur_abo);
       else if (n.rest && n.rest.length) ziele = ziele.filter((s) => n.rest!.includes(s.id));
-      ziele = ziele.filter((s) => !tote.has(s.id));
-
       //  24.09.2026 — LE LIEN DU TELEPHONE PORTE L ID QUE LA CLOCHE CONNAIT.
       //  Le `id` de la ligne est celui de la TABLE ; la cloche, en mode « kv »
       //  (les deux mondes ce jour), liste des avis dont l id vit dans
@@ -221,6 +273,15 @@ Deno.serve(async (req) => {
       //  deux fois.
       const zeigeId = n.quelle_id || n.id;
       const payload = JSON.stringify(bauePushPayload({ id: zeigeId, titel: n.titel, text: (n.inhalt || "").slice(0, 1000), prioritaet: n.prioritaet }));
+      sendungen.push({ zeilen: [n], ziele, payload, urgency: pushUrgency(n.prioritaet), topic: pushTopic(n.id), log: n.id });
+    }
+    for (const g of gruppen) {
+      const p = sammelPayload(g.zeilen);
+      sendungen.push({ zeilen: g.zeilen, ziele: proProfil.get(g.empfaenger_id) || [], payload: JSON.stringify(p),
+        urgency: pushUrgency(p.prioritaet), topic: pushTopic("sammel" + g.empfaenger_id), log: "sammel:" + g.zeilen.length });
+    }
+    for (const sd of sendungen) {
+      const ziele = sd.ziele.filter((s) => !tote.has(s.id));
       const rest: string[] = [];
       let ok = 0, abgelehntHier = 0;
       for (let i = 0; i < ziele.length; i += PARALLEL) {
@@ -230,14 +291,14 @@ Deno.serve(async (req) => {
           try {
             await webpush.sendNotification(
               { endpoint: sub.endpoint, keys: sub.keys },
-              payload,
-              { TTL: TTL_S, urgency: pushUrgency(n.prioritaet), topic: pushTopic(n.id) },
+              sd.payload,
+              { TTL: TTL_S, urgency: sd.urgency, topic: sd.topic },
             );
             return { sub, klasse: "ok" as const };
           } catch (err) {
             const code = (err as { statusCode?: number }).statusCode;
             const klasse = antwortKlasse(code);
-            if (klasse !== "tot") console.error("push-dispatch:", n.id, "→", new URL(sub.endpoint).host, code, klasse);
+            if (klasse !== "tot") console.error("push-dispatch:", sd.log, "→", new URL(sub.endpoint).host, code, klasse);
             return { sub, klasse };
           }
         }));
@@ -253,9 +314,11 @@ Deno.serve(async (req) => {
         : ok ? "gesendet"
         : abgelehntHier ? "abgelehnt"
         : "ohne_abo";
-      const bericht = await admin.rpc("push_ergebnis_melden",
-        { p_id: n.id, p_stand: n.stand, p_rest: rest.length ? rest : null, p_ergebnis: verdikt });
-      if (bericht.error) console.error("push-dispatch: compte rendu", n.id, bericht.error.message);
+      for (const n of sd.zeilen) {
+        const bericht = await admin.rpc("push_ergebnis_melden",
+          { p_id: n.id, p_stand: n.stand, p_rest: rest.length ? rest : null, p_ergebnis: verdikt });
+        if (bericht.error) console.error("push-dispatch: compte rendu", n.id, bericht.error.message);
+      }
     }
 
     // ⑤ purge, marques, pouls

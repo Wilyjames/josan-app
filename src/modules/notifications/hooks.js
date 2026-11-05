@@ -43,6 +43,77 @@ export async function glockeVorab(qc, key, patch, nur = null) {
     ? alt.map((n) => (n && (nur === null || n.id === nur) ? { ...n, ...patch(n) } : n)) : alt));
 }
 
+// ------------------------------------------------------------
+//  05.11.2026 · Lot E5 (décision 4a) — LA CLOCHE SE LISAIT 72 FOIS AU DÉMARRAGE.
+//  Chaque `sende` d'une sentinelle, chaque rafale du temps réel invalidait la
+//  racine `["notifications"]` ; TanStack ANNULE alors la lecture en vol et en
+//  relance une (`cancelRefetch`), et la lecture annulée court quand même
+//  (`list` n'écoute pas le signal) : une lecture par invalidation. La règle
+//  « un résultat TERMINÉ ne se réutilise pas » reste intacte. Ici seulement :
+//   · une lecture EN VOL se partage — tout appel qui arrive pendant qu'elle
+//     court reçoit la même promesse, une seule requête part ;
+//   · une invalidation arrivée PENDANT le vol est retenue (`nochmal`) : la
+//     lecture terminée en commande UNE seule de plus, qui part neuve. Au plus
+//     deux lectures par rafale, et aucune écriture faite pendant le vol ne
+//     se perd ;
+//   · une invalidation arrivée APRÈS relance une lecture neuve, comme avant.
+// ------------------------------------------------------------
+const glockeImFlug = new Map();   // key -> { p, nochmal }
+/** Pour les bancs : le nombre de lectures en vol. */
+export function _glockeImFlug() { return glockeImFlug.size; }
+export function glockeGeteiltLesen(key, lesen, { qc = queryClient } = {}) {
+  const lauf = glockeImFlug.get(key);
+  if (lauf) { lauf.nochmal = true; return lauf.p; }
+  const neu = { p: null, nochmal: false };
+  neu.p = Promise.resolve().then(lesen).finally(() => {
+    if (glockeImFlug.get(key) === neu) glockeImFlug.delete(key);
+    // Un tour de boucle plus tard : TanStack doit d'abord avoir rangé le
+    // résultat (sinon la relance retomberait sur la lecture qui finit).
+    if (neu.nochmal) setTimeout(() => { Promise.resolve(qc.invalidateQueries({ queryKey: ["notifications", key] })).catch(() => {}); }, 0);
+  });
+  glockeImFlug.set(key, neu);
+  return neu.p;
+}
+// La première lecture (pas encore de données) : TanStack ne rappelle pas la
+// fonction, il rend la promesse en cours, et l'invalidation serait perdue.
+// Le cache le dit : on retient l'invalidation sur la lecture en vol.
+let glockeHorcher = null;
+export function glockeHorcherSetzen(qc = queryClient) {
+  if (glockeHorcher) return glockeHorcher;
+  if (!qc || typeof qc.getQueryCache !== "function") return () => {};   // client simulé (bancs de rendu) : rien à écouter
+  const ab = qc.getQueryCache().subscribe((ev) => {
+    if (!ev || ev.type !== "updated" || !ev.action || ev.action.type !== "invalidate") return;
+    const qk = ev.query && ev.query.queryKey;
+    if (!Array.isArray(qk) || qk[0] !== "notifications") return;
+    const lauf = glockeImFlug.get(qk[1]);
+    if (lauf) lauf.nochmal = true;
+  });
+  // E5 : un push arrivé pendant que l'app est OUVERTE relit la cloche tout
+  // de suite (sw.js, « push-eingang ») — sans attendre le temps réel ni le
+  // filet de 20 s. La relecture passe par la même porte partagée.
+  const sw = typeof navigator !== "undefined" && navigator && navigator.serviceWorker;
+  const hoere = (e) => { if (e && e.data && e.data.typ === "push-eingang") qc.invalidateQueries({ queryKey: ["notifications"] }); };
+  try { if (sw && typeof sw.addEventListener === "function") sw.addEventListener("message", hoere); } catch { /* pas de worker */ }
+  glockeHorcher = () => { ab(); try { if (sw && sw.removeEventListener) sw.removeEventListener("message", hoere); } catch { /* déjà parti */ } glockeHorcher = null; };
+  return glockeHorcher;
+}
+/** Les options de LA requête de la cloche — une seule clé par destinataire,
+ *  partagée par la cloche, la coque Dispo et l'assistant. */
+export function glockeAbfrage(who) {
+  const key = notifKey(who);
+  glockeHorcherSetzen();
+  return {
+    queryKey: ["notifications", key],
+    queryFn: () => glockeGeteiltLesen(key, () => notificationsRepository.list(who)),
+    select: alsGelesenVorStichtag,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
+    enabled: !!who,
+    // Wortlaut 526 ② — voir `glockeNetzIntervall` plus haut.
+    refetchOnWindowFocus: true,
+    refetchInterval: () => glockeNetzIntervall(),
+    refetchIntervalInBackground: false,
+  };
+}
+
 /**
  * Liste de notifications du destinataire `who` ({art:'dispo'} ou
  * {art:'ma', id}) + actions. `userId` (uuid profil) branche le topic
@@ -52,16 +123,7 @@ export function useNotifications(who, { userId, lesemarkierung = false } = {}) {
   const key = notifKey(who);
   // r33 · Etappe 3 — gibt es einen „Alle gelesen“-Lot zum Zurücknehmen? (lesemarkierungOffen.js)
   const lm = useQuery(lesemarkierungAbfrage(who, lesemarkierung));
-  const q = useQuery({
-    queryKey: ["notifications", key],
-    queryFn: () => notificationsRepository.list(who),
-    select: alsGelesenVorStichtag,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
-    enabled: !!who,
-    // Wortlaut 526 ② — voir `glockeNetzIntervall` plus haut.
-    refetchOnWindowFocus: true,
-    refetchInterval: () => glockeNetzIntervall(),
-    refetchIntervalInBackground: false,
-  });
+  const q = useQuery(glockeAbfrage(who));
 
   useEffect(() => {
     if (!userId) return undefined;

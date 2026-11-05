@@ -47,6 +47,20 @@
       "koerper:uk_js_text(j jsonb)",
       "koerper:uk_js_wahr(j jsonb)",
       "koerper:uk_js_zahl(j jsonb)"
+    ],
+    "20261105030000": [
+      "koerper:app_state_datei_meta(p_keys text[])"
+    ],
+    "20261105030100": [
+      "koerper:eventlog_kv_eintrag(l event_log)",
+      "koerper:verlauf_anhaengen(p_eintraege jsonb)",
+      "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261105030200": [
+      "koerper:kv_spiegel_ausloeser_bauen()",
+      "trigger:app_state.trg_19_app_state_dokumente_notbremse",
+      "trigger:app_state.trg_93_app_state_listen_papierkorb",
+      "trigger:app_state.trg_93_dokumente_papierkorb"
     ]
   }
 }
