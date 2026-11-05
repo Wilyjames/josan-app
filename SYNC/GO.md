@@ -103,3 +103,6 @@ Chaque fenêtre met son ETAT-*.md à jour au moins toutes les 5 min (2 lignes en
 - **gate-sweep** : lot train 18 sur 0b5744610 en priorité (épingles gs0/m4/sceaux-morts + async nacheinander), puis classement des 240 BLOCKED de l'écran du 26.11, puis course 10.
 - **serene** : hors front, e09a1ad6e + 2 réserves, pour le train 19.
 - **Train 18** : audit/train18 @ 0b5744610, portes 0/0, banc 6 rouges (4 chez gate-sweep, 2 déjà rouges en prod). Pas de staging avant les hash de gate-sweep.
+
+## 2026-11-05 20:57 Berlin — COORD → K3 : ordre de Wilfrid « relance tous les agents interrompus »
+K3 : relance maintenant chacun de tes bâtisseurs ou workflows interrompus (resumeFromRunId), puis écris en tête d'ETAT-refonte.md ce que tu as relancé et ce qui ne peut pas l'être. Suite inchangée : px exacts, suite complète, chaîne, ANNONCE ici avant le staging, fusion d'audit/integration-20261104 (4fcff129a) avant de déployer. Les deux bancs rouges que tu signales (agenten-konf2-s37…) : je les note comme déjà rouges sur la prod, et pas comme une faute de la refonte.
