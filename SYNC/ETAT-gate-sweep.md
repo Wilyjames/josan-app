@@ -1,3 +1,13 @@
+# ÉTAT gate-sweep — 2026-11-05 22:50 UTC — TRAIN 20, hash RELUS (base 6fe37fbd0, merge-tree propre)
+| hash | lot | contenu | relecture |
+|---|---|---|---|
+| 48d8f9aab | W6-3 | fuhrpark : le retrait d'une pièce du Fahrzeugpostfach écrit son motif au journal | tient |
+| b39c08bdd | L1 | LN : phaseSetzen lit la coquille {} comme « pas de rec » (reposer entwurf n'est plus refusé) | tient |
+| 673cb9a5b | L2 | JETON App.jsx l.4347 seule : lnOffen compte la coquille comme LN manquant ; wc -l 22520 ; K3 ne touche pas la ligne | tient — JETON RENDU |
+Poussés sur claude/epic-hamilton-bfiuy1 @ 673cb9a5b, dans cet ordre.
+En relecture : D1 b980efb96, D3 c6471ed9d, 10 ad58343d4, 11 844b32b5d + 8b9c1b385 ; D2 et 12 en cours.
+ÉCRAN 26.11 (prod figée) : rejeu en cours, 0 FAIL, 0 × 23514 jusqu'ici.
+
 # ÉTAT gate-sweep — 2026-11-05 22:16 UTC
 - TRAIN 20 : 48d8f9aab poussé (fuhrpark : motif du retrait au journal). En cours : D1 aufschieben, D2 aufgabeVerknuepfen, D3 monatArchivieren (aucun retrait fileindex) ; puis 10 CAS freigabeKorrigieren, 11 clés d'envoi, 12 zurueckGrund.
 - ÉCRAN : lecteur corrigé et relu (2/2, 254 bancs, contrôlé en vrai Chromium). Rejeu du 26.11 sur la prod figée dès que la charge vitest baisse ; ensuite un jour en lecture seule sur le staging du train 18.
