@@ -50,5 +50,7 @@ ${ALARM}>.fns{white-space:nowrap;justify-self:end}
 @media (max-width:620px){
  .mz-btn,.mz-filter-chip,.dt-leiste-alle{min-height:var(--tap)}
 }
+/* 05.11 · LN Sakra : groupe Baustelle × période (AUD-D08-418) */
+.kf-gruppe{display:grid;gap:var(--sp-2);margin-block:var(--sp-3)}
 /* ---- fin 04.11 · CSS-SWEEP ---- */
 `;
