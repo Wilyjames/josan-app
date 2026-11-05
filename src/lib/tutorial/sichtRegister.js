@@ -11,13 +11,9 @@
 //  registre à la course. Une seconde liste écrite à la main aurait divergé
 //  au premier chapitre déplacé.
 //
-//  LE DRAPEAU est FERMÉ par défaut, et il ne s'ouvre que sur cet appareil
-//  (localStorage, sous le préfixe béni « josan:tutorial: » du schéma des
-//  clés). Fermé, l'amorce rend null et le rendu de chaque écran est
-//  inchangé : l'audit d'harmonie (lot M3) ne voit rien bouger. Un stockage
-//  illisible vaut FERMÉ : c'est le seul endroit de la maison où trois états
-//  se replient sur deux, parce que le métier du drapeau est précisément de
-//  ne rien montrer tant qu'on ne l'a pas ouvert.
+//  LE DRAPEAU, fermé pendant la phase 1, est OUVERT depuis la phase 2
+//  (05.11.2026) : voir `integriertAktiv`. Il vit sous le préfixe béni
+//  « josan:tutorial: » du schéma des clés, et seul un « 0 » le ferme.
 //
 //  Ce fichier ne touche ni l'écran ni le stockage de lui-même : le stockage
 //  lui est INJECTÉ, comme partout dans lib/tutorial.
@@ -28,11 +24,26 @@ const txt = (v) => String(v == null ? "" : v).trim();
 
 export const INTEGRIERT_KEY = "josan:tutorial:integriert";
 
-/** Le drapeau du tutoriel intégré, sur CET appareil. Fermé par défaut,
- *  fermé quand le stockage ne se lit pas. */
+/** Le drapeau du tutoriel intégré, sur CET appareil.
+ *
+ *  05.11.2026 · PHASE 2, ordre de Wilfrid : « ça ne doit pas être un module
+ *  séparé mais un tutoriel qui vit sur chaque écran ». LE DRAPEAU EST OUVERT :
+ *  l'amorce se montre sur chaque écran de chaque profil. Il ne se FERME que
+ *  par un « 0 » écrit exprès sur cet appareil (les joueurs de recette qui
+ *  mesurent l'harmonie le posent). Un stockage absent ou illisible vaut
+ *  désormais OUVERT : l'aide ne doit pas disparaître parce qu'un navigateur
+ *  est en mode privé. */
 export function integriertAktiv(speicher) {
-  if (!speicher || typeof speicher.getItem !== "function") return false;
-  try { return speicher.getItem(INTEGRIERT_KEY) === "1"; } catch { return false; }
+  if (!speicher || typeof speicher.getItem !== "function") return true;
+  try { return speicher.getItem(INTEGRIERT_KEY) !== "0"; } catch { return true; }
+}
+
+/** L'identifiant de la visite d'UN écran pour UN profil, dans le progrès de
+ *  lauf.js (`fortschrittMerken`) : la progression se compte par profil ET par
+ *  écran, avec le même mécanisme que les chapitres. */
+export function seiteId(profil, sicht) {
+  const p = txt(profil), s = txt(sicht);
+  return p && s ? "seite:" + p + ":" + s : null;
 }
 
 /** Les chapitres d'UN profil sur UNE vue, dans l'ordre du registre. C'est
