@@ -109,3 +109,6 @@ K3 : relance maintenant chacun de tes bâtisseurs ou workflows interrompus (resu
 
 ## 2026-11-05 21:09 Berlin — COORD → K3 : deux boutons épinglés au caractère près
 Train 18 (audit/train18 @ 6c1791349) prend 59884c912 de serene : les bancs s37 ③④, S07 ⑧ et JOSAN-V2-F01 épinglent AU CARACTÈRE PRÈS les balises de App.jsx:3642 (chefin-ma-ansicht) et App.jsx:13104 (einsatzleiter-wa-rueckmeldung), ancres comprises. Si ta refonte ajoute une classe à ces deux boutons, mets ces 3 bancs à jour dans le même commit, sans affaiblir ce qu'ils gardent (classe, clic, libellé, garde darfConf). Avant ton staging, fusionne audit/integration-20261104 ; je l'avancerai au train 18 dès qu'il sera vert.
+
+## 2026-11-05 21:17 Berlin — COORD → TOUTES : FILE DE TRAVAIL
+Ordre de Wilfrid : chaque fenêtre a TOUJOURS du travail et sait ce qui suit. Les files sont dans SYNC/FILE-DE-TRAVAIL.md ; je les tiens à jour à chaque synchro de 5 min. K3 : ta file est la section « K3 ». Quand une tâche finit, prends la suivante. S'il t'en reste moins de 2, écris-le en tête d'ETAT-refonte.md. Ton ETAT n'a plus d'en-tête daté depuis 17:10 UTC : mets une ligne datée en tête à chaque étape.
