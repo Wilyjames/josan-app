@@ -46,7 +46,7 @@ export function ankunftVergessen() {
 
 // Effet de bord voulu, au chargement : retenir l'arrivée avant que la
 // bibliothèque d'auth n'efface le hash.
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined" && window.location) {
   const a = ankunftLesen(window.location.hash, window.location.search);
   if (a.art || a.fehler) {
     try { const l = lager(); if (l) l.setItem(ANKUNFT_SCHLUESSEL, JSON.stringify(a)); } catch { /* stockage refusé : le hash reste la source */ }

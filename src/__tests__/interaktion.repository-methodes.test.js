@@ -66,6 +66,9 @@ function methodesDeclareesLues(nomRepo) {
   // `logEreignis, verlaufListe,` — en déclare autant qu'elle en porte.
   for (const m of def.s.matchAll(/^\s*((?:\w+\s*,\s*)+)(?:\/\/.*)?$/gm))
     for (const nom of m[1].split(",")) { const n = nom.trim(); if (n) noms.add(n); }
+  // 05.11.2026 (AUD-D14-005) — une porte AJOUTÉE après coup en fin de fichier,
+  // `projekteRepository.nachtragAendern = mitWache(…)` : elle existe bel et bien.
+  for (const m of def.s.matchAll(new RegExp(`^${nomRepo}\\.(\\w+)\\s*=`, "gm"))) noms.add(m[1]);
   // `seriellesRepository(KEY, objetBrut)` réexpose les clés de l'objet brut,
   // toutes couvertes par les passes ci-dessus.
   //
