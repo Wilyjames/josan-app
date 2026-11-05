@@ -910,9 +910,9 @@ export const ENTSCHIEDENES_VERHALTEN = Object.freeze([
 
 /** Les fichiers de preuve du banc, bruts : `beweiseLaden` laisse tomber
  *  `aufruf`, et c'est précisément lui qu'on cherche ici. */
-function bancDateien() {
-  if (!existsSync(LAUF4_DIR)) return [];
-  return readdirSync(LAUF4_DIR).sort().filter((n) => DATEI_MUSTER.banc.test(n));
+function bancDateien(dir = LAUF4_DIR) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).sort().filter((n) => DATEI_MUSTER.banc.test(n));
 }
 
 let _einzel = null;
@@ -934,8 +934,14 @@ let _einzel = null;
  *  `tore` est passé par l'appelant quand il l'a déjà (le banc) ; sinon on
  *  balaie, parce qu'un registre posé plus vieux que le code dirait le passé.
  */
-export function einzelparameterTore(tore = null) {
-  if (_einzel && !tore) return _einzel;
+export function einzelparameterTore(tore = null, { dir = null, zusatz = null } = {}) {
+  // 05.11.2026 — `dir` et `zusatz` : un AUTRE relevé (le corpus d'une course
+  // passée) et des lignes SYNTHÉTIQUES ajoutées au relevé. C'est par eux que
+  // la garde ⑳ prouve qu'une famille vide est une MESURE et non une panne :
+  // une porte injectée en mode objet doit la faire réapparaître. Ni l'un ni
+  // l'autre ne touche le mémo, qui ne garde que la lecture du relevé posé.
+  const eigen = !tore && !dir && !zusatz;
+  if (_einzel && eigen) return _einzel;
   const FAKTEN = FAKTEN_K;
   // LE BALAYAGE N'EST FAIT QUE SI PERSONNE NE NOUS A DONNÉ LE RELEVÉ. Et on
   // ne lit JAMAIS le registre posé à sa place : un registre plus vieux que
@@ -953,13 +959,15 @@ export function einzelparameterTore(tore = null) {
     return m ? m[1] : null;
   };
   const objetModus = new Set();
-  for (const datei of bancDateien()) {
-    for (const l of beweisZeilen(datei)) {
+  const sieh = (o) => { if (o && o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor); };
+  for (const datei of bancDateien(dir || LAUF4_DIR)) {
+    for (const l of beweisZeilen(datei, dir ? { dir } : undefined)) {
       if (!l.trim()) continue;
       let o; try { o = JSON.parse(l); } catch { continue; }
-      if (o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor);
+      sieh(o);
     }
   }
+  for (const o of zusatz || []) sieh(o);
   const raus = [];
   for (const [porte, f] of Object.entries(FAKTEN)) {
     const e = f && f.eingabe;
@@ -970,7 +978,7 @@ export function einzelparameterTore(tore = null) {
     if (last.length === 1 && last[0] === pa && objetModus.has(porte)) raus.push(porte);
   }
   raus.sort();
-  if (!tore) _einzel = Object.freeze(raus);
+  if (eigen) _einzel = Object.freeze(raus);
   return Object.freeze(raus);
 }
 
@@ -1087,7 +1095,7 @@ export const VERTS_EN_DOUTE = Object.freeze([
     get tore() { return einzelparameterTore(); },
     // La commande qui refait la liste, parce qu'un compte publié sans sa
     // commande a bloqué une fenêtre une nuit entière (leçon de M4, 15.10).
-    herleitung: "la garde ⑳ de src/__tests__/gate-sweep.test.js redérive les SEPT : une clef de charge égale au nom du paramètre unique dans FAKTEN (`basis` écarté comme métadonnée, 405/516), ET au moins un appel en `modus: \"objet\"` au relevé — car le défaut n'existe qu'à cet appel-là",
+    herleitung: "la garde ⑳ de src/__tests__/gate-sweep.test.js redérive la famille (sept au 15.10, une avant la course 9, vide depuis le 05.11 — voir `soldiert`) : une clef de charge égale au nom du paramètre unique dans FAKTEN (`basis` écarté comme métadonnée, 405/516), ET au moins un appel en `modus: \"objet\"` au relevé — car le défaut n'existe qu'à cet appel-là",
     gemeldet: Object.freeze({ von: "M4 et K2", gestes: 36, fail: 22, pass: 9, ohneBefund: 5, bilanzeilen: 112, bilanzen: "15 sur 30" }),
     // LA CORRECTION DE K2 DU 15.10, GARDÉE À CÔTÉ DU PREMIER COMPTE ET NON À
     // SA PLACE : ce n'est pas la même grandeur. Le premier comptait des verts
@@ -1116,7 +1124,39 @@ export const VERTS_EN_DOUTE = Object.freeze([
     }),
     gemessenVonK12: Object.freeze({ tore: 8, gestesStreng: 14, fail: 7, pass: 6, bilanzen: "15 sur 30", bilanzeilenAufTore: 121 }),
     aufloesung: "les 36 identifiants de gestes de M4, ou la règle exacte de sa dérivation : alors les 9 verts sortent des comptes, nommément, et les 22 rouges restent rouges",
-    offen: true,
+    // 05.11.2026 (gate-sweep) — LA DETTE EST SOLDÉE PAR LA MESURE, PAS PERDUE,
+    // ET `offen` SE DÉRIVE DE LA FAMILLE AU LIEU D'ÊTRE POSÉ.
+    //
+    //  Mesuré sur les deux corpus, même balayage (716 portes), même FAKTEN :
+    //   · preuves d'AVANT la course 9 (`b1dd009d9~1`, 28 fichiers) : la
+    //     famille rend UNE porte, `verwaltungRepository.psaBestellungLiefern`
+    //     (einzig ×5, objet ×3) — les six autres des sept du 15.10 n'étaient
+    //     déjà plus jouées en `modus: "objet"` ;
+    //   · preuves de la course 9 (`b1dd009d9`, mêmes 28 jours) : la famille
+    //     est VIDE — `psaBestellungLiefern` est jouée adaptateur ×8, plus
+    //     aucun appel en objet. Les autres portes de forme A : einzig ou
+    //     adaptateur/sondage, jamais objet.
+    //  Le relevé n'est pas cassé : 5 313 des 7 002 lignes portent `aufruf`
+    //  (5 305 sur 6 998 avant), les mêmes proportions.
+    //
+    //  Donc plus aucun vert de cette famille n'a été produit par l'appel qui
+    //  double l'enveloppe : la dette ne retire plus rien et ne doit plus
+    //  compter comme ouverte. MAIS ELLE NE SE FERME PAS À LA MAIN : `offen`
+    //  suit la dérivation, et une porte de forme A rejouée en objet la
+    //  ROUVRE toute seule (la garde ⑳ l'injecte et le vérifie). Une famille
+    //  INDÉTERMINABLE (`null` : FAKTEN ou balayage absent) la garde ouverte —
+    //  ne pas savoir n'est pas avoir soldé.
+    get offen() {
+      const f = einzelparameterTore();
+      return !Array.isArray(f) || f.length > 0;
+    },
+    get soldiert() {
+      return this.offen ? null : Object.freeze({
+        am: "2026-11-05",
+        durch: "mesure : famille dérivée vide sur les preuves de la course 9 (psaBestellungLiefern rejouée en adaptateur)",
+        rouvreSi: "une porte de forme A rejouée en `modus: \"objet\"` — la dérivation la rend, et la dette se rouvre sans main",
+      });
+    },
   }),
   Object.freeze({
     id: "GRUEN-OHNE-GELESENE-SCHRIFT",
@@ -1297,6 +1337,7 @@ export function vertsEnDoubteVon(tore) {
     const extra = {
       ...(d.korrektivGemeldet ? { korrektivGemeldet: d.korrektivGemeldet } : {}),
       ...(d.uebergang ? { uebergang: d.uebergang } : {}),
+      ...(d.soldiert ? { soldiert: d.soldiert } : {}),
     };
     if (!d.tore) { raus.push({ id: d.id, offen: d.offen, zellen: null, ...extra, hinweis: "portée non bornée par une liste de portes : voir `grund`" }); continue; }
     let n = 0;

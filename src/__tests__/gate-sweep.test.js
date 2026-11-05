@@ -1597,9 +1597,19 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
 
     // ① CE QU'ELLE REND AUJOURD'HUI, et chaque membre revérifié sur SES DEUX
     //    jambes depuis les sources — pas depuis le registre.
+    // 05.11.2026 — UNE FAMILLE VIDE EST ADMISE, MAIS SEULEMENT MESURÉE.
+    //  Sur les preuves de la course 9 la dérivation rend [] : la dernière
+    //  porte exposée (`psaBestellungLiefern`, objet ×3 avant) est rejouée en
+    //  adaptateur. La dette est alors SOLDÉE — `offen` le suit — et ce qui
+    //  empêche ce vide d'être une panne, c'est ③ plus bas : une porte de
+    //  forme A injectée en mode objet DOIT faire réapparaître la famille.
     const famille = dette.tore;
-    expect(Array.isArray(famille) && famille.length > 0,
-      "la dérivation ne rend plus de famille : la dette n'a plus de portée mesurée").toBe(true);
+    expect(Array.isArray(famille),
+      "la dérivation ne rend plus de famille : FAKTEN ou le balayage manquent, la dette n'a plus de portée mesurée").toBe(true);
+    expect(dette.offen,
+      `famille ${JSON.stringify(famille)} : la dette doit être ${famille.length > 0 ? "ouverte" : "soldée"}`)
+      .toBe(famille.length > 0);
+    if (!famille.length) expect(dette.soldiert && dette.soldiert.am, "soldée sans dire quand ni par quoi").toBeTruthy();
     const parPorte = new Map(TORE.map((t) => [t.porte, t]));
     const paramVon = (porte) => {
       const t = parPorte.get(porte); if (!t) return null;
@@ -1632,11 +1642,45 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     // ② ET LA PREUVE QU'ELLE DÉRIVE : on lui donne un relevé AMPUTÉ d'une des
     //    portes de la famille, et la famille doit RÉTRÉCIR d'exactement elle.
     //    Une constante rendrait la même liste et cette garde rougirait.
-    const victime = famille[0];
-    const ampute = einzelparameterTore(TORE.filter((t) => t.porte !== victime));
+    //    05.11.2026 : quand la famille réelle est vide, l'amputation se joue
+    //    sur la famille INJECTÉE de ③ — sans quoi elle ne prouverait rien.
+
+    // ③ ET LA PREUVE QU'UN VIDE N'EST PAS UNE PANNE (05.11.2026). Les portes
+    //    de forme A, relues depuis FAKTEN et les sources, sont injectées en
+    //    `modus: "objet"` dans un relevé synthétique ajouté au vrai : la
+    //    dérivation doit les rendre TOUTES (plus la famille réelle), et
+    //    aucune autre. Une dérivation qui ne lit plus rien rendrait [] ici.
+    const formeA = TORE.map((t) => t.porte).filter((porte) => {
+      const e = FAKTEN[porte] && FAKTEN[porte].eingabe;
+      if (!e || typeof e !== "object" || Array.isArray(e)) return false;
+      const last = Object.keys(e).filter((k) => k !== "basis");
+      if (last.length !== 1) return false;
+      try { return last[0] === paramVon(porte); } catch { return false; }
+    }).sort();
+    expect(formeA.length, "plus aucune porte de forme A : la dérivation n'a plus rien à mesurer").toBeGreaterThan(0);
+    const injecte = formeA.map((tor) => ({ tor, aufruf: { modus: "objet", objekt: null } }));
+    const reapparue = einzelparameterTore(TORE, { zusatz: injecte });
+    expect([...reapparue].sort(),
+      "injectées en mode objet, les portes de forme A ne font pas réapparaître la famille : la dérivation ne lit plus le relevé")
+      .toEqual([...new Set([...formeA, ...famille])].sort());
+    // Une seule porte injectée : elle seule s'ajoute. Et un tor inconnu ou un
+    // autre modus n'ajoute rien.
+    const une = einzelparameterTore(TORE, { zusatz: [
+      injecte[0],
+      { tor: "porte.inexistante", aufruf: { modus: "objet" } },
+      ...formeA.slice(1).map((tor) => ({ tor, aufruf: { modus: "adaptateur" } })),
+    ] });
+    expect([...une].sort()).toEqual([...new Set([formeA[0], ...famille])].sort());
+    // Le mémo n'a pas été pollué par l'injection.
+    expect([...einzelparameterTore()]).toEqual([...famille]);
+
+    const base = famille.length ? famille : reapparue;
+    const zusatz = famille.length ? null : injecte;
+    const victime = base[0];
+    const ampute = einzelparameterTore(TORE.filter((t) => t.porte !== victime), zusatz ? { zusatz } : {});
     expect([...ampute].sort(),
       `la dérivation ne répond pas à son relevé : amputée de ${victime}, elle rend la même famille — c'est une constante déguisée`)
-      .toEqual(famille.filter((p) => p !== victime).sort());
+      .toEqual(base.filter((p) => p !== victime).sort());
   });
 
   it("⑳ bis GARDE — les deux jambes de la bascule SONT mesurées, et `offen` se dérive d'elles", () => {
