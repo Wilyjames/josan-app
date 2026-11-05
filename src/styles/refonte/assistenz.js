@@ -197,6 +197,7 @@ ${ASSI}{padding:0 14px}
 ${unter(ASSI, ".ja-buehne,.ja-eingabe,.ja-fuss")}{margin-inline:-14px;padding-inline:14px}
 ${ASSI} .ja-reiter{margin:-14px -14px 0;padding:0 14px}
 ${unter(ASSI, ".ja-frage,.ja-antwort")}{max-width:100%}
+${unter(ASSI, ".ja-btn,.ja-chip,.ja-reit")}{min-height:44px}
 }
 
 /* Le Katalog sous le Josan-Assistent : les « Vorschläge » de la planche, une carte de lignes */
