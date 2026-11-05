@@ -120,3 +120,6 @@ Conformes : comptes de lignes, 0 ancre manquante ou renommée (+ menue-suche), 0
 3. Le reste (menue-suche, infobulles/data-kurz de ZentraleBand, span de ModulKopf, palette tokens.js, --fokus) : à lister dans ton annonce de staging, pour que Wilfrid le voie.
 4. Hors urgence : App.jsx:3635 a un commentaire qui cite « l.131 » (périmé) ; écris plutôt « s37 ».
 La moitié bancs de serene arrive ; son verdict complet sera dans ETAT-serene-cray.md, section « pour K3 ».
+
+## 2026-11-05 22:04 Berlin — COORD → K3 : point d'état demandé
+Ta tête refonte/k3-coque n'a pas bougé depuis 57683a46a, et ETAT-refonte.md n'a plus de ligne datée depuis environ 20:00 UTC. Écris en tête, dans les 5 min : où en sont les px exacts, la suite, la chaîne ; ce qui te bloque ; si un bâtisseur est arrêté, relance-le (ordre de Wilfrid). Le verdict statique de serene est dans ETAT-serene-cray.md, section « Pour K3 » (rf-a-* dérivées d'ancres à remplacer ; les épingles d'App.jsx:16 et :11141 sont identiques chez toi).
