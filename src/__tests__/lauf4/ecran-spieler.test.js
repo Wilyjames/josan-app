@@ -897,6 +897,58 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     await b.spieler.pool.alleSchliessen();
   });
 
+  // L'archive est un BASCULEMENT (VerlaufView.jsx:241 useState mitArchiv,
+  // :488-490 « Archiv einblenden » ↔ « Archiv ausblenden ») : déplié par un
+  // lecteur, il le reste au lecteur suivant du même compte, que zumSchirm
+  // rejoint sans remount (« schon »). La doublure rejoue ce basculement.
+  function verlaufMitArchiv(alteZeile, { frisch = null } = {}) {
+    const einblenden = () => ({ tag: "button", klassen: ["btn-ghost", "sm"], text: "🗄 Archiv einblenden (3)",
+      onClick: (s2) => { s2.anker["verlauf-zeile"] = [...(frisch ? [frisch] : []), alteZeile]; s2.anker["verlauf.liste"] = [liste(ausblenden())]; } });
+    const ausblenden = () => ({ tag: "button", klassen: ["btn-ghost", "sm", "on"], text: "🗄 Archiv ausblenden",
+      onClick: (s2) => { if (frisch) s2.anker["verlauf-zeile"] = [frisch]; else delete s2.anker["verlauf-zeile"]; s2.anker["verlauf.liste"] = [liste(einblenden())]; } });
+    const liste = (knopf) => ({ tag: "section", text: "0+ Einträge (aktuell) · 3 im Archiv", kinder: [knopf] });
+    return { "verlauf.liste": [liste(einblenden())], ...(frisch ? { "verlauf-zeile": [frisch] } : {}) };
+  }
+
+  it("verif3 ① deux gestes de suite, MÊME compte, une vieille ligne d'archive seule : les DEUX sont BLOCKED verlauf-archiv", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: verlaufMitArchiv({ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · alt" }) });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r1 = await b.spieler.geste(g);
+    const r2 = await b.spieler.geste({ ...g, id: `${g.id}#2` });
+    expect([r1.statut, r1.ursache]).toEqual(["BLOCKED", "verlauf-archiv"]);
+    expect([r2.statut, r2.ursache]).toEqual(["BLOCKED", "verlauf-archiv"]);
+    // et l'archive est repliée après chaque lecteur
+    expect(sz["p-rolle-master"].anker["verlauf-zeile"]).toBeUndefined();
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif3 ①bis la vue arrive DÉJÀ dépliée (état laissé par un autre lecteur) : le lecteur la replie d'abord, BLOCKED verlauf-archiv", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: verlaufMitArchiv({ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · alt" }) });
+    sz["p-rolle-master"].anker["verlauf.liste"][0].kinder[0].onClick(sz["p-rolle-master"]);   // dépliée avant le geste
+    expect(sz["p-rolle-master"].anker["verlauf-zeile"]).toHaveLength(1);
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r = await b.spieler.geste(g);
+    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "verlauf-archiv"]);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("verif3 ② témoin : une ligne FRAÎCHE hors archive donne PASS, deux fois de suite, sans déplier l'archive", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: verlaufMitArchiv({ tag: "div", wert: "bestaetigt", text: "02.09.2026 07:12 · alt" }, { frisch: { tag: "div", wert: "bestaetigt", text: "26.11.2026 05:40 · frisch" } }) });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r1 = await b.spieler.geste(g);
+    const r2 = await b.spieler.geste({ ...g, id: `${g.id}#2` });
+    expect(r1.statut).toBe("PASS");
+    expect(r2.statut).toBe("PASS");
+    expect(r1.gelesen.find((x) => x.anker === "verlauf-zeile").archiv).toBeUndefined();
+    await b.spieler.pool.alleSchliessen();
+  });
+
   it("verif2 ② une VIEILLE ligne d'archive du même code, sans écriture du geste, ne donne PAS PASS", async () => {
     const sz = szenen();
     sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: {

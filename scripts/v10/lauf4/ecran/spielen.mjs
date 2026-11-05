@@ -43,7 +43,7 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock }
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, grauUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen,
+  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen, verlaufArchivSchliessen,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, letzterSchreibIndex, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
@@ -655,6 +655,15 @@ export class Spieler {
       // concluant en le disant, plutôt que d'exiger l'inverse de ce qu'il
       // demande (sans quoi 362 lectures d'absence rougiraient à blanc).
       const absence = leser.ohne !== undefined;
+      // CHAQUE LECTEUR « verlauf-zeile » PART DE LA VUE SANS ARCHIVE : un
+      // lecteur précédent du même compte a pu la déplier, et la page n'est
+      // pas remontée (seite.mjs, verlaufArchivSchliessen). Repli impossible
+      // = non concluant, jamais une lecture sur l'archive prise pour la vive.
+      const verlaufZeile = !absence && !this.trocken && leser.anker === "verlauf-zeile";
+      if (verlaufZeile) {
+        const zu = await verlaufArchivSchliessen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (!zu.ok) { const x = { ...leser, konto, ok: false, ursache: "verlauf-archiv", grund: `verlauf-archiv : ${zu.grund} ; la vue vive ne peut pas être lue seule` }; gelesen.push(x); erste = erste || x; continue; }
+      }
       let w = this.trocken
         ? (absence
           ? (leser.zeuge
@@ -671,11 +680,13 @@ export class Spieler {
       // la lecture reste NON CONCLUANTE : BLOCKED « verlauf-archiv ».
       let archiv = null;
       let nurArchiv = false;
-      if (!w.ok && !absence && !this.trocken && leser.anker === "verlauf-zeile") {
+      if (!w.ok && verlaufZeile) {
         archiv = await verlaufArchivOeffnen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
         if (archiv.ok) {
           const nach = await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
           if (nach.ok) { nurArchiv = true; w = { ...nach, ok: false }; } else w = nach;
+          // et on la replie aussitôt : l'état de la vue ne survit pas au lecteur.
+          await verlaufArchivSchliessen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
         }
       }
       // `was` NOMME LA VALEUR ATTENDUE QUE CE LECTEUR MESURE, et c'est le

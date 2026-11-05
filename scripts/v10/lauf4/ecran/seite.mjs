@@ -464,6 +464,29 @@ export async function verlaufArchivOeffnen(page, { timeoutMs = 4000 } = {}) {
   return k.ok ? { ok: true, grund: "archive du Verlauf dépliée" } : { ok: false, grund: `« Archiv einblenden » non cliqué : ${k.grund || "absent (archive déjà dépliée, ou écran autre)"}` };
 }
 
+/**
+ * REPLIER L'ARCHIVE (troisième relecture adverse) : le dépliage est un
+ * useState de VerlaufView (VerlaufView.jsx:241 `mitArchiv`, bouton :488-490),
+ * et le lecteur suivant du même compte rejoint le Verlauf SANS remount
+ * (navigieren rend « schon ») : l'archive dépliée par un lecteur restait
+ * ouverte au suivant, dont la PREMIÈRE lecture voyait alors les vieilles
+ * lignes et rendait PASS. Chaque lecteur « verlauf-zeile » commence donc ici,
+ * sur la vue sans archive. Rend { ok, geklickt, grund } ; ok:false = la vue
+ * est restée dépliée, et rien ne peut être conclu.
+ */
+export const VERLAUF_ARCHIV_ZU = '[data-anker="verlauf.liste"] button:has-text("Archiv ausblenden")';
+export async function verlaufArchivSchliessen(page, { timeoutMs = 4000 } = {}) {
+  if (!(await sichtbarDa(page, VERLAUF_ARCHIV_ZU, { timeoutMs: 0 }))) return { ok: true, geklickt: false, grund: "archive du Verlauf repliée" };
+  const k = await klicken(page, VERLAUF_ARCHIV_ZU, { timeoutMs });
+  if (!k.ok) return { ok: false, geklickt: false, grund: `« Archiv ausblenden » non cliqué : ${k.grund || "?"}` };
+  const bis = Date.now() + timeoutMs;
+  for (;;) {
+    if (!(await sichtbarDa(page, VERLAUF_ARCHIV_ZU, { timeoutMs: 0 }))) return { ok: true, geklickt: true, grund: "archive du Verlauf repliée" };
+    if (Date.now() >= bis) return { ok: false, geklickt: true, grund: "« Archiv ausblenden » cliqué, l'archive reste dépliée" };
+    await new Promise((ok) => setTimeout(ok, 100));
+  }
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
   if (leser && istGlocke(leser.anker) && typeof leser.wert === "string") leser = { ...leser, wert: glockeWert(leser.anker, leser.wert) };
