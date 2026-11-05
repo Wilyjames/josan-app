@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-05 19:58 UTC
+- branche : poussée @ 6088c0dc1 ; local a564b526a = + vague 5 complète + COURSE 10 installée (28 jours sur 6088c0dc1, finie). Intégration vague 5 sur la tête (9 rouges de suite : croisement S1×L1, citations, sceaux, liens.mjs) en cours ; push ensuite.
+- TRAIN 18 (0b5744610) : a64f12fc4 + 88529a6ca (épingles gs0/m4) + 40020c5c1 PRODUIT (nacheinander async function, test d'exécution) en relecture ; + sceau mort erinnern ohne-r2 ; + waechter ① (AUFRUFER dokumentTypPflichtUmschalten) et ancres-imports ② (lot neuf).
+- ÉCRAN 26.11 FINI (FIN annoncée) : 2 PASS, 10 FAIL, 346 BLOCKED, 0 × 23514 ; classement produit/recette + correctifs recettes en cours. Pas d'autre jour d'écran avant ces correctifs.
+- VAGUE 6 : W1–W4 en cours ; W5–W8 lancés (mois 160, rueckweg 84, divers 859) sur la tête.
+
 # ÉTAT gate-sweep — 2026-11-05 19:26 UTC
 - branche : poussée @ 6088c0dc1 ; local : + vague 5 COMPLÈTE (S2 fb5a9e030 ; S1 portes de lecture sur ids lus du monde, refus/null = BLOCKED, relecture : tient ; L1 instrument gate-sweep.mjs : 27 portes « L » reclassées écrivantes par mesure, 25 fiches, relecture : 2 citations corrigées 53d6a6fa5). Chaîne + ERZEUGEN + suite lauf4 en cours, push ensuite.
 - TRAIN 18 (0b5744610) : lot épingles gs0-d1/d2 + m4 + PRODUIT nacheinander async function (test d'exécution) en cours ; puis report sur 0b5744610 + sceau mort erinnern ohne-r2 inscrit connu (test seul). Bancs erinnern : laissés au coordinateur.
