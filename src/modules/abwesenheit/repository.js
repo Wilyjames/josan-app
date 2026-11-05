@@ -192,7 +192,7 @@ const kv = {
    *     a la Disposition (`entscheiden`, « → stornieren » avec motif) ;
    *   · une MARQUE, jamais une suppression : `storniert`, le statut que tous
    *     les lecteurs connaissent deja (groupe « Storniert », jours liberes,
-   *     aucun jour n'etait decompte), plus `zurueckgezogenVon/Am` ;
+   *     aucun jour n'etait decompte), plus `zurueckgezogenVon/Am/zurueckGrund` ;
    *   · le motif est du, et la trace part (n°158) ;
    *   · aucun droit neuf : la porte ne s'ouvre qu'a l'auteur de la ligne.
    *   · un second clic sur SA reprise deja posee rend { ok, unveraendert }
@@ -215,12 +215,12 @@ const kv = {
       return { ok: true, unveraendert: true, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch };
     if (!abwesenheitUnentschieden(a.status)) return nein({ entschieden: true });
     const stempel = jetzt || new Date().toISOString();
-    const neu = { ...a, status: "storniert", grund: String(grund).trim(),
+    const neu = { ...a, status: "storniert", zurueckGrund: String(grund).trim(), // Lot 12 : `grund` reste celui de l'Antrag
       zurueckgezogenVon: String(wer).trim(), zurueckgezogenAm: stempel };
     const liste = frisch.map((x) => (x && x.id === id ? neu : x));
     const ok = await durchSchreiber(schreibe, liste);
     if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
-      vorher: a.status, nachher: "storniert", grund: neu.grund,
+      vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
       ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
       .catch((e) => console.warn("[abwesenheit] Verlauf", e));
     return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };
