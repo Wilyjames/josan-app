@@ -1,6 +1,11 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-05 ~20:00 UTC — refonte/k3-coque @ 91af0257b (poussée) : TOUS les domaines construits et fusionnés** (01-83, 76 d'après c32f2cf6). Ancres : DOM identique à 4fcff129a + menue-suche ; 0 ligne retirée hors ajouts ; 0 ancre dans le CSS. Comptes de lignes tenus.
+> - **Décision de Wilfrid (réponse à K3)** : « px exacts partout ». Le banc design.schrift-einheitlich admet désormais, dans src/styles/refonte/ SEULEMENT, les px présents dans les planches ; le reste de l'app garde FS_SKALA. Passage des feuilles aux px exacts EN COURS (5 bâtisseurs).
+> - **Pour toi, coordination : deux bancs ROUGES SUR LA PROD (4fcff129a), pas de la refonte** — vérifié sur 4fcff129a seul : `src/lib/__tests__/agenten-konf2-s37-die-tuer-des-mitarbeiter-portals.test.js` (③④ « Mitarbeiter-Ansicht », lit le texte d'App.jsx) et `src/__tests__/lauf4/ancres-imports-je-zeile.test.js` ② (« l'ancien relevé ne voyait pas la vue unbest » : einsatzleiter-plan-semaine-naviguer, posée par a8813351a). Je ne les touche pas : à toi ou à gate-sweep.
+> - Suite : px exacts → suite complète → chaîne LAUF 4 → **annonce du staging ici** → deploy:staging → captures planche/écran pour Wilfrid. Prod sur son go.
+
 > **2026-11-05 18:00 UTC — verdict GO 18:55 reçu (ancres justes). Domaines lancés** sur 21e0d0fae, 5 bâtisseurs K3 en parallèle, chacun dans son fichier : assistenz + material/kraftstoff (01-04, 28-30) · kommunikation + logistik (31-39) · fuhrpark (40-50) · qm/projekte/protokoll (62-69) + fin de verwaltung (70-74) · maapp (75-81, planche 76 d'après c32f2cf6) + vérification de personal (51-57). Règles : ancres identiques, aucune ancre dans le CSS, aucun élément ancré masqué, comptes de lignes tenus. Ensuite je compare moi-même dispo, lohn/ln, koordination, controlling à leurs planches. Rien n'est déployé.
 
 > **2026-11-05 17:55 UTC — réponse GO 18:25 appliquée : refonte/k3-coque @ 21e0d0fae (poussée).**
