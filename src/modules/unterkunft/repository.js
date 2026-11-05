@@ -1274,6 +1274,8 @@ const _zuordnungen = {
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zuordnung nicht gefunden.");
     const ende = bis || heuteIso();
+    // 05.11.2026 (W6, sonde LAUF 4 du 10.12) — LE REJEU NE MANGE PLUS LE TERME D'AVANT : une Zuordnung déjà close à cette date est rendue telle quelle (même règle que `_vertraege.beenden`, Gate Sweep ①).
+    if (z.beendet && clean(z.bis) === ende) return z;
     // 03.09.2026, agents (R13 · A5 / T-integrite) — meme asymetrie que
     // `freigeben` : `zuordnungFehler` refuse une fin avant le debut a
     // `anlegen` et a `aendern`, et `beenden` ecrivait `bis` en direct. Une
