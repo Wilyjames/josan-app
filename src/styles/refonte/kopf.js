@@ -45,7 +45,7 @@ export const REFONTE_KOPF_CSS = `
 .shell .main>.mainbar .mainbar-tools .mbt:focus-visible,.shell .main>.mainbar .mainbar-tools .nbell.nbell:focus-visible,.shell .main>.mainbar .mainbar-tools .tut-anstoss:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 /* les compteurs : pastille au coin, cerclée du fond de la barre */
 .shell .main>.mainbar .nbell-badge{top:-5px;right:-5px;box-shadow:0 0 0 2px var(--flaeche)}
-.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-xxs);font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--flaeche)}
+.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--flaeche)}
 .shell .main>.mainbar .dt-kopf-online{box-shadow:0 0 0 2px var(--flaeche)}
 /* ⑤ au bureau : 56 px de haut, la semaine collée au titre, les gestes à 40 px */
 @media screen and (min-width:621px){
@@ -54,7 +54,7 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar>.wp{flex:0 0 auto}
  .shell .main>.mainbar>.wp>button{width:32px;min-width:32px;height:32px;font-size:var(--fs-lg)}
  .shell .main>.mainbar>.wp .jw{flex:0 0 auto;min-width:0}
- .shell .main>.mainbar>.wp .jw .jw-knopf{flex:0 0 auto;width:auto;height:32px;min-height:32px;padding:0 10px;font-size:var(--fs-md)}
+ .shell .main>.mainbar>.wp .jw .jw-knopf{flex:0 0 auto;width:auto;height:32px;min-height:32px;padding:0 10px;font-size:13.5px}
  .shell .main>.mainbar>.wp .jw .jw-wert{flex:0 0 auto;overflow:visible;text-overflow:clip;white-space:nowrap}
  .shell .main>.mainbar .mainbar-tools .mbt,.shell .main>.mainbar .mainbar-tools .nbell.nbell{width:40px;height:40px;min-width:40px;min-height:40px}
  .shell .main>.mainbar .mainbar-tools .tut-anstoss{min-width:40px;min-height:40px}
