@@ -1,9 +1,9 @@
 -- =============================================================================
--- PROPOSITION — NON FUSIONNABLE AVANT LE MOT DU PROPRIÉTAIRE (changement de
--- schéma en prod). Ce fichier vit dans docs/ EXPRÈS : aucune chaîne de
--- migration ne le lit. Après le « oui » de Wilfrid : `git mv` vers
--- supabase/migrations/<version>_audit_e9_warueck_status_st.sql, inscription
--- « ausstehend » au manifeste, pose par la coordination (staging puis prod).
+-- PRÉPARÉE, PAS APPLIQUÉE. Décision : coordination (délégation du propriétaire,
+--  05.11.2026) — « warueck : on corrige ». Pose par la coordination, staging
+--  puis prod. Version PG non lue depuis cette session (aucun accès base) :
+--  drop + add (portable), plutôt que `set expression` (PG ≥ 17). Aucune perte :
+--  la colonne est GÉNÉRÉE depuis `daten`, et aucun lecteur ne la lit.
 -- =============================================================================
 -- AUDIT 05.11.2026 · LOT E9 · AUD-BACK-G6-013 — bestaetigung_kv_rueckmeldungen.status
 -- LIT LA MAUVAISE CLÉ.

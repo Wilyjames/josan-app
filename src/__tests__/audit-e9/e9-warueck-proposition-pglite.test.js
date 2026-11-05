@@ -1,6 +1,6 @@
 // ============================================================
-//  AUDIT 05.11.2026 · LOT E9 · PROPOSITION warueck (docs/BUSINESS-AUDIT-20261104-E9/
-//  proposition-warueck.sql — PAS une migration : soumise au propriétaire).
+//  AUDIT 05.11.2026 · LOT E9 · warueck — 20261105090100_audit_e9_warueck_status_st.sql
+//  (décidé par la coordination, délégation du propriétaire ; préparée, pas posée).
 //  Prouve sur le schéma complet : ① avant, status est NULL même quand le
 //  retour porte `st` (le défaut) ; ② après, status = st pour les lignes
 //  existantes et nouvelles ; ③ rejouable ; ④ liste : les 4 états passent, un
@@ -15,7 +15,8 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 const ROOT = process.cwd();
-const VORSCHLAG = path.join(ROOT, "docs/BUSINESS-AUDIT-20261104-E9/proposition-warueck.sql");
+const MIG = "20261105090100_audit_e9_warueck_status_st.sql";
+const VORSCHLAG = path.join(ROOT, "supabase/migrations", MIG);
 const ZUSTAENDE = ["offen", "validiert", "verworfen", "zurueckgenommen"];
 let db; let nr = 0;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -27,13 +28,14 @@ let vorher;
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) await spielen(db, f);
+  const alle = migrationsListe(); const i = alle.indexOf(MIG);
+  expect(i, MIG).toBeGreaterThan(-1);
+  for (const f of alle.slice(0, i)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await rueck("validiert"); await rueck("offen");
   vorher = await q(`select daten->>'st' st, status from public.bestaetigung_kv_rueckmeldungen order by eintrag_id`);
-  const sql = fs.readFileSync(VORSCHLAG, "utf8");
-  await db.exec(sql);
-  await db.exec(sql);   // rejouable
+  for (const f of alle.slice(i)) await spielen(db, f);
+  await db.exec(fs.readFileSync(VORSCHLAG, "utf8"));   // rejouable
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -65,7 +67,10 @@ describe("E9 · proposition warueck", () => {
     for (const w of geschrieben) if (w !== "bestaetigt" && w !== "pendeln") expect(ZUSTAENDE, w).toContain(w);
     for (const z of ZUSTAENDE) expect(geschrieben.has(z), z).toBe(true);
   });
-  it("ce n'est PAS une migration", () => {
-    expect(fs.readdirSync(path.join(ROOT, "supabase/migrations")).some((f) => /warueck_status/.test(f))).toBe(false);
+  it("inscrite « ausstehend » au manifeste ; aucun VALIDATE", () => {
+    const m = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/baseline/manifest-abweichungen.json"), "utf8"));
+    expect(m.ausstehend["20261105090100"]).toEqual(["constraint:bestaetigung_kv_rueckmeldungen.bestaetigung_kv_rueckmeldungen_status_liste"]);
+    const sql = fs.readFileSync(VORSCHLAG, "utf8");
+    expect(sql.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n")).not.toMatch(/validate\s+constraint/i);
   });
 });
