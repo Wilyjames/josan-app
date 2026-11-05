@@ -12332,7 +12332,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1558"
+      "clefQuelle": "src/modules/koordination/repository.js:1565"
      },
      {
       "was": "état final",
@@ -12369,7 +12369,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1558"
+      "clefQuelle": "src/modules/koordination/repository.js:1565"
      },
      "endzustand": "leseHistorie porte les deux lecteurs (Marco Lenz puis Bettina Rau) ; gelesenAm/gelesenVon du premier conservés ; statut gelesen ; une seule cloche bericht_gelesen (la seconde, rejouée sur l'état frais, n'est plus un premier regard) ; deux lignes de Verlauf"
     }
@@ -13043,7 +13043,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1342"
+      "clefQuelle": "src/modules/koordination/repository.js:1349"
      },
      {
       "was": "état final",
@@ -13080,7 +13080,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1342"
+      "clefQuelle": "src/modules/koordination/repository.js:1349"
      },
      "endzustand": "les deux rapports (Einsatzleitung et Lohn) sont dans state:koordination ; la seconde écriture, rejouée sur l'état frais, s'ajoute après la première ; deux lignes bericht_erstellt, six cloches bericht_gemeldet, rien de perdu"
     }
@@ -13377,7 +13377,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:612"
+      "clefQuelle": "src/modules/koordination/repository.js:619"
      },
      {
       "was": "état final",
@@ -13414,7 +13414,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:612"
+      "clefQuelle": "src/modules/koordination/repository.js:619"
      },
      "endzustand": "la seconde Frist (02.12) est rejouée sur l'état frais vorgeschlagen et remplace la première ; organisationDeadline finale 02.12 ; statusVerlauf n'a qu'une ligne offen→in_arbeit ; deux lignes de Verlauf et deux cloches chez le Teamleiter"
     }
@@ -13707,7 +13707,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:768"
+      "clefQuelle": "src/modules/koordination/repository.js:775"
      },
      {
       "was": "état final",
@@ -13744,7 +13744,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:768"
+      "clefQuelle": "src/modules/koordination/repository.js:775"
      },
      "endzustand": "l'organisation est akzeptiert une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, voit l'acceptation datée et rend la tâche sans écrire : une ligne de Verlauf, une cloche"
     }
@@ -14414,7 +14414,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:971"
+      "clefQuelle": "src/modules/koordination/repository.js:978"
      },
      {
       "was": "état final",
@@ -14451,7 +14451,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:971"
+      "clefQuelle": "src/modules/koordination/repository.js:978"
      },
      "endzustand": "les deux Ziele sont dans state:koordination (la seconde écriture, rejouée sur l'état frais, s'ajoute) ; deux lignes ziel_angelegt, une cloche ziel_zugewiesen chez le LN-Management et une chez l'Einsatzleitung, rien de perdu"
     }
@@ -19254,7 +19254,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:azkeinstellungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:152"
+      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:157"
      },
      {
       "was": "état final",
@@ -19291,7 +19291,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:azkeinstellungen",
-      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:152"
+      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:157"
      },
      "endzustand": "deux lignes (contenus différents) : l'écriture SÉRIALISÉE relit la liste fraîche avant [...alle, eintrag] ; par champ, la plus récente du mois l'emporte (azkMonatsentscheidAm)"
     }
@@ -48759,7 +48759,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:azkeinstellungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:119"
+      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:124"
      },
      {
       "was": "état final",
@@ -48798,7 +48798,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:azkeinstellungen",
-      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:119"
+      "clefQuelle": "src/modules/lohn/azkEinstellungen.js:124"
      },
      "endzustand": "la ligne porte UNE marque (grund, akteur, ts du premier onglet) ; le second onglet, rejoué sur la liste fraîche, la trouve marquée et est refusé"
     }
@@ -51363,7 +51363,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:634"
+      "clefQuelle": "src/modules/lohn/repository.js:643"
      },
      {
       "was": "état final",
@@ -51402,7 +51402,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/repository.js:634"
+      "clefQuelle": "src/modules/lohn/repository.js:643"
      },
      "endzustand": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà reprise"
     }

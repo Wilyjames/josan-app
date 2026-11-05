@@ -99,19 +99,25 @@ describe("LAUF 4 · GS-0 · D3 ⑩ un avis reposé sous son propre id est invisi
     expect(diff(vor, nach).length).toBeGreaterThanOrEqual(1);   // la différence le voit
   });
 
-  it("② second aller-retour : la porte rend encore son avis, et la différence est VIDE", async () => {
+  // 05.11.2026 (53ddac151, §11.1) — RÉPARÉ DANS LE PRODUIT : chaque fait
+  // retire la cloche de son contraire. La clôture retire « wieder geöffnet » ;
+  // la seconde réouverture repose donc sa cloche dans une boîte qui ne la
+  // porte plus, et la différence la VOIT. (Avant : la cloche d'avant restait,
+  // identique, et la différence était vide.)
+  it("② RÉPARÉ : second aller-retour, la clôture a retiré l'ancienne cloche, et la différence voit la nouvelle", async () => {
     const id = await zeigerPose();
-    await fermer(id); await ouvrir(id);                   // la cloche est désormais dans la boîte
-    await fermer(id);
+    await fermer(id); await ouvrir(id);                   // la cloche « geoeffnet » entre dans la boîte
+    await fermer(id);                                     // … et la clôture la retire
     const vor = await boite();
     const cloche = [...vor.values()].filter((n) => String(n.id).startsWith("dokumentregister_zeiger:geoeffnet:"));
-    expect(cloche.length).toBe(1);                        // elle y est encore, à l'identique
+    expect(cloche.length).toBe(0);                        // elle n'y est plus
 
     const r = await ouvrir(id);
     expect(r.geaendert).toBe(true);
     expect(r.meldung).toBeTruthy();                       // l'avis EST parti — la porte le dit
     const nach = await boite();
-    expect(diff(vor, nach)).toEqual([]);                  // et le contrôle ne voit RIEN
+    const neu = diff(vor, nach).map((n) => n.id);
+    expect(neu).toContain(`dokumentregister_zeiger:geoeffnet:${id}`); // et le contrôle le VOIT
   });
 
   it("③ la question reste nulle pour un lien CONFIRMÉ — le correctif de T10 ne vise que la proposition", async () => {

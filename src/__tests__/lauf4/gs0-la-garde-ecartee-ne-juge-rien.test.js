@@ -84,12 +84,19 @@ describe("LAUF 4 · GS-0 · une garde appelée depuis la liste qui l'écarte", (
   });
 
   // ----------------------------------------------------------
-  it("② les deux déclarations qui s'annulent sont bien à leurs lignes, dans le produit", () => {
+  // 05.11.2026 (af7328f98) — RÉPARÉ. Le corps n'appelle plus la garde qui
+  // écarte le nom : la demande du MANAGER est jugée par `wacheManager`, une
+  // garde « dateien » SANS `ohneWache`. L'écart reste pour les destinataires
+  // (feld, kunde, papier), qui n'ont pas le droit d'écrire et doivent pouvoir
+  // demander une correction.
+  it("② RÉPARÉ : l'écart reste à l'export, mais le corps appelle une garde qui ne l'écarte pas", () => {
     const src = lire(ABLAGE);
     const liste = /ohneWache:\s*\[([\s\S]*?)\]/.exec(src);
     expect(liste).not.toBe(null);
     expect(liste[1]).toContain("korrekturAnfordern");          // écartée à l'export
-    expect(src).toContain('const nein = wache("korrekturAnfordern")'); // et appelée dans le corps
+    expect(src).not.toContain('const nein = wache("korrekturAnfordern")'); // plus la garde qui écarte
+    expect(src).toContain('const nein = wacheManager("korrekturAnfordern")');
+    expect(src).toContain("const wacheManager = torWache(DOKUMENTE_BEREICH);"); // sans exemption
     // et le court-circuit qui rend le second sans effet
     expect(lire(TORWACHE)).toContain("if (ausnahmen.has(porte)) return null;");
   });
@@ -115,7 +122,7 @@ describe("LAUF 4 · GS-0 · une garde appelée depuis la liste qui l'écarte", (
   //  « le profil sans le droit est REFUSÉ » — et non le produit qu'il faut
   //  rouvrir. Un rouge ici est une bonne nouvelle à confirmer, jamais un échec
   //  à faire taire.
-  it("④ JOUÉE : un profil sans le droit « dateien » obtient l'écriture, pas un refus", async () => {
+  it("④ JOUÉE, RÉPARÉE : un profil sans le droit « dateien » est REFUSÉ, et rien n'est écrit", async () => {
     await sSet(DOKUMENTE_KEY, [{
       id: "gs0-dok-1", vorlage: LNW_PAPIER_VORLAGE, version: 1,
       titel: "Mesure GS-0", entscheidungen: [],
@@ -124,13 +131,14 @@ describe("LAUF 4 · GS-0 · une garde appelée depuis la liste qui l'écarte", (
     const r = await dokumentAblage.korrekturAnfordern("gs0-dok-1", {
       von: "Mesure GS-0", grund: "mesure du lot gate-sweep-0",
     });
-    // Ce que la garde AURAIT dit si elle avait jugé — et qu'elle ne dit pas.
+    // Ce que la garde dit maintenant qu'elle juge (avant le 05.11 : rien, et
+    // l'écriture passait).
     const refusDeDroit = !!(r && r.refus && /berechtigung/i.test(JSON.stringify(r.refus)));
-    expect(refusDeDroit).toBe(false);
-    // La preuve POSITIVE que l'écriture a bien eu lieu : la décision est au magasin.
+    expect(refusDeDroit).toBe(true);
+    // La preuve NÉGATIVE : aucune décision n'est arrivée au magasin.
     const nach = MEM[DOKUMENTE_KEY];
     expect(Array.isArray(nach)).toBe(true);
-    expect(nach[0].entscheidungen.length).toBeGreaterThan(0);
+    expect(nach[0].entscheidungen.length).toBe(0);
   });
 
   // ----------------------------------------------------------
@@ -145,7 +153,9 @@ describe("LAUF 4 · GS-0 · une garde appelée depuis la liste qui l'écarte", (
     for (const l of listes) expect(l).toContain("korrekturAnfordern");
     // et la garde interne n'est consultée que sur UNE des trois `art`
     const corps = src.slice(src.indexOf("async korrekturAnfordern("));
-    const avantAppel = corps.slice(0, corps.indexOf('wache("korrekturAnfordern")'));
+    const appel = corps.indexOf('wacheManager("korrekturAnfordern")');
+    expect(appel).toBeGreaterThan(0);
+    const avantAppel = corps.slice(0, appel);
     expect(avantAppel).toContain("KORREKTUR_ANFRAGE_ART.MANAGER");
   });
 });
