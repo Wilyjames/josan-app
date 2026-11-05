@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
-import { doppelSignal } from "../doppelbeleg.js";
+import { doppelSignal } from "../doppelbeleg.js"; import { erinnerungRufHalter } from "../erinnerungRuf.js";
 import DateiLink from "./DateiLink.jsx";
 // LOT 523 : la Schicht de la demande, lue sur son instantane.
 import { belegSchichtAngabe } from "../belegSchicht.js";
@@ -236,7 +236,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       && b.refId === a.transaktion.id
       && !(lt.bewegungen || []).some((g) => g.grund === "storno_vorschuss_storno" && g.refId === b.id))
     : null;
-  const [busy, setBusy] = useState(false); const rufRef = useRef(null);
+  const [busy, setBusy] = useState(false); const rufRef = useRef(null); if (!rufRef.current) rufRef.current = erinnerungRufHalter();
   const schichtAngabe = belegSchichtAngabe(a);
   // DEFAUT n248 — §4.3 BELEGVERLUST. Le motif est OBLIGATOIRE (le repository
   // le refuse sans), donc il se saisit ICI, sur la carte, comme la correction
@@ -260,9 +260,9 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
     setBusy(false);
   };
   const erinnere = async () => { // 05.11.2026 : une clef d'envoi par relance (rejeu = même clef)
-    setBusy(true); const ruf = rufRef.current = rufRef.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36));
+    setBusy(true); const ruf = rufRef.current.nehmen(); // la clef survit 2 s au succès : un double clic rejoue (erinnerungRuf.js)
     try {
-      const r = await lt.erinnern({ belegId: a.beleg.id, clientRequestId: ruf }); rufRef.current = null;
+      const r = await lt.erinnern({ belegId: a.beleg.id, clientRequestId: ruf }); rufRef.current.erfolg();
       // 09.08 : le message compte comme le bouton, pas comme la base.
       // En interne, `erinnerungsStufe` vaut 1 dès la CRÉATION du Beleg, avant
       // tout rappel — le nombre de rappels envoyés est donc `stufe - 1`. Le
