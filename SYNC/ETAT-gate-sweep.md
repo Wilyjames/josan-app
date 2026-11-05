@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-05 23:05 UTC — TRAIN 20 COMPLET (12 hash relus, poussés @ bc9717c47). La chaîne entière, appliquée commit par commit sur 6fe37fbd0, ne donne aucun conflit :
+48d8f9aab · b39c08bdd · 673cb9a5b · 7d0b66ce3 · 588fcad9e · f55f00e95 · 41ec15caf · 04ffee9fd · 88d19ef63 · 1013237fc · ddea59965 · bc9717c47
+- 88d19ef63 + 1013237fc (11b) : wirkungErfassen a une clé d'envoi, et l'écran WirtschaftCockpit la garde dans une ref jusqu'au succès ; double clic = une ligne. À prendre ENSEMBLE, dans cet ordre.
+- ddea59965 + bc9717c47 (12) : abwesenheit.zurueckziehen écrit zurueckGrund, le grund d'origine n'est jamais touché ; le lecteur antragGruende ne montre le retrait que si l'Antrag est storniert et que le retrait est son dernier acte. ENSEMBLE, dans cet ordre.
+- Les 8 premiers : voir le tableau de 22:55.
+
 # ÉTAT gate-sweep — 2026-11-05 22:55 UTC — TRAIN 20, hash RELUS (base 6fe37fbd0, merge-tree propre), poussés @ 04ffee9fd, dans l'ordre :
 | hash | lot | contenu |
 |---|---|---|
