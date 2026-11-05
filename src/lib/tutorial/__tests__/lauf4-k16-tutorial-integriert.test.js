@@ -17,10 +17,11 @@
 //   ③ aucune clé i18n morte créée : l'amorce n'affiche que des textes que
 //     tt() rend déjà dans les cinq langues, et sa clé de drapeau vit sous
 //     le préfixe béni « josan:tutorial: » du schéma des clés ;
-//   ④ drapeau fermé, rendu INCHANGÉ : l'amorce rend la chaîne vide au banc
-//     de rendu (renderToStaticMarkup, la maison n'a pas de DOM au banc),
-//     stockage absent, refusé ou muet compris. Ouvert, elle rend son ancre
-//     et des classes DÉCLARÉES dans la feuille.
+//   ④ PHASE 2 (05.11.2026) : le drapeau est OUVERT par défaut et seul un
+//     « 0 » le ferme ; l'amorce se montre sur chaque écran, avec ou sans
+//     chapitre (rendu au banc par renderToStaticMarkup), et ses classes sont
+//     DÉCLARÉES dans la feuille. (Phase 1 : fermé, la chaîne vide ; l'ordre
+//     de Wilfrid du 05.11 l'a ouvert.)
 //
 //  Et le garde-fou du banc des cinq langues tient : l'amorce vit HORS de
 //  src/modules/tutorial (ses trois joueurs y sont figés), le banc le relit.
@@ -117,38 +118,45 @@ describe("K16 ③ · aucune clé i18n morte créée", () => {
   });
 });
 
-describe("K16 ④ · drapeau fermé, rendu inchangé ; ouvert, l'amorce rend son ancre", () => {
+describe("K16 ④ · phase 2 (05.11.2026) : drapeau OUVERT, l'amorce sur chaque écran", () => {
   const stammMaster = () => ({ profil: "master", sicht: "stamm", onOeffnen: () => {} });
-  it("fermé par défaut : la chaîne vide, stockage absent, muet ou refusé compris", () => {
-    expect(integriertAktiv(null)).toBe(false);
-    expect(integriertAktiv(speicher())).toBe(false);
-    expect(integriertAktiv(speicher({ verweigert: true }))).toBe(false);
+  it("ouvert par défaut : stockage absent, muet ou refusé compris ; seul un « 0 » le ferme", () => {
+    expect(integriertAktiv(null)).toBe(true);
+    expect(integriertAktiv(speicher())).toBe(true);
+    expect(integriertAktiv(speicher({ verweigert: true }))).toBe(true);
+    expect(integriertAktiv(speicher({ inhalt: { [INTEGRIERT_KEY]: "0" } }))).toBe(false);
     for (const lager of [null, speicher(), speicher({ verweigert: true })]) {
-      expect(renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: lager }))).toBe("");
+      expect(renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: lager }))).toContain('data-anker="tutorial.anstoss"');
     }
+    const zu = speicher({ inhalt: { [INTEGRIERT_KEY]: "0" } });
+    expect(renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: zu }))).toBe("");
   });
   it("ouvert : l'ancre tutorial.anstoss, la vue nommée, et le compte quand le progrès se lit", () => {
-    const lager = speicher({ inhalt: { [INTEGRIERT_KEY]: "1" } });
-    expect(integriertAktiv(lager)).toBe(true);
-    const html = renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: lager }));
+    const html = renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: speicher() }));
     expect(html).toContain('data-anker="tutorial.anstoss"');
     expect(html).toContain('data-sicht="stamm"');
     // Le progrès se lit (vide) : le compte « 0 / n » se montre, mesuré, pas inventé.
     expect(html).toContain("tut-anstoss-stand");
+    // Progrès illisible : pas de compte inventé.
+    const blind = renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: speicher({ verweigert: true }) }));
+    expect(blind).not.toContain("tut-anstoss-stand");
   });
   it("ouvert et TOUT VU : le compte disparaît, le bouton reste (décisions ③ et ④ du 12.10)", () => {
     // Un tutoriel fini ne décore pas ; mais il s'ouvre encore à tout moment.
     const ids = sichtKapitel("master", "stamm").map((k) => k.id);
     expect(ids.length, "la vue stamm du master n'a plus de chapitre").toBeGreaterThan(0);
     const fortschritt = Object.fromEntries(ids.map((id) => [id, { gesehen: 2, zuletzt: "2026-10-12T00:00:00.000Z" }]));
-    const lager = speicher({ inhalt: { [INTEGRIERT_KEY]: "1", [FORTSCHRITT_KEY]: JSON.stringify(fortschritt) } });
+    const lager = speicher({ inhalt: { [FORTSCHRITT_KEY]: JSON.stringify(fortschritt) } });
     const html = renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: lager }));
     expect(html).toContain('data-anker="tutorial.anstoss"');
     expect(html, "le compte reste alors que tout est vu").not.toContain("tut-anstoss-stand");
   });
-  it("ouvert sur une vue sans chapitre : rien (un déclencheur qui n'ouvre rien est mort)", () => {
-    const lager = speicher({ inhalt: { [INTEGRIERT_KEY]: "1" } });
-    expect(renderToStaticMarkup(createElement(TutorialAnstoss, { profil: "master", sicht: "es-gibt-mich-nicht", speicher: lager }))).toBe("");
+  it("ouvert sur une vue SANS chapitre : l'amorce est là (sa visite se génère depuis les ancres), sans compte", () => {
+    const html = renderToStaticMarkup(createElement(TutorialAnstoss, { profil: "master", sicht: "es-gibt-mich-nicht", speicher: speicher() }));
+    expect(html).toContain('data-anker="tutorial.anstoss"');
+    expect(html).not.toContain("tut-anstoss-stand");
+    // Sans vue, rien : un déclencheur qui ne sait pas où il est n'ouvre rien.
+    expect(renderToStaticMarkup(createElement(TutorialAnstoss, { profil: "master", sicht: "", speicher: speicher() }))).toBe("");
   });
   it("les classes que l'amorce écrit sont déclarées dans la feuille, et cachées à l'impression", () => {
     const styles = lesen("src/styles.js");
