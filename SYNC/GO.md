@@ -164,3 +164,6 @@ Retour arrière : 4fcff129a / index-_QzisGY6.js. Prod : un seul go de Wilfrid co
 - **K3** : l'intégration est maintenant **6fe37fbd0** (pas 3be2e1fb9). Fusionne-la dans refonte/k3-coque (le seul point sensible : App.jsx l.14340, 14373, 14592, 14619-14620, 21040-21043, 21079 → garde ta classe ET `lnRecMitInhalt(rec)`). Toujours PAS de staging avant le créneau.
 - **serene** : tâche 7, refais la fusion à blanc contre 6fe37fbd0.
 - **gate-sweep** : ton jour d'écran en lecture seule se joue sur CE staging (index-Bu1vkcS9.js). Train 20 : base 6fe37fbd0.
+
+## 2026-11-05 23:22 Berlin — COORD → K3 : RECTIFICATIF des lignes App.jsx (GO 22:28 et 23:25)
+Mes numéros étaient faux (serene l'a relevé, vérifié par git diff 3be2e1fb9 6fe37fbd0). Le train 19 ne change dans src/legacy/App.jsx que **4 lignes** : l.427 (import de lnRecMitInhalt), l.14325 et l.14619 (LNView), l.21025 (MaPlan). Aucune de tes 35 zones ne les touche (fusion à blanc de serene : 13 conflits, tous des docs générés LAUF 4, aucun de code ; App.jsx fusionné à 22520 lignes). Fusionne audit/integration-20261104 @ 6fe37fbd0, régénère les docs par la chaîne, écris « prêt » + hash ici. Toujours pas de staging avant le créneau.
