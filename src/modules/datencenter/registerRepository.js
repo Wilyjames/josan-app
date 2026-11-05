@@ -161,6 +161,12 @@ const poseurVon = (z, von) => (z.gesetztVon && z.gesetztVon !== von ? String(z.g
 async function zeigerGlocke(z, { art, grund, von }) {
   if (!z.bestaetigt) return null;
   const poseur = poseurVon(z, von);
+  // 05.11.2026 — CHAQUE FAIT RETIRE SON CONTRAIRE (§11.1). La clôture retire la
+  // cloche « wieder geöffnet », la réouverture celle de la clôture : sinon une
+  // seconde réouverture retrouvait sa cloche identique d'avant, `sende` la
+  // reconnaissait, et personne n'apprenait que le lien était revenu.
+  const gegen = art === "geschlossen" ? "geoeffnet" : "geschlossen";
+  try { await notificationsRepository.zurueckziehen(`${ZEIGER_GLOCKE}:${gegen}:${z.id}`); } catch { /* best-effort */ }
   try {
     return await notificationsRepository.sende({
       an: DATEIEN_GLOCKE_AN, typ: ZEIGER_GLOCKE, prioritaet: "wichtig",
