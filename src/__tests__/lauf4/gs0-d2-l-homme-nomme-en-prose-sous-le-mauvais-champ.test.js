@@ -72,6 +72,14 @@ const AUFRUFER = "scripts/v10/lauf4/banc/aufrufer.mjs";
 const KONTROLLEN = "scripts/v10/lauf4/kontrollen.mjs";
 const DREHBUCH = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json";
 
+/** 05.11.2026 (train 18) — LA RÉPARATION SE MESURE AU DREHBUCH AVANT DE
+ *  S'AFFIRMER. ③ dit RÉPARÉ quand le geste du 16.12 porte `mitarbeiterId`
+ *  (aa0f6e5f3). Un train monté sans ce commit porte encore la prose sous
+ *  `mitarbeiter` : c'est alors l'épingle du DÉFAUT PRÉSENT, inchangée, qui
+ *  joue. */
+const RECETTE_REPAREE = "mitarbeiterId" in JSON.parse(readFileSync(DREHBUCH, "utf8")).gesten
+  .find((x) => x.id === "2026-12-16|lohn|stundenzettel-november|M14#woche3").eingabe;
+
 /** L'entrée HISTORIQUE du geste du 16.12, recopiée de sa recette avant aa0f6e5f3 — quatre champs. */
 const GESTE = {
   mitarbeiter: "Stefan Huber (M14)",
@@ -121,7 +129,7 @@ describe("LAUF 4 · GS-0 · D2 ⑥ l'homme nommé en prose, sous le mauvais cham
     expect(n.an).toBe("ma:m14");
   });
 
-  it("③ RÉPARÉ (05.11.2026, aa0f6e5f3) : la fiche et le drehbuch nomment le même champ", () => {
+  it.runIf(RECETTE_REPAREE)("③ RÉPARÉ (05.11.2026, aa0f6e5f3) : la fiche et le drehbuch nomment le même champ", () => {
     // Avant : la fiche nommait `mitarbeiterId`, le drehbuch `mitarbeiter` en
     // prose (« Stefan Huber (M14) ») — clés [mitarbeiter, monat, bereich, datei].
     const k = readFileSync(KONTROLLEN, "utf8");
@@ -141,6 +149,23 @@ describe("LAUF 4 · GS-0 · D2 ⑥ l'homme nommé en prose, sous le mauvais cham
     expect("mitarbeiter" in g.eingabe).toBe(false);   // plus de prose sous le mauvais champ
     expect(g.kontrollen).toEqual(["GOOD ACTOR", "AUDIT", "NOTIFICATION"]);
     // la porte, elle, n'a pas bougé : c'est la recette qui s'est rangée à elle
+    expect(readFileSync(LOHN, "utf8")).toContain('if (!id) throw new Error(tt("Mitarbeiter ist Pflicht"));');
+  });
+
+  it.runIf(!RECETTE_REPAREE)("③ DÉFAUT PRÉSENT — LE CONTRASTE EST DANS LE REGISTRE : la fiche nomme le champ, le drehbuch la prose", () => {
+    const k = readFileSync(KONTROLLEN, "utf8");
+    const i = k.indexOf('"lohnRepository.nachweisErzeugt":');
+    const fiche = k.slice(i, k.indexOf("\n", i));
+    expect(fiche).toContain('"mitarbeiterId":"m01"');
+    expect(fiche.includes('"mitarbeiter":"')).toBe(false);
+    const d = JSON.parse(readFileSync(DREHBUCH, "utf8"));
+    const g = d.gesten.find((x) => x.id === "2026-12-16|lohn|stundenzettel-november|M14#woche3");
+    expect(g.tor).toBe("lohnRepository.nachweisErzeugt");
+    expect(g.herkunft).toBe("K7 woche3");
+    expect(Object.keys(g.eingabe)).toEqual(["mitarbeiter", "monat", "bereich", "datei"]);
+    expect(g.eingabe.mitarbeiter).toBe(GESTE.mitarbeiter);
+    expect(g.kontrollen).toEqual(["GOOD ACTOR", "AUDIT", "NOTIFICATION"]);
+    // et la porte, elle, est claire sur ce qu'elle veut
     expect(readFileSync(LOHN, "utf8")).toContain('if (!id) throw new Error(tt("Mitarbeiter ist Pflicht"));');
   });
 

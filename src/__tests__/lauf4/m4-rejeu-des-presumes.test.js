@@ -73,6 +73,13 @@ const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), 
  *     (clientRequestId|an) et passe lui aussi par archivieren : leurs DOUBLE
  *     CLICK du 06.12 retombent PASS, sans écart, par la même réparation.
  *     L'en-tête suit : confirmées 3 → 0, réparées 41 → 44.
+ *     REMESURÉ AU TRAIN 18 (05.11.2026, 5b3ffa4c2, instantanés du train) :
+ *     sans `mitZufall` dans le juge (18e08856d : le DOUBLE CLICK rejoue sa
+ *     référence sous la même graine), archivieren et erstellen retombent
+ *     FAIL, écart ["file:<ids>"] — deux tirages d'ids, deux noms de dépôt —
+ *     et restent CONFIRMÉES (ligne du rendu) ; seul `senden` retombe PASS
+ *     sans écart. Leur remesure ne s'applique donc qu'à un banc qui porte la
+ *     graine (`siBanc`) : là, rejouées, elles retombent PASS.
  *  2. Chaîne du 26.11 jusqu'à `fgProblemRepository.melden` : 420 → 432. Douze
  *     gestes `vorab-november` (producteurs d'amont) passent désormais AVANT
  *     lui, aucun retiré ; tous posés le 05.11 dans
@@ -89,13 +96,35 @@ const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), 
  *     désormais le 28.11 et passent avant lui : ba08449d4 (« verbrauchsartSetzen
  *     se joue le 28.11, après le premier Verbrauch confirmé »). Aucun geste
  *     retiré ; verdict et écart inchangés (PASS, vide) sur les deux familles. */
+/** 05.11.2026 (train 18) — UNE CHAÎNE ALLONGÉE SE MESURE AU DREHBUCH AVANT DE
+ *  S'AFFIRMER. Les remesures 2 et 3 ne valent que si les gestes ajoutés avant
+ *  la cible sont DANS le drehbuch du jour (commits de kontrollen.mjs nommés
+ *  ci-dessus). Un train monté sans eux garde la chaîne du rendu : la remesure
+ *  ne s'applique pas, et le banc n'affirme pas un allongement qu'il ne joue pas. */
+const VORAB_26_11 = ["lauf4-essai-typ-c", "lauf4-essai-typ-c-papierkorb", "lauf4-essai-typ-d",
+  "lauf4-essai-typ-d-papierkorb", "m15-aufenthaltstitel-kopie", "m15-aufenthaltstitel-kopie-archiviert",
+  "vt2609-psa-best-lief", "vt2609-psa-best-lief2", "vt2609-psa-best-lief2-geliefert", "vt2609-psa-best-lief3"]
+  .map((x) => `2026-11-26|verwaltung|vorab-november|${x}#kontrolle`)
+  .concat(["vt2609-av-m03-vorschuss-papierkorb", "vt2609-kraftstoff-besonderheit-m06"]
+    .map((x) => `2026-11-26|mitarbeiter|vorab-november|${x}#kontrolle`));
+const VERBRAUCHSART_28_11 = ["material|ohne-grund", "material|passage", "qm|falscher-akteur", "gf|veraltet"]
+  .map((x) => `2026-11-28|${x}|materialRepository.verbrauchsartSetzen#kontrolle`);
+/** Le juge rejoue-t-il la référence du DOUBLE CLICK sous la même graine
+ *  (18e08856d) ? Sans elle, deux dépôts tirent deux ids et l'écart
+ *  `file:<ids>` reste, réparation ou non. Mesuré dans pruefer.mjs. */
+const DOUBLE_CLICK_SOUS_GRAINE = readFileSync(join(RACINE, "scripts/v10/lauf4/banc/pruefer.mjs"), "utf8")
+  .includes("export async function mitZufall(seed, fn)");
+const gestesDuJour = (tag) => new Set(readdirSync(join(LAUF4, "drehbuch"))
+  .filter((f) => f.startsWith(`${tag}.`) && f.endsWith(".json"))
+  .flatMap((f) => JSON.parse(readFileSync(join(LAUF4, "drehbuch", f), "utf8")).gesten || [])
+  .map((g) => g.id));
 const REMESURE_05_11 = [
   { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle", famille: "DOUBLE CLICK",
-    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
+    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" }, siBanc: DOUBLE_CLICK_SOUS_GRAINE,
     apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
       repariert: "05.11.2026 : rejoué PASS, aucun écart — 4121a8004 (dokumentation : le second clic d archivieren rend la pièce du premier, appels de même lignée sérialisés ; le retrait par dateiEntfernen est parti sur décision de coordination, l orphelin reste et fileindexZeilenPruefen le signale) puis 1891b4146 (garde de relecture dans la forme que le Gate Sweep lit) ; confirmée FAIL au 15.10 avec file:doku-* ×2 et state:fileindex" } },
   { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle", famille: "DOUBLE CLICK",
-    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
+    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" }, siBanc: DOUBLE_CLICK_SOUS_GRAINE,
     apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
       repariert: "05.11.2026 : rejoué PASS, aucun écart — erstellen dépose sa pièce par this.archivieren (src/modules/dokumentation/repository.js:1274), que 4121a8004 sérialise par lignée et dont le second clic rend la pièce du premier (sans retrait de fichier, décision de coordination), garde 1891b4146 ; confirmée FAIL au 15.10 avec file:doku-* et state:fileindex" } },
   { id: "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle", famille: "DOUBLE CLICK",
@@ -103,17 +132,19 @@ const REMESURE_05_11 = [
     apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
       repariert: "05.11.2026 : rejoué PASS, aucun écart — 4121a8004 fait passer l un après l autre les senden de même clef d appelant (clientRequestId|an) : le second relit la cloche du premier et rend l envoi déjà fait ; la pièce passe par archivieren, sérialisé lui aussi ; confirmée FAIL au 15.10 avec <meldungen>, file:doku-* et state:fileindex" } },
   { id: "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle", famille: "IDEMPOTENCE",
-    avant: { chaine: 420 }, apres: { chaine: 432 } },
+    avant: { chaine: 420 }, apres: { chaine: 432 }, siGestes: VORAB_26_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
-    avant: { chaine: 533 }, apres: { chaine: 537 } },
+    avant: { chaine: 533 }, apres: { chaine: 537 }, siGestes: VERBRAUCHSART_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
-    avant: { chaine: 533 }, apres: { chaine: 537 } },
+    avant: { chaine: 533 }, apres: { chaine: 537 }, siGestes: VERBRAUCHSART_28_11 },
 ];
 const ENTETE = { ...TOUTES.find((x) => x._entete) };
 for (const r of REMESURE_05_11) {
   const x = TOUTES.find((y) => y.id === r.id && y.famille === r.famille);
   if (!x) throw new Error(`remesure du 05.11 sans cause : ${r.famille} sur ${r.id}`);
   if (!Object.entries(r.avant).every(([cle, v]) => x[cle] === v)) continue; // rendu déjà réécrit
+  if (r.siBanc === false) continue;
+  if (r.siGestes) { const du = gestesDuJour(r.id.split("|")[0]); if (!r.siGestes.every((g) => du.has(g))) continue; }
   // L'en-tête compte ce que la file porte : un changement d'état le déplace.
   if (r.apres.etat && r.apres.etat !== x.etat) {
     const compte = { "CONFIRMÉ": "confirmees", "INFIRMÉ": "infirmees", "RÉPARÉ": "reparees" };
