@@ -119,7 +119,7 @@ describe("LAUF 4 · GS-0 · D2 ③ le canal signe du nom du canal", () => {
   it("④ LE LITTÉRAL COUPE LE REPLI DE LA MAISON — et la porte voisine fait l'inverse", () => {
     // le repli de `logEreignis` est juste : à défaut d'auteur, la session
     expect(readFileSync(VERLAUF, "utf8"))
-      .toContain('akteur: akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",');
+      .toContain('akteur: autorAnzeige(akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",');   // AUD-E1 (05.11) : le même repli, passé par autorAnzeige (jamais une adresse)
     // mais « Kanal » passe pour une personne : rien ne l'écarte
     expect(akteurPerson("Kanal")).toBe("Kanal");
     expect(akteurPerson("lnb")).toBe(null);          // un mot de rôle, lui, est écarté
