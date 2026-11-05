@@ -101,7 +101,7 @@ const FAELLE = [
   },
   {
     dom: "fuelreq", key: "state:fuelreq", tabelle: "kraftstoff_kv_eintraege",
-    a: { anfragen: [{ id: "fa1", status: "offen", mitarbeiterId: "ma1" }], transaktionen: [{ id: "tx1" }], belege: [], bewegungen: [],
+    a: { anfragen: [{ id: "fa1", status: "eingereicht", mitarbeiterId: "ma1" }], transaktionen: [{ id: "tx1" }], belege: [], bewegungen: [],
       konten: { ma1: { saldo: 10 } }, chats: [], rueckzahlungen: [], lohnabzuege: [], belegverluste: [], verbrauchRegeln: { schwelleProzent: 20 } },
     b: { anfragen: [{ id: "fa1", status: "beleg_erhalten", mitarbeiterId: "ma1" }], transaktionen: [], belege: [], bewegungen: [],
       konten: { ma1: { saldo: 10 } }, chats: [], rueckzahlungen: [], lohnabzuege: [], belegverluste: [], verbrauchRegeln: { schwelleProzent: 20 } },

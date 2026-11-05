@@ -4513,14 +4513,14 @@ function Dispo(props){
       qualis:props.qualis,arbzg:arbzgMap(week),unterkuenfte:ukMenueQ.data});
     return (name,dd,funktion,zweitfunktion="")=>darfEingeplantWerden(personDerZelle(data.stammdaten,{gemeldet:name}).ma,{datum:dd,funktion,name,zweitfunktion},kontext);
   },[vwAssistent,props.antraege,props.qualis,props.verf,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,week]);
-  const planSaetze=useMemo(()=>beifahrerPlanQuelle({week,jetzt:new Date().toISOString(),
+  const planSaetze=useMemo(()=>view!=="plan"?undefined:beifahrerPlanQuelle({week,jetzt:new Date().toISOString(),   /* PERF 05.11 : les phrases du plan ne se lisent QUE sur le plan (les deux lecteurs passent `view==="plan"?planSaetze:undefined`) — ailleurs, rien n est calculé */
       maDokumente:vwSchale.maDokumente!=null?vwSchale.maDokumente:null,
       dokumentTypen:vwSchale.dokumentTypen!=null?vwSchale.dokumentTypen:null,
       einstellungen:data.stammdaten||null,unterkunftFehlt:ukFehltMenue,stammdaten:data.stammdaten||null,
       fzZuordnungen:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.zuordnungen:null,
       fzProtokolle:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.protokolle:null,
       fahrzeuge:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.fahrzeuge:null}),
-    [week,vwSchale.maDokumente,vwSchale.dokumentTypen,data.stammdaten,ukFehltMenue,fzSchaleQ.isSuccess,fzSchaleQ.data]);
+    [view==="plan",week,vwSchale.maDokumente,vwSchale.dokumentTypen,data.stammdaten,ukFehltMenue,fzSchaleQ.isSuccess,fzSchaleQ.data]);
   const menueWeltBau=(jetztIso)=>weltFuerKoordination({   /* PERF 03.11 : le bâtisseur, rejoué par le tic avec l heure neuve */
     jetzt:jetztIso||new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,

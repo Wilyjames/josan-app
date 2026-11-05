@@ -60,7 +60,7 @@ const FAELLE = {
     e1: (w, s) => w.map((x) => (x.id === "a1" ? { ...x, status: s } : x)),
     e2: (w, s) => w.map((x) => (x.id === "a2" ? { ...x, status: s } : x)) },
   "state:sonstige_antraege": {
-    w0: () => ({ antraege: [{ id: "s1", typ: "tausch", status: "offen" }, { id: "s2", typ: "vorschuss", status: "offen" }], checkins: [] }),
+    w0: () => ({ antraege: [{ id: "s1", typ: "tausch", status: "beantragt" }, { id: "s2", typ: "vorschuss", status: "beantragt" }], checkins: [] }),
     e1: (w, s) => ({ ...w, antraege: w.antraege.map((x) => (x.id === "s1" ? { ...x, status: s } : x)) }),
     e2: (w, s) => ({ ...w, antraege: w.antraege.map((x) => (x.id === "s2" ? { ...x, status: s } : x)) }) },
   "state:ln": {
@@ -452,8 +452,8 @@ const REGELN_BLOB = {
   "state:antraege": { regel: "Urlaub-Überschneidung je Person",
     b: (w) => [...w, URL("u-b", "2026-12-01", "2026-12-05")], a: (w) => [...w, URL("u-a", "2026-12-03", "2026-12-08")] },
   "state:sonstige_antraege": { regel: "ein offener Tausch je Schicht",
-    b: (w) => ({ ...w, antraege: [...w.antraege, { id: "t-b", typ: "tausch", status: "offen", schichtRef: "s:1|b1|t2" }] }),
-    a: (w) => ({ ...w, antraege: [...w.antraege, { id: "t-a", typ: "tausch", status: "offen", schichtRef: "s:1|b1|t2" }] }) },
+    b: (w) => ({ ...w, antraege: [...w.antraege, { id: "t-b", typ: "tausch", status: "beantragt", schichtRef: "s:1|b1|t2" }] }),
+    a: (w) => ({ ...w, antraege: [...w.antraege, { id: "t-a", typ: "tausch", status: "beantragt", schichtRef: "s:1|b1|t2" }] }) },
   "state:lnanfragen": { regel: "eine offene Anforderung je Kasten",
     b: (w) => [...w, { id: "q-b", key: "k9", status: "offen", empfaenger: [] }], a: (w) => [...w, { id: "q-a", key: "k9", status: "offen", empfaenger: [] }] },
   "state:lohnkonditionen": { regel: "eine Kondition je Schlüssel + gültig ab",

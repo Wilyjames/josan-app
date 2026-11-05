@@ -126,7 +126,7 @@ const U_DREI = { unterkuenfte: [HAUS, HAUS2, HAUS3] };
 const hauptTeil = (d) => u8Teile(d).find((t) => t.form !== "wert") || d.teile.find((t) => t.form !== "wert");
 const nurWert = (d) => !u8Teile(d).some((t) => t.form !== "wert");
 const EXTRA = {
-  dokumentationen: (i) => ({ nummer: "DOK-N1-" + i, abteilungId: "a", art: "x", schluessel: "s" + i, erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
+  dokumentationen: (i) => ({ nummer: "DOK-N1-" + i, abteilungId: "a", art: "monat", schluessel: "s" + i, erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   dokumentregister: (i) => ({ kategorie: "k", typ: "t", name: "Register " + i, versionen: [], erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   dokumentregister_zeiger: (i) => ({ wurzel: "u8n-reg-" + i, ziel: { art: "person", id: "p" + i }, rolle: "betrifft", gesetztAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   unterkunft_entscheidungen: (i) => ({ mitarbeiterRef: "ma" + i, baustelle: "BS-" + i, von: "2026-10-01", bis: "2026-10-05" }),

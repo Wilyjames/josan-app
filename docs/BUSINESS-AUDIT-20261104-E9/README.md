@@ -5,6 +5,18 @@
 lot. Un CHECK ne se prépare qu'après la mesure lecture seule (requêtes en bas), staging puis prod, et la
 décision du propriétaire — comme E8.
 
+**Mise à jour 05.11.2026 (après la mesure du coordinateur)** — aucune valeur hors liste, en staging comme en prod
+(staging : FG-Probleme 3 lignes dans la liste, kaskaden `baustelle_geloescht` 36, lohn_exporte 0, dokumentationen
+`monat` 25 ; prod : 0 / 29 / 0 / 0). Migration **préparée, non posée** :
+`supabase/migrations/20261105090000_audit_e9_status_check_4.sql` (4 CHECK NOT VALID, aucun VALIDATE), inscrite
+« ausstehend » au manifeste (`db-manifest vergleich` : 0 écart) ; mesure `node scripts/status-check-e9-trocken.mjs`
+(`--validate` : les VALIDATE en commentaire) ; banc `src/__tests__/audit-e9/e9-status-check-4-pglite.test.js` (14).
+Le défaut warueck est confirmé des deux côtés (status NULL sur 3 + 39 lignes). **Décidé par la coordination**
+(délégation du propriétaire) : `supabase/migrations/20261105090100_audit_e9_warueck_status_st.sql` (préparée, pas
+posée) redéfinit la colonne sur `daten ->> 'st'` (`alter column … set expression`, PG 17.6 mesuré en staging et prod ;
+rejouable, sans perte : colonne générée, position gardée) et ajoute un CHECK NOT VALID ; inscrite « ausstehend » ;
+banc `src/__tests__/audit-e9/e9-warueck-proposition-pglite.test.js`.
+
 Un seul correctif de code : l'écrivain des FG-Probleme est borné (ligne modifiée sur place, le nombre de lignes
 de `fahrgemeinschaft/repository.js` reste 1845).
 
