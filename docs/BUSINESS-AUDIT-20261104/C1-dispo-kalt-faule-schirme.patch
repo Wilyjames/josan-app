@@ -1,0 +1,152 @@
+From bf1fb94d844bceda1af5422bfc8d9609ed02da79 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 5 Nov 2026 13:20:02 +0100
+Subject: [PATCH] =?UTF-8?q?perf(dispo)=20:=20trois=20=C3=A9crans=20de=20ge?=
+ =?UTF-8?q?ste=20sortent=20du=20chemin=20JS=20=C3=A0=20froid?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+DurchfuehrungBoard, DossierSchirm et FahrzeugProtokollSheet étaient importés
+en dur dans App.jsx alors qu'ils ne servent qu'après un geste (vue
+« durchfuehrung », tiroir du dossier, feuille du protocole). Ils passent par
+faul(), comme LohnBereich ou KraftstoffBereich ; App.jsx reste à 22520 lignes.
+
+Mesure locale (vite build, VITE_MA_SCHLANK=aus ; chemin = index + App et
+leurs imports statiques ; pas une valeur de prod) :
+  avant : 7 fichiers, 6 663 783 B bruts, 1 892 895 B gz, assets/ 121
+  après : 6 fichiers, 6 490 823 B bruts, 1 837 243 B gz, assets/ 123
+Le morceau vendor (fflate + helpers) sort du démarrage. MAX_ASSETS 140 inchangé.
+
+Banc : src/__tests__/perf-0511/dispo-kalt-faule-schirme.test.js (rouge avant,
+vert après).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg
+---
+ .../dispo-kalt-faule-schirme.test.js          | 81 +++++++++++++++++++
+ src/legacy/App.jsx                            |  6 +-
+ 2 files changed, 84 insertions(+), 3 deletions(-)
+ create mode 100644 src/__tests__/perf-0511/dispo-kalt-faule-schirme.test.js
+
+diff --git a/src/__tests__/perf-0511/dispo-kalt-faule-schirme.test.js b/src/__tests__/perf-0511/dispo-kalt-faule-schirme.test.js
+new file mode 100644
+index 000000000..ffa3d3dde
+--- /dev/null
++++ b/src/__tests__/perf-0511/dispo-kalt-faule-schirme.test.js
+@@ -0,0 +1,81 @@
++// ============================================================
++//  PERF 05.11.2026 — CHEMIN JS À FROID DE LA DISPO : TROIS ÉCRANS DE GESTE
++//  SORTENT DE LA COQUE STATIQUE D'App.jsx.
++//
++//  Constat : la Dispo à froid (einsatzleiter, 390) passe ≈ 2,3 s à analyser /
++//  compiler le JS chargé avant le premier affichage. Lecture du graphe
++//  d'imports (statique, depuis src/main.jsx → App.jsx) : trois composants
++//  importés EN DUR ne servent qu'après un geste, jamais au premier affichage :
++//   · DurchfuehrungBoard — la vue « durchfuehrung » (board, PraesenzKontrolle,
++//     statistik/wirtschaft, befehle.metier : 9 modules à lui seul) ;
++//   · DossierSchirm — le tiroir d'un dossier (smartDossier ouvert) ;
++//   · FahrzeugProtokollSheet — la feuille du protocole (sheetFz), avec le pad
++//     de signature et `qrcode`.
++//  Ils passent par `faul()` (même modèle que LohnBereich, KraftstoffBereich…).
++//
++//  Mesure (vite build local, VITE_MA_SCHLANK=aus, chemin = index + App et
++//  leurs imports statiques ; lokal gemessen, kein Prod-Wert) :
++//    avant 7 fichiers · 6 663 783 B roh · 1 892 895 B gz · assets/ 121
++//    après 6 fichiers · 6 490 823 B roh · 1 837 243 B gz · assets/ 123
++//  (−172 960 B à analyser, −55 652 B gz ; le morceau `vendor` sort du boot).
++//  Zeilenneutral : App.jsx 22520.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import process from "node:process";
++
++const WURZEL = path.resolve("src/legacy/App.jsx");
++const IMPORT = /(?:^|[\n;])\s*(?:import\s[^"'`]*?from\s*|import\s*|export\s[^"'`;]*?from\s*)["']([^"']+)["']/g;
++const ohneKommentar = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
++function aufloesen(von, s) {
++  if (!s.startsWith(".")) return "npm:" + s;
++  const p = path.resolve(path.dirname(von), s);
++  for (const k of ["", ".js", ".jsx", "/index.js"]) if (fs.existsSync(p + k) && fs.statSync(p + k).isFile()) return p + k;
++  return null;
++}
++/** Statische Hülle (import … from / export … from, kein import()). */
++function huelle(start) {
++  const seen = new Set(); const stapel = [start];
++  while (stapel.length) {
++    const f = stapel.pop();
++    if (seen.has(f)) continue;
++    seen.add(f);
++    if (f.startsWith("npm:") || !/\.jsx?$/.test(f)) continue;
++    for (const m of ohneKommentar(fs.readFileSync(f, "utf8")).matchAll(IMPORT)) { const z = aufloesen(f, m[1]); if (z) stapel.push(z); }
++  }
++  return [...seen].map((f) => f.startsWith("npm:") ? f : path.relative(process.cwd(), f).split(path.sep).join("/"));
++}
++const H = huelle(WURZEL);
++const APP = fs.readFileSync(WURZEL, "utf8");
++
++const FAUL = [
++  ["DurchfuehrungBoard", "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"],
++  ["DossierSchirm", "src/modules/smart/components/DossierSchirm.jsx"],
++  ["FahrzeugProtokollSheet", "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"],
++];
++
++describe("PERF 05.11 · Dispo à froid : les écrans de geste ne sont plus dans la coque statique d'App.jsx", () => {
++  it("① les trois composants (et ce qu'eux seuls tirent) sont hors de la coque statique", () => {
++    expect(H.length).toBeGreaterThan(400);   // la coque a vraiment été parcourue
++    for (const [name, datei] of FAUL) {
++      expect(H, name).not.toContain(datei);
++      expect(APP, name).not.toMatch(new RegExp(`import ${name} from`));
++    }
++    for (const nur of ["src/modules/durchfuehrung/components/PraesenzKontrolle.jsx", "src/modules/statistik/wirtschaft.js",
++      "src/lib/befehle.metier.js", "src/components/SignaturPad.jsx", "src/components/QrCode.jsx", "src/lib/smart/quellenWorte.js", "npm:qrcode"])
++      expect(H, nur).not.toContain(nur);
++  });
++
++  it("② ils passent par faul() et restent montés aux mêmes endroits (comportement inchangé)", () => {
++    for (const [name, datei] of FAUL) expect(APP, name).toContain(`const ${name}=faul(()=>import("../${datei.slice(4)}"));`);
++    expect(APP).toContain('{dfVolet==="board"&&<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}');
++    expect(APP).toContain("<DossierSchirm dossier={dossierFuer(dossierFaktId||smartDossier,");
++    expect(APP).toContain("{sheetFz&&<FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp}");
++  });
++
++  it("③ App.jsx reste à 22520 lignes, la borne du SW à 140", () => {
++    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
++    expect(fs.readFileSync(path.resolve("public/sw.js"), "utf8")).toMatch(/const MAX_ASSETS = 140;/);
++  });
++});
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 328ba5d91..e7be61da2 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -200,7 +200,7 @@ import DateiVorschau from "../components/DateiVorschau.jsx";
+ import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
+ import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js";   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
+ import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
+-import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
++const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // PERF 05.11 (chemin JS à froid) : l'écran « Durchführung » (board, Präsenz, Wirtschaft) se charge à l'ouverture de la vue, plus au démarrage de la Dispo
+ // ============================================================
+ //  29.09.2026 · Z4 DE LA PHASE C BIS — L'ÉCRAN DE LA SAISIE DES HEURES.
+ //
+@@ -249,7 +249,7 @@ import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer,
+ import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
+ import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
+ import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
+-import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
++const DossierSchirm=faul(()=>import("../modules/smart/components/DossierSchirm.jsx"));   // PERF 05.11 : le tiroir du dossier se charge à son ouverture
+ import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
+ import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
+ import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
+@@ -435,7 +435,7 @@ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/
+ // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
+ import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { pultAntwortZiel, pultAntwortSenden, pultFadenInhaber } from "../modules/chat/pultAntwort.js";
+ import { seedeDemoDateien } from "../modules/dateien/repository.js";
+-import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; import FahrzeugProtokollSheet from "../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
++import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"));   /* PERF 05.11 : la feuille (pad de signature, qrcode) se charge au geste */ import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
+ // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
+ // la regle des documents a quitte le monolithe avec la porte unique.
+ // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
+-- 
+2.43.0
+
