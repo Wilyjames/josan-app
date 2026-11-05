@@ -1,17 +1,51 @@
 {
   "familie": "tor-bueroRepository-eintragen",
   "schirm": "lohnauto",
-  "braucht": ["maId", "datum", "von", "bis", "notiz"],
-  "toren": ["bueroRepository.eintragen"],
-  "schritte": [
-    { "klick": ".lohn-bar .seg2 button:has-text(\"Büro\")", "nav": true },
-    { "klick": "buero-erfassung-tag", "nav": true },
-    { "waehle": ".uk-karte:has-text(\"Büro-Tag erfassen\") label:has-text(\"Mitarbeiter\") .jw-knopf", "wert": "$eingabe.maId" },
-    { "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") input[type=\"date\"]", "wert": "$eingabe.datum" },
-    { "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") input[placeholder=\"09:00\"]", "wert": "$eingabe.von" },
-    { "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") input[placeholder=\"17:00\"]", "wert": "$eingabe.bis" },
-    { "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") label.f2 input.inp", "wert": "$eingabe.notiz" },
-    { "klick": ".uk-karte:has-text(\"Büro-Tag erfassen\") button.btn-prim:has-text(\"Erfassen\")" }
+  "braucht": [
+    "maId",
+    "datum",
+    "von",
+    "bis",
+    "notiz"
   ],
-  "anmerkung": "Chemin Lohn (automatisch) › Büro › carte « Büro-Tag erfassen » (schirmHints lohn/qm/gf). Vue « lohnauto » = LohnBereich (src/legacy/App.jsx:5856 ; profils einsatzleiter, gf, lohn, master, qm : docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json). (1) Onglet Büro sans ancre : src/modules/lohn/components/LohnBereich.jsx:2303-2304 (div.lohn-bar > div.seg2), bouton tt(\"Büro\") l.2310 (rendu pour tous, y compris NUR_SUIVI einsatzleiter/qm, src/modules/lohn/rechte.js:91, LohnBereich.jsx:2186) → BueroTab l.2327. (2) buero-erfassung-tag : data-anker, src/modules/lohn/components/BueroTab.jsx:538 (bascule « Tag für Tag », nav : remet la carte de saisie si la bascule était sur le calendrier ; rendu si darfBuchen && !geschlossen, l.532). (3) Carte « Büro-Tag erfassen » : BueroTab.jsx:561-589, en-tête .uk-name tt(\"Büro-Tag erfassen\") l.563 ; aucune ancre sur ses champs (la maison la reconnaît de même par sa structure, scripts/v10/schirm/proben/be/lohn-3.mjs:349 ERFASSEN_KARTE et :364-386). Mitarbeiter : JosanWahl dans <label>{tt(\"Mitarbeiter\")} l.565-570, options value={m.id} → data-wert (src/modules/gemeinsam/JosanWahl.jsx:216-217) : visée par eingabe.maId (« m01 » = id du Stammsatz du monde), égalité stricte. Datum : DatumFeld l.571-572 = input[type=date] (src/components/DatumFeld.jsx, input type=\"date\"). von : input placeholder \"09:00\" l.574 ; bis : placeholder \"17:00\" l.577 (les deux seuls de la page tant que la carte ✎ n'est pas ouverte, l.700/703 ; bornés à la carte). Notiz : label.f2 > input.inp l.582-584 (seul label.f2 de la carte). « oder Std. » (l.579-581) reste vide : les variantes portent von/bis. (4) Bouton « Erfassen » : button.btn-prim l.586 → speichern l.368-374 → bueroRepository.eintragen({ ...form, akteur: wer }) l.370. Variantes : qm (falscher-akteur) et lohn recht-entzogen n'ont ni bascule ni carte (darfBuchen faux, l.102/532/561) → le pas 1 ne trouve rien, refus d'écran ; monat-zu (03.12, datum 27.11) : la carte est offerte sur décembre ouvert, la porte refuse par wennOffen sur le mois de la date (src/modules/lohn/buero.js:214). DESTRUCTEUR PAR EFFET DE BORD (défaut d'app) : eintragen relit _roh.liste() (sans les lignes geloescht) et réécrit tout state:buero (buero.js:232-233) : chaque appel vide la corbeille du Büro (constat de la maison, scripts/v10/schirm/proben/be/lohn-3.mjs:50-60)."
+  "toren": [
+    "bueroRepository.eintragen"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Büro\")",
+      "nav": true
+    },
+    {
+      "klick": "buero-erfassung-tag",
+      "nav": true
+    },
+    {
+      "waehle": ".uk-karte:has-text(\"Büro-Tag erfassen\") label:has-text(\"Mitarbeiter\") .jw-knopf",
+      "wert": "$eingabe.maId"
+    },
+    {
+      "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") input[type=\"date\"]",
+      "wert": "$eingabe.datum"
+    },
+    {
+      "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") input[placeholder=\"09:00\"]",
+      "wert": "$eingabe.von"
+    },
+    {
+      "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") input[placeholder=\"17:00\"]",
+      "wert": "$eingabe.bis"
+    },
+    {
+      "fuelle": ".uk-karte:has-text(\"Büro-Tag erfassen\") label.f2 input.inp",
+      "wert": "$eingabe.notiz"
+    },
+    {
+      "klick": "lohn-buero-eintragen"
+    },
+    {
+      "warte": "[data-anker=\"lohn.buero.pruefen\"][data-ma=\"${eingabe.maId}\"][data-datum=\"${eingabe.datum}\"]"
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep — rejoué pas à pas sur la démo locale (`?dev=dispo`, Lohn › lohnauto › Büro, aucune requête sortante) : la saisie passe (« Büro-Stunden erfasst ✓ »). Le bouton « Erfassen » porte désormais son ancre `lohn-buero-eintragen` (BueroTab.jsx ~661) ; le dernier pas LIT que la ligne existe : le bouton de validation `lohn.buero.pruefen` de CETTE ligne, visé par `data-ma` et `data-datum` (posés le 05.11 sur la même balise, BueroTab.jsx ~724). Une saisie refusée ne laisse pas de ligne : le geste ne se dit pas vert. Le reste de l'ancienne note vaut toujours : Chemin Lohn (automatisch) › Büro › carte « Büro-Tag erfassen » (schirmHints lohn/qm/gf). Vue « lohnauto » = LohnBereich (src/legacy/App.jsx:5856 ; profils einsatzleiter, gf, lohn, master, qm : docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json). (1) Onglet Büro sans ancre : src/modules/lohn/components/LohnBereich.jsx:2303-2304 (div.lohn-bar > div.seg2), bouton tt(\"Büro\") l.2310 (rendu pour tous, y compris NUR_SUIVI einsatzleiter/qm, src/modules/lohn/rechte.js:91, LohnBereich.jsx:2186) → BueroTab l.2327. (2) buero-erfassung-tag : data-anker, src/modules/lohn/components/BueroTab.jsx:538 (bascule « Tag für Tag », nav : remet la carte de saisie si la bascule était sur le calendrier ; rendu si darfBuchen && !geschlossen, l.532). (3) Carte « Büro-Tag erfassen » : BueroTab.jsx:561-589, en-tête .uk-name tt(\"Büro-Tag erfassen\") l.563 ; aucune ancre sur ses champs (la maison la reconnaît de même par sa structure, scripts/v10/schirm/proben/be/lohn-3.mjs:349 ERFASSEN_KARTE et :364-386). Mitarbeiter : JosanWahl dans <label>{tt(\"Mitarbeiter\")} l.565-570, options value={m.id} → data-wert (src/modules/gemeinsam/JosanWahl.jsx:216-217) : visée par eingabe.maId (« m01 » = id du Stammsatz du monde), égalité stricte. Datum : DatumFeld l.571-572 = input[type=date] (src/components/DatumFeld.jsx, input type=\"date\"). von : input placeholder \"09:00\" l.574 ; bis : placeholder \"17:00\" l.577 (les deux seuls de la page tant que la carte ✎ n'est pas ouverte, l.700/703 ; bornés à la carte). Notiz : label.f2 > input.inp l.582-584 (seul label.f2 de la carte). « oder Std. » (l.579-581) reste vide : les variantes portent von/bis. (4) Bouton « Erfassen » : button.btn-prim l.586 → speichern l.368-374 → bueroRepository.eintragen({ ...form, akteur: wer }) l.370. Variantes : qm (falscher-akteur) et lohn recht-entzogen n'ont ni bascule ni carte (darfBuchen faux, l.102/532/561) → le pas 1 ne trouve rien, refus d'écran ; monat-zu (03.12, datum 27.11) : la carte est offerte sur décembre ouvert, la porte refuse par wennOffen sur le mois de la date (src/modules/lohn/buero.js:214). DESTRUCTEUR PAR EFFET DE BORD (défaut d'app) : eintragen relit _roh.liste() (sans les lignes geloescht) et réécrit tout state:buero (buero.js:232-233) : chaque appel vide la corbeille du Büro (constat de la maison, scripts/v10/schirm/proben/be/lohn-3.mjs:50-60)."
 }

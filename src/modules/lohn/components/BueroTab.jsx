@@ -699,7 +699,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         ============================================================ */}
                     <td className="fns" data-lbl={tt("Validiert")}>{e.geprueft
                       ? <>
-                          <span className="wchip green" title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
+                          <span className="wchip green" data-anker="lohn.buero.geprueft" data-ma={e.maId} data-datum={e.datum} title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
                           {darfBuchen && !geschlossen && (aufhebenFuer !== e.id
                             ? <button className="linkbtn" style={{ marginLeft: 6 }}
                                 onClick={() => { setAufhebenFuer(e.id); setAufhebenGrund(""); }}>
@@ -721,7 +721,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                               </span>)}
                         </>
                       : darfBuchen && !geschlossen
-                        ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} onClick={async () => {
+                        ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} data-ma={e.maId} data-datum={e.datum} onClick={async () => {
                             // BUGS-947 · S161-8 : la validation NOMME son profil,
                             // comme `pruefungAufheben` juste au-dessus. La porte
                             // juge quand l'ecran le nomme ; sans ce mot, elle se
