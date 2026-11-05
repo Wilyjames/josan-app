@@ -29,6 +29,7 @@
 import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles/tokens.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 import { anzeigeStand, anzeigeSchreiben } from "./geraete-konto.js";
+import { kontoAktuell } from "./storage.js";
 /** Les crans, en pour cent. Du plus petit lisible au très grand. */
 export const SCHRIFT_STUFEN = [80, 90, 100, 110, 125, 140, 160, 180, 200];
 export const SCHRIFT_STANDARD = 100;
@@ -124,6 +125,15 @@ export function normUi(u) {
 /** Pose tout sur le document. Pure sauf le dernier geste, volontairement
  *  isolée pour que le banc puisse la jouer sur un faux élément. */
 export function schriftAnwenden(wurzel, u) {
+  const r = schriftSetzen(wurzel, u);
+  if (r) angezeigtVermerken();
+  return r;
+}
+
+/** Le geste de pose lui-même, sans noter à qui il appartient : l'écoute du
+ *  seuil téléphone (`schriftHoerer`) repose le MÊME réglage, elle ne change
+ *  pas de propriétaire (défaut (c), plus bas). */
+function schriftSetzen(wurzel, u) {
   if (!wurzel || !wurzel.style) return null;
   const n = normUi(u);
   const vars = fsVariablen(n.fsProzent, telefonBeobachten(wurzel, u));
@@ -134,6 +144,67 @@ export function schriftAnwenden(wurzel, u) {
     wurzel.dataset.schrift = n.schrift;
   }
   return { ...n, vars };
+}
+
+// ============================================================
+//  05.11.2026 · PERF S2, DÉFAUT (c) — LE COMPTE SUIVANT VOYAIT L'ÉCRAN DU
+//  PRÉCÉDENT.
+//
+//  Déconnexion puis reconnexion DANS LE MÊME ONGLET : `data-theme`, `data-fs`,
+//  les `--fs-*` / `--s-*`, `--jf` et `data-schrift` que le compte A avait
+//  posés sur <html> restaient en place jusqu'à la première pose du compte B
+//  (App.jsx, `vorab.ui()`), donc après un aller-retour réseau. B voyait le
+//  chargement dans le thème et la taille de A.
+//
+//  CE QUI SUIT LA LOGIQUE EXISTANTE. `geraete-konto.js` le dit à la porte :
+//  « on n'éteint pas la lumière : l'écran garde ce qu'il montrait ». La
+//  déconnexion ne touche donc à rien. C'est l'ARRIVÉE d'un AUTRE compte qui
+//  change la donne — le moment même où `angleichen` gare le réglage de A et
+//  rend à B le sien. On pose alors, sans attendre le réseau, ce que B a
+//  choisi sur CE poste (rien : le défaut de la maison). Le même compte qui
+//  revient, un jeton rafraîchi, un départ : rien ne bouge. `vorab.ui()`
+//  repasse ensuite comme avant.
+//
+//  TROIS GARDES :
+//   ① le propriétaire noté n'est JAMAIS effacé par une pose faite sans
+//     compte, et l'écoute du seuil téléphone (`schriftHoerer`) ne le note pas
+//     du tout : une fenêtre qui franchit 640 px sur l'écran de connexion ne
+//     fait plus oublier que <html> montre encore A ;
+//   ② on ne repeint QUE si <html> porte l'affichage d'un compte connu ET
+//     autre que celui qui arrive : là où aucun compte n'a rien posé (la
+//     MA-App, qui ne pose jamais `data-theme`, même App.jsx préchargé), rien
+//     ne change ;
+//   ③ aucun standard de la maison n'est repris de A : le dernier posé
+//     pouvait être un standard que l'administrateur n'avait pas enregistré
+//     (`setUiStandard` peint avant d'écrire). B part de l'appareil seul ;
+//     `vorab.ui()` apporte ensuite le standard ENREGISTRÉ, comme avant.
+//
+//  Le geste de pose reste celui de l'app (`applyUi`, App.jsx), qui se
+//  déclare ici à son chargement : une seule façon de peindre l'affichage.
+// ============================================================
+let angezeigtKonto = null;   // à qui appartient ce que <html> montre (null : à aucun compte connu)
+let anzeigeAnwender = null;  // `applyUi` de l'app, déclaré à son chargement
+
+function angezeigtVermerken() {
+  let konto = null;
+  try { konto = kontoAktuell(); } catch { konto = null; }
+  if (typeof konto === "string" && konto) angezeigtKonto = konto;   // ① « personne » n'efface pas
+}
+
+/** L'app déclare son geste de pose (`applyUi`) — une seule façon de peindre. */
+export function anzeigeAnwenderMelden(f) { anzeigeAnwender = typeof f === "function" ? f : null; }
+
+/** À l'arrivée d'une session : si <html> montre encore l'affichage d'un AUTRE
+ *  compte, pose tout de suite celui du compte qui arrive, lu sur CE poste.
+ *  Rend vrai quand l'écran a été repeint ici — la preuve que le banc mesure. */
+export function anzeigeBeiKontowechsel(kontoId) {
+  const id = typeof kontoId === "string" && kontoId ? kontoId : null;
+  if (!id || !anzeigeAnwender || !angezeigtKonto || angezeigtKonto === id) return false;   // ②
+  try {
+    if (kontoAktuell() !== id) return false;   // la case lue doit être celle de CE compte
+    anzeigeAnwender(mitLokalerAnzeige({}));     // ③ l'appareil seul : aucun standard repris de A
+    return true;
+  } catch { return false; /* l'affichage ne coûte jamais l'arrivée */ }
 }
 
 // ============================================================
@@ -390,7 +461,7 @@ function telefonBeobachten(wurzel, u) {
     const mm = globalThis.matchMedia;
     if (!schriftHoerer && typeof mm === "function") {
       const mq = mm.call(globalThis, TELEFON_MEDIA);
-      schriftHoerer = () => { if (schriftZuletzt) schriftAnwenden(schriftZuletzt.wurzel, schriftZuletzt.u); };
+      schriftHoerer = () => { if (schriftZuletzt) schriftSetzen(schriftZuletzt.wurzel, schriftZuletzt.u); };   // même réglage, même propriétaire (défaut (c) ①)
       if (typeof mq.addEventListener === "function") mq.addEventListener("change", schriftHoerer);
       else if (typeof mq.addListener === "function") mq.addListener(schriftHoerer);
     }
