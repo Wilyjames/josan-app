@@ -1495,7 +1495,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
-  useEffect(()=>{if(DEMO){setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten)
+  useEffect(()=>{if(DEMO){const u=mitLokalerAnzeige({});setUiS(u);applyUi(u);setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten) · 05.11.2026 défaut (b) : en DEMO aussi, thème/taille/police de CET appareil se posent (mitLokalerAnzeige({}) : l'appareil seul, aucun magasin partagé lu) — banc perf-0511/demo-anzeige-des-geraets
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
     planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,setzen:(an)=>{setGlobalDemo(an);setDemoGlobalS(an);},index:()=>planungRepository.listWeeks(),weltJetzt:istGlobalDemo});   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas · R3.5.5 EXT-27 H3 : drapeau et index dans la même vague (index relu si le drapeau change le monde, lib/ladeplan.js#flaggeUndIndex)
