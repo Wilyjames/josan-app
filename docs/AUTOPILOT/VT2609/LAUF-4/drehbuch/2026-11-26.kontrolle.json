@@ -29825,7 +29825,7 @@
      "porte": "entscheidungRepository.vorschlagen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -29901,7 +29901,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -29963,7 +29963,7 @@
      "porte": "entscheidungRepository.vorschlagen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -29988,7 +29988,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -30099,7 +30099,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -30538,9 +30538,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -30598,7 +30598,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30606,7 +30606,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:379",
+     "zeile": "src/modules/statistik/entscheidungen.js:387",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30616,11 +30616,11 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:382",
+     "zeile": "src/modules/statistik/entscheidungen.js:390",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "wirtschaftregeln_geaendert",
-     "quelle": "src/modules/statistik/entscheidungen.js:347"
+     "quelle": "src/modules/statistik/entscheidungen.js:355"
     },
     {
      "porte": "wirtschaftRegelnRepository.setzen",
@@ -30686,9 +30686,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -30725,7 +30725,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -30775,9 +30775,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -30796,7 +30796,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_wirtschaftregeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:381"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:389"
      },
      {
       "was": "état final",
@@ -30826,14 +30826,14 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:381",
+     "zeile": "src/modules/statistik/entscheidungen.js:389",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_wirtschaftregeln",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:381"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:389"
      },
      "endzustand": "les seuils portent margeGruen 15, margeOrange 6 et qualitaetMin 80 : la seconde mutation, rejouée par sSeriell sur l'état frais, relit les seuils avant de fusionner son patch"
     }
@@ -39427,7 +39427,7 @@
      "porte": "entscheidungRepository.korrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -39523,7 +39523,7 @@
      "porte": "entscheidungRepository.vorschlagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -39548,7 +39548,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -55893,7 +55893,7 @@
      "porte": "entscheidungRepository.korrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -56043,7 +56043,7 @@
      "porte": "entscheidungRepository.korrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -56621,9 +56621,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "",
@@ -56639,7 +56639,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Zurücksetzen der Wirtschafts-Regeln braucht einen Grund — er bleibt im Verlauf.",
-    "quelle": "src/modules/statistik/entscheidungen.js:405"
+    "quelle": "src/modules/statistik/entscheidungen.js:413"
    },
    "lesen": [
     {
@@ -56657,11 +56657,11 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:404",
+     "zeile": "src/modules/statistik/entscheidungen.js:412",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Zurücksetzen der Wirtschafts-Regeln braucht einen Grund — er bleibt im Verlauf.",
-     "quelle": "src/modules/statistik/entscheidungen.js:405"
+     "quelle": "src/modules/statistik/entscheidungen.js:413"
     }
    ],
    "deckt": [
@@ -56695,9 +56695,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -56757,7 +56757,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -56765,14 +56765,14 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:408",
+     "zeile": "src/modules/statistik/entscheidungen.js:416",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-      "quelle": "src/modules/statistik/entscheidungen.js:409"
+      "quelle": "src/modules/statistik/entscheidungen.js:417"
      },
      "gelesen": "un seul retour au standard : une seule ligne wirtschaftregeln_zurueckgesetzt et une seule paire de cloches, le second appel trouve la clé déjà vide"
     },
@@ -56780,17 +56780,17 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:412",
+     "zeile": "src/modules/statistik/entscheidungen.js:420",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "wirtschaftregeln_zurueckgesetzt",
-     "quelle": "src/modules/statistik/entscheidungen.js:377"
+     "quelle": "src/modules/statistik/entscheidungen.js:385"
     },
     {
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:417",
+     "zeile": "src/modules/statistik/entscheidungen.js:425",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -56852,9 +56852,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Ruben Alt",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -56888,7 +56888,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -56938,9 +56938,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Bettina Rau",
     "grund": "LAUF 4, essai : second onglet, même retour au standard",
@@ -56951,13 +56951,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-    "quelle": "src/modules/statistik/entscheidungen.js:409",
+    "quelle": "src/modules/statistik/entscheidungen.js:417",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_wirtschaftregeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:410"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:418"
      },
      {
       "was": "état final",
@@ -56987,16 +56987,16 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:410",
+     "zeile": "src/modules/statistik/entscheidungen.js:418",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-     "quelle": "src/modules/statistik/entscheidungen.js:409",
+     "quelle": "src/modules/statistik/entscheidungen.js:417",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_wirtschaftregeln",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:410"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:418"
      },
      "endzustand": "le standard est restauré une seule fois ; la seconde mutation, rejouée par sSeriell sur l'état frais après la collision, trouve la clé déjà vide et refuse"
     }
@@ -57035,9 +57035,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -57053,7 +57053,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-    "quelle": "src/modules/statistik/entscheidungen.js:409"
+    "quelle": "src/modules/statistik/entscheidungen.js:417"
    },
    "lesen": [
     {
@@ -57075,7 +57075,7 @@
      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
      "ergebnis": "refus",
      "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-     "quelle": "src/modules/statistik/entscheidungen.js:409",
+     "quelle": "src/modules/statistik/entscheidungen.js:417",
      "erwartung": "I0 : remettre au standard, puis rejouer : le second appel est refusé, la clé est déjà vide, aucune seconde ligne de Verlauf ni seconde cloche"
     }
    ],
@@ -67382,9 +67382,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,

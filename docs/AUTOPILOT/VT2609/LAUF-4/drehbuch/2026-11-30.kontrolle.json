@@ -21519,9 +21519,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -21558,7 +21558,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -21606,9 +21606,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -21642,7 +21642,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",

@@ -9858,7 +9858,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9979,7 +9979,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -10193,7 +10193,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10201,7 +10201,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:305",
+     "zeile": "src/modules/statistik/entscheidungen.js:290",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10215,17 +10215,17 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "mesurer deux fois la même valeur laisse le même état (erreicht, wirkung, statut) ; l'historique grossit d'un pas",
-     "quelle": "src/modules/statistik/entscheidungen.js:288"
+     "quelle": "src/modules/statistik/entscheidungen.js:296"
     },
     {
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:336",
+     "zeile": "src/modules/statistik/entscheidungen.js:344",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_wirkung",
-     "quelle": "src/modules/statistik/entscheidungen.js:301"
+     "quelle": "src/modules/statistik/entscheidungen.js:309"
     },
     {
      "porte": "entscheidungRepository.wirkungErfassen",
@@ -10321,7 +10321,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -10389,7 +10389,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:331"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:339"
      },
      {
       "was": "état final",
@@ -10419,14 +10419,14 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:331",
+     "zeile": "src/modules/statistik/entscheidungen.js:339",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_entscheidungen",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:331"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:339"
      },
      "endzustand": "les deux décisions portent leur mesure et leur jugement ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -14526,7 +14526,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -14617,7 +14617,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
