@@ -899,7 +899,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       />
     );
   } else if (schirm === PHASEC_SCHIRME.AKTE) {
-    inhalt = <AkteAnsicht data={data} baustelleKey={ziel.baustelleKey} onSchliessen={zu} />;
+    inhalt = <AkteAnsicht data={data} baustelleKey={ziel.baustelleKey} onSchliessen={zu} drole={drole} />;   // AUD-D18-003 (05.11.2026) : le profil, pour « Offene Aufgaben »
   } else if (schirm === PHASEC_SCHIRME.CHECKLISTE) {
     if (!gruppe) return leer(
       tt("Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte."),

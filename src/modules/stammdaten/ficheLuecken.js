@@ -27,7 +27,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 export const FICHE_PFLICHT = Object.freeze([
   { feld: "funktion", label: "Funktion", wo: "Stammdaten › Mitarbeiter nach Funktion einordnen" },
   { feld: "datevPnr", label: "DATEV-PNr.", wo: "Lohn › Stundenlöhne (Spalte DATEV-PNr.)" },
-  { feld: "eintritt", label: "Eintritt", wo: "Stammdaten-Import (Spalte Eintritt)" },
+  { feld: "eintritt", label: "Eintritt", wo: "Spalte « Eintritt » dieser Tabelle oder Stammdaten-Import" },   // 05.11.2026 · lot E2 : le champ se saisit sur la ligne
 ]);
 
 /** Une fiche est-elle active à la date `heute` ? (désactivée ou sortie : non) */

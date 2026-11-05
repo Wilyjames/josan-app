@@ -93,7 +93,7 @@ import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../..
 import {
   qualifikationenFuerProbe, feststellungenFuerProbe, einweisungenFuerProbe, verlaufFuerProbe,
 } from "../../../lib/audit/quellen.js";
-import { verlaufListe } from "../../../lib/verlauf.js";
+import { akteVerlaufAbfrage } from "../akteVerlaufAbfrage.js";   // AUD-X-002 (05.11.2026) : remplace la lecture du journal entier
 import { DURCH_KEY } from "../../durchfuehrung/logic.js";
 import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
@@ -152,7 +152,7 @@ function Liste({ anker, titel, eintraege, leerText, children }) {
 }
 
 export default function AkteAnsicht({
-  data, baustelleKey = "", onSchliessen,
+  data, baustelleKey = "", onSchliessen, drole = "",   // AUD-D18-003 (05.11.2026) : le profil, pour « Offene Aufgaben »
 }) {
   const [fehler, setFehler] = useState("");
   // 02.10.2026 · SMART v1 §6 : la chaîne de fin de chantier, ouverte ou non.
@@ -235,7 +235,7 @@ export default function AkteAnsicht({
   const QUALIS_ABFRAGE = { queryKey: ["qualis"], queryFn: async () =>
     qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY)) };
   const DURCH_ABFRAGE = { queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) };
-  const VERLAUF_ABFRAGE = { queryKey: ["eventlog"], queryFn: () => verlaufListe() };
+  const VERLAUF_ABFRAGE = akteVerlaufAbfrage(bund);   // AUD-X-002 (05.11.2026) : la période de l'Akte, pas le journal entier (akteVerlaufAbfrage.js)
   const qualisQ = useQuery({ ...QUALIS_ABFRAGE, enabled: probeBedarf });
   // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
   // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
@@ -372,8 +372,8 @@ export default function AkteAnsicht({
   }), [weeks, nkQ.data, lnQ.data, data, probe, projekteQ.data, mehrQuellen, ukQ.data, lehrenQ.data]);
 
   const verbunden = useMemo(
-    () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt),
-    [kasten, verbundenWelt]);
+    () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt, { profil: clean(drole) }),   // AUD-D18-003 : « Offene Aufgaben » se lit pour CE profil (sans lui : « ohne Profil »)
+    [kasten, verbundenWelt, drole]);
 
   // LE NOUVEAU CHANTIER (clause 385, chaîne « neuer Auftrag ») : ce que la
   // chaîne sait avant le oui vient de la variante RANGÉE au projet, jamais
