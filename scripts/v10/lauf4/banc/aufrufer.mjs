@@ -3068,7 +3068,7 @@ export function beschreibungVon(v) {
 }
 
 /** La liste que la porte tient : son tableau le plus fourni, ou null. */
-async function listeDerTor(tor, feld = null) {
+async function listeDerTor(tor, feld = null, phrase = "") {
   const o = tor && tor.objekt;
   if (!o) return null;
   for (const m of LESE_METHODEN) {
@@ -3087,6 +3087,28 @@ async function listeDerTor(tor, feld = null) {
       // (`todoNachricht` → todos, `berichtGelesen` → berichte, `zielStatus` →
       // ziele), quand la porte en tient plusieurs.
       const methStamm = tor && typeof tor.methode === "string" ? (tor.methode.match(/^[a-z]+/) || [])[0] : null;
+      // 05.11.2026 — LE NOM COMPOSÉ DE LA MÉTHODE AVANT SON PREMIER MOT.
+      //  `dokumentTypPflichtUmschalten` se lisait par « dokument » : la liste
+      //  `maDokumente` (240 pièces) répondait, et la phrase « {typ:…} »
+      //  choisissait UNE PIÈCE pour un Dokumenttyp — « Dokumenttyp nicht
+      //  gefunden », fabriqué par le banc. Le nom composé (`dokumentTyp` →
+      //  `dokumentTypen`) est pris quand il nomme EXACTEMENT une liste.
+      //  Une porte qui n'agit QUE sur le Papierkorb (`…Wiederherstellen`,
+      //  `…EndgueltigLoeschen` : « nicht im Papierkorb ») se lit sur l'étagère
+      //  du Papierkorb de cette liste (`dokumentTypenPapierkorb`,
+      //  `kostenPapierkorb`), là où elle cherche elle-même. C'est la PORTE qui
+      //  décide, pas la phrase : la même entrée sert à l'aller et à son inverse
+      //  (le Rückweg de `dokumentTypLoeschen` est `dokumentTypWiederherstellen`).
+      const methStamm2 = feld === "id" && tor && typeof tor.methode === "string" ? ((tor.methode.match(/^[a-z]+[A-Z][a-z]+/) || [])[0] || "").toLowerCase() : "";
+      const korb = feld === "id" && tor && /Wiederherstellen|Endgueltig/.test(String(tor.methode || ""));
+      if (methStamm2 || korb) {
+        const arr2 = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
+        const formenVon = (st) => (st ? [st, st + "e", st + "en", st + "n", st + "s"] : []);
+        for (const st of korb ? [methStamm2, methStamm] : [methStamm2]) {
+          const genau2 = arr2.filter(([n]) => formenVon(st).some((f) => n === (korb ? f + "papierkorb" : f)));
+          if (genau2.length === 1) return genau2[0][1];
+        }
+      }
       const stamm = feld && feld !== "id" ? String(feld).replace(/Id$/, "").toLowerCase() : (methStamm && methStamm.length >= 3 ? methStamm : null);
       if (stamm) {
         const arr = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
@@ -3137,6 +3159,10 @@ function hinweise(phrase) {
   const un = phrase.match(/VT2609-U\d+(?:\s+[A-ZÄÖÜ][\wäöüß.-]*)*/); if (un) h.hausName = un[0].trim();
   const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
   const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
+  // 05.11.2026 : « {typ:NOM} » et « {typ:NOM, au Papierkorb} » nomment un
+  // Dokumenttyp par son NOM (le registre des types n'a pas d'autre clef
+  // lisible) ; sans cet indice, la phrase prenait le dernier type de la liste.
+  const ty = phrase.match(/^\s*\{typ:\s*([^,}]{3,60})/i); if (ty && !h.name) h.name = ty[1].trim();
   // 05.11.2026 : le DÉBUT nommé (« von 2026-12-15 », « commençant le
   // 2026-11-01 ») départage deux contrats d'une même maison.
   const v = phrase.match(/\b(?:von|commençant le|ab|débutant le)\s+(\d{4}-\d{2}-\d{2})\b/i); if (v) h.von = v[1];
@@ -3343,7 +3369,7 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
   for (const [k, v] of Object.entries(e)) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
-    if (!gelesen || (k !== "id" && listeFeld !== k)) { liste = await listeDerTor(ctx && ctx.tor, k); gelesen = true; listeFeld = k; }
+    if (!gelesen || (k !== "id" && listeFeld !== k)) { liste = await listeDerTor(ctx && ctx.tor, k, phrase); gelesen = true; listeFeld = k; }
     // La carte des maisons ne se lit que si la phrase nomme une clef : une
     // lecture du parc par geste serait payée par tous pour servir 138 d'entre eux.
     if (!karteGelesen && /vt2609-uk-\d/i.test(phrase)) { karte = await hausKarte(); karteGelesen = true; }
