@@ -83,4 +83,12 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-best .tbl td.b{font-weight:600;color:var(--tinte)}
 .rf-personal-best .vw-tbl td>.kf-chip{min-height:24px;font-size:var(--fs-xs)}
 @media (max-width:640px){.rf-personal-best .sec-h [data-testid="bestaetigungen-ma"]{flex:1 1 100%;max-width:100%;min-width:0}}
+
+/* == écran : 55 Personalkosten == */
+.rf-personal-kosten .kf-liste>.kf-item:not(.blau){background:var(--flaeche);border:var(--bd);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-1)}
+.rf-personal-kosten .kf-item-h .kf-item-t{font-size:var(--fs-md);font-weight:650}
+.rf-personal-kosten .kos-vpf-z{border-bottom:var(--bd-soft)}
+.rf-personal-kosten .tbl td.r.b{font-weight:650}
+@media (min-width:621px){.rf-personal-kosten .table-scroll .tbl tfoot tr.kos-sum td{background:var(--grund);border-top:var(--bd);font-weight:700;color:var(--tinte)}}
+.rf-personal-kosten .kos-tab-akt .linkbtn{border-radius:8px}
 `;
