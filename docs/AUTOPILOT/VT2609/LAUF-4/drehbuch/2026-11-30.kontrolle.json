@@ -4,6 +4,456 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-a#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.psaBestellungSpeichern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-psa-best-nov-a",
+    "artikelId": "vt2609-psa-art-weste",
+    "menge": 2,
+    "lieferant": "VT2609 Arbeitsschutz GmbH",
+    "betrag": 40,
+    "datum": "2026-11-27",
+    "status": "bestellt",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.psaBestellungSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer erfasst die PSA-Bestellung vt2609-psa-best-nov-a (27.11) : l'objet de novembre de l'essai de mois clos",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-bestellung-anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2855 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung »"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-b#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.psaBestellungSpeichern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-psa-best-nov-b",
+    "artikelId": "vt2609-psa-art-weste",
+    "menge": 2,
+    "lieferant": "VT2609 Arbeitsschutz GmbH",
+    "betrag": 40,
+    "datum": "2026-11-27",
+    "status": "bestellt",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.psaBestellungSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer erfasst die PSA-Bestellung vt2609-psa-best-nov-b (27.11) : l'objet de novembre de l'essai de mois clos",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-bestellung-anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2855 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung »"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-c#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.psaBestellungSpeichern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-psa-best-nov-c",
+    "artikelId": "vt2609-psa-art-weste",
+    "menge": 2,
+    "lieferant": "VT2609 Arbeitsschutz GmbH",
+    "betrag": 40,
+    "datum": "2026-11-27",
+    "status": "bestellt",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.psaBestellungSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer erfasst die PSA-Bestellung vt2609-psa-best-nov-c (27.11) : l'objet de novembre de l'essai de mois clos",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-bestellung-anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2855 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung »"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-d#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.psaBestellungSpeichern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-psa-best-nov-d",
+    "artikelId": "vt2609-psa-art-weste",
+    "menge": 2,
+    "lieferant": "VT2609 Arbeitsschutz GmbH",
+    "betrag": 40,
+    "datum": "2026-11-27",
+    "status": "bestellt",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.psaBestellungSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer erfasst die PSA-Bestellung vt2609-psa-best-nov-d (27.11) : l'objet de novembre de l'essai de mois clos",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-bestellung-anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2855 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung »"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-d-geliefert#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.psaBestellungLiefern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-psa-best-nov-d",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.psaBestellungLiefern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer bucht die Lieferung von vt2609-psa-best-nov-d : la livraison de novembre que l'essai de mois clos veut stornieren",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-livraison"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen »"
+   },
+   "nach": [
+    "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-d#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-c-papierkorb#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.psaBestellungLoeschen",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-psa-best-nov-c",
+    "grund": "LAUF 4, amont : Bestellung für das Wiederherstellen-Essai in den Papierkorb",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.psaBestellungLoeschen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer legt vt2609-psa-best-nov-c in den Papierkorb : l'objet que l'essai de mois clos veut wiederherstellen",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-bestellung-loeschen-retour"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2977 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) »"
+   },
+   "nach": [
+    "2026-11-30|verwaltung|vorab-november|vt2609-psa-best-nov-c#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m04-2026-11-27#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.schulungSpeichern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-up-m04-2026-11-27",
+    "mitarbeiterId": "m04",
+    "thema": "Sicherheitsunterweisung (UP)",
+    "von": "2026-11-27",
+    "bis": "2026-11-27",
+    "bezahlt": "offen",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.schulungSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer erfasst die Unterweisung vt2609-up-m04-2026-11-27 : l'objet de novembre de l'essai de mois clos",
+   "rezept": {
+    "schirm": "schulungen",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m05-2026-11-27#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.schulungSpeichern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-up-m05-2026-11-27",
+    "mitarbeiterId": "m05",
+    "thema": "Sicherheitsunterweisung (UP)",
+    "von": "2026-11-27",
+    "bis": "2026-11-27",
+    "bezahlt": "offen",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.schulungSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer erfasst die Unterweisung vt2609-up-m05-2026-11-27 : l'objet de novembre de l'essai de mois clos",
+   "rezept": {
+    "schirm": "schulungen",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m07-2026-11-27#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.schulungSpeichern",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-up-m07-2026-11-27",
+    "mitarbeiterId": "m07",
+    "thema": "Sicherheitsunterweisung (UP)",
+    "von": "2026-11-27",
+    "bis": "2026-11-27",
+    "bezahlt": "offen",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.schulungSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer erfasst die Unterweisung vt2609-up-m07-2026-11-27 : l'objet de novembre de l'essai de mois clos",
+   "rezept": {
+    "schirm": "schulungen",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|vorab-november|vt2609-up-m07-2026-11-27-papierkorb#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont des objets de novembre)",
+   "tor": "verwaltungRepository.schulungLoeschen",
+   "torOrt": null,
+   "eingabe": {
+    "id": "vt2609-up-m07-2026-11-27",
+    "grund": "LAUF 4, amont : Unterweisung für das Wiederherstellen-Essai in den Papierkorb",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.schulungLoeschen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer legt vt2609-up-m07-2026-11-27 in den Papierkorb : l'objet que l'essai de mois clos veut wiederherstellen",
+   "rezept": {
+    "schirm": "schulungen",
+    "anker": [
+     "verwaltung-schulung-loeschen-retour"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1713 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
+   },
+   "nach": [
+    "2026-11-30|verwaltung|vorab-november|vt2609-up-m07-2026-11-27#kontrolle"
+   ]
+  },
+  {
    "id": "2026-11-30|mitarbeiter|ohne-grund|abwesenheitTor.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T18:00",
