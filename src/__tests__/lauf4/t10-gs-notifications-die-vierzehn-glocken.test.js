@@ -150,16 +150,15 @@ describe("② dokumentregisterZeigerRepository.zeigerWiederOeffnen — la questi
     await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
     const l = await avis();
     expect(l.filter((x) => x.typ === "dokumentregister_vorschlag")).toEqual([]);
-    // Ses PROPRES cloches partent, et elles sont DEUX, chacune sous son id :
-    // la clôture (« Zuordnung … zurückgenommen ») et la réouverture
-    // (« Zurückgenommene Zuordnung wurde wieder geöffnet ») ne se remplacent
-    // jamais l'une l'autre — registerRepository.js:166.
+    // Ses PROPRES cloches partent, chacune sous son id — mais depuis le
+    // 05.11.2026 (53ddac151, §11.1) CHAQUE FAIT RETIRE SON CONTRAIRE : la
+    // réouverture retire la cloche de la clôture. Avant, les deux restaient
+    // côte à côte, et une SECONDE réouverture retrouvait sa cloche identique
+    // d'avant : `sende` la reconnaissait, et personne n'apprenait que le lien
+    // était revenu. Il ne reste donc que la DERNIÈRE vérité.
     const z = l.filter((x) => x.typ === "dokumentregister_zeiger");
-    expect(z.map((x) => x.an)).toEqual(["dispo:verwaltung", "dispo:verwaltung"]);
-    expect(z.map((x) => x.id).sort()).toEqual([
-      `dokumentregister_zeiger:geoeffnet:${id}`,
-      `dokumentregister_zeiger:geschlossen:${id}`,
-    ]);
+    expect(z.map((x) => x.an)).toEqual(["dispo:verwaltung"]);
+    expect(z.map((x) => x.id)).toEqual([`dokumentregister_zeiger:geoeffnet:${id}`]);
   });
 });
 

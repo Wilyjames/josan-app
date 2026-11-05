@@ -5102,7 +5102,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsaetze",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:736"
+      "clefQuelle": "src/modules/lohn/repository.js:745"
      },
      {
       "was": "état final",
@@ -5139,7 +5139,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnsaetze",
-      "clefQuelle": "src/modules/lohn/repository.js:736"
+      "clefQuelle": "src/modules/lohn/repository.js:745"
      },
      "endzustand": "le régime porte auszahlung dès le 01.12 (premier onglet) ET le seuil 9 h (second onglet) : la règle se fusionne sur state:lohnsaetze relu frais, rien de perdu"
     }
