@@ -16,6 +16,7 @@ const ZEITBAENKE = [
   'src/__tests__/w4/r332-spiegel-inkrementell-pglite.test.js',
   'src/__tests__/ext03/dokumente-wache-kosten-pglite.test.js',
   'src/__tests__/r3638/tempo-mat-*.test.{js,jsx}',   // r3638 TEMPO-MAT : CPU-Zeit-Bänke Material/Konditionen
+  'src/__tests__/perf-0511/*-zeit.test.{js,jsx}',   // PERF 05.11 (revue train 16) : les gains chronométrés de perf-0511
 ]
 const AUSSCHLUSS = [
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
