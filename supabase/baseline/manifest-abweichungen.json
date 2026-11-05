@@ -25,21 +25,6 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
-    ],
-    "20261105070000": [
-      "constraint:antraege_kv_eintraege.antraege_kv_eintraege_status_liste",
-      "constraint:antraege_kv_eintraege.antraege_kv_eintraege_typ_liste",
-      "constraint:fahrgemeinschaft_vorschlaege.fahrgemeinschaft_vorschlaege_status_liste",
-      "constraint:fahrzeug_dokumente.fahrzeug_dokumente_art_liste",
-      "constraint:koordination_kv_eintraege.koordination_kv_eintraege_status_liste",
-      "constraint:kraftstoff_kv_eintraege.kraftstoff_kv_eintraege_status_liste",
-      "constraint:ln_kv_anfragen.ln_kv_anfragen_status_liste",
-      "constraint:notation_kv_eintraege.notation_kv_eintraege_status_liste",
-      "constraint:statistik_entscheidung_verlauf.statistik_entscheidung_verlauf_status_liste",
-      "constraint:steuerfall_antworten.steuerfall_antworten_art_liste",
-      "constraint:todo_status_verlauf.todo_status_verlauf_nach_status_liste",
-      "constraint:todo_status_verlauf.todo_status_verlauf_von_status_liste",
-      "constraint:unterkuenfte.unterkuenfte_status_liste"
     ]
   }
 }
