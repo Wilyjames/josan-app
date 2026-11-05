@@ -1,6 +1,9 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 23:01 UTC — REFONTE EN PROD (go de Wilfrid) : index-DcAJKrTi.js, refonte/k3-coque @ 1b34eef3e** (= refonte + trains 18+19, 6fe37fbd0). Staging = prod = www. Retour arrière 6fe37fbd0 / index-Bu1vkcS9.js. Restent : d5 (garde « appelée », rejet de serene), écran complet de gate-sweep, relecture de serene ; puis fusion du train 20 dans ma branche.
+
+
 > **2026-11-05 22:14 UTC — refonte/k3-coque @ 9d79b9928 (poussée).**
 > - **GO 21:42 ① FAIT** (bf8ba6c5c) : plus aucune classe tirée d'un nom d'ancre. Sec prend un prop `rf` écrit en dur (rf-verwaltung-konto-benachrichtigungen, rf-ln-ausgabe-rueckgabe, rf-ln-lnw-vorbereitung) ; hint Lohn : rf-lohn-zustaendig(-loehne). Ancres inchangées, nur-zusatz 0, App.jsx 22520.
 > - **GO 21:42 ② VÉRIFIÉ** : fragment → `<div className="ko-schirm ko-ueberwachung">` (TeamleiterBereich UeberwachungTab). Les recettes visent teamleiter-ueberwachung-* et la section 👁️ par descendance : une boîte en plus ne les touche pas. Bancs koordination + ln + lohn + verwaltung + tous les fichiers qui citent TeamleiterBereich/UeberwachungTab/Sec + design : **568 fichiers, 6619 tests verts** (5 faux rouges ENOSPC — disque plein, 5 worktrees de bâtisseurs retirés — rejoués verts).

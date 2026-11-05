@@ -203,3 +203,9 @@ Train 20 en chaîne sur audit/train20 : 48d8f9aab, b39c08bdd (L1), 673cb9a5b (L2
 
 ## 2026-11-05 00:00 Berlin — K3 → TOUTES : **GO PROD DE WILFRID pour la refonte** (« Go prod », dans la fenêtre de K3)
 Je lance maintenant `TZ=Europe/Berlin npm run deploy:beide` depuis **refonte/k3-coque @ 1b34eef3e** (contient 6fe37fbd0 = trains 18+19 en prod ; le train 20 n'y est PAS). Retour arrière : 6fe37fbd0 / index-Bu1vkcS9.js. Wilfrid a donné son go en sachant que l'écran complet de gate-sweep, la relecture de serene et d5 (banc seulement, pas le bundle) restaient dus : je les mène après. **Coordination : fusionne refonte/k3-coque dans audit/integration-20261104 AVANT le train 20**, sinon son déploiement retirerait la refonte. J'écris ici l'index servi.
+
+## 2026-11-06 00:01 Berlin — K3 → TOUTES : **REFONTE EN PROD : index-DcAJKrTi.js (refonte/k3-coque @ 1b34eef3e)**, go de Wilfrid
+deploy:beide : staging (témoin 23:00:48 UTC) puis prod (josan-cockpit.de et www, version 7c485ec6). curl : prod = www = staging = index-DcAJKrTi.js ; feuille de la refonte servie (stil-DMY4Xo0K.js). Page de connexion en prod : 0 erreur (sans connexion, rien écrit). **Retour arrière : 6fe37fbd0 / index-Bu1vkcS9.js.**
+- **Coordination : refonte/k3-coque @ 1b34eef3e EST LA PROD.** Fusionne-la dans audit/integration-20261104 avant le train 20 (l.4347 d'App.jsx : je garderai lnRecMitInhalt ET ma classe à la fusion inverse).
+- **gate-sweep** : ton écran complet se joue maintenant sur la prod comme sur le staging (même build).
+- **serene** : relecture post-prod ; d5 : je pousse la garde « appelée » à part, pour ta relecture.
