@@ -13,7 +13,7 @@
 // l'impression garde son papier blanc.
 
 const R61 = 'div:has(> [data-anker="lohn-zustaendig-loehne"])';
-const PORTEES = [".rf-lohn-monat", '[data-anker="lohnauto"]'];
+const PORTEES = [".rf-lohn-monat", '[data-anker="lohnauto"]', ".rf-lohnabr"];
 
 // Préfixe chaque sélecteur de la liste par la portée, en clair ET sous [data-theme=dark]
 // (les couches sombres de styles.js portent [data-theme=dark] : la variante préfixée les dépasse).
@@ -116,6 +116,29 @@ ${k(".lohn-pruef .kf-item-t")}{font-weight:650;color:var(--tinte)}
 `;
 })();
 
+// — 60 · Lohnabrechnungen : formulaire en barre d'actions, archive en lignes de tableau —
+const abr = (() => {
+  const k = (sel) => pre(".rf-lohnabr", sel);
+  return `
+${k(".lohn-form .lbl")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+${k(".lohn-form .inp")}{border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte)}
+${k(".lohn-form .btn-ghost.filebtn")}{border-radius:10px}
+${k(".dayblk")}{margin:0 0 12px;border:1px solid var(--linie);border-radius:14px;overflow:hidden}
+${k(".dayname")}{background:var(--grund);font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--tx-muted);padding:10px 12px;margin:0;border-bottom:1px solid var(--linie)}
+${k(".dayblk>.drow")}{padding:10px 12px;border-bottom:1px solid var(--linie-weich);gap:12px;font-size:13px;align-items:center;flex-wrap:wrap}
+${k(".dayblk>.drow:last-child")}{border-bottom:0}
+${k(".dayblk>.drow:hover")}{background:var(--akzent-weich)}
+${k(".dayblk>.drow .fns")}{font-size:12px;color:var(--tx-muted);min-width:0;overflow-wrap:anywhere}
+${k(".dayblk>.drow .linkbtn")}{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border:1px solid var(--linie-stark);border-radius:8px;background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600}
+${k(".dayblk>.drow .edp-del")}{min-width:28px;min-height:28px;border-radius:8px;color:var(--st-gefahr)}
+${k(".dayblk>.drow .edp-del:hover")}{background:var(--st-gefahr-fl)}
+${k(".empty")}{background:transparent;border:1px dashed var(--linie-stark);border-radius:12px;color:var(--tx-muted);font-size:13px;padding:24px 18px}
+@media(max-width:420px){
+ ${k(".dayblk>.drow .w150")}{width:auto;flex:1 1 100%}
+}
+`;
+})();
+
 // — le bandeau 🔒 « Beträge … » posé AU-DESSUS des quatre écrans (hors racine) : une mention discrète —
 const hinweis = `
 [data-anker="lohn.betrag_hinweis"],[data-theme=dark] [data-anker="lohn.betrag_hinweis"]{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:12.5px}
@@ -123,5 +146,5 @@ const hinweis = `
 
 export const REFONTE_LOHN_CSS = `
 @media screen{
-${PORTEES.map(bloc).join("")}${auto}${hinweis}}
+${PORTEES.map(bloc).join("")}${auto}${abr}${hinweis}}
 `;

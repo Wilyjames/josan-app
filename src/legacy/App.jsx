@@ -13881,7 +13881,7 @@ function LohnView({data,lohn,setLohn,toast}){
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
-  return(<div>
+  return(<div className="rf-lohn rf-lohnabr">
     {/* UPDATE 10 : ce que cette entrée fait seule — « Lohnzettel » et « Zugang
         für Mitarbeiter ». Elle ne CALCULE rien : c'est « Lohn (automatisch) »
         qui calcule, et le dire ici est tout l'objet de la bande. */}
