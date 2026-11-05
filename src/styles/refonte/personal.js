@@ -67,4 +67,14 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 .rf-personal-schulungen .tbl .kf-item-g{font-size:var(--fs-xs);color:var(--tx-muted)}
 .rf-personal-schulungen .tbl .linkbtn{color:var(--tx-muted)}
 .rf-personal-schulungen .tbl .linkbtn:hover{color:var(--akzent-tx)}
+
+/* == écran : 53 Urlaub verwalten == */
+.rf-personal-urlaub .ln-panel{background:var(--flaeche);border:var(--bd);border-left:var(--bd);border-radius:16px;padding:14px 16px;gap:10px;box-shadow:var(--sh-1)}
+.rf-personal-urlaub .ln-panel-t{font-size:var(--fs-md);font-weight:700;color:var(--tinte)}
+.rf-personal-urlaub .ln-panel .kf-item{background:transparent;box-shadow:none;border-style:solid;border-color:var(--linie-weich);border-width:1px 0 0 3px;border-radius:0;padding:12px 10px 12px 14px}
+.rf-personal-urlaub .ln-panel .kf-item:has(.kf-chip.orange){background:var(--akzent-weich)}
+.rf-personal-urlaub .kf-item-z{min-width:0;overflow-wrap:anywhere}
+.rf-personal-urlaub .tbl td.b{font-weight:600;color:var(--tinte)}
+.rf-personal-urlaub .tbl .linkbtn:not(.del){color:var(--akzent-tx)}
+@media (max-width:640px){.rf-personal-urlaub .ln-panel{padding:12px}}
 `;
