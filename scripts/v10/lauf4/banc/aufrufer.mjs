@@ -2196,7 +2196,13 @@ export const AUFRUFER = {
     }
     const a = [...mitBeleg].sort((x, y) => String(x.beleg.createdAt || "").localeCompare(String(y.beleg.createdAt || ""))).pop();
     if (!a) return { monde: `aucun ${wahl} au Leitstand` };
-    return { args: [{ belegId: a.beleg.id, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+    // 05.11.2026 — LA CLEF D'ENVOI QUE L'ÉCRAN FRAPPE. LeitstandBelege.jsx
+    //  passe désormais un clientRequestId par relance (rejeu = même clef), et
+    //  la porte n'avale plus que la même clef. Le banc fait comme l'écran :
+    //  une clef par geste (le double clic du même geste la rejoue, un autre
+    //  geste — un autre onglet, une autre personne — en porte une neuve).
+    const ruf = e.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null);
+    return { args: [{ belegId: a.beleg.id, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell(), clientRequestId: ruf }],
       objekt: { belegId: a.beleg.id, anfrageId: a.id }, aufgeloest: wahl };
   },
   "kraftstoffRepository.annehmen": async (eingabe, ctx) => {

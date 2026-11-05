@@ -61,6 +61,8 @@ import { schichtLage, SCHICHT_FINDET_NICHT_STATT } from "../../data/schichtTor.j
 import { wochenStatus } from "../bestaetigung/logic.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 
+/** Les dernières clefs d'envoi d'une relance retenues sur le Beleg (rejeux tardifs). */
+const ERINNERUNG_RUF_MAX = 20;
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
 // Même clé que le LN-Management (state:tankbelegzuordnung). Déclarée ici et
 // pas importée : managementRepository importe déjà ce module — un import
@@ -2300,18 +2302,24 @@ const kv = {
     const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
     if (!a) throw new Error("Anfrage zum Tankbeleg nicht gefunden");
     const jetzt = new Date().toISOString();
-    // 05.11.2026 (Gate Sweep) — GARDE DE RÉPÉTITION. Le cran mène à la retenue
-    // sur salaire : un double clic ou un rejeu (même clef d'envoi, ou une
-    // seconde relance le même jour Berlin) rend le cran posé, sans le remonter.
+    // 05.11.2026 (Gate Sweep, revue du coordinateur) — UNE RELANCE RÉELLE =
+    // UN CRAN. Le cran mène à la retenue sur salaire. La clef d'idempotence
+    // est la SEULE clef d'envoi (clientRequestId) : un double clic ou un rejeu
+    // la portent à l'identique et rendent le cran posé ; une seconde relance
+    // VOLONTAIRE le même jour (autre personne, autre clic) en porte une neuve
+    // et monte. Les clefs vues se gardent en courte liste bornée, pour qu'une
+    // suite A, B, A rejoué ne remonte pas. (La règle « même jour à Berlin »
+    // de la première garde avalait une relance réelle : retirée.)
     const ruf = clean(clientRequestId) || null;
-    const schon = (ruf && b.erinnerungRufId === ruf)
-      || (b.letzteErinnerungAm && berlinTag(b.letzteErinnerungAm) === berlinTag(jetzt));
-    if (schon) return { belegId, stufe: b.erinnerungsStufe || 1, schon: true };
+    const gesehen = Array.isArray(b.erinnerungRufIds) ? b.erinnerungRufIds
+      : (b.erinnerungRufId ? [b.erinnerungRufId] : []);
+    if (ruf && gesehen.includes(ruf)) return { belegId, stufe: b.erinnerungsStufe || 1, schon: true };
     const stufe = (b.erinnerungsStufe || 1) + 1;
+    const rufIds = ruf ? [...gesehen, ruf].slice(-ERINNERUNG_RUF_MAX) : gesehen;
     await sSet(FUELREQ_KEY, {
       ...S,
       belege: S.belege.map((x) => x.id === belegId
-        ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt, erinnerungRufId: ruf } : x),
+        ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt, erinnerungRufId: ruf, erinnerungRufIds: rufIds } : x),
     });
     // §11.1 — un id DÉTERMINISTE : sans lui, la relance s'empile à chaque
     // rappel et surtout personne ne peut la retirer quand le beleg arrive.
