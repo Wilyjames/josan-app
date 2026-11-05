@@ -11,8 +11,9 @@
 //
 // COULEURS : les valeurs EXACTES de Material/MaterialQr/Kraftstoff.dc.html, posées UNE fois en jetons
 // locaux bornés aux racines (modèle side.js) ; le sombre reprend la palette de LageDunkel.dc.html
-// (planche 04, la référence du sombre du canvas). Tailles : --fs-* au palier le plus proche ; rayons,
-// marges et hauteurs : px de la planche. Le régime « cartes » des tableaux au téléphone (≤ 620 px) garde
+// (planche 04, la référence du sombre du canvas). Tailles de texte : les px EXACTS des planches (décision
+// de Wilfrid, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre à l'app, sans
+// pendant dans la planche ; rayons, marges et hauteurs : px de la planche. Le régime « cartes » des tableaux au téléphone (≤ 620 px) garde
 // le dernier mot : la tête et les cellules de tableau ne sont touchées qu'au-dessus.
 
 const RACINES = [".shell .mat-mod", ".shell .mat-verf", ".shell .rf-kraft"];
@@ -41,10 +42,10 @@ const DUNKEL = [
 /** Une règle posée sous chaque racine : « R sous{corps} ». */
 const alle = (sous, corps) => RACINES.map((r) => sous.split(",").map((s) => `${r} ${s.trim()}`).join(",")).join(",") + `{${corps}}`;
 
-const CHIP = "display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 10px;border-radius:999px;font-size:var(--fs-sm);font-weight:600;line-height:1.3;letter-spacing:0;text-transform:none;box-shadow:none";
-const GHOST = "display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--rfm-knopf);background:var(--rfm-karte);color:var(--rfm-tinte);font-size:var(--fs-md);font-weight:600;box-shadow:none;transform:none";
-const PRIM = "display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--rfm-gold);background:var(--rfm-gold);color:var(--rfm-auf-gold);font-size:var(--fs-md);font-weight:650;box-shadow:none;transform:none";
-const EY = "font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--rfm-leise)";
+const CHIP = "display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3;letter-spacing:0;text-transform:none;box-shadow:none";
+const GHOST = "display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--rfm-knopf);background:var(--rfm-karte);color:var(--rfm-tinte);font-size:13px;font-weight:600;box-shadow:none;transform:none";
+const PRIM = "display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--rfm-gold);background:var(--rfm-gold);color:var(--rfm-auf-gold);font-size:13px;font-weight:650;box-shadow:none;transform:none";
+const EY = "font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--rfm-leise)";
 
 export const REFONTE_MATERIAL_CSS = `
 /* ---- REFONTE · MATERIAL / KRAFTSTOFF : les jetons des planches 28-30, bornés aux racines ---- */
@@ -57,7 +58,7 @@ ${alle(".sec", "background:var(--rfm-karte);border:1px solid var(--rfm-linie);bo
 ${alle(".sec>.sec-h", "background:var(--rfm-karte);background-image:none;min-height:0;column-gap:10px;padding:0 18px 0 0;border-bottom:1px solid var(--rfm-weich);border-radius:20px 20px 0 0")}
 ${alle(".sec>.sec-h::after", "content:none")}
 ${alle(".sec>.sec-h>.sec-n", "background:transparent;color:var(--rfm-link);box-shadow:none;padding:14px 0 14px 18px;font-size:var(--fs-lg)")}
-${alle(".sec>.sec-h>.sec-t", "padding:14px 6px;font-size:var(--fs-lg);font-weight:650;letter-spacing:.01em;line-height:1.3;color:var(--rfm-tinte)")}
+${alle(".sec>.sec-h>.sec-t", "padding:14px 6px;font-size:16px;font-weight:650;letter-spacing:.01em;line-height:1.3;color:var(--rfm-tinte)")}
 ${alle(".sec>.sec-b", "padding:16px 18px")}
 
 /* — la tuile de chiffre (.kpi) : sourcil au-dessus, chiffre fort, sans barre de couleur — */
@@ -65,9 +66,9 @@ ${alle(".kpis", "gap:14px")}
 ${alle(".kpi", "display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 18px;background:var(--rfm-karte);border:1px solid var(--rfm-linie);border-radius:16px;box-shadow:none")}
 ${alle(".kpi .ka", "display:none")}
 ${alle(".kpi .kl", `order:-1;margin:0;${EY}`)}
-${alle(".kpi .kv", "font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.025em;line-height:1")}
+${alle(".kpi .kv", "font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1")}
 ${alle(".kpi .kv.long", "font-size:var(--fs-2xl)")}
-${alle(".kpi .kpi-sub", "font-size:var(--fs-sm);color:var(--rfm-leise)")}
+${alle(".kpi .kpi-sub", "font-size:12px;color:var(--rfm-leise)")}
 ${alle(".kpi.klickbar:hover", "border-color:var(--rfm-gold);box-shadow:var(--rfm-schatten)")}
 /* les montants du lot (Artikel im Lager, Lagerwert …) prennent la même tuile */
 ${alle(".kf-lt-betraege", "gap:14px")}
@@ -77,7 +78,7 @@ ${alle(".kf-lt-b b", "font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.0
 
 /* — le tableau (.tbl) : tête ivoire en capitales, lignes au filet doux (bureau seulement) — */
 @media screen and (min-width:621px){
-${alle(".tbl th", `background:var(--rfm-papier);padding:10px 12px;border-bottom:1px solid var(--rfm-linie);box-shadow:none;${EY};font-size:var(--fs-xs);letter-spacing:.07em`)}
+${alle(".tbl th", `background:var(--rfm-papier);padding:10px 12px;border-bottom:1px solid var(--rfm-linie);box-shadow:none;${EY};font-size:11px;letter-spacing:.07em`)}
 ${alle(".tbl td", "padding:10px 12px;border-bottom:1px solid var(--rfm-weich);vertical-align:middle")}
 ${alle(".tbl tbody tr:hover td", "background:var(--rfm-papier)")}
 ${alle(".table-scroll .tbl thead th:first-child", "background:var(--rfm-papier)")}
@@ -97,12 +98,12 @@ ${alle(".sec .btn-ghost:hover:not(:disabled),.plan-toolbar .btn-ghost:hover:not(
 ${alle(".sec .btn-prim,.plan-toolbar .btn-prim,.kf-lt-akt .btn-prim,.kf-item .btn-prim", PRIM)}
 ${alle(".sec .btn-prim:hover:not(:disabled),.plan-toolbar .btn-prim:hover:not(:disabled),.kf-lt-akt .btn-prim:hover:not(:disabled),.kf-item .btn-prim:hover:not(:disabled)", "background:var(--rfm-gold-hoch);border-color:var(--rfm-gold-hoch);transform:none")}
 @media screen and (min-width:621px){
-${alle(".btn-mini", "min-height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--rfm-knopf);background:var(--rfm-karte);color:var(--rfm-tinte);font-size:var(--fs-sm);font-weight:600;box-shadow:none")}
+${alle(".btn-mini", "min-height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--rfm-knopf);background:var(--rfm-karte);color:var(--rfm-tinte);font-size:12px;font-weight:600;box-shadow:none")}
 }
 
 /* — le segment (.seg) : les volets et les vues — */
 ${alle(".seg2", "display:inline-flex;flex-wrap:wrap;gap:0;padding:3px;border:1px solid var(--rfm-linie);border-radius:10px;background:var(--rfm-papier);box-shadow:none")}
-${alle(".seg2>button", "min-height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--rfm-leise);font-size:var(--fs-md);font-weight:600;box-shadow:none")}
+${alle(".seg2>button", "min-height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--rfm-leise);font-size:13px;font-weight:600;box-shadow:none")}
 ${alle(".seg2>button:hover", "color:var(--rfm-tinte)")}
 ${alle(".seg2>button.on", "background:var(--rfm-karte);color:var(--rfm-tinte);box-shadow:var(--rfm-seg-schatten)")}
 ${alle(".seg-badge", "border-radius:999px")}
@@ -113,13 +114,13 @@ ${alle(".chip-pick.on", "border-color:var(--rfm-gold);background:var(--rfm-warn-
 /* — la ligne (.drow / .lager) et la fiche (.kf-item) — */
 ${alle(".kf-liste", "gap:10px")}
 ${alle(".kf-item", "background:var(--rfm-karte);border-style:solid;border-width:1px 1px 1px 3px;border-top-color:var(--rfm-weich);border-right-color:var(--rfm-weich);border-bottom-color:var(--rfm-weich);border-radius:14px;padding:12px 16px;box-shadow:none")}
-${alle(".kf-item-t", "font-size:var(--fs-lg);font-weight:650;color:var(--rfm-tinte)")}
+${alle(".kf-item-t", "font-size:16px;font-weight:650;color:var(--rfm-tinte)")}
 ${alle(".drow", "border-color:var(--rfm-weich)")}
 ${alle(".drow.klickbar:hover", "background:var(--rfm-papier)")}
 ${alle(".okrow", "color:var(--rfm-ok)")}
 
 /* — la note (.note) : l'explication en pointillés — */
-${alle(".hint", "background:transparent;border:1px dashed var(--rfm-knopf);border-radius:12px;padding:12px 14px;color:var(--rfm-leise);font-size:var(--fs-sm);line-height:1.5;box-shadow:none")}
+${alle(".hint", "background:transparent;border:1px dashed var(--rfm-knopf);border-radius:12px;padding:12px 14px;color:var(--rfm-leise);font-size:12.5px;line-height:1.5;box-shadow:none")}
 ${alle(".hint.orange", "border-style:solid;border-color:var(--rfm-warn-fl);background:var(--rfm-warn-fl);color:var(--rfm-warn)")}
 
 /* ==== 28 · MATERIAL : la pile de cartes, la barre d'outils ==== */
@@ -140,7 +141,7 @@ ${alle(".sec>.sec-h>.sec-n", "padding:12px 0 12px 14px")}
 ${alle(".sec>.sec-h>.sec-t", "padding:12px 6px")}
 ${alle(".sec>.sec-b", "padding:14px")}
 ${alle(".kpi,.kf-lt-b", "padding:14px 16px")}
-${alle(".kpi .kv", "font-size:var(--fs-3xl)")}
+${alle(".kpi .kv", "font-size:26px")}
 ${alle(".seg2", "display:flex;max-width:100%")}
 ${alle(".seg2>button,.chip-pick", "min-height:44px")}
 ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item .btn-ghost,.sec .btn-prim,.plan-toolbar .btn-prim,.kf-lt-akt .btn-prim,.kf-item .btn-prim", "min-height:44px")}
