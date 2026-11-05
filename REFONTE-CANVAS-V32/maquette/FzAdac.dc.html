@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>ADAC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kzn{font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="ADAC" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="ADAC" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>ADAC · Mitgliedschaften und Pannenhilfe</h1><span style="font-size: 13.5px; color: #5F6672">Firmenmitgliedschaft, Schutzbriefe je Fahrzeug und die Pannen des Jahres.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Mitgliedsnachweis</button><button type="button" class="prim">Panne melden</button></div></section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Schutzbriefe je Fahrzeug</h2><span class="chip neu">8 Fahrzeuge</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Firmenmitgliedschaft Nr. 041 229 88 · bis 31.03.2027</span></div>
+            <table class="tbl">
+              <thead><tr><th>Fahrzeug</th><th>Schutzbrief</th><th>Leistungen</th><th>Gültig bis</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><span class="kzn">KA-JB 305</span> VW Crafter</td><td>ADAC Plus · Firmen</td><td>Pannenhilfe · Abschleppen · Ersatzwagen 3 Tage</td><td>31.03.2027</td><td><span class="chip ok">aktiv</span></td><td><button type="button" class="mini">Karte</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 311</span> Ford Transit</td><td>ADAC Plus · Firmen</td><td>Pannenhilfe · Abschleppen · Ersatzwagen 3 Tage</td><td>31.03.2027</td><td><span class="chip ok">aktiv</span></td><td><button type="button" class="mini">Karte</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 318</span> VW Crafter</td><td>ADAC Plus · Firmen</td><td>Pannenhilfe · Abschleppen · Ersatzwagen 3 Tage</td><td>31.03.2027</td><td><span class="chip ok">aktiv</span></td><td><button type="button" class="mini">Karte</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 320</span> Mercedes Vito</td><td>ADAC Plus · Firmen</td><td>Pannenhilfe · Abschleppen · Ersatzwagen 3 Tage</td><td>31.03.2027</td><td><span class="chip ok">aktiv</span></td><td><button type="button" class="mini">Karte</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 322</span> VW Caddy</td><td>ADAC Plus · Firmen</td><td>Pannenhilfe · Abschleppen · Ersatzwagen 3 Tage</td><td>31.03.2027</td><td><span class="chip ok">aktiv</span></td><td><button type="button" class="mini">Karte</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 324</span> Ford Transit</td><td>ADAC Plus · Firmen</td><td>Pannenhilfe · Abschleppen · Ersatzwagen 3 Tage</td><td>31.03.2027</td><td><span class="chip ok">aktiv</span></td><td><button type="button" class="mini">Karte</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 330</span> Anhänger</td><td>—</td><td>über Zugfahrzeug</td><td>—</td><td><span class="chip neu">mitversichert</span></td><td></td></tr>
+                <tr style="background: #FFFBF0"><td><span class="kzn">KA-JB 331</span> Zweiwege</td><td>ADAC Truck-Service</td><td>Pannenhilfe · Bergung bis 7,5 t</td><td style="color: #7A5A12; font-weight: 600">31.12.2026</td><td><span class="chip warn">läuft in 8 Wochen ab</span></td><td><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Verlängern</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Pannenhilfe 2026</h2><span class="chip neu">3 Einsätze</span></div>
+            <div class="drow"><span style="width: 70px; font-weight: 700">14.10.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 324</span> Batterie leer · A 61, Rastplatz Hockenheim</span><span style="font-size: 12px; color: #5F6672">Milan Alder · Starthilfe nach 35 Min · Baustelle Mannheim 20 Min später begonnen</span></span><span class="chip ok">erledigt · 0 €</span></div>
+            <div class="drow"><span style="width: 70px; font-weight: 700">02.07.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 311</span> Reifenschaden · B 10 Landau</span><span style="font-size: 12px; color: #5F6672">Fabian Nack · Abschleppen zur Werkstatt Rau · Ersatzwagen 2 Tage</span></span><span class="chip ok">erledigt · 0 €</span></div>
+            <div class="drow"><span style="width: 70px; font-weight: 700">19.03.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 318</span> Motorwarnleuchte · Kaiserslautern</span><span style="font-size: 12px; color: #5F6672">Dorian Hellmann · Diagnose vor Ort, Weiterfahrt freigegeben</span></span><span class="chip ok">erledigt · 0 €</span></div>
+          </div>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 10px; background: #1B2537; color: #FFFFFF; border-color: #1B2537">
+            <span class="ey" style="color: #C9A44C">Im Pannenfall</span>
+            <span style="font-size: 22px; font-weight: 700; letter-spacing: -.02em">0180 2 22 22 22</span>
+            <span style="font-size: 13px; color: #C9D1DC">Mitgliedsnummer 041 229 88 · Kennzeichen nennen · Standort aus der MA-App senden</span>
+            <span style="font-size: 12.5px; color: #C9D1DC; border-top: 1px solid #2F3C57; padding-top: 10px">Die MA-App zeigt diese Karte unter „Notfall“ jedem Fahrer.</span>
+          </div>
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Mitgliedschaft</h2></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 18px; font-size: 13.5px">
+              <span style="display: flex; justify-content: space-between"><span>Beitrag 2026</span><strong>1.176 €</strong></span>
+              <span style="display: flex; justify-content: space-between"><span>Fahrzeuge</span><strong>7 + Anhänger</strong></span>
+              <span style="display: flex; justify-content: space-between"><span>Nächste Rechnung</span><strong>01.03.2027</strong></span>
+              <span style="display: flex; justify-content: space-between"><span>Ansprechpartner</span><strong>ADAC Firmenkunden Mannheim</strong></span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ressort-Leiste</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+.rb-pill{text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:600;color:#EDE6D3;white-space:nowrap}
+.rb-pill:hover{background:#243049;color:#FFFFFF}
+.rb-z{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#2F3C57;color:#EDE6D3;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<nav aria-label="Module des Ressorts" style="display: flex; align-items: center; gap: 2px; min-height: 56px; padding: 0 0 0 16px; background: #1B2537; box-sizing: border-box; overflow-x: auto">
+  <a href="{{ressortHref}}" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 4px; color: #C9A44C; font-size: 13px; font-weight: 650; white-space: nowrap; border-right: 1px solid #2F3C57; margin-right: 4px; text-decoration: none; flex: none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M15 6l-6 6 6 6"></path></svg>{{ressort}}
+  </a>
+  <sc-for list="{{items}}" as="m" hint-placeholder-count="5">
+    <a href="{{m.href}}" class="rb-pill" style="{{m.style}}" title="{{m.name}}">{{m.name}}<sc-if value="{{m.hatZahl}}" hint-placeholder-val="{{false}}"><span class="rb-z" style="{{m.zStyle}}">{{m.zahl}}</span></sc-if></a>
+  </sc-for>
+  <sc-if value="{{hatZaehler}}" hint-placeholder-val="{{true}}">
+    <span style="margin-left: auto; position: sticky; right: 0; flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 14px 0 14px; background: linear-gradient(90deg, rgba(27,37,55,0), #1B2537 35%)"><span style="min-width: 28px; height: 28px; padding: 0 9px; border-radius: 14px; border: 1px solid #2F3C57; color: #EDE6D3; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums" title="Offene Posten im Ressort">{{zaehler}}</span></span>
+  </sc-if>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ressort":{"editor":"text","default":"Disposition"},"active":{"editor":"text","default":"Wochenplan"},"modules":{"editor":"text","default":"Wochenplan:15|Wochen-Übersicht|Wochenbilanz|Baustellen-Postfach:19|Datencenter:28|Notation &amp; Stellungnahme:1|Cockpit"},"zaehler":{"editor":"text","default":"21"},"ressortHref":{"editor":null},"$preview":{"width":1160,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ressort = this.props.ressort ?? 'Disposition';
+    const active = this.props.active ?? '';
+    const raw = this.props.modules ?? '';
+    const zaehler = this.props.zaehler ?? '';
+    const links = { 'Lage':'Main.dc.html','Josan-Assistent':'Assistent.dc.html','Wochenplan':'Wochenplan.dc.html','Cockpit':'Cockpit.dc.html','Mitteilungen':'Mitteilungen.dc.html','WhatsApp':'WhatsApp.dc.html','Bestätigungen':'Bestaetigungen.dc.html' };
+    const map = { 'Assistenz':'Main.dc.html','Disposition':'RessortDisposition.dc.html','Kommunikation':'Mitteilungen.dc.html' };
+    const items = raw.split('|').filter(Boolean).map((s) => {
+      const [name, zahl] = s.split(':');
+      const on = name === active;
+      return {
+        name, zahl: zahl || '', hatZahl: !!zahl,
+        href: links[name] || ('#' + name.toLowerCase().replace(/[^a-zäöü]+/g, '-')),
+        style: on ? 'background:#C9A44C;color:#1B2537' : '',
+        zStyle: on ? 'background:#1B2537;color:#F2E6C8' : ''
+      };
+    });
+    return { ressort, items, zaehler, hatZaehler: zaehler !== '', ressortHref: this.props.ressortHref ?? (map[ressort] || '#ressort') };
+  }
+}
+</script>
+</body>
+</html>

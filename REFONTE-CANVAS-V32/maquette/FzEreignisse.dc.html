@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ereignisse</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kzn{font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.ev{display:grid;grid-template-columns:90px 1fr 190px auto;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #EEEAE1}
+.ph{display:flex;gap:4px}
+.ph span{width:44px;height:34px;border-radius:6px;background:linear-gradient(135deg,#D9D3C6,#B4B9C2);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#FFFFFF}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.f{display:grid;grid-template-columns:160px 1fr;align-items:center;gap:12px;padding:10px 18px;border-top:1px solid #EEEAE1}
+.f label{font-size:13px;font-weight:600}
+.in{height:36px;padding:0 10px;border:1px solid #D9D3C6;border-radius:9px;font:inherit;font-size:13px;background:#FFFFFF;color:#1C2027;box-sizing:border-box;width:100%}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="Ereignisse" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="Ereignisse" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Ereignisse · Schäden, Unfälle, Bußgelder</h1><span style="font-size: 13.5px; color: #5F6672">Jedes Ereignis mit Fotos, Verursacher, Kosten und dem Weg zur Versicherung.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Export</button><button type="button" class="prim">Ereignis erfassen</button></div></section>
+
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <div class="seg" role="group" aria-label="Art"><button type="button" aria-pressed="true">Alle · 2026: 7</button><button type="button">Schäden</button><button type="button">Unfälle</button><button type="button">Bußgelder</button></div>
+        <button type="button" class="ghost">Fahrzeug: alle</button>
+        <button type="button" class="ghost">Nur offene</button>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Ereignisse 2026</h2><span class="chip bad">1 offen</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Gesamtschaden 2026: 3.140 € · davon Versicherung 1.900 €</span></div>
+            <div class="ev" style="border-top: 0; background: #FFFBF0"><span style="display: flex; flex-direction: column"><strong>03.11.</strong><span style="font-size: 12px; color: #5F6672">Schaden</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span><span class="kzn">KA-JB 331</span> Rückspiegel rechts gebrochen · Rheinbrücke Köln</span><span style="font-size: 12px; color: #5F6672">Gemeldet von Bertil Bornemann aus der MA-App · Ursache: Begegnung mit LKW in der Zufahrt · kein Fremdschaden</span></span><span class="ph"><span>1</span><span>2</span></span><span style="display: flex; gap: 6px; align-items: center"><span class="chip bad">offen</span><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Bearbeiten</button></span></div>
+            <div class="ev"><span style="display: flex; flex-direction: column"><strong>28.10.</strong><span style="font-size: 12px; color: #5F6672">Bußgeld</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span><span class="kzn">KA-JB 311</span> Geschwindigkeit A 5 · 35 €</span><span style="font-size: 12px; color: #5F6672">Fahrer laut Fahrten: Fabian Nack · Fahrerermittlung bis 11.11.</span></span><span style="font-size: 12.5px; color: #5F6672">kein Foto</span><span style="display: flex; gap: 6px; align-items: center"><span class="chip warn">Fahrer zuordnen</span><a href="FzFahrten.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Fahrten</a></span></div>
+            <div class="ev"><span style="display: flex; flex-direction: column"><strong>14.10.</strong><span style="font-size: 12px; color: #5F6672">Panne</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span><span class="kzn">KA-JB 324</span> Batterie leer · A 61</span><span style="font-size: 12px; color: #5F6672">ADAC Starthilfe · Batterie getauscht 16.10. · 180 €</span></span><span style="font-size: 12.5px; color: #5F6672">kein Foto</span><span class="chip ok">erledigt</span></div>
+            <div class="ev"><span style="display: flex; flex-direction: column"><strong>02.09.</strong><span style="font-size: 12px; color: #5F6672">Unfall</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span><span class="kzn">KA-JB 318</span> Parkrempler · Kaiserslautern · Fremdschaden</span><span style="font-size: 12px; color: #5F6672">Dorian Hellmann · Polizei nicht gerufen · Gegner: Schadensmeldung 1.900 € · über Haftpflicht</span></span><span class="ph"><span>1</span><span>2</span><span>3</span></span><span class="chip ok">Versicherung · reguliert</span></div>
+            <div class="ev"><span style="display: flex; flex-direction: column"><strong>02.07.</strong><span style="font-size: 12px; color: #5F6672">Schaden</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span><span class="kzn">KA-JB 311</span> Reifenschaden B 10</span><span style="font-size: 12px; color: #5F6672">Fabian Nack · 2 Reifen · 410 €</span></span><span class="ph"><span>1</span></span><span class="chip ok">erledigt</span></div>
+            <div class="ev"><span style="display: flex; flex-direction: column"><strong>21.05.</strong><span style="font-size: 12px; color: #5F6672">Bußgeld</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span><span class="kzn">KA-JB 324</span> Parken Halteverbot Mannheim · 55 €</span><span style="font-size: 12px; color: #5F6672">Medard Kouassi · vom Lohn einbehalten · Nov.</span></span><span style="font-size: 12.5px; color: #5F6672">kein Foto</span><span class="chip ok">erledigt</span></div>
+          </div>
+
+          <div class="card" style="overflow: hidden; border-color: #E9D9AE">
+            <div class="sech" style="background: #FFFBF0"><h2>Ereignis bearbeiten · KA-JB 331 · 03.11.</h2><span class="chip bad">offen</span></div>
+            <div class="f"><label>Art</label><span style="display: flex; gap: 6px"><button type="button" class="mini" style="background: #1B2537; color: #FFFFFF; border-color: #1B2537">Schaden</button><button type="button" class="mini">Unfall</button><button type="button" class="mini">Bußgeld</button><button type="button" class="mini">Panne</button></span></div>
+            <div class="f"><label for="verursacher">Verursacher</label><select id="verursacher" class="in" style="max-width: 320px"><option>Bertil Bornemann · Fahrer</option><option>Fremd</option><option>Unbekannt</option></select></div>
+            <div class="f"><label for="kosten">Kostenschätzung</label><input id="kosten" class="in" type="text" value="240 € · Spiegelglas + Gehäuse" style="max-width: 320px"></div>
+            <div class="f"><label>Weg</label><span style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" class="mini" style="background: #1B2537; color: #FFFFFF; border-color: #1B2537">Werkstatt Rau</button><button type="button" class="mini">Versicherung melden</button><button type="button" class="mini">Selbstbeteiligung Fahrer</button></span></div>
+            <div style="display: flex; gap: 8px; padding: 12px 18px; border-top: 1px solid #EEEAE1"><button type="button" class="prim">Speichern · an Werkstatt</button><button type="button" class="ghost">Fahrer informieren</button><a href="FzKosten.dc.html" class="ghost" style="margin-left: auto">Zu Kosten ›</a></div>
+          </div>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">2026 in Zahlen</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Schäden</span><strong>3</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Unfälle</span><strong>1</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Bußgelder</span><strong>2 · 90 €</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Pannen</span><strong>3</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px; border-top: 1px solid #EEEAE1; padding-top: 8px"><span>Schaden gesamt</span><strong>3.140 €</strong></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px dashed #D9D3C6; color: #5F6672; font-size: 12.5px"><span style="font-weight: 650; color: #1C2027">Meldepflicht</span>Der Fahrer meldet jeden Schaden sofort aus der MA-App mit Fotos. Ein Ereignis ohne Meldung binnen 24 h wird im QM als Abweichung geführt.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

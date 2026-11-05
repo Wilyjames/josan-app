@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fahrgemeinschaften</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.fg{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #EEEAE1}
+.av{width:28px;height:28px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #FFFFFF}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.kz{font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:11px;white-space:nowrap}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fahrgemeinschaft" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="" modul="Fahrgemeinschaften" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FG" ressort="Fahrgemeinschaften" satz="Wer fährt mit wem zur Baustelle." modules="Vorschläge &amp; Optimierung:2|Fahrten|Probleme:1|Statistik" active="Vorschläge &amp; Optimierung" k1v="6" k1l="Vorschläge" k2v="4" k2l="bestätigt" k3v="312 km" k3l="gespart KW 45" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Vorschläge &amp; Optimierung</h1><span style="font-size: 13.5px; color: #5F6672">Wer fährt mit wem zur Baustelle: Vorschläge, Fahrten, Probleme, Statistik.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Optimieren</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Vorschläge bestätigen</button></div></section>
+      <section aria-label="Bereiche" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <button type="button" class="ghost">Tag: alle</button>
+        <button type="button" class="ghost">Baustelle: alle</button>
+        <span style="margin-left: auto"><button type="button" class="ghost">Fahrplan drucken</button></span>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Vorschläge aus dem Wochenplan</h2><span class="chip neu">6</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Gleiche Baustelle, gleicher Beginn, Wohnorte unter 15 km</span></div>
+          <div class="fg" style="border-top: 0; padding: 8px 18px"><span class="ey">Tag · Baustelle</span><span class="ey">Fahrgemeinschaft</span><span class="ey">Stand</span></div>
+          <div class="fg"><span style="display: flex; flex-direction: column"><strong>Mo 02.11 · 07:00</strong><span style="font-size: 12px; color: #5F6672">Kaiserslautern Hbf</span></span><span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span style="display: flex"><span class="av" style="background: #1B2537; color: #FFFFFF">DH</span><span class="av" style="margin-left: -8px">FN</span></span><span style="font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>D. Hellmann</strong> fährt · F. Nack steigt in Landau zu · <span class="kz">KA-JB 318</span> · 68 km</span></span><span class="chip ok">bestätigt</span></div>
+          <div class="fg"><span style="display: flex; flex-direction: column"><strong>Di 03.11 · 22:00</strong><span style="font-size: 12px; color: #5F6672">Mannheim Rbf · Nacht</span></span><span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span style="display: flex"><span class="av" style="background: #1B2537; color: #FFFFFF">TN</span><span class="av" style="margin-left: -8px">DH</span></span><span style="font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>T. Neuber</strong> fährt · D. Hellmann ab Speyer · <span class="kz">KA-JB 305</span> · 54 km</span></span><span class="chip ok">bestätigt</span></div>
+          <div class="fg"><span style="display: flex; flex-direction: column"><strong>Do 05.11 · 14:00</strong><span style="font-size: 12px; color: #5F6672">Rheinbrücke Köln</span></span><span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span style="display: flex"><span class="av" style="background: #1B2537; color: #FFFFFF">BB</span><span class="av" style="margin-left: -8px">MA</span></span><span style="font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>B. Bornemann</strong> fährt · M. Alder ab Homburg · <span class="kz">KA-JB 331</span> · 212 km</span></span><span style="display: flex; gap: 6px"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Bestätigen</button><button type="button" class="mini">Ändern</button></span></div>
+          <div class="fg"><span style="display: flex; flex-direction: column"><strong>Fr 06.11 · 08:00</strong><span style="font-size: 12px; color: #5F6672">Neustadt (Weinstr.)</span></span><span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span style="display: flex"><span class="av" style="background: #1B2537; color: #FFFFFF">FN</span><span class="av" style="margin-left: -8px">TN</span></span><span style="font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>F. Nack</strong> fährt · T. Neuber ab Landau · <span class="kz">KA-JB 311</span> · <span style="color: #8E2A2A; font-weight: 600">Fahrzeug Fr in Werkstatt</span></span></span><span style="display: flex; gap: 6px"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">KA-JB 320 nehmen</button></span></div>
+          <div class="fg"><span style="display: flex; flex-direction: column"><strong>Sa 07.11 · 13:30</strong><span style="font-size: 12px; color: #5F6672">Rheinbrücke Köln</span></span><span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span style="display: flex"><span class="av" style="background: #EEEAE1; color: #4B5563">?</span></span><span style="font-size: 13px; color: #5F6672; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Posten noch offen · Vorschlag folgt, sobald besetzt</span></span><span class="chip neu">wartet</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #FAF8F3; border-top: 1px solid #EEEAE1; font-size: 12.5px; color: #5F6672">Optimierung: 2 weitere Vorschläge möglich, wenn Beginn um 30 Minuten verschoben wird. <a href="#optimierung">Anzeigen</a></div>
+        </div>
+
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Probleme</h2><span class="chip bad" style="margin-left: auto">1</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Fahrzeug in Werkstatt</span><span style="font-size: 12px; color: #5F6672">KA-JB 311 · Fr 06.11 · Fahrt Neustadt</span></span><a href="Fuhrpark.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Fuhrpark</a></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <span class="ey">Statistik · KW 45</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Fahrten geteilt</span><strong>4 von 11</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Kilometer gespart</span><strong>312 km</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Kraftstoff gespart</span><strong>≈ 41 €</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Beifahrer-Pauschale</span><strong>4 × 8 €</strong></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px dashed #D9D3C6; color: #5F6672; font-size: 12.5px"><span style="font-weight: 650; color: #1C2027">Regel</span>Eine bestätigte Fahrgemeinschaft steht im WhatsApp-Plan beider Mitarbeiter mit Treffpunkt und Uhrzeit.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

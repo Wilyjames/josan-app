@@ -1,0 +1,81 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}button{font-family:inherit;cursor:pointer}
+.t-card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 10px 24px -20px rgba(28,32,39,.25);min-width:0;overflow:hidden}
+.t-ey{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.t-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.t-ok{background:#E6F1EA;color:#2A6B45}.t-warn{background:#F8EFD8;color:#7A5A12}.t-bad{background:#F5E5E3;color:#8E2A2A}.t-neu{background:#EEEAE1;color:#4B5563}
+.t-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.t-pill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#EDE6D3;text-decoration:none;white-space:nowrap;flex:none}
+.t-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 4px;font-size:10.5px;font-weight:600;color:#5F6672;text-decoration:none;position:relative}
+.t-tab svg{width:22px;height:22px}
+.t-tab b{position:absolute;top:4px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#8E2A2A;color:#FFFFFF;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style>
+</head><body>
+
+<div style="width: 390px; min-height: 1100px; background: #F6F4EE; display: flex; flex-direction: column; box-sizing: border-box">
+  <header style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 12px 0 8px; background: #1B2537; color: #FFFFFF; box-sizing: border-box">
+    <button type="button" aria-label="Menü öffnen" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <span style="display: flex; flex-direction: column; line-height: 1.15; min-width: 0; flex: 1"><span style="font-size: 10.5px; color: #C9A44C; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">Do 5. Nov · KW 45</span><span style="font-size: 16px; font-weight: 700">Lage</span></span>
+    <button type="button" aria-label="Suchen" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+    <button type="button" aria-label="Benachrichtigungen, 8 neue" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 20px; height: 20px"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #B8423A; color: #FFFFFF; font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center">8</span></button>
+    <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #C9A44C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">W</span>
+  </header>
+  <nav aria-label="Module des Ressorts" style="display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 12px; background: #1B2537; border-top: 1px solid #2F3C57; overflow-x: hidden; box-sizing: border-box">
+    <span style="color: #C9A44C; font-size: 12.5px; font-weight: 650; white-space: nowrap; padding-right: 8px; border-right: 1px solid #2F3C57; margin-right: 4px">‹ Assistenz</span>
+    <a href="TelLage.dc.html" class="t-pill" style="background: #C9A44C; color: #1B2537">Lage</a>
+    <a href="#assistent" class="t-pill">Josan-Assistent</a>
+    <a href="#entscheidungen" class="t-pill">Entscheidungen · 2</a>
+  </nav>
+
+  <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px 16px 16px; flex: 1">
+    <section style="display: flex; flex-direction: column; gap: 6px">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5F6672"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A44C" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Donnerstag, 5. November</span>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Guten Morgen, Wilfrid</h1>
+      <p style="margin: 0; font-size: 14px; color: #5F6672; line-height: 1.4">Heute <strong style="color: #1C2027">4 Leute</strong> auf <strong style="color: #1C2027">4 Baustellen</strong>. <strong style="color: #1C2027">5 Punkte</strong> warten.</p>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #2A6B45"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #2A6B45"></span>Aktualisiert 08:11 · mit Netz</span>
+    </section>
+
+    <section aria-label="Kennzahlen" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="#bestaetigungen" class="t-card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: #1C2027"><span class="t-ey">Bestätigungen</span><span style="font-size: 26px; font-weight: 700; letter-spacing: -.025em; color: #8E2A2A">14</span><span style="font-size: 12px; color: #5F6672">offen · von 25</span></a>
+      <a href="#ln" class="t-card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: #1C2027"><span class="t-ey">LN fehlen</span><span style="font-size: 26px; font-weight: 700; letter-spacing: -.025em; color: #7A5A12">12</span><span style="font-size: 12px; color: #5F6672">4 diese Woche</span></a>
+      <a href="#antraege" class="t-card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: #1C2027"><span class="t-ey">Anträge</span><span style="font-size: 26px; font-weight: 700; letter-spacing: -.025em">2</span><span style="font-size: 12px; color: #5F6672">Urlaub · Tausch</span></a>
+      <a href="#nachrichten" class="t-card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: #1C2027"><span class="t-ey">Nachrichten</span><span style="font-size: 26px; font-weight: 700; letter-spacing: -.025em">3</span><span style="font-size: 12px; color: #5F6672">1 dringend</span></a>
+    </section>
+
+    <section class="t-card">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px"><span style="font-size: 15px; font-weight: 650">Heute im Einsatz</span><span class="t-chip t-neu">4</span><a href="TelWochenplan.dc.html" style="margin-left: auto; font-size: 12.5px; font-weight: 600; text-decoration: none">Tagesplan ›</a></div>
+      <div class="t-row"><span style="width: 44px; font-weight: 700; font-size: 13px">05:00</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">BÜ Wiesloch</span><span style="font-size: 12px; color: #5F6672">Fwd · Nack</span></span><span class="t-chip t-bad">unbestätigt</span></div>
+      <div class="t-row"><span style="width: 44px; font-weight: 700; font-size: 13px">06:00</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Mannheim Rbf</span><span style="font-size: 12px; color: #5F6672">DB Netz · Hellmann</span></span><span class="t-chip t-bad">unbestätigt</span></div>
+      <div class="t-row"><span style="width: 44px; font-weight: 700; font-size: 13px">07:00</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Bf Landau</span><span style="font-size: 12px; color: #5F6672">InfraGo · Neuber</span></span><span class="t-chip t-ok">bestätigt</span></div>
+      <div class="t-row"><span style="width: 44px; font-weight: 700; font-size: 13px">07:00</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Ludwigshafen Rbf</span><span style="font-size: 12px; color: #5F6672">InfraGo · Alder</span></span><span class="t-chip t-ok">bestätigt</span></div>
+    </section>
+
+    <section class="t-card">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px"><span style="font-size: 15px; font-weight: 650">Jetzt erledigen</span><span class="t-chip t-neu">5</span></div>
+      <a href="#b" class="t-row"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Bestätigungen nachfassen</span><span style="font-size: 12px; color: #5F6672">4 Leute · 6 abgelehnt</span></span><span style="font-size: 18px; font-weight: 700">14</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+      <a href="#r" class="t-row"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Rückmeldungen prüfen</span><span style="font-size: 12px; color: #5F6672">KW 45 · WhatsApp</span></span><span style="font-size: 18px; font-weight: 700">2</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+      <a href="#l" class="t-row"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Leistungsnachweise einholen</span><span style="font-size: 12px; color: #5F6672">Sakra nachfassen</span></span><span style="font-size: 18px; font-weight: 700">12</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+      <a href="#a" class="t-row"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Anträge entscheiden</span><span style="font-size: 12px; color: #5F6672">Urlaub · Schicht-Tausch</span></span><span style="font-size: 18px; font-weight: 700">2</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+      <a href="#n" class="t-row"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650; font-size: 14px">Nachrichten beantworten</span><span style="font-size: 12px; color: #5F6672">Fabian Nack, seit 3 Tagen</span></span><span style="font-size: 18px; font-weight: 700">3</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+    </section>
+
+    <section class="t-card" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px">
+      <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 10px; background: #1B2537; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A44C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"></path></svg></span>
+      <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.4"><strong>Josan denkt mit</strong> <span style="color: #5F6672">· Zwei Posten offen am Samstag. Milan Alder ist frei geworden.</span></span>
+      <span aria-hidden="true" style="color: #8A919C">›</span>
+    </section>
+  </div>
+
+  <nav aria-label="Daumenleiste" style="display: flex; margin-top: auto; background: #FFFFFF; border-top: 1px solid #E6E1D6; padding-bottom: 14px">
+    <a href="TelLage.dc.html" class="t-tab" style="color: #8A6A1F"><span style="width: 44px; height: 30px; border-radius: 15px; background: #F8EFD8; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4L20 9.4l-4.3 3.6 1.4 6-5.1-3.2L6.9 19l1.4-6L4 9.4l5.9-1z"></path></svg></span>Lage</a>
+    <a href="TelWochenplan.dc.html" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Plan</a>
+    <a href="#chat" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"></path></svg><b>3</b>Chat</a>
+    <a href="#best" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg><b>14</b>Bestätigt</a>
+    <a href="#mehr" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Ressorts</a>
+  </nav>
+</div>
+</body></html>

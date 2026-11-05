@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Versicherung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kzn{font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="Versicherung" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="Versicherung" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Versicherung · Policen und Schadensfälle</h1><span style="font-size: 13.5px; color: #5F6672">Flottenpolice, Deckung je Fahrzeug, laufende Schadensfälle und der Schadenfreiheitsrabatt.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Police als PDF</button><button type="button" class="prim">Schaden melden</button></div></section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Deckung je Fahrzeug</h2><span class="chip neu">Flottenpolice · R+V · Nr. 44 1870 221</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Laufzeit bis 31.12.2026 · verlängert sich automatisch</span></div>
+            <table class="tbl">
+              <thead><tr><th>Fahrzeug</th><th>Haftpflicht</th><th>Kasko</th><th>SB Teil / Voll</th><th class="r">Beitrag / Jahr</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><span class="kzn">KA-JB 305</span> VW Crafter</td><td>100 Mio. pauschal</td><td>Vollkasko</td><td class="r">150 € / 500 €</td><td class="r">1.480 €</td><td><span class="chip ok">gedeckt</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 311</span> Ford Transit</td><td>100 Mio. pauschal</td><td>Teilkasko</td><td class="r">150 € / —</td><td class="r">920 €</td><td><span class="chip ok">gedeckt</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 318</span> VW Crafter</td><td>100 Mio. pauschal</td><td>Vollkasko</td><td class="r">150 € / 500 €</td><td class="r">1.520 €</td><td><span class="chip warn">Schaden 02.09. reguliert</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 320</span> Mercedes Vito</td><td>100 Mio. pauschal</td><td>Teilkasko</td><td class="r">150 € / —</td><td class="r">860 €</td><td><span class="chip ok">gedeckt</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 322</span> VW Caddy</td><td>100 Mio. pauschal</td><td>Vollkasko</td><td class="r">150 € / 300 €</td><td class="r">980 €</td><td><span class="chip ok">gedeckt</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 324</span> Ford Transit</td><td>100 Mio. pauschal</td><td>Teilkasko</td><td class="r">150 € / —</td><td class="r">900 €</td><td><span class="chip ok">gedeckt</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 330</span> Anhänger</td><td>über Zugfahrzeug</td><td>—</td><td class="r">—</td><td class="r">120 €</td><td><span class="chip ok">gedeckt</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 331</span> Zweiwege</td><td>100 Mio. pauschal</td><td>Vollkasko · Arbeitsmaschine</td><td class="r">500 € / 1.000 €</td><td class="r">4.760 €</td><td><span class="chip info">Schaden 03.11. · unter SB</span></td></tr>
+                <tr><td style="font-weight: 700">Summe</td><td></td><td></td><td></td><td class="r" style="font-weight: 700">11.540 €</td><td><span style="font-size: 12.5px; color: #5F6672">+ 4,2 % ab 2027</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Schadensfälle</h2><span class="chip neu">2026 · 2 gemeldet</span></div>
+            <div class="drow"><span style="width: 70px; font-weight: 700">02.09.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 318</span> Parkrempler Kaiserslautern · Fremdschaden 1.900 €</span><span style="font-size: 12px; color: #5F6672">Schaden-Nr. 26-00417 · Haftpflicht · Rückstufung SF 12 → SF 10 ab 2027</span></span><span class="chip ok">reguliert</span></div>
+            <div class="drow"><span style="width: 70px; font-weight: 700">14.03.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 305</span> Steinschlag Frontscheibe</span><span style="font-size: 12px; color: #5F6672">Schaden-Nr. 26-00122 · Teilkasko · Austausch 640 € · SB 150 €</span></span><span class="chip ok">reguliert</span></div>
+            <div class="drow"><span style="width: 70px; font-weight: 700">03.11.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 331</span> Rückspiegel · 240 €</span><span style="font-size: 12px; color: #5F6672">unter Selbstbeteiligung · nicht gemeldet · Werkstatt</span></span><span class="chip neu">ohne Meldung</span></div>
+          </div>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">Police</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Versicherer</span><strong>R+V Flotte</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Makler</span><strong>Kühnle &amp; Partner</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Beitrag 2026</span><strong>11.540 €</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Kündigungsfrist</span><strong>30.11.</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Schadenfreiheit Flotte</span><strong>SF 10 ab 2027</strong></span>
+          </div>
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Zu tun</h2><span class="chip warn" style="margin-left: auto">2</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Beitragsanpassung prüfen</span><span style="font-size: 12px; color: #5F6672">+ 4,2 % · Angebot Makler bis 30.11.</span></span><button type="button" class="mini">Vergleich</button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">KA-JB 331 Kasko-SB</span><span style="font-size: 12px; color: #5F6672">1.000 € · bei Arbeitsmaschine prüfen</span></span><button type="button" class="mini">Notiz</button></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

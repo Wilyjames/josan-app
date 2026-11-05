@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fahrten je Fahrzeug</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kzn{font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.fz{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #EEEAE1;width:100%;box-sizing:border-box;background:transparent;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:#1C2027}
+.bar{display:block;height:8px;border-radius:4px;background:#EEEAE1;overflow:hidden}
+.bar span{display:block;height:100%}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="Fahrten je Fahrzeug" woche="November 2026" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="Fahrten je Fahrzeug" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Fahrten je Fahrzeug</h1><span style="font-size: 13.5px; color: #5F6672">Gefahrene Strecken aus dem Wochenplan und den Fahrgemeinschaften, je Fahrzeug und Tag.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Fahrtenbuch PDF</button><button type="button" class="prim">Fahrt nachtragen</button></div></section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 0 1 300px; overflow: hidden">
+          <div class="sech"><h2 style="font-size: 14px">Fahrzeuge · November</h2></div>
+          <button type="button" class="fz" aria-current="true" style="background: #FFFBF0; box-shadow: inset 3px 0 0 #C9A44C"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span><span class="kzn">KA-JB 311</span></span><span style="font-size: 12px; color: #5F6672">Fabian Nack · 1.412 km</span></span><span class="chip bad">Bußgeld 28.10.</span></button>
+          <button type="button" class="fz"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span><span class="kzn">KA-JB 305</span></span><span style="font-size: 12px; color: #5F6672">Timon Neuber · 1.180 km</span></span></button>
+          <button type="button" class="fz"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span><span class="kzn">KA-JB 318</span></span><span style="font-size: 12px; color: #5F6672">Dorian Hellmann · 960 km</span></span></button>
+          <button type="button" class="fz"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span><span class="kzn">KA-JB 324</span></span><span style="font-size: 12px; color: #5F6672">Milan Alder · 740 km</span></span></button>
+          <button type="button" class="fz"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span><span class="kzn">KA-JB 331</span></span><span style="font-size: 12px; color: #5F6672">Bertil Bornemann · 610 km</span></span></button>
+          <button type="button" class="fz"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span><span class="kzn">KA-JB 322</span></span><span style="font-size: 12px; color: #5F6672">Wilfrid · 380 km</span></span></button>
+          <button type="button" class="fz"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span><span class="kzn">KA-JB 320</span></span><span style="font-size: 12px; color: #5F6672">Pool · 120 km</span></span></button>
+        </div>
+
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>KA-JB 311 · Ford Transit · Fabian Nack</h2><span class="chip neu">Okt./Nov. · 18 Fahrten</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Quelle: Wochenplan + Fahrgemeinschaften · km geschätzt, Tacho bei Übergabe</span></div>
+            <table class="tbl">
+              <thead><tr><th>Datum</th><th>Von → Nach</th><th>Zweck · Baustelle</th><th>Fahrer</th><th>Mitfahrer</th><th class="r">km</th><th>Hinweis</th></tr></thead>
+              <tbody>
+                <tr><td>Do 05.11</td><td>Landau → Wiesloch → Landau</td><td>Schicht · BÜ Wiesloch</td><td>Fabian Nack</td><td>—</td><td class="r">96</td><td></td></tr>
+                <tr><td>Di 03.11</td><td>Landau → Kaiserslautern → Landau</td><td>Schicht · Kaiserslautern Hbf</td><td>Fabian Nack</td><td>D. Hellmann ab Neustadt</td><td class="r">104</td><td><span class="chip ok">Fahrgemeinschaft</span></td></tr>
+                <tr><td>Mo 02.11</td><td>Landau → Kaiserslautern → Landau</td><td>Schicht · Kaiserslautern Hbf</td><td>Fabian Nack</td><td>D. Hellmann ab Neustadt</td><td class="r">104</td><td><span class="chip ok">Fahrgemeinschaft</span></td></tr>
+                <tr style="background: #FFFBF0"><td>Mi 28.10</td><td>Landau → Karlsruhe Gbf → Landau</td><td>Schicht · Karlsruhe Gbf</td><td>Fabian Nack</td><td>—</td><td class="r">92</td><td><span class="chip bad">Bußgeld 15:42 · A 5</span></td></tr>
+                <tr><td>Di 27.10</td><td>Landau → Karlsruhe Gbf → Landau</td><td>Schicht · Karlsruhe Gbf</td><td>Fabian Nack</td><td>—</td><td class="r">92</td><td></td></tr>
+                <tr><td>Fr 23.10</td><td>Landau → Werkstatt Rau → Landau</td><td>Werkstatt · Reifen</td><td>Fabian Nack</td><td>—</td><td class="r">24</td><td><span class="chip neu">Werkstatt</span></td></tr>
+                <tr><td>Do 22.10</td><td>Landau → Mannheim Rbf → Landau</td><td>Schicht · Mannheim Rbf</td><td>Fabian Nack</td><td>T. Neuber ab Speyer</td><td class="r">118</td><td><span class="chip ok">Fahrgemeinschaft</span></td></tr>
+              </tbody>
+            </table>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #FAF8F3; border-top: 1px solid #EEEAE1; font-size: 12.5px; color: #5F6672">Tacho bei letzter Übergabe: 122.400 km · Stand heute: 141.900 km · Fahrten erklären 19.300 km · <strong style="color: #2A6B45">Abweichung 200 km</strong></div>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Verteilung der Kilometer · November</h2></div>
+            <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 18px">
+              <span style="display: grid; grid-template-columns: 160px 1fr 70px; align-items: center; gap: 12px; font-size: 13px"><span>Baustellen-Fahrten</span><span class="bar"><span style="width: 78%; background: #1B2537"></span></span><span class="r">1.102 km</span></span>
+              <span style="display: grid; grid-template-columns: 160px 1fr 70px; align-items: center; gap: 12px; font-size: 13px"><span>Material · Lager</span><span class="bar"><span style="width: 12%; background: #C9A44C"></span></span><span class="r">170 km</span></span>
+              <span style="display: grid; grid-template-columns: 160px 1fr 70px; align-items: center; gap: 12px; font-size: 13px"><span>Werkstatt · Prüfung</span><span class="bar"><span style="width: 6%; background: #8A919C"></span></span><span class="r">84 km</span></span>
+              <span style="display: grid; grid-template-columns: 160px 1fr 70px; align-items: center; gap: 12px; font-size: 13px"><span>Privat (erlaubt)</span><span class="bar"><span style="width: 4%; background: #D9D3C6"></span></span><span class="r">56 km</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

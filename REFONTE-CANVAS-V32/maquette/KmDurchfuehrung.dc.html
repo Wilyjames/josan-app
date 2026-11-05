@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Durchführung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sub{font-size:13.5px;color:#5F6672}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.mini.g{background:#C9A44C;border-color:#C9A44C}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.col{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px}
+.t1{font-weight:650}.t2{font-size:12px;color:#5F6672}
+.foot{display:flex;align-items:center;gap:8px;padding:10px 18px;background:#FAF8F3;border-top:1px solid #EEEAE1;font-size:12.5px;color:#5F6672}
+.two{display:flex;gap:16px;align-items:flex-start}
+.grow{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.aside{flex:0 0 300px;display:flex;flex-direction:column;gap:12px}
+.bar{display:block;height:8px;border-radius:4px;background:#EEEAE1;overflow:hidden}
+.bar span{display:block;height:100%}
+.av{width:26px;height:26px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.note{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;border:1px dashed #D9D3C6;color:#5F6672;font-size:12.5px}
+.note b{color:#1C2027;font-weight:650}
+.kv{display:flex;justify-content:space-between;font-size:13.5px}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="kommunikation" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Kommunikation" modul="Durchführung" woche="Mi 05.11." hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="KM" ressort="Kommunikation" satz="Mitteilungen, WhatsApp, Bestätigungen und Anträge — ein Kanal zu den Leuten." modules="Mitteilungen:36|WhatsApp:0/5|Bestätigungen:3|Durchführung:1|Anträge:3|Abwesenheiten:2|Showroom" k1v="3" k1l="Anträge offen" k2v="14" k2l="Rückmeldungen heute" k3v="3" k3l="Bestätigungen fehlen" active="Durchführung" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+<section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Durchführung</h1><span class="sub">Läuft die Schicht? Rückmeldungen der Leute von der Baustelle: angekommen, begonnen, Störung, beendet.</span></div><div style="display: flex; gap: 8px"><div class="seg" role="group" aria-label="Tag"><button type="button">Gestern</button><button type="button" aria-pressed="true">Heute · Mi 05.11.</button><button type="button">Morgen</button></div><button type="button" class="ghost">Alle anrufen</button></div></section>
+      <section aria-label="Kennzahlen" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+        <div class="kpi"><span class="ey">Schichten heute</span><span class="num">21</span><span class="t2">19 Tag · 2 Nacht ab 22:00</span></div>
+        <div class="kpi"><span class="ey">Begonnen gemeldet</span><span class="num" style="color: #2A6B45">18 / 19</span><span class="t2">Ø 4 min nach Beginn</span></div>
+        <div class="kpi"><span class="ey">Störung</span><span class="num" style="color: #8E2A2A">1</span><span class="t2">Wiesloch · Funk</span></div>
+        <div class="kpi"><span class="ey">Ohne Rückmeldung</span><span class="num" style="color: #7A5A12">1</span><span class="t2">Alder · Mannheim · seit 07:15</span></div>
+      </section>
+      <section class="two">
+        <div class="grow">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Braucht Aufmerksamkeit</h2><span class="chip bad">2</span></div>
+            <div class="drow" style="background: #FDF5F4"><span class="av" style="background: #F5E5E3; color: #8E2A2A">TN</span><span class="col"><span class="t1">Störung · BÜ Wiesloch · Timon Neuber · 08:42</span><span class="t2">„Funkgerät 3 ohne Empfang, arbeiten mit Handzeichen, Ersatz nötig.“ · Foto angehängt</span></span><span style="display: flex; gap: 6px"><button type="button" class="mini g">Ersatz schicken</button><button type="button" class="mini">Anrufen</button></span></div>
+            <div class="drow" style="background: #FFFBF0"><span class="av" style="background: #F8EFD8; color: #7A5A12">MA</span><span class="col"><span class="t1">Keine Rückmeldung · Mannheim Hbf · Milan Alder · Beginn 07:00</span><span class="t2">Letzte Aktivität 06:12 (App geöffnet) · Kollege Nack meldet „alle vor Ort“</span></span><span style="display: flex; gap: 6px"><button type="button" class="mini g">Als begonnen setzen</button><button type="button" class="mini">Anrufen</button></span></div>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Verlauf heute</h2><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">neueste zuerst</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">08:42</span><span class="av">TN</span><span class="col"><span class="t1">Störung gemeldet · Wiesloch</span><span class="t2">Funk · Foto</span></span><span class="chip bad">Störung</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">07:08</span><span class="av">FN</span><span class="col"><span class="t1">Begonnen · Mannheim Hbf · Gleis 4–6</span><span class="t2">4 Leute vor Ort · Sperrung bestätigt 07:05</span></span><span class="chip ok">begonnen</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">07:03</span><span class="av">DH</span><span class="col"><span class="t1">Begonnen · Neustadt Oberleitung</span><span class="t2">3 Leute · Erdung bestätigt</span></span><span class="chip ok">begonnen</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">06:58</span><span class="av">TN</span><span class="col"><span class="t1">Begonnen · BÜ Wiesloch</span><span class="t2">2 Leute</span></span><span class="chip ok">begonnen</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">06:41</span><span class="av">BB</span><span class="col"><span class="t1">Angekommen · Mannheim Hbf</span><span class="t2">Fahrgemeinschaft MA-JS 204 · 3 Leute</span></span><span class="chip info">angekommen</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">05:30</span><span class="av">MK</span><span class="col"><span class="t1">Nachtschicht beendet · Mannheim Hbf</span><span class="t2">22:00–05:30 · 2 Leute · LN eingereicht</span></span><span class="chip neu">beendet</span></div>
+          </div>
+        </div>
+        <aside class="aside">
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Je Baustelle</h2></div>
+            <div class="drow"><span class="col"><span class="t1">Mannheim Hbf</span><span class="t2">9 Leute · 8 gemeldet</span></span><span class="chip warn">1 offen</span></div>
+            <div class="drow"><span class="col"><span class="t1">Neustadt Oberleitung</span><span class="t2">5 Leute · 5 gemeldet</span></span><span class="chip ok">läuft</span></div>
+            <div class="drow"><span class="col"><span class="t1">BÜ Wiesloch</span><span class="t2">2 Leute · Störung</span></span><span class="chip bad">Störung</span></div>
+            <div class="drow"><span class="col"><span class="t1">4 kleine Baustellen</span><span class="t2">3 Leute · 3 gemeldet</span></span><span class="chip ok">läuft</span></div>
+            <div class="drow"><span class="col"><span class="t1">Nacht · Mannheim ab 22:00</span><span class="t2">2 Leute</span></span><span class="chip neu">später</span></div>
+          </div>
+          <div class="note"><b>Aus der MA-App</b>Jede Schicht hat vier Knöpfe: Angekommen · Begonnen · Störung · Beendet. Beendet öffnet direkt den Leistungsnachweis.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

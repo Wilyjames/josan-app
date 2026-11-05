@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fuhrpark-Postfach</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kzn{font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.ev{display:flex;gap:12px;padding:14px 18px;border-top:1px solid #EEEAE1;align-items:center}
+.ev .i{width:36px;height:36px;border-radius:10px;background:#F8EFD8;color:#8A6A1F;display:flex;align-items:center;justify-content:center;flex:none}
+.ev .i svg{width:17px;height:17px}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="Postfach" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="Postfach" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Postfach</h1><span style="font-size: 13.5px; color: #5F6672">Eingänge rund um die Fahrzeuge: Bußgelder, Rechnungen, Erinnerungen, Post der Versicherung.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Alle als gelesen</button><button type="button" class="prim">Eingang erfassen</button></div></section>
+
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <div class="seg" role="group" aria-label="Art"><button type="button" aria-pressed="true">Alle <span class="chip warn" style="height: 18px; padding: 0 6px; font-size: 11px">1 offen</span></button><button type="button">Bußgelder</button><button type="button">Rechnungen</button><button type="button">Versicherung</button><button type="button">Behörden</button></div>
+        <button type="button" class="ghost">Fahrzeug: alle</button>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Eingänge</h2><span class="chip neu">November · 6</span></div>
+          <div class="ev" style="border-top: 0; background: #FFFBF0"><span class="i" style="background: #F5E5E3; color: #8E2A2A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650">Bußgeldbescheid · 35 € · Geschwindigkeit A 5</span><span style="font-size: 12.5px; color: #5F6672"><span class="kzn">KA-JB 311</span> · Tatzeit 28.10. 15:42 · Frist Fahrerermittlung 14 Tage</span></span><span style="display: flex; gap: 6px; align-items: center"><span class="chip bad">Fahrer ermitteln</span><a href="FzFahrten.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none; background: #C9A44C; border-color: #C9A44C">Fahrten 28.10.</a></span></div>
+          <div class="ev"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650">Werkstatt Rau · Rechnung 890 € · Bremsen + Inspektion</span><span style="font-size: 12.5px; color: #5F6672"><span class="kzn">KA-JB 324</span> · 30.10. · fällig 13.11.</span></span><span style="display: flex; gap: 6px; align-items: center"><span class="chip warn">zu prüfen</span><a href="FzKosten.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Zu Kosten</a></span></div>
+          <div class="ev"><span class="i" style="background: #E7EEF6; color: #2E5C8A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 9l9 6 9-6"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650">Versicherung · Beitragsanpassung 2027</span><span style="font-size: 12.5px; color: #5F6672">Alle Fahrzeuge · + 4,2 % · gilt ab 01.01.</span></span><span style="display: flex; gap: 6px; align-items: center"><span class="chip info">zur Kenntnis</span><a href="FzVersicherung.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Versicherung</a></span></div>
+          <div class="ev"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650">TÜV-Erinnerung · Hauptuntersuchung fällig 11/26</span><span style="font-size: 12.5px; color: #5F6672"><span class="kzn">KA-JB 311</span> · Prüfstelle Karlsruhe · Termin vorgeschlagen 24.11.</span></span><span style="display: flex; gap: 6px; align-items: center"><span class="chip warn">Termin bestätigen</span><a href="FzWartung.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Wartung</a></span></div>
+          <div class="ev"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650">Tankkarte Aral · Monatsabrechnung Oktober · 1.840 €</span><span style="font-size: 12.5px; color: #5F6672">41 Belege · an Kraftstoff übergeben</span></span><span class="chip ok">erledigt</span></div>
+          <div class="ev"><span class="i" style="background: #E7EEF6; color: #2E5C8A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 9l9 6 9-6"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650">Zulassungsstelle · Feinstaubplakette KA-JB 331 bestätigt</span><span style="font-size: 12.5px; color: #5F6672">22.10. · abgelegt im Fahrzeug</span></span><span class="chip ok">abgelegt</span></div>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Fristen aus dem Postfach</h2><span class="chip bad" style="margin-left: auto">1</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Fahrerermittlung Bußgeld</span><span style="font-size: 12px; color: #5F6672">KA-JB 311 · bis 11.11.</span></span><span class="chip bad">6 Tage</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Rechnung Werkstatt Rau</span><span style="font-size: 12px; color: #5F6672">890 € · bis 13.11.</span></span><span class="chip warn">8 Tage</span></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">So kommt Post herein</span><span style="font-size: 13px; color: #5F6672; line-height: 1.5">Per E-Mail an fuhrpark@josan, per Scan im Büro oder aus der MA-App. Jeder Eingang wird einem Fahrzeug zugeordnet und landet in dessen Akte.</span></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

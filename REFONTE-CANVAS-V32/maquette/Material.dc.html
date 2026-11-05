@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Material</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.tbl tr:hover td{background:#FAF8F3}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.lager{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1}
+.bal{flex:1;height:8px;border-radius:4px;background:#EEEAE1;overflow:hidden}
+.bal span{display:block;height:100%}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="material" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Material" modul="Material" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="MA" ressort="Material" satz="Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung." modules="Material:3|Material-QR" active="Material" k1v="3" k1l="offene Rückgaben" k2v="2" k2l="Lager knapp" k3v="14" k3l="Ausgaben KW 45" hint-size="100%,190px"></dc-import>
+        
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Material</h1><span style="font-size: 13.5px; color: #5F6672">Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">QR scannen</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Ausgabe buchen</button></div></section>
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <div class="seg" role="group" aria-label="Bereich"><button type="button">Überblick</button><button type="button" aria-pressed="true">Planung &amp; Ausgabe</button><button type="button">Lager &amp; Bestand</button><button type="button">Lage &amp; Verbrauch</button><button type="button">QR-Verfolgung &amp; Verlauf</button><button type="button">Prüfen &amp; Entscheiden</button><button type="button">Journal &amp; Artikel</button></div>
+        <button type="button" class="ghost">Nur offene</button>
+        <button type="button" class="ghost">Baustelle: alle</button>
+        <span style="margin-left: auto; display: flex; gap: 8px"><button type="button" class="ghost">Packliste drucken</button><button type="button" class="ghost">Excel</button></span>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Material je Baustelle · KW 45</h2><span class="chip neu">12 Baustellen</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Aus dem Wochenplan abgeleitet</span></div>
+            <div style="overflow-x: auto">
+              <table class="tbl" style="min-width: 720px">
+                <thead><tr><th>Baustelle</th><th>Tage</th><th>Material</th><th>Ausgabe</th><th>Rückgabe</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Karlsruhe Gbf</strong><br><span style="font-size: 12px; color: #5F6672">A-2305 · Nack</span></td><td>Mo</td><td>ATWS 1 · 4 Box · 2 Westen</td><td>Mo 05:30</td><td>—</td><td><span class="chip warn">4 Box fehlen</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Bestellen</button></td></tr>
+                  <tr><td><strong>Kaiserslautern Hbf</strong><br><span style="font-size: 12px; color: #5F6672">A-2291 · Hellmann</span></td><td>Mo–Mi</td><td>ATWS 1 · 4 Box · Warnweste</td><td>Mo 06:10</td><td><span style="color: #8E2A2A; font-weight: 600">seit Mi offen</span></td><td><span class="chip bad">nicht zurück</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Rückgabe</button></td></tr>
+                  <tr><td><strong>Mannheim Rbf</strong><br><span style="font-size: 12px; color: #5F6672">A-2301 · Neuber</span></td><td>Di–Do</td><td>Funk 2 · Lampe 2</td><td>Di 21:30</td><td>—</td><td><span class="chip ok">im Einsatz</span></td><td class="r"><button type="button" class="mini">Journal</button></td></tr>
+                  <tr><td><strong>BÜ Wiesloch</strong><br><span style="font-size: 12px; color: #5F6672">A-2290 · Neuber</span></td><td>Do–Fr</td><td>Funk 1 · Warnweste</td><td>Do 07:40</td><td>—</td><td><span class="chip ok">im Einsatz</span></td><td class="r"><button type="button" class="mini">Journal</button></td></tr>
+                  <tr><td><strong>Rheinbrücke Köln</strong><br><span style="font-size: 12px; color: #5F6672">A-2288 · Bornemann</span></td><td>Mo–Do</td><td>ATWS 2 · 6 Box · Funk 1</td><td>Mo 13:20</td><td>Do 22:30</td><td><span class="chip ok">zurück</span></td><td class="r"><button type="button" class="mini">Journal</button></td></tr>
+                  <tr><td><strong>Homburg</strong><br><span style="font-size: 12px; color: #5F6672">A-2297 · storniert</span></td><td>—</td><td>Funk 1 · Lampe 1</td><td>—</td><td>—</td><td><span class="chip neu">freigegeben</span></td><td class="r"><button type="button" class="mini">Umplanen</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Verfolgung · letzte Scans</h2><span class="chip neu">QR</span><a href="#matverfolgung" style="margin-left: auto; font-size: 13px; font-weight: 600">Journal öffnen ›</a></div>
+            <div class="lager"><span style="width: 56px; font-weight: 700">07:52</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">ATWS-0017 · Prüfung bestanden</span><span style="font-size: 12px; color: #5F6672">Lager Mannheim · Thierry</span></span><span class="chip ok">geprüft</span></div>
+            <div class="lager"><span style="width: 56px; font-weight: 700">06:05</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">BOX-0231 … 0234 · Ausgabe</span><span style="font-size: 12px; color: #5F6672">Karlsruhe Gbf · Fabian Nack</span></span><span class="chip info">ausgegeben</span></div>
+            <div class="lager"><span style="width: 60px; font-weight: 700; font-size: 13px">gestern</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">FUNK-0042 · Rückgabe ohne Scan</span><span style="font-size: 12px; color: #5F6672">Rheinbrücke Köln · nachgetragen</span></span><span class="chip warn">nachgetragen</span></div>
+          </div>
+        </div>
+
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Lager · Bestand</h2><span class="chip warn" style="margin-left: auto">2 knapp</span></div>
+            <div class="lager"><span style="width: 90px; font-weight: 650">ATWS</span><span class="bal"><span style="width: 75%; background: #2A6B45"></span></span><span style="width: 44px; text-align: right; font-weight: 700">6/8</span></div>
+            <div class="lager"><span style="width: 90px; font-weight: 650">Box</span><span class="bal"><span style="width: 15%; background: #8E2A2A"></span></span><span style="width: 44px; text-align: right; font-weight: 700; color: #8E2A2A">3/20</span></div>
+            <div class="lager"><span style="width: 90px; font-weight: 650">Funk</span><span class="bal"><span style="width: 50%; background: #C9A44C"></span></span><span style="width: 44px; text-align: right; font-weight: 700">5/10</span></div>
+            <div class="lager"><span style="width: 90px; font-weight: 650">Lampe</span><span class="bal"><span style="width: 80%; background: #2A6B45"></span></span><span style="width: 44px; text-align: right; font-weight: 700">8/10</span></div>
+            <div class="lager"><span style="width: 90px; font-weight: 650">Warnweste</span><span class="bal"><span style="width: 30%; background: #C9A44C"></span></span><span style="width: 44px; text-align: right; font-weight: 700">9/30</span></div>
+            <div style="padding: 12px 18px; border-top: 1px solid #EEEAE1"><button type="button" class="prim" style="width: 100%; justify-content: center">Bestellung vorbereiten</button></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <span class="ey">Analyse</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Rückgabequote KW 44</span><strong>96 %</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Verlust seit Jahresbeginn</span><strong>3 Teile</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Prüfungen fällig</span><strong style="color: #7A5A12">2 ATWS</strong></span>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

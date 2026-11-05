@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Cockpit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;text-align:left;color:#1C2027;text-decoration:none;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.sech{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:17px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#C9A44C;color:#1B2537;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.drow{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.drow:hover{background:#FAF8F3}
+.sq{width:40px;height:40px;border-radius:12px;background:#F8EFD8;color:#8A6A1F;display:flex;align-items:center;justify-content:center;flex:none}
+.sq svg{width:18px;height:18px}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:20px;padding:28px 32px 32px;box-sizing:border-box}
+.tl{display:grid;grid-template-columns:200px 1fr;border-top:1px solid #EEEAE1}
+.tl-l{padding:12px 16px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #EEEAE1;min-width:0}
+.tl-r{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));align-items:center;padding:10px 12px;position:relative}
+.bar{height:34px;border-radius:9px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;min-width:0}
+.bar i{font-style:normal;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.2)}
+.hh{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));padding:8px 12px;font-size:10.5px;color:#8A919C;font-weight:600}
+.av{width:34px;height:34px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="planung" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Disposition" modul="Cockpit" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="DI" ressort="Disposition" satz="Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation." modules="Wochenplan:15|Wochen-Übersicht|Wochenbilanz|Baustellen-Postfach:19|Datencenter:28|Notation &amp; Stellungnahme:1|Cockpit" active="Cockpit" k1v="12" k1l="Baustellen KW 45" k2v="25" k2l="Schichten" k3v="11/25" k3l="bestätigt" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="ey" style="color: #8A6A1F; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 2px; background: #C9A44C"></span>Disposition · Heute</span>
+          <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Donnerstag, 5. November</h1>
+          <span style="font-size: 14px; color: #5F6672">Der Tag auf einen Blick: Einsätze, Warnungen, Bestätigungen. <span style="color: #2A6B45; font-weight: 600">Stand 08:11</span></span>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button type="button" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9V4h12v5M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v6H6z"></path></svg>Tagesplan drucken</button>
+          <a href="Wochenplan.dc.html" class="prim">Im Wochenplan öffnen</a>
+        </div>
+      </section>
+
+      <section aria-label="Kennzahlen des Tages" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+        <div class="kpi"><span class="ey">Einsätze heute</span><span class="num">4</span><span style="font-size: 13px; color: #5F6672">05:00 bis 15:00 · 32 h</span></div>
+        <div class="kpi"><span class="ey">Leute im Einsatz</span><span class="num">4</span><span style="font-size: 13px; color: #5F6672">von 25 · 2 in Bereitschaft</span></div>
+        <a href="Bestaetigungen.dc.html" class="kpi"><span class="ey" style="display: flex; justify-content: space-between">Unbestätigt heute<span aria-hidden="true">›</span></span><span class="num" style="color: #8E2A2A">2</span><span style="font-size: 13px; color: #5F6672">BÜ Wiesloch · Mannheim Rbf</span></a>
+        <a href="#warnungen" class="kpi"><span class="ey" style="display: flex; justify-content: space-between">Warnungen<span aria-hidden="true">›</span></span><span class="num" style="color: #7A5A12">3</span><span style="font-size: 13px; color: #5F6672">1 Befähigung · 2 Material</span></a>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <!-- Zeitleiste -->
+        <div class="card" style="flex: 999 1 560px; min-width: 0; overflow: hidden">
+          <div class="sech">
+            <span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+            <h2>Einsätze im Tagesverlauf</h2>
+            <span class="chip neu">4 Baustellen</span>
+            <span style="margin-left: auto; display: flex; gap: 12px; font-size: 12px; color: #5F6672"><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #2A6B45"></span>bestätigt</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #8E2A2A"></span>unbestätigt</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #C9A44C"></span>jetzt</span></span>
+          </div>
+          <div style="display: grid; grid-template-columns: 200px 1fr"><span></span><div class="hh"><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span></div></div>
+          <div class="tl">
+            <div class="tl-l"><span style="font-weight: 650">BÜ Wiesloch</span><span style="font-size: 12px; color: #5F6672">Fwd · A-2290 · 1 Person</span></div>
+            <div class="tl-r"><span aria-hidden="true" style="position: absolute; left: calc(12px + (100% - 24px) * 3.18 / 18); top: 0; bottom: 0; width: 2px; background: #C9A44C"></span><div class="bar" style="grid-column: 1 / 9; background: #8E2A2A"><span>05:00–13:00</span><i>SI</i><span style="font-weight: 500">Fabian Nack</span></div></div>
+          </div>
+          <div class="tl">
+            <div class="tl-l"><span style="font-weight: 650">Mannheim Rbf</span><span style="font-size: 12px; color: #5F6672">DB Netz · A-2301 · 1 Person</span></div>
+            <div class="tl-r"><span aria-hidden="true" style="position: absolute; left: calc(12px + (100% - 24px) * 3.18 / 18); top: 0; bottom: 0; width: 2px; background: #C9A44C"></span><div class="bar" style="grid-column: 2 / 10; background: #8E2A2A"><span>06:00–14:00</span><i>SA</i><span style="font-weight: 500">Dorian Hellmann</span></div></div>
+          </div>
+          <div class="tl">
+            <div class="tl-l"><span style="font-weight: 650">Bf Landau</span><span style="font-size: 12px; color: #5F6672">InfraGo · A-2322 · 1 Person</span></div>
+            <div class="tl-r"><span aria-hidden="true" style="position: absolute; left: calc(12px + (100% - 24px) * 3.18 / 18); top: 0; bottom: 0; width: 2px; background: #C9A44C"></span><div class="bar" style="grid-column: 3 / 11; background: #2A6B45"><span>07:00–15:00</span><i>SA</i><span style="font-weight: 500">Timon Neuber</span></div></div>
+          </div>
+          <div class="tl">
+            <div class="tl-l"><span style="font-weight: 650">Ludwigshafen Rbf</span><span style="font-size: 12px; color: #5F6672">InfraGo · A-2312 · 1 Person</span></div>
+            <div class="tl-r"><span aria-hidden="true" style="position: absolute; left: calc(12px + (100% - 24px) * 3.18 / 18); top: 0; bottom: 0; width: 2px; background: #C9A44C"></span><div class="bar" style="grid-column: 3 / 11; background: #2A6B45"><span>07:00–15:00</span><i>SI</i><span style="font-weight: 500">Milan Alder</span></div></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: #FAF8F3; border-top: 1px solid #EEEAE1; font-size: 13px; color: #5F6672"><svg viewBox="0 0 24 24" fill="none" stroke="#2A6B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M5 12l4 4L19 6"></path></svg>Keine Nachtschicht heute. Nächste Schicht: Fr 06.11, 08:00 Neustadt (Weinstr.).</div>
+        </div>
+
+        <!-- Seitenflügel -->
+        <div style="flex: 1 1 340px; max-width: 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" id="warnungen" style="overflow: hidden">
+            <div class="sech"><span class="sq" style="background: #F8EFD8; color: #7A5A12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg></span><h2>Warnungen</h2><span class="chip warn" style="margin-left: auto">3</span></div>
+            <a href="Personal.dc.html" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">BÜP-Schein abgelaufen</span><span style="font-size: 12.5px; color: #5F6672">Bertil Bornemann · seit 26.10.</span></span><span class="chip bad">Befähigung</span></a>
+            <a href="Material.dc.html" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">ATWS 1 nicht zurückgegeben</span><span style="font-size: 12.5px; color: #5F6672">Kaiserslautern Hbf · seit Mi</span></span><span class="chip warn">Material</span></a>
+            <a href="Material.dc.html" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">4 Box fehlen im Lager</span><span style="font-size: 12.5px; color: #5F6672">Bedarf Mo 09.11 · Karlsruhe Gbf</span></span><span class="chip warn">Material</span></a>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg></span><h2>Bestätigungen heute</h2><span class="chip neu" style="margin-left: auto">2 / 4</span></div>
+            <div class="drow"><span class="av">FN</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Fabian Nack</span><span style="font-size: 12.5px; color: #5F6672">BÜ Wiesloch · 05:00</span></span><span class="chip bad">unbestätigt</span></div>
+            <div class="drow"><span class="av">DH</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Dorian Hellmann</span><span style="font-size: 12.5px; color: #5F6672">Mannheim Rbf · 06:00</span></span><span class="chip bad">unbestätigt</span></div>
+            <div class="drow"><span class="av">TN</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Timon Neuber</span><span style="font-size: 12.5px; color: #5F6672">Bf Landau · 07:00</span></span><span class="chip ok">bestätigt</span></div>
+            <div class="drow"><span class="av">MA</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Milan Alder</span><span style="font-size: 12.5px; color: #5F6672">Ludwigshafen Rbf · 07:00</span></span><span class="chip ok">bestätigt</span></div>
+            <div style="display: flex; gap: 8px; padding: 12px 20px; border-top: 1px solid #EEEAE1"><a href="WhatsApp.dc.html" class="prim" style="height: 34px; font-size: 13px">Zwei erinnern</a><a href="Bestaetigungen.dc.html" class="ghost" style="height: 34px; font-size: 13px">Board öffnen</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

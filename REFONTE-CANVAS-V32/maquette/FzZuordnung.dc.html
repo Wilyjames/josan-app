@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fahrzeug-Zuordnung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kzn{font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.av{width:30px;height:30px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="Fahrzeug-Zuordnung" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="Fahrzeug-Zuordnung" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Fahrzeug-Zuordnung</h1><span style="font-size: 13.5px; color: #5F6672">Wer fährt welches Auto — und seit wann.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Verlauf</button><button type="button" class="prim">Fahrzeug zuordnen</button></div></section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Aktuelle Zuordnung</h2><span class="chip neu">8 Fahrzeuge · 6 Fahrer</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Übergabe erzeugt automatisch ein Protokoll</span></div>
+          <table class="tbl">
+            <thead><tr><th>Fahrzeug</th><th>Fahrer</th><th>Seit</th><th>Übergabe</th><th class="r">km bei Übergabe</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="kzn">KA-JB 305</span> <span style="font-size: 12px; color: #5F6672">VW Crafter</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span class="av">TN</span>Timon Neuber</span></td><td>12.08.2026</td><td><span class="chip ok">Protokoll ✓</span></td><td class="r">79.100</td><td><span class="chip ok">fest</span></td><td class="r"><button type="button" class="mini">Wechseln</button></td></tr>
+              <tr><td><span class="kzn">KA-JB 311</span> <span style="font-size: 12px; color: #5F6672">Ford Transit</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span class="av">FN</span>Fabian Nack</span></td><td>03.03.2026</td><td><span class="chip ok">Protokoll ✓</span></td><td class="r">122.400</td><td><span class="chip warn">Fr → KA-JB 320</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Ersatz zuordnen</button></td></tr>
+              <tr><td><span class="kzn">KA-JB 318</span> <span style="font-size: 12px; color: #5F6672">VW Crafter</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span class="av">DH</span>Dorian Hellmann</span></td><td>15.01.2026</td><td><span class="chip ok">Protokoll ✓</span></td><td class="r">21.300</td><td><span class="chip ok">fest</span></td><td class="r"><button type="button" class="mini">Wechseln</button></td></tr>
+              <tr><td><span class="kzn">KA-JB 320</span> <span style="font-size: 12px; color: #5F6672">Mercedes Vito</span></td><td><span style="color: #5F6672">— frei</span></td><td>—</td><td>—</td><td class="r">97.300</td><td><span class="chip neu">Pool · Hof Karlsruhe</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Zuordnen</button></td></tr>
+              <tr><td><span class="kzn">KA-JB 322</span> <span style="font-size: 12px; color: #5F6672">VW Caddy</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span class="av" style="background: #1B2537; color: #FFFFFF">WB</span>Wilfrid</span></td><td>02.05.2026</td><td><span class="chip ok">Protokoll ✓</span></td><td class="r">4.800</td><td><span class="chip ok">fest</span></td><td class="r"><button type="button" class="mini">Wechseln</button></td></tr>
+              <tr><td><span class="kzn">KA-JB 324</span> <span style="font-size: 12px; color: #5F6672">Ford Transit</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span class="av">MA</span>Milan Alder</span></td><td>20.09.2026</td><td><span class="chip warn">Protokoll ohne Fotos</span></td><td class="r">161.900</td><td><span class="chip ok">fest</span></td><td class="r"><button type="button" class="mini">Wechseln</button></td></tr>
+              <tr><td><span class="kzn">KA-JB 330</span> <span style="font-size: 12px; color: #5F6672">Anhänger</span></td><td><span style="color: #5F6672">— Pool</span></td><td>—</td><td>—</td><td class="r">—</td><td><span class="chip neu">Hof Karlsruhe</span></td><td class="r"><button type="button" class="mini">Zuordnen</button></td></tr>
+              <tr><td><span class="kzn">KA-JB 331</span> <span style="font-size: 12px; color: #5F6672">Zweiwege</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span class="av">BB</span>Bertil Bornemann</span></td><td>01.10.2026</td><td><span class="chip ok">Protokoll ✓</span></td><td class="r">58.700</td><td><span class="chip bad">Schaden gemeldet</span></td><td class="r"><a href="FzEreignisse.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Ereignis</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Ohne Fahrzeug</h2><span class="chip neu" style="margin-left: auto">3 Fahrer</span></div>
+            <div class="drow"><span class="av">MK</span><span style="flex: 1; font-weight: 650">Medard Kouassi</span><span style="font-size: 12px; color: #5F6672">fährt mit</span></div>
+            <div class="drow"><span class="av">TR</span><span style="flex: 1; font-weight: 650">Thierry Robert</span><span style="font-size: 12px; color: #5F6672">Lager · Pool</span></div>
+            <div class="drow"><span class="av">SR</span><span style="flex: 1; font-weight: 650">Sofia Radu</span><span style="font-size: 12px; color: #5F6672">neu · ab KW 46</span></div>
+          </div>
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Letzte Wechsel</h2></div>
+            <div class="drow"><span style="width: 56px; font-size: 12.5px; color: #5F6672">01.10.</span><span style="flex: 1; font-size: 13px"><strong>KA-JB 331</strong> → Bornemann (von Pool)</span></div>
+            <div class="drow"><span style="width: 56px; font-size: 12.5px; color: #5F6672">20.09.</span><span style="flex: 1; font-size: 13px"><strong>KA-JB 324</strong> → Alder (von Kouassi)</span></div>
+            <div class="drow"><span style="width: 56px; font-size: 12.5px; color: #5F6672">12.08.</span><span style="flex: 1; font-size: 13px"><strong>KA-JB 305</strong> → Neuber (neu)</span></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px dashed #D9D3C6; color: #5F6672; font-size: 12.5px"><span style="font-weight: 650; color: #1C2027">Regel</span>Ein Wechsel ohne Übergabeprotokoll mit Fotos bleibt „vorläufig“ und erscheint in den Fristen.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

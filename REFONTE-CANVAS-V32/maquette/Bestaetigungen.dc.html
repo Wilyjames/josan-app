@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bestätigungen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.prim{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#C9A44C;color:#1B2537;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.navy{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#1B2537;color:#FFFFFF;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg,.navy svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:24px 32px 32px;box-sizing:border-box}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.colh{display:flex;align-items:center;gap:8px;padding:4px 6px;font-size:13px;font-weight:700}
+.kt{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(28,32,39,.04)}
+.kt:hover{box-shadow:0 10px 24px -16px rgba(28,32,39,.3)}
+.av{width:32px;height:32px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.mini{height:28px;padding:0 10px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027}
+.mini:hover{background:#FAF8F3}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="kommunikation" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Kommunikation" modul="Bestätigungen" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="KM" ressort="Kommunikation" satz="Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird." modules="Mitteilungen:36|WhatsApp:0/5|Bestätigungen:3|Durchführung:1|Anträge:3|Abwesenheiten:2|Showroom" active="Bestätigungen" k1v="3" k1l="ungelesen" k2v="14" k2l="unbestätigt" k3v="3" k3l="Anträge offen" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="ey" style="color: #8A6A1F; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 2px; background: #C9A44C"></span>Kommunikation · KW 45</span>
+          <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Bestätigungen</h1>
+          <span style="font-size: 14px; color: #5F6672">Wer seinen Einsatz noch nicht bestätigt hat. <strong style="color: #8E2A2A">14 offen</strong> · Frist heute 12:00.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+          <div class="seg" role="group" aria-label="Ansicht"><button type="button" aria-pressed="true">Board</button><button type="button">Liste</button><button type="button">Je Baustelle</button></div>
+          <a href="WhatsApp.dc.html" class="navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path></svg>Alle Offenen erinnern</a>
+        </div>
+      </section>
+
+      <section aria-label="Stand" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+        <div class="kpi"><span class="ey">Schichten KW 45</span><span class="num">25</span><span style="font-size: 13px; color: #5F6672">12 Baustellen · 5 Leute</span></div>
+        <div class="kpi"><span class="ey">Bestätigt</span><span class="num" style="color: #2A6B45">11</span><span aria-hidden="true" style="height: 6px; border-radius: 3px; background: #EEEAE1; overflow: hidden; display: block"><span style="display: block; width: 44%; height: 100%; background: #2A6B45"></span></span></div>
+        <div class="kpi"><span class="ey">Offen</span><span class="num" style="color: #7A5A12">8</span><span style="font-size: 13px; color: #5F6672">3 Leute · älteste seit Mo</span></div>
+        <div class="kpi"><span class="ey">Abgelehnt</span><span class="num" style="color: #8E2A2A">6</span><span style="font-size: 13px; color: #5F6672">Milan Alder · Grund: krank</span></div>
+      </section>
+
+      <section aria-label="Board" style="display: flex; gap: 14px; align-items: flex-start">
+        <!-- Offen -->
+        <div class="col">
+          <div class="colh"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #C9A44C"></span>Offen<span class="chip warn" style="margin-left: auto">8</span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av" style="background: #1B2537; color: #FFFFFF">BB</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Bertil Bornemann</span><span style="font-size: 12px; color: #5F6672">Mo · Di · Do · Rheinbrücke Köln</span></span><span class="chip bad" style="height: 20px; font-size: 11px">kein Telefon</span></span><span style="font-size: 12.5px; color: #5F6672">Gesendet: nie · 3 Schichten · 24 h</span><span style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Rückmeldung erfassen</button><button type="button" class="mini">Plan kopieren</button></span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av">FN</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Fabian Nack</span><span style="font-size: 12px; color: #5F6672">Sa 07.11 · Rheinbrücke Köln · SA</span></span></span><span style="font-size: 12.5px; color: #5F6672">Gesendet Mo 08:05 · gelesen · Tausch beantragt</span><span style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Erinnern</button><a href="Mitteilungen.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Zum Chat</a></span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av">DH</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Dorian Hellmann</span><span style="font-size: 12px; color: #5F6672">Fr 06.11 · Mannheim Rbf · SA</span></span></span><span style="font-size: 12.5px; color: #5F6672">Gesendet Mo 08:05 · ungelesen</span><span style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Erinnern</button><button type="button" class="mini">Anrufen</button></span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av">DH</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Dorian Hellmann</span><span style="font-size: 12px; color: #5F6672">Do 05.11 · Mannheim Rbf · 06:00 · heute</span></span><span class="chip bad" style="height: 20px; font-size: 11px">läuft</span></span><span style="font-size: 12.5px; color: #5F6672">Schicht hat begonnen, keine Bestätigung</span><span style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Anrufen</button><button type="button" class="mini">Als anwesend buchen</button></span></div>
+        </div>
+        <!-- Bestätigt -->
+        <div class="col">
+          <div class="colh"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #2A6B45"></span>Bestätigt<span class="chip ok" style="margin-left: auto">11</span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av">TN</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Timon Neuber</span><span style="font-size: 12px; color: #5F6672">Do · Fr · BÜ Wiesloch · 4 Schichten</span></span><span class="chip ok" style="height: 20px; font-size: 11px">07:45</span></span><span style="font-size: 12.5px; color: #5F6672">„Bestätigt für Do und Fr, danke.“</span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av">DH</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Dorian Hellmann</span><span style="font-size: 12px; color: #5F6672">Mo · Di · Mi · Kaiserslautern Hbf</span></span><span class="chip ok" style="height: 20px; font-size: 11px">Mo</span></span><span style="font-size: 12.5px; color: #5F6672">3 Tage einzeln bestätigt · JA · JA · JA</span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av">FN</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Fabian Nack</span><span style="font-size: 12px; color: #5F6672">Mo · Di · Kaiserslautern Hbf · Helfer</span></span><span class="chip ok" style="height: 20px; font-size: 11px">Mo</span></span><span style="font-size: 12.5px; color: #5F6672">2 Tage bestätigt</span></div>
+          <div class="kt"><span style="display: flex; align-items: center; gap: 10px"><span class="av">TN</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Timon Neuber</span><span style="font-size: 12px; color: #5F6672">Di · Mannheim Rbf · Nacht</span></span><span class="chip ok" style="height: 20px; font-size: 11px">Mo</span></span><span style="font-size: 12.5px; color: #5F6672">Bestätigt · Unterkunft gebucht</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #E6F1EA; color: #2A6B45; font-size: 12.5px; font-weight: 600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px"><path d="M5 12l4 4L19 6"></path></svg>7 weitere bestätigt · alles im Plan</div>
+        </div>
+        <!-- Abgelehnt -->
+        <div class="col">
+          <div class="colh"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #8E2A2A"></span>Abgelehnt<span class="chip bad" style="margin-left: auto">6</span></div>
+          <div class="kt" style="border-color: #E9C9C5"><span style="display: flex; align-items: center; gap: 10px"><span class="av" style="background: #F5E5E3; color: #8E2A2A">MA</span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Milan Alder</span><span style="font-size: 12px; color: #5F6672">Mo–Sa · Homburg · 6 Schichten</span></span><span class="chip bad" style="height: 20px; font-size: 11px">NEIN</span></span><span style="font-size: 12.5px; color: #5F6672">„Krank bis Mittwoch, Attest folgt.“ · Mo 06:40</span><span style="display: flex; gap: 6px; flex-wrap: wrap"><a href="Wochenplan.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none; background: #C9A44C; border-color: #C9A44C">Ersatz planen</a><button type="button" class="mini">Abwesenheit anlegen</button></span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px dashed #D9D3C6; color: #5F6672; font-size: 12.5px"><span style="font-weight: 650; color: #1C2027">Hinweis</span>Eine Ablehnung nimmt die Schicht nicht aus dem Plan. Der Posten bleibt offen, bis Ersatz bestätigt hat.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

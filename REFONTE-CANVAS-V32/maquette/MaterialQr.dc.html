@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Material-QR</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sub{font-size:13.5px;color:#5F6672}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.mini.g{background:#C9A44C;border-color:#C9A44C}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.col{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px}
+.t1{font-weight:650}.t2{font-size:12px;color:#5F6672}
+.foot{display:flex;align-items:center;gap:8px;padding:10px 18px;background:#FAF8F3;border-top:1px solid #EEEAE1;font-size:12.5px;color:#5F6672}
+.two{display:flex;gap:16px;align-items:flex-start}
+.grow{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.aside{flex:0 0 300px;display:flex;flex-direction:column;gap:12px}
+.bar{display:block;height:8px;border-radius:4px;background:#EEEAE1;overflow:hidden}
+.bar span{display:block;height:100%}
+.av{width:26px;height:26px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.note{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;border:1px dashed #D9D3C6;color:#5F6672;font-size:12.5px}
+.note b{color:#1C2027;font-weight:650}
+.kv{display:flex;justify-content:space-between;font-size:13.5px}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="material" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Material" modul="Material-QR" woche="KW 45" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="MA" ressort="Material" satz="Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung." modules="Material:3|Material-QR" k1v="3" k1l="offene Rückgaben" k2v="2" k2l="Lager knapp" k3v="14" k3l="Ausgaben KW 45" active="Material-QR" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+<section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Material-QR</h1><span class="sub">Jedes Gerät hat einen QR-Code. Ausgabe, Rückgabe und Prüfung per Scan in der MA-App — hier der Stand jedes Stücks.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Etiketten drucken</button><button type="button" class="ghost">Prüfplan</button><button type="button" class="prim">Gerät anlegen</button></div></section>
+      <section aria-label="Kennzahlen" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+        <div class="kpi"><span class="ey">Geräte mit QR</span><span class="num">186</span><span class="t2">Funk 24 · Warnanlagen 8 · Werkzeug 154</span></div>
+        <div class="kpi"><span class="ey">Draußen</span><span class="num">61</span><span class="t2">auf 7 Baustellen</span></div>
+        <div class="kpi"><span class="ey">Rückgabe überfällig</span><span class="num" style="color: #7A5A12">3</span><span class="t2">länger als Schicht + 1 Tag</span></div>
+        <div class="kpi"><span class="ey">Prüfung fällig</span><span class="num" style="color: #8E2A2A">2</span><span class="t2">Funk 3 · Warnanlage W2</span></div>
+      </section>
+      <section class="two">
+        <div class="grow">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Braucht Aufmerksamkeit</h2><span class="chip warn">5</span></div>
+            <table class="tbl">
+              <thead><tr><th>Gerät</th><th>QR</th><th>Wo · Wer</th><th>Seit</th><th>Problem</th><th></th></tr></thead>
+              <tbody>
+                <tr style="background: #FDF5F4"><td><strong>Funkgerät 3</strong></td><td class="t2">JS-F-003</td><td>Wiesloch · Neuber</td><td>03.11.</td><td><span class="chip bad">Prüfung 09/26 fällig · Störung gemeldet</span></td><td class="r"><button type="button" class="mini g">Sperren + tauschen</button></td></tr>
+                <tr style="background: #FDF5F4"><td><strong>Warnanlage W2</strong></td><td class="t2">JS-W-002</td><td>Lager Mannheim</td><td>—</td><td><span class="chip bad">Prüfung 10/26 fällig</span></td><td class="r"><button type="button" class="mini">Prüfung buchen</button></td></tr>
+                <tr><td><strong>Fahnen-Set 7</strong></td><td class="t2">JS-S-007</td><td>Neustadt · Hellmann</td><td>28.10.</td><td><span class="chip warn">Rückgabe überfällig · 8 Tage</span></td><td class="r"><button type="button" class="mini">Erinnern</button></td></tr>
+                <tr><td><strong>Akku-Leuchte 12</strong></td><td class="t2">JS-L-012</td><td>Mannheim Hbf · Nacht</td><td>01.11.</td><td><span class="chip warn">Rückgabe überfällig · 4 Tage</span></td><td class="r"><button type="button" class="mini">Erinnern</button></td></tr>
+                <tr><td><strong>Absperrband-Rolle</strong></td><td class="t2">JS-A-031</td><td>Alder</td><td>02.11.</td><td><span class="chip warn">Rückgabe überfällig · krank</span></td><td class="r"><button type="button" class="mini">Zuordnung ändern</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Scans heute</h2><span class="chip neu">31</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">06:48</span><span class="col"><span class="t1">Ausgabe · Funk 1, 2, 5 · Warnanlage W1</span><span class="t2">Nack → Mannheim Hbf · 4 Scans</span></span><span class="chip ok">ausgegeben</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">06:41</span><span class="col"><span class="t1">Ausgabe · Funk 7, 8 · Fahnen-Set 2</span><span class="t2">Hellmann → Neustadt · 3 Scans</span></span><span class="chip ok">ausgegeben</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">05:35</span><span class="col"><span class="t1">Rückgabe · Funk 9, 10 · Akku-Leuchte 4, 5</span><span class="t2">Kouassi ← Nachtschicht Mannheim · 4 Scans</span></span><span class="chip neu">zurück</span></div>
+            <div class="drow"><span style="width: 44px; font-weight: 700; font-variant-numeric: tabular-nums">05:36</span><span class="col"><span class="t1">Prüfung · Funk 9 · OK</span><span class="t2">Sichtprüfung + Funktion · Kouassi</span></span><span class="chip ok">geprüft</span></div>
+          </div>
+        </div>
+        <aside class="aside">
+          <div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+            <span class="ey">Etikett · Beispiel</span>
+            <div style="width: 180px; padding: 12px; border: 1px solid #E6E1D6; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 8px">
+              <svg width="96" height="96" viewBox="0 0 21 21" aria-hidden="true" style="image-rendering: pixelated"><rect width="21" height="21" fill="#fff"/><path fill="#1B2537" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 0h2v1h-2zM9 2h2v1H9zM8 3h1v1H8zM10 3h3v1h-3zM12 4h1v2h-1zM8 5h3v1H8zM9 6h1v2H9zM11 6h1v1h-1zM0 8h2v1H0zM3 8h3v1H3zM7 8h2v1H7zM10 8h1v2h-1zM12 8h2v1h-2zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v2h-1zM1 10h2v1H1zM4 10h1v1H4zM6 10h2v1H6zM9 10h1v1H9zM11 10h3v1h-3zM15 10h2v1h-2zM18 10h2v1h-2zM0 12h1v1H0zM2 12h3v1H2zM6 12h1v1H6zM8 12h2v1H8zM11 12h1v1h-1zM13 12h3v1h-3zM17 12h1v1h-1zM19 12h2v1h-2zM8 14h2v1H8zM11 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM9 15h1v1H9zM12 15h1v2h-1zM15 15h1v1h-1zM18 15h2v1h-2zM8 17h3v1H8zM13 17h2v1h-2zM16 17h1v2h-1zM19 17h2v1h-2zM9 18h1v1H9zM11 18h1v2h-1zM14 18h1v1h-1zM18 18h1v1h-1zM8 20h2v1H8zM13 20h1v1h-1zM15 20h3v1h-3zM20 20h1v1h-1z"/></svg>
+              <span style="font-size: 13px; font-weight: 700">JS-F-003</span><span class="t2">Funkgerät 3 · Josan</span>
+            </div>
+            <span class="t2">Scan in der MA-App: Ausgabe · Rückgabe · Prüfung · Störung</span>
+          </div>
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Prüfplan</h2></div>
+            <div class="drow"><span class="col"><span class="t1">Funkgeräte</span><span class="t2">alle 12 Monate · Funktion</span></span><span class="chip warn">1 fällig</span></div>
+            <div class="drow"><span class="col"><span class="t1">Warnanlagen</span><span class="t2">alle 6 Monate · Hersteller</span></span><span class="chip warn">1 fällig</span></div>
+            <div class="drow"><span class="col"><span class="t1">Akku-Leuchten</span><span class="t2">alle 12 Monate · Sicht</span></span><span class="chip ok">OK</span></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
