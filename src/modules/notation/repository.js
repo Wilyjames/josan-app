@@ -19,7 +19,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js"; import { eigeneAntwortPruefen } from "./antwortIdentitaet.js";
 import { logEreignis, ohneWarten, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
 import {
-  stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
+  stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS, STELLUNGNAHME_STATUS,
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
   // 04.09.2026 — R6 : la reprise d'un point de note posé à la main.
   bewertungKorrekturFehler, bewertungMonat,
@@ -835,7 +835,7 @@ const kv = {
       .sort((x, y) => String(y.angefragtAm || "").localeCompare(String(x.angefragtAm || "")));
   },
 
-  async stellungnahmeStatus({ id, status, wer }) {
+  async stellungnahmeStatus({ id, status, wer }) { if (status != null && !STELLUNGNAHME_STATUS.includes(status)) throw new Error("Unbekannter Status");   // E8 (AUD-BACK-G6-013) : offen | erledigt, comme le CHECK du miroir
     const S = norm(await sGet(NOTATION_KEY, null));
     const s = S.stellungnahmen.find((x) => x.id === id);
     if (!s) throw new Error("Stellungnahme nicht gefunden");
