@@ -1911,6 +1911,14 @@ export const AUFRUFER = {
     const ma = maDes(eingabe, ctx);
     if (!ma) return maFehltMotif(eingabe, ctx, "Antrag");
     const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
+    // 05.11.2026 — L'ÉCRAN PASSE L'ANTRAG CLIQUÉ, PAR SON ID (hook
+    //  sa.antragLoeschen, antraege/hooks.js:45). Le geste qui nomme son `id`
+    //  vise CET Antrag ; la recherche par type ne reste que pour qui n'en
+    //  nomme pas (course 8 : « aucune demande « undefined » », le geste n'a
+    //  pas de `typ`, il a un `id`).
+    //  Un `id` absent du relevé (déjà à la corbeille) part tel quel : c'est à
+    //  la porte de dire « nicht gefunden », pas au banc d'en choisir un autre.
+    if (typeof eingabe.id === "string" && eingabe.id) return { args: [eingabe.id, eingabe.grund], objekt: { id: eingabe.id } };
     const seine = antraege.filter((a) => a.mitarbeiterId === ma.id && a.typ === eingabe.typ);
     if (!seine.length) return { monde: `aucune demande « ${eingabe.typ} » de ${ma.name}` };
     return { args: [seine[seine.length - 1].id, eingabe.grund], objekt: { id: seine[seine.length - 1].id } };
@@ -2860,8 +2868,11 @@ export const AUFRUFER = {
     const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
     const seine = antraege.filter((a) => a.mitarbeiterId === ma.id && a.typ === eingabe.typ);
     const offen = seine.filter((a) => ["beantragt", "pruefung", "rueckfrage"].includes(a.status));
+    // 05.11.2026 — l'id nommé d'abord : la carte de l'écran porte son Antrag
+    //  (même raison que antragLoeschen, plus haut).
+    const direkt = typeof eingabe.id === "string" && eingabe.id ? (antraege.find((x) => x && x.id === eingabe.id) || { id: eingabe.id }) : null;
     // La demande ouverte d'abord ; sinon la dernière (le même clic rejoué sur une demande déjà tranchée).
-    const a = offen[offen.length - 1] || seine[seine.length - 1];
+    const a = direkt || offen[offen.length - 1] || seine[seine.length - 1];
     if (!a) return { monde: `aucune demande « ${eingabe.typ} » de ${ma.name}` };
     return {
       args: [{ id: a.id, status: eingabe.status, notiz: eingabe.notiz, bearbeitetVon: ctx.akteur.name, darfEntscheiden: true }],
