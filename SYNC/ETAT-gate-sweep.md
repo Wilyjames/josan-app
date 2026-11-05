@@ -1,3 +1,11 @@
+# ÉTAT gate-sweep — 2026-11-05 17:45 UTC
+- TRAIN 17 (4fcff129a) fusionné sans rebase dans ma branche ; chaîne au point fixe, gate-sweep.json 40/40 ; suite lauf4 203 fichiers : 202 verts, 1 rouge = sceaux-morts (attendait la course 9).
+- COURSE 9 FINIE : 26 jours joués (97 min, EXIT 0). Preuves installées ; chaîne + ERZEUGEN + suite ciblée en cours, push à la suite.
+- ERINNERN (réserves du coordinateur) : 5 commits neufs (ag-R1, fusionné) : dcd674fe5 produit (clef gardée 2 s après succès, banc rouge avant), 9e889c1f4 (test lit state:eventlog), faf9a1fda produit (voie schon renvoie la cloche, id fixe), e8cdad4a7 banc (« 2× erinnert » relu sur veraltet : la règle du jour rougit), e34e2ad57 banc (second onglet, clef distincte : STALE peut rougir). 2 relecteurs adverses : tient.
+- ARCHIVIEREN : décision reçue, chaîne retirée du train 18 ; refaite SANS retrait de fichier (commit neuf, relecture adverse) en cours.
+- ÉCRAN : recette du plan liée à la ligne ajoutée (0bee9595d, fusionné, 206/206 bancs d'écran) ; copie à refaire sur index-_QzisGY6.js ; puis ensemble minimal jour par jour.
+- VAGUES 5 et 6 (W1–W4) en cours.
+
 # ÉTAT gate-sweep — 2026-11-05 17:16 UTC
 - branche (local, poussée après la chaîne en cours) : vague 4 FUSIONNÉE (Q1 erinnern relu sur nr 19/nr 16, Q2, Q4, Q5 rueckgabeEntscheiden, Q3 LESER.antr corrigé : Kraftstoff dans la sous-vue seule, km jamais lu comme montant) + écran C1 (ensemble minimal : 2180 gestes, 3154/7876 cases), B1 (PRODUIT séparé 2171620ea : bestaetigung.zeile porte data-status, rouge→vert), B2 (banc lit « enthaelt »), 200 HELFER (7 jours).
 - STAGING (décision de Wilfrid « retirer l'obligation ») : type « SIM5 — Pièce de jeu (exercice S010) » : case « 100 SI » décochée par l'écran Verwaltung › Dokumenttypen, compte p-rolle-master ; relu après : plus de « Voraussetzung für 100 SI ». Aucun autre type touché. Aucun 23514.
