@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-05 15:29 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 7e186b12f (poussé) : vague 3 fusionnée (4 correctifs produit rouge→vert : e79347f05, 00b1c36dd, 2bacdb749, 556634dee) ; archivieren BLOQUANT corrigé f69aac0cf + recalage e0217ac93 (remplacent f7214c247 + 1891b4146 au train 17).
+- Suite sur la tête vague 3 : 11 894 verts / 2 rouges (gs0-d1 épingle littérale → corrigée ; sceaux-morts → course 9). Chaîne + bancs ciblés en cours sur 7e186b12f.
+- VAGUE 4 (5 agents, worktrees) : rouges banc restants — erinnern MONDE, tuevAbweisen placés trop tôt, LESER.antr sans Kraftstoff, dokumentEndgueltigLoeschen cloche, rueckweg material.
+- REFONTE (a) : relevé AVANT à 40211a70b en cours (3 agents + critique) → docs/AUTOPILOT/VT2609/LAUF-4/REFONTE-RELEVE/{COQUE,LOHN,LN}-AVANT.{json,md}. (b) rejeu par lot dès l'annonce GO.md. Coque non touchée.
+- ÉCRAN : DÉBUT annoncé — copie LOCALE de ma branche (index-Bn_OfWiM, b8dc0eba8) servie sur lauf4.staging.localhost:4609, base staging, comptes de campagne, E6 aus, 030100 non touchée. 26.11 : bloqué dès la 1re recette (ancre einsatzleiter-plan-kasten-poser derrière !nurLesen) → diagnostic À BLANC par un agent. Aucun 23514.
+- Seiten-Abdeckung : 694/767 PASS au résultat ; colonnes banc (255 PASS) et écran (753 non jouées) attendent la course 9 et l'écran.
+- Prochain : vague 4 → course 9 → écran jour par jour.
+
 # ÉTAT gate-sweep — 2026-11-05 14:58 UTC
 - branche : claude/epic-hamilton-bfiuy1 @ 47932e8f1 (poussé) + 1ecbc2a8b (local). Intégration 40211a70b FUSIONNÉE sans rebase.
 - rueckgabeEntscheiden : faux constat de ma part, cause = adaptateur du banc (7f39c91a6), rejeu 30.11 PASS. Aucune décision de droits.
