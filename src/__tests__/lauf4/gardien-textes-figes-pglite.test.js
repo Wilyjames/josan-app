@@ -202,15 +202,16 @@ describe("LAUF 4 · gardien ② · la famille des textes figés (avis + titre de
     expect(avis.length).toBe(0);
   });
 
-  it("colonne DÉCALÉE : l'annulation écrit « Die Schicht am 22.11.2026 findet nicht statt », la date fausse, pour toujours", async () => {
-    // schicht_storno_benachrichtigen notifie le MITARBEITER assigné
-    // (benachrichtige_mitarbeiter, l.207-212), pas un rôle.
+  it("colonne DÉCALÉE : l'annulation n'écrit PLUS de texte serveur au mauvais jour (AUD E6 ⑤ : la cloche est celle de l'app)", async () => {
+    // Avant 20261105040400 : schicht_storno_benachrichtigen notifiait le MITARBEITER
+    // (benachrichtige_mitarbeiter) avec « Die Schicht am 22.11.2026 findet nicht statt. »
+    // — la date fausse, figée. La jumelle serveur est tombée (« une cloche par fait ») :
+    // le défaut mesuré ne peut plus s'écrire.
     await q("update public.schichten set status = 'storniert' where id = $1", [schichtId]);
-    const avis = await eins(
-      "select text from public.notifications where empfaenger_id = $1 and typ = 'schicht_storniert' order by created_at desc limit 1",
+    const avis = await q(
+      "select text from public.notifications where empfaenger_id = $1 and typ = 'schicht_storniert'",
       [profilMa]);
-    expect(avis.text, "le défaut mesuré : la colonne décalée écrit une annulation qui nomme le mauvais jour").toBe(
-      "Die Schicht am 22.11.2026 findet nicht statt.");
+    expect(avis.length, "plus de cloche serveur « Baustelle storniert »").toBe(0);
   });
 
   // CONSTAT EN PLUS DE LESER-DES-PLANS.jsonl : le trigger trg_70_eingang qui

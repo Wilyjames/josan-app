@@ -27,7 +27,7 @@
 // P2 (PLAN-V2.md §2.8, §5 — notifications, Bestätigung, relances) :
 //   H. triggers de notification : Zuweisung créée / Schicht modifié → MA
 //      (wichtig) + erinnerung ; réponse du MA → Einsatzleiter ET Einsatzplaner ;
-//      storniert/ausfall → « Baustelle storniert » ; presence→pendeln notifié.
+//      storniert/ausfall → relance éteinte (la cloche est celle de l'app, E6 ⑤) ; presence→pendeln notifié.
 //   I. RPC idempotents : schicht_bestaetigen/ablehnen/pendeln,
 //      woche_bestaetigen atomique (chaque Schicht à SA version courante),
 //      rejeu client_request_id sans double application.
@@ -881,16 +881,20 @@ await erwarte(
   [U.leiter, ZH2], 0
 );
 
+// AUD E6 ⑤ (05.11.2026, 20261105040400) : « une cloche par fait » — la cloche « Baustelle storniert »
+// est celle de l'APP (stornoNotifikationen, avec ziel et id fixe) ; le serveur n'en écrit plus de jumelle.
+// La relance de Bestätigung, elle, s'éteint toujours au serveur.
+await db.query(`update public.erinnerungen set aktiv = true where typ = 'bestaetigung' and ref_tabelle = 'zuweisungen' and ref_id = $1`, [ZH1]);
 await db.query(`update public.schichten set status = 'storniert' where id = $1`, [SH1]);
 await erwarte(
-  "Schicht storniert → notification « Baustelle storniert » au MA bestätigt",
-  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_storniert' and titel = 'Baustelle storniert' and ref_id = $2`,
-  [U.ma1, ZH1], 1
+  "Schicht storniert → AUCUNE cloche serveur « Baustelle storniert » (AUD E6 ⑤ : l'app seule)",
+  `select count(*) from public.notifications where typ = 'schicht_storniert' and ref_id in ($1, $2)`,
+  [ZH1, ZH2], 0
 );
 await erwarte(
-  "… mais pas au MA qui avait refusé",
-  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_storniert' and ref_id = $2`,
-  [U.ma2, ZH2], 0
+  "… et la relance de Bestätigung du MA planifié s'éteint",
+  `select count(*) from public.erinnerungen where typ = 'bestaetigung' and ref_tabelle = 'zuweisungen' and ref_id = $1 and aktiv`,
+  [ZH1], 0
 );
 
 // presence genehmigt × Zuweisung verte → pendeln (P1) → notification (P2)
