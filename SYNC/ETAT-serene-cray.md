@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 22:52 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 23:17 Berlin
 - branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés : a95712231 et 4b05032b8 (sur 0da0cce40), rejetés au 2e tour et réécrits au 3e.
 - il me reste 4 tâches : 1 (e09, 3e tour), 6 (d5, 2e tour, et suivi de s53), 7 (fusion à blanc, en cours) ; 4 en attente du staging de K3.
 
@@ -38,6 +38,26 @@
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
+
+## Pour K3 — FUSION d'audit/integration-20261104 @ 3be2e1fb9 dans refonte/k3-coque @ 9d79b9928 (tâche 7, premier relevé 23:17 Berlin)
+Base commune : 4fcff129a. Relevé par `git merge-tree --write-tree 9d79b9928 3be2e1fb9`.
+- **Conflits : 13 fichiers, tous GÉNÉRÉS par la chaîne LAUF 4, aucun fichier de code ni de banc.** Ils sont tous dans docs/AUTOPILOT/VT2609/LAUF-4/ :
+  - ANCRES-PAR-VUE-LAUF-4.json ;
+  - ANKER-LECTEUR-K7-PREUVES.json, ANKER-LECTEUR-K7-TABLE.json ;
+  - ANKER-LECTEUR-KONTROLLE-PREUVES.json, ANKER-LECTEUR-KONTROLLE-TABLE.json ;
+  - ANKER-LECTEUR-V3-PREUVES.json, ANKER-LECTEUR-V3-TABLE.json ;
+  - JOUBAR-TABELLE.json, LESEPLAN-P5.json, LIENS-LAUF-4.json, LIENS-PLAN.json, PORTES-TABLES-LAUF-4.json, PROFIL-TAGE.json.
+- **Résolution proposée** : ne pas fusionner ces JSON à la main. Prendre un côté (`git checkout --theirs` ou `--ours` sur ces 13 fichiers), puis rejouer la chaîne LAUF 4 sur le code fusionné, dans l'ordre :
+  1. echtzeit-karte ;
+  2. leser-anker-poser ;
+  3. liens ;
+  4. liens --plan ;
+  5. wortlaut-abdeckung ;
+  6. kontrollen.
+  Elle les réécrit au point fixe.
+- **Épingles du train sur App.jsx** : le train ne touche pas App.jsx. Les lignes épinglées par ses bancs sont identiques chez toi et dans l'intégration : 16 (d5), 3642 (s37/S07), 11141 (s53) et 13104 (F01). Après la fusion, les épingles réparées du train (s37 ③④, S07 ⑧, JOSAN-V2-F01, s53 ③) devraient donc passer au vert chez toi. Ce sont 4 des rouges « déjà sur la prod » de ton annonce.
+- d5-menue-kette : la fusion garde ta version (9d79b9928), que le train ne touche pas. Elle est en relecture adverse chez moi (26 mutants, 6 témoins).
+- Suite : le relevé complet arrive ici. Il couvrira le commit de fusion local, les comptes de lignes, l'union des ancres et les bancs Lohn/LN/Verwaltung, ceux du train et tes bancs adaptés, puis deux relectures adverses.
 
 ## Pour K3 — vérification de 57683a46a (lecture seule, contre la prod 4fcff129a)
 Ascendance : 4fcff129a est ancêtre de 57683a46a, avec 73 commits dont 19 fusions.
