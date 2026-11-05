@@ -56,6 +56,22 @@ describe("LAUF 4 · lectures · ① le générateur", () => {
     const imTag = datei.gesten.filter((g) => g.lesung);
     expect(imTag).toEqual(G);
   });
+  it("aucune recette ne passe un id inventé : chaque objet se lit au monde par une porte « liste »", () => {
+    const erfunden = [];
+    const lauf = (x, p) => {
+      if (typeof x === "string") { if (/^lauf4-/i.test(x)) erfunden.push(`${p} : ${x}`); return; }
+      if (Array.isArray(x)) return x.forEach((v, i) => lauf(v, `${p}[${i}]`));
+      if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) lauf(v, `${p}.${k}`);
+    };
+    for (const [p, r] of Object.entries(REZEPTE)) lauf(r, p);
+    expect(erfunden).toEqual([]);
+    const quelle = (p, pfad) => pfad.reduce((a, k) => a && a[k], rezeptVon(p).lesung);
+    expect(quelle("kettenRepository.holen", [0])).toMatchObject({ $aus: "kettenRepository.liste", feld: "id" });
+    expect(quelle("kettenRepository.dossierStand", [0, "ketteId"])).toMatchObject({ $aus: "kettenRepository.liste", feld: "id" });
+    expect(quelle("lehrenRepository.holen", [0])).toMatchObject({ $aus: "lehrenRepository.liste", feld: "id" });
+    expect(quelle("nachfassenRepository.letzterRegard", [1])).toMatchObject({ $aus: "nachfassenRepository.liste", feld: "refId" });
+    expect(quelle("dateienRepository.wiederherstellen", [0])).toMatchObject({ $aus: "dateienRepository.statusList" });
+  });
   it("une porte dont le NOM dit un acte porte sa `wirkung`, et une lecture pure n'en porte pas", () => {
     for (const p of ["todoRepository.todoSpeichern", "notificationsRepository.bestaetigen", "notificationsRepository.savePushSubscription"])
       expect(rezeptVon(p).wirkung, p).toBeTruthy();
@@ -108,9 +124,40 @@ describe("LAUF 4 · lectures · ② le juge sait dire non", () => {
     }
   });
 
-  it("un refus RENDU est une valeur : la lecture a répondu sans écrire", async () => {
-    const z = await spiel(lesung("holen", ["inconnu"]));
+  it("un refus RENDU qui n'est pas « introuvable » est une valeur : la lecture a répondu sans écrire", async () => {
+    const z = await spiel(lesung("gesperrt"));
     expect(z.verdict, z.motif).toBe("PASS");
+  });
+
+  // Relecture adverse du 05.11 : un id que le monde ne porte pas fait sortir la
+  //  porte par « introuvable » sans que son corps tourne. Ce n'est pas une
+  //  lecture mesurée : BLOCKED nommé, jamais « ohne Objekt ».
+  it("une porte qui refuse « unbekannt » : NICHT_SPIELBAR, les onze nommés (BLOCKED), jamais PASS", async () => {
+    const z = await spiel(lesung("holen", ["inconnu"]));
+    expect(z.verdict, z.motif).toBe("NICHT_SPIELBAR");
+    expect(z.motif).toMatch(/introuvable|unbekannt/);
+    expect(genannt(z)).toEqual([...KONTROLLEN].sort());
+    for (const k of KONTROLLEN) expect(zellen(z)[k].stand, k).toBe(BLOCKED);
+  });
+
+  it("une porte qui rend null (« ok ») sur un id absent : NICHT_SPIELBAR, les onze nommés (BLOCKED), jamais PASS", async () => {
+    const z = await spiel(lesung("holenOderNull", ["inconnu"]));
+    expect(z.verdict, z.motif).toBe("NICHT_SPIELBAR");
+    expect(genannt(z)).toEqual([...KONTROLLEN].sort());
+    for (const k of KONTROLLEN) expect(zellen(z)[k].stand, k).toBe(BLOCKED);
+  });
+
+  it("la même porte sur un id LU dans le monde rend l'objet : PASS", async () => {
+    const z = await spiel(lesung("holenOderNull", [{ $aus: "leseRepository.liste", feld: "id" }]));
+    expect(z.verdict, z.motif).toBe("PASS");
+    expect(z.aufruf.aufgeloest).toEqual([{ feld: "leseRepository.liste", gewaehlt: "a" }]);
+  });
+
+  it("une porte qui n'écrit que quand elle trouve l'objet : sur un id LU dans le monde elle écrit → FAIL nommé", async () => {
+    const z = await spiel(lesung("entfernen", [{ $aus: "leseRepository.liste", feld: "id" }]));
+    expect(z.verdict, z.motif).toBe("FAIL");
+    expect(genannt(z)).toEqual([...KONTROLLEN].sort());
+    for (const k of KONTROLLEN) expect(zellen(z)[k].stand, k).toBe(FAIL);
   });
 
   // (la clef d'essai porte un chiffre : l'empreinte la range sous « state:<ids> »)

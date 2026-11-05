@@ -53,6 +53,11 @@ const PUSH = "https://push.lauf4.invalid/lesung";
 const LN_PRUEFBAR = Object.freeze({ $aus: "dokumentAblage.liste", wo: { "rueckgabe.dateiId": "*", baustelle: "*", "zeitraum.von": "*" }, feld: "id" });
 /** Une remise au dépôt, pas encore répondue : l'objet de la correction d'Annahme. */
 const UEBERGABE = Object.freeze({ $aus: "materialRepository.uebersicht", pfad: "bewegungen", wo: { typ: "ausgabe", uebergabeArt: "depot", annahme: null }, feld: "id" });
+/** Les Schichten du chat ne se lisent par AUCUNE porte : l'écran les dérive
+ *  de `data` (chat/logic.js `maBaustellen`, ids `s_<semaine>_b<bloc>_t<jour>`).
+ *  Un id inventé ferait passer l'identité du backend KV (chat/repository.js:596)
+ *  pour une lecture mesurée : la recette le dit, et la lecture est MONDE. */
+const CHAT_SCHICHT = Object.freeze({ $monde: "aucune porte de lecture ne liste les Schichten du chat (l'écran les dérive de data par chat/logic.js maBaustellen) : pas d'id de Schicht au monde, on n'en invente pas" });
 const PUSH_ZEUGE = Object.freeze({ zeugen: [{ $aus: "notificationsRepository.hatPushSubscription", args: [PUSH] }] });
 const PUSH_ABO = Object.freeze({ tor: "notificationsRepository.savePushSubscription", lesung: [{ endpoint: PUSH, keys: {} }, "LAUF 4"] });
 const PUSH_WEG = Object.freeze({ tor: "notificationsRepository.deletePushSubscription", lesung: [PUSH] });
@@ -70,15 +75,15 @@ export const REZEPTE = Object.freeze({
   //  décision se calcule ici, l'écran écrit par le crayon qu'il passe. Le banc
   //  passe un crayon qui n'écrit rien (`$schreiber`) et une VRAIE décision.
   "abwesenheitTor.entscheiden": [{ id: erste("abwesenheitTor.liste", "id", { status: "!abgelehnt" }), status: "abgelehnt", grund: "LAUF 4 · mesure de la lecture", schreibe: { $schreiber: true } }],
-  "nachfassenRepository.letzterRegard": ["antrag", "lauf4-lesung"],
+  "nachfassenRepository.letzterRegard": ["antrag", erste("nachfassenRepository.liste", "refId", { art: "antrag" })],
   "nachfassenRepository.regardJe": ["antrag"],
   "bestaetigungRepository.list": ["{{tag}}"],
   "rueckRepository.uebersicht": ["{{tag}}"],
   "chatRepository.bilanz": [erste("chatRepository.meineAbteilungsFaeden", "id", undefined, [{ name: "{{akteur.name}}" }]), "{{akteur.name}}"],
-  "chatRepository.direktOeffnen": [{ schichtId: "lauf4-lesung", michName: "{{akteur.name}}", partnerName: "{{ma:m03.name}}" }],
+  "chatRepository.direktOeffnen": [{ schichtId: CHAT_SCHICHT, michName: "{{akteur.name}}", partnerName: "{{ma:m03.name}}" }],
   "chatRepository.meineAbteilungsFaeden": [{ name: "{{akteur.name}}" }],
   "chatRepository.nachrichten": [erste("chatRepository.meineAbteilungsFaeden", "id", undefined, [{ name: "{{akteur.name}}" }])],
-  "chatRepository.schichtKonvId": [{ id: "lauf4-lesung" }],
+  "chatRepository.schichtKonvId": [{ id: CHAT_SCHICHT }],
   "planungRepository.offeneKonflikte": ["{{woche}}"],
   "planungRepository.praesenzLesen": ["{{woche}}"],
   "planungRepository.readWeek": ["{{woche}}"],
@@ -97,10 +102,10 @@ export const REZEPTE = Object.freeze({
   "dokumentAblage.fuerBaustelle": ["{{baustelle:B01}}"],
   "dokumentAblage.kette": [erste("dokumentAblage.liste", "wurzel")],
   "dokumentationRepository.fuerEmpfaenger": [{ $aus: "dokumentationRepository.zusammenstellen", args: [{ abteilungId: "lohn", art: "tag", datum: "{{tag}}", drole: "master", akteur: "{{akteur.name}}" }], ganz: true }, "teamleiter"],
-  "kettenRepository.dossierStand": [{ ketteId: "lauf4-lesung" }],
-  "kettenRepository.holen": ["lauf4-lesung"],
+  "kettenRepository.dossierStand": [{ ketteId: erste("kettenRepository.liste", "id") }],
+  "kettenRepository.holen": [erste("kettenRepository.liste", "id")],
   "kettenRepository.vorschau": [{ drole: "master" }],
-  "lehrenRepository.holen": ["lauf4-lesung"],
+  "lehrenRepository.holen": [erste("lehrenRepository.liste", "id")],
   "lnAnfrageRepository.fuerMitarbeiter": ["{{ma:m03.id}}", "{{ma:m03.name}}"],
   "lnPostfachRepository.fuerKw": ["{{kw}}"],
   "lohnRepository.dokumentSperre": [{ mitarbeiterId: "{{ma:m03.id}}" }],
@@ -124,7 +129,7 @@ export const REZEPTE = Object.freeze({
   "sonstigeAntraegeRepository.mitarbeiterEntfernt": wirkt("retire les demandes d'un Mitarbeiter parti", [erste("sonstigeAntraegeRepository.uebersicht", "mitarbeiterId", { status: "beantragt" }, undefined, "antraege"), "{{akteur.name}}"]),
   "sonstigeAntraegeRepository.schichtenAbgleichen": wirkt("aligne les demandes sur les Schichten du plan", [{ akteur: "{{akteur.name}}" }]),
   "sonstigeAntraegeRepository.schichtStorniert": wirkt("fait tomber les demandes d'une Schicht annulée", [{ tag: "{{tag}}", schichtRef: erste("sonstigeAntraegeRepository.uebersicht", "schichtRef", { schichtRef: "*" }, undefined, "antraege") }]),
-  "dateienRepository.wiederherstellen": wirkt("rend un fichier archivé", ["lauf4-lesung", "{{akteur.name}}", "master"]),
+  "dateienRepository.wiederherstellen": wirkt("rend un fichier archivé", [erste("dateienRepository.statusList", "_key", { status: "archiviert" }), "{{akteur.name}}", "master"]),
   "datencenterRepository.bearbStatusSetzen": wirkt("pose le statut de traitement d'un document", [erste("datencenterRepository.bearbStatusList", "_key"), "erledigt", "{{akteur.name}}", "master", "LAUF 4 · mesure de la lecture"]),
   "datencenterRepository.dokumentSetzen": wirkt("change la fiche d'un document du Datencenter", [erste("dokumentAblage.liste", "id"), { kategorie: "sonstiges" }, "{{akteur.name}}", "master"]),
   "fahrgemeinschaftenRepository.fahrerWechseln": wirkt("change le conducteur d'une Fahrgemeinschaft", [erste("fahrgemeinschaftenRepository.liste", "id", { "mitfahrer.1.maId": "*" }), { fahrerId: erste("fahrgemeinschaftenRepository.liste", "mitfahrer.0.maId", { "mitfahrer.1.maId": "*" }), fahrerName: erste("fahrgemeinschaftenRepository.liste", "mitfahrer.0.name", { "mitfahrer.1.maId": "*" }) }, "LAUF 4 · mesure de la lecture", "{{akteur.name}}"]),

@@ -1343,6 +1343,7 @@ export const NACH = ["GOOD ACTOR", "AUDIT", "NOTIFICATION", "DOUBLE CLICK", "IDE
 //  comptés à part), les avis (mitMeldungen: true — une lecture ne sonne pas),
 //  et le journal `state:eventlog`.
 // ------------------------------------------------------------
+const INTROUVABLE = /unbekannt|introuvable|nicht gefunden|not found|unknown/i;
 const LESUNG_KONTROLLEN = Object.freeze([...VOR, ...NACH].sort((a, b) => a.localeCompare(b)));
 const wertForm = (w) => (w === null ? "null" : Array.isArray(w) ? `liste de ${w.length}` : typeof w === "object" ? `objet de ${Object.keys(w).length} clef(s)` : typeof w);
 
@@ -1395,8 +1396,18 @@ export function lesungPruefen({ vor, nach, haupt, wirkung = null, zeugen = [] })
     const motif = `la lecture ne rend pas de valeur (${haupt.ergebnis}${haupt.art ? `, ${haupt.art}` : ""}) : ${haupt.motif || "sans motif"}`;
     return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
   }
-  if (haupt.wert === undefined) {
-    const motif = "la lecture rend « undefined » : aucune valeur à lire";
+  // ⑤ (relecture adverse du 05.11) UN « INTROUVABLE » N'EST PAS UNE LECTURE.
+  //  Sur un id que le monde ne porte pas, la porte sort par sa première ligne
+  //  (`kette_unbekannt`, `holen` → null) sans que son corps tourne : rien n'est
+  //  mesuré de ce qu'elle fait d'un VRAI objet. Un refus « unbekannt /
+  //  introuvable / nicht gefunden », ou une valeur nulle même rendue « ok »,
+  //  est donc un BLOCKED nommé, jamais un PASS « ohne Objekt ».
+  if (haupt.ergebnis !== "ok" && INTROUVABLE.test(`${haupt.motif || ""} ${haupt.art === "refus" || haupt.art === "ok-false" || haupt.art === "fehler" ? JSON.stringify(haupt.wert) : ""}`)) {
+    const motif = `la porte sort par « introuvable » (${haupt.motif || haupt.ergebnis}) : son corps n'a pas tourné sur un objet du monde, rien n'est mesuré`;
+    return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
+  }
+  if (haupt.wert == null) {
+    const motif = `la lecture rend « ${haupt.wert === undefined ? "undefined" : "null"} » : aucun objet lu, rien n'est mesuré`;
     return { verdict: NS, motif, kontrollen: alle(NS, motif), messung };
   }
   return { verdict: PASS, motif: `lecture mesurée : rien d'écrit (magasin, avis, journal), valeur rendue (${messung.wert})`, kontrollen: [], messung };

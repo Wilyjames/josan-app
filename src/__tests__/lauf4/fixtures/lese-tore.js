@@ -16,8 +16,12 @@ export const LESE_KEY = "state:lauf4_lesung";
 export const leseRepository = {
   /** JUSTE : lit, rend une liste, n'écrit rien. */
   async liste() { return (await sGet(LESE_KEY, [])) || []; },
-  /** JUSTE : un refus RENDU est une valeur (la lecture a répondu). */
+  /** Rend l'objet, ou un refus RENDU « unbekannt » quand l'id n'est pas au monde. */
   async holen(id) { const l = (await sGet(LESE_KEY, [])) || []; return l.find((x) => x.id === id) || { ok: false, fehler: "unbekannt" }; },
+  /** Rend l'objet, ou `null` (avec un « ok ») quand l'id n'est pas au monde. */
+  async holenOderNull(id) { const l = (await sGet(LESE_KEY, [])) || []; return l.find((x) => x.id === id) || null; },
+  /** JUSTE : un refus RENDU qui n'est pas « introuvable » (un droit, une règle) est une valeur. */
+  async gesperrt() { return { ok: false, fehler: "gesperrt" }; },
   /** FAUTE : « lit » et pose une valeur par défaut dans le magasin. */
   async listeMitStandard() {
     const l = await sGet(LESE_KEY, null);

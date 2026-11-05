@@ -4104,7 +4104,8 @@ export async function argumenteBauen(torName, eingabe, ctx) {
 //  rien rend `monde` avec sa phrase : on n'invente pas un identifiant.
 //  `ganz: true` prend la valeur rendue ENTIÈRE (une pièce composée qu'une
 //  porte pure reçoit telle quelle) ; dans `wo`, « * » veut dire « présent »,
-//  null « absent », « !x » « différent de x ».
+//  null « absent », « !x » « différent de x ». `{ $monde: "<phrase>" }` dit
+//  qu'aucune porte de lecture ne fournit l'objet : la lecture est MONDE.
 // ------------------------------------------------------------
 const kwVon = (iso) => {
   const d = D(iso); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
@@ -4137,8 +4138,16 @@ export async function lesungArgumente(eingabe, ctx, { torAufloesen: aufl }) {
   let fehlt = null;
   const aufloesen = async (x) => {
     if (Array.isArray(x)) { const out = []; for (const v of x) out.push(await aufloesen(v)); return out; }
+    // Un objet que le monde ne peut pas fournir par une porte de lecture : la
+    //  recette le DIT (`$monde`, sa phrase) au lieu d'inventer un identifiant.
+    if (x && typeof x === "object" && typeof x.$monde === "string") { fehlt = fehlt || x.$monde; return null; }
     if (x && typeof x === "object" && typeof x.$aus === "string") {
-      const t = await aufl(x.$aus);
+      // Une source du MÊME repository que la porte mesurée se cherche dans son
+      //  fichier : sans cette adresse, la recherche par convention prenait
+      //  « leseRepository » pour src/lib/dokument/leser.js et lisait une liste
+      //  vide (un MONDE emprunté).
+      const kopf = x.$aus.split(".")[0];
+      const t = await aufl(x.$aus, { torDatei: x.torDatei || (ctx.tor && ctx.tor.repository === kopf ? ctx.tor.datei : null) });
       const args = await aufloesen(x.args || []);
       const quelle = await t.fn(...args);
       if (x.ganz) { aufgeloest.push({ feld: x.$aus, gewaehlt: "valeur entière" }); return x.pfad ? pfadWert(quelle, x.pfad) : quelle; }
