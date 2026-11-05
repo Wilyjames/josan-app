@@ -189,7 +189,28 @@ export function portaeWaehler(waehler) {
   // une portée n'est un CADRE que si elle est un ancêtre, donc séparée par une
   // espace ; collée à l'ancre, c'est un filtre du même élément et non un cadre.
   const cadre = vor && /[\s>]$/.test(s.slice(0, i)) ? vor : null;
-  return { anker: innen.anker, ankerWaehler: marke, familie: cadre ? cadre.replace(/="[^"]*"/g, "") : null, voll: s };
+  return { anker: innen.anker, ankerWaehler: marke, familie: familieDesCadres(cadre), voll: s };
+}
+
+/**
+ * LA FAMILLE D'UN CADRE : ses filtres de ligne réduits à leur présence
+ * (`[data-fuhrpark-key="x7"]` → `[data-fuhrpark-key]`), MAIS le nom de l'ancre
+ * gardé (`[data-anker="df.zeile"]` reste tel quel). Seconde relecture adverse :
+ * dépouiller aussi l'ancre faisait de la famille « n'importe quelle ancre de la
+ * page » (`[data-anker]`), et les ancres du menu « prouvaient » le refus sur une
+ * scène sans aucune ligne ; `[data-anker^="x"]` devenait même `[data-anker^]`,
+ * un sélecteur invalide.
+ *
+ * Rend `null` (non concluant) quand le cadre n'a AUCUN discriminant : `:root`,
+ * `html`, `body`, une balise seule, ou `[data-anker]` sans valeur.
+ */
+export function familieDesCadres(cadre) {
+  if (!cadre) return null;
+  const familie = String(cadre).replace(/\[(?!data-anker\s*[\]=^~$*|])([\w-]+)\s*([~^$*|]?=)\s*"[^"]*"\]/g, "[$1]");
+  const ankerMitWert = /\[data-anker\s*[~^$*|]?=\s*"[^"]+"\]/.test(familie);
+  const anderesAttribut = /\[(?!data-anker\s*[\]=^~$*|])[\w-]+[^\]]*\]/.test(familie);
+  const klasseOderId = /[.#][A-Za-z_-][\w-]*/.test(familie.replace(/"[^"]*"/g, ""));
+  return ankerMitWert || anderesAttribut || klasseOderId ? familie : null;
 }
 
 /**

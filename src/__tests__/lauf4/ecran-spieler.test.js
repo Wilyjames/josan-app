@@ -385,6 +385,31 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     await d.spieler.pool.alleSchliessen();
   });
 
+  it("verif2 ① l'essai df k10 SANS VALEURS sur une scène qui a d'autres ancres mais AUCUNE df.zeile : non concluant, jamais un refus prouvé", async () => {
+    // familienWaehler retire les `:has-text("${…}")` : il reste `[data-anker="df.zeile"]
+    // [data-anker="df.nicht-durchgefuehrt"]`. La famille doit garder le NOM de
+    // l'ancre du cadre ; dépouillée en `[data-anker]`, les ancres du menu
+    // « prouvaient » le refus sur une page sans aucune ligne.
+    const DF = '[data-anker="df.zeile"]:has-text("${eingabe.name}"):has-text("${eingabe.datumLabel}") [data-anker="df.nicht-durchgefuehrt"]';
+    const g = {
+      ...GESTE, id: "2026-11-26|qm|falscher-akteur|durchfuehrungRepository.setzen#k10",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "durchfuehrungRepository.setzen", eingabe: {},
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "fuhrpark", schritte: [{ klick: DF }, { fuelle: ".frage-box .frage-voll", wert: "LÖSCHEN" }] },
+      lesen: [], kontrollen: [],
+    };
+    const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["fuhrpark"], anker: {
+      "fp.fahrzeug": [{ text: "Fahrzeug 1" }, { text: "Fahrzeug 2" }], "verlauf.liste": [{ text: "Liste" }],
+    } }) } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.portae).toMatchObject({ familie: '[data-anker="df.zeile"]', zahlFamilie: 0 });
+    expect(r.verbot.ui.verweigert).toBe(null);
+    expect(r.verbot.ui.art).toBe("aktion-fehlt-szene-leer");
+    expect(r.statut).not.toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+  });
+
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
     const b = buehne({ szenen: szenen(), kontenErlaubt: (k) => k !== "p-vt2609-m03" });
     let r = await b.spieler.geste(GESTE);

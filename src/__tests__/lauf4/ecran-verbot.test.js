@@ -187,6 +187,18 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     const colle = portaeWaehler('[data-anker="bestaetigung.rueck-verwerfen"][data-id="7"]');
     expect(colle.familie).toBe(null);
     expect(portaeUrteil({ ...colle, zahlAnker: 0 })).toMatchObject({ art: "aktion-fehlt-ankre-unter-filter", verweigert: null });
+    // seconde relecture adverse : le NOM DE L'ANCRE du cadre n'est pas une
+    // valeur de ligne, il reste ; sinon la famille devient « n'importe quelle
+    // ancre de la page » et une scène sans ligne « prouve » le refus.
+    expect(portaeWaehler('[data-anker="df.zeile"] [data-anker="df.nicht-durchgefuehrt"]').familie).toBe('[data-anker="df.zeile"]');
+    expect(portaeWaehler('td:has([data-anker="kette.oeffnen"]) [data-anker="kette.oeffnen"]').familie).toBe('td:has([data-anker="kette.oeffnen"])');
+    expect(portaeWaehler('[data-anker^="ze.kasten"] [data-anker="ze.abr"]').familie).toBe('[data-anker^="ze.kasten"]');
+    expect(portaeWaehler('[data-anker="nk.zeile"][data-nk="n7"] [data-anker="nk.geste.bewerten"]').familie).toBe('[data-anker="nk.zeile"][data-nk]');
+    // un cadre sans aucun discriminant n'est pas une famille : non concluant
+    expect(portaeWaehler('body [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
+    expect(portaeWaehler('div [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
+    expect(portaeWaehler('[data-anker] [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
+    expect(portaeWaehler(':root [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
     // et là où il n'y a pas de portée à lire, la fonction rend null
     expect(portaeWaehler('[data-anker="fg.reiter-vorschlaege"]')).toBe(null);
     expect(portaeWaehler("lage.schirm")).toBe(null);
