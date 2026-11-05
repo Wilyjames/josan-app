@@ -382,15 +382,18 @@ export class FakePage {
 }
 
 export class FakeLocator {
-  constructor(page, sel, index = null, wurzel = null) { this.page = page; this.sel = sel; this.index = index; this.wurzel = wurzel; }
+  constructor(page, sel, index = null, wurzel = null, hatText = null) { this.page = page; this.sel = sel; this.index = index; this.wurzel = wurzel; this.hatText = hatText; }
   elemente() {
     if (!this.page.vmCtx) this.page.neuesDokument();
     const doc = vm.runInContext("document", this.page.vmCtx);
-    const basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.querySelectorAll(this.sel)) : doc.querySelectorAll(this.sel);
+    let basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.querySelectorAll(this.sel)) : doc.querySelectorAll(this.sel);
+    if (this.hatText) basis = basis.filter((e) => String(e.textContent || "").includes(this.hatText));
     return this.index === null ? basis : basis.slice(this.index, this.index + 1);
   }
-  first() { return new FakeLocator(this.page, this.sel, 0, this.wurzel); }
-  nth(i) { return new FakeLocator(this.page, this.sel, i, this.wurzel); }
+  /** `locator.filter({ hasText })` de Playwright, pour une chaîne. */
+  filter({ hasText = null } = {}) { return new FakeLocator(this.page, this.sel, null, this.wurzel, hasText); }
+  first() { return new FakeLocator(this.page, this.sel, 0, this.wurzel, this.hatText); }
+  nth(i) { return new FakeLocator(this.page, this.sel, i, this.wurzel, this.hatText); }
   locator(sub) { return new FakeLocator(this.page, sub, null, this); }
   async count() { return this.elemente().length; }
   async waitFor({ state = "visible" } = {}) {

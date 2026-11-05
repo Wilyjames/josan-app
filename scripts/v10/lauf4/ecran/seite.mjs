@@ -448,6 +448,23 @@ export function glockeWert(anker, wert) {
   return istGlocke(anker) && typeof wert === "string" ? { enthaelt: wert } : wert;
 }
 
+/**
+ * L'ARCHIVE DU VERLAUF (journal du 26.11, onze BLOCKED « verlauf-zeile ») :
+ * l'horloge de la page est avancée au jour joué (uhr.mjs), la fenêtre vive
+ * du Verlauf se borne à jetzt − 14 jours (verlaufTabelle.js:214, LIVE_TAGE),
+ * et une écriture datée par le serveur tombe alors dans l'ARCHIVE, qui ne
+ * se lit qu'au clic « 🗄 Archiv einblenden » (VerlaufView.jsx:488-490, sans
+ * ancre). Le bouton se vise par son libellé dans `verlauf.liste` ; déjà
+ * déplié, il dit « Archiv ausblenden » et on n'y touche pas.
+ */
+export const VERLAUF_ARCHIV = Object.freeze({ sel: '[data-anker="verlauf.liste"] button', text: "Archiv einblenden" });
+export async function verlaufArchivOeffnen(page, { timeoutMs = 4000 } = {}) {
+  const b = page.locator(VERLAUF_ARCHIV.sel).filter({ hasText: VERLAUF_ARCHIV.text }).first();
+  if (!(await b.count().catch(() => 0))) return { ok: false, grund: "aucun bouton « Archiv einblenden » (archive déjà dépliée, ou écran autre)" };
+  try { await b.click({ timeout: timeoutMs }); } catch (err) { return { ok: false, grund: `« Archiv einblenden » non cliqué : ${String(err.message || err).slice(0, 120)}` }; }
+  return { ok: true, grund: "archive du Verlauf dépliée" };
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
   if (leser && istGlocke(leser.anker) && typeof leser.wert === "string") leser = { ...leser, wert: glockeWert(leser.anker, leser.wert) };

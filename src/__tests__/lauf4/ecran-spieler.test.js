@@ -807,5 +807,20 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(e.page.isClosed()).toBe(false);
     await b.spieler.pool.alleSchliessen();
   });
+
+  it("26.11 ⑦ la ligne du Verlauf tombée dans l'ARCHIVE (horloge avancée) : le lecteur déplie l'archive et relit", async () => {
+    const sz = szenen();
+    sz["p-rolle-master"] = neueSzene({ menue: ["verlauf"], anker: {
+      "verlauf.liste": [{ tag: "section", text: "0+ Einträge (aktuell) · 25732 im Archiv", kinder: [{ tag: "button", klassen: ["btn-ghost", "sm"], text: "🗄 Archiv einblenden (25732)",
+        onClick: (s2) => { s2.anker["verlauf-zeile"] = [{ tag: "div", wert: "bestaetigt", text: "26.11.2026 05:40 · Bestätigung · M03" }]; } }] }],
+    } });
+    const g = { ...GESTE, lesen: [{ profil: "master", schirm: "verlauf", anker: "verlauf-zeile", wert: "bestaetigt" }] };
+    const b = buehne({ szenen: sz });
+    const r = await b.spieler.geste(g);
+    const l = r.gelesen.find((x) => x.anker === "verlauf-zeile");
+    expect(l.ok).toBe(true);
+    expect(l.archiv).toMatch(/archive du Verlauf dépliée/);
+    await b.spieler.pool.alleSchliessen();
+  });
 });
 

@@ -43,7 +43,7 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock }
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen,
+  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, letzterSchreibIndex, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
@@ -655,17 +655,24 @@ export class Spieler {
       // concluant en le disant, plutôt que d'exiger l'inverse de ce qu'il
       // demande (sans quoi 362 lectures d'absence rougiraient à blanc).
       const absence = leser.ohne !== undefined;
-      const w = this.trocken
+      let w = this.trocken
         ? (absence
           ? (leser.zeuge
             ? await lesenPruefen(e.page, { anker: leser.zeuge }, { timeoutMs: this.timeoutMs })
             : { ok: null, sel: null, grund: "lecture d'absence sans témoin : rien à prouver à blanc" })
           : await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs }))
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
+      // LA LIGNE DU VERLAUF PEUT ÊTRE DANS L'ARCHIVE (seite.mjs, VERLAUF_ARCHIV) :
+      // on la déplie une fois, puis on relit.
+      let archiv = null;
+      if (!w.ok && !absence && !this.trocken && leser.anker === "verlauf-zeile") {
+        archiv = await verlaufArchivOeffnen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (archiv.ok) w = await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
+      }
       // `was` NOMME LA VALEUR ATTENDUE QUE CE LECTEUR MESURE, et c'est le
       // Drehbuch qui le déclare : sans lui, la lecture ne peut pas être
       // chiffrée dans `werte` et le comparateur ne la voit pas (beweis.mjs).
-      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, was: leser.was === undefined ? null : leser.was, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
+      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, was: leser.was === undefined ? null : leser.was, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}), ...(archiv ? { archiv: archiv.grund } : {}) };
       if (absence) {
         // LA RAISON EST DÉJÀ NOMMÉE par `ohnePruefen`, et elle dit laquelle
         // des deux choses a manqué : le témoin, ou l'absence elle-même.
