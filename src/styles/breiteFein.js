@@ -40,6 +40,7 @@
 //  à poids égal. Jetons seuls, aucune couleur en dur, aucun !important.
 // ============================================================
 
+import { KOPF_PREMIUM_CSS } from "./kopfPremium.js";   // 05.11 · Modulköpfe éclatants (Zentrale, ModulKopf, LnKopf, Bereiche) — ganz vorn
 import { CSS_SWEEP_0411_CSS } from "./cssSweep0411.js";   // 04.11 · CSS-Sweep (Wirtschafts-Alarme, Lucarne, Kopfleiste) — vorn, damit die Bilanz-Regeln unten gewinnen
 
 /** Les cadres de Schirm qui posaient leur propre largeur centrée. */
@@ -50,7 +51,7 @@ export const BILANZ_BORNE = "min(70vh,720px)";
 
 const ROLL = `max-height:${BILANZ_BORNE};overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;-webkit-overflow-scrolling:touch;-webkit-mask-image:none;mask-image:none`;
 
-export const BREITE_FEIN_CSS = `${CSS_SWEEP_0411_CSS}
+export const BREITE_FEIN_CSS = `${KOPF_PREMIUM_CSS}${CSS_SWEEP_0411_CSS}
 /* ① WOCHENBILANZ — chaque bloc de liste defile dans sa carte. */
 .wb-bilanz .sec-b:has(.dayblk),.wb-bilanz .sec-b:has(>.drow),.wb-bilanz .sec-b:has(>.bar),.wb-bilanz .sec-b>.table-scroll{${ROLL}}
 .wb-bilanz .sec-b:has(.dayblk),.wb-bilanz .sec-b:has(>.drow),.wb-bilanz .sec-b:has(>.bar){padding-bottom:var(--sp-3)}
