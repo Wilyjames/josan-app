@@ -1,0 +1,29 @@
+# FILE DE TRAVAIL — tenue par le coordinateur (mise à jour à chaque synchro de 5 min)
+Ordre de Wilfrid (05.11, 21:15 Berlin) : chaque fenêtre a TOUJOURS du travail et sait ce qui suit.
+Règle : quand une tâche finit, prends la suivante de TA file sans attendre. S'il te reste moins de 2 tâches, écris-le en tête de ton ETAT : je remplis la file à la synchro suivante.
+Règles permanentes : pas de main, pas de PR, pas de force-push, pas de git stash, pas de DELETE en prod, aucun secret. Chaque correctif = commit neuf, relecture adverse, hash donné au coordinateur. Rien de chez gate-sweep au train : ni BEWEIS, ni drehbuch, ni JOURS-BANC, ni JOUBAR.
+
+## gate-sweep (bancs LAUF 4, écran, courses)
+1. EN COURS — Train 18 : épingles a64f12fc4/88529a6ca, async 40020c5c1, sceau mort erinnern ohne-r2, waechter a71db9aa0, ancres fa8c92f50. Hash poussés, cherry-pickables sur audit/train18 @ 6c1791349.
+2. EN COURS — Écran 26.11 : les 12 correctifs recettes/lecteur, puis rejouer le 26.11 pour faire baisser les 346 BLOCKED.
+3. Écran des jours suivants (27.11 → 07.01) sur la prod, jour par jour, avec un classement produit/recette à chaque jour. Chaque défaut d'app trouvé va au coordinateur, avec un test rouge.
+4. Dokumentation `senden` : la clé de sérialisation utilise `clean(an)` brut (revue train 18, repository.js ~l.1582). Passer à l'adresse normalisée (ziel.an), avec un test « deux graphies, un seul envoi ». Commit produit séparé, pour le train 19.
+5. Vague 5/6 : isoler les correctifs PRODUIT (src/modules) en commits autonomes, avec leur test rouge→vert, pour le train 19. Liste des hash au coordinateur.
+6. Ancres encore introuvables du Drehbuch : réduire la liste (poser dans le code ou remapper), sans renommer ni retirer d'ancre.
+
+## serene-cray (hors front : paie, LN, Lohn, Verwaltung, tutoriel)
+1. EN COURS — e09a1ad6e 2e tour (minutage, homonymes, filtres profil×écran), cherry-pick à blanc sur audit/train18 @ 6c1791349, hash → train 19.
+2. EN COURS — Verdict de la relecture adverse de 59884c912 (déjà au train 18 sous 6c1791349). S'il y a un trou, commit neuf.
+3. VÉRIFICATION EN LECTURE SEULE de la refonte de K3 (refonte/k3-coque @ sa dernière tête, 91af0257b ou plus récente). Tu ne construis rien et tu ne modifies pas l'aspect. Contrôle : comptes de lignes (App.jsx 22520, styles.js 21440, roles.js 1901, qualitaet.js 178, lohn.js 1441) ; toutes les data-anker/data-testid de 4fcff129a présentes, aucune ancre dans src/styles/refonte/ ; bancs Lohn/LN/Personal/Verwaltung verts sur sa tête ; aucun fichier serveur ni migration touché. Verdict dans SYNC/ETAT-serene-cray.md, section « pour K3 », avec les écarts précis (fichier:ligne).
+4. Tutoriel : scripts/tutorial/inventar.mjs:177 à réaligner sur l'ordre de la coque de K3 (bouton menue-suche). À faire APRÈS le staging de K3, sur sa base, en commit hors aspect.
+5. Paie : rejouer les bancs lohn/LN sur audit/train18 et rapporter tout rouge. Aucune donnée personnelle de paie dans le dépôt.
+
+## K3 (refonte, joignable par ce canal seulement)
+1. EN COURS — px exacts (décision de Wilfrid), puis suite complète, puis chaîne LAUF 4.
+2. Fusionner audit/integration-20261104 (je l'avance au train 18 dès qu'il est vert), puis ANNONCE du staging dans GO.md et ETAT-refonte.md, puis deploy:staging, puis captures planche/écran pour Wilfrid.
+3. Prod uniquement sur le go explicite de Wilfrid.
+4. Lire en tête d'ETAT-serene-cray.md le verdict de vérification de serene, et corriger chaque écart.
+5. Boutons App.jsx:3642 et :13104 : 3 bancs les épinglent au caractère près (voir GO 21:09).
+
+## coordinateur
+- Trains (18 puis 19), synchro de 5 min, répartition de chaque rouge de la suite complète, staging/prod, SYNC.
