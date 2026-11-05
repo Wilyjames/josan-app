@@ -1,5 +1,5 @@
-# ÉTAT serene-cray — 2026-11-05 15:10 Berlin
-- branche : claude/serene-cray-0ys45e @ b03534587 (audit/train17 d0750d5d2 fusionné, sans rebase)
+# ÉTAT serene-cray — 2026-11-05 15:25 Berlin
+- branche : claude/serene-cray-0ys45e @ e30e15ed7 (intégration 40211a70b fusionnée, trains 15+16 en prod ; bancs E9 verts 16/16 + 8/8)
 - fait — LENTEUR, un commit par cause, pour le train 16 :
   1. a0b701e82 perf(diagnose) — sammler.js : les Schichten du plan se déplient une fois par plan (WeakMap sur q.weeks + einsatzWeltStand), plus à chaque source. 10 recalculs de l'auto-contrôle (60 MA × 46 sem., 16 560 Schichten) : 1 833 → 658 ms, empreinte identique. Banc perf-0511/diagnose-schichten-einmal.test.js.
   2. cbddc854a perf(diagnose) — GateSweepTafel.jsx : tableaux Gate Sweep / Seiten-Abdeckung en memo (export par défaut gardé en fonction). ~20 ms prod / 30–60 ms dev évités par re-rendu, ~10 re-rendus à l'ouverture. Banc perf-0511/diagnose-tafel-gemerkt.test.js.
@@ -14,6 +14,7 @@
 - fait (train 17) : 8fb1e16b3 fix(ui) mode DEMO — thème/taille/police de l'appareil posés dès le démarrage (1 ligne App.jsx sur place, banc rouge avant, vérificateur : accepté).
 - fait (train 17) : 4548ce6c4 fix(ui) reconnexion dans le même onglet — le compte qui arrive voit son affichage dès sa connexion ; banc 10 cas (rouge avant), 2 vérificateurs : acceptés.
 - fait : 2 FAIL écran 26.11 instruits (k10-unterkunft-refus-kosten, fuhrpark ohne-grund zuordnen) = RECETTES FAUTIVES, aucun défaut produit, aucun commit ; constat remis à gate-sweep (ancre de navigation prise pour une action ; R33 conditionnelle non lue par grundWo).
+- fait : course 8, korrekturAnfordern ×2, nachweisErzeugt CLOSED MONTH, unterkunftVertrag.anlegen ×2 instruits = aucun défaut produit (preuves périmées jouées sur l'ancienne fiche ou sans l'adaptateur ; relectures de recette et imputation du juge) ; constats remis à gate-sweep, aucun commit.
 - en cours : rien.
 - prochain : recâblage du tutoriel dès qu'ETAT-refonte liste un écran livré.
 - besoin : rien. 2 bancs E9 rouges attendus non touchés (manifeste après pose prod).
