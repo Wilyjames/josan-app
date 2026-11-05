@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Koordination</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.colh{display:flex;align-items:center;gap:8px;padding:4px 6px;font-size:13px;font-weight:700}
+.kt{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(28,32,39,.04)}
+.av{width:26px;height:26px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.ziel{display:flex;flex-direction:column;gap:6px;padding:12px 18px;border-top:1px solid #EEEAE1}
+.bar{height:8px;border-radius:4px;background:#EEEAE1;overflow:hidden}
+.bar span{display:block;height:100%}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="koordination" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Koordination" modul="Koordination" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="KO" ressort="Koordination" satz="Koordination, alle Aufgaben, Ziele und Überwachung an einem Ort." modules="Koordination:7|Alle Aufgaben:14|Ziele|Überwachung:2|GF-Cockpit|Berichte|Meine Aufgaben:3" active="Koordination" k1v="14" k1l="Aufgaben offen" k2v="3" k2l="heute fällig" k3v="4/6" k3l="Ziele im Plan" hint-size="100%,190px"></dc-import>
+        
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Koordination der Woche</h1><span style="font-size: 13.5px; color: #5F6672">Alle Aufgaben, Ziele und Überwachung an einem Ort.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Wochenbericht</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Aufgabe anlegen</button></div></section>
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <button type="button" class="ghost">Abteilung: alle</button>
+        <button type="button" class="ghost">Verantwortlich: alle</button>
+        <button type="button" class="ghost">Nur fällig</button>
+        <span style="margin-left: auto; display: flex; gap: 8px"><button type="button" class="ghost">Liste</button><button type="button" class="prim">Board</button></span>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <!-- Board -->
+        <section aria-label="Aufgaben-Board" style="flex: 1 1 0; min-width: 0; display: flex; gap: 12px; align-items: flex-start">
+          <div class="col">
+            <div class="colh"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #8E2A2A"></span>Heute fällig<span class="chip bad" style="margin-left: auto">3</span></div>
+            <div class="kt"><span style="font-weight: 650">Bestätigungen KW 45 nachfassen</span><span style="font-size: 12px; color: #5F6672">Disposition · bis 12:00</span><span style="display: flex; align-items: center; gap: 8px"><span class="av">WB</span><span style="font-size: 12px; color: #5F6672">Wilfrid</span><a href="Bestaetigungen.dc.html" class="chip warn" style="margin-left: auto; text-decoration: none">14 offen ›</a></span></div>
+            <div class="kt"><span style="font-weight: 650">LN Mannheim Rbf einholen</span><span style="font-size: 12px; color: #5F6672">Leistungsnachweise · bis 16:00</span><span style="display: flex; align-items: center; gap: 8px"><span class="av">MK</span><span style="font-size: 12px; color: #5F6672">Medard</span><span class="chip neu" style="margin-left: auto">Unterschrift</span></span></div>
+            <div class="kt"><span style="font-weight: 650">Werkstatttermin KA-JB 311 bestätigen</span><span style="font-size: 12px; color: #5F6672">Fuhrpark · bis 18:00</span><span style="display: flex; align-items: center; gap: 8px"><span class="av">TR</span><span style="font-size: 12px; color: #5F6672">Thierry</span><span class="chip ok" style="margin-left: auto">Termin Fr</span></span></div>
+          </div>
+          <div class="col">
+            <div class="colh"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #C9A44C"></span>Diese Woche<span class="chip warn" style="margin-left: auto">6</span></div>
+            <div class="kt"><span style="font-weight: 650">Unterkunft Rheinbrücke Köln KW 46 buchen</span><span style="font-size: 12px; color: #5F6672">Unterkunft · bis Fr</span><span style="display: flex; align-items: center; gap: 8px"><span class="av">AN</span><span style="font-size: 12px; color: #5F6672">Anna</span><span class="chip warn" style="margin-left: auto">3 Zimmer</span></span></div>
+            <div class="kt"><span style="font-weight: 650">Box nachbestellen (20 Stück)</span><span style="font-size: 12px; color: #5F6672">Material · bis Do</span><span style="display: flex; align-items: center; gap: 8px"><span class="av">TR</span><span style="font-size: 12px; color: #5F6672">Thierry</span><span class="chip neu" style="margin-left: auto">Angebot da</span></span></div>
+            <div class="kt"><span style="font-weight: 650">G 25 für Fabian Nack buchen</span><span style="font-size: 12px; color: #5F6672">Personal · bis Mi</span><span style="display: flex; align-items: center; gap: 8px"><span class="av">AN</span><span style="font-size: 12px; color: #5F6672">Anna</span></span></div>
+            <div class="kt"><span style="font-weight: 650">Lohn-Klärungen November</span><span style="font-size: 12px; color: #5F6672">Lohn &amp; Gehalt · bis Fr</span><span style="display: flex; align-items: center; gap: 8px"><span class="av">WB</span><span style="font-size: 12px; color: #5F6672">Wilfrid</span><span class="chip warn" style="margin-left: auto">2</span></span></div>
+            <a href="#mehr" style="font-size: 12.5px; font-weight: 600; padding: 0 6px">2 weitere ›</a>
+          </div>
+          <div class="col">
+            <div class="colh"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #2A6B45"></span>Erledigt · diese Woche<span class="chip ok" style="margin-left: auto">9</span></div>
+            <div class="kt" style="opacity: .85"><span style="font-weight: 650">Plan KW 45 gesendet</span><span style="font-size: 12px; color: #5F6672">Mo 08:05 · Wilfrid</span></div>
+            <div class="kt" style="opacity: .85"><span style="font-weight: 650">LN Kaiserslautern akzeptiert</span><span style="font-size: 12px; color: #5F6672">Do 07:40 · Medard</span></div>
+            <div class="kt" style="opacity: .85"><span style="font-weight: 650">Oktober an DATEV übergeben</span><span style="font-size: 12px; color: #5F6672">Mi · Anna</span></div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #E6F1EA; color: #2A6B45; font-size: 12.5px; font-weight: 600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px"><path d="M5 12l4 4L19 6"></path></svg>6 weitere erledigt</div>
+          </div>
+        </section>
+
+        <!-- Ziele & Überwachung -->
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Ziele · Q4</h2><span class="chip ok" style="margin-left: auto">4 / 6</span></div>
+            <div class="ziel"><span style="display: flex; justify-content: space-between; font-size: 13px"><strong>Bestätigungsquote ≥ 95 %</strong><span>88 %</span></span><span class="bar"><span style="width: 88%; background: #C9A44C"></span></span></div>
+            <div class="ziel"><span style="display: flex; justify-content: space-between; font-size: 13px"><strong>LN binnen 3 Tagen</strong><span>92 %</span></span><span class="bar"><span style="width: 92%; background: #2A6B45"></span></span></div>
+            <div class="ziel"><span style="display: flex; justify-content: space-between; font-size: 13px"><strong>Marge ≥ 15 %</strong><span>18,7 %</span></span><span class="bar"><span style="width: 100%; background: #2A6B45"></span></span></div>
+            <div class="ziel"><span style="display: flex; justify-content: space-between; font-size: 13px"><strong>Material-Rückgabe ≥ 98 %</strong><span>96 %</span></span><span class="bar"><span style="width: 96%; background: #C9A44C"></span></span></div>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Überwachung</h2><span class="chip warn" style="margin-left: auto">2</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Befähigung abgelaufen</span><span style="font-size: 12px; color: #5F6672">Bornemann · BÜP · gesperrt im Plan</span></span><span class="chip bad">aktiv</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Verbrauch über Schnitt</span><span style="font-size: 12px; color: #5F6672">KA-JB 311 · + 40 %</span></span><span class="chip warn">prüfen</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Monatsschloss Oktober</span><span style="font-size: 12px; color: #5F6672">geschlossen 04.11.</span></span><span class="chip ok">ok</span></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

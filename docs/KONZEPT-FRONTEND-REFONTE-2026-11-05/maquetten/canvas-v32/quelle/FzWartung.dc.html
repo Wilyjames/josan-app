@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wartung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kzn{font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.frist{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="Wartung" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="Wartung" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Wartung · TÜV, Inspektion, Fristen</h1><span style="font-size: 13.5px; color: #5F6672">Alle Fristen je Fahrzeug, Termine bei der Werkstatt, Ersatz während des Ausfalls.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Fristenkalender</button><button type="button" class="prim">Termin anlegen</button></div></section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Fristen je Fahrzeug</h2><span class="chip warn">2 fällig</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Vorlauf: TÜV 60 Tage · Inspektion 2.000 km · UVV 30 Tage</span></div>
+            <table class="tbl">
+              <thead><tr><th>Fahrzeug</th><th>TÜV (HU)</th><th>Inspektion</th><th>UVV-Prüfung</th><th>Reifen</th><th>Nächste Aktion</th></tr></thead>
+              <tbody>
+                <tr style="background: #FFFBF0"><td><span class="kzn">KA-JB 311</span><br><span style="font-size: 12px; color: #5F6672">Ford Transit · 141.900 km</span></td><td><span class="frist bad">30.11.2026</span></td><td><span class="frist ok">145.000 km</span></td><td><span class="frist ok">03/2027</span></td><td><span class="frist warn">Winter fehlt</span></td><td><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">TÜV 24.11. bestätigen</button></td></tr>
+                <tr style="background: #FFFBF0"><td><span class="kzn">KA-JB 324</span><br><span style="font-size: 12px; color: #5F6672">Ford Transit · 168.700 km</span></td><td><span class="frist ok">01/2027</span></td><td><span class="frist bad">170.000 km · in 1.300</span></td><td><span class="frist ok">05/2027</span></td><td><span class="frist ok">Winter ✓</span></td><td><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Termin Werkstatt Rau</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 305</span><br><span style="font-size: 12px; color: #5F6672">VW Crafter · 84.210 km</span></td><td><span class="frist ok">03/2027</span></td><td><span class="frist ok">90.000 km</span></td><td><span class="frist ok">08/2027</span></td><td><span class="frist ok">Winter ✓</span></td><td><span style="font-size: 12.5px; color: #5F6672">nichts fällig</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 318</span><br><span style="font-size: 12px; color: #5F6672">VW Crafter · 39.480 km</span></td><td><span class="frist ok">05/2028</span></td><td><span class="frist ok">45.000 km</span></td><td><span class="frist ok">01/2027</span></td><td><span class="frist ok">Winter ✓</span></td><td><span style="font-size: 12.5px; color: #5F6672">nichts fällig</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 320</span><br><span style="font-size: 12px; color: #5F6672">Mercedes Vito · 97.300 km</span></td><td><span class="frist ok">09/2027</span></td><td><span class="frist ok">100.000 km</span></td><td><span class="frist warn">12/2026</span></td><td><span class="frist ok">Winter ✓</span></td><td><button type="button" class="mini">UVV planen</button></td></tr>
+                <tr><td><span class="kzn">KA-JB 322</span><br><span style="font-size: 12px; color: #5F6672">VW Caddy · 12.050 km</span></td><td><span class="frist ok">07/2027</span></td><td><span class="frist ok">15.000 km</span></td><td><span class="frist ok">—</span></td><td><span class="frist ok">Ganzjahr</span></td><td><span style="font-size: 12.5px; color: #5F6672">nichts fällig</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 330</span><br><span style="font-size: 12px; color: #5F6672">Anhänger</span></td><td><span class="frist ok">02/2027</span></td><td>—</td><td><span class="frist ok">02/2027</span></td><td><span class="frist ok">✓</span></td><td><span style="font-size: 12.5px; color: #5F6672">nichts fällig</span></td></tr>
+                <tr><td><span class="kzn">KA-JB 331</span><br><span style="font-size: 12px; color: #5F6672">Zweiwege · 61.200 km</span></td><td><span class="frist ok">06/2027</span></td><td><span class="frist ok">65.000 km</span></td><td><span class="frist ok">04/2027</span></td><td><span class="frist ok">✓</span></td><td><a href="FzEreignisse.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Schaden Spiegel</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Werkstatt-Termine</h2><span class="chip neu">3</span></div>
+            <div class="drow"><span style="width: 90px; font-weight: 700">Fr 06.11.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 311</span> Bremsen prüfen, Verbrauch, Winterreifen</span><span style="font-size: 12px; color: #5F6672">Werkstatt Rau · Abgabe 07:30 · Ersatz: KA-JB 320 für Fabian Nack</span></span><span class="chip ok">bestätigt</span></div>
+            <div class="drow"><span style="width: 90px; font-weight: 700">Di 24.11.</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 311</span> Hauptuntersuchung</span><span style="font-size: 12px; color: #5F6672">Prüfstelle Karlsruhe · 10:00 · Vorschlag aus dem Postfach</span></span><span class="chip warn">zu bestätigen</span></div>
+            <div class="drow"><span style="width: 90px; font-weight: 700">offen</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650"><span class="kzn">KA-JB 324</span> Inspektion 170.000 km</span><span style="font-size: 12px; color: #5F6672">in ≈ 1.300 km · Milan Alder krank, Fahrzeug steht in Homburg</span></span><button type="button" class="mini">Termin vorschlagen</button></div>
+          </div>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">Nächste 60 Tage</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>TÜV</span><strong>1</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Inspektionen</span><strong>1</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>UVV-Prüfungen</span><strong>1</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Reifenwechsel</span><strong>1</strong></span>
+          </div>
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Ausfall im Plan</h2></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Fr 06.11 · KA-JB 311</span><span style="font-size: 12px; color: #5F6672">Fahrgemeinschaft Neustadt nimmt KA-JB 320</span></span><span class="chip ok">gelöst</span></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px dashed #D9D3C6; color: #5F6672; font-size: 12.5px"><span style="font-weight: 650; color: #1C2027">Regel</span>Ein Werkstatt-Termin sperrt das Fahrzeug im Wochenplan und schlägt ein Ersatzfahrzeug aus dem Pool vor.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

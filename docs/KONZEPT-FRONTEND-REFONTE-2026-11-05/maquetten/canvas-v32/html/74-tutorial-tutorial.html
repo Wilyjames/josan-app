@@ -1,0 +1,297 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:24px 32px 32px;box-sizing:border-box}
+.les{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027}
+.les:hover{background:#FAF8F3}
+.no{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.bar{display:block;height:8px;border-radius:4px;background:#EEEAE1;overflow:hidden}
+.bar span{display:block;height:100%;background:#2A6B45}
+.kap{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;border:1px solid #E6E1D6;background:#FFFFFF;text-decoration:none;color:#1C2027}
+.kap:hover{box-shadow:0 10px 24px -16px rgba(28,32,39,.3)}
+</style>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.sb-nav{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;color:#C9D1DC;font-size:13.5px;font-weight:500;text-decoration:none;position:relative;min-width:0}
+.sb-nav:hover{background:#243049;color:#FFFFFF}
+.sb-nav svg{width:18px;height:18px;flex:none}
+.sb-cnt{margin-left:auto;flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#2F3C57;color:#DCE3EC;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.sb-foot{height:34px;padding:0 6px;border-radius:9px;border:1px solid #2F3C57;background:transparent;color:#C9D1DC;font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-width:0}
+.sb-foot svg{flex:none}
+.sb-foot:hover{background:#243049;color:#FFFFFF}
+</style>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1C2027}
+button{font-family:inherit;cursor:pointer}
+.kl-b{width:40px;height:40px;border-radius:10px;border:1px solid #E6E1D6;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;color:#5F6672;position:relative}
+.kl-b:hover{background:#FAF8F3}
+.kl-b svg{width:18px;height:18px}
+.kl-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #FFFFFF}
+.kl-wk{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#5F6672;display:flex;align-items:center;justify-content:center}
+.kl-wk:hover{background:#EEEAE1;color:#1C2027}
+.kl-av{width:30px;height:30px;border-radius:50%;color:#FFFFFF;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #FFFFFF;position:relative}
+.kl-av i{position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:#2A6B45;border:2px solid #FFFFFF}
+</style>
+</head><body>
+
+
+<div class="wrap">
+  <div style="display:contents">
+
+<aside aria-label="Hauptnavigation" style="width: 280px; min-height: 1100px; box-sizing: border-box; background: #1B2537; color: #C9D1DC; display: flex; flex-direction: column; gap: 18px; padding: 18px 16px 16px; position: relative; overflow: hidden">
+  <span aria-hidden="true" style="position: absolute; left: -40px; right: -40px; bottom: -60px; height: 300px; background: radial-gradient(60% 55% at 50% 100%, rgba(201,164,76,.26) 0%, rgba(201,164,76,.08) 45%, rgba(201,164,76,0) 72%); pointer-events: none"></span>
+  <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, rgba(201,164,76,0) 0%, rgba(201,164,76,0) 55%, rgba(201,164,76,.9) 100%); pointer-events: none"></span>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+    <a href="Main.dc.html" aria-label="Josan Bahnbetrieb – zur Lage" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+      <span style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1B2537" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Josan Bahnbetrieb" style="width: 26px; height: 26px"><path d="M4 11a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M4 13h16"></path><path d="M8 17a1 1 0 1 0 0 .01M16 17a1 1 0 1 0 0 .01"></path><path d="M7 21l-1 1M17 21l1 1"></path></svg>
+      </span>
+    </a>
+    <button type="button" aria-label="Leiste einklappen" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #8A97AB; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M15 6l-6 6 6 6"></path></svg></button>
+  </div>
+
+  <label style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #2F3C57; background: #15202F; color: #8A97AB; font-size: 13.5px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Suchen</span>
+    <input type="search" placeholder="Suchen …" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #FFFFFF; font: inherit; outline: none">
+    <kbd style="font-family: inherit; font-size: 11px; padding: 2px 6px; border-radius: 6px; border: 1px solid #2F3C57; color: #8A97AB">⌘K</kbd>
+  </label>
+
+  <nav aria-label="Favoriten" style="display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #C9A44C; padding: 0 12px 6px">Favoriten</span>
+    <a href="Wochenplan.dc.html" class="sb-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4L20 9.4l-4.3 3.6 1.4 6-5.1-3.2L6.9 19l1.4-6L4 9.4l5.9-1z"></path></svg>KW 45 · Rheinbrücke Köln</a>
+    <a href="Lohn.dc.html" class="sb-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4L20 9.4l-4.3 3.6 1.4 6-5.1-3.2L6.9 19l1.4-6L4 9.4l5.9-1z"></path></svg>Lohn-Monat · November</a>
+  </nav>
+
+  <nav aria-label="Ressorts" style="display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #C9A44C; padding: 0 12px 6px">Ressorts</span>
+    
+      <a href="Main.dc.html" class="sb-nav" style="" title="Die Lage, der Josan-Assistent und die offenen Entscheidungen.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4L20 9.4l-4.3 3.6 1.4 6-5.1-3.2L6.9 19l1.4-6L4 9.4l5.9-1z"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Assistenz</span>
+        
+      </a>
+    
+      <a href="Koordination.dc.html" class="sb-nav" style="" title="Koordination, alle Aufgaben, Ziele und Überwachung an einem Ort.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3 6l-2 6-4 2 2-6z"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Koordination</span>
+        <span class="sb-cnt" style="">7</span>
+      </a>
+    
+      <a href="Controlling.dc.html" class="sb-nav" style="" title="Rentabilität, Kosten-Zuordnung, Kostenmodell und Wirtschaft.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Controlling</span>
+        
+      </a>
+    
+      <a href="RessortDisposition.dc.html" class="sb-nav" style="" title="Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M8 3v4M16 3v4"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Disposition</span>
+        <span class="sb-cnt" style="background:#8E2A2A;color:#FFFFFF">21</span>
+      </a>
+    
+      <a href="Leistungsnachweise.dc.html" class="sb-nav" style="" title="Ausgabe, Eingang, Prüfung und Zuordnung der Leistungsnachweise.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Leistungsnachweise</span>
+        <span class="sb-cnt" style="">9</span>
+      </a>
+    
+      <a href="Material.dc.html" class="sb-nav" style="" title="Material je Woche, Lager, Ausgabe und Rückgabe, QR-Verfolgung.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Material</span>
+        <span class="sb-cnt" style="">3</span>
+      </a>
+    
+      <a href="Kraftstoff.dc.html" class="sb-nav" style="" title="Tankanfragen, Belege, Rückzahlungen, Verbrauch.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Kraftstoff</span>
+        <span class="sb-cnt" style="">4</span>
+      </a>
+    
+      <a href="Mitteilungen.dc.html" class="sb-nav" style="" title="Mitteilungen, Bestätigungen, Anträge und Abwesenheiten.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Kommunikation</span>
+        <span class="sb-cnt" style="background:#8E2A2A;color:#FFFFFF">12</span>
+      </a>
+    
+      <a href="Unterkunft.dc.html" class="sb-nav" style="" title="Unterkünfte, Bedarf, Verträge und Zahlungen.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Unterkunft</span>
+        <span class="sb-cnt" style="">3</span>
+      </a>
+    
+      <a href="Fahrgemeinschaft.dc.html" class="sb-nav" style="" title="Wer fährt mit wem zur Baustelle.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-5h-11zM7.5 18a1.5 1.5 0 1 0 0 .01M16.5 18a1.5 1.5 0 1 0 0 .01M8 12V8h8v4"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Fahrgemeinschaften</span>
+        
+      </a>
+    
+      <a href="Fuhrpark.dc.html" class="sb-nav" style="" title="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5h14l2 5v5H3zM7 18a1.5 1.5 0 1 0 0 .01M17 18a1.5 1.5 0 1 0 0 .01"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Fuhrpark</span>
+        <span class="sb-cnt" style="">1</span>
+      </a>
+    
+      <a href="Personal.dc.html" class="sb-nav" style="" title="Dokumente, Schulungen, Urlaub, PSA und medizinische Unterlagen.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4.5-6.2"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Personal</span>
+        <span class="sb-cnt" style="">25</span>
+      </a>
+    
+      <a href="Lohn.dc.html" class="sb-nav" style="" title="Der Lohn von der automatischen Berechnung bis zur Abrechnung.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7a6 6 0 0 0-10 2H6M8 15a6 6 0 0 0 10 2M6 11h7M6 13h7"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Lohn & Gehalt</span>
+        
+      </a>
+    
+      <a href="Projekte.dc.html" class="sb-nav" style="" title="Projekte je Kunde, Budget, Soll/Ist und Nachträge.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Projekte</span>
+        <span class="sb-cnt" style="">2</span>
+      </a>
+    
+      <a href="Qualitaet.dc.html" class="sb-nav" style="" title="QM-Übersicht, Abweichungen und Maßnahmen, Audit-Mappe.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Qualitätsmanagement</span>
+        <span class="sb-cnt" style="">4</span>
+      </a>
+    
+      <a href="Protokoll.dc.html" class="sb-nav" style="" title="Die Dokumentation jeder Abteilung und der Verlauf.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Protokoll & Archiv</span>
+        
+      </a>
+    
+      <a href="System.dc.html" class="sb-nav" style="" title="Stammdaten, Speicher und der Zustand des Systems.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Verwaltung & System</span>
+        <span class="sb-cnt" style="">3</span>
+      </a>
+    
+      <a href="Konto.dc.html" class="sb-nav" style="" title="Dein Konto, Passwort und Einstellungen.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Mein Konto</span>
+        
+      </a>
+    
+      <a href="Tutorial.dc.html" class="sb-nav" style="background:#243049;color:#FFFFFF;font-weight:600;box-shadow:inset 3px 0 0 #C9A44C" title="Schritt für Schritt durch die App.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"></path></svg>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Tutorial</span>
+        
+      </a>
+    
+  </nav>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(201,164,76,.45); padding-top: 12px; position: relative">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px; color: #8A97AB">
+      <button type="button" aria-label="Dunkles Thema" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+      <span style="display: flex; align-items: center; gap: 6px">
+        <button type="button" aria-label="Kleiner" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 16px">−</button>
+        <span style="font-size: 13px; font-weight: 600; color: #C9D1DC; min-width: 46px; text-align: center">100 %</span>
+        <button type="button" aria-label="Größer" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 16px">+</button>
+      </span>
+      <button type="button" aria-label="Schlüssel" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l2 2M14 9l2 2"></path></svg></button>
+    </div>
+    <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #2F3C57; color: #8A97AB; font-size: 12.5px; box-sizing: border-box">
+      <span style="flex: none">Schrift</span>
+      <select aria-label="Schriftprofil" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #C9D1DC; font: inherit; font-size: 13px; font-weight: 600; text-align: right"><option>Standard</option><option>Groß</option><option>Kompakt</option></select>
+    </label>
+    <div style="display: flex; gap: 8px">
+      <button type="button" class="sb-foot" style="flex: 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 14px; height: 14px"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l3-3M17 20l-3-3"></path></svg>Profil wechseln</button>
+      <button type="button" class="sb-foot" style="flex: 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 14px; height: 14px"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4M19 12H9"></path></svg>Abmelden</button>
+    </div>
+  </div>
+</aside>
+</div>
+  <main class="main">
+    <div style="display:contents">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 56px; padding: 0 24px; background: #FFFFFF; border-bottom: 1px solid #E6E1D6; box-sizing: border-box">
+  <nav aria-label="Pfad" style="display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0">
+    
+    <span style="font-size: 18px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap">Tutorial</span>
+    <button type="button" aria-label="Mehr zu diesem Schirm" style="width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: #8A919C; font-size: 16px; line-height: 1">…</button>
+  </nav>
+
+  
+
+  <div style="margin-left: auto; display: flex; align-items: center; gap: 10px">
+    <span style="display: flex; align-items: center; margin-right: 4px; font-size: 12.5px; color: #5F6672; gap: 6px" aria-label="3 Personen online">
+      <span style="display: flex">
+        <span class="kl-av" style="background: #1B2537" aria-hidden="true">AN<i></i></span>
+        <span class="kl-av" style="background: #2E5C8A; margin-left: -8px" aria-hidden="true">TH<i></i></span>
+        <span class="kl-av" style="background: #2A6B45; margin-left: -8px" aria-hidden="true">MF<i></i></span>
+      </span>
+      <span>3</span>
+    </span>
+    <button type="button" class="kl-b" aria-label="Benachrichtigungen, 8 neue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span class="kl-badge" style="background: #8E2A2A; color: #FFFFFF">8</span></button>
+    <button type="button" class="kl-b" aria-label="Hilfe, 2 Hinweise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"></path></svg><span class="kl-badge" style="background: #C9A44C; color: #1B2537">2</span></button>
+    <a href="Konto.dc.html" aria-label="Mein Konto, Wilfrid" style="text-decoration: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E6E1D6; background: #FAF8F3; color: #1B2537; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">W</a>
+  </div>
+</header>
+</div>
+
+    <div class="pad">
+      <section class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px 28px; background: #1B2537; color: #FFFFFF; border-color: #1B2537">
+        <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 360px; min-width: 0">
+          <span class="ey" style="color: #C9A44C">Tutorial · Schritt für Schritt</span>
+          <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em">Die App in einer Woche beherrschen</h1>
+          <span style="font-size: 14px; color: #C9D1DC">18 Lektionen à 5 Minuten, direkt im echten Schirm. Du bist bei Lektion 7: Plan senden.</span>
+          <span style="display: flex; align-items: center; gap: 12px; margin-top: 8px"><span class="bar" style="flex: 1; max-width: 320px; background: #2F3C57"><span style="width: 33%; background: #C9A44C"></span></span><span style="font-size: 12.5px; color: #C9A44C; font-weight: 600">6 / 18</span></span>
+        </div>
+        <div style="display: flex; gap: 10px"><a href="WhatsApp.dc.html" class="prim">Lektion 7 fortsetzen</a><button type="button" class="ghost" style="background: transparent; color: #EDE6D3; border-color: #3B4A68">Überblick</button></div>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Kapitel Disposition</h2><span class="chip ok">6 von 8 erledigt</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Jede Lektion öffnet den passenden Schirm</span></div>
+          <a href="Main.dc.html" class="les"><span class="no" style="background: #E6F1EA; color: #2A6B45">✓</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">1 · Die Lage lesen</span><span style="font-size: 12px; color: #5F6672">Was zählt heute, und wo klickt man als Nächstes.</span></span><span class="chip ok">erledigt</span></a>
+          <a href="RessortDisposition.dc.html" class="les"><span class="no" style="background: #E6F1EA; color: #2A6B45">✓</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">2 · Ressort und Module</span><span style="font-size: 12px; color: #5F6672">Die Leiste, die Ressort-Leiste, die Ressortseite.</span></span><span class="chip ok">erledigt</span></a>
+          <a href="Wochenplan.dc.html" class="les"><span class="no" style="background: #E6F1EA; color: #2A6B45">✓</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">3 · Eine Baustelle anlegen</span><span style="font-size: 12px; color: #5F6672">Kunde, A-Nummer, Tage, Soll-Besetzung.</span></span><span class="chip ok">erledigt</span></a>
+          <a href="Wochenplan.dc.html" class="les"><span class="no" style="background: #E6F1EA; color: #2A6B45">✓</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">4 · Den Kasten füllen</span><span style="font-size: 12px; color: #5F6672">Uhrzeit, Rollen, Material, LN · RE · LO.</span></span><span class="chip ok">erledigt</span></a>
+          <a href="Wochenplan.dc.html" class="les"><span class="no" style="background: #E6F1EA; color: #2A6B45">✓</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">5 · Die Werkbank</span><span style="font-size: 12px; color: #5F6672">13 Analysen, die mitdenken: Qualität, Unterkunft, Plan/Ist.</span></span><span class="chip ok">erledigt</span></a>
+          <a href="Unterkunft.dc.html" class="les"><span class="no" style="background: #E6F1EA; color: #2A6B45">✓</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">6 · Unterkunft entscheiden</span><span style="font-size: 12px; color: #5F6672">Ab 90 Minuten Anfahrt schlägt die App vor.</span></span><span class="chip ok">erledigt</span></a>
+          <a href="WhatsApp.dc.html" class="les" style="background: #FFFBF0; box-shadow: inset 3px 0 0 #C9A44C"><span class="no" style="background: #C9A44C; color: #1B2537">7</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">7 · Plan senden und Bestätigungen lesen</span><span style="font-size: 12px; color: #5F6672">WhatsApp als Bild, Rückmeldungen je Tag, Erinnerungen.</span></span><span class="chip warn">jetzt dran · 5 min</span></a>
+          <a href="Cockpit.dc.html" class="les"><span class="no" style="background: #EEEAE1; color: #4B5563">8</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">8 · Der Tag im Cockpit</span><span style="font-size: 12px; color: #5F6672">Einsätze, Warnungen, Bestätigungen in einem Blick.</span></span><span class="chip neu">offen</span></a>
+        </div>
+
+        <aside style="flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px">
+          <span class="ey" style="padding: 0 4px">Weitere Kapitel</span>
+          <a href="Leistungsnachweise.dc.html" class="kap"><span style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 650">Leistungsnachweise</span><span class="chip neu">4 Lektionen</span></span><span class="bar"><span style="width: 0%"></span></span></a>
+          <a href="Material.dc.html" class="kap"><span style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 650">Material &amp; QR</span><span class="chip neu">3 Lektionen</span></span><span class="bar"><span style="width: 0%"></span></span></a>
+          <a href="Lohn.dc.html" class="kap"><span style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 650">Lohn-Monat</span><span class="chip neu">3 Lektionen</span></span><span class="bar"><span style="width: 0%"></span></span></a>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; background: #FFFBF0; border-color: #E9D9AE">
+            <span class="ey" style="color: #8A6A1F">So funktioniert es</span>
+            <span style="font-size: 13px; color: #5F6672; line-height: 1.5">Das Tutorial legt sich über den echten Schirm und zeigt den nächsten Klick. Nichts wird gespeichert, bis du es selbst tust. Fortschritt je Konto.</span>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</body></html>

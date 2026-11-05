@@ -1,0 +1,22 @@
+/* Jetons de couleur du canvas v32 (refonte, maquette). Source unique des couleurs utilisées dans quelle/ et html/. */
+:root{
+  /* bleu nuit : barre latérale, en-tête de Ressort */
+  --navy-900:#1B2537; --navy-800:#243049; --navy-700:#2F3C57;
+  /* or : accent, bouton principal, liseré */
+  --gold:#C9A44C; --gold-text:#8A6A1F; --gold-hover:#6B5115; --gold-soft:#F8EFD8; --gold-wash:#FFFBF0;
+  /* fonds et texte */
+  --ivory:#F6F4EE; --paper:#FFFFFF; --paper-alt:#FAF8F3;
+  --border:#E6E1D6; --border-soft:#EEEAE1; --border-strong:#D9D3C6;
+  --text:#1C2027; --muted:#5F6672; --faint:#8A919C;
+  /* statuts : fond / texte */
+  --ok-bg:#E6F1EA;   --ok:#2A6B45;
+  --warn-bg:#F8EFD8; --warn:#7A5A12;
+  --bad-bg:#F5E5E3;  --bad:#8E2A2A;  --bad-wash:#FDF5F4;
+  --info-bg:#E7EEF6; --info:#2E5C8A;
+  --neu-bg:#EEEAE1;  --neu:#4B5563;
+  /* typographie */
+  --font:Inter,system-ui,sans-serif;
+  /* rayons et ombre des cartes */
+  --r-card:20px; --r-kpi:16px; --r-btn:10px; --r-chip:999px;
+  --shadow-card:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);
+}

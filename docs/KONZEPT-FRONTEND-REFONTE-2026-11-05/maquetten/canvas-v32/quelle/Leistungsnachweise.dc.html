@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Leistungsnachweise</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.tbl tr:hover td{background:#FAF8F3}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.ring{width:56px;height:56px;border-radius:50%;background:conic-gradient(#2A6B45 0 60%,#C9A44C 60% 83%,#EEEAE1 83% 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.ring span{width:42px;height:42px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="leistungsnachweise" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="" modul="Leistungsnachweise" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="LN" ressort="Leistungsnachweise" satz="Ausgabe, Eingang, Prüfung und Zuordnung der Leistungsnachweise." modules="Eingang &amp; Prüfung:9|Zuordnung|Vorbereitung &amp; Versand:3|Abrechnung &amp; Belege|Qualität &amp; Archiv" active="Eingang &amp; Prüfung" k1v="12" k1l="fehlen" k2v="9" k2l="zu prüfen" k3v="31" k3l="akzeptiert" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Eingang &amp; Prüfung</h1><span style="font-size: 13.5px; color: #5F6672">Ausgabe, Eingang, Prüfung und Zuordnung der Leistungsnachweise.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Exportieren</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">LN einholen</button></div></section>
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #E6E1D6; border-radius: 10px; background: #FFFFFF; color: #5F6672; font-size: 13px; min-width: 240px; box-sizing: border-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 15px; height: 15px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Suche</span>
+          <input type="search" placeholder="Baustelle, Name, A-Nr. …" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; outline: none">
+        </label>
+        <button type="button" class="ghost">Nur fehlende</button>
+        <button type="button" class="ghost">Kunde: alle</button>
+        <span style="margin-left: auto; display: flex; gap: 8px"><button type="button" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9V4h12v5M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v6H6z"></path></svg>Drucken</button><button type="button" class="ghost">PDF je Baustelle</button></span>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Leistungsnachweise der Woche</h2><span class="chip neu">12 Baustellen · 25 Schichten</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Frist: Montag 10:00</span></div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 720px">
+              <thead><tr><th>Baustelle</th><th>Zeitraum</th><th>Mitarbeiter</th><th>Kunde</th><th>Status</th><th class="r">Stunden</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Kaiserslautern Hbf</strong><br><span style="font-size: 12px; color: #5F6672">A-2291</span></td><td>02.11–04.11</td><td>Hellmann, Nack</td><td>InfraGo</td><td><span class="chip ok">akzeptiert</span></td><td class="r">36:00</td><td class="r"><a href="#ln-2291" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Öffnen</a></td></tr>
+                <tr><td><strong>Karlsruhe Gbf</strong><br><span style="font-size: 12px; color: #5F6672">A-2305</span></td><td>02.11</td><td>Nack</td><td>InfraGo</td><td><span class="chip warn">zu prüfen</span></td><td class="r">9:00</td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Prüfen</button></td></tr>
+                <tr><td><strong>Mannheim Rbf</strong><br><span style="font-size: 12px; color: #5F6672">A-2301</span></td><td>03.11–05.11</td><td>Neuber, Hellmann</td><td>DB Netz</td><td><span class="chip bad">Unterschrift fehlt</span></td><td class="r">28:00</td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Einholen</button></td></tr>
+                <tr><td><strong>BÜ Wiesloch</strong><br><span style="font-size: 12px; color: #5F6672">A-2290</span></td><td>05.11–06.11</td><td>Neuber</td><td>Fwd</td><td><span class="chip neu">nicht fällig</span></td><td class="r">16:00</td><td class="r"><button type="button" class="mini">Vorbereiten</button></td></tr>
+                <tr><td><strong>Bf Landau</strong><br><span style="font-size: 12px; color: #5F6672">A-2322</span></td><td>05.11</td><td>Neuber</td><td>InfraGo</td><td><span class="chip bad">Foto unscharf</span></td><td class="r">8:00</td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Anfordern</button></td></tr>
+                <tr><td><strong>Ludwigshafen Rbf</strong><br><span style="font-size: 12px; color: #5F6672">A-2312</span></td><td>05.11</td><td>Alder</td><td>InfraGo</td><td><span class="chip warn">zu prüfen</span></td><td class="r">8:00</td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Prüfen</button></td></tr>
+                <tr><td><strong>Rheinbrücke Köln</strong><br><span style="font-size: 12px; color: #5F6672">A-2288</span></td><td>02.11–05.11</td><td>Bornemann</td><td>DB Netz</td><td><span class="chip bad">fehlt · Papier</span></td><td class="r">24:00</td><td class="r"><button type="button" class="mini">Ausgeben</button></td></tr>
+                <tr><td><strong>Homburg</strong><br><span style="font-size: 12px; color: #5F6672">A-2297</span></td><td>02.11–07.11</td><td>Alder</td><td>DB Netz</td><td><span class="chip neu">storniert</span></td><td class="r">—</td><td class="r"><span style="font-size: 12px; color: #8A919C">kein LN nötig</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #FAF8F3; border-top: 1px solid #EEEAE1; font-size: 12.5px; color: #5F6672">8 von 12 Baustellen gezeigt · <a href="#alle">alle anzeigen</a></div>
+        </div>
+
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+            <span class="ring" aria-hidden="true"><span>60 %</span></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 650">Stand der Woche</span><span style="font-size: 12.5px; color: #5F6672">31 akzeptiert · 9 zu prüfen · 12 fehlen</span></span>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Nachfassen</h2><span class="chip bad" style="margin-left: auto">4</span></div>
+            <a href="Mitteilungen.dc.html" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Sakra · 3 Nachweise</span><span style="font-size: 12px; color: #5F6672">seit 2 Tagen · DB Netz</span></span><span class="chip warn">erinnert</span></a>
+            <a href="WhatsApp.dc.html" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Bornemann · Papier</span><span style="font-size: 12px; color: #5F6672">Rheinbrücke Köln · abholen</span></span><span class="chip bad">offen</span></a>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Zuordnung</h2></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Lohn-Monat November</span><span style="font-size: 12px; color: #5F6672">23 LN übernommen · 2 Klärungen</span></span><a href="Lohn.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Öffnen</a></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Rentabilität</span><span style="font-size: 12px; color: #5F6672">LN-Stunden je Baustelle gebucht</span></span><a href="Controlling.dc.html" class="mini" style="display: inline-flex; align-items: center; text-decoration: none">Öffnen</a></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #E6F1EA; color: #2A6B45; font-size: 12.5px; font-weight: 600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px"><path d="M5 12l4 4L19 6"></path></svg>KW 44: alle 27 Nachweise akzeptiert.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

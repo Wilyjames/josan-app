@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Datencenter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.ordner{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid #E6E1D6;background:#FFFFFF;text-decoration:none;color:#1C2027}
+.ordner:hover{box-shadow:0 10px 24px -16px rgba(28,32,39,.3)}
+.ordner .n{font-weight:650;font-size:14px}
+.ordner .s{font-size:12px;color:#5F6672}
+.ft{font-size:9.5px;font-weight:700;letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:#EEEAE1;color:#4B5563;white-space:nowrap}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="planung" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Disposition" modul="Datencenter" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="DI" ressort="Disposition" satz="Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation." modules="Wochenplan:15|Wochen-Übersicht|Wochenbilanz|Baustellen-Postfach:19|Datencenter:28|Notation &amp; Stellungnahme:1|Cockpit" active="Datencenter" k1v="12" k1l="Baustellen KW 45" k2v="25" k2l="Schichten" k3v="11/25" k3l="bestätigt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Datencenter</h1><span style="font-size: 13.5px; color: #5F6672">Alle Dateien und Nachweise der Baustellen, nach Baustelle und Art abgelegt.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Ordner exportieren</button><button type="button" class="prim">Datei hochladen</button></div></section>
+
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #E6E1D6; border-radius: 10px; background: #FFFFFF; color: #5F6672; font-size: 13px; min-width: 300px; box-sizing: border-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 15px; height: 15px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Dateien durchsuchen</span><input type="search" placeholder="Datei, Baustelle, A-Nr., Person" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; outline: none"></label>
+        <button type="button" class="ghost">Art: alle</button>
+        <button type="button" class="ghost">Zeitraum: 2026</button>
+        <button type="button" class="ghost">Nur ungeprüft</button>
+        <span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Speicher: 38 GB von 100 GB · 2.410 Dateien</span>
+      </section>
+
+      <section aria-label="Baustellen-Ordner" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <a href="#rk" class="ordner" style="border-color: #C9A44C; background: #FFFBF0"><span style="display: flex; justify-content: space-between; align-items: center"><span class="n">Rheinbrücke Köln</span><span class="chip warn">28 neu</span></span><span class="s">DB Netz · A-2288 · 412 Dateien · 6,1 GB</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><span class="ft">LN 41</span><span class="ft">Fotos 288</span><span class="ft">Checklisten 38</span><span class="ft">Verträge 4</span></span></a>
+        <a href="#mr" class="ordner"><span style="display: flex; justify-content: space-between; align-items: center"><span class="n">Mannheim Rbf</span><span class="chip neu">3 neu</span></span><span class="s">DB Netz · A-2301 · 236 Dateien · 3,4 GB</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><span class="ft">LN 22</span><span class="ft">Fotos 180</span><span class="ft">Checklisten 21</span></span></a>
+        <a href="#kh" class="ordner"><span style="display: flex; justify-content: space-between; align-items: center"><span class="n">Kaiserslautern Hbf</span><span class="chip neu">1 neu</span></span><span class="s">InfraGo · A-2291 · 198 Dateien · 2,9 GB</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><span class="ft">LN 18</span><span class="ft">Fotos 150</span><span class="ft">Checklisten 18</span></span></a>
+        <a href="#kg" class="ordner"><span style="display: flex; justify-content: space-between; align-items: center"><span class="n">Karlsruhe Gbf</span><span class="chip neu">0</span></span><span class="s">InfraGo · A-2305 · 121 Dateien · 1,8 GB</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><span class="ft">LN 12</span><span class="ft">Fotos 96</span><span class="ft">Checklisten 11</span></span></a>
+        <a href="#bw" class="ordner"><span style="display: flex; justify-content: space-between; align-items: center"><span class="n">BÜ Wiesloch</span><span class="chip neu">0</span></span><span class="s">Fwd · A-2290 · 44 Dateien · 0,6 GB</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><span class="ft">LN 4</span><span class="ft">Fotos 36</span></span></a>
+        <a href="#bl" class="ordner"><span style="display: flex; justify-content: space-between; align-items: center"><span class="n">Bf Landau</span><span class="chip neu">0</span></span><span class="s">InfraGo · A-2322 · 31 Dateien · 0,4 GB</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><span class="ft">LN 3</span><span class="ft">Fotos 26</span></span></a>
+        <a href="#ho" class="ordner"><span style="display: flex; justify-content: space-between; align-items: center"><span class="n">Homburg</span><span class="chip neu">archiv</span></span><span class="s">DB Netz · A-2297 · 310 Dateien · 4,2 GB</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><span class="ft">LN 30</span><span class="ft">Fotos 262</span><span class="ft">Verträge 2</span></span></a>
+        <a href="#alle" class="ordner" style="border-style: dashed; justify-content: center; align-items: center; color: #8A6A1F; font-weight: 600">5 weitere Baustellen ›</a>
+      </section>
+
+      <section class="card" style="overflow: hidden">
+        <div class="sech"><h2>Zuletzt abgelegt</h2><span class="chip neu">heute 31 Dateien</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Prüfung: Dateien aus der MA-App werden vor Ablage geprüft</span></div>
+        <table class="tbl">
+          <thead><tr><th>Datei</th><th>Art</th><th>Baustelle</th><th>Von</th><th>Zeit</th><th class="r">Größe</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>LN_Rheinbruecke_02-05-11.pdf</strong></td><td><span class="ft">LN</span></td><td>Rheinbrücke Köln</td><td>Bornemann</td><td>08:40</td><td class="r">2,1 MB</td><td><span class="chip warn">ungeprüft</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Prüfen</button></td></tr>
+            <tr><td><strong>IMG_4412.jpg</strong> … 4415</td><td><span class="ft">Foto</span></td><td>Rheinbrücke Köln</td><td>Bornemann</td><td>gestern 21:40</td><td class="r">11,8 MB</td><td><span class="chip ok">abgelegt</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+            <tr><td><strong>Checkliste_Arbeitsbeginn_04-11.pdf</strong></td><td><span class="ft">Checkliste</span></td><td>Rheinbrücke Köln</td><td>Bornemann</td><td>Mi 14:02</td><td class="r">0,4 MB</td><td><span class="chip ok">digital</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+            <tr><td><strong>LN_Kaiserslautern_02-04-11.pdf</strong></td><td><span class="ft">LN</span></td><td>Kaiserslautern Hbf</td><td>Kouassi</td><td>Do 07:40</td><td class="r">1,2 MB</td><td><span class="chip ok">akzeptiert</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+            <tr><td><strong>Schaden_KA-JB-331_Spiegel.jpg</strong></td><td><span class="ft">Foto</span></td><td>Rheinbrücke Köln</td><td>Bornemann</td><td>Di 22:30</td><td class="r">3,0 MB</td><td><span class="chip info">an Fuhrpark</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+            <tr><td><strong>Vertrag_DB-Netz_A-2288_Nachtrag-07.pdf</strong></td><td><span class="ft">Vertrag</span></td><td>Rheinbrücke Köln</td><td>Anna</td><td>Mo 10:15</td><td class="r">0,9 MB</td><td><span class="chip ok">abgelegt</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

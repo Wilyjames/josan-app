@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22)}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;text-align:left;color:#1C2027}
+.kpi:hover{box-shadow:0 14px 36px -24px rgba(28,32,39,.3)}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.sech{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:17px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#C9A44C;color:#1B2537;font-size:14px;font-weight:650}
+.prim:hover{background:#D9B55C}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13.5px;font-weight:600}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.drow{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.drow:hover{background:#FAF8F3}
+.card{min-width:0}
+.sq{width:40px;height:40px;border-radius:12px;background:#F8EFD8;color:#8A6A1F;display:flex;align-items:center;justify-content:center;flex:none}
+.sq svg{width:18px;height:18px}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:20px;padding:28px 32px 32px;box-sizing:border-box}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="assistenz" hint-size="280px,1100px"></dc-import>
+
+  <main class="main">
+    <dc-import name="Kopf" ressort="Assistenz" modul="Lage" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="AS" ressort="Assistenz" satz="Die Lage, der Josan-Assistent und die offenen Entscheidungen." modules="Lage|Josan-Assistent|Entscheidungen:2" active="Lage" k1v="5" k1l="Punkte heute" k2v="14" k2l="Bestätigungen offen" k3v="2" k3l="Entscheidungen" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+
+      <!-- Gruß -->
+      <section aria-label="Begrüßung" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #5F6672">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#C9A44C" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 18px; height: 18px"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            Donnerstag, 5. November <span class="chip" style="background: #F8EFD8; color: #7A5A12">KW 45</span>
+          </span>
+          <h1 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Guten Morgen, Wilfrid</h1>
+          <p style="margin: 0; font-size: 16px; color: #5F6672">Heute arbeiten <strong style="color: #1C2027">4 Leute</strong> auf <strong style="color: #1C2027">4 Baustellen</strong>. <strong style="color: #1C2027">5 Punkte</strong> warten auf dich.</p>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #2A6B45"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2A6B45"></span>Aktualisiert 08:11</span>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button type="button" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Tagesplan öffnen</button>
+          <a href="Wochenplan.dc.html" class="prim" style="text-decoration: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Zum Wochenplan</a>
+        </div>
+      </section>
+
+      <!-- KPI -->
+      <section aria-label="Kennzahlen" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+        <a href="Bestaetigungen.dc.html" class="kpi" style="text-decoration: none"><span style="display: flex; justify-content: space-between" class="ey">Bestätigungen offen<span aria-hidden="true">›</span></span><span class="num" style="color: #8E2A2A">14</span><span style="font-size: 13px; color: #5F6672">von 25 · KW 45</span></a>
+        <a href="Leistungsnachweise.dc.html" class="kpi" style="text-decoration: none"><span style="display: flex; justify-content: space-between" class="ey">Leistungsnachweise fehlen<span aria-hidden="true">›</span></span><span class="num" style="color: #7A5A12">12</span><span style="font-size: 13px; color: #5F6672">4 in dieser Woche</span></a>
+        <a href="MaAntraege.dc.html" class="kpi" style="text-decoration: none"><span style="display: flex; justify-content: space-between" class="ey">Anträge zu entscheiden<span aria-hidden="true">›</span></span><span class="num">2</span><span style="font-size: 13px; color: #5F6672">Urlaub · Tausch</span></a>
+        <a href="Mitteilungen.dc.html" class="kpi" style="text-decoration: none"><span style="display: flex; justify-content: space-between" class="ey">Nachrichten<span aria-hidden="true">›</span></span><span class="num">3</span><span style="font-size: 13px; color: #5F6672">Fabian Nack · dringend</span></a>
+      </section>
+
+      <!-- Zwei Spalten -->
+      <section aria-label="Heute" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <div class="card" style="flex: 999 1 520px; min-width: 0; overflow: hidden">
+          <div class="sech">
+            <span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-2 6-4 2 2-6z"></path></svg></span>
+            <h2>Heute im Einsatz</h2>
+            <span class="chip neu">4 Baustellen</span>
+            <a href="Cockpit.dc.html" style="margin-left: auto; font-size: 13.5px; font-weight: 600">Tagesplan öffnen ›</a>
+          </div>
+          <div class="drow"><span style="width: 110px; font-weight: 700; font-size: 15px">05:00<span style="font-weight: 400; color: #5F6672">–13:00</span></span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">BÜ Wiesloch</span><span style="font-size: 12.5px; color: #5F6672">Fwd · A-2290</span></span><span style="font-size: 13px; color: #5F6672">1 Person</span><span class="chip bad">1 unbestätigt</span></div>
+          <div class="drow"><span style="width: 110px; font-weight: 700; font-size: 15px">06:00<span style="font-weight: 400; color: #5F6672">–14:00</span></span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Mannheim Rbf</span><span style="font-size: 12.5px; color: #5F6672">DB Netz · A-2301</span></span><span style="font-size: 13px; color: #5F6672">1 Person</span><span class="chip bad">1 unbestätigt</span></div>
+          <div class="drow"><span style="width: 110px; font-weight: 700; font-size: 15px">07:00<span style="font-weight: 400; color: #5F6672">–15:00</span></span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Bf Landau</span><span style="font-size: 12.5px; color: #5F6672">InfraGo · A-2322</span></span><span style="font-size: 13px; color: #5F6672">1 Person</span><span class="chip ok">bestätigt</span></div>
+          <div class="drow"><span style="width: 110px; font-weight: 700; font-size: 15px">07:00<span style="font-weight: 400; color: #5F6672">–15:00</span></span><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 650">Ludwigshafen Rbf</span><span style="font-size: 12.5px; color: #5F6672">InfraGo · A-2312</span></span><span style="font-size: 13px; color: #5F6672">1 Person</span><span class="chip ok">bestätigt</span></div>
+        </div>
+
+        <div class="card" style="flex: 1 1 380px; max-width: 520px; min-width: 0; overflow: hidden">
+          <div class="sech">
+            <span class="sq" style="background: #E6F1EA; color: #2A6B45"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg></span>
+            <h2>Jetzt erledigen</h2>
+            <span class="chip neu" style="margin-left: auto">5</span>
+          </div>
+          <a href="Bestaetigungen.dc.html" class="drow" style="text-decoration: none"><span class="sq" style="width: 36px; height: 36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Bestätigungen nachfassen</span><span style="font-size: 12.5px; color: #5F6672">4 Leute · 6 abgelehnt · KW 45</span></span><span class="num" style="font-size: 20px">14</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+          <a href="WhatsApp.dc.html" class="drow" style="text-decoration: none"><span class="sq" style="width: 36px; height: 36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 9l9 6 9-6"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Rückmeldungen prüfen</span><span style="font-size: 12.5px; color: #5F6672">KW 45 · WhatsApp</span></span><span class="num" style="font-size: 20px">2</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+          <a href="Leistungsnachweise.dc.html" class="drow" style="text-decoration: none"><span class="sq" style="width: 36px; height: 36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Leistungsnachweise einholen</span><span style="font-size: 12.5px; color: #5F6672">Sakra nachfassen</span></span><span class="num" style="font-size: 20px">12</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+          <a href="MaAntraege.dc.html" class="drow" style="text-decoration: none"><span class="sq" style="width: 36px; height: 36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 8l2-4h12l2 4M9 12h6"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Anträge entscheiden</span><span style="font-size: 12.5px; color: #5F6672">Urlaub · Schicht-Tausch</span></span><span class="num" style="font-size: 20px">2</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+          <a href="Mitteilungen.dc.html" class="drow" style="text-decoration: none"><span class="sq" style="width: 36px; height: 36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"></path></svg></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Nachrichten beantworten</span><span style="font-size: 12.5px; color: #5F6672">Fabian Nack, seit 3 Tagen</span></span><span class="num" style="font-size: 20px">3</span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+        </div>
+      </section>
+
+      <!-- Woche -->
+      <section aria-label="Die Woche" class="card" style="overflow: hidden">
+        <div class="sech">
+          <span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>
+          <h2>Die Woche auf einen Blick</h2>
+          <span style="font-size: 13px; color: #5F6672">12 Baustellen · 25 Schichten · 205:30 h</span>
+          <a href="Wochenplan.dc.html" style="margin-left: auto; font-size: 13.5px; font-weight: 600">Wochenplan ›</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0">
+          <div style="padding: 14px 16px; border-right: 1px solid #EEEAE1; display: flex; flex-direction: column; gap: 6px"><span class="ey">Mo 02</span><span class="num" style="font-size: 22px">4</span><span class="chip ok" style="align-self: flex-start">komplett</span></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #EEEAE1; display: flex; flex-direction: column; gap: 6px"><span class="ey">Di 03</span><span class="num" style="font-size: 22px">4</span><span class="chip ok" style="align-self: flex-start">komplett</span></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #EEEAE1; display: flex; flex-direction: column; gap: 6px"><span class="ey">Mi 04</span><span class="num" style="font-size: 22px">3</span><span class="chip warn" style="align-self: flex-start">1 offen</span></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #EEEAE1; display: flex; flex-direction: column; gap: 6px; background: #FFFBF0; box-shadow: inset 0 3px 0 #C9A44C"><span class="ey" style="color: #8A6A1F">Do 05 · heute</span><span class="num" style="font-size: 22px">4</span><span class="chip bad" style="align-self: flex-start">2 unbestätigt</span></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #EEEAE1; display: flex; flex-direction: column; gap: 6px"><span class="ey">Fr 06</span><span class="num" style="font-size: 22px">4</span><span class="chip warn" style="align-self: flex-start">1 offen</span></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #EEEAE1; display: flex; flex-direction: column; gap: 6px"><span class="ey">Sa 07</span><span class="num" style="font-size: 22px">3</span><span class="chip bad" style="align-self: flex-start">2 Posten offen</span></div>
+          <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span class="ey">So 08</span><span class="num" style="font-size: 22px">3</span><span class="chip ok" style="align-self: flex-start">komplett</span></div>
+        </div>
+      </section>
+
+      <!-- Josan denkt mit -->
+      <aside aria-label="Josan denkt mit" class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px">
+        <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 12px; background: #1B2537; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A44C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"></path></svg></span>
+        <span style="flex: 1 1 320px; min-width: 0; font-size: 13.5px"><strong>Josan denkt mit</strong> <span style="color: #5F6672">· Aus dem Wochenplan abgeleitet: 11 Leistungsnachweise · 12 Checklisten. Zwei Posten offen am Samstag, Milan Alder ist frei geworden.</span></span>
+        <span style="display: flex; align-items: center; gap: 8px; margin-left: auto">
+          <button type="button" class="ghost" style="height: 36px">Später</button>
+          <a href="Assistent.dc.html" class="prim" style="height: 36px; text-decoration: none; font-size: 13px">Vorschlag ansehen</a>
+          <span class="chip neu">47</span>
+        </span>
+      </aside>
+
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

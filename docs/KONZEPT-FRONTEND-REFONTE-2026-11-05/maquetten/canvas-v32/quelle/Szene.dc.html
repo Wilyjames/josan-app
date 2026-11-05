@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ressort-Szene</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+.sz-k{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:22px;border-left:1px solid #2F3C57;min-width:0}
+.sz-k b{font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1;color:#FFFFFF;white-space:nowrap}
+.sz-k span{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#C9A44C;white-space:nowrap}
+.sz-t{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;line-height:1.2;border-radius:12px;background:#243049;border:1px solid #2F3C57;color:#EDE6D3;text-decoration:none;font-size:13.5px;font-weight:600;min-width:0}
+.sz-t:hover{background:#2B3A57;color:#FFFFFF}
+.sz-t i{width:8px;height:8px;border-radius:50%;background:#C9A44C;flex:none;font-style:normal}
+.sz-t span{min-width:0;font-size:13px}
+.sz-t b{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#2F3C57;color:#EDE6D3;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<header style="display: flex; flex-direction: column; gap: 16px; padding: 20px 32px 18px; background: #1B2537; color: #FFFFFF; box-sizing: border-box; position: relative; overflow: hidden">
+  <span aria-hidden="true" style="position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; border: 60px solid rgba(201,164,76,.07); pointer-events: none"></span>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; position: relative">
+    <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 16px; border: 1.5px solid #C9A44C; color: #C9A44C; display: flex; align-items: center; justify-content: center; flex: none; font-size: 17px; font-weight: 700; letter-spacing: .02em">{{kurz}}</span>
+    <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 320px">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #C9A44C; white-space: nowrap">Ressort · {{anzahl}} Module</span>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ressort}}</h1>
+      <span style="font-size: 13.5px; color: #C9D1DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{satz}}</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 22px">
+      <sc-if value="{{hatK1}}" hint-placeholder-val="{{true}}"><span class="sz-k" style="border-left: 0; padding-left: 0"><b>{{k1v}}</b><span>{{k1l}}</span></span></sc-if>
+      <sc-if value="{{hatK2}}" hint-placeholder-val="{{true}}"><span class="sz-k"><b>{{k2v}}</b><span>{{k2l}}</span></span></sc-if>
+      <sc-if value="{{hatK3}}" hint-placeholder-val="{{true}}"><span class="sz-k"><b>{{k3v}}</b><span>{{k3l}}</span></span></sc-if>
+    </div>
+  </div>
+  <nav aria-label="Module des Ressorts" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; position: relative">
+    <sc-for list="{{items}}" as="m" hint-placeholder-count="6">
+      <a href="{{m.href}}" class="sz-t" style="{{m.style}}" title="{{m.name}}"><i style="{{m.dot}}"></i><span>{{m.name}}</span><sc-if value="{{m.hatZahl}}" hint-placeholder-val="{{false}}"><b style="{{m.bz}}">{{m.zahl}}</b></sc-if></a>
+    </sc-for>
+  </nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kurz":{"editor":"text","default":"DI"},"ressort":{"editor":"text","default":"Disposition"},"satz":{"editor":"text","default":"Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation."},"modules":{"editor":"text","default":"Wochenplan:15|Wochen-Übersicht|Wochenbilanz|Baustellen-Postfach:19|Datencenter:28|Notation &amp; Stellungnahme:1|Cockpit"},"active":{"editor":"text","default":"Wochenplan"},"k1v":{"editor":"text","default":"12"},"k1l":{"editor":"text","default":"Baustellen KW 45"},"k2v":{"editor":"text","default":"25"},"k2l":{"editor":"text","default":"Schichten"},"k3v":{"editor":"text","default":"11/25"},"k3l":{"editor":"text","default":"bestätigt"},"$preview":{"width":1160,"height":190}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const v = (k) => (p[k] ?? '');
+    const active = v('active');
+    const links = {
+      'Lage':'Main.dc.html','Josan-Assistent':'Assistent.dc.html','Entscheidungen':'Entscheidungen.dc.html',
+      'Wochenplan':'Wochenplan.dc.html','Wochen-Übersicht':'WochenUebersicht.dc.html','Wochenbilanz':'Wochenbilanz.dc.html','Baustellen-Postfach':'BaustellenPostfach.dc.html','Datencenter':'Datencenter.dc.html','Notation & Stellungnahme':'Notation.dc.html','Cockpit':'Cockpit.dc.html',
+      'Mitteilungen':'Mitteilungen.dc.html','WhatsApp':'WhatsApp.dc.html','Bestätigungen':'Bestaetigungen.dc.html','Durchführung':'KmDurchfuehrung.dc.html','Anträge':'KmAntraege.dc.html','Abwesenheiten':'KmAbwesenheiten.dc.html','Showroom':'KmShowroom.dc.html',
+      'Eingang & Prüfung':'Leistungsnachweise.dc.html','Zuordnung':'Leistungsnachweise.dc.html','Vorbereitung & Versand':'LnVorbereitung.dc.html','Abrechnung & Belege':'Leistungsnachweise.dc.html','Qualität & Archiv':'Leistungsnachweise.dc.html',
+      'Material':'Material.dc.html','Material-QR':'MaterialQr.dc.html',
+      'Anfragen & Ausgabe':'Kraftstoff.dc.html','Belege & Geld':'Kraftstoff.dc.html','Verbrauch & Bericht':'Kraftstoff.dc.html','Einstellungen':'Kraftstoff.dc.html',
+      'Entscheidung & Bedarf':'Unterkunft.dc.html','Unterkünfte & Belegung':'Unterkunft.dc.html','Baustellen & Adressen':'Unterkunft.dc.html','Verträge & Zahlungen':'Unterkunft.dc.html',
+      'Vorschläge & Optimierung':'Fahrgemeinschaft.dc.html','Fahrten':'Fahrgemeinschaft.dc.html','Probleme':'Fahrgemeinschaft.dc.html','Statistik':'Fahrgemeinschaft.dc.html',
+      'Fahrzeugliste':'Fuhrpark.dc.html','Fahrzeug-Zuordnung':'FzZuordnung.dc.html','Protokolle':'FzProtokolle.dc.html','Postfach':'FzPostfach.dc.html','Führerscheine':'FzFuehrerscheine.dc.html','ADAC':'FzAdac.dc.html','Wartung':'FzWartung.dc.html','Ereignisse':'FzEreignisse.dc.html','Fahrten je Fahrzeug':'FzFahrten.dc.html','Versicherung':'FzVersicherung.dc.html','Kosten':'FzKosten.dc.html',
+      'Dokumente':'Personal.dc.html','Schulungen':'PeSchulungen.dc.html','Urlaub':'PeUrlaub.dc.html','Bestätigungen der Mitarbeiter':'PeBestaetigungen.dc.html','Personalkosten':'PeKosten.dc.html','PSA & Kleidung':'PePsa.dc.html','Medizinisch':'PeMedizinisch.dc.html',
+      'Lohn-Automatik':'LoAutomatik.dc.html','Lohn-Monat':'Lohn.dc.html','Lohnabrechnungen':'LoAbrechnungen.dc.html','Stundenlöhne':'LoStundenloehne.dc.html',
+      'Rentabilität':'Controlling.dc.html','Kosten-Zuordnung':'CoZuordnung.dc.html','Kostenmodell':'CoKostenmodell.dc.html','Wirtschaft':'CoWirtschaft.dc.html','Monat':'CoMonat.dc.html','Finanzen':'CoFinanzen.dc.html',
+      'Koordination':'Koordination.dc.html','Alle Aufgaben':'KoAufgaben.dc.html','Ziele':'KoZiele.dc.html','Überwachung':'KoUeberwachung.dc.html','GF-Cockpit':'KoGfCockpit.dc.html','Berichte':'KoBerichte.dc.html','Meine Aufgaben':'KoMeineAufgaben.dc.html',
+      'Projekte & Nachträge':'Projekte.dc.html','Baustellen-Register':'Projekte.dc.html','Preiskatalog':'Projekte.dc.html',
+      'QM-Übersicht':'Qualitaet.dc.html','Abweichungen':'QmAbweichungen.dc.html','Audit-Mappe':'QmAuditmappe.dc.html',
+      'Dokumentation':'PaDokumentation.dc.html','Verlauf':'Protokoll.dc.html','Berichte der GF':'PaBerichte.dc.html','Aufgaben':'PaAufgaben.dc.html',
+      'Stammdaten':'System.dc.html','Speicher':'SySpeicher.dc.html','System-Health':'SyHealth.dc.html',
+      'Konto':'Konto.dc.html','Passwort & Sicherheit':'Konto.dc.html','Benachrichtigungen':'Konto.dc.html','Geräte & Sitzungen':'Konto.dc.html'
+    };
+    const items = v('modules').split('|').filter(Boolean).map((s) => {
+      const [name, zahl] = s.split(':');
+      const on = name === active;
+      return {
+        name, zahl: zahl || '', hatZahl: !!zahl,
+        href: links[name] || ('#' + name.toLowerCase().replace(/[^a-zäöü]+/g, '-')),
+        style: on ? 'background:#C9A44C;border-color:#C9A44C;color:#1B2537' : '',
+        dot: on ? 'background:#1B2537' : '',
+        bz: on ? 'background:#1B2537;color:#F2E6C8' : ''
+      };
+    });
+    return {
+      kurz: v('kurz'), ressort: v('ressort'), satz: v('satz'), anzahl: String(items.length), items,
+      k1v: v('k1v'), k1l: v('k1l'), hatK1: v('k1v') !== '',
+      k2v: v('k2v'), k2l: v('k2l'), hatK2: v('k2v') !== '',
+      k3v: v('k3v'), k3l: v('k3l'), hatK3: v('k3v') !== ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bestätigungen der Mitarbeiter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 10px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.dot{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:11px;font-weight:700}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="personal" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Personal" modul="Bestätigungen der Mitarbeiter" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="PE" ressort="Personal" satz="Dokumente, Schulungen, Urlaub, PSA und medizinische Unterlagen der Mitarbeiter." modules="Dokumente:25|Schulungen:3|Urlaub:2|Bestätigungen der Mitarbeiter|Personalkosten|PSA &amp; Kleidung:1|Medizinisch:1" active="Bestätigungen der Mitarbeiter" k1v="25" k1l="Mitarbeiter" k2v="6" k2l="Fristen 30 Tage" k3v="2" k3l="Urlaubsanträge" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Bestätigungen der Mitarbeiter</h1><span style="font-size: 13.5px; color: #5F6672">Was jeder Mitarbeiter gelesen und bestätigt hat: Aushänge, Regeln, Unterweisungen, Datenschutz, Kleidung.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Nachweis PDF</button><button type="button" class="prim">Bestätigung anfordern</button></div></section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Matrix</h2><span class="chip warn">7 offen</span><span style="margin-left: auto; display: flex; gap: 12px; font-size: 12px; color: #5F6672"><span style="display: flex; align-items: center; gap: 5px"><span class="dot ok" aria-hidden="true">✓</span>bestätigt</span><span style="display: flex; align-items: center; gap: 5px"><span class="dot warn" aria-hidden="true">·</span>gesendet</span><span style="display: flex; align-items: center; gap: 5px"><span class="dot bad" aria-hidden="true">!</span>überfällig</span></span></div>
+          <table class="tbl">
+            <thead><tr><th>Mitarbeiter</th><th>Betriebsversammlung 13.11.</th><th>LN-Frist Montag 10:00</th><th>Arbeitsschutz 2026</th><th>Datenschutz</th><th>PSA erhalten</th><th>Handy-Regel</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fabian Nack</strong></td><td><span class="dot bad">!</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Erinnern</button></td></tr>
+              <tr><td><strong>Milan Alder</strong></td><td><span class="dot bad">!</span></td><td><span class="dot warn">·</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Erinnern</button></td></tr>
+              <tr><td><strong>Bertil Bornemann</strong></td><td><span class="dot bad">!</span></td><td><span class="dot warn">·</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><button type="button" class="mini">Papier</button></td></tr>
+              <tr><td><strong>Timon Neuber</strong></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><button type="button" class="mini">Akte</button></td></tr>
+              <tr><td><strong>Dorian Hellmann</strong></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot warn">·</span></td><td><span class="dot ok">✓</span></td><td><button type="button" class="mini">Akte</button></td></tr>
+              <tr><td><strong>Medard Kouassi</strong></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><button type="button" class="mini">Akte</button></td></tr>
+              <tr><td><strong>Sofia Radu</strong></td><td><span class="dot warn">·</span></td><td><span class="dot warn">·</span></td><td><span class="dot warn">·</span></td><td><span class="dot warn">·</span></td><td><span class="dot warn">·</span></td><td><span class="dot warn">·</span></td><td><button type="button" class="mini">Einstieg</button></td></tr>
+              <tr><td><strong>Thierry Robert</strong></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><span class="dot ok">✓</span></td><td><button type="button" class="mini">Akte</button></td></tr>
+            </tbody>
+          </table>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #FAF8F3; border-top: 1px solid #EEEAE1; font-size: 12.5px; color: #5F6672">8 von 25 gezeigt · <a href="#alle">alle anzeigen</a> · Jede Bestätigung trägt Datum, Gerät und Version des Textes.</div>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Laufende Bestätigungen</h2></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Betriebsversammlung 13.11.</span><span style="font-size: 12px; color: #5F6672">18 von 25 · Frist 12.11.</span></span><span class="chip warn">7 offen</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">LN-Frist Montag 10:00</span><span style="font-size: 12px; color: #5F6672">22 von 25 · seit Mo</span></span><span class="chip warn">3 offen</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Arbeitsschutz 2026</span><span style="font-size: 12px; color: #5F6672">24 von 25 · nur Sofia Radu</span></span><span class="chip ok">fast komplett</span></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">Wo bestätigt wird</span><span style="font-size: 13px; color: #5F6672; line-height: 1.5">In der MA-App unter „Jetzt zu tun“ oder am Schwarzen Brett. Wer kein Gerät hat, bestätigt auf Papier; das Büro trägt es hier ein.</span></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

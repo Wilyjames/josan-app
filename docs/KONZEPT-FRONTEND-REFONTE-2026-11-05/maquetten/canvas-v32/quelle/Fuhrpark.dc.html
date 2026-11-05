@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fuhrpark</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.tbl tr:hover td{background:#FAF8F3}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.kz{font-family:inherit;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;border:1.5px solid #1C2027;background:#FFFFFF;font-size:12px;white-space:nowrap}
+.frist{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid #E6E1D6;background:#FFFFFF}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="fuhrpark" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Fuhrpark" modul="Fahrzeugliste" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="FP" ressort="Fuhrpark" satz="Fahrzeuge, Fahrer, Übergaben, Fristen und Versicherung an einem Ort." modules="Fahrzeugliste|Fahrzeug-Zuordnung|Protokolle|Postfach:1|Führerscheine|ADAC|Wartung:2|Ereignisse:1|Fahrten je Fahrzeug|Versicherung|Kosten" active="Fahrzeugliste" k1v="8" k1l="Fahrzeuge" k2v="2" k2l="Fristen fällig" k3v="1" k3l="in Werkstatt" hint-size="100%,190px"></dc-import>
+        
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Fahrzeugliste</h1><span style="font-size: 13.5px; color: #5F6672">Alle Fahrzeuge, Status und Stammdaten.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Übergabe</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Fahrzeug anlegen</button></div></section>
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #E6E1D6; border-radius: 10px; background: #FFFFFF; color: #5F6672; font-size: 13px; min-width: 260px; box-sizing: border-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 15px; height: 15px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Fahrzeug suchen</span>
+          <input type="search" placeholder="Kennzeichen, Fahrer, Modell" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; outline: none">
+        </label>
+        <button type="button" class="ghost">Status: alle</button>
+        <button type="button" class="ghost">Standort: alle</button>
+        <span style="margin-left: auto; display: flex; gap: 8px"><button type="button" class="ghost">Liste drucken</button><button type="button" class="ghost">Excel</button></span>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Fahrzeuge</h2><span class="chip neu">8</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Fahrer laut Zuordnung · Standort im Fahrzeug</span></div>
+          <table class="tbl" style="min-width: 720px">
+            <thead><tr><th>Kennzeichen</th><th>Fahrzeug</th><th>Fahrer</th><th class="r">km</th><th>TÜV</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="kz">KA-JB 305</span></td><td style="white-space: nowrap">VW Crafter · 2022</td><td>Timon Neuber</td><td class="r">84.210</td><td>03/27</td><td><span class="chip ok">im Einsatz</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+              <tr><td><span class="kz">KA-JB 311</span></td><td>Ford Transit · 2020</td><td>Fabian Nack</td><td class="r">141.900</td><td><span style="color: #8E2A2A; font-weight: 600">11/26</span></td><td><span class="chip warn">Werkstatt Fr</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">TÜV planen</button></td></tr>
+              <tr><td><span class="kz">KA-JB 318</span></td><td>VW Crafter · 2023</td><td>Dorian Hellmann</td><td class="r">39.480</td><td>05/28</td><td><span class="chip ok">im Einsatz</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+              <tr><td><span class="kz">KA-JB 320</span></td><td style="white-space: nowrap">Mercedes Vito · 2021</td><td>—</td><td class="r">97.300</td><td>09/27</td><td><span class="chip neu">frei</span></td><td class="r"><button type="button" class="mini">Zuordnen</button></td></tr>
+              <tr><td><span class="kz">KA-JB 322</span></td><td>VW Caddy · 2024</td><td>Wilfrid</td><td class="r">12.050</td><td>07/27</td><td><span class="chip ok">im Einsatz</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+              <tr><td><span class="kz">KA-JB 324</span></td><td>Ford Transit · 2019</td><td>Milan Alder</td><td class="r">168.700</td><td><span style="color: #7A5A12; font-weight: 600">01/27</span></td><td><span class="chip info">Inspektion fällig</span></td><td class="r"><button type="button" class="mini">Termin</button></td></tr>
+              <tr><td><span class="kz">KA-JB 330</span></td><td>Anhänger · 2018</td><td>—</td><td class="r">—</td><td>02/27</td><td><span class="chip neu">frei</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+              <tr><td><span class="kz">KA-JB 331</span></td><td>Zweiwege · 2016</td><td>Bertil Bornemann</td><td class="r">61.200</td><td>06/27</td><td><span class="chip bad">Schaden gemeldet</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Ereignis</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Fristen</h2><span class="chip warn" style="margin-left: auto">2 fällig</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">TÜV · KA-JB 311</span><span style="font-size: 12px; color: #5F6672">fällig 30.11. · 25 Tage</span></span><span class="chip bad">bald</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Inspektion · KA-JB 324</span><span style="font-size: 12px; color: #5F6672">170.000 km · in 1.300 km</span></span><span class="chip warn">fällig</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Führerschein · Milan Alder</span><span style="font-size: 12px; color: #5F6672">Kontrolle vor 6 Monaten</span></span><span class="chip warn">kontrollieren</span></div>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Postfach</h2><span class="chip neu" style="margin-left: auto">1</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Bußgeld · KA-JB 311</span><span style="font-size: 12px; color: #5F6672">28.10. · A 5 · 35 € · Fahrer ermitteln</span></span><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Zuordnen</button></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <span class="ey">Kosten · November</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Kraftstoff</span><strong>2.340 €</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Werkstatt</span><strong>890 €</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Versicherung</span><strong>1.120 €</strong></span>
+            <a href="Controlling.dc.html" style="font-size: 12.5px; font-weight: 600">Je Baustelle im Controlling ›</a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wochen-Übersicht</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.ug{display:grid;grid-template-columns:220px repeat(6,minmax(0,1fr));align-items:stretch}
+.ug>div{border-bottom:1px solid #EEEAE1;padding:10px 12px;min-height:56px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.ug .h{background:#FAF8F3;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;border-bottom:1px solid #E6E1D6}
+.ug .h.akt{color:#8A6A1F;background:#FFFBF0}
+.wk{height:22px;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-size:11.5px;font-weight:700;color:#FFFFFF;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="planung" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Disposition" modul="Wochen-Übersicht" woche="KW 44 – KW 49" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="DI" ressort="Disposition" satz="Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation." modules="Wochenplan:15|Wochen-Übersicht|Wochenbilanz|Baustellen-Postfach:19|Datencenter:28|Notation &amp; Stellungnahme:1|Cockpit" active="Wochen-Übersicht" k1v="12" k1l="Baustellen KW 45" k2v="25" k2l="Schichten" k3v="11/25" k3l="bestätigt" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Wochen-Übersicht</h1><span style="font-size: 13.5px; color: #5F6672">Mehrere Wochen auf einen Blick: wer plant was, wo fehlt noch jemand.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Drucken</button><a href="Wochenplan.dc.html" class="prim">Woche öffnen</a></div></section>
+
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <div class="seg" role="group" aria-label="Zeitraum"><button type="button">4 Wochen</button><button type="button" aria-pressed="true">6 Wochen</button><button type="button">Quartal</button></div>
+        <div class="seg" role="group" aria-label="Zeigen"><button type="button" aria-pressed="true">Schichten</button><button type="button">Stunden</button><button type="button">Leute</button></div>
+        <button type="button" class="ghost">Kunde: alle</button>
+        <span style="margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: #5F6672"><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #2A6B45"></span>komplett</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #C9A44C"></span>unbestätigt</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #8E2A2A"></span>unvollständig</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #D9D3C6"></span>nur geplant</span></span>
+      </section>
+
+      <section class="card" style="overflow: hidden">
+        <div class="sech"><h2>Baustellen × Wochen</h2><span class="chip neu">12 Baustellen</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Klick auf eine Zelle öffnet die Woche</span></div>
+        <div class="ug">
+          <div class="h">Baustelle</div><div class="h">KW 44</div><div class="h akt">KW 45 · jetzt</div><div class="h">KW 46</div><div class="h">KW 47</div><div class="h">KW 48</div><div class="h">KW 49</div>
+          <div><strong>Kaiserslautern Hbf</strong><span style="font-size: 12px; color: #5F6672">InfraGo · bis 12/26</span></div><div><span class="wk" style="background: #2A6B45">3 · 36 h</span></div><div style="background: #FFFBF0"><span class="wk" style="background: #2A6B45">3 · 36 h</span></div><div><span class="wk" style="background: #2A6B45">3 · 36 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 36 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 36 h</span></div><div></div>
+          <div><strong>Mannheim Rbf</strong><span style="font-size: 12px; color: #5F6672">DB Netz · bis 02/27</span></div><div><span class="wk" style="background: #2A6B45">3 · 30 h</span></div><div style="background: #FFFBF0"><span class="wk" style="background: #8E2A2A">3 · 28 h · 2 offen</span></div><div><span class="wk" style="background: #C9A44C; color: #1B2537">3 · 30 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 30 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 30 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">2 · 20 h</span></div>
+          <div><strong>Rheinbrücke Köln</strong><span style="font-size: 12px; color: #5F6672">DB Netz · bis 03/27</span></div><div><span class="wk" style="background: #2A6B45">5 · 40 h</span></div><div style="background: #FFFBF0"><span class="wk" style="background: #8E2A2A">5 · 42 h · Sa offen</span></div><div><span class="wk" style="background: #C9A44C; color: #1B2537">6 · 48 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">6 · 48 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">6 · 48 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">6 · 48 h</span></div>
+          <div><strong>Karlsruhe Gbf</strong><span style="font-size: 12px; color: #5F6672">InfraGo · bis 11/26</span></div><div><span class="wk" style="background: #2A6B45">2 · 18 h</span></div><div style="background: #FFFBF0"><span class="wk" style="background: #8E2A2A">1 · 9 h · BÜP</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">2 · 18 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">1 · 9 h</span></div><div></div><div></div>
+          <div><strong>BÜ Wiesloch</strong><span style="font-size: 12px; color: #5F6672">Fwd · bis 01/27</span></div><div></div><div style="background: #FFFBF0"><span class="wk" style="background: #C9A44C; color: #1B2537">2 · 16 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">2 · 16 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">2 · 16 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">2 · 16 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">2 · 16 h</span></div>
+          <div><strong>Bf Landau</strong><span style="font-size: 12px; color: #5F6672">InfraGo · Einzeltage</span></div><div><span class="wk" style="background: #2A6B45">1 · 8 h</span></div><div style="background: #FFFBF0"><span class="wk" style="background: #2A6B45">1 · 8 h</span></div><div></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">1 · 8 h</span></div><div></div><div></div>
+          <div><strong>Neustadt (Weinstr.)</strong><span style="font-size: 12px; color: #5F6672">InfraGo · ab KW 45</span></div><div></div><div style="background: #FFFBF0"><span class="wk" style="background: #C9A44C; color: #1B2537">1 · 8 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 24 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 24 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 24 h</span></div><div><span class="wk" style="background: #D9D3C6; color: #1C2027">3 · 24 h</span></div>
+          <div><strong>Homburg</strong><span style="font-size: 12px; color: #5F6672">DB Netz · pausiert</span></div><div><span class="wk" style="background: #2A6B45">6 · 48 h</span></div><div style="background: #FFFBF0"><span class="wk" style="background: #EEEAE1; color: #5F6672; text-decoration: line-through">6 · storniert</span></div><div><span class="wk" style="background: #EEEAE1; color: #5F6672">pausiert</span></div><div><span class="wk" style="background: #EEEAE1; color: #5F6672">pausiert</span></div><div></div><div></div>
+          <div style="border-bottom: 0; background: #FAF8F3"><strong>Summe</strong></div><div style="border-bottom: 0; background: #FAF8F3"><strong>20 · 180 h</strong></div><div style="border-bottom: 0; background: #FFFBF0"><strong>25 · 205 h</strong><span style="font-size: 11.5px; color: #8E2A2A; font-weight: 600">15 unvollständig</span></div><div style="border-bottom: 0; background: #FAF8F3"><strong>23 · 196 h</strong><span style="font-size: 11.5px; color: #7A5A12; font-weight: 600">12 unbestätigt</span></div><div style="border-bottom: 0; background: #FAF8F3"><strong>21 · 181 h</strong></div><div style="border-bottom: 0; background: #FAF8F3"><strong>17 · 134 h</strong></div><div style="border-bottom: 0; background: #FAF8F3"><strong>13 · 108 h</strong></div>
+        </div>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; overflow: hidden">
+          <div class="sech"><h2>Auslastung der Leute</h2><span class="chip neu">25 Mitarbeiter</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Soll 40 h · Woche</span></div>
+          <div class="drow"><span style="width: 160px; font-weight: 650">KW 45 · jetzt</span><span style="flex: 1; height: 10px; border-radius: 5px; background: #EEEAE1; overflow: hidden"><span style="display: block; width: 82%; height: 100%; background: #2A6B45"></span></span><span style="width: 140px; text-align: right; font-size: 13px">82 % · 3 frei</span></div>
+          <div class="drow"><span style="width: 160px; font-weight: 650">KW 46</span><span style="flex: 1; height: 10px; border-radius: 5px; background: #EEEAE1; overflow: hidden"><span style="display: block; width: 78%; height: 100%; background: #C9A44C"></span></span><span style="width: 140px; text-align: right; font-size: 13px">78 % · 5 frei</span></div>
+          <div class="drow"><span style="width: 160px; font-weight: 650">KW 47</span><span style="flex: 1; height: 10px; border-radius: 5px; background: #EEEAE1; overflow: hidden"><span style="display: block; width: 72%; height: 100%; background: #C9A44C"></span></span><span style="width: 140px; text-align: right; font-size: 13px">72 % · 7 frei</span></div>
+          <div class="drow"><span style="width: 160px; font-weight: 650">KW 48</span><span style="flex: 1; height: 10px; border-radius: 5px; background: #EEEAE1; overflow: hidden"><span style="display: block; width: 54%; height: 100%; background: #D9D3C6"></span></span><span style="width: 140px; text-align: right; font-size: 13px">54 % · noch offen</span></div>
+        </div>
+        <aside style="flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Lücken</h2><span class="chip bad" style="margin-left: auto">3</span></div>
+            <a href="Wochenplan.dc.html" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">KW 45 · Sa · Rheinbrücke Köln</span><span style="font-size: 12px; color: #5F6672">SA · SI offen</span></span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+            <a href="#kw46" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">KW 46 · Mannheim Rbf</span><span style="font-size: 12px; color: #5F6672">3 Schichten unbestätigt</span></span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+            <a href="#kw47" class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">KW 47 · Neustadt</span><span style="font-size: 12px; color: #5F6672">noch keine Besetzung</span></span><span aria-hidden="true" style="color: #8A919C">›</span></a>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">Nächste Schritte</span><span style="font-size: 13px; color: #5F6672; line-height: 1.5">KW 46 ist zu 78 % besetzt. Der Plan geht am Freitag 12:00 an die Mitarbeiter. 5 Leute sind noch ohne Einsatz.</span><a href="#kw46" class="ghost" style="align-self: flex-start; height: 32px; font-size: 12.5px">KW 46 planen</a></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

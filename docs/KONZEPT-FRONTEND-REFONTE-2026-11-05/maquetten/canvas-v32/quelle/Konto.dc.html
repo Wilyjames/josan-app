@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mein Konto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.f{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid #EEEAE1}
+.f label{font-size:13.5px;font-weight:600}
+.f .h{font-size:12px;color:#5F6672;font-weight:400;display:block;margin-top:2px}
+.in{height:38px;padding:0 12px;border:1px solid #D9D3C6;border-radius:10px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#1C2027;max-width:360px;width:100%;box-sizing:border-box}
+.seg{display:inline-flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.sw{position:relative;width:42px;height:24px;border-radius:12px;border:0;background:#2A6B45;flex:none}
+.sw i{position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#FFFFFF}
+.sw.aus{background:#D9D3C6}.sw.aus i{left:3px}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.toc{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:10px;color:#1C2027;text-decoration:none;font-size:13.5px;font-weight:600}
+.toc:hover{background:#EEEAE1}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="team" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="" modul="Mein Konto" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="WB" ressort="Mein Konto" satz="Dein Konto, Passwort und Einstellungen." modules="Konto|Passwort &amp; Sicherheit|Einstellungen|Benachrichtigungen|Geräte &amp; Sitzungen" active="Konto" k1v="" k1l="" k2v="" k2l="" k3v="" k3l="" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Mein Konto</h1><span style="font-size: 13.5px; color: #5F6672">Dein Konto, Passwort und Einstellungen.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Abmelden</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Änderungen speichern</button></div></section>
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <nav aria-label="Abschnitte" style="flex: 0 0 220px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 16px">
+          <a href="#konto" class="toc" style="background: #FFFFFF; box-shadow: inset 3px 0 0 #C9A44C">Konto</a>
+          <a href="#passwort" class="toc">Passwort &amp; Sicherheit</a>
+          <a href="#einstellungen" class="toc">Einstellungen</a>
+          <a href="#benachrichtigungen" class="toc">Benachrichtigungen</a>
+          <a href="#geraete" class="toc">Geräte &amp; Sitzungen</a>
+        </nav>
+
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <section id="konto" class="card" style="overflow: hidden">
+            <div class="sech"><h2>Konto</h2><span class="chip neu" style="margin-left: auto">Profil: Master</span></div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px"><span style="width: 56px; height: 56px; border-radius: 50%; background: #1B2537; color: #FFFFFF; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center">WB</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700">Wilfrid B.</span><span style="font-size: 12.5px; color: #5F6672">Geschäftsführung · seit 2019 · Josan Bahnbetrieb</span></span><button type="button" class="ghost" style="margin-left: auto; height: 32px; font-size: 12.5px">Bild ändern</button></div>
+            <div class="f"><label for="name">Name</label><input id="name" class="in" type="text" value="Wilfrid B."></div>
+            <div class="f"><label for="mail">E-Mail<span class="h">Für Anmeldung und Berichte</span></label><input id="mail" class="in" type="email" value="wilfrid@josan-bahnbetrieb.de"></div>
+            <div class="f"><label for="tel">Telefon<span class="h">Für Rückrufe aus der MA-App</span></label><input id="tel" class="in" type="tel" value="+49 721 000 00 00"></div>
+            <div class="f"><label for="sprache">Sprache</label><select id="sprache" class="in" style="max-width: 200px"><option>Deutsch</option><option>Français</option></select></div>
+          </section>
+
+          <section id="passwort" class="card" style="overflow: hidden">
+            <div class="sech"><h2>Passwort &amp; Sicherheit</h2><span class="chip ok" style="margin-left: auto">zuletzt geändert vor 41 Tagen</span></div>
+            <div class="f"><label for="pw1">Neues Passwort<span class="h">Mindestens 12 Zeichen</span></label><input id="pw1" class="in" type="password" placeholder="••••••••••••"></div>
+            <div class="f"><label for="pw2">Wiederholen</label><input id="pw2" class="in" type="password" placeholder="••••••••••••"></div>
+            <div class="f"><label>Zweiter Faktor<span class="h">Code per App bei neuem Gerät</span></label><span style="display: flex; align-items: center; gap: 10px"><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Zweiter Faktor"><i></i></button><span style="font-size: 13px">aktiv</span></span></div>
+          </section>
+
+          <section id="einstellungen" class="card" style="overflow: hidden">
+            <div class="sech"><h2>Einstellungen</h2></div>
+            <div class="f"><label>Ressortband<span class="h">Auf jedem Modul-Schirm</span></label><div class="seg" role="group" aria-label="Ressortband"><button type="button" aria-pressed="true">Leiste (Standard)</button><button type="button">Volle Szene</button></div></div>
+            <div class="f"><label>Ressort öffnet<span class="h">Beim Klick in der Leiste</span></label><div class="seg" role="group" aria-label="Ressort öffnet"><button type="button" aria-pressed="true">Seite</button><button type="button">Erstes Modul</button></div></div>
+            <div class="f"><label>Thema</label><div class="seg" role="group" aria-label="Thema"><button type="button" aria-pressed="true">Hell</button><button type="button">Dunkel</button><button type="button">Nach Tageszeit</button></div></div>
+            <div class="f"><label>Schrift</label><div class="seg" role="group" aria-label="Schrift"><button type="button">Kompakt</button><button type="button" aria-pressed="true">Standard</button><button type="button">Groß</button></div></div>
+            <div class="f"><label>Wochenplan-Dichte<span class="h">Beim Öffnen</span></label><div class="seg" role="group" aria-label="Dichte"><button type="button">Übersicht</button><button type="button" aria-pressed="true">Normal</button><button type="button">Detail</button></div></div>
+            <div class="f"><label>Startseite</label><div class="seg" role="group" aria-label="Startseite"><button type="button" aria-pressed="true">Lage</button><button type="button">Wochenplan</button><button type="button">Letzter Schirm</button></div></div>
+          </section>
+
+          <section id="benachrichtigungen" class="card" style="overflow: hidden">
+            <div class="sech"><h2>Benachrichtigungen</h2><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Push · E-Mail · Glocke</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Bestätigung fehlt nach Frist</span><span style="font-size: 12px; color: #5F6672">Glocke + Push</span></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Bestätigung fehlt"><i></i></button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Antrag eingegangen</span><span style="font-size: 12px; color: #5F6672">Glocke</span></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Antrag"><i></i></button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Tagesbericht 18:00</span><span style="font-size: 12px; color: #5F6672">E-Mail</span></span><button type="button" class="sw aus" role="switch" aria-checked="false" aria-label="Tagesbericht"><i></i></button></div>
+          </section>
+
+          <section id="geraete" class="card" style="overflow: hidden">
+            <div class="sech"><h2>Geräte &amp; Sitzungen</h2><button type="button" class="ghost" style="margin-left: auto; height: 30px; font-size: 12.5px">Alle anderen abmelden</button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Büro · Chrome · Windows</span><span style="font-size: 12px; color: #5F6672">dieses Gerät · aktiv</span></span><span class="chip ok">jetzt</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">iPhone · Josan App</span><span style="font-size: 12px; color: #5F6672">zuletzt gestern 19:40</span></span><button type="button" class="ghost" style="height: 30px; font-size: 12.5px">Nur dieses Gerät abmelden</button></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

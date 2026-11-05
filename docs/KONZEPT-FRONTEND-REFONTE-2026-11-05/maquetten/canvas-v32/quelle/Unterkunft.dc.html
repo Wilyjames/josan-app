@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Unterkunft</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.tbl tr:hover td{background:#FAF8F3}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.fall{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid #E6E1D6;border-radius:14px;background:#FFFFFF}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="unterkunft" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="" modul="Unterkunft" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="UK" ressort="Unterkunft" satz="Unterkünfte, Bedarf, Verträge und Zahlungen." modules="Entscheidung &amp; Bedarf:3|Unterkünfte &amp; Belegung|Baustellen &amp; Adressen|Verträge &amp; Zahlungen:2" active="Entscheidung &amp; Bedarf" k1v="3" k1l="Fälle offen" k2v="11" k2l="Nächte KW 45" k3v="2" k3l="Zahlungen fällig" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Entscheidung &amp; Bedarf</h1><span style="font-size: 13.5px; color: #5F6672">Unterkünfte, Bedarf, Verträge und Zahlungen.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Unterkunft anlegen</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Fall entscheiden</button></div></section>
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <button type="button" class="ghost">Region: alle</button>
+        <span style="margin-left: auto"><button type="button" class="ghost">Belegung drucken</button></span>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Fälle zur Entscheidung</h2><span class="chip warn">3</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Aus dem Wochenplan: Anfahrt über 90 Minuten</span></div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px 18px">
+              <div class="fall"><span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 650">Mannheim Rbf</span><span class="chip bad">heute</span></span><span style="font-size: 12.5px; color: #5F6672">Timon Neuber · Nacht Di–Do · 128 km von zu Hause</span><span style="font-size: 12.5px"><strong>Vorschlag:</strong> Pension Rheinblick · 2 Nächte · 118 €</span><span style="display: flex; gap: 6px"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Buchen</button><button type="button" class="mini">Fahrgemeinschaft</button></span></div>
+              <div class="fall"><span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 650">Rheinbrücke Köln</span><span class="chip warn">Mo 09.11</span></span><span style="font-size: 12.5px; color: #5F6672">3 Leute · Mo–Do · Spätschicht bis 22:00</span><span style="font-size: 12.5px"><strong>Vorschlag:</strong> Monteurzimmer Deutz · 3 Zimmer · 4 Nächte · 612 €</span><span style="display: flex; gap: 6px"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Buchen</button><button type="button" class="mini">Andere wählen</button></span></div>
+              <div class="fall"><span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 650">Kaiserslautern Hbf</span><span class="chip neu">KW 46</span></span><span style="font-size: 12.5px; color: #5F6672">Dorian Hellmann · Mo–Mi · Vertrag läuft aus</span><span style="font-size: 12.5px"><strong>Vorschlag:</strong> Vertrag Hotel Zollamt verlängern · bis 31.12.</span><span style="display: flex; gap: 6px"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Verlängern</button><button type="button" class="mini">Kündigen</button></span></div>
+            </div>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Belegung KW 45</h2><span class="chip neu">11 Nächte · 4 Unterkünfte</span></div>
+            <table class="tbl" style="min-width: 700px">
+              <thead><tr><th>Unterkunft</th><th>Ort</th><th>Wer</th><th>Nächte</th><th class="r">Kosten</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Hotel Zollamt</strong><br><span style="font-size: 12px; color: #5F6672">Vertrag bis 15.11.</span></td><td>Kaiserslautern</td><td>Hellmann, Nack</td><td>Mo–Mi · 2 × 2</td><td class="r">236 €</td><td><span class="chip ok">gebucht</span></td><td class="r"><button type="button" class="mini">Beleg</button></td></tr>
+                <tr><td><strong>Monteurzimmer Deutz</strong><br><span style="font-size: 12px; color: #5F6672">Rahmenvertrag</span></td><td>Köln</td><td>Bornemann</td><td>Mo–Do · 3</td><td class="r">153 €</td><td><span class="chip ok">gebucht</span></td><td class="r"><button type="button" class="mini">Beleg</button></td></tr>
+                <tr><td><strong>Pension Rheinblick</strong><br><span style="font-size: 12px; color: #5F6672">Einzelbuchung</span></td><td>Mannheim</td><td>Neuber</td><td>Di–Do · 2</td><td class="r">118 €</td><td><span class="chip warn">Entscheidung</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Buchen</button></td></tr>
+                <tr><td><strong>Gästehaus Landau</strong><br><span style="font-size: 12px; color: #5F6672">Rahmenvertrag</span></td><td>Landau</td><td>Neuber</td><td>Do · 1</td><td class="r">59 €</td><td><span class="chip info">Zahlung fällig</span></td><td class="r"><button type="button" class="mini">Zahlen</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Verträge &amp; Zahlungen</h2><span class="chip warn" style="margin-left: auto">2 fällig</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Hotel Zollamt · Oktober</span><span style="font-size: 12px; color: #5F6672">Rechnung 1.180 € · fällig 10.11.</span></span><button type="button" class="mini">Freigeben</button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Gästehaus Landau</span><span style="font-size: 12px; color: #5F6672">59 € · fällig heute</span></span><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Zahlen</button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Monteurzimmer Deutz</span><span style="font-size: 12px; color: #5F6672">Rahmenvertrag bis 31.03.27</span></span><span class="chip ok">läuft</span></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <span class="ey">Bedarf nächste 4 Wochen</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>KW 46</span><strong>14 Nächte</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>KW 47</span><strong>9 Nächte</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>KW 48</span><strong>12 Nächte</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>KW 49</span><strong style="color: #7A5A12">noch ohne Plan</strong></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px dashed #D9D3C6; color: #5F6672; font-size: 12.5px"><span style="font-weight: 650; color: #1C2027">Regel</span>Ab 90 Minuten Anfahrt oder Nachtschicht schlägt die App eine Unterkunft vor. Die Entscheidung bleibt bei der Disposition.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

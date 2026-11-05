@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mitarbeiter · Plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}button{font-family:inherit;cursor:pointer}
+.m-chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.m-ok{background:#E6F1EA;color:#2A6B45}.m-warn{background:#F8EFD8;color:#7A5A12}.m-bad{background:#F5E5E3;color:#8E2A2A}.m-neu{background:#EEEAE1;color:#4B5563}
+.dp{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border-radius:14px;border:1px solid #E6E1D6;background:#FFFFFF;text-decoration:none;color:#1C2027;font-size:11px;font-weight:600}
+.dp b{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.dp span{font-size:10px;color:#5F6672;white-space:nowrap}
+.dp i{width:7px;height:7px;border-radius:50%;margin-top:2px}
+.mcard{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:18px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 12px 28px -22px rgba(28,32,39,.28);overflow:hidden}
+.mc-t{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
+.mc-t>span:nth-child(2){white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mc-t .m-chip{flex:none;margin-left:0}
+.spur{width:22px;height:22px;border-radius:7px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#FFFFFF}
+.mc-line{display:flex;align-items:flex-start;gap:12px;padding:0 18px;font-size:14px;line-height:1.45}
+.mc-line svg{width:17px;height:17px;flex:none;color:#8A6A1F;margin-top:3px}
+.mc-line .l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mc-line .l em{font-style:normal;font-size:11.5px;color:#5F6672;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.fn{font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:#EEEAE1;color:#4B5563;white-space:nowrap}
+.tel{font-weight:600;color:#8A6A1F;text-decoration:none;white-space:nowrap}
+.bst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:18px 18px 0}
+.bst button{height:48px;border-radius:14px;font-size:14px;font-weight:650;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.bst .ok{background:#2A6B45;border-color:#2A6B45;color:#FFFFFF}
+.bst .later{border-color:#C9A44C;color:#7A5A12}
+.bst .nein{border-color:#B98B87;color:#8E2A2A}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:999px;border:1px solid #E6E1D6;background:#FAF8F3;font-size:12.5px;font-weight:600;color:#1C2027;text-decoration:none;white-space:nowrap}
+.chips svg{width:15px;height:15px;color:#8A6A1F}
+.mehr{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;margin-top:14px;border-top:1px solid #EEEAE1;font-size:14px;font-weight:600;color:#8A6A1F;background:transparent;border-left:0;border-right:0;border-bottom:0;width:100%}
+.acc{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 18px;border-top:1px solid #EEEAE1;background:#FFFFFF;color:#1C2027;text-decoration:none}
+.acc svg{width:18px;height:18px;color:#8A6A1F;flex:none}
+.acc .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.acc .t b{font-size:14px;font-weight:650}
+.acc .t span{font-size:12.5px;color:#5F6672}
+.acc .ch{color:#8A919C;flex:none}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 18px 14px}
+.seg3 button{height:44px;border-radius:12px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:13px;font-weight:600;color:#1C2027}
+.zu{display:flex;align-items:center;gap:14px;min-height:80px;padding:0 18px;background:#FFFFFF;border:1px solid #E6E1D6;border-radius:18px;text-decoration:none;color:#1C2027}
+.frei{display:flex;align-items:center;gap:12px;height:44px;padding:0 18px;font-size:14px;font-weight:600;color:#5F6672;background:#FAF8F3;border:1px dashed #D9D3C6;border-radius:14px}
+.row48{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;font-size:14px;font-weight:600}
+.row48 svg{width:17px;height:17px;color:#8A6A1F;flex:none}
+.m-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 4px;font-size:10px;font-weight:600;color:#5F6672;text-decoration:none;position:relative}
+.m-tab svg{width:22px;height:22px}
+.m-tab b{position:absolute;top:4px;right:calc(50% - 18px);min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:#8E2A2A;color:#FFFFFF;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1100px; background: #F6F4EE; display: flex; flex-direction: column; box-sizing: border-box">
+  <header style="display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 18px; background: #1B2537; color: #FFFFFF; box-sizing: border-box">
+    <span style="display: flex; flex-direction: column; line-height: 1.15; min-width: 0; flex: 1"><span style="font-size: 10.5px; color: #C9A44C; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">Do 5. Nov · KW 45</span><span style="font-size: 16px; font-weight: 700">Mein Plan</span></span>
+    <a href="#notfall" aria-label="Notfall" style="width: 40px; height: 40px; border-radius: 10px; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></a>
+    <a href="MaProfil.dc.html" aria-label="Profil" style="width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #C9A44C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">FN</a>
+  </header>
+
+  <!-- Zeitwahl -->
+  <div style="display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 18px; box-sizing: border-box">
+    <span style="display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid #E6E1D6; border-radius: 12px; background: #FFFFFF">
+      <button type="button" aria-label="Vorherige Woche" style="width: 36px; height: 34px; border: 0; border-radius: 9px; background: transparent; color: #5F6672"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <span style="font-size: 14px; font-weight: 700; padding: 0 12px; white-space: nowrap">KW 45 · 02.11–08.11</span>
+      <button type="button" aria-label="Nächste Woche" style="width: 36px; height: 34px; border: 0; border-radius: 9px; background: transparent; color: #5F6672"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </span>
+  </div>
+
+  <!-- Deine Woche (collante) -->
+  <section aria-label="Deine Woche" style="position: sticky; top: 56px; z-index: 2; background: #F6F4EE; padding: 2px 18px 14px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E6E1D6">
+    <span style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 17px; font-weight: 700">Deine Woche</span><span style="font-size: 12.5px; color: #5F6672">4 Schichten · 40:00 h</span></span>
+    <div style="display: flex; gap: 6px">
+      <a href="#mo" class="dp"><b>02</b>Mo<span>07:00</span><i style="background: #2A6B45"></i></a>
+      <a href="#di" class="dp"><b>03</b>Di<span>07:00</span><i style="background: #2A6B45"></i></a>
+      <a href="#mi" class="dp"><b>04</b>Mi<span>frei</span><i style="background: #EEEAE1"></i></a>
+      <a href="#do" class="dp" style="border-color: #C9A44C; background: #FFFBF0; color: #8A6A1F"><b>05</b>Do<span style="color: #8A6A1F">frei</span><i style="background: #C9A44C"></i></a>
+      <a href="#fr" class="dp"><b>06</b>Fr<span>08:00</span><i style="background: #C9A44C"></i></a>
+      <a href="#sa" class="dp"><b>07</b>Sa<span>13:30</span><i style="background: #C9A44C"></i></a>
+      <a href="#so" class="dp"><b>08</b>So<span>frei</span><i style="background: #EEEAE1"></i></a>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-direction: column; gap: 16px; padding: 16px 18px 20px; flex: 1">
+    <!-- Ligne d'action -->
+    <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border-radius: 14px; background: #FFFBF0; border: 1px solid #E9D9AE">
+      <span style="font-size: 14px; font-weight: 600; color: #7A5A12; flex: 1; min-width: 0; line-height: 1.3">2 Schichten warten auf deine Antwort</span>
+      <button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #2A6B45; color: #FFFFFF; font-size: 13px; font-weight: 650; white-space: nowrap; flex: none">Alle 2 bestätigen</button>
+    </div>
+
+    <!-- Held: nächste Schicht -->
+    <section aria-label="Nächste Schicht" style="background: #8B2A2A; color: #FFFFFF; border-radius: 18px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px">
+      <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #E3C77A; white-space: nowrap">Morgen · nächste Schicht</span><span style="font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); white-space: nowrap">in 23 Std 41 Min</span></span>
+      <span style="font-size: 23px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15">Neustadt (Weinstr.)</span>
+      <span style="font-size: 15px; color: #F3DCDC">Fr 06.11 · 08:00–16:00</span>
+      <span style="font-size: 14px; color: #F3DCDC">Sicherungsposten (SIPO)</span>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 14px; padding-top: 4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px; flex: none"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span style="flex: 1; min-width: 0">Stellwerk Nord · Parkplatz</span><a href="#route" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: #C9A44C; color: #1B2537; font-size: 13px; font-weight: 650; text-decoration: none; flex: none">Route</a></span>
+      <span style="font-size: 13px; color: #F3DCDC; border-top: 1px solid rgba(255,255,255,.2); padding-top: 10px; line-height: 1.5">Bereitlegen: Warnweste · Helm · Funk 1 · Ausweis</span>
+    </section>
+
+    <!-- Vergangene Tage -->
+    <a href="#mo" id="mo" class="zu"><span style="width: 42px; display: flex; flex-direction: column; align-items: center; line-height: 1.1; flex: none"><b style="font-size: 18px; letter-spacing: -.02em">02</b><span style="font-size: 10.5px; font-weight: 600; color: #5F6672">MO</span></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650; font-size: 15px">Kaiserslautern Hbf</span><span style="font-size: 13px; color: #5F6672">07:00–19:00 · Helfer</span></span><span class="m-chip m-ok">vorbei</span></a>
+    <a href="#di" id="di" class="zu"><span style="width: 42px; display: flex; flex-direction: column; align-items: center; line-height: 1.1; flex: none"><b style="font-size: 18px; letter-spacing: -.02em">03</b><span style="font-size: 10.5px; font-weight: 600; color: #5F6672">DI</span></span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px"><span style="font-weight: 650; font-size: 15px">Kaiserslautern Hbf</span><span style="font-size: 13px; color: #5F6672">07:00–19:00 · Helfer</span></span><span class="m-chip m-ok">vorbei</span></a>
+    <div id="mi" class="frei">Mi 04 · frei</div>
+    <div id="do" class="frei" style="border-color: #C9A44C; background: #FFFBF0; color: #8A6A1F">Do 05 · heute · frei</div>
+
+    <!-- Fr: dépliée -->
+    <section id="fr" class="mcard" aria-label="Schicht Freitag">
+      <div class="mc-t"><span class="spur" style="background: #C9A44C; color: #1B2537">F</span><span style="font-size: 15px; font-weight: 700; letter-spacing: -.01em">Fr 06.11 · 08:00–16:00</span><span class="m-chip m-warn" style="margin-left: auto">bitte bestätigen</span></div>
+      <div style="padding: 12px 18px 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 18px; font-weight: 700; letter-spacing: -.01em">Neustadt (Weinstr.)</span><span style="font-size: 13px; color: #5F6672">Stellwerk Nord · InfraGo · A-2330 · 8:00 h</span></div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px">
+        <div class="mc-line"><span class="fn" style="margin-top: 1px">SIPO</span><span class="l"><em>Deine Funktion</em>Sicherungsposten · Gleis 2</span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4.5-6.2"></path></svg><span class="l"><em>Team</em><span>Timon Neuber · Sicherungsaufsicht (SA)</span><span>Fabian Nack (du) · SIPO</span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg><span class="l"><em>Sakra</em><span>Timon Neuber · <a href="#tel" class="tel">0170 000 00 05</a></span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13l2-5h14l2 5v5H3zM7 18a1.5 1.5 0 1 0 0 .01M17 18a1.5 1.5 0 1 0 0 .01"></path></svg><span class="l"><em>Fahrgemeinschaft</em><span>Du fährst · KA-JB 320</span><span>Timon steigt in Landau zu, 07:20</span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"></path></svg><span class="l"><em>Material</em><span>Funk 1 · Warnweste · Helm</span><span>Ausgabe Lager Mannheim ab 06:30</span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span class="l"><em>Treffpunkt</em><span>Parkplatz Stellwerk Nord, 07:45 · <a href="#route" class="tel">Route</a></span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span class="l"><em>Unterkunft</em><span>Keine · Heimfahrt nach Schichtende</span></span></div>
+        <div class="mc-line" style="color: #7A5A12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #7A5A12"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg><span class="l"><em style="color: #7A5A12">Hinweis</em><span>Oberleitung unter Spannung · Unterweisung vor Ort</span></span></div>
+      </div>
+      <div class="bst" role="group" aria-label="Antwort auf die Schicht"><button type="button" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M5 12l4 4L19 6"></path></svg>Bestätigen</button><button type="button" class="later">Unsicher</button><button type="button" class="nein">Ablehnen</button></div>
+      <div class="chips" aria-label="Aktionen"><a href="#ln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg>LN</a><a href="#route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"></path></svg>Route</a><a href="#tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Anrufen</a><a href="#psa">PSA</a><a href="#problem">Problem</a><a href="#kannnicht">Kann nicht</a></div>
+      <button type="button" class="mehr" aria-expanded="true">Mehr zu dieser Schicht ▴</button>
+      <div style="padding-bottom: 4px">
+        <div class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="t"><b>Anwesenheit</b><span>Ab Freitag: unterwegs, vor Ort, Feierabend</span></span></div>
+        <div class="seg3" role="group" aria-label="Anwesenheit"><button type="button">unterwegs</button><button type="button">vor Ort</button><button type="button">Feierabend</button></div>
+        <a href="#ln" id="ln" class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><span class="t"><b>Leistungsnachweis</b><span>Nach der Schicht hochladen oder digital erfassen</span></span><span class="ch" aria-hidden="true">›</span></a>
+        <a href="#ist" class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"></path></svg><span class="t"><b>Ist-Zeiten</b><span>Zeiten erfassen: von, bis, Pause</span></span><span class="ch" aria-hidden="true">›</span></a>
+        <a href="#team" class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4.5-6.2"></path></svg><span class="t"><b>Team melden</b><span>Nur für die Sakra der Schicht</span></span><span class="ch" aria-hidden="true">›</span></a>
+        <a href="#psa" id="psa" class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg><span class="t"><b>PSA &amp; Kleidung</b><span>Helm · Weste · S3-Schuhe · Handschuhe</span></span><span class="ch" aria-hidden="true">›</span></a>
+        <a href="#sicherheit" class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg><span class="t"><b>Sicherheit</b><span>Unterweisung Oberleitung · vor Ort</span></span><span class="ch" aria-hidden="true">›</span></a>
+        <a href="#tel" class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg><span class="t"><b>Ansprechpartner</b><span>Bauleiter M. Weber · anrufen</span></span><span class="ch" aria-hidden="true">›</span></a>
+        <a href="#problem" id="problem" class="acc" style="color: #8E2A2A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #8E2A2A"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg><span class="t"><b>Problem melden</b><span style="color: #8E2A2A">Auf dieser Baustelle</span></span><span class="ch" aria-hidden="true">›</span></a>
+        <a href="#kannnicht" id="kannnicht" class="acc" style="color: #8E2A2A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color: #8E2A2A"><path d="M6 6l12 12M18 6L6 18"></path></svg><span class="t"><b>Kann nicht</b><span style="color: #8E2A2A">Einsatzleitung informieren</span></span><span class="ch" aria-hidden="true">›</span></a>
+      </div>
+    </section>
+
+    <!-- Sa: dépliée, niveau 1 -->
+    <section id="sa" class="mcard" aria-label="Schicht Samstag">
+      <div class="mc-t"><span class="spur" style="background: #1B2537">S</span><span style="font-size: 15px; font-weight: 700; letter-spacing: -.01em">Sa 07.11 · 13:30–22:00</span><span class="m-chip m-warn" style="margin-left: auto">bitte bestätigen</span></div>
+      <div style="padding: 12px 18px 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 18px; font-weight: 700; letter-spacing: -.01em">Rheinbrücke Köln</span><span style="font-size: 13px; color: #5F6672">DB Netz · A-2288 · 8:30 h · Spätschicht</span></div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px">
+        <div class="mc-line"><span class="fn" style="margin-top: 1px">SA</span><span class="l"><em>Deine Funktion</em>Sicherungsaufsicht</span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4.5-6.2"></path></svg><span class="l"><em>Team</em><span>Fabian Nack (du) · SA</span><span>Milan Alder · SIPO (vorgeschlagen)</span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13l2-5h14l2 5v5H3zM7 18a1.5 1.5 0 1 0 0 .01M17 18a1.5 1.5 0 1 0 0 .01"></path></svg><span class="l"><em>Fahrgemeinschaft</em><span>Bertil Bornemann fährt · KA-JB 331</span><span>Abfahrt Landau 11:15</span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span class="l"><em>Treffpunkt</em><span>Parkplatz Nord, 13:00 · <a href="#route" class="tel">Route</a></span></span></div>
+        <div class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span class="l"><em>Unterkunft</em><span>Monteurzimmer Deutz · Sa–So</span><span>Schlüssel bei Bertil Bornemann</span></span></div>
+        <div class="mc-line" style="color: #7A5A12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color: #7A5A12"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l3-3M17 20l-3-3"></path></svg><span class="l"><em style="color: #7A5A12">Tausch</em><span>Mit Dorian Hellmann beantragt · wartet auf die Dispo</span></span></div>
+      </div>
+      <div class="bst" role="group" aria-label="Antwort auf die Schicht"><button type="button" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px"><path d="M5 12l4 4L19 6"></path></svg>Bestätigen</button><button type="button" class="later">Unsicher</button><button type="button" class="nein">Ablehnen</button></div>
+      <div class="chips" aria-label="Aktionen"><a href="#ln2">LN</a><a href="#route">Route</a><a href="#tel">Anrufen</a><a href="#psa2">PSA</a><a href="#problem2">Problem</a><a href="#kannnicht2">Kann nicht</a></div>
+      <button type="button" class="mehr" aria-expanded="false">Mehr zu dieser Schicht ▾</button>
+    </section>
+
+    <div id="so" class="frei">So 08 · frei</div>
+
+    <!-- Erinnerungen & Anfahrt -->
+    <section class="mcard">
+      <a href="#ics" class="row48" style="border-top: 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"></circle><path d="M12 9v4l2 2M5 4L3 6M19 4l2 2"></path></svg>Wecker laden (.ics)<span style="margin-left: auto; color: #8A919C" aria-hidden="true">›</span></a>
+      <a href="#push" class="row48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg>Push aufs Handy<span style="margin-left: auto; font-size: 12.5px; color: #2A6B45">aktiv</span></a>
+      <a href="#auto" class="row48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13l2-5h14l2 5v5H3zM7 18a1.5 1.5 0 1 0 0 .01M17 18a1.5 1.5 0 1 0 0 .01"></path></svg>Fahrzeug · Start<span style="margin-left: auto; font-size: 12.5px; color: #5F6672">KA-JB 320 · 07:20</span></a>
+    </section>
+
+    <div class="frei" style="justify-content: space-between">Freie Tage<span style="color: #1C2027">Mi · Do · So</span></div>
+
+    <section class="mcard">
+      <a href="#lnfehlt" class="row48" style="border-top: 0; color: #8E2A2A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color: #8E2A2A"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg>LN fehlt · Karlsruhe Gbf<span style="margin-left: auto" aria-hidden="true">›</span></a>
+      <a href="#beleg" class="row48" style="color: #7A5A12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #7A5A12"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg>Tankbeleg fehlt · KA-JB 318<span style="margin-left: auto" aria-hidden="true">›</span></a>
+    </section>
+
+    <a href="#notfall" id="notfall" class="mcard" style="display: flex; align-items: center; gap: 14px; padding: 12px 18px; text-decoration: none; color: #1C2027; border-color: #E9C9C5"><span style="font-weight: 700; color: #8E2A2A; font-size: 15px">Notfall</span><span style="font-size: 13.5px; color: #5F6672">Standort senden · 112</span><span aria-hidden="true" style="margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: #8E2A2A; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">112</span></a>
+  </div>
+
+  <nav aria-label="Tabs" style="display: flex; margin-top: auto; background: #FFFFFF; border-top: 1px solid #E6E1D6; padding-bottom: 14px">
+    <a href="MaHeute.dc.html" class="m-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg>Heute</a>
+    <a href="MaPlan.dc.html" class="m-tab" style="color: #8A6A1F"><span style="width: 40px; height: 28px; border-radius: 14px; background: #F8EFD8; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Plan</a>
+    <a href="MaStunden.dc.html" class="m-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Stunden</a>
+    <a href="MaChat.dc.html" class="m-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"></path></svg><b>2</b>Chat</a>
+    <a href="MaMaterial.dc.html" class="m-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"></path></svg>Material</a>
+    <a href="MaAntraege.dc.html" class="m-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 8l2-4h12l2 4"></path></svg><b>1</b>Anträge</a>
+    <a href="MaProfil.dc.html" class="m-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Profil</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

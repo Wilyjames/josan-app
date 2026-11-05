@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schulungen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.term{display:grid;grid-template-columns:110px 1fr 160px auto;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #EEEAE1}
+.av{width:26px;height:26px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none;border:2px solid #FFFFFF}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="personal" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Personal" modul="Schulungen" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="PE" ressort="Personal" satz="Dokumente, Schulungen, Urlaub, PSA und medizinische Unterlagen der Mitarbeiter." modules="Dokumente:25|Schulungen:3|Urlaub:2|Bestätigungen der Mitarbeiter|Personalkosten|PSA &amp; Kleidung:1|Medizinisch:1" active="Schulungen" k1v="25" k1l="Mitarbeiter" k2v="6" k2l="Fristen 30 Tage" k3v="2" k3l="Urlaubsanträge" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+      <section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Schulungen und Unterweisungen</h1><span style="font-size: 13.5px; color: #5F6672">Pflichtunterweisungen, Nachschulungen und Termine — wer muss wann wohin.</span></div><div style="display: flex; gap: 8px"><button type="button" class="ghost">Teilnehmerliste</button><button type="button" class="prim">Termin anlegen</button></div></section>
+
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <div class="seg" role="group" aria-label="Sicht"><button type="button" aria-pressed="true">Termine</button><button type="button">Je Mitarbeiter</button><button type="button">Je Unterweisung</button></div>
+        <button type="button" class="ghost">Nur fällige</button>
+        <button type="button" class="ghost">Art: alle</button>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Nächste Termine</h2><span class="chip neu">4</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Einladung geht automatisch in die MA-App</span></div>
+            <div class="term" style="border-top: 0; padding: 8px 18px"><span class="ey">Datum</span><span class="ey">Unterweisung · Ort</span><span class="ey">Teilnehmer</span><span class="ey">Stand</span></div>
+            <div class="term"><span style="display: flex; flex-direction: column"><strong>Mi 12.11.</strong><span style="font-size: 12px; color: #5F6672">09:00–12:00</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 650">Jährliche Sicherheitsunterweisung · Gleisbereich</span><span style="font-size: 12px; color: #5F6672">Schulungsraum Mannheim · Referent: Medard Kouassi</span></span><span style="display: flex; align-items: center"><span class="av">MA</span><span class="av" style="margin-left: -6px">SR</span><span class="av" style="margin-left: -6px">FN</span><span class="av" style="margin-left: -6px">TR</span><span style="font-size: 12px; color: #5F6672; margin-left: 6px">4</span></span><span class="chip ok">geplant</span></div>
+            <div class="term"><span style="display: flex; flex-direction: column"><strong>Di 18.11.</strong><span style="font-size: 12px; color: #5F6672">08:00–16:00</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 650">Erste Hilfe · Auffrischung</span><span style="font-size: 12px; color: #5F6672">DRK Karlsruhe · extern · 89 € je Person</span></span><span style="display: flex; align-items: center"><span class="av">BB</span><span class="av" style="margin-left: -6px">AN</span><span style="font-size: 12px; color: #5F6672; margin-left: 6px">2</span></span><span class="chip ok">gebucht</span></div>
+            <div class="term"><span style="display: flex; flex-direction: column"><strong>Fr 28.11.</strong><span style="font-size: 12px; color: #5F6672">13:00–15:00</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 650">Unterweisung Oberleitung · InfraGo</span><span style="font-size: 12px; color: #5F6672">Neustadt · vor Ort · Pflicht für Neustadt-Einsätze</span></span><span style="display: flex; align-items: center"><span class="av">FN</span><span class="av" style="margin-left: -6px">TN</span><span class="av" style="margin-left: -6px">DH</span><span style="font-size: 12px; color: #5F6672; margin-left: 6px">3</span></span><span class="chip warn">Einladung offen</span></div>
+            <div class="term"><span style="display: flex; flex-direction: column"><strong>Jan. 2027</strong><span style="font-size: 12px; color: #5F6672">2 Tage</span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 650">BÜP-Erneuerung · Bahnübergangsposten</span><span style="font-size: 12px; color: #5F6672">DB Training · Termin folgt</span></span><span style="display: flex; align-items: center"><span class="av">BB</span><span style="font-size: 12px; color: #5F6672; margin-left: 6px">1</span></span><span class="chip bad">dringend · gesperrt</span></div>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Unterweisungen je Mitarbeiter · Stand</h2><span class="chip warn">2 fällig</span></div>
+            <table class="tbl">
+              <thead><tr><th>Mitarbeiter</th><th>Sicherheit (jährl.)</th><th>Erste Hilfe (2 J.)</th><th>Oberleitung</th><th>Gefahrgut</th><th>Datenschutz</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Fabian Nack</strong></td><td><span class="chip ok">03/2026</span></td><td><span class="chip ok">03/2025</span></td><td><span class="chip warn">fehlt · 28.11.</span></td><td><span class="chip neu">—</span></td><td><span class="chip ok">01/2026</span></td><td><button type="button" class="mini">Akte</button></td></tr>
+                <tr><td><strong>Milan Alder</strong></td><td><span class="chip bad">überfällig</span></td><td><span class="chip ok">06/2025</span></td><td><span class="chip neu">—</span></td><td><span class="chip neu">—</span></td><td><span class="chip ok">01/2026</span></td><td><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">12.11. einladen</button></td></tr>
+                <tr><td><strong>Anna Novak</strong></td><td><span class="chip ok">02/2026</span></td><td><span class="chip warn">fällig · 18.11.</span></td><td><span class="chip neu">—</span></td><td><span class="chip neu">—</span></td><td><span class="chip ok">01/2026</span></td><td><button type="button" class="mini">Akte</button></td></tr>
+                <tr><td><strong>Sofia Radu</strong></td><td><span class="chip bad">neu · fehlt</span></td><td><span class="chip bad">fehlt</span></td><td><span class="chip neu">—</span></td><td><span class="chip neu">—</span></td><td><span class="chip bad">fehlt</span></td><td><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Einstieg planen</button></td></tr>
+                <tr><td><strong>Timon Neuber</strong></td><td><span class="chip ok">04/2026</span></td><td><span class="chip ok">09/2025</span></td><td><span class="chip warn">fehlt · 28.11.</span></td><td><span class="chip ok">05/2026</span></td><td><span class="chip ok">01/2026</span></td><td><button type="button" class="mini">Akte</button></td></tr>
+              </tbody>
+            </table>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #FAF8F3; border-top: 1px solid #EEEAE1; font-size: 12.5px; color: #5F6672">5 von 25 gezeigt · <a href="#alle">alle anzeigen</a></div>
+          </div>
+        </div>
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">2026</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Unterweisungen durchgeführt</span><strong>41</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Teilnahmen</span><strong>212</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Quote aktuell</span><strong style="color: #2A6B45">92 %</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Kosten extern</span><strong>3.420 €</strong></span>
+          </div>
+          <div class="card" style="overflow: hidden"><div class="sech"><h2 style="font-size: 14px">Nachweise in der Audit-Mappe</h2></div>
+            <div class="drow"><span style="flex: 1; font-size: 13px">Teilnehmerlisten mit Unterschrift</span><span class="chip ok">41/41</span></div>
+            <div class="drow"><span style="flex: 1; font-size: 13px">Unterweisungsinhalte abgelegt</span><span class="chip ok">41/41</span></div>
+            <div class="drow"><span style="flex: 1; font-size: 13px">Nachholtermine dokumentiert</span><span class="chip warn">1 offen</span></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

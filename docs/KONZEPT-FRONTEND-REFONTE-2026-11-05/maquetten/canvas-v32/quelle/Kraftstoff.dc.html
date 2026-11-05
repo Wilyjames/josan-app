@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kraftstoff</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.tbl tr:hover td{background:#FAF8F3}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.col{display:flex;align-items:flex-end;gap:6px;height:120px;padding:0 18px 0}
+.col span{flex:1;border-radius:5px 5px 0 0;background:#1B2537;min-width:0}
+.ach{display:flex;gap:6px;padding:6px 18px 12px;font-size:10.5px;color:#8A919C;font-weight:600}
+.ach span{flex:1;text-align:center}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="kraftstoff" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="" modul="Kraftstoff" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="KS" ressort="Kraftstoff" satz="Tankanfragen, Belege, Rückzahlungen, Verbrauch." modules="Anfragen &amp; Ausgabe:4|Belege &amp; Geld:7|Verbrauch &amp; Bericht|Einstellungen" active="Anfragen &amp; Ausgabe" k1v="4" k1l="Anfragen offen" k2v="7" k2l="Belege zu prüfen" k3v="2.340 €" k3l="November" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Anfragen &amp; Ausgabe</h1><span style="font-size: 13.5px; color: #5F6672">Tankanfragen, Belege, Rückzahlungen, Verbrauch.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Bericht</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Tankanfrage</button></div></section>
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <button type="button" class="ghost">Monat: November</button>
+        <button type="button" class="ghost">Fahrzeug: alle</button>
+        <span style="margin-left: auto"><button type="button" class="ghost">DATEV-Export</button></span>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Tankanfragen</h2><span class="chip warn">4 offen</span><span style="margin-left: auto; font-size: 12.5px; color: #5F6672">Freigabe durch Disposition</span></div>
+            <table class="tbl" style="min-width: 700px">
+              <thead><tr><th>Datum</th><th>Mitarbeiter</th><th>Fahrzeug</th><th>Baustelle</th><th class="r">Betrag</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td style="white-space: nowrap">Do 05.11<br><span style="color: #5F6672; font-size: 12px">06:40</span></td><td>Fabian Nack</td><td style="white-space: nowrap">KA-JB 311</td><td>BÜ Wiesloch</td><td class="r">68,40 €</td><td><span class="chip warn">wartet</span></td><td class="r"><span style="display: inline-flex; gap: 4px"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Freigeben</button><button type="button" class="mini" aria-label="Ablehnen">✕</button></span></td></tr>
+                <tr><td style="white-space: nowrap">Mi 04.11<br><span style="color: #5F6672; font-size: 12px">18:12</span></td><td>Dorian Hellmann</td><td style="white-space: nowrap">KA-JB 318</td><td>Kaiserslautern Hbf</td><td class="r">82,10 €</td><td><span class="chip warn">Beleg fehlt</span></td><td class="r"><button type="button" class="mini">Beleg</button></td></tr>
+                <tr><td style="white-space: nowrap">Mi 04.11<br><span style="color: #5F6672; font-size: 12px">07:05</span></td><td>Timon Neuber</td><td style="white-space: nowrap">KA-JB 305</td><td>Mannheim Rbf</td><td class="r">54,00 €</td><td><span class="chip ok">freigegeben</span></td><td class="r"><button type="button" class="mini">Zuordnen</button></td></tr>
+                <tr><td style="white-space: nowrap">Di 03.11<br><span style="color: #5F6672; font-size: 12px">21:50</span></td><td>Milan Alder</td><td>privat</td><td>Homburg</td><td class="r">45,30 €</td><td><span class="chip info">Rückzahlung</span></td><td class="r"><button type="button" class="mini">Auszahlen</button></td></tr>
+                <tr><td style="white-space: nowrap">Mo 02.11<br><span style="color: #5F6672; font-size: 12px">05:10</span></td><td>Bertil Bornemann</td><td style="white-space: nowrap">KA-JB 311</td><td>Rheinbrücke Köln</td><td class="r">71,90 €</td><td><span class="chip bad">unleserlich</span></td><td class="r"><button type="button" class="mini" style="background: #C9A44C; border-color: #C9A44C">Anfordern</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Verbrauch je Fahrzeug · November</h2><span class="chip neu">Liter / 100 km</span><a href="Fuhrpark.dc.html" style="margin-left: auto; font-size: 13px; font-weight: 600">Fuhrpark ›</a></div>
+            <div class="col" aria-label="Säulen Verbrauch"><span style="height: 70%"></span><span style="height: 85%; background: #8E2A2A"></span><span style="height: 55%"></span><span style="height: 62%"></span><span style="height: 40%"></span><span style="height: 58%"></span></div>
+            <div class="ach"><span>KA-JB 305 · 8,1</span><span style="color: #8E2A2A">KA-JB 311 · 11,4</span><span>KA-JB 318 · 7,2</span><span>KA-JB 320 · 7,9</span><span>KA-JB 322 · 6,5</span><span>KA-JB 324 · 7,6</span></div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #FAF8F3; border-top: 1px solid #EEEAE1; font-size: 12.5px; color: #5F6672"><svg viewBox="0 0 24 24" fill="none" stroke="#8E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg>KA-JB 311 liegt 40 % über dem Schnitt. Werkstatttermin Freitag ist angelegt.</div>
+          </div>
+        </div>
+
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Konten</h2><span class="chip neu" style="margin-left: auto">3</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Tankkarte Aral · 4411</span><span style="font-size: 12px; color: #5F6672">Limit 3.000 € · 1.840 € genutzt</span></span><span class="chip ok">aktiv</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Tankkarte Shell · 2207</span><span style="font-size: 12px; color: #5F6672">Limit 2.000 € · 500 € genutzt</span></span><span class="chip ok">aktiv</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Barauslagen</span><span style="font-size: 12px; color: #5F6672">2 Rückzahlungen · 98,70 €</span></span><span class="chip warn">offen</span></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <span class="ey">Monat in Zahlen</span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Belege</span><strong>41</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Zugeordnet</span><strong>34 / 41</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Je Baustelle gebucht</span><strong>2.010 €</strong></span>
+            <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>Noch ohne Baustelle</span><strong style="color: #7A5A12">330 €</strong></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #E6F1EA; color: #2A6B45; font-size: 12.5px; font-weight: 600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px"><path d="M5 12l4 4L19 6"></path></svg>Oktober abgeschlossen · 100 % zugeordnet.</div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp Wochenplan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#C9A44C;color:#1B2537;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.prim:hover{background:#D9B55C}
+.navy{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#1B2537;color:#FFFFFF;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg,.navy svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.wrap{display:flex;flex-wrap:wrap;min-height:1180px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:24px 32px 32px;box-sizing:border-box}
+.ma{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #EEEAE1;width:100%;box-sizing:border-box;background:transparent;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:#1C2027;min-width:0}
+.ma:hover{background:#FAF8F3}
+.av{width:36px;height:36px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.day{display:grid;grid-template-columns:110px 120px 1fr;align-items:center;gap:12px;min-height:40px;padding:0 18px;border-top:1px solid #EEEAE1}
+.day .d{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A6A1F;white-space:nowrap}
+.day .z{font-size:14px;font-weight:700;white-space:nowrap}
+.day .o{font-size:13px;color:#5F6672;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frei{background:#FAF8F3}
+.frei .d,.frei .z,.frei .o{color:#8A919C}
+.trow{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 18px;border-top:1px solid #EEEAE1}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="kommunikation" hoehe="1180px" hint-size="280px,1180px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Kommunikation" modul="WhatsApp" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="KM" ressort="Kommunikation" satz="Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird." modules="Mitteilungen:36|WhatsApp:0/5|Bestätigungen:3|Durchführung:1|Anträge:3|Abwesenheiten:2|Showroom" active="WhatsApp" k1v="3" k1l="ungelesen" k2v="14" k2l="unbestätigt" k3v="3" k3l="Anträge offen" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="ey" style="color: #8A6A1F; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 2px; background: #C9A44C"></span>Kommunikation · KW 45</span>
+          <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">WhatsApp</h1>
+          <span style="font-size: 14px; color: #5F6672">Der Wochenplan für WhatsApp: pro Mitarbeiter senden, bestätigen, erinnern.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <button type="button" class="ghost" style="height: 40px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path></svg>Unbestätigte erinnern<span class="chip warn" style="height: 20px; padding: 0 7px; font-size: 11px">3</span></button>
+          <button type="button" class="ghost" style="height: 40px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>Alle Texte kopieren</button>
+          <button type="button" class="navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg>Plan an alle senden</button>
+        </div>
+      </section>
+
+      <section aria-label="Stand der Woche" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <div class="kpi"><span class="ey">Gesendet</span><span style="display: flex; align-items: baseline; gap: 6px"><span class="num">0</span><span style="font-size: 14px; color: #5F6672">/ 5 Mitarbeiter</span></span><span aria-hidden="true" style="height: 6px; border-radius: 3px; background: #EEEAE1; overflow: hidden; display: block"><span style="display: block; width: 0%; height: 100%; background: #1B2537"></span></span></div>
+        <div class="kpi"><span class="ey">Bestätigt</span><span style="display: flex; align-items: baseline; gap: 6px"><span class="num" style="color: #2A6B45">1</span><span style="font-size: 14px; color: #5F6672">/ 5 Mitarbeiter</span></span><span aria-hidden="true" style="height: 6px; border-radius: 3px; background: #EEEAE1; overflow: hidden; display: block"><span style="display: block; width: 20%; height: 100%; background: #2A6B45"></span></span></div>
+        <div class="kpi" style="background: #FFFBF0; border-color: #E9D9AE"><span class="ey" style="color: #8A6A1F">Zu erinnern</span><span style="display: flex; align-items: baseline; gap: 6px"><span class="num" style="color: #7A5A12">3</span><span style="font-size: 14px; color: #7A5A12">ohne Rückmeldung</span></span><span style="font-size: 12.5px; color: #7A5A12">Bertil, Fabian, Milan</span></div>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start; min-width: 0">
+        <!-- Mitarbeiter -->
+        <div class="card" style="flex: 0 1 340px; min-width: 0; overflow: hidden">
+          <div class="sech"><h2 style="font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap">Einsätze · KW 45</h2><span class="chip neu">5</span><span style="margin-left: auto; font-size: 12px; color: #5F6672; white-space: nowrap">3 offen · 1 abgelehnt</span></div>
+          <button type="button" class="ma" aria-current="true" style="background: #FFFBF0; box-shadow: inset 3px 0 0 #C9A44C"><span class="av" style="background: #1B2537; color: #FFFFFF">BB</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25"><span style="font-weight: 650">Bertil Bornemann</span><span style="font-size: 12px; color: #5F6672">3 Einsätze · kein Telefon</span></span><span class="chip warn">3 offen</span></button>
+          <button type="button" class="ma"><span class="av">DH</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25"><span style="font-weight: 650">Dorian Hellmann</span><span style="font-size: 12px; color: #5F6672">6 Einsätze</span></span><span class="chip ok">bestätigt</span></button>
+          <button type="button" class="ma"><span class="av">FN</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25"><span style="font-weight: 650">Fabian Nack</span><span style="font-size: 12px; color: #5F6672">6 Einsätze</span></span><span class="chip warn">1 offen</span></button>
+          <button type="button" class="ma"><span class="av">MA</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25"><span style="font-weight: 650">Milan Alder</span><span style="font-size: 12px; color: #5F6672">5 Einsätze</span></span><span class="chip bad">6 abgelehnt</span></button>
+          <button type="button" class="ma"><span class="av">TN</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25"><span style="font-weight: 650">Timon Neuber</span><span style="font-size: 12px; color: #5F6672">4 Einsätze</span></span><span class="chip ok">bestätigt</span></button>
+        </div>
+
+        <!-- Detail -->
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <div class="card" style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <span class="av" style="width: 44px; height: 44px; border-radius: 13px; background: #1B2537; color: #FFFFFF; font-size: 14px">BB</span>
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 260px">
+              <h2 style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em">Bertil Bornemann</h2>
+              <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #5F6672"><span>3 Einsätze in KW 45</span><span class="chip bad" style="height: 22px; font-size: 11.5px">Keine Telefonnummer · Bild oder Text manuell weitergeben</span></span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <div class="seg" role="group" aria-label="Vorschau als"><button type="button">Text</button><button type="button" aria-pressed="true">Bild</button></div>
+              <button type="button" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16z"></path></svg>Rückmeldung erfassen</button>
+              <button type="button" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>Kopieren</button>
+              <button type="button" class="prim" style="height: 36px; font-size: 13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg>Als Bild senden</button>
+            </div>
+          </div>
+
+          <div class="card" style="overflow: hidden">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; background: #1B2537; color: #FFFFFF">
+              <span style="width: 26px; height: 26px; border-radius: 8px; background: #C9A44C; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 24 24" fill="none" stroke="#1B2537" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 14px; height: 14px"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>
+              <span style="font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase">Plan als Bild</span>
+              <span style="font-size: 13px; color: #C9A44C; font-weight: 600">KW 45 · 02.11.–08.11.</span>
+              <span style="margin-left: auto; font-size: 12px; color: #9AA6B6">Vorschau der Nachricht · Josan Bahnbetrieb</span>
+            </div>
+            <div style="display: flex; flex-direction: column">
+              <div class="day" style="border-top: 0; background: #FFFBF0"><span class="d">Mo 02.11.</span><span class="z">14:00–22:00</span><span class="o">Rheinbrücke Köln · Sicherungsaufsicht</span></div>
+              <div class="day" style="background: #FFFBF0"><span class="d">Di 03.11.</span><span class="z">14:00–22:00</span><span class="o">Rheinbrücke Köln · Sicherungsaufsicht</span></div>
+              <div class="day frei"><span class="d">Mi 04.11.</span><span class="z">frei</span><span class="o">—</span></div>
+              <div class="day" style="background: #FFFBF0"><span class="d">Do 05.11.</span><span class="z">14:00–22:00</span><span class="o">Rheinbrücke Köln · Sicherungsaufsicht</span></div>
+              <div class="day frei"><span class="d">Fr 06.11.</span><span class="z">frei</span><span class="o">—</span></div>
+              <div class="day frei"><span class="d">Sa 07.11.</span><span class="z">frei</span><span class="o">—</span></div>
+              <div class="day frei"><span class="d">So 08.11.</span><span class="z">frei</span><span class="o">—</span></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 18px; border-top: 1px solid #EEEAE1; font-size: 12.5px; color: #5F6672"><span>Bitte bestätige jeden Tag mit <strong style="color: #1C2027">JA</strong> oder antworte mit <strong style="color: #1C2027">NEIN</strong> und Grund.</span><span style="margin-left: auto; font-weight: 600">3 Einsätze · 24,0 h</span></div>
+          </div>
+
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase">Bestätigung je Tag</h2><span class="chip warn">3 offen</span><span style="margin-left: auto; font-size: 12px; color: #5F6672">Zuletzt gesendet: noch nie</span></div>
+            <div class="trow"><span style="width: 100px; font-weight: 650">Montag</span><span style="width: 70px; font-size: 13px; color: #5F6672">02.11.</span><span class="chip warn">offen</span><span style="font-size: 12.5px; color: #5F6672">Keine Antwort</span><button type="button" class="ghost" style="margin-left: auto; height: 30px; font-size: 12.5px">Tag zurücknehmen</button></div>
+            <div class="trow"><span style="width: 100px; font-weight: 650">Dienstag</span><span style="width: 70px; font-size: 13px; color: #5F6672">03.11.</span><span class="chip warn">offen</span><span style="font-size: 12.5px; color: #5F6672">Keine Antwort</span><button type="button" class="ghost" style="margin-left: auto; height: 30px; font-size: 12.5px">Tag zurücknehmen</button></div>
+            <div class="trow"><span style="width: 100px; font-weight: 650">Donnerstag</span><span style="width: 70px; font-size: 13px; color: #5F6672">05.11.</span><span class="chip warn">offen</span><span style="font-size: 12.5px; color: #5F6672">Keine Antwort</span><button type="button" class="ghost" style="margin-left: auto; height: 30px; font-size: 12.5px">Tag zurücknehmen</button></div>
+          </div>
+        </div>
+      </section>
+
+      <aside aria-label="Josan denkt mit" class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px">
+        <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 12px; background: #1B2537; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A44C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"></path></svg></span>
+        <span style="flex: 1 1 320px; min-width: 0; font-size: 13.5px"><strong>Josan denkt mit</strong> <span style="color: #5F6672">· Drei Mitarbeiter haben die Woche noch nicht bestätigt. Erinnerung für Bertil, Fabian und Milan vorschlagen?</span></span>
+        <span style="display: flex; align-items: center; gap: 8px; margin-left: auto"><button type="button" class="ghost">Später</button><button type="button" class="navy" style="height: 36px; font-size: 13px">Erinnerung vorschlagen</button><span class="chip neu">12</span></span>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Aufgaben</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.prim{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;border:0;background:#C9A44C;color:#1B2537;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FAF8F3}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.kz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.kz h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sub{font-size:13.5px;color:#5F6672}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.mini.g{background:#C9A44C;border-color:#C9A44C}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.col{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px}
+.t1{font-weight:650}.t2{font-size:12px;color:#5F6672}
+.foot{display:flex;align-items:center;gap:8px;padding:10px 18px;background:#FAF8F3;border-top:1px solid #EEEAE1;font-size:12.5px;color:#5F6672}
+.two{display:flex;gap:16px;align-items:flex-start}
+.grow{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.aside{flex:0 0 300px;display:flex;flex-direction:column;gap:12px}
+.bar{display:block;height:8px;border-radius:4px;background:#EEEAE1;overflow:hidden}
+.bar span{display:block;height:100%}
+.av{width:26px;height:26px;border-radius:50%;background:#E7EEF6;color:#2E5C8A;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.note{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;border:1px dashed #D9D3C6;color:#5F6672;font-size:12.5px}
+.note b{color:#1C2027;font-weight:650}
+.kv{display:flex;justify-content:space-between;font-size:13.5px}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="protokoll" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Protokoll &amp; Archiv" modul="Aufgaben" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="PA" ressort="Protokoll &amp; Archiv" satz="Die Dokumentation jeder Abteilung und der Verlauf: wer hat was getan." modules="Dokumentation|Verlauf|Berichte der GF|Aufgaben:3" k1v="412" k1l="Einträge heute" k2v="7" k2l="Personen aktiv" k3v="0" k3l="Fehler" active="Aufgaben" hint-size="100%,190px"></dc-import>
+
+    <div class="pad">
+<section class="kz"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Aufgaben · Protokoll</h1><span class="sub">Aufgaben, die aus Berichten, Protokollen und Audits entstanden sind — mit Herkunft, Frist und Nachweis beim Abschluss.</span></div><div style="display: flex; gap: 8px"><div class="seg" role="group" aria-label="Stand"><button type="button" aria-pressed="true">Offen · 3</button><button type="button">Erledigt</button></div><button type="button" class="prim">Aufgabe anlegen</button></div></section>
+      <section class="two">
+        <div class="grow">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Offen</h2><span class="chip warn">3</span></div>
+            <table class="tbl">
+              <thead><tr><th>Aufgabe</th><th>Herkunft</th><th>Wer</th><th>Frist</th><th>Nachweis</th><th>Stand</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Winterreifen 8 Fahrzeuge montieren</strong></td><td class="t2">Bericht GF 04.11.</td><td>Nack</td><td>15.11.</td><td class="t2">Werkstattrechnung</td><td><span class="chip warn">offen</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+                <tr><td><strong>Onboarding Radu abschließen</strong></td><td class="t2">Besprechung 28.10.</td><td>Novak</td><td>10.11.</td><td class="t2">Checkliste 12 / 12</td><td><span class="chip warn">8 / 12</span></td><td class="r"><button type="button" class="mini">Öffnen</button></td></tr>
+                <tr style="background: #FFFBF0"><td><strong>Nachholtermin Alder dokumentieren</strong></td><td class="t2">Audit-Mappe · QM</td><td>Novak</td><td>07.11.</td><td class="t2">Teilnehmerliste 12.11.</td><td><span class="chip bad">Frist Fr</span></td><td class="r"><button type="button" class="mini g">Nachweis anhängen</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2>Erledigt · zuletzt</h2></div>
+            <table class="tbl">
+              <thead><tr><th>Aufgabe</th><th>Herkunft</th><th>Wer</th><th>Erledigt</th><th>Nachweis</th></tr></thead>
+              <tbody>
+                <tr><td>Erinnerung LN Sonntag 18:00 einrichten</td><td class="t2">Besprechung 28.10.</td><td>Novak</td><td>29.10.</td><td><a href="#n">Regel in Überwachung</a></td></tr>
+                <tr><td>Fahrgemeinschaften Mannheim auf 3 Fahrzeuge</td><td class="t2">Besprechung 28.10.</td><td>Kouassi</td><td>03.11.</td><td><a href="#n">Plan KW 45</a></td></tr>
+                <tr><td>Handy-Regel aushängen und bestätigen lassen</td><td class="t2">Anweisung 13.10.</td><td>Novak</td><td>24.10.</td><td><a href="#n">25 Bestätigungen</a></td></tr>
+                <tr><td>Abweichung Q3-07 · Absperrung Wiesloch schließen</td><td class="t2">QM · Abweichung</td><td>Neuber</td><td>20.10.</td><td><a href="#n">Foto + Unterweisung</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="aside">
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px"><span class="ey">2026</span><span class="kv"><span>Aufgaben aus Protokollen</span><strong>61</strong></span><span class="kv"><span>Fristgerecht erledigt</span><strong style="color: #2A6B45">89 %</strong></span><span class="kv"><span>Mit Nachweis</span><strong>100 %</strong></span></div>
+          <div class="note"><b>Unterschied</b>Hier stehen nur Aufgaben mit Herkunft in einem Protokoll. Alle anderen leben in Koordination › Alle Aufgaben.</div>
+          <a href="KoAufgaben.dc.html" class="ghost" style="justify-content: center">Alle Aufgaben öffnen</a>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

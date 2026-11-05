@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wochenplan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.prim{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#C9A44C;color:#1B2537;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.prim:hover{background:#D9B55C}
+.navy{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;border:0;background:#1B2537;color:#FFFFFF;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #E6E1D6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.ghost svg,.prim svg,.navy svg{width:16px;height:16px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.neu{background:#EEEAE1;color:#4B5563}
+.seg{display:flex;padding:3px;border:1px solid #E6E1D6;border-radius:10px;background:#FFFFFF}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#5F6672;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#1B2537;color:#FFFFFF}
+.wrap{display:flex;flex-wrap:wrap;min-height:1200px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:24px 32px 32px;box-sizing:border-box}
+
+.plan{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:18px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 18px 40px -28px rgba(28,32,39,.25);overflow:hidden;flex:1 1 0;min-width:0}
+.grid{display:grid;grid-template-columns:184px repeat(7,minmax(0,1fr))}
+.gh{padding:12px 10px 10px;display:flex;align-items:baseline;gap:6px;border-bottom:1px solid #EEEAE1;font-size:12px;font-weight:600;color:#8A919C;letter-spacing:.04em}
+.gh b{font-size:17px;font-weight:700;color:#1C2027;letter-spacing:-.02em}
+.gh.heute{color:#8A6A1F;background:#FFFBF0}.gh.heute b{color:#8A6A1F}
+.gh.we{color:#B4B9C2}
+.bz{padding:14px 14px 12px 16px;border-bottom:1px solid #EEEAE1;display:flex;flex-direction:column;gap:7px;background:#FAF8F3;min-width:0}
+.bz .n{font-weight:700;font-size:14px;letter-spacing:-.01em}
+.bz .m{font-size:11.5px;color:#5F6672;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bz .st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.bz .st i{width:7px;height:7px;border-radius:50%;flex:none}
+.quick{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:4px}
+.quick .add{height:26px;padding:0 9px;border-radius:7px;border:0;background:#1B2537;color:#FFFFFF;font-size:11.5px;font-weight:650;white-space:nowrap}
+.quick .add:hover{background:#243049}
+.sh{display:inline-flex;border:1px solid #E6E1D6;border-radius:7px;overflow:hidden;background:#FFFFFF}
+.sh button{height:24px;padding:0 6px;border:0;background:transparent;font-size:10.5px;font-weight:650;color:#5F6672;border-left:1px solid #EEEAE1}
+.sh button:first-child{border-left:0}
+.sh button:hover{background:#F8EFD8;color:#8A6A1F}
+.icr{display:flex;gap:2px;margin-top:2px}
+.icr button{width:24px;height:22px;border:0;border-radius:6px;background:transparent;color:#8A919C;display:inline-flex;align-items:center;justify-content:center}
+.icr button:hover{background:#EEEAE1;color:#1C2027}
+.icr svg{width:13px;height:13px}
+.cell{padding:8px 5px;border-bottom:1px solid #EEEAE1;border-left:1px solid #F3F0E9;min-height:148px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
+.cell.heute{background:#FFFBF0}
+.cell.we{background:#FBFAF7}
+.leer{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:transparent;font-size:18px;width:100%}
+.leer:hover{background:#F3F0E9;color:#8A6A1F}
+.k{border:1px solid #E6E1D6;border-left:3px solid #2A6B45;border-radius:11px;padding:8px 8px 7px 9px;display:flex;flex-direction:column;gap:4px;background:#FFFFFF;text-align:left;width:100%;box-sizing:border-box;color:#1C2027;box-shadow:0 1px 2px rgba(28,32,39,.05)}
+.k:hover{box-shadow:0 10px 24px -14px rgba(28,32,39,.4);border-color:#D9D3C6}
+.k.rot{border-left-color:#8E2A2A}.k.gold{border-left-color:#C9A44C}
+.k .z{font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;display:flex;flex-direction:column;gap:1px}
+.k .z em{font-style:normal;font-size:9.5px;font-weight:700;color:#8A919C;letter-spacing:.08em}
+.k .r{display:flex;align-items:center;gap:5px;font-size:11.5px;min-width:0}
+.k .r i{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.04em;padding:1px 4px;border-radius:4px;background:#EEEAE1;color:#4B5563;flex:none}
+.k .r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.k .r .off{color:#8E2A2A;font-weight:650}
+.k .mat{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#5F6672;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k .f{display:flex;align-items:center;gap:3px;margin-top:2px}
+.k .f i{font-style:normal;font-size:8.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#E6F1EA;color:#2A6B45}
+.k .f i.x{background:#F5E5E3;color:#8E2A2A}
+.k .f em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:700;color:#5F6672}
+
+.rail{flex:0 0 60px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;background:#FFFFFF;border:1px solid #E6E1D6;border-radius:18px;box-shadow:0 1px 2px rgba(28,32,39,.04)}
+.rail a{position:relative;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#5F6672;text-decoration:none}
+.rail a:hover{background:#F8EFD8;color:#8A6A1F}
+.rail a svg{width:18px;height:18px}
+.rail a b{position:absolute;top:4px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#C9A44C;color:#1B2537;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #FFFFFF}
+.rail .sep{width:28px;height:1px;background:#EEEAE1;margin:4px 0}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="planung" hoehe="1200px" hint-size="280px,1200px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Disposition" modul="Wochenplan" woche="KW 45 · 02.11.–08.11.26" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="DI" ressort="Disposition" satz="Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation." modules="Wochenplan:15|Wochen-Übersicht|Wochenbilanz|Baustellen-Postfach:19|Datencenter:28|Notation &amp; Stellungnahme:1|Cockpit" active="Wochenplan" k1v="12" k1l="Baustellen KW 45" k2v="25" k2l="Schichten" k3v="11/25" k3l="bestätigt" hint-size="100%,190px"></dc-import>
+    
+    <div class="pad">
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <span class="ey" style="color: #8A6A1F; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 2px; background: #C9A44C"></span>Disposition · KW 45</span>
+          <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">Wochenplan</h1>
+          <span style="font-size: 14px; color: #5F6672"><strong style="color: #1C2027">12 Baustellen</strong> · 25 Schichten · <strong style="color: #1C2027">205:30 h</strong> · 11/25 bestätigt · <a href="#unvollstaendig" style="font-weight: 650; color: #8E2A2A; text-decoration: none">15 Schichten unvollständig ↓</a></span>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button type="button" class="prim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Baustelle</button>
+          <a href="WhatsApp.dc.html" class="navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg>Plan senden<span style="min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #C9A44C; color: #1B2537; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">5</span></a>
+        </div>
+      </section>
+
+      <section aria-label="Werkzeuge" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <div class="seg" role="group" aria-label="Dichte"><button type="button">Übersicht</button><button type="button" aria-pressed="true">Normal</button><button type="button">Detail</button></div>
+        <div class="seg" role="group" aria-label="Zeitraum"><button type="button" aria-pressed="true">Woche</button><button type="button">Tag</button></div>
+        <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #E6E1D6; border-radius: 10px; background: #FFFFFF; color: #5F6672; font-size: 13px; min-width: 260px; box-sizing: border-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 15px; height: 15px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Suche im Wochenplan</span>
+          <input type="search" placeholder="Baustelle, Name, A-Nr. …" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; outline: none">
+          <kbd style="font-family: inherit; font-size: 11px; padding: 1px 6px; border: 1px solid #E6E1D6; border-radius: 5px">/</kbd>
+        </label>
+        <span class="chip ok" style="height: 30px; padding: 0 12px"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #2A6B45"></span>5/5 gesendet · 1/5 bestätigt</span>
+        <span style="margin-left: auto; display: flex; gap: 6px">
+          <button type="button" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h11M4 12h7M4 17h11M18 5l3 3-3 3M21 8h-7"></path></svg>Woche kopieren</button>
+          <button type="button" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Datum</button>
+          <button type="button" class="ghost" aria-label="Weitere Werkzeuge: Drucken, PDF, Excel, + Woche" title="Drucken · Plan als PDF · Excel (Baukasten) · + Woche" style="width: 36px; padding: 0; justify-content: center"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 18px; height: 18px"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+        </span>
+      </section>
+
+      <section style="display: flex; gap: 14px; align-items: flex-start; min-width: 0">
+        <div class="plan">
+          <div class="grid">
+            <div class="gh" style="padding-left: 16px; color: #5F6672">Baustelle</div>
+            <div class="gh"><b>02</b> Mo</div>
+            <div class="gh"><b>03</b> Di</div>
+            <div class="gh"><b>04</b> Mi</div>
+            <div class="gh heute"><b>05</b> Do <span style="margin-left: auto; font-size: 9.5px; letter-spacing: .1em; font-weight: 700">HEUTE</span></div>
+            <div class="gh"><b>06</b> Fr</div>
+            <div class="gh we"><b>07</b> Sa</div>
+            <div class="gh we"><b>08</b> So</div>
+
+            <div class="bz">
+              <span class="n">Karlsruhe Gbf</span>
+              <span class="m">InfraGo · A-2305 · Mo · 1 Schicht</span>
+              <span class="st" style="color: #8E2A2A"><i style="background: #8E2A2A"></i>1 unvollständig</span>
+              <div class="quick"><button type="button" class="add">+ Schicht</button><span class="sh" role="group" aria-label="Schnell anlegen"><button type="button">Früh</button><button type="button">Spät</button><button type="button">Nacht</button><button type="button">24h</button></span></div>
+              <div class="icr"><button type="button" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button type="button" aria-label="Nach unten" title="Nach unten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></button><button type="button" aria-label="Soll" title="Soll-Besetzung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></button><button type="button" aria-label="Zwilling" title="Zwilling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg></button><button type="button" aria-label="Zeile" title="Zeile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"></path></svg></button><button type="button" aria-label="Baustelle löschen" title="Baustelle löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+            </div>
+            <div class="cell"><button type="button" class="k rot"><span class="z">06:00–15:00<em>FRÜH</em></span><span class="r"><i>SI</i><span>F. Nack</span></span><span class="r"><i style="background: #F5E5E3; color: #8E2A2A">BÜP</i><span class="off">offen</span></span><span class="mat">ATWS · 1 · 4 Box</span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/2</em></span></button></div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Di">+</button></div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Mi">+</button></div>
+            <div class="cell heute"><button type="button" class="leer" aria-label="Schicht anlegen Do">+</button></div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Fr">+</button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen Sa">+</button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen So">+</button></div>
+
+            <div class="bz">
+              <span class="n">BÜ Wiesloch</span>
+              <span class="m">Fwd · A-2290 · Do–Fr · 2 Schichten</span>
+              <span class="st" style="color: #7A5A12"><i style="background: #C9A44C"></i>unbestätigt</span>
+              <div class="quick"><button type="button" class="add">+ Schicht</button><span class="sh" role="group" aria-label="Schnell anlegen"><button type="button">Früh</button><button type="button">Spät</button><button type="button">Nacht</button><button type="button">24h</button></span></div>
+              <div class="icr"><button type="button" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button type="button" aria-label="Nach unten" title="Nach unten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></button><button type="button" aria-label="Soll" title="Soll-Besetzung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></button><button type="button" aria-label="Zwilling" title="Zwilling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg></button><button type="button" aria-label="Zeile" title="Zeile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"></path></svg></button><button type="button" aria-label="Baustelle löschen" title="Baustelle löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+            </div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Mo">+</button></div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Di">+</button></div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Mi">+</button></div>
+            <div class="cell heute"><button type="button" class="k gold"><span class="z">08:00–16:00<em>FRÜH</em></span><span class="r"><i>SA</i><span>T. Neuber</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></button></div>
+            <div class="cell"><button type="button" class="k gold"><span class="z">08:00–16:00<em>FRÜH</em></span><span class="r"><i>SA</i><span>T. Neuber</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen Sa">+</button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen So">+</button></div>
+
+            <div class="bz">
+              <span class="n">Kaiserslautern Hbf</span>
+              <span class="m">InfraGo · A-2291 · Mo–Mi · 3 Schichten</span>
+              <span class="st" style="color: #2A6B45"><i style="background: #2A6B45"></i>komplett</span>
+              <div class="quick"><button type="button" class="add">+ Schicht</button><span class="sh" role="group" aria-label="Schnell anlegen"><button type="button">Früh</button><button type="button">Spät</button><button type="button">Nacht</button><button type="button">24h</button></span></div>
+              <div class="icr"><button type="button" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button type="button" aria-label="Nach unten" title="Nach unten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></button><button type="button" aria-label="Soll" title="Soll-Besetzung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></button><button type="button" aria-label="Zwilling" title="Zwilling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg></button><button type="button" aria-label="Zeile" title="Zeile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"></path></svg></button><button type="button" aria-label="Baustelle löschen" title="Baustelle löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+            </div>
+            <div class="cell"><button type="button" class="k"><span class="z">07:00–19:00<em>FRÜH</em></span><span class="r"><i>SA</i><span>D. Hellmann</span></span><span class="r"><i>HE</i><span>F. Nack</span></span><span class="mat">ATWS 1 · 4 Box · Weste</span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>2/2</em></span></button></div>
+            <div class="cell"><button type="button" class="k"><span class="z">07:00–19:00<em>FRÜH</em></span><span class="r"><i>SA</i><span>D. Hellmann</span></span><span class="r"><i>HE</i><span>F. Nack</span></span><span class="mat">ATWS 1 · 4 Box · Weste</span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>2/2</em></span></button></div>
+            <div class="cell"><button type="button" class="k"><span class="z">08:00–16:00<em>FRÜH</em></span><span class="r"><i>SA</i><span>D. Hellmann</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></button></div>
+            <div class="cell heute"><button type="button" class="leer" aria-label="Schicht anlegen Do">+</button></div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Fr">+</button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen Sa">+</button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen So">+</button></div>
+
+            <div class="bz">
+              <span class="n">Mannheim Rbf</span>
+              <span class="m">DB Netz · A-2301 · Di–Do · 3 Schichten</span>
+              <span class="st" style="color: #8E2A2A"><i style="background: #8E2A2A"></i>2 unvollständig</span>
+              <div class="quick"><button type="button" class="add">+ Schicht</button><span class="sh" role="group" aria-label="Schnell anlegen"><button type="button">Früh</button><button type="button">Spät</button><button type="button">Nacht</button><button type="button">24h</button></span></div>
+              <div class="icr"><button type="button" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button type="button" aria-label="Nach unten" title="Nach unten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></button><button type="button" aria-label="Soll" title="Soll-Besetzung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></button><button type="button" aria-label="Zwilling" title="Zwilling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg></button><button type="button" aria-label="Zeile" title="Zeile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"></path></svg></button><button type="button" aria-label="Baustelle löschen" title="Baustelle löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+            </div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Mo">+</button></div>
+            <div class="cell"><button type="button" class="k"><span class="z">22:00–06:00<em>NACHT</em></span><span class="r"><i>SA</i><span>T. Neuber</span></span><span class="r"><i>SI</i><span>D. Hellmann</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>2/2</em></span></button></div>
+            <div class="cell"><button type="button" class="k rot"><span class="z">07:00–17:00<em>FRÜH</em></span><span class="r"><i>SA</i><span>D. Hellmann</span></span><span class="r"><i>SI</i><span class="off">offen</span></span><span class="f"><i>LN</i><i class="x">RE</i><i>LO</i><em>1/2</em></span></button></div>
+            <div class="cell heute"><button type="button" class="k rot"><span class="z">07:00–17:00<em>FRÜH</em></span><span class="r"><i>SA</i><span>D. Hellmann</span></span><span class="r"><i>SI</i><span class="off">offen</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/2</em></span></button></div>
+            <div class="cell"><button type="button" class="leer" aria-label="Schicht anlegen Fr">+</button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen Sa">+</button></div>
+            <div class="cell we"><button type="button" class="leer" aria-label="Schicht anlegen So">+</button></div>
+
+            <div class="bz" style="border-bottom: 0">
+              <span class="n">Rheinbrücke Köln</span>
+              <span class="m">DB Netz · A-2288 · Mo–Sa · 5 Schichten</span>
+              <span class="st" style="color: #8E2A2A"><i style="background: #8E2A2A"></i>Sa: 2 Posten offen</span>
+              <div class="quick"><button type="button" class="add">+ Schicht</button><span class="sh" role="group" aria-label="Schnell anlegen"><button type="button">Früh</button><button type="button">Spät</button><button type="button">Nacht</button><button type="button">24h</button></span></div>
+              <div class="icr"><button type="button" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button type="button" aria-label="Nach unten" title="Nach unten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></button><button type="button" aria-label="Soll" title="Soll-Besetzung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></button><button type="button" aria-label="Zwilling" title="Zwilling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg></button><button type="button" aria-label="Zeile" title="Zeile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"></path></svg></button><button type="button" aria-label="Baustelle löschen" title="Baustelle löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+            </div>
+            <div class="cell" style="border-bottom: 0"><button type="button" class="k"><span class="z">14:00–22:00<em>SPÄT</em></span><span class="r"><i>SA</i><span>B. Bornemann</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></button></div>
+            <div class="cell" style="border-bottom: 0"><button type="button" class="k"><span class="z">14:00–22:00<em>SPÄT</em></span><span class="r"><i>SA</i><span>B. Bornemann</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></button></div>
+            <div class="cell" style="border-bottom: 0"><button type="button" class="leer" aria-label="Schicht anlegen Mi">+</button></div>
+            <div class="cell heute" style="border-bottom: 0"><button type="button" class="k"><span class="z">14:00–22:00<em>SPÄT</em></span><span class="r"><i>SA</i><span>B. Bornemann</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></button></div>
+            <div class="cell" style="border-bottom: 0"><button type="button" class="leer" aria-label="Schicht anlegen Fr">+</button></div>
+            <div class="cell we" style="border-bottom: 0"><button type="button" class="k rot"><span class="z">13:30–22:00<em>SPÄT</em></span><span class="r"><i>SA</i><span class="off">offen</span></span><span class="r"><i>SI</i><span class="off">offen</span></span><span class="mat">Vorschlag: M. Alder</span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>0/2</em></span></button></div>
+            <div class="cell we" style="border-bottom: 0"><button type="button" class="leer" aria-label="Schicht anlegen So">+</button></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid #EEEAE1; background: #FAF8F3; font-size: 12.5px; color: #5F6672">5 von 12 Baustellen · <a href="#alle">alle anzeigen</a><span style="margin-left: auto; display: flex; gap: 14px"><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #2A6B45"></span>komplett</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #C9A44C"></span>unbestätigt</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #8E2A2A"></span>unvollständig</span></span></div>
+        </div>
+
+        <nav class="rail" aria-label="Werkbank · 13 Analysen">
+          <a href="#assistent" title="Planungsassistent · 3 Hinweise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"></path></svg><b>3</b></a>
+          <a href="#qualitaet" title="Planungsqualität · 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg><b>4</b></a>
+          <a href="#optimierbar" title="Optimierbar · 0/15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"></path></svg></a>
+          <a href="Unterkunft.dc.html" title="Unterkunft-Fälle · 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><b>3</b></a>
+          <a href="#planist" title="Plan / Ist · 2/26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"></path></svg></a>
+          <a href="#zwilling" title="Zwilling · aus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg></a>
+          <a href="WhatsApp.dc.html" title="Plan senden · 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg><b>5</b></a>
+          <a href="#matrix" title="Matrix · 0/143"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></a>
+          <span class="sep"></span>
+          <a href="#werkbank" title="Werkbank ausklappen · 13 Analysen" aria-label="Werkbank ausklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+        </nav>
+      </section>
+
+      <aside aria-label="Planungsassistent" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 16px; background: #FFFFFF; border: 1px solid #E6E1D6; border-radius: 16px">
+        <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 12px; background: #1B2537; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A44C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"></path></svg></span>
+        <span style="flex: 1 1 320px; min-width: 0; font-size: 13.5px"><strong>Planungsassistent</strong> <span style="color: #5F6672">· Mo 02.11: BÜP-Konflikt bei Fabian Nack. Sa 07.11: 2 Posten offen, Milan Alder ist frei geworden und passt.</span></span>
+        <span style="display: flex; align-items: center; gap: 8px; margin-left: auto"><button type="button" class="ghost">Woche vorschlagen</button><button type="button" class="prim" style="height: 36px; font-size: 13px">Alder für Sa einsetzen</button></span>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

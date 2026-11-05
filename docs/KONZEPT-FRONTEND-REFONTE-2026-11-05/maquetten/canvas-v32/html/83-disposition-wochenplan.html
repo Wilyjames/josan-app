@@ -1,0 +1,123 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}button{font-family:inherit;cursor:pointer}
+.t-pill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#EDE6D3;text-decoration:none;white-space:nowrap;flex:none}
+.t-day{flex:none;width:44px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #E6E1D6;background:#FFFFFF;color:#1C2027;font-size:11px;font-weight:600;text-decoration:none}
+.t-day b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.t-day i{width:6px;height:6px;border-radius:50%;font-style:normal}
+.bs{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(28,32,39,.04),0 10px 24px -20px rgba(28,32,39,.25)}
+.bsh{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;position:sticky;top:0;background:#FFFFFF}
+.strip{display:flex;gap:8px;padding:0 14px 14px;overflow-x:hidden}
+.k{flex:none;width:150px;border:1px solid #E6E1D6;border-left:3px solid #2A6B45;border-radius:11px;padding:8px 9px;display:flex;flex-direction:column;gap:4px;background:#FFFFFF;text-align:left;color:#1C2027;box-sizing:border-box}
+.k.rot{border-left-color:#8E2A2A}.k.gold{border-left-color:#C9A44C}
+.k.leer{border:1px dashed #D9D3C6;justify-content:center;align-items:center;color:#8A919C;font-size:12px;font-weight:600;min-height:92px}
+.k .d{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A6A1F}
+.k .z{font-size:13px;font-weight:700;white-space:nowrap}
+.k .r{display:flex;align-items:center;gap:5px;font-size:11.5px;min-width:0}
+.k .r i{font-style:normal;font-size:9px;font-weight:700;padding:1px 4px;border-radius:4px;background:#EEEAE1;color:#4B5563;flex:none}
+.k .r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k .f{display:flex;align-items:center;gap:3px;margin-top:2px}
+.k .f i{font-style:normal;font-size:8.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#E6F1EA;color:#2A6B45}
+.k .f em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:700;color:#5F6672}
+.mini{height:28px;padding:0 10px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.t-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 4px;font-size:10.5px;font-weight:600;color:#5F6672;text-decoration:none;position:relative}
+.t-tab svg{width:22px;height:22px}
+.t-tab b{position:absolute;top:4px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#8E2A2A;color:#FFFFFF;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style>
+</head><body>
+
+<div style="width: 390px; min-height: 1100px; background: #F6F4EE; display: flex; flex-direction: column; box-sizing: border-box">
+  <header style="display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 8px; background: #1B2537; color: #FFFFFF; box-sizing: border-box">
+    <button type="button" aria-label="Menü öffnen" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <span style="display: flex; flex-direction: column; line-height: 1.15; min-width: 0; flex: 1"><span style="font-size: 10.5px; color: #C9A44C; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">Disposition</span><span style="font-size: 16px; font-weight: 700">Wochenplan</span></span>
+    <span style="display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid #2F3C57; border-radius: 10px">
+      <button type="button" aria-label="Vorherige Woche" style="width: 30px; height: 30px; border: 0; border-radius: 7px; background: transparent; color: #FFFFFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <span style="font-size: 12.5px; font-weight: 700; padding: 0 4px; white-space: nowrap">KW 45</span>
+      <button type="button" aria-label="Nächste Woche" style="width: 30px; height: 30px; border: 0; border-radius: 7px; background: transparent; color: #FFFFFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </span>
+  </header>
+  <nav aria-label="Module des Ressorts" style="display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 12px; background: #1B2537; border-top: 1px solid #2F3C57; overflow-x: hidden; box-sizing: border-box">
+    <span style="color: #C9A44C; font-size: 12.5px; font-weight: 650; white-space: nowrap; padding-right: 8px; border-right: 1px solid #2F3C57; margin-right: 4px">‹ Disposition</span>
+    <a href="TelWochenplan.dc.html" class="t-pill" style="background: #C9A44C; color: #1B2537">Wochenplan</a>
+    <a href="#uebersicht" class="t-pill">Wochen-Übersicht</a>
+    <a href="#bilanz" class="t-pill">Wochenbilanz</a>
+    <a href="#postfach" class="t-pill">Postfach</a>
+  </nav>
+
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; flex: 1">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 13px; color: #5F6672"><strong style="color: #1C2027">12 Baustellen</strong> · 25 Schichten · <strong style="color: #8E2A2A">15 unvollständig</strong></span>
+      <button type="button" style="margin-left: auto; height: 34px; padding: 0 12px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 12.5px; font-weight: 650; white-space: nowrap">+ Baustelle</button>
+    </div>
+
+    <div aria-label="Tag wählen" style="display: flex; gap: 6px">
+      <a href="#mo" class="t-day"><span>Mo</span><b>02</b><i style="background: #8E2A2A"></i></a>
+      <a href="#di" class="t-day"><span>Di</span><b>03</b><i style="background: #2A6B45"></i></a>
+      <a href="#mi" class="t-day"><span>Mi</span><b>04</b><i style="background: #2A6B45"></i></a>
+      <a href="#do" class="t-day" style="border-color: #C9A44C; background: #FFFBF0; color: #8A6A1F"><span>Do</span><b>05</b><i style="background: #8E2A2A"></i></a>
+      <a href="#fr" class="t-day"><span>Fr</span><b>06</b><i style="background: #C9A44C"></i></a>
+      <a href="#sa" class="t-day"><span>Sa</span><b>07</b><i style="background: #8E2A2A"></i></a>
+      <a href="#so" class="t-day"><span>So</span><b>08</b><i style="background: #EEEAE1"></i></a>
+    </div>
+
+    <div style="display: flex; gap: 6px; align-items: center">
+      <span style="display: inline-flex; padding: 2px; border: 1px solid #E6E1D6; border-radius: 9px; background: #FFFFFF"><button type="button" style="height: 28px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: #5F6672; font-size: 12px; font-weight: 600">Übersicht</button><button type="button" aria-pressed="true" style="height: 28px; padding: 0 10px; border: 0; border-radius: 7px; background: #1B2537; color: #FFFFFF; font-size: 12px; font-weight: 600">Normal</button></span>
+      <button type="button" class="mini">Unvollständig · 15</button>
+      <button type="button" class="mini" aria-label="Suchen" style="margin-left: auto; width: 32px; padding: 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width: 15px; height: 15px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+    </div>
+
+    <!-- Baustelle 1 -->
+    <section class="bs">
+      <div class="bsh"><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 700; font-size: 14.5px">Karlsruhe Gbf</span><span style="font-size: 11.5px; color: #5F6672">InfraGo · A-2305 · <span style="color: #8E2A2A; font-weight: 600">1 unvollständig</span></span></span><button type="button" class="mini" style="background: #1B2537; color: #FFFFFF; border-color: #1B2537">+ Schicht</button><button type="button" class="mini" aria-label="Mehr" style="width: 30px; padding: 0">⋯</button></div>
+      <div class="strip">
+        <div class="k rot"><span class="d">Mo 02.11</span><span class="z">06:00–15:00</span><span class="r"><i>SI</i><span>F. Nack</span></span><span class="r"><i style="background: #F5E5E3; color: #8E2A2A">BÜP</i><span style="color: #8E2A2A; font-weight: 650">offen</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/2</em></span></div>
+        <div class="k leer">Di · +</div>
+        <div class="k leer">Mi · +</div>
+      </div>
+    </section>
+
+    <!-- Baustelle 2 -->
+    <section class="bs">
+      <div class="bsh"><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 700; font-size: 14.5px">BÜ Wiesloch</span><span style="font-size: 11.5px; color: #5F6672">Fwd · A-2290 · <span style="color: #7A5A12; font-weight: 600">unbestätigt</span></span></span><button type="button" class="mini" style="background: #1B2537; color: #FFFFFF; border-color: #1B2537">+ Schicht</button><button type="button" class="mini" aria-label="Mehr" style="width: 30px; padding: 0">⋯</button></div>
+      <div class="strip">
+        <div class="k gold"><span class="d">Do 05.11 · heute</span><span class="z">08:00–16:00</span><span class="r"><i>SA</i><span>T. Neuber</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></div>
+        <div class="k gold"><span class="d">Fr 06.11</span><span class="z">08:00–16:00</span><span class="r"><i>SA</i><span>T. Neuber</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></div>
+        <div class="k leer">Sa · +</div>
+      </div>
+    </section>
+
+    <!-- Baustelle 3 -->
+    <section class="bs">
+      <div class="bsh"><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 700; font-size: 14.5px">Mannheim Rbf</span><span style="font-size: 11.5px; color: #5F6672">DB Netz · A-2301 · <span style="color: #8E2A2A; font-weight: 600">2 unvollständig</span></span></span><button type="button" class="mini" style="background: #1B2537; color: #FFFFFF; border-color: #1B2537">+ Schicht</button><button type="button" class="mini" aria-label="Mehr" style="width: 30px; padding: 0">⋯</button></div>
+      <div class="strip">
+        <div class="k"><span class="d">Di 03.11</span><span class="z">22:00–06:00</span><span class="r"><i>SA</i><span>T. Neuber</span></span><span class="r"><i>SI</i><span>D. Hellmann</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>2/2</em></span></div>
+        <div class="k rot"><span class="d">Mi 04.11</span><span class="z">07:00–17:00</span><span class="r"><i>SA</i><span>D. Hellmann</span></span><span class="r"><i>SI</i><span style="color: #8E2A2A; font-weight: 650">offen</span></span><span class="f"><i>LN</i><i style="background: #F5E5E3; color: #8E2A2A">RE</i><i>LO</i><em>1/2</em></span></div>
+        <div class="k rot"><span class="d">Do 05.11 · heute</span><span class="z">07:00–17:00</span><span class="r"><i>SA</i><span>D. Hellmann</span></span><span class="r"><i>SI</i><span style="color: #8E2A2A; font-weight: 650">offen</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/2</em></span></div>
+      </div>
+    </section>
+
+    <!-- Baustelle 4 -->
+    <section class="bs">
+      <div class="bsh"><span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 700; font-size: 14.5px">Rheinbrücke Köln</span><span style="font-size: 11.5px; color: #5F6672">DB Netz · A-2288 · <span style="color: #8E2A2A; font-weight: 600">Sa: 2 Posten offen</span></span></span><button type="button" class="mini" style="background: #1B2537; color: #FFFFFF; border-color: #1B2537">+ Schicht</button><button type="button" class="mini" aria-label="Mehr" style="width: 30px; padding: 0">⋯</button></div>
+      <div class="strip">
+        <div class="k"><span class="d">Do 05.11 · heute</span><span class="z">14:00–22:00</span><span class="r"><i>SA</i><span>B. Bornemann</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>1/1</em></span></div>
+        <div class="k leer">Fr · +</div>
+        <div class="k rot"><span class="d">Sa 07.11</span><span class="z">13:30–22:00</span><span class="r"><i>SA</i><span style="color: #8E2A2A; font-weight: 650">offen</span></span><span class="r"><i>SI</i><span style="color: #8E2A2A; font-weight: 650">offen</span></span><span class="f"><i>LN</i><i>RE</i><i>LO</i><em>0/2</em></span></div>
+      </div>
+    </section>
+
+    <a href="#alle" style="align-self: center; font-size: 13px; font-weight: 600">8 weitere Baustellen ›</a>
+  </div>
+
+  <nav aria-label="Daumenleiste" style="display: flex; margin-top: auto; background: #FFFFFF; border-top: 1px solid #E6E1D6; padding-bottom: 14px">
+    <a href="TelLage.dc.html" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4L20 9.4l-4.3 3.6 1.4 6-5.1-3.2L6.9 19l1.4-6L4 9.4l5.9-1z"></path></svg>Lage</a>
+    <a href="TelWochenplan.dc.html" class="t-tab" style="color: #8A6A1F"><span style="width: 44px; height: 30px; border-radius: 15px; background: #F8EFD8; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Plan</a>
+    <a href="#chat" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"></path></svg><b>3</b>Chat</a>
+    <a href="#best" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg><b>14</b>Bestätigt</a>
+    <a href="#mehr" class="t-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Ressorts</a>
+  </nav>
+</div>
+</body></html>

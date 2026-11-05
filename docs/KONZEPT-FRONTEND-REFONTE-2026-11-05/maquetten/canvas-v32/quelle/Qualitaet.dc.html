@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Qualitätsmanagement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#1C2027;font-feature-settings:"tnum"}
+a{color:#8A6A1F}a:hover{color:#6B5115}
+button{font-family:inherit;cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:20px;box-shadow:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);min-width:0}
+.kpi{background:#FFFFFF;border:1px solid #E6E1D6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ey{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5F6672}
+.num{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.sech{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #EEEAE1}
+.sech h2{margin:0;font-size:16px;font-weight:650}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D9D3C6;background:#FFFFFF;color:#1C2027;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:#FAF8F3}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F1EA;color:#2A6B45}.warn{background:#F8EFD8;color:#7A5A12}.bad{background:#F5E5E3;color:#8E2A2A}.info{background:#E7EEF6;color:#2E5C8A}.neu{background:#EEEAE1;color:#4B5563}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5F6672;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E1D6;background:#FAF8F3;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #EEEAE1;vertical-align:middle}
+.tbl td:first-child,.tbl td:nth-child(6){white-space:nowrap}
+.tbl tr:hover td{background:#FAF8F3}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid #D9D3C6;background:#FFFFFF;font-size:12px;font-weight:600;color:#1C2027;white-space:nowrap}
+.wrap{display:flex;flex-wrap:wrap;min-height:1100px;background:#F6F4EE}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.pad{display:flex;flex-direction:column;gap:16px;padding:20px 32px 32px;box-sizing:border-box}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EEEAE1;text-decoration:none;color:#1C2027;min-width:0}
+.ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(#2A6B45 0 91%,#EEEAE1 91% 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.ring span{width:48px;height:48px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+</style>
+</helmet>
+
+<div class="wrap">
+  <dc-import name="Sidebar" active="qualitaet" hint-size="280px,1100px"></dc-import>
+  <main class="main">
+    <dc-import name="Kopf" ressort="Qualitätsmanagement" modul="QM-Übersicht" woche="" hint-size="100%,56px"></dc-import>
+    <dc-import name="Szene" kurz="QM" ressort="Qualitätsmanagement" satz="QM-Übersicht, Abweichungen und Maßnahmen, Audit-Mappe." modules="QM-Übersicht|Abweichungen:4|Audit-Mappe" active="QM-Übersicht" k1v="4" k1l="offen" k2v="7" k2l="Maßnahmen" k3v="91 %" k3l="Audit-Mappe" hint-size="100%,190px"></dc-import>
+        
+    <div class="pad">
+      <section aria-label="Modul" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1">QM-Übersicht</h1><span style="font-size: 13.5px; color: #5F6672">Abweichungen, Maßnahmen, Audit-Mappe: der Stand des Systems.</span></div><div style="display: flex; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D3C6; background: #FFFFFF; color: #1C2027; font-size: 13.5px; font-weight: 600; white-space: nowrap">Audit-Mappe</button><button type="button" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #C9A44C; color: #1B2537; font-size: 13.5px; font-weight: 650; white-space: nowrap">Erfassen</button></div></section>
+      <section aria-label="Kennzahlen" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+        <div class="kpi"><span class="ey">Abweichungen 2026</span><span class="num">23</span><span style="font-size: 12.5px; color: #5F6672">4 offen · 19 geschlossen</span></div>
+        <div class="kpi"><span class="ey">Mittlere Schließzeit</span><span class="num">6,4 Tage</span><span style="font-size: 12.5px; color: #2A6B45; font-weight: 600">Ziel 10 Tage · erreicht</span></div>
+        <div class="kpi"><span class="ey">Unterweisungen aktuell</span><span class="num">23 / 25</span><span style="font-size: 12.5px; color: #7A5A12; font-weight: 600">2 fällig · Alder, Novak</span></div>
+        <div class="kpi" style="display: flex; flex-direction: row; align-items: center; gap: 12px"><span class="ring" aria-hidden="true"><span>91 %</span></span><span style="display: flex; flex-direction: column; gap: 3px"><span class="ey">Audit-Mappe</span><span style="font-size: 12.5px; color: #5F6672">41 von 45 Nachweisen · Audit 02.12.</span></span></div>
+      </section>
+
+      <section style="display: flex; gap: 16px; align-items: flex-start">
+        <div class="card" style="flex: 1 1 0; min-width: 0; overflow: hidden">
+          <div class="sech"><h2>Abweichungen &amp; Maßnahmen</h2><span class="chip warn">4 offen</span><span style="margin-left: auto; display: flex; gap: 8px"><button type="button" class="ghost" style="height: 30px; font-size: 12.5px">Nur offene</button><button type="button" class="ghost" style="height: 30px; font-size: 12.5px">Quelle: alle</button></span></div>
+          <table class="tbl" style="min-width: 700px">
+            <thead><tr><th>Nr.</th><th>Abweichung</th><th>Quelle</th><th>Maßnahme</th><th>Verantwortlich</th><th>Frist</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A-26-021</strong></td><td>Sicherungsposten ohne gültigen BÜP im Plan<br><span style="font-size: 12px; color: #5F6672">Bornemann · Rheinbrücke Köln · 26.10.</span></td><td>Wochenplan</td><td>Sperre im Plan aktiv · Erneuerung gebucht</td><td>Wilfrid</td><td>12.11.</td><td><span class="chip warn">läuft</span></td></tr>
+              <tr><td><strong>A-26-022</strong></td><td>Material ohne Rückgabe-Scan<br><span style="font-size: 12px; color: #5F6672">FUNK-0042 · Rheinbrücke Köln · 03.11.</span></td><td>Material-QR</td><td>Scan-Pflicht im Lager · Hinweis im Journal</td><td>Thierry</td><td>10.11.</td><td><span class="chip warn">läuft</span></td></tr>
+              <tr><td><strong>A-26-023</strong></td><td>Leistungsnachweis mit unscharfem Foto<br><span style="font-size: 12px; color: #5F6672">Bf Landau · 05.11.</span></td><td>LN</td><td>Neu anfordern · Foto-Hinweis in MA-App</td><td>Medard</td><td>07.11.</td><td><span class="chip bad">heute fällig</span></td></tr>
+              <tr><td><strong>A-26-020</strong></td><td>Tankbeleg unleserlich<br><span style="font-size: 12px; color: #5F6672">KA-JB 311 · 02.11.</span></td><td>Kraftstoff</td><td>Beleg neu · Fahrerhinweis</td><td>Anna</td><td>09.11.</td><td><span class="chip warn">läuft</span></td></tr>
+              <tr><td><strong>A-26-019</strong></td><td>Unterweisung überfällig<br><span style="font-size: 12px; color: #5F6672">Alder · Oktober</span></td><td>Personal</td><td>Nachholtermin 18.11.</td><td>Anna</td><td>18.11.</td><td><span class="chip ok">geplant</span></td></tr>
+              <tr><td><strong>A-26-018</strong></td><td>Fahrzeugschaden nicht gemeldet<br><span style="font-size: 12px; color: #5F6672">KA-JB 331 · Oktober</span></td><td>Fuhrpark</td><td>Meldepflicht in MA-App · Protokoll ergänzt</td><td>Thierry</td><td>31.10.</td><td><span class="chip ok">geschlossen</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="overflow: hidden">
+            <div class="sech"><h2 style="font-size: 14px">Audit-Mappe · fehlt</h2><span class="chip warn" style="margin-left: auto">4</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Unterweisung Alder</span><span style="font-size: 12px; color: #5F6672">Nachweis nach 18.11.</span></span><span class="chip neu">geplant</span></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Prüfprotokoll ATWS-0021</span><span style="font-size: 12px; color: #5F6672">Prüfung fällig</span></span><button type="button" class="mini">Material</button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Erste-Hilfe-Nachweis Novak</span><span style="font-size: 12px; color: #5F6672">Kurs noch nicht gebucht</span></span><button type="button" class="mini">Personal</button></div>
+            <div class="drow"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 650">Fahrzeugprotokoll KA-JB 331</span><span style="font-size: 12px; color: #5F6672">Übergabe ohne Fotos</span></span><button type="button" class="mini">Fuhrpark</button></div>
+          </div>
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <span class="ey">Nächstes Audit</span>
+            <span style="font-size: 20px; font-weight: 700; letter-spacing: -.02em">02.12.2026</span>
+            <span style="font-size: 12.5px; color: #5F6672">DB Netz · Lieferantenaudit · Mannheim · 27 Tage</span>
+            <a href="#auditmappe" class="ghost" style="align-self: flex-start; height: 32px; font-size: 12.5px">Mappe vorbereiten</a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
