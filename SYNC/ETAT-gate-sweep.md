@@ -1,3 +1,19 @@
+# ÉTAT gate-sweep — 2026-11-05 22:55 UTC — TRAIN 20, hash RELUS (base 6fe37fbd0, merge-tree propre), poussés @ 04ffee9fd, dans l'ordre :
+| hash | lot | contenu |
+|---|---|---|
+| 48d8f9aab | W6-3 | fuhrpark : motif du retrait d'une pièce au journal |
+| b39c08bdd | L1 | LN phaseSetzen ignore la coquille {} |
+| 673cb9a5b | L2 | App.jsx l.4347 : lnOffen compte la coquille (jeton rendu) |
+| 7d0b66ce3 | 10 | Kraftstoff freigabeKorrigieren refuse une écriture périmée |
+| 588fcad9e | 11a | fuhrpark zuordnungPeriodeSpeichern : un double envoi = une période |
+| f55f00e95 | D1 | dossier aufschieben : la Koordination n'est écrite qu'après le dossier |
+| 41ec15caf | D2 | befund aufgabeVerknuepfen : aucune Aufgabe orpheline après collision |
+| 04ffee9fd | D3 | Dokumentation archivieren relit le carnet AVANT de déposer (aucun retrait fileindex) |
+En reprise (réfutés) : 11b wirkungErfassen (clé à garder à l'écran), 12 zurueckGrund (lecteur après réouverture).
+Citations kontrollen décalées : D1 smart/dossierRepository.js +7 après l.156 (liste dans le rapport du lot) ; autres : voir messages.
+ÉCRAN 26.11 : rejeu en cours, 3 PASS · 0 FAIL · 67 BLOCKED · 0 × 23514 à 22:49.
+Item 6 ancres : 260 → 158, reprise de 2 objections (aspect ueberwachung, remap chefin-ziel-pruefen).
+
 # ÉTAT gate-sweep — 2026-11-05 22:50 UTC — TRAIN 20, hash RELUS (base 6fe37fbd0, merge-tree propre)
 | hash | lot | contenu | relecture |
 |---|---|---|---|
