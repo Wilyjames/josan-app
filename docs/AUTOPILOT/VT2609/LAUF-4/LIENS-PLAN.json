@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-04T19:13:28.162Z",
+ "erzeugtAm": "2026-11-05T02:49:31.233Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7482
+   "gestes": 7492
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 4672,
+  "liens": 4703,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7482,
-  "gestesPorteurs": 5562,
-  "liensOuverts": 4672,
+  "gestes": 7492,
+  "gestesPorteurs": 5572,
+  "liensOuverts": 4703,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 543,
+  "portesEcriture": 544,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13584,
+  "lectures": 13601,
   "ancresIntrouvables": 499
  },
  "parJour": {
@@ -24250,6 +24250,23 @@
      ]
     },
     {
+     "id": "2026-11-28|einsatzleiter|ohne-grund|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-28|einsatzleiter|ohne-grund|koordinationRepository.todoStatus#kontrolle",
      "tor": "koordinationRepository.todoStatus",
      "akteur": "einsatzleiter",
@@ -24349,7 +24366,14 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
      ]
     },
     {
@@ -24365,7 +24389,14 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -24412,40 +24443,6 @@
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:rechte_katalog",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
-     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.gelesen#kontrolle",
-     "tor": "dispoNachrichtenRepository.gelesen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.senden#kontrolle",
-     "tor": "dispoNachrichtenRepository.senden",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoNachrichtenRepository.uebernehmen#kontrolle",
-     "tor": "dispoNachrichtenRepository.uebernehmen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -24517,7 +24514,14 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
      ]
     },
     {
@@ -24534,8 +24538,15 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
+      "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.senden>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.senden>tabelle:role_permissions"
      ]
     },
     {
@@ -24543,7 +24554,31 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -24999,40 +25034,6 @@
       "lien:notationRepository.bewertungZuruecknehmen>tabelle:papierkorb",
       "lien:notationRepository.bewertungZuruecknehmen>tabelle:rechte_katalog",
       "lien:notationRepository.bewertungZuruecknehmen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
-     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.gelesen#kontrolle",
-     "tor": "dispoNachrichtenRepository.gelesen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.senden#kontrolle",
-     "tor": "dispoNachrichtenRepository.senden",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|veraltet|dispoNachrichtenRepository.uebernehmen#kontrolle",
-     "tor": "dispoNachrichtenRepository.uebernehmen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -26031,6 +26032,78 @@
       "lien:datencenterRepository.einstellungenSpeichern>tabelle:papierkorb",
       "lien:datencenterRepository.einstellungenSpeichern>tabelle:rechte_katalog",
       "lien:datencenterRepository.einstellungenSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "gf",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|dispoNachrichtenRepository.senden#kontrolle",
+     "tor": "dispoNachrichtenRepository.senden",
+     "akteur": "gf",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.senden>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.senden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.zuruecknehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -29378,6 +29451,78 @@
       "lien:chatRepository.dispoSenden>tabelle:papierkorb",
       "lien:chatRepository.dispoSenden>tabelle:rechte_katalog",
       "lien:chatRepository.dispoSenden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|dispoNachrichtenRepository.senden#kontrolle",
+     "tor": "dispoNachrichtenRepository.senden",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.senden>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.senden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.zuruecknehmen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -34930,11 +35075,42 @@
     "datencenterRepository.einstellungenSpeichern>tabelle:rechte_katalog",
     "datencenterRepository.einstellungenSpeichern>tabelle:role_permissions",
     "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+    "dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:eventlog",
     "dispoNachrichtenRepository.senden>kv:state:notifv2",
+    "dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.senden>tabelle:app_state",
+    "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.senden>tabelle:notifications",
+    "dispoNachrichtenRepository.senden>tabelle:papierkorb",
+    "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.senden>tabelle:role_permissions",
     "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+    "dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+    "dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
     "distanzRepository.adresseGeaendert>kv:state:eventlog",
     "distanzRepository.adresseGeaendert>lokal:verlauf:offen",
@@ -73217,7 +73393,14 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
      ]
     },
     {
@@ -73234,8 +73417,15 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.senden>tabelle:notifications"
+      "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.senden>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.senden>tabelle:role_permissions"
      ]
     },
     {
@@ -73243,7 +73433,31 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -80972,11 +81186,42 @@
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
     "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+    "dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:eventlog",
     "dispoNachrichtenRepository.senden>kv:state:notifv2",
+    "dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.senden>tabelle:app_state",
+    "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.senden>tabelle:notifications",
+    "dispoNachrichtenRepository.senden>tabelle:papierkorb",
+    "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.senden>tabelle:role_permissions",
     "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+    "dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+    "dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
     "distanzRepository.adresseGeaendert>kv:state:eventlog",
     "distanzRepository.adresseGeaendert>lokal:verlauf:offen",
@@ -83694,6 +83939,228 @@
      ]
     },
     {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
+     "tor": "chatRepository.abteilungPosteingang",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
+      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog",
+      "lien:chatRepository.abteilungPosteingang>lokal:verlauf:offen",
+      "lien:chatRepository.abteilungPosteingang>tabelle:app_state",
+      "lien:chatRepository.abteilungPosteingang>tabelle:kv_dateien_stand",
+      "lien:chatRepository.abteilungPosteingang>tabelle:papierkorb",
+      "lien:chatRepository.abteilungPosteingang>tabelle:rechte_katalog",
+      "lien:chatRepository.abteilungPosteingang>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.alsGelesen#kontrolle",
+     "tor": "chatRepository.alsGelesen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.alsGelesen>kv:chat:konv:*",
+      "lien:chatRepository.alsGelesen>kv:state:notifv2",
+      "lien:chatRepository.alsGelesen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.archivieren#kontrolle",
+     "tor": "chatRepository.archivieren",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.archivieren>kv:chat:konv:*",
+      "lien:chatRepository.archivieren>kv:state:eventlog",
+      "lien:chatRepository.archivieren>lokal:verlauf:offen",
+      "lien:chatRepository.archivieren>tabelle:app_state",
+      "lien:chatRepository.archivieren>tabelle:kv_dateien_stand",
+      "lien:chatRepository.archivieren>tabelle:papierkorb",
+      "lien:chatRepository.archivieren>tabelle:rechte_katalog",
+      "lien:chatRepository.archivieren>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
+     "tor": "chatRepository.bloeckeVerschieben",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.bloeckeVerschieben>kv:chat:konv:*",
+      "lien:chatRepository.bloeckeVerschieben>kv:state:chatindex",
+      "lien:chatRepository.bloeckeVerschieben>kv:state:eventlog",
+      "lien:chatRepository.bloeckeVerschieben>lokal:verlauf:offen",
+      "lien:chatRepository.bloeckeVerschieben>tabelle:app_state",
+      "lien:chatRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
+      "lien:chatRepository.bloeckeVerschieben>tabelle:papierkorb",
+      "lien:chatRepository.bloeckeVerschieben>tabelle:rechte_katalog",
+      "lien:chatRepository.bloeckeVerschieben>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle",
+     "tor": "chatRepository.dispoSenden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.dispoSenden>kv:chat:konv:*",
+      "lien:chatRepository.dispoSenden>kv:state:eventlog",
+      "lien:chatRepository.dispoSenden>kv:state:notifv2",
+      "lien:chatRepository.dispoSenden>lokal:verlauf:offen",
+      "lien:chatRepository.dispoSenden>tabelle:app_state",
+      "lien:chatRepository.dispoSenden>tabelle:kv_dateien_stand",
+      "lien:chatRepository.dispoSenden>tabelle:notifications",
+      "lien:chatRepository.dispoSenden>tabelle:papierkorb",
+      "lien:chatRepository.dispoSenden>tabelle:rechte_katalog",
+      "lien:chatRepository.dispoSenden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
+     "tor": "chatRepository.lesungZuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.lesungZuruecknehmen>kv:chat:konv:*",
+      "lien:chatRepository.lesungZuruecknehmen>kv:state:eventlog",
+      "lien:chatRepository.lesungZuruecknehmen>lokal:verlauf:offen",
+      "lien:chatRepository.lesungZuruecknehmen>tabelle:app_state",
+      "lien:chatRepository.lesungZuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:chatRepository.lesungZuruecknehmen>tabelle:papierkorb",
+      "lien:chatRepository.lesungZuruecknehmen>tabelle:rechte_katalog",
+      "lien:chatRepository.lesungZuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
+     "tor": "chatRepository.nachrichtBearbeiten",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.nachrichtBearbeiten>kv:chat:konv:*",
+      "lien:chatRepository.nachrichtBearbeiten>kv:state:eventlog",
+      "lien:chatRepository.nachrichtBearbeiten>lokal:verlauf:offen",
+      "lien:chatRepository.nachrichtBearbeiten>tabelle:app_state",
+      "lien:chatRepository.nachrichtBearbeiten>tabelle:kv_dateien_stand",
+      "lien:chatRepository.nachrichtBearbeiten>tabelle:papierkorb",
+      "lien:chatRepository.nachrichtBearbeiten>tabelle:rechte_katalog",
+      "lien:chatRepository.nachrichtBearbeiten>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
+     "tor": "chatRepository.nachrichtZuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.nachrichtZuruecknehmen>kv:chat:konv:*",
+      "lien:chatRepository.nachrichtZuruecknehmen>kv:state:eventlog",
+      "lien:chatRepository.nachrichtZuruecknehmen>lokal:verlauf:offen",
+      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:app_state",
+      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:papierkorb",
+      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:rechte_katalog",
+      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.reaktivieren#kontrolle",
+     "tor": "chatRepository.reaktivieren",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.reaktivieren>kv:chat:konv:*",
+      "lien:chatRepository.reaktivieren>kv:state:eventlog",
+      "lien:chatRepository.reaktivieren>lokal:verlauf:offen",
+      "lien:chatRepository.reaktivieren>tabelle:app_state",
+      "lien:chatRepository.reaktivieren>tabelle:kv_dateien_stand",
+      "lien:chatRepository.reaktivieren>tabelle:papierkorb",
+      "lien:chatRepository.reaktivieren>tabelle:rechte_katalog",
+      "lien:chatRepository.reaktivieren>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle",
+     "tor": "chatRepository.senden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:chatRepository.senden>kv:chat:konv:*",
+      "lien:chatRepository.senden>kv:state:eventlog",
+      "lien:chatRepository.senden>kv:state:notifv2",
+      "lien:chatRepository.senden>lokal:verlauf:offen",
+      "lien:chatRepository.senden>tabelle:app_state",
+      "lien:chatRepository.senden>tabelle:kv_dateien_stand",
+      "lien:chatRepository.senden>tabelle:notifications",
+      "lien:chatRepository.senden>tabelle:papierkorb",
+      "lien:chatRepository.senden>tabelle:rechte_katalog",
+      "lien:chatRepository.senden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+     "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
+     "tor": "dispoNachrichtenRepository.gelesen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.gelesen>kv:state:dispomsgs"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
+     "tor": "dispoNachrichtenRepository.senden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.senden>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.senden>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.senden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.uebernehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.uebernehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+     "tor": "dispoNachrichtenRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-05|gf|veraltet|chatRepository.archivieren#kontrolle",
      "tor": "chatRepository.archivieren",
      "akteur": "gf",
@@ -83858,156 +84325,6 @@
       "lien:chatRepository.reaktivieren>tabelle:papierkorb",
       "lien:chatRepository.reaktivieren>tabelle:rechte_katalog",
       "lien:chatRepository.reaktivieren>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
-     "tor": "chatRepository.abteilungPosteingang",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
-      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog",
-      "lien:chatRepository.abteilungPosteingang>lokal:verlauf:offen",
-      "lien:chatRepository.abteilungPosteingang>tabelle:app_state",
-      "lien:chatRepository.abteilungPosteingang>tabelle:kv_dateien_stand",
-      "lien:chatRepository.abteilungPosteingang>tabelle:papierkorb",
-      "lien:chatRepository.abteilungPosteingang>tabelle:rechte_katalog",
-      "lien:chatRepository.abteilungPosteingang>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
-     "tor": "chatRepository.alsGelesen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.alsGelesen>kv:chat:konv:*",
-      "lien:chatRepository.alsGelesen>kv:state:notifv2",
-      "lien:chatRepository.alsGelesen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
-     "tor": "chatRepository.archivieren",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.archivieren>kv:chat:konv:*",
-      "lien:chatRepository.archivieren>kv:state:eventlog",
-      "lien:chatRepository.archivieren>lokal:verlauf:offen",
-      "lien:chatRepository.archivieren>tabelle:app_state",
-      "lien:chatRepository.archivieren>tabelle:kv_dateien_stand",
-      "lien:chatRepository.archivieren>tabelle:papierkorb",
-      "lien:chatRepository.archivieren>tabelle:rechte_katalog",
-      "lien:chatRepository.archivieren>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
-     "tor": "chatRepository.bloeckeVerschieben",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.bloeckeVerschieben>kv:chat:konv:*",
-      "lien:chatRepository.bloeckeVerschieben>kv:state:chatindex",
-      "lien:chatRepository.bloeckeVerschieben>kv:state:eventlog",
-      "lien:chatRepository.bloeckeVerschieben>lokal:verlauf:offen",
-      "lien:chatRepository.bloeckeVerschieben>tabelle:app_state",
-      "lien:chatRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
-      "lien:chatRepository.bloeckeVerschieben>tabelle:papierkorb",
-      "lien:chatRepository.bloeckeVerschieben>tabelle:rechte_katalog",
-      "lien:chatRepository.bloeckeVerschieben>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.dispoSenden#kontrolle",
-     "tor": "chatRepository.dispoSenden",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.dispoSenden>kv:chat:konv:*",
-      "lien:chatRepository.dispoSenden>kv:state:eventlog",
-      "lien:chatRepository.dispoSenden>kv:state:notifv2",
-      "lien:chatRepository.dispoSenden>lokal:verlauf:offen",
-      "lien:chatRepository.dispoSenden>tabelle:app_state",
-      "lien:chatRepository.dispoSenden>tabelle:kv_dateien_stand",
-      "lien:chatRepository.dispoSenden>tabelle:notifications",
-      "lien:chatRepository.dispoSenden>tabelle:papierkorb",
-      "lien:chatRepository.dispoSenden>tabelle:rechte_katalog",
-      "lien:chatRepository.dispoSenden>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
-     "tor": "chatRepository.lesungZuruecknehmen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.lesungZuruecknehmen>kv:chat:konv:*",
-      "lien:chatRepository.lesungZuruecknehmen>kv:state:eventlog",
-      "lien:chatRepository.lesungZuruecknehmen>lokal:verlauf:offen",
-      "lien:chatRepository.lesungZuruecknehmen>tabelle:app_state",
-      "lien:chatRepository.lesungZuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:chatRepository.lesungZuruecknehmen>tabelle:papierkorb",
-      "lien:chatRepository.lesungZuruecknehmen>tabelle:rechte_katalog",
-      "lien:chatRepository.lesungZuruecknehmen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
-     "tor": "chatRepository.nachrichtBearbeiten",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.nachrichtBearbeiten>kv:chat:konv:*",
-      "lien:chatRepository.nachrichtBearbeiten>kv:state:eventlog",
-      "lien:chatRepository.nachrichtBearbeiten>lokal:verlauf:offen",
-      "lien:chatRepository.nachrichtBearbeiten>tabelle:app_state",
-      "lien:chatRepository.nachrichtBearbeiten>tabelle:kv_dateien_stand",
-      "lien:chatRepository.nachrichtBearbeiten>tabelle:papierkorb",
-      "lien:chatRepository.nachrichtBearbeiten>tabelle:rechte_katalog",
-      "lien:chatRepository.nachrichtBearbeiten>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
-     "tor": "chatRepository.nachrichtZuruecknehmen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.nachrichtZuruecknehmen>kv:chat:konv:*",
-      "lien:chatRepository.nachrichtZuruecknehmen>kv:state:eventlog",
-      "lien:chatRepository.nachrichtZuruecknehmen>lokal:verlauf:offen",
-      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:app_state",
-      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:papierkorb",
-      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:rechte_katalog",
-      "lien:chatRepository.nachrichtZuruecknehmen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
-     "tor": "chatRepository.reaktivieren",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.reaktivieren>kv:chat:konv:*",
-      "lien:chatRepository.reaktivieren>kv:state:eventlog",
-      "lien:chatRepository.reaktivieren>lokal:verlauf:offen",
-      "lien:chatRepository.reaktivieren>tabelle:app_state",
-      "lien:chatRepository.reaktivieren>tabelle:kv_dateien_stand",
-      "lien:chatRepository.reaktivieren>tabelle:papierkorb",
-      "lien:chatRepository.reaktivieren>tabelle:rechte_katalog",
-      "lien:chatRepository.reaktivieren>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
-     "tor": "chatRepository.senden",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.senden>kv:chat:konv:*",
-      "lien:chatRepository.senden>kv:state:eventlog",
-      "lien:chatRepository.senden>kv:state:notifv2",
-      "lien:chatRepository.senden>lokal:verlauf:offen",
-      "lien:chatRepository.senden>tabelle:app_state",
-      "lien:chatRepository.senden>tabelle:kv_dateien_stand",
-      "lien:chatRepository.senden>tabelle:notifications",
-      "lien:chatRepository.senden>tabelle:papierkorb",
-      "lien:chatRepository.senden>tabelle:rechte_katalog",
-      "lien:chatRepository.senden>tabelle:role_permissions"
      ]
     },
     {
@@ -86031,6 +86348,43 @@
     "dateienRepository.baustelleArchivieren>tabelle:papierkorb",
     "dateienRepository.baustelleArchivieren>tabelle:rechte_katalog",
     "dateienRepository.baustelleArchivieren>tabelle:role_permissions",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
+    "dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
+    "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:eventlog",
+    "dispoNachrichtenRepository.senden>kv:state:notifv2",
+    "dispoNachrichtenRepository.senden>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.senden>tabelle:app_state",
+    "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.senden>tabelle:notifications",
+    "dispoNachrichtenRepository.senden>tabelle:papierkorb",
+    "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.senden>tabelle:role_permissions",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
+    "dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
+    "dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "durchfuehrungRepository.setzen>kv:state:durchfuehrung",
     "durchfuehrungRepository.setzen>kv:state:eventlog",
     "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
@@ -109815,6 +110169,7 @@
     "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
     "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
     "dokumentAblage.anManagerZurueck>kv:state:fileindex",
     "dokumentAblage.exportieren>kv:state:fileindex",
     "dokumentAblage.freigeben>kv:state:fileindex",
@@ -111175,6 +111530,26 @@
     "datencenterRepository.unterlageAnfordern>tabelle:papierkorb",
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
+    "dispoNachrichtenRepository.senden>tabelle:app_state",
+    "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.senden>tabelle:papierkorb",
+    "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.senden>tabelle:role_permissions",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>tabelle:app_state",
     "distanzRepository.adresseGeaendert>tabelle:kv_dateien_stand",
     "distanzRepository.adresseGeaendert>tabelle:papierkorb",

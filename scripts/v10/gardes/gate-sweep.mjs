@@ -1923,7 +1923,12 @@ export function kontrollenVon(tor) {
   // ouvert par chacun rendrait le journal illisible, donc inutile — exactement
   // ce que le n°158 protège. La règle vaut pour la maison entière, pas porte
   // par porte : ce qui s'appelle « als gelesen » se date chez son lecteur.
-  const lesequittung = /(alsgelesen|markgelesen|markungelesen|lesequittung|lesung)/i.test(name);
+  // 05.11.2026 · `gelesenQuittung` — la porte qui ne s'appelle QUE `gelesen`
+  // (dispoNachrichtenRepository.gelesen : poser MON « lu » sur des ids) est la
+  // meme quittance que `alsGelesen` ; le nom exact, rien de plus large
+  // (mesure : c'est la seule porte de ce nom ; `berichtGelesen` et
+  // `korrekturAlsGelesen` restent comme ils sont).
+  const lesequittung = /(alsgelesen|markgelesen|markungelesen|lesequittung|lesung)/i.test(name) || /^gelesen$/i.test(name);
   // LA PORTE QUI NE FAIT QUE SONNER. `dokumentAblaufMelden` pose des cloches
   // à identifiant déterministe et n'écrit RIEN dans un magasin : le module le
   // dit en toutes lettres (« l'idempotence se lit chez le destinataire, elle
@@ -2987,7 +2992,11 @@ export const KRITERIEN = JSON.stringify({
     //    preuves ⑦ fausses (lehreSchreiben, lehreSchliessen, lehreWiederoeffnen,
     //    toutes a « speicher_stumm ») remplacees par la vraie garde de chaque
     //    porte ; aucun vert perdu, aucune autre cellule ne bouge.
-    "frischeLesung"],
+    "frischeLesung",
+    //  · `gelesenQuittung` (05.11) — la porte nommee exactement `gelesen` est
+    //    une quittance de lecture (AUDIT ohne P2, Q8). Une seule porte de ce
+    //    nom dans le depot : dispoNachrichtenRepository.gelesen.
+    "gelesenQuittung"],
 });
 
 // ------------------------------------------------------------

@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-04T10:28:20.880Z",
+ "erzeugtAm": "2026-11-05T02:49:56.726Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1003,
+   "fonctions": 1007,
    "triggers": 438
   },
   "regles": [
@@ -21,19 +21,19 @@
   ]
  },
  "summe": {
-  "portesEcriture": 543,
+  "portesEcriture": 544,
   "parArt": {
    "tabelle": 2,
-   "rpc": 506,
+   "rpc": 509,
    "mixte": 10,
-   "kv": 22,
+   "kv": 20,
    "lokal": 0,
    "service": 3,
    "ecrivainNonTrouve": 0
   },
-  "avecTable": 518,
+  "avecTable": 521,
   "tables": 49,
-  "ambigues": 540
+  "ambigues": 541
  },
  "portes": {
   "abschlussRepository.oeffnen": {
@@ -2015,7 +2015,10 @@
      "ecrit": "src/modules/projekte/repository.js:117"
     },
     "kv:state:dokumentationen": {
-     "ecrit": "src/modules/projekte/repository.js:105"
+     "ecrit": "src/modules/projekte/repository.js:105",
+     "par": [
+      "src/modules/projekte/repository.js#akteZaehlerSchreiben@src/modules/projekte/repository.js:116"
+     ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -11110,7 +11113,6 @@
     "notifications"
    ],
    "kv": [
-    "state:koordination",
     "state:statistik_befunde"
    ],
    "kvDeService": [
@@ -11157,12 +11159,6 @@
       "src/lib/verlauf.js#logEreignis@src/modules/statistik/befunde.js:151",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
-     ]
-    },
-    "kv:state:koordination": {
-     "ecrit": "src/modules/koordination/repository.js:364",
-     "par": [
-      "koordinationRepository.todoSpeichern@src/modules/statistik/befunde.js:271"
      ]
     },
     "kv:state:notifstatus": {
@@ -23380,24 +23376,308 @@
   "dispoNachrichtenRepository.aufgabeVermerken": {
    "modul": "dispoteam",
    "datei": "src/modules/dispoteam/nachrichtenRepository.js",
-   "zeile": 57,
-   "art": "kv",
+   "zeile": 98,
+   "art": "rpc",
+   "tablesParRpc": {
+    "verlauf_anhaengen": [
+     "app_state",
+     "app_state_bereich_override",
+     "app_state_ma_dateiautor",
+     "app_state_signal",
+     "dokumente_blob_stand",
+     "dokumente_kopf_stand",
+     "dokumente_kopf_weg",
+     "dokumente_kopf_zeile",
+     "dokumente_zeilen_stand",
+     "eventlog_archiv_marken",
+     "kv_dateien_stand",
+     "kv_zeilen",
+     "kv_zeilen_form",
+     "kv_zeilen_fremd",
+     "papierkorb",
+     "plan_week_kopie_ersetzt",
+     "rechte_katalog",
+     "role_permissions",
+     "schreib_quittungen"
+    ]
+   },
+   "tablesParTrigger": [
+    "app_state",
+    "app_state_bereich_override",
+    "app_state_ma_dateiautor",
+    "app_state_signal",
+    "dokumente_blob_stand",
+    "dokumente_kopf_stand",
+    "dokumente_kopf_weg",
+    "dokumente_kopf_zeile",
+    "dokumente_zeilen_stand",
+    "eventlog_archiv_marken",
+    "kv_dateien_stand",
+    "kv_zeilen",
+    "kv_zeilen_form",
+    "kv_zeilen_fremd",
+    "papierkorb",
+    "plan_week_kopie_ersetzt",
+    "rechte_katalog",
+    "role_permissions",
+    "schreib_quittungen"
+   ],
+   "tablesDeService": [
+    "event_idempotenz",
+    "event_log"
+   ],
    "kv": [
     "state:dispomsgs"
    ],
+   "kvDeService": [
+    "state:eventlog",
+    "state:eventlog_archiv_stand",
+    "state:eventlog_stand"
+   ],
+   "navigateur": [
+    "verlauf:offen"
+   ],
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "plusieurs tables",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
+    "kv:?": {
+     "ecrit": "src/lib/verlauf.js:578",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
     "kv:state:dispomsgs": {
-     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:59"
+     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:103"
+    },
+    "kv:state:eventlog": {
+     "ecrit": "src/lib/verlauf.js:709",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_archiv_stand": {
+     "ecrit": "src/lib/verlauf.js:777",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_stand": {
+     "ecrit": "src/lib/verlauf.js:415",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
+      "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
+     ]
+    },
+    "lokal:verlauf:offen": {
+     "ecrit": "src/lib/verlauf.js:1251",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
+      "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
+     ]
+    },
+    "tabelle:app_state": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_bereich_override": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_ma_dateiautor": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_signal": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_blob_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_weg": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_zeile": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_zeilen_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_idempotenz": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_log": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:eventlog_archiv_marken": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_dateien_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_form": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_fremd": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:papierkorb": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:plan_week_kopie_ersetzt": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:rechte_katalog": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:role_permissions": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:schreib_quittungen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     }
    }
   },
   "dispoNachrichtenRepository.gelesen": {
    "modul": "dispoteam",
    "datei": "src/modules/dispoteam/nachrichtenRepository.js",
-   "zeile": 41,
+   "zeile": 79,
    "art": "kv",
    "kv": [
     "state:dispomsgs"
@@ -23407,57 +23687,289 @@
    ],
    "preuves": {
     "kv:state:dispomsgs": {
-     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:45"
+     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:83"
     }
    }
   },
   "dispoNachrichtenRepository.senden": {
    "modul": "dispoteam",
    "datei": "src/modules/dispoteam/nachrichtenRepository.js",
-   "zeile": 22,
+   "zeile": 57,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
      "notification_gelesen"
+    ],
+    "verlauf_anhaengen": [
+     "app_state",
+     "app_state_bereich_override",
+     "app_state_ma_dateiautor",
+     "app_state_signal",
+     "dokumente_blob_stand",
+     "dokumente_kopf_stand",
+     "dokumente_kopf_weg",
+     "dokumente_kopf_zeile",
+     "dokumente_zeilen_stand",
+     "eventlog_archiv_marken",
+     "kv_dateien_stand",
+     "kv_zeilen",
+     "kv_zeilen_form",
+     "kv_zeilen_fremd",
+     "papierkorb",
+     "plan_week_kopie_ersetzt",
+     "rechte_katalog",
+     "role_permissions",
+     "schreib_quittungen"
     ]
    },
    "tablesParTrigger": [
-    "notification_gelesen"
+    "app_state",
+    "app_state_bereich_override",
+    "app_state_ma_dateiautor",
+    "app_state_signal",
+    "dokumente_blob_stand",
+    "dokumente_kopf_stand",
+    "dokumente_kopf_weg",
+    "dokumente_kopf_zeile",
+    "dokumente_zeilen_stand",
+    "eventlog_archiv_marken",
+    "kv_dateien_stand",
+    "kv_zeilen",
+    "kv_zeilen_form",
+    "kv_zeilen_fremd",
+    "notification_gelesen",
+    "papierkorb",
+    "plan_week_kopie_ersetzt",
+    "rechte_katalog",
+    "role_permissions",
+    "schreib_quittungen"
    ],
    "tablesDeService": [
+    "event_idempotenz",
+    "event_log",
     "notifications"
    ],
    "kv": [
     "state:dispomsgs"
    ],
    "kvDeService": [
+    "state:eventlog",
+    "state:eventlog_archiv_stand",
+    "state:eventlog_stand",
     "state:notifstatus",
     "state:notifv2"
    ],
+   "navigateur": [
+    "verlauf:offen"
+   ],
    "ambigu": [
-    "table atteinte seulement par un trigger : notification_gelesen"
+    "plusieurs tables",
+    "plusieurs fonctions serveur",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
+    "kv:?": {
+     "ecrit": "src/lib/verlauf.js:578",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
     "kv:state:dispomsgs": {
-     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:26"
+     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:63"
+    },
+    "kv:state:eventlog": {
+     "ecrit": "src/lib/verlauf.js:709",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_archiv_stand": {
+     "ecrit": "src/lib/verlauf.js:777",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_stand": {
+     "ecrit": "src/lib/verlauf.js:415",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
+      "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
+     ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:35",
+      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:72",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:35"
+      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:72"
      ]
+    },
+    "lokal:verlauf:offen": {
+     "ecrit": "src/lib/verlauf.js:1251",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
+      "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
+     ]
+    },
+    "tabelle:app_state": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_bereich_override": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_ma_dateiautor": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_signal": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_blob_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_weg": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_zeile": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_zeilen_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_idempotenz": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_log": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:eventlog_archiv_marken": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_dateien_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_form": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_fremd": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:35"
+      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:72"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
@@ -23465,27 +23977,694 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:35"
+      "notificationsRepository.sende@src/modules/dispoteam/nachrichtenRepository.js:72"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
+    },
+    "tabelle:papierkorb": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:plan_week_kopie_ersetzt": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:rechte_katalog": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:role_permissions": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:schreib_quittungen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     }
    }
   },
   "dispoNachrichtenRepository.uebernehmen": {
    "modul": "dispoteam",
    "datei": "src/modules/dispoteam/nachrichtenRepository.js",
-   "zeile": 50,
-   "art": "kv",
+   "zeile": 88,
+   "art": "rpc",
+   "tablesParRpc": {
+    "verlauf_anhaengen": [
+     "app_state",
+     "app_state_bereich_override",
+     "app_state_ma_dateiautor",
+     "app_state_signal",
+     "dokumente_blob_stand",
+     "dokumente_kopf_stand",
+     "dokumente_kopf_weg",
+     "dokumente_kopf_zeile",
+     "dokumente_zeilen_stand",
+     "eventlog_archiv_marken",
+     "kv_dateien_stand",
+     "kv_zeilen",
+     "kv_zeilen_form",
+     "kv_zeilen_fremd",
+     "papierkorb",
+     "plan_week_kopie_ersetzt",
+     "rechte_katalog",
+     "role_permissions",
+     "schreib_quittungen"
+    ]
+   },
+   "tablesParTrigger": [
+    "app_state",
+    "app_state_bereich_override",
+    "app_state_ma_dateiautor",
+    "app_state_signal",
+    "dokumente_blob_stand",
+    "dokumente_kopf_stand",
+    "dokumente_kopf_weg",
+    "dokumente_kopf_zeile",
+    "dokumente_zeilen_stand",
+    "eventlog_archiv_marken",
+    "kv_dateien_stand",
+    "kv_zeilen",
+    "kv_zeilen_form",
+    "kv_zeilen_fremd",
+    "papierkorb",
+    "plan_week_kopie_ersetzt",
+    "rechte_katalog",
+    "role_permissions",
+    "schreib_quittungen"
+   ],
+   "tablesDeService": [
+    "event_idempotenz",
+    "event_log"
+   ],
    "kv": [
     "state:dispomsgs"
    ],
+   "kvDeService": [
+    "state:eventlog",
+    "state:eventlog_archiv_stand",
+    "state:eventlog_stand"
+   ],
+   "navigateur": [
+    "verlauf:offen"
+   ],
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "plusieurs tables",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
+    "kv:?": {
+     "ecrit": "src/lib/verlauf.js:578",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
     "kv:state:dispomsgs": {
-     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:53"
+     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:92"
+    },
+    "kv:state:eventlog": {
+     "ecrit": "src/lib/verlauf.js:709",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_archiv_stand": {
+     "ecrit": "src/lib/verlauf.js:777",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_stand": {
+     "ecrit": "src/lib/verlauf.js:415",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
+      "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
+     ]
+    },
+    "lokal:verlauf:offen": {
+     "ecrit": "src/lib/verlauf.js:1251",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
+      "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
+     ]
+    },
+    "tabelle:app_state": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_bereich_override": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_ma_dateiautor": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_signal": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_blob_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_weg": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_zeile": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_zeilen_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_idempotenz": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_log": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:eventlog_archiv_marken": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_dateien_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_form": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_fremd": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:papierkorb": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:plan_week_kopie_ersetzt": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:rechte_katalog": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:role_permissions": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:schreib_quittungen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    }
+   }
+  },
+  "dispoNachrichtenRepository.zuruecknehmen": {
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 111,
+   "art": "rpc",
+   "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ],
+    "verlauf_anhaengen": [
+     "app_state",
+     "app_state_bereich_override",
+     "app_state_ma_dateiautor",
+     "app_state_signal",
+     "dokumente_blob_stand",
+     "dokumente_kopf_stand",
+     "dokumente_kopf_weg",
+     "dokumente_kopf_zeile",
+     "dokumente_zeilen_stand",
+     "eventlog_archiv_marken",
+     "kv_dateien_stand",
+     "kv_zeilen",
+     "kv_zeilen_form",
+     "kv_zeilen_fremd",
+     "papierkorb",
+     "plan_week_kopie_ersetzt",
+     "rechte_katalog",
+     "role_permissions",
+     "schreib_quittungen"
+    ]
+   },
+   "tablesParTrigger": [
+    "app_state",
+    "app_state_bereich_override",
+    "app_state_ma_dateiautor",
+    "app_state_signal",
+    "dokumente_blob_stand",
+    "dokumente_kopf_stand",
+    "dokumente_kopf_weg",
+    "dokumente_kopf_zeile",
+    "dokumente_zeilen_stand",
+    "eventlog_archiv_marken",
+    "kv_dateien_stand",
+    "kv_zeilen",
+    "kv_zeilen_form",
+    "kv_zeilen_fremd",
+    "notification_gelesen",
+    "papierkorb",
+    "plan_week_kopie_ersetzt",
+    "rechte_katalog",
+    "role_permissions",
+    "schreib_quittungen"
+   ],
+   "tablesDeService": [
+    "event_idempotenz",
+    "event_log",
+    "notifications"
+   ],
+   "kv": [
+    "state:dispomsgs"
+   ],
+   "kvDeService": [
+    "state:eventlog",
+    "state:eventlog_archiv_stand",
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
+   ],
+   "navigateur": [
+    "verlauf:offen"
+   ],
+   "ambigu": [
+    "plusieurs tables",
+    "plusieurs fonctions serveur",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+   ],
+   "preuves": {
+    "kv:?": {
+     "ecrit": "src/lib/verlauf.js:578",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:dispomsgs": {
+     "ecrit": "src/modules/dispoteam/nachrichtenRepository.js:122"
+    },
+    "kv:state:eventlog": {
+     "ecrit": "src/lib/verlauf.js:709",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_archiv_stand": {
+     "ecrit": "src/lib/verlauf.js:777",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
+    },
+    "kv:state:eventlog_stand": {
+     "ecrit": "src/lib/verlauf.js:415",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
+      "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
+     ]
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:372",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/dispoteam/nachrichtenRepository.js:126",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:810"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:790",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/dispoteam/nachrichtenRepository.js:126"
+     ]
+    },
+    "lokal:verlauf:offen": {
+     "ecrit": "src/lib/verlauf.js:1251",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
+      "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
+     ]
+    },
+    "tabelle:app_state": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_bereich_override": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_ma_dateiautor": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:app_state_signal": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_blob_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_weg": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_kopf_zeile": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:dokumente_zeilen_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_idempotenz": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:event_log": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:eventlog_archiv_marken": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_dateien_stand": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_form": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:kv_zeilen_fremd": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1532",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/dispoteam/nachrichtenRepository.js:126"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:226"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1532",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/dispoteam/nachrichtenRepository.js:126"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:226"
+    },
+    "tabelle:papierkorb": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:plan_week_kopie_ersetzt": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:rechte_katalog": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:role_permissions": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:schreib_quittungen": {
+     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/dispoteam/nachrichtenRepository.js:40",
+      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+     ],
+     "fonctionServeur": "verlauf_anhaengen",
+     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     }
    }
   },
@@ -56693,18 +57872,6 @@
     "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
-    "plan_woche_schreiben": [
-     "agg_ma_stunden",
-     "baustellen",
-     "erinnerungen",
-     "konversationen",
-     "plan_bloecke",
-     "plan_wochen",
-     "schicht_zeilen",
-     "schichten",
-     "tankbelege",
-     "zuweisungen"
-    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -56728,7 +57895,6 @@
     ]
    },
    "tablesParTrigger": [
-    "agg_ma_stunden",
     "app_state",
     "app_state_bereich_override",
     "app_state_ma_dateiautor",
@@ -56738,9 +57904,7 @@
     "dokumente_kopf_weg",
     "dokumente_kopf_zeile",
     "dokumente_zeilen_stand",
-    "erinnerungen",
     "eventlog_archiv_marken",
-    "konversationen",
     "kv_dateien_stand",
     "kv_zeilen",
     "kv_zeilen_form",
@@ -56750,9 +57914,7 @@
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
     "role_permissions",
-    "schreib_quittungen",
-    "tankbelege",
-    "zuweisungen"
+    "schreib_quittungen"
    ],
    "tablesDeService": [
     "event_idempotenz",
@@ -56770,15 +57932,13 @@
     "state:notifv2"
    ],
    "navigateur": [
-    "v2:planung:sync_fehler",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
     "plusieurs fonctions serveur",
-    "rpc composite : plan_woche_schreiben écrit agg_ma_stunden, baustellen, erinnerungen, konversationen, plan_bloecke, plan_wochen, schicht_zeilen, schichten, tankbelege, zuweisungen",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -56826,13 +57986,6 @@
       "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:943"
      ]
     },
-    "lokal:v2:planung:sync_fehler": {
-     "ecrit": "src/data/repositories/planung.js:182",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:597"
-     ]
-    },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
@@ -56840,16 +57993,6 @@
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
-    },
-    "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -56886,16 +58029,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:baustellen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -56942,16 +58075,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -56978,16 +58101,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -57050,16 +58163,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -57068,16 +58171,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -57097,26 +58190,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
-    "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -57125,26 +58198,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
-    "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "planungRepository.writeWeekZusammengefuehrt@src/lib/ketten/repository.js:931",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     }
    }
   },
@@ -57921,7 +58974,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:163",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -57929,7 +58981,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:163",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ]
     },
@@ -58088,7 +59139,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:163",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ],
      "fonctionServeur": "glocke_senden",
@@ -58097,7 +59147,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:163",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ],
      "fonctionServeur": "glocke_senden",
@@ -58263,7 +59312,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:137",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -58271,7 +59319,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:137",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ]
     },
@@ -58430,7 +59477,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:137",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ],
      "fonctionServeur": "glocke_senden",
@@ -58439,7 +59485,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:137",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ],
      "fonctionServeur": "glocke_senden",
@@ -58605,7 +59650,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:108",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -58613,7 +59657,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:108",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ]
     },
@@ -58772,7 +59815,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:108",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ],
      "fonctionServeur": "glocke_senden",
@@ -58781,7 +59823,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/ln/klaerung.js#melde@src/modules/ln/klaerung.js:108",
       "notificationsRepository.sende@src/modules/ln/klaerung.js:36"
      ],
      "fonctionServeur": "glocke_senden",
@@ -58837,7 +59878,7 @@
   "kontrolleRepository.setzen": {
    "modul": "durchfuehrung",
    "datei": "src/modules/durchfuehrung/kontrolle.js",
-   "zeile": 172,
+   "zeile": 183,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -58907,31 +59948,31 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:elkontrolle": {
-     "ecrit": "src/modules/durchfuehrung/kontrolle.js:187"
+     "ecrit": "src/modules/durchfuehrung/kontrolle.js:199"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -58939,7 +59980,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -58947,7 +59988,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -58956,7 +59997,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -58965,7 +60006,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -58974,7 +60015,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -58983,7 +60024,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -58992,7 +60033,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59001,7 +60042,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59010,7 +60051,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59019,7 +60060,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59028,7 +60069,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59037,7 +60078,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59046,7 +60087,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59055,7 +60096,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59064,7 +60105,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59073,7 +60114,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59082,7 +60123,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59091,7 +60132,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59100,7 +60141,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59109,7 +60150,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59118,7 +60159,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -59127,7 +60168,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:189",
+      "src/lib/verlauf.js#logEreignis@src/modules/durchfuehrung/kontrolle.js:201",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -79060,9 +80101,6 @@
    "zeile": 133,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
-     "notification_gelesen"
-    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -79100,7 +80138,6 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
-    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -79109,8 +80146,7 @@
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log",
-    "notifications"
+    "event_log"
    ],
    "kv": [
     "state:lehren"
@@ -79118,18 +80154,15 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand",
-    "state:notifstatus",
-    "state:notifv2"
+    "state:eventlog_stand"
    ],
    "navigateur": [
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
-    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -79163,21 +80196,6 @@
     },
     "kv:state:lehren": {
      "ecrit": "src/lib/erfahrung/repository.js:167"
-    },
-    "kv:state:notifstatus": {
-     "ecrit": "src/modules/notifications/repository.js:372",
-     "par": [
-      "src/lib/erfahrung/repository.js#glocke@src/lib/erfahrung/repository.js:203",
-      "notificationsRepository.sende@src/lib/erfahrung/repository.js:92",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
-     ]
-    },
-    "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:849",
-     "par": [
-      "src/lib/erfahrung/repository.js#glocke@src/lib/erfahrung/repository.js:203",
-      "notificationsRepository.sende@src/lib/erfahrung/repository.js:92"
-     ]
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -79330,24 +80348,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1476",
-     "par": [
-      "src/lib/erfahrung/repository.js#glocke@src/lib/erfahrung/repository.js:203",
-      "notificationsRepository.sende@src/lib/erfahrung/repository.js:92"
-     ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
-    },
-    "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1476",
-     "par": [
-      "src/lib/erfahrung/repository.js#glocke@src/lib/erfahrung/repository.js:203",
-      "notificationsRepository.sende@src/lib/erfahrung/repository.js:92"
-     ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql:93"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -88578,7 +89578,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:583",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -88586,7 +89585,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:583",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ]
     },
@@ -88762,7 +89760,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:583",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -88771,7 +89768,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:583",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -88942,7 +89938,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:726",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -88950,7 +89945,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:726",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ]
     },
@@ -89109,7 +90103,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:726",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -89118,7 +90111,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:726",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -89288,7 +90280,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:552",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -89296,7 +90287,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:552",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ]
     },
@@ -89472,7 +90462,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:552",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -89481,7 +90470,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:552",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -89656,7 +90644,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:668",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -89664,7 +90651,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:668",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ]
     },
@@ -89840,7 +90826,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:668",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -89849,7 +90834,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/lohn/klaerung.js#melde@src/modules/lohn/klaerung.js:668",
       "notificationsRepository.sende@src/modules/lohn/klaerung.js:336"
      ],
      "fonctionServeur": "glocke_senden",
@@ -113627,18 +114611,6 @@
    "zeile": 933,
    "art": "rpc",
    "tablesParRpc": {
-    "plan_woche_schreiben": [
-     "agg_ma_stunden",
-     "baustellen",
-     "erinnerungen",
-     "konversationen",
-     "plan_bloecke",
-     "plan_wochen",
-     "schicht_zeilen",
-     "schichten",
-     "tankbelege",
-     "zuweisungen"
-    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -113662,7 +114634,6 @@
     ]
    },
    "tablesParTrigger": [
-    "agg_ma_stunden",
     "app_state",
     "app_state_bereich_override",
     "app_state_ma_dateiautor",
@@ -113672,9 +114643,7 @@
     "dokumente_kopf_weg",
     "dokumente_kopf_zeile",
     "dokumente_zeilen_stand",
-    "erinnerungen",
     "eventlog_archiv_marken",
-    "konversationen",
     "kv_dateien_stand",
     "kv_zeilen",
     "kv_zeilen_form",
@@ -113683,14 +114652,11 @@
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
     "role_permissions",
-    "schreib_quittungen",
-    "tankbelege",
-    "zuweisungen"
+    "schreib_quittungen"
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log",
-    "notifications"
+    "event_log"
    ],
    "kvDeService": [
     "state:eventlog",
@@ -113698,15 +114664,12 @@
     "state:eventlog_stand"
    ],
    "navigateur": [
-    "v2:planung:sync_fehler",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
-    "plusieurs fonctions serveur",
-    "rpc composite : plan_woche_schreiben écrit agg_ma_stunden, baustellen, erinnerungen, konversationen, plan_bloecke, plan_wochen, schicht_zeilen, schichten, tankbelege, zuweisungen",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -113738,12 +114701,6 @@
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
-    "lokal:v2:planung:sync_fehler": {
-     "ecrit": "src/data/repositories/planung.js:182",
-     "par": [
-      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:597"
-     ]
-    },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
@@ -113751,15 +114708,6 @@
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
-    },
-    "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -113796,15 +114744,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:baustellen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -113851,15 +114790,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -113886,15 +114816,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -113932,15 +114853,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:notifications": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -113950,15 +114862,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -113967,15 +114870,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -113995,24 +114889,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
-    "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -114021,24 +114897,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
-    },
-    "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
-     "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:591",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
-     ],
-     "fonctionServeur": "plan_woche_schreiben",
-     "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     }
    }
   },
@@ -114397,7 +115255,6 @@
     "event_log"
    ],
    "kv": [
-    "state:nachtraege",
     "state:projekte"
    ],
    "kvDeService": [
@@ -114442,9 +115299,6 @@
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
-    },
-    "kv:state:nachtraege": {
-     "ecrit": "src/modules/projekte/repository.js:456"
     },
     "kv:state:projekte": {
      "ecrit": "src/modules/projekte/repository.js:351"
@@ -115308,8 +116162,7 @@
     "event_log"
    ],
    "kv": [
-    "state:nachtraege",
-    "state:projekte"
+    "state:nachtraege"
    ],
    "kvDeService": [
     "state:eventlog",
@@ -115356,9 +116209,6 @@
     },
     "kv:state:nachtraege": {
      "ecrit": "src/modules/projekte/repository.js:637"
-    },
-    "kv:state:projekte": {
-     "ecrit": "src/modules/projekte/repository.js:351"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -115672,7 +116522,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/projekte/repository.js#melde@src/modules/projekte/repository.js:687",
       "notificationsRepository.sende@src/modules/projekte/repository.js:285",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -116008,7 +116857,6 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "src/modules/projekte/repository.js#melde@src/modules/projekte/repository.js:543",
       "notificationsRepository.sende@src/modules/projekte/repository.js:285",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
@@ -116016,7 +116864,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "src/modules/projekte/repository.js#melde@src/modules/projekte/repository.js:543",
       "notificationsRepository.sende@src/modules/projekte/repository.js:285"
      ]
     },
@@ -116178,7 +117025,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/projekte/repository.js#melde@src/modules/projekte/repository.js:543",
       "notificationsRepository.sende@src/modules/projekte/repository.js:285"
      ],
      "fonctionServeur": "glocke_senden",
@@ -116187,7 +117033,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/projekte/repository.js#melde@src/modules/projekte/repository.js:543",
       "notificationsRepository.sende@src/modules/projekte/repository.js:285"
      ],
      "fonctionServeur": "glocke_senden",
@@ -131841,7 +132686,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:932",
      "par": [
-      "src/modules/unterkunft/repository.js#meldeAlle@src/modules/unterkunft/repository.js:2142",
       "notificationsRepository.sendeAlle@src/modules/unterkunft/repository.js:936"
      ]
     },
@@ -132003,7 +132847,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/unterkunft/repository.js#meldeAlle@src/modules/unterkunft/repository.js:2142",
       "notificationsRepository.sendeAlle@src/modules/unterkunft/repository.js:936"
      ],
      "fonctionServeur": "glocke_senden",
@@ -132012,7 +132855,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/unterkunft/repository.js#meldeAlle@src/modules/unterkunft/repository.js:2142",
       "notificationsRepository.sendeAlle@src/modules/unterkunft/repository.js:936"
      ],
      "fonctionServeur": "glocke_senden",
@@ -132174,7 +133016,6 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:932",
      "par": [
-      "src/modules/unterkunft/repository.js#meldeAlle@src/modules/unterkunft/repository.js:2177",
       "notificationsRepository.sendeAlle@src/modules/unterkunft/repository.js:936"
      ]
     },
@@ -132336,7 +133177,6 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/unterkunft/repository.js#meldeAlle@src/modules/unterkunft/repository.js:2177",
       "notificationsRepository.sendeAlle@src/modules/unterkunft/repository.js:936"
      ],
      "fonctionServeur": "glocke_senden",
@@ -132345,7 +133185,6 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1476",
      "par": [
-      "src/modules/unterkunft/repository.js#meldeAlle@src/modules/unterkunft/repository.js:2177",
       "notificationsRepository.sendeAlle@src/modules/unterkunft/repository.js:936"
      ],
      "fonctionServeur": "glocke_senden",
@@ -142646,7 +143485,6 @@
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
-     "app_state_ma_dateiautor",
      "app_state_signal",
      "dokumente_blob_stand",
      "dokumente_kopf_stand",
@@ -142663,12 +143501,14 @@
      "rechte_katalog",
      "role_permissions",
      "schreib_quittungen"
+    ],
+    "verlauf_gezielt": [
+     "app_state_ma_dateiautor"
     ]
    },
    "tablesParTrigger": [
     "app_state",
     "app_state_bereich_override",
-    "app_state_ma_dateiautor",
     "app_state_signal",
     "dokumente_blob_stand",
     "dokumente_kopf_stand",
@@ -142705,8 +143545,8 @@
    "ambigu": [
     "plusieurs tables",
     "plusieurs fonctions serveur",
-    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -142778,13 +143618,13 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/lib/verlaufTabelle.js:141",
+     "ecrit": "src/lib/verlaufTabelle.js:279",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/verlauf/repository.js:206",
-      "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
+      "src/lib/verlauf.js#verlaufListeGezielt@src/modules/verlauf/repository.js:199",
+      "src/lib/verlaufTabelle.js#tabelleGezielt@src/lib/verlauf.js:1730"
      ],
-     "fonctionServeur": "verlauf_anhaengen",
-     "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+     "fonctionServeur": "verlauf_gezielt",
+     "definieEn": "supabase/migrations/20261104120500_audit_b_verlauf_gezielt.sql:30"
     },
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -164297,13 +165137,11 @@
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
    "bestaetigungRepository.wocheBestaetigen",
-   "kettenRepository.schrittZurueckziehen",
    "lnManagementRepository.ablehnen",
    "lnManagementRepository.akzeptieren",
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "app_config": [
    "fuhrparkRepository.einstellungenSpeichern",
@@ -164382,6 +165220,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -164878,6 +165720,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -165374,6 +166220,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -165870,6 +166720,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -166295,9 +167149,7 @@
   ],
   "baustellen": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "kettenRepository.schrittZurueckziehen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "baustellen_loeschlaeufe": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen"
@@ -166382,6 +167234,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -166878,6 +167734,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -167374,6 +168234,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -167870,6 +168734,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -168366,6 +169234,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -168793,7 +169665,6 @@
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
    "bestaetigungRepository.wocheBestaetigen",
-   "kettenRepository.schrittZurueckziehen",
    "kraftstoffRepository.ablehnen",
    "kraftstoffRepository.annehmen",
    "kraftstoffRepository.aufrechnungFreischalten",
@@ -168804,8 +169675,7 @@
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
    "lnRepository.einreichen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "eventlog_archiv_marken": [
    "abschlussRepository.oeffnen",
@@ -168880,6 +169750,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -169308,13 +170182,11 @@
   ],
   "konversationen": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "kettenRepository.schrittZurueckziehen",
    "lnManagementRepository.ablehnen",
    "lnManagementRepository.akzeptieren",
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "kosten_zuordnungen": [
    "statistikRepository.zuordnungSetzen",
@@ -169411,6 +170283,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -169907,6 +170783,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -170403,6 +171283,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -170899,6 +171783,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -171392,6 +172280,7 @@
    "dateienRepository.fotoWiederherstellen",
    "datencenterRepository.unterlageAnfordern",
    "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "dokumentAblage.anManagerZurueck",
    "dokumentAblage.unterschreiben",
    "dokumentAblage.versenden",
@@ -171492,7 +172381,6 @@
    "kraftstoffRepository.tuevAbweisen",
    "kraftstoffRepository.vorschussFehlend",
    "lehrenRepository.lehreSchliessen",
-   "lehrenRepository.lehreSchreiben",
    "lehrenRepository.lehreWiederoeffnen",
    "lnAnfrageRepository.anfordern",
    "lnDossierRepository.phaseSetzen",
@@ -171714,6 +172602,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -172139,9 +173031,7 @@
   ],
   "plan_bloecke": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "kettenRepository.schrittZurueckziehen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "plan_week_kopie_ersetzt": [
    "abschlussRepository.oeffnen",
@@ -172216,6 +173106,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -172641,9 +173535,7 @@
   ],
   "plan_wochen": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "kettenRepository.schrittZurueckziehen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "planungs_faelle": [
    "rueckRepository.abwesenheitAbgleichen"
@@ -172721,6 +173613,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -173217,6 +174113,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -173642,19 +174542,15 @@
   ],
   "schicht_zeilen": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "kettenRepository.schrittZurueckziehen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "schichten": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "kettenRepository.schrittZurueckziehen",
    "lnManagementRepository.ablehnen",
    "lnManagementRepository.akzeptieren",
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "schreib_quittungen": [
    "abschlussRepository.oeffnen",
@@ -173729,6 +174625,10 @@
    "dateienRepository.statusSetzen",
    "datencenterRepository.einstellungenSpeichern",
    "datencenterRepository.unterlageAnfordern",
+   "dispoNachrichtenRepository.aufgabeVermerken",
+   "dispoNachrichtenRepository.senden",
+   "dispoNachrichtenRepository.uebernehmen",
+   "dispoNachrichtenRepository.zuruecknehmen",
    "distanzRepository.adresseGeaendert",
    "distanzRepository.entfernenWo",
    "distanzRepository.setzen",
@@ -174164,7 +175064,6 @@
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
    "bestaetigungRepository.wocheBestaetigen",
-   "kettenRepository.schrittZurueckziehen",
    "kraftstoffRepository.ablehnen",
    "kraftstoffRepository.annehmen",
    "kraftstoffRepository.aufrechnungFreischalten",
@@ -174175,20 +175074,17 @@
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
    "lnRepository.einreichen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ],
   "zuweisungen": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
    "bestaetigungRepository.wocheBestaetigen",
-   "kettenRepository.schrittZurueckziehen",
    "lnManagementRepository.ablehnen",
    "lnManagementRepository.akzeptieren",
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
-   "planungRepository.writeWeek",
-   "planungRepository.writeWeekZusammengefuehrt"
+   "planungRepository.writeWeek"
   ]
  },
  "ambigues": [
@@ -174892,9 +175788,11 @@
   },
   {
    "porte": "dispoNachrichtenRepository.aufgabeVermerken",
-   "art": "kv",
+   "art": "rpc",
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "plusieurs tables",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -174908,14 +175806,29 @@
    "porte": "dispoNachrichtenRepository.senden",
    "art": "rpc",
    "ambigu": [
-    "table atteinte seulement par un trigger : notification_gelesen"
+    "plusieurs tables",
+    "plusieurs fonctions serveur",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
    "porte": "dispoNachrichtenRepository.uebernehmen",
-   "art": "kv",
+   "art": "rpc",
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "plusieurs tables",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.zuruecknehmen",
+   "art": "rpc",
+   "ambigu": [
+    "plusieurs tables",
+    "plusieurs fonctions serveur",
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -176027,9 +176940,8 @@
    "ambigu": [
     "plusieurs tables",
     "plusieurs fonctions serveur",
-    "rpc composite : plan_woche_schreiben écrit agg_ma_stunden, baustellen, erinnerungen, konversationen, plan_bloecke, plan_wochen, schicht_zeilen, schichten, tankbelege, zuweisungen",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -176670,9 +177582,8 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
-    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -177775,10 +178686,8 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
-    "plusieurs fonctions serveur",
-    "rpc composite : plan_woche_schreiben écrit agg_ma_stunden, baustellen, erinnerungen, konversationen, plan_bloecke, plan_wochen, schicht_zeilen, schichten, tankbelege, zuweisungen",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -178627,8 +179536,8 @@
    "ambigu": [
     "plusieurs tables",
     "plusieurs fonctions serveur",
-    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
