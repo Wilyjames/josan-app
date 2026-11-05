@@ -15070,16 +15070,8 @@
    "tor": "kraftstoffRepository.erinnern",
    "torOrt": "src/modules/kraftstoff/repository.js:2819",
    "eingabe": {
-    "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
-    "bearbeiter": "Hakan Öz",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:fuelreq"
-     }
-    }
+    "belegId": "{Tankbeleg fehlt de l'Anfrage nr 16 de Ioana Dumitru (m12), VT2609-B04 Saarbrücken, 300 € libérés le 04.12}",
+    "bearbeiter": "Hakan Öz"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -15103,7 +15095,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, relancer un Tankbeleg d'une Anfrage de novembre passe encore (la porte n'écrit ni date, ni mois, ni montant) ; l'écran relit « 1× erinnert »"
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, relancer un Tankbeleg passe encore (la porte n'écrit ni date, ni mois, ni montant) ; au monde, tous les Tankbelege des Anfragen de novembre sont déposés depuis le 02.12, l'essai relance donc celui de l'Anfrage nr 16 (m12), libérée le 04.12 à 07:36 et sans Beleg jusqu'au 05.12 ; l'écran relit « 1× erinnert »"
     }
    ],
    "deckt": [
@@ -15116,7 +15108,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de kraftstoffRepository.erinnern : M2 : le 04.12, novembre étant clos depuis le 03.12, relancer un Tankbeleg d'une Anfrage de novembre passe encore (la porte n'écrit ni date, ni mois, ni montant) ; l'écran relit « 1× erinnert »",
+   "text": "CLOSED MONTH (M2) de kraftstoffRepository.erinnern : M2 : le 04.12, novembre étant clos depuis le 03.12, relancer un Tankbeleg passe encore (la porte n'écrit ni date, ni mois, ni montant) ; au monde, tous les Tankbelege des Anfragen de novembre sont déposés depuis le 02.12, l'essai relance donc celui de l'Anfrage nr 16 (m12), libérée le 04.12 à 07:36 et sans Beleg jusqu'au 05.12 ; l'écran relit « 1× erinnert »",
    "rezept": {
     "schirm": "fuel",
     "ankerVorschlag": [
