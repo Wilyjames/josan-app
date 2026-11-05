@@ -19,126 +19,28 @@
   },
   "gespielt": 220,
   "summe": {
-    "FAIL": 64,
-    "PASS": 144,
-    "NICHT_SPIELBAR": 3,
+    "PASS": 169,
+    "FAIL": 41,
+    "NICHT_SPIELBAR": 1,
     "MONDE": 9
   },
   "dauer": {
-    "aufbau_ms": 530,
-    "gesten_ms": 245383,
-    "gesamt_ms": 245913
+    "aufbau_ms": 498,
+    "gesten_ms": 224285,
+    "gesamt_ms": 224783
   },
   "klassen": {
-    "FAIL": 64,
-    "NICHT_SPIELBAR": 3,
+    "FAIL": 41,
+    "NICHT_SPIELBAR": 1,
     "MONDE": 9
   },
   "ecarts": [
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M01#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M02#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M03#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M04#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M05#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M06#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M07#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M08#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M09#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M10#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M11#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M12#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M13#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
     {
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M01#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
-    },
-    {
-      "id": "2026-12-09|einsatzleiter|schicht-planen|M14#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M02#v3",
@@ -348,7 +250,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 »"
     },
     {
       "id": "2026-12-09|statistiker|erloes-lesen|B07-B01#stoerung",
@@ -376,7 +278,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « B07 novembre »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « B07 novembre »"
     },
     {
       "id": "2026-12-09|einsatzleiter|postfach-lesen|B07#stoerung",
@@ -477,83 +379,6 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle",
-      "tor": "auditMappeRepository.anlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Eine Audit-Mappe mit diesem Titel gibt es schon. · schon_angelegt »"
-    },
-    {
-      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle",
-      "tor": "auditMappeRepository.befundSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle",
-      "tor": "auditMappeRepository.gleisSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
-      "tor": "auditMappeRepository.umfangSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
-      "tor": "auditMappeRepository.wiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »"
-    },
-    {
-      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
-      "tor": "auditMappeRepository.zurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-09|master|rechte-rueckgabe|audit_mappe|qm#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
-      "tor": "auditMappeRepository.befundSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
-    },
-    {
-      "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
-      "tor": "auditMappeRepository.gleisSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
-    },
-    {
-      "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle",
-      "tor": "auditMappeRepository.zurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist schon zurückgezogen. · schon_zurueckgezogen"
-    },
-    {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
       "tor": "auditMappeRepository.zurueckziehen",
       "verdict": "FAIL",
@@ -600,12 +425,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 45,
+    "A": 36,
     "B": 0,
     "C": 0,
-    "K": 19,
+    "K": 5,
     "I": 0,
     "M": 9,
-    "OFFEN": 162
+    "OFFEN": 185
   }
 }

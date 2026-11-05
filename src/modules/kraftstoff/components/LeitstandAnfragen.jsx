@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
-  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben } from "../logic.js";
+  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
@@ -281,7 +281,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
        stable, l'identité vit à côté, et le joueur vise la carte puis son bouton dans un
        seul sélecteur. L'identité est celle que les portes emploient déjà (anfrageId). */
     <div className={"kf-item " + (entfaellt ? "rot" : st.farbe)} data-anker="kraftstoff.anfrage"
-      data-anfrage={a.id}>
+      data-anfrage={a.id} data-ma={a.maId || ""} data-baustelle={(a.schichtInfo && a.schichtInfo.baustelle) || ""} data-datum={String(anfrageZeitpunkt(a) || "").slice(0, 10)}>
       {/* S-078 — la mission n'a plus lieu. On le dit AVANT les deux boutons,
           on ne retire pas la demande : c'est une décision, pas une purge. */}
       {entfaellt &&

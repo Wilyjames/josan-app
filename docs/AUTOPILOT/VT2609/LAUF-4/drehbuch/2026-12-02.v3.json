@@ -2081,8 +2081,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
+    "spielbar": true
    },
    "id": "2026-12-02|mitarbeiter|kraftstoff-anfrage|nr28#v3",
    "uhr": "2026-12-02T06:30",
@@ -2102,7 +2101,11 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "datum": "2026-12-02"
     },
-    "anr": "A9001001"
+    "anr": "A9001001",
+    "ecranBaustelle": "VT2609-B01 Frankfurt",
+    "ecranDatum": "2026-12-02",
+    "startAdresse": "Bahnhofstraße 1, 60329 Frankfurt",
+    "zielAdresse": "Bahnhofstraße 1, 60329 Frankfurt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2142,10 +2145,8 @@
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
    "text": "M05 envoie la Kraftstoff-Anfrage nr 28 (VT2609-B01 Frankfurt · adresse invalide → refus)",
    "rezept": {
-    "familie": "be/mitarbeiter-2.mjs",
-    "anker": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ]
+    "familie": "rz-ma-kraftstoff-anfrage",
+    "schirm": "ma:antr"
    }
   },
   {

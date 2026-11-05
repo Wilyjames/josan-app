@@ -1693,7 +1693,11 @@
     "baustelle": "B01",
     "offline": true,
     "km": null,
-    "fall": "offline sans km → refus"
+    "fall": "offline sans km → refus",
+    "ecranBaustelle": "VT2609-B01 Frankfurt",
+    "ecranDatum": "2026-12-06",
+    "startAdresse": "Bahnhofstraße 1, 60329 Frankfurt",
+    "zielAdresse": "Bahnhofstraße 1, 60329 Frankfurt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1730,38 +1734,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schirm": "ma-tab:antr",
-    "schritte": [
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.motiv-schicht"
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
-     }
-    ],
-    "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-06|mitarbeiter|schicht-bestaetigen|M03#v3"
@@ -3246,7 +3219,11 @@
     "baustelle": "B03",
     "betrag": 500,
     "fall": "Umweg",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-12-06",
+    "startAdresse": "Bahnhofstraße 1, 76137 Karlsruhe",
+    "zielAdresse": "Bahnhofstraße 1, 76137 Karlsruhe"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3288,38 +3265,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schirm": "ma-tab:antr",
-    "schritte": [
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.motiv-schicht"
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
-     }
-    ],
-    "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-06|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -5468,7 +5414,10 @@
     "nr": 12,
     "maId": "m11",
     "betrag": 500,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-12-06",
+    "betragFreigegeben": 500
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5517,27 +5466,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ],
-    "schirm": "fuel › Anfragen",
-    "schritte": [
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen",
-      "nav": true
-     },
-     {
-      "fuelle": ".kf-lt-form textarea.inp.ta",
-      "wert": "$eingabe.notiz"
-     },
-     {
-      "klick": ".kf-lt-form .bst-ok"
-     }
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-06|mitarbeiter|kraftstoff-anfrage|nr12#v3"

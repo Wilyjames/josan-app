@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 558,
-    "gesten_ms": 68910,
-    "gesamt_ms": 69467
+    "aufbau_ms": 495,
+    "gesten_ms": 64137,
+    "gesamt_ms": 64632
   },
   "klassen": {
     "FAIL": 38,
@@ -87,7 +87,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » (états vus : neu) ; 1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen » (états vus : neu)"
+      "zitat": "0 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » ; 0 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen »"
     },
     {
       "id": "2026-12-10|fuhrpark|tuev-radar|dezember#woche3",
@@ -101,21 +101,21 @@
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
+      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
     },
     {
       "id": "2026-12-10|gf|ziel-dezember|B08#woche3",
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
+      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
     },
     {
       "id": "2026-12-10|gf|ziel-dezember|M16#woche3",
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
+      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
     },
     {
       "id": "2026-12-10|kraftstoff|leitstand-lesen|morgen#woche3",
@@ -129,7 +129,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »"
     },
     {
       "id": "2026-12-10|lnb|ln-postfach-lesen|B03#woche3",
@@ -157,28 +157,28 @@
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (2 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+      "zitat": "relecture en échec : todosall (1 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-lohn#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+      "zitat": "relecture en échec : todosall (3 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
@@ -283,14 +283,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « novembre clos »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « novembre clos »"
     },
     {
       "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (488 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (479 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -318,7 +318,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « M10 10.12 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « M10 10.12 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3",
@@ -332,7 +332,7 @@
       "tor": "stammdaten.neuerMitarbeiterMitSpur",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : loehne (statut lu « vollzeit_168 », attendu « sans Grundlohn jusqu'à 15:00 ») ; plan (aucune Schicht de Nadia Schäfer le 2026-12-10 au plan) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « Nadia Schäfer choisissable » (états vus : frei))"
+      "zitat": "relecture en échec : loehne (statut lu « vollzeit_168 », attendu « sans Grundlohn jusqu'à 15:00 ») ; plan (aucune Schicht de Nadia Schäfer le 2026-12-10 au plan) ; unterkunft (4 ligne(s) au registre des logements, aucune ne porte « Nadia Schäfer choisissable » (états vus : frei))"
     },
     {
       "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
@@ -346,7 +346,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|verwaltung|pflichten-deckung|M16#woche3",
@@ -367,7 +367,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
@@ -402,7 +402,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3",
@@ -416,7 +416,7 @@
       "tor": "unterkunftRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : unterkunft (5 ligne(s) au registre des logements, aucune ne porte « plus de Startpunkt Unterkunft pour M08 et M11 » (états vus : frei)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « nuits U02 sur B03 jusqu'au 10.12 »)"
+      "zitat": "relecture en échec : unterkunft (4 ligne(s) au registre des logements, aucune ne porte « plus de Startpunkt Unterkunft pour M08 et M11 » (états vus : frei)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « nuits U02 sur B03 jusqu'au 10.12 »)"
     },
     {
       "id": "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3",
@@ -430,14 +430,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "11 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
+      "zitat": "10 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-10|statistiker|rentab-B03|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.732,20 €, 1.732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.732,20 €, 1.732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, 4,00 €, -5.366,20 €, 5.366,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, 4,00 €, -5.366,20 €, 5.366,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
     },
     {
       "id": "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",

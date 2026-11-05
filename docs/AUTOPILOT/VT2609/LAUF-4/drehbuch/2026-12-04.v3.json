@@ -795,7 +795,11 @@
     "baustelle": "B04",
     "betrag": 300,
     "fall": "véhicule changé",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "startAdresse": "Bahnhofstraße 1, 66111 Saarbrücken",
+    "zielAdresse": "Bahnhofstraße 1, 66111 Saarbrücken"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -837,42 +841,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -986,7 +955,11 @@
     "baustelle": "B04",
     "betrag": 300,
     "fall": "Startpunkt changé",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "startAdresse": "Bahnhofstraße 1, 66111 Saarbrücken",
+    "zielAdresse": "Bahnhofstraße 1, 66111 Saarbrücken"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1028,42 +1001,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -2382,7 +2320,10 @@
     "nr": 15,
     "maId": "m12",
     "betrag": 300,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "betragFreigegeben": 300
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2431,25 +2372,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr15#v3"
@@ -2480,7 +2403,10 @@
     "nr": 16,
     "maId": "m12",
     "betrag": 300,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-04",
+    "betragFreigegeben": 300
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2529,25 +2455,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr16#v3"

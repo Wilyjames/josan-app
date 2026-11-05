@@ -1221,7 +1221,11 @@
     "nr": 30,
     "maId": "m09",
     "baustelle": "B02",
-    "fall": "confirmed shift obligatoire → refus"
+    "fall": "confirmed shift obligatoire → refus",
+    "ecranBaustelle": "VT2609-B02 Mannheim",
+    "ecranDatum": "2026-12-05",
+    "startAdresse": "Bahnhofstraße 1, 68161 Mannheim",
+    "zielAdresse": "Bahnhofstraße 1, 68161 Mannheim"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1251,41 +1255,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ]
+    "schirm": "ma:antr"
    },
    "banc": {
     "spielbar": true
@@ -3909,7 +3879,11 @@
     "baustelle": "B06",
     "betrag": 500,
     "fall": "OCR correct",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-05",
+    "startAdresse": "Bahnhofstraße 1, 90443 Nürnberg",
+    "zielAdresse": "Bahnhofstraße 1, 90443 Nürnberg"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3951,38 +3925,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schirm": "ma-tab:antr",
-    "schritte": [
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.motiv-schicht"
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
-     }
-    ],
-    "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-05|mitarbeiter|schicht-bestaetigen|M15#v3"
@@ -6440,7 +6383,10 @@
     "nr": 24,
     "maId": "m15",
     "betrag": 500,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-05",
+    "betragFreigegeben": 500
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6489,27 +6435,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ],
-    "schirm": "fuel › Anfragen",
-    "schritte": [
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen",
-      "nav": true
-     },
-     {
-      "fuelle": ".kf-lt-form textarea.inp.ta",
-      "wert": "$eingabe.notiz"
-     },
-     {
-      "klick": ".kf-lt-form .bst-ok"
-     }
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-05|mitarbeiter|kraftstoff-anfrage|nr24#v3"

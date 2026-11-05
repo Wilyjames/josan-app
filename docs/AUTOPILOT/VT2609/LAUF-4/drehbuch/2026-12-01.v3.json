@@ -2514,8 +2514,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
+    "spielbar": true
    },
    "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr7#v3",
    "uhr": "2026-12-01T06:30",
@@ -2535,7 +2534,11 @@
      "baustelle": "VT2609-B02 Mannheim",
      "datum": "2026-12-01"
     },
-    "anr": "A9001002"
+    "anr": "A9001002",
+    "ecranBaustelle": "VT2609-B02 Mannheim",
+    "ecranDatum": "2026-12-01",
+    "startAdresse": "Bahnhofstraße 1, 68161 Mannheim",
+    "zielAdresse": "Bahnhofstraße 1, 68161 Mannheim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2575,10 +2578,8 @@
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
    "text": "M06 envoie la Kraftstoff-Anfrage nr 7 (VT2609-B02 Mannheim, 350 € · OCR erroné, montant saisi prioritaire)",
    "rezept": {
-    "familie": "be/mitarbeiter-2.mjs",
-    "anker": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ]
+    "familie": "rz-ma-kraftstoff-anfrage",
+    "schirm": "ma:antr"
    }
   },
   {
@@ -2588,8 +2589,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
+    "spielbar": true
    },
    "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr11#v3",
    "uhr": "2026-12-01T06:31",
@@ -2609,7 +2609,11 @@
      "baustelle": "VT2609-B03 Karlsruhe",
      "datum": "2026-12-01"
     },
-    "anr": "A9001003"
+    "anr": "A9001003",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-12-01",
+    "startAdresse": "Bahnhofstraße 1, 76137 Karlsruhe",
+    "zielAdresse": "Bahnhofstraße 1, 76137 Karlsruhe"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2649,10 +2653,8 @@
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
    "text": "M08 envoie la Kraftstoff-Anfrage nr 11 (VT2609-B03 Karlsruhe, 400 € · Beleg supérieur puis Betrag corrigé)",
    "rezept": {
-    "familie": "be/mitarbeiter-2.mjs",
-    "anker": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ]
+    "familie": "rz-ma-kraftstoff-anfrage",
+    "schirm": "ma:antr"
    }
   },
   {
@@ -2662,8 +2664,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
+    "spielbar": true
    },
    "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr26#v3",
    "uhr": "2026-12-01T06:32",
@@ -2683,7 +2684,11 @@
      "baustelle": "VT2609-B07 Kaiserslautern",
      "datum": "2026-12-01"
     },
-    "anr": "A9001007"
+    "anr": "A9001007",
+    "ecranBaustelle": "VT2609-B07 Kaiserslautern",
+    "ecranDatum": "2026-12-01",
+    "startAdresse": "Bahnhofstraße 1, 60329 Frankfurt",
+    "zielAdresse": "Bahnhofstraße 1, 67655 Kaiserslautern"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2723,10 +2728,8 @@
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
    "text": "M04 envoie la Kraftstoff-Anfrage nr 26 (VT2609-B07 Kaiserslautern, 300 € · exact)",
    "rezept": {
-    "familie": "be/mitarbeiter-2.mjs",
-    "anker": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ]
+    "familie": "rz-ma-kraftstoff-anfrage",
+    "schirm": "ma:antr"
    }
   },
   {
@@ -3091,8 +3094,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
+    "spielbar": true
    },
    "id": "2026-12-01|kraftstoff|anfrage-annehmen|nr7#v3",
    "uhr": "2026-12-01T07:30",
@@ -3108,7 +3110,10 @@
     "anfrage": "nr 7",
     "mitarbeiter": "M06",
     "betragFreigegeben": 350,
-    "notiz": "OCR erroné, montant saisi prioritaire"
+    "notiz": "OCR erroné, montant saisi prioritaire",
+    "maId": "m06",
+    "ecranBaustelle": "VT2609-B02 Mannheim",
+    "ecranDatum": "2026-12-01"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3151,10 +3156,8 @@
    "glied": 3,
    "text": "Anfrage nr 7 libérée : 350 €",
    "rezept": {
-    "familie": "be/kraftstoff-1.mjs",
-    "anker": [
-     "kraftstoff-annehmen"
-    ]
+    "familie": "rz-ks-freigabe",
+    "schirm": "fuel"
    }
   },
   {
@@ -3241,8 +3244,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
+    "spielbar": true
    },
    "id": "2026-12-01|kraftstoff|anfrage-annehmen|nr11#v3",
    "uhr": "2026-12-01T07:31",
@@ -3258,7 +3260,10 @@
     "anfrage": "nr 11",
     "mitarbeiter": "M08",
     "betragFreigegeben": 400,
-    "notiz": "Beleg supérieur puis Betrag corrigé"
+    "notiz": "Beleg supérieur puis Betrag corrigé",
+    "maId": "m08",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-12-01"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3301,10 +3306,8 @@
    "glied": 3,
    "text": "Anfrage nr 11 libérée : 400 €",
    "rezept": {
-    "familie": "be/kraftstoff-1.mjs",
-    "anker": [
-     "kraftstoff-annehmen"
-    ]
+    "familie": "rz-ks-freigabe",
+    "schirm": "fuel"
    }
   },
   {
@@ -3391,8 +3394,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
+    "spielbar": true
    },
    "id": "2026-12-01|kraftstoff|anfrage-annehmen|nr26#v3",
    "uhr": "2026-12-01T07:32",
@@ -3408,7 +3410,10 @@
     "anfrage": "nr 26",
     "mitarbeiter": "M04",
     "betragFreigegeben": 300,
-    "notiz": "exact"
+    "notiz": "exact",
+    "maId": "m04",
+    "ecranBaustelle": "VT2609-B07 Kaiserslautern",
+    "ecranDatum": "2026-12-01"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3451,10 +3456,8 @@
    "glied": 3,
    "text": "Anfrage nr 26 libérée : 300 €",
    "rezept": {
-    "familie": "be/kraftstoff-1.mjs",
-    "anker": [
-     "kraftstoff-annehmen"
-    ]
+    "familie": "rz-ks-freigabe",
+    "schirm": "fuel"
    }
   },
   {

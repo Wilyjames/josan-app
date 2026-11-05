@@ -24,9 +24,9 @@
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 600,
-    "gesten_ms": 63033,
-    "gesamt_ms": 63633
+    "aufbau_ms": 538,
+    "gesten_ms": 57590,
+    "gesamt_ms": 58128
   },
   "klassen": {
     "MONDE": 42,
@@ -40,7 +40,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « kein Einsatz heute » (états vus : neu, offen)"
+      "zitat": "3 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : offen) ; 3 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : offen) ; 3 ligne(s) au cockpit de la GF, aucune ne porte « kein Einsatz heute » (états vus : offen)"
     },
     {
       "id": "2026-12-11|master|diagnose-morgen|warnungen#woche3",
@@ -54,7 +54,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (aucun montant sur ces lignes)"
+      "zitat": "3 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-11|lnb|postfach-morgen|B03#woche3",
@@ -166,7 +166,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 7 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, geprueft)"
+      "zitat": "3 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : offen) ; 6 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : geprueft, offen)"
     },
     {
       "id": "2026-12-11|verwaltung|pflichten-deckung|M16#woche3",
@@ -236,7 +236,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
     },
     {
       "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
@@ -250,7 +250,7 @@
       "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : unterkunft › unterkunft-entscheidung (5 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (5 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))"
+      "zitat": "relecture en échec : unterkunft › unterkunft-entscheidung (4 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (4 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))"
     },
     {
       "id": "2026-12-11|lnb|ln-akzeptieren|B03-dezember#woche3",
@@ -285,35 +285,35 @@
       "tor": "unterkunftRepository.belegen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)"
+      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (4 en tout)"
     },
     {
       "id": "2026-12-11|unterkunft|glocke-lesen|bett-doppelt#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)"
     },
     {
       "id": "2026-12-11|einsatzleiter|uebersicht-lesen|U01#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
     },
     {
       "id": "2026-12-11|unterkunft|auszug-vor-beginn|U01-M10#stoerung",
       "tor": "unterkunftRepository.freigeben",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)"
+      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (4 en tout)"
     },
     {
       "id": "2026-12-11|unterkunft|auszug-anreisetag|U01-M10#stoerung",
       "tor": "unterkunftRepository.freigeben",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)"
+      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (4 en tout)"
     },
     {
       "id": "2026-12-11|mitarbeiter|plan-lesen|KW01-2027-M10#woche3",
@@ -327,7 +327,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
     },
     {
       "id": "2026-12-11|gf|urlaub-entscheiden|M05#woche3",
@@ -425,7 +425,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 33 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 33 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
     },
     {
       "id": "2026-12-11|qm|praesenz-kontrolle-refus|B03-2026-12-10#woche3",
@@ -446,7 +446,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé »"
+      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé »"
     },
     {
       "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3",
@@ -516,14 +516,14 @@
       "tor": "entscheidungRepository.wirkungErfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : defizit (7 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €))"
+      "zitat": "relecture en échec : defizit (7 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, -5.695,00 €, 5.695,00 €, -5.264,84 €))"
     },
     {
       "id": "2026-12-11|statistiker|defizit-lesen|B04#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
+      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, -5.695,00 €, 5.695,00 €, -5.264,84 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, 4,00 €, -5.695,00 €, 5.695,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, 4,00 €, -5.695,00 €, 5.695,00 €)"
     },
     {
       "id": "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3",
@@ -551,14 +551,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Kontrollen B03 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « B03 ohne offene Abweichung » (états vus : neu, offen)"
+      "zitat": "3 ligne(s) au cockpit de la GF, aucune ne porte « Kontrollen B03 » (états vus : offen) ; 3 ligne(s) au cockpit de la GF, aucune ne porte « B03 ohne offene Abweichung » (états vus : offen)"
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
       "tor": "unterkunftRepository.zahlungErfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : unterkunft › unterkunft-haeuser (5 ligne(s) au registre des logements, aucune ne porte « U03 Dezember 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « U03 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « U03 Dezember bezahlt » (états vus : frei))"
+      "zitat": "relecture en échec : unterkunft › unterkunft-haeuser (4 ligne(s) au registre des logements, aucune ne porte « U03 Dezember 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (4 ligne(s) au registre des logements, aucune ne porte « U03 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (4 ligne(s) au registre des logements, aucune ne porte « U03 Dezember bezahlt » (états vus : frei))"
     },
     {
       "id": "2026-12-11|teamleiter|bericht-lesen|B03-abschluss#woche3",
@@ -572,7 +572,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[1].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
     },
     {
       "id": "2026-12-11|teamleiter|wirkung-erfassen|B04#woche3",
@@ -586,7 +586,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
     },
     {
       "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",
@@ -607,14 +607,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "102 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 102 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
+      "zitat": "94 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 94 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 73 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-11|statistiker|rentab-lesen|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Defizit)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, 4,00 €, -5.695,00 €, 5.695,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -6.239,70 €, 0,00 €, 6.239,70 €, 4,00 €, -5.695,00 €, 5.695,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Defizit)"
     },
     {
       "id": "2026-12-11|projektmanager|projekt-lesen|B08#woche3",
@@ -642,7 +642,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "496 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 496 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 496 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
+      "zitat": "487 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 487 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 487 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",

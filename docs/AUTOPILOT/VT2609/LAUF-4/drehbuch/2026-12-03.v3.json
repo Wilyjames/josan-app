@@ -1549,7 +1549,11 @@
     "baustelle": "B05",
     "betrag": 200,
     "fall": "illisible puis Beleg nachreichen",
-    "schicht": "13:00-19:00"
+    "schicht": "13:00-19:00",
+    "ecranBaustelle": "VT2609-B05 Darmstadt",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 64293 Darmstadt",
+    "zielAdresse": "Bahnhofstraße 1, 64293 Darmstadt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1591,42 +1595,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M01#v3"
@@ -2206,7 +2175,11 @@
     "baustelle": "B06",
     "betrag": 250,
     "fall": "exact",
-    "schicht": "13:00-19:00"
+    "schicht": "13:00-19:00",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 90443 Nürnberg",
+    "zielAdresse": "Bahnhofstraße 1, 90443 Nürnberg"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2248,42 +2221,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M07#v3"
@@ -2514,7 +2452,11 @@
     "baustelle": "B06",
     "betrag": 250,
     "fall": "Beleg multiple",
-    "schicht": "13:00-19:00"
+    "schicht": "13:00-19:00",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 90443 Nürnberg",
+    "zielAdresse": "Bahnhofstraße 1, 90443 Nürnberg"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2556,42 +2498,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "schirm": "ma:antr",
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ],
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M07#v3"
@@ -2877,7 +2784,11 @@
     "maId": "m13",
     "baustelle": "B04",
     "kennzeichen": "SB-VT 2604",
-    "fall": "véhicule TÜV expiré → refus"
+    "fall": "véhicule TÜV expiré → refus",
+    "ecranBaustelle": "VT2609-B04 Saarbrücken",
+    "ecranDatum": "2026-12-03",
+    "startAdresse": "Bahnhofstraße 1, 66111 Saarbrücken",
+    "zielAdresse": "Bahnhofstraße 1, 66111 Saarbrücken"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2924,42 +2835,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     ".kfs .btn-prim:not(.kfs-weiter)",
-     "kraftstoff.meine-anfragen"
-    ],
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ]
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-03|mitarbeiter|schicht-bestaetigen|M13#v3"
@@ -3910,7 +3786,10 @@
     "nr": 19,
     "maId": "m01",
     "betrag": 200,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B05 Darmstadt",
+    "ecranDatum": "2026-12-03",
+    "betragFreigegeben": 200
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3959,25 +3838,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr19#v3"
@@ -4008,7 +3869,10 @@
     "nr": 22,
     "maId": "m07",
     "betrag": 250,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "betragFreigegeben": 250
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4057,25 +3921,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr22#v3"
@@ -4106,7 +3952,10 @@
     "nr": 23,
     "maId": "m07",
     "betrag": 250,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-03",
+    "betragFreigegeben": 250
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4155,25 +4004,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "schirm": "fuel",
-    "schritte": [
-     {
-      "geh": "fuel"
-     },
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "warte": "kraftstoff.anfrage"
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen"
-     }
-    ],
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr23#v3"
