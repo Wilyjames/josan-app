@@ -844,6 +844,22 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     vorab("fuhrpark", "fuhrparkRepository.fuehrerscheinSetzen",
       { maId, nummer: nr, klasse: "B", gueltigBis: "2031-06-30", geprueftVon: "Dennis Baum", privatAuto: false },
       `vt2609-fuehrerschein-${maId}`, `Dennis Baum trägt den Führerschein von ${maId} ein : le permis que la Zuordnung par période suppose`, [], -840 + i);
+  //  05.11.2026 — LA DEMANDE QUE LE LEITSTAND REFUSE LE 26.11. Les essais de
+  //  `kraftstoffRepository.ablehnen` (21:30) visent « {anfrageId} », une demande
+  //  « eingereicht » : à cette heure, les sept demandes du jour sont toutes
+  //  angenommen, et la porte ne juge que les demandes en attente
+  //  (kraftstoff/repository.js:1532). Une Besonderheit (sans Schicht, le motif
+  //  même du refus essayé) est donc déposée le matin par la VRAIE porte du
+  //  Mitarbeiter, comme l'écran Anträge › ⛽ Kraftstoff la dépose.
+  ablage("2026-11-26", "A", geste({
+    tag: "2026-11-26", profil: "mitarbeiter", k: "p-vt2609-m06", familie: "vorab-november", t: null,
+    tor: "kraftstoffRepository.einreichen",
+    eingabe: { maId: "m06", betragVorschlag: 60, besonderheit: true, schichtId: null,
+      grund: "Besonderheit · Fahrt ohne Schicht (Werkstatt-Termin)" },
+    erwartet: { ergebnis: "ok" }, lesen: [], pruefungen: [],
+    text: "Andrei Popescu reicht eine Kraftstoff-Anfrage ohne Schicht ein : la demande en attente que le refus du Leitstand vise",
+    extra: { objekt: "vt2609-kraftstoff-besonderheit-m06", herkunft: "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont de la demande refusée)", torOrt: null, funktion: [], deckt: ["tor:kraftstoffRepository.einreichen"] },
+  }), -830);
   vorab("verwaltung", "verwaltungRepository.schulungLoeschen", { id: "vt2609-up-m07-2026-11-27", grund: "LAUF 4, amont : Unterweisung für das Wiederherstellen-Essai in den Papierkorb", akteur: "Petra Sommer" },
     "vt2609-up-m07-2026-11-27-papierkorb", "Petra Sommer legt vt2609-up-m07-2026-11-27 in den Papierkorb : l'objet que l'essai de mois clos veut wiederherstellen", [up["07"].id], -860);
 

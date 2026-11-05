@@ -1491,6 +1491,10 @@ function avisTor(eingabe, feld, estAvis) {
   return { unspielbar: `le geste nomme une porte d'avis mais ne porte pas d'avis sous « ${feld} » : il porte ${champs.length ? champs.map((c) => `« ${c} »`).join(", ") : "aucun champ"}. Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte.` };
 }
 
+/** 05.11.2026 — les constructeurs qui résolvent eux-mêmes les phrases d'id
+ *  de leur geste (voir `argumenteBauen`, la garde des phrases ouvertes). */
+const SELBST_AUFLOESEND = new Set(["fuhrparkRepository.panneStatusSetzen", "unterkunftRepository.belegungWiederOeffnen",
+  "kraftstoffRepository.ablehnen", "kraftstoffRepository.erinnern"]);
 export const AUFRUFER = {
   // 05.11.2026 · la case de la Rechte-Matrix (banc/rechte.mjs) : l'eingabe porte tout.
   "rechte.schreibrechtSetzen": async (eingabe) => ({
@@ -1988,6 +1992,74 @@ export const AUFRUFER = {
   //    (kraftstoff/repository.js:1044). Le numéro se relit dans la
   //    désignation que la demande porte (« … · Anfrage 1 · … »), et la
   //    session fournit `bearbeiter` et `rolle` (hooks.js:183-184).
+  // 05.11.2026 — LE REFUS ET LA RELANCE DU LEITSTAND, SUR LA CARTE QU'ON
+  // CLIQUE. Les fiches écrivent « {anfrageId} » et « {Tankbeleg fehlt de
+  // l'Anfrage nr 1 de … (m03) …} », les gestes v3 « nr 28 » ou `nr: 31` : le
+  // résolveur général ne trouvait rien (« le magasin de la porte ne la rend
+  // pas ») ou une autre liste (« Anfrage nicht gefunden »). Le Leitstand
+  // (`leitstand()`, kraftstoff/repository.js:1174) tient TOUTES les demandes ;
+  // le banc y prend celle que le geste nomme (numéro, homme), sinon la
+  // dernière que la porte peut juger — `eingereicht` pour un refus (l.1532),
+  // un Tankbeleg `fehlt` pour une relance (l.2298). L'écran passe bearbeiter,
+  // rolle et schreibRechte (kraftstoff/hooks.js:184) ; le motif de refus des
+  // gestes v3 s'écrit `motif`.
+  "kraftstoffRepository.ablehnen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const { anfragen = [] } = await kraftstoffRepository.leitstand();
+    const nrM = String(e.anfrage ?? e.nr ?? "").match(/(\d+)/);
+    const ma = personVon(e.mitarbeiter ?? e.maId);
+    let kandidaten = ma ? anfragen.filter((x) => x.maId === ma.id || x.name === ma.name) : anfragen;
+    let wahl;
+    if (typeof e.anfrageId === "string" && !beschreibungVon(roh.anfrageId) && anfragen.some((x) => x.id === e.anfrageId)) {
+      kandidaten = anfragen.filter((x) => x.id === e.anfrageId); wahl = `id ${e.anfrageId}`;
+    } else if (nrM) {
+      kandidaten = kandidaten.filter((x) => String(x.nr ?? "") === nrM[1]
+        || new RegExp(`Anfrage\\s+${nrM[1]}(?!\\d)`).test(String(x.grund || x.bezeichnung || "")));
+      wahl = `Anfrage nr ${nrM[1]}${ma ? ` de ${ma.name}` : ""}`;
+    } else {
+      // Plus aucune en attente (le passage vient de la refuser) : l'onglet resté
+      // ouvert, le mauvais acteur, cliquent la MÊME carte, qui a changé
+      // d'état entre-temps — la dernière demande, et la porte juge.
+      const offen = kandidaten.filter((x) => x.status === "eingereicht");
+      kandidaten = offen.length ? offen : kandidaten;
+      wahl = `la dernière Anfrage${offen.length ? " « eingereicht »" : " (aucune en attente)"}${ma ? ` de ${ma.name}` : ""}`;
+    }
+    const a = [...kandidaten].sort((x, y) => String(x.createdAt || "").localeCompare(String(y.createdAt || ""))).pop();
+    if (!a) return { monde: `aucune ${wahl} au Leitstand` };
+    return { args: [{ anfrageId: a.id, grund: e.grund ?? e.motif ?? "", bearbeiter: ctx.akteur.name,
+      rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+      objekt: { anfrageId: a.id, nr: a.nr ?? null }, aufgeloest: wahl };
+  },
+  "kraftstoffRepository.erinnern": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const { anfragen = [] } = await kraftstoffRepository.leitstand();
+    const satz = beschreibungVon(roh.belegId) || String(e.wer || "");
+    const nrM = satz.match(/Anfrage nr\s*(\d+)/i);
+    const mM = satz.match(/\((m\d{2})\)/i);
+    const ma = mM ? personVon(mM[1].toUpperCase()) : null;
+    let mitBeleg = anfragen.filter((a) => a.beleg && a.beleg.status === "fehlt" && a.beleg.id);
+    let wahl = "le dernier Tankbeleg « fehlt »";
+    if (typeof e.belegId === "string" && !beschreibungVon(roh.belegId) && mitBeleg.some((a) => a.beleg.id === e.belegId)) {
+      mitBeleg = mitBeleg.filter((a) => a.beleg.id === e.belegId); wahl = `id ${e.belegId}`;
+    } else {
+      if (ma) { mitBeleg = mitBeleg.filter((a) => a.maId === ma.id || a.name === ma.name); wahl += ` de ${ma.name}`; }
+      if (nrM) {
+        const marke = new RegExp(`Anfrage\\s+${nrM[1]}(?!\\d)`);
+        mitBeleg = mitBeleg.filter((a) => String(a.nr ?? "") === nrM[1] || marke.test(String(a.grund || a.bezeichnung || "")));
+        wahl += ` (Anfrage nr ${nrM[1]})`;
+      }
+      if (/trois jours|3 jours|3 Tage/i.test(satz)) {
+        const grenze = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+        mitBeleg = mitBeleg.filter((a) => String(a.beleg.createdAt || "") <= grenze); wahl += " en souffrance depuis plus de trois jours";
+      }
+    }
+    const a = [...mitBeleg].sort((x, y) => String(x.beleg.createdAt || "").localeCompare(String(y.beleg.createdAt || ""))).pop();
+    if (!a) return { monde: `aucun ${wahl} au Leitstand` };
+    return { args: [{ belegId: a.beleg.id, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+      objekt: { belegId: a.beleg.id, anfrageId: a.id }, aufgeloest: wahl };
+  },
   "kraftstoffRepository.annehmen": async (eingabe, ctx) => {
     const nr = String(eingabe.anfrage || "").match(/(\d+)/);
     if (!nr) return { unspielbar: "Kraftstoff : le geste ne nomme pas la demande par son numéro" };
@@ -3499,7 +3571,11 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const hk = await hausSchluesselAufloesen(brut);
   const aufl = await beschreibungenAufloesen(hk.eingabe, ctx);
   if (hk.aufgeloest.length) aufl.aufgeloest = [...hk.aufgeloest, ...aufl.aufgeloest];
-  if (aufl.offen.length)
+  // 05.11.2026 — un constructeur qui résout LUI-MÊME la phrase (dans la maison,
+  //  au Leitstand, au parc) la reçoit telle quelle : la liste générale de la
+  //  porte n'est pas la sienne (`uebersicht()` du Kraftstoff, sans homme, est
+  //  vide). Il rend lui-même `monde` quand rien ne répond.
+  if (aufl.offen.length && !SELBST_AUFLOESEND.has(torName))
     return { unspielbar: `l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : ${aufl.offen.map((o) => `${o.feld} = ${o.phrase}`).join(" ; ")}`,
       modus: "adaptateur", aufgeloest: aufl.aufgeloest };
   const e = aufl.eingabe;
