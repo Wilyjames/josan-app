@@ -218,6 +218,11 @@ const CONNUS = new Map(Object.entries({
   // le joueur du banc rejoue les gestes de remplacement à la prochaine course.
   "2026-11-26|kraftstoff|ohne-g0|kraftstoffRepository.annehmen#kontrolle": "kraftstoff (couvert avant ee62f61fb, remplacé : ohne-grund)",
   "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.anlegen#kontrolle": "unterkunft (couvert avant ee62f61fb, remplacé : rueckweg)",
+  // 05.11.2026 — erinnern : le geste « ohne-r2 » n'est plus engendré depuis la chaîne refabriquée
+  // après le train 17 (3c2615c07) ; le retour (le cran ne redescend pas) se mesure désormais par la
+  // relecture « 2× erinnert » du geste veraltet (e8cdad4a7). La ligne du banc du 26.11 reste jusqu'au
+  // prochain rejeu du 26.11 à la pose (une ligne de preuve ne s'efface pas à la main).
+  "2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle": "kraftstoff (fiche erinnern refaite, ohne-r2 retiré à 3c2615c07 ; retour mesuré par la relecture « 2× erinnert » du geste veraltet)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit

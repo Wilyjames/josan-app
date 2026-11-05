@@ -45,6 +45,18 @@
 //  leur sujet en prose sous un champ que la porte ne lit pas. Trois cellules
 //  ici ; la famille est la même qu'en D1 ⑦ (`nachfuehren`, le dossier nommé
 //  dans `ansicht`) et le compte se lit au drehbuch, pas ici.
+//
+//  RÉPARÉ — 05.11.2026, commit aa0f6e5f3 (K2/K7, côté recette, comme prévu
+//  ci-dessus) : l'eingabe du geste `2026-12-16|lohn|stundenzettel-november|
+//  M14#woche3` porte désormais `mitarbeiterId: "m14"` et `name: "Stefan
+//  Huber"` — la signature de la porte — et plus `mitarbeiter` en prose. Ses
+//  lectures ont été refaites dans le même mouvement (cloche lue au compte
+//  p-vt2609-m14, Verlauf `nachweis_erzeugt` ; e817edc3f : la cloche se lit
+//  sur l'écran `lage`). Aucune ligne de produit n'a changé. ③ épingle donc
+//  désormais l'ACCORD : la fiche et le drehbuch nomment le même champ.
+//  ① et ② restent vrais tels quels : ils jouent l'entrée HISTORIQUE (GESTE
+//  ci-dessous) et l'entrée réparée contre la porte, qui n'a pas bougé. ④ reste
+//  vrai aussi : aucun adaptateur n'a été ajouté — il n'en fallait plus.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -60,7 +72,15 @@ const AUFRUFER = "scripts/v10/lauf4/banc/aufrufer.mjs";
 const KONTROLLEN = "scripts/v10/lauf4/kontrollen.mjs";
 const DREHBUCH = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json";
 
-/** L'entrée du geste du 16.12, recopiée de sa recette — quatre champs. */
+/** 05.11.2026 (train 18) — LA RÉPARATION SE MESURE AU DREHBUCH AVANT DE
+ *  S'AFFIRMER. ③ dit RÉPARÉ quand le geste du 16.12 porte `mitarbeiterId`
+ *  (aa0f6e5f3). Un train monté sans ce commit porte encore la prose sous
+ *  `mitarbeiter` : c'est alors l'épingle du DÉFAUT PRÉSENT, inchangée, qui
+ *  joue. */
+const RECETTE_REPAREE = "mitarbeiterId" in JSON.parse(readFileSync(DREHBUCH, "utf8")).gesten
+  .find((x) => x.id === "2026-12-16|lohn|stundenzettel-november|M14#woche3").eingabe;
+
+/** L'entrée HISTORIQUE du geste du 16.12, recopiée de sa recette avant aa0f6e5f3 — quatre champs. */
 const GESTE = {
   mitarbeiter: "Stefan Huber (M14)",
   monat: "2026-11",
@@ -109,7 +129,30 @@ describe("LAUF 4 · GS-0 · D2 ⑥ l'homme nommé en prose, sous le mauvais cham
     expect(n.an).toBe("ma:m14");
   });
 
-  it("③ LE CONTRASTE EST DANS LE REGISTRE : la fiche nomme le champ, le drehbuch la prose", () => {
+  it.runIf(RECETTE_REPAREE)("③ RÉPARÉ (05.11.2026, aa0f6e5f3) : la fiche et le drehbuch nomment le même champ", () => {
+    // Avant : la fiche nommait `mitarbeiterId`, le drehbuch `mitarbeiter` en
+    // prose (« Stefan Huber (M14) ») — clés [mitarbeiter, monat, bereich, datei].
+    const k = readFileSync(KONTROLLEN, "utf8");
+    const i = k.indexOf('"lohnRepository.nachweisErzeugt":');
+    const fiche = k.slice(i, k.indexOf("\n", i));
+    expect(fiche).toContain('"mitarbeiterId":"m01"');
+    expect(fiche.includes('"mitarbeiter":"')).toBe(false);
+    const d = JSON.parse(readFileSync(DREHBUCH, "utf8"));
+    const g = d.gesten.find((x) => x.id === "2026-12-16|lohn|stundenzettel-november|M14#woche3");
+    expect(g.tor).toBe("lohnRepository.nachweisErzeugt");
+    expect(g.herkunft).toBe("K7 woche3");
+    // le drehbuch parle désormais la langue de la porte — et celle de la fiche
+    expect(g.eingabe).toEqual({
+      monat: "2026-11", mitarbeiterId: "m14", name: "Stefan Huber",
+      bereich: "baustelle", datei: "Stundenzettel-2026-11-M14-Baustelle.pdf",
+    });
+    expect("mitarbeiter" in g.eingabe).toBe(false);   // plus de prose sous le mauvais champ
+    expect(g.kontrollen).toEqual(["GOOD ACTOR", "AUDIT", "NOTIFICATION"]);
+    // la porte, elle, n'a pas bougé : c'est la recette qui s'est rangée à elle
+    expect(readFileSync(LOHN, "utf8")).toContain('if (!id) throw new Error(tt("Mitarbeiter ist Pflicht"));');
+  });
+
+  it.runIf(!RECETTE_REPAREE)("③ DÉFAUT PRÉSENT — LE CONTRASTE EST DANS LE REGISTRE : la fiche nomme le champ, le drehbuch la prose", () => {
     const k = readFileSync(KONTROLLEN, "utf8");
     const i = k.indexOf('"lohnRepository.nachweisErzeugt":');
     const fiche = k.slice(i, k.indexOf("\n", i));
@@ -120,6 +163,7 @@ describe("LAUF 4 · GS-0 · D2 ⑥ l'homme nommé en prose, sous le mauvais cham
     expect(g.tor).toBe("lohnRepository.nachweisErzeugt");
     expect(g.herkunft).toBe("K7 woche3");
     expect(Object.keys(g.eingabe)).toEqual(["mitarbeiter", "monat", "bereich", "datei"]);
+    expect(g.eingabe.mitarbeiter).toBe(GESTE.mitarbeiter);
     expect(g.kontrollen).toEqual(["GOOD ACTOR", "AUDIT", "NOTIFICATION"]);
     // et la porte, elle, est claire sur ce qu'elle veut
     expect(readFileSync(LOHN, "utf8")).toContain('if (!id) throw new Error(tt("Mitarbeiter ist Pflicht"));');

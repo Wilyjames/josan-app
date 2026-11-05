@@ -54,7 +54,7 @@ import { allEinsaetze } from "../../lib/woche.js";
 import { normSd } from "../../lib/lohn.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
 // Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
-import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer } from "./archiv.js";
+import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer, archivSchluessel } from "./archiv.js";
 import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
@@ -1174,12 +1174,31 @@ const _dokumentationRepositoryRoh = {
     // lecture au lieu d'échouer. Le seul refus : un numéro ou une version
     // qui a pu être donné entre-temps. Il se dit comme toute collision
     // (§14.3), et rien n'est écrit ni tracé. Le PDF déjà déposé reste au
-    // magasin des fichiers, comme avant ce changement lors d'une collision.
+    // magasin des fichiers lors d'une collision.
+    // 05.11.2026 — LE SECOND CLIC REND LA PIÈCE DU PREMIER. Mesuré au banc
+    // (LAUF 4, DOUBLE CLICK et STALE VERSION/CAS, 06.12) : deux appels en vol
+    // pour le même contenu lisaient tous deux un carnet sans cette pièce et
+    // déposaient chacun leur PDF. Les appels de même lignée passent l'un
+    // après l'autre dans l'onglet (plus bas) ; et dans la file, le carnet
+    // RELU qui porte déjà la même empreinte rend cette pièce (neu:false,
+    // comme la reconnaissance du début).
+    // AUCUN RETRAIT DE FICHIER SUR CE CHEMIN (décision de coordination,
+    // règle du propriétaire « aucune suppression de données sans décision ») :
+    // un dépôt que le registre ne nomme pas (second appel d'un autre onglet,
+    // vraie collision) reste au magasin et au fileindex ; l'orphelin reste,
+    // fileindexZeilenPruefen le signale. Ne pas réintroduire de
+    // dateiEntfernen ici sans un mot du propriétaire.
+    let schon = null;
     const konflikt = await sSeriell(DOKUMENTATIONEN_KEY, async () => {
-      const r = archivEintragEinfuegen(await sGet(DOKUMENTATIONEN_KEY, null), { alt, archiv, eintrag: fertig });
+      const frisch = await sGet(DOKUMENTATIONEN_KEY, null);
+      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: fertig });
       if (!r.konflikt) await sSet(DOKUMENTATIONEN_KEY, r.archiv);
+      if (!r.konflikt) return null;
+      const nochmal = archivEintragBauen(normArchiv(frisch), { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
+      if (!nochmal.neu) { schon = nochmal.eintrag; return null; }
       return r.konflikt;
     });
+    if (schon) return { neu: false, eintrag: schon, dok: mitNummer(dok, schon) };
     if (konflikt) {
       const e = new Error(KOLLISION_MELDUNG);
       e.kollision = true;
@@ -1537,6 +1556,32 @@ const _dokumentationRepositoryRoh = {
     return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis, verzeichnisFehlt };
   },
 };
+// 05.11.2026 — LE SECOND CLIC ATTEND LE PREMIER, DANS LE MÊME ONGLET.
+// Mesuré au banc (LAUF 4, DOUBLE CLICK, 06.12) : deux `archivieren` en vol
+// pour la même lignée lisaient tous deux un carnet sans la pièce et
+// déposaient chacun un PDF ; deux `senden` en vol avec la même clef de
+// l'appelant ne trouvaient ni l'un ni l'autre la cloche, et déposaient
+// chacun leur fichier. La fiche promet pourtant « une seule pièce pour deux
+// clics » (reconnaissance de l'empreinte, resp. de la cloche). Les appels de
+// MÊME clef passent donc l'un après l'autre : le second relit ce que le
+// premier a rangé et rend la pièce (neu:false) ou l'envoi (schon:true) déjà
+// faits. Entre deux onglets, c'est la file du carnet qui tranche (plus haut).
+const ZUGLEICH = new Map();
+function nacheinander(schluessel, fn) {
+  const vor = ZUGLEICH.get(schluessel) || Promise.resolve();
+  const lauf = vor.then(fn, fn);
+  const kette = lauf.then(() => {}, () => {});
+  ZUGLEICH.set(schluessel, kette);
+  kette.then(() => { if (ZUGLEICH.get(schluessel) === kette) ZUGLEICH.delete(schluessel); });
+  return lauf;
+}
+for (const [name, schluesselVon] of [
+  ["archivieren", (a) => (a && a.spanne ? "archiv|" + archivSchluessel({ abteilungId: a.abteilungId, art: a.spanne.art, schluessel: a.spanne.schluessel, fokus: a.fokus || "", variante: a.variante || "" }) : null)],
+  ["senden", (a) => (a && clean(a.clientRequestId) ? "senden|" + clean(a.clientRequestId) + "|" + clean(a.an) : null)],  // PIÈGE : clean(an) vaut ziel.an tant qu'empfaengerVon (logic.js) compare l'id à l'identique ; si elle normalise un jour (casse, espaces, alias), aligner CETTE clé dans le même commit.
+]) {
+  const roh = _dokumentationRepositoryRoh[name];
+  _dokumentationRepositoryRoh[name] = async function (a) { const k = schluesselVon(a); return k ? nacheinander(k, () => roh.call(this, a)) : roh.call(this, a); };
+}
 // 17.09.2026 — domaine `dokumentation`, celui du 11.09 : « CHAQUE Abteilung
 // doit pouvoir telecharger une documentation ». Les quatorze profils y sont ;
 // ce que la garde arrete, c'est le profil a qui la Geschaeftsfuehrung

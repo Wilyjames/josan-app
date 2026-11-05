@@ -69,7 +69,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   };
 
   return (
-    <div className="bst no-print" data-anker="bestaetigung.zeile">
+    <div className="bst no-print" data-anker="bestaetigung.zeile" data-status={st}>
       {st === "geaendert" && (
         <div className="bst-band">
           <b>⚠ {tt("Geändert — bitte neu bestätigen")}</b>

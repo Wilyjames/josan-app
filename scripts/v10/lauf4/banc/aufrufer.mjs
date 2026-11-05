@@ -1943,6 +1943,52 @@ export const AUFRUFER = {
   //    (kraftstoff/repository.js:1044). Le numéro se relit dans la
   //    désignation que la demande porte (« … · Anfrage 1 · … »), et la
   //    session fournit `bearbeiter` et `rolle` (hooks.js:183-184).
+  // 05.11.2026 — LE REFUS ET LA RELANCE DU LEITSTAND, SUR LA CARTE QU'ON
+  // CLIQUE. Les fiches écrivent « {anfrageId} » et « {Tankbeleg fehlt de
+  // l'Anfrage nr 1 de … (m03) …} », les gestes v3 « nr 28 » ou `nr: 31` : le
+  // résolveur général ne trouvait rien (« le magasin de la porte ne la rend
+  // pas ») ou une autre liste (« Anfrage nicht gefunden »). Le Leitstand
+  // (`leitstand()`, kraftstoff/repository.js:1174) tient TOUTES les demandes ;
+  // le banc y prend celle que le geste nomme (numéro, homme), sinon la
+  // dernière que la porte peut juger — `eingereicht` pour un refus (l.1532),
+  // un Tankbeleg `fehlt` pour une relance (l.2298). L'écran passe bearbeiter,
+  // rolle et schreibRechte (kraftstoff/hooks.js:184) ; le motif de refus des
+  // gestes v3 s'écrit `motif`.
+  "kraftstoffRepository.erinnern": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const roh = (ctx.geste && ctx.geste.eingabe) || {};
+    const { anfragen = [] } = await kraftstoffRepository.leitstand();
+    const satz = beschreibungVon(roh.belegId) || String(e.wer || "");
+    const nrM = satz.match(/Anfrage nr\s*(\d+)/i);
+    const mM = satz.match(/\((m\d{2})\)/i);
+    const ma = mM ? personVon(mM[1].toUpperCase()) : null;
+    let mitBeleg = anfragen.filter((a) => a.beleg && a.beleg.status === "fehlt" && a.beleg.id);
+    let wahl = "le dernier Tankbeleg « fehlt »";
+    if (typeof e.belegId === "string" && !beschreibungVon(roh.belegId) && mitBeleg.some((a) => a.beleg.id === e.belegId)) {
+      mitBeleg = mitBeleg.filter((a) => a.beleg.id === e.belegId); wahl = `id ${e.belegId}`;
+    } else {
+      if (ma) { mitBeleg = mitBeleg.filter((a) => a.maId === ma.id || a.name === ma.name); wahl += ` de ${ma.name}`; }
+      if (nrM) {
+        const marke = new RegExp(`Anfrage\\s+${nrM[1]}(?!\\d)`);
+        mitBeleg = mitBeleg.filter((a) => String(a.nr ?? "") === nrM[1] || marke.test(String(a.grund || a.bezeichnung || "")));
+        wahl += ` (Anfrage nr ${nrM[1]})`;
+      }
+      if (/trois jours|3 jours|3 Tage/i.test(satz)) {
+        const grenze = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+        mitBeleg = mitBeleg.filter((a) => String(a.beleg.createdAt || "") <= grenze); wahl += " en souffrance depuis plus de trois jours";
+      }
+    }
+    const a = [...mitBeleg].sort((x, y) => String(x.beleg.createdAt || "").localeCompare(String(y.beleg.createdAt || ""))).pop();
+    if (!a) return { monde: `aucun ${wahl} au Leitstand` };
+    // 05.11.2026 — LA CLEF D'ENVOI QUE L'ÉCRAN FRAPPE. LeitstandBelege.jsx
+    //  passe désormais un clientRequestId par relance (rejeu = même clef), et
+    //  la porte n'avale plus que la même clef. Le banc fait comme l'écran :
+    //  une clef par geste (le double clic du même geste la rejoue, un autre
+    //  geste — un autre onglet, une autre personne — en porte une neuve ; la seconde écriture de STALE VERSION/CAS vient de kontrollParameter, avec sa clef propre).
+    const ruf = e.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null);
+    return { args: [{ belegId: a.beleg.id, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell(), clientRequestId: ruf }],
+      objekt: { belegId: a.beleg.id, anfrageId: a.id }, aufgeloest: wahl };
+  },
   "kraftstoffRepository.annehmen": async (eingabe, ctx) => {
     const nr = String(eingabe.anfrage || "").match(/(\d+)/);
     if (!nr) return { unspielbar: "Kraftstoff : le geste ne nomme pas la demande par son numéro" };
@@ -2883,6 +2929,25 @@ export const AUFRUFER = {
     if (sd && typeof sd === "object") return { args: [sd, { schreiben: true, drole: eingabe.drole || null }], objekt: { felder: Object.keys(sd).length } };
     const champs = Object.keys(eingabe || {}).filter((k) => k !== "basis" && k !== "_zweitesOnglet");
     return { unspielbar: `le geste décrit une saisie à l'écran (${champs.map((c) => `« ${c} »`).join(", ") || "aucun champ"}) au lieu de porter le bloc « sd » que la porte écrit : bâtir ce bloc reviendrait à refaire l'écran dans le banc. Ce geste demande une recette d'écran, pas un appel de porte.` };
+  },
+  // 05.11.2026 · train 18 — LA BASCULE PFLICHT PREND UNE CIBLE OPTIONNELLE.
+  //  `dokumentTypPflichtUmschalten(id, akteur, pflicht)` (repository.js:663) :
+  //  `pflicht` booléen est la cible que l'écran pose ; absente, la porte
+  //  bascule sur l'état écrit (n°402, appelants historiques). Le remplissage
+  //  par signature exigeait le champ sur le geste et retombait sinon sur
+  //  modus:objet — la porte recevait un objet en guise d'id. L'adaptateur
+  //  remplit `id` et `akteur` par les mêmes règles que la signature, et passe
+  //  la cible SEULEMENT si le geste la porte en booléen : sans elle, la porte
+  //  bascule, et la preuve le dit.
+  "verwaltungRepository.dokumentTypPflichtUmschalten": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const ziel = typeof e.pflicht === "boolean" ? e.pflicht : undefined;
+    const args = argumenteNachSignatur(null, { ...e, pflicht: ziel }, ctx);
+    if (!args) return { unspielbar: "la signature (id, akteur, pflicht) ne se remplit pas : le geste ne nomme pas le Dokumenttyp (« id »)" };
+    return { args, objekt: { id: args[0] },
+      aufgeloest: ziel === undefined
+        ? "le geste ne porte pas de cible « pflicht » : la porte bascule sur l'état écrit (n°402)"
+        : `cible « pflicht » du geste : ${ziel}` };
   },
 
   "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),

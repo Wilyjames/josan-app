@@ -2751,6 +2751,11 @@ export const GESTE = {
   //  compteur du bouton (« 1× erinnert »), qui vaut `erinnerungsStufe − 1` :
   //  la preuve est qu il monte d exactement un cran. Le chiffre et le « × »
   //  ne sont pas traduits ; le mot qui suit, si.
+  //  05.11.2026 (revue du coordinateur) : chaque clic frappe une clef d envoi
+  //  neuve (clientRequestId), la porte n avale plus que le REJEU de la meme
+  //  clef — la regle « deja rappele le meme jour a Berlin » est retiree. Un
+  //  second clic du meme jour monte donc encore d un cran ; si l ecran dit
+  //  « schon gesendet », le clic n a rien renvoye et la sonde le nomme.
   // ------------------------------------------------------------
   "kraftstoff-erinnern": async (page, o, g) => {
     await toastsHorchen(page);
@@ -2789,7 +2794,7 @@ export const GESTE = {
         lu: { vorbedingung: pret.vorbedingung, compteur_vorher: avant,
           compteur_nachher: attendu.carte ? attendu.carte.erinnertN : null,
           carte: attendu.carte ? attendu.carte.txt : null, toasts: toast },
-        grund: `le compteur du bouton « 🔔 Erinnern » ne monte pas de ${avant} a ${avant + 1} en ${attendu.dauer_s} s (lu : ${attendu.carte ? attendu.carte.erinnertN : "carte absente"})${toast ? ` ; toasts : ${toast}` : ""}` };
+        grund: `le compteur du bouton « 🔔 Erinnern » ne monte pas de ${avant} a ${avant + 1} en ${attendu.dauer_s} s (lu : ${attendu.carte ? attendu.carte.erinnertN : "carte absente"})${toast ? ` ; toasts : ${toast}` : ""}${/schon gesendet/i.test(String(toast || "")) ? " — la porte a pris ce clic pour le rejeu d une clef deja vue (clientRequestId)" : ""}` };
 
     return { statut: "PASS", lu: {
       vorbedingung: pret.vorbedingung,

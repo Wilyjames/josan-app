@@ -46,7 +46,12 @@ describe("r363.6 · la table des ancres lit chaque import d'une ligne", () => {
 
   it("② sans l'option, la carte d'avant est inchangée (les autres relevés ne bougent pas)", async () => {
     const { parVue } = await ancresBerechnen(undefined, {});
-    expect(parVue.has("unbest"), "l'ancien relevé ne voyait pas la vue unbest").toBe(false);
+    // 05.11.2026 : la vue unbest rend aussi le WeekPicker d'App.jsx, qui porte
+    // depuis la pose des ancres « einsatzleiter-plan-semaine-naviguer » ; l'ancien
+    // relevé voit donc la vue par ce composant local. Ce qu'il ne voyait pas, et
+    // ne voit toujours pas, ce sont les ancres d'UnbestaetigtBoard (import en 2e position).
+    for (const [, anker] of BEISPIELE.filter(([v]) => v === "unbest"))
+      expect(parVue.get("unbest")?.has(anker) || false, `l'ancien relevé ne voyait pas ${anker}`).toBe(false);
   }, 240000);
 
   it("③ la table posée porte ces ancres (elle a été régénérée avec l'option)", () => {
