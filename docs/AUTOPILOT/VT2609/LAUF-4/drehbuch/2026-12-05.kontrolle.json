@@ -1426,9 +1426,87 @@
    }
   },
   {
-   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.direktOeffnen#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:15",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1461)",
+   "tor": "chatRepository.direktOeffnen",
+   "torOrt": "src/modules/chat/repository.js:1461",
+   "eingabe": {
+    "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
+    "michName": "Kamil Nowak",
+    "partnerName": "<nom de M14>",
+    "partnerProfilId": "<id de profil de M14>"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "ort": "Chat › Schichten › un collègue › fil privé"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "chatRepository.direktOeffnen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/chat/repository.js:1532",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:chatRepository.direktOeffnen|LIVE RIGHT REMOVED",
+    "tor:chatRepository.direktOeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.direktOeffnen : refus",
+   "rezept": {
+    "schirm": "ma:chat",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
+   },
+   "funktion": [
+    "BE|mitarbeiter|mitarbeiter-chat-schicht"
+   ],
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1520,7 +1598,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:16",
+   "uhr": "2026-12-05T18:17",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1604,7 +1682,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:17",
+   "uhr": "2026-12-05T18:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1690,7 +1768,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:18",
+   "uhr": "2026-12-05T18:19",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1776,7 +1854,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:19",
+   "uhr": "2026-12-05T18:20",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1855,7 +1933,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:20",
+   "uhr": "2026-12-05T18:21",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1948,7 +2026,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:21",
+   "uhr": "2026-12-05T18:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2027,7 +2105,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:22",
+   "uhr": "2026-12-05T18:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2107,7 +2185,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:23",
+   "uhr": "2026-12-05T18:24",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2194,7 +2272,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.uebernehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:24",
+   "uhr": "2026-12-05T18:25",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2286,7 +2364,7 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:25",
+   "uhr": "2026-12-05T18:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2370,7 +2448,7 @@
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|einsatzleiter#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:26",
+   "uhr": "2026-12-05T18:27",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2421,6 +2499,7 @@
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.alsGelesen#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.archivieren#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.direktOeffnen#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
@@ -2437,7 +2516,7 @@
   {
    "id": "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:27",
+   "uhr": "2026-12-05T18:28",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2487,7 +2566,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:28",
+   "uhr": "2026-12-05T18:29",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2573,7 +2652,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:29",
+   "uhr": "2026-12-05T18:30",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2662,7 +2741,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:30",
+   "uhr": "2026-12-05T18:31",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2748,7 +2827,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:31",
+   "uhr": "2026-12-05T18:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2833,7 +2912,7 @@
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nichtkonformitaet_massnahme|qm#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:32",
+   "uhr": "2026-12-05T18:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2889,7 +2968,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:33",
+   "uhr": "2026-12-05T18:34",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2957,7 +3036,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:34",
+   "uhr": "2026-12-05T18:35",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -3027,7 +3106,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:35",
+   "uhr": "2026-12-05T18:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3103,7 +3182,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:36",
+   "uhr": "2026-12-05T18:37",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -3169,7 +3248,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:37",
+   "uhr": "2026-12-05T18:38",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3242,7 +3321,7 @@
   {
    "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:38",
+   "uhr": "2026-12-05T18:39",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -3411,7 +3490,7 @@
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:39",
+   "uhr": "2026-12-05T18:40",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -3494,7 +3573,7 @@
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:40",
+   "uhr": "2026-12-05T18:41",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3582,7 +3661,7 @@
   {
    "id": "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:41",
+   "uhr": "2026-12-05T18:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3658,7 +3737,7 @@
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:42",
+   "uhr": "2026-12-05T18:43",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -3746,7 +3825,7 @@
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:43",
+   "uhr": "2026-12-05T18:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3845,7 +3924,7 @@
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:44",
+   "uhr": "2026-12-05T18:45",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"

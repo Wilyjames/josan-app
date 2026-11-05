@@ -4,9 +4,370 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
-   "id": "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle",
+   "id": "2026-12-01|einsatzleiter|passage|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T18:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1798)",
+   "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
+   "torOrt": "src/modules/antraege/repository.js:1798",
+   "eingabe": {
+    "akteur": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "anker": "objekt",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "MISSING REASON",
+    "IDEMPOTENCE",
+    "NOTIFICATION",
+    "STALE VERSION/CAS",
+    "AUDIT"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/antraege/repository.js:1798",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/antraege/repository.js:1504",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "le second appel ne trouve plus de demande ouverte sur une Schicht morte et rend [] sans écrire (l.1504)"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : le motif est posé par la porte (ENTFALLEN_SCHICHT_STORNIERT, src/modules/antraege/repository.js:1522)"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "I0 : rejouée, rien d'ouvert sur une Schicht morte, rien d'écrit"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : les cloches du cycle sont RETIRÉES et le demandeur ou le décideur averti par entfallenFolgen (src/modules/antraege/repository.js:244-260), hors du corpus de la façade"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "rot",
+     "grund": "S2",
+     "bedeutung": "Kein Schreiben über sSet gefunden: die Version des Schlüssels wird nicht mitgeführt",
+     "ergebnis": "ok",
+     "erwartung": "rot S2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "AUDIT",
+     "stand": "rot",
+     "grund": "P1",
+     "bedeutung": "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
+     "ergebnis": "ok",
+     "erwartung": "rot P1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|GOOD ACTOR",
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|DOUBLE CLICK",
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|MISSING REASON",
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|IDEMPOTENCE",
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|NOTIFICATION",
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|STALE VERSION/CAS",
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|AUDIT",
+    "tor:sonstigeAntraegeRepository.schichtenAbgleichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : la convergence paresseuse : les demandes ouvertes dont la Schicht n'a plus lieu au plan sont marquées « entfallen » (une lecture du plan par semaine) (sonstigeAntraegeRepository.schichtenAbgleichen), passage du geste",
+   "rezept": {
+    "schirm": "Anträge",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtenAbgleichen : ansicht « aucune », chemin « Anträge › ouverture de la vue (geste de fond, aucun bouton) »"
+   }
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|ohne-w2|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:01",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1798)",
+   "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
+   "torOrt": "src/modules/antraege/repository.js:1798",
+   "eingabe": {
+    "akteur": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "anker": "objekt",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "ohne",
+     "grund": "W2",
+     "bedeutung": "Systemtor oder benannte Kaskade (Migration, Standardwerte, Abgleich, Storno-Kaskade): sie folgt einer Entscheidung, die anderswo getroffen und dort geprüft wurde",
+     "ergebnis": "ok",
+     "erwartung": "W2 : geste système à la lecture de la vue ; aucun profil ne l'appelle seul"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|WRONG ACTOR",
+    "tor:sonstigeAntraegeRepository.schichtenAbgleichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "WRONG ACTOR (W2) de sonstigeAntraegeRepository.schichtenAbgleichen : W2 : geste système à la lecture de la vue ; aucun profil ne l'appelle seul",
+   "rezept": {
+    "schirm": "Anträge",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtenAbgleichen : ansicht « aucune », chemin « Anträge › ouverture de la vue (geste de fond, aucun bouton) »"
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|passage|sonstigeAntraegeRepository.schichtStorniert#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:02",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtStorniert (src/modules/antraege/repository.js:1795)",
+   "tor": "sonstigeAntraegeRepository.schichtStorniert",
+   "torOrt": "src/modules/antraege/repository.js:1795",
+   "eingabe": {
+    "tag": "<tag de la semaine 30.11>",
+    "schichtKey": null,
+    "schichtRef": {
+     "weekTag": "<tag de la semaine 30.11>",
+     "block": "<bloc de la Schicht>",
+     "tag": "<jour de la Schicht>"
+    },
+    "akteur": "Marek Wolf",
+    "grund": "LAUF 4, essai : Schicht entfällt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "RÜCKWEG",
+    "WRONG ACTOR",
+    "STALE VERSION/CAS",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/antraege/repository.js:1795",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G4",
+     "bedeutung": "Protokoll-Tor: es macht nichts rückgängig, es SCHREIBT NIEDER, dass der Bildschirm abgelehnt hat — und trägt den berechneten Grund in seine Verlauf-Zeile",
+     "ergebnis": "ok",
+     "erwartung": "G4 : le motif est facultatif, la porte pose ENTFALLEN_SCHICHT_STORNIERT à défaut (src/modules/antraege/repository.js:1469)"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "ohne",
+     "grund": "D3",
+     "bedeutung": "Das Tor behält keinen Zustand: seine EINZIGE Schreibung ist die Verlauf-Zeile, die eine Übergabe (einen Download) festhält — ein zweiter Klick ist eine zweite Übergabe, die ebenfalls ihre Zeile schuldet; ihn abzulehnen hieße, die Datei zu verweigern",
+     "ergebnis": "ok",
+     "erwartung": "D3 : un second appel ne trouve plus de demande ouverte et rend [] (src/modules/antraege/repository.js:224)"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "I0 : rejouée, rien d'ouvert, rien d'écrit"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : la reprise du storno (stornoZurueckgenommen, App.jsx:9392) ne relève pas les demandes tombées"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "rot",
+     "grund": "W1",
+     "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
+     "ergebnis": "ok",
+     "erwartung": "rot W1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "rot",
+     "grund": "S2",
+     "bedeutung": "Kein Schreiben über sSet gefunden: die Version des Schlüssels wird nicht mitgeführt",
+     "ergebnis": "ok",
+     "erwartung": "rot S2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "AUDIT",
+     "stand": "rot",
+     "grund": "P1",
+     "bedeutung": "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
+     "ergebnis": "ok",
+     "erwartung": "rot P1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "NOTIFICATION",
+     "stand": "rot",
+     "grund": "N1",
+     "bedeutung": "Das Tor entscheidet und benachrichtigt niemanden",
+     "ergebnis": "ok",
+     "erwartung": "N0 : les cloches du cycle sont RETIRÉES et le demandeur ou le décideur averti par entfallenFolgen (src/modules/antraege/repository.js:244-260), hors du corpus de la façade"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|GOOD ACTOR",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|MISSING REASON",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|DOUBLE CLICK",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|IDEMPOTENCE",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|RÜCKWEG",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|WRONG ACTOR",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|STALE VERSION/CAS",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|AUDIT",
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|NOTIFICATION",
+    "tor:sonstigeAntraegeRepository.schichtStorniert"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : les demandes ouvertes (Tausch, Vorschuss) attachées à une Schicht annulée marquées « entfallen » (motif ENTFALLEN_SCHICHT_STORNIERT), avec trace et cloches (sonstigeAntraegeRepository.schichtStorniert), passage du geste",
+   "rezept": {
+    "schirm": "Plan",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtStorniert : ansicht « aucune », chemin « Plan › une case › Schicht stornieren (cascade, aucun écran propre) »"
+   }
+  },
+  {
+   "id": "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:03",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -67,7 +428,7 @@
   {
    "id": "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:01",
+   "uhr": "2026-12-01T18:04",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -182,7 +543,7 @@
   {
    "id": "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:02",
+   "uhr": "2026-12-01T18:05",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -267,7 +628,7 @@
   {
    "id": "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:03",
+   "uhr": "2026-12-01T18:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -353,7 +714,7 @@
   {
    "id": "2026-12-01|qm|ohne-n0|nachfassenRepository.nachfassen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:04",
+   "uhr": "2026-12-01T18:07",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -416,7 +777,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:05",
+   "uhr": "2026-12-01T18:08",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -484,7 +845,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:06",
+   "uhr": "2026-12-01T18:09",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -636,7 +997,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:07",
+   "uhr": "2026-12-01T18:10",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -727,7 +1088,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:08",
+   "uhr": "2026-12-01T18:11",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -825,7 +1186,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:09",
+   "uhr": "2026-12-01T18:12",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -893,7 +1254,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:10",
+   "uhr": "2026-12-01T18:13",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1040,7 +1401,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:11",
+   "uhr": "2026-12-01T18:14",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -1126,7 +1487,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:12",
+   "uhr": "2026-12-01T18:15",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1219,7 +1580,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:13",
+   "uhr": "2026-12-01T18:16",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1281,7 +1642,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:14",
+   "uhr": "2026-12-01T18:17",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1417,7 +1778,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:15",
+   "uhr": "2026-12-01T18:18",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -1502,7 +1863,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:16",
+   "uhr": "2026-12-01T18:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1594,7 +1955,7 @@
   {
    "id": "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:17",
+   "uhr": "2026-12-01T18:20",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -1738,7 +2099,7 @@
   {
    "id": "2026-12-01|statistiker|falscher-akteur|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:18",
+   "uhr": "2026-12-01T18:21",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -1816,7 +2177,7 @@
   {
    "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:19",
+   "uhr": "2026-12-01T18:22",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -1882,7 +2243,7 @@
   {
    "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:20",
+   "uhr": "2026-12-01T18:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2030,7 +2391,7 @@
   {
    "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:21",
+   "uhr": "2026-12-01T18:24",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -2123,7 +2484,7 @@
   {
    "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:22",
+   "uhr": "2026-12-01T18:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2220,9 +2581,154 @@
    ]
   },
   {
+   "id": "2026-12-01|einsatzleiter|ohne-v1|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:26",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1798)",
+   "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
+   "torOrt": "src/modules/antraege/repository.js:1798",
+   "eingabe": {
+    "akteur": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "anker": "objekt",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "ok",
+     "erwartung": "V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|LIVE RIGHT REMOVED",
+    "tor:sonstigeAntraegeRepository.schichtenAbgleichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de sonstigeAntraegeRepository.schichtenAbgleichen : V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant",
+   "rezept": {
+    "schirm": "Anträge",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtenAbgleichen : ansicht « aucune », chemin « Anträge › ouverture de la vue (geste de fond, aucun bouton) »"
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|ohne-v1|sonstigeAntraegeRepository.schichtStorniert#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:27",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtStorniert (src/modules/antraege/repository.js:1795)",
+   "tor": "sonstigeAntraegeRepository.schichtStorniert",
+   "torOrt": "src/modules/antraege/repository.js:1795",
+   "eingabe": {
+    "tag": "<tag de la semaine 30.11>",
+    "schichtKey": null,
+    "schichtRef": {
+     "weekTag": "<tag de la semaine 30.11>",
+     "block": "<bloc de la Schicht>",
+     "tag": "<jour de la Schicht>"
+    },
+    "akteur": "Marek Wolf",
+    "grund": "LAUF 4, essai : Schicht entfällt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.schichtStorniert",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "ok",
+     "erwartung": "V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.schichtStorniert|LIVE RIGHT REMOVED",
+    "tor:sonstigeAntraegeRepository.schichtStorniert"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de sonstigeAntraegeRepository.schichtStorniert : V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant",
+   "rezept": {
+    "schirm": "Plan",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtStorniert : ansicht « aucune », chemin « Plan › une case › Schicht stornieren (cascade, aucun écran propre) »"
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|sonstigeAntraegeRepository.schichtStorniert#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "plan"
+    }
+   }
+  },
+  {
    "id": "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:23",
+   "uhr": "2026-12-01T18:28",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2272,7 +2778,7 @@
   {
    "id": "2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:24",
+   "uhr": "2026-12-01T18:29",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2355,7 +2861,7 @@
   {
    "id": "2026-12-01|master|rechte-rueckgabe|nachfassen|qm#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:25",
+   "uhr": "2026-12-01T18:30",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2408,7 +2914,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:26",
+   "uhr": "2026-12-01T18:31",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2480,7 +2986,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:27",
+   "uhr": "2026-12-01T18:32",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2649,7 +3155,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:28",
+   "uhr": "2026-12-01T18:33",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2731,7 +3237,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:29",
+   "uhr": "2026-12-01T18:34",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2824,7 +3330,7 @@
   {
    "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:30",
+   "uhr": "2026-12-01T18:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2986,9 +3492,81 @@
    }
   },
   {
+   "id": "2026-12-01|einsatzleiter|ohne-r2|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:36",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1798)",
+   "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
+   "torOrt": "src/modules/antraege/repository.js:1798",
+   "eingabe": {
+    "akteur": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "anker": "objekt",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : si la Schicht revient au plan, aucune demande n'est relevée ; la convergence ne va que dans un sens"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|RÜCKWEG",
+    "tor:sonstigeAntraegeRepository.schichtenAbgleichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de sonstigeAntraegeRepository.schichtenAbgleichen : R2 : si la Schicht revient au plan, aucune demande n'est relevée ; la convergence ne va que dans un sens",
+   "rezept": {
+    "schirm": "Anträge",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtenAbgleichen : ansicht « aucune », chemin « Anträge › ouverture de la vue (geste de fond, aucun bouton) »"
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.schichtenAbgleichen"
+    }
+   }
+  },
+  {
    "id": "2026-12-01|qm|ohne-r2|nachfassenRepository.nachfassen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:31",
+   "uhr": "2026-12-01T18:37",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3056,7 +3634,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-r2|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:32",
+   "uhr": "2026-12-01T18:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3141,7 +3719,7 @@
   {
    "id": "2026-12-01|verwaltung|ohne-r2|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:33",
+   "uhr": "2026-12-01T18:39",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -3212,7 +3790,7 @@
   {
    "id": "2026-12-01|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:34",
+   "uhr": "2026-12-01T18:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

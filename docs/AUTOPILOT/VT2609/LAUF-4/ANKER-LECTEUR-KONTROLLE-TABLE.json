@@ -2524,18 +2524,18 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-11-05T19:28:39.597Z",
- "gesten": 7706,
+ "erzeugtAm": "2026-11-05T20:32:57.761Z",
+ "gesten": 7820,
  "releve": 3452,
  "noms": 87,
- "citations": 784,
+ "citations": 789,
  "parProposition": {
   "resolu": 50,
   "ancre-a-poser": 37
  },
  "citationsParProposition": {
   "resolu": 446,
-  "ancre-a-poser": 338
+  "ancre-a-poser": 343
  },
  "zeilen": [
   {
@@ -3410,7 +3410,7 @@
   },
   {
    "nom": "objekt",
-   "n": 38,
+   "n": 43,
    "lots": [
     "kontrolle"
    ],
@@ -3423,7 +3423,7 @@
    "ecrans": [
     {
      "schirm": "Anträge",
-     "n": 7,
+     "n": 12,
      "ohneOrt": 0,
      "art": "sicht",
      "id": "antr",
@@ -5484,6 +5484,46 @@
      "zustand": "l'état d'avant le passage"
     },
     {
+     "geste": "2026-12-01|einsatzleiter|passage|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    },
+    {
+     "geste": "2026-12-01|einsatzleiter|ohne-w2|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    },
+    {
+     "geste": "2026-12-01|einsatzleiter|ohne-v1|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    },
+    {
+     "geste": "2026-12-01|einsatzleiter|ohne-r2|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    },
+    {
+     "geste": "2026-12-03|einsatzleiter|ohne-m3|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
+     "tag": "2026-12-03",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    },
+    {
      "geste": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planen#kontrolle",
      "tag": "2026-12-03",
      "lot": "kontrolle",
@@ -5557,7 +5597,7 @@
    },
    "vocabulaire": "nom-du-code",
    "sansEcran": 0,
-   "surEcranReel": 38
+   "surEcranReel": 43
   },
   {
    "nom": "unterkunft",

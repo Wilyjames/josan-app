@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 16 | 51 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 87 | 784 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 87 | 789 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 195 | 1 096 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -49,8 +49,8 @@ dans une pose neuve.
 | lignes dans les trois tables | 298 |
 | noms distincts | 246 |
 | dont cités dans plus d’un lot | 49 |
-| **ancres d’app à poser** | **114 noms, 772 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **771** |
+| **ancres d’app à poser** | **114 noms, 777 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **776** |
 | sur | 25 fichiers, **51 endroits** |
 
 Un nom cité dans deux lots est **une seule pose**. Les 114 noms à poser ne font que
@@ -80,7 +80,7 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 | composant | appels | dont **identité cuite** dans la prise | noms couverts | citations |
 |---|---|---|---|---|
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 2 | 0 | 1 | 1 |
-| `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 2 | 42 |
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 2 | 47 |
 | `src/modules/diagnose/components/DiagnoseView.jsx` | 2 | 0 | 3 | 8 |
 
 ### `AufgabeSchirm` — 2 appel(s), 1 nom(s), 1 citation(s)
@@ -96,11 +96,11 @@ Appels :
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « todos », avec le nom de la vue lui-meme (`data-anker="todos"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
-### `BaustellenPostfach` — 2 appel(s), 2 nom(s), 42 citation(s)
+### `BaustellenPostfach` — 2 appel(s), 2 nom(s), 47 citation(s)
 
 | nom cité | cit. | lots |
 |---|---|---|
-| `objekt` | 38 | KONTROLLE |
+| `objekt` | 43 | KONTROLLE |
 | `hoch474-postfach` | 4 | V3 |
 
 Appels :
@@ -254,6 +254,13 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `lohn-buero-pruefen` | 48 | KONTROLLE, V3 | BueroTab (829+) | LE « VALIDER TOUT LE MOIS » : la fiche nomme DEUX gestes — valider une ligne (`pruefen`) et valider le mois (`monatPruefen`) — et seul le premier est ancre (`lohn.buero.pruefen`, l.649). Le bouton « Alle Einträge des Monats validieren » (l.829) est nu : resoudre ce nom vers l'ancre de la ligne serait un faux couvert, le lecteur ne pourrait pas designer le mois |
 
+### `src/modules/dateien/components/BaustellenPostfach.jsx` — 2 ancre(s), 47 citation(s)
+
+| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|---|
+| `objekt` ① | 43 | KONTROLLE | BaustellenPostfach | la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich) |
+| `hoch474-postfach` ① ② | 4 | V3 | BaustellenPostfach (95+) | l'ELEMENT RACINE de l'ecran « postfach », avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+
 ### `src/modules/unterkunft/components/UnterkunftVertraege.jsx` — 6 ancre(s), 43 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -264,13 +271,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `unterkunft-vertrag-beenden` | 7 | KONTROLLE | UnterkunftVertraege (300+) | le bouton « ⏹ Vertrag beenden » |
 | `unterkunft-vertrag-wieder-oeffnen` | 7 | KONTROLLE | UnterkunftVertraege (306+) | le bouton « ↺ Vertrag wieder öffnen » (« Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter ») |
 | `unterkunft-zahlung-korrigieren` | 7 | KONTROLLE | UnterkunftVertraege (283+) | le bouton de correction du montant paye (« Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben ») |
-
-### `src/modules/dateien/components/BaustellenPostfach.jsx` — 2 ancre(s), 42 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `objekt` ① | 38 | KONTROLLE | BaustellenPostfach | la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich) |
-| `hoch474-postfach` ① ② | 4 | V3 | BaustellenPostfach (95+) | l'ELEMENT RACINE de l'ecran « postfach », avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
 ### `src/modules/lohn/components/LohnBereich.jsx` — 4 ancre(s), 42 citation(s)
 
@@ -425,11 +425,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 12 | 16 | 38 | 222 |
+| **ANC1** | 12 | 16 | 34 | 226 |
 | **ANC2** | 1 | 20 | 39 | 150 |
-| **ANC3** | 12 | 15 | 37 | 400 |
+| **ANC3** | 12 | 15 | 41 | 401 |
 
-### ANC1 — 12 fichier(s), 16 endroit(s), 222 citation(s)
+### ANC1 — 12 fichier(s), 16 endroit(s), 226 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -439,7 +439,7 @@ section ③ ci-dessus.
 | `src/modules/koordination/components/TeamleiterBereich.jsx` | 2 | 30 |
 | `src/modules/lohn/components/LohnBereich.jsx` | 3 | 42 |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 2 | 14 |
-| `src/modules/unterkunft/components/UnterkunftVertraege.jsx` | 1 | 43 |
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 47 |
 | `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 1 | 32 |
 | `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` | 1 | 25 |
 | `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 17 |
@@ -458,7 +458,7 @@ section ③ ci-dessus.
 |---|---|---|
 | `src/legacy/App.jsx` | 20 | 150 |
 
-### ANC3 — 12 fichier(s), 15 endroit(s), 400 citation(s)
+### ANC3 — 12 fichier(s), 15 endroit(s), 401 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -469,7 +469,7 @@ section ③ ci-dessus.
 | `src/modules/statistik/components/StatistikBereich.jsx` | 2 | 96 |
 | `src/modules/kraftstoff/components/LeitstandBelege.jsx` | 1 | 83 |
 | `src/modules/lohn/components/BueroTab.jsx` | 1 | 48 |
-| `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 42 |
+| `src/modules/unterkunft/components/UnterkunftVertraege.jsx` | 1 | 43 |
 | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
 | `src/modules/material/components/MaterialMaBereich.jsx` | 1 | 22 |
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 1 | 13 |
