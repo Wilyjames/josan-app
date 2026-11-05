@@ -721,7 +721,14 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   };
 
   // ---- les jours ----
-  const d0 = (t) => F(t.porte).tag;
+  // 05.11.2026 · GS Q2 — `tagCode` : LE JOUR OÙ LE CODE PRODUIT L'EFFET. Une fiche
+  //  peut porter, à côté du jour du Drehbuch (`tag`), le jour où la porte agit
+  //  vraiment (kraftstoffRepository.tuevAbweisen : TÜV « bis 03.12 » valable
+  //  jusqu'au 03.12 inclus, le refus ne naît que le 04.12). Ce jour est un
+  //  PLANCHER pour tous les gestes de la porte : passage, R0, mauvais acteur,
+  //  droit retiré, version périmée. Sans `tagCode`, rien ne bouge.
+  const codeTag = (f) => (f.tagCode && f.tagCode > f.tag ? f.tagCode : f.tag);
+  const d0 = (t) => codeTag(F(t.porte));
   const R = (t) => t.kontrollen["RÜCKWEG"];
   // les paires Rückweg : H (RÜCKWEG gruen, porte symétrique S) et S (R0, hin = H) se jouent dans le passage de S
   const paarVon = new Map(); // S -> H
@@ -743,6 +750,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const ht = h && schreibTore.get(h);
       if (ht && ht.porte !== t.porte) tag = tagVon(ht, tiefe + 1);
     }
+    if (F(t.porte).tagCode) tag = max(tag, codeTag(F(t.porte)));
     passTag.set(t.porte, tag);
     return tag;
   };
@@ -972,7 +980,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     // chose. Les essais propres à CETTE porte (mauvais acteur, droit retiré, mois
     // clos, version périmée, sans objet séparé) portent sur CE que ses propres faits
     // datent, et ne reculent jamais avant le jour du passage.
-    const eigenTag = max(f.tag, tag);
+    const eigenTag = max(codeTag(f), tag);
     const ph = phase(t);
     // 05.11.2026 — L'ORDRE DE VIE D'UN OBJET, ET PAS CELUI DE L'ALPHABET. Les
     //  portes d'un même jour se jouaient par ordre alphabétique : `bewerten`
@@ -1350,7 +1358,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         // CETTE porte — l'objet qu'il défait a déjà son propre passage daté.
         const hinTor = f.hin && f.hin.tor;
         const hinTag = hinTor && schreibTore.has(hinTor) ? passTag.get(hinTor) : null;
-        if (hinTag) ftag = hinTag;
+        if (hinTag) ftag = f.tagCode ? max(hinTag, codeTag(f)) : hinTag;
       }
       const p2 = o.akteur && (o.akteur !== "mitarbeiter" || o.konto) ? o.akteur : a;
       const k2 = p2 === "mitarbeiter" ? (o.konto || ak) : undefined;
@@ -1586,10 +1594,22 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   }
 
   // ⑧ LIVE RIGHT REMOVED : un retrait par domaine, toutes les portes du domaine essayées, le droit rendu
-  for (const [schluessel, liste] of [...lrrTore.entries()].sort((x, y) => x[0].localeCompare(y[0]))) {
+  for (const [schluessel, ganz] of [...lrrTore.entries()].sort((x, y) => x[0].localeCompare(y[0]))) {
     // le jour propre de chacune (jamais celui, parfois plus tôt, de son passage-fusion)
-    const tag = liste.map((t) => max(F(t.porte).tag, passTag.get(t.porte))).reduce(max);
-    const { halter, entziehbar } = halterVon(schluessel, liste);
+    // GS Q2 : une porte dont le code n'agit qu'après ce jour (`tagCode`) a son propre
+    // retrait, ce jour-là ; les autres portes du domaine gardent exactement le leur
+    // (elle compte dans le jour commun par son seul `tag`, comme avant).
+    const grundTag = ganz.map((t) => (F(t.porte).tagCode ? F(t.porte).tag : max(F(t.porte).tag, passTag.get(t.porte)))).reduce(max);
+    const { halter, entziehbar } = halterVon(schluessel, ganz);
+    const spaeter = (t) => !!F(t.porte).tagCode && codeTag(F(t.porte)) > grundTag;
+    const teile = [[grundTag, ganz.filter((t) => !spaeter(t))]];
+    for (const t of ganz.filter(spaeter)) {
+      const d = max(codeTag(F(t.porte)), passTag.get(t.porte));
+      const da = teile.find(([x]) => x === d);
+      if (da) da[1].push(t); else teile.push([d, [t]]);
+    }
+    for (const [tag, liste] of teile) {
+    if (!liste.length) continue;
     const eigen = schluessel.startsWith("eigen:");
     const B = eigen ? null : bereichVon(schluessel);
     const objekt = eigen ? schluessel.slice(6) : schluessel;
@@ -1635,6 +1655,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       text: `Le Master rend le droit « ${B.label} » à ${NAMEN[halter] || halter}`,
       extra: { objekt: `${schluessel}|${halter}`, herkunft: `${RECHTE_HERKUNFT} (schreibrechtSetzen)`, deckt: [RECHTE_FUNKTION] },
     }));
+    }
   }
 
   // ---- l'ordre du jour et l'heure ----
