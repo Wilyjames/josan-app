@@ -1,3 +1,11 @@
+# ÉTAT gate-sweep — 2026-11-05 23:25 UTC
+- TRAIN 20 complet (12 hash, voir 23:05).
+- ÉCRAN COMPLET (28 jours, l'un après l'autre) depuis 23:07 UTC, sur la copie figée index-DcAJKrTi (build de la prod), servie en local contre la base du STAGING. 26.11 en cours : 3 PASS · 0 FAIL · 53 BLOCKED · 0 × 23514 à 23:21. Un lot classe les BLOCKED par cause (worktree ag-E3) et corrige les recettes et le lecteur.
+- ITEM 6 ANCRES : NON POUSSÉ, en arrêt pour décision. 3 tours de relecture, chaque tour réfuté. Mesure honnête : 260 → 212.
+  (a) Les poses de racine (unbest, entscheidungen, berichte, ueberwachung, diagnose, rentab, projekte, ma-material, unterkunft) changent la visite générée du Tutorial : SeitenFuehrung releve garde la racine, et elle avale les sections sur un écran court. C'est un changement visible.
+  (b) Les remaps signés vers un bouton de dépôt (antrag-krank, ma-antrag-urlaub) lisent un état que le bouton ne porte pas : 53 citations à défaire.
+  Question au coordinateur : poser ces racines (et exclure les racines de SeitenFuehrung, c'est-à-dire changer l'app), ou ne garder que les poses de boutons et les remaps prouvés ?
+
 # ÉTAT gate-sweep — 2026-11-05 23:05 UTC — TRAIN 20 COMPLET (12 hash relus, poussés @ bc9717c47). La chaîne entière, appliquée commit par commit sur 6fe37fbd0, ne donne aucun conflit :
 48d8f9aab · b39c08bdd · 673cb9a5b · 7d0b66ce3 · 588fcad9e · f55f00e95 · 41ec15caf · 04ffee9fd · 88d19ef63 · 1013237fc · ddea59965 · bc9717c47
 - 88d19ef63 + 1013237fc (11b) : wirkungErfassen a une clé d'envoi, et l'écran WirtschaftCockpit la garde dans une ref jusqu'au succès ; double clic = une ligne. À prendre ENSEMBLE, dans cet ordre.
