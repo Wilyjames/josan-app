@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-05 14:27 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 8dbb55b88 (poussé) + aa0f6e5f3 (local) : constat (2) de serene traité — le Stundenzettel M14 du 16.12 se relit chez M14 (eingabe à la signature, cloche lue au compte nommé) ; le geste passe vert au banc.
+- Suite post-fusion vague 1 : 11 632 verts / 12 rouges (9 fichiers). Une partie vient de fichiers régénérés pendant la course (rejeu en cours, chaîne refaite) ; gs0-d3 (dokumentation archivieren, deux appels en vol) et m4/sceaux à instruire : ce sont des épingles de l'ancien comportement, à réécrire, pas des défauts produit (à confirmer).
+- À fusionner : intégration 40211a70b (train 15 en prod), sans rebase, après le rejeu.
+- VAGUES 2 (recettes d'écran) et 3 (décisions du coordinateur, 4 agents) en cours.
+- Constats serene (1) korrekturAnfordern et (3) unterkunftVertrag : preuves périmées de la course 8 → remesurées par la course 9 (prochaine).
+- ÉCRAN : en pause pendant la fusion ; reprise du 26.11 sur la copie index-DsGBAxNV après la course 9. Aucun 23514 vu.
+- Prochain : rejeu vert → fusion 40211a70b → push → vagues 2/3 → course 9 → écran.
+
 # ÉTAT gate-sweep — 2026-11-05 14:05 UTC
 - branche : claude/epic-hamilton-bfiuy1 @ a5ec7d036 (poussé) + 1891b4146 (local, chaîne et tests en cours).
 - Train 16 (1b043f71b) fusionné sans rebase (a0b4b1e77). Ancres App.jsx : reprises par le coordinateur au train 17.
