@@ -368,7 +368,9 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
   // UN LECTEUR D'ABSENCE NE SE SONDE PAS PAR SON ANCRE : elle est justement
   // censée manquer, et on conclurait « le volet ne s'est pas ouvert » pour une
   // absence réussie. C'est le TÉMOIN qui dit que le sol est là.
-  const sonde = leser && leser.ohne !== undefined ? (leser.zeuge || null) : leser.anker;
+  const roh = leser && leser.ohne !== undefined ? (leser.zeuge || null) : leser.anker;
+  // l'enveloppe de la cloche est toujours là : c'est son PANNEAU qui dit « ouvert »
+  const sonde = istGlocke(roh) ? "schale-glocke-panel" : roh;
   if (!sonde) return { ok: true, grund: "lecture d'absence sans témoin : rien à ouvrir" };
   const schon = await lesenPruefen(page, { anker: sonde }, { timeoutMs: 1200 });
   if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
@@ -430,8 +432,25 @@ export function statusCode(anker, zustand) {
   return STATUS_ZEILEN[zeile].codes[norm(zustand)] || null;
 }
 
+/**
+ * LA CLOCHE EST UNE LISTE D'AVIS (journal du 26.11, rechte-entzug|anschlaege
+ * et entscheidung_vorschlag) : « glocke » se résout sur l'ENVELOPPE
+ * `schale-glocke` (NotificationBell.jsx:235-288), toujours visible, dont le
+ * texte panneau fermé n'est que la pastille (« 3 »), et panneau ouvert la
+ * pastille PLUS tous les avis. Une valeur écrite en chaîne par le Drehbuch y
+ * nomme UN avis (« Schreibrecht entzogen ») : elle se lit « contenu dans »,
+ * jamais « égal à ». Et le volet de la cloche n'est ouvert que si son
+ * PANNEAU est rendu (`schale-glocke-panel`, rendu seulement `open`).
+ */
+export const GLOCKE_ANKER = Object.freeze(["glocke", "schale-glocke", "schale-glocke-panel"]);
+export const istGlocke = (anker) => GLOCKE_ANKER.includes(String(anker || "").trim());
+export function glockeWert(anker, wert) {
+  return istGlocke(anker) && typeof wert === "string" ? { enthaelt: wert } : wert;
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
+  if (leser && istGlocke(leser.anker) && typeof leser.wert === "string") leser = { ...leser, wert: glockeWert(leser.anker, leser.wert) };
   const zeile = statusZeile(leser.anker);
   const code = zeile ? statusCode(zeile, leser.zustand) : null;
   return wiederholtPruefen(async () => {

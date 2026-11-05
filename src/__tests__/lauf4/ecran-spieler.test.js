@@ -769,5 +769,23 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(r.statut).not.toBe("FAIL");
     await b.spieler.pool.alleSchliessen();
   });
+
+  it("26.11 ⑤ la cloche : on OUVRE le panneau, et l'avis s'y lit « contenu dans » (rechte-entzug|anschlaege|projektmanager)", async () => {
+    const glocke = () => neueSzene({ menue: ["statistik"], anker: {
+      "schale-glocke": [{ tag: "div", text: "3", kinder: [{ anker: "schale-glocke-knopf", text: "🔔",
+        onClick: (s2) => { const w = s2.anker["schale-glocke"][0]; if (!w.kinder.some((k) => k.anker === "schale-glocke-panel")) w.kinder.push({ anker: "schale-glocke-panel", tag: "div", text: "Schreibrecht entzogen Schwarzes Brett (Aushänge) — Du darfst hier nicht mehr schreiben." }); } }] }],
+    } });
+    // le constat : panneau fermé, l'enveloppe ne dit que « 3 », et le volet passait pour ouvert
+    const b = buehne({ szenen: { "p-rolle-projektmanager": glocke() } });
+    const e = await b.spieler.eintrag("p-rolle-projektmanager");
+    await ankommen(e.page, BASIS, "/statistik");
+    const leser = { profil: "projektmanager", schirm: "glocke", anker: "glocke", wert: "Schreibrecht entzogen" };
+    const v = await voletOeffnen(e.page, leser, { timeoutMs: 300, voletAnker: ["schale-glocke-knopf"] });
+    expect(v).toMatchObject({ ok: true, grund: "volet ouvert par schale-glocke-knopf" });
+    const { lesenPruefen } = await import("../../../scripts/v10/lauf4/ecran/seite.mjs");
+    const w = await lesenPruefen(e.page, leser, { timeoutMs: 300 });
+    expect(w.ok).toBe(true);
+    await b.spieler.pool.alleSchliessen();
+  });
 });
 

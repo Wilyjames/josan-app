@@ -25,7 +25,7 @@ import {
 import { rezeptFuerGeste, fehlendeWerte } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
-import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN, glockeWert } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { familienAufloesen, familienWaehler, letzterSchreibIndex } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
@@ -684,3 +684,13 @@ describe("26.11 · la famille d'un sélecteur à trou (essais interdits k10 #dec
     expect(letzterSchreibIndex([{ klick: "c", nav: true }])).toBe(-1);
   });
 });
+
+describe("26.11 · la cloche est une liste d'avis", () => {
+  it("une valeur en chaîne sur la cloche se lit « contenu dans » ; ailleurs, rien ne change", () => {
+    expect(wertPasst({ text: "3", wert: null, anzeige: null }, "Schreibrecht entzogen")).toBe(false);
+    expect(wertPasst({ text: "3 Schreibrecht entzogen Schwarzes Brett" }, glockeWert("glocke", "Schreibrecht entzogen"))).toBe(true);
+    expect(glockeWert("lohn.zeile", "x")).toBe("x");
+    expect(glockeWert("glocke", 3)).toBe(3);
+  });
+});
+
