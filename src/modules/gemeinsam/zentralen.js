@@ -178,8 +178,34 @@ export const ZENTRALEN = Object.freeze([
     ] },
 ]);
 
+// 05.11.2026 · PERF Dispo (démarrage à froid) — LE MENU DEMANDAIT SA ZENTRALE DES DIZAINES DE FOIS PAR RENDU.
+//  Mesuré (boot-zeit, einsatzleiter, 390 px, CPU ×4, build non minifié) : `menueZentrale` ≈ 45 ms par rendu de
+//  Dispo — appelée plusieurs fois par entrée de menu (App.jsx : einzeln, aktivHier, chaque entrée), et chaque appel
+//  refaisait `menueWorte(nav)` et `zentraleVon` pour chaque membre de la Zentrale. Les deux réponses ne dépendent que
+//  de (view, contenu du NAV) : on les garde par contenu du NAV (NAV est reconstruit à chaque rendu, son contenu non).
+//  Chaque appel rend une COPIE (un appelant qui modifie sa réponse ne touche pas celle des autres).
+const NAV_SCHLUESSEL = new WeakMap();
+const navSchluessel = (nav) => {
+  if (!Array.isArray(nav)) return "";
+  let k = NAV_SCHLUESSEL.get(nav);
+  if (k === undefined) {
+    k = nav.map((g) => (Array.isArray(g) ? String(g[0]) + "\u0004" + (Array.isArray(g[1]) ? g[1] : []).map((it) => (it ? String(it[0]) + "\u0001" + String(it[1]) : "")).join("\u0002") : "")).join("\u0003");
+    NAV_SCHLUESSEL.set(nav, k);
+  }
+  return k;
+};
+const GEMERKT = new Map();   // "art|view|navSchluessel" → Antwort (eine Handvoll NAV je Sitzung)
+function gemerkt(art, view, nav, rechnen) {
+  if (!nav) return rechnen();
+  const k = art + "|" + view + "|" + navSchluessel(nav);
+  if (!GEMERKT.has(k)) { if (GEMERKT.size > 2000) GEMERKT.clear(); GEMERKT.set(k, rechnen()); }
+  return GEMERKT.get(k);
+}
+const kopie = (z) => (z && typeof z === "object" ? { ...z, ...(Array.isArray(z.glieder) ? { glieder: [...z.glieder] } : {}) } : z);
+
 /** Die Zentrale eines Schirms, oder null. */
-export function zentraleVon(view, nav) {
+export function zentraleVon(view, nav) { return gemerkt("von", view, nav, () => zentraleVonRoh(view, nav)); }
+function zentraleVonRoh(view, nav) {
   const kandidaten = ZENTRALEN.filter((z) => z.glieder.some((g) => g.view === view));
   if (kandidaten.length < 2 || !nav) return kandidaten.find((z) => !z.glieder.find((g) => g.view === view).ersatz) || kandidaten[0] || null;
   // Ein Schirm in ZWEI Zentralen (Inhaber 03.11 soir : « Berichte … et pour les Leitungs dans
@@ -237,7 +263,8 @@ export function zentraleBand(view, nav) {
  *  Zentrale im Menü (`kopf`), die anderen werden im Menü eingeklappt — sie
  *  bleiben im DOM, mit ihren Ankern, und die Bande der Zentrale führt hin.
  *  Kein Recht ändert sich : die Sicht ist das gefilterte NAV. */
-export function menueZentrale(id, nav) {
+export function menueZentrale(id, nav) { return kopie(gemerkt("menue", id, nav, () => menueZentraleRoh(id, nav))); }
+function menueZentraleRoh(id, nav) {
   // Inhaber 03.11 : le nom du Ressort s'affiche même quand le profil n'en voit qu'UN écran.
   const z = zentraleVon(id, nav);
   if (!z) return null;
