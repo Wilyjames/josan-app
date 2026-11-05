@@ -598,6 +598,11 @@ export const PRUEFER = {
     await zustandSetzen(k.vor);
     const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
     if (s.code === "M2") {
+      // 05.11.2026 — l'acte d'une porte de téléchargement est sa ligne
+      // déclarée au journal (voir AUDIT) : parue après la clôture, M2 est vu.
+      const aktM2 = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+      if (h.ergebnis === "ok" && passageOhneSchrift(ab.keys) && aktM2 && neueJournalEintraege(geschlossen, nach).some((x) => x.aktion === aktM2))
+        return r("CLOSED MONTH", PASS, s.text, `M2 : l'acte (sa ligne « ${aktM2} » au journal) passe encore après la clôture de ${monat}`, { ...mesure, aktion: aktM2 });
       if (h.ergebnis === "ok") return passageOhneSchrift(ab.keys)
         ? r("CLOSED MONTH", NS, s.text, `M2 : ${passageOhneSchrift(ab.keys)}`, mesure)
         : r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure);
