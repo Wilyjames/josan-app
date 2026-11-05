@@ -77,9 +77,12 @@ const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), 
  *     sans `mitZufall` dans le juge (18e08856d : le DOUBLE CLICK rejoue sa
  *     référence sous la même graine), archivieren et erstellen retombent
  *     FAIL, écart ["file:<ids>"] — deux tirages d'ids, deux noms de dépôt —
- *     et restent CONFIRMÉES (ligne du rendu) ; seul `senden` retombe PASS
- *     sans écart. Leur remesure ne s'applique donc qu'à un banc qui porte la
- *     graine (`siBanc`) : là, rejouées, elles retombent PASS.
+ *     et restent CONFIRMÉES (ligne du rendu) ; `senden` semblait retomber
+ *     PASS sans écart, mais rejoué plusieurs fois il retombe FAIL une fois
+ *     sur deux ou trois (deux ids lui aussi). Les trois remesures ne
+ *     s'appliquent donc qu'à un banc qui porte la graine (`siBanc`) : là,
+ *     rejouées, elles retombent PASS. Sans graine, elles sont NON MESURABLES
+ *     (voir NON_MESURABLE_SANS_GRAINE plus bas).
  *  2. Chaîne du 26.11 jusqu'à `fgProblemRepository.melden` : 420 → 432. Douze
  *     gestes `vorab-november` (producteurs d'amont) passent désormais AVANT
  *     lui, aucun retiré ; tous posés le 05.11 dans
@@ -128,7 +131,7 @@ const REMESURE_05_11 = [
     apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
       repariert: "05.11.2026 : rejoué PASS, aucun écart — erstellen dépose sa pièce par this.archivieren (src/modules/dokumentation/repository.js:1274), que 4121a8004 sérialise par lignée et dont le second clic rend la pièce du premier (sans retrait de fichier, décision de coordination), garde 1891b4146 ; confirmée FAIL au 15.10 avec file:doku-* et state:fileindex" } },
   { id: "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle", famille: "DOUBLE CLICK",
-    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
+    avant: { etat: "CONFIRMÉ", rejeu: "FAIL" }, siBanc: DOUBLE_CLICK_SOUS_GRAINE,
     apres: { etat: "RÉPARÉ", rejeu: "PASS", ecart: [], ecartStable: true,
       repariert: "05.11.2026 : rejoué PASS, aucun écart — 4121a8004 fait passer l un après l autre les senden de même clef d appelant (clientRequestId|an) : le second relit la cloche du premier et rend l envoi déjà fait ; la pièce passe par archivieren, sérialisé lui aussi ; confirmée FAIL au 15.10 avec <meldungen>, file:doku-* et state:fileindex" } },
   { id: "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle", famille: "IDEMPOTENCE",
@@ -138,6 +141,34 @@ const REMESURE_05_11 = [
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 533 }, apres: { chaine: 537 }, siGestes: VERBRAUCHSART_28_11 },
 ];
+/** 05.11.2026 (relecture de 88529a6ca) — SANS GRAINE, LE DOUBLE CLICK DU 06.12
+ *  N'EST PAS MESURABLE. Rejoué sur le train 18 (instantanés du train), `senden`
+ *  ne retombe PAS PASS de façon stable : FAIL 1 à 3 fois sur 4-6, écart
+ *  `<meldungen>` et `file:doku-*` — sans `mitZufall` dans le juge, ses deux
+ *  dépôts tirent eux aussi deux ids. Le même FAIL sort avec la ligne 1583
+ *  d'avant 40020c5c1 : le banc, pas le code. Affirmer PASS (RÉPARÉ) donnait un
+ *  vert menteur, affirmer FAIL (CONFIRMÉ) un rouge intermittent. Sur un banc
+ *  sans graine, les trois DOUBLE CLICK du 06.12 (archivieren, erstellen,
+ *  senden) n'affirment donc AUCUN verdict : la clause exige seulement un
+ *  verdict tranché (PASS ou FAIL), l'écart n'est pas affirmé (ci-dessous).
+ *  Sur un banc qui porte la graine, la remesure
+ *  RÉPARÉ ci-dessus s'applique, inchangée. */
+const NON_MESURABLE_SANS_GRAINE = new Set(DOUBLE_CLICK_SOUS_GRAINE ? [] : [
+  "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle",
+  "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle",
+  "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"]);
+/** Et l'écart non plus n'est pas affirmable sans graine. Une première version
+ *  de cette clause exigeait un écart lavé fait des seules clefs du tirage
+ *  (`file:<ids>`, `<meldungen>`, puis `file:doku-*` et `state:fileindex`) :
+ *  rejouée sur le train 18, elle est tombée elle aussi, `archivieren` rendant
+ *  ["file:<ids>","file:doku-*","state:dokumentationen","state:fileindex"].
+ *  La référence (un appel) et le double clic ne tirent pas les mêmes ids, et
+ *  TOUT magasin qui porte un id diffère alors entre les deux mondes — le
+ *  registre des pièces comme le fichier. Sans graine, la liste des clefs ne
+ *  sépare pas le tirage d'un second dépôt : la clause n'affirme donc que ce
+ *  qui se reproduit (un contrôle présent, un verdict tranché PASS ou FAIL),
+ *  rend l'écart mesuré dans la sortie, et se montre sautée au rapport
+ *  (« NON MESURABLE SANS GRAINE », plus bas). */
 const ENTETE = { ...TOUTES.find((x) => x._entete) };
 for (const r of REMESURE_05_11) {
   const x = TOUTES.find((y) => y.id === r.id && y.famille === r.famille);
@@ -328,6 +359,11 @@ describe("M4 · rejeu des verdicts présumés, geste réel et monde du jour", ()
           }
           const x = k(att.famille);
           expect(x, `contrôle ${att.famille} absent sur ${c.id}`).toBeTruthy();
+          if (att.famille === "DOUBLE CLICK" && NON_MESURABLE_SANS_GRAINE.has(c.id)) {
+            // NON MESURABLE SANS GRAINE : ni RÉPARÉ ni CONFIRMÉ affirmé ici.
+            expect(["PASS", "FAIL"], `DOUBLE CLICK sur ${c.id} (non mesurable sans graine)`).toContain(x.verdict);
+            continue; // l'écart mesuré part dans RESULTATS (« DOUBLE CLICK »), non affirmé
+          }
           expect(x.verdict, `${att.famille} sur ${c.id}`).toBe(att.rejeu);
           expect(ecartTient((x.mesure || {}).abweichung, att),
             `écart ${att.famille} sur ${c.id} — mesuré ${JSON.stringify(ecartLave((x.mesure || {}).abweichung))}`)
@@ -339,6 +375,17 @@ describe("M4 · rejeu des verdicts présumés, geste réel et monde du jour", ()
           "DOUBLE CLICK": dit("DOUBLE CLICK"), IDEMPOTENCE: dit("IDEMPOTENCE"), NOTIFICATION: dit("NOTIFICATION") });
       }
     }, 600000);
+  }
+});
+
+// Sans graine, les DOUBLE CLICK du 06.12 ne s'affirment pas : ils se montrent
+// sautés, un par cause, pour que le rapport ne lise ni RÉPARÉ ni CONFIRMÉ.
+describe("M4 · NON MESURABLE SANS GRAINE (mitZufall absent du juge)", () => {
+  it.runIf(!NON_MESURABLE_SANS_GRAINE.size)("graine présente : les DOUBLE CLICK du 06.12 s'affirment dans le rejeu du jour", () => {
+    expect(DOUBLE_CLICK_SOUS_GRAINE).toBe(true);
+  });
+  for (const id of NON_MESURABLE_SANS_GRAINE) {
+    it.skip(`${id.split("|").slice(1).join("|")} · DOUBLE CLICK — NON MESURABLE SANS GRAINE : deux tirages d'ids, ni RÉPARÉ ni CONFIRMÉ affirmé`, () => {});
   }
 });
 
