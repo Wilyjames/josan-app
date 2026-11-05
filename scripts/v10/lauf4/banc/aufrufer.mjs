@@ -2413,6 +2413,36 @@ export const AUFRUFER = {
   //    écrit `akteur: "p-rolle-lohn"` nomme un COMPTE là où l'écran passe un
   //    homme, et c'est ce compte qui atterrissait dans la colonne « qui » du
   //    journal.
+  // 05.11.2026 — LES QUATRE AUTRES PORTES POSITIONNELLES DU BUREAU. Sans
+  //    adaptateur, elles partaient en un seul OBJET (modus « objet », preuve du
+  //    26.11) : `konditionSetzen(maId, patch, akteur, monat)` recevait l'objet
+  //    entier comme maId, akteur et monat vides — la porte jugeait le mois
+  //    COURANT et le journal disait « Lohnbüro ». Les formes sont celles de
+  //    l'écran : BueroTab.jsx:453-467 (konditionSetzen(kForm.maId, {…}, wer,
+  //    monat)), :493 (konditionEntfernen(maId, wer, text, monat)), :916
+  //    (monatPruefen(monat, wer)), :898 (monatOeffnen(monat, grund, wer,
+  //    drole, schreibRechte)). `wer` vient de la SESSION, comme pour
+  //    monatSchliessen.
+  "bueroRepository.konditionSetzen": async (eingabe, ctx) => {
+    const ma = maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Büro-Kondition");
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [ma.id, { ...(eingabe.patch || {}) }, ctx.akteur.name, monat], objekt: { maId: ma.id, monat } };
+  },
+  "bueroRepository.konditionEntfernen": async (eingabe, ctx) => {
+    const ma = maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Büro-Kondition");
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [ma.id, ctx.akteur.name, eingabe.grund, monat], objekt: { maId: ma.id, monat } };
+  },
+  "bueroRepository.monatPruefen": async (eingabe, ctx) => {
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [monat, ctx.akteur.name], objekt: { monat } };
+  },
+  "bueroRepository.monatOeffnen": async (eingabe, ctx) => {
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    return { args: [monat, eingabe.grund, ctx.akteur.name, ctx.akteur.drole], objekt: { monat } };
+  },
   "bueroRepository.monatSchliessen": async (eingabe, ctx) => ({
     args: [eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7),
       ctx.akteur.name, ctx.akteur.drole],
