@@ -31,6 +31,11 @@ describe("Lohn-Monat — Ausgleich sichtbar", () => {
   it("④ LohnMonatView porte le bandeau (même calcul que LohnBereich)", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain("<LohnAusgleichHinweis lmq={lmq} sd={sd} ist={ist} befund={befund} mk={mk}/>");
+    // l'import est du CODE, pas la fin d'un commentaire `//` de la même ligne (vu au lint : no-undef)
+    const zeile = app.split("\n").find((l) => l.includes('import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"')) || "";
+    const vorKommentar = zeile.split(" // ")[0];
+    expect(vorKommentar).toContain('import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"');
+    expect(vorKommentar).toContain('import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"');
     const k = readFileSync(new URL("../../components/LohnAusgleichHinweis.jsx", import.meta.url), "utf8");
     expect(k).toContain("lohnAusgleichBauer({");
     expect(k).not.toMatch(/sSet|setLohn|logEreignis/);
