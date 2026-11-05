@@ -446,6 +446,13 @@ const kv = {
     const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
       nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund });
     if (verbot) throw new Error(verbot);
+    // 05.11.2026 — LE MÊME STATUT, DEUX FOIS, N'EST PAS DEUX ÉTAPES. Un rejeu
+    // (ou un double clic) de « erledigt » sur une tâche déjà « erledigt »
+    // ajoutait une ligne erledigt→erledigt au Verlauf. Rien de neuf : la
+    // tâche est rendue telle quelle.
+    if (t.status === status && !nb
+      && (status !== "blockiert" || !clean(blockGrund) || clean(blockGrund) === t.blockGrund)
+      && (status !== "erledigt" || !clean(nachweis) || clean(nachweis) === t.nachweis)) return t;
     // 27.10.2026 · R3.3 (Inhaber-Entscheid) — le WIEDERÖFFNEN d'une tâche
     // close : la porte ci-dessus a déjà exigé GF/Administrator et le motif.
     const wieder = istEndzustand(t) && status !== t.status;
