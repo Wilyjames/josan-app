@@ -1,16 +1,15 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 22:36 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 22:45 Berlin
 - branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés tant que leur 2e tour n'est pas complet : a95712231 et 4b05032b8 (sur 0da0cce40).
-- il me reste 4 tâches en cours (1, 3, 5, 6) et la 4 en attente de K3 (pas d'annonce de staging dans ETAT-refonte à 22:12).
+- il me reste 5 tâches : 1, 5, 6 en cours ; 7 lancée dès que la 6 est poussée ; 4 en attente du staging de K3 (pas d'annonce dans ETAT-refonte à 22:45).
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 22:13 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
-- 1 EN COURS : e09a1ad6e, 2e tour de contre-vérification de a95712231 (banc des lecteurs) et de 4b05032b8 (②).
-  - L'angle mutants-a#2 tourne.
-  - Les angles preuve-b#2 et regression#2 sont tombés à l'incident disque de 21:30 : leurs agents n'ont jamais démarré. Je les relance dès que mutants-a#2 rend. Le tour ne compte pas comme accepté sans ses trois angles.
-  - Cherry-pick à blanc de e09a1ad6e, a95712231 et 4b05032b8 sur audit/train18 @ df662f08e, dans un worktree jetable : **aucun conflit**.
-  - Les lecteurs (src/modules/diagnose/) sont identiques octet pour octet entre ma base et train18. Les registres ont la même structure : gate-sweep.json 355 chemins de champs, seiten-abdeckung.json 237, aucun ajouté ni retiré.
-  - Bancs joués là, un par un, tous verts :
-    - projektion 14/14 (18 s), lecteurs 11/11 (17 s) ;
-    - diagnose-tafel-gemerkt 2/2, lauf4/register-tafel 25/25, aktionen-erreichen-die-diagnose 3/3, seiten-abdeckung 38/38, gate-sweep.q-b1 13/13.
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 22:45 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
+- 1 EN COURS : e09a1ad6e, **3e tour**.
+  - Le 2e tour a été REJETÉ par l'angle mutants : deux lecteurs futurs que le banc des lecteurs laisserait verts.
+    - E3 : un import() à gabarit du registre, hors recensement.
+    - E1 : Object.values passé en rappel ou par alias, dans registerSpalten.js, sur une branche BLOCKED non jouée.
+  - Les deux autres angles du 2e tour étaient tombés à l'incident disque. Le script est réparé : un vérificateur mort est relancé une fois, et un tour n'est accepté qu'avec ses 3 angles.
+  - fix:reprise#3 tourne depuis 22:20 dans le dépôt, avec consigne de fermer les CLASSES d'évasion par liste blanche (import() non littéral, Object/Reflect/JSON non épinglés, rest/spread/for…in, sortie de ⑥). Viendront ensuite les 3 angles ; un 4e tour reste possible.
+  - Rien de poussé. Le cherry-pick à blanc sur train18 sera refait sur les nouveaux hash : celui des hash du 2e tour était propre, avec 7 bancs verts.
 - 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349), ACCEPTÉE avec 37 mutants.
   - Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18). La garde négative de F01 est robuste : 11 mutants rouges. F01 lit le code sans les commentaires ; S07 cite s37 sans numéro de ligne. Cherry-pick propre sur 6c1791349.
   - Laissé à dessein : « l.131 », périmé, dans un commentaire d'App.jsx:3635. Partagé avec K3 (GO 21:42, point 4).
@@ -24,11 +23,16 @@
 - 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349 (df662f08e n'y ajoute que les bancs F01 et S07, verts).
   - 317/791 fichiers joués, **1 seul rouge** : lauf4/gs0-d2. Il revient à gate-sweep (partage de 20:49 UTC) et n'est pas instruit.
   - Chaque rouge à moi sera rejoué sur la prod 4fcff129a, corrigé en commit neuf, puis relu par un relecteur adverse.
-- 6 EN COURS (pour le train 18, objectif 0 rouge) : les deux épingles déjà rouges sur la prod, rouges aussi sur train18.
-  - s53 ③ : App.jsx:11141 porte data-anker="einsatzleiter-plan-kasten-poser" juste après <button.
-  - d5-menue-kette:179 : l'import d'App.jsx:16 a reçu anzeigeAnwenderMelden après lokalesMenueSchreiben.
-  - Un correcteur par épingle (bancs seuls, sur df662f08e, méthode 59884c912 : cause prouvée, mutants, voisins, chaîne avec et sans), puis un relecteur adverse chacun.
-  - Avant de donner les hash, je rejoue les bancs corrigés sur la tête de K3 (les deux lignes y sont identiques).
+- 6 EN COURS (pour le train 18, objectif 0 rouge) : les deux épingles déjà rouges sur la prod.
+  - **s53 : 28b61cb73 ACCEPTÉ** par le relecteur adverse : 22 mutants rouges, cause 46214f6c8 refaite.
+    - Le relecteur note un trou mineur, préexistant : une copie du gabarit dans un commentaire ou dans du code mort garde ③ vert. C'est le même genre de trou que celui que df662f08e a fermé pour F01. Un suivi viendra après la poussée.
+  - **d5 : 96ee7c9e5**, cause d5a15be1d. Le banc lit les noms des vrais imports de ../lib/ui-schrift.js et refuse toute copie locale ; 9 mutants rouges, 5 témoins verts. Relecture adverse en cours.
+  - Les deux passent sur la tête de K3 57683a46a (7/7 et 30/30) et sur ma branche @ 38e64804d.
+  - Poussée des deux ensemble dès le verdict de d5, puis hash pour le train 18.
+- 7 À LANCER dès la poussée de la 6 : fusion À BLANC d'audit/train18 dans refonte/k3-coque @ 57683a46a, dans un worktree jetable, sans rien pousser.
+  - Base commune 4fcff129a. Seuls 13 fichiers générés de docs/AUTOPILOT/VT2609/LAUF-4 sont touchés des deux côtés, aucun fichier de code. Résolution prévue : prendre un côté, puis rejouer la chaîne.
+  - Le risque est sémantique : les bancs du train qui épinglent App.jsx, contre les 38 lignes que K3 y change.
+  - Un agent fera la fusion, les conflits, le commit local, la chaîne et les bancs : Lohn/LN/Verwaltung, ceux que le train touche ou dont il touche l'app, et les 6 adaptés par K3. Deux relecteurs adverses suivront. Verdict dans « Pour K3 ».
 - 7d5c5eec9 (LN-Dossier de gate-sweep) : RETIRÉ par le coordinateur à 22:01, rien à relire.
 
 - incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
