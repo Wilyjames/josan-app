@@ -2501,8 +2501,30 @@ export const AUFRUFER = {
     if (!t) return { monde: eingabe.id ? `aucune Aufgabe « ${eingabe.id} » au monde (${todos.length} au registre)`
       : `aucune Aufgabe « ${String(titre).slice(0, 50)} » au monde (${todos.length} au registre)` };
     return { args: [{ id: t.id, status: eingabe.status, wer: ctx.akteur.name, rolle: ctx.akteur.drole,
-      nachbesserung: eingabe.nachbesserung, blockGrund: eingabe.blockGrund, nachweis: eingabe.nachweis }],
+      nachbesserung: eingabe.nachbesserung, blockGrund: eingabe.blockGrund, nachweis: eingabe.nachweis,
+      // 05.11.2026 — le motif du Wiederöffnen (aufgabe.js:483, « braucht:
+      // grund ») passe ; l'adaptateur le jetait, la garde ne le voyait jamais.
+      ...(eingabe.grund !== undefined ? { grund: eingabe.grund } : {}) }],
       objekt: { id: t.id, status: eingabe.status } };
+  },
+  // 05.11.2026 — LE RETRAIT D'UNE ORGANISATION ET LA LEVÉE D'UNE PRÜFUNG
+  // SIGNENT PAR LA ROLLE DE SESSION, PAS PAR CE QUE LE CAHIER RECOPIE. Les
+  // deux portes jugent `wer` (darfOrganisationZuruecknehmen,
+  // darfPruefungAufheben, koordination/logic.js) ; l'écran passe toujours
+  // `wer: akteur` (TeamleiterBereich.jsx:1561 et :689), et `akteur` est la
+  // `drole` de la session (App.jsx:6076, `akteur={drole}`). Le cahier écrivait
+  // `wer: "chefin"` en dur : le mauvais acteur (einsatzleiter) signait donc
+  // « chefin » et passait — le banc accusait la porte d'un trou de droit
+  // qu'elle n'a pas. Même règle pour les deux : la session l'emporte.
+  "koordinationRepository.todoOrganisationZurueckziehen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    return { args: [{ id: e.id, wer: (ctx.akteur && ctx.akteur.drole) || e.wer || null, grund: e.grund }],
+      objekt: { id: e.id } };
+  },
+  "koordinationRepository.todoPruefungAufheben": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    return { args: [{ id: e.id, wer: (ctx.akteur && ctx.akteur.drole) || e.wer || null, grund: e.grund,
+      ...(e.status ? { status: e.status } : {}) }], objekt: { id: e.id } };
   },
 
   // ============================================================
