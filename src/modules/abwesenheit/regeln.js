@@ -30,3 +30,13 @@ export const urlaubUnbezahlt = (a) => !!(a && a.typ === "urlaub" && UNBEZAHLT.ha
  *  coordinateur, F8) — l'archivage au départ (`antraegeArchivieren`, deletedAt)
  *  la retire de tous les lecteurs : plan, compte, Nachweis, planification. */
 export const abwesenheitInKraft = (a) => !!(a && a.status === "genehmigt" && !a.deletedAt);
+/** 05.11.2026 · Lot 12 — les deux motifs d'un Antrag : `grund` (celui de la
+ *  ligne) et `rueckzug` (celui de la reprise par le Mitarbeiter,
+ *  `zurueckGrund`). Repli : un Antrag retiré AVANT le Lot 12 porte le motif
+ *  du retrait dans `grund` (sans `zurueckGrund`) — il se lit comme avant,
+ *  sans réécrire la donnée. */
+export const antragGruende = (a) => {
+  const altRueckzug = !!(a && txt(a.zurueckgezogenVon) && a.zurueckGrund === undefined);
+  return { grund: (!a || altRueckzug) ? null : (txt(a.grund) || null),
+    rueckzug: !a ? null : (txt(a.zurueckGrund) || (altRueckzug ? txt(a.grund) || null : null)) };
+};
