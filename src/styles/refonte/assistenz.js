@@ -115,6 +115,13 @@ ${LAGE} .sx-mehr-zeile{margin:0;padding:10px 20px;border-top:1px solid var(--rfa
 @media (min-width:760px){
 ${LAGE} .sx-zeile{grid-template-columns:110px minmax(0,1fr) auto auto}
 }
+@media (max-width:759px){
+${LAGE} .sx-zeile{padding:12px 16px}
+${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
+${LAGE} .sx-karte-kopf,${LAGE} .sx-ziele>.lage-h{padding:14px 16px}
+${LAGE} .sx-stats{padding:14px 16px}
+${LAGE} .sx-link{min-height:44px}
+}
 
 /* Jetzt erledigen / Deine Aufgaben : la ligne de la planche (.drow, carré de 36 px, chiffre, chevron) */
 ${LAGE} .sx-tun-li+.sx-tun-li{border-top:1px solid var(--rfa-weich)}
