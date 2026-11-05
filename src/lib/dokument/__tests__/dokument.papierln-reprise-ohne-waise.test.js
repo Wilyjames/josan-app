@@ -9,7 +9,7 @@
 //  première tentative avait rangé restait au fileindex, sans fiche.
 //
 //  Le banc joue le conflit sur le serveur à versions du LAUF 4
-//  (scripts/v10/lauf4/banc/teamspeicher.mjs) : le magasin de la maison tourne
+//  (helpers/teamspeicher.js, copie autonome de l'instrument du banc) : le magasin de la maison tourne
 //  en mode équipe, avec sa vraie reprise. Aucune requête ne sort.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
@@ -17,7 +17,7 @@ import { MEM, setDemo } from "../../storage.js";
 import { setVerlaufAkteur } from "../../verlauf.js";
 import { setSchreibRechteAktuell } from "../../roles.js";
 import { dokumentAblage, DOKUMENTE_KEY } from "../ablage.js";
-import { teamAn, serverAlsMem, fileLeeren } from "../../../../scripts/v10/lauf4/banc/teamspeicher.mjs";
+import { teamAn, serverAlsMem, fileLeeren } from "./helpers/teamspeicher.js";
 
 const SCAN = "data:application/pdf;base64," + Buffer.from("%PDF-1.4 LN Papier KW48 B05").toString("base64");
 const ablegen = (name) => dokumentAblage.papierLnAnlegen({ datei: { name, type: "application/pdf", data: SCAN }, herkunft: "Postfach", empfangAm: "2026-11-28", von: "Carla Ihde" });
