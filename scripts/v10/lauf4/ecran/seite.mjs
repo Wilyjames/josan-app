@@ -914,13 +914,25 @@ export function hausInDerSeite() {
  * (src/lib/sentinelle.js écoute pointerdown et keydown sur document) sans rien
  * toucher de l'app. Rend { ok, grund }.
  */
+/** Le navigateur dit-il que la page est morte ? */
+export const istAbsturz = (err) => /Target crashed|Page crashed|Target page, context or browser has been closed|ERR_INSUFFICIENT_RESOURCES/i.test(String((err && err.message) || err || ""));
+const absturzBefund = (err) => ({ ok: false, ursache: "umgebung", abgestuerzt: true, grund: `la page a planté (${String((err && err.message) || err).slice(0, 120)}) : environnement, le contexte sera rouvert` });
+
 export async function ankommen(page, basisUrl, pfad, { timeoutMs = 90000 } = {}) {
   const url = new URL(pfad || "/", basisUrl).toString();
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: timeoutMs });
+  // UNE PAGE MORTE NE SE SONDE PAS 180 s (journal du 26.11 : « Target
+  // crashed » toutes les 0,5 s jusqu'au bout du délai, sous ERR_INSUFFICIENT_
+  // RESOURCES). Le premier plantage arrête l'arrivée, avec la cause
+  // `umgebung` : c'est la machine, pas l'app ni la recette.
+  try { await page.goto(url, { waitUntil: "domcontentloaded", timeout: timeoutMs }); }
+  catch (err) { if (istAbsturz(err)) return absturzBefund(err); throw err; }
   const r = await wiederholtPruefen(async () => {
-    const h = await page.evaluate(hausInDerSeite);
+    let h;
+    try { h = await page.evaluate(hausInDerSeite); }
+    catch (err) { if (istAbsturz(err)) return { ok: true, abgestuerzt: String(err.message || err) }; throw err; }
     return { ok: h.haus || h.profilwahl || h.formular, ...h };
   }, { timeoutMs, taktMs: 500 });
+  if (r.abgestuerzt) return absturzBefund(r.abgestuerzt);
   if (r.formular) return { ok: false, ursache: "sitzung", grund: "le formulaire de connexion est à l'écran : l'état de session ne porte plus de session vivante" };
   if (!r.ok) return { ok: false, ursache: "schirm", grund: `l'app ne s'est pas posée en ${Math.round(timeoutMs / 1000)} s (chargement : ${r.laedt ? "oui" : "non"})` };
   if (r.profilwahl && !r.haus) {

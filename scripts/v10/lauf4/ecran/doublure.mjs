@@ -346,7 +346,16 @@ export class FakePage {
 
   praesenz() { this.journal.push({ konto: this.context_.konto, tat: "praesenz" }); }
 
+  // LE PLANTAGE (journal du 26.11) : une scène `absturz: true` fait planter la
+  // page au chargement, comme Chrome sous ERR_INSUFFICIENT_RESOURCES ; la page
+  // morte lève « Target crashed » à chaque évaluation, et l'événement « crash »
+  // part une fois.
+  on(ev, f) { (this.hoerer = this.hoerer || {})[ev] = ((this.hoerer || {})[ev] || []).concat(f); }
+  isClosed() { return !!this.tot; }
+  abstuerzen() { if (this.tot) return; this.tot = true; for (const f of ((this.hoerer || {}).crash || [])) f(this); }
+
   async goto(url) {
+    if (this.szene.absturz) { this.abstuerzen(); throw new Error("page.goto: Page crashed"); }
     this.pfad = new URL(url).pathname;
     // Une adresse n'est pas un droit : l'app rabat sur l'écran courant et
     // montre un toast (App.jsx, `go`). La doublure fait de même.
@@ -360,6 +369,7 @@ export class FakePage {
   }
 
   async evaluate(fn, arg) {
+    if (this.tot) throw new Error("page.evaluate: Target crashed");
     if (!this.vmCtx) this.neuesDokument();
     if (typeof fn === "string") return vm.runInContext(fn, this.vmCtx);
     this.vorher = this.pfad;

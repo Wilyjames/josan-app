@@ -55,7 +55,7 @@ import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, servierteP
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
-const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt"]);
+const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung"]);
 export const statutVonUrsache = (u) => (BLOCKIEREND.has(u) ? "BLOCKED" : "FAIL");
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -323,6 +323,7 @@ export class Spieler {
   async zumSchirm(e, schirm, g, profil = (g.akteur && g.akteur.profil) || null) {
     if (!e.angekommen) {
       const a = await ankommen(e.page, this.basis, "/", { timeoutMs: this.ersteMs });
+      if (a.abgestuerzt) e.abgestuerzt = true;     // le pool rouvre ce contexte au prochain usage
       if (!a.ok) return a;
       e.angekommen = true;
       // LE TÉMOIN WEBCRYPTO, une fois par contexte, à l'arrivée. Un `false`

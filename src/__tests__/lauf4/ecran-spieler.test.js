@@ -787,5 +787,25 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     expect(w.ok).toBe(true);
     await b.spieler.pool.alleSchliessen();
   });
+
+  it("26.11 ⑥ une page qui plante : BLOCKED « umgebung » sans attendre, et le geste suivant a un contexte NEUF", async () => {
+    const sz = szenen();
+    sz["p-vt2609-m03"].absturz = true;
+    const b = buehne({ szenen: sz });
+    b.spieler.ersteMs = 60000;                       // sans la garde, on sonderait la page morte une minute
+    const t0 = Date.now();
+    const r1 = await b.spieler.geste(GESTE);
+    expect(Date.now() - t0).toBeLessThan(10000);
+    expect(r1.statut).toBe("BLOCKED");
+    expect(r1.ursache).toBe("umgebung");
+    expect(r1.grund).toMatch(/planté/);
+    // la machine se calme : le contexte mort n'est PAS rendu au geste suivant
+    sz["p-vt2609-m03"].absturz = false;
+    const vorher = b.spieler.pool.offen.get("p-vt2609-m03");
+    const e = await b.spieler.pool.fuer("p-vt2609-m03");
+    expect(e).not.toBe(vorher);
+    expect(e.page.isClosed()).toBe(false);
+    await b.spieler.pool.alleSchliessen();
+  });
 });
 
