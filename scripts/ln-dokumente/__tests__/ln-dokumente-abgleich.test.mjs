@@ -4,7 +4,8 @@ import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
-import { exportKeys, jsonWert, abgleichZeilen } from "../../ln-parameter-abgleich.mjs";
+import { exportKeys, jsonWert, abgleichZeilen, pnrListe } from "../../ln-parameter-abgleich.mjs";
+import { pnrListeLesen, pnrVorschau } from "../../../src/modules/lohn/datevPnrUebernahme.js";
 import { normName, nameVergleich, zuordnen, vertragKlasse, zusammenfuehren } from "../personen.mjs";
 import { zahlCent, zahlKomma, mindestlohnZeile, mindestlohnSeite, lohnjournalEintrag, lohnjournalSeite, lohnartZeile, grundlohnAusLohnarten, abrechnungSeite, datevText } from "../datev.mjs";
 
@@ -169,5 +170,38 @@ print(json.dumps([e.monat_bestimmen("Januar", 2026, "02", "x.xlsx", ".", "SO"), 
     expect(r[1]).toEqual({ monat_iso: "2026-01", monat_quelle: "M2+jahr", monat_unsicher: false });
     expect(r[2]).toEqual({ monat_iso: "2025-03", monat_quelle: "blatt", monat_unsicher: true });
     expect(r[3]).toEqual({ monat_iso: null, monat_quelle: null, monat_unsicher: true });
+  });
+});
+
+describe("⑦ --pnr-liste : Einfügeliste für « DATEV-PNr. übernehmen »", () => {
+  const keys = { "app:stammdaten": { mitarbeiter: [
+    { id: "a", name: "Erika Beispiel" }, { id: "b", name: "Karl Otto Testmann" },
+    { id: "x", name: "Anna Probe" }, { id: "y", name: "Probe Anna" },
+  ] } };
+  const doks = [
+    { quelle_art: "datev-abrechnung", name: "Beispiel, Erika", pnr: "101", monat: "2026-06" },
+    { quelle_art: "datev-abrechnung", name: "Testmann, Karl", pnr: "102", monat: "2026-06" },
+    { quelle_art: "datev-abrechnung", name: "Probe, Anna", pnr: "103", monat: "2026-06" },
+    { quelle_art: "datev-abrechnung", name: "Niemand, Nobody", pnr: "104", monat: "2026-06" },
+  ];
+  it("nur exact/token, Name der Fiche ; mehrdeutig und nicht gefunden als « # »-Kommentar", () => {
+    const l = pnrListe(keys, abgleichZeilen(keys, doks).zeilen).trim().split("\n");
+    expect(l.filter((x) => !x.startsWith("#"))).toEqual(["Name;PNr", "Erika Beispiel;101", "Karl Otto Testmann;102"]);
+    const m = l.find((x) => x.startsWith("# mehrdeutig:"));
+    expect(m).toMatch(/^# mehrdeutig: Probe, Anna;103 \(/);
+    expect(m).toContain("Anna Probe"); expect(m).toContain("Probe Anna");
+    expect(l).toContain("# nicht gefunden: Niemand, Nobody;104");
+  });
+  it("die App liest die Liste : Kommentare überlesen, alles eindeutig", () => {
+    const t = pnrListe(keys, abgleichZeilen(keys, doks).zeilen);
+    expect(pnrListeLesen(t).map((z) => z.name)).toEqual(["Erika Beispiel", "Karl Otto Testmann"]);
+    expect(pnrVorschau(keys["app:stammdaten"], t, { heute: "2026-11-05" }).map((z) => z.status)).toEqual(["eindeutig", "eindeutig"]);
+  });
+  it("dieselbe PNr in zwei Zeilen : keine geht in die Liste", () => {
+    const zeilen = [{ name_dokument: "Beispiel, Erika", match: "exact", ma_id: "a", pnr_dok: "101" },
+      { name_dokument: "Testmann, Karl", match: "token", ma_id: "b", pnr_dok: "0101" }];
+    const l = pnrListe(keys, zeilen).trim().split("\n");
+    expect(l.filter((x) => !x.startsWith("#"))).toEqual(["Name;PNr"]);
+    expect(l.filter((x) => x.startsWith("# doppelt:"))).toHaveLength(2);
   });
 });

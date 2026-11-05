@@ -8,7 +8,11 @@
 //  (Stundenlöhne, Stammdaten, AZK-Einstellungen) ausrichtet — nie per SQL.
 //
 //  MODE D'EMPLOI
-//   node scripts/ln-parameter-abgleich.mjs <export.json> <dokumente.json> [--csv aus.csv]
+//   node scripts/ln-parameter-abgleich.mjs <export.json> <dokumente.json> [--csv aus.csv] [--pnr-liste pnr.txt]
+//   · --pnr-liste : die Liste « Name;PNr » zum Einfügen in Lohn › Stundenlöhne › « DATEV-PNr. übernehmen »
+//     (Entscheid 05.11.2026). Name = wie in den prod-Stammdaten, PNr = aus DATEV ; NUR Zuordnungen « exact » /
+//     « token » mit gültiger PNr. « mehrdeutig » und « none » stehen als Kommentarzeilen (« # mehrdeutig: … »,
+//     « # nicht gefunden: … ») darunter — die App überliest Zeilen mit « # ». Personendaten : nach Gebrauch löschen.
 //   · export.json : eine Kopie der Schlüssel (Form der Sicherung { typ:"backup", keys:{…} }, ein flaches Objekt
 //     Schlüssel → Wert, oder app_state-Zeilen [{ key, value }]). Werte, die als JSON-TEXT gespeichert sind
 //     (app_state : « {"mitarbeiter":[…]} »), werden gelesen (JSON.parse ; misslingt es : unverändert).
@@ -36,7 +40,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { LN_ABGLEICH_FELDER, lnAbgleichAb } from "../src/lib/lnAbgleich.js";
-import { normName, nameTokens, zuordnen, vertragKlasse, zusammenfuehren } from "./ln-dokumente/personen.mjs";
+import { normName, nameTokens, nameVergleich, zuordnen, vertragKlasse, zusammenfuehren } from "./ln-dokumente/personen.mjs";
 
 export { normName };
 export const tokens = (s) => nameTokens(s).sort().join(" ");
@@ -123,12 +127,37 @@ export function abgleichZeilen(keys, doks) {
   return { zeilen, personen: personen.length };
 }
 
+/** Die Einfügeliste für « DATEV-PNr. übernehmen » — rein : Schlüssel + Zeilen (abgleichZeilen) → Text.
+ *  Nur « exact » / « token » mit gültiger DATEV-PNr. ; Name aus der prod-Fiche. Eine PNr, die zwei Zeilen tragen,
+ *  geht nicht in die Liste (Kommentar « # doppelt: »). mehrdeutig / none → Kommentarzeilen mit « # ». */
+export function pnrListe(keys, zeilen) {
+  const mitarbeiter = ((keys["app:stammdaten"] || {}).mitarbeiter || []).filter((m) => m && m.name);
+  const gueltig = (v) => /^\d{1,5}$/.test(String(v ?? "").trim()) && +v > 0;
+  const kandidatenVon = (name) => mitarbeiter.map((m) => ({ m, v: nameVergleich(name, m.name) })).filter((x) => x.v.art)
+    .sort((a, b) => b.v.score - a.v.score).slice(0, 5).map((x) => x.m.name);
+  const dok = (zeilen || []).filter((z) => z.name_dokument);
+  const ok = dok.filter((z) => ["exact", "token"].includes(z.match) && z.ma_id && gueltig(z.pnr_dok));
+  const zaehl = new Map(); for (const z of ok) zaehl.set(+z.pnr_dok, (zaehl.get(+z.pnr_dok) || 0) + 1);
+  const out = ["Name;PNr"]; const kommentar = [];
+  for (const z of ok) {
+    const ma = mitarbeiter.find((m) => String(m.id) === String(z.ma_id));
+    if (!ma) continue;
+    if (zaehl.get(+z.pnr_dok) > 1) { kommentar.push(`# doppelt: ${z.name_dokument};${z.pnr_dok} (PNr in mehreren Zeilen)`); continue; }
+    out.push(`${ma.name};${String(z.pnr_dok).trim()}`);
+  }
+  for (const z of dok.filter((x) => x.match === "mehrdeutig"))
+    kommentar.push(`# mehrdeutig: ${z.name_dokument};${z.pnr_dok || ""} (${kandidatenVon(z.name_dokument).join(" | ") || "zwei Dokument-Personen auf einer Fiche"})`);
+  for (const z of dok.filter((x) => x.match === "none" || (!x.match && x.nicht_zugeordnet)))
+    kommentar.push(`# nicht gefunden: ${z.name_dokument};${z.pnr_dok || ""}`);
+  return [...out, ...kommentar].join("\n") + "\n";
+}
+
 function main() {
   const args = process.argv.slice(2);
   const [exportDatei, dokDatei] = args.filter((a) => !a.startsWith("--"));
   const opt = (n, std) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : std; };
   if (!exportDatei || !dokDatei) {
-    console.error("Aufruf : node scripts/ln-parameter-abgleich.mjs <export.json> <dokumente.json> [--csv aus.csv]");
+    console.error("Aufruf : node scripts/ln-parameter-abgleich.mjs <export.json> <dokumente.json> [--csv aus.csv] [--pnr-liste pnr.txt]");
     process.exit(2);
   }
   const keys = exportKeys(JSON.parse(readFileSync(exportDatei, "utf8")));
@@ -144,6 +173,13 @@ function main() {
   console.log(`Mit Abweichung : ${zu.filter((z) => z.abweichungen).length} (${["vertrag", "stunden", "grundlohn", "zusatz"].map((k) => `${k} ${zu.filter((z) => z.abweichungen.split(" ").some((a) => a.startsWith(k))).length}`).join(", ")})`);
   console.log(`Schlüssel vorhanden : ${["app:stammdaten", "state:lohnsaetze", "state:lohnkonditionen", "state:lohnkonfig", "state:nachweis", "state:lohnkosten", "state:lohnklaerung", "lohn_stundensaetze", "lohnsatz_kv_eintraege", "state:azkeinstellungen"].map((k) => `${k}=${keys[k] != null ? "ja" : "nein"}`).join(" ")}`);
   console.log(`CSV : ${csvDatei}`);
+  const pnrDatei = opt("--pnr-liste", "");
+  if (pnrDatei) {
+    const t = pnrListe(keys, zeilen);
+    writeFileSync(pnrDatei, t);
+    const n = (p) => t.split("\n").filter((l) => p(l)).length;
+    console.log(`PNr-Liste : ${pnrDatei} · ${n((l) => l && !l.startsWith("#")) - 1} Zeilen zum Einfügen · ${n((l) => l.startsWith("# mehrdeutig"))} mehrdeutig · ${n((l) => l.startsWith("# nicht gefunden"))} nicht gefunden · ${n((l) => l.startsWith("# doppelt"))} doppelt`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
