@@ -7,7 +7,7 @@ Règles permanentes : pas de main, pas de PR, pas de force-push, pas de git stas
 1. EN COURS — Train 18 : épingles a64f12fc4/88529a6ca, async 40020c5c1, sceau mort erinnern ohne-r2, waechter a71db9aa0, ancres fa8c92f50. Hash poussés, cherry-pickables sur audit/train18 @ 6c1791349.
 2. EN COURS — Écran 26.11 : les 12 correctifs recettes/lecteur, puis rejouer le 26.11 pour faire baisser les 346 BLOCKED.
 3. Écran des jours suivants (27.11 → 07.01) sur la prod, jour par jour, avec un classement produit/recette à chaque jour. Chaque défaut d'app trouvé va au coordinateur, avec un test rouge.
-4. Dokumentation `senden` : la clé de sérialisation utilise `clean(an)` brut (revue train 18, repository.js ~l.1582). Passer à l'adresse normalisée (ziel.an), avec un test « deux graphies, un seul envoi ». Commit produit séparé, pour le train 19.
+4. ~~Dokumentation senden~~ CLOS sans effet (empfaengerVon fait une égalité stricte : 1 seule graphie admise). Reste : poser le piège en commentaire près de la clé du wrapper (repository.js ~1580), commit sans code, train 19.
 5. Vague 5/6 : isoler les correctifs PRODUIT (src/modules) en commits autonomes, avec leur test rouge→vert, pour le train 19. Liste des hash au coordinateur.
 6. Ancres encore introuvables du Drehbuch : réduire la liste (poser dans le code ou remapper), sans renommer ni retirer d'ancre.
 
