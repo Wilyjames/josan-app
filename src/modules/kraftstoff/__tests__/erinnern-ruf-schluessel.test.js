@@ -14,6 +14,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js";
+import { EVENTLOG_KEY } from "../../../lib/verlauf.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 afterEach(() => { vi.useRealTimers(); });
@@ -28,8 +29,11 @@ async function fehlenderBeleg() {
   });
 }
 const stufe = async () => (await sGet(FUELREQ_KEY, null)).belege.find((b) => b.id === "b1").erinnerungsStufe;
-const verlaufErinnert = () => (Array.isArray(MEM["state:verlauf"]) ? MEM["state:verlauf"] : [])
-  .filter((e) => e && e.aktion === "tankbeleg_erinnert").length;
+// Réserve (2) de la revue : logEreignis écrit dans state:eventlog (EVENTLOG_KEY,
+// src/lib/verlauf.js), pas dans « state:verlauf » — lire la mauvaise clef
+// rendait 0 === 0 et le test ne prouvait rien.
+const verlaufErinnert = () => (Array.isArray(MEM[EVENTLOG_KEY]) ? MEM[EVENTLOG_KEY] : [])
+  .filter((e) => e && e.aktion === "tankbeleg_erinnert" && e.ref === "b1").length;
 const um = (iso) => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(iso)); };
 
 describe("erinnern — la clef d'envoi seule décide", () => {
@@ -74,8 +78,11 @@ describe("erinnern — la clef d'envoi seule décide", () => {
     um("2026-11-26T08:00:00.000Z"); await fehlenderBeleg();
     await kraftstoffRepository.erinnern({ belegId: "b1", clientRequestId: "X" });
     const avant = verlaufErinnert();
-    await kraftstoffRepository.erinnern({ belegId: "b1", clientRequestId: "X" });
-    expect(verlaufErinnert()).toBe(avant);
+    expect(avant).toBe(1); // la relance réelle s'y lit : le lecteur voit bien le Verlauf
+    const r = await kraftstoffRepository.erinnern({ belegId: "b1", clientRequestId: "X" });
+    expect(r.schon).toBe(true);
+    expect(verlaufErinnert()).toBe(1);
+    expect(await stufe()).toBe(2);
   });
 
   it("l'écran du Leitstand frappe une clef par relance et ne dit pas « gesendet » quand rien n'est renvoyé", () => {

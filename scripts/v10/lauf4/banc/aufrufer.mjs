@@ -2211,7 +2211,7 @@ export const AUFRUFER = {
     //  passe désormais un clientRequestId par relance (rejeu = même clef), et
     //  la porte n'avale plus que la même clef. Le banc fait comme l'écran :
     //  une clef par geste (le double clic du même geste la rejoue, un autre
-    //  geste — un autre onglet, une autre personne — en porte une neuve).
+    //  geste — un autre onglet, une autre personne — en porte une neuve ; la seconde écriture de STALE VERSION/CAS vient de kontrollParameter, avec sa clef propre).
     const ruf = e.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null);
     return { args: [{ belegId: a.beleg.id, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell(), clientRequestId: ruf }],
       objekt: { belegId: a.beleg.id, anfrageId: a.id }, aufgeloest: wahl };
