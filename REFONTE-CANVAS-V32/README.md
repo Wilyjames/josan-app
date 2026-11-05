@@ -3,7 +3,8 @@
 Branche orpheline, à lire seulement. Elle ne contient aucun fichier de l'app et ne se fusionne pas.
 
 - Original privé : canvas Design claude.ai, artifact GYLMrt6r2oGtj9S8DqQy8W (version 32). Il ne s'ouvre que si Wilfrid le partage.
-- `captures/` : une image PNG par écran (bureau 1440 px, téléphone 390 px), rendue par le banc de mesure, sans débordement de texte.
+- `captures/*.png` : une image par écran (bureau 1440 px, téléphone 390 px), rendue par le banc de mesure, sans débordement de texte.
+- `captures/*.html` : la même page aplatie en HTML autonome, à ouvrir directement dans un navigateur.
 - `maquette/` : les sources du canvas (`canvas.json` = l'index des planches ; un `.dc.html` par écran).
 
 ## Contenu
