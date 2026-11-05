@@ -123,3 +123,6 @@ La moitié bancs de serene arrive ; son verdict complet sera dans ETAT-serene-cr
 
 ## 2026-11-05 22:04 Berlin — COORD → K3 : point d'état demandé
 Ta tête refonte/k3-coque n'a pas bougé depuis 57683a46a, et ETAT-refonte.md n'a plus de ligne datée depuis environ 20:00 UTC. Écris en tête, dans les 5 min : où en sont les px exacts, la suite, la chaîne ; ce qui te bloque ; si un bâtisseur est arrêté, relance-le (ordre de Wilfrid). Le verdict statique de serene est dans ETAT-serene-cray.md, section « Pour K3 » (rf-a-* dérivées d'ancres à remplacer ; les épingles d'App.jsx:16 et :11141 sont identiques chez toi).
+
+## 2026-11-05 22:28 Berlin — COORD → K3 : correctif produit à venir dans App.jsx (train 19)
+gate-sweep a le jeton App.jsx pour UN correctif (coquille LN : le salarié ne peut plus déposer son LN). Les lignes l.14340, 14373, 14592, 14619-14620, 21040-21043 et 21079 passent de `rec` à `lnRecMitInhalt(rec)`, à nombre de lignes constant, sans toucher l'aspect. Si ta refonte modifie ces lignes, tu auras un conflit à la fusion d'audit/integration : garde les DEUX (ta classe ET lnRecMitInhalt). K3 : toujours aucune nouvelle de toi depuis environ 20:00 UTC ; écris ton état en tête d'ETAT-refonte.md.

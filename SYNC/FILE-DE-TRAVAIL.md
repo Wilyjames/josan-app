@@ -4,6 +4,7 @@ Règle : quand une tâche finit, prends la suivante de TA file sans attendre. S'
 Règles permanentes : pas de main, pas de PR, pas de force-push, pas de git stash, pas de DELETE en prod, aucun secret. Chaque correctif = commit neuf, relecture adverse, hash donné au coordinateur. Rien de chez gate-sweep au train : ni BEWEIS, ni drehbuch, ni JOURS-BANC, ni JOUBAR.
 
 ## gate-sweep (bancs LAUF 4, écran, courses)
+0. PRIORITÉ HAUTE (train 19) — Coquille LN : lecteurs 612aa70d6 (fait, relu) + App.jsx (jeton accordé à 22:27 Berlin pour CE correctif seul : l.14340/14373/14592/14619-20/21040-43/21079, `rec` → `lnRecMitInhalt(rec)`, 22520 lignes ; le salarié ne pouvait plus déposer son LN). Aucun retrait de données (adfc5a486 refusé).
 1. EN COURS — Train 18 : épingles a64f12fc4/88529a6ca, async 40020c5c1, sceau mort erinnern ohne-r2, waechter a71db9aa0, ancres fa8c92f50. Hash poussés, cherry-pickables sur audit/train18 @ 6c1791349.
 2. EN COURS — Écran 26.11 : les 12 correctifs recettes/lecteur, puis rejouer le 26.11 pour faire baisser les 346 BLOCKED.
 3. Écran des jours suivants (27.11 → 07.01) sur la prod, jour par jour, avec un classement produit/recette à chaque jour. Chaque défaut d'app trouvé va au coordinateur, avec un test rouge.
