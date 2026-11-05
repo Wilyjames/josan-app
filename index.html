@@ -43,6 +43,12 @@
 html,body{margin:0;font-family:var(--jf)}
 /* 28.10.2026 (EXT-51) : APK = TWA, Chrome-Pull-to-refresh aus ab dem ersten Frame (Ladebildschirm inklusive). */
 html,body{overscroll-behavior-y:none}
+/* 05.11.2026 · Lot E5 — PAS DE FLASH BLANC AU DÉMARRAGE. Tant que le voile de
+   chargement (#boot0) est là, la page entière porte SA couleur (celle du
+   manifeste et de l'écran de lancement) : plus de bande blanche avant qu'il
+   peigne, ni entre le splash du téléphone et le voile. Le voile parti, la
+   règle tombe d'elle-même et l'app peint son propre fond. */
+:root:has(#boot0),:root:has(#boot0) body{background-color:#0C1826}
 /* 04.09.2026 (00 h 30), R24 A9 mesuré par sonde : le voile n'avait qu'un dégradé (fond
    « jamais peint » pour un lecteur de contraste) et son sous-titre gris tombait à 4,25:1 ;
    à 360 px la marque débordait à gauche. Fond plein sous le dégradé, encre relevée, marque

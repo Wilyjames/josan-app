@@ -80,8 +80,10 @@ describe("AUD-D09-304 · le « ⏳ » d'un nouveau geste retire le message du ge
 
 describe("AUD-D08-418 · l'App MA passe les Anträge à lnFehltFuerMa", () => {
   it("les deux appels et la carte de la grande alerte reçoivent `antraege`", () => {
-    expect(APP).toContain("lnFehltFuerMa({weeks:(data&&data.weeks)||[],name,antraege}),[data,name,antraege]);");
-    expect(APP).toContain("lnFehlt={data&&Array.isArray(data.weeks)?lnFehltFuerMa({weeks:data.weeks,name,antraege}):null}");
+    // E5 4b (05.11.2026) : les deux écrans comptent par useMaLnOffen (lnOffenFuerMa), Anträge toujours passés
+    expect(APP).toContain("const lnFehlt=useMaLnOffen({data,name,antraege})||[];");
+    expect(APP).toContain("const maLnOffen=useMaLnOffen({data,name,antraege});");
+    expect(APP).toContain("lnFehlt={maLnOffen}");
     expect(APP).toContain("function MaGrosseWarnung({data,name,me,kompakt=false,onLn=null,onBeleg=null,antraege=null}){");
     expect(APP.split("<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}").length - 1).toBe(2);
     expect(APP).not.toMatch(/lnFehltFuerMa\(\{weeks:[^}]*name\}\)/);

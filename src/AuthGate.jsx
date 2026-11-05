@@ -50,6 +50,7 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js";
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 import { imLeerlauf } from "./lib/imLeerlauf.js";
+import { abmeldeGrundNehmen } from "./lib/abmeldeGrund.js";
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
 import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js";
 
@@ -828,7 +829,10 @@ export default function AuthGate() {
     //  jamais sur le push. Sans cle VAPID dans le build ni service worker,
     //  rien n est tente, et rien n attend.
     // ----------------------------------------------------------
-    if (pushImSpiel() && !weltGrund) {
+    //  05.11.2026 · E5 (AUD G30) : une fermeture pour INACTIVITÉ n'est pas un
+    //  départ de la personne — son téléphone reste abonné (lib/abmeldeGrund.js).
+    const inaktiv = abmeldeGrundNehmen() === "inaktiv";
+    if (pushImSpiel() && !weltGrund && !inaktiv) {
       await Promise.race([
         import("./modules/notifications/push.js").then((m) => m.pushAbmelden(), () => null),
         new Promise((fertig) => setTimeout(fertig, 2500)),

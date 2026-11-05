@@ -33,8 +33,8 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
 //  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
-export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false }) {
-  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
+export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false, antraege = null }) {
+  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync, antraege });   // E5 4b : les Anträge du salarié, comme « Heute »
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
   const [busy, setBusy] = useState("");      // key en cours d'upload
