@@ -2,6 +2,10 @@
 
 Tu reprends le rôle de coordinateur (trains, déploiements, base, synchronisation des 4 fenêtres) tenu jusqu'ici par la session « zen-hamilton » (session_013TyqLHuXUJpDXrya9fJyLp). Réponds court, en français, au propriétaire Wilfrid.
 
+**Ta session K2 : `session_01CJuqpoX8JHaJHyDkj4sHAG`.** Les 3 autres fenêtres (serene-cray, gate-sweep, Fable) ont reçu cet identifiant le 05.11 et t'adressent désormais leurs ÉTAT et demandes de « go ». zen-hamilton ne coordonne plus. Si une fenêtre reste injoignable depuis ton compte, passe par Wilfrid (copier-coller).
+
+Lis ce fichier en entier : sections 1–9 = état présent et suite ; section 10 = tout ce qui a été fait depuis le 04.11 (historique, décisions, retours arrière) ; section 11 = la liste complète de ce qui reste.
+
 ## 1. Les 4 fenêtres et la règle de synchronisation (consigne de Wilfrid)
 - **Toi, coordinateur** : seul à fusionner dans `audit/integration-20261104`, déployer (staging puis prod), poser les migrations et écrire en base.
 - **serene-cray** (`session_013TyqLHiDLC7VSZ36ZGgRgz`, branche `claude/serene-cray-0ys45e`) : paie, LN, Lohn, tutoriel, Verwaltung. Aucun sous-agent actif. Prochain travail : recâbler le tutoriel (`src/lib/tutorial/seiten.js`) sur les écrans livrés par Fable.
@@ -174,3 +178,51 @@ Ces quatre commits sont **testés au niveau des modules** (lohn, koordination, d
 - `App.jsx` reste à 22520 lignes. Les ancres se posent en ligne, à nombre de lignes inchangé.
 - Le stop-hook exige que les preuves en cours soient commitées et poussées à chaque arrêt.
 - Le drehbuch v3 se réécrit en JSON `indent=1`, avec vérification de l'aller-retour et écriture atomique (fichier temporaire puis `os.replace`).
+
+## 10. Tout ce qui a été fait (04.11 02:20 → 05.11 ~09:30 Berlin)
+Sources détaillées (branche `docs/business-audit-20261104`, dossier `docs/BUSINESS-AUDIT-20261104/`) : `AUDIT-STATE.md` (journal heure par heure), `DECISIONS.md` (toutes les décisions du propriétaire), `RAPPORT.md`, `ECARTS.md`, `BEFUNDE.json/.csv` (242 constats), `OFFEN.md`, `MIGRATIONS.md`, `MISE-EN-PRODUCTION.md`, `QUESTIONS-PROPRIETAIRE.md`, `PLAN-LOTS.md`, `NETTOYAGE.md`. Lots E3…E8 : `docs/BUSINESS-AUDIT-20261104-E3` … `-E8/` sur l'intégration.
+
+### 10.1 Audit métier (04.11 02:20 → 05:00)
+- 6 groupes G1–G6 (domaines D01–D20 + back-end) → **242 constats** (180 CORRIGE, 56 OUVERT, 5 DECISION, 1 VORSCHLAG au 04.11 14:30).
+- Base : `zug5` ; intégration `audit/integration-20261104` partie de zug5. Comptes de campagne (30) utilisés à la place de `JOSAN_STAGING_KONTEN`.
+- Incident sécurité : mot de passe de campagne écrit dans un journal local (jamais commité) → harnais corrigé (2ab65fef3), Wilfrid a changé le mot de passe.
+- Disque saturé deux fois → worktrees en sparse-checkout (procédure §5).
+
+### 10.2 Trains en production (staging toujours d'abord, curl vérifié)
+| train | bundle prod | intégration | contenu principal |
+|---|---|---|---|
+| 5 | index-RMSZ7Uir | d5ee9978c | 44 migrations 20261103170000→20261104100300 ; Edge admin-accounts, assistent-ki, backfill, kartenlink, konfig, notify, push-dispatch ; Q7 REVOKE 11 tables, Q14d, Q11, Q14c (LNW : staging 448 archivés, prod 50 ; retour : `audit_q14c_lnw_rueckweg('q14c-staging-1'/'q14c-prod-1')`) ; purge be_schluss staging seulement (Q12) |
+| 6 | index-Czu2skMf | e02b08f8d | serene-cray ; 100500 (IA pour les MA) en prod ; interrupteurs 171300 (blob Dokumente) et 180290 (S1) allumés staging puis prod ; rattrapage G6-003 (staging 58/20, prod 37/38 ; sauvegarde `public.audit_g6_nz_sicherung_20261104`) |
+| 7 | index-BhZfHict | ee62f61fb | barre du haut téléphone, pied nav, versionsWache |
+| 8 | index-D7sGSfqM | f0017f7f9 | lots A/A2/B/C « restes » ; migrations 20261104120000→120700 ; serene a195953c5 et 3c8d6b306 |
+| 9 | index-Bip-DGmI | 486271350 | paie LN-ABGLEICH dès 01.09.2026 (Zuschläge sur Grundlohn seul, AZK, VMA, Pausenregel, Feiertag) ; gate-sweep frischeLesung |
+| hotfix | index-C5C0Dkw0 | 56ae6a41b | `LN_BEREITS_AUSGEZAHLT_ALT = []` (rien n'a été versé) |
+| 10 | (voir 4d3489186) | 4d3489186 | lots E1 (App.jsx), E2 (modules), E3 (back-end), E4 (G6-036/G6-022), E5 (notifications), E6 (notifications suite), propositions App.jsx ; paie serene 32428d458 + e8e9106b2 + AZK d45233053 (« ok paie » 05.11 05:23 UTC) ; correctif planMerge gate-sweep ; KOPF_PREMIUM / WOCHENPLAN_PREMIUM débranchés (fichiers gardés) |
+| 11 | index-CRjdFCXi | bc4fbf0d9 | DATEV-PNr übernehmen + phase D (serene 1589369b7) ; E6-suite (af001d668) ; ancres gate-sweep Kasten / Kraftstoff / MaPlan ; migrations 050000/050100 |
+| 12 | index-BJvGRRP4 | fbb9f8995 | lot E7 serene (0a465d596) ; migration 060000 |
+| 13 | **pas en prod** | f1739fac6 | voir §2 (ancres Büro/Material, banc drift tutoriel, E8) ; staging = index-C0rKbYKK (8773a967b) |
+
+Rollback client : redéployer le commit du train précédent (ex. train 12 → bc4fbf0d9 / index-CRjdFCXi).
+Rollback S1 et blob : voir `AUDIT-STATE.md`, « 04.11 ~12:50 — TRAIN 6 ».
+
+### 10.3 Paie (fenêtre serene-cray + coordination)
+- Règle finale de Wilfrid : **tout selon UNIQUEMENT les Lohnnachweise**, dès le 01.09.2026 ; rien n'a jamais été versé depuis l'app (ni staging ni prod) ; pas d'Ausgleich ; VMA seulement pour les contrats qui l'ont dans les documents.
+- Prod ne contient aucun résultat de paie stocké : seuls les PARAMÈTRES sont à réaligner, par l'app.
+- **Phase D faite** : comparaison prod ↔ documents (3 zips de Wilfrid) → 19 écarts présentés, en attente de son « document »/« prod » par cas ; liste DATEV-PNr (48 lignes) remise. Fichiers personnels supprimés du scratchpad.
+- Ne pas clôturer septembre/octobre dans l'app avant le réalignement.
+
+### 10.4 Coordination des 4 fenêtres
+- Règle ÉTAT / « go » mise en place (§1) ; zen-hamilton a fusionné les hunks produit de gate-sweep (jamais sa branche entière) et les lots serene.
+- E4 030100 retirée du staging (fonctions prod restaurées) et interrupteurs E6 sur « aus » pendant la course de 28 jours de gate-sweep.
+- Fable (refonte front-end) : concept seulement, rien dans `src/`.
+- 05.11 ~09:30 : relais à K2 ; les 3 fenêtres ont reçu « FIN de coordination zen-hamilton » puis l'identifiant K2. gate-sweep est arrêté (son travail = §9, à faire par K2 ou à confier).
+
+## 11. Tout ce qui reste à faire (liste complète, par priorité)
+1. **Train 13** : §7 étapes 1–5 (tests E8, 070000 staging, écran, présentation E8, « go prod », prod, manifeste).
+2. **gate-sweep repris** : §9.3 points 1–7, dans l'ordre (chaîne, course 5, 32 tests, rouges ouverts, écran 28 jours sur copie reconstruite, Seiten-Abdeckung, fin de course → 030100 + E6 rallumés). Les 4 correctifs §9.1 dans un train avec leurs tests.
+3. **Wilfrid** : §3 points 1–6 (go prod, 19 écarts de paie, DATEV-PNr à coller, `dokumente:ma_direkt`, commandes sur son PC push-dispatch / admin-accounts `--verify-jwt`, validation du concept Fable).
+4. **serene-cray** : réalignement des paramètres de paie par l'app selon les réponses de Wilfrid (staging puis prod) ; recâbler le tutoriel sur les écrans Fable.
+5. **Fable** : en-tête bleu nuit + or sur chaque module, navigation allégée, Wochenplan premium, maquette v3 ; à la fin, les autres fenêtres se synchronisent à son concept (aucune fusion sans Wilfrid).
+6. **Chantiers ouverts** §4 : G6-006 (zuweisungen → schicht_zeilen, après la course), lenteurs (Diagnose 7 s, Target crashed, Lohn 2,8 s, Dispo à froid), PSA (décision Wilfrid), G6-013 (7 colonnes), données Verwaltung (Eintritt, Personalnr, dates de sortie).
+7. **Constats encore OUVERT** de l'audit : `OFFEN.md` + `BEFUNDE.json` (statut OUVERT) — vérifier ce que les trains 8–12 ont fermé avant de relancer un lot.
+8. **Point de vigilance** : parité stammdaten staging `abweichend = 120` (prod 0) à expliquer ; 4 Vollzeit sans VMA dans les documents (question de saisie).
