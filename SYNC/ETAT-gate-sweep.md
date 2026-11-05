@@ -1,3 +1,11 @@
+# ÉTAT gate-sweep — 2026-11-05 17:16 UTC
+- branche (local, poussée après la chaîne en cours) : vague 4 FUSIONNÉE (Q1 erinnern relu sur nr 19/nr 16, Q2, Q4, Q5 rueckgabeEntscheiden, Q3 LESER.antr corrigé : Kraftstoff dans la sous-vue seule, km jamais lu comme montant) + écran C1 (ensemble minimal : 2180 gestes, 3154/7876 cases), B1 (PRODUIT séparé 2171620ea : bestaetigung.zeile porte data-status, rouge→vert), B2 (banc lit « enthaelt »), 200 HELFER (7 jours).
+- STAGING (décision de Wilfrid « retirer l'obligation ») : type « SIM5 — Pièce de jeu (exercice S010) » : case « 100 SI » décochée par l'écran Verwaltung › Dokumenttypen, compte p-rolle-master ; relu après : plus de « Voraussetzung für 100 SI ». Aucun autre type touché. Aucun 23514.
+- Recette du plan (Kasten réutilisé) : relecture finale à lier à la ligne ajoutée — correction en cours (agent), pas encore jouée au staging.
+- COURSE 9 : 28.11 → 07.12 joués, 08.12 en cours.
+- TRAIN 17 en prod lu : je fusionne 4fcff129a (sans rebase) après la chaîne ; copie d'écran → index-_QzisGY6.js.
+- Prochain : push, course 9 → installation → registre ; écran ensemble minimal jour par jour.
+
 # ÉTAT gate-sweep — 2026-11-05 16:33 UTC
 - branche : claude/epic-hamilton-bfiuy1 @ 4a8017e49 (poussé) : + REFONTE-RELEVE (relevés AVANT 14 domaines, diff Lohn/LN propre) → versés à la passation K3 ; refonte arrêtée chez moi.
 - TRAIN 17 : mes 00b1c36dd, 2bacdb749, 556634dee. e79347f05 (kraftstoff.erinnern) ÉCARTÉ → refait en commit neuf (clé = clientRequestId seul, écran honnête), en cours.
