@@ -59,11 +59,16 @@
 //  l'empreinte, rend la pièce du premier (neu:false) et ne dépose RIEN. Entre
 //  deux onglets, la file du carnet rend la pièce rangée ailleurs et RETIRE notre
 //  dépôt (`dateiEntfernen`), au second clic comme à la vraie collision. Deux
-//  passes, donc — mais UNE seule pièce, UN seul octet : ce n'est pas l'archive
-//  qui double, c'est le refus qui est devenu une reconnaissance. Le commentaire
-//  du 29.09 (« Le PDF déjà déposé reste au… ») est réécrit à l'imparfait par la
-//  maison elle-même. Le test produit de référence :
-//  `src/modules/dokumentation/__tests__/archivieren-doppelklick-ohne-waise.test.js`.
+//  passes, donc — mais UNE seule pièce : ce n'est pas l'archive qui double,
+//  c'est le refus qui est devenu une reconnaissance.
+//  LE RETRAIT EST PARTI LE MÊME JOUR (décision de coordination, règle du
+//  propriétaire « aucune suppression de données sans décision ») : aucun
+//  `dateiEntfernen` sur le chemin archivieren ; entre deux onglets, l'octet
+//  du dépôt non nommé reste, et fileindexZeilenPruefen le signale. La phrase
+//  du 29.09 (« Le PDF déjà déposé reste au… ») est revenue au présent. La
+//  question du balai reste donc ouverte, comme écrit plus haut. Tests produit
+//  de référence : `src/modules/dokumentation/__tests__/archivieren-doppelklick-ohne-waise.test.js`
+//  et `src/modules/dokumentation/__tests__/archivieren-kein-dateientfernen.test.js`.
 //
 //  REMÈDE DES TROIS ROUGES (historique, avant le 05.11.2026) : le contrôle DOUBLE CLICK du joueur
 //  (`banc/pruefer.mjs`) devrait distinguer l'effet dédoublé du brouillon d'un
@@ -150,21 +155,21 @@ describe("LAUF 4 · GS-0 · D3 ⑥ le blob orphelin des deux appels en vol", () 
     expect(src).toMatch(/sendeRuf: neuerSendeRuf\(\)/);
   });
 
-  // ⑥ — HISTOIRE (avant le 05.11.2026) : la source disait au présent « Le PDF
-  // déjà déposé reste au magasin des fichiers » ; l'octet du refus était une
-  // décision écrite. RÉPARÉ par 4121a8004 : la phrase est passée à l'imparfait,
-  // et le dépôt que le registre ne nomme pas est retiré après la file.
-  it("⑥ RÉPARÉ : la décision de garder l'octet est révoquée par écrit, et le dépôt orphelin est retiré", () => {
+  // ⑥ — HISTOIRE : avant le 05.11.2026 la source disait au présent « Le PDF
+  // déjà déposé reste au magasin des fichiers ». 4121a8004 l'avait passée à
+  // l'imparfait et retirait le dépôt non nommé ; la coordination a révoqué ce
+  // retrait (aucune suppression de données sans décision du propriétaire) :
+  // la phrase est revenue au présent, et aucun retrait ne suit la file.
+  it("⑥ DÉCIDÉ : l'octet du dépôt non nommé reste au magasin, aucun dateiEntfernen sur le chemin archivieren", () => {
     const repo = readFileSync("src/modules/dokumentation/repository.js", "utf8");
-    expect(repo).not.toMatch(/Le PDF d[ée]j[àa] d[ée]pos[ée] reste au/);
-    expect(repo).toMatch(/Le PDF d[ée]j[àa] d[ée]pos[ée] restait au/);
-    expect(repo).toMatch(/il est retir[ée] depuis le 05\.11\.2026/);
-    // l'ordre : dépôt, puis file du carnet, puis retrait du dépôt non nommé
+    expect(repo).toMatch(/Le PDF d[ée]j[àa] d[ée]pos[ée] reste au/);
+    expect(repo).toMatch(/fileindexZeilenPruefen le signale/);
+    const code = repo.split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+    expect(code).not.toMatch(/dateiEntfernen/);
+    // la file du carnet suit toujours le dépôt
     const iSave = repo.indexOf("await saveFile(dateiId,");
     const iFile = repo.indexOf("const konflikt = await sSeriell(DOKUMENTATIONEN_KEY");
-    const iRetrait = repo.indexOf("await dateiEntfernen(dateiId)");
     expect(iSave).toBeGreaterThan(0);
     expect(iFile).toBeGreaterThan(iSave);
-    expect(iRetrait).toBeGreaterThan(iFile);
   });
 });
