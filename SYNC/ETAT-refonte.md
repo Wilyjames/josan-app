@@ -1,10 +1,10 @@
-# ÉTAT refonte (Fable, K3) — 2026-11-05 11:05 UTC
-- session : session_01UVC4SsEjXGWMNiNxyfzt4J (compte K3)
-- branche : claude/konzept-frontend-refonte-2026-11 @ 2869ce21
-- fait : Wochenplan gagnant v3 livré à Wilfrid (maquetten/v3/plan.html : bureau clair/sombre, Werkbank ouverte nommée, téléphone ; banc de mesure propre) ; Wortlaut W1-W17 consigné (dont W15 « toute l'application », W16 « le concept d'abord », W17 « économie d'agents ») ; six lectures Arbeitsfluss poussées (ordre des tuiles/Bereiche/sections par tâche, par Ressort).
-- en cours : campagne « toute l'application » en deux vagues parallèles (29 fichiers ≈ 136 cadres : 18 Ressorts, 68 écrans, Bereiche, Konto, Tutorial, app MA, téléphone, sombre), bâtisseurs seuls (pas de validateurs : économie), vérification par la fenêtre, envoi des images à Wilfrid au fil de l'eau.
-- prochain : rendus de la campagne → Wilfrid ; puis amendement d'ENTSCHEIDUNGEN.md et teil1-3 ; commit + push à chaque étape.
-- besoin : rien. Aucune écriture dans src/, pas de PR, pas de fusion, pas de base.
+# ÉTAT refonte (Fable, K3) — 2026-11-05 11:50 UTC
+- session : session_01UVC4SsEjXGWMNiNxyfzt4J (K3) · branche : claude/konzept-frontend-refonte-2026-11 @ 2869ce21 (rien de nouveau poussé : Wilfrid a refusé un commit intermédiaire ; je ne pousse que sur son « pousse »)
+- fait : la campagne « toute l'application » est construite — 30 fichiers de maquette v3 (18 Ressorts, Bereiche, téléphone, sombre, MA-App, Konto, Lage spéciale W18) dans `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/v3/` (non committés) ; Wochenplan gagnant `plan.html` (Werkbank « Planungsassistent » ouverte) ; barre latérale = celle de l'app actuelle (W21) ; teinte de scène A par défaut, variantes B/C montrées à Wilfrid (W20/W22) ; banc de mesure étendu (collisions, textes serrés, coupés, contraste, cibles 44 px).
+- en cours : second passage du banc après correction en bloc dans le kit (or clair pour les petits textes sur la teinte A, « J » du téléphone ancré dans la scène, faux positifs du banc retirés) ; envoi à Wilfrid des groupes restants au fur et à mesure.
+- prochain : sa lettre de teinte (A/B/C) → appliquer partout ; ses retours sur les rendus ; puis amendement d'ENTSCHEIDUNGEN.md et teil1–3 ; commit + push sur son « pousse ».
+- besoin : rien du coordinateur.
+- interdits tenus : rien dans `src/`, pas de PR, pas de fusion, pas de déploiement, aucune écriture en base.
 
 ## Écrans livrés
-Aucun écran de code (maquette seulement). serene-cray continue sans m'attendre.
+Aucun écran de code (maquette HTML autonome seulement). serene-cray continue sans m'attendre ; le recâblage du tutoriel attend la validation de Wilfrid (W19 : le Tutorial n'est pas un menu, il se fait sur la page).
