@@ -130,7 +130,11 @@ function maDes(eingabe, ctx) {
   const sitz = (ctx.akteur && ctx.akteur.maId) || null;
   return sitz ? maVon(sitz) : null;
 }
-const datumDes = (eingabe, ctx) => (eingabe && eingabe.datum) || ctx.tag;
+// 05.11.2026 : un geste de Durchführung/Kontrolle nomme le jour de SA Schicht
+// sous `schichtDatum` (le geste se joue le 03.12 sur une Schicht du 26.11).
+// Sans lui, le jour joué désignait une autre Schicht, dans un mois ouvert, et
+// « CLOSED MONTH » rendait « ok » sur une écriture qui n'était pas la sienne.
+const datumDes = (eingabe, ctx) => (eingabe && (eingabe.datum || eingabe.schichtDatum)) || ctx.tag;
 
 // ------------------------------------------------------------
 //  DEUX CAUSES QUE JE CONFONDAIS SOUS « MONDE » (14.10.2026, classes I et M)
