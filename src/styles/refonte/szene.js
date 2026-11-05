@@ -22,10 +22,10 @@
 //  ⑥ telephone : les onglets defilent sur une ligne, rien ne deborde.
 // La largeur de bord a bord suit le padding de .content (styles.js : 10/14/26/30/36/44 px,
 // haut 10/16/22 px) : deux jetons locaux --sz-x / --sz-o, redits aux memes paliers.
-// Jetons seuls (--navy, --nacht-*, --akzent-tinte, --fs-*) : aucune couleur en dur,
+// Couleurs : les valeurs EXACTES du canvas, posees une fois en jetons locaux --rf-* (comme side.js), puis --fs-* :
 // aucun !important, ni sticky/fixed, ni z-index, ni transform.
 
-const G = (p) => `color-mix(in srgb,var(--nacht-gold) ${p}%,transparent)`;
+const G = (p) => `color-mix(in srgb,var(--rf-gold) ${p}%,transparent)`;
 const E = (p) => `color-mix(in srgb,var(--nacht-elfenbein) ${p}%,transparent)`;
 
 // Les scenes : la bande d une Zentrale (pleine) et la tete d un module.
@@ -54,7 +54,9 @@ export const REFONTE_SZENE_CSS = `
 @media (max-width:560px){.shell .content{--sz-x:10px;--sz-o:10px}}
 
 /* ① le bandeau : bleu nuit, de bord a bord, sans carte */
-${ZB},${ZK},${MK},${MB}{box-sizing:border-box;margin-left:calc(-1 * var(--sz-x));margin-right:calc(-1 * var(--sz-x));width:auto;max-width:none;border-radius:0;border:0;background:var(--navy);color:var(--nacht-elfenbein);box-shadow:none}
+/* les valeurs EXACTES de Szene.dc.html (canvas v32 valide par Wilfrid le 05.11.2026), memes jetons que la barre laterale */
+${ZB},${ZK},${MK},${MB}{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-hover:#2B3A57;--rf-nacht-linie:#2F3C57;--rf-gold:#C9A44C;--rf-nacht-text:#C9D1DC;--rf-creme:#EDE6D3;--rf-zahl-an:#F2E6C8;--rf-weiss:#FFFFFF;
+ box-sizing:border-box;margin-left:calc(-1 * var(--sz-x));margin-right:calc(-1 * var(--sz-x));width:auto;max-width:none;border-radius:0;border:0;background:var(--rf-nacht);color:var(--rf-weiss);box-shadow:none}
 ${ZB},${MK}{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:20px 32px 18px}
 ${MK}{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px 20px}
 ${MK}:has(+.mod-bereiche){padding-bottom:16px}
@@ -62,36 +64,36 @@ ${ZB}::before,${MK}::before{content:"";display:block;position:absolute;right:-12
 ${ZB}::after,${MK}::after{content:none;display:none}
 ${ZB}>*,${MK}>*{position:relative}
 ${OBEN}{margin-top:calc(-1 * var(--sz-o))}
-${ZB},${ZK},${MK}:not(:has(+.mod-bereiche)),${MB}{border-bottom:1px solid ${G(16)}}
+${ZB},${ZK},${MK}:not(:has(+.mod-bereiche)),${MB}{border-bottom:0}
 
 /* ② la pastille du sigle */
 ${ZB} .zentrale-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-width:0}
-${ZB} .zentrale-ic{width:56px;height:56px;flex:0 0 56px;box-sizing:border-box;border-radius:16px;display:grid;place-items:center;color:var(--nacht-gold);background:transparent;border:1.5px solid var(--nacht-gold);box-shadow:none}
+${ZB} .zentrale-ic{width:56px;height:56px;flex:0 0 56px;box-sizing:border-box;border-radius:16px;display:grid;place-items:center;color:var(--rf-gold);background:transparent;border:1.5px solid var(--rf-gold);box-shadow:none}
 ${ZB} .zentrale-ic svg{width:24px;height:24px}
 ${ZB} .zentrale-ic[data-kurz]>*{display:none}
 ${ZB} .zentrale-ic[data-kurz]::before{content:attr(data-kurz);font-size:var(--fs-xl);font-weight:700;letter-spacing:.02em;line-height:1}
-${MK} .mod-kopf-kurz{width:56px;height:56px;flex:0 0 56px;box-sizing:border-box;border-radius:16px;display:grid;place-items:center;color:var(--nacht-gold);border:1.5px solid var(--nacht-gold)}
+${MK} .mod-kopf-kurz{width:56px;height:56px;flex:0 0 56px;box-sizing:border-box;border-radius:16px;display:grid;place-items:center;color:var(--rf-gold);border:1.5px solid var(--rf-gold)}
 ${MK} .mod-kopf-kurz::before{content:attr(data-kurz);font-size:var(--fs-xl);font-weight:700;letter-spacing:.02em;line-height:1}
 
 /* ③ surtitre, titre, sous-titre */
 ${ZB} .zentrale-text,${MK} .mod-kopf-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 320px}
-${ZB} .zentrale-ueber,${MK} .mod-kopf-ueber{display:block;margin:0;font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nacht-gold);line-height:1.3}
+${ZB} .zentrale-ueber,${MK} .mod-kopf-ueber{display:block;margin:0;font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rf-gold);line-height:1.3}
 ${ZB} .zentrale-ueber::before,${MK} .mod-kopf-ueber::before{content:none;display:none}
-${ZB} .zentrale-titel,${MK} .mod-kopf-titel{margin:0;font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--nacht-elfenbein);text-shadow:none;overflow-wrap:break-word}
-${ZB} .zentrale-satz,${MK} .mod-kopf-satz{margin:0;font-size:var(--fs-md);line-height:1.45;color:var(--nacht-dunst);max-width:72ch}
+${ZB} .zentrale-titel,${MK} .mod-kopf-titel{margin:0;font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--rf-weiss);text-shadow:none;overflow-wrap:break-word}
+${ZB} .zentrale-satz,${MK} .mod-kopf-satz{margin:0;font-size:var(--fs-md);line-height:1.45;color:var(--rf-nacht-text);max-width:72ch}
 
 /* les chiffres cles a droite (la Kennzahl que le module a deja calculee) et les gestes */
 ${MK} .mod-kopf-rechts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:16px 22px;margin-left:auto;width:auto}
-${MK} .mod-kopf-ring{width:auto;height:auto;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;text-align:right}
-${MK} .mod-kopf-ring b{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--nacht-elfenbein);text-shadow:none;font-variant-numeric:tabular-nums lining-nums}
-${MK} .mod-kopf-ring span{margin:0;max-width:none;font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--nacht-gold);line-height:1.2;white-space:nowrap}
+${MK} .mod-kopf-ring{width:auto;height:auto;min-width:0;padding:0 0 0 22px;border:0;border-left:1px solid var(--rf-nacht-linie);border-radius:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;text-align:right}
+${MK} .mod-kopf-ring b{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--rf-weiss);text-shadow:none;font-variant-numeric:tabular-nums lining-nums}
+${MK} .mod-kopf-ring span{margin:0;max-width:none;font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--rf-gold);line-height:1.2;white-space:nowrap}
 ${MK} .mod-kopf-aktionen{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 ${MK} .mod-kopf-aktionen>button{min-height:36px;height:auto;padding:6px 14px;border-radius:10px;font-size:var(--fs-md);font-weight:650;line-height:1.2;box-shadow:none;width:auto}
-${MK} .mod-kopf-aktionen>button:first-child{background:var(--nacht-gold);border:1px solid var(--nacht-gold);color:var(--akzent-tinte)}
+${MK} .mod-kopf-aktionen>button:first-child{background:var(--rf-gold);border:1px solid var(--rf-gold);color:var(--rf-nacht)}
 ${MK} .mod-kopf-aktionen>button:first-child:hover{background:var(--nacht-creme);border-color:var(--nacht-creme)}
 ${MK} .mod-kopf-aktionen>button:not(:first-child){background:transparent;border:1px solid ${E(22)};color:var(--nacht-creme)}
 ${MK} .mod-kopf-aktionen>button:not(:first-child):hover{background:${E(7)};border-color:${G(60)}}
-${MK} .mod-kopf-aktionen>button:focus-visible{outline:2px solid var(--nacht-creme);outline-offset:2px}
+${MK} .mod-kopf-aktionen>button:focus-visible{outline:2px solid var(--rf-creme);outline-offset:2px}
 
 /* ④ les onglets des modules (Zentrale) et des Bereiche (sous la tete du module) */
 ${ZB} .zentrale-glieder,${MB}{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;padding-top:0;border-top:0;overflow:visible}
@@ -99,49 +101,49 @@ ${ZB} .zentrale-glieder{margin:0}
 ${MB}{position:relative;margin-top:calc(-1 * var(--sz-luecke,14px));padding:0 32px 18px}
 .shell .content .ln-mgmt>.mod-kopf+.mod-bereiche{--sz-luecke:12px}
 ${ZB} .zentrale-glied,${BE} .mod-bereich{position:relative;display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0;min-height:46px;height:auto;box-sizing:border-box;padding:6px 12px;border-radius:12px;font:inherit;text-align:left;line-height:1.2;cursor:pointer;overflow:hidden;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
-${ZB} .zentrale-glied,${MB} .mod-bereich{background:${E(7)};border:1px solid ${E(12)};color:var(--nacht-creme);box-shadow:none}
-${ZB} .zentrale-glied::before,${BE} .mod-bereich::before{content:"";display:block;position:static;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--nacht-gold);opacity:1;transition:none}
+${ZB} .zentrale-glied,${MB} .mod-bereich{background:var(--rf-nacht-hoch);border:1px solid var(--rf-nacht-linie);color:var(--rf-creme);box-shadow:none}
+${ZB} .zentrale-glied::before,${BE} .mod-bereich::before{content:"";display:block;position:static;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--rf-gold);opacity:1;transition:none}
 ${ZB} .zentrale-glied-ic,${BE} .mod-bereich-ic{display:none}
 ${ZB} .zentrale-glied-text,${BE} .mod-bereich-text{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
 ${ZB} .zentrale-glied-t,${BE} .mod-bereich .ln-card-t{margin:0;padding:0;font-size:var(--fs-md);font-weight:600;letter-spacing:0;line-height:1.25;color:inherit;overflow-wrap:break-word}
 ${ZB} .zentrale-glied-u,${BE} .mod-bereich-unter{${SR}}
 ${BE} .mod-bereich-zahl{position:static;flex:none;margin:0 0 0 auto;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;border:0;box-shadow:none;top:auto;right:auto}
-${MB} .mod-bereich-zahl{background:${E(12)};color:var(--nacht-creme)}
-${ZB} .zentrale-glied:hover,${MB} .mod-bereich:hover{background:${E(11)};border-color:${G(45)};color:var(--nacht-elfenbein);box-shadow:none}
-${ZB} .zentrale-glied:focus-visible,${MB} .mod-bereich:focus-visible{outline:2px solid var(--nacht-creme);outline-offset:2px}
+${MB} .mod-bereich-zahl{background:var(--rf-nacht-linie);color:var(--rf-creme)}
+${ZB} .zentrale-glied:hover,${MB} .mod-bereich:hover{background:var(--rf-nacht-hover);border-color:var(--rf-nacht-linie);color:var(--rf-weiss);box-shadow:none}
+${ZB} .zentrale-glied:focus-visible,${MB} .mod-bereich:focus-visible{outline:2px solid var(--rf-creme);outline-offset:2px}
 /* l onglet actif : l or */
-${ZB} .zentrale-glied.an,${MB} .mod-bereich.an{background:var(--nacht-gold);border-color:var(--nacht-gold);color:var(--akzent-tinte);box-shadow:none}
-${ZB} .zentrale-glied.an::before,${BE} .mod-bereich.an::before{background:var(--akzent-tinte)}
-${ZB} .zentrale-glied.an .zentrale-glied-t,${MB} .mod-bereich.an .ln-card-t{color:var(--akzent-tinte)}
-${MB} .mod-bereich.an .mod-bereich-zahl{background:var(--navy);color:var(--nacht-creme)}
+${ZB} .zentrale-glied.an,${MB} .mod-bereich.an{background:var(--rf-gold);border-color:var(--rf-gold);color:var(--rf-nacht);box-shadow:none}
+${ZB} .zentrale-glied.an::before,${BE} .mod-bereich.an::before{background:var(--rf-nacht)}
+${ZB} .zentrale-glied.an .zentrale-glied-t,${MB} .mod-bereich.an .ln-card-t{color:var(--rf-nacht)}
+${MB} .mod-bereich.an .mod-bereich-zahl{background:var(--rf-nacht);color:var(--rf-zahl-an)}
 
 /* les Bereiche hors de la scene (s il en reste) : les memes onglets, sur papier */
 ${BE}:not(.mod-kopf+.mod-bereiche){display:flex;flex-wrap:wrap;gap:8px}
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich{background:var(--flaeche);border:1px solid var(--linie);color:var(--tinte);box-shadow:none}
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich .ln-card-t{color:var(--tinte)}
-${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich-zahl{background:var(--akzent);color:var(--akzent-tinte)}
-${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an{background:var(--nacht-gold);border-color:var(--nacht-gold);color:var(--akzent-tinte)}
-${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .ln-card-t{color:var(--akzent-tinte)}
+${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich-zahl{background:var(--akzent);color:var(--rf-nacht)}
+${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an{background:var(--rf-gold);border-color:var(--rf-gold);color:var(--rf-nacht)}
+${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .ln-card-t{color:var(--rf-nacht)}
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .mod-bereich-zahl{background:var(--navy);color:var(--nacht-creme)}
 
 /* ⑤ la Ressort-Leiste (Zentrale compacte) */
 ${ZK}{display:flex;flex-direction:row;align-items:center;gap:2px;min-height:56px;padding:0 var(--sz-x);overflow:hidden}
 ${ZK}::before,${ZK}::after{content:none;display:none}
-${ZK}>.zentrale-kopf{display:flex;align-items:center;flex:none;gap:0;height:34px;margin-right:4px;padding:0 12px 0 4px;border-right:1px solid ${E(12)}}
+${ZK}>.zentrale-kopf{display:flex;align-items:center;flex:none;gap:0;height:34px;margin-right:4px;padding:0 12px 0 4px;border-right:1px solid var(--rf-nacht-linie)}
 ${ZK} .zentrale-ic,${ZK} .zentrale-ueber,${ZK} .zentrale-satz{display:none}
 ${ZK} .zentrale-text{display:block;min-width:0}
-${ZK} .zentrale-titel{margin:0;font-size:var(--fs-md);font-weight:650;letter-spacing:0;line-height:1.2;color:var(--nacht-gold);white-space:nowrap;text-shadow:none}
+${ZK} .zentrale-titel{margin:0;font-size:var(--fs-md);font-weight:650;letter-spacing:0;line-height:1.2;color:var(--rf-gold);white-space:nowrap;text-shadow:none}
 ${ZK} .zentrale-glieder{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;min-width:0;flex:1 1 auto;margin:0;padding:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 ${ZK} .zentrale-glieder::-webkit-scrollbar{display:none}
-${ZK} .zentrale-glied{display:inline-flex;flex-direction:row;flex:none;align-items:center;gap:6px;min-height:34px;height:34px;padding:0 10px;border-radius:999px;border:0;background:transparent;color:var(--nacht-creme);box-shadow:none;white-space:nowrap;cursor:pointer}
+${ZK} .zentrale-glied{display:inline-flex;flex-direction:row;flex:none;align-items:center;gap:6px;min-height:34px;height:34px;padding:0 10px;border-radius:999px;border:0;background:transparent;color:var(--rf-creme);box-shadow:none;white-space:nowrap;cursor:pointer}
 ${ZK} .zentrale-glied::before{content:none;display:none}
 ${ZK} .zentrale-glied-ic{display:none}
 ${ZK} .zentrale-glied-t{margin:0;font-size:var(--fs-sm);font-weight:600;color:inherit;white-space:nowrap}
 ${ZK} .zentrale-glied-u{${SR}}
-${ZK} .zentrale-glied:hover{background:${E(8)};border:0;color:var(--nacht-elfenbein);box-shadow:none}
-${ZK} .zentrale-glied:focus-visible{outline:2px solid var(--nacht-creme);outline-offset:-2px}
-${ZK} .zentrale-glied.an{background:var(--nacht-gold);color:var(--akzent-tinte);border:0;box-shadow:none}
-${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--akzent-tinte)}
+${ZK} .zentrale-glied:hover{background:var(--rf-nacht-hoch);border:0;color:var(--rf-weiss);box-shadow:none}
+${ZK} .zentrale-glied:focus-visible{outline:2px solid var(--rf-creme);outline-offset:-2px}
+${ZK} .zentrale-glied.an{background:var(--rf-gold);color:var(--rf-nacht);border:0;box-shadow:none}
+${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 /* la Leiste ouvre l ecran : elle se colle, et la scene qui suit garde son air */
 .shell .content>.zentrale[data-kompakt]:first-child{margin-bottom:var(--sz-o)}
 

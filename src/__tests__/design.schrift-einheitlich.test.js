@@ -129,7 +129,9 @@ const DRUCK = ["legacy/App.jsx", "components/QrCode.jsx", "lib/files.js",
   "lib/export/pdf.js", "modules/lohn/nachweisPdf.js"];
 // Les seules tailles brutes tolérées à l'écran : le hors-échelle
 // délibéré (logo de démarrage, chiffres héros, icônes d'état vide).
-const EINZELSTUECKE = new Set([38, 42, 44, 56, 72]);
+// 05.11.2026 · Wilfrid (refonte, canvas v32 validé) : le titre de l'en-tête et le fil d'Ariane
+// se font aux px EXACTS de la planche Kopf.dc.html — 18 px le titre, 14 px le fil.
+const EINZELSTUECKE = new Set([14, 18, 38, 42, 44, 56, 72]);
 
 describe("les tailles de texte suivent une échelle", () => {
   it("l'échelle a des paliers strictement croissants", () => {
