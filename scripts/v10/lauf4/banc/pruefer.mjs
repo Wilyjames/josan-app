@@ -282,6 +282,39 @@ function abweichung(z1, z2, { mitMeldungen = true } = {}) {
 //     faute.
 // ------------------------------------------------------------
 /** Le motif que `ohneWirkung` rend, ou null quand le geste a bien ecrit. */
+// 05.11.2026 — D3/D5 SE MESURE : « UN SECOND CLIC EST UNE SECONDE SORTIE
+//  RÉELLE, QUI DOIT SA LIGNE ». Le contrôle se déclarait injouable sur ces
+//  codes ; or l'affirmation se compte. La ligne est celle que la fiche
+//  déclare (`audit.aktion`) ; l'appel principal en écrit n. Deux appels
+//  (en vol pour DOUBLE CLICK, l'un après l'autre pour IDEMPOTENCE, avec la
+//  MÊME soumission `k.built`) doivent aboutir tous deux et en écrire 2n. Une
+//  sortie sans sa ligne, ou une seconde sortie refusée, contredit le code.
+async function zweiteSortie(k, s, name) {
+  if (k.haupt.ergebnis !== "ok") return r(name, NS, s.text, "le geste est refusé : il n'y a pas de sortie à doubler");
+  const aktion = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+  if (!aktion) return r(name, NS, s.text, `code ${s.code} : la fiche ne déclare pas la ligne (audit.aktion) que chaque sortie doit, rien à compter`);
+  const zaehlen = (vor, nach) => neueJournalEintraege(vor, nach).filter((e) => e.aktion === aktion).length;
+  const einmal = zaehlen(k.vor, k.nach);
+  if (!einmal) return r(name, NS, s.text, `code ${s.code} : l'appel principal n'écrit pas sa ligne « ${aktion} » (c'est AUDIT qui le juge), rien à compter`);
+  await zustandSetzen(k.vor);
+  const hs = await alsSitzung(k.akteur, async () => {
+    const v = await vorlaufSpielen(k.built);
+    if (v) return [v, v];
+    const b = () => ({ ...k.built, args: kopieDerArgumente(k.built.args) });
+    const both = name === "DOUBLE CLICK"
+      ? await Promise.all([rufenRoh(k.tor, b(), { ohneVorlauf: true }), rufenRoh(k.tor, b(), { ohneVorlauf: true })])
+      : [await rufenRoh(k.tor, b(), { ohneVorlauf: true }), await rufenRoh(k.tor, b(), { ohneVorlauf: true })];
+    await ruhe();
+    return both;
+  });
+  const nach = await zustandNehmen();
+  await zustandSetzen(k.nach);
+  const zwei = zaehlen(k.vor, nach);
+  const mesure = { erste: hs[0].ergebnis, zweite: hs[1].ergebnis, motif: hs[1].motif || hs[0].motif, aktion, einmal, zweimal: zwei };
+  if (hs.some((h) => h.ergebnis !== "ok")) return r(name, FAIL, s.text, `code ${s.code} : la seconde sortie est refusée (${mesure.motif})`, mesure);
+  if (zwei !== 2 * einmal) return r(name, FAIL, s.text, `code ${s.code} : deux sorties, ${zwei} ligne(s) « ${aktion} » au lieu de ${2 * einmal}`, mesure);
+  return r(name, PASS, s.text, `code ${s.code} : deux sorties réelles, chacune sa ligne « ${aktion} » (${zwei})`, mesure);
+}
 function ohneWirkung(k) {
   if (k.haupt.ergebnis !== "ok") return null;
   const ab = abweichung(k.vor, k.nach, { mitMeldungen: false });
@@ -531,6 +564,8 @@ export const PRUEFER = {
     //  déclarait injouable sur l'état même qu'il cherchait à poser. On relit
     //  le verrou par la question de la maison (`istGeschlossen`) : clos, on
     //  joue ; pas clos, le refus reste un injouable nommé.
+    //  (Lot A, même remède, mesuré : 29 cellules — dokumentation, statistik, azk —
+    //  le 06.12 et après ; une seule implantation est gardée.)
     const dejaZu = zu.abschluss.ergebnis !== "ok"
       && await alsSitzung(m, () => abschlussRepository.istGeschlossen(monat)).catch(() => false) === true;
     if (dejaZu) zu.abschluss = { ...zu.abschluss, ergebnis: "ok", schon: true };
@@ -568,6 +603,11 @@ export const PRUEFER = {
     await zustandSetzen(k.vor);
     const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
     if (s.code === "M2") {
+      // 05.11.2026 — l'acte d'une porte de téléchargement est sa ligne
+      // déclarée au journal (voir AUDIT) : parue après la clôture, M2 est vu.
+      const aktM2 = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+      if (h.ergebnis === "ok" && passageOhneSchrift(ab.keys) && aktM2 && neueJournalEintraege(geschlossen, nach).some((x) => x.aktion === aktM2))
+        return r("CLOSED MONTH", PASS, s.text, `M2 : l'acte (sa ligne « ${aktM2} » au journal) passe encore après la clôture de ${monat}`, { ...mesure, aktion: aktM2 });
       if (h.ergebnis === "ok") return passageOhneSchrift(ab.keys)
         ? r("CLOSED MONTH", NS, s.text, `M2 : ${passageOhneSchrift(ab.keys)}`, mesure)
         : r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure);
@@ -676,6 +716,11 @@ export const PRUEFER = {
             : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${k.haupt.motif}) : G0 n'est ni confirmé ni démenti`);
         const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
         const leer = passageOhneSchrift(abH.keys);
+        // 05.11.2026 — l'acte d'une porte de téléchargement est sa ligne
+        // déclarée au journal (voir AUDIT) : parue sans motif, G0 est vu.
+        const akt = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+        if (leer && akt && neueJournalEintraege(k.vor, k.nach).some((x) => x.aktion === akt))
+          return r("MISSING REASON", PASS, s.text, `G0 : l'acte du geste (sa ligne « ${akt} » au journal), sans motif, est passé`, { geschrieben: abH.keys, aktion: akt });
         return leer
           ? r("MISSING REASON", NS, s.text, `G0 : ${leer}`, { geschrieben: abH.keys })
           : r("MISSING REASON", PASS, s.text, "G0 : l'écriture du geste, sans motif, est passée", { geschrieben: abH.keys });
@@ -783,7 +828,7 @@ export const PRUEFER = {
 
   async "DOUBLE CLICK"(k) {
     const s = standVon(k, "DOUBLE CLICK");
-    if (["D3", "D5"].includes(s.code)) return r("DOUBLE CLICK", NS, s.text, `code ${s.code} : un second clic est une seconde sortie réelle, qui doit sa ligne`);
+    if (["D3", "D5"].includes(s.code)) return zweiteSortie(k, s, "DOUBLE CLICK");
     if (k.haupt.ergebnis !== "ok") return r("DOUBLE CLICK", NS, s.text, "le geste est refusé : il n'y a pas d'écriture à doubler");
     // 05.11.2026 — LA RÉFÉRENCE EST REJOUÉE, AVEC LE MÊME HASARD. On comparait
     //  le double appel à `k.nach`, l'état laissé par l'appel PRINCIPAL : une
@@ -827,7 +872,7 @@ export const PRUEFER = {
     // 05.11.2026 — une porte qui VERSIONNE par dessein (D3/D5 au DOUBLE CLICK) :
     // un rejeu est une seconde sortie réelle, pas un doublon.
     const dcI = standVon(k, "DOUBLE CLICK");
-    if (["D3", "D5"].includes(dcI.code)) return r("IDEMPOTENCE", NS, s.text, `code ${dcI.code} (DOUBLE CLICK) : la porte versionne par dessein, un rejeu est une seconde sortie réelle`);
+    if (["D3", "D5"].includes(dcI.code)) return zweiteSortie(k, { ...s, code: dcI.code }, "IDEMPOTENCE");
     await zustandSetzen(k.nach);
     // ------------------------------------------------------------
     //  18.10.2026 · train 4 — LE REJEU EST LE MÊME APPEL, PAS UN APPEL REFAIT.
@@ -881,9 +926,16 @@ export const PRUEFER = {
     if (s.code) return r("AUDIT", NS, s.text, `code ${s.code} : la porte n'écrit pas elle-même au journal`);
     const refuse = refusAbgelehnt(k);
     if (refuse) return r("AUDIT", NS, s.text, refuse);
-    const rien = ohneWirkung(k);
-    if (rien) return r("AUDIT", NS, s.text, rien);
+    // 05.11.2026 — UN ACTE SANS ÉCRITURE D'ÉTAT PEUT ÊTRE UN ACTE TRACÉ. Les
+    //  portes de téléchargement (archivMitBelegen, postfachArchiv : un ZIP rendu
+    //  à l'écran) n'écrivent rien dans l'état, mais leur acte EST le
+    //  téléchargement, et la fiche déclare sa ligne (`audit.aktion`). Quand
+    //  cette ligne même paraît au journal, il y a un acte à juger : on le juge
+    //  (au nom de qui, avec quel motif). Sans elle, rien ne change.
     const neu = neueJournalEintraege(k.vor, k.nach);
+    const auditAktion = ((FAKTEN[k.torName] || {}).audit || {}).aktion;
+    const rien = ohneWirkung(k) && !(auditAktion && neu.some((e) => e.aktion === auditAktion)) ? ohneWirkung(k) : null;
+    if (rien) return r("AUDIT", NS, s.text, rien);
     const mesure = { eintraege: neu.map((e) => ({ domaene: e.domaene, aktion: e.aktion, akteur: e.akteur, rolle: e.rolle, grund: e.grund || null })) };
     if (k.erwartet === "refus") {
       const spur = neu.filter((e) => e.aktion === "zugriff_verweigert");
