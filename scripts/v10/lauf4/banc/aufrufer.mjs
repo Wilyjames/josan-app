@@ -1473,9 +1473,23 @@ async function durchfuehrung(eingabe, ctx) {
 }
 
 async function bueroEintrag(eingabe, ctx) {
-  const ma = maDes(eingabe, ctx);
+  // 05.11.2026 — LA PHRASE « <id de la ligne Büro de m01 du 26.11, rendue par
+  //  eintragen> » NOMME l'homme et le jour : on les y lit (les Rückweg de
+  //  monatPruefen et pruefen la portent sans maId ni datum). Une phrase qui
+  //  ne les nomme pas laisse la voie d'avant.
+  // L'id déjà résolu (beschreibungenAufloesen a choisi la ligne dans la liste
+  //  de la porte) désigne la ligne elle-même : on la prend telle quelle.
+  if (eingabe && eingabe.id && !/^</.test(String(eingabe.id).trim())) {
+    const direkt = (await bueroRepository.liste()).find((x) => x.id === eingabe.id);
+    if (direkt) return { e: direkt, ma: maVon(direkt.maId) || { id: direkt.maId }, datum: direkt.datum };
+  }
+  const satz = typeof (eingabe && eingabe.id) === "string" && /^</.test(eingabe.id.trim()) ? eingabe.id : "";
+  const ausSatz = satz.match(/\b(m\d{2})\b/i);
+  const tagSatz = satz.match(/\bdu (\d{1,2})\.(\d{1,2})\b/);
+  const ma = maDes(eingabe, ctx) || (ausSatz ? personVon(ausSatz[1].toLowerCase()) : null);
   if (!ma) return maFehltMotif(eingabe, ctx, "Büro");
-  const datum = datumDes(eingabe, ctx);
+  const datum = (eingabe && (eingabe.datum || eingabe.schichtDatum)) || (tagSatz
+    ? `${String(ctx.tag).slice(0, 4)}-${tagSatz[2].padStart(2, "0")}-${tagSatz[1].padStart(2, "0")}` : datumDes(eingabe, ctx));
   const e = (await bueroRepository.liste()).find((x) => x.maId === ma.id && x.datum === datum
     && (!eingabe.von || x.von === eingabe.von));
   return e ? { e, ma, datum } : { monde: `aucune entrée Büro de ${ma.name} le ${datum}` };
@@ -1897,15 +1911,15 @@ export const AUFRUFER = {
   },
   "bueroRepository.pruefen": async (eingabe, ctx) => {
     const r = await bueroEintrag(eingabe, ctx);
-    return r.monde ? r : { args: [r.e.id, ctx.akteur.name], objekt: { id: r.e.id } };
+    return !r.e ? r : { args: [r.e.id, ctx.akteur.name], objekt: { id: r.e.id } };
   },
   "bueroRepository.pruefungAufheben": async (eingabe, ctx) => {
     const r = await bueroEintrag(eingabe, ctx);
-    return r.monde ? r : { args: [r.e.id, eingabe.grund, ctx.akteur.name, ctx.akteur.drole], objekt: { id: r.e.id } };
+    return !r.e ? r : { args: [r.e.id, eingabe.grund, ctx.akteur.name, ctx.akteur.drole], objekt: { id: r.e.id } };
   },
   "bueroRepository.loeschen": async (eingabe, ctx) => {
     const r = await bueroEintrag(eingabe, ctx);
-    return r.monde ? r : { args: [r.e.id, ctx.akteur.name, eingabe.grund, ctx.akteur.drole], objekt: { id: r.e.id } };
+    return !r.e ? r : { args: [r.e.id, ctx.akteur.name, eingabe.grund, ctx.akteur.drole], objekt: { id: r.e.id } };
   },
   "sonstigeAntraegeRepository.antragLoeschen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
