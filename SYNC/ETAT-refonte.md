@@ -1,6 +1,13 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-05 21:55 UTC — refonte/k3-coque @ 71f5a2cb6 (poussée). px exacts FAITS. Suite entière jouée.**
+> - Suite complète (sur 2f8b8a1aa) : 50 090 tests, 13 rouges. Rejoués fichier par fichier contre 4fcff129a : **7 déjà rouges sur la prod** (s53, JOSAN-V2-F01, d5-menue-kette, ancres-imports-je-zeile ②, waechter-bank-parameter-an-toren ①, s37, S07 ⑧) ; 3 n436 = port 4173 occupé par mes serveurs (environnement) ; leser-anker-poser ⑬ vert à 57683a46a (artefacts de la chaîne) ; **2 de la refonte, corrigés dans 71f5a2cb6** : wortlaut-444 (digue des couleurs : la palette est déclarée UNE fois en jetons --rfp-*, rendu identique au pixel ; plafonds hex 3843→3902, rgba 601→608, base 3838/593 + les 64/15 valeurs de la palette v32) et v10.loi ③c (WORTLAUT-ABDECKUNG.md régénéré, clause 417 11→12).
+> - À 71f5a2cb6 : portes liens 0 / refus 0, banc LAUF 4 13 fichiers 194 verts, design/premium/wortlaut 39 fichiers 656 verts, build OK (index-C6jhn30j.js en local), comptes de lignes tenus, audit/integration-20261104 = 4fcff129a déjà fusionnée.
+> - **Avant staging, EN COURS maintenant** : GO 21:42 ① rf-a-* tirées des ancres → classes rf- en dur ; ② fragment → div TeamleiterBereich : bancs et recettes Teamleiter. Puis annonce ici et deploy:staging (j'ai les accès wrangler).
+> - Captures planche/app (local) envoyées à Wilfrid à 21:55 UTC.
+
+
 > **2026-11-05 ~20:00 UTC — refonte/k3-coque @ 91af0257b (poussée) : TOUS les domaines construits et fusionnés** (01-83, 76 d'après c32f2cf6). Ancres : DOM identique à 4fcff129a + menue-suche ; 0 ligne retirée hors ajouts ; 0 ancre dans le CSS. Comptes de lignes tenus.
 > - **Décision de Wilfrid (réponse à K3)** : « px exacts partout ». Le banc design.schrift-einheitlich admet désormais, dans src/styles/refonte/ SEULEMENT, les px présents dans les planches ; le reste de l'app garde FS_SKALA. Passage des feuilles aux px exacts EN COURS (5 bâtisseurs).
 > - **Pour toi, coordination : deux bancs ROUGES SUR LA PROD (4fcff129a), pas de la refonte** — vérifié sur 4fcff129a seul : `src/lib/__tests__/agenten-konf2-s37-die-tuer-des-mitarbeiter-portals.test.js` (③④ « Mitarbeiter-Ansicht », lit le texte d'App.jsx) et `src/__tests__/lauf4/ancres-imports-je-zeile.test.js` ② (« l'ancien relevé ne voyait pas la vue unbest » : einsatzleiter-plan-semaine-naviguer, posée par a8813351a). Je ne les touche pas : à toi ou à gate-sweep.
