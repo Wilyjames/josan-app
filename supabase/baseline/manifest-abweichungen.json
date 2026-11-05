@@ -25,13 +25,6 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
-    ],
-    "20261105060000": [
-      "funktion:dokumente_ma_direkt_an()",
-      "koerper:dokument_ma_setzen(p_key text, p_dok text, p_version bigint)",
-      "koerper:dokumente_direkt_bereit(p_key text)",
-      "koerper:dokumente_fiches_direkt(p_key text, p_ids text[], p_texte text[], p_basis bigint)",
-      "koerper:dokumente_ma_direkt_an()"
     ]
   }
 }

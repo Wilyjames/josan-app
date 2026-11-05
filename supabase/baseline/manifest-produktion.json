@@ -571,7 +571,8 @@
   "20261105040400",
   "20261105040500",
   "20261105050000",
-  "20261105050100"
+  "20261105050100",
+  "20261105060000"
  ],
  "schema": {
   "constraint": {
@@ -2146,6 +2147,7 @@
    "dokumente_kopf_zeile_zug()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "dokumente_kopf_zeilen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)": "f definer=false config=search_path=public, pg_temp exec=service_role public=false",
+   "dokumente_ma_direkt_an()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "dokumente_ma_eingeschraenkt()": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "dokumente_ma_kaesten(p_demo boolean)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "dokumente_ma_koepfe_lesen()": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
@@ -4089,7 +4091,7 @@
    "dokument_kette_lesen(p_wurzel text, p_demo boolean)": "a813fd1684502d5417691ce3772033ac",
    "dokument_kopf_aus(p_dok jsonb)": "4004f3cc002ce6fd3f2767164b49c48b",
    "dokument_lesen(p_id text, p_demo boolean)": "2e6282e5f5a05d9bda4c34492ac08667",
-   "dokument_ma_setzen(p_key text, p_dok text, p_version bigint)": "571304f344999e0810b28873d7c3bd01",
+   "dokument_ma_setzen(p_key text, p_dok text, p_version bigint)": "7ed04c1ffbe494c9f7db60d4b7775501",
    "dokument_medizinisch_oeffnen(p_dokument_id uuid)": "977f99ad99f99f6f03ac0dcb22ad9068",
    "dokument_offene_pflicht(p_dok jsonb)": "69b6329d9c1eb172e25d289b414b6678",
    "dokument_setzen(p_key text, p_dok text, p_version bigint)": "e81f2f81394219368430f59e0fa99e3e",
@@ -4107,9 +4109,9 @@
    "dokumente_blob_paritaet()": "d69bb081524f9e66849414dd377c5e59",
    "dokumente_blob_zusammensetzen(p_key text)": "946823b47ca11cd49738bdcfd23427ee",
    "dokumente_direkt_aktiv(p_key text, p_version bigint)": "ea05cdcc00080507330648cca0f8edc1",
-   "dokumente_direkt_bereit(p_key text)": "6aeb202d70b2199fec9f2ef8bac1ff02",
+   "dokumente_direkt_bereit(p_key text)": "66ba411a076649299aff46aa43b0b408",
    "dokumente_entfernen(p_key text, p_ids text[], p_version bigint, p_grund text)": "6a89d80cc95cafa86fae0d8a36845897",
-   "dokumente_fiches_direkt(p_key text, p_ids text[], p_texte text[], p_basis bigint)": "3bda39aa1892b7841c65353cca889703",
+   "dokumente_fiches_direkt(p_key text, p_ids text[], p_texte text[], p_basis bigint)": "6d4b823aaf3856ade0ed0c59219a43f7",
    "dokumente_fiches_folgen(p_key text, p_ids text[], p_texte text[], p_alt text[], p_version bigint, p_am timestamp with time zone)": "889988e9d544b08d76d28e7ba05472c7",
    "dokumente_form_fiche(p_form jsonb, p_teil text, p_id text, p_alt jsonb, p_neu jsonb)": "4e77617f3bb0257d239ff696691a6975",
    "dokumente_ketten_aus_zeilen(p_wurzeln text[], p_version bigint, p_am timestamp with time zone, p_laenge bigint)": "0f3f476c06fe7ab66c85f92a515f6414",
@@ -4131,6 +4133,7 @@
    "dokumente_kopf_zeile_zug()": "5078907287c6f61d76c6b2f490cfa300",
    "dokumente_kopf_zeilen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)": "bcd092c650cb51010bceb8312ce618ff",
    "dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)": "4d69f0b6a3722cb0318c774ef95a2fd3",
+   "dokumente_ma_direkt_an()": "cfa0286cea60c37cc06ad7d3b1340259",
    "dokumente_ma_eingeschraenkt()": "1aa99d11cb2d0e7e46983687dd193f4a",
    "dokumente_ma_kaesten(p_demo boolean)": "74cffe1de71e5f9f2629fa39cc977535",
    "dokumente_ma_koepfe_lesen()": "7a9b805f78768261e758ed0e429aef32",
@@ -11048,5 +11051,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-05T07:34:25.005Z"
+ "gelesen_am": "2026-11-05T07:49:48.450Z"
 }
