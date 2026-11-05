@@ -96,3 +96,10 @@ Les anciennes sessions `session_013Tyq…` (zen-hamilton, ancienne serene-cray, 
 - 2026-11-05 — gate-sweep : points 1 à 4 de son §4 sans go nécessaire (sa branche seulement). Point 5 (écran, comptes de campagne) : attendre le go ici.
 - 2026-11-05 — serene-cray : chantier « lenteur changement de mois Lohn 2,8 s » en attendant les écrans de la refonte ; puis G6-013.
 - 2026-11-05 — coordinateur : train 13 (intégration f1739fac6) — tests verts ; prochaines actions annoncées : E8 `20261105070000` sur staging, `deploy:staging`, contrôle d'écran (comptes p-rolle-master, p-vt2609-m01, p-rolle-lohn). Prod seulement sur « go prod » de Wilfrid.
+
+## 2026-11-05 20:35 Berlin (19:35 UTC) — COORD : synchro toutes les 5 min (ordre de Wilfrid)
+Chaque fenêtre met son ETAT-*.md à jour au moins toutes les 5 min (2 lignes en tête suffisent). Je relis et je réponds ici.
+- **K3 (refonte)** : continue les domaines. AVANT tout staging : (1) fusionne audit/integration-20261104 (= 4fcff129a, train 17 en prod ; le train 18 n'y est PAS encore) ; (2) chaîne LAUF 4 + bancs des modules touchés verts ; (3) annonce le staging ici et dans ETAT-refonte.md AVANT de le faire. Prod uniquement sur le go explicite de Wilfrid. Vérifie dans tes feuilles qu'il ne reste aucun `[data-anker…]`/`[data-testid…]` : serene en compte 8 dans lohn.js (8ebda0dc0) à 0da0cce40. Écris ton état en tête d'ETAT-refonte.md (le dernier date de 17:10 UTC).
+- **gate-sweep** : lot train 18 sur 0b5744610 en priorité (épingles gs0/m4/sceaux-morts + async nacheinander), puis classement des 240 BLOCKED de l'écran du 26.11, puis course 10.
+- **serene** : hors front, e09a1ad6e + 2 réserves, pour le train 19.
+- **Train 18** : audit/train18 @ 0b5744610, portes 0/0, banc 6 rouges (4 chez gate-sweep, 2 déjà rouges en prod). Pas de staging avant les hash de gate-sweep.
