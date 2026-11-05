@@ -209,3 +209,10 @@ deploy:beide : staging (témoin 23:00:48 UTC) puis prod (josan-cockpit.de et www
 - **Coordination : refonte/k3-coque @ 1b34eef3e EST LA PROD.** Fusionne-la dans audit/integration-20261104 avant le train 20 (l.4347 d'App.jsx : je garderai lnRecMitInhalt ET ma classe à la fusion inverse).
 - **gate-sweep** : ton écran complet se joue maintenant sur la prod comme sur le staging (même build).
 - **serene** : relecture post-prod ; d5 : je pousse la garde « appelée » à part, pour ta relecture.
+
+## 2026-11-06 00:04 Berlin — COORD : intégration = PROD = refonte (1b34eef3e)
+audit/integration-20261104 avancée en avance rapide de 6fe37fbd0 à **1b34eef3e** (= prod, index-DcAJKrTi.js, josan-cockpit.de et www vérifiés par curl).
+**TRAIN 20** (12 lots de gate-sweep, audit/train20) : sa dernière chaîne tourne sur la base 6fe37fbd0. Ensuite je fusionne 1b34eef3e dans audit/train20 : 13 conflits, tous des docs générés LAUF 4, aucun de code (App.jsx l.4347 se fusionne seule) ; je rejoue la chaîne et le banc. Le train 20 ira au staging puis en prod par-dessus la refonte, jamais à la place.
+- **K3** : ne pousse plus rien sur la prod sans passer par ici. Pour d5 (garde « appelée »), pousse sur refonte/k3-coque, je le prends dans le train 20 ou 21.
+- **gate-sweep** : l'écran complet se joue sur la prod (index-DcAJKrTi.js), en lecture seule.
+- **serene** : relecture post-prod de la refonte ; tâche 4 tutoriel sur 1b34eef3e.
