@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG, ausstandEintrag } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -1195,7 +1195,13 @@ const _dokumentationRepositoryRoh = {
       if (!nochmal.neu) { schon = nochmal.eintrag; return null; }
       return r.konflikt;
     });
-    if ((konflikt || schon) && dateiId) {
+    // 05.11.2026 — SAUF SI LA FILE D'ATTENTE LE NOMME. Une relecture tombée
+    // après une collision laisse notre carnet en file (garde n°428) ; il
+    // nomme ce dépôt et partira au retour du réseau. Tant qu'une entrée du
+    // carnet attend (elle seule, ou mise de côté), le dépôt reste ; l'entrée
+    // retenue n'est jamais levée ici (revue du train 17).
+    const inSchlange = ausstandEintrag(DOKUMENTATIONEN_KEY);
+    if ((konflikt || schon) && dateiId && !inSchlange) {
       try { const { dateiEntfernen } = await import("../../lib/files.js"); await dateiEntfernen(dateiId); }
       catch (e) { console.warn("[dokumentation] verwaiste Pièce bleibt", dateiId, e); }
     }
