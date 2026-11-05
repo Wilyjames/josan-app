@@ -1,3 +1,34 @@
+# ÉTAT gate-sweep — 2026-11-05 22:10 UTC
+- TRAIN 19 POUSSÉ (8da506a72) : 9cc0e8beb, a974e757e, 5f9e69be8, 8da506a72 (jeton App.jsx rendu). Train 20 : dcf4c5f8d (fuhrpark motif du retrait) en report et relecture.
+- ÉCRAN : boucle de correction (archive du Verlauf en vrai DOM, alias admin-accounts), puis rejeu du 26.11 (prod figée) et un jour en lecture seule sur le staging du train 18.
+- ITEM 6 (ancres introuvables) : classement P/A/R/X en cours.
+- VAGUE 6 W1–W4 rendus (relecture : tiennent), W5–W8 en intégration dans wt-gs.
+
+## vague 6 — questions pour Wilfrid (relevées par les lots, aucune touchée)
+Droits / verrous
+1. Lohn peut-il faire abrechnungSetzen sur une Schicht close ? (korrekturPruefen le refuse ; 4 cellules, 12-03)
+2. Vertrag beenden le 12-12 sur un bail du 01.11 : « Monat 2026-11 ist geschlossen ». Le verrou de mois doit-il céder ?
+Gestes sans retour (keinInverse / R0 ?)
+3. dokumentTypEndgueltigLoeschen ; RÜCKWEG de medizinischOeffnen ; R2 de Wörterbuch annehmen ; varianteVerwerfen ; R2 de dokumentAnfordern ; RÜCKWEG de aufgabeErinnerungenZuruecknehmen ; tauschZurueckziehen ; tauschUmsetzen R2 ; fuhrpark.zuordnen R2 ; wochenbildVormerken R2 ; lohnabzugVorschlagen R2 ; dispoNachrichten.zuruecknehmen.
+4. fehlschlagAufheben RÜCKWEG : re-verbuchen ajoute une ligne au suivi QR (3 → 4). Défaut d'app ou keinInverse ?
+5. Rückweg d'une suppression (fahrzeugDokumentLoeschen, berichtLoeschen, zielLoeschen) : « même contenu, autre id » vaut-il état remis ?
+Registre
+6. Portes de constat à marquer « nicht schreibend » (journal ou réponse = preuve) : tuevAbweisen, standardTypenSicherstellen, urlaubJahrUebernehmen sans report, aktualitaetPruefen, verlaufRepository.richtigstellen ?
+7. rueckRepository.validieren accepte sans motif, le registre attend MISSING REASON. Lequel fait foi ? Et validieren n'accepte que st offen ; kandidatEntfernen ×2 recrée une ligne.
+8. La marque de lecture (gelesen_am) compte-t-elle comme état pour letzteLesemarkierungZuruecknehmen ×2 ?
+9. Fiches contredites par la source : R2 erklaerungAbgeben/korrekturMelden/schliessen, R0 wiedereroeffnen, R2 wirksamkeitPruefen/stellungnahmeAntworten. Corriger les fiches ?
+Comportements à trancher (défaut ou voulu)
+10. kraftstoffRepository.freigabeKorrigieren n'a pas de version lue : une session périmée écrase sans rien dire. Faut-il une basis/CAS ?
+11. zuordnungPeriodeSpeichern et wirkungErfassen (11.12) : deux appels en vol ou un rejeu ajoutent une période ou une ligne « Korrektur ». Clé d'envoi à ajouter ?
+12. abwesenheit.zurueckziehen écrit son motif dans le grund de l'Antrag (« Urlaubsantrag » écrasé). Champ séparé ?
+13. dossierRepository.aufschieben, 2 onglets : le 2e est refusé, mais son report reste dans la Koordination. Doit-il disparaître ?
+14. befund.aufgabeVerknuepfen : après collision, une Aufgabe reste orpheline. Faut-il un clientRequestId « befund:<id> » ?
+Monde / cahiers
+15. KA-VT 2603 à M04 le 11-30 clôt la période de M11, alors que woche3 (10.12) attend « M11 laufend ». Quel cahier fait foi ?
+16. v3 06.12 corrige le Bürotag de M01 au 30.11, qui n'existe pas (seul le 26.11 existe). Corriger la date, ou créer la ligne ?
+Instrument
+17. Portes de cloche jouées sur le backend DEMO, sans Verlauf (~22 cellules) : les mesurer sur kv ?
+
 # ÉTAT gate-sweep — 2026-11-05 21:45 UTC
 - TRAIN 18 POUSSÉ : claude/epic-hamilton-bfiuy1 @ e52e15b3e. Ordre de cherry-pick : fc00ae762, feee665bf, 378054533, 273240716, 6de8efaad, e52e15b3e (merge-tree propre sur df662f08e). a64f12fc4 RETIRÉ (il rougit 3 épingles gs0 sur le train). r363.6 ② : reprendre fa8c92f50.
 - TRAIN 19 : 6244bed39, e0a0911d3, 612aa70d6 (coquille LN ignorée par 7 lecteurs, relecture : tient). Jeton App.jsx (lecteurs LN, carte de Schicht : bouton de dépôt) en cours : tests de rendu, relecture, comparaison K3.
