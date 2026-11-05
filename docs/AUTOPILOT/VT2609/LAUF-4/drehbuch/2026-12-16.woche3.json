@@ -1713,8 +1713,8 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
-     "schirm": "glocke",
-     "anker": "glocke",
+     "schirm": "lage",
+     "anker": "schale-glocke",
      "wert": "nachweis_erzeugt"
     },
     {

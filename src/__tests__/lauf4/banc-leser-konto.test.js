@@ -20,6 +20,6 @@ describe("banc · leser · le bon homme", () => {
     const d = JSON.parse(readFileSync(new URL("../../../docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json", import.meta.url), "utf8"));
     const g = d.gesten.find((x) => x.id === "2026-12-16|lohn|stundenzettel-november|M14#woche3");
     expect(g.eingabe.mitarbeiterId).toBe("m14");
-    expect(g.lesen.find((l) => l.schirm === "glocke")).toMatchObject({ konto: "p-vt2609-m14", wert: "nachweis_erzeugt" });
+    expect(g.lesen.find((l) => l.profil === "mitarbeiter")).toMatchObject({ konto: "p-vt2609-m14", wert: "nachweis_erzeugt" });
   });
 });
