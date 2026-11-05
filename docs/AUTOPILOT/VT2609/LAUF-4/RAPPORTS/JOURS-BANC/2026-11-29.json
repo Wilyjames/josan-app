@@ -10,8 +10,8 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 395,
-    "ausgeschlossen": 222,
+    "spielbar": 455,
+    "ausgeschlossen": 162,
     "fehlerhaft": 203,
     "ursachen": {
       "aucune recette": 157,
@@ -23,19 +23,19 @@
   },
   "gespielt": 705,
   "summe": {
-    "PASS": 454,
-    "FAIL": 111,
+    "PASS": 453,
+    "FAIL": 112,
     "NICHT_SPIELBAR": 116,
     "MONDE": 18,
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 67,
-    "gesten_ms": 69008,
-    "gesamt_ms": 69075
+    "aufbau_ms": 58,
+    "gesten_ms": 82666,
+    "gesamt_ms": 82725
   },
   "klassen": {
-    "FAIL": 111,
+    "FAIL": 112,
     "NICHT_SPIELBAR": 116,
     "MONDE": 18,
     "FEHLER": 6
@@ -945,6 +945,13 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
+      "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.rueckgabe#kontrolle",
+      "tor": "dokumentAblage.rueckgabe",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-svkjtip : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; state:dokumente[0].rueckgabe.dateiId : \"<id>\" → \"dokr-svkjtip\")"
+    },
+    {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versenden#kontrolle",
       "tor": "dokumentAblage.versenden",
       "verdict": "FAIL",
@@ -1834,9 +1841,9 @@
     "A": 110,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 2,
     "I": 6,
     "M": 18,
-    "OFFEN": 685
+    "OFFEN": 684
   }
 }
