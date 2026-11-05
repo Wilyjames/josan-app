@@ -1,0 +1,18 @@
+{
+  "familie": "rz-ma-anwesenheit",
+  "schirm": "ma/plan",
+  "braucht": [
+    "status",
+    "baustelleName",
+    "uhrzeit"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"ma-anwesenheit-${eingabe.status}\"][data-baustelle=\"${eingabe.baustelleName}\"][data-uhrzeit=\"${eingabe.uhrzeit}\"]"
+    },
+    {
+      "warte": "[data-anker=\"ma-anwesenheit-${eingabe.status}\"][data-baustelle=\"${eingabe.baustelleName}\"][data-uhrzeit=\"${eingabe.uhrzeit}\"].on"
+    }
+  ],
+  "anmerkung": "05.11.2026 · gate-sweep. Le statut de trajet du Mitarbeiter (anwesenheit.fahrtStatusMelden, écrit par `mutiereAnwesen`) se pose dans l'onglet PLAN du Mitarbeiter (MaPlan, App.jsx ~20937-20959, `anw-btns`), sur la carte de la Schicht du jour (`isToday`), et nulle part dans « Heute ». Le bouton porte depuis le 13.10 (K16, ae438d1d9) l'ancre `ma-anwesenheit-<statut>` (« unterwegs », « vorort », « feierabend » : l'énumération du code) et l'id de la Schicht en `data-schicht` — un id interne que le geste ne connaît pas. Le 05.11, la même ligne reçoit `data-baustelle` et `data-uhrzeit` (le chantier et l'heure que la carte AFFICHE, App.jsx ~20901) : le geste les porte (« 2026-11-26 B05 06:00-18:00 »), et le bouton se vise sans ambiguïté même quand l'homme a deux Schichten le même jour. Le second pas LIT que le bouton est passé à l'état choisi (classe `on`, posée par `a.st===s`) : un clic sans écriture ne se dit pas vert."
+}
