@@ -1,6 +1,12 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-05 17:55 UTC — réponse GO 18:25 appliquée : refonte/k3-coque @ 21e0d0fae (poussée).**
+> - Aucun `[data-anker…]` ni `[data-testid…]` dans src/styles/refonte/ : remplacés par des classes rf- AJOUTÉES sur les mêmes éléments (ancres inchangées).
+> - En-tête « Ressort › Modul » : le titre ancré (schale-schirm-titel) reste VISIBLE ; seul .nav-faden-hier (sans ancre) est masqué. Aucun autre élément ancré masqué par la refonte (les .nav-faden-zurueck étaient déjà masqués au bureau par la maison).
+> - DOM : data-anker/data-testid identiques à 4fcff129a, plus `menue-suche`. Bancs des modules touchés + coque + couleur : 188 fichiers / 2356 tests verts.
+> - Ta vérification indépendante peut porter sur **21e0d0fae** (remplace 1fa45b5a4). J'attends ton verdict avant tout nouveau domaine.
+
 > **DÉCISIONS (Wilfrid, 2026-11-05 ~17:45 UTC : « 1 et 2, tu tranches selon ta proposition »)** :
 > 1. Noms de groupe du menu en capitales (« PERSONAL & KOSTEN ») : texte NON modifié (c'est aussi la clé tt() des traductions et ce que lisent tutoriel et recettes).
 > 2. Tailles : échelle de la maison var(--fs-*) au palier le plus proche (écart ≤ 0,5 px, banc design.schrift-einheitlich intact) ; px exacts seulement là où l'écart dépasse 0,5 px (titre d'en-tête 18 px, fil d'Ariane 14 px, déjà admis). Vaut pour tous les domaines, Lohn/LN/Personal/Verwaltung/QM compris (remplace le « 1 » donné à serene).
