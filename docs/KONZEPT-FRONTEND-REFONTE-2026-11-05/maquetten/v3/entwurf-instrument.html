@@ -10,7 +10,8 @@
    ENTWURF « INSTRUMENT » — der Wochenplan als Präzisionsinstrument.
    Nur Jetons (var(--…) / color-mix auf Jetons), nur Inter, nur Deutsch. Raster 4 px.
    ============================================================ */
-.frame{--sp-bau:228px;--rail:64px;--spalten:var(--sp-bau) repeat(7,minmax(0,1fr))}
+.frame{--sp-bau:224px;--rail:64px;--spalten:var(--sp-bau) repeat(7,minmax(0,1fr))}
+.frame h1{margin:0}
 .frame.bureau{display:grid;grid-template-columns:280px minmax(0,1fr)}
 .frame button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--jf);transition:background var(--tr-fix),color var(--tr-fix),border-color var(--tr-fix),opacity var(--tr-fix),box-shadow var(--tr-fix)}
 .frame button:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
@@ -28,7 +29,7 @@
 .l-suche .ic{width:15px;height:15px}
 .l-kbd{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:.04em;padding:1px 5px;border-radius:5px;border:1px solid color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-dunst)}
 .l-braue{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold);margin:12px 0 4px 10px;line-height:18px}
-.l-eintrag{width:100%;justify-content:flex-start;gap:10px;height:28px;padding:0 8px 0 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--nacht-creme);position:relative;text-align:left;white-space:nowrap}
+.frame .l-eintrag{width:100%;justify-content:flex-start;gap:10px;height:28px;padding:0 8px 0 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--nacht-creme);position:relative;text-align:left;white-space:nowrap}
 .l-eintrag .ic{width:16px;height:16px;color:var(--nacht-dunst)}
 .l-eintrag:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent)}
 .l-eintrag.offen{background:color-mix(in srgb,var(--nacht-gold) 12%,transparent);color:var(--nacht-gold)}
@@ -43,7 +44,7 @@
 .l-werkzeuge button:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 8%,transparent);color:var(--nacht-elfenbein)}
 .l-werkzeuge .ic{width:16px;height:16px}
 .l-zoom{font-size:12px;font-weight:600;color:var(--nacht-creme);min-width:46px;text-align:center}
-.l-standard{width:100%;height:32px;padding:0 10px;border-radius:8px;justify-content:space-between;font-size:13px;color:var(--nacht-creme)}
+.frame .l-standard{width:100%;height:32px;padding:0 10px;border-radius:8px;justify-content:space-between;font-size:13px;color:var(--nacht-creme)}
 .l-standard .ic{width:15px;height:15px;color:var(--nacht-dunst)}
 .l-konto{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 4px;border-top:1px solid color-mix(in srgb,var(--nacht-elfenbein) 10%,transparent);margin-top:4px}
 .l-konto button{height:26px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:500;color:var(--nacht-dunst)}
@@ -61,7 +62,7 @@
 .k-periode span{padding:0 10px;font-size:12.5px;font-weight:600;color:var(--tinte);border-left:1px solid var(--linie);border-right:1px solid var(--linie);height:100%;display:flex;align-items:center;white-space:nowrap}
 .k-rechts{margin-left:auto;display:flex;align-items:center;gap:10px}
 .k-avatare{display:flex;align-items:center;padding-left:6px;margin-right:4px}
-.k-avatar{width:26px;height:26px;border-radius:50%;background:var(--flaeche-tief);border:2px solid var(--flaeche);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:var(--tx-body);margin-left:-6px;position:relative}
+.k-avatar{width:28px;height:28px;border-radius:50%;background:var(--flaeche-tief);border:2px solid var(--flaeche);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;letter-spacing:-.01em;color:var(--tx-body);margin-left:-6px;position:relative}
 .k-avatar::after{content:"";position:absolute;right:-2px;bottom:-2px;width:7px;height:7px;border-radius:50%;background:var(--st-ok);border:1.5px solid var(--flaeche)}
 .k-zahl{font-size:12px;font-weight:500;color:var(--tx-muted);margin-left:8px}
 .k-knopf{width:36px;height:36px;border-radius:10px;color:var(--tx-body);position:relative}
@@ -89,7 +90,7 @@
 .s-zahl span{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--nacht-gold);line-height:12px;white-space:nowrap}
 .s-linie{height:1px;background:color-mix(in srgb,var(--nacht-gold) 22%,transparent);margin:12px 0}
 .s-kacheln{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.s-kachel{min-height:80px;border-radius:14px;border:1px solid color-mix(in srgb,var(--nacht-gold) 18%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 5%,transparent);padding:9px 10px 8px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:7px;text-align:left;color:var(--nacht-elfenbein)}
+.frame .s-kachel{min-height:80px;border-radius:14px;border:1px solid color-mix(in srgb,var(--nacht-gold) 18%,transparent);background:color-mix(in srgb,var(--nacht-elfenbein) 5%,transparent);padding:9px 10px 8px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:7px;text-align:left;color:var(--nacht-elfenbein)}
 .s-kachel:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 9%,transparent);border-color:color-mix(in srgb,var(--nacht-gold) 40%,transparent)}
 .s-kachel-oben{display:flex;align-items:center;justify-content:space-between;height:26px}
 .s-kachel-ik{width:26px;height:26px;border-radius:8px;border:1px solid color-mix(in srgb,var(--nacht-gold) 32%,transparent);display:flex;align-items:center;justify-content:center;color:var(--nacht-gold)}
@@ -104,12 +105,12 @@
 /* ---------- das Werk : Plan-Karte + Werkbank-Schiene ---------- */
 .werk{display:flex;gap:8px;margin-top:12px;align-items:flex-start}
 .plan{flex:1;min-width:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;box-shadow:var(--sh-2);overflow:hidden}
-.wz{display:flex;align-items:center;gap:2px;height:40px;padding:0 10px 0 8px;border-bottom:1px solid var(--linie)}
-.wz-gold{height:28px;padding:0 12px 0 9px;border-radius:9px;background:var(--akzent);color:var(--akzent-tinte);font-size:12px;font-weight:600;gap:5px;box-shadow:var(--sh-1);margin-right:6px}
+.wz{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 8px;border-bottom:1px solid var(--linie)}
+.wz-gold{height:28px;padding:0 12px 0 9px;border-radius:9px;background:var(--akzent);color:var(--akzent-tinte);font-size:12px;font-weight:600;gap:5px;box-shadow:var(--sh-1)}
 .wz-gold .ic{width:14px;height:14px;stroke-width:2.1}
-.wz-text{height:28px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:500;color:var(--tx-body);white-space:nowrap}
+.wz-text{height:28px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:500;color:var(--tx-body);white-space:nowrap}
 .wz-text:hover{background:var(--flaeche-tief);color:var(--tinte)}
-.wz-trenn{width:1px;height:16px;background:var(--linie-stark);margin:0 5px}
+.wz-trenn{width:1px;height:16px;background:var(--linie-stark);margin:0 4px}
 .iz{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-bottom:1px solid var(--linie);background:var(--flaeche)}
 .iz-suche{width:200px;height:26px;border-radius:8px;border:1px solid var(--linie-stark);background:var(--flaeche);display:flex;align-items:center;gap:6px;padding:0 8px;font-size:12px;color:var(--tx-muted);white-space:nowrap}
 .iz-suche .ic{width:14px;height:14px}
@@ -133,9 +134,10 @@
 @supports (grid-template-columns:subgrid){.tage,.zeile{grid-template-columns:subgrid}}
 .tage{height:46px;background:var(--flaeche);border-bottom:1px solid var(--linie-stark);position:sticky;top:0;z-index:3}
 .t-ecke{padding:7px 8px 0 12px;border-right:1px solid var(--linie-stark);display:flex;flex-direction:column;gap:5px}
-.t-ecke b{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);line-height:14px;display:flex;justify-content:space-between}
-.t-ecke b i{font-style:normal;letter-spacing:0;text-transform:none;color:var(--tinte)}
-.t-ecke span{font-size:9.5px;color:var(--tx-muted);line-height:12px;white-space:nowrap}
+.t-ecke > b{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);line-height:14px;display:flex;justify-content:space-between}
+.t-ecke > b i{font-style:normal;letter-spacing:0;text-transform:none;color:var(--tinte)}
+.t-ecke > span{font-size:9.5px;color:var(--tx-muted);line-height:12px;white-space:nowrap}
+.t-ecke > span em{font-style:normal;font-weight:600;color:var(--st-gefahr)}
 .t-tag{padding:6px 10px 0;border-right:1px solid var(--linie-weich);position:relative}
 .t-tag:last-child{border-right:0}
 .t-datum{display:flex;align-items:baseline;gap:5px;height:18px}
@@ -167,11 +169,10 @@
 .z-stand.warn .punkt{background:var(--st-warn)} .z-stand.warn b{color:var(--st-warn)}
 .z-stand.ok .punkt{background:var(--st-ok)} .z-stand.ok b{color:var(--st-ok)}
 .z-stand.neutral .punkt{background:var(--st-neutral)} .z-stand.neutral b{color:var(--tx-muted)}
-.z-tun{display:flex;align-items:center;gap:6px;margin-top:5px;height:18px}
-.z-tun button{height:18px;font-size:11px;font-weight:500;color:var(--tx-body);padding:0 3px;border-radius:4px;white-space:nowrap}
+.z-tun{display:flex;align-items:center;gap:8px;margin-top:5px;height:18px}
+.z-tun button{height:18px;font-size:10.5px;font-weight:500;color:var(--tx-body);padding:0 3px;margin:0 -3px;border-radius:4px;white-space:nowrap}
 .z-tun button:hover{color:var(--tinte);background:var(--flaeche)}
 .z-tun button.plus{font-weight:600;color:var(--tinte)}
-.z-tun .z-strich{width:1px;height:10px;background:var(--linie-stark)}
 .z-rail{display:flex;flex-direction:column;justify-content:space-between;width:20px;flex:none;padding:1px 0;opacity:.55;transition:opacity var(--tr)}
 .zeile:hover .z-rail,.zeile.hover .z-rail{opacity:1}
 .z-rail button{width:20px;height:14px;color:var(--tx-body);border-radius:4px}
@@ -185,7 +186,7 @@
 .zeile:hover .z-leer,.zeile.hover .z-leer{opacity:.6}
 
 /* der Kasten : Kopf · Team · Fuß, Zustandsleiste 3 px */
-.kasten{background:var(--flaeche);border:1px solid var(--linie-stark);border-left:3px solid var(--st-neutral);border-radius:9px;box-shadow:var(--sh-1);padding:5px 6px 5px 6px;display:flex;flex-direction:column;gap:3px;color:var(--tinte)}
+.kasten{background:var(--flaeche);border:1px solid var(--linie-stark);border-left:3px solid var(--st-neutral);border-radius:9px;box-shadow:var(--sh-1);padding:5px 5px 5px 6px;display:flex;flex-direction:column;gap:3px;color:var(--tinte)}
 .kasten.gefahr{border-left-color:var(--st-gefahr)} .kasten.warn{border-left-color:var(--st-warn)} .kasten.ok{border-left-color:var(--st-ok)} .kasten.storno{border-left-color:var(--st-neutral)}
 .k-kopf{display:flex;align-items:center;gap:4px;height:16px}
 .k-spur{width:15px;height:15px;border-radius:5px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1}
@@ -197,7 +198,7 @@
 .k-team{display:flex;flex-direction:column;gap:2px}
 .k-person{display:flex;flex-direction:column}
 .k-rolle{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted);line-height:10px}
-.k-name{font-size:12px;font-weight:500;letter-spacing:-.01em;line-height:14px;color:var(--tinte)}
+.k-name{font-size:12px;font-weight:500;letter-spacing:-.015em;line-height:14px;color:var(--tinte)}
 .k-name.offen{color:var(--st-gefahr);font-weight:600}
 .k-fuss{display:flex;align-items:center;gap:5px;height:14px;margin-top:1px}
 .k-kf{display:flex;gap:4px}
@@ -212,7 +213,7 @@
 .r-kopf{height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-bottom:1px solid var(--linie)}
 .r-kopf b{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted);line-height:11px}
 .r-kopf span{font-size:12px;font-weight:600;color:var(--tinte);line-height:14px}
-.r-zelle{width:100%;height:40px;flex-direction:column;gap:2px;color:var(--tx-body);border-bottom:1px solid var(--linie-weich);position:relative;border-radius:0}
+.r-zelle{width:100%;height:38px;flex-direction:column;gap:2px;color:var(--tx-body);border-bottom:1px solid var(--linie-weich);position:relative;border-radius:0}
 .r-zelle:last-child{border-bottom:0}
 .r-zelle:hover{background:var(--flaeche-tief);color:var(--tinte)}
 .r-zelle .ic{width:16px;height:16px}
@@ -303,7 +304,7 @@
 .tg-kopf .t-datum b{font-size:14px}
 .tg-kopf .t-leiste{margin-top:3px}
 .tg-zeile{border-bottom:1px solid var(--linie);background:var(--grund)}
-.tg-bau{position:sticky;left:0;z-index:2;background:var(--flaeche);border-right:1px solid var(--linie-stark);padding:8px 6px 8px 10px;text-align:left;flex-direction:column;gap:2px;align-items:flex-start;justify-content:flex-start;border-radius:0;min-height:44px}
+.frame .tg-bau{position:sticky;left:0;z-index:2;background:var(--flaeche);border-right:1px solid var(--linie-stark);padding:8px 6px 8px 10px;text-align:left;flex-direction:column;gap:2px;align-items:flex-start;justify-content:flex-start;border-radius:0;min-height:44px}
 .tg-name{font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:14px;color:var(--tinte)}
 .tg-anr{font-size:10px;color:var(--tx-muted);line-height:12px;font-variant-numeric:tabular-nums}
 .tg-stand{font-size:10px;font-weight:600;display:inline-flex;align-items:center;gap:4px;line-height:12px;margin-top:2px}
@@ -317,7 +318,7 @@
 .tg-tag{padding:4px 2px;border-right:1px solid var(--linie-weich);min-width:0}
 .tg-tag.heute{background:color-mix(in srgb,var(--akzent) 8%,transparent)}
 .frame.telefon .k-name{font-size:11.5px}
-.ta{margin:10px 12px 0;width:calc(100% - 24px);height:48px;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);justify-content:flex-start;gap:10px;padding:0 12px;font-size:12.5px;color:var(--tx-body);text-align:left;box-shadow:var(--sh-1)}
+.frame .ta{margin:10px 12px 0;width:calc(100% - 24px);height:48px;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);justify-content:flex-start;gap:10px;padding:0 12px;font-size:12.5px;color:var(--tx-body);text-align:left;box-shadow:var(--sh-1)}
 .ta b{color:var(--tinte);font-weight:600;white-space:nowrap}
 .ta .ic{width:18px;height:18px;color:var(--akzent-tx)}
 .ta .k-badge{position:static;margin-left:auto}
@@ -329,7 +330,8 @@
 .daumen .an .ic{color:var(--akzent)}
 .daumen .k-badge{top:0;right:auto;left:50%;margin-left:4px}
 .j-schweb{position:absolute;right:14px;bottom:90px;width:48px;height:48px;border-radius:50%;background:var(--flaeche);border:1.5px solid var(--akzent);color:var(--akzent-tx);font-size:16px;font-weight:700;box-shadow:var(--sh-2);z-index:6}
-.j-schweb .k-badge{top:-4px;right:-4px}
+.j-schweb .k-badge{top:-2px;right:-2px}
+.frame .l-suche,.frame .iz-suche{justify-content:flex-start}
 </style>
 </head>
 <body>
