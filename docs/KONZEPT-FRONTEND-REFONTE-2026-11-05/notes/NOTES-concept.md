@@ -1,0 +1,57 @@
+# Carnet de travail — concept de refonte du front (session 05.11.2026)
+
+## Cadre
+- Branche de l'app ACTUELLE : origin/audit/integration-20261104 (train 11, 3028c797), checkout local `app-aktuell`. serene-cray (desktop Wilfrid) = même contenu -1 commit. main = ancien track prod (02.11).
+- Session précédente (Fable, archivée 06:41) : concept « éclatant » = nouvelle identité (Geist, gris froid, 3 directions A/B/C) → REJETÉ (« archive-toi, ça ne vaut pas la peine »). Son artefact : https://claude.ai/artifact/JAfsEu2cAFTnkn2FzGBKt6 ; sa branche claude/refonte-frontend-2026 (lot 1 CSS breiteFein, 75 lignes).
+- Brief de Wilfrid (à moi) : refonte PROFONDE et COMPLÈTE, NON régressive, « dans le même sens » que ce qu'il a fait, « pousser la réflexion très très loin », concept détaillé ; les autres fenêtres (tutoriel…) se synchroniseront ensuite ; mon travail a priorité.
+- Dev harness : /?dev=dispo (ProfilWahl → tuile), /?dev=ma&mid=fabian-nack. Vite sur 127.0.0.1:5173. Captures : scratchpad/shots (d-/df-/dk- bureau, m-/mf-/mk- téléphone, p-/pf- profils, ma-/maf-/mak-/mad- MA), planches : scratchpad/sheets.
+
+## Ce que j'ai vu (bureau 1440) — l'app actuelle
+- COQUE : barre latérale navy 280 px : logo, « Tutorial », 12 entrées = Zentralen (Unterkunft, Fahrgemeinschaften, Assistenz, Koordination, Controlling, Disposition, Leistungsnachweise, Material, Kraftstoff, Kommunikation, Fuhrpark, Personal) avec compteurs rouges ; pied : lune, −/100 %/+, clé, police « Standard », Profil wechseln / Abmelden. Les 69 entrées NAVG restent dans le DOM (menueZentralen.js cache les non-têtes).
+- BARRE DU HAUT : titre (+ WeekPicker « ‹ KW 45 · 02.11-08.11.26 ▾ ›» sur 9 vues de semaine) ; outils : chapeau tutoriel, présence 2/3, cloche 67, loupe, lune, cadenas, logout. Puis ligne fil d'Ariane (GROUPE › écran › KW ; ☆ ; 🔗 Link kopieren).
+- BANDE DE RESSORT (ZentraleBand) sur chaque écran d'un ressort : scène navy ~290 px (« RESSORT · 7 MODULE », titre, phrase, tuiles modules, active = or, anneaux d'or en fond). Répétée à l'identique sur tous les écrans du ressort (Fuhrpark = 11 tuiles sur 3 rangées).
+- MODULKOPF (second bloc navy) pour lage?, ln, material, matverfolgung, fuel, unterkunft, fahrgemeinschaft, projekte, msgs : sourcil, titre, phrase, anneau chiffré (0 % / 8 / 19 / 22 / 2), 2 boutons (or plein + verre). Puis tuiles BEREICHE (blanc, active = navy) puis onglets .seg.
+- Chrome avant contenu : LN ≈ 700 px (barre 72 + fil 30 + kopf 180 + KPI 90 + Bereiche 100 + onglets 50 + bannières) ; Fuhrpark ≈ 420 ; msgs : pills + Team online + navy + 2 tuiles + filtres + recherche ≈ 850 px avant la 1re demande.
+- CONTENU : tuiles KPI (chiffre or/rouge + étiquette capitales), cartes .sec (tête à dégradé, icône, titre en CAPITALES espacées, sous-titre), bannières beige d'explication (très fréquentes, 1 à 3 par écran), tableaux .tbl, listes .drow, cartes .kf-item, formulaires. Bouton « J » flottant en bas à droite avec badge (18/24/47/67). Toast « Die Sitzung ist abgelaufen » (demo).
+- WOCHENPLAN bureau : toolbar (＋Baustelle, Woche kopieren, Drucken, PDF, Excel, pill confirmé, Datum, +Woche), ligne stats (h, Lohn, Rechnungen, Saldo), « Frage an Josan » (!), Planungsqualität chips, Entfernungs-Matrix, puis 5 bandes (Optimierbar, Unterkunft-Fälle, Plan/Ist, Zwilling, Plan senden), recherche+Filter, KW + segments Übersicht/Normal/Detail + « 15 Schichten unvollständig » + tri, en-têtes jours, puis lignes Baustelle (bandeau nom/A-Nr/état + 11 boutons : +Schicht, Früh, Spät, Nacht, Rund um die Uhr, ↑, ↓, Soll, Zwilling, Zeile, Baustelle) et cases (Kasten : heure, pastille « 1 fehlt », SI Nom, BÜP Nom rouge, LN RE LO, 1/2). Hauteur page 5 892 px. Première Schicht ≈ 1 650 px du haut.
+- LAGE : chaude (Guten Morgen, Wilfrid ; 2 cartes ; Deine Aufgaben ; bannière push). Sous-onglets pills Lage/Josan-Assistent/Entscheidungen.
+- Sombre : existe, cohérent sur Lage ; cartes #1B222D ; bande navy identique.
+- Hauteurs de page (bureau/téléphone) : stamm 21 746 / 40 938 ; assistent 15 877 / 23 654 ; diagnose 7 744 / 10 753 ; datencenter 2 008 / 17 355 ; matverfolgung 3 334 / 18 360 ; dokumente 3 033 / 9 878 ; plan 5 892 / 4 610 ; rentab 3 796 / 8 559. Aucun débordement horizontal au téléphone (w=390 partout).
+
+## Ce que j'ai vu (téléphone 390)
+- Barre du haut : ☰, titre (COUPÉ sur 2 lignes : « Koordinati on », « Entscheidu ngen », « Mitteilunge n » — moche), chapeau, présence, cloche 67, loupe, logout. WeekPicker sur sa propre ligne. Fil d'Ariane ligne. Bande ressort navy (carte avec pills horizontales défilantes). Puis contenu.
+- MOBBAR : 3 entrées : [écran courant] [Unterkunft 3] [Mehr] + bouton J. (« Unterkunft » = 1re Zentrale du menu, pas un choix d'usage.) Le tiroir = la barre latérale entière.
+- Wochenplan téléphone : 8 rangées de boutons (+Baustelle, Woche kopieren/Drucken, PDF/Excel, pill, Datum/+Woche, recherche/Filter, KW, Übersicht/Normal/Detail + Tag/Woche) avant le plan.
+- Kommunikation : chaque écran commence par la bande + « Team online » (3 cartes) → 600 px avant le contenu.
+- Lohn : bannières beige « Beträge je Person … » + « Zuständig hier … » sur chaque écran Lohn.
+
+## App Mitarbeiter (390) — capture 2 (onboarding fermé) à relire : sheets/MA1-3, MAD1-2
+- Au 1er lancement : onboarding « Willkommen, Fabian! 👋 — Dein Geburtstag » plein écran.
+- Heute (capture du matin) : tête navy (GUTEN MORGEN / Fabian Nack / 0/3 / loupe / cloche / logout), date+KW, « Guten Morgen, Fabian », carte Nächste Schicht (ivoire, filet or), « Jetzt zu tun » (2), « Deine nächsten 7 Tage », tabbar 7 onglets (Heute, Plan, Stunden, Chat, Material, Anträge, Profil) + J.
+- Plan : « Deine Woche » (7 jours, points de statut), carte navy/rouge « Morgen · Nächste Schicht » (bordeaux !), Wecker (.ics) or, Push, cartes de Schicht verticales.
+
+## App Mitarbeiter (390) — relu sur MA1-3, maf-plan, maf-heute
+- Tête navy : « GUTEN MORGEN / Fabian Nack », tutoriel 0/3, loupe, cloche 7, logout. Tabbar 7 onglets (Heute Plan Stunden Chat Material Anträge Profil) + bouton J flottant.
+- HEUTE : date/KW, « Guten Morgen, Fabian », carte Nächste Schicht (ivoire, filet or : Neustadt, Fr 6.11, 08-16, Bestätigt, Im Plan ansehen), Jetzt zu tun (Dokumente unterschreiben 3, LN hochladen 2), Deine nächsten 7 Tage (liste), bannière push, Deine Lage, carte « Heute 05.11 » navy (Unterwegs, mit Netz, Jetzt übertragen), Zur Unterschrift 3 (LN/Checkliste/Kontrolle : « Öffnen und unterschreiben » boutons or), Aushänge zu bestätigen 2, Frage an Josan, Abweichung melden, LN fehlt rouge, Antrag wartet. Page 3 447 px.
+- PLAN : « 6 Einsätze · 51:00 h », KW picker, carte « Deine Woche » (7 jours : date en cercle, heure, points verts/rouge), « Alles beantwortet », carte ROUGE BORDEAUX « MORGEN · NÄCHSTE SCHICHT » (in 23 Std 41 Min, Neustadt, 08:00-16:00 · 100 SI, Stellwerk Nord, Route, Bereitlegen PSA), carte OR « Wecker laden (.ics) », Push aufs Handy, Fahrzeug Start, Freie Tage chips verts, LN FEHLT (2) rouge, 5/6 bestätigt + « Nur unbestätigte zeigen », puis jours : « 02 Mo MONTAG » + cartes Schicht (Baustelle, heure pill, 150 SA pill navy, InfraGo · A-2291, Details ▾, « Uhrzeit geändert », « ✓ bestätigt » vert, « Vorbei — die Einsatzleitung bestätigt », « NICHT BESTÄTIGT » rouge, « neu zu bestätigen »), Notfall 112 + Standort senden, Antrag wartet. Page 2 633 px.
+- STUNDEN : carte navy « NETTO-ARBEITSSTUNDEN · November 2026 27:00 h », Tag/Woche/Monat, Verlauf (bannière), KW lignes, Netto-Stunden je Woche (barres), Urlaub & Stundenkonto.
+- CHAT : Schichten / Disposition segment, Schwarzes Brett (2 NEU, « gelesen & verstanden ✓ »), « An eine Abteilung schreiben » (liste des 9 Abteilungen).
+- MATERIAL : carte navy « Alles im Blick. Alles sauber zurück. » + QR-Code scannen (or) + 4 compteurs 0 ; Noch bei mir (0) « Alles zurückgegeben » vert ; Mein Verlauf.
+- ANTRÄGE : grille 2 colonnes de tuiles ivoire à EMOJI (⛽ Kraftstoff, ⭐ Leistungsnachweise, 🏖 Urlaub, 🤒 Krankmeldung, 💬 Gespräch, 📝 Sonstiger Antrag, 🔄 Schicht-Tausch, 💶 Vorschuss, 📍 Check-in) ; liste des Anträge (Schicht-Tausch EINGEREICHT).
+- PROFIL : Profilfoto FN, « Josan folgen » (Facebook/Instagram/TikTok boutons de marque !), Meine Lohnabrechnungen (vide), Meine Daten (Startpunkt/Telefon), … page 5 617 px.
+- Bureau (1440) MA : même contenu, max-width ~1200, 2 colonnes sur Heute ; tabbar en bas même au bureau ; la tête navy avec logo.
+- Sombre MA : OK (#12171F), carte rouge reste rouge, or reste or.
+
+## Diagnostic visuel (mes propres yeux) — à confirmer par les lecteurs
+1. TROIS NIVEAUX DE NAVIGATION REDONDANTS au bureau : barre latérale (Zentrale) + bande navy du ressort (modules) + onglets/Bereiche. La bande occupe 200-290 px sur CHAQUE écran, répète le menu, pousse le contenu ; Fuhrpark = 11 tuiles sur 3 rangées. Au téléphone, c'est pire : titre tronqué, fil, bande, Team online…
+2. DEUX SCÈNES NAVY empilées sur LN/Material/Kraftstoff/Mitteilungen : bande ressort + ModulKopf (anneau + 2 boutons) → ~500 px de bleu nuit avant un chiffre utile.
+3. BANNIÈRES BEIGE d'explication partout (1 à 3 par écran, répétées sur chaque écran du ressort : « Beträge je Person nur für Lohn… », « Zuständig hier… », « Jede Abteilung meldet… »). Elles encombrent ; au 2e passage elles sont du bruit.
+4. TITRES DE SECTION EN CAPITALES ESPACÉES + icône dans un carré beige + filet or : lourd, répété ; « Sec » est la seule brique de contenu → tout se ressemble, rien ne hiérarchise.
+5. WOCHENPLAN bureau : ~1 650 px de chrome avant la 1re Schicht (toolbar, stats, Frage an Josan, Planungsqualität, Entfernungs-Matrix, 5 bandes, recherche, KW/segments, en-têtes). Ligne de Baustelle : 11 boutons toujours visibles. Kasten lisible mais petit ; « 1 fehlt » rouge OK ; LN RE LO en pied.
+6. TÉLÉPHONE Dispo : titre coupé au milieu du mot (« Koordinati on »), mobbar = [vue courante][Unterkunft][Mehr] — pas de logique d'usage ; WeekPicker sur sa ligne ; bande ressort défilable horizontalement (pills) ; 8 rangées de boutons avant le plan.
+7. MA : bon fond (Heute/Plan réfléchis), mais : carte « Nächste Schicht » en BORDEAUX plein (crie, hors palette d'état ; le propriétaire a pourtant voulu « Billet navy » puis rouge le 01.11 — à vérifier dans git), carte Wecker en OR plein (2e geste principal), tuiles Anträge à emoji, boutons Facebook/Instagram/TikTok aux couleurs des marques dans un profil de salarié ; Heute est long (3 447 px) : Unterschrift, Aushänge, Frage an Josan, Abweichung, LN fehlt… tout empilé ; 7 onglets (clause : les sept ne bougent pas).
+8. COMPTEURS INCOHÉRENTS : cloche 67, J 18/24/47/67, menu 21/9/3/4/12/1/25, bande « 7 OFFEN », tuiles « 3 »… le même fait compté plusieurs fois à des endroits différents.
+9. OUTILS DE LA BARRE DU HAUT : 7 icônes (tutoriel chapeau avec « 0/1 », présence 2/3, cloche 67, loupe, lune, clé, logout) + au téléphone 5 — trop pour une barre ; thème et clé sont déjà au pied du menu.
+10. SOMBRE : correct, mais les scènes navy ne se distinguent plus du fond ; les bannières beige deviennent des blocs gris.
+11. ÉTATS : pastilles OK (grün/amber/rot) ; mais aussi des boutons pleins or pour des gestes secondaires (« Postfach öffnen » ×4 en or), « Öffnen und unterschreiben » ×3 en or → plusieurs gestes principaux par écran.
+12. QUALITÉS À GARDER : la Lage chaleureuse (« Guten Morgen, Wilfrid », 2 cartes, tâches) ; la grille Wochenplan par lignes ; les Zentralen comme idée ; les KPI tiles ; les chips d'état ; le fil d'Ariane + ☆ + Link ; la loupe ; le sombre existant ; MA Plan « Deine Woche » ; Notfall 112 ; le ton des textes.

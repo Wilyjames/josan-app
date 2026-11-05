@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Josan Cockpit — Maquetten der Refonte</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/inter-latin.woff2') format('woff2')}
+/* ============================================================
+   JETONS DER MAISON — identisch zu src/styles/tokens.js + Block P0 (hell/dunkel).
+   Nichts Neues : dieselben Werte, dieselben Namen.
+   ============================================================ */
+:root{
+ --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --fs-3xs:9px;--fs-xxs:10px;--fs-xs:11px;--fs-sm:12px;--fs-md:13px;--fs-lg:15px;--fs-xl:17px;--fs-2xl:19px;--fs-3xl:22px;--fs-4xl:26px;--fs-5xl:30px;
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+ --r-s:10px;--r-knopf:13px;--r-m:14px;--r-l:20px;--r-voll:999px;--tap:44px;
+ --navy:linear-gradient(135deg,#101722 0%,#1B2740 60%,#233350 100%);
+ --navy-flach:#13233A;--shell:#0C1826;--shell3:#1B324E;
+ --nacht-creme:#EFE6CE;--nacht-elfenbein:#F6F0E0;--nacht-gold:#C9A55C;--nacht-dunst:#B9C2D0;
+ --coque-tinte:#FFFFFF;--coque-tinte-2:#9AA0A8;--coque-titel:#D4BC85;
+ --bordeaux:#7F1D1D;
+ --tr-fix:120ms cubic-bezier(.2,.7,.3,1);--tr:170ms cubic-bezier(.2,.7,.3,1);
+}
+.frame{
+ --grund:#FAF8F4;--flaeche:#FFFFFF;--flaeche-hoch:#FFFFFF;--flaeche-tief:#F1ECE2;
+ --tinte:#1A2738;--tx-body:#45505F;--tx-muted:#5F656F;
+ --linie:#EAE5DB;--linie-weich:#F1ECE2;--linie-stark:#E2D9C8;
+ --akzent:#B0893C;--akzent-weich:#F4EBD6;--akzent-tx:#6F5926;--akzent-tinte:#221A08;--fokus:#B0893C;
+ --st-ok:#376E44;--st-ok-fl:#EAF2EB;--st-warn:#8A5119;--st-warn-fl:#F8EFE3;--st-gefahr:#A2332F;--st-gefahr-fl:#F7E9E7;--st-info:#3C6598;--st-info-fl:#E7EEF6;--st-neutral:#5F656F;--st-neutral-fl:#F1ECE2;--st-voll-tx:#FFFFFF;
+ --sh-1:0 1px 2px rgba(26,39,56,.05);--sh-2:0 1px 2px rgba(26,39,56,.04),0 8px 24px rgba(26,39,56,.07);--sh-3:0 2px 6px rgba(26,39,56,.05),0 24px 56px rgba(26,39,56,.14);
+ --szene-rand:rgba(201,165,92,.30);
+}
+.frame[data-theme=dark]{
+ --grund:#141922;--flaeche:#1B222D;--flaeche-hoch:#232C39;--flaeche-tief:#161C26;
+ --tinte:#E4EAF2;--tx-body:#A4AFBE;--tx-muted:#9AA4B2;
+ --linie:#28323F;--linie-weich:#242E3B;--linie-stark:#3A4656;
+ --akzent:#D4BC85;--akzent-weich:#26221A;--akzent-tx:#D4BC85;--akzent-tinte:#221A08;--fokus:#D4BC85;
+ --st-ok:#8FD19E;--st-ok-fl:#16261A;--st-warn:#D9A05B;--st-warn-fl:#2E2213;--st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;--st-info:#9CC0EA;--st-info-fl:#16212E;--st-neutral:#9AA4B2;--st-neutral-fl:#232D3A;--st-voll-tx:#141922;
+ --sh-1:0 1px 2px rgba(0,0,0,.28);--sh-2:0 1px 2px rgba(0,0,0,.30),0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);--sh-3:0 2px 6px rgba(0,0,0,.35),0 24px 52px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.06);
+ --szene-rand:rgba(201,165,92,.42);
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#2a2a2a;font-family:var(--jf);color:#ddd;padding:24px}
+h2.lab{font:600 13px/1.4 var(--jf);color:#bbb;margin:28px 0 8px;letter-spacing:.02em}
+.frame{position:relative;overflow:hidden;background:var(--grund);color:var(--tinte);font-family:var(--jf);font-size:var(--fs-md);line-height:1.45;-webkit-font-smoothing:antialiased;border-radius:4px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.frame.bureau{width:1440px;height:900px;display:grid;grid-template-columns:280px 1fr}
+.frame.bureau.schmal{grid-template-columns:72px 1fr}
+.frame.telefon{width:390px;height:844px;display:flex;flex-direction:column}
+.frame b{font-weight:600}
+.frame button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.k{width:15px;height:15px}
+.ic.g{width:22px;height:22px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   DIE LEISTE (Rail) — Nachtblau, Ressort › Module auf der Stelle entfaltet
+   ============================================================ */
+.leiste{background:var(--navy);color:var(--coque-tinte);display:flex;flex-direction:column;padding:14px 12px 10px;box-shadow:inset -1px 0 0 rgba(201,165,92,.16);min-height:0}
+.leiste-marke{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 12px}
+.leiste-marke .logo{height:40px;background:#fff;border-radius:12px;padding:6px 12px;display:flex;align-items:center}
+.leiste-marke .logo img{height:28px;display:block}
+.leiste-falten{width:28px;height:28px;border-radius:8px;color:var(--coque-tinte-2);display:grid;place-items:center}
+.leiste-falten:hover{background:rgba(255,255,255,.07);color:#fff}
+.leiste-suche{display:flex;align-items:center;gap:8px;margin:0 2px 10px;height:36px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:var(--coque-tinte-2);font-size:var(--fs-sm)}
+.leiste-suche kbd{margin-left:auto;font:500 10px/1 var(--jf);padding:3px 5px;border:1px solid rgba(255,255,255,.18);border-radius:5px;color:var(--coque-tinte-2)}
+.leiste-nav{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:2px;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(201,165,92,.35) transparent}
+.leiste-brau{font:600 10px/1 var(--jf);letter-spacing:.14em;text-transform:uppercase;color:var(--coque-titel);padding:12px 10px 6px}
+.leiste-item{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:9px;color:var(--coque-tinte-2);font-size:var(--fs-md);font-weight:500;position:relative;width:100%;text-align:left}
+.leiste-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.leiste-item.offen{color:var(--nacht-elfenbein);background:rgba(201,165,92,.12);position:relative}
+.leiste-item.offen::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--nacht-gold)}
+.leiste-item .w{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leiste-item .z{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--st-gefahr);color:#fff;font:700 10.5px/20px var(--jf);text-align:center}
+.leiste-item .z.ruhig{background:rgba(255,255,255,.1);color:var(--coque-tinte-2);font-weight:600}
+.leiste-item .pf{width:16px;height:16px;color:var(--coque-tinte-2);transition:transform var(--tr)}
+.leiste-item.offen .pf{transform:rotate(90deg);color:var(--coque-titel)}
+.leiste-sub{display:flex;flex-direction:column;gap:1px;padding:2px 0 6px 0;position:relative}
+.leiste-sub::before{content:"";position:absolute;left:18px;top:4px;bottom:8px;width:1px;background:rgba(201,165,92,.22)}
+.leiste-sub .leiste-item{height:34px;padding-left:30px;font-size:var(--fs-sm);font-weight:500}
+.leiste-sub .leiste-item.an{color:var(--nacht-elfenbein);background:rgba(201,165,92,.12)}
+.leiste-sub .leiste-item.an::before{content:"";position:absolute;left:18px;top:7px;bottom:7px;width:2px;border-radius:2px;background:var(--nacht-gold)}
+.leiste-sub .leiste-item .ic{width:15px;height:15px}
+.leiste-fuss{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;padding:10px 4px 0;margin-top:6px;border-top:1px solid rgba(201,165,92,.22);color:var(--coque-tinte-2);font-size:var(--fs-xs)}
+.leiste-fuss .reihe{display:flex;align-items:center;gap:4px;grid-column:1/-1}
+.leiste-fuss .ik{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--coque-tinte-2)}
+.leiste-fuss .ik:hover{background:rgba(255,255,255,.07);color:#fff}
+.leiste-fuss .wert{min-width:52px;text-align:center;color:var(--nacht-elfenbein);font-weight:600;font-size:var(--fs-xs)}
+.leiste-fuss .schrift{flex:1;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-radius:9px;color:var(--nacht-elfenbein);font-size:var(--fs-sm)}
+.leiste-fuss .aus{display:flex;align-items:center;gap:6px;height:36px;padding:0 6px;border-radius:9px;font-weight:600;color:var(--coque-tinte-2)}
+.leiste-fuss .aus:hover{background:rgba(255,255,255,.07);color:#fff}
+/* schmale Leiste (72 px) */
+.schmal .leiste{padding:14px 10px 10px}
+.schmal .leiste-marke{justify-content:center;padding-bottom:10px}
+.schmal .leiste-marke .logo{padding:6px 8px}
+.schmal .leiste-marke .logo img{height:22px}
+.schmal .leiste-marke .leiste-falten,.schmal .leiste-suche,.schmal .leiste-brau,.schmal .leiste-item .w,.schmal .leiste-item .pf,.schmal .leiste-sub,.schmal .leiste-fuss .schrift,.schmal .leiste-fuss .wert,.schmal .leiste-fuss .aus span{display:none}
+.schmal .leiste-item{justify-content:center;padding:0;height:44px}
+.schmal .leiste-item .z{position:absolute;top:4px;right:4px;min-width:16px;height:16px;line-height:16px;font-size:9px;padding:0 4px}
+.schmal .leiste-item.offen{background:rgba(201,165,92,.14);color:var(--nacht-elfenbein)}
+.schmal .leiste-fuss{grid-template-columns:1fr;padding-top:8px}
+.schmal .leiste-fuss .reihe{flex-direction:column;gap:2px}
+
+/* ============================================================
+   DIE KOPFLEISTE — 56 px, nie zwei Zeilen
+   ============================================================ */
+.haupt{display:flex;flex-direction:column;min-width:0;background:var(--grund)}
+.rleiste{height:56px;flex:0 0 56px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--navy);color:var(--nacht-elfenbein);border-bottom:1px solid var(--szene-rand)}
+.rleiste .zurueck{display:flex;align-items:center;gap:6px;color:var(--nacht-dunst);text-decoration:none;font-weight:600;font-size:var(--fs-sm);white-space:nowrap;padding-right:14px;border-right:1px solid rgba(201,165,92,.25)}
+.rleiste .zurueck:hover{color:var(--nacht-elfenbein)}
+.rleiste .zurueck .ic{width:16px;height:16px}
+.rleiste .mods{display:flex;gap:6px;min-width:0;overflow:hidden;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.rleiste .mod{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;font-size:var(--fs-sm);font-weight:600;color:var(--nacht-elfenbein);white-space:nowrap;border:1px solid transparent;transition:background var(--tr-fix),color var(--tr-fix)}
+.rleiste .mod:hover{background:rgba(255,255,255,.07)}
+.rleiste .mod.an{background:var(--nacht-gold);color:var(--navy)}
+.rleiste .mod .ic{width:15px;height:15px;color:var(--nacht-gold)}
+.rleiste .mod.an .ic{color:var(--navy)}
+.rleiste .zahl{margin-left:auto;font:600 11px/1 var(--jf);letter-spacing:.06em;color:var(--nacht-dunst);padding:0 10px;height:24px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(201,165,92,.3)}
+.rleiste.tel{height:48px;flex:0 0 48px;padding:0 10px;gap:10px}
+.rleiste.tel .zurueck span{display:none}
+.rleiste.tel .zurueck{padding-right:8px}
+.rleiste.tel .mod{height:36px;padding:0 11px}
+.modkopf{height:72px;flex:0 0 72px;display:flex;align-items:center;gap:22px;padding:0 22px;background:var(--navy);color:var(--nacht-elfenbein);border-bottom:1px solid var(--szene-rand)}
+.modkopf .mk-l{display:flex;align-items:center;gap:12px}
+.modkopf .mk-l .ic{width:22px;height:22px;color:var(--nacht-gold)}
+.modkopf .brau{font:600 10px/1 var(--jf);letter-spacing:.16em;text-transform:uppercase;color:var(--nacht-gold)}
+.modkopf h2{margin:3px 0 0;font-size:var(--fs-xl);font-weight:600;letter-spacing:-.01em;color:var(--nacht-elfenbein);white-space:nowrap}
+.modkopf .mk-ring{display:flex;align-items:center;gap:8px;padding-left:22px;border-left:1px solid rgba(201,165,92,.25)}
+.modkopf .mk-ring svg{width:44px;height:44px}
+.modkopf .mk-ring b{display:block;font-size:var(--fs-xl);font-weight:800;line-height:1;color:var(--nacht-elfenbein);font-variant-numeric:tabular-nums}
+.modkopf .mk-ring small{font:600 9px/1 var(--jf);letter-spacing:.1em;text-transform:uppercase;color:var(--nacht-dunst)}
+.modkopf .mk-satz{margin:0;color:var(--nacht-dunst);font-size:var(--fs-md);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modkopf .mk-satz b{color:var(--nacht-elfenbein)}
+.modkopf .mk-gesten{margin-left:auto;display:flex;gap:10px;align-items:center;flex:0 0 auto}
+.modkopf .kn.ghost{border-color:rgba(201,165,92,.4);color:var(--nacht-elfenbein);background:transparent}
+.modkopf .kn.still{color:var(--nacht-dunst);padding:0 6px}
+.kopfleiste{height:56px;flex:0 0 56px;display:flex;align-items:center;gap:14px;padding:0 22px 0 18px;background:color-mix(in srgb,var(--flaeche) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.faden{display:flex;align-items:center;gap:6px;min-width:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+.faden a{color:var(--tx-muted);text-decoration:none;white-space:nowrap}
+.faden a:hover{color:var(--tinte)}
+.faden .sep{color:var(--linie-stark)}
+.faden h1{margin:0;font-size:var(--fs-2xl);font-weight:600;letter-spacing:-.01em;color:var(--tinte);white-space:nowrap}
+.faden .mehr{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--tx-muted);margin-left:2px}
+.faden .mehr:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.zeitwahl{display:inline-flex;align-items:center;height:36px;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);margin-left:6px;flex:0 0 auto}
+.zeitwahl button{width:34px;height:34px;display:grid;place-items:center;color:var(--tx-body)}
+.zeitwahl button:hover{background:var(--flaeche-tief)}
+.zeitwahl b{font-weight:600;font-size:var(--fs-sm);padding:0 12px;border-left:1px solid var(--linie);border-right:1px solid var(--linie);line-height:34px;color:var(--tinte);white-space:nowrap}
+.werkzeuge{margin-left:auto;display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.werkzeuge .wz{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--tx-body);position:relative}
+.werkzeuge .wz:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.werkzeuge .wz .z{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--st-gefahr);color:var(--st-voll-tx);font:700 9.5px/16px var(--jf);text-align:center}
+.werkzeuge .wz .z.gold{background:var(--akzent);color:var(--akzent-tinte)}
+.anwesend{display:flex;align-items:center;height:40px;padding:0 10px 0 6px;border-radius:10px;gap:6px}
+.anwesend:hover{background:var(--flaeche-tief)}
+.anwesend .av{width:26px;height:26px;border-radius:50%;border:2px solid var(--flaeche);margin-left:-8px;background:var(--flaeche-tief);display:grid;place-items:center;font:700 9.5px/1 var(--jf);color:var(--tinte);position:relative}
+.anwesend .av:first-child{margin-left:0}
+.anwesend .av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:8px;height:8px;border-radius:50%;background:var(--st-ok);border:2px solid var(--flaeche)}
+.anwesend small{font-size:var(--fs-xs);color:var(--tx-muted);font-weight:500}
+.konto{width:36px;height:36px;border-radius:50%;background:var(--akzent);color:var(--akzent-tinte);display:grid;place-items:center;font:700 12px/1 var(--jf);margin-left:6px;box-shadow:0 0 0 2px var(--flaeche),0 0 0 3px var(--linie-stark)}
+
+/* ============================================================
+   DIE WERKBANK — Kopfzeile · Leiste · Inhalt · Josan unten
+   ============================================================ */
+.inhalt{flex:1;min-height:0;overflow:auto;padding:20px 28px 0;display:flex;flex-direction:column;gap:16px}
+.kopfzeile{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.kopfzeile>div:first-child{min-width:0;flex:1 1 auto}
+.kopfzeile .brau{font:600 10.5px/1.2 var(--jf);letter-spacing:.12em;text-transform:uppercase;color:var(--akzent-tx);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.kopfzeile .brau::before{content:"";width:18px;height:1px;background:var(--akzent)}
+.kopfzeile h2{margin:0;font-size:var(--fs-4xl);font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--tinte)}
+.kopfzeile .satz{margin:6px 0 0;color:var(--tx-body);font-size:var(--fs-md);max-width:64ch}
+.kopfzeile .satz b{color:var(--tinte)}
+.gesten{display:flex;gap:10px;align-items:center;flex:0 0 auto;flex-wrap:nowrap}
+.kn{height:36px;padding:0 14px;border-radius:var(--r-knopf);display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:var(--fs-md);border:1px solid transparent;white-space:nowrap;transition:background var(--tr-fix),border-color var(--tr-fix),transform var(--tr-fix),box-shadow var(--tr-fix)}
+.kn.prim{background:var(--akzent);color:var(--akzent-tinte);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--akzent) 70%,transparent)}
+.kn.prim:hover{transform:translateY(-1px)}
+.kn.tinte{background:var(--tinte);color:var(--flaeche)}
+.kn.ghost{background:var(--flaeche);border-color:var(--linie-stark);color:var(--tinte)}
+.kn.ghost:hover{border-color:var(--akzent)}
+.kn.leise{color:var(--tx-body)}
+.kn.leise:hover{background:var(--flaeche-tief)}
+.kn.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr);border-color:color-mix(in srgb,var(--st-gefahr) 30%,transparent)}
+.kn.klein{height:30px;padding:0 10px;font-size:var(--fs-sm)}
+.kn .ic{width:15px;height:15px}
+.instr{display:flex;align-items:center;gap:6px;height:36px;padding:0 0 6px;font-size:var(--fs-xs);color:var(--tx-body)}
+.instr .ibrau{font:600 10px/1 var(--jf);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted);margin-right:4px}
+.instr .ichip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:var(--flaeche-tief);color:var(--tx-body);font-weight:500;white-space:nowrap}
+.instr .ichip b{font-weight:700;color:var(--tinte);font-variant-numeric:tabular-nums}
+.instr .ichip b.gef{color:var(--st-gefahr)}
+.instr .ichip b.wrn{color:var(--st-warn)}
+.instr .suche{height:28px;font-size:var(--fs-xs)}
+.leisteW{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 0;margin:-4px 0 0;background:var(--grund);box-shadow:0 1px 0 var(--linie-weich);flex-wrap:wrap}
+.segment{display:inline-flex;background:var(--flaeche-tief);border:1px solid var(--linie);border-radius:10px;padding:2px}
+.segment button{height:30px;padding:0 12px;border-radius:8px;font-size:var(--fs-sm);font-weight:500;color:var(--tx-body)}
+.segment button.an{background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1);font-weight:600}
+.reiter{display:flex;gap:4px;border-bottom:1px solid var(--linie);width:100%}
+.reiter button{height:40px;padding:0 14px;font-size:var(--fs-md);font-weight:500;color:var(--tx-body);position:relative;display:inline-flex;align-items:center;gap:8px}
+.reiter button.an{color:var(--tinte);font-weight:600}
+.reiter button.an::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--akzent);border-radius:2px}
+.reiter .z{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--flaeche-tief);color:var(--tx-body);font:600 10.5px/18px var(--jf);text-align:center}
+.reiter button.an .z{background:var(--akzent-weich);color:var(--akzent-tx)}
+.suche{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tx-muted);font-size:var(--fs-sm);min-width:240px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--linie-stark);background:var(--flaeche);font-size:var(--fs-sm);font-weight:500;color:var(--tx-body)}
+.chip.an{border-color:var(--akzent);color:var(--akzent-tx);background:var(--akzent-weich)}
+.chip .z{font-weight:700;color:var(--tinte)}
+.info{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--tx-muted);margin-left:auto}
+.info:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.pastille{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:var(--fs-xs);font-weight:600;white-space:nowrap}
+.pastille::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pastille.ok{background:var(--st-ok-fl);color:var(--st-ok)}
+.pastille.warn{background:var(--st-warn-fl);color:var(--st-warn)}
+.pastille.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.pastille.info{background:var(--st-info-fl);color:var(--st-info)}
+.pastille.neutral{background:var(--st-neutral-fl);color:var(--st-neutral)}
+.pastille.ohne::before{display:none}
+.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);box-shadow:var(--sh-2);min-width:0;display:flex;flex-direction:column}
+.karte-kopf{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--linie-weich)}
+.karte-kopf h3{margin:0;font-size:var(--fs-lg);font-weight:600;color:var(--tinte);letter-spacing:-.005em}
+.karte-kopf .ic{color:var(--akzent-tx)}
+.karte-kopf .n{margin-left:auto;font-weight:600;color:var(--tx-muted);font-size:var(--fs-sm)}
+.karte-kopf .link{margin-left:auto;font-size:var(--fs-sm);font-weight:600;color:var(--akzent-tx);display:inline-flex;align-items:center;gap:4px}
+.karte-kopf .n+.link{margin-left:10px}
+.karte-leib{padding:6px 16px 12px;flex:1}
+.zeile{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linie-weich)}
+.zeile:last-child{border-bottom:0}
+.zeile .zeit{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--tinte);min-width:86px}
+.zeile .zeit small{color:var(--tx-muted);font-weight:500}
+.zeile .ort{flex:1;min-width:0}
+.zeile .ort b{display:block;font-weight:600;color:var(--tinte)}
+.zeile .ort small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.zeile .ma{display:inline-flex;align-items:center;gap:4px;color:var(--tx-body);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.aufgabe{display:grid;grid-template-columns:34px 1fr auto 16px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linie-weich)}
+.aufgabe:last-child{border-bottom:0}
+.aufgabe .ik{width:34px;height:34px;border-radius:9px;background:var(--flaeche-tief);display:grid;place-items:center;color:var(--tx-body)}
+.aufgabe .ik.ok{background:var(--st-ok-fl);color:var(--st-ok)}
+.aufgabe .ik.warn{background:var(--st-warn-fl);color:var(--st-warn)}
+.aufgabe .ik.gold{background:var(--akzent-weich);color:var(--akzent-tx)}
+.aufgabe b{display:block;font-weight:600;color:var(--tinte)}
+.aufgabe small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.aufgabe .n{font-weight:700;font-size:var(--fs-xl);color:var(--tinte);font-variant-numeric:tabular-nums}
+.aufgabe .pf{color:var(--tx-muted)}
+.balken{height:4px;border-radius:2px;background:var(--flaeche-tief);overflow:hidden;width:150px;margin-top:6px}
+.balken i{display:block;height:100%;background:var(--st-ok);width:44%}
+.kacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kachel{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);padding:12px 16px;box-shadow:var(--sh-1);position:relative}
+.kachel.auf{cursor:pointer}
+.kachel.auf:hover{border-color:var(--akzent)}
+.kachel small{display:block;font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+.kachel b{display:block;font-weight:700;font-size:var(--fs-4xl);letter-spacing:-.02em;color:var(--tinte);margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kachel b.gefahr{color:var(--st-gefahr)}
+.kachel b.warn{color:var(--st-warn)}
+.kachel b.ok{color:var(--st-ok)}
+.kachel b.gold{color:var(--akzent-tx)}
+.kachel em{font-style:normal;font-size:var(--fs-sm);color:var(--tx-body);margin-left:6px;font-weight:500}
+.kachel .pf{position:absolute;right:12px;top:12px;color:var(--tx-muted)}
+.spalten{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;min-height:0}
+.spalten.gleich{grid-template-columns:1fr 1fr}
+.tabelle{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
+.tabelle th{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--linie);position:sticky;top:0;background:var(--flaeche)}
+.tabelle td{padding:9px 10px;border-bottom:1px solid var(--linie-weich);vertical-align:middle}
+.tabelle tr:nth-child(even) td{background:color-mix(in srgb,var(--flaeche-tief) 45%,var(--flaeche))}
+.tabelle tr:last-child td{border-bottom:0}
+.tabelle .r{text-align:right;font-variant-numeric:tabular-nums}
+.tabelle td.r b{font-weight:600}
+.tabelle tfoot td{font-weight:600;background:var(--flaeche-tief)}
+.josan{margin-top:auto;display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--linie);background:var(--flaeche);color:var(--tx-body);font-size:var(--fs-sm);border-radius:var(--r-m) var(--r-m) 0 0}
+.josan .j{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--akzent);color:var(--akzent-tx);display:grid;place-items:center;font:700 12px/1 var(--jf)}
+.josan b{color:var(--tinte)}
+.josan .pf{margin-left:auto;color:var(--tx-muted)}
+
+/* ============================================================
+   DIE RESSORTSEITE — die eine Nachtblau-Szene
+   ============================================================ */
+.szene{position:relative;overflow:hidden;background:var(--navy);color:var(--nacht-elfenbein);border:1px solid var(--szene-rand);border-radius:var(--r-l);padding:28px 32px 24px;box-shadow:inset 0 1px 0 rgba(201,165,92,.25),var(--sh-3)}
+.szene::before{content:"";position:absolute;right:-90px;top:-120px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(201,165,92,.22);box-shadow:0 0 0 48px rgba(201,165,92,.03),0 0 0 49px rgba(201,165,92,.12);pointer-events:none}
+.szene>*{position:relative}
+.szene-kopf{display:flex;align-items:center;gap:20px}
+.szene-ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;color:var(--nacht-gold);background:rgba(201,165,92,.1);border:1px solid rgba(201,165,92,.45);flex:0 0 auto}
+.szene-ic .ic{width:28px;height:28px}
+.szene .brau{font:600 10.5px/1 var(--jf);letter-spacing:.18em;text-transform:uppercase;color:var(--nacht-gold)}
+.szene h2{margin:6px 0 4px;font-size:var(--fs-5xl);font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--nacht-elfenbein)}
+.szene .satz{margin:0;color:var(--nacht-dunst);max-width:64ch}
+.szene-kpis{margin-left:auto;display:flex;gap:28px}
+.szene-kpis div{text-align:right}
+.szene-kpis b{display:block;font-size:var(--fs-4xl);font-weight:600;letter-spacing:-.02em;color:var(--nacht-elfenbein);font-variant-numeric:tabular-nums;line-height:1.1}
+.szene-kpis small{font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--nacht-dunst);font-weight:600}
+.szene-module{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(201,165,92,.18)}
+.modul{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(246,240,224,.05);border:1px solid rgba(201,165,92,.2);text-align:left;color:var(--nacht-elfenbein);min-height:76px;transition:background var(--tr-fix),border-color var(--tr-fix)}
+.modul:hover{background:rgba(201,165,92,.12);border-color:rgba(201,165,92,.6)}
+.modul .ik{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--nacht-gold);background:rgba(201,165,92,.1);border:1px solid rgba(201,165,92,.25);flex:0 0 auto}
+.modul b{display:block;font-weight:600;font-size:var(--fs-md)}
+.modul small{display:block;color:var(--nacht-dunst);font-size:var(--fs-xs);line-height:1.35;margin-top:2px}
+.modul .z{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--nacht-gold);color:var(--akzent-tinte);font:700 11px/22px var(--jf);text-align:center;flex:0 0 auto}
+.modul .z.ruhig{background:rgba(246,240,224,.12);color:var(--nacht-elfenbein);font-weight:600}
+
+/* ============================================================
+   DER WOCHENPLAN — Instrument
+   ============================================================ */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;flex:1;min-height:0}
+.plan.ohne-seite{grid-template-columns:minmax(0,1fr)}
+.wm{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);overflow:auto;box-shadow:var(--sh-2);min-height:0;position:relative}
+.wm-grid{display:grid;grid-template-columns:232px repeat(7,minmax(148px,1fr));min-width:100%}
+.wm-grid>div{border-right:1px solid var(--linie-weich);border-bottom:1px solid var(--linie-weich);min-width:0}
+.wm-grid>div:nth-child(8n){border-right:0}
+.wm-h{position:sticky;top:0;z-index:3;background:var(--flaeche-tief);padding:8px 10px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted);display:flex;align-items:baseline;gap:6px}
+.wm-h b{font-size:var(--fs-lg);font-weight:600;color:var(--tinte);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.wm-h.heute{box-shadow:inset 0 -2px 0 var(--akzent)}
+.wm-h.heute b{color:var(--akzent-tx)}
+.wm-h.we{color:var(--tx-muted);background:color-mix(in srgb,var(--flaeche-tief) 60%,var(--flaeche))}
+.wm-h.ecke{position:sticky;left:0;z-index:4;text-transform:none;letter-spacing:0;font-weight:500}
+.wm-bs{position:sticky;left:0;z-index:2;background:var(--flaeche);padding:10px 12px;display:flex;flex-direction:column;gap:3px;box-shadow:1px 0 0 var(--linie)}
+.wm-bs b{font-weight:600;font-size:var(--fs-md);color:var(--tinte);line-height:1.25}
+.wm-bs small{color:var(--tx-muted);font-size:var(--fs-xs);display:block}
+.wm-bs .tun{display:flex;gap:3px;margin-top:auto;padding-top:6px;align-items:center}
+.wm-bs .tun button{height:24px;padding:0 5px;border-radius:7px;border:1px solid var(--linie-stark);background:var(--flaeche);font-size:var(--fs-3xs);font-weight:600;letter-spacing:0;color:var(--tx-body);white-space:nowrap;flex:0 0 auto}
+.wm-bs .tun button.plus{border-color:var(--akzent);color:var(--akzent-tx)}
+.wm-bs .tun.zwei{padding-top:3px;gap:2px}
+.wm-bs .tun .ik{width:26px;height:22px;padding:0;border:0;color:var(--tx-muted);display:grid;place-items:center;border-radius:6px}
+.wm-bs .tun .ik:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.wm-bs .tun .ik .ic{width:14px;height:14px}
+.wm-bs .pastille{align-self:flex-start;margin-top:2px}
+.wm-z{padding:6px;display:flex;flex-direction:column;gap:6px;background:var(--flaeche)}
+.wm-z.we{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--flaeche-tief) 70%,transparent) 6px 7px)}
+.wm-z.heute{background:color-mix(in srgb,var(--akzent-weich) 35%,var(--flaeche))}
+.wm-z .leer{height:100%;min-height:96px;border:1px dashed var(--linie-stark);border-radius:9px;display:grid;place-items:center;color:var(--linie-stark);font-size:16px}
+.kasten{border:1px solid var(--linie);border-left:3px solid var(--st-ok);border-radius:9px;background:var(--flaeche);padding:7px 9px 6px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh-1);min-width:0}
+.kasten.gefahr{border-left-color:var(--st-gefahr)}
+.kasten.warn{border-left-color:var(--st-warn)}
+.kasten.storno{border-left-color:var(--st-neutral);opacity:.7}
+.kasten .kt{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:var(--fs-sm);white-space:nowrap;font-weight:600;color:var(--tinte);font-variant-numeric:tabular-nums}
+.kasten .kt .sp{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;color:var(--tx-muted);text-transform:uppercase}
+.kasten .kt .fehlt{font-size:var(--fs-3xs);font-weight:700;color:var(--st-gefahr);background:var(--st-gefahr-fl);padding:1px 6px;border-radius:999px}
+.kasten .kt .voll{font-size:var(--fs-3xs);font-weight:700;color:var(--st-ok);background:var(--st-ok-fl);padding:1px 6px;border-radius:999px}
+.kasten .p{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm);color:var(--tinte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.kasten .p em{font-style:normal;font:700 9px/1.3 var(--jf);letter-spacing:.04em;min-width:30px;padding:1px 4px;border-radius:4px;background:var(--flaeche-tief);color:var(--tx-body);text-align:center}
+.kasten .p.fehlt{color:var(--st-gefahr)}
+.kasten .p.fehlt em{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.kasten .mat{font-size:var(--fs-xs);color:var(--tx-muted);display:flex;gap:4px;align-items:center;padding-top:3px;border-top:1px dashed var(--linie-weich)}
+.kasten .kf{display:flex;gap:3px;align-items:center;margin-top:1px}
+.kasten .kf i{font-style:normal;font:700 9px/1 var(--jf);letter-spacing:.04em;padding:3px 5px;border-radius:4px;background:var(--flaeche-tief);color:var(--tx-muted)}
+.kasten .kf i.an{background:var(--st-ok-fl);color:var(--st-ok)}
+.kasten .kf span{margin-left:auto;font-size:var(--fs-3xs);font-weight:700;color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.planseite{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.wb-kopf{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--jf);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);padding:4px 4px 6px}
+.wb-kopf small{font:500 11px/1 var(--jf);letter-spacing:0;text-transform:none;color:var(--tx-muted)}
+.wb-kopf .ik{margin-left:auto;width:26px;height:26px;display:grid;place-items:center;color:var(--tx-muted);border-radius:7px}
+.falte{background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;box-shadow:var(--sh-1)}
+.falte-kopf{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;font-size:var(--fs-md);color:var(--tinte)}
+.falte-kopf .ic{color:var(--akzent-tx)}
+.falte-kopf .z{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--flaeche-tief);color:var(--tx-body);font:600 10.5px/20px var(--jf);text-align:center}
+.falte-kopf .z.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.falte-kopf .z.warn{background:var(--st-warn-fl);color:var(--st-warn)}
+.falte-kopf .pf{color:var(--tx-muted);transition:transform var(--tr)}
+.falte.offen .falte-kopf .pf{transform:rotate(90deg)}
+.falte-leib{padding:0 12px 12px;font-size:var(--fs-sm);color:var(--tx-body);display:none}
+.falte.offen .falte-leib{display:block}
+.falte-leib .zl{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--linie-weich)}
+.falte-leib .zl b{color:var(--tinte);font-weight:600}
+.falte-leib .zl .pastille{margin-left:auto}
+.falte-leib .frage{display:flex;align-items:center;gap:8px;margin-top:8px;height:34px;padding:0 10px;border:1px solid var(--linie-stark);border-radius:10px;color:var(--tx-muted);background:var(--flaeche)}
+
+/* ============================================================
+   TELEFON — Daumenleiste, Kopfleiste, Lage, Plan
+   ============================================================ */
+.telefon .kopfleiste{padding:0 10px 0 6px;gap:8px}
+.telefon .kopfleiste .burger{width:44px;height:44px;display:grid;place-items:center;color:var(--tinte)}
+.telefon .faden{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:0}
+.telefon .faden a{font-size:var(--fs-xs)}
+.telefon .faden h1{font-size:var(--fs-lg);overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.telefon .werkzeuge .wz{width:40px;height:40px}
+.telefon .zeitwahl{margin:0}
+.telefon .inhalt{padding:14px 14px 0;gap:12px}
+.telefon .kopfzeile{flex-direction:column;align-items:stretch;gap:10px}
+.telefon .kopfzeile h2{font-size:var(--fs-3xl)}
+.telefon .kacheln{grid-template-columns:1fr 1fr;gap:10px}
+.telefon .kachel b{font-size:var(--fs-3xl)}
+.telefon .spalten{grid-template-columns:1fr}
+.daumen{flex:0 0 auto;height:64px;padding:6px 6px 10px;background:color-mix(in srgb,var(--flaeche) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--linie);display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.daumen button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--tx-muted);position:relative;border-radius:10px;min-height:44px}
+.daumen button.an{color:var(--akzent-tx)}
+.daumen button.an .ic{background:var(--akzent-weich);border-radius:8px;padding:3px;width:28px;height:24px}
+.daumen button .ic{width:22px;height:22px}
+.daumen button .z{position:absolute;top:0;right:calc(50% - 22px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--st-gefahr);color:var(--st-voll-tx);font:700 9.5px/16px var(--jf)}
+.jknopf{position:absolute;right:14px;bottom:78px;width:46px;height:46px;border-radius:50%;background:var(--flaeche);border:1.5px solid var(--akzent);color:var(--akzent-tx);display:grid;place-items:center;font:700 15px/1 var(--jf);box-shadow:var(--sh-3)}
+.jknopf .z{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--st-gefahr);color:var(--st-voll-tx);font:700 10px/18px var(--jf)}
+.telefon .wm-grid{grid-template-columns:120px repeat(7,128px)}
+.telefon .leisteW{padding:6px 0}
+.gruss{display:flex;flex-direction:column;gap:2px}
+.gruss .datum{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:500;color:var(--tx-muted)}
+.gruss .datum .kw{padding:1px 8px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-weight:700;font-size:var(--fs-xs)}
+.gruss h2{margin:4px 0 0;font-size:var(--fs-5xl);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.gruss p{margin:6px 0 0;color:var(--tx-body);font-size:var(--fs-lg)}
+.gruss p b{color:var(--tinte)}
+.gruss .stand{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--tx-muted);margin-top:4px}
+.gruss .stand::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--st-ok)}
+
+/* ============================================================
+   MITARBEITER-APP (Telefon)
+   ============================================================ */
+.ma-kopf{flex:0 0 56px;height:56px;background:var(--navy);color:var(--nacht-elfenbein);display:flex;align-items:center;gap:10px;padding:0 8px 0 16px}
+.ma-kopf .wer small{display:block;font:700 9.5px/1 var(--jf);letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold)}
+.ma-kopf .wer b{display:block;font-size:var(--fs-lg);font-weight:600;margin-top:3px}
+.ma-kopf .werkzeuge .wz{color:var(--nacht-elfenbein)}
+.ma-kopf .werkzeuge .wz:hover{background:rgba(255,255,255,.08)}
+.held{position:relative;overflow:hidden;border-radius:var(--r-l);padding:16px 16px 14px;color:var(--nacht-elfenbein);background:var(--bordeaux);box-shadow:var(--sh-2)}
+.held.ruhig{background:var(--navy-flach)}
+.held::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--nacht-gold);opacity:.85}
+.held .kick{display:flex;align-items:center;justify-content:space-between;font:700 10.5px/1 var(--jf);letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold)}
+.held .kick span{font:600 11px/1 var(--jf);letter-spacing:0;text-transform:none;padding:4px 9px;border-radius:999px;border:1px solid rgba(246,240,224,.35);color:var(--nacht-elfenbein);font-variant-numeric:tabular-nums}
+.held h3{margin:10px 0 2px;font-size:var(--fs-3xl);font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.held .zeit{font-size:var(--fs-lg);font-weight:500;font-variant-numeric:tabular-nums;color:var(--nacht-creme)}
+.held .ort{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:var(--fs-md);color:var(--nacht-elfenbein)}
+.held .ort .kn{margin-left:auto;height:34px;background:var(--nacht-gold);color:var(--akzent-tinte);border-radius:999px}
+.held .psa{margin-top:10px;padding-top:8px;border-top:1px solid rgba(246,240,224,.18);font-size:var(--fs-sm);color:var(--nacht-dunst);display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.antwort{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.antwort .kn{height:44px;justify-content:center;border-radius:12px}
+.antwort .kn.ok{background:var(--st-ok);color:#fff}
+.antwort .kn.ghost{background:var(--flaeche)}
+.woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.woche div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:10px;font-size:10px;font-weight:600;color:var(--tx-muted);letter-spacing:.06em}
+.woche div b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-md);font-weight:600;color:var(--tinte);font-variant-numeric:tabular-nums;letter-spacing:0}
+.woche div.belegt b{box-shadow:inset 0 0 0 1.5px var(--linie-stark)}
+.woche div.heute b{background:var(--akzent);color:var(--akzent-tinte)}
+.woche div small{font-size:10px;font-weight:500;color:var(--tx-body);font-variant-numeric:tabular-nums;letter-spacing:0}
+.woche div i{width:6px;height:6px;border-radius:50%;background:var(--st-ok);display:block}
+.woche div i.gefahr{background:var(--st-gefahr)}
+.woche div i.ohne{visibility:hidden}
+.tagkopf{display:flex;align-items:center;gap:10px;margin-top:4px}
+.tagkopf .pl{width:38px;height:38px;border-radius:10px;background:var(--tinte);color:var(--nacht-gold);display:grid;place-items:center;font:700 13px/1 var(--jf);font-variant-numeric:tabular-nums;flex-direction:column;gap:2px}
+.tagkopf .pl small{font:700 8.5px/1 var(--jf);color:var(--flaeche);letter-spacing:.06em}
+.tagkopf b{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-muted)}
+.tagkopf::after{content:"";flex:1;height:1px;background:var(--linie-weich)}
+.schicht{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);padding:12px 14px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:8px}
+.schicht .sk{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.schicht .sk b{font-size:var(--fs-xl);font-weight:600;letter-spacing:-.01em}
+.schicht .sk .zeit{font-size:var(--fs-sm);font-weight:600;color:var(--akzent-tx);background:var(--akzent-weich);padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.schicht .sr{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
+.schicht .sr .rolle{font:700 10px/1 var(--jf);letter-spacing:.04em;padding:4px 7px;border-radius:6px;background:var(--tinte);color:var(--nacht-elfenbein)}
+.schicht .sr .det{margin-left:auto;color:var(--akzent-tx);font-weight:600}
+.schicht .st{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);color:var(--tx-muted)}
+.ma-tabs{flex:0 0 auto;height:64px;padding:6px 2px 10px;background:color-mix(in srgb,var(--flaeche) 94%,transparent);border-top:1px solid var(--linie);display:grid;grid-template-columns:repeat(7,1fr)}
+.ma-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;color:var(--tx-muted);min-height:44px;position:relative}
+.ma-tabs button .ic{width:20px;height:20px}
+.ma-tabs button.an{color:var(--akzent-tx)}
+.ma-tabs button.an .ic{background:var(--akzent-weich);border-radius:8px;padding:3px;width:28px;height:24px}
+.ma-tabs button .z{position:absolute;top:0;right:calc(50% - 20px);min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:var(--st-gefahr);color:var(--st-voll-tx);font:700 9px/15px var(--jf)}
+.sektion{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sektion h3{margin:0;font-size:var(--fs-lg);font-weight:600}
+.sektion .n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--flaeche-tief);color:var(--tx-body);font:600 10.5px/20px var(--jf);text-align:center}
+.sektion .link{margin-left:auto;font-size:var(--fs-sm);font-weight:600;color:var(--akzent-tx)}
+.liste{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);padding:2px 14px;box-shadow:var(--sh-1)}
+.liste .aufgabe{padding:11px 0}
+.tage7{display:flex;gap:6px;overflow:hidden}
+.tage7 div{flex:0 0 76px;border:1px solid var(--linie);border-radius:12px;padding:8px 8px 8px;background:var(--flaeche)}
+.tage7 div b{display:block;font-size:var(--fs-lg);font-weight:600;font-variant-numeric:tabular-nums}
+.tage7 div b small{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--tx-muted);margin-left:4px}
+.tage7 div span{display:block;font-size:var(--fs-xs);color:var(--tx-body);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tage7 div.heute{border-color:var(--akzent)}
+.tage7 div.frei span{color:var(--st-ok)}
+.notfall{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche)}
+.notfall b{color:var(--st-gefahr);display:flex;align-items:center;gap:6px}
+.notfall .kn{margin-left:auto;height:36px}
+.notfall .kn.rot{background:var(--st-gefahr);color:#fff;border-radius:999px;font-weight:700}
+</style>
+</head>
+<body>
+<script>
+// ---- Ikonen (Linie, 1.7 px) — dieselbe Familie wie LinienIcon.jsx ----
+const I = {
+ up: '<path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+ down: '<path d="M12 5v14m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+ target: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+ rowx: '<path d="M4 7h10M4 12h7M4 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m16 15 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+ trash: '<path d="M5 7h14M9 7V5h6v2m-9 0 1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+ plan:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ box:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>',
+ truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M21 19c0-2.4-1.6-4.4-3.8-5"/>',
+ chart:'<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".8"/><rect x="10.5" y="6" width="3" height="12" rx=".8"/><rect x="16" y="9" width="3" height="9" rx=".8"/>',
+ star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>',
+ person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+ home:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',
+ car:'<path d="M5 13 7 7h10l2 6"/><rect x="3" y="13" width="18" height="6" rx="1.5"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
+ doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+ euro:'<path d="M18 6.5A7 7 0 0 0 7 12a7 7 0 0 0 11 5.5"/><path d="M4 10h9M4 14h9"/>',
+ more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+ chevR:'<path d="m9 6 6 6-6 6"/>',
+ chevL:'<path d="m15 6-6 6 6 6"/>',
+ chevD:'<path d="m6 9 6 6 6-6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m10.9 12.1 9.1-9.1M15 5l3 3M18 2l3 3"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+ swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+ shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+ scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
+ inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+ minus:'<path d="M5 12h14"/>',
+ cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 13h3M13 13h3M8 17h3"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/>',
+};
+const ic = (n, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`;
+
+// ---- Ressorts der Maison (zentralen.js), mit Modulen aus NAVG (Wörter unverändert) ----
+const RESSORTS = [
+ {id:'assistenz', ik:'star', t:'Assistenz', z:null, m:[['lage','Lage','compass'],['assistent','Josan-Assistent','chat'],['entscheidungen','Entscheidungen','alert']]},
+ {id:'koordination', ik:'grid', t:'Koordination', z:'7', m:[['koord','Koordination','compass'],['todosall','Alle Aufgaben','inbox'],['ziele','Ziele','check'],['ueberwachung','Überwachung','chart'],['gfcockpit','Zahlen-Cockpit','chart'],['berichte','Berichte','doc'],['todos','Meine Aufgaben','inbox']]},
+ {id:'controlling', ik:'chart', t:'Controlling', z:null, m:[['rentab','Rentabilität je Baustelle','chart'],['statzuord','Kosten-Zuordnung','inbox'],['statkosten','Kostenmodell','euro'],['defizit','Wirtschaft','euro'],['monat','Monat & Statistik','chart'],['finanzen','Kosten & Erlöse','euro']]},
+ {id:'disposition', ik:'plan', t:'Disposition', z:'21', m:[['plan','Wochenplan','plan'],['quartal','Wochen-Übersicht','grid'],['bilanz','Wochenbilanz','layers'],['postfach','Baustellen-Postfach','inbox'],['datencenter','Datencenter','box'],['notation','Notation & Stellungnahme','alert'],['cockpit','Cockpit','compass']]},
+ {id:'ln', ik:'check', t:'Leistungsnachweise', z:'9', m:[]},
+ {id:'material', ik:'box', t:'Material', z:'3', m:[['material','Material','box'],['matverfolgung','Material-QR','scan']]},
+ {id:'kraftstoff', ik:'drop', t:'Kraftstoff', z:'4', m:[]},
+ {id:'kommunikation', ik:'chat', t:'Kommunikation', z:'12', m:[['msgs','Mitteilungen','chat'],['wa','WhatsApp','send'],['unbest','Bestätigungen','clock'],['durchfuehrung','Durchführung','check'],['antr','Anträge','inbox'],['abwesenheiten','Abwesenheiten','users'],['showroom','Showroom','users']]},
+ {id:'unterkunft', ik:'home', t:'Unterkunft', z:'3', m:[]},
+ {id:'fahrgemeinschaft', ik:'car', t:'Fahrgemeinschaften', z:null, m:[]},
+ {id:'fuhrpark', ik:'truck', t:'Fuhrpark', z:'1', m:[['fzliste','Fahrzeugliste','grid'],['fzzuord','Auto ↔ Mitarbeiter','users'],['fzprotokoll','Übergabe-Protokolle','doc'],['fzpostfach','Fahrzeugpostfach','inbox'],['fzfuehrerschein','Führerscheine','person'],['fzadac','ADAC','check'],['fzwartung','TÜV & Wartung','clock'],['fzereignis','Ereignisse','alert'],['fzfahrten','Fahrten je Fahrzeug','chart'],['fzversicherung','Versicherung','shield'],['fzkosten','Kfz-Kosten','euro']]},
+ {id:'personal', ik:'users', t:'Personal', z:'25', m:[['dokumente','Dokumente & Befähigungen','doc'],['schulungen','Schulungen','check'],['urlaubverw','Urlaub','cal'],['bestaetigungen','Bestätigungen','check'],['kosten','Kosten','euro'],['psakleidung','PSA & Kleidung','box'],['medizinisch','Medizin. Unterlagen','users']]},
+ {id:'lohn', ik:'euro', t:'Lohn & Gehalt', z:null, m:[['lohnauto','Lohn (automatisch)','euro'],['lohnmonat','Lohn-Monat','cal'],['lohn','Lohnabrechnungen','doc'],['loehne','Stundenlöhne','euro']]},
+ {id:'projekt', ik:'doc', t:'Projekte', z:'2', m:[]},
+ {id:'qm', ik:'shield', t:'Qualitätsmanagement', z:'4', m:[['qmcockpit','QM-Übersicht','grid'],['abweichungen','Abweichungen & Maßnahmen','alert'],['auditmappe','Audit-Mappe','check']]},
+ {id:'protokoll', ik:'clock', t:'Protokoll & Archiv', z:null, m:[['dokumentation','Dokumentation','doc'],['verlauf','Verlauf (wer hat was getan)','clock']]},
+ {id:'system', ik:'settings', t:'Verwaltung & System', z:'3', m:[['stamm','Stammdaten','users'],['speicher','Speicher','grid'],['diagnose','System-Health','alert']]},
+ {id:'team', ik:'person', t:'Mein Konto', z:null, m:[]},
+];
+
+function leiste({offen, an, schmal=false}) {
+ const items = RESSORTS.map(r => {
+  const ist = r.id===offen;
+  const rot = ['disposition','kommunikation'].includes(r.id); /* danger seulement si un fait rouge (zaehler-ton) */
+  return `<button class="leiste-item${ist?' offen':''}" data-ressort="${r.id}">${ic(r.ik)}<span class="w">${r.t}</span>${r.z?`<span class="z${rot?'':' ruhig'}">${r.z}</span>`:''}</button>`;
+ }).join('');
+ return `<aside class="leiste">
+  <div class="leiste-marke"><span class="logo"><img src="logo.png" alt="Josan-Bahnbetrieb"></span><button class="leiste-falten" title="Leiste schmal">${ic('chevL','ic k')}</button></div>
+  <div class="leiste-suche">${ic('search','ic k')}<span>Suchen …</span><kbd>⌘K</kbd></div>
+  <nav class="leiste-nav">
+   <div class="leiste-brau">Favoriten</div>
+   <button class="leiste-item">${ic('star')}<span class="w">KW 45 · Rheinbrücke Köln</span></button>
+   <button class="leiste-item">${ic('star')}<span class="w">Lohn-Monat · November</span></button>
+   <div class="leiste-brau">Ressorts</div>
+   ${items}
+   <button class="leiste-item" style="margin-top:6px">${ic('help')}<span class="w">Tutorial</span></button>
+  </nav>
+  <div class="leiste-fuss">
+   <div class="reihe"><button class="ik" title="Hell / Dunkel">${ic('moon','ic k')}</button><button class="ik" title="Schrift kleiner">${ic('minus','ic k')}</button><span class="wert">100 %</span><button class="ik" title="Schrift größer">${ic('plus','ic k')}</button><button class="ik" title="Passwort ändern">${ic('key','ic k')}</button></div>
+   <div class="reihe"><button class="schrift"><span>Standard</span>${ic('chevD','ic k')}</button></div>
+   <div class="reihe"><button class="aus">${ic('swap','ic k')}<span>Profil wechseln</span></button><button class="aus" style="margin-left:auto">${ic('out','ic k')}<span>Abmelden</span></button></div>
+  </div>
+ </aside>`;
+}
+
+function kopfleiste({faden, titel, zeit=null, telefon=false}) {
+ const f = telefon
+  ? `<div class="faden"><a href="#">‹ ${faden[0]}</a><h1>${titel}</h1></div>`
+  : `<div class="faden">${faden.map(x=>`<a href="#">${x}</a><span class="sep">›</span>`).join('')}<h1>${titel}</h1><button class="mehr" title="Favorit · Link kopieren">${ic('more','ic k')}</button></div>`;
+ const z = zeit ? `<div class="zeitwahl"><button>${ic('chevL','ic k')}</button><b>${zeit}</b><button>${ic('chevR','ic k')}</button></div>` : '';
+ return `<header class="kopfleiste">${telefon?`<button class="burger">${ic('menu')}</button>`:''}${f}${z}
+  <div class="werkzeuge">
+   ${telefon?`<button class="wz" title="Suchen">${ic('search')}</button>`:`<button class="anwesend" title="Team online"><span class="av">AN</span><span class="av">TH</span><span class="av">ME</span><small>3</small></button>`}
+   <button class="wz" title="Benachrichtigungen">${ic('bell')}<span class="z">8</span></button>
+   ${telefon?'':`<button class="wz" title="Hilfe zu diesem Bildschirm">${ic('help')}<span class="z gold">2</span></button>`}
+   <button class="konto" title="Wilfrid · Administrator">W</button>
+  </div></header>`;
+}
+
+function ressortLeiste(rid, an, {telefon=false}={}){
+ const r = RESSORTS.find(x=>x.id===rid); if(!r) return '';
+ const mods = r.m.length ? r.m : [[rid, r.t, r.ik]];
+ return `<nav class="rleiste${telefon?' tel':''}" aria-label="Ressort ${r.t}"><a class="zurueck" href="#" title="${r.t} — Ressortseite">${ic('chevL','ic k')}${ic(r.ik,'ic k')}<span>${r.t}</span></a><div class="mods">${mods.map(([id,w,ik])=>`<button class="mod${id===an?' an':''}" data-view="${id}" title="${w}">${ic(ik,'ic k')}<span>${w}</span></button>`).join('')}</div>${telefon?'':`<span class="zahl" title="Offene Punkte im Ressort">${r.z||'—'}</span>`}</nav>`;
+}
+
+function modulKopf(r, {kennzahl, satz, gesten}){
+ return `<section class="modkopf" aria-label="${r.t}"><div class="mk-l">${ic(r.ik,'ic k')}<div><div class="brau">Ressort · 1 Modul</div><h2>${r.t}</h2></div></div><div class="mk-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(201,165,92,.25)" stroke-width="3"/><circle cx="22" cy="22" r="19" fill="none" stroke="var(--nacht-gold)" stroke-width="3" stroke-dasharray="${Math.round(119*kennzahl.anteil)} 119" stroke-linecap="round" transform="rotate(-90 22 22)"/></svg><div><b>${kennzahl.wert}</b><small>${kennzahl.wort}</small></div></div><p class="mk-satz">${satz}</p><div class="mk-gesten">${gesten}</div></section>`;
+}
+
+function josan(text='Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.', n='47'){
+ return `<div class="josan"><span class="j">J</span><span><b>Josan denkt mit</b> · ${text}</span><span class="n" style="font-weight:600;color:var(--tx-muted)">${n}</span>${ic('chevR','ic k pf')}</div>`;
+}
+
+// ---- LAGE (Bureau) ----
+function lageInhalt(){
+ return `<div class="inhalt">
+  <div class="gruss"><div class="datum">${ic('sun','ic k')}Donnerstag, 5. November<span class="kw">KW 45</span></div><h2>Guten Morgen, Wilfrid</h2><p>Heute arbeiten <b>4 Leute</b> auf <b>4 Baustellen</b>. <b>5 Punkte</b> warten auf dich.</p><span class="stand">Aktualisiert 08:11</span></div>
+  <div class="kacheln">
+   <div class="kachel auf"><small>Bestätigungen offen</small><b class="gefahr">14</b><em>von 25 · KW 45</em>${ic('chevR','ic k pf')}</div>
+   <div class="kachel auf"><small>Leistungsnachweise fehlen</small><b class="warn">12</b><em>4 in dieser Woche</em>${ic('chevR','ic k pf')}</div>
+   <div class="kachel auf"><small>Anträge zu entscheiden</small><b>2</b><em>Urlaub · Tausch</em>${ic('chevR','ic k pf')}</div>
+   <div class="kachel auf"><small>Nachrichten</small><b>3</b><em>Fabian Nack · dringend</em>${ic('chevR','ic k pf')}</div>
+  </div>
+  <div class="spalten">
+   <div class="karte"><div class="karte-kopf">${ic('compass','ic k')}<h3>Heute im Einsatz</h3><a class="link" href="#">Tagesplan öffnen ${ic('chevR','ic k')}</a></div>
+    <div class="karte-leib">
+     <div class="zeile"><span class="zeit">05:00<small>–13:00</small></span><span class="ort"><b>BÜ Wiesloch</b><small>Fwd · A-2290</small></span><span class="ma">${ic('users','ic k')}1</span><span class="pastille warn">1 unbestätigt</span></div>
+     <div class="zeile"><span class="zeit">06:00<small>–14:00</small></span><span class="ort"><b>Mannheim Rbf</b><small>DB Netz · A-2301</small></span><span class="ma">${ic('users','ic k')}1</span><span class="pastille warn">1 unbestätigt</span></div>
+     <div class="zeile"><span class="zeit">07:00<small>–15:00</small></span><span class="ort"><b>Bf Landau</b><small>InfraGo · A-2322</small></span><span class="ma">${ic('users','ic k')}1</span><span class="pastille ok">bestätigt</span></div>
+     <div class="zeile"><span class="zeit">07:00<small>–15:00</small></span><span class="ort"><b>Ludwigshafen Rbf</b><small>InfraGo · A-2312</small></span><span class="ma">${ic('users','ic k')}1</span><span class="pastille ok">bestätigt</span></div>
+    </div></div>
+   <div class="karte"><div class="karte-kopf">${ic('check','ic k')}<h3>Jetzt erledigen</h3><span class="n">5</span></div>
+    <div class="karte-leib">
+     <div class="aufgabe"><span class="ik warn">${ic('clock','ic k')}</span><span><b>Bestätigungen nachfassen</b><small>4 Leute · 6 abgelehnt · KW 45</small><span class="balken"><i></i></span></span><span class="n">14</span>${ic('chevR','ic k pf')}</div>
+     <div class="aufgabe"><span class="ik gold">${ic('inbox','ic k')}</span><span><b>Rückmeldungen prüfen</b><small>KW 45</small></span><span class="n">2</span>${ic('chevR','ic k pf')}</div>
+     <div class="aufgabe"><span class="ik">${ic('doc','ic k')}</span><span><b>Leistungsnachweise einholen</b><small>Sakra nachfassen</small></span><span class="n">12</span>${ic('chevR','ic k pf')}</div>
+     <div class="aufgabe"><span class="ik">${ic('inbox','ic k')}</span><span><b>Anträge entscheiden</b><small>Urlaub · Schicht-Tausch</small></span><span class="n">2</span>${ic('chevR','ic k pf')}</div>
+     <div class="aufgabe"><span class="ik">${ic('chat','ic k')}</span><span><b>Nachrichten beantworten</b><small>Fabian Nack, seit 3 Tagen</small></span><span class="n">3</span>${ic('chevR','ic k pf')}</div>
+    </div></div>
+  </div>
+  ${josan('Aus dem Wochenplan abgeleitet: 11 Leistungsnachweise · 12 Checklisten.', '47')}
+ </div>`;
+}
+
+// ---- RESSORTSEITE Disposition ----
+function ressortInhalt(){
+ return `<div class="inhalt">
+  <section class="szene"><div class="szene-kopf"><span class="szene-ic">${ic('plan')}</span><div><div class="brau">Ressort · 7 Module</div><h2>Disposition</h2><p class="satz">Wochenplan, Übersicht, Bilanz, Baustellen-Postfach, Datencenter und Notation.</p></div>
+   <div class="szene-kpis"><div><b>12</b><small>Baustellen KW 45</small></div><div><b>25</b><small>Schichten</small></div><div><b class="num">11/25</b><small>bestätigt</small></div></div></div>
+   <div class="szene-module">
+    <button class="modul"><span class="ik">${ic('plan','ic k')}</span><span><b>Wochenplan</b><small>Die Woche planen: Baustellen, Teams, Schichten.</small></span><span class="z">15</span></button>
+    <button class="modul"><span class="ik">${ic('grid','ic k')}</span><span><b>Wochen-Übersicht</b><small>Mehrere Wochen auf einen Blick.</small></span></button>
+    <button class="modul"><span class="ik">${ic('layers','ic k')}</span><span><b>Wochenbilanz</b><small>Was die Woche ergeben hat.</small></span></button>
+    <button class="modul"><span class="ik">${ic('inbox','ic k')}</span><span><b>Baustellen-Postfach</b><small>Alles, was je Baustelle eingeht.</small></span><span class="z">19</span></button>
+    <button class="modul"><span class="ik">${ic('box','ic k')}</span><span><b>Datencenter</b><small>Alle Dateien und Nachweise der Baustellen.</small></span><span class="z ruhig">28</span></button>
+    <button class="modul"><span class="ik">${ic('alert','ic k')}</span><span><b>Notation & Stellungnahme</b><small>Notationen und Stellungnahmen.</small></span><span class="z">1</span></button>
+    <button class="modul"><span class="ik">${ic('compass','ic k')}</span><span><b>Cockpit</b><small>Der Tag auf einen Blick: Einsätze, Warnungen, Bestätigungen.</small></span></button>
+   </div></section>
+  <div class="spalten gleich">
+   <div class="karte"><div class="karte-kopf">${ic('alert','ic k')}<h3>Was heute zählt</h3><span class="n">5</span></div><div class="karte-leib">
+    <div class="aufgabe"><span class="ik warn">${ic('clock','ic k')}</span><span><b>14 Bestätigungen fehlen</b><small>Frist heute 12:00 · 4 Leute</small></span><span class="n">14</span>${ic('chevR','ic k pf')}</div>
+    <div class="aufgabe"><span class="ik">${ic('users','ic k')}</span><span><b>Bertil Bornemann nicht planbar</b><small>BÜP-Schein abgelaufen 26.10.</small></span><span class="n">1</span>${ic('chevR','ic k pf')}</div>
+    <div class="aufgabe"><span class="ik">${ic('home','ic k')}</span><span><b>3 Unterkunft-Fälle offen</b><small>Mannheim Rbf · KW 45</small></span><span class="n">3</span>${ic('chevR','ic k pf')}</div>
+   </div></div>
+   <div class="karte"><div class="karte-kopf">${ic('clock','ic k')}<h3>Zuletzt im Ressort</h3></div><div class="karte-leib">
+    <div class="zeile"><span class="zeit">08:05</span><span class="ort"><b>Plan senden · KW 45</b><small>86 Mitarbeiter · Wilfrid</small></span><span class="pastille ok">gesendet</span></div>
+    <div class="zeile"><span class="zeit">07:52</span><span class="ort"><b>Kasten geändert · Karlsruhe Gbf</b><small>Uhrzeit 07:00–19:00 · Thierry</small></span><span class="pastille info">neu zu bestätigen</span></div>
+    <div class="zeile"><span class="zeit">07:40</span><span class="ort"><b>LN akzeptiert · Kaiserslautern Hbf</b><small>02.11–04.11 · Medard</small></span><span class="pastille ok">LN</span></div>
+   </div></div>
+  </div>
+  ${josan('Zwei Posten offen am Samstag. Milan Alder ist frei geworden.', '18')}
+ </div>`;
+}
+
+// ---- WOCHENPLAN ----
+function kasten({zeit, sp='Früh', zustand='ok', leute=[], mat=null, kf=[1,0,0], n='2/2', fehlt=0}){
+ const kt = `<div class="kt"><span>${zeit}</span><span class="sp">${sp}</span>${fehlt?`<span class="fehlt">${fehlt} fehlt</span>`:`<span class="voll">${n}</span>`}</div>`;
+ const ps = leute.map(([r,nm,f])=>`<div class="p${f?' fehlt':''}"><em>${r}</em>${nm}</div>`).join('');
+ return `<div class="kasten ${zustand}">${kt}${ps}${mat?`<div class="mat">${ic('box','ic k')}${mat}</div>`:''}<div class="kf"><i class="${kf[0]?'an':''}">LN</i><i class="${kf[1]?'an':''}">RE</i><i class="${kf[2]?'an':''}">LO</i><span>${n}</span></div></div>`;
+}
+function planInhalt({telefon=false, seite=true}={}){
+ const tage = [['Mo','02'],['Di','03'],['Mi','04'],['Do','05'],['Fr','06'],['Sa','07'],['So','08']];
+ const kopf = `<div class="wm-h ecke">Baustelle</div>` + tage.map(([k,d],i)=>`<div class="wm-h${i===3?' heute':''}${i>=5?' we':''}"><b>${d}</b>${k}${i===3?'<span style="margin-left:auto;color:var(--akzent-tx);letter-spacing:.08em">Heute</span>':''}</div>`).join('');
+ const z = (inner, i) => `<div class="wm-z${i===3?' heute':''}${i>=5?' we':''}">${inner||'<div class="leer">+</div>'}</div>`;
+ const bs = (name, kunde, anr, tage, st) => `<div class="wm-bs"><b>${name}</b><small>${kunde} · ${anr} · ${tage}</small>${st}<div class="tun"><button class="plus">+ Schicht</button><button>Früh</button><button>Spät</button><button>Nacht</button><button title="Rund um die Uhr">24 h</button></div><div class="tun zwei"><button class="ik" title="Zeile hoch" aria-label="Zeile hoch">${ic('up','ic k')}</button><button class="ik" title="Zeile runter" aria-label="Zeile runter">${ic('down','ic k')}</button><button class="ik" title="Soll" aria-label="Soll">${ic('target','ic k')}</button><button class="ik" title="Zwilling" aria-label="Zwilling">${ic('layers','ic k')}</button><button class="ik" title="Zeile löschen" aria-label="Zeile löschen">${ic('rowx','ic k')}</button><button class="ik" title="Baustelle löschen" aria-label="Baustelle löschen">${ic('trash','ic k')}</button></div></div>`;
+ const z1 = kasten({zeit:'06:00–15:00', zustand:'gefahr', leute:[['SI','Fabian Nack'],['BÜP','offen',1]], mat:'ATWS · 1 · 4 Box', kf:[1,0,0], n:'1/2', fehlt:1});
+ const z2 = kasten({zeit:'07:00–19:00', zustand:'ok', leute:[['SA','Dorian Hellmann'],['HELFER','Fabian Nack']], mat:'ATWS 1 · 4 Box, Warnweste', kf:[1,1,0], n:'2/2'});
+ const z3 = kasten({zeit:'08:00–16:00', zustand:'warn', leute:[['SA','Timon Neuber']], kf:[0,0,0], n:'1/1'});
+ const z4 = kasten({zeit:'22:00–06:00', sp:'Nacht', zustand:'ok', leute:[['SA','Timon Neuber'],['SI','Dorian Hellmann']], mat:'ATWS 2 · 2 Box', kf:[1,0,0], n:'2/2'});
+ const z5 = kasten({zeit:'07:00–17:00', zustand:'gefahr', leute:[['SA','Dorian Hellmann'],['SI','offen',1]], kf:[0,0,0], n:'1/2', fehlt:1});
+ const zeilen = [
+  [bs('Karlsruhe Gbf','InfraGo','A-2305','Mo · 1 Schicht','<span class="pastille gefahr">1 unvollständig</span>'), [z1,'','','','','','']],
+  [bs('BÜ Wiesloch','Fwd','A-2290','Do–Fr · 2 Schichten','<span class="pastille warn">unbestätigt</span>'), ['','','',z3,z3,'','']],
+  [bs('Kaiserslautern Hbf','InfraGo','A-2291','Mo–Mi · 3 Schichten','<span class="pastille ok">komplett</span>'), [z2,z2,kasten({zeit:'08:00–16:00',zustand:'ok',leute:[['SA','Dorian Hellmann']],kf:[1,1,1],n:'1/1'}),'','','','']],
+  [bs('Mannheim Rbf','DB Netz','A-2301','Di–Do · 3 Schichten','<span class="pastille gefahr">2 unvollständig</span>'), ['',z4,z5,z5,'','','']],
+  [bs('Homburg (Saar)','Fwd','A-2318','Mo · 1 Schicht','<span class="pastille neutral">storniert</span>'), [kasten({zeit:'06:00–14:00',zustand:'storno',leute:[['HELFER','Milan Alder']],kf:[0,0,0],n:'1/1'}),'','','','','','']],
+  [bs('Bf Bruchsal','Fwd','A-2288','Di · Nacht','<span class="pastille ok">komplett</span>'), ['',z4,'','','','','']],
+ ];
+ const grid = `<div class="wm"><div class="wm-grid">${kopf}${zeilen.map(([b,zs])=>b+zs.map((x,i)=>z(x,i)).join('')).join('')}</div></div>`;
+ const seiteHtml = seite ? `<aside class="planseite"><div class="wb-kopf">Werkbank <small>13 Analysen · eine offen</small><button class="ik" title="Anheften">${ic('pin','ic k')}</button></div>
+  <div class="falte offen"><div class="falte-kopf">${ic('compass','ic k')}Planungsassistent<span class="z warn">3</span>${ic('chevR','ic k pf')}</div><div class="falte-leib">
+   <div class="zl"><b>Mo 02.11</b> · 1 Konflikt<span class="pastille gefahr ohne">BÜP</span></div><div class="zl"><b>Sa 07.11</b> · 2 Posten offen<span class="pastille warn ohne">SA · SI</span></div>
+   <div class="zl"><span>Milan Alder ist frei geworden (Homburg storniert)</span></div>
+   <button class="kn tinte klein" style="margin-top:8px">Woche vorschlagen</button></div></div>
+  <div class="falte"><div class="falte-kopf">${ic('alert','ic k')}Optimierbar<span class="z">0/15</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="falte"><div class="falte-kopf">${ic('home','ic k')}Unterkunft-Fälle<span class="z warn">3</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="falte"><div class="falte-kopf">${ic('chart','ic k')}Plan / Ist<span class="z">2/26</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="falte"><div class="falte-kopf">${ic('layers','ic k')}Zwilling<span class="z ruhig">aus</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="falte"><div class="falte-kopf">${ic('send','ic k')}Plan senden<span class="z gefahr">5</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="falte"><div class="falte-kopf">${ic('check','ic k')}Planungsqualität<span class="z gefahr">4</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="falte"><div class="falte-kopf">${ic('pin','ic k')}Entfernungs-Matrix<span class="z">0/143</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="falte"><div class="falte-kopf"><span class="j" style="width:18px;height:18px;border-radius:50%;border:1.5px solid var(--akzent);display:grid;place-items:center;font:700 10px/1 var(--jf);color:var(--akzent-tx)">J</span>Frage an Josan${ic('chevR','ic k pf')}</div></div>
+ </aside>` : '';
+ return `<div class="inhalt" style="padding-bottom:0">
+  <div class="kopfzeile"><div><div class="brau">Disposition · KW 45</div><h2>Wochenplan</h2><p class="satz"><b>12 Baustellen</b> · 25 Schichten · <b>205:30 h</b> geplant · 11/25 bestätigt · <span style="color:var(--st-gefahr);font-weight:600">15 Schichten unvollständig</span></p></div>
+   <div class="gesten"><button class="kn prim">${ic('plus')}Baustelle</button><button class="kn ghost">${ic('send')}Plan senden <span class="pastille gefahr ohne" style="height:18px">5</span></button></div></div>
+  <div class="leisteW"><span class="chip" title="Woche kopieren → +7 Tage">${ic('swap','ic k')}Woche kopieren</span><span class="chip">Drucken</span><span class="chip">Plan als PDF</span><span class="chip">Excel (Baukasten)</span><span class="chip" title="Datum wählen">${ic('plan','ic k')}Datum wählen</span><span class="chip">+ Woche</span><span class="pastille ok" title="Gesendet · bestätigt · Stunden">✉ 5/5 gesendet · ✓ 1/5 bestätigt · 92:00 h</span><div class="segment" style="margin-left:auto"><button>Übersicht</button><button class="an">Normal</button><button>Detail</button></div><div class="segment"><button class="an">Woche</button><button>Tag</button></div></div>
+  <div class="instr"><span class="ibrau">Analyse</span><span class="ichip">Qualität <b class="gef">4</b></span><span class="ichip">Assistent <b class="wrn">3</b></span><span class="ichip">Optimierbar <b>0/15</b></span><span class="ichip">Unterkunft <b class="wrn">3</b></span><span class="ichip">Plan/Ist <b>2/26</b></span><span class="ichip">Zwilling <b>aus</b></span><span class="ichip">Senden <b class="gef">5</b></span><span class="ichip">Matrix <b>0/143</b></span><div class="suche" style="margin-left:auto;max-width:300px">${ic('search','ic k')}Baustelle, Name, A-Nr. … <kbd style="margin-left:auto;font:500 10px/1 var(--jf);padding:3px 5px;border:1px solid var(--linie-stark);border-radius:5px">/</kbd></div><span class="chip an">${ic('alert','ic k')}Unvollständig <span class="z">15</span> ↓</span><button class="info" title="Erklärung: Statuten, Farben, Spuren">${ic('help','ic k')}</button></div>
+  <div class="plan${seite?'':' ohne-seite'}">${grid}${seiteHtml}</div>
+  ${josan('Bertil Bornemann ist nicht planbar: BÜP-Schein abgelaufen. Vorschlag: Milan Alder.', '18')}
+ </div>`;
+}
+
+// ---- MODULSCHIRM Leistungsnachweise ----
+function lnInhalt(){
+ return `<div class="inhalt">
+  <div class="kacheln">
+   <div class="kachel"><small>Ohne LN</small><b class="gefahr">4</b></div>
+   <div class="kachel"><small>Ohne RE</small><b class="warn">16</b></div>
+   <div class="kachel"><small>Zu prüfen</small><b class="gold">2</b></div>
+   <div class="kachel"><small>Tage komplett (LN & RE)</small><b>0<em>/ 16</em></b></div>
+  </div>
+  <div class="leisteW"><div class="reiter"><button class="an">${ic('inbox','ic k')}Eingang & Prüfung <span class="z">4</span></button><button>${ic('check','ic k')}Zuordnung <span class="z">4</span></button><button>${ic('send','ic k')}Vorbereitung & Versand</button><button>${ic('euro','ic k')}Abrechnung & Belege <span class="z">6</span></button><button>${ic('clock','ic k')}Qualität & Archiv</button></div></div>
+  <div class="leisteW" style="top:48px"><div class="segment"><button class="an">Ohne LN (Zeitraum) · 4</button><button>LN-Dossier</button><button>Klassisch</button></div><span class="chip" style="margin-left:auto">0/11 Boxen komplett</span><button class="info" title="Erklärung: Eine Box, ein LN über ihren Leistungszeitraum">${ic('help','ic k')}</button></div>
+  <div class="karte"><div class="karte-kopf">${ic('inbox','ic k')}<h3>Baustellenboxen ohne LN</h3><span class="n">02.11–08.11.26 · 4</span></div><div class="karte-leib" style="padding:0">
+   <table class="tabelle"><thead><tr><th>Baustelle</th><th>Zeitraum</th><th>Sakra</th><th>Ansprechpartner</th><th>Stand</th><th class="r">LN</th><th class="r">RE</th><th></th></tr></thead><tbody>
+    <tr><td><b>Kaiserslautern Hbf</b><br><small style="color:var(--tx-muted)">InfraGo · A-2291</small></td><td class="num">02.11 – 04.11 · 3 Tage</td><td>Fabian Nack</td><td>Hr. Weber · 0170 5551212</td><td><span class="pastille info">eingereicht · Mitarbeiter</span></td><td class="r"><span class="pastille gefahr ohne">ohne</span></td><td class="r"><span class="pastille gefahr ohne">ohne</span></td><td class="r"><button class="kn tinte klein">Vorschlag akzeptieren</button></td></tr>
+    <tr><td><b>Karlsruhe Gbf</b><br><small style="color:var(--tx-muted)">InfraGo · A-2305</small></td><td class="num">02.11 · 1 Tag</td><td>Bertil Bornemann</td><td>Fr. Lang · 0171 4455667</td><td><span class="pastille warn">angefordert</span></td><td class="r"><span class="pastille gefahr ohne">ohne</span></td><td class="r"><span class="pastille gefahr ohne">ohne</span></td><td class="r"><button class="kn ghost klein">LN anfordern</button></td></tr>
+    <tr><td><b>Mannheim Rbf</b><br><small style="color:var(--tx-muted)">DB Netz · A-2301</small></td><td class="num">03.11 – 05.11 · 3 Tage</td><td>Timon Neuber</td><td>Hr. Kaya · 0172 9988776</td><td><span class="pastille neutral">wartet auf Sakra</span></td><td class="r"><span class="pastille gefahr ohne">ohne</span></td><td class="r"><span class="pastille gefahr ohne">ohne</span></td><td class="r"><button class="kn ghost klein">Erinnern</button></td></tr>
+    <tr><td><b>BÜ Wiesloch</b><br><small style="color:var(--tx-muted)">Fwd · A-2290</small></td><td class="num">05.11 – 06.11 · 2 Tage</td><td>—</td><td>—</td><td><span class="pastille neutral">noch nicht fällig</span></td><td class="r"><span class="pastille neutral ohne">—</span></td><td class="r"><span class="pastille neutral ohne">—</span></td><td class="r"></td></tr>
+   </tbody></table></div></div>
+  ${josan('LN abgelehnt — Eskalation (Sakra nachfassen) · 7 weitere', '8')}
+ </div>`;
+}
+
+// ---- TELEFON Dispo ----
+function daumen(an){ const items=[['Lage','compass','lage',null],['Wochenplan','plan','plan','15'],['Mitteilungen','chat','msgs','3'],['Personal','users','personal',null],['Mehr','menu','mehr',null]]; return `<nav class="daumen">${items.map(([w,i,id,z])=>`<button class="${id===an?'an':''}">${ic(i)}<span>${w}</span>${z?`<span class="z">${z}</span>`:''}</button>`).join('')}</nav><button class="jknopf">J<span class="z">18</span></button>`; }
+function lageTelefon(){
+ return `<div class="inhalt">
+  <div class="gruss"><div class="datum">${ic('sun','ic k')}Do, 5. November<span class="kw">KW 45</span></div><h2>Guten Morgen, Wilfrid</h2><p>Heute <b>4 Leute</b> auf <b>4 Baustellen</b>. <b>5 Punkte</b> warten.</p></div>
+  <div class="kacheln"><div class="kachel auf"><small>Bestätigungen</small><b class="gefahr">14</b><em>/25</em></div><div class="kachel auf"><small>LN fehlen</small><b class="warn">12</b></div></div>
+  <div class="karte"><div class="karte-kopf">${ic('check','ic k')}<h3>Jetzt erledigen</h3><span class="n">5</span></div><div class="karte-leib">
+   <div class="aufgabe"><span class="ik warn">${ic('clock','ic k')}</span><span><b>Bestätigungen nachfassen</b><small>4 Leute · KW 45</small></span><span class="n">14</span>${ic('chevR','ic k pf')}</div>
+   <div class="aufgabe"><span class="ik gold">${ic('inbox','ic k')}</span><span><b>Rückmeldungen prüfen</b><small>KW 45</small></span><span class="n">2</span>${ic('chevR','ic k pf')}</div>
+   <div class="aufgabe"><span class="ik">${ic('doc','ic k')}</span><span><b>Leistungsnachweise einholen</b><small>Sakra nachfassen</small></span><span class="n">12</span>${ic('chevR','ic k pf')}</div>
+  </div></div>
+  <div class="karte"><div class="karte-kopf">${ic('compass','ic k')}<h3>Heute im Einsatz</h3><a class="link" href="#">Tagesplan ${ic('chevR','ic k')}</a></div><div class="karte-leib">
+   <div class="zeile"><span class="zeit">05:00</span><span class="ort"><b>BÜ Wiesloch</b><small>Fwd</small></span><span class="pastille warn">1 unbest.</span></div>
+   <div class="zeile"><span class="zeit">06:00</span><span class="ort"><b>Mannheim Rbf</b><small>DB Netz</small></span><span class="pastille warn">1 unbest.</span></div>
+   <div class="zeile"><span class="zeit">07:00</span><span class="ort"><b>Bf Landau</b><small>InfraGo</small></span><span class="pastille ok">bestätigt</span></div>
+  </div></div>
+ </div>`;
+}
+function planTelefon(){
+ return `<div class="inhalt" style="padding-bottom:0">
+  <div class="kopfzeile" style="gap:6px"><div style="display:flex;align-items:center;justify-content:space-between"><h2 style="font-size:var(--fs-3xl)">Wochenplan</h2><div class="zeitwahl" style="margin:0"><button>${ic('chevL','ic k')}</button><b>KW 45 · 02.11–08.11</b><button>${ic('chevR','ic k')}</button></div></div><p class="satz">12 Baustellen · 25 Schichten · 11/25 bestätigt · <span style="color:var(--st-gefahr);font-weight:600">15 unvollständig</span></p></div>
+  <div class="leisteW" style="overflow:hidden;gap:6px;flex-wrap:nowrap"><button class="kn prim" style="height:36px;padding:0 12px;flex:0 0 auto">${ic('plus')}Baustelle</button><span class="chip">Woche kopieren</span><span class="chip">Drucken</span><span class="chip">PDF</span><span class="chip" title="Excel · Datum wählen · + Woche · Plan senden">${ic('more','ic k')}</span></div>
+  <div class="leisteW" style="top:48px"><div class="segment"><button>Übersicht</button><button class="an">Normal</button><button>Detail</button></div><div class="segment"><button class="an">Woche</button><button>Tag</button></div><button class="info" style="margin-left:auto" title="⊕ / ⊖">${ic('plus','ic k')}</button></div>
+  <div class="falte"><div class="falte-kopf">${ic('compass','ic k')}Analyse · Assistent, Optimierbar, Unterkunft, Plan/Ist, Zwilling, Senden<span class="z gefahr">5</span>${ic('chevR','ic k pf')}</div></div>
+  <div class="wm" style="flex:1"><div class="wm-grid">
+   <div class="wm-h ecke">Baustelle</div><div class="wm-h"><b>02</b>Mo</div><div class="wm-h"><b>03</b>Di</div><div class="wm-h"><b>04</b>Mi</div><div class="wm-h heute"><b>05</b>Do</div><div class="wm-h"><b>06</b>Fr</div><div class="wm-h we"><b>07</b>Sa</div><div class="wm-h we"><b>08</b>So</div>
+   <div class="wm-bs"><b>Karlsruhe Gbf</b><small>A-2305</small><span class="pastille gefahr">1 fehlt</span></div><div class="wm-z">${kasten({zeit:'06–15',zustand:'gefahr',leute:[['SI','F. Nack'],['BÜP','offen',1]],kf:[1,0,0],n:'1/2',fehlt:1})}</div><div class="wm-z"><div class="leer">+</div></div><div class="wm-z"><div class="leer">+</div></div><div class="wm-z heute"><div class="leer">+</div></div><div class="wm-z"><div class="leer">+</div></div><div class="wm-z we"></div><div class="wm-z we"></div>
+   <div class="wm-bs"><b>BÜ Wiesloch</b><small>A-2290</small><span class="pastille warn">unbest.</span></div><div class="wm-z"></div><div class="wm-z"></div><div class="wm-z"></div><div class="wm-z heute">${kasten({zeit:'08–16',zustand:'warn',leute:[['SA','T. Neuber']],kf:[0,0,0],n:'1/1'})}</div><div class="wm-z">${kasten({zeit:'08–16',zustand:'warn',leute:[['SA','T. Neuber']],kf:[0,0,0],n:'1/1'})}</div><div class="wm-z we"></div><div class="wm-z we"></div>
+   <div class="wm-bs"><b>Kaiserslautern Hbf</b><small>A-2291</small><span class="pastille ok">komplett</span></div><div class="wm-z">${kasten({zeit:'07–19',zustand:'ok',leute:[['SA','D. Hellmann'],['HELFER','F. Nack']],kf:[1,1,0],n:'2/2'})}</div><div class="wm-z">${kasten({zeit:'07–19',zustand:'ok',leute:[['SA','D. Hellmann'],['HELFER','F. Nack']],kf:[1,1,0],n:'2/2'})}</div><div class="wm-z">${kasten({zeit:'08–16',zustand:'ok',leute:[['SA','D. Hellmann']],kf:[1,1,1],n:'1/1'})}</div><div class="wm-z heute"></div><div class="wm-z"></div><div class="wm-z we"></div><div class="wm-z we"></div>
+  </div></div>
+ </div>`;
+}
+
+// ---- MITARBEITER ----
+function maKopf(){ return `<header class="ma-kopf"><div class="wer"><small>Do 5. Nov · KW 45</small><b>Fabian Nack</b></div><div class="werkzeuge"><button class="wz" title="Notfall">${ic('shield')}</button><button class="wz" title="Suchen">${ic('search')}</button><button class="wz" title="Benachrichtigungen">${ic('bell')}<span class="z">2</span></button><button class="konto">FN</button></div></header>`; }
+function maTabs(an){ const t=[['Heute','check',null],['Plan','plan',null],['Stunden','clock',null],['Chat','chat','2'],['Material','box',null],['Anträge','inbox','1'],['Profil','person',null]]; return `<nav class="ma-tabs">${t.map(([w,i,z])=>`<button class="${w===an?'an':''}">${ic(i)}<span>${w}</span>${z?`<span class="z">${z}</span>`:''}</button>`).join('')}</nav>`; }
+function maHeute(){
+ return `<div class="inhalt">
+  <div class="gruss"><div class="datum">${ic('sun','ic k')}Do, 5. November<span class="kw">KW 45</span></div><h2 style="font-size:var(--fs-4xl)">Guten Morgen, Fabian</h2><span class="stand">Aktualisiert 08:18 · mit Netz</span></div>
+  <section class="held"><div class="kick">Morgen · Nächste Schicht<span>in 23 Std 41 Min</span></div><h3>Neustadt (Weinstr.)</h3><div class="zeit">Fr 06.11 · 08:00–16:00 · 100 SI</div><div class="ort">${ic('pin','ic k')}Stellwerk Nord<button class="kn">${ic('pin','ic k')}Route</button></div><div class="psa">${ic('shield','ic k')}<span>Bereitlegen: Warnkleidung EN ISO 20471 Kl. 3 · S3-Sicherheitsschuhe · Ausweis</span></div></section>
+  <div class="antwort"><button class="kn ok">${ic('check')}Bestätigt</button><button class="kn ghost">Unsicher</button><button class="kn ghost">Ablehnen</button></div>
+  <div class="sektion"><h3>Jetzt zu tun</h3><span class="n">3</span></div>
+  <div class="liste">
+   <div class="aufgabe"><span class="ik gold">${ic('doc','ic k')}</span><span><b>Leistungsnachweis unterschreiben</b><small>Karlsruhe Gbf · 26.10–02.11</small></span><span class="n">1</span>${ic('chevR','ic k pf')}</div>
+   <div class="aufgabe"><span class="ik">${ic('doc','ic k')}</span><span><b>Checkliste unterschreiben</b><small>Kaiserslautern Hbf · 02.11</small></span><span class="n">1</span>${ic('chevR','ic k pf')}</div>
+   <div class="aufgabe"><span class="ik warn">${ic('alert','ic k')}</span><span><b>Aushang bestätigen</b><small>LN: neue Frist · Betriebsversammlung</small></span><span class="n">2</span>${ic('chevR','ic k pf')}</div>
+  </div>
+  <div class="sektion"><h3>Deine nächsten 7 Tage</h3><a class="link" href="#">Plan ${ic('chevR','ic k')}</a></div>
+  <div class="tage7"><div class="heute frei"><b>5<small>DO</small></b><span>frei</span></div><div><b>6<small>FR</small></b><span>08:00 Neustadt</span></div><div><b>7<small>SA</small></b><span>07:00 Germersheim</span></div><div class="frei"><b>8<small>SO</small></b><span>frei</span></div><div class="frei"><b>9<small>MO</small></b><span>frei</span></div></div>
+  <div class="notfall"><b>${ic('alert','ic k')}Notfall</b><span style="color:var(--tx-muted);font-size:var(--fs-sm)">Standort senden</span><button class="kn rot">112</button></div>
+ </div>`;
+}
+function maPlan(){
+ return `<div class="inhalt">
+  <div class="kopfzeile" style="gap:6px"><div><h2 style="font-size:var(--fs-3xl)">Deine Woche</h2><p class="satz">KW 45 · 6 Schichten · 51:00 h · <b>5/6 bestätigt</b></p></div></div>
+  <div class="zeitwahl" style="align-self:flex-start"><button>${ic('chevL','ic k')}</button><b>KW 45 · 02.11–08.11</b><button>${ic('chevR','ic k')}</button></div>
+  <div class="karte" style="padding:10px 8px 6px"><div class="woche"><div class="belegt"><span>MO</span><b>02</b><small>07:00</small><i></i></div><div class="belegt"><span>DI</span><b>03</b><small>07:00</small><i class="gefahr"></i></div><div><span>MI</span><b>04</b><small>frei</small><i class="ohne"></i></div><div class="heute"><span>DO</span><b>05</b><small>frei</small><i class="ohne"></i></div><div class="belegt"><span>FR</span><b>06</b><small>08:00</small><i></i></div><div class="belegt"><span>SA</span><b>07</b><small>07:00</small><i></i></div><div><span>SO</span><b>08</b><small>frei</small><i class="ohne"></i></div></div></div>
+  <div class="tagkopf"><span class="pl">02<small>MO</small></span><b>Montag</b></div>
+  <div class="schicht"><div class="sk"><b>Kaiserslautern Hbf</b><span class="zeit">07:00–19:00</span></div><div class="sr"><span class="rolle">150 SA</span>InfraGo · A-2291<a class="det" href="#">Details</a></div><div class="st"><span class="pastille ok">bestätigt</span><span>Vorbei — die Einsatzleitung bestätigt</span></div></div>
+  <div class="tagkopf"><span class="pl">03<small>DI</small></span><b>Dienstag</b></div>
+  <div class="schicht"><div class="sk"><b>Kaiserslautern Hbf</b><span class="zeit">07:00–17:00</span></div><div class="sr"><span class="rolle">150 SA</span>InfraGo · A-2291<a class="det" href="#">Details</a></div><div class="sr" style="padding:6px 10px;border-radius:8px;background:var(--st-warn-fl);color:var(--st-warn)">${ic('alert','ic k')}Baustelle geändert: Kaiserslautern Hbf (Süd) → Kaiserslautern Hbf</div><div class="antwort"><button class="kn ok">${ic('check')}Neu bestätigen</button><button class="kn ghost">Unsicher</button><button class="kn ghost">Ablehnen</button></div></div>
+  <div class="tagkopf"><span class="pl">06<small>FR</small></span><b>Freitag</b></div>
+  <div class="schicht"><div class="sk"><b>Neustadt (Weinstr.)</b><span class="zeit">08:00–16:00</span></div><div class="sr"><span class="rolle">100 SI</span>Fwd · A-2320<a class="det" href="#">Details</a></div><div class="st"><span class="pastille ok">bestätigt</span></div></div>
+ </div>`;
+}
+
+// ---- Rahmen zusammensetzen ----
+function bureau(id, {offen, an, faden, titel, zeit, inhalt, dunkel=false, schmal=false, band=true, kopf=null}){
+ return `<h2 class="lab">${id}</h2><div class="frame bureau${schmal?' schmal':''}" id="${id}"${dunkel?' data-theme="dark"':''}>${leiste({offen, an, schmal})}<main class="haupt">${kopfleiste({faden, titel, zeit})}${band&&an&&faden.length?(kopf?kopf:ressortLeiste(offen, an)):''}${inhalt}</main></div>`;
+}
+function telefon(id, {faden, titel, zeit, inhalt, an, dunkel=false, ressort=null}){
+ return `<h2 class="lab">${id}</h2><div class="frame telefon" id="${id}"${dunkel?' data-theme="dark"':''}>${kopfleiste({faden, titel, zeit, telefon:true})}${ressort?ressortLeiste(ressort, an, {telefon:true}):''}${inhalt}${daumen(an)}</div>`;
+}
+function ma(id, {inhalt, an, dunkel=false}){
+ return `<h2 class="lab">${id}</h2><div class="frame telefon" id="${id}"${dunkel?' data-theme="dark"':''}>${maKopf()}${inhalt}${maTabs(an)}<button class="jknopf" style="bottom:80px">J<span class="z">1</span></button></div>`;
+}
+
+document.body.insertAdjacentHTML('beforeend', [
+ bureau('bureau-lage', {offen:'assistenz', an:'lage', faden:['Assistenz'], titel:'Lage', inhalt:lageInhalt(), band:false}),
+ bureau('bureau-lage-dunkel', {offen:'assistenz', an:'lage', faden:['Assistenz'], titel:'Lage', inhalt:lageInhalt(), dunkel:true, band:false}),
+ bureau('bureau-ressort', {offen:'disposition', an:null, faden:[], titel:'Disposition', inhalt:ressortInhalt()}),
+ bureau('bureau-plan', {offen:'disposition', an:'plan', faden:['Disposition'], titel:'Wochenplan', zeit:'KW 45 · 02.11–08.11.26', inhalt:planInhalt(), schmal:true}),
+ bureau('bureau-plan-dunkel', {offen:'disposition', an:'plan', faden:['Disposition'], titel:'Wochenplan', zeit:'KW 45 · 02.11–08.11.26', inhalt:planInhalt(), dunkel:true, schmal:true}),
+ bureau('bureau-ln', {offen:'ln', an:'ln', faden:['Leistungsnachweise'], titel:'Leistungsnachweise', zeit:'KW 45 · 02.11–08.11.26', inhalt:lnInhalt(), kopf:modulKopf(RESSORTS.find(r=>r.id==='ln'), {kennzahl:{wert:'0/16', wort:'Tage komplett', anteil:0}, satz:'<b>4 Schichten ohne LN</b> · 4 Rückgaben zu prüfen · 16 ohne RE', gesten:`<button class="kn prim">4 Rückgaben prüfen ${ic('chevR')}</button><button class="kn ghost">Fehlende anmahnen</button><button class="kn still">Boxen anlegen</button>`})}),
+ telefon('telefon-lage', {faden:['Assistenz'], titel:'Lage', inhalt:lageTelefon(), an:'lage'}),
+ telefon('telefon-plan', {faden:['Disposition'], titel:'Wochenplan', inhalt:planTelefon(), an:'plan', ressort:'disposition'}),
+ telefon('telefon-lage-dunkel', {faden:['Assistenz'], titel:'Lage', inhalt:lageTelefon(), an:'lage', dunkel:true}),
+ ma('ma-heute', {inhalt:maHeute(), an:'Heute'}),
+ ma('ma-plan', {inhalt:maPlan(), an:'Plan'}),
+ ma('ma-heute-dunkel', {inhalt:maHeute(), an:'Heute', dunkel:true}),
+].join(''));
+</script>
+</body>
+</html>
