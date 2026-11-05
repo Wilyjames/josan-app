@@ -1038,7 +1038,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   };
 
   return (
-    <div className="kf-lt stk">
+    <div className="kf-lt stk rf-lohn-monat">
       {/* §8.2 — LE PRÜFASSISTENT, EN TÊTE. On regarde d'abord ce qui cloche,
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
