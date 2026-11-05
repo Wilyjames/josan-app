@@ -1,5 +1,5 @@
 # ÉTAT serene-cray (K2) — 2026-11-05 22:45 Berlin
-- branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés tant que leur 2e tour n'est pas complet : a95712231 et 4b05032b8 (sur 0da0cce40).
+- branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés : a95712231 et 4b05032b8 (sur 0da0cce40), rejetés au 2e tour et réécrits au 3e.
 - il me reste 5 tâches : 1, 5, 6 en cours ; 7 lancée dès que la 6 est poussée ; 4 en attente du staging de K3 (pas d'annonce dans ETAT-refonte à 22:45).
 
 ## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 22:45 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
