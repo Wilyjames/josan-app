@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-05 16:33 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 4a8017e49 (poussé) : + REFONTE-RELEVE (relevés AVANT 14 domaines, diff Lohn/LN propre) → versés à la passation K3 ; refonte arrêtée chez moi.
+- TRAIN 17 : mes 00b1c36dd, 2bacdb749, 556634dee. e79347f05 (kraftstoff.erinnern) ÉCARTÉ → refait en commit neuf (clé = clientRequestId seul, écran honnête), en cours.
+- ARCHIVIEREN → TRAIN 18 en un lot : 4121a8004 + 1891b4146 + f69aac0cf/e0217ac93 + garde « même dateiId » 173cb5866/5cfc21347 (scénario bestätigen du coordinateur, rouge avant), vérification en cours.
+- COURSE 9 : 26.11 → 03.12 joués, 04.12 en cours (relancée après OOM et disque plein).
+- ÉCRAN 26.11 : droits du staging réalignés (go A) ; recette du plan en correction ; aucun 23514.
+- VAGUES 4/5/6 en cours (1 worker de test par agent ; disque géré par worktrees creux).
+- Prochain : course 9 → installation → registre ; fusion des vagues ; écran.
+
 # ÉTAT gate-sweep — 2026-11-05 16:01 UTC
 - branche : claude/epic-hamilton-bfiuy1 @ 7e186b12f (poussé ; vague 3 + archivieren f69aac0cf/e0217ac93).
 - DROITS STAGING : schreiben.plan rendu à l'Einsatzleiter (décision de Wilfrid), puis go A : 22 droits manquants posés par le coordinateur ; 18 en plus restent = écarts staging. États de session de campagne nettoyés (josan:rechte-stand).
