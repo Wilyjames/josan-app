@@ -20953,7 +20953,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                         une autre que celle du geste. */}
                     {[["unterwegs","weg"],["vorort","ort"],["feierabend","ende"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
-                        data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}
+                        data-anker={"ma-anwesenheit-"+s} data-schicht={e.id} data-baustelle={e.baustelle||""} data-uhrzeit={e.uhrzeit||""}
                         onClick={()=>{if(nurLesen)return sperrHinweis();
                           // 24.09 : par la file, et par ENTREE (voir `mutiereAnwesen`).
                           mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}><MaIcon n={ic}/>{s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
