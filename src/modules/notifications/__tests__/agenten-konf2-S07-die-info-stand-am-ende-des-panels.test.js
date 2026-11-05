@@ -160,8 +160,9 @@ describe("KONF2 · S07 — la cloche du Stundenzettel est la DERNIÈRE ligne du 
     // réparation : le banc voisin (agenten-konf2-s37…, l.131) exige la
     // balise <button> au caractère près jusqu'au `</span>`. On la relit ici,
     // pour que personne ne la casse en croyant continuer ce travail.
+    // 05.11.2026 — avec l'ancre data-anker="chefin-ma-ansicht" que le train 17 (a8813351a) y a posée.
     expect(mvs).toMatch(
-      /<button className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
+      /<button data-anker="chefin-ma-ansicht" className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
   });
 
   it("⑨ le manque qui RESTE est nommé : la porte déploie sans le dire, la cloche le dit", () => {

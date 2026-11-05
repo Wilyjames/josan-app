@@ -28,9 +28,11 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("JOSAN-V2-F01 · la reprise d'une semaine passe les trois portes", () => {
   it("le bouton se garde sur darfBest, plus sur la liste de roles en dur", () => {
     // L'ancienne ligne n'existe plus…
-    expect(APP).not.toContain('{darfConf&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>');
+    // (quels que soient les attributs posés depuis sur la balise)
+    expect(APP).not.toMatch(/\{darfConf&&curOk&&<button[^>]*onClick=\{\(\)=>rueckName\(cur\)\}>/);
     // … et la nouvelle lit le droit de la maison, surcharge comprise.
-    expect(APP).toContain('{darfBest&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>');
+    // 05.11.2026 — avec l'ancre data-anker="einsatzleiter-wa-rueckmeldung" que le train 17 (a8813351a) y a posée.
+    expect(APP).toContain('{darfBest&&curOk&&<button data-anker="einsatzleiter-wa-rueckmeldung" className="btn-ghost sm" onClick={()=>rueckName(cur)}>');
   });
 
   it("rueckName refuse sans droit d'ecriture, avec le mot de la maison", () => {
