@@ -70,7 +70,7 @@ import { schichtKonvId, direktKonvId, abteilungKonvId, CHAT_ABTEILUNGEN } from "
 import { ABWESENHEIT_KEY, abwesenheitTor } from "../../../../src/modules/abwesenheit/repository.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
-import { unterkunftRepository, unterkunftZahlungRepository, unterkunftVertragRepository } from "../../../../src/modules/unterkunft/repository.js";
+import { unterkunftRepository, unterkunftZahlungRepository, unterkunftVertragRepository, unterkunftEntscheidungRepository } from "../../../../src/modules/unterkunft/repository.js";
 import { maUnterkunftAm } from "../../../../src/modules/unterkunft/logic.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { lohnExportEintrag } from "../../../../src/modules/dateien/lohnexport.js";
@@ -1491,6 +1491,40 @@ function avisTor(eingabe, feld, estAvis) {
   return { unspielbar: `le geste nomme une porte d'avis mais ne porte pas d'avis sous « ${feld} » : il porte ${champs.length ? champs.map((c) => `« ${c} »`).join(", ") : "aucun champ"}. Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte.` };
 }
 
+/** 05.11.2026 — la décision (ou le candidat) qu'une phrase d'id désigne. */
+async function entscheidungTor(eingabe, ctx, art) {
+  const e = eingabe || {};
+  const roh = (ctx.geste && ctx.geste.eingabe) || {};
+  const liste = (art === "kandidat"
+    ? await unterkunftEntscheidungRepository.kandidatenListe()
+    : await unterkunftEntscheidungRepository.liste()) || [];
+  let id = typeof e.id === "string" && !beschreibungVon(roh.id) && liste.some((x) => x && x.id === e.id) ? e.id : null;
+  let aufgeloest = null;
+  if (!id) {
+    const satz = beschreibungVon(roh.id) || "";
+    let k = liste.filter(Boolean);
+    const wahl = satz.match(/wahl\s+(\w+)/i); if (wahl) k = k.filter((x) => String(x.wahl || "") === wahl[1]);
+    const schritt = satz.match(/au schritt\s+(\w+)/i); const tot = (x) => (art === "kandidat" ? x.entfernt : x.zurueckgenommen);
+    const lebend = k.filter((x) => !tot(x));
+    const mitSchritt = schritt ? lebend.filter((x) => String(x.schritt || "") === schritt[1]) : lebend;
+    // L'onglet resté ouvert (`_zweitesOnglet`) clique la carte qu'il a lue : la
+    // dernière, telle que le passage l'a laissée, vivante ou non.
+    // Pour un candidat, c'est celui que le passage vient de retirer (le
+    // dernier `entferntAm`) ; une décision change de pas sans mourir.
+    const zweites = !!(roh && roh._zweitesOnglet) && art === "kandidat";
+    const zuletztEntfernt = k.filter((x) => x.entfernt).sort((a, b) => String(a.entferntAm || "").localeCompare(String(b.entferntAm || "")));
+    const wahlListe = zweites && zuletztEntfernt.length ? zuletztEntfernt
+      : (mitSchritt.length ? mitSchritt : (lebend.length ? lebend : k));
+    const x = wahlListe[wahlListe.length - 1];
+    if (!x) return { monde: `Unterkunft : aucune ${art === "kandidat" ? "candidature" : "décision"} ne répond à « ${satz.slice(0, 80)} » (${liste.length} en tout)` };
+    id = x.id;
+    aufgeloest = `${art === "kandidat" ? "le candidat" : "la décision"} ${tot(x) ? "(déjà retiré·e) " : ""}que la phrase désigne parmi ${liste.length}`;
+  }
+  const arg = {};
+  for (const [kk, v] of Object.entries(e)) if (kk !== "basis" && !kk.startsWith("_")) arg[kk] = v;
+  return { args: [{ ...arg, id, akteur: e.akteur || (ctx.akteur && ctx.akteur.name) || null }], objekt: { id }, ...(aufgeloest ? { aufgeloest } : {}) };
+}
+
 /** 05.11.2026 — le bail qu'une phrase nomme (« <id du contrat de vt2609-uk-03,
  *  posé par …anlegen> »), lu au registre des baux avec la carte des maisons ;
  *  un id déjà porté et connu passe tel quel. Rend le bail ou { monde }. */
@@ -1511,7 +1545,8 @@ async function vertragDerPhrase(phrase, schonId) {
  *  de leur geste (voir `argumenteBauen`, la garde des phrases ouvertes). */
 const SELBST_AUFLOESEND = new Set(["fuhrparkRepository.panneStatusSetzen", "unterkunftRepository.belegungWiederOeffnen",
   "kraftstoffRepository.ablehnen", "kraftstoffRepository.erinnern",
-  "unterkunftZahlungRepository.planErzeugen", "unterkunftZahlungRepository.klaerung"]);
+  "unterkunftZahlungRepository.planErzeugen", "unterkunftZahlungRepository.klaerung",
+  "unterkunftEntscheidungRepository.schrittSetzen", "unterkunftEntscheidungRepository.rueckblickSetzen", "unterkunftEntscheidungRepository.kandidatEntfernen"]);
 export const AUFRUFER = {
   // 05.11.2026 · la case de la Rechte-Matrix (banc/rechte.mjs) : l'eingabe porte tout.
   "rechte.schreibrechtSetzen": async (eingabe) => ({
@@ -2789,6 +2824,19 @@ export const AUFRUFER = {
   // carte des maisons (même choix que les portes des baux) ; l'échéance a un
   // id DÉTERMINISTE `uz:<vertragId>:<monat>` (l.1607), que le geste écrit
   // autour de sa phrase.
+  // 05.11.2026 — LES DÉCISIONS D'UNTERKUNFT ET LEURS CANDIDATS. Les portes
+  // prennent `{ id, … }` (unterkunft/repository.js:1964, :1988, :2015) ; la
+  // phrase (« <id de la Entscheidung wahl unterkunft au schritt gewaehlt,
+  // posée par entscheidungFesthalten> », « <id du candidat posé par
+  // kandidatHinzufuegen> ») se résolvait sur la liste la plus longue — une
+  // décision RETIRÉE (« Diese Entscheidung wurde zurückgenommen ») ou aucune
+  // (« Kandidat nicht gefunden »). Le banc lit la liste que la phrase nomme
+  // (décisions ou candidats), garde ce qu'elle dit (wahl, schritt) et prend la
+  // dernière vivante ; si aucune ne l'est plus, la dernière (l'onglet resté
+  // ouvert clique la carte que le passage vient de changer).
+  "unterkunftEntscheidungRepository.schrittSetzen": async (eingabe, ctx) => entscheidungTor(eingabe, ctx, "entscheidung"),
+  "unterkunftEntscheidungRepository.rueckblickSetzen": async (eingabe, ctx) => entscheidungTor(eingabe, ctx, "entscheidung"),
+  "unterkunftEntscheidungRepository.kandidatEntfernen": async (eingabe, ctx) => entscheidungTor(eingabe, ctx, "kandidat"),
   "unterkunftZahlungRepository.planErzeugen": async (eingabe, ctx) => {
     const e = eingabe || {};
     const roh = (ctx.geste && ctx.geste.eingabe) || {};
