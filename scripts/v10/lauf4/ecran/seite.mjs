@@ -474,6 +474,24 @@ async function sichtbaresElement(page, anker, timeoutMs) {
   return null;
 }
 
+/**
+ * LA CONDITION D'UN PAS (`wenn` / `wennNicht`) : l'ancre montre-t-elle un
+ * élément visible ? On attend jusqu'à `timeoutMs` qu'il paraisse, parce qu'un
+ * « absent » lu trop tôt (la semaine encore en chargement) ferait prendre la
+ * mauvaise branche — pour rz-el-schicht, créer un Kasten jumeau. Lecture
+ * seule. Rend true / false.
+ */
+export async function sichtbarDa(page, anker, { timeoutMs = 4000, schrittMs = 250 } = {}) {
+  const sel = ankerSelektor(anker);
+  const bis = Date.now() + timeoutMs;
+  for (;;) {
+    const r = await page.evaluate(ankerInDerSeite, sel).catch(() => ({ anzahl: 0, elemente: [] }));
+    if ((r.elemente || []).some((x) => x.sichtbar)) return true;
+    if (Date.now() >= bis) return false;
+    await new Promise((ok) => setTimeout(ok, schrittMs));
+  }
+}
+
 /** Ce que l'action montre avant qu'on la touche : présente, visible, désactivée, son title. */
 export async function aktionLesen(page, anker, { timeoutMs = 8000 } = {}) {
   const el = await sichtbaresElement(page, anker, timeoutMs);

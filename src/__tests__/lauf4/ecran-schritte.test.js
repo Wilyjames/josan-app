@@ -580,3 +580,32 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(ordre.map((o) => o.replace(/[="].*/, ""))).toEqual(["[data-anker", "[data-testid", "#x-y", "[data-geste"]);
   });
 });
+
+// ⑪ 05.11.2026 — LA CONDITION D'UN PAS (`wenn` / `wennNicht`), pour
+// « ouvre le Kasten du chantier s'il existe, sinon crée-le » (rz-el-schicht).
+describe("⓫ la condition d'un pas", () => {
+  it("se lit, se résout dans eingabe, et ses fautes se nomment", async () => {
+    const { bedingungVon, BEDINGUNGEN } = await import("../../../scripts/v10/lauf4/ecran/schritte.mjs");
+    expect(BEDINGUNGEN).toEqual(["wenn", "wennNicht"]);
+    expect(bedingungVon({ klick: "a", wenn: "z" })).toEqual({ anker: "z", da: true });
+    expect(bedingungVon({ klick: "a", wennNicht: "z" })).toEqual({ anker: "z", da: false });
+    expect(bedingungVon({ klick: "a" })).toBe(null);
+    const [s] = schritteAufloesen([{ klick: "x", wenn: '[title="${eingabe.n}"]' }], { n: "B05" });
+    expect(s.wenn).toBe('[title="B05"]');
+    expect(pruefeSchritte([{ klick: "a", wenn: "b", wennNicht: "c" }])).toEqual(["pas 0 : wenn et wennNicht à la fois"]);
+    expect(pruefeSchritte([{ klick: "a", wennNicht: " " }])).toEqual(["pas 0 : wennNicht sans ancre"]);
+    expect(pruefeSchritte([{ klick: "a", wenn: "${eingabe.fehlt}" }], {})[0]).toContain("wenn cite");
+  });
+
+  it("rz-el-schicht ne pose un Kasten neuf que si la ligne du chantier manque, et ne reclique jamais un jour actif", () => {
+    const r = JSON.parse(readFileSync(join(ECRAN, "rezepte", "rz-el-schicht.json"), "utf8"));
+    expect(pruefeSchritte(r.schritte)).toEqual([]);
+    const poser = r.schritte.find((x) => x.klick === "einsatzleiter-plan-kasten-poser");
+    const oeffnen = r.schritte.find((x) => x.nav && x.wenn);
+    expect(poser.wennNicht).toBe(oeffnen.wenn);
+    expect(oeffnen.klick).toContain('[data-anker="wochenplan.zeile"]');
+    const tag = r.schritte.find((x) => typeof x.klick === "string" && x.klick.includes("kasten.tag"));
+    expect(tag.klick).toContain(":not(.on)");
+    expect(tag.wenn).toBe(tag.klick);
+  });
+});

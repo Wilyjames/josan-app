@@ -17,6 +17,14 @@
 //    { warte: "<ancre>", zustand?: "…" }    attendre une ancre (joué aussi à blanc)
 //    { lies: "<ancre>", wert?, zustand? }   une relecture en cours de geste (à blanc : présence seule)
 //
+//  Tout pas peut porter une CONDITION, lue dans la page juste avant lui
+//  (lecture seule, donc jouée aussi à blanc) :
+//    { …, wenn: "<ancre>" }                 le pas ne se joue que si l'ancre montre un élément visible
+//    { …, wennNicht: "<ancre>" }            le pas ne se joue que si elle n'en montre aucun
+//  C'est ce qui permet « ouvre le Kasten de ce chantier s'il existe, sinon
+//  crée-le » (rz-el-schicht) sans recette sur mesure. Un pas sauté est écrit
+//  au journal du geste, jamais tu.
+//
 //  Une valeur « $eingabe.<chemin> » se lit dans `eingabe` du geste : la
 //  valeur est écrite une fois, dans le geste, et le banc lit la même.
 //
@@ -26,6 +34,17 @@
 import { blinderBefehl } from "./befehle.mjs";
 
 export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
+
+/** Les deux clefs de condition d'un pas (voir l'en-tête). */
+export const BEDINGUNGEN = Object.freeze(["wenn", "wennNicht"]);
+
+/** La condition d'un pas : { anker, da } (da = true : l'ancre doit être visible), ou null. PURE. */
+export function bedingungVon(s) {
+  if (!s || typeof s !== "object") return null;
+  if (typeof s.wenn === "string" && s.wenn.trim()) return { anker: s.wenn, da: true };
+  if (typeof s.wennNicht === "string" && s.wennNicht.trim()) return { anker: s.wennNicht, da: false };
+  return null;
+}
 
 const artVon = (s) => SCHRITT_ARTEN.find((a) => s && Object.prototype.hasOwnProperty.call(s, a)) || null;
 export { artVon as schrittArt };
@@ -66,7 +85,7 @@ export function schritteAufloesen(schritte, eingabe) {
     // `zustand` se résout comme le reste depuis le 12.10 au soir : le même
     // gabarit sert alors au retrait (case cochée avant le clic) et à la rendue
     // (décochée), avec `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`.
-    for (const k of ["wert", "text", "zustand", "name", "typ"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
+    for (const k of ["wert", "text", "zustand", "name", "typ", ...BEDINGUNGEN]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
     return out;
   });
 }
@@ -99,7 +118,7 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
     // ne se lit pas ne devient jamais du vide, et la faute se dit AVANT le
     // premier clic plutôt qu'en levant au milieu du geste.
     if (eingabe !== undefined) {
-      for (const k of [art, "wert", "text", "zustand", "name", "typ"]) {
+      for (const k of [art, "wert", "text", "zustand", "name", "typ", ...BEDINGUNGEN]) {
         if (!zitiertePfade(s[k]).length) continue;
         // ON RÉSOUT LA VALEUR TELLE QU'ELLE EST ÉCRITE, et non une forme
         // reconstruite : c'est exactement ce que le joueur fera, donc le juge
@@ -114,6 +133,9 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
     if (art === "fuelle" && s.wert === undefined) f.push(`pas ${i} : fuelle sans wert`);
     if (art === "waehle" && s.text === undefined && s.rang === undefined && s.wert === undefined) f.push(`pas ${i} : waehle sans text, rang ni wert`);
     if (art === "geh" && !s.geh) f.push(`pas ${i} : geh sans écran`);
+    for (const k of BEDINGUNGEN) if (s[k] !== undefined && (typeof s[k] !== "string" || !s[k].trim())) f.push(`pas ${i} : ${k} sans ancre`);
+    if (s.wenn !== undefined && s.wennNicht !== undefined) f.push(`pas ${i} : wenn et wennNicht à la fois`);
+    if (art === "geh" && bedingungVon(s)) f.push(`pas ${i} : un geh ne porte pas de condition`);
   });
   return f;
 }

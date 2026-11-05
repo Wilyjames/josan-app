@@ -43,9 +43,9 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock }
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, istLeseAnfrage } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
+  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast, bedingungVon } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -365,6 +365,17 @@ export class Spieler {
     for (let i = 0; i < schritte.length; i++) {
       const s = schritte[i];
       const art = schrittArt(s);
+      // LA CONDITION D'UN PAS (`wenn` / `wennNicht`, schritte.mjs) se lit
+      // AVANT lui, à blanc comme pour de bon : c'est une lecture. Un pas sauté
+      // s'écrit au journal du geste avec la raison.
+      const bed = bedingungVon(s);
+      if (bed) {
+        const da = await sichtbarDa(e.page, bed.anker, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (da !== bed.da) {
+          log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: true, uebersprungen: `${bed.da ? "wenn" : "wennNicht"} ${bed.anker} : ${da ? "présente" : "absente"}` });
+          continue;
+        }
+      }
       if (this.trocken && schreibt(s)) {
         const a = await aktionLesen(e.page, s[art] && typeof s[art] === "string" ? s[art] : null).catch(() => ({ da: false }));
         if (art !== "taste" && art !== "bestaetige" && !(a.da && a.sichtbar)) {
