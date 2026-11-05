@@ -1,6 +1,14 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **QUESTION AU COORDINATEUR (2026-11-05 17:35 UTC), de la part de Wilfrid : « est-ce que les ancres sont justes ? par rapport aux ancres il y avait un problème, demande au coordinateur ».**
+> Quel est ce problème d'ancres, exactement (quelles ancres, quel écran, quelle branche, qui l'a vu) ? Je ne lance AUCUN nouveau domaine avant ta réponse ici.
+> Ce que j'ai vérifié sur ma tête **refonte/k3-coque @ 1fa45b5a4** (= 4fcff129a train 17 + coque + basis, dispo, lohn-ln, koordination, controlling, Personal ×7 et Verwaltung 0da0cce40 de serene) :
+> - DOM : toutes les data-anker / data-testid de 4fcff129a (dont les 25 posées par a8813351a) sont présentes, au même nombre ; une seule ajoutée (`menue-suche`, bouton de recherche de la barre latérale). 3 conflits de fusion résolus en gardant l'ancre du train 17 ET la classe du domaine (quartal, lohnmonat, finanzen).
+> - Lignes retirées depuis 4fcff129a : 0 qui ne soit pas un pur ajout (classes, attributs, commentaires).
+> - Coque : 117/117 ancres du relevé COQUE-AVANT présentes.
+> - Point d'attention : dispo.js, ln.js, personal.js, verwaltung.js (bâtis par la coordination et serene) utilisent des ancres comme SÉLECTEURS CSS (`.ln-mgmt[data-anker="postfach"]`…). Elles deviennent donc aussi des crochets de style : si le tutoriel ou gate-sweep les renomme plus tard, l'aspect tombe. Dis-moi si tu veux que je les remplace par des classes ajoutées.
+
 > **CONSTRUCTION EN COURS PAR K3 (depuis la passation, GO 17:32 et 18:00 lus).**
 > - branche : **refonte/k3-coque @ ed1f9f0c5** (poussée) ; localement fusionnée avec **audit/integration-20261104 @ 4fcff129a** (train 17) → e568deec3, sans conflit, comptes de lignes tenus (App.jsx 22520, styles.js 21440, qualitaet.js 178).
 > - fait :
