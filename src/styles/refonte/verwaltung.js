@@ -7,19 +7,26 @@
 //   72 System-Health  fieldset.diagnose    (racine existante ; un test fige la ligne, aucune classe ajoutée)
 //   73 Mein Konto     .rf-verwaltung-konto (posée à côté de .konto-schirm)
 //   74 Tutorial       .rf-verwaltung-tutorial (posée à côté de .tut-blatt)
-// Couleurs : uniquement les jetons de thème de la maison (clair :root, sombre [data-theme=dark]),
-// aucune valeur en dur. Cibles tactiles : 44 px (--tap) gardés sous 820 px.
-// Branchement : à concaténer dans REFONTE_CSS (index.js) par la coordination.
+// Couleurs : les jetons de la maison quand ils valent EXACTEMENT la planche (--flaeche, --linie,
+// --linie-weich, --tinte, --tx-muted, --akzent, --st-*), sinon des jetons LOCAUX --rf-vw-* posés
+// sur les cinq racines ci-dessus (filet des boutons #D9D3C6, papier clair #FAF8F3, ombre de carte,
+// texte de pastille neutre #4B5563, texte sur or #1B2537, lien or #8A6A1F, ligne en cours #FFFBF0,
+// bandeau nuit #1B2537), chacun repris sous [data-theme=dark]. Cibles tactiles : 44 px (--tap)
+// gardés sous 820 px. Branchée dans REFONTE_CSS (index.js).
+// Repris et vérifié par K3 (dom-d) : couleurs exactes, tuiles rayon 16, Tutorial (groupes écrasés).
 export const REFONTE_VERWALTUNG_CSS = `
+/* ===== Jetons locaux (valeurs exactes des planches 70-74), clair puis sombre ===== */
+.stamm-schirm,.rf-verwaltung-speicher,fieldset.diagnose,.rf-verwaltung-konto,.rf-verwaltung-tutorial{--rf-vw-rahmen:#D9D3C6;--rf-vw-hell:#FAF8F3;--rf-vw-neu:#4B5563;--rf-vw-auf-gold:#1B2537;--rf-vw-gold-tx:#8A6A1F;--rf-vw-warn-zeile:#FFFBF0;--rf-vw-hinweis-linie:#E9D9AE;--rf-vw-nacht:#1B2537;--rf-vw-nacht-balken:#2F3C57;--rf-vw-schatten:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22)}
+[data-theme=dark] .stamm-schirm,[data-theme=dark] .rf-verwaltung-speicher,[data-theme=dark] fieldset.diagnose,[data-theme=dark] .rf-verwaltung-konto,[data-theme=dark] .rf-verwaltung-tutorial{--rf-vw-rahmen:var(--linie-stark);--rf-vw-hell:var(--flaeche-tief);--rf-vw-neu:var(--st-neutral);--rf-vw-auf-gold:#1B2537;--rf-vw-gold-tx:var(--akzent-tx);--rf-vw-warn-zeile:var(--akzent-weich);--rf-vw-hinweis-linie:var(--linie);--rf-vw-nacht:#1B2537;--rf-vw-nacht-balken:#2F3C57;--rf-vw-schatten:var(--sh-2)}
 /* ===== Cartes de section communes (.sech maquette) ===== */
 .stamm-schirm>section.sec,
 .rf-verwaltung-speicher>.sec,
 fieldset.diagnose .sec,
-.rf-verwaltung-konto .sec{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--sh-2);min-width:0}
+.rf-verwaltung-konto .sec{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--rf-vw-schatten);min-width:0}
 .stamm-schirm>section.sec:hover,
 .rf-verwaltung-speicher>.sec:hover,
 fieldset.diagnose .sec:hover,
-.rf-verwaltung-konto .sec:hover{box-shadow:var(--sh-2)}
+.rf-verwaltung-konto .sec:hover{box-shadow:var(--rf-vw-schatten)}
 .stamm-schirm>section.sec>.sec-h,
 .rf-verwaltung-speicher>.sec>.sec-h,
 fieldset.diagnose .sec>.sec-h,
@@ -35,7 +42,7 @@ fieldset.diagnose .sec .sec-t,
 .stamm-schirm>section.sec .sec-n,
 .rf-verwaltung-speicher>.sec .sec-n,
 fieldset.diagnose .sec .sec-n,
-.rf-verwaltung-konto .sec .sec-n{color:var(--akzent-tx)}
+.rf-verwaltung-konto .sec .sec-n{color:var(--rf-vw-gold-tx)}
 .stamm-schirm>section.sec>.sec-sub,
 .rf-verwaltung-speicher>.sec>.sec-sub,
 fieldset.diagnose .sec>.sec-sub,
@@ -45,27 +52,27 @@ fieldset.diagnose .sec>.sec-sub,
 .stamm-schirm{gap:var(--sp-4)}
 .stamm-schirm>section.sec{margin:0}
 /* Sprungleiste = segment .seg de la maquette (des sauts, pas des onglets : aucun état actif) */
-.stamm-schirm .stamm-kopf>.rowbtns{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:3px;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche-tief);width:fit-content;max-width:100%}
+.stamm-schirm .stamm-kopf>.rowbtns{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:3px;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--rf-vw-hell);width:fit-content;max-width:100%}
 .stamm-schirm .stamm-kopf>.rowbtns>.btn-ghost{height:auto;min-height:30px;padding:0 12px;border:0;border-radius:var(--r-s);background:transparent;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;box-shadow:none}
 .stamm-schirm .stamm-kopf>.rowbtns>.btn-ghost:hover{background:var(--flaeche);color:var(--tinte)}
 .stamm-schirm .stamm-kopf>.rowbtns>.btn-ghost:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 .stamm-schirm .stamm-kopf [data-stamm="rechte-zeile"]{font-size:var(--fs-sm);color:var(--tx-muted)}
 /* Barre d'outils de la liste : recherche, compteur, + Mitarbeiter */
-.stamm-schirm .ma-suche>input[type=search]{height:38px;padding:0 12px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-md)}
+.stamm-schirm .ma-suche>input[type=search]{height:38px;padding:0 12px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-md)}
 .stamm-schirm .ma-suche>input[type=search]:focus{border-color:var(--akzent)}
-.stamm-schirm .ma-suche>.btn-addp+span.muted{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--st-neutral);font-weight:600}
-.stamm-schirm .ma-suche>.btn-addp{min-height:38px;border-radius:var(--r-s);border-style:solid;border-color:var(--akzent);background:var(--akzent);color:var(--auf-akzent);font-weight:650}
+.stamm-schirm .ma-suche>.btn-addp+span.muted{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-weight:600}
+.stamm-schirm .ma-suche>.btn-addp{min-height:38px;border-radius:var(--r-s);border-style:solid;border-color:var(--akzent);background:var(--akzent);color:var(--rf-vw-auf-gold);font-weight:650}
 .stamm-schirm .fiche-luecken{background:var(--st-warn-fl);color:var(--tinte);border:1px solid var(--linie);border-radius:var(--r-m);padding:10px 14px}
 /* Table des Mitarbeiter (au-dessus de 620 px ; en dessous, les cartes .tbl-karten de la maison) */
-.stamm-schirm .sec-b .tbl th{font-size:var(--fs-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--tx-muted);font-weight:600;background:var(--flaeche-tief);border-bottom:1px solid var(--linie)}
+.stamm-schirm .sec-b .tbl th{font-size:var(--fs-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--tx-muted);font-weight:600;background:var(--rf-vw-hell);border-bottom:1px solid var(--linie)}
 .stamm-schirm .stamm-mitarbeiter td{border-bottom:1px solid var(--linie-weich);vertical-align:middle}
 .stamm-schirm .stamm-mitarbeiter .inp.cell,
 .stamm-schirm .stamm-mitarbeiter .inp{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte)}
 .stamm-schirm .stamm-mitarbeiter .inp:focus{border-color:var(--akzent)}
-.stamm-schirm .stamm-mitarbeiter .btn-ghost.sm{border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);font-size:var(--fs-sm);font-weight:600;box-shadow:none}
+.stamm-schirm .stamm-mitarbeiter .btn-ghost.sm{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);font-size:var(--fs-sm);font-weight:600;box-shadow:none}
 .stamm-schirm .sec-b .hint{border-radius:var(--r-s)}
 @media(min-width:621px){
- .stamm-schirm .stamm-mitarbeiter tbody tr:hover>td{background:var(--flaeche-tief)}
+ .stamm-schirm .stamm-mitarbeiter tbody tr:hover>td{background:var(--rf-vw-hell)}
 }
 @media(max-width:620px){
  .stamm-schirm .stamm-mitarbeiter tr{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche)}
@@ -75,22 +82,22 @@ fieldset.diagnose .sec>.sec-sub,
 .rf-verwaltung-speicher{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .rf-verwaltung-speicher>.sec{margin:0}
 .rf-verwaltung-speicher>.sec>.sec-h>.sec-t{flex:1 1 0}
-.rf-verwaltung-speicher .rf-verwaltung-speicher-messen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:600;text-decoration:none}
+.rf-verwaltung-speicher .rf-verwaltung-speicher-messen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:600;text-decoration:none}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-messen:disabled{opacity:.6}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-bottom:var(--sp-3)}
-.rf-verwaltung-speicher .rf-verwaltung-speicher-kpis>.kpi{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);box-shadow:none;min-width:0}
+.rf-verwaltung-speicher .rf-verwaltung-speicher-kpis>.kpi{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:16px 18px;gap:6px;box-shadow:none;min-width:0}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-kpis .ka{display:none}
-.rf-verwaltung-speicher .rf-verwaltung-speicher-kpis .kl{font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+.rf-verwaltung-speicher .rf-verwaltung-speicher-kpis .kl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-kpis .kv{font-weight:700;letter-spacing:-.025em;line-height:1.05}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-ey{color:var(--tx-muted);font-weight:600}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n a" "f a";column-gap:12px;row-gap:2px;align-items:center;padding:10px 2px;border-top:1px solid var(--linie-weich);min-width:0}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-zeile>.b{grid-area:n;width:auto;min-width:0;font-weight:650;color:var(--tinte)}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-zeile>.fns{grid-area:f;font-size:var(--fs-xs);color:var(--tx-muted);min-width:0}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-zeile>.grow{display:none}
-.rf-verwaltung-speicher .rf-verwaltung-speicher-zeile>.linkbtn{grid-area:a;min-height:28px;padding:0 10px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:600;text-decoration:none}
-.rf-verwaltung-speicher .hint{background:var(--flaeche-tief);color:var(--tx-muted);border-radius:var(--r-s);font-size:var(--fs-xs)}
+.rf-verwaltung-speicher .rf-verwaltung-speicher-zeile>.linkbtn{grid-area:a;min-height:28px;padding:0 10px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:600;text-decoration:none}
+.rf-verwaltung-speicher .hint{background:var(--rf-vw-hell);color:var(--tx-muted);border-radius:var(--r-s);font-size:var(--fs-xs)}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-wartung{flex-wrap:wrap;gap:var(--sp-2)}
-.rf-verwaltung-speicher .rf-verwaltung-speicher-wartung>.btn-ghost{min-height:36px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
+.rf-verwaltung-speicher .rf-verwaltung-speicher-wartung>.btn-ghost{min-height:36px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
 .rf-verwaltung-speicher .empty{color:var(--tx-muted)}
 @media(min-width:1100px){
  .rf-verwaltung-speicher{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
@@ -109,15 +116,15 @@ fieldset.diagnose .sec>.sec-sub,
 /* ===== 72 · System-Health (fieldset.diagnose) ===== */
 fieldset.diagnose{gap:var(--sp-4)}
 fieldset.diagnose .sec{margin-bottom:0}
-fieldset.diagnose .dg-gesamt{border-width:1px;border-radius:var(--r-m);padding:16px 18px;min-width:0}
+fieldset.diagnose .dg-gesamt{border-width:1px;border-radius:16px;padding:16px 18px;min-width:0}
 fieldset.diagnose .dg-gesamt-t{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.025em;line-height:1.1}
 fieldset.diagnose .dg-gesamt-s{font-size:var(--fs-xs)}
 fieldset.diagnose .kpis{gap:14px}
-fieldset.diagnose .kpi{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);box-shadow:none;min-width:0}
+fieldset.diagnose .kpi{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:16px 18px;gap:6px;box-shadow:none;min-width:0}
 fieldset.diagnose .kpi .ka{display:none}
-fieldset.diagnose .kpi .kl{font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+fieldset.diagnose .kpi .kl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
 fieldset.diagnose .kpi .kv{font-weight:700;letter-spacing:-.025em}
-fieldset.diagnose .dg-card{background:var(--flaeche);border-width:1px;border-radius:var(--r-l);box-shadow:var(--sh-2);min-width:0}
+fieldset.diagnose .dg-card{background:var(--flaeche);border-width:1px;border-radius:var(--r-l);box-shadow:var(--rf-vw-schatten);min-width:0}
 fieldset.diagnose .dg-card-top{padding:14px 18px;border-bottom:1px solid var(--linie-weich)}
 fieldset.diagnose .dg-card-t{font-size:var(--fs-lg);font-weight:650;letter-spacing:0}
 fieldset.diagnose .dg-card-b{padding:12px 18px}
@@ -136,58 +143,66 @@ fieldset.diagnose .dg-mini-v{font-weight:700}
 fieldset.diagnose .dg-mini-l{font-size:var(--fs-xxs);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 fieldset.diagnose .dg-err{background:var(--st-gefahr-fl);border:1px solid var(--linie);border-left:3px solid var(--st-gefahr);border-radius:var(--r-s)}
 fieldset.diagnose .dg-err-m{color:var(--tinte)}
-fieldset.diagnose .dg-kat{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--st-neutral);font-size:var(--fs-xs);font-weight:600}
-fieldset.diagnose .sec-b .btn-ghost.sm{border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);font-weight:600;box-shadow:none}
-fieldset.diagnose .sec-b .hint:not(.orange){background:transparent;border:1px dashed var(--linie-stark);border-radius:var(--r-s);color:var(--tx-muted)}
+fieldset.diagnose .dg-kat{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-size:var(--fs-xs);font-weight:600}
+fieldset.diagnose .sec-b .btn-ghost.sm{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);font-weight:600;box-shadow:none}
+fieldset.diagnose .sec-b .hint:not(.orange){background:transparent;border:1px dashed var(--rf-vw-rahmen);border-radius:var(--r-s);color:var(--tx-muted)}
 fieldset.diagnose .dg-mono{overflow-wrap:anywhere;min-width:0}
 
 /* ===== 73 · Mein Konto (.rf-verwaltung-konto) ===== */
 .rf-verwaltung-konto .sec{margin-bottom:var(--sp-4)}
-.rf-verwaltung-konto .rf-verwaltung-konto-foto .filebtn{min-height:32px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);font-size:var(--fs-sm);font-weight:600;box-shadow:none}
+.rf-verwaltung-konto .rf-verwaltung-konto-foto .filebtn{min-height:32px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);font-size:var(--fs-sm);font-weight:600;box-shadow:none}
 .rf-verwaltung-konto .rf-verwaltung-konto-feld{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:var(--fs-sm);font-weight:600;color:var(--tinte);text-transform:none;letter-spacing:0;min-width:0}
-.rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp{min-height:38px;padding:0 12px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:400}
+.rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp{min-height:38px;padding:0 12px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:400}
 .rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp:focus{border-color:var(--akzent)}
-.rf-verwaltung-konto .rf-verwaltung-konto-rolle{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--st-neutral);font-size:var(--fs-xs);font-weight:600;text-transform:none;letter-spacing:0;box-shadow:none}
+.rf-verwaltung-konto .rf-verwaltung-konto-rolle{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-size:var(--fs-xs);font-weight:600;text-transform:none;letter-spacing:0;box-shadow:none}
 .rf-verwaltung-konto .rf-a-konto-benachrichtigungen .drow{padding:12px 0;border-top:1px solid var(--linie-weich)}
-.rf-verwaltung-konto .sec-b .hint{background:var(--flaeche-tief);color:var(--tx-muted);border-radius:var(--r-s)}
-.rf-verwaltung-konto .konto-suche .inp{min-height:38px;border:1px solid var(--linie-stark);border-radius:var(--r-s)}
-.rf-verwaltung-konto .sec-b .rowbtns .btn-ghost{border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
+.rf-verwaltung-konto .sec-b .hint{background:var(--rf-vw-hell);color:var(--tx-muted);border-radius:var(--r-s)}
+.rf-verwaltung-konto .konto-suche .inp{min-height:38px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s)}
+.rf-verwaltung-konto .sec-b .rowbtns .btn-ghost{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
+.rf-verwaltung-konto .sec-b .btn-prim{border:0;border-radius:var(--r-s);background:var(--akzent);color:var(--rf-vw-auf-gold);font-weight:650;box-shadow:none}
+.rf-verwaltung-konto .sec-b .btn-ghost{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:none}
+@media(min-width:821px){
+ .rf-verwaltung-konto .sec-b .btn-prim,.rf-verwaltung-konto .sec-b .btn-ghost:not(.sm){min-height:36px;height:auto;padding:0 14px;font-size:var(--fs-md)}
+}
 @media(min-width:481px){
  .rf-verwaltung-konto .rf-verwaltung-konto-ident .rf-verwaltung-konto-feld>input.inp{max-width:360px}
 }
 
 /* ===== 74 · Tutorial (.rf-verwaltung-tutorial, feuille d'accueil) ===== */
-.rf-verwaltung-tutorial .tut-blatt-kopf{width:min(1100px,calc(100% - 2 * var(--sp-4)));margin:var(--sp-4) auto 0;border-radius:var(--r-l);border-bottom:0;padding-left:28px;padding-right:28px;padding-bottom:var(--sp-5)}
+.rf-verwaltung-tutorial .tut-blatt-kopf{width:min(1100px,calc(100% - 2 * var(--sp-4)));margin:var(--sp-4) auto 0;border-radius:var(--r-l);border:1px solid var(--rf-vw-nacht);background:var(--rf-vw-nacht);background-image:none;padding-left:28px;padding-right:28px;padding-bottom:var(--sp-5)}
+.rf-verwaltung-tutorial .tut-blatt-kopf .tut-balken{background:var(--rf-vw-nacht-balken)}
 .rf-verwaltung-tutorial .tut-blatt-t{font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em}
-.rf-verwaltung-tutorial .tut-blatt-kopf .tut-leitsatz{color:var(--nacht-gold);font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em}
+.rf-verwaltung-tutorial .tut-blatt-kopf .tut-leitsatz{color:var(--akzent);font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em}
 .rf-verwaltung-tutorial .tut-blatt-kopf .tut-profil{font-weight:700;letter-spacing:-.02em}
 .rf-verwaltung-tutorial .tut-medaille{width:48px;height:48px;font-size:var(--fs-3xl);border-width:1px;box-shadow:none}
 .rf-verwaltung-tutorial .tut-balken{height:8px;max-width:320px;border-radius:4px}
-.rf-verwaltung-tutorial .tut-balken>span{border-radius:4px;background:var(--nacht-gold)}
+.rf-verwaltung-tutorial .tut-balken>span{border-radius:4px;background:var(--akzent)}
 .rf-verwaltung-tutorial .tut-blatt-koerper{width:min(1100px,100%)}
-.rf-verwaltung-tutorial .tut-fortschritt{color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:600}
+.rf-verwaltung-tutorial .tut-fortschritt{color:var(--rf-vw-gold-tx);font-size:var(--fs-sm);font-weight:600}
 .rf-verwaltung-tutorial .tut-beruf-karten>li{border:1px solid var(--linie);border-radius:var(--r-m);box-shadow:none}
-.rf-verwaltung-tutorial .tut-gruppe{gap:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--sh-2);overflow:hidden}
+.rf-verwaltung-tutorial .tut-gruppe{flex-shrink:0;gap:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--rf-vw-schatten);overflow:hidden}
 .rf-verwaltung-tutorial .tut-zwischen{margin:0;padding:14px 18px;border-bottom:1px solid var(--linie-weich);font-size:var(--fs-lg);font-weight:650;letter-spacing:0;text-transform:none;color:var(--tinte)}
 .rf-verwaltung-tutorial .tut-kap-liste{gap:0}
 .rf-verwaltung-tutorial .tut-kap{border:0;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;padding:14px 18px;background:var(--flaeche)}
 .rf-verwaltung-tutorial .tut-kap-liste>.tut-kap:first-child,.rf-verwaltung-tutorial .tut-zwischen+.tut-kap{border-top:0}
-.rf-verwaltung-tutorial .tut-kap:hover{transform:none;box-shadow:none;background:var(--flaeche-tief)}
+.rf-verwaltung-tutorial .tut-kap:hover{transform:none;box-shadow:none;background:var(--rf-vw-hell)}
 .rf-verwaltung-tutorial .tut-kap::before{display:none}
-.rf-verwaltung-tutorial .tut-kap-hier{background:var(--akzent-weich);box-shadow:inset 3px 0 0 var(--akzent)}
-.rf-verwaltung-tutorial .tut-kap-ic{width:40px;height:40px;border-radius:50%;background:var(--st-neutral-fl)}
+.rf-verwaltung-tutorial .tut-kap-hier{background:var(--rf-vw-warn-zeile);box-shadow:inset 3px 0 0 var(--akzent)}
+.rf-verwaltung-tutorial .tut-kap-hier .tut-kap-ic{background:var(--akzent)}
+.rf-verwaltung-tutorial .tut-kap-hier .tut-kap-ic>.tut-kap-rang{color:var(--rf-vw-auf-gold);border-color:transparent}
+.rf-verwaltung-tutorial .tut-kap-ic{width:34px;height:34px;border-radius:50%;background:var(--st-neutral-fl)}
 .rf-verwaltung-tutorial .tut-kap:has(.tut-pille-gesehen,.tut-pille-wiederholt) .tut-kap-ic{background:var(--st-ok-fl)}
 .rf-verwaltung-tutorial .tut-kap-zeichen{font-size:var(--fs-xl)}
-.rf-verwaltung-tutorial .tut-kap-ic>.tut-kap-rang{border-color:var(--linie-stark);color:var(--st-neutral);font-weight:700}
+.rf-verwaltung-tutorial .tut-kap-ic>.tut-kap-rang{border-color:var(--rf-vw-rahmen);color:var(--rf-vw-neu);font-weight:700}
 .rf-verwaltung-tutorial .tut-kap-t{font-weight:650}
 .rf-verwaltung-tutorial .tut-kap-wozu{font-size:var(--fs-sm);color:var(--tx-muted)}
 .rf-verwaltung-tutorial .tut-kap-modul{font-size:var(--fs-xxs);font-weight:600;letter-spacing:.09em}
 .rf-verwaltung-tutorial .tut-kap-kopf{justify-content:space-between}
-.rf-verwaltung-tutorial .tut-pille{min-height:22px;display:inline-flex;align-items:center;padding:0 10px;border:0;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--st-neutral);font-size:var(--fs-xs);font-weight:600;letter-spacing:0;text-transform:none}
+.rf-verwaltung-tutorial .tut-pille{min-height:22px;display:inline-flex;align-items:center;padding:0 10px;border:0;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-size:var(--fs-xs);font-weight:600;letter-spacing:0;text-transform:none}
 .rf-verwaltung-tutorial .tut-pille-gesehen,.rf-verwaltung-tutorial .tut-pille-wiederholt{background:var(--st-ok-fl);color:var(--st-ok)}
 .rf-verwaltung-tutorial .tut-kap-pfeil{color:var(--tx-muted)}
-.rf-verwaltung-tutorial .tut-hinweis{padding:14px 18px;border:1px solid var(--linie);border-radius:var(--r-l);background:var(--akzent-weich);color:var(--tx-body);font-size:var(--fs-sm);line-height:1.5}
-.rf-verwaltung-tutorial .tut-akt .tut-btn{min-height:36px;border:1px solid var(--linie-stark);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
+.rf-verwaltung-tutorial .tut-hinweis{padding:14px 18px;border:1px solid var(--rf-vw-hinweis-linie);border-radius:var(--r-l);background:var(--rf-vw-warn-zeile);color:var(--tx-muted);font-size:var(--fs-md);line-height:1.5}
+.rf-verwaltung-tutorial .tut-akt .tut-btn{min-height:36px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
 @media(max-width:820px){
  .rf-verwaltung-tutorial .tut-akt .tut-btn{min-height:var(--tap)}
 }
