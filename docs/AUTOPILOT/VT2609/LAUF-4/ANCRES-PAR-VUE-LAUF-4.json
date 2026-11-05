@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T16:30:27.024Z",
+ "erzeugtAm": "2026-11-05T20:06:01.288Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2876,
+  "ancresDansLeCode": 2877,
   "vues": 77,
   "ancresIntrouvables": 474,
   "avecCandidate": 225,
@@ -2682,6 +2682,11 @@
     "anker": "menue-ordnung-schalter",
     "datei": "src/legacy/App.jsx",
     "zeile": 5370
+   },
+   {
+    "anker": "menue-suche",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 5264
    },
    {
     "anker": "menue-tutorial",
