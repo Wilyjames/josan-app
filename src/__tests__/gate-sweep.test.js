@@ -75,7 +75,7 @@ import {
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
   beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenEntfaltungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
   HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE, ENTSCHIEDENES_VERHALTEN,
-  einzelparameterTore, basculeGemessen,
+  einzelparameterTore, einzelOffen, basculeGemessen,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -1649,7 +1649,14 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     //    de forme A, relues depuis FAKTEN et les sources, sont injectées en
     //    `modus: "objet"` dans un relevé synthétique ajouté au vrai : la
     //    dérivation doit les rendre TOUTES (plus la famille réelle), et
-    //    aucune autre. Une dérivation qui ne lit plus rien rendrait [] ici.
+    //    aucune autre. CE QUE ③ PROUVE, ET CE QU'IL NE PROUVE PAS (relecture
+    //    adverse du 05.11) : il prouve que la dérivation lit FAKTEN, les
+    //    sources et le canal `zusatz` ; il ne prouve PAS qu'elle lit les
+    //    FICHIERS du relevé — `zusatz` est un chemin indépendant d'eux, et
+    //    une lecture de fichiers cassée (dossier vide, plus aucun `aufruf`)
+    //    passerait ③ en rendant [] sur le vrai relevé, donc en soldant la
+    //    dette. C'est ④ plus bas qui ferme ce trou, par des mutations du
+    //    relevé RÉEL passées par `dir`.
     const formeA = TORE.map((t) => t.porte).filter((porte) => {
       const e = FAKTEN[porte] && FAKTEN[porte].eingabe;
       if (!e || typeof e !== "object" || Array.isArray(e)) return false;
@@ -1681,6 +1688,60 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect([...ampute].sort(),
       `la dérivation ne répond pas à son relevé : amputée de ${victime}, elle rend la même famille — c'est une constante déguisée`)
       .toEqual(base.filter((p) => p !== victime).sort());
+
+    // ④ UNE LECTURE CASSÉE NE SOLDE PAS LA DETTE (05.11.2026, relecture
+    //    adverse de eb16d576f). Mutations du relevé RÉEL, passées par `dir`
+    //    — le chemin des fichiers, pas `zusatz`.
+    const tmp = mkdtempSync(join(tmpdir(), "einzel-"));
+    try {
+      // (a) dossier vide : aucun fichier lu → indéterminable, pas soldé.
+      const leer = join(tmp, "leer"); mkdirSync(leer);
+      expect(einzelparameterTore(TORE, { dir: leer }),
+        "relevé VIDE : la famille doit être indéterminable (null), pas [] — sinon une lecture cassée solde la dette").toBeNull();
+      // (b) copie d'un vrai BEWEIS-BANC dont on a retiré `aufruf` : le fichier
+      //     se lit, mais il ne dit plus rien du mode d'appel → null.
+      const quelle = [...BEWEISE.banc.dateien].sort()[0];
+      expect(quelle, "aucun BEWEIS-BANC au relevé").toBeTruthy();
+      const stumm = join(tmp, "stumm"); mkdirSync(stumm);
+      const ohne = beweisZeilen(quelle).map((l) => {
+        if (!l.trim()) return l;
+        let o; try { o = JSON.parse(l); } catch { return l; }
+        delete o.aufruf; return JSON.stringify(o);
+      });
+      writeFileSync(join(stumm, quelle), ohne.join("\n"));
+      expect(einzelparameterTore(TORE, { dir: stumm }),
+        `${quelle} sans \`aufruf\` : la famille doit être indéterminable (null), pas []`).toBeNull();
+      // (c) garde positive : le corpus posé porte bien `aufruf` — sans quoi
+      //     la famille réelle elle-même serait null et ① rougirait.
+      let mitAufruf = 0;
+      for (const datei of BEWEISE.banc.dateien) {
+        for (const l of beweisZeilen(datei)) {
+          if (!l.includes('"aufruf"')) continue;
+          let o; try { o = JSON.parse(l); } catch { continue; }
+          if (o && o.aufruf) { mitAufruf += 1; break; }
+        }
+        if (mitAufruf) break;
+      }
+      expect(mitAufruf, "le corpus posé n'a plus AUCUNE ligne avec `aufruf`").toBeGreaterThanOrEqual(1);
+      // (d) psa rejouée en objet, par un FICHIER passé via `dir` (pas zusatz) :
+      //     la famille réapparaît par le chemin des fichiers.
+      const PSA = "verwaltungRepository.psaBestellungLiefern";
+      expect(formeA, `${PSA} n'est plus de forme A : (d) ne prouverait rien`).toContain(PSA);
+      const rejeu = join(tmp, "rejeu"); mkdirSync(rejeu);
+      writeFileSync(join(rejeu, "BEWEIS-BANC-2099-01-01.jsonl"),
+        JSON.stringify({ tor: PSA, aufruf: { modus: "objet", objekt: null } }) + "\n");
+      expect([...einzelparameterTore(TORE, { dir: rejeu })],
+        `${PSA} rejouée en objet dans un FICHIER du relevé : la famille ne réapparaît pas`).toEqual([PSA]);
+      // Le mémo n'a été touché par aucune des mutations.
+      expect([...einzelparameterTore()]).toEqual([...famille]);
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+    // `offen` est un GETTER sur la dérivation, et sa règle est einzelOffen :
+    // seule une famille mesurée vide solde.
+    const desc = Object.getOwnPropertyDescriptor(dette, "offen");
+    expect(desc && typeof desc.get, "`offen` n'est plus un getter : il redevient posé à la main").toBe("function");
+    expect(einzelOffen([])).toBe(false);
+    expect(einzelOffen(null)).toBe(true);
+    expect(einzelOffen(["x"])).toBe(true);
   });
 
   it("⑳ bis GARDE — les deux jambes de la bascule SONT mesurées, et `offen` se dérive d'elles", () => {

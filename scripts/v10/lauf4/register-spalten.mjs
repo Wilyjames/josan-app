@@ -960,13 +960,26 @@ export function einzelparameterTore(tore = null, { dir = null, zusatz = null } =
   };
   const objetModus = new Set();
   const sieh = (o) => { if (o && o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor); };
+  // 05.11.2026 (relecture adverse) — UNE LECTURE CASSÉE NE SOLDE RIEN. Avant
+  // ce correctif, un relevé vide, absent, ou dont aucune ligne ne porte plus
+  // `aufruf` rendait [] — exactement la valeur d'une dette soldée — et `offen`
+  // basculait à false en silence. On compte donc les fichiers lus et les
+  // lignes qui portent `aufruf` ; si l'un des deux est nul, la famille est
+  // INDÉTERMINABLE : null, et RIEN n'est mémorisé. Les lignes de `zusatz` ne
+  // comptent pas : elles sont synthétiques, elles ne disent pas que le relevé
+  // se lit.
+  let dateienGelesen = 0;
+  let zeilenMitAufruf = 0;
   for (const datei of bancDateien(dir || LAUF4_DIR)) {
+    dateienGelesen += 1;
     for (const l of beweisZeilen(datei, dir ? { dir } : undefined)) {
       if (!l.trim()) continue;
       let o; try { o = JSON.parse(l); } catch { continue; }
+      if (o && o.aufruf) zeilenMitAufruf += 1;
       sieh(o);
     }
   }
+  if (!dateienGelesen || !zeilenMitAufruf) return null;
   for (const o of zusatz || []) sieh(o);
   const raus = [];
   for (const [porte, f] of Object.entries(FAKTEN)) {
@@ -1016,6 +1029,12 @@ export function basculeGemessen(marke = "RIEN n'a été écrit") {
   }
   return Object.freeze({ marke, jambeAErfuellt: a, jambeBErfuellt: b, gemessenAm: null });
 }
+
+/** LA DETTE EST-ELLE OUVERTE, VUE SA FAMILLE ? Seule une famille MESURÉE
+ *  et VIDE la solde : `null` (indéterminable — relevé vide, absent ou muet
+ *  sur `aufruf`, FAKTEN ou balayage manquant) la garde ouverte. Ne pas
+ *  savoir n'est pas avoir soldé. */
+export function einzelOffen(f) { return !Array.isArray(f) || f.length > 0; }
 
 /** Le cache des deux dérivations, vidé quand les preuves changent sous nous. */
 export function dettenCacheLeeren() { _einzel = null; }
@@ -1144,12 +1163,10 @@ export const VERTS_EN_DOUTE = Object.freeze([
     //  compter comme ouverte. MAIS ELLE NE SE FERME PAS À LA MAIN : `offen`
     //  suit la dérivation, et une porte de forme A rejouée en objet la
     //  ROUVRE toute seule (la garde ⑳ l'injecte et le vérifie). Une famille
-    //  INDÉTERMINABLE (`null` : FAKTEN ou balayage absent) la garde ouverte —
+    //  INDÉTERMINABLE (`null` : FAKTEN ou balayage absent, relevé vide ou
+    //  sans aucune ligne `aufruf`) la garde ouverte —
     //  ne pas savoir n'est pas avoir soldé.
-    get offen() {
-      const f = einzelparameterTore();
-      return !Array.isArray(f) || f.length > 0;
-    },
+    get offen() { return einzelOffen(einzelparameterTore()); },
     get soldiert() {
       return this.offen ? null : Object.freeze({
         am: "2026-11-05",
