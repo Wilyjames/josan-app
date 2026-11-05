@@ -49,3 +49,4 @@
 - zuweisungen : BASCULER déclencheurs/droits vers schicht_zeilen (bancs, pas de double heures/cloches), puis mettre zuweisungen à l'arrêt ; staging d'abord ; aucune suppression.
 - Cloches Unterkunft (Miete/Vertrag) : produites CÔTÉ SERVEUR (tâche quotidienne, sans doublon) ; staging puis prod.
 - fahrzeuge.aktueller_mitarbeiter_id : REMPLI par l'app à chaque attribution (historique des périodes) ; banc + staging d'abord.
+- 05.11.2026 ~03:50 — CORRECTION du propriétaire : « rien n'a été versé de l'app, nous faisons des tests, tout peut encore être réaligné ». → plus aucun mois « bereits ausgezahlt » : LN_BEREITS_AUSGEZAHLT_ALT = [] (mécanisme gardé, activable par sd.bereitsAusgezahltAlt) ; sept./oct./nov. = calcul des nouvelles règles, sans Ausgleich. Remplace le choix B du 04.11 (qui supposait octobre versé). Correctif en priorité, hors train 10.
