@@ -1,6 +1,6 @@
 {
- "erzeugtAm": "2026-11-05T17:14:56.649Z",
- "source": "7536 gestes lus par liesDrehbuch()",
+ "erzeugtAm": "2026-11-05T17:22:00.332Z",
+ "source": "7535 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
   "bis": "2026-12-16",
@@ -15,7 +15,7 @@
   ]
  },
  "totalParJour": {
-  "2026-11-26": 1042,
+  "2026-11-26": 1041,
   "2026-11-27": 558,
   "2026-11-28": 881,
   "2026-11-29": 820,
@@ -976,8 +976,8 @@
   "kraftstoff": {
    "jours": {
     "2026-11-26": {
-     "akteur": 39,
-     "lecteur": 57
+     "akteur": 38,
+     "lecteur": 56
     },
     "2026-11-27": {
      "akteur": 8,
