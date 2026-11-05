@@ -561,7 +561,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                             ? <span className="vlf-wer-m mono">{werMail(personText(e.akteur))}</span>
                             : null}
                         </>
-                      : tt("System")}{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
+                      : tt("System")}{e.rolle && personText(e.akteur) !== (DROLE_LABEL[e.rolle] || e.rolle) ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}{/* AUD-E1 05.11.2026 : auteur = profil (compte sans nom, lib/verlauf.js#eintragBauen) → le profil ne se dit pas deux fois */}</span>
                     {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
                         qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
                         la lecture, donc les 158 entrées déjà écrites en profitent. */}

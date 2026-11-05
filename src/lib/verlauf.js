@@ -25,7 +25,7 @@
 // ============================================================
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
-import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
+import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
 import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
@@ -504,7 +504,7 @@ function eintragBauen({ aktion, akteur, rolle, domaene = "app", ref = null, deta
   vorher = null, nachher = null, grund = null, dateien = null, demo = false, id, ts }) {
   return {
     id, ts, domaene, aktion,
-    akteur: akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",
+    akteur: autorAnzeige(akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System", rolle || (AKTEUR && (AKTEUR.drole || AKTEUR.rolle)) || null) || "System",   // AUD-E1 (05.11.2026, suite AUD-D07-G2-008/AUD-D15-004) : un compte sans nom de profil a son ADRESSE pour nom de session (App.jsx setVerlaufAkteur) — l'auteur est le nom, ou à défaut le PROFIL, jamais l'adresse ; les entrées déjà écrites ne sont pas réécrites (append-only), l'écran les lit (VerlaufView)
     rolle: rolle || (AKTEUR && AKTEUR.rolle)
       || (akteurPerson(akteur) ? null : (typeof akteur === "string" ? akteur.trim() : null)) || null,
     ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
