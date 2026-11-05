@@ -1,9 +1,9 @@
 {
- "erzeugtAm": "2026-11-05T13:45:03.738Z",
+ "erzeugtAm": "2026-11-05T17:15:17.664Z",
  "lots": [
   "kontrolle"
  ],
- "gesten": 7512,
+ "gesten": 7536,
  "releve": 3452,
  "noms": 87,
  "citations": 784,
@@ -3298,46 +3298,6 @@
      "ort": "Unterkunft › Baustellen › champs geplant / tatsächlich d'une Zuordnung"
     },
     {
-     "geste": "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tag": "2026-11-30",
-     "lot": "kontrolle",
-     "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
-    },
-    {
-     "geste": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tag": "2026-11-30",
-     "lot": "kontrolle",
-     "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
-    },
-    {
-     "geste": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tag": "2026-11-30",
-     "lot": "kontrolle",
-     "profil": "qm",
-     "schirm": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
-    },
-    {
-     "geste": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tag": "2026-11-30",
-     "lot": "kontrolle",
-     "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
-    },
-    {
-     "geste": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tag": "2026-11-30",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
-    },
-    {
      "geste": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle",
      "tag": "2026-11-30",
      "lot": "kontrolle",
@@ -3370,13 +3330,44 @@
      "ort": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen"
     },
     {
-     "geste": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tag": "2026-11-30",
+     "geste": "2026-12-01|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tag": "2026-12-01",
      "lot": "kontrolle",
      "profil": "unterkunft",
      "schirm": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
-     "zustand": "l'état d'avant le passage"
+     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
+    },
+    {
+     "geste": "2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
+    },
+    {
+     "geste": "2026-12-01|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "qm",
+     "schirm": "unterkunft",
+     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
+    },
+    {
+     "geste": "2026-12-01|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
+    },
+    {
+     "geste": "2026-12-01|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "unterkunft",
+     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
     },
     {
      "geste": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
@@ -3417,6 +3408,15 @@
      "profil": "gf",
      "schirm": "unterkunft",
      "ort": "Unterkunft › Entscheidung › Kandidat entfernen"
+    },
+    {
+     "geste": "2026-12-01|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tag": "2026-12-01",
+     "lot": "kontrolle",
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "zustand": "l'état d'avant le passage"
     },
     {
      "geste": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planErzeugen#kontrolle",
@@ -3699,46 +3699,6 @@
    ],
    "citations": [
     {
-     "geste": "2026-11-26|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "material",
-     "schirm": "material",
-     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
-    },
-    {
-     "geste": "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "material",
-     "schirm": "material",
-     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
-    },
-    {
-     "geste": "2026-11-26|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "qm",
-     "schirm": "material",
-     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
-    },
-    {
-     "geste": "2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "material",
-     "schirm": "material",
-     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
-    },
-    {
-     "geste": "2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tag": "2026-11-26",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "material",
-     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
-    },
-    {
      "geste": "2026-11-27|material|ohne-grund|materialRepository.verbrauchZuruecknehmen#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
@@ -3777,6 +3737,46 @@
      "profil": "gf",
      "schirm": "material",
      "ort": "Material › Material-Lage mit Verbrauch › Verbrauch widerrufen"
+    },
+    {
+     "geste": "2026-11-28|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "material",
+     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
+    },
+    {
+     "geste": "2026-11-28|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "material",
+     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
+    },
+    {
+     "geste": "2026-11-28|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "qm",
+     "schirm": "material",
+     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "material",
+     "schirm": "material",
+     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "material",
+     "ort": "Material › Bestand & Radar › colonne Verbrauchsart"
     },
     {
      "geste": "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle",
@@ -5035,6 +5035,14 @@
      "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
     },
     {
+     "geste": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittZurueckziehen#kontrolle",
+     "tag": "2026-12-04",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+    },
+    {
      "geste": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.freigeben#kontrolle",
      "tag": "2026-12-04",
      "lot": "kontrolle",
@@ -5044,14 +5052,6 @@
     },
     {
      "geste": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittAusfuehren#kontrolle",
-     "tag": "2026-12-04",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
-    },
-    {
-     "geste": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittZurueckziehen#kontrolle",
      "tag": "2026-12-04",
      "lot": "kontrolle",
      "profil": "einsatzleiter",

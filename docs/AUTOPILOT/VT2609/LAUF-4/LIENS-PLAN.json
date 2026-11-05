@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T13:44:07.553Z",
+ "erzeugtAm": "2026-11-05T17:14:07.247Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7512
+   "gestes": 7536
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 4710,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7512,
-  "gestesPorteurs": 5592,
+  "gestes": 7536,
+  "gestesPorteurs": 5613,
   "liensOuverts": 4710,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 545,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13621,
+  "lectures": 13623,
   "ancresIntrouvables": 260
  },
  "parJour": {
@@ -2829,21 +2829,6 @@
      ]
     },
     {
-     "id": "2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tor": "materialRepository.verbrauchsartSetzen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
-      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-26|gf|veraltet|materialRepository.verlustBuchen#kontrolle",
      "tor": "materialRepository.verlustBuchen",
      "akteur": "gf",
@@ -4079,23 +4064,6 @@
       "lien:rechnungRepository.aufheben>tabelle:papierkorb",
       "lien:rechnungRepository.aufheben>tabelle:rechte_katalog",
       "lien:rechnungRepository.aufheben>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle",
-     "tor": "lnDossierRepository.phaseZuruecknehmen",
-     "akteur": "lnb",
-     "deckt": [
-      "lien:lnDossierRepository.phaseZuruecknehmen>kv:state:eventlog",
-      "lien:lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
-      "lien:lnDossierRepository.phaseZuruecknehmen>kv:state:notifv2",
-      "lien:lnDossierRepository.phaseZuruecknehmen>lokal:verlauf:offen",
-      "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:app_state",
-      "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:notifications",
-      "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:papierkorb",
-      "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:rechte_katalog",
-      "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -5562,21 +5530,6 @@
      ]
     },
     {
-     "id": "2026-11-26|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tor": "materialRepository.verbrauchsartSetzen",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
-      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-26|material|ohne-grund|materialRepository.verlustBuchen#kontrolle",
      "tor": "materialRepository.verlustBuchen",
      "akteur": "material",
@@ -5755,21 +5708,6 @@
       "lien:materialRepository.stornoAufheben>tabelle:papierkorb",
       "lien:materialRepository.stornoAufheben>tabelle:rechte_katalog",
       "lien:materialRepository.stornoAufheben>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tor": "materialRepository.verbrauchsartSetzen",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
-      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
      ]
     },
     {
@@ -6074,22 +6012,6 @@
      ]
     },
     {
-     "id": "2026-11-26|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
-     "tor": "kraftstoffRepository.tuevAbweisen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
-      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-26|mitarbeiter|ohne-r2|chatRepository.nachrichtBearbeiten#kontrolle",
      "tor": "chatRepository.nachrichtBearbeiten",
      "akteur": "mitarbeiter",
@@ -6261,22 +6183,6 @@
       "lien:kraftstoffRepository.einreichen>tabelle:papierkorb",
       "lien:kraftstoffRepository.einreichen>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.einreichen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle",
-     "tor": "kraftstoffRepository.tuevAbweisen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
-      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
      ]
     },
     {
@@ -6627,6 +6533,40 @@
       "lien:zeitbefundRepository.melden>tabelle:papierkorb",
       "lien:zeitbefundRepository.melden>tabelle:rechte_katalog",
       "lien:zeitbefundRepository.melden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|mitarbeiter|vorab-november|vt2609-av-m03-vorschuss-papierkorb#kontrolle",
+     "tor": "sonstigeAntraegeRepository.antragStellen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.antragStellen>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.antragStellen>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragStellen>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.antragStellen>tabelle:app_state",
+      "lien:sonstigeAntraegeRepository.antragStellen>tabelle:kv_dateien_stand",
+      "lien:sonstigeAntraegeRepository.antragStellen>tabelle:notifications",
+      "lien:sonstigeAntraegeRepository.antragStellen>tabelle:papierkorb",
+      "lien:sonstigeAntraegeRepository.antragStellen>tabelle:rechte_katalog",
+      "lien:sonstigeAntraegeRepository.antragStellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|mitarbeiter|vorab-november|vt2609-kraftstoff-besonderheit-m06#kontrolle",
+     "tor": "kraftstoffRepository.einreichen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:kraftstoffRepository.einreichen>kv:state:eventlog",
+      "lien:kraftstoffRepository.einreichen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.einreichen>kv:state:notifv2",
+      "lien:kraftstoffRepository.einreichen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.einreichen>tabelle:app_state",
+      "lien:kraftstoffRepository.einreichen>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.einreichen>tabelle:notifications",
+      "lien:kraftstoffRepository.einreichen>tabelle:papierkorb",
+      "lien:kraftstoffRepository.einreichen>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.einreichen>tabelle:role_permissions"
      ]
     },
     {
@@ -7617,21 +7557,6 @@
       "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
       "lien:lohnSammelRepository.sammelFreigeben>tabelle:rechte_katalog",
       "lien:lohnSammelRepository.sammelFreigeben>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-26|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle",
-     "tor": "materialRepository.verbrauchsartSetzen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
-      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
-      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
-      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
      ]
     },
     {
@@ -10597,6 +10522,159 @@
       "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:papierkorb",
       "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:rechte_katalog",
       "lien:verwaltungRepository.psaBestellungLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|lauf4-essai-typ-c#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|lauf4-essai-typ-c-papierkorb#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|lauf4-essai-typ-d#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|lauf4-essai-typ-d-papierkorb#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|m15-aufenthaltstitel-kopie#kontrolle",
+     "tor": "verwaltungRepository.dokumentSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentSpeichern>kv:state:personalakte",
+      "lien:verwaltungRepository.dokumentSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|m15-aufenthaltstitel-kopie-archiviert#kontrolle",
+     "tor": "verwaltungRepository.dokumentLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentLoeschen>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:notifications",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|vt2609-psa-best-lief#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|vt2609-psa-best-lief2#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|vt2609-psa-best-lief2-geliefert#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungLiefern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungLiefern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungLiefern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungLiefern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungLiefern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|verwaltung|vorab-november|vt2609-psa-best-lief3#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
      ]
     },
     {
@@ -14693,15 +14771,6 @@
     "kraftstoffRepository.pruefungWiederOeffnen>tabelle:papierkorb",
     "kraftstoffRepository.pruefungWiederOeffnen>tabelle:rechte_katalog",
     "kraftstoffRepository.pruefungWiederOeffnen>tabelle:role_permissions",
-    "kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
-    "kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
-    "kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
-    "kraftstoffRepository.tuevAbweisen>tabelle:app_state",
-    "kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
-    "kraftstoffRepository.tuevAbweisen>tabelle:notifications",
-    "kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
-    "kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
-    "kraftstoffRepository.tuevAbweisen>tabelle:role_permissions",
     "lnDossierRepository.phaseSetzen>kv:state:eventlog",
     "lnDossierRepository.phaseSetzen>kv:state:ln",
     "lnDossierRepository.phaseSetzen>kv:state:notifv2",
@@ -14893,14 +14962,6 @@
     "materialRepository.stornoAufheben>tabelle:papierkorb",
     "materialRepository.stornoAufheben>tabelle:rechte_katalog",
     "materialRepository.stornoAufheben>tabelle:role_permissions",
-    "materialRepository.verbrauchsartSetzen>kv:state:eventlog",
-    "materialRepository.verbrauchsartSetzen>kv:state:material",
-    "materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
-    "materialRepository.verbrauchsartSetzen>tabelle:app_state",
-    "materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
-    "materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
-    "materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
-    "materialRepository.verbrauchsartSetzen>tabelle:role_permissions",
     "materialRepository.verlustBuchen>kv:state:eventlog",
     "materialRepository.verlustBuchen>kv:state:material",
     "materialRepository.verlustBuchen>kv:state:notifv2",
@@ -16227,6 +16288,16 @@
       "lien:koordinationRepository.zielRueckmelden>tabelle:papierkorb",
       "lien:koordinationRepository.zielRueckmelden>tabelle:rechte_katalog",
       "lien:koordinationRepository.zielRueckmelden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-27|fuhrpark|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
+     "tor": "fuhrparkRepository.panneStatusSetzen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkRepository.panneStatusSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
+      "lien:fuhrparkRepository.panneStatusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -18274,16 +18345,6 @@
       "lien:dokumentAblage.versionAnlegen>tabelle:papierkorb",
       "lien:dokumentAblage.versionAnlegen>tabelle:rechte_katalog",
       "lien:dokumentAblage.versionAnlegen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
-     "tor": "fuhrparkRepository.panneStatusSetzen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:fuhrparkRepository.panneStatusSetzen>kv:state:fuhrpark",
-      "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
-      "lien:fuhrparkRepository.panneStatusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -26983,6 +27044,21 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tor": "materialRepository.verbrauchsartSetzen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
+      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|notationRepository.ereignisEntscheiden#kontrolle",
      "tor": "notationRepository.ereignisEntscheiden",
      "akteur": "gf",
@@ -28078,6 +28154,16 @@
       "lien:lnManagementRepository.tankbelegZuordnungVerwerfen>tabelle:papierkorb",
       "lien:lnManagementRepository.tankbelegZuordnungVerwerfen>tabelle:rechte_katalog",
       "lien:lnManagementRepository.tankbelegZuordnungVerwerfen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|lnb|ohne-r0|lnPostfachRepository.kwOeffnen#kontrolle",
+     "tor": "lnPostfachRepository.kwOeffnen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnPostfachRepository.kwOeffnen>kv:state:ln_postfach",
+      "lien:lnPostfachRepository.kwOeffnen>kv:state:notifv2",
+      "lien:lnPostfachRepository.kwOeffnen>tabelle:notifications"
      ]
     },
     {
@@ -29455,6 +29541,21 @@
      ]
     },
     {
+     "id": "2026-11-28|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tor": "materialRepository.verbrauchsartSetzen",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
+      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-28|material|ohne-r0|koordinationRepository.entscheidungAblehnen#kontrolle",
      "tor": "koordinationRepository.entscheidungAblehnen",
      "akteur": "material",
@@ -29486,6 +29587,21 @@
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:papierkorb",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:rechte_katalog",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tor": "materialRepository.verbrauchsartSetzen",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
+      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
      ]
     },
     {
@@ -30817,6 +30933,21 @@
      "akteur": "qm",
      "deckt": [
       "lien:lnPostfachRepository.prioritaetSetzen>kv:state:ln_postfach"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle",
+     "tor": "materialRepository.verbrauchsartSetzen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:eventlog",
+      "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
+      "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:app_state",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
+      "lien:materialRepository.verbrauchsartSetzen>tabelle:role_permissions"
      ]
     },
     {
@@ -36036,6 +36167,14 @@
     "materialRepository.uebergabeBestaetigen>tabelle:papierkorb",
     "materialRepository.uebergabeBestaetigen>tabelle:rechte_katalog",
     "materialRepository.uebergabeBestaetigen>tabelle:role_permissions",
+    "materialRepository.verbrauchsartSetzen>kv:state:eventlog",
+    "materialRepository.verbrauchsartSetzen>kv:state:material",
+    "materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
+    "materialRepository.verbrauchsartSetzen>tabelle:app_state",
+    "materialRepository.verbrauchsartSetzen>tabelle:kv_dateien_stand",
+    "materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
+    "materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
+    "materialRepository.verbrauchsartSetzen>tabelle:role_permissions",
     "notationRepository.bewertungHinzufuegen>kv:state:eventlog",
     "notationRepository.bewertungHinzufuegen>kv:state:notation",
     "notationRepository.bewertungHinzufuegen>lokal:verlauf:offen",
@@ -48809,6 +48948,34 @@
      ]
     },
     {
+     "id": "2026-11-30|fuhrpark|vorab-november|vt2609-fuehrerschein-m04#kontrolle",
+     "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:rechte_katalog",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|fuhrpark|vorab-november|vt2609-fuehrerschein-m08#kontrolle",
+     "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:rechte_katalog",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-30|gf|ohne-grund|verwaltungRepository.urlaubStornieren#kontrolle",
      "tor": "verwaltungRepository.urlaubStornieren",
      "akteur": "gf",
@@ -49698,21 +49865,6 @@
       "lien:unterkunftZahlungRepository.erfassen>tabelle:papierkorb",
       "lien:unterkunftZahlungRepository.erfassen>tabelle:rechte_katalog",
       "lien:unterkunftZahlungRepository.erfassen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tor": "unterkunftZahlungRepository.klaerung",
-     "akteur": "gf",
-     "deckt": [
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
-      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
      ]
     },
     {
@@ -51326,23 +51478,6 @@
      ]
     },
     {
-     "id": "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle",
-     "tor": "materialRepository.rueckgabeNeuEntscheiden",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.rueckgabeNeuEntscheiden>kv:state:eventlog",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>kv:state:material",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>kv:state:notifv2",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>lokal:verlauf:offen",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>tabelle:app_state",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>tabelle:kv_dateien_stand",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>tabelle:notifications",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>tabelle:papierkorb",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>tabelle:rechte_katalog",
-      "lien:materialRepository.rueckgabeNeuEntscheiden>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
      "tor": "materialRepository.transferBuchen",
      "akteur": "material",
@@ -52076,21 +52211,6 @@
       "lien:unterkunftZahlungRepository.erfassen>tabelle:papierkorb",
       "lien:unterkunftZahlungRepository.erfassen>tabelle:rechte_katalog",
       "lien:unterkunftZahlungRepository.erfassen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tor": "unterkunftZahlungRepository.klaerung",
-     "akteur": "qm",
-     "deckt": [
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
-      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
      ]
     },
     {
@@ -52972,21 +53092,6 @@
      ]
     },
     {
-     "id": "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tor": "unterkunftZahlungRepository.klaerung",
-     "akteur": "unterkunft",
-     "deckt": [
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
-      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-30|unterkunft|ohne-grund|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
      "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "akteur": "unterkunft",
@@ -53305,21 +53410,6 @@
      ]
     },
     {
-     "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tor": "unterkunftZahlungRepository.klaerung",
-     "akteur": "unterkunft",
-     "deckt": [
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
-      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.korrigieren#kontrolle",
      "tor": "unterkunftZahlungRepository.korrigieren",
      "akteur": "unterkunft",
@@ -53394,21 +53484,6 @@
       "lien:unterkunftVertragRepository.beenden>tabelle:papierkorb",
       "lien:unterkunftVertragRepository.beenden>tabelle:rechte_katalog",
       "lien:unterkunftVertragRepository.beenden>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
-     "tor": "unterkunftZahlungRepository.klaerung",
-     "akteur": "unterkunft",
-     "deckt": [
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
-      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
-      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
-      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
      ]
     },
     {
@@ -53545,6 +53620,39 @@
       "lien:verwaltungRepository.urlaubVerbuchen>tabelle:papierkorb",
       "lien:verwaltungRepository.urlaubVerbuchen>tabelle:rechte_katalog",
       "lien:verwaltungRepository.urlaubVerbuchen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|m15-aufenthaltstitel-november#kontrolle",
+     "tor": "verwaltungRepository.dokumentSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentSpeichern>kv:state:personalakte",
+      "lien:verwaltungRepository.dokumentSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|vorab-november|m15-aufenthaltstitel-november-archiviert#kontrolle",
+     "tor": "verwaltungRepository.dokumentLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentLoeschen>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:notifications",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentLoeschen>tabelle:role_permissions"
      ]
     },
     {
@@ -58273,14 +58381,6 @@
     "unterkunftZahlungRepository.erfassen>tabelle:papierkorb",
     "unterkunftZahlungRepository.erfassen>tabelle:rechte_katalog",
     "unterkunftZahlungRepository.erfassen>tabelle:role_permissions",
-    "unterkunftZahlungRepository.klaerung>kv:state:eventlog",
-    "unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
-    "unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
-    "unterkunftZahlungRepository.klaerung>tabelle:app_state",
-    "unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
-    "unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
-    "unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
-    "unterkunftZahlungRepository.klaerung>tabelle:role_permissions",
     "unterkunftZahlungRepository.korrigieren>kv:state:eventlog",
     "unterkunftZahlungRepository.korrigieren>kv:state:unterkunft_zahlungen",
     "unterkunftZahlungRepository.korrigieren>lokal:verlauf:offen",
@@ -58324,6 +58424,25 @@
     "verlaufRepository.richtigstellen>tabelle:role_permissions",
     "verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
     "verwaltungRepository.dokumentAblaufMelden>tabelle:notifications",
+    "verwaltungRepository.dokumentLoeschen>kv:state:eventlog",
+    "verwaltungRepository.dokumentLoeschen>kv:state:notifv2",
+    "verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentLoeschen>lokal:verlauf:offen",
+    "verwaltungRepository.dokumentLoeschen>tabelle:app_state",
+    "verwaltungRepository.dokumentLoeschen>tabelle:kv_dateien_stand",
+    "verwaltungRepository.dokumentLoeschen>tabelle:notifications",
+    "verwaltungRepository.dokumentLoeschen>tabelle:papierkorb",
+    "verwaltungRepository.dokumentLoeschen>tabelle:rechte_katalog",
+    "verwaltungRepository.dokumentLoeschen>tabelle:role_permissions",
+    "verwaltungRepository.dokumentSpeichern>kv:state:eventlog",
+    "verwaltungRepository.dokumentSpeichern>kv:state:personalakte",
+    "verwaltungRepository.dokumentSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.dokumentSpeichern>lokal:verlauf:offen",
+    "verwaltungRepository.dokumentSpeichern>tabelle:app_state",
+    "verwaltungRepository.dokumentSpeichern>tabelle:kv_dateien_stand",
+    "verwaltungRepository.dokumentSpeichern>tabelle:papierkorb",
+    "verwaltungRepository.dokumentSpeichern>tabelle:rechte_katalog",
+    "verwaltungRepository.dokumentSpeichern>tabelle:role_permissions",
     "verwaltungRepository.dokumentTypSpeichern>kv:state:eventlog",
     "verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung",
     "verwaltungRepository.dokumentTypSpeichern>lokal:verlauf:offen",
@@ -58840,6 +58959,21 @@
      ]
     },
     {
+     "id": "2026-12-01|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tor": "unterkunftZahlungRepository.klaerung",
+     "akteur": "gf",
+     "deckt": [
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
      "tor": "zeitbefundRepository.abwesenheitEintragen",
      "akteur": "gf",
@@ -58898,6 +59032,21 @@
       "lien:unterkunftEntscheidungRepository.schrittSetzen>tabelle:papierkorb",
       "lien:unterkunftEntscheidungRepository.schrittSetzen>tabelle:rechte_katalog",
       "lien:unterkunftEntscheidungRepository.schrittSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-01|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tor": "unterkunftZahlungRepository.klaerung",
+     "akteur": "qm",
+     "deckt": [
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
      ]
     },
     {
@@ -59032,6 +59181,21 @@
      ]
     },
     {
+     "id": "2026-12-01|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tor": "unterkunftZahlungRepository.klaerung",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
      "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "akteur": "unterkunft",
@@ -59119,6 +59283,36 @@
       "lien:unterkunftEntscheidungRepository.schrittSetzen>tabelle:papierkorb",
       "lien:unterkunftEntscheidungRepository.schrittSetzen>tabelle:rechte_katalog",
       "lien:unterkunftEntscheidungRepository.schrittSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tor": "unterkunftZahlungRepository.klaerung",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-01|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
+     "tor": "unterkunftZahlungRepository.klaerung",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:eventlog",
+      "lien:unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+      "lien:unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:app_state",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
+      "lien:unterkunftZahlungRepository.klaerung>tabelle:role_permissions"
      ]
     },
     {
@@ -61075,6 +61269,14 @@
     "unterkunftRepository.belegen>tabelle:papierkorb",
     "unterkunftRepository.belegen>tabelle:rechte_katalog",
     "unterkunftRepository.belegen>tabelle:role_permissions",
+    "unterkunftZahlungRepository.klaerung>kv:state:eventlog",
+    "unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
+    "unterkunftZahlungRepository.klaerung>tabelle:app_state",
+    "unterkunftZahlungRepository.klaerung>tabelle:kv_dateien_stand",
+    "unterkunftZahlungRepository.klaerung>tabelle:papierkorb",
+    "unterkunftZahlungRepository.klaerung>tabelle:rechte_katalog",
+    "unterkunftZahlungRepository.klaerung>tabelle:role_permissions",
     "verlaufRepository.richtigstellen>kv:state:eventlog",
     "verlaufRepository.richtigstellen>kv:state:notifv2",
     "verlaufRepository.richtigstellen>lokal:verlauf:offen",
@@ -65821,22 +66023,6 @@
      ]
     },
     {
-     "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
-     "tor": "kraftstoffRepository.tuevAbweisen",
-     "akteur": "kraftstoff",
-     "deckt": [
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
-      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
      "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "akteur": "kraftstoff",
@@ -67692,15 +67878,6 @@
      ]
     },
     {
-     "id": "2026-12-03|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
-     "tor": "notificationsRepository.sende",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:notificationsRepository.sende>kv:state:notifv2",
-      "lien:notificationsRepository.sende>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
      "tor": "abschlussRepository.oeffnen",
      "akteur": "qm",
@@ -67847,22 +68024,6 @@
       "lien:nichtkonformitaetenRepository.ursacheFesthalten>tabelle:papierkorb",
       "lien:nichtkonformitaetenRepository.ursacheFesthalten>tabelle:rechte_katalog",
       "lien:nichtkonformitaetenRepository.ursacheFesthalten>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-03|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle",
-     "tor": "kraftstoffRepository.tuevAbweisen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
-      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
-      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
-      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
      ]
     },
     {
@@ -69584,6 +69745,23 @@
       "lien:bueroRepository.pruefen>tabelle:papierkorb",
       "lien:bueroRepository.pruefen>tabelle:rechte_katalog",
       "lien:bueroRepository.pruefen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|kraftstoff|anfrage-ablehnen|nr29#v3",
+     "tor": "kraftstoffRepository.ablehnen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.ablehnen>kv:state:eventlog",
+      "lien:kraftstoffRepository.ablehnen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.ablehnen>kv:state:notifv2",
+      "lien:kraftstoffRepository.ablehnen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.ablehnen>tabelle:app_state",
+      "lien:kraftstoffRepository.ablehnen>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.ablehnen>tabelle:notifications",
+      "lien:kraftstoffRepository.ablehnen>tabelle:papierkorb",
+      "lien:kraftstoffRepository.ablehnen>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.ablehnen>tabelle:role_permissions"
      ]
     },
     {
@@ -71952,15 +72130,6 @@
     "kraftstoffRepository.tankbelegWiederherstellen>tabelle:papierkorb",
     "kraftstoffRepository.tankbelegWiederherstellen>tabelle:rechte_katalog",
     "kraftstoffRepository.tankbelegWiederherstellen>tabelle:role_permissions",
-    "kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
-    "kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
-    "kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
-    "kraftstoffRepository.tuevAbweisen>tabelle:app_state",
-    "kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
-    "kraftstoffRepository.tuevAbweisen>tabelle:notifications",
-    "kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
-    "kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
-    "kraftstoffRepository.tuevAbweisen>tabelle:role_permissions",
     "kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:eventlog",
     "kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
     "kraftstoffRepository.verbrauchRegelnSpeichern>lokal:verlauf:offen",
@@ -72519,8 +72688,6 @@
     "notationRepository.stellungnahmeLoeschen>tabelle:papierkorb",
     "notationRepository.stellungnahmeLoeschen>tabelle:rechte_katalog",
     "notationRepository.stellungnahmeLoeschen>tabelle:role_permissions",
-    "notificationsRepository.sende>kv:state:notifv2",
-    "notificationsRepository.sende>tabelle:notifications",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -75694,6 +75861,22 @@
      ]
     },
     {
+     "id": "2026-12-04|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
+     "tor": "kraftstoffRepository.tuevAbweisen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
+      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|lnb|ohne-m2|aktenRepository.konsolidieren#kontrolle",
      "tor": "aktenRepository.konsolidieren",
      "akteur": "lnb",
@@ -78445,6 +78628,22 @@
      ]
     },
     {
+     "id": "2026-12-04|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
+     "tor": "kraftstoffRepository.tuevAbweisen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
+      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|mitarbeiter|ohne-r2|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
      "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
      "akteur": "mitarbeiter",
@@ -78458,6 +78657,31 @@
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>tabelle:papierkorb",
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>tabelle:rechte_katalog",
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
+     "tor": "notificationsRepository.sende",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:notificationsRepository.sende>kv:state:notifv2",
+      "lien:notificationsRepository.sende>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle",
+     "tor": "kraftstoffRepository.tuevAbweisen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
+      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
      ]
     },
     {
@@ -78994,6 +79218,22 @@
       "lien:dokumentregisterZeigerRepository.zeigerWiederOeffnen>tabelle:papierkorb",
       "lien:dokumentregisterZeigerRepository.zeigerWiederOeffnen>tabelle:rechte_katalog",
       "lien:dokumentregisterZeigerRepository.zeigerWiederOeffnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle",
+     "tor": "kraftstoffRepository.tuevAbweisen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
+      "lien:kraftstoffRepository.tuevAbweisen>kv:state:notifv2",
+      "lien:kraftstoffRepository.tuevAbweisen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:app_state",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:notifications",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:papierkorb",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.tuevAbweisen>tabelle:role_permissions"
      ]
     },
     {
@@ -79998,6 +80238,36 @@
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:papierkorb",
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:rechte_katalog",
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|verwaltung|vorab-november|lauf4-essai-typ-e#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|verwaltung|vorab-november|lauf4-essai-typ-e-papierkorb#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:role_permissions"
      ]
     },
     {
@@ -84801,6 +85071,70 @@
      ]
     },
     {
+     "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+     "tor": "nichtkonformitaetenRepository.korrekturMelden",
+     "akteur": "qm",
+     "deckt": [
+      "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:eventlog",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:nichtkonformitaeten",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:notifv2",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>lokal:verlauf:offen",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:app_state",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:notifications",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:papierkorb",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:rechte_katalog",
+      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
+     "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:eventlog",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:nichtkonformitaeten",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:notifv2",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>lokal:verlauf:offen",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:app_state",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:notifications",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:papierkorb",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:rechte_katalog",
+      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+     "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:eventlog",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:nichtkonformitaeten",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:notifv2",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>lokal:verlauf:offen",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:app_state",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:notifications",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:papierkorb",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:rechte_katalog",
+      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+     "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+     "akteur": "qm",
+     "deckt": [
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>kv:state:eventlog",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>kv:state:nichtkonformitaeten",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>kv:state:notifv2",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>lokal:verlauf:offen",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:app_state",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:notifications",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:papierkorb",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:rechte_katalog",
+      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
      "tor": "chatRepository.abteilungPosteingang",
      "akteur": "statistiker",
@@ -86924,6 +87258,15 @@
     "nichtkonformitaetenRepository.korrekturMelden>tabelle:papierkorb",
     "nichtkonformitaetenRepository.korrekturMelden>tabelle:rechte_katalog",
     "nichtkonformitaetenRepository.korrekturMelden>tabelle:role_permissions",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:eventlog",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:nichtkonformitaeten",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:notifv2",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>lokal:verlauf:offen",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:app_state",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:notifications",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:papierkorb",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:rechte_katalog",
+    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:role_permissions",
     "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:eventlog",
     "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:notifv2",
@@ -86942,6 +87285,15 @@
     "nichtkonformitaetenRepository.schliessen>tabelle:papierkorb",
     "nichtkonformitaetenRepository.schliessen>tabelle:rechte_katalog",
     "nichtkonformitaetenRepository.schliessen>tabelle:role_permissions",
+    "nichtkonformitaetenRepository.sofortmassnahme>kv:state:eventlog",
+    "nichtkonformitaetenRepository.sofortmassnahme>kv:state:nichtkonformitaeten",
+    "nichtkonformitaetenRepository.sofortmassnahme>kv:state:notifv2",
+    "nichtkonformitaetenRepository.sofortmassnahme>lokal:verlauf:offen",
+    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:app_state",
+    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:notifications",
+    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:papierkorb",
+    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:rechte_katalog",
+    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:role_permissions",
     "notificationsRepository.sende>kv:state:notifv2",
     "notificationsRepository.sende>tabelle:notifications",
     "planungRepository.writeWeek>kv:plan:week:*",
@@ -88009,70 +88361,6 @@
       "lien:nichtkonformitaetenRepository.erklaerungZurueckziehen>tabelle:papierkorb",
       "lien:nichtkonformitaetenRepository.erklaerungZurueckziehen>tabelle:rechte_katalog",
       "lien:nichtkonformitaetenRepository.erklaerungZurueckziehen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-     "tor": "nichtkonformitaetenRepository.korrekturMelden",
-     "akteur": "qm",
-     "deckt": [
-      "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:eventlog",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:nichtkonformitaeten",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:notifv2",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>lokal:verlauf:offen",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:app_state",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:notifications",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:papierkorb",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:rechte_katalog",
-      "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-     "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:eventlog",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:nichtkonformitaeten",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:notifv2",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>lokal:verlauf:offen",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:app_state",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:notifications",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:papierkorb",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:rechte_katalog",
-      "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-     "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:eventlog",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:nichtkonformitaeten",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:notifv2",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>lokal:verlauf:offen",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:app_state",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:notifications",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:papierkorb",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:rechte_katalog",
-      "lien:nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-     "tor": "nichtkonformitaetenRepository.sofortmassnahme",
-     "akteur": "qm",
-     "deckt": [
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>kv:state:eventlog",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>kv:state:nichtkonformitaeten",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>kv:state:notifv2",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>lokal:verlauf:offen",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:app_state",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:notifications",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:papierkorb",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:rechte_katalog",
-      "lien:nichtkonformitaetenRepository.sofortmassnahme>tabelle:role_permissions"
      ]
     },
     {
@@ -90658,33 +90946,6 @@
     "nichtkonformitaetenRepository.erklaerungZurueckziehen>tabelle:papierkorb",
     "nichtkonformitaetenRepository.erklaerungZurueckziehen>tabelle:rechte_katalog",
     "nichtkonformitaetenRepository.erklaerungZurueckziehen>tabelle:role_permissions",
-    "nichtkonformitaetenRepository.korrekturMelden>kv:state:eventlog",
-    "nichtkonformitaetenRepository.korrekturMelden>kv:state:nichtkonformitaeten",
-    "nichtkonformitaetenRepository.korrekturMelden>kv:state:notifv2",
-    "nichtkonformitaetenRepository.korrekturMelden>lokal:verlauf:offen",
-    "nichtkonformitaetenRepository.korrekturMelden>tabelle:app_state",
-    "nichtkonformitaetenRepository.korrekturMelden>tabelle:notifications",
-    "nichtkonformitaetenRepository.korrekturMelden>tabelle:papierkorb",
-    "nichtkonformitaetenRepository.korrekturMelden>tabelle:rechte_katalog",
-    "nichtkonformitaetenRepository.korrekturMelden>tabelle:role_permissions",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:eventlog",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:nichtkonformitaeten",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:notifv2",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>lokal:verlauf:offen",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:app_state",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:notifications",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:papierkorb",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:rechte_katalog",
-    "nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:role_permissions",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:eventlog",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:nichtkonformitaeten",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:notifv2",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>lokal:verlauf:offen",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:app_state",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:notifications",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:papierkorb",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:rechte_katalog",
-    "nichtkonformitaetenRepository.massnahmeZurueckziehen>tabelle:role_permissions",
     "nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
     "nichtkonformitaetenRepository.schliessen>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.schliessen>kv:state:notifv2",
@@ -90694,15 +90955,6 @@
     "nichtkonformitaetenRepository.schliessen>tabelle:papierkorb",
     "nichtkonformitaetenRepository.schliessen>tabelle:rechte_katalog",
     "nichtkonformitaetenRepository.schliessen>tabelle:role_permissions",
-    "nichtkonformitaetenRepository.sofortmassnahme>kv:state:eventlog",
-    "nichtkonformitaetenRepository.sofortmassnahme>kv:state:nichtkonformitaeten",
-    "nichtkonformitaetenRepository.sofortmassnahme>kv:state:notifv2",
-    "nichtkonformitaetenRepository.sofortmassnahme>lokal:verlauf:offen",
-    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:app_state",
-    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:notifications",
-    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:papierkorb",
-    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:rechte_katalog",
-    "nichtkonformitaetenRepository.sofortmassnahme>tabelle:role_permissions",
     "nichtkonformitaetenRepository.ursacheFesthalten>kv:state:eventlog",
     "nichtkonformitaetenRepository.ursacheFesthalten>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.ursacheFesthalten>kv:state:notifv2",
@@ -92944,6 +93196,51 @@
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:papierkorb",
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:rechte_katalog",
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-07|verwaltung|vorab-november|lauf4-essai-typ-f#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-07|verwaltung|vorab-november|lauf4-essai-typ-f-papierkorb#kontrolle",
+     "tor": "verwaltungRepository.dokumentTypLoeschen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.dokumentTypLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:app_state",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:papierkorb",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.dokumentTypLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-07|verwaltung|vorab-november|vt2609-psa-best-dez#kontrolle",
+     "tor": "verwaltungRepository.psaBestellungSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.psaBestellungSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:app_state",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:kv_dateien_stand",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:papierkorb",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:rechte_katalog",
+      "lien:verwaltungRepository.psaBestellungSpeichern>tabelle:role_permissions"
      ]
     },
     {
@@ -111227,7 +111524,7 @@
     "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle"
    ],
-   "gestesCompte": 105,
+   "gestesCompte": 109,
    "acteSigne": {
     "schreiber": "App.setStammdaten"
    },

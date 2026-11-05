@@ -24,6 +24,10 @@
   "src/modules/antraege/logic.js",
   "src/modules/antraege/repository.js",
   "src/modules/antraege/timeline.js",
+  "src/modules/stammdaten/FicheLueckenHinweis.jsx",
+  "src/modules/stammdaten/KontoUmhaengen.jsx",
+  "src/modules/stammdaten/ficheLuecken.js",
+  "src/modules/stammdaten/kontoUmhaengen.js",
   "src/modules/verwaltung/BefaehigungFelder.jsx",
   "src/modules/verwaltung/ablaufBestand.js",
   "src/modules/verwaltung/angefragteSperren.js",
@@ -70,7 +74,8 @@
   "module": [
    "src/modules/verwaltung/** (hors __tests__, hors KundenStammdaten.jsx et BestaetigungenTab.jsx)",
    "src/modules/abwesenheit/** (hors __tests__)",
-   "src/modules/antraege/** (hors __tests__)"
+   "src/modules/antraege/** (hors __tests__)",
+   "src/modules/stammdaten/FicheLueckenHinweis.jsx + ficheLuecken.js, KontoUmhaengen.jsx + kontoUmhaengen.js (montés dans Stammdaten › MITARBEITER, App.jsx:19308 et :19361 — ajoutés à la critique de complétude ; le reste de src/modules/stammdaten n'est pas du personnel : BaustellenAdressenPanel = LOGISTIK, StammKopf ne pose aucun data-anker)"
   ],
   "app": [
    "src/legacy/App.jsx Dispo › view antr 5825-5834",
@@ -92,7 +97,8 @@
    "App.jsx:6019 view==\"stamm\" → Stammdaten (sections du personnel seulement)",
    "App.jsx:6061-6063 view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} → VerwaltungBereich",
    "App.jsx:19427 FunktionsListe (stamm › Mitarbeiter nach Funktion einordnen)",
-   "App.jsx:20023 MA tab==\"antr\" → MaAntraege ; :20066 AntragModal ; :21506 MaSonstigeAntraege"
+   "App.jsx:20023 MA tab==\"antr\" → MaAntraege ; :20066 AntragModal ; :21506 MaSonstigeAntraege",
+   "App.jsx:19308 <FicheLueckenHinweis> et :19361 <KontoUmhaengen> (stamm › MITARBEITER)"
   ],
   "geteilteRenderer": [
    "src/modules/verwaltung/components/RueckwegKnopf.jsx:72 (<button> data-anker={anker} data-testid={testId} data-id={datenId})",
@@ -141,8 +147,8 @@
   "bedingungHinweis": "garde de rendu calculée par un balayage JSX (&&, ?:, case, .map, if(...) return en tête de composant) ; heuristique, à relire au besoin dans le fichier:ligne"
  },
  "zaehlung": {
-  "ankerElemente": 137,
-  "ankerDistinkt": 136,
+  "ankerElemente": 141,
+  "ankerDistinkt": 140,
   "ankerDynamisch": 6,
   "ankerProps": 17,
   "testid": 71,
@@ -661,6 +667,84 @@
    "attribute": {},
    "wie": "attribut",
    "bereich": "Stammdaten › MITARBEITER"
+  },
+  {
+   "anker": "stammdaten.fiche-luecken",
+   "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
+   "zeile": 17,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "FicheLueckenHinweis",
+   "element": "<details> <summary> ⚠ {r.liste.length} / {r.aktiv} {tt(\"aktive Mitarbeiter-Fichen unvollständig…",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, <FicheLueckenHinweis> (App.jsx:19308)",
+    "!(!r || !r.liste.length) (sonst return null ; r=null tant que laedt)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
+  },
+  {
+   "anker": "stammdaten.konto-umhaengen",
+   "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
+   "zeile": 28,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "KontoUmhaengen",
+   "element": "<button> {tt(\"Umhängen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, colonne Konto, <KontoUmhaengen> (App.jsx:19361)",
+    "(isAdmin||darfEinladen) · je Element von sd.mitarbeiter · isAdmin&&a",
+    "!(!konto || !konto.id || konto.role !== \"mitarbeiter\") (sonst return null)",
+    "!offen",
+    "disabled={gesperrt || busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Dieses Konto einer anderen Personalakte zuordnen\")}"
+   },
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
+  },
+  {
+   "anker": "stammdaten.konto-umhaengen.wahl",
+   "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
+   "zeile": 31,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "KontoUmhaengen",
+   "element": "<span> {ziele.length ? <JosanWahl … aria-label={tt(\"Neue Personalakte\")}> …",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, colonne Konto, <KontoUmhaengen> (App.jsx:19361)",
+    "(isAdmin||darfEinladen) · je Element von sd.mitarbeiter · isAdmin&&a",
+    "!(!konto || !konto.id || konto.role !== \"mitarbeiter\") (sonst return null)",
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
+  },
+  {
+   "anker": "stammdaten.konto-umhaengen.ok",
+   "datei": "src/modules/stammdaten/KontoUmhaengen.jsx",
+   "zeile": 38,
+   "schirm": "stamm › MITARBEITER",
+   "komponente": "KontoUmhaengen",
+   "element": "<button> {busy ? \"…\" : tt(\"Umhängen\")}",
+   "bedingung": [
+    "[Montage] view===\"stamm\" (App.jsx:6019) › Sec MITARBEITER, colonne Konto, <KontoUmhaengen> (App.jsx:19361)",
+    "(isAdmin||darfEinladen) · je Element von sd.mitarbeiter · isAdmin&&a",
+    "!(!konto || !konto.id || konto.role !== \"mitarbeiter\") (sonst return null)",
+    "offen",
+    "disabled={!ziel || busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "bereich": "Stammdaten › MITARBEITER (src/modules/stammdaten, ajouté à la critique de complétude)"
   },
   {
    "anker": "stammdaten.funktionen",
@@ -5668,5 +5752,16 @@
    "anker": "ze-chip-abwesenheit",
    "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1132"
   }
- ]
+ ],
+ "kritikVollstaendigkeit": {
+  "datum": "2026-11-05",
+  "ergaenzt": [
+   "stammdaten.fiche-luecken",
+   "stammdaten.konto-umhaengen",
+   "stammdaten.konto-umhaengen.wahl",
+   "stammdaten.konto-umhaengen.ok"
+  ],
+  "grund": "composants de src/modules/stammdaten montés dans la plage App.jsx Stammdaten › MITARBEITER (19308, 19361) mais hors des fichiers balayés ; aucun autre relevé REFONTE-RELEVE ne les portait. Aucune recette ni lecture Drehbuch ne les cite à 40211a70b (rezepte/drehbuchLesen/fehlend inchangés).",
+  "geprueft": "git grep data-anker|anker=|ankerName|data-testid sur verwaltung/abwesenheit/antraege + plages App.jsx : tous les noms (statiques, dynamiques, props) déjà au relevé ; 186 recettes balayées : seules rz-ma-kraftstoff-anfrage (Kraftstoff, exclu par règle) et rz-rechte-schreibrecht-setzen (Rechte) touchent un écran du domaine sans y être, conformément à la règle de domaine."
+ }
 }

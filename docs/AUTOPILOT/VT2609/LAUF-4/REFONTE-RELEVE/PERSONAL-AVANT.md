@@ -8,7 +8,7 @@ But : référence AVANT de la refonte canvas v32 — après refonte, aucune ancr
 
 | Mesure | Nombre |
 |---|---|
-| `data-anker` du périmètre (éléments) | 137 (136 noms distincts) |
+| `data-anker` du périmètre (éléments) | 141 (140 noms distincts) — dont 4 ajoutés à la critique de complétude (src/modules/stammdaten, voir § stamm › MITARBEITER) |
 | … dont dynamiques (gabarit `${…}`) | 6 |
 | … dont posés par prop d'un composant partagé (`Sec anker=`, `RueckwegKnopf anker=`, `GeduldigesFeld ankerName=`, `NachfassMarke anker=`) ou dérivés (`JosanWahl` → `….blatt`) | 17 |
 | `data-testid` du périmètre (lus aussi comme ancres par `selektorVon`) | 71 (dont 29 dynamiques) |
@@ -26,6 +26,7 @@ But : référence AVANT de la refonte canvas v32 — après refonte, aucune ancr
 - src/modules/verwaltung/** (hors __tests__, hors KundenStammdaten.jsx et BestaetigungenTab.jsx)
 - src/modules/abwesenheit/** (hors __tests__)
 - src/modules/antraege/** (hors __tests__)
+- src/modules/stammdaten/FicheLueckenHinweis.jsx (+ ficheLuecken.js) et KontoUmhaengen.jsx (+ kontoUmhaengen.js) — montés dans Stammdaten › MITARBEITER (App.jsx:19308, :19361) ; ajoutés à la critique de complétude (le reste de src/modules/stammdaten n'est pas du personnel : BaustellenAdressenPanel = LOGISTIK, StammKopf ne pose aucun data-anker)
 - src/legacy/App.jsx Dispo › view antr 5825-5834
 - src/legacy/App.jsx Dispo › view abwesenheiten (volets) 5839-5858
 - src/legacy/App.jsx ANTRAG_META + Antraege 13147-13649
@@ -47,6 +48,7 @@ Montage (où les vues entrent dans l'app) :
 - App.jsx:6061-6063 view∈{dokumente,schulungen,urlaubverw,bestaetigungen,kosten,psakleidung,medizinisch} → VerwaltungBereich
 - App.jsx:19427 FunktionsListe (stamm › Mitarbeiter nach Funktion einordnen)
 - App.jsx:20023 MA tab=="antr" → MaAntraege ; :20066 AntragModal ; :21506 MaSonstigeAntraege
+- App.jsx:19308 <FicheLueckenHinweis> et :19361 <KontoUmhaengen> (stamm › MITARBEITER)
 
 Rendus partagés (le nom est posé par l'appelant, rendu ailleurs) :
 
@@ -249,7 +251,7 @@ Garde de rendu : garde de rendu calculée par un balayage JSX (&&, ?:, case, .ma
 | `stammdaten.kombinationen.entfernen` | App.jsx:19159 | &lt;button> {tt("×")} | darfRegelnAendern&&funktionenDarf · je Element von zeilen |  |
 | `stammdaten.kombinationen.hinzufuegen` | App.jsx:19165 | &lt;button> ＋ {tt("Kombination hinzufügen")} | darfRegelnAendern&&funktionenDarf |  |
 
-### stamm › MITARBEITER (6)
+### stamm › MITARBEITER (10)
 
 | Ancre | Fichier:ligne | Élément | Garde de rendu | Autres data-* |
 |---|---|---|---|---|
@@ -259,6 +261,12 @@ Garde de rendu : garde de rendu calculée par un balayage JSX (&&, ?:, case, .ma
 | `ma-urlaubtage` *(prop)* | App.jsx:19336 | &lt;GeduldigesFeld> | !(!maPasst(m,maSuche)) · je Element von sd.mitarbeiter |  |
 | `stammdaten.verbunden-oeffnen` | App.jsx:19365 | &lt;button> 🔗 | !(!maPasst(m,maSuche)) · je Element von sd.mitarbeiter |  |
 | `stammdaten.verbunden-tiroir` | App.jsx:19371 | &lt;td> &lt;VerbundenPanel ergebnis={verbundenFuer({art:"person",name: | !(!maPasst(m,maSuche)) · je Element von sd.mitarbeiter · verbundenFuerMa===m.id |  |
+| `stammdaten.fiche-luecken` | FicheLueckenHinweis.jsx:17 | &lt;details> &lt;summary> ⚠ {r.liste.length} / {r.aktiv} … Pflichtangaben fehlen | monté App.jsx:19308 · !(!r \|\| !r.liste.length) (sonst return null ; rien tant que laedt) |  |
+| `stammdaten.konto-umhaengen` | KontoUmhaengen.jsx:28 | &lt;button> {tt("Umhängen")} | monté App.jsx:19361 · (isAdmin\|\|darfEinladen) · je Element von sd.mitarbeiter · isAdmin&&a · konto.role==="mitarbeiter" · !offen · disabled={gesperrt \|\| busy} | title |
+| `stammdaten.konto-umhaengen.wahl` | KontoUmhaengen.jsx:31 | &lt;span> JosanWahl « Neue Personalakte wählen … » | idem · offen |  |
+| `stammdaten.konto-umhaengen.ok` | KontoUmhaengen.jsx:38 | &lt;button> {busy ? "…" : tt("Umhängen")} | idem · offen · disabled={!ziel \|\| busy} |  |
+
+_Les 4 dernières lignes ont été ajoutées par la critique de complétude (2026-11-05) : composants de src/modules/stammdaten montés dans la plage MITARBEITER mais hors des fichiers balayés à l'origine ; aucun autre relevé ne les portait. Aucune recette ni lecture Drehbuch ne les cite à 40211a70b._
 
 ### stamm › Mitarbeiter nach Funktion einordnen (30)
 
