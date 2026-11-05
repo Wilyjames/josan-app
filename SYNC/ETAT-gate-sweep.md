@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-05 18:54 UTC
+- branche : claude/epic-hamilton-bfiuy1 @ 6088c0dc1 (poussé) ; local fb5a9e030 = + vague 5 S2 (résolveur des gabarits, relecture : tient) — poussé après la chaîne.
+- TRAIN 18 (audit/train18 @ 5b3ffa4c2) : 4 fichiers de mon banc rouges sur le train (gs0-d1/d2, banc-kraftstoff-erinnern-veraltet/zweites-onglet) → commits NEUFS banc/tests seulement en cours (relecture adverse), poussés sur ma branche, hashes au coordinateur.
+- DETTE EINZELPARAMETER-HUELLE : soldée par la mesure (eb16d576f + 6088c0dc1, lecture cassée = indéterminable).
+- SCEAUX MORTS : 37 = 22 gestes déplacés par 58 commits depuis 7e186b12f → COURSE 10 complète sur 6088c0dc1 en cours (7/28 jours joués).
+- ÉCRAN 26.11 (DÉBUT 18:25 UTC, copie figée index-_QzisGY6.js = train 17, comptes de campagne, E6 aus, 030100 non touchée) : 105 gestes notés : 2 PASS, 3 FAIL, 100 BLOCKED ; AUCUN 23514. Causes vues : texte du refus Schicht (FAIL → chaîne bloquée), recettes « refus » qui exigent des valeurs absentes du geste, ancres absentes de la prod (material-kaskade-storno, statistiker-remontees, chefin-fuel-ablehnen). Classement par cause après le jour.
+- VAGUE 5 S1 (portes de lecture) REJETÉE par la relecture (ids inventés → PASS sans lecture) : reprise en cours ; + 21 portes rangées « L » qui écrivent : correction de l'instrument gate-sweep.mjs + fiches, en cours.
+- VAGUE 6 (W1–W4) en cours.
+
 # ÉTAT gate-sweep — 2026-11-05 18:22 UTC
 - branche POUSSÉE : claude/epic-hamilton-bfiuy1 @ 5320ab759 (train 17 fusionné sans rebase ; course 9 installée ; vague 4 ; écran C1/B1/B2/E1 ; erinnern ag-R1 ; archivieren ag-R2 SANS retrait).
 - TRAIN 18 (mes candidats) : archivieren 522cadc6a (+ banc ac2d11d93) ; erinnern dcd674fe5 + faf9a1fda (+ 9e889c1f4, e8cdad4a7, e34e2ad57) ; bestätigung 2171620ea. Essai à blanc sur 4fcff129a : produit sans conflit ; banc : prendre ed6b179b2 avant 4121a8004, aufrufer.mjs à prendre de ma tête (détail envoyé au coordinateur).
