@@ -1,10 +1,10 @@
-# ÉTAT refonte (Fable, K3) — 2026-11-05 10:12 UTC
+# ÉTAT refonte (Fable, K3) — 2026-11-05 11:05 UTC
 - session : session_01UVC4SsEjXGWMNiNxyfzt4J (compte K3)
-- branche : claude/konzept-frontend-refonte-2026-11 @ fd7771a3
-- fait : Wortlaut du 05.11 consigné jusqu'à W14 (docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/WORTLAUT-05-11.md). Nouveaux depuis 09:55 : W7 (une en-tête très premium par menu de la barre, menus repositionnés, aucun écran caché), W8-W9 (« repositionner les menus » = le flux de travail de l'usager : tuiles de la scène, Bereiche, sections et gestes réordonnés selon la tâche, « guidé dans son travail », « d'abord bien comprendre le code »), W10-W11 (il a vu un brouillon brut poussé par le commit automatique : « désordre… touffu » ; « tu vérifies ça toi-même avant de me l'envoyer ? » → instantanés retirés de la branche, .gitignore de l'atelier), W12 (porte de validation : deux validateurs indépendants avant tout envoi), W13 (la barre latérale « encore bien plus belle »), W14 (plus de questions à Wilfrid : la fenêtre tranche et montre sur image).
-- en cours : atelier de conception v3 (6 designers : 3 ont rendu et itèrent, 3 écrivent ; 18 juges à suivre) ; atelier « Arbeitsfluss » (6 lecteurs du code, un par groupe de Ressorts : qui travaille, quelles tâches, quel ordre des tuiles / Bereiche / sections / gestes → rapports/arbeitsfluss-*.md).
-- prochain : synthèse (LEITBILD) → Wochenplan gagnant → porte de validation → montré à Wilfrid ; puis maquette complète (tous les Ressorts types, bureau / tablette / téléphone, clair + sombre, app MA) → sceptiques → validation → Wilfrid ; amendement d'ENTSCHEIDUNGEN.md et teil1-3.
-- besoin : rien. Aucune écriture dans src/, pas de PR, pas de fusion, pas de base. Pour le coordinateur : les mots W7-W9 touchent l'ORDRE des menus (barre regroupée par flux de travail, tuiles et Bereiche réordonnés par tâche) — aucune entrée retirée, renommée ni fusionnée ; à valider par Wilfrid sur image avant tout code.
+- branche : claude/konzept-frontend-refonte-2026-11 @ 2869ce21
+- fait : Wochenplan gagnant v3 livré à Wilfrid (maquetten/v3/plan.html : bureau clair/sombre, Werkbank ouverte nommée, téléphone ; banc de mesure propre) ; Wortlaut W1-W17 consigné (dont W15 « toute l'application », W16 « le concept d'abord », W17 « économie d'agents ») ; six lectures Arbeitsfluss poussées (ordre des tuiles/Bereiche/sections par tâche, par Ressort).
+- en cours : campagne « toute l'application » en deux vagues parallèles (29 fichiers ≈ 136 cadres : 18 Ressorts, 68 écrans, Bereiche, Konto, Tutorial, app MA, téléphone, sombre), bâtisseurs seuls (pas de validateurs : économie), vérification par la fenêtre, envoi des images à Wilfrid au fil de l'eau.
+- prochain : rendus de la campagne → Wilfrid ; puis amendement d'ENTSCHEIDUNGEN.md et teil1-3 ; commit + push à chaque étape.
+- besoin : rien. Aucune écriture dans src/, pas de PR, pas de fusion, pas de base.
 
 ## Écrans livrés
-Aucun écran de code (concept + maquette). serene-cray continue sans m'attendre ; je liste ici, écran par écran, dès qu'un lot de code sera posé.
+Aucun écran de code (maquette seulement). serene-cray continue sans m'attendre.
