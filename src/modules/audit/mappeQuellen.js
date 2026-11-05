@@ -28,8 +28,7 @@
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
 import { isoDay, dayDate } from "../../lib/dates.js";
-import { blockDays, weekEinsaetze, zusatzNormalisieren } from "../../lib/woche.js";
-import { qualifikationenFuerProbe, einweisungenFuerProbe } from "../../lib/audit/quellen.js";
+import { blockDays, weekEinsaetze, zusatzNormalisieren } from "../../lib/woche.js"; import { qualifikationenFuerProbe, einweisungenFuerProbe } from "../../lib/audit/quellen.js";   // AUD-D15-009 (05.11.2026)
 import { MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 import { nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
 import { lnTagGedeckt } from "../ln/dossier.js";
@@ -113,14 +112,8 @@ function tageDerBaustelle(weeks, aNummer, stichtag, planSchluessel = []) {
       const d = dayDate(w.monday, x.tag);
       const tag = d ? isoDay(d) : null;
       if (!tag || (stichtag && tag > stichtag)) continue;
-      const blk = (w.blocks || [])[x.block] || {};
-      const jour = Array.isArray(blk.days) ? blk.days[x.tag] : null;
-      const z = jour ? zusatzNormalisieren(jour.z) : null;
-      out.push({ weekTag: w.tag, bi: x.block, d: x.tag, tag, titel: txt(x.name), planLn: !!x.ln,
-        schichten: einsaetze.filter((e) => e.block === x.block && e.tag === x.tag),
-        // AUD-D15-009 (05.11.2026) : l'Einweisung du Zusatz et le matériel du jour, lus sur le plan
-        einweisungStatus: z && z.einweisung ? z.einweisung.status : undefined,
-        mat: (blk.mat || []).filter((m) => m && txt(m.name) && +(m.tag ?? 0) === x.tag).length });
+      const blk = (w.blocks || [])[x.block] || {}; const jour = Array.isArray(blk.days) ? blk.days[x.tag] : null; const z = jour ? zusatzNormalisieren(jour.z) : null; out.push({ weekTag: w.tag, bi: x.block, d: x.tag, tag, titel: txt(x.name), planLn: !!x.ln, einweisungStatus: z && z.einweisung ? z.einweisung.status : undefined, mat: (blk.mat || []).filter((m) => m && txt(m.name) && +(m.tag ?? 0) === x.tag).length,   // AUD-D15-009 : Einweisung du Zusatz, matériel du jour
+        schichten: einsaetze.filter((e) => e.block === x.block && e.tag === x.tag) });
     }
   }
   return out;
@@ -192,8 +185,56 @@ export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnSt
       : offen.length ? `${out.abweichungen_kurz} — ${anteil(offen.length, eigene.length, "Abweichungen offen")}`
         : anteil(eigene.length, eigene.length, "Abweichungen abgeschlossen");
   }
-  Object.assign(out, kettenBefunde({ tage, qualis, jetzt }));
+  return Object.assign(out, kettenBefunde({ tage, qualis, jetzt }));   // AUD-D15-009 (05.11.2026) : fin du fichier
+}
+
+/** Le texte mesuré d'un maillon voyage avec lui — seulement là où la MESURE
+ *  a tranché (la main garde son propre hinweis). */
+export function mitMessHinweisen(befunde, gemessen = {}) {
+  const out = { ...(befunde || {}) };
+  for (const k of Object.keys(gemessen || {}))
+    if (k.endsWith("_hinweis") && out[k.replace(/_hinweis$/, "_quelle")] === "gemessen") out[k] = gemessen[k];
   return out;
+}
+
+/** AUD-D15-009 : semaines lues en parallèle, au plus six à la fois (le navigateur en tient six par hôte). */
+export const MAPPE_PARALLEL = 6;
+/** Le chargeur des sources — LECTURE SEULE (`sGet`, `readWeek`), une source
+ *  illisible rend `null` et son maillon reste « nicht gemessen ». */
+export async function mappeQuellenLaden() {
+  const { sGet } = await import("../../lib/storage.js");
+  const { planungRepository } = await import("../../data/repositories/planung.js");
+  const { LN_KEY } = await import("../ln/repository.js");
+  const { DURCH_KEY } = await import("../durchfuehrung/logic.js");
+  const { KONTROLLE_KEY } = await import("../durchfuehrung/kontrolle.js");
+  const { NK_KEY } = await import("../../lib/audit/nichtkonformitaeten.js"); const [{ QUALIS_KEY }, { frischGelesen }, { qualisAusLesung }] = await Promise.all([import("../verwaltung/repository.js"), import("../../lib/storage.js"), import("../../lib/qualisStand.js")]);   // AUD-D15-009 (05.11.2026) : la Befähigung
+  const sicher = async (fn) => { try { return await fn(); } catch { return null; } };
+  // AUD-D15-009 (04.11.2026) — LA MAPPE S'OUVRAIT EN 8,5 s (34 requêtes) : les
+  // semaines se lisaient UNE PAR UNE (`for … await readWeek`), et les quatre
+  // magasins attendaient la dernière semaine pour partir. Les semaines se lisent
+  // par lots de MAPPE_PARALLEL (l'ordre de la liste reste celui de listWeeks),
+  // et les magasins partent en même temps qu'elles. Mêmes lectures, même résultat.
+  const wochenLaden = sicher(async () => {
+    const tags = await planungRepository.listWeeks();
+    if (!Array.isArray(tags)) return null;
+    const out = new Array(tags.length).fill(null);
+    let i = 0;
+    const arbeiter = async () => {
+      while (i < tags.length) {
+        const k = i++;
+        out[k] = await sicher(() => planungRepository.readWeek(tags[k], { basis: false }));
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
+    return out.filter(Boolean);
+  });
+  const [weeks, lnState, durchfuehrung, elkontrolle, nks, qualis] = await Promise.all([
+    wochenLaden,
+    sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
+    sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
+    sicher(async () => qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY))),
+  ]);
+  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null, qualis };
 }
 
 // ============================================================
@@ -269,56 +310,4 @@ function kettenBefunde({ tage = [], qualis = null, jetzt = null } = {}) {
   out.material_hinweis = mitMat ? anteil(mitMat, tage.length, "Tagen mit zugeordnetem Material")
     : "Kein Sicherungsmaterial im Plan zugeordnet";
   return out;
-}
-
-/** Le texte mesuré d'un maillon voyage avec lui — seulement là où la MESURE
- *  a tranché (la main garde son propre hinweis). */
-export function mitMessHinweisen(befunde, gemessen = {}) {
-  const out = { ...(befunde || {}) };
-  for (const k of Object.keys(gemessen || {}))
-    if (k.endsWith("_hinweis") && out[k.replace(/_hinweis$/, "_quelle")] === "gemessen") out[k] = gemessen[k];
-  return out;
-}
-
-/** AUD-D15-009 : semaines lues en parallèle, au plus six à la fois (le navigateur en tient six par hôte). */
-export const MAPPE_PARALLEL = 6;
-/** Le chargeur des sources — LECTURE SEULE (`sGet`, `readWeek`), une source
- *  illisible rend `null` et son maillon reste « nicht gemessen ». */
-export async function mappeQuellenLaden() {
-  const { sGet } = await import("../../lib/storage.js");
-  const { planungRepository } = await import("../../data/repositories/planung.js");
-  const { LN_KEY } = await import("../ln/repository.js");
-  const { DURCH_KEY } = await import("../durchfuehrung/logic.js");
-  const { KONTROLLE_KEY } = await import("../durchfuehrung/kontrolle.js");
-  const { NK_KEY } = await import("../../lib/audit/nichtkonformitaeten.js");
-  const { QUALIS_KEY } = await import("../verwaltung/repository.js");   // AUD-D15-009 (05.11.2026) : la Befähigung
-  const { frischGelesen } = await import("../../lib/storage.js");
-  const { qualisAusLesung } = await import("../../lib/qualisStand.js");
-  const sicher = async (fn) => { try { return await fn(); } catch { return null; } };
-  // AUD-D15-009 (04.11.2026) — LA MAPPE S'OUVRAIT EN 8,5 s (34 requêtes) : les
-  // semaines se lisaient UNE PAR UNE (`for … await readWeek`), et les quatre
-  // magasins attendaient la dernière semaine pour partir. Les semaines se lisent
-  // par lots de MAPPE_PARALLEL (l'ordre de la liste reste celui de listWeeks),
-  // et les magasins partent en même temps qu'elles. Mêmes lectures, même résultat.
-  const wochenLaden = sicher(async () => {
-    const tags = await planungRepository.listWeeks();
-    if (!Array.isArray(tags)) return null;
-    const out = new Array(tags.length).fill(null);
-    let i = 0;
-    const arbeiter = async () => {
-      while (i < tags.length) {
-        const k = i++;
-        out[k] = await sicher(() => planungRepository.readWeek(tags[k], { basis: false }));
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
-    return out.filter(Boolean);
-  });
-  const [weeks, lnState, durchfuehrung, elkontrolle, nks, qualis] = await Promise.all([
-    wochenLaden,
-    sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
-    sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
-    sicher(async () => qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY))),
-  ]);
-  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null, qualis };
 }
