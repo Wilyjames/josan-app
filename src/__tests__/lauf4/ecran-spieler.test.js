@@ -839,6 +839,29 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     await b.spieler.pool.alleSchliessen();
   });
 
+  it("verif3 ③ basis plan_woche_schreiben, le clic interdit écrit par la JUMELLE plan_woche_schreiben_zeile : FAIL « angenommen », pas BLOCKED", async () => {
+    const g = REFUS({
+      id: "2026-11-26|statistiker|falscher-akteur|planungRepository.planKonfliktWahlSetzen#kontrolle", tor: "planungRepository.planKonfliktWahlSetzen",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" }, eingabe: { basis: { art: "rpc", rpc: "plan_woche_schreiben" } },
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    const schreib = (pfad) => (s2, page) => { page.context().__lauf4.schreibungen.push({ methode: "POST", pfad }); };
+    const spiel = async (pfad) => {
+      const b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: { "kondition.aktionen": [{ text: "Übernehmen", onClick: schreib(pfad) }] } }) } });
+      const r = await b.spieler.geste(g);
+      await b.spieler.pool.alleSchliessen();
+      return r;
+    };
+    const r = await spiel("/rest/v1/rpc/plan_woche_schreiben_zeile");
+    expect(r.verbot.ui.art).toBe("angenommen");
+    expect(r.statut).toBe("FAIL");
+    // témoin : une écriture ÉTRANGÈRE à la porte ne compte pas
+    const t = await spiel("/rest/v1/rpc/lohnsatz_schreiben");
+    expect(t.verbot.ui.art).toBe("geklickt-ohne-schreiben");
+    expect(t.statut).not.toBe("FAIL");
+  });
+
   it("26.11 ⑤ la cloche : on OUVRE le panneau, et l'avis s'y lit « contenu dans » (rechte-entzug|anschlaege|projektmanager)", async () => {
     const glocke = () => neueSzene({ menue: ["statistik"], anker: {
       "schale-glocke": [{ tag: "div", text: "3", kinder: [{ anker: "schale-glocke-knopf", text: "🔔",

@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
-  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben, motifPasst, grauUrteil, istMissingReason,
+  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben, BASIS_ALIASE, motifPasst, grauUrteil, istMissingReason,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
@@ -276,6 +276,23 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], spez)).toBe(false);
     expect(torGeschrieben(null, g)).toBe(undefined);
     expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], {})).toBe(true);
+  });
+  it("verif3 : une basis SPÉCIFIQUE compte ses écritures JUMELLES réelles (BASIS_ALIASE), et elles seules", () => {
+    // planung.js:1556-1559 (_d9PlanRpc) : en mode tables + schreib_zeile.plan_week,
+    // l'app écrit par plan_woche_schreiben_zeile (22 gestes portent la basis plan_woche_schreiben).
+    const plan = { eingabe: { basis: { art: "rpc", rpc: "plan_woche_schreiben" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/plan_woche_schreiben_zeile" }], plan)).toBe(true);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/plan_woche_schreiben" }], plan)).toBe(true);
+    // une écriture ÉTRANGÈRE ne compte pas : pas de repli « toute écriture »
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/lohnsatz_schreiben" }], plan)).toBe(false);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/plan_woche_schreiben_zeile_x" }], plan)).toBe(false);
+    // App.jsx:17796/:18741 : l'invitation part par supabase.functions.invoke("admin-accounts", {action:"invite"})
+    const inv = { eingabe: { basis: { art: "rpc", rpc: "admin_accounts_invite" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/functions/v1/admin-accounts" }], inv)).toBe(true);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_eintraege_setzen" }], inv)).toBe(false);
+    // la table ne nomme que des écritures appelées dans src/
+    expect(BASIS_ALIASE.plan_woche_schreiben).toEqual(["/rest/v1/rpc/plan_woche_schreiben_zeile"]);
+    expect(BASIS_ALIASE.admin_accounts_invite).toEqual(["/functions/v1/admin-accounts"]);
   });
   it("relecture E2 : la basis GÉNÉRIQUE (app_state PATCH) ne cache pas une écriture interdite faite par rpc", () => {
     // 215/224 essais portent cette basis ; l'app écrit ses clés par rpc

@@ -376,9 +376,34 @@ export const HINTERGRUND_RPC = Object.freeze(["glocke_zurueckziehen", "verlauf_n
 export const GENERISCHE_BASIS_TABELLEN = Object.freeze(["app_state"]);
 
 /**
+ * Troisième relecture adverse : les ÉCRITURES JUMELLES réelles d'une basis
+ * spécifique, lues dans src/ (chemins du fil, sans `?`). Une basis nomme la
+ * porte que le Drehbuch a vue ; l'app peut écrire la même chose par un autre
+ * chemin, et cette écriture-là est aussi « le clic a écrit ». Table FERMÉE :
+ * une écriture qui n'y est pas reste étrangère (pas de repli « toute
+ * écriture compte »).
+ *  · plan_woche_schreiben → plan_woche_schreiben_zeile :
+ *    src/data/repositories/planung.js:1556-1559 (`_d9PlanRpc`, appelé à :535) —
+ *    en mode `tables` avec schreib_zeile.plan_week, la semaine part par
+ *    `plan_woche_schreiben_zeile`, et ne retombe sur `plan_woche_schreiben`
+ *    que si la porte manque (PGRST202, 42883, 404). 22 gestes portent cette basis.
+ *  · admin_accounts_invite → la fonction serveur admin-accounts :
+ *    src/legacy/App.jsx:17796 et :18741 (`supabase.functions.invoke("admin-accounts", {body})`),
+ *    action « invite » à :17817, :18754, :18866. Aucune rpc de ce nom n'est
+ *    appelée dans src/. Le fil ne porte pas le corps : un « list » (lecture,
+ *    leseAufrufe.js:45) sur la même fonction compterait aussi — dans le doute,
+ *    sur la MÊME porte, l'écriture compte.
+ */
+export const BASIS_ALIASE = Object.freeze({
+  plan_woche_schreiben: Object.freeze(["/rest/v1/rpc/plan_woche_schreiben_zeile"]),
+  admin_accounts_invite: Object.freeze(["/functions/v1/admin-accounts"]),
+});
+
+/**
  * Le clic a-t-il écrit ? Quand le geste nomme une écriture SPÉCIFIQUE de sa
  * porte (`eingabe.basis` : une rpc, ou une table REST qui n'est pas le magasin
- * générique), SEULE celle-là compte : c'est la question que pose l'essai.
+ * générique), SEULE celle-là compte, avec ses jumelles de `BASIS_ALIASE` :
+ * c'est la question que pose l'essai.
  * Sinon — pas de basis, ou la basis générique `app_state` —, toute requête
  * qui n'est ni une lecture ni la coque en fond (`istLeseAnfrage`,
  * `HINTERGRUND_RPC`) : dans le doute, l'écriture compte, sans quoi une
@@ -390,7 +415,10 @@ export function torGeschrieben(fil, g) {
   const b = g && g.eingabe && g.eingabe.basis;
   const spezifisch = b && ((b.art === "rpc" && b.rpc) || (b.art === "rest" && b.tabelle && !GENERISCHE_BASIS_TABELLEN.includes(String(b.tabelle))));
   const ziel = !spezifisch ? null : b.art === "rpc" ? `/rest/v1/rpc/${b.rpc}` : `/rest/v1/${b.tabelle}`;
-  if (ziel) return fil.some((x) => { const p = String((x && x.pfad) || "").split("?")[0]; return p === ziel && String(x.methode || "POST").toUpperCase() !== "GET"; });
+  if (ziel) {
+    const ziele = [ziel, ...((b.art === "rpc" && BASIS_ALIASE[b.rpc]) || [])];
+    return fil.some((x) => { const p = String((x && x.pfad) || "").split("?")[0]; return ziele.includes(p) && String(x.methode || "POST").toUpperCase() !== "GET"; });
+  }
   return fil.some((x) => !istLeseAnfrage(x));
 }
 
