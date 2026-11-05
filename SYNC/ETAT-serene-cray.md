@@ -8,7 +8,7 @@
 - 4 PRÉPARÉ, en attente du staging de K3 : chez K3 (57683a46a), la recherche menue-suche est posée sur App.jsx:5264, devant l'onglet menue-tutorial (5267). inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) », et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré. Commit sur la base de K3, dès son annonce de staging.
 - 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349. Chaque rouge est rejoué sur la prod 4fcff129a, puis corrigé en commit neuf et relu par un relecteur adverse.
 
-- incident 21:33 : disque plein vers 21:40 (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
+- incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
