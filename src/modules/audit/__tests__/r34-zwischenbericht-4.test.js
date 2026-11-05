@@ -90,7 +90,12 @@ describe("Q3 · la chaîne se mesure sur les données", () => {
     expect(b.leistungsnachweis_hinweis).toMatch(/^1 von 1 /);
   });
   it("source non lue, ou jour à venir : « nicht gemessen » (aucune clé)", () => {
-    expect(wochenBefunde({ ...basis })).toEqual({});
+    // AUD-D15-009 (05.11.2026, lot E2) : le PLAN est une source lue — le maillon « Sicherungsmaterial
+    // zugeordnet » se mesure dessus (ici : aucun matériel au plan → fehlt). Les sources NON lues
+    // (LN, Durchführung, Kontrolle, NK, qualis) ne posent toujours aucune clé.
+    const { material, material_hinweis, ...ohnePlan } = wochenBefunde({ ...basis });
+    expect(ohnePlan).toEqual({});
+    expect([material, material_hinweis]).toEqual([MAILLON_STAND.FEHLT, "Kein Sicherungsmaterial im Plan zugeordnet"]);
     expect(wochenBefunde({ ...basis, stichtag: "2026-11-02", lnState: {} })).toEqual({});
   });
 });
