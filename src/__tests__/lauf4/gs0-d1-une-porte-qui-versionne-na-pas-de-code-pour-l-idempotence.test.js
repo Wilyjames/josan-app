@@ -88,7 +88,11 @@ beforeEach(() => {
   setVerlaufAkteur({ name: "Sabine Krug", drole: "lohn" });
 });
 
-describe("LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'avait pas de code pour l'IDEMPOTENCE (juge RÉPARÉ le 05.11.2026, vocabulaire du balayage encore ouvert)", () => {
+// Le titre suit ce que le juge porte : sur un train sans zweiteSortie, ce sont
+// les clauses DÉFAUT PRÉSENT qui jouent, et le rapport ne doit pas dire RÉPARÉ.
+describe(`LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'avait pas de code pour l'IDEMPOTENCE ${JUGE_COMPTE_D5
+  ? "(juge RÉPARÉ le 05.11.2026, vocabulaire du balayage encore ouvert)"
+  : "(juge encore sans branche de code sur ce train)"}`, () => {
   it("① deux dépôts du même export : UNE pièce `aktuell`, UNE `archiviert`, chaînées", async () => {
     const a = await deposer();
     expect(a).toBeTruthy();
