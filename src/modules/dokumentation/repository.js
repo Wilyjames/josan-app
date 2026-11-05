@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet, sSeriell, KOLLISION_MELDUNG, ausstandEintrag } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -1173,22 +1173,24 @@ const _dokumentationRepositoryRoh = {
     // entre-temps reste. Entre deux appareils, une collision rejoue la
     // lecture au lieu d'échouer. Le seul refus : un numéro ou une version
     // qui a pu être donné entre-temps. Il se dit comme toute collision
-    // (§14.3), et rien n'est écrit ni tracé. (Le PDF déjà déposé restait au
-    // magasin lors d'une collision : il est retiré depuis le 05.11.2026, voir
-    // plus bas.)
-    // 05.11.2026 — LE SECOND CLIC REND LA PIÈCE DU PREMIER, ET AUCUN DÉPÔT NE
-    // RESTE ORPHELIN. Mesuré au banc (LAUF 4, DOUBLE CLICK et STALE
-    // VERSION/CAS, 06.12) : deux appels en vol pour le même contenu lisaient
-    // tous deux un carnet sans cette pièce, déposaient chacun leur PDF, et le
-    // second tombait en collision dans la file — son fichier restait au
-    // magasin et au fileindex, sans entrée qui le nomme. Le carnet RELU qui
-    // porte déjà la même empreinte rend désormais cette pièce (neu:false,
-    // comme la reconnaissance du début) ; et notre dépôt, que le registre ne
-    // nommera pas, est retiré — au second clic comme à la vraie collision.
-    let schon = null; let nenntUns = false;
+    // (§14.3), et rien n'est écrit ni tracé. Le PDF déjà déposé reste au
+    // magasin des fichiers lors d'une collision.
+    // 05.11.2026 — LE SECOND CLIC REND LA PIÈCE DU PREMIER. Mesuré au banc
+    // (LAUF 4, DOUBLE CLICK et STALE VERSION/CAS, 06.12) : deux appels en vol
+    // pour le même contenu lisaient tous deux un carnet sans cette pièce et
+    // déposaient chacun leur PDF. Les appels de même lignée passent l'un
+    // après l'autre dans l'onglet (plus bas) ; et dans la file, le carnet
+    // RELU qui porte déjà la même empreinte rend cette pièce (neu:false,
+    // comme la reconnaissance du début).
+    // AUCUN RETRAIT DE FICHIER SUR CE CHEMIN (décision de coordination,
+    // règle du propriétaire « aucune suppression de données sans décision ») :
+    // un dépôt que le registre ne nomme pas (second appel d'un autre onglet,
+    // vraie collision) reste au magasin et au fileindex ; l'orphelin reste,
+    // fileindexZeilenPruefen le signale. Ne pas réintroduire de
+    // dateiEntfernen ici sans un mot du propriétaire.
+    let schon = null;
     const konflikt = await sSeriell(DOKUMENTATIONEN_KEY, async () => {
       const frisch = await sGet(DOKUMENTATIONEN_KEY, null);
-      nenntUns = !!dateiId && (normArchiv(frisch).eintraege || []).some((e) => e && e.dateiId === dateiId);
       const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: fertig });
       if (!r.konflikt) await sSet(DOKUMENTATIONEN_KEY, r.archiv);
       if (!r.konflikt) return null;
@@ -1196,23 +1198,6 @@ const _dokumentationRepositoryRoh = {
       if (!nochmal.neu) { schon = nochmal.eintrag; return null; }
       return r.konflikt;
     });
-    // 05.11.2026 — SAUF SI LA FILE D'ATTENTE LE NOMME. Une relecture tombée
-    // après une collision laisse notre carnet en file (garde n°428) ; il
-    // nomme ce dépôt et partira au retour du réseau. Tant qu'une entrée du
-    // carnet attend (elle seule, ou mise de côté), le dépôt reste ; l'entrée
-    // retenue n'est jamais levée ici (revue du train 17).
-    // 05.11.2026 — NI SI LE CARNET RELU LE NOMME (revue du train 17, réserve
-    // sur f69aac0cf). Entre l'essai qui a mis notre carnet en file et la
-    // relecture suivante, la file a pu partir (Leiste « bestätigen ») et
-    // la vider : la pièce retrouvée est alors la NÔTRE, et le registre du
-    // serveur nomme ce dépôt. Un dépôt que l'entrée retrouvée ou le carnet
-    // relu nomme ne se retire jamais.
-    const inSchlange = ausstandEintrag(DOKUMENTATIONEN_KEY);
-    const unserer = nenntUns || (schon && schon.dateiId === dateiId);
-    if ((konflikt || schon) && dateiId && !inSchlange && !unserer) {
-      try { const { dateiEntfernen } = await import("../../lib/files.js"); await dateiEntfernen(dateiId); }
-      catch (e) { console.warn("[dokumentation] verwaiste Pièce bleibt", dateiId, e); }
-    }
     if (schon) return { neu: false, eintrag: schon, dok: mitNummer(dok, schon) };
     if (konflikt) {
       const e = new Error(KOLLISION_MELDUNG);

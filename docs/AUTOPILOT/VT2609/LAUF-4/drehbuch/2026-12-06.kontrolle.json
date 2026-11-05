@@ -294,7 +294,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentationen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1193"
+      "clefQuelle": "src/modules/dokumentation/repository.js:1195"
      },
      {
       "was": "état final",
@@ -331,7 +331,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentationen",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1193"
+      "clefQuelle": "src/modules/dokumentation/repository.js:1195"
      },
      "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
@@ -435,7 +435,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_mit_belegen",
-     "quelle": "src/modules/dokumentation/repository.js:1439"
+     "quelle": "src/modules/dokumentation/repository.js:1424"
     },
     {
      "porte": "dokumentationRepository.archivMitBelegen",
@@ -737,7 +737,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_erstellt",
-     "quelle": "src/modules/dokumentation/repository.js:1252"
+     "quelle": "src/modules/dokumentation/repository.js:1237"
     },
     {
      "porte": "dokumentationRepository.erstellen",
@@ -1289,7 +1289,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "postfach_heruntergeladen",
-     "quelle": "src/modules/dokumentation/repository.js:1501"
+     "quelle": "src/modules/dokumentation/repository.js:1486"
     },
     {
      "porte": "dokumentationRepository.postfachArchiv",
@@ -1940,7 +1940,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer senden avec le même clientRequestId trouve la cloche glockeId déjà posée chez ce destinataire pour cette pièce et rend l'envoi déjà fait (schon:true), sans nouveau fichier déposé",
-     "quelle": "src/modules/dokumentation/repository.js:1310"
+     "quelle": "src/modules/dokumentation/repository.js:1295"
     },
     {
      "porte": "dokumentationRepository.senden",
@@ -1950,7 +1950,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_gesendet",
-     "quelle": "src/modules/dokumentation/repository.js:1381"
+     "quelle": "src/modules/dokumentation/repository.js:1366"
     },
     {
      "porte": "dokumentationRepository.senden",
