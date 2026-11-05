@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-04T10:28:25.321Z",
+ "erzeugtAm": "2026-11-05T13:24:47.162Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,180 +13,185 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2803,
-  "vues": 71,
-  "ancresIntrouvables": 500,
-  "avecCandidate": 226,
-  "sansCandidate": 274,
-  "lecturesConcernees": 1443,
-  "lecturesTotales": 13587
+  "ancresDansLeCode": 2848,
+  "vues": 72,
+  "ancresIntrouvables": 499,
+  "avecCandidate": 228,
+  "sansCandidate": 271,
+  "lecturesConcernees": 1439,
+  "lecturesTotales": 13593
  },
  "parVue": {
   "*dispo": [
    {
     "anker": "akte.abschluss-oeffnen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 873
+    "zeile": 882
    },
    {
     "anker": "akte.abschluss-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 870
+    "zeile": 879
    },
    {
     "anker": "akte.aktionen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 900
+    "zeile": 909
    },
    {
     "anker": "akte.audit-aktionen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 731
+    "zeile": 738
    },
    {
     "anker": "akte.audit-bilanz",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 789
+    "zeile": 796
    },
    {
     "anker": "akte.audit-kette",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 821
+    "zeile": 828
    },
    {
     "anker": "akte.audit-maengel",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 798
+    "zeile": 805
    },
    {
     "anker": "akte.audit-noch-nicht",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 751
+    "zeile": 758
    },
    {
     "anker": "akte.audit-paket-aussage",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 845
+    "zeile": 852
    },
    {
     "anker": "akte.audit-paket-deckung",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 840
+    "zeile": 847
    },
    {
     "anker": "akte.audit-paket-stand",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 831
+    "zeile": 838
    },
    {
     "anker": "akte.audit-paket-vorbereiten",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 738
+    "zeile": 745
    },
    {
     "anker": "akte.audit-probe-starten",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 733
+    "zeile": 740
    },
    {
     "anker": "akte.audit-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 729
+    "zeile": 736
    },
    {
     "anker": "akte.audit-zeilen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 757
+    "zeile": 764
    },
    {
     "anker": "akte.checkliste-oeffnen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 902
+    "zeile": 911
    },
    {
     "anker": "akte.dokument-oeffnen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 632
+    "zeile": 639
    },
    {
     "anker": "akte.dokumente",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 623
+    "zeile": 630
    },
    {
     "anker": "akte.dokumente-ordnen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 627
+    "zeile": 634
    },
    {
     "anker": "akte.entscheidungen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 710
+    "zeile": 717
    },
    {
     "anker": "akte.fehler",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 567
+    "zeile": 574
    },
    {
     "anker": "akte.identitaet",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 570
+    "zeile": 577
    },
    {
     "anker": "akte.kontrolle-vorbereiten",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 907
+    "zeile": 916
    },
    {
     "anker": "akte.kontrollen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 649
+    "zeile": 656
    },
    {
     "anker": "akte.kopf",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 553
+    "zeile": 560
    },
    {
     "anker": "akte.leer",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 541
+    "zeile": 548
    },
    {
     "anker": "akte.ln",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 665
+    "zeile": 672
    },
    {
     "anker": "akte.material",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 685
+    "zeile": 692
    },
    {
     "anker": "akte.neuer-auftrag-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 890
+    "zeile": 899
    },
    {
     "anker": "akte.schichten",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 594
+    "zeile": 601
    },
    {
     "anker": "akte.schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 540
+    "zeile": 547
    },
    {
     "anker": "akte.schliessen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 562
+    "zeile": 569
+   },
+   {
+    "anker": "akte.verbunden-mehr",
+    "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "zeile": 875
    },
    {
     "anker": "akte.verbunden-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "zeile": 865
+    "zeile": 872
    },
    {
     "anker": "assistent.auftraege",
@@ -1716,7 +1721,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -1731,17 +1736,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -3266,12 +3271,12 @@
    {
     "anker": "sitzung.bleiben",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 125
+    "zeile": 127
    },
    {
     "anker": "sitzung.warnung",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 118
+    "zeile": 120
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -3285,8 +3290,13 @@
    },
    {
     "anker": "tutorial.anstoss",
+    "datei": "src/modules/tutorial/TutorialHost.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "tutorial.anstoss-fortsetzen",
     "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
-    "zeile": 52
+    "zeile": 104
    },
    {
     "anker": "tutorial.beenden",
@@ -3356,17 +3366,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 34
+    "zeile": 48
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 37
+    "zeile": 51
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 36
+    "zeile": 50
    },
    {
     "anker": "tutorial.leitsatz",
@@ -3412,6 +3422,86 @@
     "anker": "tutorial.schliessen",
     "datei": "src/modules/tutorial/TutorialSpieler.jsx",
     "zeile": 302
+   },
+   {
+    "anker": "tutorial.seite",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 356
+   },
+   {
+    "anker": "tutorial.seite-alle",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 384
+   },
+   {
+    "anker": "tutorial.seite-beenden",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 362
+   },
+   {
+    "anker": "tutorial.seite-ende",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 373
+   },
+   {
+    "anker": "tutorial.seite-fehlt",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 407
+   },
+   {
+    "anker": "tutorial.seite-fertig",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 385
+   },
+   {
+    "anker": "tutorial.seite-halo",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 399
+   },
+   {
+    "anker": "tutorial.seite-karte",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 403
+   },
+   {
+    "anker": "tutorial.seite-nochmal",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 383
+   },
+   {
+    "anker": "tutorial.seite-satz",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 406
+   },
+   {
+    "anker": "tutorial.seite-schliessen",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 350
+   },
+   {
+    "anker": "tutorial.seite-stand",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 349
+   },
+   {
+    "anker": "tutorial.seite-ueben",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 377
+   },
+   {
+    "anker": "tutorial.seite-weiter",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 411
+   },
+   {
+    "anker": "tutorial.seite-wo",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 405
+   },
+   {
+    "anker": "tutorial.seite-zurueck",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 409
    },
    {
     "anker": "tutorial.stand",
@@ -5031,14 +5121,19 @@
     "zeile": 257
    },
    {
+    "anker": "schale-schirm-titel",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 5524
+   },
+   {
     "anker": "sitzung.bleiben",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 125
+    "zeile": 127
    },
    {
     "anker": "sitzung.warnung",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 118
+    "zeile": 120
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -5052,8 +5147,13 @@
    },
    {
     "anker": "tutorial.anstoss",
+    "datei": "src/modules/tutorial/TutorialHost.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "tutorial.anstoss-fortsetzen",
     "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
-    "zeile": 52
+    "zeile": 104
    },
    {
     "anker": "tutorial.beenden",
@@ -5123,17 +5223,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 34
+    "zeile": 48
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 37
+    "zeile": 51
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 36
+    "zeile": 50
    },
    {
     "anker": "tutorial.leitsatz",
@@ -5179,6 +5279,86 @@
     "anker": "tutorial.schliessen",
     "datei": "src/modules/tutorial/TutorialSpieler.jsx",
     "zeile": 302
+   },
+   {
+    "anker": "tutorial.seite",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 356
+   },
+   {
+    "anker": "tutorial.seite-alle",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 384
+   },
+   {
+    "anker": "tutorial.seite-beenden",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 362
+   },
+   {
+    "anker": "tutorial.seite-ende",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 373
+   },
+   {
+    "anker": "tutorial.seite-fehlt",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 407
+   },
+   {
+    "anker": "tutorial.seite-fertig",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 385
+   },
+   {
+    "anker": "tutorial.seite-halo",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 399
+   },
+   {
+    "anker": "tutorial.seite-karte",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 403
+   },
+   {
+    "anker": "tutorial.seite-nochmal",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 383
+   },
+   {
+    "anker": "tutorial.seite-satz",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 406
+   },
+   {
+    "anker": "tutorial.seite-schliessen",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 350
+   },
+   {
+    "anker": "tutorial.seite-stand",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 349
+   },
+   {
+    "anker": "tutorial.seite-ueben",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 377
+   },
+   {
+    "anker": "tutorial.seite-weiter",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 411
+   },
+   {
+    "anker": "tutorial.seite-wo",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 405
+   },
+   {
+    "anker": "tutorial.seite-zurueck",
+    "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+    "zeile": 409
    },
    {
     "anker": "tutorial.stand",
@@ -7412,7 +7592,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -7427,17 +7607,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -7848,6 +8028,13 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   }
+  ],
+  "bilanz": [
+   {
+    "anker": "bilanz.schirm",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 12355
    }
   ],
   "cockpit": [
@@ -8729,7 +8916,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -8744,17 +8931,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -14541,6 +14728,11 @@
     "zeile": 18035
    },
    {
+    "anker": "konto.schirm",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 17975
+   },
+   {
     "anker": "konto.zugang-suche",
     "datei": "src/legacy/App.jsx",
     "zeile": 18089
@@ -14842,7 +15034,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -14857,17 +15049,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -15859,12 +16051,22 @@
    {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 68
+    "zeile": 85
    },
    {
     "anker": "start.push-einladung.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 76
+    "zeile": 93
+   },
+   {
+    "anker": "start.push-installieren",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "start.push-installieren.ja",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 56
    },
    {
     "anker": "start.satz",
@@ -17937,52 +18139,52 @@
    {
     "anker": "lohn-abschluss-erzwungen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 327
+    "zeile": 334
    },
    {
     "anker": "lohn-abschluss-monatsende",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 318
+    "zeile": 325
    },
    {
     "anker": "lohn-abschluss-oeffnen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 432
+    "zeile": 439
    },
    {
     "anker": "lohn-abschluss-oeffnen-bestaetigen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 444
+    "zeile": 451
    },
    {
     "anker": "lohn-abschluss-oeffnen-grund",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 441
+    "zeile": 448
    },
    {
     "anker": "lohn-abschluss-oeffnen-sicherung",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 465
+    "zeile": 472
    },
    {
     "anker": "lohn-abschluss-schliessen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 325
+    "zeile": 332
    },
    {
     "anker": "lohn-abschluss-zustand-bereit",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 254
+    "zeile": 261
    },
    {
     "anker": "lohn-abschluss-zustand-geschlossen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 251
+    "zeile": 258
    },
    {
     "anker": "lohn-abschluss-zustand-offen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 259
+    "zeile": 266
    },
    {
     "anker": "lohn-absenzen-lohn",
@@ -18028,6 +18230,16 @@
     "anker": "lohn-abzuege.vorschuss.",
     "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
     "zeile": 488
+   },
+   {
+    "anker": "lohn-ausgleich-vormonat",
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "zeile": 1201
+   },
+   {
+    "anker": "lohn-bereits-ausgezahlt",
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "zeile": 1201
    },
    {
     "anker": "lohn-export-datev",
@@ -18223,6 +18435,11 @@
     "anker": "lohn.buero.bearbeiten",
     "datei": "src/modules/lohn/components/BueroTab.jsx",
     "zeile": 798
+   },
+   {
+    "anker": "lohn.buero.geprueft",
+    "datei": "src/modules/lohn/components/BueroTab.jsx",
+    "zeile": 702
    },
    {
     "anker": "lohn.buero.konto",
@@ -18824,6 +19041,11 @@
     "zeile": 116
    },
    {
+    "anker": "kraftstoff.besonderheit-ziel",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 805
+   },
+   {
     "anker": "kraftstoff.meine-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
     "zeile": 28
@@ -18849,6 +19071,11 @@
     "zeile": 29
    },
    {
+    "anker": "kraftstoff.schicht",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 743
+   },
+   {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
     "zeile": 724
@@ -18857,6 +19084,11 @@
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
     "zeile": 727
+   },
+   {
+    "anker": "kraftstoff.start-adresse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 826
    },
    {
     "anker": "kraftstoff.treffpunkt-keine-adresse",
@@ -18889,6 +19121,11 @@
     "zeile": 47
    },
    {
+    "anker": "kraftstoff.ziel-adresse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 841
+   },
+   {
     "anker": "kraftstoff.ziel-aus-eingabe",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
     "zeile": 163
@@ -18912,6 +19149,11 @@
     "anker": "ln-sakra.einheit",
     "datei": "src/modules/ln/components/SakraLnBereich.jsx",
     "zeile": 167
+   },
+   {
+    "anker": "ln-sakra.periode",
+    "datei": "src/modules/ln/components/SakraLnBereich.jsx",
+    "zeile": 175
    },
    {
     "anker": "ma-antrag-kraftstoff",
@@ -19038,7 +19280,7 @@
    {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 82
+    "zeile": 83
    },
    {
     "anker": "pdf-seiten",
@@ -20955,12 +21197,22 @@
    {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 68
+    "zeile": 85
    },
    {
     "anker": "start.push-einladung.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 76
+    "zeile": 93
+   },
+   {
+    "anker": "start.push-installieren",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "start.push-installieren.ja",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 56
    },
    {
     "anker": "vorlage-unterschrift",
@@ -22253,9 +22505,39 @@
     "zeile": 214
    },
    {
+    "anker": "material.ausgabe-buchen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 346
+   },
+   {
     "anker": "material.ausgabe-rueckgabe",
     "datei": "src/modules/material/components/MaterialAusgabeRueckgabe.jsx",
     "zeile": 34
+   },
+   {
+    "anker": "material.ausgabe-starten",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 262
+   },
+   {
+    "anker": "material.ausgabe.baustelle",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 276
+   },
+   {
+    "anker": "material.ausgabe.empfaenger",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "material.ausgabe.menge",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 282
+   },
+   {
+    "anker": "material.draussen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 233
    },
    {
     "anker": "material.journal.liste",
@@ -22328,6 +22610,11 @@
     "zeile": 1768
    },
    {
+    "anker": "material.verfolgung-tab-",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+    "zeile": 833
+   },
+   {
     "anker": "mitteilungen",
     "datei": "src/legacy/App.jsx",
     "zeile": 5810
@@ -22335,22 +22622,22 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 217
+    "zeile": 215
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 231
+    "zeile": 229
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 245
+    "zeile": 243
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 210
+    "zeile": 208
    },
    {
     "anker": "mlv",
@@ -22870,9 +23157,39 @@
     "zeile": 214
    },
    {
+    "anker": "material.ausgabe-buchen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 346
+   },
+   {
     "anker": "material.ausgabe-rueckgabe",
     "datei": "src/modules/material/components/MaterialAusgabeRueckgabe.jsx",
     "zeile": 34
+   },
+   {
+    "anker": "material.ausgabe-starten",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 262
+   },
+   {
+    "anker": "material.ausgabe.baustelle",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 276
+   },
+   {
+    "anker": "material.ausgabe.empfaenger",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "material.ausgabe.menge",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 282
+   },
+   {
+    "anker": "material.draussen",
+    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+    "zeile": 233
    },
    {
     "anker": "material.journal.liste",
@@ -22945,6 +23262,11 @@
     "zeile": 1768
    },
    {
+    "anker": "material.verfolgung-tab-",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+    "zeile": 833
+   },
+   {
     "anker": "mitteilungen",
     "datei": "src/legacy/App.jsx",
     "zeile": 5810
@@ -22952,22 +23274,22 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 217
+    "zeile": 215
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 231
+    "zeile": 229
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 245
+    "zeile": 243
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 210
+    "zeile": 208
    },
    {
     "anker": "modul",
@@ -23029,7 +23351,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -23044,17 +23366,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -23471,52 +23793,52 @@
    {
     "anker": "lohn-abschluss-erzwungen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 327
+    "zeile": 334
    },
    {
     "anker": "lohn-abschluss-monatsende",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 318
+    "zeile": 325
    },
    {
     "anker": "lohn-abschluss-oeffnen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 432
+    "zeile": 439
    },
    {
     "anker": "lohn-abschluss-oeffnen-bestaetigen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 444
+    "zeile": 451
    },
    {
     "anker": "lohn-abschluss-oeffnen-grund",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 441
+    "zeile": 448
    },
    {
     "anker": "lohn-abschluss-oeffnen-sicherung",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 465
+    "zeile": 472
    },
    {
     "anker": "lohn-abschluss-schliessen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 325
+    "zeile": 332
    },
    {
     "anker": "lohn-abschluss-zustand-bereit",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 254
+    "zeile": 261
    },
    {
     "anker": "lohn-abschluss-zustand-geschlossen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 251
+    "zeile": 258
    },
    {
     "anker": "lohn-abschluss-zustand-offen",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 259
+    "zeile": 266
    }
   ],
   "msgs": [
@@ -23553,7 +23875,7 @@
    {
     "anker": "msgs",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-    "zeile": 128
+    "zeile": 131
    },
    {
     "anker": "pdf-seiten",
@@ -23573,7 +23895,7 @@
    {
     "anker": "pm-aushang-veroeffentlichen",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 301
+    "zeile": 294
    },
    {
     "anker": "postfach.fil-archivieren.",
@@ -24495,6 +24817,11 @@
     "zeile": 183
    },
    {
+    "anker": "kasten-titel",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 9892
+   },
+   {
     "anker": "kasten.baustelle-loeschen",
     "datei": "src/legacy/App.jsx",
     "zeile": 9989
@@ -24525,6 +24852,11 @@
     "zeile": 10055
    },
    {
+    "anker": "kasten.mitarbeiter-plus",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10947
+   },
+   {
     "anker": "kasten.nur-tag",
     "datei": "src/legacy/App.jsx",
     "zeile": 10042
@@ -24540,6 +24872,11 @@
     "zeile": 10036
    },
    {
+    "anker": "kasten.sakra-abgesagt",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10845
+   },
+   {
     "anker": "kasten.soll",
     "datei": "src/legacy/App.jsx",
     "zeile": 10038
@@ -24548,6 +24885,11 @@
     "anker": "kasten.spur-",
     "datei": "src/legacy/App.jsx",
     "zeile": 10034
+   },
+   {
+    "anker": "kasten.tag",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10024
    },
    {
     "anker": "kasten.tag-duplizieren",
@@ -24612,7 +24954,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -24632,17 +24974,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -27299,6 +27641,16 @@
     "zeile": 1023
    },
    {
+    "anker": "projekte.nachtrag-aendern",
+    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+    "zeile": 1164
+   },
+   {
+    "anker": "projekte.nachtrag-aendern-form",
+    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+    "zeile": 1172
+   },
+   {
     "anker": "projekte.nachtrag-erfassen",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
     "zeile": 1013
@@ -27388,7 +27740,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -27403,17 +27755,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -28574,7 +28926,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -28589,17 +28941,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -29409,9 +29761,19 @@
     "zeile": 18970
    },
    {
+    "anker": "stamm.ma-eintritt",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19331
+   },
+   {
     "anker": "stammdaten.alle_rechte",
     "datei": "src/legacy/App.jsx",
     "zeile": 19279
+   },
+   {
+    "anker": "stammdaten.fiche-luecken",
+    "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
+    "zeile": 17
    },
    {
     "anker": "stammdaten.funktionen",
@@ -32297,7 +32659,7 @@
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 163
    },
    {
     "anker": "kette.eigenes-ja",
@@ -32312,17 +32674,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 149
+    "zeile": 152
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 159
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 153
+    "zeile": 156
    },
    {
     "anker": "kette.kandidaten",
@@ -33181,7 +33543,7 @@
     "gestes": [
      "2026-11-26|master|konten-pruefen|30#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "module.admin",
@@ -34075,7 +34437,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -34095,27 +34457,27 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      }
     ]
    },
@@ -34154,7 +34516,7 @@
     "gestes": [
      "2026-11-28|gf|funktion|chefin-lohn-freigeben#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-freigabe-zurueck",
@@ -34189,12 +34551,12 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      }
     ]
    }
@@ -34205,7 +34567,7 @@
      "2026-11-26|lohn|funktion|lohn-monat-ouvrir#v3",
      "2026-11-28|gf|funktion|chefin-lohn-freigabe-zurueck#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -34225,27 +34587,27 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      }
     ]
    }
@@ -34299,27 +34661,27 @@
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      }
     ]
    }
@@ -34337,12 +34699,12 @@
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-schliessen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
+      "zeile": 332
      }
     ]
    }
@@ -34441,7 +34803,7 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-12-01|gf|recht-entziehen|kraftstoff#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "recht.",
@@ -35128,7 +35490,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
@@ -35148,27 +35510,27 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      }
     ]
    }
@@ -35186,7 +35548,7 @@
      {
       "anker": "msgs",
       "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-      "zeile": 128
+      "zeile": 131
      }
     ]
    }
@@ -35232,7 +35594,7 @@
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 577,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -35285,7 +35647,7 @@
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle"
     ],
-    "ancresDeLaVue": 577,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -35345,7 +35707,7 @@
      "2026-11-26|einsatzleiter|ohne-s3|planungRepository.writeWeekZusammengefuehrt#kontrolle",
      "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle"
     ],
-    "ancresDeLaVue": 577,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -37461,7 +37823,7 @@
      "2026-12-06|lohn|erfahrung-dunkel|lohn#v3",
      "2026-12-06|lohn|erfahrung-140|lohn#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -37471,37 +37833,37 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      },
      {
       "anker": "lohn-abschluss-schliessen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
+      "zeile": 332
      }
     ]
    },
@@ -37650,7 +38012,7 @@
      "2026-12-08|material|erfahrung-dunkel|material#v3",
      "2026-12-08|material|erfahrung-140|material#v3"
     ],
-    "ancresDeLaVue": 153,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "chefin-material-admin",
@@ -37709,7 +38071,14 @@
      "2026-12-08|material|erfahrung-dunkel|material#v3",
      "2026-12-08|material|erfahrung-140|material#v3"
     ],
-    "ancresDeLaVue": 90
+    "ancresDeLaVue": 97,
+    "candidates": [
+     {
+      "anker": "material.verfolgung-tab-",
+      "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+      "zeile": 833
+     }
+    ]
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -37838,7 +38207,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 577,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -37956,7 +38325,7 @@
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
      "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -38547,7 +38916,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 577,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -38567,7 +38936,7 @@
      {
       "anker": "kette.dossier-oeffnen",
       "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-      "zeile": 160
+      "zeile": 163
      },
      {
       "anker": "kette.eigenes-ja",
@@ -38587,7 +38956,7 @@
      {
       "anker": "kette.host",
       "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-      "zeile": 149
+      "zeile": 152
      }
     ]
    }
@@ -38854,7 +39223,7 @@
      "2026-11-29|master|funktion|lage-r1#v3",
      "2026-11-30|gf|bilanz-lesen|smart#v3"
     ],
-    "ancresDeLaVue": 119,
+    "ancresDeLaVue": 121,
     "candidates": [
      {
       "anker": "lage.auftraege",
@@ -38904,7 +39273,7 @@
     "gestes": [
      "2026-11-29|master|funktion|lage-r2#v3"
     ],
-    "ancresDeLaVue": 119,
+    "ancresDeLaVue": 121,
     "candidates": [
      {
       "anker": "lage.auftraege",
@@ -38954,7 +39323,7 @@
     "gestes": [
      "2026-11-29|master|funktion|lage-r3#v3"
     ],
-    "ancresDeLaVue": 119,
+    "ancresDeLaVue": 121,
     "candidates": [
      {
       "anker": "lage.auftraege",
@@ -39034,7 +39403,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -39094,7 +39463,7 @@
      "2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
      "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.abzugStornieren#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-abzuege-kraftstoff-storno",
@@ -39147,7 +39516,7 @@
      "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero.offen-nach-abschluss",
@@ -39162,32 +39531,32 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      }
     ]
    }
@@ -39200,7 +39569,7 @@
      "2026-11-26|qm|falscher-akteur|bueroRepository.bearbeiten#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.bearbeiten#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero.bearbeiten",
@@ -39253,7 +39622,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero-hinweis",
@@ -39306,7 +39675,7 @@
      "2026-11-26|gf|veraltet|bueroRepository.eintragen#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.eintragen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero-hinweis",
@@ -39359,7 +39728,7 @@
      "2026-11-26|gf|veraltet|bueroRepository.konditionSetzen#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.konditionSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero-hinweis",
@@ -39412,7 +39781,7 @@
      "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
      "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero.pruefen",
@@ -39475,7 +39844,7 @@
      "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
      "2026-11-26|qm|falscher-akteur|bueroRepository.pruefungAufheben#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero.pruefung-aufheben",
@@ -39528,7 +39897,7 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.anlegen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.anlegen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -39538,37 +39907,37 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      },
      {
       "anker": "lohn-abschluss-schliessen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
+      "zeile": 332
      }
     ]
    },
@@ -39590,7 +39959,7 @@
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.fragen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.fragen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -39600,37 +39969,37 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      },
      {
       "anker": "lohn-abschluss-schliessen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
+      "zeile": 332
      }
     ]
    }
@@ -39643,7 +40012,7 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-freigabe-zurueck",
@@ -39678,12 +40047,12 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      }
     ]
    }
@@ -39696,7 +40065,7 @@
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigeben#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigeben#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-freigeben",
@@ -39716,27 +40085,27 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      }
     ]
    }
@@ -39749,7 +40118,7 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.geklaert#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.geklaert#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -39759,37 +40128,37 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      },
      {
       "anker": "lohn-abschluss-schliessen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
+      "zeile": 332
      }
     ]
    },
@@ -39809,7 +40178,7 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.fallVerwerfen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.fallVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero-personal.umstellen.wer",
@@ -39824,32 +40193,32 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      }
     ]
    }
@@ -39862,7 +40231,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-corbeille#v3",
      "2026-11-28|lohn|funktion|U-BK-02#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn.buero.offen-nach-abschluss",
@@ -39925,7 +40294,7 @@
      "2026-11-30|qm|falscher-akteur|lohnRepository.nachweisErzeugt#kontrolle",
      "2026-11-30|lohn|ohne-s3|lohnRepository.nachweisErzeugt#kontrolle"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-nachweis-azk",
@@ -39965,7 +40334,7 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      }
     ]
    },
@@ -40013,7 +40382,7 @@
     "gestes": [
      "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-nachweis-azk",
@@ -40064,7 +40433,7 @@
      "2026-11-26|lohn|funktion|lohn-pruefassistent#v3",
      "2026-12-01|lohn|pruefassistent-lesen|tankgeld#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "lohn-pruef-beifahrer",
@@ -40193,7 +40562,7 @@
     "gestes": [
      "2026-11-26|lohn|funktion|lohn-suche-globale#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -40203,37 +40572,37 @@
      {
       "anker": "lohn-abschluss-erzwungen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 327
+      "zeile": 334
      },
      {
       "anker": "lohn-abschluss-monatsende",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
+      "zeile": 325
      },
      {
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 432
+      "zeile": 439
      },
      {
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 444
+      "zeile": 451
      },
      {
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 441
+      "zeile": 448
      },
      {
       "anker": "lohn-abschluss-oeffnen-sicherung",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 465
+      "zeile": 472
      },
      {
       "anker": "lohn-abschluss-schliessen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
+      "zeile": 332
      }
     ]
    },
@@ -40403,7 +40772,7 @@
      "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
      "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -40456,7 +40825,7 @@
      "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
      "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -40712,7 +41081,7 @@
      "2026-12-09|verwaltung|comptes-reinviter|M09#v3",
      "2026-12-09|verwaltung|comptes-setrole-refus|M09#v3"
     ],
-    "ancresDeLaVue": 5
+    "ancresDeLaVue": 6
    }
   },
   "master-lese-umschalter": {
@@ -40822,7 +41191,7 @@
      "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3",
      "2026-11-29|master|vue-oeffnen|stamm#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter",
@@ -40881,7 +41250,7 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "recht.",
@@ -40954,7 +41323,14 @@
      "2026-12-07|k10-master-matverfolgung#deckung",
      "2026-12-09|k10-material-tache-material-monat-abschluss-vorbereiten#deckung"
     ],
-    "ancresDeLaVue": 90
+    "ancresDeLaVue": 97,
+    "candidates": [
+     {
+      "anker": "material.verfolgung-tab-",
+      "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+      "zeile": 833
+     }
+    ]
    }
   },
   "mb-r1": {
@@ -41362,7 +41738,7 @@
      "2026-11-26|statistiker|falscher-akteur|kraftstoffRepository.einreichen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|kraftstoffRepository.einreichen#kontrolle"
     ],
-    "ancresDeLaVue": 33,
+    "ancresDeLaVue": 38,
     "candidates": [
      {
       "anker": "kraftstoff.meine-anfragen",
@@ -41380,6 +41756,11 @@
       "zeile": 470
      },
      {
+      "anker": "kraftstoff.besonderheit-ziel",
+      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+      "zeile": 805
+     },
+     {
       "anker": "kraftstoff.meine-woche",
       "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "zeile": 78
@@ -41395,14 +41776,9 @@
       "zeile": 701
      },
      {
-      "anker": "kraftstoff.schicht-heute",
+      "anker": "kraftstoff.schicht",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 724
-     },
-     {
-      "anker": "kraftstoff.schicht-heute-uebernehmen",
-      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 727
+      "zeile": 743
      }
     ]
    }
@@ -41841,7 +42217,7 @@
      "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragStellen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|sonstigeAntraegeRepository.antragStellen#kontrolle"
     ],
-    "ancresDeLaVue": 33,
+    "ancresDeLaVue": 38,
     "candidates": [
      {
       "anker": "mitarbeiter-checkin",
@@ -41883,24 +42259,6 @@
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "monat": {
-   "monat": {
-    "gestes": [
-     "2026-11-26|k10-material-monat#deckung",
-     "2026-11-26|k10-fuhrpark-monat#deckung",
-     "2026-11-27|k10-verwaltung-refus-abschluss#deckung",
-     "2026-11-27|k10-fahrgemeinschaft-monat#deckung"
-    ],
-    "ancresDeLaVue": 10,
-    "candidates": [
-     {
-      "anker": "lohn-abschluss-monatsende",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 318
-     }
-    ]
    }
   },
   "nav-fav-zeile": {
@@ -42043,7 +42401,7 @@
      {
       "anker": "pm-aushang-veroeffentlichen",
       "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-      "zeile": 301
+      "zeile": 294
      }
     ]
    }
@@ -42056,7 +42414,7 @@
      "2026-11-27|gf|veraltet|projekteRepository.katalogSetzen#kontrolle",
      "2026-11-27|gf|veraltet|projekteRepository.katalogSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "projekte.preiskatalog.",
@@ -42074,17 +42432,27 @@
   "pm-nachtrag-candidat": {
    "projekte": {
     "gestes": [
-     "2026-11-26|projektmanager|ohne-grund|projekteRepository.nachtragErfassen#kontrolle",
+     "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle",
      "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
      "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragErfassen#kontrolle",
      "2026-11-26|gf|veraltet|projekteRepository.nachtragErfassen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
       "zeile": 1083
+     },
+     {
+      "anker": "projekte.nachtrag-aendern",
+      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+      "zeile": 1164
+     },
+     {
+      "anker": "projekte.nachtrag-aendern-form",
+      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+      "zeile": 1172
      },
      {
       "anker": "projekte.nachtrag-erfassen",
@@ -42117,12 +42485,22 @@
      "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
      "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
       "zeile": 1083
+     },
+     {
+      "anker": "projekte.nachtrag-aendern",
+      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+      "zeile": 1164
+     },
+     {
+      "anker": "projekte.nachtrag-aendern-form",
+      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+      "zeile": 1172
      },
      {
       "anker": "projekte.nachtrag-erfassen",
@@ -42155,12 +42533,22 @@
      "2026-11-28|statistiker|funktion|statistiker-projekte-lecture#v3",
      "2026-11-29|gf|funktion|chefin-nachtrag#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
       "zeile": 1083
+     },
+     {
+      "anker": "projekte.nachtrag-aendern",
+      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+      "zeile": 1164
+     },
+     {
+      "anker": "projekte.nachtrag-aendern-form",
+      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+      "zeile": 1172
      },
      {
       "anker": "projekte.nachtrag-erfassen",
@@ -42191,7 +42579,7 @@
      "2026-11-26|projektmanager|funktion|pm-nachtrag-abrechnen#v3",
      "2026-11-29|projektmanager|funktion|pm-pdf-export#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "projekte.nachtrag-pdf",
@@ -42641,8 +43029,14 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-auswertung-berechnen#v3",
      "2026-11-30|statistiker|bilanz-ohne-kompass|smart#v3"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1,
+    "candidates": [
+     {
+      "anker": "bilanz.schirm",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 12355
+     }
+    ]
    }
   },
   "statistiker-defizit": {
@@ -43529,7 +43923,7 @@
      "2026-11-27|projektmanager|funktion|pm-projekt-anlegen#v3",
      "2026-11-27|projektmanager|funktion|pm-projekt-loeschen#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -44783,7 +45177,7 @@
      "2026-11-27|master|funktion|master-schreibrecht-standard#v3",
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "recht.",
@@ -45536,7 +45930,7 @@
     "gestes": [
      "2026-11-28|master|funktion|master-personalakte-trennen#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "verwaltung.dokumentregel.",
@@ -45668,7 +46062,7 @@
      "2026-11-28|verwaltung|funktion|verwaltung-eigener-verlauf#v3",
      "2026-11-29|verwaltung|funktion|verwaltung-medizinisch-oeffnen#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "funktionsliste.rueckweg-auf",
@@ -45731,7 +46125,7 @@
      "2026-12-07|teamleiter|falscher-akteur|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
      "2026-12-07|gf|veraltet|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "stammdaten.kombinationen.entfernen",
@@ -45759,19 +46153,19 @@
       "zeile": 18970
      },
      {
+      "anker": "stamm.ma-eintritt",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 19331
+     },
+     {
       "anker": "stammdaten.alle_rechte",
       "datei": "src/legacy/App.jsx",
       "zeile": 19279
      },
      {
-      "anker": "stammdaten.funktionen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19425
-     },
-     {
-      "anker": "stammdaten.kombinationen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19116
+      "anker": "stammdaten.fiche-luecken",
+      "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
+      "zeile": 17
      }
     ]
    }
@@ -45783,7 +46177,7 @@
      "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
      "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter",
@@ -45806,24 +46200,24 @@
       "zeile": 18970
      },
      {
+      "anker": "stamm.ma-eintritt",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 19331
+     },
+     {
       "anker": "stammdaten.alle_rechte",
       "datei": "src/legacy/App.jsx",
       "zeile": 19279
      },
      {
+      "anker": "stammdaten.fiche-luecken",
+      "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
+      "zeile": 17
+     },
+     {
       "anker": "stammdaten.funktionen",
       "datei": "src/legacy/App.jsx",
       "zeile": 19425
-     },
-     {
-      "anker": "stammdaten.kombinationen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19116
-     },
-     {
-      "anker": "stammdaten.kombinationen.aktiv",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19145
      }
     ]
    }
@@ -45904,7 +46298,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "bk-summe",
@@ -45968,9 +46362,9 @@
   "wi-r2": {
    "defizit": {
     "gestes": [
-     "2026-11-30|statistiker|ohne-grund|befundRepository.befundAnlegen#kontrolle",
      "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle",
      "2026-11-30|qm|falscher-akteur|befundRepository.befundAnlegen#kontrolle",
+     "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle",
      "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle"
     ],
     "ancresDeLaVue": 89
