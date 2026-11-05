@@ -297,6 +297,32 @@ async function kraftstoffKartenDesMa(l, z) {
   }, `écran ⛽ Kraftstoff de ${z.maId}`);
 }
 
+//
+//  05.11.2026 — ET UN TROISIÈME : LE KRAFTSTOFF. L'onglet ouvre « ⛽ Kraftstoff »
+//  (legacy/App.jsx, `ma-antrag-kraftstoff` → KraftstoffBereich) sur
+//  MeineAnfragen.jsx, qui montre les demandes de `kraftstoffRepository
+//  .uebersicht(me.id)` avec le mot de `statusInfo` (kraftstoff/logic.js). Le
+//  lecteur n'en lisait rien : le refus de nr31 du 06.12 se cherchait chez les
+//  Vorschüsse et relisait « beantragt ». La sous-vue « › Kraftstoff » ne
+//  montre QUE ce registre. L'onglet nu (« ma-tab:antr » sans sous-vue) s'ouvre
+//  sur l'Abwesenheit et les « sonstige » : le Kraftstoff ne s'y lit pas.
+// ------------------------------------------------------------
+/** Une carte de MeineAnfragen.jsx, projetée comme l'écran l'écrit. */
+function kraftstoffZeile(a) {
+  const st = statusInfo(a.status);
+  const b = a.beleg && a.beleg.status !== "fehlt" ? a.beleg : null;
+  return {
+    wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
+    zustand: { code: st.key, label: st.label },
+    felder: { registre: "kraftstoff", typ: "Kraftstoff", name: a.maName || a.name || null, maId: a.maId,
+      baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || null, datum: (a.schichtInfo && a.schichtInfo.datum) || null,
+      status: a.status, km: a.kmBerechnet == null ? "Berechnung folgt (offline eingereicht)" : `${a.kmBerechnet} km`,
+      betragVorschlag: a.betragVorschlag ?? null, betragFreigegeben: a.betragFreigegeben ?? null,
+      gesendet: a.transaktion ? a.transaktion.betrag ?? null : null,
+      ablehnungsgrund: a.status === "abgelehnt" ? a.ablehnungsgrund || null : null,
+      belegBetrag: b ? b.belegBetrag ?? null : null },
+  };
+}
 LESER.antr = async (l, ctx) => {
   const z = zielVon(l, ctx);
   if (l.anker === "mitarbeiter-kraftstoff-beleg") {
@@ -304,6 +330,12 @@ LESER.antr = async (l, ctx) => {
     if (ma) return kraftstoffKartenDesMa(l, { ...z, maId: ma });
   }
   const soll = l.wert ?? l.zustand;
+  // La porte de lecture du module, comme l'écran l'appelle (hooks.js:38) : par
+  // homme. Sans homme, l'écran du Mitarbeiter n'a rien à montrer.
+  if (/›\s*kraftstoff/i.test(String(l.schirm || ""))) {
+    const kf = z.maId ? ((await kraftstoffRepository.uebersicht(z.maId)).anfragen || []) : [];
+    return zeileSuchen(kf, soll, kraftstoffZeile, "Kraftstoff › Meine Anfragen");
+  }
   const abw = (await abwesenheitTor.liste()).filter((a) => a && (!z.maId || a.mitarbeiterId === z.maId));
   const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
   const son = antraege.filter((a) => !z.maId || a.mitarbeiterId === z.maId);
