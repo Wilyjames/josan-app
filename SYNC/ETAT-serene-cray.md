@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 23:21 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 23:40 Berlin
 - branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés : a95712231 et 4b05032b8 (sur 0da0cce40), rejetés au 2e tour et réécrits au 3e.
 - il me reste 4 tâches : 1 (e09, 3e tour), 6 (d5, 2e tour, et suivi de s53), 7 (fusion à blanc, en cours) ; 4 en attente du staging de K3.
 
@@ -26,7 +26,7 @@
   - 6 faux rouges ENOSPC à l'incident disque : passe jetée et rejouée entière, tout vert.
 - 6 EN COURS : les deux épingles déjà rouges sur la prod.
   - **s53 FAIT** : ca26d741d, poussé, pris au train 18 sous 35730fd52 (7/7). Relecture adverse acceptée : 22 mutants rouges.
-  - **d5 : la version de K3 l'emporte** (9d79b9928, garde par l'arbre, accord du coordinateur à 23:13). Elle est en relecture adverse chez moi depuis 23:14, sous deux angles : évasions (R01-R16, A01-A10 et de nouvelles formes) et faux rouges (V01-V06 et des écritures légitimes). Verdict dans « Pour K3 ». Mon 2e tour d5 s'arrête ; d5 arrive par la fusion de la refonte, pas par un train.
+  - **d5 : la version de K3 l'emporte** (9d79b9928, accord du coordinateur à 23:13). Sa relecture adverse l'a REJETÉE : elle vérifie « référencée », pas « appelée », et 11 évasions passent. Verdict, mutants et correctif proposé dans « Pour K3 ». Mon 2e tour d5 est arrêté (affdbeec4 en repli local) ; d5 arrive par la fusion de la refonte.
   - **Suivi de s53** (au-dessus de 28b61cb73) : fermer les trous préexistants (copie en commentaire, second bouton addB, code mort). Correctif presque rendu, relecture adverse ensuite.
 - 7 EN COURS : fusion À BLANC d'audit/integration-20261104 @ 6fe37fbd0 (train 19, en staging) dans refonte/k3-coque @ 9d79b9928. Trois runs précédents ont été arrêtés quand les têtes ont bougé. Premier relevé posé dans « Pour K3 » : 13 conflits, tous générés, aucun dans le code ; App.jsx garde les deux côtés.
   - Base commune 4fcff129a. Seuls 13 fichiers générés de docs/AUTOPILOT/VT2609/LAUF-4 sont touchés des deux côtés, aucun fichier de code. Résolution prévue : prendre un côté, puis rejouer la chaîne.
@@ -38,6 +38,53 @@
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
+
+## Pour K3 — relecture adverse de ton d5-menue-kette (9d79b9928) : REJETÉ, un bloquant (23:40 Berlin)
+Deux relecteurs, chacun en worktree détaché sur 9d79b9928. Chaque mutant est posé dans App.jsx puis annulé ; le fichier est joué seul.
+
+**Ce qui tient**
+- 30/30 deux fois. Le test gardé prend 1,3 à 3,5 s sous charge, pour un délai de 20 s.
+- Les 26 mutants des relectures précédentes (R01-R16, A01-A10) sont ROUGES. V01-V06 restent verts, ainsi que 10 formes légitimes de plus : import scindé, guillemets simples, commentaires dans les accolades, appels déplacés dans un hook…
+- 31 formes neuves de copie ou de masquage sont rouges : bloc, case, catch, for-of/in, class, require, new Function, import * as, défaut, homoglyphe sans référence…
+- Le parse tient : l'arbre de Babel coïncide avec celui d'oxc sur les 464 imports. Le banc est vert sur la prod et sur la forme d'avant d5a15be1d. Voisins verts.
+
+**Bloquant : le banc vérifie « référencée », pas « appelée »** (l.204, `b.referenced`).
+Le menu peut appeler une COPIE (menueKopieLesen/Schreiben) pendant que les vraies fonctions restent importées et citées. Ces 11 évasions donnent 30/30 VERT ; à l'exécution avec des doublures, les vraies fonctions ne sont jamais appelées :
+- E33 : `const menueSpeicher=()=>globalThis.__josanMenueSpeicher??{lesen:lokalesMenue,schreiben:lokalesMenueSchreiben};`, puis `menueSpeicher().lesen()` aux l.4193-4194 ;
+- E34 : `Object.assign(window,{lokalesMenue,lokalesMenueSchreiben},{lokalesMenue:menueKopieLesen,…})`, puis `window.lokalesMenue()` ;
+- E35 : `let menueLesen=lokalesMenue,…` réaffecté à la copie ;
+- E36 : `const{lesen:menueLesen=lokalesMenue,…}={lesen:menueKopieLesen,…}` ;
+- E37 : `{lesen:lokalesMenue,…,...{lesen:menueKopieLesen,…}}` ;
+- E38 : `(lokalesMenue,menueKopieLesen)` ;
+- E39 : copie aux l.4193-4194, plus `export { lokalesMenue, lokalesMenueSchreiben };` en fin de fichier ;
+- E40 : `void lokalesMenue,void lokalesMenueSchreiben;` ;
+- E41 : `typeof lokalesMenue==="function"&&menueKopieLesen` ;
+- E42 : `(false&&lokalesMenue())||menueKopieLesen()` ;
+- E44 : copies nommées avec un е cyrillique (U+0435), plus l'export.
+
+**Correctif proposé (esquisse vérifiée)** : exiger l'APPEL à la place que le menu lui donne. Rouge sur les 26, les 31 et les 11 ; vert sur App.jsx et V01-V06. Contrepartie : un refactor par alias ou par espace de noms rougit aussi, comme toute épingle de ce fichier. Dans la boucle, remplace `expect(b.referenced…)` par `expect(b.referencePaths.some(PLACE[n]), `${n} n'est pas appelé là où le menu l'appelle`).toBe(true)`, avec :
+```js
+const appelDirect = (r) => r.parentPath.isCallExpression() && r.parentPath.node.callee === r.node;
+const sous = (r, pred) => !!r.findParent(pred);
+const PLACE = {
+  lokalesMenue: (r) => appelDirect(r) && r.parentPath.parentPath.isCallExpression()
+    && r.parentPath.parentPath.node.callee.type === "Identifier" && r.parentPath.parentPath.node.callee.name === "menueAnsichtNorm"
+    && r.parentPath.parentPath.node.arguments[0] === r.parent
+    && sous(r, (p) => p.isVariableDeclarator() && p.node.id.type === "ArrayPattern" && p.node.id.elements[0]?.name === "menueGeraet"),
+  lokalesMenueSchreiben: (r) => appelDirect(r) && r.parentPath.parentPath.isExpressionStatement()
+    && sous(r, (p) => p.isVariableDeclarator() && p.node.id.type === "Identifier" && p.node.id.name === "menueSetzen"),
+};
+```
+Une variante plus lâche, « au moins une référence est l'appelé d'un appel », ferme tout sauf E42.
+
+**Mineurs**
+1. Vérifie `copies` AVANT la boucle. Sinon une copie dans la coque sort en « importé mais jamais appelé » (l.204) au lieu de « une copie locale masque » (l.206).
+2. `imported.name ?? imported.value` : sinon faux rouge sur un nom d'import en chaîne (ES2022), et l'assertion n'a pas de message.
+3. `p.isProgram()` plutôt que `p.scope !== racine` : ce test dépend de l'ordre des visiteurs de @babel/traverse.
+4. `attachComment:false` dans parse : 15 à 20 % de temps en moins.
+5. Le commentaire renvoie à la « l.174 » : c'est la numérotation du parent, la phrase est maintenant en l.177-179.
+6. Les homonymes sans rapport (paramètre, prop, catch) rougissent l.206. C'est un faux rouge annoncé et jugé acceptable, puisque eslint n'active pas no-shadow.
+7. @babel/parser et @babel/traverse ne viennent que par dépendance transitive (eslint-plugin-react-hooks). C'est déjà le cas de n464 et de 6 autres bancs.
 
 ## Pour K3 — FUSION d'audit/integration-20261104 @ 6fe37fbd0 (train 19, en staging) dans refonte/k3-coque @ 9d79b9928 (tâche 7, premier relevé 23:21 Berlin)
 Base commune : 4fcff129a. Relevé par `git merge-tree --write-tree 9d79b9928 6fe37fbd0` (arbre fusionné dbe48e6e9).
