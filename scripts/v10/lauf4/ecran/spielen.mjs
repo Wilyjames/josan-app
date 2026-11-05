@@ -45,7 +45,7 @@ import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, letzterSchreibIndex, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -429,8 +429,17 @@ export class Spieler {
       log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: !!(r && r.ok), grund: (r && r.grund) || "", ...(r && r.gemessen !== undefined ? { gemessen: r.gemessen } : {}) });
       if (!r || !r.ok) {
         const anker = typeof s[art] === "string" && art !== "geh" && art !== "taste" ? s[art] : null;
+        // UN BOUTON GRIS N'EST PAS UNE ANCRE ABSENTE (journal du 26.11, refus
+        // de M10) : `klicken` le dit (`art: "deaktiviert"`, son `title` en
+        // grund), et chercher une « cause » rendait « ancre absente » sur un
+        // bouton que la page montrait. On garde le constat et l'index du pas :
+        // `verbotSpielen` en fait le refus prouvé « aktion-deaktiviert » quand
+        // ce pas est l'action elle-même.
+        if (r && r.art === "deaktiviert") {
+          return { ok: false, ursache: "objekt", deaktiviert: true, schritt: i, titel: r.titel || r.grund || "", grund: `pas ${i} (${art}${anker ? ` ${anker}` : ""}) : bouton désactivé (${r.grund || "motif non dit"})`, log, gelesen };
+        }
         const u = r && r.ursache ? { ursache: r.ursache, grund: r.grund } : await this.ursache(e.page, { anker });
-        return { ok: false, ursache: u.ursache, grund: `pas ${i} (${art}${anker ? ` ${anker}` : ""}) : ${(r && r.grund) || u.grund}${r && r.ursache ? "" : ` — cause : ${u.grund}`}`, log, gelesen };
+        return { ok: false, ursache: u.ursache, schritt: i, grund: `pas ${i} (${art}${anker ? ` ${anker}` : ""}) : ${(r && r.grund) || u.grund}${r && r.ursache ? "" : ` — cause : ${u.grund}`}`, log, gelesen };
       }
       if (schreibt(s)) await schreibungenAbwarten(e.page, { timeoutMs: 90000 });
     }
@@ -448,7 +457,10 @@ export class Spieler {
     }
     const knopf = box.locator(".m-actions button.btn-prim").first();
     if (!(await knopf.count())) return { ok: false, grund: "bouton de validation absent" };
-    if (await knopf.isDisabled()) return { ok: false, grund: `bouton de validation fermé (${(await knopf.getAttribute("title")) || "motif non dit"})` };
+    if (await knopf.isDisabled()) {
+      const titel = (await knopf.getAttribute("title")) || "";
+      return { ok: false, art: "deaktiviert", titel, grund: `bouton de validation fermé (${titel || "motif non dit"})` };
+    }
     await knopf.click();
     return { ok: true };
   }
@@ -575,22 +587,35 @@ export class Spieler {
     } else {
       await toastsHolen(e.page);
       const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
+      // LE BOUTON GRIS DE L'ACTION ELLE-MÊME est le refus que l'écran oppose
+      // (« GRIS → la règle de la porte s'applique », verbot.mjs) : le bouton
+      // d'envoi du motif de refus d'une Schicht (SchichtBestaetigung.jsx:170)
+      // ou la validation d'une boîte à champ obligatoire (Bestaetigen.jsx:151).
+      // Seulement le DERNIER pas qui écrit : un bouton gris en chemin n'est
+      // pas l'action interdite.
+      const grauAmEnde = r && !r.ok && r.deaktiviert && r.schritt === letzterSchreibIndex(pas);
       // UNE QUESTION OUVERTE SE RÉPOND (seite.mjs:842) : son « × » ANNULE la
       // demande, donc la refermer reviendrait à ne jamais essayer d'écrire.
       // `verbotSpielen` était le seul endroit de la maison à ne pas appliquer
       // cette règle. Si la recette l'a déjà répondue, il ne reste aucune boîte
       // et ce pas ne fait rien.
-      if (await frageOffen(e.page)) {
+      let grau = grauAmEnde ? r.titel : null;
+      if (!grau && await frageOffen(e.page)) {
         const b = await this.bestaetigen(e.page);
         frage = { geantwortet: b.ok, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
+        if (b.art === "deaktiviert") grau = b.titel || b.grund;
       }
-      await warten(1500);
-      const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
-      // 05.11.2026 : ce que le fil a vu depuis le début du geste — sans écriture
-      // et sans refus, le clic n'a pas tenté l'action interdite (verbot.mjs).
-      const fil = (e.context && e.context.__lauf4 && e.context.__lauf4.schreibungen) || null;
-      const geschrieben = Array.isArray(fil) ? fil.some((x) => !istLeseAnfrage(x)) : undefined;
-      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung, geschrieben }, g.erwartet && g.erwartet.motif, { anker: angebot });
+      if (grau !== null) {
+        ui = uiUrteil({ schirm: true, aktion: { da: true, sichtbar: true, deaktiviert: true, titel: grau || "l'action est désactivée" }, geklickt: false }, "", { anker });
+      } else {
+        await warten(1500);
+        const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
+        // 05.11.2026 : ce que le fil a vu depuis le début du geste — sans écriture
+        // et sans refus, le clic n'a pas tenté l'action interdite (verbot.mjs).
+        const fil = (e.context && e.context.__lauf4 && e.context.__lauf4.schreibungen) || null;
+        const geschrieben = Array.isArray(fil) ? fil.some((x) => !istLeseAnfrage(x)) : undefined;
+        ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung, geschrieben }, g.erwartet && g.erwartet.motif, { anker: angebot });
+      }
     }
     const noetig = basisNoetig(g);
     const basis = noetig ? await this.basisVersuch(e, g) : undefined;

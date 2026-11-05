@@ -695,6 +695,42 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     await b.spieler.pool.alleSchliessen();
   });
 
+  it("26.11 ② le BOUTON GRIS de l'action est un refus prouvé, pas « ancre absente » (M10, Schicht refusée sans motif)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung", tor: "bestaetigungRepository.antwort",
+      akteur: { profil: "mitarbeiter", konto: "p-vt2609-m10" }, eingabe: { grund: "" },
+      erwartet: { ergebnis: "refus", motif: "Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "bestaetigung.nein" }, { klick: ".bst-form button.bst-nein.solid" }] },
+    });
+    const sz = neueSzene({ menue: ["statistik"], anker: {
+      "bestaetigung.nein": [{ text: "✕ Ablehnen", onClick: (s2) => { s2.anker["bst-form"] = [{ tag: "div", klassen: ["bst-form"], kinder: [{ klassen: ["bst-nein", "solid"], text: "Ablehnen senden", aus: true, titel: "Bitte kurz sagen, warum — die Einsatzleitung muss Ersatz finden" }] }]; } }],
+    } });
+    const b = buehne({ szenen: { "p-vt2609-m10": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.art).toBe("aktion-deaktiviert");
+    expect(r.verbot.ui.motif).toMatch(/Bitte kurz sagen/);
+    expect(r.statut).toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("26.11 ② bis la boîte de question au champ obligatoire, validation grise : refus prouvé (lnb ohne-grund)", async () => {
+    const g = REFUS({
+      id: "2026-11-26|lnb|ohne-grund|rechnungRepository.ablehnen#kontrolle", tor: "rechnungRepository.ablehnen",
+      akteur: { profil: "lnb", konto: "p-rolle-lnb" }, eingabe: { grund: "" },
+      erwartet: { ergebnis: "refus", motif: "Pflichtfeld" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+    });
+    const sz = neueSzene({ menue: ["statistik"], anker: {
+      "kondition.aktionen": [{ text: "Vorschlag ablehnen", onClick: (s2) => { s2.modal = { titel: "Ablehnen?", frage: true, knopfAus: true, knopfTitel: "Bitte das Pflichtfeld ausfüllen" }; } }],
+    } });
+    const b = buehne({ szenen: { "p-rolle-lnb": sz } });
+    const r = await b.spieler.geste(g);
+    expect(r.verbot.ui.art).toBe("aktion-deaktiviert");
+    expect(r.verbot.ui.motif).toMatch(/Pflichtfeld/);
+    expect(r.statut).toBe("PASS");
+    await b.spieler.pool.alleSchliessen();
+  });
+
   it("26.11 ③ l'essai interdit sans les valeurs du gabarit : jugé sur la FAMILLE, jamais BLOCKED « rezept » à la porte (k10 #deckung)", async () => {
     const g = REFUS({
       id: "2026-11-26|k10-statistiker-refus-kondition#deckung", tor: "bueroRepository.konditionEntfernen",
