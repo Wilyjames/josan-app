@@ -1968,11 +1968,17 @@ export const AUFRUFER = {
   //    comptoir fait la même lecture : `uebersicht().inventar`, par le nom.
   "materialRepository.bewegungBuchen": async (eingabe, ctx) => {
     const name = String(eingabe.artikel || eingabe.name || "").trim();
-    if (!name) return { unspielbar: "Material : le geste ne nomme pas l'article" };
+    // 05.11.2026 — l'article nommé par son ID (les gestes de contrôle le
+    //  portent ainsi, comme `artikelVonNamen` plus haut le lit déjà) : la
+    //  recherche par nom ne vaut que pour l'étiquette. Course 8 : les quatre
+    //  gestes du 26.11 « ne nomment pas l'article », et l'Ausgabe que
+    //  ausgabeStornieren défait n'était jamais posée.
+    if (!name && !eingabe.artikelId) return { unspielbar: "Material : le geste ne nomme pas l'article" };
     const { inventar = [] } = await materialRepository.uebersicht();
-    const a = inventar.find((x) => x.name === name)
+    const a = (eingabe.artikelId && inventar.find((x) => x.id === eingabe.artikelId))
+      || inventar.find((x) => x.name === name)
       || inventar.find((x) => String(x.name || "").toLowerCase() === name.toLowerCase());
-    if (!a) return { monde: `aucun article « ${name} » à l'inventaire` };
+    if (!a) return { monde: `aucun article « ${name || eingabe.artikelId} » à l'inventaire` };
     const ma = eingabe.empfaengerId ? maVon(eingabe.empfaengerId) : null;
     const daten = { artikelId: a.id, typ: eingabe.typ, baustelle: baustelleName(eingabe.baustelle),
       menge: eingabe.menge, wer: ctx.akteur.name,
@@ -3069,6 +3075,13 @@ export const AUFRUFER = {
 // ------------------------------------------------------------
 const BESCHREIBUNG = /^\s*[<{][^>}]{3,}[>}]\s*$/;
 const LESE_METHODEN = ["uebersicht", "liste", "list", "alle", "laden", "lesen"];
+/** 05.11.2026 — les Ausgaben que chaque bouton du Journal Material vise (voir `listeDerTor`). */
+const JOURNAL_AUSGABE = Object.freeze({
+  ausgabeStornieren: (b) => !b.storniert,
+  stornoAufheben: (b) => !!b.storniert,
+  fehlschlagVerbuchen: (b) => !b.fehlgeschlagen && !b.storniert,
+  fehlschlagAufheben: (b) => !!b.fehlgeschlagen,
+});
 
 /** Le champ porte-t-il un identifiant ? (`id`, `transaktionId`, `projektId`) */
 const istIdFeld = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
@@ -3087,6 +3100,16 @@ async function listeDerTor(tor, feld = null) {
     let r = null;
     try { r = await o[m](); } catch { continue; }
     if (Array.isArray(r)) return r;
+    // 05.11.2026 — LES QUATRE PORTES DU JOURNAL MATERIAL VISENT UNE LIGNE
+    //  D'AUSGABE (`S.bewegungen.find(…)` puis `typ !== "ausgabe"` → « Ausgabe
+    //  nicht gefunden », material/repository.js:1373, :1698, :2385). Leur
+    //  méthode ne nomme aucune liste : la phrase se cherchait dans le tableau
+    //  le plus long, le journal d'audit, et le banc passait l'id d'une ligne
+    //  d'audit (course 8 : 35 cellules). Le Journal (MaterialVerfolgung.jsx:
+    //  497, :757) n'offre chaque bouton que sur les Ausgaben dans l'état qui le
+    //  permet : on cherche là, et seulement là.
+    const zeile = r && Array.isArray(r.bewegungen) && tor && JOURNAL_AUSGABE[tor.methode];
+    if (zeile) return r.bewegungen.filter((b) => b && b.typ === "ausgabe" && zeile(b));
     if (r && typeof r === "object") {
       // 05.11.2026 — LA LISTE QUE LE CHAMP NOMME, PAS LA PLUS LONGUE. Une
       //  porte qui rend plusieurs listes (Kraftstoff : anfragen, transaktionen,
