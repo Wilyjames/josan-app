@@ -19,6 +19,9 @@ import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { vertragsWochenstunden, wochenstundenEintraege, wochenstundenSetzen } from "../vertragsWochen.js";
+// 05.11.2026 · « DATEV-PNr. übernehmen » : ce bloc est le seul du schirm Stundenlöhne hors App.jsx qui reçoit
+// déjà setStammdaten, la lohnSperre (`gesperrt`) et le `journal` de LohnSaetze — le chemin de la colonne DATEV-PNr.
+import DatevPnrUebernahme from "./DatevPnrUebernahme.jsx";
 
 const zahl = (x) => String(x).replace(".", ",");
 const datum = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
@@ -90,6 +93,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
           );
         })}</tbody>
       </table></div>
+      <DatevPnrUebernahme sd={sd} setStammdaten={setStammdaten} gesperrt={gesperrt} journal={journal} />
     </div>
   );
 }
