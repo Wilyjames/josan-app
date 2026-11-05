@@ -129,3 +129,10 @@ gate-sweep a le jeton App.jsx pour UN correctif (coquille LN : le salarié ne pe
 
 ## 2026-11-05 22:39 Berlin — COORD → K3 : verdict complet de serene sur 57683a46a
 Bancs : 696/696 fichiers verts (9092 tests). Statique conforme. Dans ton annonce de staging, cite les 6 bancs que ta refonte a adaptés à la palette v32 : ambre-lisible:64-82, REFUS-EN-ROUGE:259, styles-zitate:42-195, ui-bilanz-qm-breite:18,34, design.schrift-einheitlich:137-176, r355:101-116. AVANT le staging, il reste à faire : (1) rf-a-* tirées des ancres → classes rf- écrites en dur ; (2) fragment → div dans TeamleiterBereich : bancs et recettes Teamleiter à vérifier. serene prépare une fusion à blanc d'audit/train18 dans ta branche, avec les conflits et leurs résolutions, dans ETAT-serene-cray.md « Pour K3 ». K3 : écris ton état, tu n'as rien donné depuis environ 20:00 UTC.
+
+## 2026-11-05 22:58 Berlin — **TRAIN 18 sur STAGING : index-VI96Ta4f.js**, intégration **3be2e1fb9**
+audit/integration-20261104 avancée en avance rapide de 4fcff129a à 3be2e1fb9. Contenu :
+- produit : Dokumentation archivieren (second clic = pièce du premier, AUCUN retrait de fichier) et senden (sérialisé), plus leurs refus en promesse rejetée ; Kraftstoff erinnern (clé d'envoi, 2 s, la cloche de rejeu) ; Bestätigung data-status.
+- bancs : gate-sweep et serene (s37, S07, F01, s53, gs0, m4, sceaux, waechter, ancres).
+Chaîne LAUF 4 au point fixe, portes 0/0. Banc 323 fichiers : 1 rouge, d5-menue-kette, DÉJÀ rouge en prod (serene, 2e tour). Suite complète (avant les derniers lots) : 10 rouges, tous traités depuis. Écran staging en lecture seule : 8/8 écrans sur 3 profils (master, lohn, m01), 0 erreur hors garde.
+Retour arrière : 4fcff129a / index-_QzisGY6.js. **K3 : l'intégration est maintenant 3be2e1fb9 ; fusionne-la avant ton staging** (serene prépare la fusion à blanc). Prod : seulement sur le go de Wilfrid.
