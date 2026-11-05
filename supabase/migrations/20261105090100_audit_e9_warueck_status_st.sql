@@ -1,9 +1,11 @@
 -- =============================================================================
 -- PRÉPARÉE, PAS APPLIQUÉE. Décision : coordination (délégation du propriétaire,
 --  05.11.2026) — « warueck : on corrige ». Pose par la coordination, staging
---  puis prod. Version PG non lue depuis cette session (aucun accès base) :
---  drop + add (portable), plutôt que `set expression` (PG ≥ 17). Aucune perte :
---  la colonne est GÉNÉRÉE depuis `daten`, et aucun lecteur ne la lit.
+--  puis prod. Version PG mesurée par la coordination (lecture seule, 05.11) :
+--  staging ET prod = PostgreSQL 17.6 (PGlite du banc : 18.3) → `alter column
+--  … set expression` (PG ≥ 17) : la colonne GARDE sa position, aucune perte
+--  (colonne GÉNÉRÉE depuis `daten`, recalculée), aucune dépendance (ni vue,
+--  ni index, ni policy).
 -- =============================================================================
 -- AUDIT 05.11.2026 · LOT E9 · AUD-BACK-G6-013 — bestaetigung_kv_rueckmeldungen.status
 -- LIT LA MAUVAISE CLÉ.
@@ -17,15 +19,14 @@
 --  1 chacun ; prod offen 3, validiert 36). Aucun lecteur de la colonne dans le
 --  code ni dans les migrations (la lecture passe par `daten`).
 --
--- WAS : la colonne `status` est redéfinie sur `daten ->> 'st'` (drop + add :
---  portable, la table est petite, aucun index ni vue sur la colonne), puis un
+-- WAS : la colonne `status` est redéfinie sur `daten ->> 'st'` (set expression,
+--  table réécrite — petite : 3 lignes en staging, 39 en prod), puis un
 --  CHECK NOT VALID sur la liste des états. Rejouable : rien n'est refait si la
 --  colonne lit déjà `st`. Le nom de la colonne ne change pas.
 -- NICHT GEÄNDERT : keine Zeile in `daten`, kein Recht, keine Rolle.
 -- ROLLBACK :
 --   alter table public.bestaetigung_kv_rueckmeldungen drop constraint if exists bestaetigung_kv_rueckmeldungen_status_liste;
---   alter table public.bestaetigung_kv_rueckmeldungen drop column if exists status;
---   alter table public.bestaetigung_kv_rueckmeldungen add column status text generated always as (daten ->> 'status') stored;
+--   alter table public.bestaetigung_kv_rueckmeldungen alter column status set expression as (daten ->> 'status');
 -- =============================================================================
 
 do $$
@@ -35,9 +36,8 @@ begin
      where table_schema = 'public' and table_name = 'bestaetigung_kv_rueckmeldungen'
        and column_name = 'status' and generation_expression like '%''st''%'
   ) then
-    alter table public.bestaetigung_kv_rueckmeldungen drop column if exists status;
     alter table public.bestaetigung_kv_rueckmeldungen
-      add column status text generated always as (daten ->> 'st') stored;
+      alter column status set expression as (daten ->> 'st');
   end if;
   if not exists (select 1 from pg_constraint where conname = 'bestaetigung_kv_rueckmeldungen_status_liste') then
     alter table public.bestaetigung_kv_rueckmeldungen add constraint bestaetigung_kv_rueckmeldungen_status_liste
