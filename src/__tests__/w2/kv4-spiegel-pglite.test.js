@@ -211,7 +211,7 @@ const FAELLE = [
   {
     dom: "notation", key: "state:notation", tabelle: "notation_kv_eintraege",
     a: { regeln: { schwelle: 3 }, stellungnahmen: [], bewertungEreignisse: [{ id: "b1", mitarbeiterId: "ma1" }],
-      notenVorschlaege: [{ id: "v1", mitarbeiterId: "ma1", status: "offen", delta: -1 }] },
+      notenVorschlaege: [{ id: "v1", mitarbeiterId: "ma1", status: "vorgeschlagen", delta: -1 }] },
     b: { regeln: null, stellungnahmen: [], bewertungEreignisse: [{ id: "b1", mitarbeiterId: "ma1" }],
       notenVorschlaege: [{ id: "v1", mitarbeiterId: "ma1", status: "angenommen", delta: -1 }] },
     n: [3, 2], spalte: ["mitarbeiter_id", "ma1"],

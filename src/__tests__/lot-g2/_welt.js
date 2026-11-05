@@ -38,6 +38,7 @@ export function werte(seed = 7) {
   const ts = () => `2026-10-${String(1 + Math.floor(r() * 28)).padStart(2, "0")}T0${Math.floor(r() * 9)}:00:00.000Z`;
   const obj = (felder, n, i, pre) => Object.fromEntries(felder.map((f) => [f, f === "id" ? `${pre}${i}` : /Am$|ts$|At$/.test(f) ? ts() : txt(Math.max(3, Math.floor(n / felder.length)))]));
   const liste = (felder, anz, gr, pre) => Array.from({ length: anz }, (_, i) => obj(felder, gr, i, pre));
+  const mitStatus = (l, wert) => l.map((e) => ({ ...e, status: wert }));   // n'appelle pas r() : le reste du monde ne bouge pas
   const conf2 = {};
   for (const w of WOCHEN) for (const m of NAMEN) {
     const schichten = {};
@@ -61,8 +62,9 @@ export function werte(seed = 7) {
     "state:conf": conf,
     "state:msgs": liste(MSG, 463, 880, "msg-"),
     "state:koordination": {
-      todos: liste(["abhaengigVon", "baustelle", "beschreibung", "besitzerId", "besitzerName", "createdAt", "deadline", "id", "status", "titel", "statusVerlauf", "mitwirkende"], 7, 1000, "t"),
-      ziele: liste(["beschreibung", "createdAt", "id", "status", "titel", "periode", "rolle"], 3, 600, "z"),
+      // 05.11 (train 15) : status = une valeur de la liste (CHECK E8 koordination_kv_eintraege_status_liste), pas du texte de remplissage
+      todos: mitStatus(liste(["abhaengigVon", "baustelle", "beschreibung", "besitzerId", "besitzerName", "createdAt", "deadline", "id", "status", "titel", "statusVerlauf", "mitwirkende"], 7, 1000, "t"), "offen"),
+      ziele: mitStatus(liste(["beschreibung", "createdAt", "id", "status", "titel", "periode", "rolle"], 3, 600, "z"), "offen"),
       berichte: [], entscheidungen: [], entscheidungAufschuebe: [],
     },
     "state:material": {
@@ -81,8 +83,9 @@ export function werte(seed = 7) {
       versicherungen: fzRef(liste(["beitrag", "bis", "createdAt", "fahrzeugId", "id", "kennzeichen", "status", "von"], 34, 330, "vs")), fahrzeugAnfragen: [],
     },
     "state:fuelreq": {
-      chats: [], belege: liste(["belegBetrag", "createdAt", "id", "status", "tankstelle", "transaktionId", "revisionen"], 3, 860, "be"), konten: {},
-      anfragen: liste(["baustellen", "betragVorschlag", "createdAt", "id", "maId", "motiv", "name", "status", "startAdresse"], 5, 1000, "an"),
+      // 05.11 (train 15) : status de la liste (CHECK E8 kraftstoff_kv_eintraege_status_liste)
+      chats: [], belege: mitStatus(liste(["belegBetrag", "createdAt", "id", "status", "tankstelle", "transaktionId", "revisionen"], 3, 860, "be"), "eingereicht"), konten: {},
+      anfragen: mitStatus(liste(["baustellen", "betragVorschlag", "createdAt", "id", "maId", "motiv", "name", "status", "startAdresse"], 5, 1000, "an"), "eingereicht"),
       bewegungen: liste(["betrag", "createdAt", "grund", "id", "maId"], 2, 230, "fb"), lohnabzuege: [], belegverluste: [],
       transaktionen: liste(["anfrageId", "betrag", "gesendetAm", "id"], 3, 180, "tr"), rueckzahlungen: [], verbrauchRegeln: { pkw: 7, lkw: 12 },
     },

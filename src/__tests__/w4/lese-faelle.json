@@ -510,7 +510,7 @@
     {
      "id": "v1",
      "mitarbeiterId": "ma1",
-     "status": "offen",
+     "status": "vorgeschlagen",
      "delta": -1
     }
    ]
@@ -895,7 +895,7 @@
    "anfragen": [
     {
      "id": "fa1",
-     "status": "offen",
+     "status": "eingereicht",
      "mitarbeiterId": "ma1"
     }
    ],
@@ -1460,7 +1460,7 @@
   "a": [
    {
     "id": "k1",
-    "art": "ersatz",
+    "art": "baustelle_geloescht",
     "wer": "ma-1",
     "drole": "teamleiter",
     "grund": "krank",
@@ -1476,7 +1476,7 @@
    },
    {
     "id": "k2",
-    "art": "ersatz",
+    "art": "baustelle_geloescht",
     "wer": "ma-3",
     "offen": false,
     "begonnenAm": "2026-10-19T06:00:00Z",
@@ -1487,7 +1487,7 @@
   "b": [
    {
     "id": "k1",
-    "art": "ersatz",
+    "art": "baustelle_geloescht",
     "wer": "ma-1",
     "drole": "teamleiter",
     "grund": "krank",
