@@ -43,9 +43,9 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock }
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, istLeseAnfrage } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
+  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -362,9 +362,28 @@ export class Spieler {
   async schritteSpielen(e, g, schritte) {
     const log = [];
     const gelesen = [];
+    // LES MESURES DU GESTE (`miss … als`), citées par les pas suivants
+    // (« ${mess.nom} ») : elles vivent le temps d'UN geste.
+    const mess = {};
     for (let i = 0; i < schritte.length; i++) {
-      const s = schritte[i];
+      let s;
+      try { s = messEinsetzen(schritte[i], mess); }
+      catch (err) {
+        log.push({ i, art: schrittArt(schritte[i]), anker: null, ok: false, grund: err.message });
+        return { ok: false, ursache: "rezept", grund: `pas ${i} : ${err.message} (le pas qui la mesure a été sauté ou n'a rien lu)`, log, gelesen, mess };
+      }
       const art = schrittArt(s);
+      // LA CONDITION D'UN PAS (`wenn` / `wennNicht`, schritte.mjs) se lit
+      // AVANT lui, à blanc comme pour de bon : c'est une lecture. Un pas sauté
+      // s'écrit au journal du geste avec la raison.
+      const bed = bedingungVon(s);
+      if (bed) {
+        const da = await sichtbarDa(e.page, bed.anker, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (da !== bed.da) {
+          log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: true, uebersprungen: `${bed.da ? "wenn" : "wennNicht"} ${bed.anker} : ${da ? "présente" : "absente"}` });
+          continue;
+        }
+      }
       if (this.trocken && schreibt(s)) {
         const a = await aktionLesen(e.page, s[art] && typeof s[art] === "string" ? s[art] : null).catch(() => ({ da: false }));
         if (art !== "taste" && art !== "bestaetige" && !(a.da && a.sichtbar)) {
@@ -390,6 +409,15 @@ export class Spieler {
         else if (art === "warte") {
           const w = await lesenPruefen(e.page, { anker: s.warte, zustand: s.zustand }, { timeoutMs: this.timeoutMs });
           r = { ok: w.ok, grund: w.ok ? "" : `ancre ${s.warte} attendue en vain` };
+        } else if (art === "miss") {
+          // UNE MESURE, lecture seule : jouée aussi à blanc.
+          const soll = messSoll(s);
+          if (Number.isNaN(soll)) r = { ok: false, ursache: "rezept", grund: `soll illisible : ${JSON.stringify(s.soll)}` };
+          else {
+            const m = await messen(e.page, s.miss, { attr: s.attr || null, soll, timeoutMs: this.timeoutMs });
+            if (m.ok && s.als) mess[s.als] = m.wert;
+            r = { ok: m.ok, grund: m.ok ? `mesuré ${m.wert}${s.als ? ` → ${s.als}` : ""}` : m.grund, gemessen: m.wert };
+          }
         } else if (art === "lies") {
           const w = this.trocken
             ? await lesenPruefen(e.page, { anker: s.lies }, { timeoutMs: this.timeoutMs })
@@ -398,7 +426,7 @@ export class Spieler {
           r = { ok: w.ok, grund: w.ok ? "" : `relecture de ${s.lies} en cours de geste : ${w.gelesen ? `lu « ${w.gelesen.text} »` : "rien"}` };
         }
       } catch (err) { r = { ok: false, grund: `pas ${i} (${art}) : ${String(err.message || err).slice(0, 200)}` }; }
-      log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: !!(r && r.ok), grund: (r && r.grund) || "" });
+      log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: !!(r && r.ok), grund: (r && r.grund) || "", ...(r && r.gemessen !== undefined ? { gemessen: r.gemessen } : {}) });
       if (!r || !r.ok) {
         const anker = typeof s[art] === "string" && art !== "geh" && art !== "taste" ? s[art] : null;
         const u = r && r.ursache ? { ursache: r.ursache, grund: r.grund } : await this.ursache(e.page, { anker });
@@ -406,7 +434,7 @@ export class Spieler {
       }
       if (schreibt(s)) await schreibungenAbwarten(e.page, { timeoutMs: 90000 });
     }
-    return { ok: true, grund: "", log, gelesen };
+    return { ok: true, grund: "", log, gelesen, mess };
   }
 
   /** La boîte de question de l'app : le mot demandé, puis le bouton principal (frageBestaetigen, _rz-el-gemeinsam.mjs:784). */

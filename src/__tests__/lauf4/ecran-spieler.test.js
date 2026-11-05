@@ -24,6 +24,7 @@ import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
 import { ankommen, voletOeffnen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
+import { schritteAufloesen, pruefeSchritte } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 
 const BASIS = "http://lauf4.staging.localhost:4609";
 
@@ -572,5 +573,96 @@ describe("LAUF 4 · K9 · la porte D : un PASS exige une trace mesurée du geste
     expect(r.grund).toMatch(/recette sans geste/);
     // et la preuve ne pose AUCUNE couverture
     expect(beweisZeile(sansGeste, r).be).toEqual([]);
+  });
+});
+
+// ⑫ 05.11.2026 — rz-el-schicht JOUÉ TEL QU'IL EST ÉCRIT, sur un Kasten
+// RÉUTILISÉ. Défaut relevé en relecture : une ANCIENNE ligne du Kasten peut
+// déjà porter le même homme, le même jour, le même chantier ; la relecture
+// finale se satisfaisait d'elle, et `data-ma=""` visait la première ligne
+// vide, peut-être une ancienne. Le geste devait être lié à LA ligne ajoutée.
+describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et elle seule", () => {
+  const D = "2026-11-27", B = "VT2609-B01 Frankfurt";
+  const EINGABE = { datum: D, baustelleName: B, von: "06:00", bis: "16:00", funktion: "150 SA", maId: "m03", maName: "Camille Perrin" };
+  const FUNKTIONEN = ["", "150 SA", "100 SI"];
+
+  /** Le Kasten du chantier existe déjà : une ancienne ligne de m03 ce jour-là,
+   *  une ancienne ligne vide, et une ligne d'un autre jour (indice 2) que la
+   *  carte de ce jour ne rend pas. « + » pousse la ligne d'indice pers.length (addP). */
+  function kasten({ nameLoest = true, plusWirkt = true } = {}) {
+    const st = { offen: false, pers: 3, zeilen: [{ zeile: 0, ma: "m03", funktion: "150 SA" }, { zeile: 1, ma: "", funktion: "" }] };
+    const sz = neueSzene({ menue: ["plan"], anker: {} });
+    const zeile = (z) => {
+      const kennung = { "data-zeile": String(z.zeile), "data-ma": z.ma, "data-baustelle": B };
+      return [
+        { tag: "select", anker: "k2-funktion", attrs: kennung, value: z.funktion,
+          kinder: FUNKTIONEN.map((f) => ({ tag: "option", text: f || "— Funktion —", value: f })),
+          onWahl: (_s, i) => { z.funktion = FUNKTIONEN[i]; bau(); } },
+        { tag: "div", anker: "k2-gemeldet", attrs: kennung, kinder: [
+          { tag: "input", anker: "k2-gemeldet-feld", value: "", onFill: (_s, v) => { if (nameLoest && v === "Camille Perrin") z.ma = "m03"; bau(); } },
+        ] },
+      ];
+    };
+    function bau() {
+      sz.anker = {
+        "wochenplan.raster": [{ tag: "div", text: "Raster" }],
+        "wochenplan.zeile": [{ tag: "div", titel: B, text: B, stil: { cursor: "pointer" }, onClick: () => { st.offen = true; bau(); } }],
+        ...(st.offen ? { "k2-detail-huelle": [{ tag: "div", attrs: { id: "k2-detail" }, kinder: [
+          { anker: "kasten-titel", tag: "input", value: B },
+          { anker: "kasten.tag", attrs: { "data-datum": D }, klassen: ["on"], text: "Fr" },
+          { tag: "div", klassen: ["k2-day"], kinder: [
+            { anker: "kasten-uhrzeit", tag: "input", value: "" },
+            { anker: "kasten.mitarbeiter-plus", attrs: { "data-datum": D }, text: "+ Mitarbeiter",
+              onClick: () => { if (plusWirkt) st.zeilen.push({ zeile: st.pers++, ma: "", funktion: "" }); bau(); } },
+            ...st.zeilen.flatMap(zeile),
+          ] },
+        ] }] } : {}),
+      };
+    }
+    bau();
+    return { sz, st };
+  }
+
+  async function spielen(opts) {
+    const { sz, st } = kasten(opts);
+    const browser = new FakeBrowser({ szenen: { "p-rolle-einsatzleiter": sz } });
+    const ctx = await browser.newContext({ storageState: fakeState("p-rolle-einsatzleiter") });
+    const page = await ctx.newPage();
+    await page.goto(`${BASIS}/plan/kw48-2026`);
+    page.vmCtx.__josanInFlight = 0;               // aucune écriture en vol
+    const spieler = new Spieler({ browser, basis: BASIS, dir: "/tmp/lauf4-state-doublure", timeoutMs: 250, haltenMs: 0, log: () => {} });
+    const rezept = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "..", "scripts", "v10", "lauf4", "ecran", "rezepte", "rz-el-schicht.json"), "utf8"));
+    const schritte = schritteAufloesen(rezept.schritte, EINGABE);
+    expect(pruefeSchritte(schritte, EINGABE)).toEqual([]);
+    const r = await spieler.schritteSpielen({ page }, { eingabe: EINGABE }, schritte);
+    return { r, st, journal: browser.journal };
+  }
+
+  it("le nom ne se résout pas : ROUGE, même si une ancienne ligne porte déjà l'homme, le jour et le chantier", async () => {
+    const { r, st } = await spielen({ nameLoest: false });
+    expect(r.ok).toBe(false);
+    const rot = r.log.find((x) => x.ok === false);
+    expect(rot.art).toBe("warte");
+    expect(rot.anker).toContain('[data-zeile="3"]');
+    // la Funktion est allée à la ligne NEUVE (indice 3), pas à l'ancienne ligne vide
+    expect(st.zeilen.find((z) => z.zeile === 3).funktion).toBe("150 SA");
+    expect(st.zeilen.find((z) => z.zeile === 1)).toEqual({ zeile: 1, ma: "", funktion: "" });
+  });
+
+  it("le nom se résout : VERT, et c'est la ligne ajoutée qui porte l'homme", async () => {
+    const { r, st } = await spielen({ nameLoest: true });
+    expect(r.ok, r.grund).toBe(true);
+    expect(r.mess).toEqual({ zeilenVorher: 2, maVorher: 1, neueZeile: 3 });
+    expect(st.zeilen.find((z) => z.zeile === 3)).toEqual({ zeile: 3, ma: "m03", funktion: "150 SA" });
+    expect(st.zeilen.find((z) => z.zeile === 1)).toEqual({ zeile: 1, ma: "", funktion: "" });
+  });
+
+  it("« + » n'ajoute rien : ROUGE à la mesure, avant tout choix", async () => {
+    const { r, st } = await spielen({ plusWirkt: false });
+    expect(r.ok).toBe(false);
+    const rot = r.log.find((x) => x.ok === false);
+    expect(rot.art).toBe("miss");
+    expect(rot.grund).toMatch(/vaut 2, attendu 3/);
+    expect(st.zeilen.every((z) => z.zeile !== 1 || z.funktion === "")).toBe(true);
   });
 });

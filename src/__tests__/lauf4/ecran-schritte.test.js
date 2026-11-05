@@ -33,7 +33,7 @@ const el = (x = {}) => ({ text: "", wert: null, anzeige: null, sichtbar: true, z
 
 describe("LAUF 4 · K9 · les pas d'un geste", () => {
   it("① la forme d'un pas, et la faute nommée quand elle manque", () => {
-    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
+    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies", "miss"]);
     expect(schrittArt({ klick: "a" })).toBe("klick");
     expect(schrittArt({ inconnu: "a" })).toBe(null);
     expect(pruefeSchritte([{ geh: "plan" }, { klick: "a" }, { fuelle: "b", wert: "x" }, { waehle: "c", rang: 0 }, { taste: "Enter" }, { bestaetige: true }])).toEqual([]);
@@ -578,5 +578,81 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // les trois attributs sont là, et dans cet ordre, pour toute ancre nommée
     const ordre = ankerSelektor("x-y", {}).split(",");
     expect(ordre.map((o) => o.replace(/[="].*/, ""))).toEqual(["[data-anker", "[data-testid", "#x-y", "[data-geste"]);
+  });
+});
+
+// ⑪ 05.11.2026 — LA CONDITION D'UN PAS (`wenn` / `wennNicht`), pour
+// « ouvre le Kasten du chantier s'il existe, sinon crée-le » (rz-el-schicht).
+describe("⓫ la condition d'un pas", () => {
+  it("se lit, se résout dans eingabe, et ses fautes se nomment", async () => {
+    const { bedingungVon, BEDINGUNGEN } = await import("../../../scripts/v10/lauf4/ecran/schritte.mjs");
+    expect(BEDINGUNGEN).toEqual(["wenn", "wennNicht"]);
+    expect(bedingungVon({ klick: "a", wenn: "z" })).toEqual({ anker: "z", da: true });
+    expect(bedingungVon({ klick: "a", wennNicht: "z" })).toEqual({ anker: "z", da: false });
+    expect(bedingungVon({ klick: "a" })).toBe(null);
+    const [s] = schritteAufloesen([{ klick: "x", wenn: '[title="${eingabe.n}"]' }], { n: "B05" });
+    expect(s.wenn).toBe('[title="B05"]');
+    expect(pruefeSchritte([{ klick: "a", wenn: "b", wennNicht: "c" }])).toEqual(["pas 0 : wenn et wennNicht à la fois"]);
+    expect(pruefeSchritte([{ klick: "a", wennNicht: " " }])).toEqual(["pas 0 : wennNicht sans ancre"]);
+    expect(pruefeSchritte([{ klick: "a", wenn: "${eingabe.fehlt}" }], {})[0]).toContain("wenn cite");
+  });
+
+  it("rz-el-schicht ne pose un Kasten neuf que si la ligne du chantier manque, et ne reclique jamais un jour actif", () => {
+    const r = JSON.parse(readFileSync(join(ECRAN, "rezepte", "rz-el-schicht.json"), "utf8"));
+    expect(pruefeSchritte(r.schritte)).toEqual([]);
+    const poser = r.schritte.find((x) => x.klick === "einsatzleiter-plan-kasten-poser");
+    const oeffnen = r.schritte.find((x) => x.nav && x.wenn);
+    expect(poser.wennNicht).toBe(oeffnen.wenn);
+    expect(oeffnen.klick).toContain('[data-anker="wochenplan.zeile"]');
+    const tag = r.schritte.find((x) => typeof x.klick === "string" && x.klick.includes("kasten.tag"));
+    expect(tag.klick).toContain(":not(.on)");
+    expect(tag.wenn).toBe(tag.klick);
+  });
+});
+
+// ⑫ 05.11.2026 — LA MESURE D'UN PAS (`miss`), pour lier rz-el-schicht à la
+// ligne qu'il ajoute dans un Kasten réutilisé (relecture de 38810b96e).
+describe("⓬ la mesure d'un pas", () => {
+  it("se cite après avoir été prise, se remplace au jeu, et ses fautes se nomment", async () => {
+    const { messEinsetzen, messSoll, messPfade, SCHRITT_ARTEN } = await import("../../../scripts/v10/lauf4/ecran/schritte.mjs");
+    expect(SCHRITT_ARTEN).toContain("miss");
+    expect(schreibt({ miss: "a", als: "n" })).toBe(false);          // lecture seule : jouée à blanc
+    expect(messPfade('[data-zeile="${mess.neu}"]')).toEqual(["neu"]);
+    expect(messPfade("$mess.n")).toEqual(["n"]);
+    expect(messEinsetzen({ waehle: '[data-zeile="${mess.neu}"]', text: "x" }, { neu: 3 }).waehle).toBe('[data-zeile="3"]');
+    expect(messEinsetzen({ miss: "a", soll: "$mess.n", plus: 1 }, { n: 2 }).soll).toBe(2);
+    expect(messSoll({ miss: "a", soll: 2, plus: 1 })).toBe(3);
+    expect(messSoll({ miss: "a", als: "n" })).toBe(null);
+    expect(() => messEinsetzen({ warte: '[data-zeile="${mess.neu}"]' }, {})).toThrow(/mesure introuvable/);
+    // une mesure citée AVANT d'être prise
+    expect(pruefeSchritte([{ warte: '[x="${mess.n}"]' }, { miss: "a", als: "n" }])).toEqual(["pas 0 : warte cite ${mess.n}, qu'aucun pas miss antérieur ne mesure"]);
+    expect(pruefeSchritte([{ miss: "a", als: "n" }, { warte: '[x="${mess.n}"]' }])).toEqual([]);
+    expect(pruefeSchritte([{ miss: "a" }])).toEqual(["pas 0 : miss sans als ni soll (une mesure que personne ne lit)"]);
+    expect(pruefeSchritte([{ miss: "a", als: "a.b" }])[0]).toMatch(/als n'est pas un nom simple/);
+    expect(pruefeSchritte([{ miss: "a", als: "n", plus: 1 }])).toEqual(["pas 0 : miss, plus sans soll"]);
+    expect(pruefeSchritte([{ miss: "a", als: "n" }, { miss: "a", soll: "$mess.n", plus: 1.5 }])).toEqual(["pas 1 : miss, plus n'est pas un entier"]);
+    expect(pruefeSchritte([{ miss: " ", als: "n" }])).toEqual(["pas 0 : miss sans ancre"]);
+  });
+
+  it("rz-el-schicht vise la ligne AJOUTÉE : compte avant « + », exactement une de plus après, data-zeile la plus grande", () => {
+    const r = JSON.parse(readFileSync(join(ECRAN, "rezepte", "rz-el-schicht.json"), "utf8"));
+    expect(pruefeSchritte(r.schritte)).toEqual([]);
+    const s = r.schritte;
+    const plus = s.findIndex((x) => typeof x.klick === "string" && x.klick.includes("kasten.mitarbeiter-plus"));
+    const vor = s.slice(0, plus), nach = s.slice(plus + 1);
+    // avant « + » : le nombre de lignes de la carte, et celui des lignes de cet homme sur ce chantier
+    expect(vor.find((x) => x.als === "zeilenVorher").miss).toMatch(/\.k2-day:has\(.*\) \[data-anker="k2-funktion"\]$/);
+    expect(vor.find((x) => x.als === "maVorher").miss).toContain('[data-ma="${eingabe.maId}"][data-baustelle="${eingabe.baustelleName}"]');
+    // après : exactement une ligne de plus, puis la ligne neuve = data-zeile la plus grande
+    expect(nach[0]).toMatchObject({ soll: "$mess.zeilenVorher", plus: 1 });
+    expect(nach[1]).toMatchObject({ attr: "data-zeile", als: "neueZeile" });
+    // AUCUN pas après « + » ne vise une ligne par data-ma="" seul, ni ne relit sans la ligne neuve
+    const zielen = nach.filter((x) => x.waehle || x.fuelle || x.warte);
+    expect(zielen.map((x) => Object.keys(x)[0])).toEqual(["waehle", "fuelle", "warte"]);
+    for (const x of zielen) expect(x.waehle || x.fuelle || x.warte).toContain('[data-zeile="${mess.neueZeile}"]');
+    expect(nach.find((x) => x.warte).warte).toContain('[data-ma="${eingabe.maId}"][data-baustelle="${eingabe.baustelleName}"]');
+    // et la relecture finale exige une ligne de cet homme DE PLUS qu'avant
+    expect(s[s.length - 1]).toMatchObject({ soll: "$mess.maVorher", plus: 1 });
+    expect(s[s.length - 1].miss).toBe(vor.find((x) => x.als === "maVorher").miss);
   });
 });
