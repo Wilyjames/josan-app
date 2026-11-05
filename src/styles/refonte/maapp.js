@@ -182,6 +182,6 @@ ${C} .ma-mat-stats strong{color:var(--tinte);font-size:var(--fs-3xl);font-weight
 ${C} .ma-mat-stats span{color:var(--tx-muted);font-size:var(--fs-xs);font-weight:400}
 
 /* == 80 · Anträge : tuiles de la planche (rayon 14, plus basses). Le fond crème des tuiles .kf-entry est
-   tenu en !important par styles.js : les autres tuiles gardent le leur pour rester d'une seule famille. == */
+   est imposé (priorité forcée) par styles.js : les autres tuiles gardent le leur pour rester d'une seule famille. == */
 ${C} .antr-btns>button{min-height:88px;padding:12px 6px;gap:6px;border-radius:14px;font-size:var(--fs-sm);font-weight:600;box-shadow:none}
 `;
