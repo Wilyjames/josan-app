@@ -87,7 +87,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "13:00-19:00"
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -161,7 +163,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -235,7 +239,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "13:00-19:00"
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -309,7 +315,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-12:00"
+     "wert": {
+      "enthaelt": "06:00-12:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -383,7 +391,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "13:00-19:00"
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -457,7 +467,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "13:00-19:00"
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -513,7 +525,7 @@
     "baustelle": "B02",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "baustelleName": "VT2609-B02 Mannheim",
     "maName": "Andrei Popescu"
    },
@@ -531,7 +543,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -605,7 +619,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -679,7 +695,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -753,7 +771,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:08"
+     "wert": {
+      "enthaelt": "06:00-18:08"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -827,7 +847,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "13:00-19:00"
+     "wert": {
+      "enthaelt": "13:00-19:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -889,7 +911,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-12:00"
+     "wert": {
+      "enthaelt": "06:00-12:00"
+     }
     },
     {
      "profil": "einsatzleiter",
@@ -976,7 +1000,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -1050,7 +1076,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -1124,7 +1152,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -1198,7 +1228,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-18:00"
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
@@ -1254,7 +1286,7 @@
     "baustelle": "B06",
     "von": "06:00",
     "bis": "17:58",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "baustelleName": "VT2609-B06 Nürnberg",
     "maName": "Burak Şahin"
    },
@@ -1272,7 +1304,9 @@
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
      "anker": "wochenplan.karte",
-     "wert": "06:00-17:58"
+     "wert": {
+      "enthaelt": "06:00-17:58"
+     }
     },
     {
      "profil": "mitarbeiter",
