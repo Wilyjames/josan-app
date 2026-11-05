@@ -98,8 +98,9 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const alle = migrationsListe();
-  expect(alle.at(-1)).toBe(E8);
-  for (const f of alle.slice(0, -1)) await spielen(db, f);
+  const iE8 = alle.indexOf(E8);   // 05.11 : E8_VALIDATE (080000) suit E8 ; on s'arrête à E8, les altlasten resteraient sinon invalidables
+  expect(iE8, "E8 dans supabase/migrations").toBeGreaterThan(-1);
+  for (const f of alle.slice(0, iE8)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await eltern();
   await altlasten();
@@ -333,5 +334,15 @@ describe("⑤ écrivains réels → app_state → miroir réel", () => {
     const f = await eins(`select sqlstate, meldung from public.kv_spiegel_fehler order by id desc limit 1`);
     expect(f.sqlstate).toBe("23514");
     expect((await eins(`select count(*)::int n from public.ln_kv_anfragen where eintrag_id = 'e8-faux'`)).n).toBe(0);
+  });
+});
+
+describe("⑦ 20261105080000 — les VALIDATE posés après la mesure 0/0 (05.11, train 13)", () => {
+  it("la migration porte exactement les 13 VALIDATE du script, décommentés, et rien d'autre", () => {
+    const sql = fs.readFileSync(path.join(ROOT, "supabase/migrations", "20261105080000_audit_e8_validate.sql"), "utf8");
+    const code = sql.split("\n").filter((l) => l.trim() && !/^\s*--/.test(l));
+    const soll = validateSql().split("\n").filter((l) => /validate constraint/.test(l)).map((l) => l.replace(/^--\s*/, ""));
+    expect(code).toEqual(soll);
+    expect(code).toHaveLength(13);
   });
 });
