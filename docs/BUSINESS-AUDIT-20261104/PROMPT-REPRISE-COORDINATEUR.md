@@ -12,7 +12,7 @@ Tu reprends le rôle de coordinateur (trains, déploiements, base, synchronisati
   2. toute action commune (fusion, déploiement, migration, écriture en base, jeu d'écran sur les comptes de campagne) est annoncée et attend ton « go » ;
   3. une fenêtre sans travail le dit : tu lui en donnes ;
   4. tout sous-agent interrompu est relancé depuis sa branche et son dernier commit.
-- **Première action** : envoie ton ÉTAT aux 3 fenêtres en disant que tu reprends la coordination (nouvel identifiant de session) et demande-leur le leur.
+- **Pas de présentation** : tu as déjà tout ce qu'il faut ici (identifiants, branches, hashes, état). Les 3 fenêtres savent que la coordination passe au compte K2. Tu reprends directement le travail de la section 7 ; tes ÉTAT suivent la règle 1 (à chaque livraison, et au moins toutes les 30 min).
 
 ## 2. État au 05.11.2026 ~09:20 Berlin
 - **Prod** (josan-cockpit.de) : `index-BJvGRRP4.js` = train 12 (intégration `fbb9f8995`). Vérification : `curl -s -H 'Cache-Control: no-cache' "https://josan-cockpit.de/?v=$RANDOM" | grep -o 'index-[A-Za-z0-9_-]*\.js'`. N'utilise jamais l'app de prod elle-même : seulement ce curl.
@@ -81,12 +81,11 @@ Les fichiers de données personnelles (zips de paie, export prod, dokumente.json
 Délégation de Wilfrid : « les questions comme ça tu tranches selon ton Vorschlag » pour les petites décisions. Paie, suppressions, droits et prod restent à lui. Décisions consignées dans `docs/BUSINESS-AUDIT-20261104/DECISIONS.md` (branche `docs/business-audit-20261104`).
 
 ## 7. Ta prochaine étape
-1. ÉTAT aux 3 fenêtres et demande des leurs.
-2. Relancer les tests ciblés E8 et train 13 sur f1739fac6 : `node scripts/db-test.mjs` ; vitest sur `src/__tests__/audit-e8`, les bancs qui citent `audit_e8`, `src/modules/notation`, `src/modules/fuhrpark`, `src/modules/material`, `src/modules/lohn`, `src/__tests__/lauf4`, `gate-sweep`, les bancs manifeste. Corriger les rouges.
-3. Retirer 060000 de « ausstehend ».
-4. Poser 070000 sur staging, déployer staging, contrôle d'écran.
-5. Présenter E8 à Wilfrid (0 violation en staging et en prod) et demander « go prod » pour le train 13.
-6. Sur « go prod » : 070000 en prod, `deploy:beide`, manifeste, ÉTAT.
+1. Relancer les tests ciblés E8 et train 13 sur f1739fac6 : `node scripts/db-test.mjs` ; vitest sur `src/__tests__/audit-e8`, les bancs qui citent `audit_e8`, `src/modules/notation`, `src/modules/fuhrpark`, `src/modules/material`, `src/modules/lohn`, `src/__tests__/lauf4`, `gate-sweep`, les bancs manifeste. Corriger les rouges.
+2. Retirer 060000 de « ausstehend ».
+3. Poser 070000 sur staging, déployer staging, contrôle d'écran.
+4. Présenter E8 à Wilfrid (0 violation en staging et en prod) et demander « go prod » pour le train 13.
+5. Sur « go prod » : 070000 en prod, `deploy:beide`, manifeste, ÉTAT.
 
 ## 8. Dernier ÉTAT reçu de gate-sweep (05.11, 08:30 UTC)
 - Course 4 (28 jours) installée sur `claude/epic-hamilton-bfiuy1` (7120cc731) : banc 3004 PASS / 49 FAIL, rot 0. Copie d'écran figée sur 8773a967b (index-C0rKbYKK, identique au staging).
