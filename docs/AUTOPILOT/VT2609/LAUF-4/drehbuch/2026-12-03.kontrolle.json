@@ -20951,6 +20951,7 @@
     },
     {
      "profil": "mitarbeiter",
+     "konto": "p-vt2609-m03",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "nichtkonformitaet"
@@ -21016,7 +21017,7 @@
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
-      "ma:{maId}"
+      "ma:p-vt2609-m03"
      ]
     },
     {
