@@ -10,8 +10,8 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 374,
-    "ausgeschlossen": 225,
+    "spielbar": 436,
+    "ausgeschlossen": 163,
     "fehlerhaft": 277,
     "ursachen": {
       "aucune recette": 199,
@@ -28,9 +28,9 @@
     "MONDE": 27
   },
   "dauer": {
-    "aufbau_ms": 48,
-    "gesten_ms": 71927,
-    "gesamt_ms": 71975
+    "aufbau_ms": 42,
+    "gesten_ms": 83974,
+    "gesamt_ms": 84016
   },
   "klassen": {
     "NICHT_SPIELBAR": 117,
@@ -1065,7 +1065,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[3].wurzel : \"dok-8rke7ct\" → \"dok-enirjv2\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[3].wurzel : \"dok-2al12hg\" → \"dok-lor7rc0\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",

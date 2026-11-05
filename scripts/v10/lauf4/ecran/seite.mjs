@@ -581,7 +581,20 @@ export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000, 
     if (!k.ok) return { ...k, grund: `${anker} est un conteneur (${z.tag}) et son enfant ${z.kind} ne se clique pas : ${k.grund}` };
     return { ...k, statt: z.kind, grund: `${anker} est un conteneur (${z.tag} sans geste propre ni curseur) : cliqué son enfant ${z.kind}, dont le nom le prolonge` };
   }
-  if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
+  // 05.11.2026 — UN CLIC QUI N'ABOUTIT PAS EST UNE MESURE, PAS UNE PANNE DU
+  //  JOUEUR. Le 29.11, un `.modal-bg` resté ouvert recouvrait la loupe
+  //  (`schale-suche-oeffnen`) : le TimeoutError de Playwright remontait hors de
+  //  `voletOeffnen` et arrêtait TOUTE la journée (rc=1, 327 s). Le refus se
+  //  rend ici, avec sa cause (« recouvert par … »), et le geste est jugé.
+  try {
+    if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
+  } catch (err) {
+    const msg = String((err && err.message) || err);
+    const deckel = /<([a-z]+)[^>]*class="([^"]*)"[^>]*>[^<]*<\/[a-z]+> intercepts pointer events/.exec(msg);
+    return { ok: false, art: deckel ? "verdeckt" : "zeit",
+      grund: deckel ? `${anker} recouvert par ${deckel[1]}.${deckel[2].split(/\s+/).join(".")} (le clic n'aboutit pas en ${timeoutMs} ms)`
+        : `${anker} : le clic n'aboutit pas en ${timeoutMs} ms (${msg.split("\n")[0].slice(0, 160)})` };
+  }
   const art = doppelt ? "doppelklick" : "klick";
   // Ni balise interactive, ni curseur, ni enfant : on clique quand même,
   // parce que React attache ses gestionnaires hors du DOM et qu'un refus
