@@ -49,3 +49,10 @@ Objectif du train 18 : 0 rouge.
 - gate-sweep (train 20, base 6fe37fbd0) : 48d8f9aab ; D1 b980efb96, D3 c6471ed9d, 10 ad58343d4, 11 844b32b5d (en relecture) ; D2, 12 ; **L1** dossierRepository.js l.148 phaseSetzen lit la coquille ; **L2** App.jsx l.4347 lnOffen lit la coquille (jeton App.jsx, cette ligne seule). Écran 26.11 en rejeu, puis jour en lecture seule sur le staging du train 19.
 - serene : 1 e09 3e tour ; 6 relecture adverse du d5 de K3 + a62eb81b8 (s53, train 20 si accepté) ; 7 fusion à blanc contre 6fe37fbd0 ; 4 tutoriel au staging de K3.
 - K3 : 5b1f88aae (train 18 fusionné) → fusionner 6fe37fbd0 (train 19), chaîne, « prêt » + hash ; staging seulement au créneau.
+
+## Mise à jour 23:56 Berlin
+- PROD = trains 18+19 (index-Bu1vkcS9.js). STAGING = refonte K3 (index-DcAJKrTi.js @ 1b34eef3e), écran coord 8/8.
+- TRAIN 20 (audit/train20) : partie 1 poussée dd5eebe1e (48d8f9aab, L1, L2 ; banc 332 fichiers, seul d5 rouge, préexistant). Partie 2 en chaîne : 7d0b66ce3 (10), 588fcad9e (11a), f55f00e95 (D1), 41ec15caf (D2), 04ffee9fd (D3).
+- gate-sweep : reprise 11b (wirkungErfassen, ref gardée jusqu'au succès) et 12 (zurueckGrund, lecteur sur Antrag rouvert) ; écran en lecture seule sur le staging de K3 ; lot fiches (cas-sitzung 02.12 « Grund ist Pflicht »).
+- serene : relecture adverse du staging de K3 ; tâche 4 tutoriel (patch dans ETAT) ; s53 (nouveau hash) ; e09 3e tour ; relecture du d5 corrigé de K3.
+- K3 : d5, garde « appelée », poussée à part pour la relecture de serene ; fusionnera le train 20 (l.4347 App.jsx) avant la prod de la refonte.
