@@ -1,4 +1,5 @@
 # ÜBERGABE — construction du front (refonte) → K3
+**Précision de Wilfrid (17:30 Berlin) : « il doit continuer là où tu t'es arrêté ». Tu REPRENDS les branches ci-dessous et tu continues, tu ne repars pas de zéro.**
 2026-11-05, ~17:25 Berlin. Décision de Wilfrid : « c'est l'autre compte qui reprend désormais la construction du front-end ; il monte directement sur l'app ce qu'il a lui-même construit ».
 
 ## 1. Ce qui change
@@ -11,19 +12,27 @@
 - ⚠ Ta retouche de la planche 76 (MaPlan, rangée d'actions qui passe à la ligne, dans fdd3be59) **n'a pas été validée** : Wilfrid exige « seulement ce que j'ai validé ». Construis 76 d'après c32f2cf6, ou fais-lui valider la retouche d'abord.
 - Rien de ce que la coordination a construit n'a été validé par Wilfrid.
 
-## 3. Ce qui existe déjà (non validé, à toi de décider : reprendre ou ignorer)
-Toutes ces branches sont poussées. Aucune n'est fusionnée, ni sur staging, ni en prod.
-| branche | hash | contenu | état |
-|---|---|---|---|
-| refonte/lot1-coque | 8a8b22ce2 | point d'accroche : src/styles/refonte/{side,kopf,szene}.js vides + index.js, branché en dernier dans qualitaet.js (178 lignes tenues) | base |
-| refonte/socle-domaines | 4f687b999 | + un fichier vide par domaine (basis + 14) branché dans index.js | base |
-| refonte/lot1-kopf | a951e71b1 | en-tête (kopf.js seul) ; bancs du bâtisseur 58/58 fichiers, 984 tests | non revu |
-| refonte/lot1-side | 59a8a230f | barre latérale (side.js + App.jsx sur place) | non revu |
-| refonte/dom-basis | e6d5c5181 | Bausteine communs | non revu |
-| refonte/dom-dispo | 3b9aae03e | Disposition | non revu |
-| refonte/dom-lohn-ln | bf52e74c8 | Lohn 58-61 + LN 26-27 (8 commits de serene, vérifiés par ses relecteurs ; App.jsx 2 lignes sur place, LohnBereich 2807, LnZentrale) | revu par serene |
-Le bandeau de Ressort (szene) et les autres domaines n'ont pas été commencés ou ne sont pas commités : rien à reprendre.
-Relevé des ancres AVANT (gate-sweep) : docs/AUTOPILOT/VT2609/LAUF-4/REFONTE-RELEVE/ sur claude/epic-hamilton-bfiuy1 (hash dans GO.md dès que gate-sweep l'a poussé).
+## 3. Où reprendre — état exact à l'arrêt (toutes poussées, rien fusionné, rien sur staging ni en prod)
+Base commune : refonte/socle-domaines @ 4f687b999, posée sur refonte/lot1-coque @ 8a8b22ce2, elle-même sur 40211a70b (= prod). Elle contient le point d'accroche : src/styles/refonte/index.js branche, en dernier dans qualitaet.js (178 lignes tenues), side/kopf/szene puis basis puis un fichier par domaine.
+| branche | hash | contenu | état à l'arrêt | ce qui reste |
+|---|---|---|---|---|
+| refonte/lot1-kopf | a951e71b1 | en-tête (kopf.js) | fini ; bancs du bâtisseur 58/58 fichiers, 984 tests | revue adversariale |
+| refonte/lot1-side | 59a8a230f | barre latérale (side.js + App.jsx sur place) | fini par le bâtisseur | revue |
+| refonte/lot1-szene | 06d331fdf | bandeau de Ressort (szene.js, ModulKopf.jsx, ZentraleBand.jsx) | **EN COURS**, non revu, bancs non joués | finir, bancs, revue |
+| refonte/dom-basis | e6d5c5181 | Bausteine communs (cartes, tableaux, pastilles, boutons) | fini par le bâtisseur | revue |
+| refonte/dom-dispo | 3b9aae03e | Disposition 18-25, 82-83 | fini par le bâtisseur | revue |
+| refonte/dom-lohn-ln | bf52e74c8 | Lohn 58-61 + LN 26-27 (serene) | fini, revu par les relecteurs de serene | diff d'ancres |
+| refonte/dom-koordination | 5fbea4be8 | Koordination 05-11 | **EN COURS**, non revu | finir |
+| refonte/dom-controlling | d864e1dd5 | Controlling 12-17 | **EN COURS**, non revu | finir |
+Pas commencés : assistenz 01-04, material/kraftstoff 28-30, kommunikation 31-37, logistik (Unterkunft, Fahrgemeinschaften) 38-39, fuhrpark 40-50, personal 51-57, qm 62-69, verwaltung 70-74, maapp 75-81. serene avait commencé personal, verwaltung et qm : elle pousse ce qui est commité sur claude/serene-cray-0ys45e et je mets les hash dans GO.md.
+**Suite prévue, dans l'ordre** :
+1. Finir szene.
+2. Intégrer la coque (side + kopf + szene) sur lot1-coque.
+3. Revue adversariale de la coque, sous deux angles : régression/ancres, et fidélité à c32f2cf6.
+4. Fusionner audit/integration-20261104.
+5. Chaîne LAUF 4, puis staging, puis captures de la coque pour Wilfrid (il les attend : bureau 1440, téléphone 390, clair et sombre, à côté des planches). Prod sur son go.
+6. Ensuite, domaine par domaine, même chemin : basis, puis dispo, puis lohn-ln, puis les autres.
+Relevé des ancres AVANT (gate-sweep) : docs/AUTOPILOT/VT2609/LAUF-4/REFONTE-RELEVE/ sur claude/epic-hamilton-bfiuy1 (hash dans GO.md dès qu'il est poussé). Sert au diff d'ancres avant/après de chaque lot.
 
 ## 4. Règles qui restent en vigueur (le propriétaire : « fais attention au serveur, migration, ligne, domaine par domaine »)
 - ASPECT SEULEMENT : rien côté serveur, aucune migration, aucune écriture en base, aucun droit, aucune logique, aucun texte changé, aucune ancre retirée ou renommée (data-anker, id, classes lues par les bancs, le tutoriel, gate-sweep, la chaîne LAUF 4). On AJOUTE des classes.
