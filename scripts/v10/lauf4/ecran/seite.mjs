@@ -392,12 +392,53 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
   return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${sonde} reste absent` };
 }
 
+/**
+ * LES LIGNES DONT L'ÉTAT EST UN CODE (B1, LAUF 4). `bestaetigung.zeile`
+ * (SchichtBestaetigung.jsx:72) porte `data-status` = le code interne de la
+ * réponse ; sa pastille n'en montre que le libellé TRADUIT. Le Drehbuch écrit
+ * l'état comme il se lit (« bestätigt », « unsicher ») et nomme souvent la
+ * ligne dans le vocabulaire du lecteur (`mitarbeiter-schicht-bestaetigen`,
+ * ANKER-LECTEUR-V3-TABLE). Pour une telle ligne, un `zustand` connu se
+ * traduit en code et se compare à data-status SEUL — ni classe, ni title, ni
+ * libellé. Le nom traduit ne sert qu'à LIRE (jamais à cliquer : voir
+ * ankren-lecteur.mjs, une ancre de lecture n'est pas un bouton).
+ */
+export const STATUS_ZEILEN = Object.freeze({
+  "bestaetigung.zeile": Object.freeze({
+    namen: Object.freeze(["mitarbeiter-schicht-bestaetigen"]),
+    codes: Object.freeze({
+      offen: "offen",
+      bestaetigt: "bestaetigt", "bestätigt": "bestaetigt",
+      abgelehnt: "abgelehnt",
+      pendeln: "pendeln", unsicher: "pendeln", "noch unsicher": "pendeln",
+      geaendert: "geaendert", "geändert": "geaendert", "neu zu bestätigen": "geaendert",
+    }),
+  }),
+});
+
+/** L'ancre de ligne à état codé que nomme `anker` (elle-même ou son nom traduit), sinon null. */
+export function statusZeile(anker) {
+  const a = String(anker || "").trim();
+  for (const [zeile, d] of Object.entries(STATUS_ZEILEN)) if (a === zeile || d.namen.includes(a)) return zeile;
+  return null;
+}
+
+/** Le code de data-status qu'attend `zustand` sur cette ligne, sinon null (hors vocabulaire). */
+export function statusCode(anker, zustand) {
+  const zeile = statusZeile(anker);
+  if (!zeile || zustand === undefined || zustand === null) return null;
+  return STATUS_ZEILEN[zeile].codes[norm(zustand)] || null;
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
+  const zeile = statusZeile(leser.anker);
+  const code = zeile ? statusCode(zeile, leser.zustand) : null;
   return wiederholtPruefen(async () => {
-    const r = await ankerLesen(page, leser.anker);
+    const r = await ankerLesen(page, zeile || leser.anker);
     const vis = r.elemente.filter((e) => e.sichtbar);
-    const passend = vis.filter((e) => wertPasst(e, leser.wert) && zustandPasst(e, leser.zustand));
+    const passtZustand = code ? (e) => norm((e.zustand || {}).status) === code : (e) => zustandPasst(e, leser.zustand);
+    const passend = vis.filter((e) => wertPasst(e, leser.wert) && passtZustand(e));
     return {
       ok: passend.length > 0, sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length,
       gelesen: (passend[0] || vis[0] || r.elemente[0] || null),
