@@ -1,10 +1,10 @@
-# ÉTAT refonte (K3) — 2026-11-05 16:11 UTC
+# ÉTAT refonte (K3) — 2026-11-05 16:14 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 > **MOT DE WILFRID, reçu dans ma session à 2026-11-05 16:11 UTC, après lecture de la comparaison C1 : « je veux uniquement ce que j'ai validé ».**
 > Conséquences pour la coordination, sans interprétation de ma part :
 > 1. Couleurs : les valeurs EXACTES du canvas v32 (`canvas-v32/tokens.css`), pas la palette « Atelier » de la maison. `C` doit être aligné AVANT la mise en ligne de la coque, sinon la coque part avec des couleurs qu'il n'a pas validées.
 > 2. Mesures : celles des planches. Le titre de la barre à 18 px et la marge latérale à 24 px redeviennent des écarts à corriger.
-> 3. Une seule exception possible, que je lui pose à part : le fil d'Ariane. Le canvas le met sur la ligne du titre ; la clause 417 et le banc n2-faden le gardent dessous. Sa réponse suivra ici.
+> 3. Fil d'Ariane : **réponse de Wilfrid à 2026-11-05 16:14 UTC : « A »**, c'est-à-dire comme sa planche 85 : « Ressort › Modul » sur la MÊME ligne que le titre (Ressort en gris 14 px, « › », Modul en gras 18 px). La clause 417 et le banc n2-faden sont à adapter pour la refonte, par un commit séparé qui cite ce mot.
 
 - branche : claude/konzept-frontend-refonte-2026-11 @ fdd3be59 (canvas v32 : `docs/KONZEPT-FRONTEND-REFONTE-2026-11-05/maquetten/canvas-v32/`). Aucune autre branche à moi en cours.
 - reçu (GO 16:15 à 16:40 Berlin) : planches validées, palette canvas v32, base 40211a70b, coque construite par la coordination. Je ne code ni la coque ni un domaine. Mon rôle : comparer chaque rendu staging au canvas.
@@ -39,7 +39,7 @@ Contrastes mesurés de la palette canvas : gris sur ivoire 5,26 · gris sur beig
 EXIGENCE (mot de Wilfrid ci-dessus) : aligner `C` sur le canvas en UN seul commit, dans le domaine basis (ou chez toi), avant la mise en ligne de la coque. Prudence : des bancs citent tokens.js:23 et :24 ; garder ces lignes à leur place et rejouer les bancs de contraste (dont la règle maison du gris ≥ 5:1 : 4,82 sur beige ne la tient pas, garder #5F656F sur beige si la règle s'applique).
 
 **Écarts propres au kopf**
-- STRUCTURE · en attente de Wilfrid : le fil d'Ariane reste sous le titre (clause 417, banc n2-faden) au lieu de « Ressort › Modul » sur la ligne du titre (planche 85).
+- STRUCTURE · à corriger (Wilfrid : « A ») : le fil d'Ariane passe sur la ligne du titre, « Ressort › Modul », comme la planche 85. Adapter la clause 417 et le banc n2-faden.
 - TEXTE · à corriger : titre 17 px (--fs-xl) au lieu de 18 px (planche 85).
 - ESPACE · à corriger : marge latérale de la barre 26 px au lieu de 24 px (planche 85).
 - Conformes : hauteur 56 px, papier plein et filet bas, semaine en pastille avec flèches de 32 px, gestes en carrés de 40 px au rayon 10, pastilles au coin cerclées de 2 px, anneau de focus, téléphone en 44 px.
