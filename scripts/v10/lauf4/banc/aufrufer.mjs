@@ -3017,6 +3017,36 @@ export const AUFRUFER = {
   "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),
   "notificationsRepository.sendeAlle": async (eingabe) => avisTor(eingabe, "liste", Array.isArray),
 
+  // 05.11.2026 · LA LIVRAISON PSA ET SA REPRISE, DÉSIGNÉES COMME À L'ÉCRAN.
+  //  L'écran passe l'id de la ligne cliquée : `vw.psaBestellungLiefern(b.id)`
+  //  (VerwaltungBereich.jsx:2743) et `vw.psaLieferungStornieren({ id: b.id,
+  //  grund, akteur, drole: rolle })` (:2933). Les gestes de fiche portent
+  //  l'id, ils passent tels quels. Les gestes du Drehbuch v3 du 08.12
+  //  (« psa-liefern », « psa-lieferung-zuruecknehmen ») ne nomment que l'écran,
+  //  le montant et le mois : la ligne est celle que ces faits désignent dans
+  //  le magasin de la porte — une Bestellung « bestellt » de ce montant et de
+  //  ce mois pour livrer ; la dernière livrée pour reprendre. Aucune ligne
+  //  ne répond : `monde`, nommé, jamais une ligne au hasard.
+  "verwaltungRepository.psaBestellungLiefern": async (eingabe, ctx) => {
+    if (eingabe.id) return { args: [eingabe.id], objekt: { id: eingabe.id } };
+    const S = await ctx.tor.objekt.uebersicht();
+    const monat = eingabe.monat || String(ctx.tag || "").slice(0, 7);
+    const b = [...(S.psaBestellungen || [])].reverse().find((x) => x && x.status !== "geliefert"
+      && (eingabe.betrag == null || Math.round(+x.betrag * 100) === Math.round(+eingabe.betrag * 100))
+      && String(x.datum || "").slice(0, 7) === monat);
+    if (!b) return { monde: `aucune PSA-Bestellung non livrée de ${eingabe.betrag ?? "?"} € datée de ${monat} au magasin` };
+    return { args: [b.id], objekt: { id: b.id }, aufgeloest: `Bestellung non livrée de ${b.betrag} € du ${b.datum}` };
+  },
+  "verwaltungRepository.psaLieferungStornieren": async (eingabe, ctx) => {
+    const akteur = eingabe.akteur || (ctx.akteur && ctx.akteur.name) || null;
+    const drole = eingabe.drole || (ctx.akteur && ctx.akteur.drole) || null;
+    if (eingabe.id) return { args: [{ id: eingabe.id, grund: eingabe.grund, akteur, drole }], objekt: { id: eingabe.id } };
+    const S = await ctx.tor.objekt.uebersicht();
+    const b = (S.psaBestellungen || []).filter((x) => x && x.status === "geliefert")
+      .sort((x, y) => String(x.geliefertAm || "").localeCompare(String(y.geliefertAm || ""))).pop();
+    if (!b) return { monde: "aucune PSA-Bestellung livrée au magasin : rien à reprendre" };
+    return { args: [{ id: b.id, grund: eingabe.grund, akteur, drole }], objekt: { id: b.id }, aufgeloest: `dernière Bestellung livrée (${b.geliefertAm})` };
+  },
   "verwaltungRepository.dokumentAblaufMelden": async (eingabe, ctx) => {
     const jetzt = eingabe.now || eingabe.jetzt || (ctx.geste && ctx.geste.uhr) || null;
     const now = jetzt ? new Date(jetzt) : new Date();
@@ -3092,7 +3122,7 @@ export function beschreibungVon(v) {
 }
 
 /** La liste que la porte tient : son tableau le plus fourni, ou null. */
-async function listeDerTor(tor, feld = null) {
+async function listeDerTor(tor, feld = null, phrase = "") {
   const o = tor && tor.objekt;
   if (!o) return null;
   for (const m of LESE_METHODEN) {
@@ -3121,6 +3151,38 @@ async function listeDerTor(tor, feld = null) {
       // (`todoNachricht` → todos, `berichtGelesen` → berichte, `zielStatus` →
       // ziele), quand la porte en tient plusieurs.
       const methStamm = tor && typeof tor.methode === "string" ? (tor.methode.match(/^[a-z]+/) || [])[0] : null;
+      // 05.11.2026 — LE NOM COMPOSÉ DE LA MÉTHODE AVANT SON PREMIER MOT.
+      //  `dokumentTypPflichtUmschalten` se lisait par « dokument » : la liste
+      //  `maDokumente` (240 pièces) répondait, et la phrase « {typ:…} »
+      //  choisissait UNE PIÈCE pour un Dokumenttyp — « Dokumenttyp nicht
+      //  gefunden », fabriqué par le banc. Le nom composé (`dokumentTyp` →
+      //  `dokumentTypen`) est pris quand il nomme EXACTEMENT une liste.
+      //  Une porte qui n'agit QUE sur le Papierkorb (`…Wiederherstellen`,
+      //  `…EndgueltigLoeschen` : « nicht im Papierkorb ») se lit sur l'étagère
+      //  du Papierkorb de cette liste (`dokumentTypenPapierkorb`,
+      //  `kostenPapierkorb`), là où elle cherche elle-même. C'est la PORTE qui
+      //  décide, pas la phrase : la même entrée sert à l'aller et à son inverse
+      //  (le Rückweg de `dokumentTypLoeschen` est `dokumentTypWiederherstellen`).
+      const methStamm2 = feld === "id" && tor && typeof tor.methode === "string" ? ((tor.methode.match(/^[a-z]+[A-Z][a-z]+/) || [])[0] || "").toLowerCase() : "";
+      const korb = feld === "id" && tor && /Wiederherstellen|Endgueltig/.test(String(tor.methode || ""));
+      if (methStamm2 || korb) {
+        const arr2 = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
+        const formenVon = (st) => (st ? [st, st + "e", st + "en", st + "n", st + "s"] : []);
+        for (const st of korb ? [methStamm2, methStamm] : [methStamm2]) {
+          const genau2 = arr2.filter(([n]) => formenVon(st).some((f) => n === (korb ? f + "papierkorb" : f)));
+          if (genau2.length === 1) return genau2[0][1];
+        }
+        // Hors Papierkorb, une liste et son Papierkorb (`kostenPositionen`,
+        // `kostenPapierkorb`) répondaient TOUTES DEUX au premier mot : la
+        // lecture retombait sur la liste la plus longue de la porte (240
+        // pièces de la Personalakte pour une Kostenposition). L'étagère du
+        // Papierkorb n'est pas la liste vivante.
+        if (!korb && methStamm) {
+          const lebend = arr2.filter(([n]) => n.startsWith(methStamm) && !n.endsWith("papierkorb"));
+          const mitKorb = arr2.filter(([n]) => n.startsWith(methStamm) && n.endsWith("papierkorb"));
+          if (lebend.length === 1 && mitKorb.length) return lebend[0][1];
+        }
+      }
       const stamm = feld && feld !== "id" ? String(feld).replace(/Id$/, "").toLowerCase() : (methStamm && methStamm.length >= 3 ? methStamm : null);
       if (stamm) {
         const arr = Object.entries(r).filter(([, v]) => Array.isArray(v)).map(([n, v]) => [n.toLowerCase(), v]);
@@ -3171,6 +3233,12 @@ function hinweise(phrase) {
   const un = phrase.match(/VT2609-U\d+(?:\s+[A-ZÄÖÜ][\wäöüß.-]*)*/); if (un) h.hausName = un[0].trim();
   const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
   const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
+  // 05.11.2026 : « {typ:NOM} » et « {typ:NOM, au Papierkorb} » nomment un
+  // Dokumenttyp par son NOM (le registre des types n'a pas d'autre clef
+  // lisible) ; sans cet indice, la phrase prenait le dernier type de la liste.
+  // Même forme pour une Kostenposition, nommée par sa `bezeichnung` :
+  // « {kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb} ».
+  const ty = phrase.match(/^\s*\{(?:typ|kosten):\s*([^,}]{3,80})/i); if (ty && !h.name) h.name = ty[1].trim();
   // 05.11.2026 : le DÉBUT nommé (« von 2026-12-15 », « commençant le
   // 2026-11-01 ») départage deux contrats d'une même maison.
   const v = phrase.match(/\b(?:von|commençant le|ab|débutant le)\s+(\d{4}-\d{2}-\d{2})\b/i); if (v) h.von = v[1];
@@ -3365,6 +3433,37 @@ function satzWaehlen(liste, phrase, feld = "id", karte = null) {
   return { ...choisi.satz, _sammlung: sous.nom, _hote: (choisi.wirt && choisi.wirt.name) || null };
 }
 
+/** 05.11.2026 — « {dokument:mNN/Typ[, archivé…|, créé par l'essai]} » : la
+ *  pièce de l'homme mNN dont le type porte ce nom, dans le magasin de la
+ *  porte (`uebersicht`, verwaltung/repository.js). Une phrase qui dit la
+ *  pièce archivée (« archivé », « entfernt », « Papierkorb ») la cherche parmi
+ *  les pièces retirées (`deletedAt`), sinon parmi les vivantes ; la dernière
+ *  posée gagne. Rend `undefined` quand la phrase n'a pas cette forme ou que la
+ *  porte ne tient pas ce magasin (le résolveur ordinaire reprend), `null`
+ *  quand aucune pièce ne répond (la phrase reste ouverte, nommée). */
+async function dokumentAusPhrase(ctx, phrase) {
+  const m = String(phrase || "").match(/^\s*\{dokument:\s*(m\d\d)\s*\/\s*([^,}]+?)\s*(?:,([^}]*))?\}\s*$/i);
+  if (!m) return undefined;
+  const o = ctx && ctx.tor && ctx.tor.objekt;
+  if (!o || typeof o.uebersicht !== "function") return undefined;
+  let S = null;
+  try { S = await o.uebersicht(); } catch { return undefined; }
+  if (!S || !Array.isArray(S.maDokumente) || !Array.isArray(S.dokumentTypen)) return undefined;
+  const typName = m[2].trim().toLowerCase();
+  const typen = [...S.dokumentTypen, ...(S.dokumentTypenPapierkorb || [])].filter((t) => t && String(t.name || "").trim().toLowerCase() === typName);
+  const ids = new Set(typen.map((t) => t.id));
+  const archiviert = /archiv|entfernt|papierkorb|retir/i.test(m[3] || "");
+  const kandidaten = S.maDokumente.filter((d) => d && String(d.mitarbeiterId || "").toLowerCase() === m[1].toLowerCase()
+    && ids.has(d.typId) && (archiviert ? !!d.deletedAt : !d.deletedAt));
+  // « remise au dossier » : la pièce que le retour vient de rendre (la plus
+  // récente `wiederhergestelltAm`), pas la dernière du tableau.
+  if (!archiviert && /remis|rendu|wiederhergestellt/i.test(m[3] || "")) {
+    const rendus = kandidaten.filter((d) => d.wiederhergestelltAm).sort((x, y) => String(x.wiederhergestelltAm).localeCompare(String(y.wiederhergestelltAm)));
+    return rendus.length ? rendus[rendus.length - 1] : null;
+  }
+  return kandidaten.length ? kandidaten[kandidaten.length - 1] : null;
+}
+
 /** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
  *  Rend { eingabe, aufgeloest[], offen[] } : `offen` nomme ce qui n'a pas pu
  *  se résoudre, et c'est au geste qu'il manque, pas au monde. */
@@ -3377,10 +3476,20 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
   for (const [k, v] of Object.entries(e)) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
-    if (!gelesen || (k !== "id" && listeFeld !== k)) { liste = await listeDerTor(ctx && ctx.tor, k); gelesen = true; listeFeld = k; }
+    if (!gelesen || (k !== "id" && listeFeld !== k)) { liste = await listeDerTor(ctx && ctx.tor, k, phrase); gelesen = true; listeFeld = k; }
     // La carte des maisons ne se lit que si la phrase nomme une clef : une
     // lecture du parc par geste serait payée par tous pour servir 138 d'entre eux.
     if (!karteGelesen && /vt2609-uk-\d/i.test(phrase)) { karte = await hausKarte(); karteGelesen = true; }
+    // 05.11.2026 : une pièce de la Personalakte se nomme par son homme et
+    // son TYPE (« {dokument:m15/Aufenthaltstitel und Arbeitserlaubnis,
+    // archivé le 2026-11-26} ») ; la pièce porte `typId`, pas le nom du type.
+    const dok = await dokumentAusPhrase(ctx, phrase);
+    if (dok !== undefined) {
+      if (!dok) { offen.push({ feld: k, phrase }); continue; }
+      sortie[k] = dok.id;
+      aufgeloest.push({ feld: k, phrase, gewaehlt: dok.id, ausSammlung: "maDokumente" });
+      continue;
+    }
     const satz = liste && liste.length ? satzWaehlen(liste, phrase, k, karte) : null;
     const id = satz && (satz.id ?? satz.key ?? satz.sid);
     if (id == null) { offen.push({ feld: k, phrase }); continue; }

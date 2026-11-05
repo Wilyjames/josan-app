@@ -857,6 +857,47 @@ Object.assign(LESER, {
       };
     }, "comptes de congés");
   },
+  // 05.11.2026 — « PSA & Kleidung » : la table des Bestellungen telle que
+  // l'écran la montre (VerwaltungBereich.jsx:2902-2914 : Artikel, Menge,
+  // Lieferant, Datum, Betrag, Status) et le stock de l'article lié (la table
+  // des articles, colonne Bestand). La ligne est celle que le geste nomme
+  // (`id`) ; sans id, la liste. Ni horodatage ni clef de Kostenposition :
+  // l'écran ne les montre pas.
+  async psakleidung(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const artikel = new Map((u.psaArtikel || []).map((a) => [a.id, a]));
+    const liste = (u.psaBestellungen || []).filter((b) => b && (!z.id || b.id === z.id));
+    return zeileSuchen(liste, l.wert ?? l.zustand, (b) => {
+      const a = b.artikelId ? artikel.get(b.artikelId) : null;
+      return {
+        wert: b.status || null,
+        zustand: { code: b.status || "offen", label: b.status || "offen" },
+        felder: { id: b.id, artikel: b.artikelName || (a && a.name) || null, menge: b.menge ?? null,
+          lieferant: b.lieferant || null, datum: b.datum || null, betrag: b.betrag ?? null,
+          status: b.status || null, bestand: a ? (a.bestand ?? null) : null },
+      };
+    }, "tableau des PSA-Bestellungen");
+  },
+  // 05.11.2026 — « Kosten » : la table des Kostenpositionen et son Papierkorb
+  // (Kosten › Papierkorb). La ligne est celle que le geste nomme par sa
+  // `bezeichnung` (champ de l'entrée, ou nom de la phrase « {kosten:…} ») ;
+  // son état dit où l'écran la montre : au registre ou au Papierkorb.
+  async kosten(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const phrase = typeof z.id === "string" ? z.id.match(/^\s*\{kosten:\s*([^,}]+)/i) : null;
+    const name = String(z.bezeichnung || (phrase && phrase[1]) || "").trim();
+    const zeilen = [...(u.kostenPositionen || []).map((k) => ({ k, korb: false })),
+      ...(u.kostenPapierkorb || []).map((k) => ({ k, korb: true }))]
+      .filter(({ k }) => k && (!name || String(k.bezeichnung || "").trim() === name));
+    return zeileSuchen(zeilen, l.wert ?? l.zustand, ({ k, korb }) => ({
+      wert: k.bezeichnung || null,
+      zustand: { code: korb ? "papierkorb" : "aktiv", label: korb ? "Papierkorb" : "aktiv" },
+      felder: { bezeichnung: k.bezeichnung || null, kategorie: k.kategorie || null, betrag: k.betrag ?? null,
+        datum: k.datum || null, baustelle: k.baustelle || null, papierkorb: korb },
+    }), "registre des Kostenpositionen");
+  },
   // Les formations (Schulungen) que la Verwaltung a posées.
   async schulungen(l, ctx) {
     const z = zielVon(l, ctx);
