@@ -23,6 +23,7 @@ import { gesteSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { kontrollZiele, zelle, OHNE, FAIL, BLOCKED } from "../../../scripts/v10/lauf4/register-spalten.mjs";
 import { lesungGesten, rezeptVon, REZEPTE, LESE_TAG, LESE_FAMILIE } from "../../../scripts/v10/lauf4/lesungen.mjs";
+import { FAKTEN } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { LESE_KEY } from "./fixtures/lese-tore.js";
 
 const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
@@ -70,11 +71,19 @@ describe("LAUF 4 · lectures · ① le générateur", () => {
     expect(quelle("kettenRepository.dossierStand", [0, "ketteId"])).toMatchObject({ $aus: "kettenRepository.liste", feld: "id" });
     expect(quelle("lehrenRepository.holen", [0])).toMatchObject({ $aus: "lehrenRepository.liste", feld: "id" });
     expect(quelle("nachfassenRepository.letzterRegard", [1])).toMatchObject({ $aus: "nachfassenRepository.liste", feld: "refId" });
-    expect(quelle("dateienRepository.wiederherstellen", [0])).toMatchObject({ $aus: "dateienRepository.statusList" });
+    expect(quelle("dokumentregisterRepository.fuerWurzel", [0])).toMatchObject({ $aus: "dokumentAblage.liste", feld: "wurzel" });
   });
-  it("une porte dont le NOM dit un acte porte sa `wirkung`, et une lecture pure n'en porte pas", () => {
-    for (const p of ["todoRepository.todoSpeichern", "notificationsRepository.bestaetigen", "notificationsRepository.savePushSubscription"])
-      expect(rezeptVon(p).wirkung, p).toBeTruthy();
+  // 05.11.2026 (croisement S1 × L1) : les portes à nom d'acte que S1 jouait en
+  //  lecture (`wirkung`) sont mesurées écrivantes par la coque d'écriture (L1) :
+  //  elles se jouent par leur fiche FAKTEN, jamais par une recette de lecture.
+  it("une porte à nom d'acte mesurée écrivante n'a PAS de recette de lecture : elle se joue par sa fiche FAKTEN", () => {
+    const tore = new Map(SWEEP.tore.map((t) => [t.porte, t]));
+    for (const p of ["todoRepository.todoSpeichern", "notificationsRepository.bestaetigen", "notificationsRepository.savePushSubscription",
+      "dateienRepository.wiederherstellen", "chatRepository.direktOeffnen"]) {
+      expect(tore.get(p)?.schreibend, p).toBe(true);
+      expect(REZEPTE[p], p).toBeUndefined();
+      expect(FAKTEN[p], p).toBeTruthy();
+    }
     for (const p of ["abschlussRepository.list", "notificationsRepository.list", "abwesenheitTor.entscheiden"])
       expect(rezeptVon(p).wirkung, p).toBeFalsy();
   });

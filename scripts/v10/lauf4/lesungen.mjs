@@ -42,26 +42,14 @@ const WHO = { art: "dispo", drole: "master" };
 const erste = ($aus, feld, wo = undefined, args = undefined, pfad = undefined) =>
   ({ $aus, ...(args ? { args } : {}), ...(pfad ? { pfad } : {}), ...(wo ? { wo } : {}), ...(feld ? { feld } : {}) });
 
-/** Une recette qui VISE un acte : `wirkung` le nomme, `profil` change l'acteur
- *  quand la porte garde l'acte pour un rôle (le Master n'y est pas). */
-const wirkt = (wirkung, lesung, profil = null) => ({ wirkung, lesung, ...(profil ? { profil } : {}) });
-/** L'abonnement push de la démo vit HORS du magasin (une Map du module) : son
- *  témoin est la lecture `hatPushSubscription`, relue avant et après l'appel ;
- *  l'amont le pose, le ménage le retire (le magasin, lui, est rendu par le banc). */
+/** L'abonnement push de la démo vit HORS du magasin (une Map du module) :
+ *  la lecture `hatPushSubscription` le cherche par cet endpoint. */
 const PUSH = "https://push.lauf4.invalid/lesung";
-/** Un LN que `akzeptieren` reçoit (ablage.js:1559-1572) : papier rendu, chantier et période posés. */
-const LN_PRUEFBAR = Object.freeze({ $aus: "dokumentAblage.liste", wo: { "rueckgabe.dateiId": "*", baustelle: "*", "zeitraum.von": "*" }, feld: "id" });
-/** Une remise au dépôt, pas encore répondue : l'objet de la correction d'Annahme. */
-const UEBERGABE = Object.freeze({ $aus: "materialRepository.uebersicht", pfad: "bewegungen", wo: { typ: "ausgabe", uebergabeArt: "depot", annahme: null }, feld: "id" });
 /** Les Schichten du chat ne se lisent par AUCUNE porte : l'écran les dérive
  *  de `data` (chat/logic.js `maBaustellen`, ids `s_<semaine>_b<bloc>_t<jour>`).
  *  Un id inventé ferait passer l'identité du backend KV (chat/repository.js:596)
  *  pour une lecture mesurée : la recette le dit, et la lecture est MONDE. */
 const CHAT_SCHICHT = Object.freeze({ $monde: "aucune porte de lecture ne liste les Schichten du chat (l'écran les dérive de data par chat/logic.js maBaustellen) : pas d'id de Schicht au monde, on n'en invente pas" });
-const PUSH_ZEUGE = Object.freeze({ zeugen: [{ $aus: "notificationsRepository.hatPushSubscription", args: [PUSH] }] });
-const PUSH_ABO = Object.freeze({ tor: "notificationsRepository.savePushSubscription", lesung: [{ endpoint: PUSH, keys: {} }, "LAUF 4"] });
-const PUSH_WEG = Object.freeze({ tor: "notificationsRepository.deletePushSubscription", lesung: [PUSH] });
-
 /**
  * Les arguments de chaque porte de lecture, position par position. Une porte
  * absente se joue SANS argument. Chaque recette dit ce que l'écran passe ;
@@ -80,7 +68,6 @@ export const REZEPTE = Object.freeze({
   "bestaetigungRepository.list": ["{{tag}}"],
   "rueckRepository.uebersicht": ["{{tag}}"],
   "chatRepository.bilanz": [erste("chatRepository.meineAbteilungsFaeden", "id", undefined, [{ name: "{{akteur.name}}" }]), "{{akteur.name}}"],
-  "chatRepository.direktOeffnen": [{ schichtId: CHAT_SCHICHT, michName: "{{akteur.name}}", partnerName: "{{ma:m03.name}}" }],
   "chatRepository.meineAbteilungsFaeden": [{ name: "{{akteur.name}}" }],
   "chatRepository.nachrichten": [erste("chatRepository.meineAbteilungsFaeden", "id", undefined, [{ name: "{{akteur.name}}" }])],
   "chatRepository.schichtKonvId": [{ id: CHAT_SCHICHT }],
@@ -122,45 +109,16 @@ export const REZEPTE = Object.freeze({
   "funktionenRepository.fiche": ["{{ma:m03.id}}"],
 
   // ---- LES PORTES À NOM D'ÉCRITURE ----
-  //  Le registre les range « L », leur nom dit un acte. Leur recette vise CET
-  //  acte (`wirkung`) : si elle écrit, « L » est faux et la ligne est rouge ;
-  //  si elle n'écrit rien, rien n'est prouvé (BLOCKED nommé, jamais un
-  //  « ohne Objekt »).
-  "sonstigeAntraegeRepository.mitarbeiterEntfernt": wirkt("retire les demandes d'un Mitarbeiter parti", [erste("sonstigeAntraegeRepository.uebersicht", "mitarbeiterId", { status: "beantragt" }, undefined, "antraege"), "{{akteur.name}}"]),
-  "sonstigeAntraegeRepository.schichtenAbgleichen": wirkt("aligne les demandes sur les Schichten du plan", [{ akteur: "{{akteur.name}}" }]),
-  "sonstigeAntraegeRepository.schichtStorniert": wirkt("fait tomber les demandes d'une Schicht annulée", [{ tag: "{{tag}}", schichtRef: erste("sonstigeAntraegeRepository.uebersicht", "schichtRef", { schichtRef: "*" }, undefined, "antraege") }]),
-  "dateienRepository.wiederherstellen": wirkt("rend un fichier archivé", [erste("dateienRepository.statusList", "_key", { status: "archiviert" }), "{{akteur.name}}", "master"]),
-  "datencenterRepository.bearbStatusSetzen": wirkt("pose le statut de traitement d'un document", [erste("datencenterRepository.bearbStatusList", "_key"), "erledigt", "{{akteur.name}}", "master", "LAUF 4 · mesure de la lecture"]),
-  "datencenterRepository.dokumentSetzen": wirkt("change la fiche d'un document du Datencenter", [erste("dokumentAblage.liste", "id"), { kategorie: "sonstiges" }, "{{akteur.name}}", "master"]),
-  "fahrgemeinschaftenRepository.fahrerWechseln": wirkt("change le conducteur d'une Fahrgemeinschaft", [erste("fahrgemeinschaftenRepository.liste", "id", { "mitfahrer.1.maId": "*" }), { fahrerId: erste("fahrgemeinschaftenRepository.liste", "mitfahrer.0.maId", { "mitfahrer.1.maId": "*" }), fahrerName: erste("fahrgemeinschaftenRepository.liste", "mitfahrer.0.name", { "mitfahrer.1.maId": "*" }) }, "LAUF 4 · mesure de la lecture", "{{akteur.name}}"]),
-  // Aucune Fassung n'est acceptée au monde du 02.12 : l'amont l'accepte
-  //  (`akzeptieren`, la porte que l'écran appelle avant), puis on mesure le retrait.
-  "dokumentAblage.akzeptanzZuruecknehmen": { ...wirkt("retire l'acceptation d'un document", [LN_PRUEFBAR, { von: "{{akteur.name}}", grund: "LAUF 4 · mesure de la lecture" }]),
-    vorlauf: [{ tor: "dokumentAblage.akzeptieren", lesung: [LN_PRUEFBAR, { von: "{{akteur.name}}", grund: "LAUF 4 · amont de la mesure" }] }] },
-  "lohnSammelRepository.sammelZuruecknehmen": wirkt("retire une validation de paie groupée", [{ monat: "{{monat}}", kandidaten: [], grund: "LAUF 4 · mesure de la lecture", akteur: "{{akteur.name}}", drole: "master" }]),
-  // Aucune Übergabe n'est encore répondue au 02.12 : l'amont la confirme
-  //  (`uebergabeBestaetigen`, le geste du salarié), puis on mesure la correction.
-  "materialRepository.annahmeKorrigieren": { ...wirkt("corrige une réception de matériel", [UEBERGABE, { annahme: "teilweise", mengeErhalten: 1, grund: "LAUF 4 · mesure de la lecture" }, "{{akteur.name}}", { rolle: "material" }], "material"),
-    vorlauf: [{ tor: "materialRepository.uebergabeBestaetigen", lesung: [UEBERGABE, "{{akteur.name}}", { annahme: "voll" }] }] },
-  "notificationsRepository.ablehnen": wirkt("refuse un avis", [WHO, erste("notificationsRepository.list", "id", undefined, [WHO]), "LAUF 4 · mesure de la lecture"]),
-  "notificationsRepository.bestaetigen": wirkt("confirme un avis", [WHO, erste("notificationsRepository.list", "id", undefined, [WHO])]),
-  "notificationsRepository.deletePushSubscription": { ...wirkt("retire un abonnement push", [PUSH]), ...PUSH_ZEUGE, vorlauf: [PUSH_ABO] },
-  "notificationsRepository.markGelesen": wirkt("marque un avis lu", [WHO, erste("notificationsRepository.list", "id", { gelesen_am: null }, [WHO])]),
-  "notificationsRepository.markUngelesen": wirkt("marque un avis non lu", [WHO, erste("notificationsRepository.list", "id", { gelesen_am: "*" }, [WHO]), { grund: "LAUF 4 · mesure de la lecture" }]),
-  "notificationsRepository.mitarbeiterEntfernt": wirkt("retire les avis d'un Mitarbeiter parti", ["{{ma:m03.id}}"]),
-  "notificationsRepository.pushGeraetAbgleichen": { ...wirkt("aligne l'appareil push (avec le consentement, comme l'écran l'appelle)", [{ endpoint: PUSH, keys: {} }, "LAUF 4", { einwilligung: true }]), ...PUSH_ZEUGE, nachher: [PUSH_WEG] },
-  "notificationsRepository.pushProbeAnfordern": { ...wirkt("demande un push d'essai au serveur", [PUSH, "LAUF 4", "mesure de la lecture"]), ...PUSH_ZEUGE, vorlauf: [PUSH_ABO], nachher: [PUSH_WEG] },
-  // Aucun avis n'est quittancé au 02.12 : l'amont le quittance (`bestaetigen`).
-  "notificationsRepository.quittungZuruecknehmen": { ...wirkt("retire une quittance d'avis", [WHO, erste("notificationsRepository.list", "id", undefined, [WHO]), { grund: "LAUF 4 · mesure de la lecture" }]),
-    vorlauf: [{ tor: "notificationsRepository.bestaetigen", lesung: [WHO, erste("notificationsRepository.list", "id", undefined, [WHO])] }] },
-  "notificationsRepository.raeumeAuf": wirkt("retire les avis d'un préfixe qui ne sont plus voulus", [{ praefix: "fz-zuordnung:", typen: [], sollIds: [] }]),
-  "notificationsRepository.savePushSubscription": { ...wirkt("enregistre un abonnement push", [{ endpoint: PUSH, keys: {} }, "LAUF 4"]), ...PUSH_ZEUGE, nachher: [PUSH_WEG] },
-  "todoRepository.todoLoeschen": wirkt("supprime une tâche", [erste("todoRepository.uebersicht", "id", undefined, undefined, "todos"), "LAUF 4 · mesure de la lecture"]),
-  "todoRepository.todoNachricht": wirkt("écrit un message sur une tâche", [{ id: erste("todoRepository.uebersicht", "id", undefined, undefined, "todos"), text: "LAUF 4 · mesure de la lecture", wer: "{{akteur.name}}", rolle: "master" }]),
-  "todoRepository.todoOrganisation": wirkt("propose l'organisation d'une tâche", [{ id: erste("todoRepository.uebersicht", "id", { status: "!erledigt" }, undefined, "todos"), organisationDeadline: "{{tag}}", wer: "{{akteur.name}}", rolle: "master" }]),
-  "todoRepository.todoSpeichern": wirkt("enregistre une tâche", [{ titel: "LAUF 4 · mesure de la lecture", besitzerRolle: "lohn", akteur: "{{akteur.name}}", wer: "{{akteur.name}}", rolle: "master" }]),
-  "todoRepository.todoStatus": wirkt("change le statut d'une tâche", [{ id: erste("todoRepository.uebersicht", "id", { status: "!in_arbeit" }, undefined, "todos"), status: "in_arbeit", wer: "{{akteur.name}}", rolle: "master" }]),
-  "todoRepository.vorschlagUebernehmen": wirkt("reprend une proposition en tâche", [{ titel: "LAUF 4 · mesure de la lecture", besitzerRolle: "lohn", akteur: "{{akteur.name}}", wer: "{{akteur.name}}", rolle: "master" }]),
+  //  05.11.2026 (croisement S1 × L1) : les vingt-six portes que le registre
+  //  rangeait « L » sous un nom d'acte (sonstigeAntraege*, dateien.wiederherstellen,
+  //  datencenter.*Setzen, fahrerWechseln, akzeptanzZuruecknehmen,
+  //  annahmeKorrigieren, notifications.*, todo.*) et chatRepository.direktOeffnen
+  //  sont MESURÉES écrivantes par la coque d'écriture du Gate Sweep (lot L1) et
+  //  portent leur fiche FAKTEN (kontrollen.mjs) : une porte écrivante se joue par
+  //  sa fiche, pas par une recette de lecture. Le registre ne les range plus « L »,
+  //  elles n'ont donc plus de geste `lesung`. Le juge des noms d'écriture
+  //  (`wirkung`, `vorlauf`, `nachher`, `zeugen`) reste en place pour une porte
+  //  « L » neuve qui porterait un nom d'acte.
 });
 
 /** La recette d'une porte : { lesung, wirkung?, profil? } ; sans recette, aucun argument. */
