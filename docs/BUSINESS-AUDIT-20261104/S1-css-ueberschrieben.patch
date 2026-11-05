@@ -1,0 +1,523 @@
+From e92492c7169ad90516c1b1021406db1a266adf18 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 5 Nov 2026 13:52:08 +0100
+Subject: [PATCH] =?UTF-8?q?perf(css)=20:=20le=20build=20retire=20les=20d?=
+ =?UTF-8?q?=C3=A9clarations=20=C3=A9cras=C3=A9es=20plus=20loin=20(m=C3=AAm?=
+ =?UTF-8?q?e=20s=C3=A9lecteur,=20m=C3=AAme=20contexte)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Levier S1. Le plugin josan-css-kommentare (build seulement, src/styles.js et
+src/styles/*.js) applique, après commentaires et blancs, scripts/lib/
+css-ueberschrieben.mjs : dans chaque template literal, une déclaration
+redéfinie PLUS LOIN pour le même texte de sélecteur, la même pile
+@media/@supports/@container/@layer nommée et un !important égal ou plus fort
+est retirée. Sûr par construction : même nom de propriété exact (ni
+--custom, ni préfixée), valeur gagnante faite uniquement de mots CSS2/CSS3
+d'une liste fixe (pas de -webkit-, dvh, clamp/min/max, color-mix, env…),
+${…} non-jeton = contexte inconnu, début de template et } sous la base =
+contexte inconnu, @keyframes/@font-face/imbriqué/@layer anonyme exclus.
+Les sources gardent leurs lignes.
+
+Mesuré : 1 063 déclarations, feuille 1 135 357 → 1 112 233 caractères
+(−23 124 ; gzip −2 658 o). Temps d'analyse Chromium ×4 : inchangé au bruit
+près (médianes 183,5 / 183,3 ms).
+Rendu identique : CSSOM (chaque longhand modifiée écrasée plus loin) et
+getComputedStyle complet sur un DOM généré pour les 468 règles touchées,
+clair/sombre × 390/1280 + reduced-motion : 0 différence ; contre-épreuve
+positive. Banc : src/__tests__/perf-0511/css-ueberschrieben-build.test.js
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg
+---
+ scripts/lib/css-kommentare.mjs                |   4 +-
+ scripts/lib/css-ueberschrieben.mjs            | 158 ++++++++++
+ .../css-ueberschrieben-build.test.js          | 288 ++++++++++++++++++
+ 3 files changed, 449 insertions(+), 1 deletion(-)
+ create mode 100644 scripts/lib/css-ueberschrieben.mjs
+ create mode 100644 src/__tests__/perf-0511/css-ueberschrieben-build.test.js
+
+diff --git a/scripts/lib/css-kommentare.mjs b/scripts/lib/css-kommentare.mjs
+index 0efc91a13..e856a3d6a 100644
+--- a/scripts/lib/css-kommentare.mjs
++++ b/scripts/lib/css-kommentare.mjs
+@@ -11,6 +11,7 @@
+ //  Banc : src/__tests__/r355-css-kommentare-build.test.js
+ // ============================================================
+ import { parseAst } from "vite";
++import { cssUeberschriebeneEntfernen } from "./css-ueberschrieben.mjs";
+ 
+ const KOMMENTAR = /\/\*[\s\S]*?\*\//g;
+ 
+@@ -98,7 +99,8 @@ export function cssKommentarePlugin() {
+       if (!/\/src\/styles(\.js|\/[^/]+\.js)$/.test(id.split("?")[0].split("\\").join("/"))) return null;
+       const k = cssKommentareEntfernen(code);
+       const l = cssLeerraumKuerzen(k.code);
+-      return k.entfernt + l.entfernt ? { code: l.code, map: null } : null;
++      const u = cssUeberschriebeneEntfernen(l.code);   // PERF 05.11 · S1 : überschriebene Deklarationen
++      return k.entfernt + l.entfernt + u.entfernt ? { code: u.code, map: null } : null;
+     },
+   };
+ }
+diff --git a/scripts/lib/css-ueberschrieben.mjs b/scripts/lib/css-ueberschrieben.mjs
+new file mode 100644
+index 000000000..cf206331c
+--- /dev/null
++++ b/scripts/lib/css-ueberschrieben.mjs
+@@ -0,0 +1,158 @@
++// ============================================================
++//  PERF 05.11 · S1 — ÜBERSCHRIEBENE DEKLARATIONEN BLEIBEN IM DEPOT.
++//  Eine Deklaration, die WEITER HINTEN für denselben Selektor-Text, in
++//  derselben Kontext-Kette (@media/@supports/@container/@layer) und mit
++//  gleichem oder stärkerem !important erneut gesetzt wird, gewinnt nie :
++//  die spätere hat dieselbe Spezifität, dieselbe Herkunft, dieselbe Ebene
++//  und kommt später. Der BUILD streicht die frühere ; src/ bleibt.
++//  Sicher durch Konstruktion :
++//   · je Template-Literal (ein zusammenhängendes Stück der Endfeuille) ;
++//     ${…} werden Platzhalter : ein Selektor, ein Kontext, eine Eigenschaft
++//     oder ein Gewinner-Wert mit ${…} zählt nicht ; ein Verlierer darf einen
++//     Jeton ${C.x} / ${FONT_MONO} im WERT tragen (er fällt mit ihm weg) ;
++//     jedes andere ${…} (oder eines außerhalb eines Werts) macht alles
++//     Offene fremd ;
++//   · der Anfang eines Templates ist unbekannt (Ebene „Basis") : eine Regel
++//     zählt nur, wenn vor ihrem Selektor im SELBEN Template { } oder ; steht ;
++//     ein } unter die Basis hinab beginnt eine neue, fremde Basis ;
++//   · gleicher Eigenschaftsname, exakt (keine Kurz-/Langform) ; keine
++//     Präfix-Eigenschaft, keine Custom Property --x ;
++//   · der Gewinner-Wert besteht NUR aus Wörtern einer festen, alten Liste
++//     (CSS2/CSS3, von allen Zielbrowsern verstanden) : Zahlen mit alten
++//     Einheiten, #hex, rgb()/rgba()/hsl()/hsla()/var()/calc()/url()… —
++//     kein -webkit-/-moz-, dvh/svh/lvh, clamp/min/max, color-mix, env… ;
++//   · ein !important-Verlierer fällt nur vor einem !important-Gewinner ;
++//   · nur in @media/@supports/@container/@layer <Name> ; nie in @keyframes,
++//     @font-face, … ; nie in verschachtelten Regeln ; ein Template mit
++//     Backslash oder offenem String bleibt, wie es ist.
++//  Banc : src/__tests__/perf-0511/css-ueberschrieben-build.test.js
++// ============================================================
++import { parseAst } from "vite";
++
++const PH = "\u0000";      // ein Jeton ${C.x} / ${FONT_MONO}
++const UNREIN = "\u0003";  // jedes andere ${…}
++const KONTEXT = /^@(media|supports|container)[\s(]|^@layer [\w.-]+$/i;   // @layer nur benannt : zwei anonyme sind zwei Ebenen
++
++/** Zerlegt CSS-Text (mit Platzhaltern) in Deklarationen. → Liste oder null (offener String). */
++export function cssDeklarationen(S) {
++  const decls = []; const stack = []; let basis = 0; let seg = 0; let i = 0;
++  const str = (e, q) => { e++; while (e < S.length && S[e] !== q) { if (S[e] === "\n") return S.length; e += S[e] === "\\" ? 2 : 1; } return e; };
++  while (i < S.length) {
++    const c = S[i];
++    if (c === '"' || c === "'") { i = str(i, c); if (i >= S.length) return null; i++; continue; }
++    if (c === "/" && S[i + 1] === "*") { const e = S.indexOf("*/", i + 2); if (e < 0) return null; i = e + 2; continue; }
++    if (c === "(") {
++      let d = 1, e = i + 1;
++      while (e < S.length && d) { const x = S[e]; if (x === '"' || x === "'") { e = str(e, x); if (e >= S.length) return null; e++; continue; } if (x === "(") d++; else if (x === ")") d--; e++; }
++      if (d) return null; i = e; continue;
++    }
++    if (c === "{" || c === "}" || c === ";") {
++      const txt = S.slice(seg, i);
++      // ein ${…} ausserhalb eines Werts (oder ein unreines) kann Struktur einschieben : alles Offene wird fremd
++      const k0 = txt.indexOf(":"); const ph = txt.search(/[\u0000\u0003]/);
++      if (ph >= 0 && (c === "{" || txt.includes(UNREIN) || k0 < 0 || ph < k0 || stack[stack.length - 1]?.kind !== "rule")) { for (const f of stack) f.kind = "x"; basis++; }
++      const top = stack[stack.length - 1];
++      const fremd = seg === 0;   // nichts Strukturelles davor im selben Template
++      if (c === "{") {
++        const pre = txt.trim().replace(/\s+/g, " ");
++        if (top && top.kind !== "at") stack.push({ kind: "x" });               // verschachtelt / in @keyframes … : nie
++        else if (fremd || ph >= 0 || !pre) stack.push({ kind: "x" });
++        else if (pre[0] === "@") stack.push({ kind: KONTEXT.test(pre) ? "at" : "x", key: pre });
++        else stack.push({ kind: "rule", sel: pre });
++      } else {
++        if (top && top.kind === "rule" && txt.trim()) {
++          const k = txt.indexOf(":");
++          const prop = k > 0 ? txt.slice(0, k).trim() : "";
++          let val = k > 0 ? txt.slice(k + 1).trim() : ""; let imp = false;
++          const m = /!\s*important$/i.exec(val); if (m) { imp = true; val = val.slice(0, m.index).trim(); }
++          const sauber = stack.every((f) => f.kind !== "x") && /^[a-z][a-z-]*$/.test(prop);
++          decls.push({ start: seg, end: c === ";" ? i + 1 : i, prop, val, imp,
++            key: sauber ? basis + "\u0001" + stack.filter((f) => f.kind === "at").map((f) => f.key).join("\u0001") + "\u0002" + top.sel + "\u0002" + prop : null });
++        }
++        if (c === "}") { if (stack.length) stack.pop(); else basis++; }
++      }
++      seg = i + 1;
++    }
++    i++;
++  }
++  return decls;
++}
++
++// Die Wörter, aus denen ein Gewinner-Wert bestehen darf : alle seit CSS2/CSS3 überall verstanden.
++const WOERTER = new Set(`none auto inherit initial unset normal bold bolder lighter italic oblique block inline inline-block flex inline-flex grid inline-grid
++table table-cell table-row list-item contents flow-root hidden visible scroll absolute relative fixed static sticky center left right top bottom middle baseline
++start end auto-fit auto-fill span line-through flex-start flex-end space-between space-around space-evenly stretch nowrap wrap wrap-reverse pre pre-wrap pre-line break-word break-all keep-all
++column row column-reverse row-reverse dense ellipsis uppercase lowercase capitalize underline transparent currentcolor solid dashed dotted double groove
++inset outset pointer default text move grab grabbing not-allowed help wait crosshair progress cover contain repeat no-repeat repeat-x repeat-y border-box
++padding-box content-box ease ease-in ease-out ease-in-out linear infinite alternate forwards backwards both running paused all opacity transform
++color background background-color border-color box-shadow width height max-height max-width min-height min-width left right top bottom margin padding
++filter visibility fill stroke tabular-nums lining-nums small-caps antialiased optimizelegibility collapse separate outside disc decimal square circle
++ltr rtl manipulation pan-x pan-y touch smooth thin thick medium larger smaller x-small small large x-large xx-large serif sans-serif monospace system-ui
++multiply screen overlay luminosity first last x y mandatory proximity vertical horizontal both always avoid
++white black red green blue gray grey silver orange yellow purple navy teal maroon olive lime aqua fuchsia`.split(/\s+/));
++const EINHEIT = /^-?(\d+\.?\d*|\.\d+)(px|em|rem|%|vh|vw|vmin|vmax|s|ms|deg|turn|fr|ch|ex|pt)?$/;
++const FUNKTION = new Set(["rgb", "rgba", "hsl", "hsla", "var", "calc", "url", "translate", "translatex", "translatey", "translate3d", "scale", "scalex", "scaley", "rotate", "repeat", "minmax", "linear-gradient", "radial-gradient", "cubic-bezier", "blur", "brightness", "grayscale", "saturate", "drop-shadow", "rect", "attr", "steps"]);
++
++/** Versteht jeder Zielbrowser diesen Wert ? Nur feste, alte Wörter ; sonst nein. */
++export function wertSicher(val) {
++  if (!val || /[\u0000\u0003]/.test(val) || /\\|!|\/\*/.test(val)) return false;
++  let rest = val.replace(/url\((?:"[^"]*"|'[^']*'|[^"')]*)\)/gi, " ");      // url(…) als Ganzes
++  if (/["']/.test(rest)) {                                                    // Schriftnamen in Anführungszeichen : ja, sonst nein
++    rest = rest.replace(/"[^"\\]*"|'[^'\\]*'/g, " ");
++    if (/["']/.test(rest)) return false;
++  }
++  for (const f of rest.matchAll(/([a-zA-Z-]+)\(/g)) if (!FUNKTION.has(f[1].toLowerCase())) return false;
++  rest = rest.replace(/var\(\s*--[a-zA-Z0-9_-]+/g, " ");
++  for (const w of rest.split(/[\s,()/*+]+/)) {
++    if (!w) continue;
++    if (EINHEIT.test(w) || /^#[0-9a-fA-F]{3,8}$/.test(w)) continue;
++    if (/^[a-zA-Z-]+$/.test(w) && FUNKTION.has(w.toLowerCase())) continue;
++    if (WOERTER.has(w.toLowerCase())) continue;
++    if (/^-$/.test(w)) continue;
++    return false;
++  }
++  return true;
++}
++
++function vorlagen(knoten, aus) {
++  if (!knoten || typeof knoten !== "object") return aus;
++  if (Array.isArray(knoten)) { for (const k of knoten) vorlagen(k, aus); return aus; }
++  if (knoten.type === "TemplateLiteral") aus.push(knoten);
++  for (const [k, v] of Object.entries(knoten)) if (k !== "parent" && v && typeof v === "object") vorlagen(v, aus);
++  return aus;
++}
++// „Rein" heißt : ein Farb-/Schrift-Jeton aus tokens.js (C.x, FONT_STACK, FONT_MONO), in DIESER Datei von dort importiert —
++// Werte ohne { } ; (Banc). Alles andere (${S}, ${GOLD(14)}, ${X_CSS} …) kann Struktur tragen.
++function jetons(ast) {
++  const n = new Set();
++  for (const s of ast.body) if (s.type === "ImportDeclaration" && /(^|\/)tokens\.js$/.test(s.source.value)) for (const sp of s.specifiers) if (sp.type === "ImportSpecifier" && ["C", "FONT_STACK", "FONT_MONO"].includes(sp.imported.name) && sp.local.name === sp.imported.name) n.add(sp.local.name);
++  return (e) => (e.type === "Identifier" && e.name !== "C" && n.has(e.name)) || (e.type === "MemberExpression" && !e.computed && e.object.type === "Identifier" && e.object.name === "C" && n.has("C") && e.property.type === "Identifier");
++}
++
++/** → { code, entfernt, anzahl } : überschriebene Deklarationen aller Template-Literale gestrichen.
++ *  `info` (Banc) : { weg: [], abgelehnt: [] } sammelt die gestrichenen und die als Gewinner abgelehnten. */
++export function cssUeberschriebeneEntfernen(code, info = null) {
++  const schnitte = []; let anzahl = 0;
++  const ast = parseAst(code); const rein = jetons(ast);
++  for (const t of vorlagen(ast, [])) {
++    const q = t.quasis; const roh = q.map((e) => code.slice(e.start, e.end));
++    if (roh.some((r) => /[\\\u0000\u0003]/.test(r))) continue;
++    let S = roh[0]; for (let n = 1; n < roh.length; n++) S += (rein(t.expressions[n - 1]) ? PH : UNREIN) + roh[n];
++    const decls = cssDeklarationen(S); if (!decls) continue;
++    const basis = []; let b = 0; for (const r of roh) { basis.push(b); b += r.length + 1; }
++    const ort = (p) => { let k = 0; while (k + 1 < basis.length && basis[k + 1] <= p) k++; return { k, pos: q[k].start + (p - basis[k]) }; };
++    const alle = new Set(), wichtig = new Set();
++    for (let n = decls.length - 1; n >= 0; n--) {
++      const d = decls[n]; if (!d.key) continue;
++      if (d.imp ? wichtig.has(d.key) : alle.has(d.key)) {
++        const a = ort(d.start), e = ort(d.end);
++        schnitte.push([a.pos, e.pos]); anzahl++; info?.weg?.push(d); continue;   // im Wert höchstens Jetons (sonst kein key)
++      }
++      if (wertSicher(d.val)) { alle.add(d.key); if (d.imp) wichtig.add(d.key); } else info?.abgelehnt?.push(d);
++    }
++  }
++  schnitte.sort((x, y) => y[0] - x[0]);
++  let aus = code; let entfernt = 0;
++  for (const [s, e] of schnitte) { aus = aus.slice(0, s) + aus.slice(e); entfernt += e - s; }
++  return { code: aus, entfernt, anzahl };
++}
+diff --git a/src/__tests__/perf-0511/css-ueberschrieben-build.test.js b/src/__tests__/perf-0511/css-ueberschrieben-build.test.js
+new file mode 100644
+index 000000000..60ef99de6
+--- /dev/null
++++ b/src/__tests__/perf-0511/css-ueberschrieben-build.test.js
+@@ -0,0 +1,288 @@
++// ============================================================
++//  PERF 05.11 · S1 — ÜBERSCHRIEBENE CSS-DEKLARATIONEN, IM BUILD GESTRICHEN.
++//  Die Feuille der App (src/styles.js + src/styles/*.js) trägt gut tausend
++//  Deklarationen, die weiter hinten für DENSELBEN Selektor-Text, im SELBEN
++//  Kontext, mit gleichem oder stärkerem !important neu gesetzt werden : sie
++//  gewinnen nie. scripts/lib/css-ueberschrieben.mjs streicht sie im Build
++//  (Plugin josan-css-kommentare, nach Kommentaren und Leerraum) ; src/ bleibt.
++//   (a) die echte Feuille : > 500 gestrichen, > 20 000 Zeichen kürzer ;
++//   (b) Einzelfälle : was bleibt (Rückfall dvh/-webkit-/clamp, !important vor
++//       normal, anderes @media, anderer Selektor, ${…}, anonyme @layer,
++//       @keyframes, Template-Anfang) und was fällt ;
++//   (c) das Plugin streicht wirklich ; die Jetons (${C.x}) tragen keine Struktur ;
++//   (d) Chromium : (1) CSSOM — jede geänderte Langform einer Regel ist von
++//       einer späteren Regel mit gleichem Selektor und Kontext überschrieben ;
++//       (2) getComputedStyle (alle Eigenschaften, auch ::before/::after) auf
++//       einem DOM, das für JEDE berührte Regel ein passendes Element baut —
++//       hell/dunkel × 390/1280 (+ reduced-motion) : null Unterschiede ;
++//       (3) Gegenprobe : fehlt ein Gewinner, sieht der Vergleich es.
++//  Gemessen 05.11.2026 : 1 063 Deklarationen, Feuille 1 135 357 → 1 112 233
++//  Zeichen (−23 124 ; gzip −2 658 o).
++// ============================================================
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import os from "node:os";
++import process from "node:process";
++import { pathToFileURL } from "node:url";
++import { cssKommentareEntfernen, cssLeerraumKuerzen, cssKommentarePlugin } from "../../../scripts/lib/css-kommentare.mjs";
++import { cssUeberschriebeneEntfernen, cssDeklarationen, wertSicher } from "../../../scripts/lib/css-ueberschrieben.mjs";
++
++const R = process.cwd();
++const DATEIEN = () => ["styles.js", ...fs.readdirSync(path.join(R, "src/styles")).filter((x) => /^[^.]+\.js$/.test(x)).map((x) => "styles/" + x)];
++const bau = (code, mit) => { const l = cssLeerraumKuerzen(cssKommentareEntfernen(code).code).code; return mit ? cssUeberschriebeneEntfernen(l).code : l; };
++
++/** Die Feuille, wie der Build sie liefert (mit / ohne S1) : alle Dateien umgeformt, in einem Temp-Ordner ausgewertet. */
++async function feuille(mit) {
++  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "perf0511-s1-"));
++  fs.mkdirSync(path.join(tmp, "styles"));
++  try {
++    for (const f of DATEIEN()) {
++      const dir = path.dirname(path.join(R, "src", f));
++      const c = bau(fs.readFileSync(path.join(R, "src", f), "utf8"), mit)
++        .replace(/(from\s+|import\()(["'])(\.\.\/[^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.join(dir, rel)).href + q);
++      fs.writeFileSync(path.join(tmp, f), c);
++    }
++    return (await import(pathToFileURL(path.join(tmp, "styles.js")).href + "?t=" + Date.now() + (mit ? "m" : "o"))).css;
++  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
++}
++
++const strich = (src) => cssUeberschriebeneEntfernen("export const css = `" + src + "`;").code.slice("export const css = `".length, -2);
++const tok = 'import { C, FONT_MONO } from "./styles/tokens.js";\n';
++
++describe("PERF 05.11 · S1 : überschriebene Deklarationen im Build gestrichen", () => {
++  let VOR = "", NACH = "";
++  beforeAll(async () => { VOR = await feuille(false); NACH = await feuille(true); }, 120000);
++
++  it("(a) die echte Feuille : > 500 Deklarationen gestrichen, > 20 000 Zeichen kürzer", () => {
++    let anzahl = 0;
++    for (const f of DATEIEN()) anzahl += cssUeberschriebeneEntfernen(bau(fs.readFileSync(path.join(R, "src", f), "utf8"), false)).anzahl;
++    expect(anzahl).toBeGreaterThan(500);                 // gemessen 1 063
++    expect(NACH.length).toBeLessThan(VOR.length - 20000); // gemessen −23 124
++    console.log(`S1 : ${anzahl} Deklarationen, Feuille ${VOR.length} → ${NACH.length} Zeichen`);
++  });
++
++  it("(b) was fällt", () => {
++    expect(strich(".x{top:0}.a{color:red;top:1px}.a{color:blue}")).toBe(".x{top:0}.a{top:1px}.a{color:blue}");
++    expect(strich(".x{}.a{color:red;color:blue}")).toBe(".x{}.a{color:blue}");
++    expect(strich(".x{}.a{color:red!important}.a{color:blue!important}")).toBe(".x{}.a{}.a{color:blue!important}");
++    expect(strich(".x{}.a{color:red}.a{color:blue!important}")).toBe(".x{}.a{}.a{color:blue!important}");
++    expect(strich(".x{}@media(max-width:620px){.a{gap:4px}}@media(max-width:620px){.a{gap:8px}}")).toBe(".x{}@media(max-width:620px){.a{}}@media(max-width:620px){.a{gap:8px}}");
++    expect(strich(".x{}@layer l{.a{gap:4px}.a{gap:8px}}")).toBe(".x{}@layer l{.a{}.a{gap:8px}}");
++    // ein Jeton ${C.x} im Verlierer-Wert fällt mit (nur wenn C aus tokens.js kommt)
++    const j = cssUeberschriebeneEntfernen(tok + "export const css = `.x{}.a{color:${C.red};border:1px solid ${C.line}}.a{color:var(--t);border:0}`;").code;
++    expect(j).toContain("`.x{}.a{}.a{color:var(--t);border:0}`");
++  });
++
++  it("(b) was bleibt", () => {
++    const bleibt = (s) => expect(strich(s)).toBe(s);
++    bleibt(".x{}.a{height:100vh}.a{height:100dvh}");                       // Rückfall dvh
++    bleibt(".x{}.a{display:block}.a{display:-webkit-box}");                 // -webkit-
++    bleibt(".x{}.a{width:300px}.a{width:min(300px,90vw)}");                 // min()
++    bleibt(".x{}.a{padding:8px}.a{padding:clamp(4px,2vw,8px)}");            // clamp()
++    bleibt(".x{}.a{background:#fff}.a{background:color-mix(in srgb,red,blue)}");
++    bleibt(".x{}.a{padding-bottom:0}.a{padding-bottom:env(safe-area-inset-bottom)}");
++    bleibt(".x{}.a{overflow:hidden}.a{overflow:clip}");                     // Wert, den alte Browser verwerfen
++    bleibt(".x{}.a{overflow-wrap:break-word}.a{overflow-wrap:anywhere}");
++    bleibt(".x{}.a{color:red!important}.a{color:blue}");                    // !important vor normal
++    bleibt(".x{}.a{color:red}@media(max-width:620px){.a{color:blue}}");     // anderer Kontext
++    bleibt(".x{}@media(max-width:620px){.a{color:red}}@media(max-width:621px){.a{color:blue}}");
++    bleibt(".x{}.a{color:red}.a,.b{color:blue}");                           // anderer Selektor-Text
++    bleibt(".x{}.a{color:red}.a:hover{color:blue}");
++    bleibt(".x{}.a{margin-top:4px}.a{margin:0}");                           // Lang-/Kurzform
++    bleibt(".x{}.a{--k:1px}.a{--k:2px}");                                   // Custom Property
++    bleibt(".x{}.a{-webkit-line-clamp:2}.a{-webkit-line-clamp:3}");         // Präfix-Eigenschaft
++    bleibt(".x{}@layer{.a{color:red}}@layer{.a{color:blue}}");              // zwei anonyme Ebenen
++    bleibt(".x{}@keyframes k{50%{opacity:0}50%{opacity:1}}");
++    bleibt(".x{}@font-face{font-display:block;font-display:swap}");
++    bleibt(".a{color:red}.a{color:blue}");                                  // Template-Anfang : Selektor unbekannt
++    bleibt(".x{}.a{color:red}}.a{color:blue}");                             // ein } unter die Basis : fremder Kontext
++    const tpl = (s) => expect(cssUeberschriebeneEntfernen(tok + s).code).toBe(tok + s);
++    tpl("export const css = `.x{}.a{color:red}.a{color:${C.red}}`;");              // Gewinner-Wert mit ${…}
++    tpl("export const css = `.x{}${P} .a{color:red}${P} .a{color:blue}`;");         // Selektor mit ${…}
++    tpl("export const css = `.x{}.a{color:red}${X}.a{color:blue}`;");               // ${…} zwischen den Regeln
++    tpl("export const css = `.x{}.a{color:red;${X}color:blue}`;");                  // ${…} vor einer Eigenschaft
++    tpl("export const css = `.x{}.a{color:${S};top:0}.a{color:blue}`;");            // kein Jeton : ${S}
++    tpl("export const css = `.x{}.a{color:${GOLD(1)}}.a{color:blue}`;");
++    tpl("export const css = `.x{}@media(max-width:${B}px){.a{color:red}}@media(max-width:${B}px){.a{color:blue}}`;");
++    const ohneImport = "export const css = `.x{}.a{color:${C.red}}.a{color:blue}`;";
++    expect(cssUeberschriebeneEntfernen(ohneImport).code).toBe(ohneImport);         // C nicht aus tokens.js
++    tpl("export const css = `.x{}.a{content:\"\\\\201C\"}.a{color:red}.a{color:blue}`;");   // Backslash : Template bleibt
++    expect(cssDeklarationen('.x{}.a{content:"offen}')).toBe(null);
++    expect(wertSicher("1px solid var(--line)")).toBe(true);
++    expect(wertSicher("0 8px 24px rgba(0,0,0,.12)")).toBe(true);
++    for (const w of ["100dvh", "-webkit-sticky", "min(1px,2px)", "env(x)", "fit-content", "anywhere", "light-dark(#fff,#000)", "1lh", "50cqw", "red\\9"]) expect(wertSicher(w), w).toBe(false);
++  });
++
++  it("(c) das Plugin streicht im Build ; die Jetons tragen keine Struktur", async () => {
++    const p = cssKommentarePlugin();
++    const pfad = path.join(R, "src/styles.js");
++    const roh = fs.readFileSync(pfad, "utf8");
++    const aus = p.transform(roh, pfad);
++    expect(aus.code).toBe(bau(roh, true));
++    expect(aus.code.length).toBeLessThan(bau(roh, false).length - 20000);
++    expect(p.transform("export const css = `.x{}.a{color:red}.a{color:blue}`;", "/x/src/styles/neu.js").code).toBe("export const css = `.x{}.a{}.a{color:blue}`;");
++    expect(p.transform("export const css = `.x{}.a{color:red}.a{color:blue}`;", "/x/src/anders.js")).toBe(null);
++    const T = await import("../../styles/tokens.js");
++    for (const [k, v] of Object.entries(T.C)) expect(/[{};"'\\]|\/\*/.test(String(v)), "C." + k).toBe(false);
++    for (const v of [T.FONT_STACK, T.FONT_MONO]) expect(/[{};\\]|\/\*/.test(v)).toBe(false);
++  });
++
++  describe("(d) Chromium : Rendu identique", () => {
++    let browser = null;
++    beforeAll(async () => { try { const { chromium } = await import("playwright"); browser = await chromium.launch(); } catch (e) { console.warn("[S1] kein Chromium : " + String(e?.message || e).split("\n")[0]); } }, 60000);
++    afterAll(async () => { if (browser) await browser.close(); });
++
++    function flach(text) {
++      const st = document.createElement("style"); st.textContent = text; document.head.appendChild(st);
++      const aus = [];
++      const lauf = (rules, ctx) => {
++        for (const r of rules) {
++          if (r instanceof CSSStyleRule) {
++            const d = {}; for (let i = 0; i < r.style.length; i++) { const p = r.style[i]; d[p] = [r.style.getPropertyValue(p), r.style.getPropertyPriority(p)]; }
++            aus.push({ ctx, sel: r.selectorText, d });
++            if (r.cssRules && r.cssRules.length) lauf(r.cssRules, ctx + "&" + r.selectorText);
++          } else if (r.cssRules) lauf(r.cssRules, ctx + "|" + r.constructor.name + ":" + (r.conditionText ?? r.name ?? ""));
++        }
++      };
++      lauf(st.sheet.cssRules, ""); st.remove();
++      return aus;
++    }
++
++    it("(1) CSSOM : jede geänderte Langform ist später überschrieben", async () => {
++      if (!browser) return;
++      const page = await browser.newPage();
++      await page.setContent("<!doctype html><html><head></head><body></body></html>");
++      const fa = await page.evaluate(flach, VOR), fb = await page.evaluate(flach, NACH);
++      await page.close();
++      expect(fb.length).toBe(fa.length);
++      let geaendert = 0; const fehler = [];
++      for (let i = 0; i < fa.length; i++) {
++        const x = fa[i], y = fb[i];
++        if (x.ctx !== y.ctx || x.sel !== y.sel) { fehler.push(["struktur", i, x.sel, y.sel]); break; }
++        for (const p of Object.keys(y.d)) if (!(p in x.d)) fehler.push(["neu", x.sel, p]);
++        for (const p of Object.keys(x.d)) {
++          if (JSON.stringify(y.d[p]) === JSON.stringify(x.d[p])) continue;
++          geaendert++;
++          let ok = false;
++          for (let j = i + 1; j < fb.length && !ok; j++) { const z = fb[j]; ok = z.ctx === x.ctx && z.sel === x.sel && p in z.d && (x.d[p][1] !== "important" || z.d[p][1] === "important"); }
++          if (!ok) fehler.push(["nicht überschrieben", x.sel, p, x.d[p]]);
++        }
++      }
++      expect(fehler).toEqual([]);
++      expect(geaendert).toBeGreaterThan(1000);   // gemessen 3 439 Langformen
++    }, 120000);
++
++    // ---- DOM aus den Selektoren der berührten Regeln (im Browser ausgeführt)
++    function bauen(sels) {
++      const wurzel = document.getElementById("wurzel");
++      const teile = (s, zeichen) => { const out = []; let d = 0, cur = "", q = null; for (const c of s) { if (q) { cur += c; if (c === q) q = null; continue; } if (c === '"' || c === "'") { q = c; cur += c; continue; } if (c === "(" || c === "[") d++; if (c === ")" || c === "]") d--; if (!d && zeichen.includes(c)) { out.push(cur, c); cur = ""; continue; } cur += c; } out.push(cur); return out; };
++      const ZUSTAND = { hover: 1, focus: 1, "focus-visible": 1, active: 1, "focus-within": 1 };
++      const tag = (t) => (!t || t === "*" ? "div" : t);
++      function verbund(str, el, info) {
++        let m; let rest = str;
++        while (rest.length) {
++          if ((m = /^\.([\w-]+)/.exec(rest))) el.classList.add(m[1]);
++          else if ((m = /^#([\w-]+)/.exec(rest))) el.id = m[1];
++          else if ((m = /^\[\s*([\w-]+)\s*(?:([~|^$*]?=)\s*("[^"]*"|'[^']*'|[^\]\s]+)\s*(?:i)?)?\s*\]/.exec(rest))) el.setAttribute(m[1], m[3] ? m[3].replace(/^["']|["']$/g, "") : "");
++          else if ((m = /^::?(before|after|placeholder|first-line|first-letter|marker|selection|backdrop|-webkit-[\w-]+)\b/.exec(rest))) info.pe = "::" + m[1];
++          else if ((m = /^:([\w-]+)(\(((?:[^()]|\([^()]*\))*)\))?/.exec(rest))) {
++            const n = m[1];
++            if (ZUSTAND[n]) el.setAttribute("data-fz", [...(el.getAttribute("data-fz") || "").split(",").filter(Boolean), n].join(","));
++            else if ((n === "is" || n === "where") && m[3]) { const erst = teile(m[3], ",")[0].trim(); if (!/\s/.test(erst)) verbund(erst.replace(/^[a-z]+/i, ""), el, info); }
++            else if (n === "has" && m[3]) { const inner = m[3].trim().replace(/^>\s*/, ""); const t0 = (/^[a-z][\w-]*/i.exec(inner) || [""])[0]; const c = document.createElement(tag(t0)); verbund(inner.slice(t0.length), c, info); el.appendChild(c); }
++            else if (n === "disabled" || n === "checked") el.setAttribute(n, "");
++          } else return false;
++          rest = rest.slice(m[0].length);
++        }
++        return true;
++      }
++      const out = { n: 0, fehl: [] };
++      for (const liste of sels) {
++        for (const alt0 of teile(liste, ",").filter((x) => x !== ",")) {
++          const alt = alt0.trim(); out.n++;
++          const box = document.createElement("div"); box.className = "s1-box"; wurzel.appendChild(box);
++          const ps = teile(alt.replace(/\s*([>+~])\s*/g, "$1").replace(/\s+/g, " "), " >+~");
++          let prev = null; const info = {}; let gut = true;
++          for (let k = 0; k < ps.length; k += 2) {
++            const comb = k ? ps[k - 1] : " "; const c = ps[k];
++            if (/^(html|body|:root)/.test(c)) { gut = false; break; }
++            const t0 = (/^[a-z][\w-]*|^\*/i.exec(c) || [""])[0];
++            const el = document.createElement(tag(t0));
++            if (!verbund(c.slice(t0.length), el, info)) { gut = false; break; }
++            if (comb === " " || comb === ">") (prev || box).appendChild(el); else prev.after(el);
++            prev = el;
++          }
++          if (!gut || !prev) { out.fehl.push(alt); continue; }
++          prev.setAttribute("data-s1", info.pe || "");
++          box.__ziel = prev; box.__alt = alt;
++        }
++      }
++      return out;
++    }
++    function treffer() {
++      let ok = 0; const fehl = [];
++      for (const box of document.querySelectorAll(".s1-box")) {
++        const z = box.__ziel; if (!z) continue;
++        const s = box.__alt.replace(/::?(before|after|placeholder|first-line|first-letter|marker|selection|backdrop)\b/g, "").replace(/:(hover|focus-visible|focus-within|focus|active)\b/g, "") || "*";
++        let m = false; try { m = z.matches(s); } catch { m = false; }
++        if (m) ok++; else fehl.push(box.__alt);
++      }
++      return { ok, fehl };
++    }
++    function lesen() {
++      for (const a of document.getAnimations()) { try { a.finish(); } catch { a.pause(); a.currentTime = 0; } }
++      const res = [];
++      for (const el of document.querySelectorAll("#wurzel *")) {
++        const pe = el.getAttribute("data-s1");
++        for (const p of [null, "::before", "::after", ...(pe && pe !== "::before" && pe !== "::after" ? [pe] : [])]) {
++          const cs = getComputedStyle(el, p); let s = ""; for (let i = 0; i < cs.length; i++) s += cs[i] + ":" + cs.getPropertyValue(cs[i]) + ";";
++          res.push(s);
++        }
++      }
++      return res;
++    }
++    async function lauf(text, sels, dunkel, breite, reduziert) {
++      const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
++      try {
++        if (reduziert) await page.emulateMedia({ reducedMotion: "reduce" });
++        await page.setContent(`<!doctype html><html${dunkel ? ' data-theme="dark"' : ""}><head></head><body><div id="wurzel"></div></body></html>`);
++        await page.addStyleTag({ content: text });
++        const b = await page.evaluate(bauen, sels);
++        const cdp = await page.context().newCDPSession(page);
++        await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
++        const doc = await cdp.send("DOM.getDocument", { depth: -1 });
++        const { nodeIds } = await cdp.send("DOM.querySelectorAll", { nodeId: doc.root.nodeId, selector: "[data-fz]" });
++        for (const id of nodeIds) { const { attributes: a } = await cdp.send("DOM.getAttributes", { nodeId: id }); await cdp.send("CSS.forcePseudoState", { nodeId: id, forcedPseudoClasses: a[a.indexOf("data-fz") + 1].split(",") }); }
++        return { b, t: await page.evaluate(treffer), r: await page.evaluate(lesen) };
++      } finally { await page.close(); }
++    }
++
++    it("(2) getComputedStyle : hell/dunkel × 390/1280 (+ reduced-motion), ein Element je berührter Regel — null Unterschiede ; (3) Gegenprobe", async () => {
++      if (!browser) return;
++      const p0 = await browser.newPage();
++      await p0.setContent("<!doctype html><html><head></head><body></body></html>");
++      const fa = await p0.evaluate(flach, VOR), fb = await p0.evaluate(flach, NACH);
++      await p0.close();
++      const beruehrt = fa.filter((x, i) => JSON.stringify(x.d) !== JSON.stringify(fb[i].d));
++      const sels = [...new Set(beruehrt.map((x) => x.sel))];
++      expect(beruehrt.length).toBeGreaterThan(300);   // gemessen 468 Regeln, 405 Selektoren
++      for (const [dunkel, breite, reduziert] of [[0, 390, 0], [1, 390, 0], [0, 1280, 0], [1, 1280, 0], [0, 390, 1]]) {
++        const a = await lauf(VOR, sels, dunkel, breite, reduziert), b = await lauf(NACH, sels, dunkel, breite, reduziert);
++        expect(a.b.fehl).toEqual([]);                          // jede Selektor-Alternative gebaut
++        expect(a.t.ok).toBeGreaterThanOrEqual(a.b.n - 1);      // und getroffen (gemessen 421/422 : „:focus-visible" allein)
++        expect(b.r.length).toBe(a.r.length);
++        const diff = a.r.map((s, i) => (s === b.r[i] ? null : i)).filter((x) => x !== null);
++        expect(diff, `dunkel=${dunkel} breite=${breite} reduziert=${reduziert}`).toEqual([]);
++      }
++      // (3) Gegenprobe : die letzten Gewinner der berührten Regeln fehlen → der Vergleich muss es sehen
++      const sel = new Set(sels.slice(0, 40));
++      const d = cssDeklarationen(".s1-anfang{}" + NACH).filter((x) => x.key && sel.has(x.key.split("\u0002")[1]));
++      const letzte = new Map(); for (const x of d) letzte.set(x.key, x);
++      let kaputt = ".s1-anfang{}" + NACH;
++      for (const x of [...letzte.values()].sort((p, q) => q.start - p.start)) kaputt = kaputt.slice(0, x.start) + kaputt.slice(x.end);
++      const a = await lauf(NACH, sels, 0, 390, 0), k = await lauf(kaputt, sels, 0, 390, 0);
++      expect(a.r.filter((s, i) => s !== k.r[i]).length).toBeGreaterThan(10);
++    }, 300000);
++  });
++});
+-- 
+2.43.0
+

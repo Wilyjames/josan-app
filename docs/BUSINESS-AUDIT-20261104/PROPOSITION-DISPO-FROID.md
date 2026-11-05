@@ -100,9 +100,28 @@ Mesures sur la feuille réellement évaluée (`src/styles.js`, export `css`), re
 
 Non retenu : passer la feuille en `<link>` vers un fichier `.css`. L'analyse reste sur le fil principal, il faut un fichier servi en plus, et le gain n'est pas démontré.
 
+### 3 bis. S0, S1, S3 mesurés (05.11, après la demande du coordinateur)
+
+Mesures dans Chromium (Playwright), CPU ×4, sur la vraie feuille, chacune vérifiée par un second agent.
+
+- **S0. La feuille de prod mesurée.** 1 135 357 caractères après le retrait des commentaires et des blancs (182,6 ko gzip). Analyse par insertion d'un `<style>` dans une page neuve : **médiane 254 ms** (25 essais), donc l'ordre de grandeur des 268 ms tient aussi en prod. Avec `replaceSync`, l'analyse prend 183 à 227 ms selon la passe.
+- **S1. Rendu identique prouvé, mais aucun gain de temps : commit non pris.**
+  - Le commit local `e92492c71` ajoute un traitement de build, `scripts/lib/css-ueberschrieben.mjs`, branché dans `css-kommentare.mjs`. Il est conservé en entier dans `S1-css-ueberschrieben.patch`.
+  - Il retire 1 063 déclarations, pas les 2 844 de l'étude : il refuse les gagnantes `${C.x}` et les contextes inconnus.
+  - Rendu : 0 différence de cascade, vérifiée par le CSSOM sur les 3 exports touchés et par `getComputedStyle` (2 thèmes × 2 largeurs, plus reduced-motion). La contre-épreuve fonctionne.
+  - Gain : −23 ko bruts (−2 %), **−2,6 ko gzip (−1,5 %)**. Temps d'analyse : **aucune différence au-delà du bruit**. L'auteur trouve −5 ms, dans le bon sens pour 14 essais sur 31 ; le vérificateur, 227,5 contre 227,0 ms.
+  - Risque résiduel : la liste fixe des valeurs « sûres » aplatirait sans avertissement une future valeur de repli faite de mots de cette liste.
+  - **Recommandation : ne pas prendre S1.** 160 lignes de transformation de build pour 2,6 ko, ça ne paie pas.
+- **S3. Inutile, mesuré : rien de commité.**
+  - Chromium ignore déjà les écritures identiques sur `<html>` : réécrire `data-theme`, `data-fs`, les 14 variables `--fs-*`/`--s-*`, `--jf`, `data-fs-prozent` et `data-schrift` avec les mêmes valeurs donne **0 recalcul**, exactement comme « aucune écriture » (7 essais sur 7).
+  - Le témoin (thème basculé à chaque passe) donne bien +10 recalculs pour 10 écritures, donc la méthode détecte les recalculs.
+  - **Constat en passant : un changement de thème réel coûte ≈ 0,7 à 0,95 s de recalcul complet** (10 bascules = 7,2 à 9,6 s, 3 606 éléments, CPU ×4). Si `vorab.ui` et `app:ui` donnent un thème différent au démarrage, on paie cette seconde une fois. À vérifier sur un vrai démarrage en thème sombre ; c'est une piste pour la refonte (S2, feuille sombre à part).
+
+**Conclusion CSS :** dans l'état actuel, aucun levier sans risque de design ne réduit les ≈ 250 ms d'analyse. Il faut enlever du texte réellement analysé : S2 (thème sombre à part), S5 (règles mortes), S6 (découpage par module). Les trois relèvent de la refonte.
+
 ## 4. Proposition de décision
 
-1. **Tout de suite, sans risque de design :** S0 (remesure), S1 et S3. C1 si Wilfrid accepte un premier découpage avant la refonte.
+1. **Tout de suite :** C1 si Wilfrid accepte un premier découpage avant la refonte. (S0 est fait. S1 et S3 sont mesurés et écartés : voir le § 3 bis.)
 2. **Avec l'équipe refonte :** C2, C3, S2, S4, S5.
 3. **Dans la refonte :** découpage d'App.jsx par vue + S6 (le seul levier qui ramène sous 5 s sur 390), et C5.
 
