@@ -1,8 +1,8 @@
-# ÉTAT serene-cray (K2) — 2026-11-05 22:45 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-05 22:52 Berlin
 - branche : claude/serene-cray-0ys45e @ 38e64804d (poussé). En local, non poussés : a95712231 et 4b05032b8 (sur 0da0cce40), rejetés au 2e tour et réécrits au 3e.
-- il me reste 5 tâches : 1, 5, 6 en cours ; 7 lancée dès que la 6 est poussée ; 4 en attente du staging de K3 (pas d'annonce dans ETAT-refonte à 22:45).
+- il me reste 4 tâches : 1 (e09, 3e tour), 6 (d5, 2e tour, et suivi de s53), 7 (fusion à blanc, en cours) ; 4 en attente du staging de K3.
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 22:45 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 22:52 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
 - 1 EN COURS : e09a1ad6e, **3e tour**.
   - Le 2e tour a été REJETÉ par l'angle mutants : deux lecteurs futurs que le banc des lecteurs laisserait verts.
     - E3 : un import() à gabarit du registre, hors recensement.
@@ -20,16 +20,15 @@
   - inventar.mjs:177 dira « en tête du menu latéral, juste après la recherche (menue-suche) ».
   - docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json sera régénéré.
   - Commit sur la base de K3, dès son annonce de staging.
-- 5 EN COURS : bancs Lohn/LN joués un par un sur audit/train18 @ 6c1791349 (df662f08e n'y ajoute que les bancs F01 et S07, verts).
-  - 317/791 fichiers joués, **1 seul rouge** : lauf4/gs0-d2. Il revient à gate-sweep (partage de 20:49 UTC) et n'est pas instruit.
-  - Chaque rouge à moi sera rejoué sur la prod 4fcff129a, corrigé en commit neuf, puis relu par un relecteur adverse.
-- 6 EN COURS (pour le train 18, objectif 0 rouge) : les deux épingles déjà rouges sur la prod.
-  - **s53 : 28b61cb73 ACCEPTÉ** par le relecteur adverse : 22 mutants rouges, cause 46214f6c8 refaite.
-    - Le relecteur note un trou mineur, préexistant : une copie du gabarit dans un commentaire ou dans du code mort garde ③ vert. C'est le même genre de trou que celui que df662f08e a fermé pour F01. Un suivi viendra après la poussée.
-  - **d5 : 96ee7c9e5**, cause d5a15be1d. Le banc lit les noms des vrais imports de ../lib/ui-schrift.js et refuse toute copie locale ; 9 mutants rouges, 5 témoins verts. Relecture adverse en cours.
-  - Les deux passent sur la tête de K3 57683a46a (7/7 et 30/30) et sur ma branche @ 38e64804d.
-  - Poussée des deux ensemble dès le verdict de d5, puis hash pour le train 18.
-- 7 À LANCER dès la poussée de la 6 : fusion À BLANC d'audit/train18 dans refonte/k3-coque @ 57683a46a, dans un worktree jetable, sans rien pousser.
+- 5 FINI : bancs Lohn/LN sur audit/train18 @ 6c1791349, un fichier par processus. **791 fichiers, 790 verts**, 11177 tests, 4 sautés exprès.
+  - Sélection : les 363 fichiers de test de src/modules/lohn et ln, plus 428 fichiers ailleurs dont le code (arbre syntaxique) nomme un fichier lohn/ln, lib/lohn.js, LohnBereich, NachweisTab ou LnZentrale.
+  - Seul rouge : lauf4/gs0-d2 ③ (l.137), NEUF au train 18 et à gate-sweep, donc non corrigé ici. Cause prouvée : le cherry-pick 3ea3c2720 (de ed6b179b2) attend la réparation de aa0f6e5f3, absente du train et de la prod. aa0f6e5f3 s'applique proprement sur 6c1791349 et rend le banc vert.
+  - 6 faux rouges ENOSPC à l'incident disque : passe jetée et rejouée entière, tout vert.
+- 6 EN COURS : les deux épingles déjà rouges sur la prod.
+  - **s53 FAIT** : ca26d741d, poussé, pris au train 18 sous 35730fd52 (7/7). Relecture adverse acceptée : 22 mutants rouges.
+  - **d5 : 2e tour en cours.** Le 1er correctif (96ee7c9e5, non poussé) a été REJETÉ : un import dans /* */ comptait comme vrai, et une copie locale en 2e déclarateur ou en déstructuration avec défaut passait. Nouvelle garde par l'arbre syntaxique (liaisons résolues sur l'ImportSpecifier de ../lib/ui-schrift.js), puis relecture adverse. Il entre au train 18 s'il arrive avant le staging, sinon au 19.
+  - **Suivi de s53 en cours** (au-dessus de 28b61cb73) : fermer les trous préexistants relevés par le relecteur, sans rien perdre. Ce sont une copie du gabarit en commentaire, un second bouton addB et du code mort.
+- 7 EN COURS depuis 22:49 : fusion À BLANC d'audit/train18 @ 35730fd52 dans refonte/k3-coque @ 57683a46a, dans un worktree jetable, sans rien pousser.
   - Base commune 4fcff129a. Seuls 13 fichiers générés de docs/AUTOPILOT/VT2609/LAUF-4 sont touchés des deux côtés, aucun fichier de code. Résolution prévue : prendre un côté, puis rejouer la chaîne.
   - Le risque est sémantique : les bancs du train qui épinglent App.jsx, contre les 38 lignes que K3 y change.
   - Un agent fera la fusion, les conflits, le commit local, la chaîne et les bancs : Lohn/LN/Verwaltung, ceux que le train touche ou dont il touche l'app, et les 6 adaptés par K3. Deux relecteurs adverses suivront. Verdict dans « Pour K3 ».
