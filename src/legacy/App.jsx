@@ -16660,7 +16660,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const mp=(<div className="mp"><button title={mi>0?monthLabel(months[mi-1]):undefined} aria-label={mi>0?monthLabel(months[mi-1]):undefined} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
     <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
     <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
-  return(<div>
+  return(<div className="rf-lohn-monat rf-lohn-monat-alt">
     {/* UPDATE 10 : « Unteransicht derselben Berechnung ». C'est le mot le plus
         important des quatre bandes : cet écran ne tient PAS un second calcul
         du mois — il lit celui de « Lohn (automatisch) », depuis que le `rows`
