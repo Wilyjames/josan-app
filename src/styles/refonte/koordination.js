@@ -17,7 +17,8 @@
 // fort), pastilles rondes sans capitales, notes en pointillés, tables à
 // en-tête pâle. Couleurs : UNIQUEMENT les jetons sémantiques de la maison
 // (--flaeche, --linie, --st-*, --akzent*, --tx-*), qui suivent le thème sombre.
-// Tailles de texte : l'échelle --fs-* de la maison (aucune taille brute).
+// Tailles de texte : les px EXACTS des planches 05-11 (Wilfrid, 05.11, « px exacts partout »). Au téléphone,
+// le chiffre des tuiles prend la taille des planches 75-83 (.m-kpi b, 22 px) ; le titre de page garde celle du bureau.
 export const REFONTE_KOORDINATION_CSS = `
 /* ---- 1 · LE CADRE : les sections empilées, sans double marge ---- */
 .ko-schirm{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
@@ -32,20 +33,20 @@ export const REFONTE_KOORDINATION_CSS = `
  min-height:52px;column-gap:var(--sp-2)}
 .ko-schirm .sec>.sec-h::after{content:none}
 .ko-schirm .sec>.sec-h>.sec-n{color:var(--akzent-tx);background:transparent;
- padding:14px 0 14px 18px;font-size:var(--fs-lg)}
-.ko-schirm .sec>.sec-h>.sec-t{color:var(--tinte);font-size:var(--fs-md);font-weight:700;
+ padding:14px 0 14px 18px;font-size:16px}
+.ko-schirm .sec>.sec-h>.sec-t{color:var(--tinte);font-size:16px;font-weight:700;
  letter-spacing:.04em;padding:14px 10px 14px 6px;line-height:1.3}
 .ko-schirm .sec>.sec-h>.kf-chip{margin:0 0 0 2px}
 .ko-schirm .sec>.sec-b{padding:16px 18px}
 
 /* ---- 3 · LA NOTE (canvas .note) : l'explication, en pointillés ---- */
 .ko-schirm .hint{background:transparent;border:1px dashed var(--linie-stark);border-radius:12px;
- color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.5;padding:12px 14px}
+ color:var(--tx-muted);font-size:12.5px;line-height:1.5;padding:12px 14px}
 .ko-schirm .hint.orange{border-style:solid;border-color:var(--st-warn);
  background:var(--st-warn-fl);color:var(--st-warn)}
 
 /* ---- 4 · LA PASTILLE (canvas .chip) : ronde, sans capitales ---- */
-.ko-schirm .kf-chip{border-radius:var(--r-voll);padding:3px 10px;font-size:var(--fs-sm);
+.ko-schirm .kf-chip{border-radius:var(--r-voll);padding:3px 10px;font-size:12px;
  font-weight:600;letter-spacing:0;text-transform:none;line-height:1.5}
 .ko-schirm .kf-chip.gruen{background:var(--st-ok-fl);color:var(--st-ok)}
 .ko-schirm .kf-chip.orange{background:var(--st-warn-fl);color:var(--st-warn)}
@@ -64,16 +65,16 @@ export const REFONTE_KOORDINATION_CSS = `
 .ko-schirm .kf-item.blau{border-left-color:var(--st-info)}
 .ko-schirm .kf-item.klickbar:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2)}
 .ko-schirm .kf-item-t{color:var(--tinte);font-weight:700;line-height:1.3}
-.ko-schirm .kf-item-z,.ko-schirm .kf-item-g{color:var(--tx-muted);font-size:var(--fs-sm)}
+.ko-schirm .kf-item-z,.ko-schirm .kf-item-g{color:var(--tx-muted);font-size:12px}
 
 /* ---- 6 · LES TUILES DE CHIFFRES (canvas .kpi) ---- */
 .ko-schirm .koo-betraege{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
 .ko-schirm .koo-betraege .kf-lt-b,.ko-schirm .koo-betraege .kf-lt-b.frei{
  background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;
  padding:16px 18px;gap:6px}
-.ko-schirm .koo-betraege .lbl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;
+.ko-schirm .koo-betraege .lbl{font-size:11.5px;font-weight:600;letter-spacing:.09em;
  text-transform:uppercase;color:var(--tx-muted)}
-.ko-schirm .koo-betraege b{font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.025em;
+.ko-schirm .koo-betraege b{font-size:28px;font-weight:700;letter-spacing:-.025em;
  line-height:1.05;color:var(--tinte);overflow-wrap:break-word}
 .ko-schirm .koo-zahl.neg,.ko-schirm .koo-neg{color:var(--st-gefahr)}
 .ko-schirm .koo-zahl.pos{color:var(--st-ok)}
@@ -81,9 +82,9 @@ export const REFONTE_KOORDINATION_CSS = `
 .ko-schirm .kpi{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;
  padding:16px 18px;box-shadow:none}
 .ko-schirm .kpi:hover{box-shadow:var(--sh-2)}
-.ko-schirm .kpi .kl{margin:0 0 6px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;
+.ko-schirm .kpi .kl{margin:0 0 6px;font-size:11.5px;font-weight:600;letter-spacing:.09em;
  color:var(--tx-muted)}
-.ko-schirm .kpi .kv{font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.025em;
+.ko-schirm .kpi .kv{font-size:28px;font-weight:700;letter-spacing:-.025em;
  line-height:1.05;color:var(--tinte)}
 .ko-schirm .kpi .ka{width:3px}
 .ko-schirm .kpi.taa-kpi-an{border-color:var(--akzent);box-shadow:0 0 0 1px var(--akzent)}
@@ -104,7 +105,7 @@ export const REFONTE_KOORDINATION_CSS = `
 /* ---- 9 · LA TABLE (canvas .tbl) — au bureau seulement : sous 620 px la
         table de la maison devient des cartes, et on n'y touche pas ---- */
 @media (min-width:621px){
- .ko-schirm .tbl th{background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-xs);
+ .ko-schirm .tbl th{background:var(--flaeche-tief);color:var(--tx-muted);font-size:11px;
   font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:10px 12px;
   border-bottom:1px solid var(--linie)}
  .ko-schirm .tbl td{padding:10px 12px;border-bottom:1px solid var(--linie-weich);vertical-align:middle}
@@ -119,7 +120,7 @@ export const REFONTE_KOORDINATION_CSS = `
 .ko-aufgaben .taa-kpis{gap:14px}
 .ko-aufgaben .taa-filter{padding:12px 14px;border:1px solid var(--linie-weich);border-radius:14px;
  background:var(--flaeche-tief)}
-.ko-aufgaben .taa-f>.lbl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;
+.ko-aufgaben .taa-f>.lbl{font-size:11.5px;font-weight:600;letter-spacing:.06em;
  text-transform:uppercase;color:var(--tx-muted)}
 .ko-aufgaben .taa-gruppe .taa-zeile{border-radius:12px}
 .ko-aufgaben .taa-t{color:var(--tinte)}
@@ -139,26 +140,26 @@ export const REFONTE_KOORDINATION_CSS = `
 
 /* ---- 15 · BERICHTE (10) : le lecteur comme la carte du rapport ---- */
 .ko-berichte .blr.card{border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--sh-2)}
-.ko-berichte .blr-etikett{font-size:var(--fs-xs);font-weight:600;letter-spacing:.09em;
+.ko-berichte .blr-etikett{font-size:11.5px;font-weight:600;letter-spacing:.09em;
  text-transform:uppercase;color:var(--tx-muted)}
 
 /* ---- 16 · MEINE AUFGABEN (11) : le panneau (racine .aufg, propre à l'écran)
         et le dépliant qui le suit dans la même vue ---- */
 .aufg .aufg-detail.card{border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--sh-2)}
-.aufg .aufg-kopf h2{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tinte)}
+.aufg .aufg-kopf h2{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tinte)}
 .aufg .aufg-z{border-radius:14px}
 .aufg ~ .kf-lt{gap:var(--sp-4)}
 .aufg ~ .kf-lt>.sec{margin-bottom:0;background:var(--flaeche);border:1px solid var(--linie);
  border-radius:var(--r-l);box-shadow:var(--sh-2)}
 .aufg ~ .kf-lt>.sec>.sec-h{background:var(--flaeche);border-bottom:1px solid var(--linie-weich);min-height:52px}
 .aufg ~ .kf-lt>.sec>.sec-h::after{content:none}
-.aufg ~ .kf-lt>.sec>.sec-h>.sec-n{color:var(--akzent-tx);padding:14px 0 14px 18px;font-size:var(--fs-lg)}
-.aufg ~ .kf-lt>.sec>.sec-h>.sec-t{color:var(--tinte);font-size:var(--fs-md);font-weight:700;
+.aufg ~ .kf-lt>.sec>.sec-h>.sec-n{color:var(--akzent-tx);padding:14px 0 14px 18px;font-size:16px}
+.aufg ~ .kf-lt>.sec>.sec-h>.sec-t{color:var(--tinte);font-size:16px;font-weight:700;
  letter-spacing:.04em;padding:14px 10px 14px 6px;line-height:1.3}
 .aufg ~ .kf-lt>.sec>.sec-b{padding:16px 18px}
 .aufg ~ .kf-lt .hint{background:transparent;border:1px dashed var(--linie-stark);border-radius:12px;
- color:var(--tx-muted);font-size:var(--fs-sm);padding:12px 14px}
-.aufg ~ .kf-lt .kf-chip{border-radius:var(--r-voll);padding:3px 10px;font-size:var(--fs-sm);
+ color:var(--tx-muted);font-size:12.5px;padding:12px 14px}
+.aufg ~ .kf-lt .kf-chip{border-radius:var(--r-voll);padding:3px 10px;font-size:12px;
  font-weight:600;letter-spacing:0;text-transform:none}
 .aufg ~ .kf-lt .kf-item{background:var(--flaeche);border:1px solid var(--linie);
  border-left:3px solid var(--linie-stark);border-radius:14px;padding:12px 16px;box-shadow:var(--sh-1)}
@@ -176,10 +177,10 @@ export const REFONTE_KOORDINATION_CSS = `
  .ko-schirm .sec>.sec-h>.sec-t,.aufg ~ .kf-lt>.sec>.sec-h>.sec-t{padding:12px 8px 12px 6px}
  .ko-schirm .koo-betraege{gap:10px}
  .ko-schirm .koo-betraege .kf-lt-b,.ko-schirm .koo-betraege .kf-lt-b.frei{padding:12px 14px}
- .ko-schirm .koo-betraege b,.ko-schirm .kpi .kv{font-size:var(--fs-3xl)}
+ .ko-schirm .koo-betraege b,.ko-schirm .kpi .kv{font-size:22px}
  .ko-schirm .kpi{padding:12px 14px}
  .ko-schirm .kf-item,.aufg ~ .kf-lt .kf-item{padding:12px}
  .ko-aufgaben .taa-filter{padding:10px}
- .aufg .aufg-kopf h2{font-size:var(--fs-2xl)}
+ .aufg .aufg-kopf h2{font-size:24px}
 }
 `;
