@@ -277,5 +277,17 @@ describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acc
     expect(motifPasst("Keine Berechtigung", "{wer} fährt bereits {kennzeichen}")).toBe(false);
     expect(motifPasst("x (a+b) y", "(a+b)")).toBe(true);
   });
+  it("26.11 : le motif attendu du refus de M10 se lit À L'ÉCRAN (indice du formulaire) comme dans la porte", async () => {
+    const { readFileSync } = await import("node:fs");
+    const racine = new URL("../../../", import.meta.url);
+    const lire = (p) => readFileSync(new URL(p, racine), "utf8");
+    const g = JSON.parse(lire("docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.stoerung.json")).gesten
+      .find((x) => x.id === "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung");
+    const ecran = lire("src/modules/bestaetigung/components/SchichtBestaetigung.jsx").match(/!grund.trim\(\) && <div className="bst-hint">\{tt\("([^"]+)"/)[1];
+    const porte = lire("src/modules/bestaetigung/versionierung.js").match(/return "(Ablehnungsgrund ist Pflicht[^"]+)"/)[1];
+    expect(motifPasst(ecran, g.erwartet.motif)).toBe(true);
+    expect(motifPasst(porte, g.erwartet.motif)).toBe(true);
+    expect(g.erwartet.motif).not.toMatch(/\u2014/);              // règle 4 du plan
+  });
 });
 

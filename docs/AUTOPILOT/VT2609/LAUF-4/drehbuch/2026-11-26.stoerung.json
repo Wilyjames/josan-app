@@ -27,7 +27,7 @@
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "Ablehnungsgrund ist Pflicht - ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen",
+        "motif": "ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen",
         "werte": [
           {
             "was": "Schicht M10 B02 26.11",
