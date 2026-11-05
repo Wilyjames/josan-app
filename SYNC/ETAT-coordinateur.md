@@ -1,6 +1,6 @@
-# ÉTAT coordinateur — 2026-11-05 ~11:20 Berlin
-- branche : audit/integration-20261104 @ af5af375c (train 14)
-- fait : train 13 en prod (index-xBlKk5UQ, E8 posée + validée, 080000 inscrite staging + prod) ; train 14 = D19-G1 + E9, 603 + 50 fichiers de bancs verts, chaîne LAUF 4 rc=0, gate-sweep.json inchangé ; staging = index-D0usHLCx.js ; écran 8/8 ; mesure E9 lecture seule (aucune valeur hors liste) ; DECISIONS.md à jour.
-- en cours : prod du train 14 — attend le « go prod » explicite de Wilfrid (contrôle automatique).
-- prochain : train 15 = migration E9 (4 CHECK NOT VALID + warueck sur `st`) dès livraison de serene ; mesure, staging, prod.
+# ÉTAT coordinateur — 2026-11-05 ~12:00 Berlin
+- branche : audit/integration-20261104 @ ea04c19e2 (train 14)
+- fait : train 14 en prod — prod = staging = index-DWXSNm8q.js (ea04c19e2) ; repli = 6e8a2b7ca (index-xBlKk5UQ). E8 070000 + 080000 posées et validées staging + prod. DECISIONS.md d8939c27d.
+- en cours : train 15 = migrations E9 de serene (090000 @ 12b521fe0, 090100 @ 2f5e28d24) — cherry-pick, bancs, mesure à sec, staging puis prod. Aucun déploiement front.
+- gate-sweep : merge ea04c19e2 dans ta branche (FAKTEN recalés par moi, garde tes changements de banc).
 - besoin : rien des fenêtres.
