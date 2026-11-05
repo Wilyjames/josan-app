@@ -4225,7 +4225,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte"
+     "anker": "unterkunft.haeuser.karte",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-haeuser"
+     ]
     },
     {
      "profil": "statistiker",
@@ -4281,7 +4285,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte"
+     "anker": "unterkunft.haeuser.karte",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-haeuser"
+     ]
     }
    ],
    "kontrollen": [
@@ -4814,7 +4822,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte"
+     "anker": "unterkunft.haeuser.karte",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-haeuser"
+     ]
     }
    ],
    "kontrollen": [
@@ -4870,7 +4882,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte"
+     "anker": "unterkunft.haeuser.karte",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-haeuser"
+     ]
     }
    ],
    "kontrollen": [

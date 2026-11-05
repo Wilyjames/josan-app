@@ -10549,7 +10549,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     },
     {
      "profil": "verwaltung",

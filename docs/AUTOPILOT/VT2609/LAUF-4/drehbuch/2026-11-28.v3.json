@@ -7635,7 +7635,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     }
    ],
    "kontrollen": [
@@ -8366,7 +8370,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     }
    ],
    "kontrollen": [
@@ -9067,7 +9075,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     }
    ],
    "kontrollen": [
@@ -9821,7 +9833,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     },
     {
      "profil": "statistiker",
@@ -10280,7 +10296,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r3"
+     "anker": "uh-r3",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-haeuser"
+     ]
     }
    ],
    "kontrollen": [
@@ -10754,7 +10774,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     }
    ],
    "kontrollen": [
@@ -11574,7 +11598,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     },
     {
      "profil": "mitarbeiter",
@@ -11989,7 +12017,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     },
     {
      "profil": "statistiker",
@@ -12355,7 +12387,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     },
     {
      "profil": "mitarbeiter",
@@ -12708,7 +12744,11 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": [
+      "unterkunft.bereich-bestand",
+      "unterkunft.seg-uebersicht"
+     ]
     },
     {
      "profil": "verwaltung",
