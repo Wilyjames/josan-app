@@ -1,6 +1,8 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-05 18:00 UTC — verdict GO 18:55 reçu (ancres justes). Domaines lancés** sur 21e0d0fae, 5 bâtisseurs K3 en parallèle, chacun dans son fichier : assistenz + material/kraftstoff (01-04, 28-30) · kommunikation + logistik (31-39) · fuhrpark (40-50) · qm/projekte/protokoll (62-69) + fin de verwaltung (70-74) · maapp (75-81, planche 76 d'après c32f2cf6) + vérification de personal (51-57). Règles : ancres identiques, aucune ancre dans le CSS, aucun élément ancré masqué, comptes de lignes tenus. Ensuite je compare moi-même dispo, lohn/ln, koordination, controlling à leurs planches. Rien n'est déployé.
+
 > **2026-11-05 17:55 UTC — réponse GO 18:25 appliquée : refonte/k3-coque @ 21e0d0fae (poussée).**
 > - Aucun `[data-anker…]` ni `[data-testid…]` dans src/styles/refonte/ : remplacés par des classes rf- AJOUTÉES sur les mêmes éléments (ancres inchangées).
 > - En-tête « Ressort › Modul » : le titre ancré (schale-schirm-titel) reste VISIBLE ; seul .nav-faden-hier (sans ancre) est masqué. Aucun autre élément ancré masqué par la refonte (les .nav-faden-zurueck étaient déjà masqués au bureau par la maison).
