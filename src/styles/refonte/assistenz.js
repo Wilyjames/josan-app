@@ -194,6 +194,7 @@ ${ASSI} .jah-h{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transf
 ${ASSI} .jah-zeile{border-color:var(--rfa-weich)}
 ${ASSI} .jaa-zeile{border-color:var(--rfa-weich);border-radius:12px;background:var(--rfa-karte)}
 @media (max-width:620px){
+  ${LAGE} .sx-gruss{font-size:26px} /* planche 82 (TelLage, 390 px) : le salut à 26 px */
 ${ASSI}{padding:0 14px}
 ${unter(ASSI, ".ja-buehne,.ja-eingabe,.ja-fuss")}{margin-inline:-14px;padding-inline:14px}
 ${ASSI} .ja-reiter{margin:-14px -14px 0;padding:0 14px}

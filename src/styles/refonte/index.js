@@ -23,6 +23,13 @@ import { REFONTE_MAAPP_CSS } from "./maapp.js";
 // personne (lib/ui-schrift.js recalcule --fs-* selon son pourcentage) : chaque taille exacte d'une
 // planche devient « N px × le facteur de l'utilisateur », lu sur --fs-5xl (30 px à 100 %).
 // À 100 % au bureau le rendu est EXACTEMENT la planche ; à 120 % tout grandit comme avant.
-const MIT_SCHRIFTGROESSE = (css) => css.replace(/font-size:\s*(\d+(?:\.\d+)?)px/g,
-  (_, n) => `font-size:calc(var(--fs-5xl,30px) * ${n} / 30)`);
+// Et le PLANCHER DE LISIBILITÉ de la maison est gardé : sous 15 px, la taille ne descend jamais
+// sous le palier --fs-* qu'elle remplaçait (au bureau ce palier vaut au plus N : la planche reste
+// exacte ; au téléphone la maison relève ses paliers, lib/ui-schrift.js TELEFON_FS, et le texte suit).
+const PALIER = (n) => (n < 10 ? "--fs-3xs" : n < 11 ? "--fs-xxs" : n < 12 ? "--fs-xs" : n < 13 ? "--fs-sm" : n < 15 ? "--fs-md" : null);
+const MIT_SCHRIFTGROESSE = (css) => css.replace(/font-size:\s*(\d+(?:\.\d+)?)px/g, (_, n) => {
+  const exakt = `calc(var(--fs-5xl,30px) * ${n} / 30)`;
+  const p = PALIER(+n);
+  return p ? `font-size:max(${exakt},var(${p}))` : `font-size:${exakt}`;
+});
 export const REFONTE_CSS = MIT_SCHRIFTGROESSE(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS);
