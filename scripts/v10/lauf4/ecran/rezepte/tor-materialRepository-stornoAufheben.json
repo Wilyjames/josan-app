@@ -1,0 +1,28 @@
+{
+  "familie": "tor-materialRepository-stornoAufheben",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.stornoAufheben"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-journal",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material.journal.liste\"] tr[data-material-key=\"${eingabe.id}\"] [data-anker=\"material.material.storno-aufheben\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410, admin=istAdmin(drole), darfStorno=darfSchreiben(\"material\",…)). Onglet Journal : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav), section src/modules/material/components/MaterialVerfolgung.jsx:1264 ; table data-anker=\"material.journal.liste\" src/modules/material/components/MaterialVerfolgung.jsx:1281 ; chaque ligne <tr data-material-key={b.id}> src/modules/material/components/MaterialVerfolgung.jsx:1285 (id de la Bewegung). Boîte de question : src/components/Bestaetigen.jsx:115-118 (input.inp.frage-voll aria-label=tt(eingabe.label)) ; le mot éventuel (:121-130, placeholder=wort) est tapé par le pas bestaetige (spielen.mjs bestaetigen). Bouton « ↺ Storno aufheben » data-anker=\"material.material.storno-aufheben\" src/modules/material/components/MaterialVerfolgung.jsx:1561-1563 (rendu si darfIchSchreiben && typ ausgabe && storniert) → stornoAufheben src/modules/material/components/MaterialVerfolgung.jsx:751-757 : frage(eingabe label \"Grund (Pflicht)\" :755, pas de mot) → mat.stornoAufheben(b.id, g.text, wer, {rolle}) src/modules/material/components/MaterialVerfolgung.jsx:757 → hooks.js:103-104. Limite : eingabe.id est aujourd'hui un libellé « {id de …} » dans le Drehbuch, pas l'id réel : tant qu'il n'est pas résolu, la ligne n'est pas trouvée et le geste échoue sans rien écrire."
+}

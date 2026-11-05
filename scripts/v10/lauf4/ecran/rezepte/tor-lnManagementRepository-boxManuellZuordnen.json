@@ -1,0 +1,35 @@
+{
+  "familie": "tor-lnManagementRepository-boxManuellZuordnen",
+  "schirm": "ln",
+  "braucht": [
+    "tag",
+    "bi",
+    "vonD",
+    "bisD"
+  ],
+  "toren": [
+    "lnManagementRepository.boxManuellZuordnen"
+  ],
+  "schritte": [
+    {
+      "klick": ".ln-reiter button[data-gruppe=\"zuordnung\"]:has-text(\"Ohne LN (Zeitraum)\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"lnb-box-manuell\"][data-id=\"${eingabe.tag}|${eingabe.bi}|box\"]",
+      "nav": true
+    },
+    {
+      "waehle": ".ln-card:has([data-anker=\"lnb-box-manuell\"][data-id=\"${eingabe.tag}|${eingabe.bi}|box\"]) .ln-panel:has-text(\"Leistungszeitraum anpassen\") label:has-text(\"Von\") .jw",
+      "wert": "${eingabe.vonD}"
+    },
+    {
+      "waehle": ".ln-card:has([data-anker=\"lnb-box-manuell\"][data-id=\"${eingabe.tag}|${eingabe.bi}|box\"]) .ln-panel:has-text(\"Leistungszeitraum anpassen\") label:has-text(\"Bis\") .jw",
+      "wert": "${eingabe.bisD}"
+    },
+    {
+      "klick": ".ln-card:has([data-anker=\"lnb-box-manuell\"][data-id=\"${eingabe.tag}|${eingabe.bi}|box\"]) .ln-panel:has-text(\"Leistungszeitraum anpassen\") button.btn-mini:has-text(\"Zuordnen\")"
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:<fichier>). Onglets : div.seg2.wrap.ln-reiter (src/modules/ln/components/LnManagementView.jsx:1199), boutons « Nach Tag » data-gruppe=eingang (:1202), « Ohne LN (Zeitraum) » data-gruppe=zuordnung (:1200), « Tankbelege » data-gruppe=abrechnung (:1214), « Dateien » data-gruppe=archiv (:1230) — un setSeg, d'où nav:true ; scopés par .ln-reiter et data-gruppe car « Ohne LN (Zeitraum) » existe aussi en linkbtn (:1158). Boîte de question : src/components/Bestaetigen.jsx:78 (.frage-box) et :115 (input.inp.frage-voll quand eingabe sans mehrzeilig). Onglet « Ohne LN (Zeitraum) » : BoxCard (src/modules/ln/components/LnManagementView.jsx:840-1100, .ln-card :870). Clef de box = boxKey(tag, bi) = `${tag}|${bi}|box` (src/modules/ln/management.js:387, posée :513), d'où data-id=\"${eingabe.tag}|${eingabe.bi}|box\". Bouton data-anker=\"lnb-box-manuell\" data-id={box.key} « 🗓 Manuell zuordnen » (:963, rendu si needsLn && upload) → zeitraumManuellStart (setState, :487) d'où nav. Panneau .ln-panel « Leistungszeitraum anpassen » (:1063-1078) : deux JosanWahl dans label « Von »/« Bis » (:1067, :1070), options value={d} = index de jour (tageOpts = box.zaehlendTage, :848) — choisies par data-wert = \"${eingabe.vonD}\"/\"${eingabe.bisD}\" (forme interpolée : data-wert est une chaîne) ; bouton « Zuordnen » btn-mini (:1075) → zeitraumManuellSenden (:488-495) → mgmt.boxManuellZuordnen(box, von, bis) (:492) → src/modules/ln/hooks.js:468-490 → lnManagementRepository.boxManuellZuordnen (:481)."
+}

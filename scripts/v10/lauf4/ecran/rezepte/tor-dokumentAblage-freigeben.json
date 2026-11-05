@@ -1,0 +1,34 @@
+{
+  "familie": "tor-dokumentAblage-freigeben",
+  "schirm": "ln",
+  "braucht": [
+    "id"
+  ],
+  "toren": [
+    "dokumentAblage.freigeben"
+  ],
+  "schritte": [
+    {
+      "geh": "ln"
+    },
+    {
+      "klick": "ln-volet-postfach",
+      "nav": true
+    },
+    {
+      "warte": "ln-postfach.sichten"
+    },
+    {
+      "klick": "ln-postfach.sicht-zeitraum",
+      "nav": true
+    },
+    {
+      "fuelle": "ln-postfach.suche",
+      "wert": "$eingabe.id"
+    },
+    {
+      "klick": "[data-anker=\"ln-postfach.zeile\"] [data-anker=\"ln-postfach.freigeben\"]"
+    }
+  ],
+  "anmerkung": "Lu au commit déployé 1b043f71b. Chemin commun : vue « ln » (geh, parce que les gestes de cette porte nomment parfois un autre écran de départ, ex. « plan ») ; onglet Postfach [data-anker=\"ln-volet-postfach\"] (src/modules/ln/components/LnManagementView.jsx:1226-1227, rend LnPostfach :1286-1289) ; [data-anker=\"ln-postfach.sichten\"] (src/modules/ln/components/LnPostfach.jsx:848) ; vue « Nach Zeitraum » [data-anker=\"ln-postfach.sicht-zeitraum\"] (:853), qui rend TOUS les dossiers (Zeile, :1021 et :1029), alors que « Zu tun » ne rend que ceux qui ont une prochaine action (:954) ; recherche [data-anker=\"ln-postfach.suche\"] (:873), filtrée par filtern() (src/modules/ln/postfach.js:1079-1082) sur [baustelle, anr, kunde, nummer, id, akte] — l'id du dossier est dok.wurzel || dok.id (postfach.js:469), donc l'id du document du geste (eingabe.id) isole SA ligne : la ligne [data-anker=\"ln-postfach.zeile\"] (LnPostfach.jsx:554-555) ne porte aucun attribut d'id au commit déployé, c'est la recherche qui la désigne. Mesuré dans le Drehbuch : « dok-vt2609-ln-b01-kw48 » n'est le préfixe d'aucun autre id. Si eingabe.id est une version ultérieure (wurzel ≠ id), la recherche ne rend rien et le geste s'arrête en rouge nommé, sans écrire. Les variantes falscher-akteur jouent les mêmes pas (onglet absent ou bouton grisé par rechte.*.darf : le joueur constate le refus). Porte : LnPostfach.jsx:669-677, bouton [data-anker=\"ln-postfach.freigeben\"] → dokumentAblage.freigeben(d.dokumentId, { von: wer }) (:676) ; grisé si déjà freigegeben, klassisch ou papier (:670)."
+}

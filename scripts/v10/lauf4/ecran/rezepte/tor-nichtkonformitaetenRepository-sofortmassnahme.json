@@ -1,0 +1,25 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-sofortmassnahme",
+  "schirm": "abweichungen",
+  "braucht": [
+    "id",
+    "text"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.sofortmassnahme"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.sofort\"]",
+      "nav": true
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.sofort-text\"] textarea",
+      "wert": "$eingabe.text"
+    },
+    {
+      "klick": "nk.panel.senden"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx (lu à 1b043f71b) : dossier li data-anker=nk.dossier data-nk={n.id} (:321-322) ; bouton nk.geste.sofort (:459-464, rendu tant que !geschlossen && !n.sofortmassnahme) → panel « sofort » (:622-633) : textarea dans Feld nk.panel.sofort-text (:628-630) ; nk.panel.senden (:570-572, kannSenden = texte non vide) → onPorte(\"sofortmassnahme\", {id, text: eins}) (:627) → porte (:186-195) → REGISTER.sofortmassnahme. Le panneau ne s'ouvre que dans le dossier visé (panel.id === n.id, :286)."
+}

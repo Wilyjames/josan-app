@@ -1,0 +1,11 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-tauschZurueckziehen",
+  "schirm": "antr",
+  "braucht": ["id", "grund"],
+  "toren": ["sonstigeAntraegeRepository.tauschZurueckziehen"],
+  "schritte": [
+    { "fuelle": "[data-anker=\"antrag.${eingabe.id}\"] .antrag-kollege-antwort:has(button:has-text(\"Zurückziehen (Dispo)\")) textarea.inp.ta", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"antrag.${eingabe.id}\"] .antrag-kollege-antwort button:has-text(\"Zurückziehen (Dispo)\")" }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:src/modules/antraege/components/SonstigeAntraegeBereich.jsx). CHEMIN BUREAU SEULEMENT (vue « antr ») : carte AntragKarte data-anker={\"antrag.\" + a.id} (:168) ; bloc a.status === \"kollege\" (.antrag-kollege-antwort, :255-270), rendu si kannBearbeiten(drole, a.typ) : textarea.inp.ta du motif (:263-264, sans ancre propre, d'où le scope par le bouton voisin) et bouton « ✕ Zurückziehen (Dispo) » (:265-268, disabled si motif vide) → tauschDispoZurueckziehen (:140-149) → sa.tauschZurueckziehen({ id: a.id, grund: notiz, akteur: drole, rolle: drole }) (:143), sans frage(). eingabe.id réel (« vt2609-av-m09-tausch », « vt2609-av-m13-tausch-0412 »). Le chemin Mitarbeiter (MaSonstigeAntraege.jsx:372, 478) est un autre écran : ses gestes nomment leur famille (« tausch-zurueckziehen-ma ») et ne passent pas par ce gabarit de porte (rezepte.mjs:106-108) ; les essais #deckung sans eingabe (ma:antr) tombent « exige des valeurs » — à mesurer, voir le rapport."
+}

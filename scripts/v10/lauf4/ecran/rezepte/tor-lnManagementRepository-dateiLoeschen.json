@@ -1,0 +1,28 @@
+{
+  "familie": "tor-lnManagementRepository-dateiLoeschen",
+  "schirm": "ln",
+  "braucht": [
+    "key",
+    "grund"
+  ],
+  "toren": [
+    "lnManagementRepository.dateiLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": ".ln-reiter button[data-gruppe=\"archiv\"]:has-text(\"Dateien\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"ln.ln-management.datei-loeschen\"][data-ln-management-key=\"${eingabe.key}\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:<fichier>). Onglets : div.seg2.wrap.ln-reiter (src/modules/ln/components/LnManagementView.jsx:1199), boutons « Nach Tag » data-gruppe=eingang (:1202), « Ohne LN (Zeitraum) » data-gruppe=zuordnung (:1200), « Tankbelege » data-gruppe=abrechnung (:1214), « Dateien » data-gruppe=archiv (:1230) — un setSeg, d'où nav:true ; scopés par .ln-reiter et data-gruppe car « Ohne LN (Zeitraum) » existe aussi en linkbtn (:1158). Boîte de question : src/components/Bestaetigen.jsx:78 (.frage-box) et :115 (input.inp.frage-voll quand eingabe sans mehrzeilig). Onglet Dateien (seg dateien, src/modules/ln/components/LnManagementView.jsx:1439-1452), liste « LEISTUNGSNACHWEISE » (mgmt.liste avec fileId) : bouton 🗑 data-anker=\"ln.ln-management.datei-loeschen\" data-ln-management-key={e.key} (:1450) → dateiLoeschenFragen(e) (:220-230) : frage() gefahr, eingabe {\"Grund (Pflicht)\", pflicht} (:226) → mgmt.dateiLoeschen(e, a.text) (:228) → src/modules/ln/hooks.js:906-913 → lnManagementRepository.dateiLoeschen({key, rec, akteur, baustelle, grund}) (:907). Le même bouton existe sur la carte « Nach Tag » (:630) mais seulement pour lnStatus eingereicht ; la liste Dateien les porte tous."
+}

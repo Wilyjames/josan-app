@@ -1,0 +1,15 @@
+{
+  "familie": "tor-azkKorrekturRepository-korrigieren",
+  "schirm": "lohnauto",
+  "braucht": ["name", "monat", "stunden", "grund"],
+  "toren": ["azkKorrekturRepository.korrigieren"],
+  "schritte": [
+    { "klick": ".lohn-bar .seg2 button:has-text(\"Nachweis\")", "nav": true },
+    { "waehle": ".kf-lt-akt .jw.w-text .jw-knopf", "wert": "$eingabe.name" },
+    { "waehle": ".kf-lt-akt .jw.inp:not(.w-text) .jw-knopf", "wert": "$eingabe.monat" },
+    { "fuelle": ".ln-panel:has(.ln-panel-t:has-text(\"AZK-Korrektur (Hand)\")) label:has-text(\"Stunden (±)\") input", "wert": "$eingabe.stunden" },
+    { "fuelle": ".ln-panel:has(.ln-panel-t:has-text(\"AZK-Korrektur (Hand)\")) label:has-text(\"Grund\") input", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"lohn-nachweis-azk-korrektur\"]" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b. src/modules/lohn/components/LohnBereich.jsx : barre .lohn-bar :2769, .seg2 :2770, onglet « Nachweis » :2774 (setSeg, nav) → NachweisTab :2792. src/modules/lohn/components/NachweisTab.jsx : Mitarbeiter = JosanWahl className=\"inp w-text\" :295-301 (option value=m.name → wert=$eingabe.name), Monat = JosanWahl className=\"inp\" :302-304 (option value=clef du mois, ex. 2026-11) — mêmes sélecteurs que tor-lohnRepository-nachweisErzeugt. Panneau AzkKorrekturPanel monté pour le Mitarbeiter et le mois choisis (:544-545) : titre .ln-panel-t « AZK-Korrektur (Hand) » :607, champ « Stunden (±) » input number :610-612, champ « Grund » input :613-616, bouton data-anker=\"lohn-nachweis-azk-korrektur\" « Korrektur buchen » :617-621 (désactivé tant que Stunden ou Grund est vide) → buchen :582-590 → azkKorrekturRepository.korrigieren({maId: ma.id, name: ma.name, monat, bereich, stunden, grund}) :585. maId vient du Mitarbeiter choisi. DOUTE : bereich n'est pas saisi par ce gabarit — il vaut l'onglet actif (aktiv, :96 : « baustelle » par défaut :45, « buero » si l'homme n'a QUE du Büro) ; les variantes du dossier portent toutes bereich=baustelle (Jonas Weber, M01) ; pour un homme à deux Nachweise (hatBeides, boutons .anw :320-322) l'onglet Baustelle est celui par défaut."
+}
