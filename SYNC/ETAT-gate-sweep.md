@@ -1,3 +1,10 @@
+# ÉTAT gate-sweep — 2026-11-05 20:38 UTC
+- branche : poussée @ 6088c0dc1 ; local wt-gs 958c0eb90 = vague 5 intégrée (S1×L1 croisés, sceaux course 10 déclarés, chaîne refabriquée, liens sans rc=1) ; suite lauf4 + push en cours.
+- TRAIN 18 : tête ag-PUB 6de8efaad prête (a64f12fc4, 88529a6ca, 40020c5c1, 3f64215bd, 2ab54bc4e + aufrufer/sceau/commentaire) ; la relecture a trouvé l'épingle m4 senden « RÉPARÉ » instable sans graine → commit neuf en cours, puis push + hash.
+- Rouges ag-PUB : kontrollen ① (lignes repository.js décalées par 40020c5c1 : régénérés à la pose) et sceaux ② (déjà rouge sur 6088c0dc1, guéri par la course 10 de wt-gs). Aucun rouge neuf.
+- ÉCRAN : 2 commits lecteur (basis app_state, Verlauf archive = BLOCKED) faits ; portaeWaehler/bouton gris en cours ; puis rejeu 26.11.
+- File : 6 tâches, pas besoin d'en ajouter.
+
 # ÉTAT gate-sweep — 2026-11-05 19:58 UTC
 - branche : poussée @ 6088c0dc1 ; local a564b526a = + vague 5 complète + COURSE 10 installée (28 jours sur 6088c0dc1, finie). Intégration vague 5 sur la tête (9 rouges de suite : croisement S1×L1, citations, sceaux, liens.mjs) en cours ; push ensuite.
 - TRAIN 18 (0b5744610) : a64f12fc4 + 88529a6ca (épingles gs0/m4) + 40020c5c1 PRODUIT (nacheinander async function, test d'exécution) en relecture ; + sceau mort erinnern ohne-r2 ; + waechter ① (AUFRUFER dokumentTypPflichtUmschalten) et ancres-imports ② (lot neuf).
