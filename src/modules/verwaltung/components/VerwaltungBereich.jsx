@@ -707,7 +707,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
     // « Pflicht » lève ou pose la règle qui bloque un homme pour TOUTES ses
     // fonctions : c'est le genre de ligne qu'on relit. Un auteur se dérive du
     // compte, et il s'écrit comme le nomme la maison, en une seule forme.
-    try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung")); }
+    try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung"), !pflichtFuerAlle(t)); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 

@@ -13,7 +13,7 @@ import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuer
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
-import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";
+import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben, anzeigeAnwenderMelden } from "../lib/ui-schrift.js";
 // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
 // La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
 // fonctions nommees, et chacune est mesuree par un banc sans React.
@@ -932,7 +932,7 @@ function applyUi(u){const r=document.documentElement;
   // 12.09.2026 : la taille et la police se règlent à volonté (lib/ui-schrift.js).
   // `data-fs` reste posé pour les anciennes règles qui le lisent encore.
   r.dataset.fs=(u&&(u.fsProzent!=null?u.fsProzent>100:u.fs==="gross"))?"big":"norm";
-  schriftAnwenden(r,u);}
+  schriftAnwenden(r,u);} anzeigeAnwenderMelden(applyUi);   // 05.11 PERF S2 (c) : le compte qui arrive est peint dès sa connexion (lib/ui-schrift.js)
 const FOTO={};const fotoHolen=fotoLader(FOTO); // 26.10.2026 · PERF WP3 : une lecture par portrait au plus, en lot (lib/fotoLader.js) — mesuré : 126 GET foto:<id> au repos.
 function Avatar({id,name,size=44}){
   const[src,setSrc]=useState(FOTO[id]??null);
@@ -1495,7 +1495,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
-  useEffect(()=>{if(DEMO){setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten)
+  useEffect(()=>{if(DEMO){const u=mitLokalerAnzeige({});setUiS(u);applyUi(u);setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten) · 05.11.2026 défaut (b) : en DEMO aussi, thème/taille/police de CET appareil se posent (mitLokalerAnzeige({}) : l'appareil seul, aucun magasin partagé lu) — banc perf-0511/demo-anzeige-des-geraets
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
     planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,setzen:(an)=>{setGlobalDemo(an);setDemoGlobalS(an);},index:()=>planungRepository.listWeeks(),weltJetzt:istGlobalDemo});   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas · R3.5.5 EXT-27 H3 : drapeau et index dans la même vague (index relu si le drapeau change le monde, lib/ladeplan.js#flaggeUndIndex)
@@ -3126,7 +3126,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const maLeseFehler=maOhneAkte&&maStartLeseFehler();if(maOhneAkte)
     return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
-        <div style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):tt("Kein Mitarbeiter-Datensatz")}</div>
+        <div data-anker="mitarbeiter-sans-fiche" style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):tt("Kein Mitarbeiter-Datensatz")}</div>
         {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" onErneut={()=>maStartNeuLaden(frischLesen.current)} text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
         {account.email&&<div className="hint" style={{fontSize:"var(--fs-sm)"}}>{account.email}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
@@ -3406,7 +3406,7 @@ function WeekPicker({data,wi,setWi}){
   // jamais atteinte. Trois commandes dont le seul libellé était un guillemet
   // typographique (‹ / ›) et une liste sans étiquette : ni un lecteur d'écran
   // ni personne ne pouvait les nommer. Le geste ne change pas, il se NOMME.
-  return(<div className="wp">
+  return(<div data-anker="einsatzleiter-plan-semaine-naviguer" className="wp">
     <button aria-label={tt("Vorherige Woche")} title={tt("Vorherige Woche")}
       onClick={()=>{if(wi<=1)archivAbrufen();setWi(Math.max(0,wi-1));}} disabled={wi===0}>‹</button>
     <JosanWahl aria-label={tt("Woche wählen")} title={tt("Woche wählen")}
@@ -3639,7 +3639,7 @@ function PasswordModal({onClose,toast,demo}){
 function MaViewSwitch({list,onPick}){
   const[open,setOpen]=useState(false);
   return(<div className={"side-grp mvs-grp"+(open?" gopen":"")}>
-    <button className="side-grp-h" onClick={()=>setOpen(o=>!o)}><span>{tt("Mitarbeiter-Ansicht")}</span><i className="grp-caret" aria-hidden="true">›</i></button>
+    <button data-anker="chefin-ma-ansicht" className="side-grp-h" onClick={()=>setOpen(o=>!o)}><span>{tt("Mitarbeiter-Ansicht")}</span><i className="grp-caret" aria-hidden="true">›</i></button>
     <div className="side-grp-items">
       {list.map(m=><button key={m.id} onClick={()=>onPick(m.name)}><Avatar id={m.id} name={m.name} size={22}/><span>{m.name}</span></button>)}</div>
   </div>);
@@ -5282,7 +5282,7 @@ function Dispo(props){
       {merk.favoriten.length>0&&<div className="side-grp gopen nav-fav" data-anker="menue-favoriten" data-gruppe="FAVORITEN">
         <div className="side-grp-h nav-fav-kopf"><span>{tt("FAVORITEN")}</span></div>
         <div className="side-grp-items">{merk.favoriten.map((f,i)=>(
-          <div className="nav-fav-zeile" key={f.pfad}>
+          <div data-anker="nav-fav-zeile" className="nav-fav-zeile" key={f.pfad}>
             <button type="button" data-anker={"menue-favorit-"+i} className={f.pfad===ortPfad?"on":""} title={f.titel}
               onClick={()=>{ortOeffnen(f.pfad);setMenuOpen(false);}}>
               <span aria-hidden="true">★</span><span>{f.titel}</span></button>
@@ -6709,7 +6709,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                   title={tt("Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen")}
                   aria-label={tt("Zwilling")+" · "+tt(DAYS[d])}
                   onClick={e=>{e.stopPropagation();onZwilling(c.bi,d);}}>⟳</button>}
-                {onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}
+                {onDelSchicht&&<button data-anker="einsatzleiter-plan-schicht-supprimer" className={"wm-del"+(c.letzte?" kaskade":"")}
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
@@ -11138,7 +11138,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const planBloecke={
     werkzeug:(<>
     <div className="plan-toolbar no-print">
-      {!nurLesen&&<button className="btn-dark" onClick={addB}>{I.plus}<span>{tt("Baustelle")}</span></button>}
+      {!nurLesen&&<button data-anker="einsatzleiter-plan-kasten-poser" className="btn-dark" onClick={addB}>{I.plus}<span>{tt("Baustelle")}</span></button>}
       {/* 02.09.2026 — les 245 : la copie emporte LA PORTE avec elle. `tuerFuerName`
           est la porte unique de cet écran (U0.2), figée sur le contexte mémoïsé. */}
       {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi,tuerFuerName)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
@@ -12722,7 +12722,7 @@ function QuartalView({data,openWeek,anlegen}){
     const zukunft=zukunftsWochen({vorhandeneTags:vorhanden,ab:today0(),anker:basis,anzahl:zukunftN});
     return{weeks,rows,totals,archivAnzahl:archiv.length,zukunft};},[data,mitArchiv,archivGrenze,zukunftN]);
   const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
-  return(<div>
+  return(<div data-anker="quartal">
     <div className="plan-toolbar"><input className="inp search" placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>
       {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>{archivAbrufen();setMitArchiv(v=>!v);}}
@@ -13062,7 +13062,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     chatOeffnen();
     gesendet();
     hinweisZeigen(tt("Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden."));};
-  return(<div className="wax">
+  return(<div data-anker="wa" className="wax">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
       {/* 07.10.2026 — LA RELANCE A UN SEUL ÉCRAN. Celle d'ici n'inscrivait
@@ -13101,7 +13101,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
           <div className="wax-dbtns no-print">
             {/* La POSE est partie chez les Bestätigungen (motif, canal,
                 procuration, validation) ; la REPRISE n'existe qu'ici. */}
-            {darfBest&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>{tt("↩ zurücknehmen")}</button>}
+            {darfBest&&curOk&&<button data-anker="einsatzleiter-wa-rueckmeldung" className="btn-ghost sm" onClick={()=>rueckName(cur)}>{tt("↩ zurücknehmen")}</button>}
             {darfConf&&!curOk&&go&&<button className="btn-ghost sm"
               title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
               onClick={()=>go("unbest")}>💬 {tt("Rückmeldung erfassen")}</button>}
@@ -14625,7 +14625,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   // vient de `b.block`/`b.tag` (les `BD` ne portent ni `bi` ni `d`).
   const setFlag=(b,flag,val)=>{if(lnMonatStop({bi:b&&b.block,d:b&&b.tag}))return;if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
     updateWeek(weekTag,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});};
-  return(<div>
+  return(<div data-anker="loehne">
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
@@ -14927,7 +14927,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
     // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
     try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}
     location.reload();};
-  return(<div>
+  return(<div data-anker="speicher">
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
       actions={<button className="linkbtn" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
       {sizes&&<div className="kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>
@@ -15036,7 +15036,7 @@ function KraftstoffFuelView(props){
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
   };
-  return(<div>
+  return(<div data-anker="fuel">
     {/* `ks-ansicht` ne peint rien : elle NOMME cette barre. Le Leitstand en
         rend une seconde `.seg2.wide` juste en dessous, et ses cinq volets
         commencent eux aussi par « ⛽ » : sans ce nom, lire « l'onglet actif »
@@ -15610,7 +15610,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
+  return(<div data-anker="matverfolgung" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
         <button className={seg==="woche"?"on":""} data-gruppe="planung" data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
@@ -16660,7 +16660,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const mp=(<div className="mp"><button title={mi>0?monthLabel(months[mi-1]):undefined} aria-label={mi>0?monthLabel(months[mi-1]):undefined} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
     <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
     <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
-  return(<div>
+  return(<div data-anker="lohnmonat">
     {/* UPDATE 10 : « Unteransicht derselben Berechnung ». C'est le mot le plus
         important des quatre bandes : cet écran ne tient PAS un second calcul
         du mois — il lit celui de « Lohn (automatisch) », depuis que le `rows`
@@ -17264,7 +17264,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   //  « Statistik seule ». L'onglet Rentabilität mène désormais à la
   //  Statistik ; Selbstkosten et Kundenanteil restent, sans Gewinn.
   // ------------------------------------------------------------
-  return(<div>
+  return(<div data-anker="finanzen">
     <div className="plan-toolbar no-print">
       <div className="seg2">{TABS.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{tt(l)}</button>)}</div>
       <div className="seg2">
@@ -18210,7 +18210,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     return(<button key={e} disabled={dis} title={dis?tt("Schon unter „An“ — nicht zusätzlich in Kopie"):""} className={"chip-pick"+(list.includes(e)?" on":"")} onClick={()=>tog(setter,list,e)}>
       <Avatar id={dpAvatarId(e)} name={nameOf(p.email)} size={20}/> {nameOf(p.email)}</button>);};
 
-  return(<div>
+  return(<div data-anker="showroom">
     <Sec n="✍️" t="NEUE NACHRICHT" sub="Schreib dem ganzen Team (öffentlicher Showroom) oder privat an bestimmte Personen und/oder Funktionen — mit optionaler Kopie.">
       <div style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
         <button className={"chip-pick"+(team?" on":"")} onClick={()=>setTeam(true)}>🌐 {tt("Ganzes Team")}</button>
@@ -19366,7 +19366,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             aria-expanded={verbundenFuerMa===m.id}
             title={tt("Alles, was mit dieser Person verbunden ist")}
             onClick={()=>setVerbundenFuerMa((x)=>x===m.id?"":m.id)}>🔗</button></td>
-          <td><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
+          <td data-anker="verwaltung-stamm-mitarbeiter-entfernen"><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
               <VerbundenPanel ergebnis={verbundenFuer({art:"person",name:clean(m.name)},verbundenWelt,{profil:drole})}/>
@@ -20438,13 +20438,13 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
           <span className="grow"/><span className="kf-chip blau">{tt("bei mir")}</span>{(c=>c&&<span className={"kf-chip "+c.farbe} data-anker="ma-fz-tuev">{tt(c.text)} {dateLabel(c.datum)}</span>)(maTuevChip(meins))}</div>{maAdacText(meins,dateLabel)&&<div className="hint" data-anker="ma-fz-adac" style={{marginTop:4}}>{maAdacText(meins,dateLabel)}</div>}{/* Audit 09-M2 / 09-M6 (30.10.2026) : sein TÜV und sein ADAC auf SEINER Karte */}
         <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:6,marginTop:6}}>
           <button className="btn-ghost sm" {...gesperrt} onClick={()=>{if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");setSheetFz(meins);}}>📝 {tt("Rückgabe / Protokoll")}</button>
-          <button className="btn-ghost sm" {...gesperrt} onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
+          <button data-anker="fuhrpark-panne-melden-ma" className="btn-ghost sm" {...gesperrt} onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
           <button className="btn-ghost sm" {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>:<div>
         <div className="hint">{meineFahrzeugProtokolle(fp,me&&{id:me.id,name:me.name}).length?tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark."):tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
+          <button data-anker="fuhrpark-anfrage-ma" className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>}
     </Sec>}
@@ -20782,7 +20782,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     else toast(tt(r.grund==="verweigert"?"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Aktivierung fehlgeschlagen"),"warn");
     m.getPushStatus().then(setNotif,()=>{});};
   return(<>
-    <div className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
+    <div data-anker="ma-plan" className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
       <span className="ma-hsum">{eins.length} {eins.length===1?tt("Einsatz ·"):tt("Einsätze ·")} {fmtH(total)} h</span></div>{/* 03.11.2026 · MA-WOCHE (Inhaber : « il doit tomber sur son planning […] voir rapidement tout son planning de la semaine […] invité à Bestätigen, à la prochaine action ») — die sieben Tage oben, EINE nächste Aktion ; Antippen springt zur Tageskarte. Bank : src/__tests__/hotfix-0311-ma-woche.test.jsx */}{week&&(()=>{const n=eins.filter(geplanteSchicht).length;const akt=naechsteAktion({faellige:best.faellige.length,geaenderte:best.geaenderte.filter(e=>selbstAntwortErlaubt(e,week.monday)).length,alleGruen:best.alleGruen,freigegeben:wocheFreigegeben,schichten:n,vorbei:best.offene.filter(e=>!selbstAntwortErlaubt(e,week.monday)).length});const zu=(s)=>{if(!s)return;setMcAuf(p=>({...p,[s.block+"-"+s.tag]:true}));setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById(`mcard-${s.block}-${s.tag}`);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},80);};const g=best.geaenderte.find(e=>selbstAntwortErlaubt(e,week.monday));return <MaWocheKalender tage={wochenBlickTage({tage:DAYS_S.map(x=>tt(x)),datumVon:d=>dayDate(week.monday,d),eins,statusVon:e=>best.statusVon(e),abwesend:dd=>isAbsent(abs,name,dd)||null,heute:now})} kopf={tt("Deine Woche")} unter={`KW ${isoWeek(dayDate(week.monday,0))} · ${n} ${n===1?tt("Schicht"):tt("Schichten")} · ${fmtH(total)} h`} aktion={akt} busy={bstBusy||nurLesen||!wocheFreigegeben} naechste={(akt.art==="ok"||akt.art==="gesperrt")&&next?`${tt("Nächste Schicht")}: ${tt(DAYS_S[(next.start.getDay()+6)%7])} ${dateLabel(next.start)} · ${next.baustelle} · ${startZeit(next.uhrzeit)}`:null} onTag={zu} onAktion={akt.art==="bestaetigen"?wocheOk:akt.art==="geaendert"&&g?()=>zu({block:g.block,tag:g.tag}):null}/>;})()}
     {/* ============================================================
         29.09.2026 · Z4, CLAUSE 226 — LA MAPPE DU SAKRA REÇOIT LA VUE DU JOUR.
@@ -20968,7 +20968,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               {isToday&&sak&&gleicherName(sak.name,name)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{
                 const team=all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name));
                 if(!team.length)return null;
-                return(<div className="mc-team-meldung no-print">
+                return(<div data-anker="mitarbeiter-sakra-team" className="mc-team-meldung no-print">
                   <div className="fns"><b>⭐ {tt("Team melden (Sakra):")}</b> {tt("wer war wirklich da?")}</div>
                   {team.map(k2=>{const a2=anwesen[k2.id];const st2=a2&&(typeof a2==="object"?a2.st:a2);
                     return(<div key={k2.id} className="mc-team-row">
@@ -21077,7 +21077,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                     const mkL=dd?monthKey(dd):null;const zuE=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ) : Rücknahmen erlaubt, ohne Lohnwirkung — le mois clos se NOTE (« nach Abschluss »), il ne refuse plus
                     try{if(rec.fileId&&!bleibt.length)await dateiEntfernen(rec.fileId);}catch(err){return toast(tt(schreibFehlerText(err)),"err");}entfernenAnkuendigen("state:ln",[...mitgehen,key]);setLnState(p=>{const nn={...(p||{})};mitgehen.forEach(k=>{delete nn[k];});delete nn[key];return nn;});if(zuE)logEreignis({domaene:"ln",aktion:"ln_entfernt",akteur:name,ref:key,vorher:rec.st||null,nachher:null,details:{key,nachAbschluss:mkL,vermerk:lnNachAbschlussText(mkL)}});toast(zuE?`${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mkL))}`:tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
-                    <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
+                    <button data-anker="mitarbeiter-ln" className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
                     <button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}}));if(zuL)toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mkL))}`);}}>{tt("digital erfasst ✓")}</button></>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:C.amber}}>🔒 {tt(lnZuGrund)}</span>}
                 </div>);})()}
               {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];const zbAb=befund?(((befund.fuerEinsatz(e)||{}).abrechnung)||null):null; // 22.10, ordre de Wilfrid (volet 3) : le décompte du Lohn-Manager se VOIT ici, sans attendre un OK
@@ -21505,7 +21505,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
   if(["tausch","vorschuss","checkin"].includes(bereich)){const twi=weekIndexForDate(data,today0());
     return<MaSonstigeAntraege me={me} mitarbeiter={data.stammdaten.mitarbeiter} nurLesen={nurLesen}
       week={twi>=0?data.weeks[twi]:null} toast={toast} ansicht={bereich} onZurueck={()=>setBereich(null)}/>;}
-  return(<div>
+  return(<div data-anker="ma-antr">
     <div className="antr-btns four antr-separated">
       <button className="kf-entry" data-anker="ma-antrag-kraftstoff" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
       {sakra&&<button className="kf-entry" onClick={()=>setBereich("ln")}>⭐<span>{tt("Leistungsnachweise")}</span></button>}
@@ -21676,12 +21676,12 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           {soc.instagram&&<a className="soc soc-ig" href={href(soc.instagram)} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>}
           {soc.tiktok&&<a className="soc soc-tt" href={href(soc.tiktok)} target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16.6 3c.25 2.02 1.5 3.44 3.4 3.6v2.55c-1.1.11-2.06-.25-3.18-.93v5.62c0 3.05-2.28 5.16-5.03 5.16A5.1 5.1 0 0 1 6.7 14c0-2.94 2.4-5.1 5.34-4.9v2.66c-.28-.09-.6-.14-.92-.14-1.4 0-2.5 1.15-2.5 2.5s1.1 2.48 2.5 2.48c1.42 0 2.56-1.12 2.56-2.55V3h2.92z"/></svg><span>TikTok</span></a>}
         </div></Sec>);})()}
-    <Sec n="≡" t="MEINE LOHNABRECHNUNGEN">
+    <Sec anker="mitarbeiter-lohnabrechnung" n="≡" t="MEINE LOHNABRECHNUNGEN">
       {meine.length?meine.map(l=>(<div key={l.id} className="drow">
         <span className="b w150">{monthLabel(l.monat)}</span><span className="grow fns">{l.fname}</span>
         <button className="linkbtn" onClick={()=>maAnsehen(l.fileId,"Lohn_"+l.monat+".pdf")}>👁 {tt("ansehen")}</button><button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
         :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
-    <Sec n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
+    <Sec anker="mitarbeiter-meine-daten" n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
       <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>{/* 03.11 (Inhaber) : SAP-Nr./Share-ID gehören der SCHICHT (Karte im Plan), nicht dem Konto — hier nicht mehr */}{/* 25.10 (Wilfrid) : SAP-Nr. et Share-ID LUES DU WOCHENPLAN (plus des Stammdaten), lecture seule — « — » quand le plan ne les porte pas, jamais inventes */}
       {/* U1.5 — MEINE ANGABEN : SES FAITS, JAMAIS SON RANG (D3).
           Place ICI et pas dans un ecran neuf : c est deja l endroit ou il
@@ -21766,7 +21766,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <DatumFeld className="inp" title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Ablaufdatum")} value={qd} readOnly={nurLesen} disabled={nurLesen} onChange={e=>setQd(e.target.value)}/>
         <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.doc}<span>{qf?.name||tt("Datei (optional)")}</span>
           <input type="file" accept="image/*,application/pdf" style={{display:"none"}} disabled={nurLesen} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setQf(null)}>✕</button>}
-        <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
+        <button data-anker="mitarbeiter-nachweise" className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
     {/* 13.09.2026 — CE QUI LUI A ETE ENSEIGNE, IL PEUT ENFIN LE VOIR.
         Une Unterweisung est un registre legal : l'interesse doit pouvoir
         constater qu'il a ete instruit, et quand. Lecture seule — c'est la
@@ -21824,7 +21824,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           <option value="">{tt("Wie im Haus")}</option>
           {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</JosanWahl></label>
       <div className="hint">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</div></Sec>
-    <Sec n="🌐" t="GEBURTSTAG & NOTFALLKONTAKT">
+    <Sec anker="mitarbeiter-sprache-notfall" n="🌐" t="GEBURTSTAG & NOTFALLKONTAKT">
       <label className="lbl">{tt("Geburtstag")} 🎂
         <DatumFeld className="inp" defaultValue={me.geburtstag||""} {...nurLesenFeld}
           onBlur={e=>{if(nurLesen)return;const v=e.target.value;if(v!==(me.geburtstag||"")){rueckmeldung(updMe({geburtstag:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Geburtstag gespeichert — wir denken an dich!"));else{try{e.target.value=me.geburtstag||"";}catch{/* démonté */}}}).catch(()=>{});}}}/></label>
@@ -21900,7 +21900,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
       <div className="fl-nav">
         {step>0?<button className="btn-ghost" onClick={()=>setStep(step-1)}>‹ {tt("Zurück")}</button>:<span/>}
         {step<1?<button className="fl-cta" onClick={()=>setStep(step+1)}>{tt("Weiter")} ›</button>
-               :<button className="fl-cta" onClick={save}>🚀 {tt("Los geht's!")}</button>}
+               :<button data-anker="mitarbeiter-erstlogin" className="fl-cta" onClick={save}>🚀 {tt("Los geht's!")}</button>}
       </div>
       <button className="fl-skip" onClick={()=>patch({})}>{tt("Später einrichten — direkt zur App")}</button>
     </div>

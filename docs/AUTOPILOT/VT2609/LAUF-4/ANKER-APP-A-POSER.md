@@ -6,9 +6,9 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
-| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 52 | 236 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 395 |
-| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 494 | 2 586 |
+| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 49 | 229 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 154 | 1 310 |
+| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 481 | 2 557 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
 **au code de sortie nu**.
@@ -33,7 +33,7 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 2 843 |
+| `data-anker="…"` littéral | 2 868 |
 | dont au schéma K16 (`data-id` à côté) | 120 |
 | `data-anker={… + …}` **cuite** | 225 |
 | `data-testid={… + …}` **cuite** | 59 |
@@ -46,15 +46,15 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 708 |
-| noms distincts | 579 |
-| dont cités dans plus d’un lot | 113 |
-| **ancres d’app à poser** | **230 noms, 1 833 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 832** |
-| sur | 38 fichiers, **79 endroits** |
+| lignes dans les trois tables | 684 |
+| noms distincts | 561 |
+| dont cités dans plus d’un lot | 108 |
+| **ancres d’app à poser** | **216 noms, 1 760 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 759** |
+| sur | 38 fichiers, **77 endroits** |
 
-Un nom cité dans deux lots est **une seule pose**. Les 230 noms à poser ne font que
-**79 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
+Un nom cité dans deux lots est **une seule pose**. Les 216 noms à poser ne font que
+**77 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
 
 ## `hoch474-*` n’est pas une ancre : c’est l’id d’une recette (69 nom(s) dans ce tas)
 
@@ -163,14 +163,14 @@ Appels :
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « verlauf », avec le nom de la vue lui-meme (`data-anker="verlauf"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
-## ② Ensuite : les 73 **racines d’écran** à nommer — 37 poses
+## ② Ensuite : les 72 **racines d’écran** à nommer — 37 poses
 
 Ces noms n’affirment pas qu’un élément est là : ils affirment que **l’écran est affiché**. La
 surface est donc l’élément racine de l’écran, portant le nom de la vue lui-même
 (`data-anker="plan"`), comme `BilanzSchirm.jsx:39` et les 16 écrans P5 le font déjà. Désigner à la
 place une ancre quelconque de l’écran serait un **faux couvert** — la faute de `note_navg` au LAUF 3.
 
-Les 73 noms ne font que **37 poses** : plusieurs recettes visent le même écran.
+Les 72 noms ne font que **37 poses** : plusieurs recettes visent le même écran.
 
 | fichier · composant | noms | citations | noms cités |
 |---|---|---|---|
@@ -179,13 +179,13 @@ Les 73 noms ne font que **37 poses** : plusieurs recettes visent le même écran
 | `src/legacy/App.jsx` · MaterialView | 2 | 25 | `material` (21)<br>`hoch474-material` (4) |
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` · FuhrparkBereich | 11 | 25 | `hoch474-fzkosten` (4)<br>`hoch474-fzliste` (4)<br>`hoch474-fzprotokoll` (4)<br>`hoch474-fzzuord` (4)<br>`hoch474-fzfahrten` (3)<br>`hoch474-fzadac` (1)<br>`hoch474-fzereignis` (1)<br>`hoch474-fzfuehrerschein` (1)<br>`hoch474-fzpostfach` (1)<br>`hoch474-fzversicherung` (1)<br>`hoch474-fzwartung` (1) |
 | `src/legacy/App.jsx` · MA | 7 | 21 | `hoch474-ma-stunden` (5)<br>`hoch474-ma-antr` (4)<br>`hoch474-ma-heute` (4)<br>`hoch474-ma-plan` (4)<br>`hoch474-ma-profil` (2)<br>`hoch474-ma-chat` (1)<br>`hoch474-ma-material` (1) |
-| `src/legacy/App.jsx` · KraftstoffFuelView | 2 | 18 | `fuel` (14)<br>`hoch474-fuel` (4) |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` · VerwaltungBereich | 6 | 15 | `hoch474-dokumente` (4)<br>`hoch474-medizinisch` (4)<br>`hoch474-urlaubverw` (4)<br>`hoch474-bestaetigungen` (1)<br>`hoch474-kosten` (1)<br>`hoch474-psakleidung` (1) |
 | `src/modules/koordination/components/TeamleiterBereich.jsx` · TeamleiterBereich | 4 | 13 | `hoch474-koord` (4)<br>`hoch474-todosall` (4)<br>`hoch474-ziele` (4)<br>`hoch474-ueberwachung` (1) |
 | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` · FahrgemeinschaftBereich | 2 | 11 | `fahrgemeinschaft` (7)<br>`hoch474-fahrgemeinschaft` (4) |
 | `src/legacy/App.jsx` · PlanEdit | 3 | 6 | `hoch474-plan` (4)<br>`hoch474-wochenplan-reihe` (1)<br>`hoch474-wochenplan-woche` (1) |
 | `src/legacy/App.jsx` · WeekPicker | 2 | 5 | `hoch474-durchfuehrung` (4)<br>`hoch474-wa` (1) |
 | `src/legacy/App.jsx` · Cockpit | 1 | 4 | `hoch474-cockpit` (4) |
+| `src/legacy/App.jsx` · KraftstoffFuelView | 1 | 4 | `hoch474-fuel` (4) |
 | `src/legacy/App.jsx` · LohnMonatView | 1 | 4 | `hoch474-lohnmonat` (4) |
 | `src/legacy/App.jsx` · LohnSaetzeView | 1 | 4 | `hoch474-loehne` (4) |
 | `src/legacy/App.jsx` · LohnView | 1 | 4 | `hoch474-lohn` (4) |
@@ -244,7 +244,7 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `statistiker-periode` | 4 | K7, V3 | KostenTab (1281-1871) | le selecteur de periode de l'onglet Kosten |
 | `statistiker-rentab-export` | 2 | V3 | StatistikBereich (990+) | les exports de la Rentabilität (PDF/Excel Premium, CSV, DATEV) — `StatistikBereich.jsx` n'ancre que trois etats, aucun geste |
 
-### `src/legacy/App.jsx` — 77 ancre(s), 347 citation(s)
+### `src/legacy/App.jsx` — 64 ancre(s), 275 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
@@ -253,21 +253,14 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `einsatzleiter-msgs-envoyer` | 17 | K7, KONTROLLE, V3 | MsgsView | le fil d'un destinataire et la ligne d'un message envoye |
 | `mitarbeiter-fahrzeug` | 17 | K7, V3 | MaProfil (21439+) | la carte « Mein Fahrzeug » : immatriculation, periode d'attribution, etat (uebernommen / Panne / kein Fahrzeug) |
 | `mitarbeiter-unterkunft` | 17 | K7, KONTROLLE, V3 | MaProfil / bloc Meine Unterkunft | la carte du logement : nom, adresse, periode, etat (beendet) |
-| `fuel` ② | 14 | KONTROLLE | KraftstoffFuelView (14884-15022) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="fuel"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `mitarbeiter-lohnabrechnung` | 11 | K7, V3 | MaProfil (21439+) | la ligne d'un bulletin depose (mois, montant, lien de telechargement) |
 | `statistiker-finanzen-rechnung` | 10 | K7, V3 | FinanzenView | la ligne d'un Kasten avec sa Rechnungs-Nr. et son montant |
-| `einsatzleiter-wa-rueckmeldung` | 9 | K7, KONTROLLE, V3 | WhatsAppExport | la ligne d'une personne dans la liste WhatsApp, son etat et les gestes relancer / bestaetigt / retirer |
 | `teamleiter-schwarzes-brett` | 9 | K7, V3 | MsgsView | la carte d'un Aushang publie et son compteur de lectures |
-| `fuhrpark-anfrage-ma` | 8 | KONTROLLE | App (20335+) | le bouton « 🙋 Fahrzeug anfragen » du cote Mitarbeiter (Mein Fahrzeug) |
 | `master-einladen` | 8 | V3 | Stammdaten (17958+) | le bouton « Einladen » de Team & Rollen (l.17958, et l'etat « einladbar » l.18690) |
 | `einsatzleiter-antr-au-fehlt` | 7 | V3 | MA (21418+) | l'etat « AU manquante encore visible » des Antraege : le dossier reste ouvert tant que l'arret de travail n'est pas depose, et rien ne nomme cet etat. Les trois boutons voisins sont nus eux aussi (l.21406-21419) |
 | `einsatzleiter-plan-kasten-nommer` | 7 | KONTROLLE | App (9884+) | le nommage du chantier et de son adresse dans un Baustellenkasten — la rangee de commandes du Kasten est tres ancree (`kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.soll`, l.9884-9940), mais les CHAMPS de titre et d'adresse ne le sont pas |
-| `einsatzleiter-plan-kasten-poser` | 7 | KONTROLLE, V3 | App (9884+) | la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten |
-| `fuhrpark-panne-melden-ma` | 7 | KONTROLLE | App (20284+) | le bouton « ⚠ Panne melden » du cote Mitarbeiter |
 | `material-artikel-anlegen` | 7 | KONTROLLE, V3 | MaterialView (15441+) | la creation d'une fiche d'inventaire (« Artikel gespeichert ») dans Bestand & Radar — les trois volets du Material sont ancres (`mat-volet-woche`, `-bestand`, `-verbrauch`, l.15509-15517), aucune commande ne l'est |
 | `material-artikel-supprimer` | 7 | KONTROLLE | MaterialView (15467+) | la suppression d'un article de l'inventaire (« Artikel wirklich aus dem Inventar entfernen? ») et son motif obligatoire |
 | `master-sperrregel` | 6 | KONTROLLE | App (18273+) | la regle de blocage de la planification (« Sperrregel für die Planung ändern? ») dans les Stammdaten › Nachweise |
-| `mitarbeiter-sakra-team` | 6 | KONTROLLE | App (20865+) | le geste « ⭐ Team melden (Sakra) » de l'onglet Plan du Mitarbeiter |
 | `hoch474-ma-stunden` ② | 5 | V3 | MA (19572+) | l'ELEMENT RACINE de l'ecran « ma-stunden », avec le nom de la vue lui-meme (`data-anker="ma-stunden"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `unterkunft-msgs` | 5 | K7, V3 | MsgsView | le fil d'un sujet Unterkunft et sa ligne de message |
 | `hoch474-cockpit` ② | 4 | V3 | Cockpit (6361+) | l'ELEMENT RACINE de l'ecran « cockpit », avec le nom de la vue lui-meme (`data-anker="cockpit"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
@@ -285,7 +278,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `hoch474-speicher` ② | 4 | V3 | SpeicherView (14831+) | l'ELEMENT RACINE de l'ecran « speicher », avec le nom de la vue lui-meme (`data-anker="speicher"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `kraftstoff-whatsapp-bericht` | 4 | V3 | KraftstoffFuelView (15187+) | les deux boutons de rapport WhatsApp — « 📲 Bericht » hebdomadaire (l.15187) et « WhatsApp Monats-Bericht » (l.15195) — avec leur « Kopieren » (l.15196) |
 | `master-schreibrecht-case` | 4 | V3 | Stammdaten (18333+) | la case a cocher d'un Schreibrecht (l.18333) |
-| `mitarbeiter-nachweise` | 4 | K7, V3 | MaProfil (21439+) | la liste des Nachweise du salarie et leur etat |
 | `kraftstoff-auswertung-berechnen` | 3 | V3 | KraftstoffFuelView (15186+) | le bouton « berechnen » / « ↻ neu » de la table hebdomadaire de l'Auswertung |
 | `mitarbeiter-hors-ligne` | 3 | V3 | MA (19445+) | la file d'attente hors ligne (« la file qui ne perd rien ») : le shell `MA` ancre son bandeau et sa barre d'onglets, et rien ne nomme l'etat de la file |
 | `verwaltung-stamm-nouveau-mitarbeiter` | 3 | V3 | Stammdaten (19201+) | l'entree d'un nouvel homme aux Stammdaten — le tableau « Name / Startpunkt / … » (l.19201) et sa ligne de creation |
@@ -296,7 +288,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `lohn-suche-globale` | 2 | K7, V3 | MsgsView / recherche globale | le champ de recherche globale et la ligne de resultat |
 | `material-kaskade-storno` | 2 | V3 | MaterialView (15523+) | le bandeau « 🚨 MATERIAL-AUSGANG ANNULLIERT » de la cascade (rendu deux fois, l.15523 et l.15817) : le lecteur lit l'annonce, qui n'a aucune ancre |
 | `mitarbeiter-connexion` | 2 | V3 | MA (3377+) | l'ecran de depart, connexion et langue (le selecteur `lang-sel`, l.3377) |
-| `mitarbeiter-meine-daten` | 2 | V3 | Stammdaten (19220+) | le « Startpunkt » (adresse) et le telephone de la fiche personnelle (l.19201-19220) |
 | `statistiker-mitteilungen` | 2 | K7, V3 | MsgsView | l'onglet d'un sujet de Mitteilungen et sa ligne de refus |
 | `statistiker-socle-lecture` | 2 | V3 | PlanEdit (9932+) | la lecture seule du socle (Wochenplan, Baustellen-Postfach, Datencenter) : le bandeau d'outils `kasten.werkzeug` (l.9932) EST ancre, mais rien ne nomme l'etat « lecture seule » que le lecteur veut constater |
 | `adm-konten-rechte` | 1 | V3 | Stammdaten (18333+) | (pas de fiche) les droits de compte, au meme endroit que la case de Schreibrecht (l.18333) |
@@ -318,12 +309,8 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `material-bedarf-historie` | 1 | V3 | MaterialView (15589+) | le bouton « 📋 Bedarf aus der Historie » (la prevision proposee) et les « alle übernehmen » / « übernehmen » qui le suivent (l.15606-15618) |
 | `material-message-equipe-jour` | 1 | V3 | MatTeamMsg (15249+) | le message au jour a l'equipe — le composant `MatTeamMsg` (defini l.15249, rendu l.15617) ne porte aucune ancre |
 | `material-woche-position-editer` | 1 | V3 | MaterialView (15583+) | l'edition d'une position de la semaine et son « Position löschen » (« Die Zeile … », l.15583) |
-| `mitarbeiter-erstlogin` | 1 | V3 | MA (3377+) | le premier demarrage (assistant de bienvenue), au meme endroit que la connexion |
 | `mitarbeiter-neue-version` | 1 | V3 | MA (3377+) | l'annonce d'une nouvelle version (mise a jour sans geste, service worker) — rien ne la nomme |
-| `mitarbeiter-sans-fiche` | 1 | V3 | MA (19445+) | l'etat « Kein Mitarbeiter-Datensatz » d'un compte sans fiche |
-| `mitarbeiter-sprache-notfall` | 1 | V3 | MA (21061+) | la langue, l'anniversaire et le contact d'urgence du profil, dans le meme bloc que le Notfall (l.21061) |
 | `mitarbeiter-wecker` | 1 | V3 | MA (20635+) | le chargement du reveil (.ics) et le rappel du navigateur (« 🔔 Erinnerung aktiv — solange App offen ») |
-| `nav-fav-zeile` | 1 | V3 | null (6222+) | la ligne des favoris du menu, sur le modele de la barre mobile voisine (`data-anker="mobbar"` plus `data-anker={"mobbar-"+id}` par bouton) |
 | `teamleiter-plan-kasten` | 1 | V3 | PlanEdit (9884+) | la pose d'un Kasten par le Teamleiter — meme surface que pour l'Einsatzleiter, et le droit est rarement exerce ; la rangee de commandes est ancree, la POSE d'un nouveau Kasten ne l'est pas |
 
 ### `src/modules/lohn/components/BueroTab.jsx` — 4 ancre(s), 105 citation(s)
@@ -522,14 +509,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `hoch474-kosten` ② | 1 | V3 | VerwaltungBereich (99+) | l'ELEMENT RACINE de l'ecran « kosten », avec le nom de la vue lui-meme (`data-anker="kosten"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `hoch474-psakleidung` ② | 1 | V3 | VerwaltungBereich (99+) | l'ELEMENT RACINE de l'ecran « psakleidung », avec le nom de la vue lui-meme (`data-anker="psakleidung"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
-### `src/modules/koordination/components/GfCockpit.jsx` — 3 ancre(s), 18 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `chefin-bericht-archivieren` | 9 | KONTROLLE, V3 | GfCockpit (933+) | le bouton « 🗂 Archivieren » d'un rapport — il est rendu juste AVANT le « 🗑 » qui, lui, est ancre (l.934), et le commentaire du fichier (l.931) explique qu'il vient avant lui a dessein |
-| `chefin-bericht-wiederherstellen` | 8 | KONTROLLE, V3 | GfCockpit (970+) | le bouton de restauration d'un rapport archive (« Bericht wiederherstellen? », l.814) |
-| `chefin-ma-ansicht` | 1 | V3 | GfCockpit (634+) | la Mitarbeiter-Ansicht (« regarder par les yeux d'un salarie ») — la SECTION est ancree (`gf.ma-dashboard`, l.634), la bascule de regard non |
-
 ### `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` — 3 ancre(s), 18 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -537,6 +516,13 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `kraftstoff-wieder-oeffnen` | 9 | KONTROLLE, V3 | LeitstandAnfragen (392+) | le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410) |
 | `kraftstoff-freigabe-korrigieren` | 8 | KONTROLLE | LeitstandAnfragen (395+) | le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401) |
 | `chefin-fuel-annehmen` | 1 | V3 | LeitstandAnfragen (441+) | le bouton « Annehmen » d'une Anfrage — IL EST ANCRE (`kraftstoff.anfrage.annehmen`), mais le lecteur de CE lot le lit sous le nom de la CHEFIN alors que la fiche de `kontrolle` le lit sous `kraftstoff-annehmen` : meme bouton, deux noms de fiche. Je le range a poser plutot que de resoudre deux fiches vers une seule ancre sans que la passerelle soit signee |
+
+### `src/modules/koordination/components/GfCockpit.jsx` — 2 ancre(s), 17 citation(s)
+
+| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|---|
+| `chefin-bericht-archivieren` | 9 | KONTROLLE, V3 | GfCockpit (933+) | le bouton « 🗂 Archivieren » d'un rapport — il est rendu juste AVANT le « 🗑 » qui, lui, est ancre (l.934), et le commentaire du fichier (l.931) explique qu'il vient avant lui a dessein |
+| `chefin-bericht-wiederherstellen` | 8 | KONTROLLE, V3 | GfCockpit (970+) | le bouton de restauration d'un rapport archive (« Bericht wiederherstellen? », l.814) |
 
 ### `src/modules/bestaetigung/components/GanzeWocheLeiste.jsx` — 1 ancre(s), 12 citation(s)
 
@@ -651,11 +637,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 19 | 26 | 81 | 529 |
-| **ANC2** | 1 | 28 | 77 | 347 |
+| **ANC1** | 19 | 26 | 80 | 528 |
+| **ANC2** | 1 | 26 | 64 | 275 |
 | **ANC3** | 18 | 25 | 72 | 957 |
 
-### ANC1 — 19 fichier(s), 26 endroit(s), 529 citation(s)
+### ANC1 — 19 fichier(s), 26 endroit(s), 528 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -663,7 +649,7 @@ section ③ ci-dessus.
 | fichier | endroits | citations |
 |---|---|---|
 | `src/modules/koordination/components/TeamleiterBereich.jsx` | 3 | 100 |
-| `src/modules/koordination/components/GfCockpit.jsx` | 1 | 18 |
+| `src/modules/koordination/components/GfCockpit.jsx` | 1 | 17 |
 | `src/modules/diagnose/components/DiagnoseView.jsx` | 4 | 83 |
 | `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 2 | 39 |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 2 | 20 |
@@ -682,14 +668,14 @@ section ③ ci-dessus.
 | `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 1 |
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 
-### ANC2 — 1 fichier(s), 28 endroit(s), 347 citation(s)
+### ANC2 — 1 fichier(s), 26 endroit(s), 275 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
 
 | fichier | endroits | citations |
 |---|---|---|
-| `src/legacy/App.jsx` | 28 | 347 |
+| `src/legacy/App.jsx` | 26 | 275 |
 
 ### ANC3 — 18 fichier(s), 25 endroit(s), 957 citation(s)
 

@@ -2106,24 +2106,12 @@
    }
   },
   "mitarbeiter-lohnabrechnung": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bloc Lohnabrechnungen de MaProfil (App.jsx:21439+) n'est pas ancre : la seule chose en portee est son voisin `ma-profil.benachrichtigungen` (:21732). Le mois lu (« November 2026 ») et le montant (« 45,60 € ») n'ont pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaProfil",
-    "von": 21439,
-    "quoi": "la ligne d'un bulletin depose (mois, montant, lien de telechargement)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 6,
-    "ecrans": [
-     "ma-tab:profil"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21679), passée de « ancre à poser » à « resolu ».] Le bloc Lohnabrechnungen de MaProfil (App.jsx:21439+) n'est pas ancre : la seule chose en portee est son voisin `ma-profil.benachrichtigungen` (:21732). Le mois lu (« November 2026 ») et le montant (« 45,60 € ») n'ont pas de surface.",
+   "anker": [
+    "mitarbeiter-lohnabrechnung"
+   ],
+   "vocabulaire": "fiche"
   },
   "mitarbeiter-ganze-woche": {
    "proposition": "ancre-a-poser",
@@ -2181,24 +2169,12 @@
    }
   },
   "mitarbeiter-nachweise": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme onglet Profil : les Nachweise du salarie n'y ont pas d'ancre. Les `sakra-mappe-nachweis*` existent mais appartiennent a l'ecran P5 Sakra-Mappe, et `lohn-nachweis-azk` a l'onglet Nachweis du bureau de paie.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaProfil",
-    "von": 21439,
-    "quoi": "la liste des Nachweise du salarie et leur etat"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "ma-tab:profil"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21769), passée de « ancre à poser » à « resolu ».] Meme onglet Profil : les Nachweise du salarie n'y ont pas d'ancre. Les `sakra-mappe-nachweis*` existent mais appartiennent a l'ecran P5 Sakra-Mappe, et `lohn-nachweis-azk` a l'onglet Nachweis du bureau de paie.",
+   "anker": [
+    "mitarbeiter-nachweise"
+   ],
+   "vocabulaire": "fiche"
   },
   "chefin-ueberwachung": {
    "proposition": "resolu",
@@ -2643,23 +2619,12 @@
    }
   },
   "einsatzleiter-wa-rueckmeldung": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran `wa` (WhatsApp-Rueckmeldung) ne porte AUCUNE ancre : rien en portee hors le `.blatt` de la coque. « Tobias Reim » et l'etat abgelehnt n'ont pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "WhatsAppExport",
-    "quoi": "la ligne d'une personne dans la liste WhatsApp, son etat et les gestes relancer / bestaetigt / retirer"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "wa"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13104), passée de « ancre à poser » à « resolu ».] L'ecran `wa` (WhatsApp-Rueckmeldung) ne porte AUCUNE ancre : rien en portee hors le `.blatt` de la coque. « Tobias Reim » et l'etat abgelehnt n'ont pas de surface.",
+   "anker": [
+    "einsatzleiter-wa-rueckmeldung"
+   ],
+   "vocabulaire": "fiche"
   },
   "fg-nicht-optimiert": {
    "proposition": "resolu",
@@ -4289,24 +4254,12 @@
    "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-kasten-poser": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten — src/legacy/App.jsx:9884.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "App",
-    "von": 9884,
-    "quoi": "la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "ma-tab:plan"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:11141), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten — src/legacy/App.jsx:9884.",
+   "anker": [
+    "einsatzleiter-plan-kasten-poser"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-unbest-rueckmeldung-erfassen": {
    "proposition": "ancre-a-poser",
@@ -6660,14 +6613,11 @@
    "vocabulaire": "fiche"
   },
   "chefin-ma-ansicht": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la Mitarbeiter-Ansicht (« regarder par les yeux d'un salarie ») — la SECTION est ancree (`gf.ma-dashboard`, l.634), la bascule de regard non — src/modules/koordination/components/GfCockpit.jsx:634.",
-   "poser": {
-    "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "komponente": "GfCockpit",
-    "von": 634,
-    "quoi": "la Mitarbeiter-Ansicht (« regarder par les yeux d'un salarie ») — la SECTION est ancree (`gf.ma-dashboard`, l.634), la bascule de regard non"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:3642), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la Mitarbeiter-Ansicht (« regarder par les yeux d'un salarie ») — la SECTION est ancree (`gf.ma-dashboard`, l.634), la bascule de regard non — src/modules/koordination/components/GfCockpit.jsx:634.",
+   "anker": [
+    "chefin-ma-ansicht"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-lohn-freigabe-zurueck": {
@@ -6754,14 +6704,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-meine-daten": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « Startpunkt » (adresse) et le telephone de la fiche personnelle (l.19201-19220) — src/legacy/App.jsx:19220.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Stammdaten",
-    "von": 19220,
-    "quoi": "le « Startpunkt » (adresse) et le telephone de la fiche personnelle (l.19201-19220)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21684), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « Startpunkt » (adresse) et le telephone de la fiche personnelle (l.19201-19220) — src/legacy/App.jsx:19220.",
+   "anker": [
+    "mitarbeiter-meine-daten"
+   ],
    "vocabulaire": "fiche"
   },
   "master-einladen": {
@@ -6876,14 +6823,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-sprache-notfall": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la langue, l'anniversaire et le contact d'urgence du profil, dans le meme bloc que le Notfall (l.21061) — src/legacy/App.jsx:21061.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 21061,
-    "quoi": "la langue, l'anniversaire et le contact d'urgence du profil, dans le meme bloc que le Notfall (l.21061)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21827), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la langue, l'anniversaire et le contact d'urgence du profil, dans le meme bloc que le Notfall (l.21061) — src/legacy/App.jsx:21061.",
+   "anker": [
+    "mitarbeiter-sprache-notfall"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-hors-ligne": {
@@ -6909,14 +6853,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-erstlogin": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le premier demarrage (assistant de bienvenue), au meme endroit que la connexion — src/legacy/App.jsx:3377.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 3377,
-    "quoi": "le premier demarrage (assistant de bienvenue), au meme endroit que la connexion"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21903), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le premier demarrage (assistant de bienvenue), au meme endroit que la connexion — src/legacy/App.jsx:3377.",
+   "anker": [
+    "mitarbeiter-erstlogin"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-neue-version": {
@@ -6931,14 +6872,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-sans-fiche": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'etat « Kein Mitarbeiter-Datensatz » d'un compte sans fiche — src/legacy/App.jsx:19445.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 19445,
-    "quoi": "l'etat « Kein Mitarbeiter-Datensatz » d'un compte sans fiche"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:3129), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'etat « Kein Mitarbeiter-Datensatz » d'un compte sans fiche — src/legacy/App.jsx:19445.",
+   "anker": [
+    "mitarbeiter-sans-fiche"
+   ],
    "vocabulaire": "fiche"
   },
   "verwaltung-stamm-nouveau-mitarbeiter": {
@@ -7024,14 +6962,11 @@
    "vocabulaire": "nom-du-code"
   },
   "nav-fav-zeile": {
-   "proposition": "ancre-a-poser",
-   "motif": "(pas de fiche) LA LIGNE DES FAVORIS DU MENU. L'ecran `menue` resout vers la racine du monolithe, et la barre mobile voisine EST ancree de deux facons — `data-anker=\"mobbar\"` sur la barre (src/legacy/App.jsx:6222) et `data-anker={\"mobbar-\"+id}` sur chacun de ses boutons (l.6225). La ligne des favoris du menu, elle, n'a rien : la maison a resolu le probleme a cote et pas ici.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": null,
-    "von": 6222,
-    "quoi": "la ligne des favoris du menu, sur le modele de la barre mobile voisine (`data-anker=\"mobbar\"` plus `data-anker={\"mobbar-\"+id}` par bouton)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:5285), passée de « ancre à poser » à « resolu ».] (pas de fiche) LA LIGNE DES FAVORIS DU MENU. L'ecran `menue` resout vers la racine du monolithe, et la barre mobile voisine EST ancree de deux facons — `data-anker=\"mobbar\"` sur la barre (src/legacy/App.jsx:6222) et `data-anker={\"mobbar-\"+id}` sur chacun de ses boutons (l.6225). La ligne des favoris du menu, elle, n'a rien : la maison a resolu le probleme a cote et pas ici.",
+   "anker": [
+    "nav-fav-zeile"
+   ],
    "vocabulaire": "nom-du-code"
   }
  }

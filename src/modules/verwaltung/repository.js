@@ -659,15 +659,15 @@ const kv = {
    *  `t` et écrivaient la même valeur — un seul bascule net sur deux gestes.
    *  Ici, la valeur cible se calcule sur ce que le magasin porte à l'instant
    *  de l'écriture (le repository est sérialisé par clé) : deux bascules
-   *  font deux bascules. */
-  async dokumentTypPflichtUmschalten(id, akteur) {
+   *  font deux bascules — SAUF cible `pflicht` donnée (05.11.2026, ci-dessous). */
+  async dokumentTypPflichtUmschalten(id, akteur, pflicht) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const typ = S.dokumentTypen.find((t) => t.id === id);
     if (!typ) throw new Error("Dokumenttyp nicht gefunden");
-    // La même lecture que dokumentTypSpeichern. 11.09.2026 : la bascule porte
-    // sur le SEUL drapeau « exigé de tout le monde » — la liste de fonctions
-    // vit à côté, et deux clics ne doivent pas l'effacer ni la contredire.
-    return kv.dokumentTypSpeichern({ ...typ, pflicht: !typ.pflicht, akteur });
+    // 05.11.2026 (GO coordinateur 15:10, délégation Wilfrid) : l'écran passe sa CIBLE ; le clic rejoué la trouve posée et n'écrit rien.
+    const ziel = typeof pflicht === "boolean" ? pflicht : !typ.pflicht, schon = !!typ.pflicht === ziel;
+    if (schon) return typ; // la liste de fonctions vit à côté (11.09.2026) : seul le drapeau change
+    return kv.dokumentTypSpeichern({ ...typ, pflicht: ziel, akteur });
   },
 
   /** n°70 : le registre est FREI programmierbar — löschen inclus. Un typ
@@ -3468,8 +3468,8 @@ const _verwaltungRepositoryRoh = {
     return r;
   },
   // n°402 : la bascule Pflicht se calcule sur l'état écrit, jamais sur l'écran.
-  async dokumentTypPflichtUmschalten(id, akteur) {
-    const neu = await kv.dokumentTypPflichtUmschalten(id, akteur);
+  async dokumentTypPflichtUmschalten(id, akteur, pflicht) {
+    const neu = await kv.dokumentTypPflichtUmschalten(id, akteur, pflicht);
     if (dualSchreiben() && !d5EinSchreiber("verwaltung"))
       await tUpsert("dokument_typen", {
         source_key: neu.id, name: neu.name, kategorie: neu.kategorie,

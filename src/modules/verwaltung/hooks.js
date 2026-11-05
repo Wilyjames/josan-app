@@ -77,7 +77,7 @@ export function useVerwaltung() {
       // blocage `planbar` J-30/J-7, la garde qui empêche d'envoyer sur un
       // chantier un homme dont le Schein a expiré. Un écran qui ment sur son
       // seul geste, exactement la famille « l'application ment à l'écran ».
-      dokumentTypPflichtUmschalten: aktion((id, akteur) => verwaltungRepository.dokumentTypPflichtUmschalten(id, akteur)),
+      dokumentTypPflichtUmschalten: aktion((id, akteur, pflicht) => verwaltungRepository.dokumentTypPflichtUmschalten(id, akteur, pflicht)),
       dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
       // 05.09.2026, S39 — le second argument (akteur, grund) traverse le hook.
       // Il ne le traversait pas : l'écran connaissait le nom de qui retire, le

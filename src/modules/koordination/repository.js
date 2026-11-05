@@ -602,6 +602,12 @@ const kv = {
       throw new Error("Diese Aufgabe ist abgeschlossen — keine Organisation mehr");
     if (rolle !== undefined && rolle !== null && rolle !== "" && !darfAufgabeMelden(t, rolle))
       throw new Error("Nur die zuständige Abteilung kann sich auf eine Frist festlegen");
+    // 05.11.2026 — LA MÊME PROPOSITION, DEUX FOIS, N'EST PAS DEUX PROPOSITIONS
+    // (banc LAUF 4, DOUBLE CLICK : une seconde ligne de Verlauf et une seconde
+    // cloche au demandeur, qui s'empile faute d'id). Déjà « vorgeschlagen »
+    // avec la même Frist : rien de neuf, la tâche est rendue telle quelle.
+    if (t.organisationStatus === "vorgeschlagen"
+      && (organisationDeadline || t.deadline || null) === (t.organisationDeadline || null)) return t;
     const status = t.status === "offen" ? "in_arbeit" : t.status;
     // « Proposer une organisation change le statut SANS trace au Verlauf »
     // (02.09.2026, agents). `todoStatus` inscrit { von, nach, wer, ts } à
