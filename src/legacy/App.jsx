@@ -14927,10 +14927,10 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
     // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
     try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}
     location.reload();};
-  return(<div data-anker="speicher">
+  return(<div className="rf-verwaltung-speicher" data-anker="speicher">
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
-      actions={<button className="linkbtn" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
-      {sizes&&<div className="kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>
+      actions={<button className="linkbtn rf-verwaltung-speicher-messen" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
+      {sizes&&<div className="kpis rf-verwaltung-speicher-kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>
         <Kpi l="LN-Dateien" v={Object.values(wochenLN).flat().length}/>
         <Kpi l="AU-Dateien" v={auAlt.length}/><Kpi l="Lohn-Dateien" v={lohnD.length}/>
         {/* n°171 : ce que les AUTRES écrans ont déposé — carburant, matériel,
@@ -14947,28 +14947,28 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
           libère des FICHIERS, il ne sauvegarde rien. Une ligne, pas un bouton —
           on ne double pas une porte, on la nomme. */}
       <div className="hint">{tt("Dieser Bereich gibt nur Dateien frei. Vollbackup, Wiederherstellungspunkte und Rückwege stehen unter System-Health · Datensicherung (Administrator).")}</div>
-      <h4 style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("LEISTUNGSNACHWEISE JE WOCHE")}</h4>
+      <h4 className="rf-verwaltung-speicher-ey" style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("LEISTUNGSNACHWEISE JE WOCHE")}</h4>
       {Object.keys(wochenLN).length?Object.entries(wochenLN).sort((a,b)=>a[0].localeCompare(b[0])).map(([tag,list])=>(
-        <div key={tag} className="drow"><span className="b w150">{tag}</span>
+        <div key={tag} className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tag}</span>
           <span className="fns">{list.length} {tt("Datei(en)")}{sizes?` · ${fmtB(list.reduce((s,x)=>s+(sizes[x.rec.fileId]||0),0))}`:""}</span>
           <span className="grow"/>
           <button className="linkbtn" onClick={()=>freigebenWoche(tag)}>{tt("Dateien freigeben")}</button></div>))
         :<Empty>{tt("Keine LN-Dateien gespeichert.")}</Empty>}
-      {vollzugriff&&<h4 style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("WEITERE DATEIEN")}</h4>}
+      {vollzugriff&&<h4 className="rf-verwaltung-speicher-ey" style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("WEITERE DATEIEN")}</h4>}
       {!vollzugriff&&<div className="hint">{tt("AU- und Lohn-Dateien verwaltet die Geschäftsführung.")}</div>}
       {vollzugriff&&<>
-      <div className="drow"><span className="b w150">{tt("AU-Bescheinigungen")}</span>
+      <div className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tt("AU-Bescheinigungen")}</span>
         <span className="fns">{auAlt.length} {tt("Datei(en)")}</span><span className="grow"/>
         {auAlt.length>0&&<button className="linkbtn" onClick={freigebenAU}>{tt("freigeben")}</button>}</div>
-      <div className="drow"><span className="b w150">{tt("Lohnabrechnungen")}</span>
+      <div className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tt("Lohnabrechnungen")}</span>
         <span className="fns">{lohnD.length} {tt("Datei(en)")}</span><span className="grow"/>
         {lohnD.length>0&&<button className="linkbtn" onClick={freigebenLohn}>{tt("freigeben")}</button>}</div>
-      <div className="drow"><span className="b w150">{tt("Nachweise (Qualis)")}</span>
+      <div className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tt("Nachweise (Qualis)")}</span>
         <span className="fns">{qualisD===null?tt(QUALIS_UNGELESEN_TEXT):<>{qualisD.length} {tt("Datei(en) — bleiben (laufende Gültigkeit)")}</>}</span></div></>}
     </Sec>
     <Sec n="🧹" t="WARTUNG · CACHE & UPLOADS"
       sub="Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
-      <div className="rowbtns">
+      <div className="rowbtns rf-verwaltung-speicher-wartung">
         <button className="btn-ghost" style={{color:C.red}} onClick={freigebenAlle}>🗑 {tt("Alle empfangenen Uploads löschen")}</button>
         <button className="btn-ghost" onClick={clearCache}>↻ {tt("App-Cache leeren & neu laden")}</button></div>
     </Sec>
@@ -17972,7 +17972,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div className="konto-schirm" data-anker="konto.schirm"><ZentraleBand konto={{benachrichtigungen:!demoOn,anzeige:rechtOderStandard("anzeige.write",drole,["master"]),team:isAdmin||kontenLesen}}/>
+  return(<div className="konto-schirm rf-verwaltung-konto" data-anker="konto.schirm"><ZentraleBand konto={{benachrichtigungen:!demoOn,anzeige:rechtOderStandard("anzeige.write",drole,["master"]),team:isAdmin||kontenLesen}}/>
     {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a) · Q06/Q41) : LE COMPTE SANS
         PROFIL CONNU LE LIT ICI. `startAnsicht(KEIN_PROFIL)` l'amène sur
         « Mein Konto » — le seul écran qui ne montre les affaires de
@@ -17983,8 +17983,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       🔑 {tt(KEIN_PROFIL_TEXT)}</div>}
     <Sec n={DROLE_IC[drole]||"🔑"} t={tt("Mein Zugang")}
       sub="Deine Infos sehen deine Kolleginnen und Kollegen der Disposition im Showroom und in Nachrichten. Die Rolle wird von Administrator/Geschäftsführung vergeben.">
-      <div style={{display:"flex",gap:18,flexWrap:"wrap",alignItems:"flex-start"}}>
-        <div style={{textAlign:"center"}} key={bump}>
+      <div className="rf-verwaltung-konto-ident" style={{display:"flex",gap:18,flexWrap:"wrap",alignItems:"flex-start"}}>
+        <div className="rf-verwaltung-konto-foto" style={{textAlign:"center"}} key={bump}>
           <Avatar id={dpAvatarId(em)} name={pName||DROLE_LABEL[drole]||"?"} size={84}/>
           <div className="rowbtns" style={{justifyContent:"center",marginTop:8}}>
             <label className="btn-ghost filebtn sm">{I.camera}<span>{tt("Foto")}</span>
@@ -17992,13 +17992,13 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           {FOTO[dpAvatarId(em)]&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={delFoto}>🗑 {tt("entfernen")}</button>}
         </div>
         <div style={{flex:"1 1 260px",display:"flex",flexDirection:"column",gap:10,minWidth:220}}>
-          <label className="lbl" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
+          <label className="lbl rf-verwaltung-konto-feld" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
           <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
-            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
-            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
+            <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
+            <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-            <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
+            <span className="role-chip rf-verwaltung-konto-rolle" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
             <span style={{color:C.slate,fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
           </div>
           <div className="rowbtns" style={{marginTop:2}}>
@@ -18041,14 +18041,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         recevra. */}
     {rechtOderStandard("anzeige.write",drole,["master"])&&<Sec n="🔤" t="ANZEIGE — STANDARD FÜR ALLE"
       sub="Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
-      <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
-        <label className="lbl" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
+      <div className="rf-verwaltung-konto-anzeige" style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
+        <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
           <JosanWahl className="inp" value={(ui&&ui.standard&&ui.standard.schrift)||"standard"}
             style={{fontFamily:(SCHRIFTEN.find(x=>x.id===((ui&&ui.standard&&ui.standard.schrift)||"standard"))||SCHRIFTEN[0]).stack}}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),schrift:e.target.value})}>
             {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}
           </JosanWahl></label>
-        <label className="lbl" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
+        <label className="lbl rf-verwaltung-konto-feld" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
           <JosanWahl className="inp" value={String((ui&&ui.standard&&ui.standard.fsProzent)||100)}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),fsProzent:Number(e.target.value)})}>
             {SCHRIFT_STUFEN.map(pz=><option key={pz} value={pz}>{pz} %</option>)}
