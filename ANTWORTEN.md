@@ -227,3 +227,6 @@ Tout est dans lots/hotfix-schicht-sichtbarkeit.md sur coord/uebergabe @ 9ce34d36
 - Méthode : `git log -S'<symbole>' --all` sur les fabricants nommés dans les commentaires « ORDRE DE WILFRID ». Pour chaque fonction trouvée vidée, désactivée ou contournée : sha, date, auteur, motif cité. Lister aussi les `void x;` et les `return data;` qui neutralisent une règle, comme weltFuerMa.
 - Domaines à couvrir d'abord : Plan senden / Bestätigung / Zwilling / Wochenplan, puis Lohn, Abwesenheit, Notifications, Messagerie.
 - Rendu : un tableau « fonction | ordre d'origine (date) | état en prod | qui ou quoi l'a changée | décision de Wilfrid qui l'a remplacée OU perte non voulue ». Seules les pertes non voulues deviennent des correctifs. Ne JAMAIS escalader à Wilfrid une décision qu'il a déjà prise sans montrer les deux dates (règle du skill lauf4-train).
+
+## 2026-11-06 20:15 · CORRECTION DE WILFRID sur le hotfix : confirmation à la SEMAINE, pas au mois
+Le point (D) devient : « bestätigen toute la semaine » d'un geste, puis seulement l'update après un changement. Le geste existe (GanzeWocheLeiste.jsx, onAlle et neue) mais il est coupé dans le plan du MA (sammeln={false}, 03.11) : vérifier qu'il est atteignable, sinon le rétablir. Détail dans lots/hotfix-schicht-sichtbarkeit.md @ 066678a69.
