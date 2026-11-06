@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T01:56:41.089Z",
+ "erzeugtAm": "2026-11-06T12:27:17.887Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -9450,7 +9450,7 @@
      "ecrit": "src/data/repositories/planung.js:182",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:868"
+      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:869"
      ]
     },
     "lokal:verlauf:offen": {
@@ -9462,11 +9462,11 @@
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -9576,11 +9576,11 @@
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -9610,11 +9610,11 @@
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -9676,11 +9676,11 @@
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -9694,11 +9694,11 @@
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -9720,21 +9720,21 @@
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -9748,21 +9748,21 @@
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -115158,7 +115158,7 @@
   "planungRepository.planKonfliktWahlSetzen": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 997,
+   "zeile": 998,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -115225,28 +115225,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -115254,7 +115254,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -115262,7 +115262,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115271,7 +115271,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115280,7 +115280,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115289,7 +115289,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115298,7 +115298,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115307,7 +115307,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115316,7 +115316,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115325,7 +115325,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115334,7 +115334,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115343,7 +115343,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115352,7 +115352,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115361,7 +115361,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115370,7 +115370,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115379,7 +115379,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115388,7 +115388,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115397,7 +115397,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115406,7 +115406,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115415,7 +115415,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115424,7 +115424,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115433,7 +115433,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115442,7 +115442,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1009",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1010",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115453,7 +115453,7 @@
   "planungRepository.praesenzSetzen": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 1052,
+   "zeile": 1053,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -115523,31 +115523,31 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:plan:praesenz:*": {
-     "ecrit": "src/data/repositories/planung.js:1677"
+     "ecrit": "src/data/repositories/planung.js:1679"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -115555,7 +115555,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -115563,7 +115563,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115572,7 +115572,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115581,7 +115581,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115590,7 +115590,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115599,7 +115599,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115608,7 +115608,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115617,7 +115617,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115626,7 +115626,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115635,7 +115635,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115644,7 +115644,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115653,7 +115653,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115662,7 +115662,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115671,7 +115671,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115680,7 +115680,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115689,7 +115689,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115698,7 +115698,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115707,7 +115707,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115716,7 +115716,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115725,7 +115725,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115734,7 +115734,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115743,7 +115743,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1086",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1087",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115754,7 +115754,7 @@
   "planungRepository.praesenzVerlassen": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 1093,
+   "zeile": 1094,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -115824,31 +115824,31 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:plan:praesenz:*": {
-     "ecrit": "src/data/repositories/planung.js:1677"
+     "ecrit": "src/data/repositories/planung.js:1679"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -115856,7 +115856,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -115864,7 +115864,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115873,7 +115873,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115882,7 +115882,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115891,7 +115891,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115900,7 +115900,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115909,7 +115909,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115918,7 +115918,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115927,7 +115927,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115936,7 +115936,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115945,7 +115945,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115954,7 +115954,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115963,7 +115963,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115972,7 +115972,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115981,7 +115981,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115990,7 +115990,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -115999,7 +115999,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116008,7 +116008,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116017,7 +116017,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116026,7 +116026,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116035,7 +116035,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116044,7 +116044,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1106",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1107",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116055,7 +116055,7 @@
   "planungRepository.vormerkenWeek": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 1137,
+   "zeile": 1138,
    "art": "kv",
    "kv": [
     "plan:week:*"
@@ -116065,14 +116065,14 @@
    ],
    "preuves": {
     "kv:plan:week:*": {
-     "ecrit": "src/data/repositories/planung.js:1138"
+     "ecrit": "src/data/repositories/planung.js:1139"
     }
    }
   },
   "planungRepository.writeIndex": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 1155,
+   "zeile": 1156,
    "art": "kv",
    "kv": [
     "plan:index"
@@ -116089,7 +116089,7 @@
   "planungRepository.writeWeek": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 908,
+   "zeile": 909,
    "art": "rpc",
    "tablesParRpc": {
     "plan_woche_schreiben": [
@@ -116171,284 +116171,284 @@
     "lokal:v2:planung:sync_fehler": {
      "ecrit": "src/data/repositories/planung.js:182",
      "par": [
-      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:868"
+      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:869"
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:baustellen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:event_log": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:1557",
+     "ecrit": "src/data/repositories/planung.js:1559",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
-      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
+      "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
@@ -116458,7 +116458,7 @@
   "planungRepository.writeWeekZusammengefuehrt": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 933,
+   "zeile": 934,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -116525,28 +116525,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -116554,7 +116554,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -116562,7 +116562,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116571,7 +116571,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116580,7 +116580,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116589,7 +116589,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116598,7 +116598,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116607,7 +116607,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116616,7 +116616,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116625,7 +116625,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116634,7 +116634,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116643,7 +116643,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116652,7 +116652,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116661,7 +116661,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116670,7 +116670,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116679,7 +116679,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116688,7 +116688,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116697,7 +116697,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116706,7 +116706,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116715,7 +116715,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116724,7 +116724,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116733,7 +116733,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -116742,7 +116742,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:971",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:972",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",

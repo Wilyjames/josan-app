@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T01:56:14.452Z",
+ "erzeugtAm": "2026-11-06T12:26:53.743Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -115657,7 +115657,8 @@
     "edgeFehler",
     "konfigSetzen",
     "r.json",
-    "sb"
+    "sb",
+    "text"
    ],
    "liensParCeQuElleAppelle": [
     "backup.dashboardsZuruecksetzen>kv:state:verwaltung",
@@ -115721,7 +115722,8 @@
    "parCeQuElleAppelle": [
     "edgeFehler",
     "r.json",
-    "sb"
+    "sb",
+    "text"
    ],
    "liensParCeQuElleAppelle": [
     "backup.dashboardsZuruecksetzen>kv:state:verwaltung",

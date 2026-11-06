@@ -1410,7 +1410,7 @@
    "motif": "ENTRÉE DE COMPTABILITÉ, NÉE DU PORT LUI-MÊME, et elle dit une limite qu'il faut connaître. `chefin-ueberwachung` était résolu vers cette ancre ; le port a donc écrit ce nom dans le geste. Mais cette ancre vient d'une TABLE GELÉE (`D4_ANKER`, sichten.js:73, rendue TeamleiterBereich.jsx:1485) que `code-anker.mjs` ne lit pas — refus assumé du push 18. Le nom porté retombe donc aussitôt dans le tas des « non résolus », et il y restera : **porter une ancre de table gelée ne vide pas le tas, elle le RENOMME**. Ce n'est pas une faute du port, c'est l'asymétrie mesurée au push 25 — le joueur résout ce que le relevé ne voit pas — vue depuis l'autre bout. Elle se fermera le jour où le relevé lira les tables gelées RENDUES, et la règle serait la même que pour le prop : une preuve locale (la table ET son lieu de rendu), ce qui écarterait toujours `REF_TABELLEN`, jamais rendue. Cinq noms sont dans ce cas, 28 citations, tous déjà dans la table."
   }
  },
- "erzeugtAm": "2026-11-06T01:56:48.842Z",
+ "erzeugtAm": "2026-11-06T12:27:24.813Z",
  "gesten": 7820,
  "releve": 3461,
  "noms": 13,
@@ -6363,6 +6363,7 @@
       "src/modules/lohn/components/LohnSperrenBaustelle.jsx",
       "src/modules/diagnose/components/SystemLupe.jsx",
       "src/modules/diagnose/components/GateSweepTafel.jsx",
+      "src/modules/diagnose/components/WarteschlangeTafel.jsx",
       "src/modules/assistent/components/HeuteReiter.jsx",
       "src/modules/assistent/components/AuftragKarte.jsx",
       "src/modules/assistent/components/RueckmeldungLeiste.jsx",
@@ -7819,7 +7820,6 @@
       "lohn-monat-konstat-offen@src/modules/lohn/components/LohnBereich.jsx:1319",
       "lohn-monat-ouvrir@src/modules/lohn/components/LohnBereich.jsx:1050",
       "lohn-monat-sonderfall@src/legacy/App.jsx:16895",
-      "lohn-nachweis-azk-korrektur@src/modules/lohn/components/NachweisTab.jsx:617",
       "lohn-nachweis-buero-baustelle@src/modules/lohn/components/NachweisTab.jsx:319",
       "lohn-nachweis-pdf@src/modules/lohn/components/NachweisTab.jsx:259",
       "lohn-nachweis-saetze@src/modules/lohn/components/LohnBereich.jsx:2220",
