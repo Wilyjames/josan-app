@@ -14,6 +14,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { wochenplanListe } from "../wochenplanBestaetigen.js";
+import { wKey, sKey } from "../logic.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { naechsteAktion } from "../../ma/maPlanLogik.js";
 
@@ -57,7 +58,7 @@ describe("b) m2 · après un update, le clic ne confirme que l'update", () => {
   });
   it("le hook rend au bouton le MÊME juge que le clic (best.faellige = wochenplanListe)", () => {
     const src = lies("../hooks.js");
-    expect(src).toMatch(/faellige:\s*name\s*\?\s*wochenplanListe\(week,\s*name,\s*statusMap,\s*\{\s*ausser\s*\}\)\.faellige/);
+    expect(src).toMatch(/faellige:\s*name\s*\?\s*wochenplanListe\(week,\s*name,\s*statusMap,\s*\{\s*ausser(?:,\s*conf2:\s*daten\.conf2)?\s*\}\)\.faellige/);
   });
 });
 
@@ -74,5 +75,24 @@ describe("d) m3 · `ausser` : jamais un jour d'absence accordée", () => {
   it("`ausser` absent ou non-fonction : rien n'est retiré", () => {
     const l = wochenplanListe(W, ANNA, karte(["offen", "offen", "offen", "offen"]), { now: NOW, ausser: "x" });
     expect(tage(l.faellige)).toEqual([0, 1, 2, 3]);
+  });
+});
+
+describe("b) R7' (contre-relecture) · le mode update se lit AUSSI à la semaine déjà confirmée", () => {
+  //  « Wochenplan bestätigen » cliqué une fois (conf2 gedeckt : lundi, mardi),
+  //  puis mardi répondu « pendeln », puis mercredi AJOUTÉ et renvoyé.
+  const conf2 = { [wKey(W.tag, ANNA)]: { gedeckt: { am: "2026-11-03T10:00:00.000Z", schluessel: [sKey(E[0]), sKey(E[1])] } } };
+  it("pendeln + Schicht ajoutée après la confirmation → seule l'ajoutée part", () => {
+    const l = wochenplanListe(W, ANNA, karte(["bestaetigt", "pendeln", "offen"]), { now: NOW, conf2 });
+    expect(tage(l.faellige)).toEqual([2]);
+    expect(l.aktualisiert).toEqual([]);
+  });
+  it("sans confirmation antérieure (pas de conf2), la règle du premier clic reste : offen ET pendeln", () => {
+    const l = wochenplanListe(W, ANNA, karte(["bestaetigt", "pendeln", "offen"]), { now: NOW });
+    expect(tage(l.faellige)).toEqual([1, 2]);
+  });
+  it("le hook passe conf2 au juge, pour le clic ET pour le bouton", () => {
+    const src = lies("../hooks.js");
+    expect((src.match(/wochenplanListe\(week, (?:name|wer), statusMap, \{ ausser, conf2: daten\.conf2 \}\)/g) || []).length).toBe(2);
   });
 });

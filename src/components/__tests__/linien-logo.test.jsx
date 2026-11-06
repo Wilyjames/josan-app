@@ -39,7 +39,8 @@ describe("① LinienLogo : un trait en ligne, sans requête", () => {
   it("or : dégradé doré ; blanc-or : trois traits dorés sur le blanc", () => {
     expect(renderToStaticMarkup(h(LinienLogo, { farbe: "gold" }))).toContain("#D9B36A");
     const wg = renderToStaticMarkup(h(LinienLogo, { farbe: "weissgold" }));
-    expect(wg).toContain("#fff");
+    expect(wg, "06.11.2026, Wilfrid : la barre, moins éclatante, plus dorée").toContain("#CDB585");
+    expect(wg).not.toContain('stop-color="#fff"');
     expect((wg.match(/stroke="url\(#[^)]*-g\)"/g) || []).length).toBe(3);
     // le dégradé or référencé existe vraiment (mutant M2 : la définition retirée)
     const ref = /stroke="url\(#([^)]*-g)\)"/.exec(wg)[1];

@@ -31,10 +31,10 @@ describe("PushEinladung", () => {
   it("beim ersten Malen nichts (kein Flackern, bevor der Status gelesen ist)", () => {
     expect(renderToStaticMarkup(createElement(PushEinladung))).toBe("");
   });
-  it("hängt auf beiden Startseiten (Disposition « Lage », Mitarbeiter « Heute »)", () => {
+  it("hängt auf der Mitarbeiter-Startseite « Heute », NICHT mehr auf der Dispo-Lage (Wilfrid 06.11.2026)", () => {
     const lage = fs.readFileSync("src/modules/smart/components/Lage.jsx", "utf8");
     const ma = fs.readFileSync("src/modules/smart/components/LageMitarbeiter.jsx", "utf8");
-    expect(lage).toMatch(/<\/header>\n\s*<PushEinladung \/>/);
+    expect(lage).not.toMatch(/<PushEinladung \/>/);
     expect(ma.match(/\{gruss\}<PushEinladung \/>/g)).toHaveLength(2);
   });
   it("die Feuille malt sie mit Jetons (kein Hex, kein rgba)", async () => {
