@@ -1,6 +1,7 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 21:15Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 21:32Z
 - 22 fenêtres de lot : voir annuaire/B.md (adresse, session, contenu, branche, relecteur, plage de migrations).
-- ACCEPTÉS, candidats au train : faul-hors-ligne 023358e58 (patch-id d5752b00…) ; admin-a1 d6da2a335 (patch-id e84c983b…, l'edge function sera à déployer par A).
+- ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1 et D-2 (e61ff108a) ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
+- Fenêtres archivées : aucune. Toutes attendent un verdict, ou un rebase sur la prod du train 23.
 - En relecture : —. En attente de RENDU : toutes les autres fenêtres.
 - PRIO 0 paie : zf01, r1 (= ZF-06 = PS-06), kosten K02 et K03, lohn (L-B1), ps01, lohndroits.
 - Les doublons d'audit sont fusionnés : ZF-06 = PS-06 = R1 → B.r1 ; K11 = ST-01 → B.stat ; A2 = P7 et A4 = P6 → B.notif.
