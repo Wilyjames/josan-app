@@ -226,7 +226,7 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
   it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
     // 27.10.2026 — quatre migrations sèment la liste (+ 20261031138200, QCM C3 b : buerokonfig, bueroabschluss ; + 20261103160000 : tankbelegzuordnung ; + 20261108100000 KV-DROITS : unterkunft, hinweise) (040100 : les parts, 040400 : sans montants, 040750 : stammdaten, 040770 : Anträge, dispoprofiles, 040820 : Personalakte).
     const keys = readdirSync(new URL("../../../supabase/migrations/", import.meta.url))
-      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820", "20261029180600", "20261029180700", "20261031138200", "20261103160000", "20261108100000"].some((v) => f.startsWith(v)))
+      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820", "20261029180600", "20261029180700", "20261031138200", "20261103160000", "20261107192600", "20261108100000"].some((v) => f.startsWith(v)))
       .flatMap((mig) => {
         const sql = readFileSync(new URL("../../../supabase/migrations/" + mig, import.meta.url), "utf8");
         const teil = sql.slice(sql.indexOf("insert into public.app_state_eigen_spec"));
@@ -234,7 +234,7 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
       });
     expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
     expect(eigenSchluessel("demo:state:notation")).toBe(true);
-    expect(eigenSchluessel("state:lnklaerung")).toBe(false);   // neutre : ni qualis (droits-fuites B1) ni hinweise (KV-DROITS) — une clé sans part
+    expect(eigenSchluessel("state:abschluss")).toBe(false);   // neutre : ni qualis (droits-fuites B1), ni hinweise (KV-DROITS), ni lnklaerung (ln-l123) — une clé sans part
     expect(eigenSchluessel("plan:week:KW44")).toBe(true);   // r35 : « plan:week:* », la famille
   });
 });
