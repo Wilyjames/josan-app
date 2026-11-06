@@ -276,3 +276,55 @@ grant execute on function public.dispo_gruppe_zurueckziehen(text) to authenticat
 
 comment on table public.dispo_gruppe_nachrichten is
   '06.11.2026 · Dispo-Team, Gruppe « Dispo » : nur über die SECURITY-DEFINER-Funktionen dispo_gruppe_* (Mitglied = aktives Dispo-Konto, kein Testkonto). Kein DELETE.';
+
+-- ============================================================
+--  MJ-B (relecture finale 06.11) : « X schreibt… » und das Signal « gruppe »
+--  gehen als BROADCAST über den privaten Kanal `dispo-praesenz` (hooks.js).
+--  20261103140000 öffnet ihn nur für `presence` ; ext04 hat keine
+--  INSERT-Policy für Broadcast. Ohne die zwei Policies unten weist Realtime
+--  beide Signale still ab (keine Echtzeit für die Gruppe, nie « schreibt »).
+--  Begrenzt : nur dieses Topic, nur `broadcast`, nur ein AKTIVES Dispo-Konto,
+--  nie ein Testkonto, nie eine Mitarbeiter-Sitzung.
+--  m3 (dieselbe Relecture) : ein Testkonto tritt auch der Presence nicht bei.
+-- ============================================================
+create or replace function public.dispo_praesenz_broadcast_darf()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select auth.uid() is not null and exists (
+    select 1 from public.profiles p
+     where p.id = auth.uid() and p.role = 'disposition' and coalesce(p.aktiv, false)
+       and not public.ist_testkonto(p.email));
+$$;
+revoke all on function public.dispo_praesenz_broadcast_darf() from public, anon;
+grant execute on function public.dispo_praesenz_broadcast_darf() to authenticated;
+
+-- m3 : die Presence-Tür (20261103140000) — dieselbe, ohne Testkonto.
+create or replace function public.dispo_praesenz_kanal_darf()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select auth.uid() is not null and not public.app_state_ma_sitzung()
+     and not exists (select 1 from public.profiles p where p.id = auth.uid() and public.ist_testkonto(p.email));
+$$;
+revoke all on function public.dispo_praesenz_kanal_darf() from public, anon;
+grant execute on function public.dispo_praesenz_kanal_darf() to authenticated;
+
+do $$
+begin
+  if to_regclass('realtime.messages') is null then return; end if;
+  execute 'drop policy if exists dispo_praesenz_broadcast_lesen on realtime.messages';
+  execute $p$create policy dispo_praesenz_broadcast_lesen on realtime.messages for select to authenticated
+    using ((select realtime.topic()) = 'dispo-praesenz' and extension = 'broadcast'
+           and public.dispo_praesenz_broadcast_darf())$p$;
+  execute 'drop policy if exists dispo_praesenz_broadcast_senden on realtime.messages';
+  execute $p$create policy dispo_praesenz_broadcast_senden on realtime.messages for insert to authenticated
+    with check ((select realtime.topic()) = 'dispo-praesenz' and extension = 'broadcast'
+                and public.dispo_praesenz_broadcast_darf())$p$;
+end $$;
