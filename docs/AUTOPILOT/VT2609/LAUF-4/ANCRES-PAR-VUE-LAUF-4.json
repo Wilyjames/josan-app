@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T22:00:01.003Z",
+ "erzeugtAm": "2026-11-06T23:34:24.860Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3014,
+  "ancresDansLeCode": 3016,
   "vues": 77,
   "ancresIntrouvables": 223,
   "avecCandidate": 55,
   "sansCandidate": 168,
   "lecturesConcernees": 539,
-  "lecturesTotales": 13783
+  "lecturesTotales": 13789
  },
  "parVue": {
   "*dispo": [
@@ -3041,37 +3041,37 @@
    {
     "anker": "phasec.anr-waehlen",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 924
+    "zeile": 925
    },
    {
     "anker": "phasec.anr-wahl",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 916
+    "zeile": 917
    },
    {
     "anker": "phasec.leer",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 832
+    "zeile": 833
    },
    {
     "anker": "phasec.leer-schliessen",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 836
+    "zeile": 837
    },
    {
     "anker": "phasec.panel",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 831
+    "zeile": 832
    },
    {
     "anker": "phasec.schliessen",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 839
+    "zeile": 840
    },
    {
     "anker": "phasec.voile",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 829
+    "zeile": 830
    },
    {
     "anker": "plan.import-vorschau",
@@ -3619,24 +3619,34 @@
     "zeile": 217
    },
    {
+    "anker": "start.push-blockiert",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "start.push-blockiert.ok",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 95
+   },
+   {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 85
+    "zeile": 162
    },
    {
     "anker": "start.push-einladung.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 93
+    "zeile": 170
    },
    {
     "anker": "start.push-installieren",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 49
+    "zeile": 131
    },
    {
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 56
+    "zeile": 138
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -5771,24 +5781,34 @@
     "zeile": 217
    },
    {
+    "anker": "start.push-blockiert",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "start.push-blockiert.ok",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 95
+   },
+   {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 85
+    "zeile": 162
    },
    {
     "anker": "start.push-einladung.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 93
+    "zeile": 170
    },
    {
     "anker": "start.push-installieren",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 49
+    "zeile": 131
    },
    {
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 56
+    "zeile": 138
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -9068,27 +9088,27 @@
    {
     "anker": "datencenter.zielwahl",
     "datei": "src/modules/datencenter/components/ZielWahl.jsx",
-    "zeile": 19
+    "zeile": 20
    },
    {
     "anker": "datencenter.zielwahl.plan",
     "datei": "src/modules/datencenter/components/ZielWahl.jsx",
-    "zeile": 45
+    "zeile": 46
    },
    {
     "anker": "datencenter.zielwahl.rolle",
     "datei": "src/modules/datencenter/components/ZielWahl.jsx",
-    "zeile": 40
+    "zeile": 41
    },
    {
     "anker": "datencenter.zielwahl.schliessen",
     "datei": "src/modules/datencenter/components/ZielWahl.jsx",
-    "zeile": 23
+    "zeile": 24
    },
    {
     "anker": "datencenter.zielwahl.ziel",
     "datei": "src/modules/datencenter/components/ZielWahl.jsx",
-    "zeile": 31
+    "zeile": 34
    },
    {
     "anker": "datencenter.zuordnen",
@@ -17299,36 +17319,6 @@
     "anker": "start.mehr",
     "datei": "src/modules/smart/components/Lage.jsx",
     "zeile": 309
-   },
-   {
-    "anker": "start.push-einladung",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 85
-   },
-   {
-    "anker": "start.push-einladung.ja",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 93
-   },
-   {
-    "anker": "start.push-handy",
-    "datei": "src/modules/notifications/components/PushAufsHandy.jsx",
-    "zeile": 32
-   },
-   {
-    "anker": "start.push-handy.spaeter",
-    "datei": "src/modules/notifications/components/PushAufsHandy.jsx",
-    "zeile": 40
-   },
-   {
-    "anker": "start.push-installieren",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "start.push-installieren.ja",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 56
    },
    {
     "anker": "start.satz",

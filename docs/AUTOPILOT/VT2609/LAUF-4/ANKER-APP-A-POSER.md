@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 13 | 45 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 81 | 733 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 81 | 739 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 159 | 725 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -33,7 +33,7 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 3 001 |
+| `data-anker="…"` littéral | 3 003 |
 | dont au schéma K16 (`data-id` à côté) | 120 |
 | `data-anker={… + …}` **cuite** | 229 |
 | `data-testid={… + …}` **cuite** | 59 |
@@ -49,8 +49,8 @@ dans une pose neuve.
 | lignes dans les trois tables | 253 |
 | noms distincts | 210 |
 | dont cités dans plus d’un lot | 42 |
-| **ancres d’app à poser** | **88 noms, 575 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **574** |
+| **ancres d’app à poser** | **88 noms, 581 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **580** |
 | sur | 23 fichiers, **41 endroits** |
 
 Un nom cité dans deux lots est **une seule pose**. Les 88 noms à poser ne font que
@@ -142,7 +142,7 @@ Les 30 noms ne font que **21 poses** : plusieurs recettes visent le même écran
 
 | fichier · composant | noms | citations | noms cités |
 |---|---|---|---|
-| `src/modules/unterkunft/components/UnterkunftBereich.jsx` · UnterkunftBereich | 2 | 32 | `unterkunft` (28)<br>`hoch474-unterkunft` (4) |
+| `src/modules/unterkunft/components/UnterkunftBereich.jsx` · UnterkunftBereich | 2 | 38 | `unterkunft` (34)<br>`hoch474-unterkunft` (4) |
 | `src/modules/statistik/components/StatistikBereich.jsx` · StatistikBereich | 3 | 28 | `rentab` (14)<br>`hoch474-rentab` (10)<br>`hoch474-statzuord` (4) |
 | `src/legacy/App.jsx` · MaterialView | 1 | 21 | `material` (21) |
 | `src/modules/koordination/components/TeamleiterBereich.jsx` · TeamleiterBereich | 4 | 13 | `hoch474-koord` (4)<br>`hoch474-todosall` (4)<br>`hoch474-ziele` (4)<br>`hoch474-ueberwachung` (1) |
@@ -250,11 +250,11 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `unterkunft-vertrag-wieder-oeffnen` | 7 | KONTROLLE | UnterkunftVertraege (306+) | le bouton « ↺ Vertrag wieder öffnen » (« Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter ») |
 | `unterkunft-zahlung-korrigieren` | 7 | KONTROLLE | UnterkunftVertraege (283+) | le bouton de correction du montant paye (« Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben ») |
 
-### `src/modules/unterkunft/components/UnterkunftBereich.jsx` — 2 ancre(s), 32 citation(s)
+### `src/modules/unterkunft/components/UnterkunftBereich.jsx` — 2 ancre(s), 38 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `unterkunft` ② | 28 | KONTROLLE | UnterkunftBereich (1-363) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="unterkunft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `unterkunft` ② | 34 | KONTROLLE | UnterkunftBereich (1-363) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="unterkunft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `hoch474-unterkunft` ② | 4 | V3 | UnterkunftBereich | l'ELEMENT RACINE de l'ecran « unterkunft », avec le nom de la vue lui-meme (`data-anker="unterkunft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
 ### `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` — 4 ancre(s), 29 citation(s)
@@ -386,11 +386,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 12 | 13 | 28 | 287 |
+| **ANC1** | 12 | 13 | 28 | 293 |
 | **ANC2** | 1 | 15 | 29 | 112 |
 | **ANC3** | 10 | 13 | 31 | 176 |
 
-### ANC1 — 12 fichier(s), 13 endroit(s), 287 citation(s)
+### ANC1 — 12 fichier(s), 13 endroit(s), 293 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -401,7 +401,7 @@ section ③ ci-dessus.
 | `src/modules/statistik/components/StatistikBereich.jsx` | 2 | 48 |
 | `src/modules/kraftstoff/components/LeitstandBelege.jsx` | 1 | 83 |
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 43 |
-| `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 1 | 32 |
+| `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 1 | 38 |
 | `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` | 1 | 25 |
 | `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 17 |
 | `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` | 1 | 7 |
