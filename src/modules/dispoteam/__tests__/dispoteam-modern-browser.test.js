@@ -157,13 +157,13 @@ describe("Teil 4 · im Browser", () => {
       }
     }
     for (const [name, param, tun] of bilder) {
-      for (const [breite, hoehe, wort] of [[1440, 900, "desktop-1440"], [390, 844, "mobil-390"]]) {
-        const page = await oeffnen(param, breite, hoehe);
+      for (const [breite, hoehe, wort, t] of [[1440, 900, "desktop-1440", ""], [390, 844, "mobil-390", ""], [390, 844, "mobil-390", "&theme=dark"]]) {
+        const page = await oeffnen(param + t, breite, hoehe);
         await page.evaluate(() => document.fonts && document.fonts.ready);
         if (name === "status" && breite < 600) { /* die Liste ist auf dem Telefon der erste Schirm */ }
         await tun(page);
         await page.waitForTimeout(300);
-        await page.screenshot({ path: path.join(FOTOS, wort + "-" + name + ".png") });
+        await page.screenshot({ path: path.join(FOTOS, wort + "-" + name + (t ? "-dunkel" : "") + ".png") });
         await page.close();
       }
     }
