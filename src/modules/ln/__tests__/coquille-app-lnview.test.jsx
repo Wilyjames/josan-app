@@ -146,7 +146,7 @@ describe("LNView (Klassisch) · la coquille {} se lit comme pas de rec", () => {
   });
   it("④ LN-VERLAUF ne compte pas la coquille", () => {
     const baum = flach(LNView, props(), "verlauf");
-    const sec = alle(baum, (n) => typeof n.props.t === "string" && n.props.t.startsWith("LN-VERLAUF"))[0];
+    const sec = alle(baum, (n) => typeof n.props.t === "string" && n.props.t.startsWith("LN-Verlauf"))[0];
     expect(sec, "le Verlauf est rendu").toBeTruthy();
     expect(sec.props.t).toMatch(/\(1\)$/);   // le seul vrai dépôt (Do)
   });

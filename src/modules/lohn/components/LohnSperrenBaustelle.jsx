@@ -27,7 +27,7 @@ export default function LohnSperrenBaustelle({ week = null, bi = null, sd = null
   if (!darf || !week) return null;
   return (
     <section className="sec" data-testid="lohnsperren-baustelle" data-anker="postfach.lohnsperren">
-      <div className="sec-h"><span className="sec-n">{secIkone("🔒")}</span><span className="sec-t">{tt("LOHNSPERREN DIESER BAUSTELLE")}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔒")}</span><span className="sec-t">{tt("Lohnsperren dieser Baustelle")}</span>
         {liste && <span className="sec-act"><span className="wchip slate">{liste.length}</span></span>}</div>
       <div className="sec-sub">{tt("Wessen Lohn-Freigabe gesperrt ist und warum — ohne Beträge.")}</div>
       <div className="sec-b">

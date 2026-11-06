@@ -247,7 +247,7 @@ describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern k
     expect(t).toContain("Import: nur mit Schreibrecht für die Einsatztabelle oder die Stammdaten.");
     // die Rechte-Matrix (beide Abschnitte) erscheint nur, wer « Rechte ändern » hat — Administrator allein
     expect(t).not.toContain("SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN");
-    expect(t).not.toContain("ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE");
+    expect(t).not.toContain("Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte");
     expect(R.darfRechteAendern("qm")).toBe(false);
   }, 300000);
 

@@ -5,7 +5,7 @@
 //  Bericht ? »
 //
 //  Le seul geste qui déplace physiquement du matériel d'un chantier à l'autre
-//  vivait sous « BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung) » —
+//  vivait sous « Bericht je Baustelle (für Teamleitung & Geschäftsführung) » —
 //  un écran de LECTURE destiné à la direction — sous un « ⇄ » de deux pixels,
 //  sans libellé, collé à une puce de comptage (`P-TEST40-KEGEL: 4⇄`).
 //

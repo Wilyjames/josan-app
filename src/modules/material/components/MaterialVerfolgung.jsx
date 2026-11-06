@@ -1226,7 +1226,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       {tab === "bericht" &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
-            <span className="sec-t">{tt("BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)")} ({bericht.length})</span></div>
+            <span className="sec-t">{tt("Bericht je Baustelle (für Teamleitung & Geschäftsführung)")} ({bericht.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.")}</div>
             {!bericht.length
