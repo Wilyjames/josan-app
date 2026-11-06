@@ -16,6 +16,7 @@
 //  stammdaten), la propriété par `istMeineSchicht`.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { weltFuerMa, schichtFreigegeben, waOhneMerken } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 
@@ -90,5 +91,23 @@ describe("mi-5 · Bestätigung de la semaine : par cellule, pas par nom", () => 
   it("sans semaine fournie : l'ancien appel par nom répond comme avant", () => {
     expect(schichtFreigegeben({ tag: TAG, monday: MONTAG, name: "Anna Muster", waState: { [wKey(TAG, "Anna Muster")]: ENVOI } })).toBe(true);
     expect(schichtFreigegeben({ tag: TAG, monday: MONTAG, name: "Anna Muster", waState: {} })).toBe(false);
+  });
+});
+
+describe("mi-5 · le branchement du portail (App.jsx 19537 et 20006, jetons du 06.11)", () => {
+  const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+  const SESSION = "!viewAs&&konto&&konto.mitarbeiter_id||null";
+  it("weltFuerMa reçoit le maId de SESSION — jamais en viewAs (la Dispo qui regarde n'est pas l'homme)", () => {
+    expect(APP).toContain(`const data=useMemo(()=>weltFuerMa(weltRoh,name,waState,undefined,${SESSION}),[weltRoh,name,waState,viewAs,konto]);`);
+  });
+  it("la porte de la Bestätigung reçoit la semaine, le même maId de session et les fiches", () => {
+    expect(APP).toContain(`wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState,week,maId:${SESSION},stammdaten:data.stammdaten})}`);
+  });
+  it("en viewAs, le maId vaut null : la vue suit le nom (même règle que le repli testé plus haut)", () => {
+    //  l'expression elle-même, évaluée comme le portail l'évalue
+    const maId = (viewAs, konto) => (!viewAs && konto && konto.mitarbeiter_id) || null;
+    expect(maId("Anna Muster", { mitarbeiter_id: "ma-dispo" })).toBe(null);
+    expect(maId(null, { mitarbeiter_id: "ma-anna" })).toBe("ma-anna");
+    expect(maId(null, null)).toBe(null);
   });
 });
