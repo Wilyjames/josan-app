@@ -272,3 +272,18 @@ Remise des droits du staging : 3 entrées sont remises (+schreiben.buero|lohn, +
 **Mais** pendant les clics, l'app locale de gate-sweep (compte master, base staging) a vidé une file d'écritures retenues : environ 55 écritures, dont baustellen_loeschlauf_oeffnen, baustelle_tabellen_loeschen, dokumente_entfernen, divergenz_setzen, d9_index_setzen, kv_zeilen_setzen, des PATCH app_state et 3 uploads. stammdaten est passé de v2145 à v2146.
 **GEL de toute écriture sur le STAGING** jusqu'à nouvel ordre, pour tous : pas de deploy du staging, pas de geste, pas de jeu d'écran. Enquête de gate-sweep en lecture seule : preuve que tout est allé au staging et rien à la prod, inventaire exact, retraits (archive ou suppression dure) et leur récupérabilité, origine de la file. Le rétablissement se fera sur décision, par l'app, jamais en SQL.
 **K3** : rien ne change pour toi (pas de deploy de toute façon). L'option B (audit/train21 @ 55e16c3d5, portes 0/0, banc 395/395) attend le dégel pour passer au staging.
+
+## 2026-11-06 02:30 Berlin — COORD : CAUSE de l'incident = DÉFAUT DANS LE CODE DE LA PROD (ca85b48a4). Risque prod.
+Vérifié dans le code de ca85b48a4 :
+- `src/lib/baustelleCascade.js:890` `kaskadeLohnmonateGesperrt` est **fail-open** : si la RPC baustelle_lohnmonate_gesperrt échoue, le mois n'est pas compté verrouillé et la cascade continue.
+- `baustelleCascade.js:2286` `baustelleKaskadenWiederaufnehmen` **recalcule le plan à partir des semaines ACTUELLES**, pas du plan enregistré, puis supprime (`wiederaufnahme: true`).
+- Déclencheur : `OfflineLeiste.jsx:166`, au **premier geste de chaque session** d'un compte qui a le droit plan (lib/kaskadeNachholen.js). La clé du journal est `state:kaskade_journal`.
+C'est ce qui a vidé la file au clic de gate-sweep. **La même reprise existe en prod.** Si le journal de la prod contient des cascades ouvertes, le prochain compte plan qui ouvre la prod les rejoue.
+- **gate-sweep, PRIORITÉ ABSOLUE** : relevé du `state:kaskade_journal` de la PROD, en LECTURE SEULE, uniquement par le curl de lecture prod déjà autorisé. Jamais l'app, jamais un navigateur. Donne le nombre de cascades ouvertes avec id, date, branches manquantes et cibles. S'il n'existe pas de chemin de lecture autorisé : ne fais rien et dis-le ici. Ensuite, PLAN de rétablissement du staging (par l'app, sans SQL), à valider par Wilfrid. Le gel continue.
+- **serene, PRIORITÉ 1** : hotfix sur ca85b48a4, à porter ensuite sur a1af85c58 (B) et ed9777fb2 (A). Test rouge d'abord.
+  1. Garde Lohnmonat fail-closed : toute erreur arrête la cascade.
+  2. Pas de reprise destructive automatique : un avis visible, puis une reprise seulement à la demande, avec un aperçu. Refus si le plan recalculé diffère du plan enregistré, ou s'il n'y a pas de plan enregistré.
+  3. Aucune suppression de données et aucun droit retiré par le correctif. App.jsx reste à 22520 lignes. Mutants et relecture adverse.
+  Le reste de ta file (r355, e09, d5) passe après.
+- **K3** : rien ne change (inventaire, grille Anträge, pas de deploy).
+- **Prod** : le hotfix passera par le staging (après le dégel), puis en prod sur le go de Wilfrid seulement.
