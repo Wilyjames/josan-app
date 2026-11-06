@@ -174,6 +174,18 @@ describe("(1) l'absence accordée, règle de deckung.js", () => {
   });
 });
 
+describe("tour 8 (m1) · la liste « ohne:<wk> » du client", () => {
+  it("une cellule listée orpheline à l'envoi n'est pas « gesendet » pour D4 (pas de rappel pour elle)", async () => {
+    const wa = { ...WA, [`ohne:${TAG}_jon doe`]: "b0:t0:p2" };   // le lundi « Jon Doe » de m7
+    const rest = (await q(`select o.name from public.bestaetigung_offen_anwesend('2026-11-05T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, '[]'::jsonb, '{}'::jsonb) o
+      where o.ma_id = 'm7'`, [JSON.stringify(wa)])).map((x) => x.name);
+    expect(rest).toEqual(["John Doe"]);
+    const leer = (await q(`select o.name from public.bestaetigung_offen_anwesend('2026-11-05T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, '[]'::jsonb, '{}'::jsonb) o
+      where o.ma_id = 'm7'`, [JSON.stringify({ ...WA, [`ohne:${TAG}_jon doe`]: "" })])).map((x) => x.name).sort();
+    expect(leer).toEqual(["John Doe", "Jon Doe"]);
+  });
+});
+
 describe("(1) dates invalides et lectures tombées", () => {
   it("2026-02-30 : comparé en TEXTE comme deckung.js (le malade est couvert), et quand même noté (résultat + event_log)", async () => {
     await kv("state:antraege", [krank({ von: "2026-02-30", bis: "2026-11-10" }), krank({ id: "k9", von: "kaputt" })]);

@@ -65,7 +65,7 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
       for (let i = 0; i < 3; i++) { const r = await klick(W, ws); envois.push(r.envoyes); ws = r.ws; }
       expect(envois).toEqual([["John Doe"], [], []]);
       expect(PS.planSendenLage({ week: W, waState: ws, stammdaten: STAMM }).zuSenden).toEqual([]);
-      expect(Object.keys(ws).sort()).toEqual([wKey(TAG, "John Doe"), wKey(TAG, "Jon Doe")].sort());
+      expect(Object.keys(ws).filter((k) => !k.startsWith("ohne:")).sort()).toEqual([wKey(TAG, "John Doe"), wKey(TAG, "Jon Doe")].sort());   // tour 8 (m1) : + listes « ohne: »
     });
     it("la grille : le lundi de John Doe n'est plus « neu » ; la cellule orpheline dit « ohneAkte »", async () => {
       const W = wJ(); const { ws } = await klick(W, {});

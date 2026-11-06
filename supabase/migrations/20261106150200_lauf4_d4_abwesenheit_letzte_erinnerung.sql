@@ -153,6 +153,9 @@ language sql stable security definer set search_path = public, pg_temp as $$
     select e.* from pers e
      where e.beginn > (p_jetzt at time zone 'Europe/Berlin')
        and public.kv_ts(p_wa ->> e.wk) is not null
+       -- Tour 8 (m1) : eine beim Senden verwaiste Zelle (ohne Empfänger, Liste « ohne:<wk> » des
+       --  Clients) hat NICHTS erhalten — sie ist nicht « gesendet », auch wenn wk geschrieben ist
+       and position(',' || ('b' || e.bi || ':t' || e.d || ':p' || e.pi) || ',' in ',' || coalesce(p_wa ->> ('ohne:' || e.wk), '') || ',') = 0
        and coalesce(p_conf2 #>> array[e.wk, 'schichten', 'b' || e.bi || ':t' || e.d || ':p' || e.pi, 'st'], 'offen')
            not in ('bestaetigt', 'abgelehnt')
        and not coalesce(not (p_conf2 ? e.wk) and jsonb_typeof(p_conf -> e.wk) = 'string'

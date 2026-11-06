@@ -100,7 +100,7 @@ describe("P1 · « reçu » par nom de cellule ; UN message par personne", () =>
     // ma-1 porte aussi « Maxi Muster » — le texte de « Max Muster » porte les trois cellules
     const kanon = PS.personenKanon(roh, STAMM).eins;
     expect(schreib(W2, kanon, "Max Muster").sort()).toEqual([wKey(TAG, "Max Muster"), wKey(TAG, "Maxi Muster")].sort());
-    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur,data.stammdaten).map(k=>[k,t]))});};");
+    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...waEintraege(week,eins,cur,data.stammdaten,t,waState)});};");
   });
 });
 

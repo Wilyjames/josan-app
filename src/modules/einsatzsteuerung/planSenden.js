@@ -144,7 +144,9 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, ausser 
   //  jamais). La personne garde UN message, qui part dès qu'un de ses noms n'a
   //  pas reçu (offen) ou a changé depuis SON envoi (veraltet).
   const waVon = (x) => ws[wKey(week && week.tag, x)] || null;
-  const offen = mitFiche.filter((n) => namenVon(n).some((x) => !waVon(x)));
+  const offen = mitFiche.filter((n) => namenVon(n).some((x) => !waVon(x))
+    //  Tour 8 (m1) : une cellule orpheline à l'envoi, livrable depuis, n'a rien reçu
+    || einsaetze.some((e) => gleicherName(e.name, n) && !waZelleGesendet(ws, week, e, stammdaten, einsaetze)));
   // ------------------------------------------------------------
   //  24.10.2026, troisième ordre de Wilfrid sur le même geste : « il doit
   //  avoir un système d'assistance qui lui rappelle qu'une modification
@@ -208,7 +210,7 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
     //  Tour 7 (MJ1) : la cellule qui ne peut partir vers personne se DIT, au lieu de se taire
     if (stammdaten && !zelleHatEmpfaenger(kanon[i], stammdaten, kanon)) { out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, "ohneAkte"); return; }
     if (!ficheFuer(stammdaten, e.name, einsaetze)) return;
-    const gesendet = ws[wKey(week.tag, e.name)];
+    const gesendet = waZelleGesendet(ws, week, kanon[i], stammdaten, kanon);   //  Tour 8 (m1)
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
     const am = D && D.stand && D.stand.am;
@@ -263,9 +265,14 @@ export function personenKanon(einsaetze, stammdaten = null) {
     return { ...e, name: k.name, zellName: roh };
   });
   //  tous les noms de cellule d'une personne, par son nom canonique
+  //  Tour 8 : l'UNION des noms de cellule de TOUTES les personnes de ce nom canonique — deux
+  //  maId sous un même nom (homonymes de fiche) font un seul destinataire ; ne rendre que la
+  //  première laissait un nom de cellule de la seconde sans clé, donc « à envoyer » à jamais.
   const namenVon = (n) => {
-    for (const k of kanon.values()) if (namensSchluessel(k.name) === namensSchluessel(n)) return k.namen;
-    return [n];
+    const out = [];
+    for (const k of kanon.values()) if (namensSchluessel(k.name) === namensSchluessel(n))
+      for (const x of k.namen) if (!out.some((y) => namensSchluessel(y) === namensSchluessel(x))) out.push(x);
+    return out.length ? out : [n];
   };
   return { eins, namenVon };
 }
@@ -317,14 +324,28 @@ export function zelleHatEmpfaenger(e, stammdaten, eins = null) {
   if (!e || !e.name) return false;
   return !!ficheFuer(stammdaten, e.name, eins || [e]);
 }
-export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten, stammdaten = null) {
+//  Tour 8 (m1) : avec `ws` (l'état state:wa courant), une cellule DÉJÀ reçue et
+//  inchangée depuis (son heure vaut, `stand.am` n'est pas plus récent) ne bloque
+//  pas non plus : réécrire la clé ne lui fait rien perdre. C'est ce qui laisse
+//  l'orpheline devenue livrable (ma-9, « Jon Doe ») recevoir SON plan alors que la
+//  clé `jon doe` est partagée avec le lundi déjà reçu de ma-7.
+export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten, stammdaten = null, ws = null) {
   const tag = week && week.tag;
   const an = (empfaenger || []).filter(Boolean);
   const draussen = new Set();
+  const aktuell = (e) => {
+    const t = ws && waZelleGesendet(ws, week, e, stammdaten, eins);
+    if (!t) return false;
+    const b = ((week && week.blocks) || [])[e.block];
+    const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
+    const am = D && D.stand && D.stand.am;
+    return !(am && am > t);
+  };
   for (const e of eins || []) {
     const roh = e && (e.zellName || e.name);
     if (!roh) continue;
     if (stammdaten && !zelleHatEmpfaenger(e, stammdaten, eins)) continue;   //  MJ1/MJ1' : « ohne Akte » ne bloque rien
+    if (ws && aktuell(e)) continue;                                          //  m1 : déjà reçue, à jour
     if (!an.some((n) => gleicherName(e.name, n))) draussen.add(wKey(tag, roh));
   }
   return [...new Set(kandidaten || [])].filter((k) => !draussen.has(k));
@@ -338,8 +359,8 @@ export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten, stamm
  *  (`waSendeHinweis` → « per In-App senden »). Un rattachement par maId
  *  demanderait une clé state:wa par personne, que lisent aussi D4 (SQL) et la
  *  Bestätigung : hors de ce tour. */
-export function waSchluesselZuSchreiben(week, eins, name, stammdaten = null) {
-  return waSchluesselSchreibbar(week, eins, [name], waSchluesselImText(week, eins, name), stammdaten);
+export function waSchluesselZuSchreiben(week, eins, name, stammdaten = null, ws = null) {
+  return waSchluesselSchreibbar(week, eins, [name], waSchluesselImText(week, eins, name), stammdaten, ws);
 }
 /** La personne (nom de la liste WhatsApp) a-t-elle un destinataire ? */
 export function personHatEmpfaenger(eins, name, stammdaten) {
@@ -351,7 +372,44 @@ export function personHatEmpfaenger(eins, name, stammdaten) {
  *  et la personne a un destinataire (une cellule « ohne Akte » n'est jamais « gesendet »). */
 export function waPersonGesendet(week, eins, name, waState, stammdaten = null) {
   const ws = waState || {};
-  return !!name && personHatEmpfaenger(eins, name, stammdaten) && waSchluesselImText(week, eins, name).every((k) => !!ws[k]);
+  return !!name && personHatEmpfaenger(eins, name, stammdaten) && waSchluesselImText(week, eins, name).every((k) => !!ws[k])
+    && (eins || []).filter((e) => e && gleicherName(e.name, name)).every((e) => !zelleHatEmpfaenger(e, stammdaten || {}, eins) || !!waZelleGesendet(ws, week, e, stammdaten, eins));   //  m1
+}
+//  Tour 8 (m1) — UNE CLÉ NE COUVRE PAS QUELQU'UN QUI N'A RIEN REÇU. Depuis MJ1, la
+//  clé partagée s'écrit alors qu'une cellule du nom n'a PAS de destinataire (« ohne
+//  Akte »). Si cette cellule en GAGNE un ensuite (fiche créée, maId posé), elle n'a
+//  rien reçu. On écrit donc, à côté de la clé, la liste des cellules orphelines
+//  au moment de l'écriture : `ohne:<clé>` = « b0:t2:p1,… » (identité conf2,
+//  sKey). Une cellule de cette liste qui a MAINTENANT un destinataire redevient
+//  « à envoyer » (Lage, grille, écran WhatsApp ; D4 la lit aussi, 20261106150200).
+//  Le préfixe « ohne: » n'est pas un tag de semaine : aucun lecteur par semaine ni
+//  par `wKey` ne le prend pour un envoi. Le prochain envoi réécrit la liste.
+export const waOhneSchluessel = (k) => `ohne:${k}`;
+const zellId = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
+export function waVerwaist(week, eins, keys, stammdaten) {
+  const out = {};
+  if (!stammdaten) return out;
+  const tag = week && week.tag;
+  for (const k of keys || []) {
+    const ids = (eins || []).filter((e) => e && (e.zellName || e.name) && wKey(tag, e.zellName || e.name) === k
+      && !zelleHatEmpfaenger(e, stammdaten, eins)).map(zellId);
+    out[waOhneSchluessel(k)] = ids.join(",");
+  }
+  return out;
+}
+/** L'heure d'envoi qui vaut pour CETTE cellule, ou null (m1 : orpheline devenue livrable). */
+export function waZelleGesendet(ws, week, e, stammdaten, eins) {
+  const k = wKey(week && week.tag, e && (e.zellName || e.name));
+  const t = (ws || {})[k];
+  if (!t) return null;
+  const o = (ws || {})[waOhneSchluessel(k)];
+  if (o && stammdaten && String(o).split(",").includes(zellId(e)) && zelleHatEmpfaenger(e, stammdaten, eins)) return null;
+  return t;
+}
+/** Ce que le lien wa.me écrit : les clés (règle B1'/MJ1') et leurs listes d'orphelines (m1). */
+export function waEintraege(week, eins, name, stammdaten, t, ws = null) {
+  const keys = waSchluesselZuSchreiben(week, eins, name, stammdaten, ws);
+  return { ...Object.fromEntries(keys.map((k) => [k, t])), ...waVerwaist(week, eins, keys, stammdaten) };
 }
 /** Ce que la ligne de la personne doit dire en plus : « ohneAkte » (nicht zustellbar),
  *  « inApp » (le wa.me ne peut pas solder une clé partagée — limite m1), ou null. */
@@ -452,8 +510,9 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  (state:wa ne les porte pas) et le prochain clic les reprend.
   let waOk = true;
   try {
-    const schreibbar = new Set(waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name)), ...[...ficheName.values()].map((f) => wKey(week.tag, f))], stammdaten || {}));   //  Tour 6 (B1') : jamais une clé dont une cellule n'est dans aucun texte parti
-    const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; schreibbar.forEach((k) => { ws[k] = now; }); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
+    const schreibbar = new Set(waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name)), ...[...ficheName.values()].map((f) => wKey(week.tag, f))], stammdaten || {}, waState || null));   //  Tour 6 (B1') : jamais une clé dont une cellule n'est dans aucun texte parti
+    const verwaist = waVerwaist(week, einsaetze, [...schreibbar], stammdaten || {});   //  Tour 8 (m1)
+    const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; schreibbar.forEach((k) => { ws[k] = now; }); Object.assign(ws, verwaist); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
     const rw = await rueckmeldung(waZusage, "state:wa");
     waOk = !!(rw && rw.ok);
   } catch (e) { console.warn("[plan] state:wa", e); waOk = false; }

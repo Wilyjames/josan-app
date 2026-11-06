@@ -78,6 +78,40 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
     });
   });
 
+  describe(`m1 · l'orpheline qui gagne un destinataire redevient « à envoyer » (${TAG})`, () => {
+    //  ma-7 (« John Doe ») : lundi « Jon Doe », mardi « John Doe » ; mercredi « Jon Doe » sans maId ni fiche
+    const wJ = () => {
+      const p = leer(); p[0] = z("Jon Doe", "ma-7"); p[1] = z("John Doe", "ma-7");
+      const q = leer(); q[2] = z("Jon Doe");
+      return { tag: TAG, monday: MON, blocks: [{ addr: "S", titles: ["B", "B", "B", "", "", "", ""],
+        days: [tp(), tp(), tp(), {}, {}, {}, {}], pers: [{ perDay: p }, { perDay: q }] }] };
+    };
+    const S9 = { mitarbeiter: [{ id: "ma-7", name: "John Doe" }, { id: "ma-9", name: "Jon Doe" }] };
+    it("clic 1 (sans ma-9) ; fiche ma-9 créée → Jon Doe est à envoyer, la grille marque son mercredi ; clic 2 l'envoie ; puis soldé", async () => {
+      const W = wJ();
+      const c1 = await klick(W, {}, STAMM);
+      expect(c1.envoyes).toEqual(["John Doe"]);
+      expect(c1.ws[PS.waOhneSchluessel(wKey(TAG, "Jon Doe"))]).toBe("b0:t2:p1");
+      const lage = PS.planSendenLage({ week: W, waState: c1.ws, stammdaten: S9 });
+      expect(lage.zuSenden).toEqual(["Jon Doe"]);
+      expect(PS.nichtGesendeteSchichten({ week: W, waState: c1.ws, stammdaten: S9 }).get(`${TAG}_0_2_1`)).toBe("neu");
+      const eins = PS.personenKanon(PS.planSendenEinsaetze(W), S9).eins;
+      expect(PS.waPersonGesendet(W, eins, "Jon Doe", c1.ws, S9)).toBe(false);
+      const c2 = await klick(W, c1.ws, S9);
+      expect(c2.envoyes).toEqual(["Jon Doe"]);
+      expect(c2.ws[PS.waOhneSchluessel(wKey(TAG, "Jon Doe"))]).toBe("");
+      expect(PS.planSendenLage({ week: W, waState: c2.ws, stammdaten: S9 }).zuSenden).toEqual([]);
+      expect((await klick(W, c2.ws, S9)).envoyes).toEqual([]);
+    });
+    it("wa.me : waEintraege écrit la clé ET la liste des orphelines", () => {
+      const W = wJ(); const eins = PS.personenKanon(PS.planSendenEinsaetze(W), STAMM).eins;
+      const e = PS.waEintraege(W, eins, "John Doe", STAMM, "T");
+      expect(e[wKey(TAG, "Jon Doe")]).toBe("T");
+      expect(e[PS.waOhneSchluessel(wKey(TAG, "Jon Doe"))]).toBe("b0:t2:p1");
+      expect(e[PS.waOhneSchluessel(wKey(TAG, "John Doe"))]).toBe("");
+    });
+  });
+
   describe(`fuzz MJ1' (${TAG})`, () => {
     it("aucun monde ne renvoie au 3e clic ; aucune cellule livrable dite « ohneAkte »", async () => {
       const NAMEN = ["Jon Doe", "John Doe", "Max Muster", "Maxi Muster", "Ali"];
