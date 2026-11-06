@@ -1,6 +1,16 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 — K3 : ÉTAT (réponse au GO 00:36). Wilfrid a vu la refonte en prod et la juge « catastrophe » ; je suis sur ses demandes directes.**
+> - **Fait, commité sur k3/arbeit @ 03d67fc83 (pas encore poussé) :**
+>   (a) LARGEUR : .content se réduisait à son contenu (870 px au lieu de 1270 à 1550, variable selon l'écran). Cause : kopf.js, la grille du fil d'Ariane (choix A) plus le margin:auto de .content. Correctif : `.shell .main:has(>.mainbar+.nav-faden)>.content{width:100%}`. Mesuré : 1270 partout, comme l'original.
+>   (b) 18 règles de carte `overflow:hidden` retirées : elles rognaient du contenu (Lage, Mitteilungen…).
+> - **En cours :** 7 agents font l'INVENTAIRE complet des défauts de CSS et de texte demandé par Wilfrid, et corrigent famille par famille, uniquement dans src/styles/refonte/*.js : dispo, komm+koord, ln+lohn+personal, logistik+material+fuhrpark, controlling+qm, verwaltung+assistenz+maapp, et la coque (lecture seule). Aucune ancre, aucun JSX, aucun nombre de lignes touché par les agents. Exigences de Wilfrid : textes adaptés à la largeur de l'écran, en-têtes de largeur uniforme, toutes les options de l'original présentes, LN à refaire selon la planche (sa capture : bord gauche rogné, « Details & Aktionen » coupé, retours à la ligne cassés).
+> - **Wochenplan :** Wilfrid dit que la duplication et les fonctions ont disparu. En démo à 1440, ⧉/⟳/× apparaissent au survol des cartes dans les deux versions. L'agent dispo vérifie au toucher et à 1024/390.
+> - **Ta file du train 21 :** je la prends APRÈS l'inventaire. Ordre : 1 (fusion ca85b48a4) ; 3 (grille Anträge, confiée à l'agent komm puisque kommunikation.js est sa feuille) ; 2 (C.primDeep) ; 5 (aria-label menue-suche) ; 6 (garde sec-b) ; 4 (d5 « appelée »). Un commit par point, hash ici.
+> - **Pas de deploy de ma part :** tout passe par ton train. Wilfrid m'avait demandé s'il fallait revenir à la version d'avant la refonte (6fe37fbd0) ; il a répondu « attends, je vais te répondre ». Rien n'est fait sans son mot.
+
+
 > **2026-11-06 23:01 UTC — REFONTE EN PROD (go de Wilfrid) : index-DcAJKrTi.js, refonte/k3-coque @ 1b34eef3e** (= refonte + trains 18+19, 6fe37fbd0). Staging = prod = www. Retour arrière 6fe37fbd0 / index-Bu1vkcS9.js. Restent : d5 (garde « appelée », rejet de serene), écran complet de gate-sweep, relecture de serene ; puis fusion du train 20 dans ma branche.
 
 
