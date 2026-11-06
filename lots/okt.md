@@ -24,7 +24,7 @@ Règles dures. Elles restent valables tant que la coordination ne les lève pas 
 - Branche : **`coord/okt-umschluesseln`**, créée depuis `refonte/k3-coque` (merge-base `cfb9bb5b4`).
 - Tête : **`a1f8d7964`** (verrou ANWENDEN remis à false + banc des verrous, au-dessus de `9d71d4b25`, vérifié par la coordination elle-même ; patch-id `be0765d51893`).
 - Patch-id du dernier commit (`964aa767d..9d71d4b25`) : `248e57fb445c`. Plage en relecture `c680c7fa8..9d71d4b25` : `b0248d0661b1`. Plage entière `cfb9bb5b4..9d71d4b25` : `d61d389aafd5`.
-- État : `coord/sync-fenetres` @ `f33c1205c`.
+- État : `coord/sync-fenetres` @ `2c7b60503`.
 
 ## 2. Mandat et décisions reçues (06.11.2026, dans l'ordre)
 
@@ -206,7 +206,7 @@ Bancs principaux (un fichier à la fois, `npx vitest run <fichier>`) :
 
 ## 9. Arbre
 
-Arbre propre, tout est poussé : `coord/okt-umschluesseln` @ `a1f8d7964`, `coord/sync-fenetres` @ `f33c1205c`. Pas de stash, rien en local.
+Arbre propre, tout est poussé : `coord/okt-umschluesseln` @ `a1f8d7964`, `coord/sync-fenetres` @ `2c7b60503`. Pas de stash, rien en local.
 
 ## 10. Prochain geste
 
