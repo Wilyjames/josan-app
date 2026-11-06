@@ -42,3 +42,19 @@ M-00 d'abord : les parités miroir (M-03/06/07/08) n'ont de sens que pour un dom
 | R3 | **Majeur (Kosten carburant)** | L'ensemble des chantiers « à carburant réel » est construit sur toutes les positions SANS période ; pour ces chantiers, l'estimation `fuelBy` est retirée de TOUTES les périodes, alors que le réel n'est compté que dans la sienne. Un ticket d'octobre efface l'estimation de septembre → septembre 0 €. Banc : 0 ct au lieu de 4 000 ct. (Hypothèse voisine, non jugée : dans le mois du ticket, l'estimation des AUTRES conducteurs du chantier est aussi retirée — règle « le réel remplace l'estimé » à confirmer.) | src/modules/statistik/hooks.js:224 · src/modules/statistik/logic.js:771 · sammler.js:357 | bancs/r3-kraftstoff-schaetzung-verschwindet-ausser-periode.test.js — ROUGE (1/3) |
 | R4 | **Majeur latent (paie)** — Bloquant si R4-11 > 0 en prod | Un tag de semaine présent deux fois dans `plan:index` fait charger la semaine deux fois : rien ne déduplique l'index à la lecture → toutes les heures et la paie de la semaine doublées. Aucun écrivain connu ne crée le doublon (`indexMitWoche` déduplique), mais `App.jsx:2286` réécrit l'index depuis `d.weeks` et la restauration de sauvegarde (`backup.js:1720`) le reprend tel quel. Banc : 4 500 min au lieu de 2 250. | src/lib/ladeplan.js:29 (wochenFenster) · :52 (ordneNachIndex) · src/data/repositories/planung.js:1296-1330 (wochenLesen rend `tags.map`) · src/legacy/App.jsx:2286 | bancs/r4-paie-cas-de-saisie.test.js — 1 ROUGE / 6 |
 | — | vert | Cas de saisie de la paie qui TIENNENT (même banc R4) : somme de N journées ; correction de l'Ist (même clé, la dernière valeur gagne) ; rejeu hors ligne de la même saisie (pas de double) ; nuit 31.10→01.11 comptée une fois, au mois de son début ; nuit du changement d'heure 24→25.10 = +60 min vécues ; MA sorti payé au même taux par le registre `sd.austritte`. Note : la Pausenregel est datée (`netMinutes` sans date ≠ avec date) — la paie passe la date, correct. | src/lib/lohn.js:820 · lib/stammdaten.js:181 | bancs/r4-paie-cas-de-saisie.test.js — 5 VERTS |
+
+## Voisins directs rejoués sur a1f95e4a4 (verts, 5 fichiers / 40 tests)
+unterkunft/aud-g4a-ein-monat-am-cent · statistik/s050-unterkunft-kosten ·
+statistik/sammler-unterkunft-konzept · lohn/sim5-a17-lohnkosten-je-baustelle ·
+abwesenheit/ext09-urlaub-lohn-genau-einmal → hébergement conservé au centime,
+Σ chantiers + seaux = Brutto (sans Ist ni décompte), Urlaub payé une fois.
+
+## Hypothèses notées, non prouvées (pas de banc)
+- R1 bis : `state:anwesen` et `state:psaq` portent la même clé positionnelle et ne sont pas réindexés non plus (présence / quittance PSA glissent sur le voisin) — hors paie directe.
+- R3 bis : dans le mois du ticket réel, l'estimation des AUTRES conducteurs du même chantier est retirée (règle « le réel remplace l'estimé » au niveau chantier).
+- Projet archivé : la Statistik ne filtre pas l'archivage (correct : les heures restent des coûts) ; la suppression d'un chantier dans un mois clos est gardée par r34-kaskade-lohnmonat (non rejoué ici).
+
+## Décisions prises (PROTOCOLE §0, sans attendre)
+- Prod = a1f95e4a4 (sha du brief ; train 23 non reçu). Les bancs se rejouent tels quels sur le train 23.
+- R4 classé Majeur latent et non Bloquant : aucun écrivain connu ne crée le doublon ; la requête R4-11 tranche en prod.
+- R2/R3 classés Majeur (Statistik/Kosten, pas la paie versée).
