@@ -59,14 +59,18 @@ describe("lenteur B-1 / B-1bis · préchargement des écrans faul", () => {
     expect(zweiter).toBe(false);
   });
   it("hors ligne au moment du repos : rien n'est demandé ; au retour du réseau (online), la demande repart", () => {
-    const geholt = []; const b = sofort(); const nav = { onLine: false }; const ecoute = {};
+    const geholt = []; const plan = []; const nav = { onLine: false }; const ecoute = {};
+    const nach = (f, o) => { plan.push([f, o]); return () => {}; };
     const fenster = { addEventListener: (t, f) => { ecoute[t] = f; }, removeEventListener: (t) => { delete ecoute[t]; } };
-    faulVorladen({ nach: b.nach, urls: ["/assets/a.js"], holen: (u) => { geholt.push(u); return Promise.resolve(); }, nav, fenster });
-    b.fn();
+    faulVorladen({ nach, urls: ["/assets/a.js"], holen: (u) => { geholt.push(u); return Promise.resolve(); }, nav, fenster });
+    plan[0][0]();
     expect(geholt).toEqual([]);
     expect(typeof ecoute.online).toBe("function");
     nav.onLine = true; ecoute.online();
-    b.fn();
+    expect(plan.length).toBe(2);                         // le retour du réseau replanifie au repos (pas tout de suite)
+    expect(plan[1][1].verzoegerung).toBe(VERZOEGERUNG_MS);
+    expect(geholt).toEqual([]);
+    plan[1][0]();
     expect(geholt).toEqual(["/assets/a.js"]);
   });
   it("données économisées (connection.saveData) : jamais", () => {
@@ -114,6 +118,8 @@ describe("lenteur B-1bis · plugin faul-karte", () => {
     expect(fehler).toEqual([]);
     const liste = JSON.parse(JSON.parse(porteur.code.slice("const r=".length, -1)));
     expect(liste.length).toBe(14);
+    porteur.code = "const r=1;";                           // marqueur absent : erreur, jamais une liste perdue en silence
+    expect(() => p.generateBundle.call({ error: (m) => { throw new Error(m); } }, {}, bundle)).toThrow(/marqueur/);
     delete bundle[FAUL_ZIELE[0]];
     porteur.code = `const r="${MARQUEUR}";`;
     expect(() => p.generateBundle.call({ error: (m) => { throw new Error(m); } }, {}, bundle)).toThrow(/sans chunk/);
