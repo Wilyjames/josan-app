@@ -1,0 +1,465 @@
+// ============================================================
+//  OKT-UMSCHLÜSSELN : UNE SEMAINE REMPLACÉE SANS QU'UNE HEURE RÉELLE
+//  CHANGE DE PERSONNE.
+//
+//  LE BESOIN. Octobre 2026 est remplacé, semaine par semaine, par le classeur
+//  de la Dispo (`scripts/dispo/woche-ersetzen.mjs`, Wortlaut 527). L'outil
+//  remplace `plan:week:<tag>` ; il ne touchait PAS aux magasins qui désignent
+//  une Schicht par sa POSITION (`<tag>_<bi>_<d>_<pi>`, `b<bi>:t<d>:p<pi>`,
+//  `<tag>|<bi>|<d>`). Or ces magasins portent la paie (state:ist), la présence
+//  (state:anwesen), les Bestätigungen (state:conf2)… Un Kasten qui change de
+//  rang, une ligne insérée, et l'heure réelle d'un homme s'attache à un autre :
+//  la corruption de l'incident du 06.11 (ré-indexation positionnelle).
+//
+//  LA RÈGLE D'APPARTENANCE N'EST PAS RECOPIÉE. Quelles clés appartiennent à
+//  la semaine, et par quelle forme, est écrit UNE fois dans
+//  `kw41Loeschplan.js` (Wortlaut 515, en-tête : « une clé d'Einsatz
+//  `tag_bi_d_pi` ou de personne `tag_<nom>` (state:ist, state:anwesen,
+//  state:psaq, state:conf, state:conf2, state:durchfuehrung, state:wa,
+//  state:erinner) », « une clé de Kasten `tag|bi` ou de cellule `tag|bi|d`
+//  (state:ln, …) », state:hinweise `wi_bi`, state:warueck par `tag`). On en
+//  importe `wochenMerkmale` (les préfixes) et `nenntWoche` (le repérage des
+//  références portées par une valeur) ; les listes de familles ci-dessous
+//  sont celles de `kw41Loeschplan`, dans son ordre, et le banc vérifie
+//  qu'elles le restent.
+//
+//  CE QUE CE FICHIER FAIT, ET RIEN DE PLUS. Il ne lit aucune base.
+//    ① `wocheTeilweiseErsetzen(alt, neu, tage)` : la semaine finale quand
+//       seuls certains jours changent. Les jours hors de `tage` restent ceux
+//       d'avant, Schicht pour Schicht, `sid` compris.
+//    ② `seitenUmschluesseln({ tag, alt, neu, werte, tage })` : chaque entrée
+//       positionnelle retrouve la MÊME personne dans la MÊME Schicht de la
+//       semaine finale. Sans correspondance UNIQUE, rien n'est deviné ni
+//       supprimé : l'entrée va « beiseite », gardée telle quelle sous
+//       `backup:okt-umschluesseln:<tag>`, avec son motif.
+//
+//  CE QUI EST UNE MÊME SCHICHT. Même jour ; même `sid` quand il est gardé
+//  (sidsUebernehmen) ; sinon même Baustelle, même A-Nummer, même heure, et ce
+//  repère est UNIQUE des deux côtés. Hors de `tage`, la Schicht est la même
+//  par construction : elle suit son Kasten.
+//  CE QUI EST UNE MÊME PERSONNE. La personne EFFECTIVE de la case
+//  (`effektiveZelle`, woche.js : « abgerechnet » prime) ; par l'identifiant de
+//  fiche si la case en porte un, sinon par le nom (`namensSchluessel`). Une
+//  personne passée dans une AUTRE Schicht le même jour n'emporte pas ses
+//  heures : ce serait payer une Baustelle pour une autre. Elle va beiseite,
+//  et le motif dit où elle est maintenant.
+// ============================================================
+import { wochenMerkmale, nenntWoche } from "./kw41Loeschplan.js";
+import { effektiveZelle } from "../woche.js";
+import { namensSchluessel } from "../format.js";
+
+const t = (v) => String(v == null ? "" : v).trim();
+const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
+const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const kopie = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+
+/** Les familles de `kw41Loeschplan` (② de son plan), dans son ordre. */
+export const EINSATZ_FAMILIEN = Object.freeze(["state:ist", "state:anwesen", "state:psaq"]);
+export const PERSONEN_FAMILIEN = Object.freeze(["state:conf", "state:conf2", "state:durchfuehrung", "state:wa", "state:erinner"]);
+export const KASTEN_FAMILIEN = Object.freeze(["state:ln", "state:rechnungzuordnung", "state:baustellenfotos", "state:dateien_status", "state:elkontrolle"]);
+/** Les magasins dont les VALEURS nomment la semaine (③ de kw41Loeschplan) :
+ *  ce lot ne les recale pas. Une entrée qui y vise un Kasten PAR POSITION
+ *  est comptée et listée (`unbehandelt`) ; l'outil refuse d'écrire tant
+ *  qu'on ne l'a pas vue. */
+export const WERT_FAMILIEN = Object.freeze(["state:tankbelegzuordnung", "state:lnklaerung", "state:koordination", "state:sonstige_antraege",
+  "state:dispomsgs", "state:msgs", "state:chatindex", "state:fuelreq"]);
+
+export const beiseiteSchluessel = (tag) => `backup:okt-umschluesseln:${wochenMerkmale(tag).tag}`;
+
+/** Les jours `0..6` (lundi = 0). Accepte une liste ou « 3,4,5,6 ». */
+export function tageLesen(tage) {
+  const roh = Array.isArray(tage) ? tage : t(tage).split(/[,\s]+/).filter(Boolean);
+  const s = new Set();
+  for (const x of roh) {
+    const n = Number(x);
+    if (!Number.isInteger(n) || n < 0 || n > 6) throw new Error(`jour « ${x} » hors de 0..6 (lundi = 0)`);
+    s.add(n);
+  }
+  if (!s.size) throw new Error("aucun jour : `tage` est vide");
+  return s;
+}
+
+const aktiv = (D) => !!(D && (t(D.uhrzeit) || t(D.kunde) || t(D.anr)));
+const titelAm = (b, d) => t(((b && b.titles) || [])[d]) || t(((b && b.titles) || []).find(Boolean));
+const zelleBelegt = (x) => !!(x && (t(x.gemeldet) || t(x.abgerechnet) || t(x.funktion) || t(x.auto)));
+const leererTag = () => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: "" });
+const leereZelle = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" });
+const tagVon = (m) => (m && /^\d$/.test(t(m.tag)) ? Number(m.tag) : null);
+
+/** Une copie du Kasten réduite aux jours `behalten` (les autres vidés). */
+function kastenTeil(b, behalten) {
+  const k = kopie(b);
+  //  Le titre EFFECTIF d'un jour gardé ne change pas : un Kasten qui ne
+  //  portait son titre qu'au lundi le garde sur ses jours actifs gardés.
+  k.titles = Array.from({ length: 7 }, (_, d) => (!behalten(d) ? ""
+    : t((b.titles || [])[d]) ? (b.titles || [])[d] : aktiv(b.days && b.days[d]) ? titelAm(b, d) : ""));
+  k.days = Array.from({ length: 7 }, (_, d) => (behalten(d) && b.days && b.days[d] ? kopie(b.days[d]) : leererTag()));
+  k.pers = (b.pers || []).map((p) => ({ ...kopie(p), perDay: Array.from({ length: 7 }, (_, d) => (behalten(d) && p && p.perDay && p.perDay[d] ? kopie(p.perDay[d]) : leereZelle())) }));
+  k.mat = (b.mat || []).filter((m) => { const d = tagVon(m); return d == null ? behalten(-1) : behalten(d); }).map(kopie);
+  return k;
+}
+function teilHatInhalt(b, behalten) {
+  for (let d = 0; d < 7; d++) {
+    if (!behalten(d)) continue;
+    if (aktiv(b.days && b.days[d])) return true;
+    if ((b.pers || []).some((p) => zelleBelegt(p && p.perDay && p.perDay[d]))) return true;
+  }
+  return (b.mat || []).some((m) => { const d = tagVon(m); return d != null && behalten(d) && t(m.name); });
+}
+
+/**
+ *  ① La semaine finale. `alt` et `neu` sont DÉPLIÉES (unpackWeek). Les Kästen
+ *  d'avant viennent d'abord, dans leur ordre, réduits aux jours hors de
+ *  `tage` ; puis ceux du classeur, dans son ordre, réduits aux jours de
+ *  `tage`. Un Kasten qui n'a rien sur sa part n'est pas repris. Les lignes de
+ *  personnes d'un Kasten repris le sont TOUTES, vides comprises, pour que
+ *  leur rang ne bouge pas. Le matériel suit son jour (`mat.tag`) ; celui
+ *  d'avant sans jour reste avec son Kasten, celui du classeur sans jour ou
+ *  hors de `tage` n'entre pas et est compté (`materialVerworfen`).
+ *  Rend `{ woche, herkunft: [{ quelle: "alt"|"neu", bi }], materialVerworfen }`.
+ */
+export function wocheTeilweiseErsetzen(alt, neu, tage) {
+  const T = tageLesen(tage);
+  const ersetzt = (d) => T.has(d);
+  const altTeil = (d) => d >= 0 && !ersetzt(d) || d === -1;
+  const neuTeil = (d) => d >= 0 && ersetzt(d);
+  const blocks = [], herkunft = [];
+  ((alt && alt.blocks) || []).forEach((b, bi) => {
+    if (!b || T.size === 7 || !teilHatInhalt(b, altTeil)) return;
+    blocks.push(kastenTeil(b, altTeil)); herkunft.push({ quelle: "alt", bi });
+  });
+  let materialVerworfen = 0;
+  ((neu && neu.blocks) || []).forEach((b, bi) => {
+    if (!b) return;
+    materialVerworfen += (b.mat || []).filter((m) => { const d = tagVon(m); return t(m && m.name) && (d == null || !ersetzt(d)); }).length;
+    if (!teilHatInhalt(b, neuTeil)) return;
+    blocks.push(kastenTeil(b, neuTeil)); herkunft.push({ quelle: "neu", bi });
+  });
+  const basis = alt && alt.tag ? alt : (neu || {});
+  return { woche: { tag: basis.tag, monday: basis.monday, blocks }, herkunft, materialVerworfen };
+}
+
+// ------------------------------------------------------------
+//  LES CORRESPONDANCES : Schicht, Kasten, personne.
+// ------------------------------------------------------------
+const schichtRepere = (b, d) => [d, norm(titelAm(b, d)), norm(b.days[d].anr), norm(b.days[d].uhrzeit).replace(/\s/g, "")].join("|");
+
+function schichtenSammeln(week) {
+  const nachSid = new Map(), nachRepere = new Map();
+  ((week && week.blocks) || []).forEach((b, bi) => (b.days || []).forEach((D, d) => {
+    if (!aktiv(D)) return;
+    const s = t(D.sid);
+    if (s) nachSid.set(s, [...(nachSid.get(s) || []), bi]);
+    const r = schichtRepere(b, d);
+    nachRepere.set(r, [...(nachRepere.get(r) || []), bi]);
+  }));
+  return { nachSid, nachRepere };
+}
+
+/** La table des Schichten : `bi:d` d'avant → `{ bi }` final, ou `{ grund }`. */
+function schichtTabelle(alt, fin, herkunft, T) {
+  const vonAlt = new Map(herkunft.map((h, i) => [h, i]).filter(([h]) => h.quelle === "alt").map(([h, i]) => [h.bi, i]));
+  const A = schichtenSammeln(alt), F = schichtenSammeln(fin);
+  const tab = new Map();
+  ((alt && alt.blocks) || []).forEach((b, bi) => (b.days || []).forEach((D, d) => {
+    const k = `${bi}:${d}`;
+    if (!T.has(d)) {
+      const ziel = vonAlt.get(bi);
+      tab.set(k, ziel == null ? { grund: "Kasten d'avant absent de la semaine finale" } : { bi: ziel });
+      return;
+    }
+    if (!aktiv(D)) { tab.set(k, { grund: "case d'avant sans Schicht (ni heure, ni client, ni A-Nr.)" }); return; }
+    const s = t(D.sid);
+    const parSid = s ? (F.nachSid.get(s) || []).filter((x) => aktiv(fin.blocks[x].days[d])) : [];
+    if (parSid.length === 1 && (A.nachSid.get(s) || []).length === 1) { tab.set(k, { bi: parSid[0] }); return; }
+    if (parSid.length > 1) { tab.set(k, { grund: `sid ${s} porté par ${parSid.length} Schichten finales` }); return; }
+    const r = schichtRepere(b, d);
+    const vor = A.nachRepere.get(r) || [], nach = F.nachRepere.get(r) || [];
+    if (vor.length === 1 && nach.length === 1) { tab.set(k, { bi: nach[0] }); return; }
+    tab.set(k, { grund: nach.length === 0
+      ? `Schicht disparue (${titelAm(b, d)}, A-Nr. ${t(D.anr) || "—"}, ${t(D.uhrzeit) || "—"})`
+      : `Schicht ambiguë : ${vor.length} avant, ${nach.length} après pour le même repère` });
+  }));
+  return tab;
+}
+
+/** Le Kasten d'avant → le Kasten final : toutes ses Schichten actives vont au
+ *  MÊME Kasten final ; sinon `{ grund }`. */
+function kastenTabelle(alt, schichten) {
+  const tab = new Map();
+  ((alt && alt.blocks) || []).forEach((b, bi) => {
+    const ziele = new Set(); let gruende = 0;
+    (b.days || []).forEach((D, d) => {
+      if (!aktiv(D)) return;
+      const z = schichten.get(`${bi}:${d}`);
+      if (z && z.bi != null) ziele.add(z.bi); else gruende += 1;
+    });
+    if (ziele.size === 1 && !gruende) tab.set(bi, { bi: [...ziele][0] });
+    else tab.set(bi, { grund: ziele.size > 1 ? `ses Schichten sont réparties sur ${ziele.size} Kästen finaux` : "aucune de ses Schichten ne se retrouve d'une seule façon" });
+  });
+  return tab;
+}
+
+const person = (x) => { const e = effektiveZelle(x); return { name: namensSchluessel(e.name), id: t(e.maId) }; };
+
+/** La ligne `pi` du Kasten final `bi`, jour `d`, où se trouve la personne. */
+function personFinden(fin, bi, d, p) {
+  const zeilen = [];
+  ((fin.blocks[bi] && fin.blocks[bi].pers) || []).forEach((r, pi) => {
+    const q = person(r && r.perDay && r.perDay[d]);
+    if (!q.name) return;
+    const gleich = p.id ? (q.id ? q.id === p.id : q.name === p.name) : q.name === p.name;
+    if (gleich) zeilen.push(pi);
+  });
+  return zeilen;
+}
+/** Où la personne est-elle ce jour-là, ailleurs ? Pour le motif seulement. */
+function anderswo(fin, d, p, ausser) {
+  const orte = [];
+  (fin.blocks || []).forEach((b, bi) => { if (bi !== ausser && personFinden(fin, bi, d, p).length) orte.push(`Kasten ${bi} (${titelAm(b, d) || "—"})`); });
+  return orte;
+}
+
+// ------------------------------------------------------------
+//  ② LE PLAN DE RECALAGE.
+// ------------------------------------------------------------
+/**
+ *  `werte` : `{ [key]: valeur parsée }` des magasins (absente = non lue) ;
+ *  `alt` et `neu` DÉPLIÉES ; `tage` : les jours remplacés (0 = lundi), tous
+ *  par défaut. Rend :
+ *    · `woche` : la semaine finale (dépliée), `herkunft` ;
+ *    · `familien` : par magasin, `{ key, verschoben: [{von, nach}],
+ *       unveraendert, beiseite: [{ von, grund }], neu }` (`neu` absent quand
+ *       rien ne change) ;
+ *    · `beiseiteKey`, `beiseiteNeu` (la valeur à écrire sous cette clé, ou
+ *       absente) ; `unbehandelt` : les magasins de valeurs qui visent la
+ *       semaine par position, comptés.
+ */
+export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2, 3, 4, 5, 6] } = {}) {
+  const M = wochenMerkmale(tag);
+  const T = tageLesen(tage);
+  const { woche: fin, herkunft } = wocheTeilweiseErsetzen(alt, neu, [...T]);
+  fin.tag = M.tag;
+  const schichten = schichtTabelle(alt, fin, herkunft, T);
+  const kaesten = kastenTabelle(alt, schichten);
+  const hat = (k) => Object.prototype.hasOwnProperty.call(werte, k) && werte[k] != null;
+  const familien = [];
+  const beiseiteAlle = [];
+
+  /** Une référence d'Einsatz (bi, d, pi) de la personne `p` (ou de la case d'avant). */
+  const einsatzZiel = (bi, d, pi, pErwartet) => {
+    const s = schichten.get(`${bi}:${d}`);
+    if (!s) return { grund: `Kasten ${bi} ou jour ${d} absent de la semaine d'avant` };
+    if (s.bi == null) return { grund: s.grund };
+    const zelle = alt.blocks[bi] && alt.blocks[bi].pers && alt.blocks[bi].pers[pi] && alt.blocks[bi].pers[pi].perDay && alt.blocks[bi].pers[pi].perDay[d];
+    const p = person(zelle);
+    if (!p.name) return { grund: `ligne ${pi} vide dans la semaine d'avant : l'entrée ne désigne personne` };
+    if (pErwartet && pErwartet !== p.name) return { grund: `l'entrée nomme « ${pErwartet} », la case d'avant porte une autre personne` };
+    const zeilen = personFinden(fin, s.bi, d, p);
+    if (zeilen.length === 1) return { bi: s.bi, d, pi: zeilen[0] };
+    if (zeilen.length > 1) return { grund: `deux candidats ou plus dans la Schicht finale (lignes ${zeilen.join(", ")})` };
+    const ailleurs = anderswo(fin, d, p, s.bi);
+    return { grund: `personne absente de sa Schicht finale${ailleurs.length ? ` ; présente le même jour dans ${ailleurs.join(", ")}` : ""}` };
+  };
+
+  const neueFamilie = (key) => ({ key, verschoben: [], unveraendert: 0, beiseite: [], nichtPositional: 0, neu: undefined });
+  const abschliessen = (f, geaendert, neuWert) => { if (geaendert) f.neu = neuWert; familien.push(f); };
+  /** Une table `{ alte: neue }` doit être injective, et ne pas atterrir sur
+   *  une clé gardée. Les collisions vont beiseite, toutes. */
+  const kollisionen = (paare, bleibende) => {
+    const ziel = new Map();
+    for (const p of paare) ziel.set(p.nach, [...(ziel.get(p.nach) || []), p]);
+    const weg = new Set();
+    for (const [n, l] of ziel) if (l.length > 1 || bleibende.has(n)) l.forEach((p) => weg.add(p));
+    return weg;
+  };
+
+  //  ⓐ LES CLÉS D'EINSATZ `tag_bi_d_pi`.
+  const einsatzRe = new RegExp(`^${M.tag.replace(/\./g, "\\.")}_(\\d+)_(\\d+)_(\\d+)$`);
+  for (const key of EINSATZ_FAMILIEN) {
+    if (!hat(key) || !istObjekt(werte[key])) continue;
+    const alt0 = werte[key]; const f = neueFamilie(key);
+    const paare = [], bleibende = new Set(), ausWoche = {};
+    for (const [k, v] of Object.entries(alt0)) {
+      const m = einsatzRe.exec(k);
+      if (!m) { if (k.startsWith(M.unterstrich)) f.beiseite.push({ von: k, wert: v, grund: "clé de la semaine d'une forme inconnue" }); else ausWoche[k] = v; continue; }
+      const erwartet = key === "state:anwesen" && istObjekt(v) && t(v.name) ? namensSchluessel(v.name) : "";
+      const z = einsatzZiel(+m[1], +m[2], +m[3], erwartet);
+      if (z.grund) { f.beiseite.push({ von: k, wert: v, grund: z.grund }); continue; }
+      const nach = `${M.tag}_${z.bi}_${z.d}_${z.pi}`;
+      paare.push({ von: k, nach, wert: v });
+    }
+    const weg = kollisionen(paare, bleibende);
+    const neuWert = { ...ausWoche };
+    for (const p of paare) {
+      if (weg.has(p)) { f.beiseite.push({ von: p.von, wert: p.wert, grund: `collision : plusieurs entrées iraient sur ${p.nach}` }); continue; }
+      neuWert[p.nach] = p.wert;
+      if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: p.von, nach: p.nach });
+    }
+    f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
+    abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
+  }
+
+  //  ⓑ LES CLÉS DE PERSONNE `tag_<nom>`, et leurs références imbriquées
+  //     `b<bi>:t<d>:p<pi>` (ou `b<bi>:t<d>`) dans `schichten` et
+  //     `gedeckt.schluessel` (conf2, bestaetigung/repository.js).
+  const refRe = /^b(\d+):t(\d+)(?::p(\d+))?$/;
+  for (const key of PERSONEN_FAMILIEN) {
+    if (!hat(key) || !istObjekt(werte[key])) continue;
+    const alt0 = werte[key]; const f = neueFamilie(key); const neuWert = {}; let geaendert = false;
+    for (const [k, v] of Object.entries(alt0)) {
+      if (!k.startsWith(M.unterstrich) || !istObjekt(v) || (!istObjekt(v.schichten) && !(istObjekt(v.gedeckt) && Array.isArray(v.gedeckt.schluessel)))) {
+        neuWert[k] = v; if (k.startsWith(M.unterstrich)) f.nichtPositional += 1; continue;
+      }
+      const name = namensSchluessel(k.slice(M.unterstrich.length));
+      const ziel = (sk) => {
+        const m = refRe.exec(t(sk));
+        if (!m) return { grund: "référence d'une forme inconnue" };
+        const [bi, d] = [+m[1], +m[2]];
+        if (m[3] == null) {
+          const s = schichten.get(`${bi}:${d}`);
+          return !s ? { grund: `Kasten ${bi} ou jour ${d} absent de la semaine d'avant` } : s.bi == null ? { grund: s.grund } : { ref: `b${s.bi}:t${d}` };
+        }
+        const z = einsatzZiel(bi, d, +m[3], name);
+        return z.grund ? z : { ref: `b${z.bi}:t${z.d}:p${z.pi}` };
+      };
+      const e = { ...v };
+      if (istObjekt(v.schichten)) {
+        const paare = [];
+        for (const [sk, sv] of Object.entries(v.schichten)) {
+          const z = ziel(sk);
+          if (z.grund) f.beiseite.push({ von: `${k}#schichten.${sk}`, wert: sv, grund: z.grund });
+          else paare.push({ von: sk, nach: z.ref, wert: sv });
+        }
+        const weg = kollisionen(paare, new Set());
+        e.schichten = {};
+        for (const p of paare) {
+          if (weg.has(p)) { f.beiseite.push({ von: `${k}#schichten.${p.von}`, wert: p.wert, grund: `collision : plusieurs entrées iraient sur ${p.nach}` }); continue; }
+          e.schichten[p.nach] = p.wert;
+          if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: `${k}#schichten.${p.von}`, nach: `${k}#schichten.${p.nach}` });
+        }
+      }
+      if (istObjekt(v.gedeckt) && Array.isArray(v.gedeckt.schluessel)) {
+        const liste = [];
+        for (const sk of v.gedeckt.schluessel) {
+          const z = ziel(sk);
+          if (z.grund) { f.beiseite.push({ von: `${k}#gedeckt.${sk}`, wert: sk, grund: z.grund }); continue; }
+          if (liste.includes(z.ref)) { f.beiseite.push({ von: `${k}#gedeckt.${sk}`, wert: sk, grund: `collision : ${z.ref} déjà couvert` }); continue; }
+          liste.push(z.ref);
+          if (z.ref === sk) f.unveraendert += 1; else f.verschoben.push({ von: `${k}#gedeckt.${sk}`, nach: `${k}#gedeckt.${z.ref}` });
+        }
+        e.gedeckt = { ...v.gedeckt, schluessel: liste };
+      }
+      if (JSON.stringify(e) !== JSON.stringify(v)) geaendert = true;
+      neuWert[k] = e;
+    }
+    f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
+    abschliessen(f, geaendert, neuWert);
+  }
+
+  //  ⓒ state:warueck : les retours « schicht » de la semaine, par `schichtKey`.
+  if (hat("state:warueck") && Array.isArray(werte["state:warueck"])) {
+    const key = "state:warueck"; const f = neueFamilie(key); const neuWert = []; const ziele = new Map();
+    for (const r of werte[key]) {
+      if (!istObjekt(r) || t(r.tag) !== M.tag || !t(r.schichtKey)) { neuWert.push(r); if (istObjekt(r) && t(r.tag) === M.tag) f.nichtPositional += 1; continue; }
+      const m = refRe.exec(t(r.schichtKey));
+      const z = !m || m[3] == null ? { grund: "schichtKey d'une forme inconnue" } : einsatzZiel(+m[1], +m[2], +m[3], namensSchluessel(r.name));
+      if (z.grund) { f.beiseite.push({ von: `${key}#${t(r.id)}`, wert: r, grund: z.grund }); continue; }
+      const nach = `b${z.bi}:t${z.d}:p${z.pi}`;
+      const kl = `${namensSchluessel(r.name)}|${t(r.id)}|${nach}`;
+      if (ziele.has(kl)) { f.beiseite.push({ von: `${key}#${t(r.id)}`, wert: r, grund: `collision sur ${nach}` }); continue; }
+      ziele.set(kl, true);
+      if (nach === t(r.schichtKey)) { f.unveraendert += 1; neuWert.push(r); }
+      else { f.verschoben.push({ von: `${key}#${t(r.id)}:${r.schichtKey}`, nach: `${key}#${t(r.id)}:${nach}` }); neuWert.push({ ...r, schichtKey: nach }); }
+    }
+    f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
+    abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
+  }
+
+  //  ⓓ LES CLÉS DE KASTEN `tag|bi` ET DE CELLULE `tag|bi|d[…]`.
+  const pipeRe = new RegExp(`^${M.tag.replace(/\./g, "\\.")}\\|(\\d+)(?:\\|(\\d+))?(.*)$`);
+  const kastenOderSchicht = (bi, d) => {
+    if (d == null) { const k = kaesten.get(bi); return !k ? { grund: `Kasten ${bi} absent de la semaine d'avant` } : k; }
+    const s = schichten.get(`${bi}:${d}`);
+    return !s ? { grund: `Kasten ${bi} ou jour ${d} absent de la semaine d'avant` } : s;
+  };
+  for (const key of KASTEN_FAMILIEN) {
+    if (!hat(key) || !istObjekt(werte[key])) continue;
+    const f = neueFamilie(key); const neuWert = {}; const paare = [];
+    for (const [k, v] of Object.entries(werte[key])) {
+      const m = pipeRe.exec(k);
+      if (!m) { neuWert[k] = v; continue; }
+      const d = m[2] == null ? null : +m[2];
+      const z = kastenOderSchicht(+m[1], d);
+      if (z.bi == null) { f.beiseite.push({ von: k, wert: v, grund: z.grund }); continue; }
+      paare.push({ von: k, nach: `${M.tag}|${z.bi}${d == null ? "" : `|${d}`}${m[3]}`, wert: v });
+    }
+    const weg = kollisionen(paare, new Set(Object.keys(neuWert)));
+    for (const p of paare) {
+      if (weg.has(p)) { f.beiseite.push({ von: p.von, wert: p.wert, grund: `collision : plusieurs entrées iraient sur ${p.nach}` }); continue; }
+      neuWert[p.nach] = p.wert;
+      if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: p.von, nach: p.nach });
+    }
+    f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
+    abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
+  }
+
+  //  ⓔ state:hinweise `wi_bi` (wi = rang de l'étiquette dans plan:index).
+  if (hat("state:hinweise") && istObjekt(werte["state:hinweise"])) {
+    const idx = werte["plan:index"];
+    const tags = Array.isArray(idx) ? idx : (istObjekt(idx) && Array.isArray(idx.tags) ? idx.tags : null);
+    const wi = tags ? tags.map(t).indexOf(M.tag) : -1;
+    const key = "state:hinweise"; const f = neueFamilie(key); const neuWert = {}; const paare = [];
+    const re = new RegExp(`^${wi}_(\\d+)$`);
+    for (const [k, v] of Object.entries(werte[key])) {
+      const m = wi >= 0 ? re.exec(k) : null;
+      if (!m) { neuWert[k] = v; continue; }
+      const z = kastenOderSchicht(+m[1], null);
+      if (z.bi == null) { f.beiseite.push({ von: k, wert: v, grund: z.grund }); continue; }
+      paare.push({ von: k, nach: `${wi}_${z.bi}`, wert: v });
+    }
+    const weg = kollisionen(paare, new Set(Object.keys(neuWert)));
+    for (const p of paare) {
+      if (weg.has(p)) { f.beiseite.push({ von: p.von, wert: p.wert, grund: `collision sur ${p.nach}` }); continue; }
+      neuWert[p.nach] = p.wert;
+      if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: p.von, nach: p.nach });
+    }
+    if (wi < 0) f.nichtPositional = -1;
+    f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
+    abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
+  }
+
+  //  ⓕ CE QUE CE LOT NE RECALE PAS : les valeurs qui visent la semaine par
+  //     une clé de Kasten ou d'Einsatz (pas par `sid`, qui ne bouge pas).
+  const unbehandelt = [];
+  for (const key of WERT_FAMILIEN) {
+    if (!hat(key)) continue;
+    let n = 0;
+    const zaehlen = (x) => { if (istObjekt(x) ? nenntWoche(x, M) : new RegExp(`(^|_)b_${M.slug}_b\\d+`).test(t(x))) n += 1; };
+    const w = werte[key];
+    if (Array.isArray(w)) w.forEach(zaehlen);
+    else if (istObjekt(w)) Object.values(w).forEach((v) => (Array.isArray(v) ? v.forEach(zaehlen) : zaehlen(v)));
+    if (n) unbehandelt.push({ key, eintraege: n });
+  }
+
+  //  LA CLÉ DE SAUVEGARDE : ce qui va beiseite s'AJOUTE à ce qu'elle porte.
+  const beiseiteKey = beiseiteSchluessel(M.tag);
+  const vorher = istObjekt(werte[beiseiteKey]) && Array.isArray(werte[beiseiteKey].eintraege) ? werte[beiseiteKey] : null;
+  const beiseiteNeu = beiseiteAlle.length
+    ? { tag: M.tag, eintraege: [...(vorher ? vorher.eintraege : []), ...beiseiteAlle.map((b) => ({ key: b.key, von: b.von, wert: b.wert, grund: b.grund }))] }
+    : undefined;
+
+  return { merkmale: M, woche: fin, herkunft, familien, beiseiteKey, beiseiteNeu, unbehandelt };
+}
+
+/** Les clés que le recalage ÉCRIT (avec leur nouvelle valeur). */
+export function umschluesselnZuSchreiben(plan) {
+  const l = (plan && plan.familien ? plan.familien : []).filter((f) => f.neu !== undefined).map((f) => ({ key: f.key, neu: f.neu }));
+  if (plan && plan.beiseiteNeu) l.push({ key: plan.beiseiteKey, neu: plan.beiseiteNeu, beiseite: true });
+  return l;
+}
+
+/** Les clés que l'outil doit LIRE pour le recalage. */
+export function umschluesselnZuLesen(tag) {
+  return ["plan:index", ...EINSATZ_FAMILIEN, ...PERSONEN_FAMILIEN, "state:warueck", ...KASTEN_FAMILIEN, "state:hinweise", ...WERT_FAMILIEN, beiseiteSchluessel(tag)];
+}
