@@ -125,9 +125,9 @@ let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false;
 
 /** Rendu : `true` si c'est CE signalement qui a mis fin à la session. */
 export function sitzungTotMelden(jetzt = Date.now()) {
-  lesungGefallenMerken();   // LENTEUR T2 (M-1bis) : collant, même si la session revit ensuite
   if (gemeldet || jetzt < sperreBis) return false;
   gemeldet = true;
+  lesungGefallenMerken();   // LENTEUR T2 (M-1bis) : collant. Ici et pas plus haut : le premier 401 depuis le chargement passe toujours (gemeldet/sperreBis à zéro) — et la 1re ligne de la fonction est celle de ma-erreichbarkeit
   try {
     const s = typeof window !== "undefined" && window.storage;
     if (s && typeof s.sitzungBeenden === "function") {
