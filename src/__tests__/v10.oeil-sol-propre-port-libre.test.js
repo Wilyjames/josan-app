@@ -85,17 +85,23 @@ function jouer(args) {
 //  n'ecrit `dist/`. Le delai du hook est celui des decors lourds de la
 //  maison ; aucun delai de banc n'a bouge.
 // ------------------------------------------------------------
+//  L'echec du build ne leve rien dans le hook (vitest marquerait alors les
+//  bancs « skipped ») : il est NOTE, et chaque banc l'affirme en premier —
+//  trois rouges nommes, jamais un saut.
+let BAU_FEHLER = null;
 beforeAll(() => {
   if (existsSync(join(repo, "dist", "index.html"))) return;
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
   const b = spawnSync(npm, ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 280000, shell: process.platform === "win32" });
   const fin = `${b.stdout || ""}\n${b.stderr || ""}`.slice(-1500);
-  expect(b.status, `dist/ absent et \`npm run build\` a echoue (statut ${b.status}${b.error ? ", " + b.error.message : ""}) :\n${fin}`).toBe(0);
-  expect(existsSync(join(repo, "dist", "index.html")), `npm run build n'a pas produit dist/index.html :\n${fin}`).toBe(true);
+  if (b.status !== 0) BAU_FEHLER = `dist/ absent et \`npm run build\` a echoue (statut ${b.status}${b.error ? ", " + b.error.message : ""}) :\n${fin}`;
+  else if (!existsSync(join(repo, "dist", "index.html"))) BAU_FEHLER = `npm run build n'a pas produit dist/index.html :\n${fin}`;
 }, 300000);
+const distDa = () => expect(BAU_FEHLER, BAU_FEHLER || "").toBe(null);
 
 describe("n436 — le sol des mesureurs d'ecran se prend, il ne s'emprunte pas", () => {
   it("l'ŒIL demenage quand 4173 est pris, et son rapport garde le nom que la ronde lit", async () => {
+    distDa();
     const tenu = await occuper(PORT_HABITUEL);
     try {
       const r = jouer(["scripts/v10/oeil/oeil.mjs", "--serveur", "--sol"]);
@@ -112,6 +118,7 @@ describe("n436 — le sol des mesureurs d'ecran se prend, il ne s'emprunte pas",
   }, 130000);
 
   it("le VOLET MOBILE demenage aussi, et garde le nom de son rapport", async () => {
+    distDa();
     const tenu = await occuper(PORT_HABITUEL);
     try {
       const r = jouer(["scripts/v10/oeil/mobil.mjs", "--sol"]);
@@ -124,6 +131,7 @@ describe("n436 — le sol des mesureurs d'ecran se prend, il ne s'emprunte pas",
   }, 130000);
 
   it("4173 libre : les deux outils y restent — le demenagement est un recours, pas une habitude", async () => {
+    distDa();
     // La regle inverse compte autant : un outil qui changerait de port
     // sans motif rendrait le sol imprevisible pour la Porte, qui prend
     // 4173 avant d'appeler l'Œil (porte.mjs, P4).
