@@ -113,6 +113,20 @@ node /tmp/bus.mjs etat --moi B --fichier etat-B.md
 - Chaque coordinateur republie `etat/<moi>.md` à chaque changement : fenêtres, lots, têtes, ce qu'il attend et de qui.
 - A répond aux demandes de jeton dans les 20 min. Un jeton n'est valable que pour la ligne et le texte annoncés.
 
+## 3 ter. Écrire seulement quand c'est nécessaire (Wilfrid, 06.11 à 21:04Z)
+Wilfrid : « les fenêtres ne doivent écrire que quand c'est nécessaire… pas par plaisir ».
+- **On écrit sur le bus seulement pour :**
+  - un RENDU ;
+  - un VERDICT ;
+  - une DEMANDE que l'on ne peut pas trancher soi-même ;
+  - un BLOQUE ou un URGENT ;
+  - un TRANSFERT ;
+  - un changement de règle.
+- **Jamais :** « j'ai commencé », « je lis », « en cours », un merci, un « bien reçu », une copie de ce qui est déjà ailleurs. L'avancement se lit dans etat/<compte>.md, mis à jour par le coordinateur.
+- **L'accusé de lecture (`ack`) suffit** pour dire « reçu ». Pas de message en plus.
+- **Regrouper :** plusieurs constats d'un même lot partent en UN message. Un auditeur envoie à A une alerte seulement si elle est Bloquante pour les droits ou la paie ; tout le reste va dans son rapport de domaine.
+- **Relever n'est pas écrire :** `lire` et `suivi` toutes les 5 minutes ne coûtent rien au canal, on les garde.
+
 ## 4. Règles communes (inchangées)
 - Opus 5.5 permis (Wortlaut 559).
 - Règle VITESSE (origin/coord/uebergabe:ETAT-NOUVEAU-COORDINATEUR.md).
