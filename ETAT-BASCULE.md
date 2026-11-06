@@ -209,3 +209,7 @@ Aucun. Tous les verdicts arrivés ont été envoyés à leur fenêtre.
 | dispoteam-modern (session_01UVC4St8ax21RmA63oyXmSA) | coord/dispoteam-modern 61f605bdd (M1–M4) | lots/dispoteam-modern.md = cf0db92d6 (17:56, PÉRIMÉE) | rafraîchissement demandé ; migration 150050 écrite NON posée. Reste : Tom Leiter, fusion audio 7f46fd4a0 + nimmtAuf « stoppt », mineurs, RENDU final unique. |
 | serene-H3 (session_01UVC4StnbSuGa6tkEU2dNzF) | voir lots/serene-h3.md | da257b33e | ARRÊTÉE ; chat+backup rejeté (401 en pleine photo perd une semaine) ; verwaltung, Fahrgemeinschaft et portes à relancer. |
 | dispoteam-alle / dispoteam-audio / notfall-sakra-A | — | lots/*.md | CLOS. Migrations 140000/140100 reprises par dispoteam-modern. |
+
+## MISE À JOUR 18:50 — t21 EN PROD
+PROD = 0da52d588 / index-CQvIsAM2.js (staging, josan-cockpit.de et www revérifiés par curl par le coordinateur). Retour arrière : 78c7a3e0d / index-BColqOPm.js. Aucune migration posée. Interrupteurs éteints (fn-retours pas déployé).
+Toutes les passations sont poussées ; index complet en §13 de UEBERGABE-KOORDINATOR.md.

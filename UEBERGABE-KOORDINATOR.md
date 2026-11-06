@@ -240,13 +240,14 @@ Sortie demandée : **PREUVE-*.md poussée en avance rapide sur une branche orphe
 Lis d'abord cette section, puis ETAT-BASCULE.md (sections « MISE À JOUR 17:30 » et « 18:30 »), puis lots/<lot>.md de chaque fenêtre.
 
 ### 13.1 Prod
-- PROD = 78c7a3e0d (index-BColqOPm.js sur josan-cockpit.de et www, vérifié par curl à 18:30). Retour arrière : c8c924263 / index-8ROKSHYF.js.
+- PROD = 0da52d588 (k3/deploy-t21), index-CQvIsAM2.js, déployé par K3 à 18:33. Le coordinateur l'a revérifié par curl à 18:50 sur le staging (josan-app-staging.josan-cockpit.workers.dev), josan-cockpit.de et www. Retour arrière : 78c7a3e0d / index-BColqOPm.js (avant : c8c924263 / index-8ROKSHYF.js).
+- Les interrupteurs de 13.4 restent ÉTEINTS : fn-retours n'est PAS dans t21.
 - Aucune migration posée le 06.11. Prochain numéro libre : 20261106150300.
 
 ### 13.2 Fenêtres : session, tête, passation, prochain geste
 | Lot | Session | Tête | Passation (coord/uebergabe) | État | Prochain geste du repreneur |
 |---|---|---|---|---|---|
-| K3 | session_01UVC4SuM3L5N4KTrE9mbG9z | k3/deploy-t21 dd88eeaa0 (3 correctifs fusionnés) | lots/k3.md 3d251818c (§9ter) | GO conditionnel a–d : a, b et d remplis, c en cours (banc lauf4, build, bancs touchés). g6 ② seul : 811 ms (t21) contre 787 ms (78c7a3e0d). | S'il a déployé : curl staging, josan-cockpit.de et www ; l'index doit changer. Sinon : vérifier c, puis deploy:beide (staging avant prod). Relecture K3-t3 : voir 13.3. |
+| K3 | session_01UVC4SuM3L5N4KTrE9mbG9z | k3/deploy-t21 dd88eeaa0 (3 correctifs fusionnés) | lots/k3.md 3d251818c (§9ter) | t21 DÉPLOYÉ 18:33 (0da52d588, index-CQvIsAM2.js), vérifié. g6 ② seul : 811 ms (t21) contre 787 ms (78c7a3e0d). | File §9 de lots/k3.md à partir du point 10 ; train suivant : zeigerSetzen, ecrans-2, rouges, fin-telefon, assistant, retours, wiedervorlage, après la relecture K3-t3 (13.3). |
 | droits-fuites | session_01UVC4SqbcZywXvJyZBfckBN | coord/droits-fuites bd3a9f153 (patch-id 511d32ccf546) | lots/droits-fuites.md 8fa111f66 (+ lots/droits-fuites-mutanten/) | ARRÊTÉE, tour 3 non rendu | Nouvelle session avec son PROMPT DE REPRISE §11 : voisins, mutants B2 recalés, manifeste, db-test, chaîne, portes → RENDU → relecture adverse. 6 migrations 120000–120500 non posées (sans 120500, le client affiche « Prüfung nicht möglich »). |
 | ma-erreichbarkeit | session_01UVC4Sv2yfRzuGE9wcGDXGk | base cb83d208b | lots/ma-erreichbarkeit.md c0d4dcb9d (§11) | TOUR 8 LANCÉ à 18:32 sur ordre de Wilfrid : MJ1′ puis m1–m6, un push par point | Attendre son RENDU, puis relecture adverse (preuve T7 6bbc9d639 sur coord/preuves-mae-t4). Migrations 120600 et 150200 non posées. |
 | H2-bis | session_01UVC4SuXeoQ2iyF7Yk5PA7x | coord/h2-bis 4aeeb0f2c, arbre propre | lots/h2-bis.md d1272a9a5 | Attend le verdict T7 | Si coord/preuves-h2b-t3 n'a pas PREUVE-T7 : relancer la relecture (prompt dans relectures/README.md), puis transmettre le verdict. |
