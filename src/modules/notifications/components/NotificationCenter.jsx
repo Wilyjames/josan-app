@@ -9,6 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { telHref } from "../../../lib/kontakt.js";
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
@@ -141,6 +142,30 @@ function Ruecknahme({ n, onKorrigieren }) {
 //  en petit. Une pièce dont le binaire a disparu le DIT : elle ne devient pas
 //  un bouton qui ne fait rien.
 // ============================================================
+// ============================================================
+//  06.11.2026 · LOT « anrufen » — APPELER DEPUIS LA CLOCHE.
+//  Une glocke qui porte `anrufen: [{ name, tel }]` (Notfall, Problem, Absage
+//  d'un Mitarbeiter : maMeldung.js) montre un bouton 📞 par personne. Le
+//  lien tel: ouvre le clavier du téléphone ; le clic ne doit PAS ouvrir la
+//  glocke (la ligne entière est un bouton), d'où le stopPropagation.
+// ============================================================
+export function AnrufKnoepfe({ n }) {
+  const liste = (Array.isArray(n && n.anrufen) ? n.anrufen : [])
+    .map((x) => ({ name: String((x && x.name) || ""), href: telHref(x && x.tel) }))
+    .filter((x) => x.href);
+  if (!liste.length) return null;
+  return (
+    <div className="nc-x nc-anrufen" data-testid="glocke.anrufen">
+      {liste.map((x) => (
+        <a key={x.href} className="linkbtn" href={x.href}
+          onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+          📞 {x.name ? `${x.name} ${tt("anrufen")}` : tt("Anrufen")}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function Anhaenge({ n }) {
   const [datei, setDatei] = useState(null);
   const [laedt, setLaedt] = useState("");
@@ -231,6 +256,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
             est celui de la maison (`DateiVorschau`, le même que le Postfach
             et le Datencenter). Sans `dateien`, rien ne se monte.
             ============================================================ */}
+        <AnrufKnoepfe n={n} />
         <Anhaenge n={n} />
         {/* 04.09.2026 — R7 · LE MOTIF D'UN REFUS SE RELIT LÀ OÙ LE REFUS SE
             VOIT. (audit l.300 / SZENARIEN S63.) Il partait au Verlauf et

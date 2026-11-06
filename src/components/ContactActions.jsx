@@ -6,11 +6,13 @@
 //    • ligne Ansprechpartner (LN-Management),
 //    • membres du Sakra-Kanal.
 //
-//  DÉCISION 18.07 (« laisse stp les appels ») : la fonctionnalité d'APPELS
-//  dans l'app est abandonnée — pas de bouton d'appel dans les contextes
-//  d'équipe/chat/Sakra. La messagerie reste (WhatsApp + E-Mail). Le bouton
-//  📞 tel: n'apparaît QUE si `call` est explicitement demandé (réservé au
-//  contact direct de l'Ansprechpartner, que Wilfrid a explicitement voulu).
+//  DÉCISION 18.07 (« laisse stp les appels ») : les appels avaient été retirés
+//  des contextes d'équipe/chat/Sakra.
+//  06.11.2026 · LOT « anrufen » — CETTE DÉCISION EST REMPLACÉE. Demande de
+//  l'utilisateur : un bouton d'appel « partout où c'est utile ». Le bouton
+//  📞 tel: est donc ACTIF par défaut ; il ouvre le clavier du téléphone avec
+//  le numéro, l'appel passe par le forfait de la personne (aucun service
+//  tiers, aucun coût). `call={false}` l'éteint là où il ne sert pas.
 //
 //  Le DESTINATAIRE est toujours explicite (`name`) — jamais d'appel anonyme.
 //  Ne rend rien si aucun moyen de contact n'est connu.
@@ -25,7 +27,7 @@ export default function ContactActions({
   waMsg = "",
   size = "md",           // "sm" | "md"
   showLabel = true,
-  call = false,          // 📞 tel: — off par défaut (décision « laisse les appels »)
+  call = true,           // 📞 tel: — ACTIF par défaut depuis le 06.11.2026 (demande de l'utilisateur : « ajoute partout où c'est utile ») ; remplace la décision du 18.07 « laisse les appels ». `call={false}` l'éteint où il ne sert pas.
   className = "",
 }) {
   const t = call ? telHref(tel) : "";
