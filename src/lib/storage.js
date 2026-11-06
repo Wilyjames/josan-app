@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){ 
   const konto=kontoAngleichen();
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))console.warn("[storage] Papierkorb voll — die zurückgehaltene Eingabe wird von der neuen ersetzt:",key);/* H2 · fusion tour 5 : Papierkorb plein → la NOUVELLE saisie entre quand même (comme ca85), jamais perdue en silence */o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&vor.entschieden&&vor.json===json)o[key].entschieden=true;/* tour 7 : la décision survit au redépôt de la MÊME saisie */if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
+  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))console.warn("[storage] Papierkorb voll — die zurückgehaltene Eingabe wird von der neuen ersetzt:",key);/* H2 · fusion tour 5 : Papierkorb plein → la NOUVELLE saisie entre quand même (comme ca85), jamais perdue en silence */o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&vor.entschieden&&vor.json===json){o[key].entschieden=true;if(vor.entschiedenAuf!==undefined)o[key].entschiedenAuf=vor.entschiedenAuf;}/* tour 7 : la décision survit au redépôt de la MÊME saisie */if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   {const ok=ausstandSchreiben(o);h2bisMerkJournal(key,vor,o[key],vorab);return ok;}   // H2-bis · 3 : mise en file / remplacement au journal
@@ -1137,8 +1137,8 @@ function ausstandGrundSetzen(key,grund){
  *  (l'écran, après que la personne a relu sa saisie) qui le dit. */
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
-  if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité (tour 3 · m2 : seulement sur une entrée RETENUE)
-  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];void geparkt;ausstandSchreiben({...o,[key]:{...rest,grund:"bestaetigt",entschieden:true}});meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
+  if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;if(h2Geparkt(o[key])&&o[key].geparkt.ursache==="spur_zu_gross")return false;/* tour 5 · B-1 : jamais envoyée, décidée ou non */schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité (tour 3 · m2 : seulement sur une entrée RETENUE)
+  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
   // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
   // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
   // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
@@ -1261,7 +1261,7 @@ export async function ausstandVerwerfen(key,grund,akteur){
   // ④ le dépôt d'abord : quota plein → l'entrée reste où elle est.
   if(!korbAnhaengen(key,{...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:akteur||null}))   // M1 : en liste, jamais par-dessus une entrée précédente
     return{ok:false,fehler:"Kein Platz im Papierkorb — der Eintrag bleibt in der Warteschlange"};
-  const n={...o};delete n[key];fileJournal("verworfen",key,e,motiv);
+  const n={...o};delete n[key];fileJournal("verworfen",key,e,fileGrundHash(motiv));
   ausstandSchreiben(n);
   return{ok:true,key};
 }
@@ -2379,7 +2379,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
-    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag});if(parken)return zurEntscheidungParken(key,eintrag,parken);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:entschiedenGilt(key,eintrag,stand)});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2397,7 +2397,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,200)});
     if(!lokal){
       const ganz=konflikte.length<=200&&konflikte.every((k)=>{const t=voll(k.gewinner==="meins"?k.server:k.meins);return t===null||t.length<=VERLAUF_WERT_GRENZE;});
-      if(!ganz||spurZuGross(zeile)){if(!eintrag.entschieden)return spurZuGrossParken(key,eintrag,zeile);}   /* H2-bis tour 4 · MA-1 : la trace ne peut pas partir ENTIÈRE → garée et dite ; mi-5 : décidée, elle part (trace coupée après l'envoi) */
+      if(!ganz||spurZuGross(zeile))return spurZuGrossParken(key,eintrag,zeile,stand.version);   /* H2-bis tour 4 · MA-1 : la trace ne peut pas partir ENTIÈRE → garée et dite ; tour 5 · B-1 : décidée ou non, elle ne part JAMAIS */
       else if(!(await spurBegrenzt(zeile,true))){
         console.warn("[storage] Keine Spur moeglich — Zusammenfuehrung bleibt in der Warteschlange:",key);return"offen";} else imVerlauf=true;
     }
@@ -2982,10 +2982,10 @@ function h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag}){
   return null;
 }
 /** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
-function zurEntscheidungParken(key,eintrag,ursache){
+function zurEntscheidungParken(key,eintrag,ursache,sv){
   const o=ausstandLesen();const e=o[key];
   if(!e||e.json!==eintrag.json)return"offen";                          // une saisie plus récente a pris la place : jugée à son tour
-  if(!h2Geparkt(e))ausstandSchreiben({...o,[key]:{...e,grund:"kollision",geparkt:{ursache,am:Date.now()}}});
+  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,...r}=e;void entschieden;void entschiedenAuf;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
   console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
   meldeSchreiben(key);
   return"offen";
@@ -3107,10 +3107,10 @@ function fileEmpreinte(json){return typeof json==="string"?"f-"+h2bisHash(json)+
 // Relecture du coordinateur : « eingereiht » s'écrit AU DÉPÔT, avant l'envoi (un onglet qui meurt pendant la
 // requête laissait « gesendet » sans « eingereiht »). Tour 3 · m4 : le journal est en LIGNES (une ligne JSON par
 // mouvement), JAMAIS plus de FILE_JOURNAL_MAX, et une écriture de saisie ne coûte qu'UNE lecture et UNE écriture :
-// seuls « ersetzt » (suivi aussitôt de « eingereiht ») et « gesendet » attendent en mémoire (au plus FILE_JOURNAL_FRIST_MS,
-// ou pagehide) ; tout autre mouvement (eingereiht, verworfen, geparkt, …) est écrit sur-le-champ. Pourquoi « gesendet » attend : tour 4, fin du fichier.
+// seuls « ersetzt » (suivi aussitôt de « eingereiht ») et « gesendet » attendent en mémoire (jusqu'à la prochaine écriture du
+// journal, pagehide ou onglet caché) ; tout autre mouvement (eingereiht, verworfen, geparkt, …) est écrit sur-le-champ. Pourquoi « gesendet » attend : tour 4, fin du fichier.
 // Banc : src/__tests__/h2bis/h2bis-tour3.test.js (m4).
-const FILE_JOURNAL_SPAETER=new Set(["ersetzt","gesendet"]);const FILE_JOURNAL_FRIST_MS=500;let fileJournalWartend="";let fileJournalUhr=null;
+const FILE_JOURNAL_SPAETER=new Set(["ersetzt","gesendet"]);let fileJournalWartend="";
 function fileJournalRoh(){
   try{const v=(localStorage.getItem(FILE_JOURNAL_KEY)||"")+fileJournalWartend;if(!v)return[];
     const l=[];for(const t of v.split("\n")){if(!t)continue;try{l.push(JSON.parse(t));}catch{/* ligne coupée */}}
@@ -3123,7 +3123,7 @@ function fileJournal(ev,key,e,motiv){
       konto:fileKontoHash((e&&e.konto)||null),motiv:motiv!=null?String(motiv).slice(0,200):(e&&e.grund)||null,fp:fileEmpreinte(e&&e.json)};
     fileJournalWartend+=JSON.stringify(z)+"\n";
     if(!FILE_JOURNAL_SPAETER.has(ev))fileJournalLeeren();
-    else if(!fileJournalUhr){fileJournalUhr=setTimeout(fileJournalLeeren,FILE_JOURNAL_FRIST_MS);if(fileJournalUhr&&typeof fileJournalUhr.unref==="function")fileJournalUhr.unref();}
+    // tour 5 : pas de minuteur — une écriture différée tombait au milieu d'une passe sans rapport (k4-lesen-schreibt-nie-dokumente ⑤)
   }catch{/* quota : le journal ne retient jamais la file */}
 }
 function h2bisMerkJournal(key,vor,neu){
@@ -3204,19 +3204,19 @@ function schleifeSpur(key,e){try{spurOhneWarten({aktion:"ausstand_schleife_gesto
 // ============================================================
 function spurZuGross(z){const e=z.eintrag||{};return spurPgBytes({key:z.key,konto:e.konto||null,ts:e.ts||null,...z.details})>SPUR_TABELLE_GRENZE;}
 function fileJournalLeeren(){
-  if(fileJournalUhr){clearTimeout(fileJournalUhr);fileJournalUhr=null;}
   if(!fileJournalWartend)return;
-  const neu=fileJournalWartend;fileJournalWartend="";
+  const neu=fileJournalWartend;fileJournalWartend="";const ls=localStorage;
   try{
-    if(!fileJournalAltWeg){fileJournalAltWeg=true;try{localStorage.removeItem("ausstand:journal");}catch{/* elle restera */}}   // tour 4 · mi-6 : l'ancienne clé, purgée une fois
-    let alt=localStorage.getItem(FILE_JOURNAL_KEY)||"";if(alt&&alt[alt.length-1]!=="\n")alt+="\n";   // tour 4 · mi-2 : une fin coupée ne mange pas la ligne suivante
+    if(!fileJournalAltWeg){fileJournalAltWeg=true;try{ls.removeItem("ausstand:journal");}catch{/* elle restera */}}   // tour 4 · mi-6 : l'ancienne clé, purgée une fois
+    let alt=ls.getItem(FILE_JOURNAL_KEY)||"";if(alt&&alt[alt.length-1]!=="\n")alt+="\n";   // tour 4 · mi-2 : une fin coupée ne mange pas la ligne suivante
     let v=alt+neu;
     let n=0;for(let i=v.indexOf("\n");i!==-1;i=v.indexOf("\n",i+1))n++;
     if(n>FILE_JOURNAL_MAX){let i=-1;for(let k=n-FILE_JOURNAL_MAX;k>0;k--)i=v.indexOf("\n",i+1);v=v.slice(i+1);}
-    localStorage.setItem(FILE_JOURNAL_KEY,v);
+    ls.setItem(FILE_JOURNAL_KEY,v);
   }catch{/* quota : le journal ne retient jamais la file */}
 }
 if(typeof window!=="undefined"&&window&&typeof window.addEventListener==="function")window.addEventListener("pagehide",fileJournalLeeren);
+if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")fileJournalLeeren();});   // tour 5 : l'onglet caché (mobile) vide aussi
 // ============================================================
 //  H2-bis · TOUR 4 (06.11.2026) — rejet de 2097587ee. Banc : src/__tests__/h2bis/h2bis-tour4.test.js
 //  MA-1 : sans copie locale, la trace part ENTIÈRE ou l'entrée est garée `spur_zu_gross` au premier tour :
@@ -3226,7 +3226,7 @@ if(typeof window!=="undefined"&&window&&typeof window.addEventListener==="functi
 //         sans valeur). Une fusion qui ne part pas n'est jamais comptée comme boucle.
 //  mi-5 : après la décision (ausstandBestaetigen → `entschieden`), la saisie part ; la trace suit l'envoi, coupée
 //         (chemins gardés), comme quand la copie locale existe.
-//  mi-3 : « gesendet » attend en mémoire (FILE_JOURNAL_FRIST_MS au plus, ou pagehide) — c'est ce qui tient UNE
+//  mi-3 : « gesendet » attend en mémoire (prochaine écriture du journal, pagehide, onglet caché) — c'est ce qui tient UNE
 //         écriture du journal par écriture de saisie (m4). Le perdre sur un plantage ne perd rien de vrai : la file
 //         (`ausstand:schreiben`) ne porte plus l'entrée, le serveur a la valeur, et « eingereiht » est sur le disque.
 //         verworfen, geparkt, wiederhergestellt et les autres sorties partent sur-le-champ.
@@ -3238,8 +3238,8 @@ function spurPgBytes(x){
   return new TextEncoder().encode(t).length+n;
 }
 function fileAkteurHash(a){return a?"a-"+h2bisHash("josan-akteur:"+String(a)):null;}
-function spurZuGrossParken(key,eintrag,zeile){
-  const r=zurEntscheidungParken(key,eintrag,"spur_zu_gross");
+function spurZuGrossParken(key,eintrag,zeile,sv){
+  const r=zurEntscheidungParken(key,eintrag,"spur_zu_gross",sv);
   const e=ausstandLesen()[key];
   if(e&&e.json===eintrag.json&&e.geparkt&&e.geparkt.ursache==="spur_zu_gross"){
     fileJournal("geparkt",key,eintrag,"spur_zu_gross");
@@ -3247,4 +3247,38 @@ function spurZuGrossParken(key,eintrag,zeile){
       details:{motiv:"spur_zu_gross",konflikte:(zeile.details&&zeile.details.konflikte)||0,fp:fileEmpreinte(eintrag.json)}});}catch{/* la ligne attendra : spur-offen */}
   }
   return r;
+}
+// ============================================================
+//  H2-bis · TOUR 5 (06.11.2026) — rejet de bf019f459 (B-1) et décision du coordinateur.
+//  (1) Une entrée garée `spur_zu_gross` n'écrase JAMAIS le serveur : les valeurs du collègue n'ont aucun lieu
+//      sûr au-delà de 64 Kio. ausstandBestaetigen la refuse ; deux gestes seulement : ausstandVerwerfen
+//      (« Version des Kollegen behalten ») et ausstandAlsDatei (« Meine Version als Datei sichern », puis la
+//      même mise au Papierkorb).
+//  (3) La décision vaut pour la version du serveur VUE au parcage (`geparkt.sv` → `entschiedenAuf`) : si le
+//      serveur a changé avant l'envoi, la décision s'efface et l'entrée est rejugée sur l'état nouveau.
+//  Mineur : le motif d'un rejet est haché au journal (le Papierkorb et le Verlauf gardent le texte).
+//  Banc : src/__tests__/h2bis/h2bis-tour5.test.js
+// ============================================================
+function fileGrundHash(g){return g?"g-"+h2bisHash("josan-grund:"+String(g)):null;}
+/** L'entrée telle que la fusion doit la juger : décidée seulement sur la version décidée. */
+function entschiedenGilt(key,eintrag,stand){
+  if(!eintrag||!eintrag.entschieden||eintrag.entschiedenAuf===undefined)return eintrag;
+  const jetzt=stand&&stand.value!=null&&stand.version!=null?stand.version:null;
+  if(jetzt===eintrag.entschiedenAuf)return eintrag;
+  try{const o=ausstandLesen();const e=o[key];
+    if(e&&e.json===eintrag.json&&e.entschieden){const{entschieden,entschiedenAuf,...r}=e;void entschieden;void entschiedenAuf;ausstandSchreiben({...o,[key]:r});}}
+  catch{/* la décision ne vaut pas, écrite ou non */}
+  const{entschieden,entschiedenAuf,...ohne}=eintrag;void entschieden;void entschiedenAuf;
+  return ohne;
+}
+/** « Meine Version als Datei sichern » : MES valeurs, entières, en JSON — jamais celles d'un autre compte. */
+export function ausstandAlsDatei(key){
+  const id=kontoAngleichen();
+  const e=ausstandLesen()[key];
+  if(!e||typeof e.json!=="string")return{ok:false,fehler:"Dieser Eintrag wartet nicht mehr"};
+  if(e.konto&&id&&e.konto!==id)return{ok:false,fehler:"Dieser Eintrag gehört einem anderen Konto"};
+  let wert;try{wert=JSON.parse(e.json);}catch{wert=e.json;}
+  const sicher=String(key).replace(/[^A-Za-z0-9_-]+/g,"_");
+  return{ok:true,dateiname:"meine-version-"+sicher+"-"+(Number.isFinite(e.ts)?e.ts:Date.now())+".json",
+    inhalt:JSON.stringify({key,ts:Number.isFinite(e.ts)?e.ts:null,gesichertAm:new Date().toISOString(),wert},null,2)};
 }

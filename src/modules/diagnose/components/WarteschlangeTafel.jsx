@@ -63,7 +63,7 @@ function TafelInhalt() {   // sans prop : memo, comme GateSweepTafel (la vue Dia
                   <td><code>{z.quelle}</code></td>
                   <td><code>{z.key}</code></td>
                   <td>{zeit(z.ts)}</td>
-                  <td><code>{z.grund || "—"}</code></td>
+                  <td><code>{z.grund || "—"}</code>{z.quelle === "ausstand:schreiben" && String(z.grund || "").includes("spur_zu_gross") && <> {tt("zu groß, um die Kollegen-Version zu sichern")}</>}</td>
                   <td>{z.groesse == null ? "—" : z.groesse}</td>
                   <td>{z.wiederherstellbar && (
                     <button type="button" className="btn klein" disabled={laeuft !== null} onClick={() => rejeu(z.key)}>{tt("Wiederherstellen")}</button>

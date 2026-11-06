@@ -11,11 +11,11 @@
 //  Il ne s'affiche QUE s'il y a quelque chose à dire. Un bandeau permanent
 //  finit par ne plus être lu.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
-import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstandAlsDatei, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
@@ -282,10 +282,13 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  lecture pour le rejeu automatique et pour le geste de la personne.)
   // n°404-suite : la reconfirmation est un GESTE — la personne relit, puis
   // dit oui ; alors seulement ce qu'une session morte a refusé repart.
+  // H2-bis tour 5 (décision du coordinateur) : plus de geste GROUPÉ sur les entrées garées. Chaque ligne
+  // décide la sienne (`einzeln`) ; une entrée `spur_zu_gross` n'a pas d'envoi (haltGesten, kollisionsText.js).
+  const einzeln = useRef(null);
   const bestaetigen = async () => {
     setBusy(true);
     try {
-      for (const x of ausstehendeSchreibungen()) if (x.wartetAufBestaetigung) ausstandBestaetigen(x.key);
+      for (const x of ausstehendeSchreibungen()) if (x.wartetAufBestaetigung && x.key === einzeln.current && haltGesten(x).senden) ausstandBestaetigen(x.key);
       const r = await ausstandSenden();
       setOffen(r.offen);
       const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w); teilZaehlen();
@@ -334,6 +337,19 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     } finally { setBusy(false); }
   };
 
+  // H2-bis tour 5 · (1)b : MES valeurs dans un fichier sur l'appareil, puis la même mise au Papierkorb.
+  const sichernUndVerwerfen = async (key) => {
+    const d = ausstandAlsDatei(key);
+    if (!d || !d.ok) { setMeldung(tt((d && d.fehler) || "Nichts wurde verworfen")); return; }
+    try {
+      const url = URL.createObjectURL(new Blob([d.inhalt], { type: "application/json" }));
+      const a = document.createElement("a"); a.href = url; a.download = d.dateiname;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    } catch (e) { console.warn("[warteschlange] Datei", e); setMeldung(tt("Nichts wurde verworfen")); return; }
+    await verwerfen(key);
+  };
+
   return (
     <div data-anker="mitarbeiter-hors-ligne" className="off-leiste no-print" role="status" aria-live="polite"
       style={{ background: online ? C.amber : C.slate }}>
@@ -375,15 +391,21 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
             ? tt("Eintrag ist auf einem anderen Konto geparkt")
             : tt("Einträge sind auf einem anderen Konto geparkt")} — {tt("sie gehen erst mit dessen nächster Anmeldung raus.")}
         </span>))}
-      {online && wartend > 0 &&
-        <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={bestaetigen}>
-          {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
-      {halt.map((x) => { const z = haltZeile(x); return (
+      {halt.map((x) => { const z = haltZeile(x); const g = haltGesten(x); return (
         <span key={x.key} className="off-halt">
           <span title={z.roh}>{z.was}</span>{" "}
+          {g.zuGross && <span>{tt("zu groß, um die Kollegen-Version zu sichern")}</span>}{" "}
+          {online && wartend > 0 && g.senden &&
+            <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+              onClick={() => { einzeln.current = x.key; bestaetigen().finally(() => { einzeln.current = null; }); }}>
+              {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
+          {g.datei &&
+            <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+              onClick={() => { setMeldung(""); sichernUndVerwerfen(x.key).catch((e) => console.warn("[warteschlange] sichern", e)); }}>
+              {tt("Meine Version als Datei sichern")}</button>}
           <button className="off-btn off-verwerfen" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Diese Eingabe verwerfen")}
             onClick={() => { setMeldung(""); verwerfen(x.key).catch((e) => console.warn("[warteschlange] verwerfen", e)); }}>
-            ✕ {tt("Verwerfen")}</button>
+            {g.zuGross ? <>✕ {tt("Version des Kollegen behalten")}</> : <>✕ {tt("Verwerfen")}</>}</button>
         </span>); })}
       {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>

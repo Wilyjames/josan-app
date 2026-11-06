@@ -146,10 +146,12 @@ describe("mi-2 · journal2 sans fin de ligne", () => {
 });
 
 describe("mi-3 · ce qui compte rejoint le disque", () => {
-  it("verworfen tout de suite ; gesendet au plus tard après le délai", async () => {
+  it("verworfen tout de suite ; gesendet avec la prochaine écriture du journal, ou à pagehide (tour 5 : sans minuteur)", async () => {
     const W = welt(), P = platte(); const S = await laden(W, P);
     await S.sSet("state:g", { x: 1 });
     await new Promise((r) => setTimeout(r, 700));
+    expect(disque(P).map((z) => z.ev + ":" + z.key), "aucune écriture différée hors d'un geste").not.toContain("gesendet:state:g");
+    await S.sSet("state:h", { x: 1 });
     expect(disque(P).map((z) => z.ev + ":" + z.key)).toContain("gesendet:state:g");
     P.ls.setItem("ausstand:schreiben", JSON.stringify({ "state:v": { json: "{\"x\":2}", ts: 7, grund: "verweigert" } }));
     expect((await S.ausstandVerwerfen("state:v", "test", null)).ok).toBe(true);
@@ -171,19 +173,17 @@ describe("mi-4 · le nom de la personne", () => {
   });
 });
 
-describe("mi-5 · la décision tient", () => {
-  it("spur_zu_gross puis ausstandBestaetigen : la saisie part", async () => {
+describe("mi-5 · après la décision, aucune valeur du collègue ne disparaît (tour 5 · B-1)", () => {
+  it("spur_zu_gross puis ausstandBestaetigen : refusé, rien ne part, KOLLEGE reste au serveur", async () => {
     const W = welt(), P = platte(), tabelle = []; const K = "state:s8"; fusion(W, P, K, 5, 15000);
     const S = await laden(W, P, tabelle);
     await S.ausstandSenden();
     expect(file(P)[K].geparkt.ursache).toBe("spur_zu_gross");
-    expect(S.ausstandBestaetigen(K)).toBe(true);
+    expect(S.ausstandBestaetigen(K)).toBe(false);
     await S.ausstandSenden(); await S.ausstandSenden(); await S.spurNachholen();
-    expect(file(P)[K], "partie").toBeUndefined();
-    expect(W.wert(K).f0.startsWith("MEINS-")).toBe(true);
-    const evs = S.ausstandJournal().filter((z) => z.key === K).map((z) => z.ev);
-    expect(evs).toContain("geparkt");
-    expect(evs.at(-1)).toBe("gesendet");
+    expect(file(P)[K].geparkt.ursache, "toujours garée").toBe("spur_zu_gross");
+    for (let i = 0; i < 5; i++) expect(W.wert(K)["f" + i].startsWith("KOLLEGE-" + i + "-")).toBe(true);
+    expect(tabelle.some((z) => z.aktion === "ausstand_automatisch_zusammengefuehrt")).toBe(false);
   });
 });
 
@@ -195,5 +195,19 @@ describe("mi-6 · l'ancienne clé", () => {
     await S.sSet("state:neu", { x: 1 });
     expect(P.ls.getItem("ausstand:journal")).toBeNull();
     expect(S.ausstandJournal().map((z) => z.key)).not.toContain("state:alt");
+  });
+});
+
+describe("mi-3 · pagehide vide la mémoire", () => {
+  it("gesendet rejoint le disque quand la page se ferme", async () => {
+    const W = welt(), P = platte(); const hoerer = {};
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal("window", { storage: W.teamSpeicher, addEventListener: (t, f) => { hoerer[t] = f; } }); vi.stubGlobal("localStorage", P.ls); vi.resetModules();
+    vi.doMock("../../lib/verlauf.js", () => ({ logEreignis: async () => {} }));
+    const S = await import("../../lib/storage.js"); S.setDemo(false); window.storage = W.teamSpeicher;
+    await S.sSet("state:p", { x: 1 });
+    expect(disque(P).map((z) => z.ev + ":" + z.key)).not.toContain("gesendet:state:p");
+    hoerer.pagehide();
+    expect(disque(P).map((z) => z.ev + ":" + z.key)).toContain("gesendet:state:p");
   });
 });

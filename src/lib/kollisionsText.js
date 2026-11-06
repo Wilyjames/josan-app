@@ -341,3 +341,16 @@ export function zeilenText(ziel) {
     ? tt(FESTE_TABELLEN[tabelle]) : "";
   return { text: tab ? `${tab} ${wer}` : wer, roh };
 }
+
+// ------------------------------------------------------------
+//  ⑥ LES GESTES D'UNE ENTRÉE RETENUE — H2-bis tour 5 (06.11.2026, décision du coordinateur).
+//  Une entrée garée se décide UNE PAR UNE (« Prüfen & senden » sur sa ligne). Une entrée garée
+//  `spur_zu_gross` n'a PAS d'envoi : les valeurs du collègue n'ont aucun lieu sûr au-delà de 64 Kio.
+//  Elle offre « Meine Version als Datei sichern » (puis le Papierkorb) et « Version des Kollegen
+//  behalten » (le Papierkorb). Pur ; banc : src/__tests__/h2bis/h2bis-tour5.test.js
+// ------------------------------------------------------------
+export function haltGesten(eintrag) {
+  const e = eintrag || {};
+  const zuGross = !!(e.wartetAufBestaetigung && e.geparkt && e.geparkt.ursache === "spur_zu_gross");
+  return { senden: !!e.wartetAufBestaetigung && !zuGross, datei: zuGross, verwerfen: true, zuGross };
+}
