@@ -91,3 +91,10 @@ Bancs : `bancs/*.test.js` — à copier dans `src/audit-kosten/` puis `npx vites
 
 ## Rejeu sur le train 23 (598374f7a), 21:30Z
 Tous les bancs d'audit (25 fichiers, 30 cas) : 27 ROUGES / 3 témoins verts — aucun constat n'est encore résolu sur le train 23 (les correctifs sont sur les branches de lot). `k04-doku-ohne-kraftstoff-schaetzung` est rouge par construction (deux appels de la fonction pure) : il est remplacé par `k04-doku-verdrahtung` du lot kosten-k02.
+### kosten-k02 @ 93cb9d263 (RENDU 2) — ACCEPTÉ : K03b, K05, K07, K09, K12, K15 (K08 non livré)
+- Mes bancs k01, k02, k03, k03b, k07, k09, k15 rejoués : 22/22 VERTS (11 fichiers avec ceux du lot).
+- K05 : mon banc (mouvement sans prix) rouge par construction → remplacé par `k05-preis-eingefroren` (portes réelles) : 3 ROUGES sur a1f95e4a4, verts ici. Adverse : seules `inventarSpeichern` (l.807) et `inventarFeld` (l.844) écrivent `preis`, toutes deux figent ; App.jsx n'écrit pas state:material.
+- K12 : mon banc (sans clef) rouge par construction → remplacé par `k12-material-clef-envoi` : 2 ROUGES sur a1f95e4a4, verts ici. Adverse : l'écran remet la clef à zéro après succès (MaterialAktionSheet.jsx:189) — une 2e sortie identique légitime n'est pas avalée.
+- K08 : NON livré (jeton App.jsx demandé à A). Reste ouvert.
+### unterkunft-f2 @ 52e07c4e9 (RENDU 2) — ACCEPTÉ : K14
+- Mes bancs f2-*, k10, k14 : 7/7 VERTS ; k14 ROUGE sur train 23. Assertion S33 ④ réécrite (borner à `von` gardait une nuit fantôme) : justifiée, l'esprit du banc (« aucune occupation qui n'a pas eu lieu ») est mieux tenu.
