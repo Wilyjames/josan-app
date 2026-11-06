@@ -29,3 +29,7 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 18180, 18191, 18254 → dispoteam-modern MJ-F (B.dispo). Résolution de fusion : 18191 diffère du train 23 par nature.
 - 584, 17014, 17180, 17190, 17191, 17195 → kosten-k02 K08 (B.kosten)
 - 505, 6104, 6223, 6239, 17008, 17185 + 17014 PARTAGÉE → stat-kosten R2 (B.stat). 17014 est aussi à K08 : stat-kosten se fusionne APRÈS kosten-k02 et sa ligne 17014 = celle de K08 + l'ajout R2 (B.stat refait son patch sur K08).
+- 06.11 22:15Z : 17182, 17183 (+584 déjà à lui) → kosten-k02 K08b (B.kosten), base f0e46f4ed. merge-tree vérifié 0 avec stat-kosten R2 878c998c3.
+
+## Arbitrages de A (règle §0, faute de Wortlaut explicite postérieur)
+- 06.11 22:15Z · L-M5 (ÜZ 25 % au-delà de 8 h par jour) : on GARDE la règle du code, payée le mois même, comme sur les fiches réelles. Raisons : les ordres de Wilfrid du 30.10 et du 04.11 (KONFORMITAET.md) sont postérieurs au n°154 (19.08), et les fiches de paie réelles appliquent cette règle. Le n°154 vaut pour le reste du compteur (report au mois suivant). Signalé à Wilfrid ; s'il dit non, on revient au n°154 tel quel.
