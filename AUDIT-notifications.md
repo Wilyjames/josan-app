@@ -165,12 +165,12 @@ Verdict : **ACCEPTÉ — A3, A4, A5, A10 (1re moitié) clos ; R1 et R2 levées.*
 | A4 | clos (P6 + banc de comportement) |
 | A5 | clos (file warteschlange) ; m-A5 ouvert |
 | A6 | clos (2baca2ca2 : 170100 repart de 120500) — **condition de train** : avec droits-fuites + glocke-zwei-masken d772bf88e |
-| A7 | **ouvert** (DEMANDE à B) |
+| A7 | clos (notif-bout-en-bout 2b60498fa) |
 | A8 | ouvert, connu (rappels-push) |
 | A9 | ouvert (mineur) |
 | A10 | 1re moitié close (P3/R2) ; retrait non propagé au téléphone ouvert |
-| A11 | ouvert (mineur, banc rouge) |
-| A12 | **ouvert** (DEMANDE + URGENT, paie) |
+| A11 | clos (2b60498fa, vérifié par transpilation) |
+| A12 | **REJETÉ (2b60498fa)** : magasin juste, mais le « Bestätigen » de la cloche (App.jsx:19844-19852) ne confirme que la 1re Schicht et pose l'accusé |
 
 ## Rectificatif 21:40Z — b5dd804c5 REJETÉ en attente
 
@@ -195,3 +195,9 @@ Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-
 ## Clôture 22:00Z — glocke-droits ee09029c3 · URGENT 28 rouges
 
 Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-droits ee09029c3 : 71 fichiers, **1177/1177**. A1, A6 clos. Les 28 rouges médicaux = arbre sans 140300 → **condition de train** (droits-fuites et d772bf88e dans la même fusion), confirmée par C.rel-df et A ; URGENT clos.
+
+## Verdict 2b60498fa (22:02Z)
+
+- Acceptés : A7, A11, m-A5, m-A3 (notif-a3 f8c078a9b), masque des pièces au push. Branche : 70/70 (mes a2, a7, a11, a12 + lot).
+- **A12 REJETÉ** : `zuweisungAvise` porte maintenant `ziel.schichten` et le retrait n'a lieu qu'à la dernière réponse, mais la cloche MA (App.jsx:19844-19852, inchangé) confirme `z.block/z.tag` seulement, puis `NotificationBell.jsx:184` pose `bestaetigt_am` → l'avis passe « erledigt » avec N-1 Schichten offen.
+- Arbre fusionné droits-fuites + zwei-masken + 2b60498fa : 1184/1187 — 2 attendus (A1/A6 hors arbre) + `audit-schirm-rendu` ⑨ (PushErreichbarkeit absent de la liste, version droits-fuites) — mineur, à régler au train.
