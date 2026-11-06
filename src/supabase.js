@@ -416,7 +416,7 @@ const SUPABASE_SPEICHER = {
       if (error) versionSpalteDa = false;
     }
 
-    if (eigenSchluessel(key) && leseGefallen.has(key)) throw await kollisionsFehler(key); if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
+    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
     const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
     if (error) throw mitStatus(error, status); return { version: null };
@@ -1114,7 +1114,7 @@ async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, e
   const erwV = erw && erw.da && erw.v != null && Number.isFinite(Number(erw.v)) ? Number(erw.v) : null;
   if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);
   if (!zeile && erwV != null) throw await kollisionsFehler(key);
-  if (zeile && erwV == null && leseGefallen.has(key)) throw await kollisionsFehler(key);
+  if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });   // H2 tour 2 : refus « lecture tombée » — personne n'a relu, storage.js garde la saisie en file
   if (!zeile) {
     const { data, error, status } = await sb.from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
     if (!error) return { version: data && data.length && data[0].version != null ? data[0].version : 1 };

@@ -93,4 +93,17 @@ describe("H2 · storage.js:492 — lecture tombée, miroir servi, écriture suiv
     expect(zeile(K).version).toBe(5);
     expect(zeile(K).wert.eintraege.map((e) => e.id)).toEqual(["a", "kollege", "ich"]);
   });
+  it("tour 2 · miroir daté SANS version (hôte sans numéro), la lecture tombe : le refus « lecture tombée » de supabase.js ne vide pas la file", async () => {
+    DB.rows.set(K, { value: JSON.stringify(NEU), version: 4, updated_at: uhrAm() });
+    ls.set("spiegel:" + K, JSON.stringify(ALT)); ls.set("spiegelstand:" + K, JSON.stringify({ da: true, v: null }));
+    ({ S } = await laden());
+    DB.lesenFaellt.add(K);
+    const { fehler } = await geste();
+    DB.lesenFaellt.clear();
+    expect(zeile(K).wert, "rien n'est écrit par-dessus le collègue").toEqual(NEU);
+    const file = datei(ls, "ausstand:schreiben") || {};
+    expect(fehler && fehler.kollision, "l'appelant le sait").toBe(true);
+    expect(file[K] && file[K].grund, "la saisie n'est pas détruite : retenue en file").toBe("kollision");
+    expect(JSON.parse(file[K].json).eintraege.map((e) => e.id)).toEqual(["a", "ich"]);
+  });
 });
