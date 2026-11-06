@@ -177,7 +177,7 @@ export function AnrufMelder({ n }) {
     <div className="nc-x nc-anrufen" data-testid="glocke.anrufen">
       <a className="linkbtn" href={ziel.href}
         onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-        📞 {ziel.name} {tt("anrufen")}
+        📞 {ziel.melder ? `${tt("Melder")} ` : ""}{ziel.name} {tt("anrufen")}
       </a>
     </div>
   );

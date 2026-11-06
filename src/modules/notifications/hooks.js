@@ -105,7 +105,13 @@ export function glockeAbfrage(who) {
   return {
     queryKey: ["notifications", key],
     queryFn: () => glockeGeteiltLesen(key, () => notificationsRepository.list(who)),
-    select: alsGelesenVorStichtag,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
+    select: alsGelesenVorStichtag,
+    // 06.11.2026 · anrufen-glocke (B, M1 de la relecture) : le partage
+    // structurel de TanStack (`replaceEqualDeep`) recopie un avis changé avec
+    // `Object.keys` seulement — la clé du Melder, sous Symbol (anrufMa.js),
+    // y était perdue : pas de bouton sur la Notfall qui arrive cloche ouverte,
+    // et il s'effaçait dès que l'avis était lu. Coupé pour CETTE requête.
+    structuralSharing: false,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
     enabled: !!who,
     // Wortlaut 526 ② — voir `glockeNetzIntervall` plus haut.
     refetchOnWindowFocus: true,

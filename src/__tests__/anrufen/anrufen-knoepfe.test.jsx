@@ -169,6 +169,7 @@ describe("⑥ M2 — le lien nettoie le numéro et refuse ce qui n'en est pas un
     ["(0049 171) 1234567", "tel:+491711234567"],
     ["+49 (0)171 1234567", "tel:+491711234567"],
     ["+49 (0) 171 1234567", "tel:+491711234567"],
+    ["0171 (123) 4567", "tel:+491711234567"],         // m5 : une paire avec chiffres reste admise
     ["+49 1711234567890", ""],                         // n1 : 15 chiffres en +49 → plus de 13
     ["+33 6 12 34 56 78 9012", "tel:+336123456789012"],  // n1 : les autres pays gardent 15 (15 chiffres)
     // pas de bouton
@@ -188,6 +189,9 @@ describe("⑥ M2 — le lien nettoie le numéro et refuse ce qui n'en est pas un
     ["49171123456712", ""],
     // n2 : la parenthèse ne sert qu'à l'indicatif en tête
     ["(171) 1234567", ""], ["(0171 1234567", ""], ["(abc) 1234567", ""],
+    // m5 : les parenthèses vont par paires, jamais vides
+    ["0171) 1234567", ""], ["(0171))) 1234567", ""], ["0171 () 1234567", ""], ["((0171)) 1234567", ""],
+    ["0171 1234567)", ""], ["0171 (1234567", ""], ["+49 (171 1234567", ""],
   ])("%j → %j", (ein, aus) => { expect(anrufHref(ein)).toBe(aus); });
   it("n3 — le commentaire de ContactActions décrit la règle d'aujourd'hui", () => {
     const src = fs.readFileSync("src/components/ContactActions.jsx", "utf8");

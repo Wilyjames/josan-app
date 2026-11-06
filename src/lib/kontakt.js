@@ -36,14 +36,28 @@ export function telHref(tel) {
  *     « 0171 1234567-12 » collait l'extension au numéro).
  *  « 0 » → « +49 », « 00 » → « + », « +49 (0)… » perd l'interurbain. Le « - »
  *  reste un séparateur (« 0171-1234567 »). L'indicatif entre parenthèses en
- *  tête est admis (n2) : « (0171) 1234567 », « (0049 171) … ». */
+ *  tête est admis (n2) : « (0171) 1234567 », « (0049 171) … ». Ailleurs, les
+ *  parenthèses vont par paires, jamais vides (m5) : « 0171) 1234567 »,
+ *  « (0171))) … », « 0171 () … » n'ont pas de bouton. */
 export const ANRUF_MIN_ZIFFERN = 7;
 export const ANRUF_MAX_ZIFFERN = 15;
 export const ANRUF_MAX_ZIFFERN_DE = 13;   // n1 : « 49 » compris
+/** m5 : chaque « ) » ferme une « ( » ouverte, aucune ne reste ouverte, et
+ *  une paire contient au moins un chiffre. */
+function klammernPaarig(s) {
+  let tiefe = 0;
+  let ziffer = true;
+  for (const c of s) {
+    if (c === "(") { if (tiefe) return false; tiefe = 1; ziffer = false; }
+    else if (c === ")") { if (!tiefe || !ziffer) return false; tiefe = 0; }
+    else if (c >= "0" && c <= "9") ziffer = true;
+  }
+  return tiefe === 0;
+}
 export function anrufHref(tel) {
   // n2 : « (0171) … » — la parenthèse d'ouverture en tête ne cache que l'indicatif
-  const s = String(tel == null ? "" : tel).trim().replace(/^\(\s*(0[\d\s/.-]*)\)/, "$1");
-  if (!s || /[^0-9\s+()/.-]/.test(s) || s.indexOf("+", 1) !== -1) return "";
+  const s = String(tel == null ? "" : tel).trim().replace(/^\(\s*([\d\s/.-]*)\)/, "$1");
+  if (!s || /[^0-9\s+()/.-]/.test(s) || s.indexOf("+", 1) !== -1 || !klammernPaarig(s)) return "";
   const z = s.replace(/\D/g, "");
   let d;
   if (s[0] === "+") d = z;

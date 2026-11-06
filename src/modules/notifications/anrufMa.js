@@ -41,8 +41,13 @@ export function melderAusDaten(daten) {
   return typeof v === "string" ? v.trim() : "";
 }
 
-/** `{ name, href }` pour le bouton, ou `null`. Le numéro vient de la fiche
- *  des Stammdaten, jamais de la notification. */
+/** m3 : l'avis « Sakra ohne App-Konto: X — bitte direkt anrufen »
+ *  (`sakraHinweisNotifs`, id `…:sakra-<grund>:…`) nomme un autre homme que
+ *  le Melder ; le bouton le dit (« 📞 Melder <Name> anrufen »). */
+export const istSakraHinweis = (n) => /:sakra-[^:]+:/.test(String((n && n.id) || ""));
+
+/** `{ name, href, melder }` pour le bouton, ou `null`. Le numéro vient de la
+ *  fiche des Stammdaten, jamais de la notification. */
 export function anrufZiel(n, stammdaten) {
   if (!n || !ANRUF_TYPEN.includes(n.typ)) return null;
   const key = typeof n[ANRUFEN_MA] === "string" ? n[ANRUFEN_MA] : "";
@@ -53,5 +58,5 @@ export function anrufZiel(n, stammdaten) {
   if (!fiche) return null;
   const name = String(fiche.name || "").trim();
   const href = anrufHref(fiche.tel);
-  return name && href ? { name, href } : null;
+  return name && href ? { name, href, melder: istSakraHinweis(n) } : null;
 }

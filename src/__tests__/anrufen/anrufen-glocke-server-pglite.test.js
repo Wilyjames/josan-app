@@ -9,7 +9,12 @@
 //   ② un MA forge `anrufen: [{ tel }]` → le serveur le retire ;
 //   ③ une session Dispo n'obtient jamais d'anrufen_ma (même forgé) ;
 //   ④ hors des trois Meldungen, rien n'est ajouté ;
-//   ⑤ aucune lecture de notifications d'autrui n'est ouverte.
+//   ⑤ aucune lecture de notifications d'autrui n'est ouverte ;
+//   MS6 une fiche supprimée ne nomme personne ; MS7 la clé vient de la fiche
+//     liée (mitarbeiter_uuid), jamais de profiles.mitarbeiter_id ;
+//   S12 glocke_uebernehmen ne recopie plus anrufen/anrufen_ma de state:notifv2,
+//     et garde le Melder posé par le serveur ;
+//   m6 glocke_meldungen ne rend le Melder qu'à un profil de bureau.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
@@ -20,8 +25,10 @@ import { DECOR, migrationsListe, spielen, supabaseTischrechte } from "../bugs947
 const DISPO = "00000000-0000-4000-8000-0000a4100001";
 const MA1   = "00000000-0000-4000-8000-0000a4100003";
 const MA2   = "00000000-0000-4000-8000-0000a4100004";
+const MA3   = "00000000-0000-4000-8000-0000a4100005";   // fiche supprimée
+const MA4   = "00000000-0000-4000-8000-0000a4100006";   // mitarbeiter_id ≠ source_key
 
-let db, M1, M2;
+let db, M1, M2, M3, M4;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const wert = async (sql, p) => Object.values((await q(sql, p))[0] || {})[0];
 const als = (sub) => db.query("select set_config('request.jwt.claims', $1, false)",
@@ -39,17 +46,29 @@ beforeAll(async () => {
   await supabaseTischrechte(db);
   M1 = await wert("insert into public.mitarbeiter (id, source_key, name) values (gen_random_uuid(), 'MA-A01', 'Erster Melder') returning id");
   M2 = await wert("insert into public.mitarbeiter (id, source_key, name) values (gen_random_uuid(), 'MA-A02', 'Zweiter Mann') returning id");
+  M3 = await wert("insert into public.mitarbeiter (id, source_key, name, deleted_at) values (gen_random_uuid(), 'MA-A03', 'Weg Mann', now()) returning id");
+  M4 = await wert("insert into public.mitarbeiter (id, source_key, name) values (gen_random_uuid(), 'MA-A04', 'Vierter Mann') returning id");
   await db.exec(`insert into auth.users (id, email) values
-    ('${DISPO}', 'leitung@beispiel.de'), ('${MA1}', 'ma1@beispiel.de'), ('${MA2}', 'ma2@beispiel.de');`);
+    ('${DISPO}', 'leitung@beispiel.de'), ('${MA1}', 'ma1@beispiel.de'), ('${MA2}', 'ma2@beispiel.de'),
+    ('${MA3}', 'ma3@beispiel.de'), ('${MA4}', 'ma4@beispiel.de');`);
   await db.query(`insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id, mitarbeiter_uuid) values
       ($1, 'leitung@beispiel.de', 'disposition', 'einsatzleiter', '{}', true, null, null),
       ($2, 'ma1@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-A01', $4),
       ($3, 'ma2@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-A02', $5)`,
     [DISPO, MA1, MA2, M1, M2]);
+  await db.query(`insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id, mitarbeiter_uuid) values
+      ($1, 'ma3@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-A03', $3),
+      ($2, 'ma4@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-FALSCH', $4)`,
+    [MA3, MA4, M3, M4]);
 }, 300000);
 
 afterAll(async () => { if (db) await db.close(); });
-beforeEach(async () => { await db.exec("reset role"); await db.exec("delete from public.notifications"); });
+beforeEach(async () => {
+  await db.exec("reset role");
+  await db.query("select set_config('request.jwt.claims', '', false)");
+  await db.exec("delete from public.notifications");
+  await db.exec("delete from public.app_state where key = 'state:notifv2'");
+});
 
 const meldung = (id, extra = {}) => ({ id, an: "dispo:einsatzleiter", typ: "ma_notfall",
   prioritaet: "kritisch", titel: "🚨 Notfall-Standort", text: "Standort", ziel: { view: "msgs" }, ...extra });
@@ -108,14 +127,73 @@ describe("anrufen (B) — glocke_senden nomme le Melder", () => {
     expect(pol[0].n).toBe(1);
   });
 
-  it("la fonction garde sa forme : SECURITY DEFINER, search_path fixé, même signature, pas d'anon", async () => {
-    const f = (await q(`select p.prosecdef, p.proconfig, pg_get_function_identity_arguments(p.oid) as args,
-        has_function_privilege('anon', p.oid, 'execute') as anon
-      from pg_proc p where p.proname = 'glocke_senden' and p.pronamespace = 'public'::regnamespace`));
-    expect(f).toHaveLength(1);
-    expect(f[0].prosecdef).toBe(true);
-    expect(f[0].args).toBe("p_liste jsonb");
-    expect(String(f[0].proconfig)).toMatch(/search_path=public/);
-    expect(f[0].anon).toBe(false);
+  it("MS6 — une fiche supprimée ne nomme personne (le forgé est retiré)", async () => {
+    await als(MA3);
+    await senden([meldung("ms6", { anrufen_ma: "MA-A02" })]);
+    const d = await daten("ms6");
+    expect(d.length).toBeGreaterThan(0);
+    for (const x of d) expect(x).toBeNull();
+  });
+
+  it("MS7 — la clé est le source_key de la fiche liée, jamais profiles.mitarbeiter_id", async () => {
+    await als(MA4);
+    await senden([meldung("ms7")]);
+    const d = await daten("ms7");
+    expect(d.length).toBeGreaterThan(0);
+    for (const x of d) expect(x.anrufen_ma).toBe("MA-A04");
+  });
+
+  it("S12 — glocke_uebernehmen ne recopie pas anrufen/anrufen_ma de state:notifv2", async () => {
+    const kv = [{ id: "s12", an: "dispo:einsatzleiter", typ: "ma_notfall", titel: "Notfall", text: "x",
+      anrufen_ma: "MA-A02", anrufen: [{ tel: "+491701234567" }], dateien: ["f1"] }];
+    await db.query("insert into public.app_state (key, value) values ('state:notifv2', $1)", [JSON.stringify(kv)]);
+    await q("select public.glocke_uebernehmen(true, false)");
+    const d = await daten("s12");
+    expect(d.length).toBeGreaterThan(0);
+    for (const x of d) expect(x).toEqual({ dateien: ["f1"] });
+  });
+
+  it("S12 bis — une ligne posée par le serveur garde son Melder quand la copie KV la reprend", async () => {
+    await als(MA1);
+    await senden([meldung("s12b")]);
+    await db.query("select set_config('request.jwt.claims', '', false)");
+    const kv = [{ id: "s12b", an: "dispo:einsatzleiter", typ: "ma_notfall", prioritaet: "kritisch", titel: "🚨 Notfall-Standort",
+      text: "Standort", ziel: { view: "msgs" }, anrufen_ma: "MA-A02", dateien: ["f2"] }];
+    await db.query("insert into public.app_state (key, value) values ('state:notifv2', $1)", [JSON.stringify(kv)]);
+    await q("select public.glocke_uebernehmen(true, false)");
+    const d = await daten("s12b");
+    expect(d.length).toBeGreaterThan(0);
+    for (const x of d) expect(x).toEqual({ dateien: ["f2"], anrufen_ma: "MA-A01" });
+  });
+
+  it("m6 — glocke_meldungen : le Melder pour le bureau, jamais pour une session MA", async () => {
+    await als(MA1);
+    await senden([meldung("m6", { dateien: ["f3"] })]);
+    const lesen = async () => (await q("select quelle_id, daten from public.glocke_meldungen(null) where quelle_id = 'm6'"));
+    await als(DISPO);
+    const dispo = await lesen();
+    expect(dispo.length).toBe(1);
+    expect(dispo[0].daten).toEqual({ dateien: ["f3"], anrufen_ma: "MA-A01" });
+    await als(MA2);
+    const ma = await lesen();
+    expect(ma.length).toBe(1);                         // la lecture elle-même ne change pas
+    expect(ma[0].daten).toEqual({ dateien: ["f3"] });
+  });
+
+  it("les trois fonctions gardent leur forme : SECURITY DEFINER, search_path vide, mêmes signatures, mêmes droits", async () => {
+    const f = await q(`select p.proname, p.prosecdef, p.proconfig, pg_get_function_identity_arguments(p.oid) as args,
+        has_function_privilege('anon', p.oid, 'execute') as anon,
+        has_function_privilege('authenticated', p.oid, 'execute') as auth
+      from pg_proc p where p.proname in ('glocke_senden', 'glocke_uebernehmen', 'glocke_meldungen')
+       and p.pronamespace = 'public'::regnamespace order by p.proname`);
+    expect(f.map((x) => [x.proname, x.args, x.anon, x.auth])).toEqual([
+      ["glocke_meldungen", "p_typen text[]", false, true],
+      ["glocke_senden", "p_liste jsonb", false, true],
+      ["glocke_uebernehmen", "p_anwenden boolean, p_rest_zurueckziehen boolean", false, false],
+    ]);
+    for (const x of f) {
+      expect(x.prosecdef, x.proname).toBe(true);
+      expect(String(x.proconfig), x.proname).toMatch(/^\{?"?search_path=(""|'')"?\}?$/);
+    }
   });
 });

@@ -74,6 +74,16 @@ describe("② le numéro vient des Stammdaten, jamais de la notification", () =>
     expect(html).toContain('href="tel:+491701234567"');
     expect(html).toContain("📞 Erster Melder anrufen");
   });
+  it("m3 — sous « Sakra ohne App-Konto: X — bitte direkt anrufen », le bouton dit « Melder »", async () => {
+    const M = await import("../../modules/notifications/maMeldung.js");
+    const [h] = M.sakraHinweisNotifs("notfall", { msgId: "m1", text: "Standort", rollen: ["einsatzleiter"], grund: "ohne-konto", name: "Sakra Eins" });
+    expect(h.text).toMatch(/Sakra Eins — bitte direkt anrufen/);
+    const html = knopf(zeileAlsMeldung(zeile({ anrufen_ma: "ma-a01" }, { quelle_id: h.id, text: h.text })));
+    expect(html).toContain("📞 Melder Erster Melder anrufen");
+    expect(html).not.toContain("Sakra Eins");
+    // l'avis de la Meldung elle-même garde le libellé court
+    expect(knopf(zeileAlsMeldung(zeile({ anrufen_ma: "ma-a01" })))).toContain("📞 Erster Melder anrufen");
+  });
   it("Problem et Absage aussi ; la forme « ma:<id> » se retrouve", () => {
     for (const typ of ["ma_problem", "ma_absage"])
       expect(knopf(zeileAlsMeldung(zeile({ anrufen_ma: "ma-a02" }, { typ })))).toContain('href="tel:+491717654321"');
