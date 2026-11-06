@@ -15,6 +15,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 export const KVD = {
   PROJ: "20261108100000_kv_droits_projektionen.sql",
   REGELN: "20261108100100_kv_droits_schreibregeln.sql",
+  A11: "20261108100200_kv_droits_schreibmatrix_a11.sql",
 };
 export const ROT = process.env.KVD_ROT === "1";
 
@@ -24,6 +25,11 @@ export const KONTEN = {
   bert: { sub: uid(2), maId: "bert-b", name: "Bert Brandt" },
   jan1: { sub: uid(3), maId: "jan-w1", name: "Jan Weber" },
   jan2: { sub: uid(4), maId: "jan-w2", name: "Jan Weber" },
+  // Profils Dispo (A11) : drole → droits de PRODUCTION (rollenrechte-produktion.json)
+  kraftstoff: { sub: uid(10), drole: "kraftstoff" },
+  chefin: { sub: uid(11), drole: "chefin" },
+  qm: { sub: uid(12), drole: "qm" },
+  lohn: { sub: uid(13), drole: "lohn" },
 };
 
 export async function weltAufbauen() {
@@ -42,8 +48,8 @@ export async function weltAufbauen() {
   await db.exec("update public.app_state_ma_schalter set lesen_scharf = true").catch(() => {});
   for (const [n, k] of Object.entries(KONTEN)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, `${n}@kvd.test`]);
-    await db.query("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, $2, 'mitarbeiter', $3, $4)",
-      [k.sub, `${n}@kvd.test`, k.maId, k.name]);
+    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name) values ($1, $2, $3, $4, $5, $6)",
+      [k.sub, `${n}@kvd.test`, k.drole ? "disposition" : "mitarbeiter", k.drole || null, k.maId || null, k.name || null]);
   }
   return db;
 }
