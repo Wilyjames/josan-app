@@ -80,3 +80,5 @@ Bancs : `bancs/*.test.js` — à copier dans `src/audit-kosten/` puis `npx vites
 - Mes 4 bancs f1-* rejoués sur 6fa745239 : 6/6 VERTS.
 - Bancs anciens réécrits (6 fuhrpark + sammler.test.js l.257) : relus, chaque changement suit la décision « l'argent reste, la fiche s'archive » ; aucune assertion sans rapport affaiblie.
 - Cas adverses : police sans `bis` d'un véhicule archivé → une seule position (monatsSpanne rend []) : pas de coût sans fin. Corriger un champ sans argent (n° de police) d'une police commencée dans un mois clos est refusé — MAIS déjà refusé sur a1f95e4a4 (garde du nouveau `von`, Gate Sweep ④) : pas une régression du lot ; noté comme gêne d'usage, hors périmètre.
+### fuhrpark-f1 @ d6dea9bd6 (suite, K13) — ACCEPTÉ
+- Diff : sammler.js `vorlaeufig: !!e.panneStatus && e.panneStatus !== "erledigt"` ; aucune somme ne change. Mes bancs f1-* et k13 rejoués : 7/7 VERTS. Hypothèse de B (« ≠ erledigt » plutôt que « sans facture ») acceptée : la facture envoyée à la Leitung n'est pas la clôture.
