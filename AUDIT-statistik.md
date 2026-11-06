@@ -105,3 +105,12 @@ Module audit (QM) : pas de chiffres de gestion, non lu ligne à ligne. Audit du 
 - Code relu : chaque correction vise la ligne du constat ; hypothèses acceptées (ST-01 parts égales, ST-04 Erlös de la période, ST-05 eintritt).
 - Réserves (non bloquantes) : (1) le commit embarque aussi un lot « R2 » (geld.js, lohnPforte.js, useFirmenErgebnisse.js, StatistikBereich.jsx) hors de ma demande — non audité ici ;
   (2) ST-05 : le fixe compté depuis `eintritt` surestime les mois où le MA était à l'heure avant de passer au fixe (konfig non versionnée) — limite connue, même formule que la paie.
+
+## VERDICT — correctif B.stat coord/stat-kosten 35f448e78 (ST-06, ST-07) : VALIDÉ
+
+- Bancs d'audit d'origine (identiques sur la branche) : ST-01..07 tous VERTS (11/11) ; ST-06 et ST-07 ROUGE → VERT.
+- Voisins (statistik, kraftstoff, lohn/buero, ln ext05*/k1-erloes/r33-gutschrift, lib geld*, k11, koordination) : 289/289 fichiers, 3143/3143 tests verts.
+- ST-06 : un Satz « einmalig » vaut dans chaque période à partir du MOIS de sa date (jusqu'à guelltigBis/bis), base bornée à la fenêtre (`satzBasisImFenster`), Inventar = moteur. Décision « au mois près » acceptée (Wortlaut muet, bancs existants).
+- ST-07 : l'avoir « schon abgezogen » baisse `forderungen.offen` ; l'avoir entier baisse `rechnungen.netto`.
+- Réserves (non bloquantes) : (1) le commit porte aussi R3 (echteKraftstoffMonate), K11 et R2 côté GfCockpit, hors de mes demandes — couverts par les voisins verts, pas audités ligne à ligne ;
+  (2) ST-07 : facture payée + avoir qui mindert → `rechnungen.netto` baisse mais `eingNetto` de la série reste brut : « eingegangen » > « fakturiert » dans `erloesBewegungen` (préexistant vis-à-vis de la Rentabilität, mineur).
