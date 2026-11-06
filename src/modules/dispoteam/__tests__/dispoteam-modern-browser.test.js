@@ -97,6 +97,16 @@ describe("Teil 4 · im Browser", () => {
       ["emojis", "szene=haken", async (p) => { await p.click('[data-anker="dispoteam.emoji"]'); }],
       ["schreibt", "szene=schreibt", async (p) => { await p.waitForSelector('[data-anker="dispoteam.schreibt"]'); }],
     ];
+    // Sprachnachricht (Branchement) : 390 px, hell und dunkel — Eingabe, Blase, Zeilen-Vorschau.
+    for (const theme of ["hell", "dunkel"]) {
+      const t = theme === "dunkel" ? "&theme=dark" : "";
+      for (const [name, param] of [["audio-eingabe-blase", "szene=haken"], ["audio-vorschau", "szene=liste"]]) {
+        const page = await oeffnen(param + t, 390, 844);
+        await page.waitForTimeout(400);
+        await page.screenshot({ path: path.join(FOTOS, "mobil-390-" + name + "-" + theme + ".png") });
+        await page.close();
+      }
+    }
     for (const [name, param, tun] of bilder) {
       for (const [breite, hoehe, wort] of [[1440, 900, "desktop-1440"], [390, 844, "mobil-390"]]) {
         const page = await oeffnen(param, breite, hoehe);

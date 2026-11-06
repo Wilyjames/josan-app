@@ -1,6 +1,7 @@
 import { vorStichtag } from "../notifications/stichtag.js";
 import { nameAusEmail, nameSauber } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom
 import { adresseBauen } from "../../lib/navigation/adresse.js";
+import { audioFehler, audioText } from "./audio/vertrag.js";   // 06.11.2026 · Sprachnachricht (Los dispoteam-audio, BRANCHEMENT.md)
 import { zeitKartenVereinigen, reaktionenZusammenfuehren, zustandVereinigen, zitatNorm } from "./modern.js";   // 06.11.2026 · Teil 4   // 06.11.2026 : Verweis → dieselbe Adresse wie Retour/Lien   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
 // ============================================================
 //  03.11.2026 · DISPO-TEAM — WER IST DA, UND EIN WORT AN IHN.
@@ -44,7 +45,9 @@ export const PRAESENZ_KANAL = "dispo-praesenz";
 // Empfehlung » — sechs Arten (Koordination 06.11). Alte Einträge ohne `art`
 // sind « nachricht » ; eine UNBEKANNTE Art liest sich als « nachricht »
 // (anzeigeArt) — ein älterer Client zeigt immer mindestens den Text.
-export const NACHRICHT_ARTEN = ["nachricht", "frage", "aufgabe", "empfehlung", "verweis", "erinnerung"];
+export const NACHRICHT_ARTEN = ["nachricht", "frage", "aufgabe", "empfehlung", "verweis", "erinnerung", "audio"];
+/** Arten, die nur das Mikrofon erzeugt — nie ein Reiter des Composers. */
+export const NUR_MIKRO = Object.freeze(["audio"]);
 /** 06.11.2026 · Inhaber : « seuls la Geschäftsführung, le Teamleiter et
  *  l'Admin peuvent DONNER une Aufgabe » — DIE EINZIGE Liste (roles.js
  *  DROLE_LABEL : chefin, teamleiter, master). Empfehlung → « als Aufgabe
@@ -61,7 +64,7 @@ export const DATEI_ARTEN = Object.freeze(["nachricht", "frage", "aufgabe", "empf
 export const VERWEIS_DAZU = Object.freeze(["nachricht", "frage", "aufgabe"]);
 /** Die Knöpfe der Leiste für dieses Profil : « Aufgabe » FEHLT, wer keine geben darf. */
 export function composerArten(drole) {
-  return NACHRICHT_ARTEN.filter((a) => a !== "aufgabe" || darfAufgabeGeben(drole));
+  return NACHRICHT_ARTEN.filter((a) => !NUR_MIKRO.includes(a) && (a !== "aufgabe" || darfAufgabeGeben(drole)));
 }
 export const TEXT_MAX = 4000;
 export const TITEL_MAX = 140;
@@ -368,6 +371,7 @@ export function nachrichtFehler(n) {
   if (x.art === "frage" && (liste(x.antworten).length < 2 || liste(x.antworten).length > ANTWORTEN_MAX)) return "Zwei bis vier Antworten";
   if (x.art === "verweis" && !(x.verweis && clean(x.verweis.id))) return "Verweis wählen";
   if (x.art === "erinnerung" && !Number.isFinite(Date.parse(x.sichtbarAb || ""))) return "Zeitpunkt der Erinnerung fehlt";
+  if (x.art === "audio") { const f = audioFehler(x.audio); if (f) return f; }
   if (!clean(x.text) && !clean(x.dateiId)) return "Nachricht eingeben";
   if (clean(x.text).length > TEXT_MAX) return "Nachricht zu lang";
   return null;
@@ -378,7 +382,7 @@ export function nachrichtFehler(n) {
  *  adressiert (fromId, toIds), die Adresse bleibt daneben (alte Leser). */
 export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "nachricht", titel = "",
   dateiId = null, dateiName = null, bezug = null, ts = null,
-  antworten = null, faellig = "", verweis = null, sichtbarAb = "", dringend = false, kontext = "", zitat = null } = {}) {
+  antworten = null, faellig = "", verweis = null, sichtbarAb = "", dringend = false, kontext = "", zitat = null, audio = null } = {}) {
   const ich = von && typeof von === "object" ? von : { email: von };
   const { to, toIds } = adressieren(an);
   const roh = {
@@ -400,6 +404,9 @@ export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "na
   if (v) roh.verweis = v;
   if (art === "erinnerung" && Number.isFinite(Date.parse(clean(sichtbarAb)))) roh.sichtbarAb = new Date(clean(sichtbarAb)).toISOString();
   if (dringend) roh.dringend = true;
+  if (art === "audio" && audio && typeof audio === "object") roh.audio = { dateiId: clean(audio.dateiId), mime: clean(audio.mime),
+    dauerMs: Math.round(Number(audio.dauerMs) || 0), wellenform: Array.isArray(audio.wellenform) ? audio.wellenform.slice() : audio.wellenform };
+  if (!roh.text && art === "audio" && roh.audio) roh.text = audioText(roh.audio.dauerMs);
   // Eine Erinnerung ist für den Empfänger noch nicht gelesen — auch, wenn ich es selbst bin.
   if (art === "erinnerung") roh.readBy = [];
   if (em(kontext)) roh.kontext = em(kontext);
@@ -644,7 +651,7 @@ export function aufgabeVermerkt(msgs, id, aufgabeId, jetzt = new Date().toISOStr
 export const GLOCKE_TITEL = Object.freeze({
   nachricht: "Neue Nachricht von ", frage: "Neue Frage von ", aufgabe: "Neue Aufgabe von ",
   empfehlung: "Neue Empfehlung von ", verweis: "Neuer Verweis von ", erinnerung: "Erinnerung von ",
-  antwort: "Antwort von ",
+  antwort: "Antwort von ", audio: "Sprachnachricht von ",
 });
 export function dmGlocke(m, kontoId, { art = null, wer: werName = null } = {}) {
   const k = clean(kontoId);

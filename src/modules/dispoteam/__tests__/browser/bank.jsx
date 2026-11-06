@@ -50,6 +50,9 @@ let msgs = [
   m("a6", IDA, BEN, "Danke! Die Tabelle liegt im Ordner.", heute(9, 25), { zugestellt: { "k-0": heute(9, 26) } }),
   m("a7", IDA, BEN, "Und bitte Clara Bescheid geben.", heute(9, 27)),
   m("a8", IDA, BEN, "🎉🎉", heute(9, 28)),
+  // Sprachnachricht (Los dispoteam-audio) : eine erfundene Sekunde Stille.
+  m("a9", BEN, IDA, "🎤 Sprachnachricht (0:42)", heute(9, 31), { art: "audio", readBy: [BEN.id, IDA.id],
+    audio: { dateiId: "bank-audio-1", mime: "audio/wav", dauerMs: 42000, wellenform: Array.from({ length: 48 }, (_, i) => 0.15 + 0.7 * Math.abs(Math.sin(i / 3.1))) } }),
 ];
 for (let i = 0; i < N; i++) {
   const von = i % 2 ? IDA : BEN, an = i % 2 ? BEN : IDA;
@@ -81,5 +84,12 @@ function Buehne() {
 const s = document.createElement("style");
 s.textContent = css;
 document.head.appendChild(s);
-await sSet(NACHRICHTEN_KEY, msgs);   // der Speicher hält, was das Fenster zeigt (gelesen, Reaktion : über den Unterschied)
+await sSet(NACHRICHTEN_KEY, msgs);
+// Eine Sekunde Stille als WAV (8 kHz, 8 bit) — das Audio der Bühne, im Speicher des Tabs.
+{ const n = 8000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), t = (o, x) => [...x].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  t(0, "RIFF"); v.setUint32(4, 36 + n, true); t(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); t(36, "data"); v.setUint32(40, n, true); b.fill(128, 44);
+  let bin = ""; b.forEach((x) => { bin += String.fromCharCode(x); });
+  await sSet("file:bank-audio-1", { name: "sprachnachricht.wav", type: "audio/wav", data: "data:audio/wav;base64," + btoa(bin) }); }
+if (q.get("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");   // der Speicher hält, was das Fenster zeigt (gelesen, Reaktion : über den Unterschied)
 createRoot(document.getElementById("root")).render(<QueryClientProvider client={queryClient}><Buehne /></QueryClientProvider>);

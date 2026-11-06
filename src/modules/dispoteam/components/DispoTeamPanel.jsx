@@ -26,12 +26,15 @@ import {
 import { anwesenheit, statusVon, statusBauen, statusSetzen, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt } from "../hooks.js";
+import AudioAufnahme from "../audio/AudioAufnahme.jsx";
+import AudioBlase from "../audio/AudioBlase.jsx";
+import { audioSpeichern } from "../audio/audioSpeichern.js";
+import { audioNachricht } from "../audio/vertrag.js";
 import { Haken, Reaktionen, ReaktionsLeiste, EmojiWahl, StatusWahl, StatusText, ZitatKarte, useLangDruck } from "./Moderne.jsx";
 
-/** 06.11 · Teil 4 : der Platz des Mikrofons in der Eingabe — die Sprachnachricht
- *  (Los dispoteam-audio, src/modules/dispoteam/audio/) kommt erst nach ihrer
- *  Relecture. Bis dahin AUS. */
-export const AUDIO_AN = false;
+/** 06.11 · Teil 4 : das Mikrofon in der Eingabe — die Sprachnachricht (Los
+ *  dispoteam-audio, src/modules/dispoteam/audio/, relu au tour 2). AN. */
+export const AUDIO_AN = true;
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
@@ -162,12 +165,13 @@ const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h,
         {...(reagierbar ? druck : {})}>
         {m.zitat && <ZitatKarte z={m.zitat} onZiel={h.onZitat} />}
         {m.dringend && <span className="dt-dringend-marke">{tt("Dringend")}</span>}
-        {art !== "nachricht" && art !== "empfehlung" && <div className="dt-art-kopf"><DtIcon name={ART_ICON[art]} groesse={13} />{tt(ART_WORT[art])}
+        {art !== "nachricht" && art !== "empfehlung" && art !== "audio" && <div className="dt-art-kopf"><DtIcon name={ART_ICON[art]} groesse={13} />{tt(ART_WORT[art])}
           {art === "erinnerung" && m.sichtbarAb && <span className="dt-art-zeit">{plan ? tt("geplant für") + " " : ""}{datumZeit(m.sichtbarAb)}</span>}</div>}
         {empf && <div className="dt-empf-kopf"><span className="dt-empf-marke"><DtIcon name="empfehlung" groesse={13} />{tt("Empfehlung")}</span>{m.titel && <b className="dt-empf-t">{m.titel}</b>}</div>}
         {art === "aufgabe" && <div className="dt-aufgabe-karte"><b className="dt-empf-t">{m.titel}</b>
           {m.faellig && <span className="dt-faellig">{tt("fällig")} {datumZeit(m.faellig)}</span>}</div>}
-        {m.text && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className={"dt-text" + (gross ? " dt-text-gross" : "")}>{m.text}</div>}
+        {art === "audio" && <div className="dt-audio"><AudioBlase audio={m.audio} tt={tt} /></div>}
+        {m.text && art !== "audio" && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className={"dt-text" + (gross ? " dt-text-gross" : "")}>{m.text}</div>}
         {art === "frage" && <div className="dt-frage" role="group" aria-label={tt("Antworten")}>
           {mein
             ? (m.antwort ? <span className="dt-antwort-ok"><DtIcon name="haken" groesse={14} />{m.antwort.wert} · {uhrzeit(Date.parse(m.antwort.am))}</span>
@@ -260,6 +264,9 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const [dringend, setDringend] = useState(false);
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null);
+  // 06.11 · Sprachnachricht (audio/BRANCHEMENT.md ①) : während der Aufnahme verschwindet die Eingabe.
+  const [audioPhase, setAudioPhase] = useState("bereit");
+  const nimmtAuf = audioPhase === "startet" || audioPhase === "nimmt-auf" || audioPhase === "fertig";
   const dateiRef = useRef(null);
   const endeRef = useRef(null);
   const taRef = useRef(null);
@@ -334,6 +341,17 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
       toast && toast(tt((e && e.message) || "Nicht gesendet"), "err");
       return null;
     }
+  };
+  const audioSenden = async (aufnahme) => {   // aufnahme = { blob, mime, dauerMs, pegel } ; ein Fehler zeigt AudioAufnahme selbst
+    const meta = await audioSpeichern(aufnahme.blob, aufnahme);
+    const a = audioNachricht(meta);
+    const r = await dispoNachrichtenRepository.senden({
+      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name,
+      an: [{ email: kollege.email, id: kollege.id }], text: a.text, art: a.art, audio: a.audio, dringend, zitat,
+    });
+    if (r && r.liste) onListe(r.liste);
+    setDringend(false); setZitat(null);
+    untenRef.current = true;
   };
   const nochmal = (id) => { const a = ausstehend.find((x) => x.m.id === id); if (a) abschicken(a.eingabe, a.datei); };
   const senden = async () => {
@@ -488,12 +506,12 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           <button type="button" className="dt-datei-weg" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>×</button></div>}
         {emojiOffen && <EmojiWahl onWahl={emojiEinfuegen} onZu={() => setEmojiOffen(false)} />}
         <div className="dt-eingabe">
-          <button type="button" className="dt-klammer" title={tt("Emoji")} aria-label={tt("Emoji")} aria-expanded={emojiOffen} data-anker="dispoteam.emoji" onClick={() => setEmojiOffen((x) => !x)}><DtIcon name="smiley" groesse={20} /></button>
-          {DATEI_ARTEN.includes(art) && <button type="button" className="dt-klammer" title={tt("Datei anhängen")} aria-label={tt("Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><DtIcon name="klammer" groesse={20} /></button>}
+          {AUDIO_AN && art === "nachricht" && <AudioAufnahme tt={tt} onAufnahme={audioSenden} onPhase={setAudioPhase} />}
+          {!nimmtAuf && <button type="button" className="dt-klammer" title={tt("Emoji")} aria-label={tt("Emoji")} aria-expanded={emojiOffen} data-anker="dispoteam.emoji" onClick={() => setEmojiOffen((x) => !x)}><DtIcon name="smiley" groesse={20} /></button>}
+          {!nimmtAuf && DATEI_ARTEN.includes(art) && <button type="button" className="dt-klammer" title={tt("Datei anhängen")} aria-label={tt("Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><DtIcon name="klammer" groesse={20} /></button>}
           <input ref={dateiRef} type="file" className="dt-datei-feld" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt" onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
-          <textarea ref={taRef} className="dt-ta" rows={1} maxLength={TEXT_MAX} value={text} onChange={tippen} onKeyDown={tasten} placeholder={platzhalter} />
-          {AUDIO_AN && art === "nachricht" && !text.trim() && <button type="button" className="dt-klammer dt-mikro" title={tt("Sprachnachricht")} aria-label={tt("Sprachnachricht")} data-anker="dispoteam.mikro" disabled><DtIcon name="mikro" groesse={20} /></button>}
-          <button type="button" className="dt-senden" disabled={busy} onClick={senden} data-anker="dispoteam.senden" aria-label={tt("Senden")}><DtIcon name="senden" groesse={18} /><span className="dt-senden-t">{busy ? "…" : tt("Senden")}</span></button>
+          {!nimmtAuf && <textarea ref={taRef} className="dt-ta" rows={1} maxLength={TEXT_MAX} value={text} onChange={tippen} onKeyDown={tasten} placeholder={platzhalter} />}
+          {!nimmtAuf && <button type="button" className="dt-senden" disabled={busy} onClick={senden} data-anker="dispoteam.senden" aria-label={tt("Senden")}><DtIcon name="senden" groesse={18} /><span className="dt-senden-t">{busy ? "…" : tt("Senden")}</span></button>}
         </div>
       </div>}
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
