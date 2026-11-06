@@ -371,6 +371,42 @@ const SCHIRM_PAR_FICHE_ET_PROFIL = Object.freeze({
   "koordinationRepository.berichtLoeschen": { teamleiter: "koord" },
 });
 
+// 06.11.2026, train 21 — LES REMAPS DE LECTURE DU LOT ANC, PORTÉS PAR LE
+// GÉNÉRATEUR. ANC (d3ed8c304, « remaps des lectures (lesen[].anker) et
+// décisions signées », sur train 20) avait écrit ces 15 lectures directement
+// dans les fichiers de jour `*.kontrolle.json`, qui sont la SORTIE de ce
+// générateur : le premier `kontrollen.mjs` du train 21 les rendait au nom de
+// la fiche (mesuré : 15 lectures, 2026-11-26/28/30, 12-03, 12-04), et le banc
+// d'ANC (src/__tests__/lauf4/anc-decision-c-zeile-ohne-wert.test.js, GARDES)
+// rougissait. Le nom de la fiche n'est posé nulle part dans l'app
+// (`mitarbeiter-schicht-bestaetigen`, `kfv-r3`, `fuhrpark-protokoll-widerrufen` :
+// aucun data-anker), la cible du remap l'est, à la ligne citée. Remap PAR
+// CITATION (geste, index de lesen[]), jamais par fiche : décision C d'ANC
+// n'en garde que les prouvés, les autres lectures des mêmes fiches restent.
+// [id du geste, index dans lesen[], nom de la fiche, nom posé, ankerQuelle]
+export const LESEN_REMAP_ANC = Object.freeze([
+  ["2026-11-26|mitarbeiter|ohne-grund|bestaetigungRepository.antwort#kontrolle", 0, "mitarbeiter-schicht-bestaetigen", "bestaetigung.zeile", "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"],
+  ["2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle", 0, "mitarbeiter-schicht-bestaetigen", "bestaetigung.zeile", "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"],
+  ["2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle", 0, "mitarbeiter-schicht-bestaetigen", "bestaetigung.zeile", "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"],
+  ["2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle", 1, "mitarbeiter-schicht-bestaetigen", "bestaetigung.zeile", "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"],
+  ["2026-11-26|mitarbeiter|rueckweg|bestaetigungRepository.antwort#kontrolle", 0, "mitarbeiter-schicht-bestaetigen", "bestaetigung.zeile", "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"],
+  ["2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle", 0, "fuhrpark-protokoll-widerrufen", "fuhrpark.fuhrpark.protokoll-widerrufen", "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1257"],
+  ["2026-11-30|kraftstoff|passage|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle", 0, "kfv-r3", "kraftstoff.verbrauch", "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"],
+  ["2026-11-30|qm|falscher-akteur|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle", 0, "kfv-r3", "kraftstoff.verbrauch", "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"],
+  ["2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle", 0, "kfv-r3", "kraftstoff.verbrauch", "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"],
+  ["2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle", 1, "kfv-r3", "kraftstoff.verbrauch", "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"],
+  ["2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle", 0, "kfv-r3", "kraftstoff.verbrauch", "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"],
+  ["2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle", 0, "kfv-r3", "kraftstoff.verbrauch", "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"],
+  ["2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.protokollWiderrufen#kontrolle", 0, "fuhrpark-protokoll-widerrufen", "fuhrpark.fuhrpark.protokoll-widerrufen", "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1257"],
+  ["2026-12-04|mitarbeiter|ohne-m2|bestaetigungRepository.antwort#kontrolle", 0, "mitarbeiter-schicht-bestaetigen", "bestaetigung.zeile", "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"],
+  ["2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle", 0, "kfv-r3", "kraftstoff.verbrauch", "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"],
+]);
+const LESEN_REMAP_PAR_GESTE = new Map();
+for (const [id, i, von, nach, quelle] of LESEN_REMAP_ANC) {
+  if (!LESEN_REMAP_PAR_GESTE.has(id)) LESEN_REMAP_PAR_GESTE.set(id, new Map());
+  LESEN_REMAP_PAR_GESTE.get(id).set(i, { von, nach, quelle });
+}
+
 const STRICH = /\s*[—–]\s*/g;
 const glatt = (s) => (typeof s === "string" ? s.replace(STRICH, ", ") : s);
 
@@ -438,7 +474,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   // le generateur ne doit pas la rencontrer, sinon il lit `undefined.recht`.
   const tore = alleSchreib.filter((t) => fakten[t.porte] || !t.ohneGarde);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], schreibtOhneGarde: [], kontrollFaktenFehlen: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [], ruckwegSansInverse: [] };
+  const bericht = { fehlendeFakten: [], schreibtOhneGarde: [], kontrollFaktenFehlen: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [], ruckwegSansInverse: [], lesenRemapVerfehlt: [] };
   const F = (p) => fakten[p];
   // Le nom de la porte, retrouvé depuis SA FICHE (par référence d'objet, pas
   // par contenu) : `objektLesen` ne reçoit que `f`, jamais le nom qui l'a
@@ -509,6 +545,15 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       ecran: ecran || { spielbar: true },
       text: glatt(text),
     };
+    // Les remaps de lecture d'ANC (LESEN_REMAP_ANC) : seulement si la lecture
+    // porte encore le nom de la fiche ; sinon nommé, jamais posé en silence.
+    const remap = LESEN_REMAP_PAR_GESTE.get(g.id);
+    if (remap) g.lesen = g.lesen.map((l, i) => {
+      const r = remap.get(i);
+      if (!r) return l;
+      if (!l || l.anker !== r.von) { bericht.lesenRemapVerfehlt.push(`${g.id} lesen[${i}] : ${l ? l.anker : "absente"} au lieu de ${r.von}`); return l; }
+      return { ...l, anker: r.nach, ankerQuelle: r.quelle };
+    });
     // ---- LA RECETTE D'ÉCRAN (12.10.2026, K7) ----
     //  Un geste à porte dit au joueur OÙ il va et SUR QUOI il agit : l'écran
     //  de départ et l'ancre de l'action, tous deux lus dans la fiche de la
@@ -2496,6 +2541,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && pro
   const n = Object.values(tage).reduce((s, g) => s + g.length, 0);
   const fehler = Object.values(tage).flat().flatMap((g) => pruefeGeste(g));
   for (const x of fehler) console.error(x);
+  for (const x of bericht.lesenRemapVerfehlt) console.error(`remap ANC manqué : ${x}`);
+  if (bericht.lesenRemapVerfehlt.length) process.exitCode = 1;
   console.log(`LAUF 4 · kontrollen : ${n} gestes sur ${Object.keys(tage).length} jours ; ${fehler.length} faute(s) de schéma ; ${abw.length} fichier(s) ${pruefen ? "à régénérer" : "réécrit(s)"}.`);
   for (const [k, v] of Object.entries(bericht)) if (Array.isArray(v) && v.length) console.log(`  ${k} : ${v.length}`);
   process.exit(fehler.length || (pruefen && abw.length) || bericht.fehlendeFakten.length ? 1 : 0);
