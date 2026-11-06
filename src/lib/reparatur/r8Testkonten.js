@@ -21,7 +21,9 @@ export const TEST_DOMAENE = "@josan-test.invalid";
 export const GEMEINSAME_ROLLEN = Object.freeze(["master", "chefin"]);
 
 export const istTestMail = (m) => /@josan-test\.invalid$/i.test(String(m || "").trim());
-export const istAktiv = (p) => p.aktiv !== false;   // la colonne est nullable : NULL = actif (admin-accounts, BUGS-947 n°2)
+//  profiles.aktiv est NOT NULL dans le schéma (relecture R8, m-6 : le commentaire disait « nullable »).
+//  `!== false` reste la lecture de l'app (admin-accounts, BUGS-947 n°2) et ne coûte rien.
+export const istAktiv = (p) => p.aktiv !== false;
 export function istGemeinsam(p) {
   const droles = Array.isArray(p.droles) ? p.droles : [];
   return GEMEINSAME_ROLLEN.includes(p.drole) || droles.some((r) => GEMEINSAME_ROLLEN.includes(r));
@@ -50,10 +52,11 @@ export function r8Plan({ konten, bindungen }) {
 
 /**
  * La relecture : chaque compte du lot est inactif ; les comptes ACTIFS hors
- * test n'ont pas bougé (même nombre que la photo) ; les communs sont restés actifs.
+ * test n'ont pas bougé (même nombre ET même liste, par empreinte) ; les communs
+ * sont restés actifs.
  * @returns {string[]} les écarts
  */
-export function r8Pruefen(photo, { konten, echteAktiv }) {
+export function r8Pruefen(photo, { konten, echteAktiv, echteSig }) {
   const e = [];
   const nach = new Map((konten || []).map((k) => [String(k.id), k]));
   for (const z of photo.lot || []) {
@@ -66,6 +69,8 @@ export function r8Pruefen(photo, { konten, echteAktiv }) {
     if (!k || !istAktiv(k)) e.push(`${z.id} : compte commun (${z.drole || "?"}) touché`);
   }
   if (Number(echteAktiv) !== Number(photo.echteAktiv)) e.push(`comptes réels actifs : ${echteAktiv} au lieu de ${photo.echteAktiv} (photo)`);
+  //  m-4 : la liste, pas seulement le nombre (un échange garde le nombre).
+  else if (photo.echteSig && echteSig !== photo.echteSig) e.push("comptes réels actifs : même nombre, autre liste (un compte réel a changé d'état)");
   return e;
 }
 

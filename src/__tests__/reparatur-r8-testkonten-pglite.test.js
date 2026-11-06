@@ -39,6 +39,7 @@ const P = [
   { n: 6, mail: T("ma6"), role: "mitarbeiter", drole: null, droles: null, aktiv: true, ma: "R8-FICHE" },
   { n: 7, mail: "echt7@probe.invalid", role: "disposition", drole: "disponent", droles: null, aktiv: true },
   { n: 8, mail: T("dispo8"), role: "disposition", drole: "lohn", droles: null, aktiv: true },
+  { n: 9, mail: "echt9@probe.invalid", role: "disposition", drole: "disponent", droles: null, aktiv: false },
 ];
 const LOT = [1, 2, 8].map(id);
 let db, dir;
@@ -127,6 +128,13 @@ describe("R8 · lectures", () => {
     writeFileSync(g, JSON.stringify({ zaehlen: [{}], konten: [] }));
     expect((await jouer(["--welt=prod", "--erwartet=0", `--lesen-aus=${g}`])).code).toBe(2);
     expect((await jouer(["--welt=prod", "--erwartet=3", `--lesen-aus=${f}`, "--anwenden", AK], { freigabe: true })).code).toBe(2);
+    //  relecture R8 m-2 : un profil RÉEL dans la lecture des comptes test → refus de TOUT l'outil (inatteignable par le SQL, atteignable par --lesen-aus)
+    const lu = JSON.parse(fs.readFileSync(f, "utf8"));
+    const h = join(dir, "fremd.json");
+    writeFileSync(h, JSON.stringify({ ...lu, konten: [...lu.konten, { id: id(7), email: "echt7@probe.invalid", aktiv: true, role: "disposition", drole: "disponent", droles: [] }] }));
+    const fr = await jouer(["--welt=prod", "--erwartet=3", `--lesen-aus=${h}`]);
+    expect(fr.code).toBe(2);
+    expect(fr.text).toContain("hors @josan-test.invalid");
   });
 });
 
@@ -145,11 +153,16 @@ describe("R8 · l'écriture", () => {
     expect(await aktiv()).toEqual(vor);
   });
 
-  it("⑥ si le monde bouge entre le plan et l'écriture, l'énoncé ne touche pas le compte (garde dans le WHERE)", async () => {
+  //  Relecture R8 m-1 et m-5 : chaque garde du WHERE, seule, arrête l'outil.
+  it.each([
+    ["l'adresse devient réelle", "update public.profiles set email = 'echt-jetzt@probe.invalid' where id = $1"],
+    ["le compte devient commun (droles chefin)", "update public.profiles set droles = array['disponent', 'chefin'] where id = $1"],
+    ["le compte se lie à une fiche vivante", "update public.profiles set mitarbeiter_id = 'R8-FICHE' where id = $1"],
+  ])("⑥ si le monde bouge entre le plan et l'écriture (%s), l'énoncé ne touche pas le compte (garde dans le WHERE)", async (_quoi, aendern) => {
     await inTx(async () => {
       let fait = false;
       const tuer = async (w, q) => {
-        if (!fait && /^update public\.profiles/.test(q)) { fait = true; await roh("update public.profiles set email = 'echt-jetzt@probe.invalid' where id = $1", [LOT[0]]); }
+        if (!fait && /^update public\.profiles/.test(q)) { fait = true; await roh(aendern, [LOT[0]]); }
         return sqlSp(w, q);
       };
       const r = await jouer(["--welt=prod", "--erwartet=3", "--anwenden", AK], { freigabe: true, sqlTuer: tuer });
@@ -188,14 +201,40 @@ describe("R8 · l'écriture", () => {
       await roh("update public.profiles set aktiv = true where id = $1", [LOT[1]]);
       expect((await jouer(["--welt=prod", `--pruefen=${ts}`], { sqlTuer: sqlSp })).code).toBe(1);
       await roh("update public.profiles set aktiv = false where id = $1", [LOT[1]]);
+      //  m-4 : un compte commun fermé ; un ÉCHANGE de comptes réels (même nombre, autre liste)
+      await roh("update public.profiles set aktiv = false where id = $1", [id(3)]);
+      const c = await jouer(["--welt=prod", `--pruefen=${ts}`], { sqlTuer: sqlSp });
+      expect(c.code).toBe(1);
+      expect(c.text).toContain("compte commun");
+      await roh("update public.profiles set aktiv = true where id = $1", [id(3)]);
+      await roh("update public.profiles set aktiv = false where id = $1", [id(7)]);
+      await roh("update public.profiles set aktiv = true where id = $1", [id(9)]);
+      const t = await jouer(["--welt=prod", `--pruefen=${ts}`], { sqlTuer: sqlSp });
+      expect(t.code).toBe(1);
+      expect(t.text).toContain("même nombre, autre liste");
+      await roh("update public.profiles set aktiv = true where id = $1", [id(7)]);
+      await roh("update public.profiles set aktiv = false where id = $1", [id(9)]);
+      expect((await jouer(["--welt=prod", `--pruefen=${ts}`], { sqlTuer: sqlSp })).code, "tout remis : 0").toBe(0);
+      //  m-4 bis : une photo d'AVANT l'empreinte (staging du 06.11) se relit par le NOMBRE
+      const cle = `backup:daten-reparatur:r8:${ts}`;
+      await roh("update public.app_state set value = (value::jsonb - 'echteSig')::text where key = $1", [cle]);
+      await roh("update public.profiles set aktiv = false where id = $1", [id(7)]);
+      const alt = await jouer(["--welt=prod", `--pruefen=${ts}`], { sqlTuer: sqlSp });
+      expect(alt.code).toBe(1);
+      expect(alt.text).toContain("photo d'avant l'empreinte");
+      expect(alt.text).toContain("au lieu de");
+      await roh("update public.profiles set aktiv = true where id = $1", [id(7)]);
+      //  m-3 : un compte du lot rouvert à la main avant le retour → le retour ne le compte pas
+      await roh("update public.profiles set aktiv = true where id = $1", [LOT[2]]);
 
       // retour arrière : les seuls comptes de la photo, une trace chacun
       const z = await jouer(["--welt=prod", `--zurueck=${ts}`, AK], { freigabe: true, sqlTuer: sqlSp });
       expect(z.code, z.text).toBe(0);
+      expect(z.text).toContain("2 compte(s) à réactiver sur 3");
       const back = await aktiv();
       for (const k of LOT) expect(back[k], k).toBe(true);
       expect(back[id(5)], "le compte déjà inactif avant R8 reste inactif").toBe(false);
-      expect(await spuren("zugang_aktiviert")).toBe(3);
+      expect(await spuren("zugang_aktiviert"), "une trace par compte RÉACTIVÉ, pas pour celui déjà rouvert").toBe(2);
       expect(await anzahlProfile()).toBe(n0);
     });
   });

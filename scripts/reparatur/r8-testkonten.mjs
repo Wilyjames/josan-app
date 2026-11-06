@@ -36,6 +36,9 @@ export const R8_ABFRAGEN = {
        count(*) filter (where ${TEST} and p.aktiv is distinct from false and exists (select 1 from public.mitarbeiter m where m.deleted_at is null and ${LIEN})) as test_mit_fiche_aktiv,
        count(*) filter (where not ${TEST} and p.aktiv is distinct from false) as echte_aktiv
   from public.profiles p`,
+  //  Relecture R8 (m-4) : un NOMBRE ne voit pas un échange (un réel désactivé, un autre réactivé).
+  //  L'empreinte de la liste des ids réels actifs le voit ; elle ne rend qu'un md5.
+  echte: `select md5(coalesce(string_agg(p.id::text, ',' order by p.id), '')) as sig from public.profiles p where not ${TEST} and p.aktiv is distinct from false`,
   konten: `select p.id::text as id, p.email, p.aktiv, p.role, p.drole, p.droles from public.profiles p where ${TEST} order by p.email, p.id`,
   bindungen: `select distinct p.id::text as id, m.id::text as fiche from public.profiles p join public.mitarbeiter m on ${LIEN} where ${TEST} and m.deleted_at is null order by 1, 2`,
 };
@@ -66,7 +69,9 @@ async function r8(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (pruefen) {
     const p = await photoFuerPruefen(porte, `${PHOTO_PREFIX}r8:${pruefen}`);
     const { z, konten } = await lesen();
-    const ecarts = r8Pruefen(p, { konten, echteAktiv: z.echte_aktiv });
+    const echte = (await porte.abfrage("echte", R8_ABFRAGEN.echte))[0] || {};
+    const ecarts = r8Pruefen(p, { konten, echteAktiv: z.echte_aktiv, echteSig: echte.sig });
+    if (!p.echteSig) console.log("  (photo d'avant l'empreinte — staging du 06.11 : les comptes réels se comparent par NOMBRE seulement)");
     console.log(`PRÜFUNG r8:${pruefen} : ${ecarts.length} écart(s) (${(p.lot || []).length} compte(s) archivé(s), comptes réels actifs ${z.echte_aktiv})`);
     for (const e of ecarts) console.log(`  ✗ ${e}`);
     if (ecarts.length) refus("", 1);
@@ -109,12 +114,13 @@ async function r8(argv, { sqlTuer = null, freigabe = false } = {}) {
   await sichtBeweisen(porte, { freigabe });
   const ak = await akteurPruefen(porte, akteurId);
   if (plan.lot.some((k) => k.id === ak)) refus("REFUS : le profil --akteur est dans le lot. Rien n'est écrit.");
+  const echte = (await porte.abfrage("echte", R8_ABFRAGEN.echte))[0] || {};
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r8:${ts}`;
   const eintraege = plan.lot.map((k) => r8Eintrag({ ts: new Date().toISOString(), userId: k.id, aktivNachher: false, werkzeugTs: ts }));
   const probe = await verlaufProbe(porte, ak, eintraege);
   if (!probe.ok) refus(`REFUS : la trace « ${probe.aktion} » serait refusée par verlauf_anhaengen (${probe.fehler}). Rien n'est écrit.`);
   await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, welt: weltKurz, am: new Date().toISOString(),
-    grund: "R8 : comptes test archivés (aktiv = false), jamais supprimés", akteur: ak, echteAktiv: Number(z.echte_aktiv),
+    grund: "R8 : comptes test archivés (aktiv = false), jamais supprimés", akteur: ak, echteAktiv: Number(z.echte_aktiv), echteSig: echte.sig || null,
     lot: plan.lot.map((k) => ({ id: k.id, aktivVorher: k.aktiv, drole: k.drole })),
     gemeinsam: plan.gemeinsam.map((k) => ({ id: k.id, drole: k.drole })), gebunden: plan.gebunden.map((k) => ({ id: k.id, fichen: k.fichen })) });
   await schreibenLot(porte, ak, plan.lot, eintraege, false, photoKey);
@@ -122,12 +128,15 @@ async function r8(argv, { sqlTuer = null, freigabe = false } = {}) {
   console.log(`Retour arrière : node scripts/reparatur/r8-testkonten.mjs --welt=${weltKurz} --zurueck=${ts} --akteur=${ak}`);
 }
 
-/** Un compte par énoncé ; la clause WHERE répète les gardes (test, pas commun, état attendu). */
+/** Un compte par énoncé ; la clause WHERE répète les gardes : test, pas commun, pas lié à une
+ *  fiche vivante (relecture R8, m-5), état attendu. Le monde qui bouge entre le plan et l'écriture
+ *  arrête l'outil (ARRÊT, rc 1) au lieu de toucher le compte. */
 async function schreibenLot(porte, ak, lot, eintraege, aktivNachher, photoKey) {
   const fertig = [];
   for (let i = 0; i < lot.length; i++) {
     const k = lot[i];
     const r = await porte.schreiben(`update public.profiles p set aktiv = ${aktivNachher} where p.id = ${lit(k.id)}::uuid and ${TEST} and not ${GEMEINSAM}
+      and not exists (select 1 from public.mitarbeiter m where m.deleted_at is null and ${LIEN})
       and ${aktivNachher ? "p.aktiv = false" : "p.aktiv is distinct from false"} returning p.id::text as id, p.email`);
     if (!Array.isArray(r) || r.length !== 1 || !istTestMail(r[0].email))
       refus(`ARRÊT : ${k.id} n'a pas été ${aktivNachher ? "réactivé" : "archivé"} (le monde a bougé). Faits : ${fertig.join(", ") || "aucun"}. Photo ${photoKey}.`, 1);
