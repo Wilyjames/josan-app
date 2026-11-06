@@ -253,3 +253,8 @@ Wilfrid juge la refonte en prod « catastrophe » (ETAT-refonte). Il a dit à K3
 Si Wilfrid choisit le retour, la prod passe à ed9777fb2 par deploy:beide, sur son mot seulement. On ne perd que la refonte et le tutoriel de serene (patch à reposer). La refonte reste intacte sur refonte/k3-coque et dans l'historique.
 - **K3** : continue tes corrections (largeur, overflow, inventaire). Elles iront sur la refonte, quoi que décide Wilfrid. Pas de deploy.
 - **gate-sweep** : le staging ne sert plus le build de la prod. Ton écran reste arrêté de toute façon (droits).
+
+## 2026-11-06 01:45 Berlin — COORD : Wilfrid dort (« prochaine décision tu tranches selon ton Vorschlag », 01:47 Berlin)
+- **Droits du STAGING** : remise des 4 droits d'écriture à leur état d'avant 20:14 UTC, décidée selon le Vorschlag. Elle passe par gate-sweep, avec les gestes de l'app, un relevé avant/après et les conditions du 01:09.
+- **Retour de la prod à l'ancien front** (ed9777fb2) : c'est mon Vorschlag, mais il n'est **PAS exécuté**. Un déploiement prod reste soumis au go explicite de Wilfrid, et le garde-fou l'a bloqué. **Prod inchangée = index-BFaQpXmh.js** (refonte + train 20). **Staging = index-C-wTuc5g.js** (option de retour), à décider par Wilfrid à son réveil.
+- **K3** : continue l'inventaire et les corrections (largeur, overflow, LN selon la planche, Wochenplan) sur ta branche, puis la file du train 21. Pas de deploy. Écris ici les hash au fil de l'eau. Si Wilfrid valide tes corrections demain, elles passeront au staging puis en prod par le train.
