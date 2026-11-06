@@ -153,23 +153,27 @@ export function durchBaril(baum, datei, nom, tiefe = 8) {
 /**
  * Tout ce qu'un composant racine peut rendre : [{ datei, von, bis }].
  *
- * PLUS DE BORNE PAR DÉFAUT, ET PLUS JAMAIS DE TRONCATURE MUETTE (06.11.2026,
- * UEBERGABE-KOORDINATOR.md §13.8 point 7). La borne valait 500 (501 en fait :
- * `size > grenze`) et coupait sans rien dire : 7 écrans sur 218 s'arrêtaient à
- * 501 composants au lieu de 714, et l'ancre lohn-nachweis-azk-korrektur passait
- * de 9 à 4 en V3, de 2 à 1 en K7. Couper SOUS-COUVRE, le sens dangereux de
- * l'erreur. Le parcours se termine seul (chaque composant n'est vu qu'une fois),
- * donc la borne n'est plus qu'une option ; quand elle mord, le résultat le dit :
- * `tronque = { grenze, composants }` (non énumérable, la portée reste un tableau).
+ * PLUS DE BORNE, DONC PLUS DE TRONCATURE MUETTE (06.11.2026,
+ * UEBERGABE-KOORDINATOR.md §13.8 point 7). La borne valait 500 composants (501
+ * en fait : `size > grenze`) et coupait sans rien dire : 7 écrans sur 218 (six
+ * lots du Drehbuch, 0da52d588) s'arrêtaient à 501 composants au lieu de 714.
+ * L'ancre lohn-nachweis-azk-korrektur y perdait des portées. Mesuré sur
+ * 0da52d588, dans les dossiers de preuves, en PAIRES (nom, écran) qui la
+ * portent : V3 27 → 38, K7 5 → 6 ; en ÉCRANS distincts : V3 6 → 12, K7 1 → 2.
+ * (Le « 9 → 4 en V3, 2 → 1 en K7 » du §13.8 vient d'une autre mesure, dont
+ * l'unité n'est pas nommée là-bas ; il ne se compare pas à ces chiffres.)
+ * Couper SOUS-COUVRE, le sens dangereux de l'erreur. Le parcours se termine
+ * seul (chaque composant n'est vu qu'une fois ; 714 au plus aujourd'hui) :
+ * la borne est RETIRÉE, pas rendue optionnelle — aucun appelant n'en passait,
+ * et un signal que personne ne lit ne protège rien (relecture, m-1).
  */
-export function portee(baum, wurzeln, grenze = Infinity) {
-  const vu = new Set(), out = [], vuKomp = new Set(), laisses = new Set();
+export function portee(baum, wurzeln) {
+  const vu = new Set(), out = [], vuKomp = new Set();
   const todo = [...wurzeln];
   while (todo.length) {
     const [d, k] = todo.shift();
     const ck = `${d}#${k || "*"}`;
     if (vuKomp.has(ck)) continue;
-    if (vuKomp.size >= grenze) { laisses.add(ck); continue; }
     vuKomp.add(ck);
     const f = baum.dateien.get(d); if (!f) continue;
     let von = 1, bis = f.zeilen.length;
@@ -192,7 +196,6 @@ export function portee(baum, wurzeln, grenze = Infinity) {
       todo.push([fd, fk]);
     }
   }
-  if (laisses.size) Object.defineProperty(out, "tronque", { value: Object.freeze({ grenze, composants: laisses.size }), enumerable: false });
   return out;
 }
 

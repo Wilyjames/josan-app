@@ -9,12 +9,14 @@
 //  nav-favoriten, wochenplan-zelle-zusatz, wochenplan-material,
 //  stammdaten-kombinationen), tous 501 composants au lieu de 714. Une portée
 //  coupée SOUS-COUVRE : elle fait déclarer « absente » une ancre que l'écran
-//  rend (lohn-nachweis-azk-korrektur : 9 → 4 en V3, 2 → 1 en K7).
+//  rend (§13.8 : « 9 → 4 en V3, 2 → 1 en K7 », unité non nommée là-bas).
 //
 //  LE CORRECTIF. Le parcours se termine de lui-même (chaque composant n'est vu
-//  qu'une fois) : la borne par défaut tombe. Une borne explicite reste
-//  possible, mais elle est EXACTE et la troncature est SIGNALÉE sur le
-//  résultat (`tronque`, non énumérable : la portée reste un tableau).
+//  qu'une fois) : la borne est RETIRÉE. Le tour 1 la gardait en option avec un
+//  signal `tronque` ; aucun appelant ne passait de borne ni ne lisait le
+//  signal (relecture, m-1) : borne et signal sont partis ensemble.
+//  Unités (m-2) : 7 écrans sur 218 coupés à 501 COMPOSANTS au lieu de 714 ;
+//  lohn-nachweis-azk-korrektur en PAIRES (nom, écran) V3 27 → 38, K7 5 → 6.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { leseBaum, portee, schirmWurzeln, schirmKontext } from "../../../scripts/v10/lauf4/leser-anker.mjs";
@@ -31,35 +33,27 @@ function kette(n) {
   return { dateien, aufl: () => null };
 }
 
-describe("LAUF 4 · portee() ne tronque plus en silence", () => {
-  it("① une borne atteinte est SIGNALÉE, avec ce qu'elle a laissé", () => {
-    const p = portee(kette(10), [["src/kette.jsx", "K0"]], 3);
-    expect(p.tronque, "la portée coupée doit le dire").toBeTruthy();
-    expect(p.tronque.grenze).toBe(3);
-    expect(p.tronque.composants, "K3 est le premier composant laissé de côté").toBeGreaterThanOrEqual(1);
+describe("LAUF 4 · portee() ne tronque plus", () => {
+  it("① une chaîne de 600 composants est parcourue ENTIÈRE (l'ancienne borne coupait à 501)", () => {
+    const p = portee(kette(600), [["src/kette.jsx", "K0"]]);
+    expect(p).toHaveLength(600);
+    expect(p[599]).toEqual({ datei: "src/kette.jsx", von: 1798, bis: 1800 });
   });
 
-  it("② la borne est exacte : 3 veut dire 3 composants, pas 4", () => {
-    const p = portee(kette(10), [["src/kette.jsx", "K0"]], 3);
-    expect(p.map((x) => `${x.von}-${x.bis}`)).toEqual(["1-3", "4-6", "7-9"]);
+  it("② aucune borne n'est acceptée : un troisième argument ne coupe rien", () => {
+    expect(portee.length, "portee(baum, wurzeln)").toBe(2);
+    expect(portee(kette(10), [["src/kette.jsx", "K0"]], 3)).toHaveLength(10);
   });
 
-  it("③ sans troncature, rien n'est signalé et la portée est entière", () => {
+  it("③ plus de signal mort : le résultat est un tableau nu", () => {
     const p = portee(kette(10), [["src/kette.jsx", "K0"]]);
-    expect(p).toHaveLength(10);
-    expect(p.tronque).toBeUndefined();
-    const juste = portee(kette(3), [["src/kette.jsx", "K0"]], 3);
-    expect(juste).toHaveLength(3);
-    expect(juste.tronque, "atteindre la borne sans rien laisser n'est pas tronquer").toBeUndefined();
+    expect(Object.getOwnPropertyNames(p).filter((n) => !/^\d+$/.test(n))).toEqual(["length"]);
   });
 
-  it("④ par défaut, l'arbre réel n'est plus coupé (ma:heute › menue, 714 > 500)", () => {
+  it("④ l'arbre réel n'est plus coupé (ma:heute › menue, 714 composants > 501)", () => {
     const B = leseBaum();
     const w = schirmWurzeln("ma:heute › menue", "mitarbeiter", schirmKontext());
     expect(w.wurzeln.length).toBeGreaterThan(0);
-    const p = portee(B, w.wurzeln);
-    expect(p.tronque).toBeUndefined();
-    expect(p.length, "l'écran rend plus de 500 composants").toBeGreaterThan(501);
-    expect(p.length).toBe(portee(B, w.wurzeln, Infinity).length);
+    expect(portee(B, w.wurzeln).length).toBeGreaterThan(501);
   });
 });
