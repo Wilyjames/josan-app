@@ -5970,7 +5970,7 @@ function Dispo(props){
           fileWelt={menueWelt} aufschuebe={smartAufschuebe}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-          welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null}),verfuegbarGelesen:false,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
+          welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
@@ -6164,7 +6164,7 @@ function Dispo(props){
           <AssistentFrage ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
               schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-            welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null}),verfuegbarGelesen:false,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
+            welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
               verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
               maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
               antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}

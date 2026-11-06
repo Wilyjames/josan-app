@@ -124,7 +124,7 @@ describe("③ le ctxFuer de l'écran « assistent » : la VRAIE ligne d'App.jsx,
   //  fn-assistent-ein-kontext-zwei-wege.test.js.
   const SRC = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
   const ligne = (n) => SRC[n - 1];
-  const ausdruck = (n) => { const m = /ctxFuer:(.*?),verfuegbarGelesen:false/.exec(ligne(n)); return m ? m[1] : null; };
+  const ausdruck = (n) => { const m = /ctxFuer:(.*?),verfuegbarGelesen:/.exec(ligne(n)); return m ? m[1] : null; };
   const baue = (n) => {
     const data = { stammdaten: { mitarbeiter: MITARBEITER.map((m) => ({ ...m })) }, weeks: W().data.weeks };
     const props = { verf: VERF, qualis: QUALIS };

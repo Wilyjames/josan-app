@@ -72,7 +72,7 @@ function wegA(data) {
 
 // ---------- chemin B : l'expression ctxFuer de la ligne 5973 / 6167 ----------
 function wegB(n, data, q = {}) {
-  const m = /ctxFuer:(.*?),verfuegbarGelesen:false/.exec(SRC[n - 1]);
+  const m = /ctxFuer:(.*?),verfuegbarGelesen:/.exec(SRC[n - 1]);
   if (!m) return null;
   const props = { verf: q.verf === undefined ? VERF : q.verf, qualis: q.qualis === undefined ? QUALIS : q.qualis };
   const ukMenueQ = { isSuccess: q.uk !== null, data: q.uk === undefined ? [] : q.uk };
