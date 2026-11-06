@@ -44,6 +44,8 @@ export const BLOCK_TITEL = Object.freeze({
   geschlossen: "Geschlossen",
   massnahme_ueberfaellig: "Überfällige Maßnahmen",
   wirksamkeit_offen: "Wirksamkeit zu prüfen",
+  auffaellig: "Auffällige Werte",
+  schritte: "Schritte",
   fakten: "Fakten",
 });
 

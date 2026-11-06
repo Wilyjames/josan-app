@@ -38,6 +38,7 @@ import {
 // 07.10.2026 · SMART lot C partie 2 — le SECOND lecteur. Il ne remplace pas
 // les motifs : il prend la phrase que les motifs n'ont pas reconnue.
 import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
+import { fachFrageStellen } from "./fachfragen.js";
 import { dayDate, isoDay, isoWeek, berlinTag } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
@@ -1183,6 +1184,13 @@ export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
   if (!txt(text)) return { ...leer, refus: REFUS.leer };
+  //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
+  //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
+  //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
+  //  seule : voir `fachfragen.js`. `null` quand la phrase n'est d'aucune des
+  //  quatre familles, et tout continue comme avant.
+  const fach = fachFrageStellen(text, kontext, welt, woerterDerWelt(welt));
+  if (fach) return { ...leer, ...fach, verstanden: [] };
   //  L'ORDRE DES DEUX LECTEURS. Les motifs d'abord : ils sont sûrs. La
   //  grammaire ensuite, dans DEUX cas seulement — quand les motifs n'ont rien
   //  reconnu, et quand ils sont tombés sur leur règle LARGE (« le mot et la

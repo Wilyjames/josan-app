@@ -24,6 +24,7 @@
 import { ttFor } from "../../i18n.js";
 import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
 import { SPRACHEN, FRAGE, SITUATION, MELDUNG } from "./faktenraum.js";
+import { FACH_FRAGEN, fachSaetze } from "./fachsaetze.js";
 
 const LOCALE = Object.freeze({ de: "de-DE", fr: "fr-FR", en: "en-GB", tr: "tr-TR", pl: "pl-PL", ro: "ro-RO" });
 
@@ -346,6 +347,12 @@ export function formulieren(ergebnis, sprache = "de") {
   }
   const a = e.antwort;
   if (!a) return { sprache: lang, art: "refus", saetze: [], gesten: [] };
+
+  // K3/fn-assistent : comparer, simuler, anomalie, procédure — lecture seule.
+  if (FACH_FRAGEN.includes(a.frage)) {
+    const fg = fachSaetze(a, satz, t);
+    return { sprache: lang, art: "antwort", saetze, gesten: gestenText(fg) };
+  }
 
   if (a.frage === FRAGE.TAGESLAGE) {
     tagesSaetze(a);
