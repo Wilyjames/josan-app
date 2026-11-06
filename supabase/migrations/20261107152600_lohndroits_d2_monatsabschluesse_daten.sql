@@ -31,9 +31,9 @@ immutable
 set search_path to 'public', 'pg_temp'
 as $$
   select case
-    when jsonb_typeof(p) <> 'object' or jsonb_typeof(p -> 'schnappschuss') <> 'object' then p
+    when coalesce(jsonb_typeof(p), '') <> 'object' or coalesce(jsonb_typeof(p -> 'schnappschuss'), '') <> 'object' then p
     else jsonb_set(p, '{schnappschuss}',
-      (case when jsonb_typeof(p -> 'schnappschuss' -> 'lohn' -> 'jeMitarbeiter') = 'array'
+      (case when coalesce(jsonb_typeof(p -> 'schnappschuss' -> 'lohn' -> 'jeMitarbeiter'), '') = 'array'
             then jsonb_set(p -> 'schnappschuss', '{lohn,jeMitarbeiter}',
                    coalesce((select jsonb_agg(case when jsonb_typeof(x) = 'object'
                                                    then x - 'brutto' - 'abzuege' - 'auszahlung' - 'azkEinbehalten' - 'ausgleich'

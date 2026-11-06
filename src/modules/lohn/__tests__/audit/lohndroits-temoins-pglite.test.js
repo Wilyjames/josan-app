@@ -242,3 +242,14 @@ describe("témoins L-D8 / L-D9 · photo Büro et pièces archivées", () => {
     for (const id of ["doku-ohne", "doku-variante", "doku-qm"]) expect(await liest(U.teamleiter, "file:" + id), id).toMatch(/9191/);
   }, 120000);
 });
+
+describe("témoin L-D2 · la projection du miroir ne perd rien", () => {
+  it("monatsabschluss_ohne_personen rend tel quel un mois sans photo, et garde le statut", async () => {
+    const r = (await q(`select public.monatsabschluss_ohne_personen('{"status":"offen","verlauf":[]}'::jsonb) a,
+      public.monatsabschluss_ohne_personen('{"status":"geschlossen","schnappschuss":{"monat":"2026-09"}}'::jsonb) b,
+      public.monatsabschluss_ohne_personen(null) c`))[0];
+    expect(r.a).toEqual({ status: "offen", verlauf: [] });
+    expect(r.b).toEqual({ status: "geschlossen", schnappschuss: { monat: "2026-09" } });
+    expect(r.c).toBeNull();
+  }, 120000);
+});
