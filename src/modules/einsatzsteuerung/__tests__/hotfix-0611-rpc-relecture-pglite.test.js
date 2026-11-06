@@ -113,6 +113,19 @@ describe("R-M1 · l'UPDATE direct de zuweisungen.status par le MA", () => {
     await direkt(db, 1, "abgelehnt");
     expect(await status(db, 1)).toBe("abgelehnt");
   }, T);
+  it("la Dispo (plan.write) qui écrit pour AUTRUI n'est pas jugée : elle confirme une Schicht non envoyée", async () => {
+    const db = await welt();
+    await setzeWa(db, {});
+    const DISPO = "00000000-0000-4000-8000-00000000d001";
+    await db.query("insert into auth.users (id, email) values ($1, 'dispo@hotfix.test')", [DISPO]);
+    await db.query("insert into public.profiles (id, email, role, drole) values ($1, 'dispo@hotfix.test', 'disposition', 'master')", [DISPO]);
+    const id = await zw(db, 6);
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: DISPO, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    try { await db.query("update public.zuweisungen set status = 'bestaetigt' where id = $1", [id]); }
+    finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+    expect(await status(db, 6)).toBe("bestaetigt");
+  }, T);
   it("le serveur (propriétaire, service) n'est pas jugé : l'import et les RPC passent", async () => {
     const db = await welt();
     await setzeWa(db, {});
