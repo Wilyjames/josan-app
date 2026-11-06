@@ -112,7 +112,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       if (!name || !tag) return 0;
       // Le même juge que le compteur du bouton : sans ça la barre annonce (2)
       // et l'acte n'en confirme aucune.
-      const liste = wochenplanListe(week, name, statusMap, { ausser });
+      const liste = wochenplanListe(week, name, statusMap, { ausser, conf2: daten.conf2 });
       if (!liste.faellige.length && !liste.aktualisiert.length) return 0;
       let auswirkungen = null;
       const n = await wochenplanBestaetigen({ liste,
@@ -143,7 +143,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
       // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
       // i18n, et la langue peut changer sans invalider ce useMemo.
-      faellige: name ? wochenplanListe(week, name, statusMap, { ausser }).faellige : [],   // hotfix 06.11 b) : le juge du clic
+      faellige: name ? wochenplanListe(week, name, statusMap, { ausser, conf2: daten.conf2 }).faellige : [],   // hotfix 06.11 b) : le juge du clic
       nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
