@@ -12,6 +12,7 @@
 | ZF-02 | **Majeur (saisie perdue + message faux)** | `src/lib/storage.js:2337-2338` (`ausstandSelbstErledigenRoh`), `:2343-2352` (`serverStandHolen`) | Ist saisi HORS LIGNE par un MA : si quiconque a écrit une AUTRE case de `state:ist` pendant la coupure, le rejeu est refusé (42501) et mis au Papierkorb ; la fusion à trois voies n'est jamais tentée. Le MA lit « keine Berechtigung — nicht gespeichert ». | `bancs/zf02-ist-offline-nachsenden.test.js` (PGlite ; ① rouge, ⓪ ② témoins verts) |
 | ZF-03 | **Majeur (paie, signal perdu)** | `src/modules/zeitbefund/abrechnung.js:539-549` (`doppelwert`), `src/modules/zeitbefund/repository.js:459-520` (`istSetzen`, aucune cloche) | Ist corrigé et confirmé APRÈS le décompte du Lohn-Manager : la paie reste au décompte (voulu), mais l'écart reste affiché 0 et personne n'est prévenu — l'heure corrigée n'est jamais vue. | `bancs/zf03-ist-nach-abrechnung-still.test.js` (1 rouge, 1 témoin) |
 | ZF-04 | **Majeur (paie + cloche absente)** | `src/modules/zeitbefund/components/Zeiterfassung.jsx:370-377` (`istSetzen` : `abgleich` = null, aucune cloche), `src/modules/lohn/components/LohnBereich.jsx:463-468` (ne compte que `st==="offen"`), `src/modules/zeitbefund/logic.js:349-350` (`wasFehlt`), `src/modules/zeitbefund/abrechnung.js` (`istAbweichungFuerLohn` : seulement confirmé) | L'Ist que le Sakra (ou l'Einsatzleitung sans droit de Freigabe) saisit dans la Zeiterfassung n'a ni « ok » ni « offen » : aucune cloche, aucun compteur de clôture ne le voit, le mois ferme et la paie reste au plan. | `bancs/zf04-sakra-ist-unsichtbar-beim-abschluss.test.js` (2 rouges, 2 témoins) |
+| ZF-05 | **Majeur (notification perdue)** | `src/modules/abwesenheit/wirkung.js:202-216` (`abwesenheitWirkung` : Krank → seulement `krankImUrlaubWirkung`), appelée par `src/legacy/App.jsx:13281-13330` (`telErfassen`) et `src/modules/zeitbefund/components/Zeiterfassung.jsx:623-650` | Krank saisi par le BUREAU (téléphone / Zeiterfassung), accordé sur-le-champ, sur un jour planifié : aucune cloche à l'Einsatzleitung (le MA qui se déclare lui-même la sonne « kritisch », l'Urlaub accordé aussi). | `bancs/zf05-krank-telefonisch-ohne-einsatzleitung.test.js` (1 rouge, 1 témoin) |
 
 ## ZF-01 — l'Ist après minuit perd le dimanche (Majeur, paie)
 
@@ -85,6 +86,20 @@ Le mois se ferme ; 3,5 h déclarées par le chef de chantier ne sont jamais tran
 
 **Banc.** `zf04-…` : 2 témoins verts (prédicat cité = celui du code ; paie au plan) ; 2 rouges
 (compteur Lohn 0 au lieu de 1 ; clôture Zeiterfassung `erlaubt` au lieu de bloquée).
+
+## ZF-05 — le Krank téléphoné au bureau n'alerte pas l'Einsatzleitung (Majeur)
+
+**Scénario.** Lundi 09.11 à 17 h, Anna appelle la Lohnabteilung : malade demain. Le Lohn-Manager
+la saisit (« telefonisch gemeldet », ou la ligne « Abwesenheit über einen Zeitraum » de la
+Zeiterfassung) ; le rôle peut décider → `status: "genehmigt"`. Anna est planifiée mardi sur la
+Musterstrecke. `abwesenheitWirkung` ne fait pour un Krank que `krankImUrlaubWirkung` (cloche
+Verwaltung/Lohn si chevauchement d'Urlaub). Aucune cloche `dispo:einsatzleiter` : l'Einsatzleitung
+découvre le trou à 06:00 sur le chantier. Le même Krank déclaré par Anna sur son téléphone sonne
+`dispo:einsatzleiter` en `kritisch` (App.jsx:19688-19693) ; un Urlaub accordé sur un jour planifié
+sonne `urlaub_freigabe` (wirkung.js:86-96). Wortlaut 1428-1433 (« ça vaut TOUT DE SUITE et coule
+dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung = kritisch »).
+
+**Banc.** `zf05-…` : témoin Urlaub vert (la cloche part) ; Krank rouge (0 cloche).
 
 ## Reste à lire (état au premier push)
 - absences qui chevauchent une Schicht (paie double Krank+heures connue, à re-mesurer) ;
