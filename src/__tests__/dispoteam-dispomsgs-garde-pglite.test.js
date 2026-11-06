@@ -236,6 +236,10 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     await spielen(db, "20261106150400_dispoteam_dispomsgs_garde.sql");
     await spielen(db, "20261106150400_dispoteam_dispomsgs_garde.sql");
     expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_00_dispomsgs_garde'"))[0].n).toBe(1);
+    // note de pose (m-e) : les trois contrôles neufs, après le rejeu ×2
+    expect((await q("select count(*)::int n from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = '_dispo_dispomsgs_master_weg' and p.prosecdef and not has_function_privilege('anon', p.oid, 'execute')"))[0].n).toBe(1);
+    expect((await q("select count(*)::int n from public.app_state_schreibmatrix where grundschluessel = 'state:dispomsgs' and bereich = 'nachrichten'"))[0].n).toBe(1);
+    expect((await q("select count(*)::int n from public.app_state_bereich_standard where bereich = 'nachrichten'"))[0].n).toBe(15);
     expect(JSON.stringify(await liste())).toBe(JSON.stringify(ALT));
   });
 
@@ -275,6 +279,10 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     await zuruecksetzen();
     const d9 = await als(K.master, async () => { try { await q("select public.kv_zeilen_setzen($1, $2::jsonb, $3::jsonb)", [KEY, JSON.stringify({ r1: { wert: NEU[2], basis: null } }), "[]"]); return true; } catch (e) { return String(e.message); } });
     expect(String(d9)).not.toMatch(/nur über die Gesten/);
+    // le juge lui-même (la RLS refuse déjà désactivé et compte test : on lit la fonction directement)
+    const weg = {};
+    for (const name of ["master", "deaktiviert", "test_master", "chefin", "ma", "ohne_profil"]) weg[name] = await als(K[name], async () => (await q("select public._dispo_dispomsgs_master_weg() w"))[0].w);
+    expect(weg).toEqual({ master: true, deaktiviert: false, test_master: false, chefin: false, ma: false, ohne_profil: false });
     // la voie est BORNÉE : qui d'autre écrit la ligne entière est refusé, la ligne ne bouge pas
     await zuruecksetzen();
     const passe = [];
