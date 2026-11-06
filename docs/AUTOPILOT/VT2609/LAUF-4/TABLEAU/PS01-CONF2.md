@@ -34,3 +34,15 @@ Lot B.ps01 · branche `coord/ps01-conf2` (base a1f95e4a4) · relecteur C.aud-pla
   scratchpad d'une autre session (indépendant du lot) ; zz-rv-t5-r24 vert.
 - 07.11 · REBASE sur le train 23 (origin/k3/deploy-t23 @ 4c2e0cfca) → branche coord/ps01-conf2-t23 (pas de force-push sur coord/ps01-conf2). 27 fichiers PGlite conf/conf2 + ps01 : EXIT=0 (536/536). À poser par A : 20261107180000.
 - 07.11 · banc de C remplacé par coord/audit-plan-schicht@52ab3d6 (compte « 0 ligne » comme refus). ps01 sur t23 : EXIT=0 (32/32) ; ce17d6730 + d772bf88e + ce lot + fixture b1 : ps01 + droits-fuites/ + glocke : EXIT=0 (222/222).
+
+## PS-02 — refus puis modification jamais reproposée
+- Décision : un refus vaut pour la VERSION refusée (Wortlaut 558 ③ « ajoutées ou modifiées »). kv.antwort et la vue
+  optimiste écrivent v + snap aussi pour « abgelehnt » / « pendeln » ; statusFuer rend « offen » (neueVersion, vorher,
+  vorherGrund) quand la Schicht a changé — l'HEURE comprise (l'ordre du 22.10 / 553 protège une CONFIRMATION, pas un refus).
+  Un refus ancien sans empreinte reste un refus (version inconnue : on ne re-sollicite pas). planSenden inchangé : son filtre
+  « abgelehnt » ne retire plus que le refus de la version actuelle. Pas de ligne App.jsx.
+- Banc src/__tests__/ps02/ps02-refus-neue-version.test.js : base EXIT=1 (4 rouges), après EXIT=0 (6/6). Le scénario de C
+  est repris avec un refus qui porte sa version (ce que le magasin écrit désormais) ; son ① d'origine (refus SANS snap)
+  reste rouge par décision (cas ④).
+- Non-régression : 123 fichiers (statusFuer, wochenStatus, repository, planSenden…) EXIT=0 (2635) ; 447 fichiers
+  « abgelehnt/pendeln » : 2 rouges dans sim5-t6s-refus-ist-kein-konflikt (state:lohnsaetze), DÉJÀ rouges sur la base.
