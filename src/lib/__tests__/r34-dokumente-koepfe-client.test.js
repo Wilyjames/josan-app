@@ -25,7 +25,10 @@ async function aufbauen() {
   W = {
     gets,
     st: {
-      kontoId() { return null; },
+      // h2-mineurs-reprise (06.11.2026) : un compte CONNECTÉ. Depuis H2-ter §13.8 · 2, un hôte qui connaît
+      // les comptes et répond null dit « personne de connu » : la saisie est garée `konto_unbekannt`
+      // (banc h2ter-file-comptes ②). Ce banc mesure un magasin d'équipe ordinaire, pas une session morte.
+      kontoId() { return "u-r34-koepfe"; },
       async get(k) { gets.push(k); const z = lager.get(k); return z ? { value: z.value, version: z.version, da: true } : null; },
       async set(k, v) { const z = lager.get(k); lager.set(k, { value: v, version: (z ? z.version : 0) + 1 }); return { version: lager.get(k).version }; },
       subscribe() { return () => {}; },
