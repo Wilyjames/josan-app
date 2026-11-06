@@ -50,3 +50,16 @@ select count(*) filter (where created_at > now() - interval '14 days') n14 from 
 Attendu si le constat tient : `z14 = 0`, `e14 = 0` et `n14 = 0`, alors que le plan a bien été envoyé (`state:wa` récent).
 
 **Piste.** Un veilleur sur le KV : `waechter_uhr_ticken` lit `state:wa` + `state:conf2` (ou le miroir `schicht_bestaetigungen`), et pour chaque `<tag>_<nom>` envoyé depuis plus de 24 h et encore offen, `glocke_senden` « bestaetigung_offen » vers l'Einsatzplanung (dédup par clé). Ou bien alimenter `zuweisungen` depuis `plan_woche_schreiben`.
+
+## Pistes lues, sans banc (à prouver ou écartées)
+
+- **Écartée.** « Rückmeldung erfassen → validieren » : la même personne saisit puis valide (`befehle.js:239-293`, même droit `bestaetigung`). Ce n'est pas un défaut : Wortlaut l. 102, « einsatzleiter et einsatzplanner c'est la mm personne ».
+- **Écartée.** Renommage d'un MA (`20261029110100_r33…`) : les clés conf/conf2/wa sont RECOPIÉES, l'ancienne reste. Pas de perte pour la porte paie.
+- **Connue, non couverte par le hotfix, sans banc ici.**
+  - `src/legacy/App.jsx:20635` : MaPlan filtre ses Schichten par NOM (`gleicherName`), pas par `maId`. Une cellule au bon `maId` mais à la graphie différente passe la projection serveur, puis disparaît à l'écran. Pas de Mitteilung (`maByName`), et la clé `wa` porte le nom de la cellule. Détail : `coord/uebergabe:audit-prod-0611/9-schicht-bestaetigen-code.md` §b.
+  - `planSenden.js:231` : `setWaState` n'est pas attendu. Un refus d'écriture de `state:wa` laisse la semaine verrouillée chez l'homme, alors que la Mitteilung et la cloche sont parties (même source, §a2.4).
+- **Garde « mois clos » côté client fail-open** sur une lecture ratée : `durchfuehrung/repository.js:167-168`, `:545-547` (« magasin illisible : on ne bloque pas »). Même motif que le `kaskadeLohnmonateGesperrt` déjà connu.
+
+## Reste à lire
+
+`einsatzsteuerung` (logic.js 5 400 l., PlanungsPanel, SchichtDetail, zusatz/saat), `koordination` (TeamleiterBereich, GfCockpit), `ketten`, `projekte`, le Wochenplan d'App.jsx (PlanEdit, Freigabe, Pendeln), les RPC P2 `schicht_bestaetigen`/`woche_bestaetigen` (non appelées en prod : `dualSchreiben()` faux).
