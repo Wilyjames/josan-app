@@ -648,7 +648,10 @@ export async function notfallMitarbeiterLesen() {
   for (const r of rows) {
     if (!r || !r.source_key || r.deleted_at || r.aktiv === false) continue;
     mitarbeiter.push({
-      id: String(r.source_key), uuid: r.id || null, name: r.name || "", tel: r.tel || "",
+      // Une clé reprise avec le préfixe « ma: » (même tolérance que
+      // `ma_von_source`) : sans ce retrait, l'adresse devenait « ma:ma:… »
+      // et la glocke n'atteignait personne.
+      id: String(r.source_key).replace(/^ma:/, ""), uuid: r.id || null, name: r.name || "", tel: r.tel || "",
       funktionen: Array.isArray(r.funktionen) ? r.funktionen : [],
     });
   }

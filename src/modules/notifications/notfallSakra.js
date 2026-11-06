@@ -180,10 +180,11 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
     const r = aufloesen({ week, tag: d, wer, sd: undefined, jetzt });
     if (!r || !r.braucheSd) return r;
     // Der Rückweg über den Namen : die Stammdaten, mit Frist. Scheitert die
-    // Lesung, bleibt der Name ohne Adresse — niemand wird geraten.
-    let sd = null;
-    try { sd = await mitFrist(t.sdLesen(), sdFrist, "Notfall-Stammdaten"); }
-    catch (e) { console.warn("[ma] Notfall-Sakra Stammdaten", e); }
+    // Lesung (oder die Frist), endet es im `catch` unten : der Name bleibt
+    // ohne Adresse, niemand wird geraten. (Kein innerer `try` : nur dieser
+    // Weg liest die Stammdaten, ein Sakra aus der Zelle ist dann schon
+    // zurückgegeben — Mutant M2 « Fiche vor der Zelle » hält das fest.)
+    const sd = await mitFrist(t.sdLesen(), sdFrist, "Notfall-Stammdaten");
     return aufloesen({ week, tag: d, wer, sd, jetzt });
   } catch (e) {
     console.warn("[ma] Notfall-Sakra", e);
