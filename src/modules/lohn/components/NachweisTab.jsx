@@ -5,7 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -77,7 +77,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // CHANTIER. Un férié travaillé est payé par ses heures + le FZ (① — déjà
       // le n°111) ; un férié chômé au chantier ne vaut RIEN (②) ; seul le côté
       // BÜRO en reçoit une, marquée `buero:true` (③, règle propre du n°143).
-      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd,
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
     });
   }, [ma, monat, quellen, sd, einsaetze]);
 

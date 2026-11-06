@@ -1198,6 +1198,11 @@ export function bueroOffeneEintraege(eintraege, monat) {
 export const BUERO_ABWESENHEIT_STUNDEN = "soll_tag";   // F1 = (b), Inhaber 16:10Z ; "8h" = (a)
 
 /** Die Stunden eines bezahlten Abwesenheitstags dieses Büro-MA. */
+/** 06.11.2026 · AUDIT L-M10 — les heures d'un jour d'absence sur le NACHWEIS d'une fiche Büro : les mêmes que
+ *  la paie Büro (`bueroKategorienJeMa` : Soll/Tag, F1 = b). Fiche chantier : `undefined` (8 h, comme avant). */
+export function bueroNachweisStundenProTag(ma, konfigMa) {
+  return ma && istBuero(ma) ? bueroStundenJeAbwesenheitstag(konfigMa) : undefined;
+}
 export function bueroStundenJeAbwesenheitstag(konfigMa, modus = BUERO_ABWESENHEIT_STUNDEN) {
   if (modus !== "soll_tag") return 8;
   const s = bueroSoll(konfigMa);

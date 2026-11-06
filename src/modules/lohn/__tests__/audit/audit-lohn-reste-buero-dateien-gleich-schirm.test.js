@@ -10,7 +10,8 @@
 //  genehmigt en octobre 2026. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroDatevZeilen, bueroCsvDatev } from "../../buero.js";
+import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroDatevZeilen, bueroCsvDatev, bueroNachweisStundenProTag } from "../../buero.js";
+import { readFileSync } from "node:fs";
 import { kategorienAusDaten, nachweisAufteilung, nachweisMonat } from "../../nachweis.js";
 import { bueroNachweisModell } from "../../bueroNachweisExcel.js";
 
@@ -41,11 +42,20 @@ describe("AUDIT reste ④ · Büro : fichiers = écran", () => {
     expect(bueroCsvDatev(schirm, SD, MONAT)).toMatch(/320,00/);
   });
   it("Nachweis Büro (Excel) : les heures d'Urlaub = celles payées (2 × 4 h)", () => {
-    const kats = kategorienAusDaten({ monat: MONAT, ma: INA, antraege: ANTRAEGE, schulungen: [], buero: EINTRAEGE, feiertage: [], einsaetze: [], sd: SD });
+    // 06.11.2026 · lot lohn-buero (B.lohn) — le banc rejoue NachweisTab.jsx:80, qui passe désormais `stundenProTag` (bueroNachweisStundenProTag).
+    const kats = kategorienAusDaten({ monat: MONAT, ma: INA, antraege: ANTRAEGE, schulungen: [], buero: EINTRAEGE, feiertage: [], einsaetze: [], sd: SD, stundenProTag: bueroNachweisStundenProTag(INA, KONFIG.i1) });
     const auf = nachweisAufteilung({ monat: MONAT, name: INA.name, kategorien: kats, einsaetze: [] });
     const n = nachweisMonat({ monat: MONAT, name: INA.name, sd: SD, einsaetze: [], kategorien: auf.bueroKategorien, sollStunden: 86.67 });
     const m = bueroNachweisModell(n);
     expect(m.zellen.I7, "case 999").toBe(8);
     expect(m.zellen.K5, "case Urlaub (J5/K5)").toBe(8);   // mesuré : 16 (8 h par jour, NachweisTab.jsx:72 sans stundenProTag)
+  });
+});
+
+describe("L-M10 · l'écran passe la règle au moteur", () => {
+  it("NachweisTab.jsx donne `stundenProTag` de la fiche Büro à kategorienAusDaten", () => {
+    const src = readFileSync(new URL("../../components/NachweisTab.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/stundenProTag: bueroNachweisStundenProTag\(ma, \(quellen\.bkonfig \|\| \{\}\)\[ma\.id\]\)/);
+    expect(bueroNachweisStundenProTag({ id: "x", einsatzbereich: "baustelle" }, KONFIG.i1), "chantier : 8 h comme avant").toBeUndefined();
   });
 });
