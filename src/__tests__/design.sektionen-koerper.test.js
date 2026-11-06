@@ -64,15 +64,23 @@ function ohneKommentare(src) {
   return out.join("");
 }
 
+/** La liste de classes `liste` porte-t-elle la classe `name` (jeton exact, pas un préfixe) ? */
+const aKlasse = (liste, name) => String(liste || "").split(/\s+/).includes(name);
+/** Le bloc porte-t-il un élément de classe `name`, quelles que soient les classes ajoutées ? */
+const traegt = (block, name) => [...block.matchAll(/className=(?:"([^"]*)"|\{"([^"]*)"\})/g)].some((k) => aKlasse(k[1] ?? k[2], name));
+
 /** Chaque `<section className="sec">` du fichier, avec son bloc complet —
  *  bornes trouvées en comptant les balises `<section>` imbriquées.
  *  Les commentaires sont neutralises d'abord (R25). */
 function sektionen(rohSrc) {
   const src = ohneKommentare(rohSrc);
   const out = [];
-  const re = /<section [^>]*className="sec"[^>]*>/g;
+  // 06.11.2026 (relecture de serene, GO 00:40) : la refonte AJOUTE des classes (`sec rf-…`).
+  // Le motif exact `className="sec"` ne voyait plus ces sections : on lit les classes une à une.
+  const re = /<section [^>]*className=(?:"([^"]*)"|\{"([^"]*)"\})[^>]*>/g;
   let m;
   while ((m = re.exec(src))) {
+    if (!aKlasse(m[1] ?? m[2], "sec")) continue;
     let i = m.index, tiefe = 0, start = false;
     while (i < src.length) {
       if (src.startsWith("<section", i)) { tiefe += 1; start = true; }
@@ -81,7 +89,7 @@ function sektionen(rohSrc) {
     }
     const block = src.slice(m.index, i);
     const t = block.match(/className="sec-t"[^>]*>([\s\S]{0,80}?)</);
-    out.push({ block, zeile: src.slice(0, m.index).split("\n").length,
+    out.push({ block, klassen: m[1] ?? m[2], zeile: src.slice(0, m.index).split("\n").length,
       titel: (t ? t[1] : "").replace(/\s+/g, " ").trim().slice(0, 46) });
   }
   return out;
@@ -99,10 +107,14 @@ describe("chaque section porte son corps", () => {
       const src = fs.readFileSync(f, "utf8");
       const rel = path.relative(SRC, f).replace(/\\/g, "/");
       for (const s of sektionen(src)) {
-        if (/className="sec-b"/.test(s.block)) continue;
+        if (traegt(s.block, "sec-b")) continue;
+        // Exception nommée : le Schwarzes Brett compact (`sec anschlaege an-kompakt`, SchwarzesBrett.jsx)
+        // est UNE ligne repliable, pas une section à corps : sa ligne porte son propre padding. Le motif
+        // exact d'avant ne le voyait pas (classes en plus) ; il est vu désormais, et exempté par son nom.
+        if (aKlasse(s.klassen, "an-kompakt")) continue;
         // une section qui ne contient QUE son en-tête est un bandeau, pas
         // une section à corps : il n'y a rien à faire respirer.
-        const nurKopf = s.block.replace(/<div className="sec-h"[\s\S]*?<\/div>\s*<\/section>/, "");
+        const nurKopf = s.block.replace(/<div className="(?:[^"]*\s)?sec-h(?:\s[^"]*)?"[\s\S]*?<\/div>\s*<\/section>/, "");
         if (!/<(div|table|section|ul|p|span|button)/.test(nurKopf)) continue;
         fehlend.push(`${rel}:${s.zeile} — ${s.titel || "(sans titre)"}`);
       }
