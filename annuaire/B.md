@@ -30,4 +30,4 @@ Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
 | B.h2 (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : h2-mineurs-reprise-t24 0b1af0b3a) | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
 
 PAUSE C (A 220754Z, jusqu'à 01:10Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
-| B.df | session_013TyqLGW5ZD8vXgtQ37KBrB | droits-fuites-t23 b4fca09ab rendu (complément jtq3 demandé) (lot de A, rebase ce17d6730 sur dcccbfb32 ; A 682b) | coord/droits-fuites-t23 | A.rel-droits | aucune |
+| B.df | session_013TyqLGW5ZD8vXgtQ37KBrB | droits-fuites-t23 91bd8d7e3 FINALE (0d8efe9cf ACCEPTÉ + manifeste 120520) (lot de A, rebase ce17d6730 sur dcccbfb32 ; A 682b) | coord/droits-fuites-t23 | A.rel-droits | aucune |
