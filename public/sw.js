@@ -130,12 +130,24 @@ async function kernVorladen() {
 // 06.11.2026 · FAUL-HORS-LIGNE (LAUF 4) — LES ÉCRANS DU MA, HORS LIGNE SANS VISITE PRÉALABLE.
 // Treize écrans du MA arrivent par `faul(() => import(…))` : sans ce vorrat, un écran jamais ouvert
 // en ligne ne s'ouvrait pas au sous-sol. `scripts/lib/ma-vorrat.mjs` remplace le marqueur par la liste
-// des chunks (fermeture d'imports + CSS) au build. Posée ici, dans le SW, pendant `install` :
+// des chunks (fermeture d'imports + CSS) au build. Posée ici, dans le SW, APRÈS l'activation (m-3 ci-dessous) :
 //  · jamais hors ligne (`onLine === false`) ni en données économisées (`saveData`) ;
 //  · `fetch` seulement — aucun `import()`, donc jamais de `vite:preloadError` ni de hartNeuLaden (B-1bis) ;
 //  · un échec est NOMMÉ en console et ne retire rien du cache ; un fichier déjà là n'est pas retéléchargé.
 const MA_VORRAT = [] /*__MA_VORRAT__*/;
-const VORRAT_FRIST_MS = 15000;
+const VORRAT_FRIST_MS = 15000;   // échéance d'UN fichier
+// m-2 (relecture T1) : un budget pour TOUT le vorrat. En « lie-fi » (onLine vrai, rien ne répond), 20 × 15 s
+// dépassaient la limite d'événement du navigateur (~5 min). Au-delà du budget on abandonne proprement :
+// les fichiers restants sont nommés, rien n'est retiré, le prochain passage reprend où l'on s'est arrêté.
+const VORRAT_BUDGET_MS = 60000;
+// m-3 (relecture T1) : le vorrat ne retarde plus `install` ni donc `skipWaiting` — une mise à jour reste
+// immédiate (décision du 06.09 et Wilfrid le 14.10 : « quand on fait un update pendant que quelqu'un
+// travaille, ça le déconnecte », voir `activate`). Il part au premier `fetch` de la page servi par ce worker (FetchEvent.waitUntil le garde en
+// vie), après VORRAT_VERZUG_MS : le démarrage de la page passe d'abord, et les fichiers qu'elle a déjà
+// mis au cache ne sont pas retéléchargés. Pas dans `activate` : tant qu'il n'est pas résolu, les `fetch`
+// de la page attendent. Un passage incomplet est repris au plus tôt VORRAT_PAUSE_MS plus tard.
+const VORRAT_VERZUG_MS = 8000;
+const VORRAT_PAUSE_MS = 60000;
 
 /** Décision pure — le vorrat peut-il partir ? */
 function vorratErlaubt(nav) {
@@ -145,17 +157,20 @@ function vorratErlaubt(nav) {
   return true;
 }
 
-async function maVorratLaden(liste = MA_VORRAT, nav = self.navigator) {
+async function maVorratLaden(liste = MA_VORRAT, nav = self.navigator, { budgetMs = VORRAT_BUDGET_MS, fristMs = VORRAT_FRIST_MS, uhr = Date.now } = {}) {
   if (!liste.length || !vorratErlaubt(nav)) return { geholt: 0, fehlt: [] };
   const fehlt = []; let geholt = 0;
+  const ende = uhr() + budgetMs;
   try {
     const c = await caches.open(CACHE);
     for (const u of liste) {
       if (!vorratErlaubt(nav)) { fehlt.push(u + " (offline)"); continue; }   // le réseau tombe en route : on s'arrête de demander
+      const rest = ende - uhr();
+      if (rest <= 0) { fehlt.push(u + " (Budget)"); continue; }   // m-2 : budget épuisé, on n'attend plus rien
       try {
         if (await c.match(u)) continue;
         const ab = typeof AbortController === "function" ? new AbortController() : null;
-        const t = ab ? setTimeout(() => ab.abort(), VORRAT_FRIST_MS) : null;
+        const t = ab ? setTimeout(() => ab.abort(), Math.min(fristMs, rest)) : null;
         let res;
         try { res = await fetch(u, ab ? { signal: ab.signal } : undefined); } finally { if (t) clearTimeout(t); }
         if (res && res.ok) { await c.put(u, await sauber(res)); geholt++; }
@@ -167,6 +182,19 @@ async function maVorratLaden(liste = MA_VORRAT, nav = self.navigator) {
   return { geholt, fehlt };
 }
 
+// m-3 : le déclencheur, appelé par le handler `fetch`. Un seul passage à la fois ; fini une fois complet.
+let vorratLauf = null; let vorratFertig = false; let vorratNaechster = 0;
+function vorratAnstossen(e, { nav = self.navigator, laden = maVorratLaden, verzugMs = VORRAT_VERZUG_MS, uhr = Date.now } = {}) {
+  if (vorratFertig || vorratLauf || !MA_VORRAT.length || uhr() < vorratNaechster || !vorratErlaubt(nav)) return null;
+  vorratLauf = new Promise((r) => setTimeout(r, verzugMs))
+    .then(() => laden(MA_VORRAT, nav))
+    .then((r) => { if (r && !r.fehlt.length) vorratFertig = true; else vorratNaechster = uhr() + VORRAT_PAUSE_MS; })
+    .catch(() => { vorratNaechster = uhr() + VORRAT_PAUSE_MS; })   // m-1 : un vorrat qui lève ne fait jamais tomber le worker
+    .finally(() => { vorratLauf = null; });
+  try { e.waitUntil(vorratLauf); } catch { /* événement déjà fini : le passage court quand même */ }
+  return vorratLauf;
+}
+
 // Décision du 06.09.2026 : une mise à jour ne demande plus de confirmation.
 // Le marqueur distingue une vraie mise à jour de la toute première
 // installation, afin de ne recharger automatiquement que les fenêtres qui
@@ -176,8 +204,7 @@ const UPDATE_MARKER = "/__josan-sw-update__";
 self.addEventListener("install", (e) => {
   const istUpdate = !!self.registration.active;
   e.waitUntil((async () => {
-    await kernVorladen();
-    await maVorratLaden();   // 06.11 FAUL-HORS-LIGNE : les écrans du MA, réseau présent seulement
+    await kernVorladen();   // 06.11 FAUL-HORS-LIGNE (m-3) : le vorrat du MA ne part plus ici, voir vorratAnstossen
     try {
       const c = await caches.open(UPDATE_CACHE);
       await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));
@@ -364,6 +391,7 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co. if (url.searchParams.has("frisch")) return;   // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du serveur, jamais une copie
+  try { vorratAnstossen(e); } catch { /* m-1 : jamais au prix de la requête */ }   // 06.11 FAUL-HORS-LIGNE (m-3) : les écrans du MA, après le démarrage, réseau présent seulement
   // AUDIT 08.08 — on mettait TOUTE réponse en cache, y compris le repli SPA.
   // Après un déploiement, un ancien fichier `…-D5j_lkT-.js` n'existe plus et
   // le serveur répond `index.html` (200, text/html). On enregistrait donc du

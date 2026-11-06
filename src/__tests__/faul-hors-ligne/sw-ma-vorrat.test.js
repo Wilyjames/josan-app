@@ -14,11 +14,13 @@ import { maVorratListe, maVorrat, MA_FAUL, MARKE } from "../../../scripts/lib/ma
 const SW = fs.readFileSync(path.resolve(process.cwd(), "public/sw.js"), "utf8");
 const stueck = (re, was) => { const m = SW.match(re); if (!m) throw new Error(was + " introuvable dans public/sw.js"); return m[0]; };
 
-function ladeVorrat({ fetchImpl, start = [] }) {
+function ladeVorrat({ fetchImpl, start = [], vorrat = [] }) {
   const code = [
     stueck(/async function sauber\([\s\S]*?\n\}/, "sauber"),
     stueck(/function vorratErlaubt\([\s\S]*?\n\}/, "vorratErlaubt"),
     stueck(/async function maVorratLaden\([\s\S]*?\n\}/, "maVorratLaden"),
+    stueck(/let vorratLauf = [^\n]*\n/, "vorratLauf"),
+    stueck(/function vorratAnstossen\([\s\S]*?\n\}/, "vorratAnstossen"),
   ].join("\n");
   const inhalt = new Map(start.map((u) => [u, "alt"]));
   const geloescht = [];
@@ -30,7 +32,8 @@ function ladeVorrat({ fetchImpl, start = [] }) {
   const caches = { open: async () => cache, delete: async (n) => { geloescht.push("cache:" + n); return true; }, keys: async () => [] };
   const fetch = vi.fn(fetchImpl);
   const konsole = { warn: vi.fn() };
-  const f = new Function("caches", "fetch", "console", "self", `const CACHE = "josan-cockpit-v2"; const MA_VORRAT = []; const VORRAT_FRIST_MS = 15000; ${code}; return { maVorratLaden, vorratErlaubt };`);
+  const konst = ["VORRAT_FRIST_MS", "VORRAT_BUDGET_MS", "VORRAT_VERZUG_MS", "VORRAT_PAUSE_MS"].map((n) => stueck(new RegExp("const " + n + " = \\d+;"), n)).join("\n");
+  const f = new Function("caches", "fetch", "console", "self", `const CACHE = "josan-cockpit-v2"; const MA_VORRAT = ${JSON.stringify(vorrat)}; ${konst} ${code}; return { maVorratLaden, vorratErlaubt, vorratAnstossen, VORRAT_BUDGET_MS };`);
   return { ...f(caches, fetch, konsole, { navigator: { onLine: true } }), fetch, inhalt, geloescht, konsole };
 }
 const ok = () => Promise.resolve({ ok: true, status: 200, redirected: false });
@@ -76,9 +79,51 @@ describe("maVorratLaden — public/sw.js", () => {
     await w.maVorratLaden(LISTE, { onLine: true });
     expect(w.fetch.mock.calls.map((c) => c[0])).toEqual(["/assets/B.js", "/assets/C.css"]);
   });
-  it("install appelle le vorrat, après la coquille ; le SW ne fait aucun import()", () => {
+  it("m-2 : un budget pour TOUT le vorrat — au-delà, les fichiers restants sont nommés, rien n'est retiré", async () => {
+    let t = 0;
+    const w = ladeVorrat({ fetchImpl: () => { t += 40000; return ok(); } });
+    expect(w.VORRAT_BUDGET_MS).toBeLessThanOrEqual(60000);
+    const r = await w.maVorratLaden(["/a.js", "/b.js", "/c.js", "/d.js"], { onLine: true }, { budgetMs: 60000, uhr: () => t });
+    expect(w.fetch).toHaveBeenCalledTimes(2);
+    expect(r.fehlt).toEqual(["/c.js (Budget)", "/d.js (Budget)"]);
+    expect(w.geloescht).toEqual([]);
+  });
+  it("m-2 : en lie-fi (rien ne répond), chaque fetch est coupé au plus tard à la fin du budget", async () => {
+    const haengt = (_u, o) => new Promise((_r, nein) => o.signal.addEventListener("abort", () => nein(new Error("abort"))));
+    const w = ladeVorrat({ fetchImpl: haengt });
+    const t0 = Date.now();
+    const r = await w.maVorratLaden(["/a.js", "/b.js"], { onLine: true }, { budgetMs: 80, fristMs: 60000 });
+    expect(Date.now() - t0).toBeLessThan(2000);
+    expect(r.fehlt.length).toBe(2);
+  });
+  it("m-1 / m-3 : vorratAnstossen — un vorrat qui lève ne rejette jamais, waitUntil le garde, un seul passage", async () => {
+    const w = ladeVorrat({ fetchImpl: ok, vorrat: ["/assets/A.js"] });
+    const e = { waitUntil: vi.fn() };
+    const p = w.vorratAnstossen(e, { nav: { onLine: true }, verzugMs: 0, laden: () => Promise.reject(new Error("kaputt")) });
+    expect(e.waitUntil).toHaveBeenCalledWith(p);
+    expect(w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0 })).toBeNull();   // déjà en cours
+    await expect(p).resolves.toBeUndefined();
+  });
+  it("m-3 : vorratAnstossen — rien hors ligne ni en saveData ; fini une fois complet ; pause après un échec", async () => {
+    const w = ladeVorrat({ fetchImpl: ok, vorrat: ["/assets/A.js"] });
+    const laden = vi.fn(async () => ({ geholt: 0, fehlt: ["/assets/A.js (Netz)"] }));
+    expect(w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: false }, verzugMs: 0, laden })).toBeNull();
+    expect(w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true, connection: { saveData: true } }, verzugMs: 0, laden })).toBeNull();
+    expect(laden).not.toHaveBeenCalled();
+    let t = 1000;
+    await w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0, laden, uhr: () => t });
+    expect(w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0, laden, uhr: () => t + 1000 })).toBeNull();   // pause
+    t += 120000;
+    await w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0, uhr: () => t });   // le vrai maVorratLaden : complet
+    expect(w.inhalt.has("/assets/A.js")).toBe(true);
+    expect(w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0, uhr: () => t + 999999 })).toBeNull();   // fini
+    expect(w.geloescht).toEqual([]);
+  });
+  it("m-3 : install ne porte plus le vorrat (skipWaiting n'attend pas) ; fetch le déclenche ; aucun import()", () => {
     const inst = stueck(/addEventListener\("install"[\s\S]*?\n\}\);/, "install");
-    expect(inst.indexOf("maVorratLaden()")).toBeGreaterThan(inst.indexOf("kernVorladen()"));
+    expect(inst).not.toMatch(/maVorratLaden\(|vorratAnstossen\(/);
+    const fe = stueck(/addEventListener\("fetch"[\s\S]*?\n\}\);/, "fetch");
+    expect(fe).toMatch(/try \{ vorratAnstossen\(e\); \} catch/);
     expect(SW.replace(/\/\/.*$/gm, "")).not.toMatch(/\bimport\(/);   // le code, pas les commentaires
     expect(SW).toContain("const MA_VORRAT = " + MARKE + ";");
   });
