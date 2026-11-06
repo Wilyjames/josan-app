@@ -18,13 +18,10 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { sSet } from "../../../lib/storage.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { abwesenheitTor, ABWESENHEIT_KEY, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
+import { abwesenheitTor, zeilenSchreiber, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
 import { abwesenheitUnentschieden } from "../logic.js";
-
-const schreiber = async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; };
 
 export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurLesen = false }) {
   const [weg, setWeg] = useState(false);
@@ -48,7 +45,7 @@ export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurL
       });
       const grund = z && z.ok ? String(z.text || "").trim() : "";
       if (!grund) return;
-      const r = await abwesenheitTor.zurueckziehen({ id: antrag.id, wer: name, grund, schreibe: schreiber });
+      const r = await abwesenheitTor.zurueckziehen({ id: antrag.id, wer: name, grund, schreibe: zeilenSchreiber(antrag.id) });
       if (r.ok) { setWeg(true); meld(tt("Antrag zurückgezogen")); return; }
       if (r.aus) meld(tt("Das Zurückziehen ist nicht freigeschaltet"), "err");
       else if (r.monatZu) meld(r.monatZu, "err");
@@ -56,7 +53,7 @@ export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurL
       else if (r.fremd) meld(tt("Dieser Antrag gehört nicht dir"), "err");
       else if (r.entschieden) meld(tt("Über diesen Antrag ist schon entschieden"), "err");
       else meld(tt("Zurückziehen fehlgeschlagen"), "err");
-    } catch (e) { meld((e && e.message) || tt("Zurückziehen fehlgeschlagen"), "err"); }
+    } catch (e) { meld(tt((e && e.message) || "Zurückziehen fehlgeschlagen"), "err"); }
   };
   return (
     <button type="button" className="btn-ghost sm" data-anker="ma-antrag-zurueckziehen" onClick={los}>

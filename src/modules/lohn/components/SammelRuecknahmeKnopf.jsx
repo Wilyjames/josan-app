@@ -66,11 +66,11 @@ export default function SammelRuecknahmeKnopf({ monat, zeilen = [], freigaben = 
         akteur: akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung"), drole, schreibRechte });
       if (r.aus) { meld(tt("Die Sammel-Rücknahme ist nicht freigeschaltet"), "err"); return; }
       const rest = r.uebersprungen.length
-        ? ` · ${r.uebersprungen.length} ${tt("nicht zurückgenommen")}: ${r.uebersprungen.map((z) => `${z.name || z.mitarbeiterId} — ${z.grund}`).join(" · ")}`
+        ? ` · ${r.uebersprungen.length} ${tt("nicht zurückgenommen")}: ${r.uebersprungen.map((z) => `${z.name || z.mitarbeiterId} — ${tt(z.grund)}`).join(" · ")}`
         : "";
       meld(`${r.zurueckgenommen.length} ${tt("Freigaben zurückgenommen")}${rest}`, r.uebersprungen.length ? "err" : undefined);
     } catch (e) {
-      meld((e && e.message) || tt("Rücknahme fehlgeschlagen"), "err");
+      meld(tt((e && e.message) || "Rücknahme fehlgeschlagen"), "err");
     } finally { setLaeuft(false); }
   };
   return (

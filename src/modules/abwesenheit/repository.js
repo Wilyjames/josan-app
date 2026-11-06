@@ -227,29 +227,51 @@ const kv = {
     const ok = await durchSchreiber(schreibe, liste);
     if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
       vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
-      ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
+      ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
       .catch((e) => console.warn("[abwesenheit] Verlauf", e));
     return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };
   },
 
 };
 
-/** Les mois (AAAA-MM) qu'une demande couvre, de `von` a `bis` — au plus 24. */
+/** (tour 3) L'ECRIVAIN de `zurueckziehen`, UNE LIGNE A LA FOIS. La porte lui passe
+ *  la liste qu'ELLE a lue ; ecrire cette liste entiere effacait toute ligne
+ *  arrivee entre sa lecture et l'ecriture (autre appareil, Disposition). On
+ *  relit l'etat frais et on ne remplace QUE la ligne reprise. Ligne disparue :
+ *  rien n'est ecrit (faux). Il vit ICI, dans le fichier de la porte : un ecrivain
+ *  de `state:antraege` hors de ce fichier serait un chemin sans porte. */
+export const zeilenSchreiber = (id) => async (liste) => {
+  const zeile = (Array.isArray(liste) ? liste : []).find((x) => x && x.id === id);
+  if (!zeile) return false;
+  const l = await frischeListe();
+  if (!l.some((x) => x && x.id === id)) return false;
+  await sSet(ABWESENHEIT_KEY, l.map((x) => (x && x.id === id ? zeile : x)));
+  return true;
+};
+
+/** Les mois (AAAA-MM) qu'une demande couvre, de `von` a `bis`.
+ *  Plus de MAX_MONATE mois : { zuLang: n } — on ne tronque JAMAIS (un mois clos
+ *  au-dela de la coupe passerait sans controle). */
+const MAX_MONATE = 24;
 function monateVon(a) {
   const v = String((a && a.von) || "").slice(0, 7);
   const b = String((a && (a.bis || a.von)) || "").slice(0, 7) || v;
   if (!/^\d{4}-\d{2}$/.test(v) || !/^\d{4}-\d{2}$/.test(b)) return [];
-  const raus = []; let [j, m] = v.split("-").map(Number);
-  while (raus.length < 24) {
-    const k = `${j}-${String(m).padStart(2, "0")}`; raus.push(k);
-    if (k >= b) break;
+  const [vj, vm] = v.split("-").map(Number); const [bj, bm] = b.split("-").map(Number);
+  const n = (bj - vj) * 12 + (bm - vm) + 1;
+  if (n > MAX_MONATE) return { zuLang: n };
+  const raus = []; let j = vj; let m = vm;
+  for (let i = 0; i < n; i += 1) {
+    raus.push(`${j}-${String(m).padStart(2, "0")}`);
     m += 1; if (m > 12) { m = 1; j += 1; }
   }
   return raus;
 }
 async function monatZuFuer(a) {
+  const monate = monateVon(a);
+  if (monate.zuLang) return `Der Zeitraum ${String(a.von).slice(0, 7)} umfasst ${monate.zuLang} Monate — mehr als ${MAX_MONATE} kann das Zurückziehen nicht auf geschlossene Monate prüfen. Nichts wurde geändert.`;
   const { monatZu } = await import("../lohn/repository.js");
-  for (const m of monateVon(a)) { const t = await monatZu(m); if (t) return t; }
+  for (const m of monate) { const t = await monatZu(m); if (t) return t; }
   return null;
 }
 

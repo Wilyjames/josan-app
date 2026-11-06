@@ -38,7 +38,7 @@
 //  aucun schalter hors du banc. Rien n'est ecrit en dehors de tmpdir.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync, mkdtempSync, cpSync, writeFileSync, rmSync } from "node:fs";
+import { readFileSync, readdirSync, mkdtempSync, cpSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
@@ -51,6 +51,34 @@ import { balayen, rueckwegErklaert, RUECKWEG_WORT, SRC } from "../../../../scrip
 const MODUL = join(SRC, "modules", "abwesenheit");
 const REPO = join(MODUL, "repository.js");
 const APP = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
+function quellenOhneBancs(dir = "") {
+  const raus = [];
+  for (const e of readdirSync(join(SRC, dir), { withFileTypes: true })) {
+    const rel = dir ? dir + "/" + e.name : e.name;
+    if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") raus.push(...quellenOhneBancs(rel)); }
+    else if (/\.(jsx?|mjs)$/.test(e.name) && !/\.test\./.test(e.name)) raus.push(rel);
+  }
+  return raus;
+}
+/** Les appels de `zurueckziehen` sur la porte des absences, alias et déstructuration compris. */
+function appelsDeZurueckziehen(src) {
+  const namen = new Set();
+  for (const m of src.matchAll(/\babwesenheitTor\s+as\s+([A-Za-z_$][\w$]*)/g)) namen.add(m[1]);
+  if (/\babwesenheitTor\b/.test(src)) namen.add("abwesenheitTor");
+  for (let neu = true; neu;) {
+    neu = false;
+    for (const m of src.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([A-Za-z_$][\w$]*)\s*[;,\n]/g))
+      if (namen.has(m[2]) && !namen.has(m[1])) { namen.add(m[1]); neu = true; }
+  }
+  const raus = [];
+  for (const n of namen) {
+    const re = new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\s*(?:\\.\\s*zurueckziehen|\\[\\s*[\"']zurueckziehen[\"']\\s*\\])\\s*\\(", "g");
+    for (const m of src.matchAll(re)) raus.push({ alias: n, at: m.index });
+    for (const m of src.matchAll(new RegExp("\\{[^}]*\\bzurueckziehen\\b[^}]*\\}\\s*=\\s*" + n.replace(/\$/g, "\\$") + "\\b", "g")))
+      raus.push({ alias: n, at: m.index, destrukturiert: true });
+  }
+  return raus;
+}
 
 /** Le verdict ⑪ de `erfassen`, balaye sur un dossier (le module, ou sa copie). */
 const rueckwegVon = (wurzel) => {
@@ -277,16 +305,30 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
     // borne AU MOINS AUSSI STRICTE — App.jsx n'APPELLE toujours pas la porte
     // (le mot n'y figure pas), l'appel n'existe que dans le composant du module,
     // et celui-ci ne se peint que derriere `schalterAn("abwesenheit:selbstrueckzug")`.
-    expect(APP.includes("abwesenheitTor.zurueckziehen"), "App.jsx n'appelle pas la porte").toBe(false);
+    // (d) Tour 3 : le juge regarde les VRAIS appelants de TOUT src/ (hors bancs), alias compris :
+    //     `import { abwesenheitTor as T }`, `const U = abwesenheitTor`, `T["zurueckziehen"](`,
+    //     `const { zurueckziehen } = T`. Une simple recherche de texte (l'ancienne) les manquait.
+    const appelants = quellenOhneBancs().flatMap((f) => appelsDeZurueckziehen(readFileSync(join(SRC, f), "utf8"))
+      .map((a) => ({ f, ...a })));
+    expect(appelants.map((a) => a.f), "un seul fichier appelle la porte : le composant du module")
+      .toEqual(["modules/abwesenheit/components/MaAntragZurueckziehen.jsx"]);
+    expect(appelants, "un seul appel").toHaveLength(1);
     const comp = readFileSync(join(SRC, "modules", "abwesenheit", "components", "MaAntragZurueckziehen.jsx"), "utf8")
       .split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
-    const calls = comp.match(/abwesenheitTor\.zurueckziehen\(/g) || [];
-    expect(calls, "un seul appel, dans le composant").toHaveLength(1);
     expect(comp.indexOf("schalterAn(SELBSTRUECKZUG_SCHALTER)"), "l'interrupteur est lu avant l'appel")
       .toBeGreaterThan(-1);
     expect(comp.indexOf("schalterAn(SELBSTRUECKZUG_SCHALTER)")).toBeLessThan(comp.indexOf("abwesenheitTor.zurueckziehen("));
     expect(comp).toMatch(/if \(!an \|\| nurLesen/);
     expect((comp.match(/schalter\s*:/g) || []), "l'ecran ne passe jamais `schalter:`").toHaveLength(0);
+  });
+
+  it("le juge des appelants voit les alias (sinon il serait aveugle)", () => {
+    const vu = (src) => appelsDeZurueckziehen(src).length;
+    expect(vu('import { abwesenheitTor as T } from "../x/repository.js"; T.zurueckziehen({});')).toBe(1);
+    expect(vu('import { abwesenheitTor } from "r"; const U = abwesenheitTor; U["zurueckziehen"]({});')).toBe(1);
+    expect(vu('import { abwesenheitTor } from "r"; const { zurueckziehen } = abwesenheitTor; zurueckziehen({});')).toBe(1);
+    expect(vu('import { abwesenheitTor } from "r"; abwesenheitTor.zurueckziehen({});')).toBe(1);
+    expect(vu('notificationsRepository.zurueckziehen("x"); const T = other; T.zurueckziehen(1);')).toBe(0);
   });
 
 });
