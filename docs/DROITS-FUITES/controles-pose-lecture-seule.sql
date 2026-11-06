@@ -1,0 +1,95 @@
+-- =============================================================================
+-- DROITS-FUITES · KIT DE POSE (06.11.2026) — CONTRÔLES APRÈS POSE, LECTURE SEULE, COMPTES SEULEMENT.
+-- À jouer par le coordinateur : staging d'abord, puis prod (rôle lecture). N'écrit rien.
+-- Ne rend que des booléens et des nombres : aucune clé de personne, aucun nom, aucune valeur.
+-- Chaque ligne rend (controle, attendu, obtenu) ; un écart = arrêt de la pose (voir kit-de-pose.md §4).
+-- Les contrôles 7 et 8 appellent des fonctions de 120500 : ne les jouer qu'APRÈS 120500.
+-- =============================================================================
+
+-- 1. Registre : les 6 versions du lot sont posées (attendu 6), 120100 avant 120500 par construction.
+select '1 registre droits-fuites' as controle, 6 as attendu, count(*)::int as obtenu
+  from supabase_migrations.schema_migrations
+ where version in ('20261106120000','20261106120100','20261106120200','20261106120300','20261106120400','20261106120500');
+
+-- 2. Fonctions et vues présentes (attendu : toutes vraies) ; l'ancienne fenêtre sans argument a disparu.
+select '2 objet ' || n as controle, true as attendu, (to_regprocedure(n) is not null) as obtenu
+  from unnest(array[
+    'public.app_state_ma_ist_sicht(text,jsonb,text,text)',
+    'public.app_state_eigene_ids()',
+    'public.glocke_zurueckziehen(text[])',
+    'public.dokumente_vor_ganzer_geste(text,bigint)',
+    'public.med_detail_erlaubt()',
+    'public.team_kollege(uuid)',
+    'public.planbar_medizinisch(jsonb)',
+    'public.planbar_medizinisch_fenster(date)',
+    'public.med_maske()',
+    'public.med_stueck_verdeckt(text,text,text,text,boolean)',
+    'public.audit_med_verdeckt(jsonb)',
+    'public.glocke_ist_stueck(text,text)',
+    'public.glocke_med_verdeckt(text,text)',
+    'public.verlauf_med_verdeckt(text,text,jsonb,text)',
+    'public.notifv2_ohne_stueck()']) n
+union all
+select '2 ancienne planbar_medizinisch_fenster() absente', true, to_regprocedure('public.planbar_medizinisch_fenster()') is null
+union all
+select '2 vue ' || v, true, to_regclass(v) is not null from unnest(array['public.ma_dokumente_meta','public.team_kontakte']) v;
+
+-- 3. Trigger notifv2 (attendu 1).
+select '3 trigger trg_13_notifv2_ohne_stueck' as controle, 1 as attendu, count(*)::int as obtenu
+  from pg_trigger where tgname = 'trg_13_notifv2_ohne_stueck' and not tgisinternal;
+
+-- 4. Policy event_log_select : sur le parent ET chaque partition, avec le masque à 4 arguments (attendu : égaux).
+select '4 event_log_select masquées / toutes' as controle,
+       count(*)::int as attendu,
+       count(*) filter (where qual like '%verlauf_med_verdeckt(aktion, ref_text, payload, tabelle)%')::int as obtenu
+  from pg_policies
+ where schemaname = 'public' and policyname = 'event_log_select'
+   and (tablename = 'event_log' or tablename like 'event_log\_%');
+
+-- 5. Cloches : glocke_meldungen et glocke_zurueckziehen portent le masque des pièces (⑩, ⑨),
+--    et glocke_meldungen porte ENCORE le m6 d'anrufen (140200) — vrai seulement après 140300.
+select '5 glocke_meldungen masque des pièces' as controle, true as attendu,
+       position('glocke_ist_stueck' in pg_get_functiondef('public.glocke_meldungen(text[])'::regprocedure)) > 0 as obtenu
+union all
+select '5 glocke_zurueckziehen masque des pièces', true,
+       position('glocke_ist_stueck' in pg_get_functiondef('public.glocke_zurueckziehen(text[])'::regprocedure)) > 0
+union all
+select '5 glocke_meldungen m6 anrufen (après 140300)', true,
+       position('anrufen_ma' in pg_get_functiondef('public.glocke_meldungen(text[])'::regprocedure)) > 0;
+
+-- 6. Configuration : les 7 clés B1 ont leur part « ma » ; state:verwaltung : ligne entière au seul droit médical, part « dispo ».
+select '6 eigen_spec part ma (7 clés)' as controle, 7 as attendu, count(*)::int as obtenu
+  from public.app_state_eigen_spec
+ where grundschluessel in ('state:ist','state:conf','state:conf2','state:verf','state:wa','state:qualis','state:durchfuehrung')
+   and spec ? 'ma'
+union all
+select '6 verwaltung part dispo', 1, count(*)::int
+  from public.app_state_eigen_spec where grundschluessel = 'state:verwaltung' and spec ? 'dispo'
+union all
+select '6 lesematrix verwaltung = droit médical', 1, count(*)::int
+  from public.app_state_lesematrix where grundschluessel = 'state:verwaltung' and permission = 'dokumente.medizinisch.select';
+
+-- 7. notifv2 : aucune cloche d'une pièce dans la valeur (attendu 0 ; mesuré en prod avant pose : 0).
+--    Les demandes « dokument-angefordert » d'un type connu non médical restent permises par le trigger :
+--    elles sont comptées à part (information, pas d'attendu).
+with n as (
+  select x.e
+    from public.app_state a,
+         lateral jsonb_array_elements(case when jsonb_typeof(a.value::jsonb) = 'array' then a.value::jsonb else '[]'::jsonb end) x(e)
+   where (a.key = 'state:notifv2' or a.key like '%:state:notifv2')
+     and position('dok' in a.value) > 0
+     and jsonb_typeof(x.e) = 'object'
+     and public.glocke_ist_stueck(x.e ->> 'typ', x.e ->> 'id')
+)
+select '7 notifv2 cloches d''une pièce (hors demandes)' as controle, 0 as attendu,
+       count(*) filter (where coalesce(e ->> 'id', '') not like 'dokument-angefordert:%')::int as obtenu from n
+union all
+select '7 notifv2 demandes dokument-angefordert (info)', null, count(*) filter (where e ->> 'id' like 'dokument-angefordert:%')::int from n;
+
+-- 8. MA actives sans maId : elles ne voient plus rien de leurs lignes (fail-closed). Attendu après reliage : 0
+--    (mesuré avant pose : 1, à relier par le coordinateur).
+--    Même critère que app_state_eigene_ids (120000) : ni mitarbeiter_uuid, ni mitarbeiter_id non vide.
+select '8 MA actives sans maId' as controle, 0 as attendu, count(*)::int as obtenu
+  from public.profiles p
+ where coalesce(p.aktiv, true) and p.role::text = 'mitarbeiter'
+   and p.mitarbeiter_uuid is null and nullif(btrim(coalesce(p.mitarbeiter_id, '')), '') is null;
