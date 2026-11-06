@@ -37,6 +37,13 @@
 //    -5 px, hors du bouton, et sortaient vers le haut. Au téléphone, elles
 //    se posent DANS le coin du bouton, en 16 px.
 //
+//  TOUR DES ÉCRANS (14 rôles + portail MA, 360/390/412, clair/sombre) :
+//  ⑦ UNTERKUNFT › BEDÜRFNISSE : les cases « .chk » portent au doigt une
+//    marge de -6 px (styles.js l.520, zone tactile de 44 px sans bouger le
+//    dessin). Dans cette rangée qui va à la ligne, les zones de deux lignes
+//    se chevauchaient de 4 px : un doigt entre deux cases cochait la voisine.
+//    Ici la rangée garde ses 44 px par case, sans marge négative.
+//
 //  Fichier séparé, chargé en DERNIER par qualitaet.js : styles.js (21440),
 //  App.jsx (22520) et roles.js (1901) ne bougent pas d'une ligne. Jetons
 //  seuls, aucune couleur en dur, aucun !important.
@@ -51,6 +58,8 @@ export const MOBIL_FEIN_CSS = `
  .mz-zeile-kopf{gap:var(--sp-1) 6px}
  .mz-zeile-kopf>.mz-name{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
  .mz-schlange>.mz-hinweis{margin-top:var(--sp-3)}
+ .uke-beduerfnisse{row-gap:var(--sp-1)}
+ .uke-beduerfnisse>.chk{margin-block:0}
 }
 @media screen and (max-width:430px){
  .shell .main>.mainbar>.wp .jw .jw-wert{font-size:var(--fs-xl);letter-spacing:-.01em}
