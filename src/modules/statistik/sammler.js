@@ -32,6 +32,7 @@
 import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
+import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
@@ -285,6 +286,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
   // Un Tankbeleg attribué à un Kasten désigne le chantier de façon définitive :
   // c'est le lien le plus fort dont on dispose.
   const baustelleVonAnfrage = new Map();
+  const zieleVonAnfrage = new Map();   // ST-01 : anfrageId → les Baustellen (≥ 2) d'un Beleg multi-cible
   for (const [belegId, z] of Object.entries(tankbelegZuordnung || {})) {
     // Wortlaut (34) : une attribution PROPOSÉE par la machine ne rattache
     // aucun euro à un chantier tant qu'un humain ne l'a pas libérée.
@@ -295,6 +297,8 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
     if (!tx || !tx.anfrageId) continue;
     const name = clean(ziele[0].baustelle);
     if (name) baustelleVonAnfrage.set(tx.anfrageId, name);
+    const namen = zielNamen(ziele);
+    if (namen.length > 1) zieleVonAnfrage.set(tx.anfrageId, namen);
   }
 
   for (const a of anfragen) {
@@ -351,7 +355,10 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }
-  return [...out, ...postfachPositionen(fuelreq, tankbelegZuordnung), ...rueckzahlungsPositionen(fuelreq, out)];   // 27.10.2026 : l'avance remboursée quitte le chantier (décision 34, le net) ; les Postfach-Belege libérés comptent (Inhaber 27.10, 2)
+  // ST-01 (LAUF 4) : la Rückzahlung se calcule sur l'Anfrage ENTIÈRE (plafond, net), puis chaque
+  // position d'une Anfrage multi-cible se partage entre ses Baustellen.
+  const teilen = (p) => (p && zieleVonAnfrage.has(p.quelleId) ? aufZieleTeilen(p, zieleVonAnfrage.get(p.quelleId)) : [p]);
+  return [...[...out, ...rueckzahlungsPositionen(fuelreq, out)].flatMap(teilen), ...postfachPositionen(fuelreq, tankbelegZuordnung)];   // 27.10.2026 : l'avance remboursée quitte le chantier (décision 34, le net) ; les Postfach-Belege libérés comptent (Inhaber 27.10, 2)
 }
 
 /** Les chantiers pour lesquels on connaît le carburant RÉEL. Pour eux,
@@ -882,7 +889,8 @@ function postfachPositionen(fuelreq = {}, tankbelegZuordnung = {}) {
     const ziele = zuordnungZieleFreigegeben((tankbelegZuordnung || {})[b.id]);
     const baustelle = ziele.length ? clean(ziele[0].baustelle) : "";
     if (!baustelle || !(zahl(b.belegBetrag) > 0)) continue;
-    out.push({
+    const namen = zielNamen(ziele);
+    out.push(...aufZieleTeilen({
       id: "kraftstoff:postfach:" + b.id,
       kategorie: "kraftstoff",
       bezeichnung: `Kraftstoff Postfach-Tankbeleg — ${baustelle}`,
@@ -893,7 +901,38 @@ function postfachPositionen(fuelreq = {}, tankbelegZuordnung = {}) {
       baustelle, anr: null,
       quelle: "kraftstoff_postfach", quelleId: b.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
-    });
+    }, namen));
   }
   return out;
+}
+
+// ------------------------------------------------------------
+//  ST-01 (LAUF 4, audit Statistik) — UN TANKBELEG POUR PLUSIEURS CHANTIERS.
+//  La Zuordnung multi-cible (`ziele[]`, dépôt du Mitarbeiter ou
+//  tankbelegMehrfachZuordnen) mettait 100 % sur `ziele[0]` et 0 sur les autres,
+//  qui gardaient en plus leur estimation. Le montant se partage désormais à
+//  PARTS ÉGALES entre les Baustellen distinctes (la Zuordnung ne porte aucun
+//  poids ; hypothèse la plus sûre, notée au RENDU), au centime par les plus
+//  grands restes. La première part garde l'id d'origine (les décisions déjà
+//  posées la retrouvent) ; les suivantes portent `#ziel:<n>`. Chaque part
+//  nomme son chantier → baustellenMitEchtemKraftstoff les marque toutes.
+// ------------------------------------------------------------
+function zielNamen(ziele = []) {
+  const namen = [];
+  for (const z of ziele || []) { const n = clean(z && z.baustelle); if (n && !namen.includes(n)) namen.push(n); }
+  return namen;
+}
+function aufZieleTeilen(p, namen = []) {
+  if (!p || namen.length < 2) return p ? [p] : [];
+  const n = namen.length;
+  const teile = groessteResteCt(namen.map(() => (+p.betrag || 0) / n));
+  const alt = clean(p.baustelle);
+  return namen.map((name, i) => ({
+    ...p,
+    id: i === 0 ? p.id : `${p.id}#ziel:${i}`,
+    bezeichnung: `${alt ? String(p.bezeichnung || "").split(" — " + alt).join(" — " + name) : p.bezeichnung || ""} · Anteil ${i + 1}/${n}`,
+    betrag: teile[i] / 100,
+    baustelle: name, zuordnung: "automatisch",
+    anteilVonZielen: n,
+  }));
 }
