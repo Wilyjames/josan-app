@@ -96,6 +96,39 @@ Propositions, AUCUNE codée avant ton accord, par effet attendu :
 - **P5 (geste)** : Wilfrid demande aux Dispo d'activer le push sur leur téléphone. Q4 suit le résultat jour par jour.
 - Ma recommandation : P1 (déjà décidé) puis P3 et P4 ; P2 aussi : un refus du navigateur ne se mesure pas côté serveur.
 
+## 4 quater. Relancer l'invite chez les Dispo : proposition chiffrée (rien codé avant accord)
+Constat (§4 bis) :
+- Lage : l'invite se tait 14 jours aujourd'hui, 1 jour après la fusion du train 22.
+- Team : dispoteam-modern ajoute une invite qui se tait 7 jours, sur sa propre clé.
+- Si l'on n'y touche pas, un Dispo pourra voir une invite à chaque connexion (Lage), PLUS celle de Team : c'est trop.
+
+**Où** (3 endroits, jamais deux le même jour) :
+1. Lage, à l'arrivée : l'invite principale.
+2. Fenêtre Team : seulement si la Lage ne l'a pas montrée aujourd'hui (une clé commune « montrée le jour J »).
+3. Sur PC : la même invite avec « Aufs Handy holen » (QR, P3), car le but est le téléphone.
+
+**Fréquence** (dégressive, compteur de « Später » sur l'appareil) :
+
+| « Später » d'affilée | Prochaine invite |
+|---|---|
+| 0 à 2 | le lendemain (jour de Berlin) |
+| 3 à 5 | 7 jours après |
+| 6 et plus | 30 jours après |
+
+- Plafond : **1 invite par jour, tous endroits confondus**. Au pire, 3 la première semaine puis 1 par semaine, ensuite 1 par mois. Au plus 7 sur les 30 premiers jours, et ensuite au plus une par mois.
+- Le compteur repart à 0 si la personne active puis perd son abonnement (changement d'appareil).
+- Jamais : quand l'appareil est abonné ; en lecture seule (viewAs) ; pour les comptes test.
+- Refus du navigateur : une seule ligne explicative (P2), 1 fois tous les 14 jours, sans bouton qui insiste.
+
+**Ce qui monte le nombre d'abonnés** (objectifs à vérifier par Q4, pas des prévisions) :
+- J+7 : au moins 10 sur 29 ; J+28 : au moins 20 sur 29, avec le geste P5 de Wilfrid.
+- Q1 dira combien des 29 se connectent vraiment ; l'objectif se rapporte à ceux-là.
+
+**Coût** :
+- `PushEinladung.jsx` seul, APRÈS la fusion du train 22, sur la base de `PushEinladung.fusion.jsx.txt`. Une seule fonction `einladungRuht` devient dégressive, plus une clé commune « montrée le jour J ».
+- Aucun App.jsx, aucune migration. P4 (compteur admin et cloche hebdo) resterait sur 150350.
+- Bancs : le plafond d'1 par jour entre Lage et Team ; la suite 1 j / 7 j / 30 j ; la remise à 0 ; jamais si abonné. Plus des mutants.
+
 ## 5. Secrets (NOMS seulement, déjà existants, rien à générer)
 - Fonction `push-dispatch` : `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (posés par `push-schluessel-setzen.mjs`).
 - Build : `VITE_VAPID_PUBLIC_KEY` (la même clé publique).
