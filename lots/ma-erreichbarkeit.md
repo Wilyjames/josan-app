@@ -364,3 +364,19 @@ Ensuite : patron habituel (§10), puis RENDU avec sha, patch-id, rouges et mutan
 - [x] 1/6 MJ1' et m2 : `6ecefb8f6`. `zelleHatEmpfaenger(e, stammdaten, eins)` = `!!ficheFuer(stammdaten, e.name, eins)`. La grille juge sur les Einsätze canonisés. Banc `tour8-mj1b-m1-m2.test.jsx` : 10 ✗ sur cb83d208b, puis vert ; fuzz 0 renvoi et 0 faux « ohneAkte » ; mutant « maId suffit » tué. Banc du tour 6 (ma-2 sans fiche) aligné sur MJ1', raison écrite.
 - [x] 2/6 m1 : `ba638f50a`. Clé `ohne:<wKey>` = « b<bi>:t<d>:p<pi>,… » (cellules sans destinataire au moment de l'écriture), lue par la Lage, la grille, `waPersonGesendet` et le SQL de D4 (150200 sur place, CTE `offen`). Une cellule déjà reçue et inchangée ne bloque plus. `namenVon` rend l'union (renvoi sans fin trouvé par le fuzz). App.jsx 13024 → `waEintraege(week,eins,cur,data.stammdaten,t,waState)`, import 74. Mutants m1 7/7 tués. **Résidu déclaré** : `schichtFreigegeben` (par nom) ne lit pas la liste ; il s'aligne au prochain envoi.
 - [x] 3/6 m3 : `4bc57ac1f`. Fonction `bestaetigung_trim` (blancs ECMAScript), appliquée à von, bis, mitarbeiterId et à la maId de la cellule ; `collate "C"` sur iso/von/bis. Cas d'équivalence ajoutés : « \tm7 », NBSP avant von, U+FEFF/LF autour de bis, date non ISO. 3 mutants btrim tués. **Limite** : sous pglite, la collation par défaut est déjà C, donc un mutant « sans collate » n'est pas tuable ici ; c'est une garde pour la prod.
+- [x] 4/6 m4 : `e40886384`. Bancs N9 (`abwesenheitsLeser`), N10 (`abgelehntLeser`, dont la lecture injectée passe désormais aussi par `sitzungsLesung`) et S9 (NBSP dans le nom de CELLULE, pglite) ; les 3 mutants sont tués.
+- [~] 5/6 m5 : **WIP `e1ce6a5f8` (BASCULE ICI)**. Le banc de coût est sorti dans `lot-d4-kosten-pglite.test.js`, à jouer SEUL avec `--no-file-parallelism` ; borne de 300 ms inchangée.
+  - Le trim de m3 coûtait jusqu'à 260 ms. Optimisé : `bestaetigung_trim` et `bestaetigung_name_norm` utilisent une regexp à motif LITTÉRAL (échappements `\uXXXX` de la regexp Postgres), sans construction par `chr()` à chaque ligne. Mesures : 212, 220 et 200 ms.
+  - **À FAIRE EN PREMIER** : le dernier changement (caractères bruts remplacés par des échappements `\u`) n'a PAS été rejoué. Lancer `npx vitest run src/__tests__/ma-erreichbarkeit/lot-d4-abwesenheit-letzte-pglite.test.js` (attendu 35/35, avec les cas « \tm7 », NBSP, U+FEFF, U+202F), puis le banc de coût isolé ×3 (attendu < 300 ms).
+  - Si les échappements `\u` ne marchent pas dans la classe de caractères, revenir aux caractères littéraux, qui ont été mesurés verts.
+  - Tentative abandonnée : un helper `bestaetigung_ist_blank` avec chemin rapide, plus lent (330-445 ms) parce que les fonctions SQL avec `set search_path` ne sont pas inlinées.
+- [ ] 6/6 m6 : rien à faire (`curKey`, App.jsx:12873, est préexistant et ne se touche pas). À dire dans le RENDU.
+- **Reste après le point 5** :
+  1. suite `ma-erreichbarkeit/` complète ;
+  2. bancs voisins (§4) ;
+  3. ERZEUGEN 40/40, kontrollen jusqu'au point fixe, chaîne, les deux portes, build ;
+  4. `git checkout -- docs/ src/diagnose/gate-sweep.json` ;
+  5. ESLint sur les fichiers touchés ;
+  6. ligne d'état dans TABLEAU ;
+  7. RENDU tour 8 (sha, patch-id, rouges sur cb83d208b : tour8 10 ✗ et plus ; mutants : MJ1' 1, m1 7, m3 3, m4 3 ; codes).
+- Lignes App.jsx touchées au tour 8 : 74 (import `waEintraege` au lieu de `waSchluesselZuSchreiben`) et 13024 (`waEintraege(week,eins,cur,data.stammdaten,t,waState)`).
