@@ -180,7 +180,7 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
   ${ZB} .zentrale-glied,${MB} .mod-bereich{flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;scroll-snap-align:start;white-space:nowrap}
   ${MB} .mod-bereich{flex:0 1 auto;max-width:100%}
   ${ZB} .zentrale-glied-t,${MB} .mod-bereich .ln-card-t{white-space:nowrap;font-size:12.5px}
-  ${MB} .mod-bereich .ln-card-t{white-space:normal;overflow-wrap:anywhere;text-align:left}
+  ${MB} .mod-bereich .ln-card-t{white-space:normal;overflow-wrap:break-word;text-align:left}
   ${ZK}{min-height:50px;padding-top:8px;padding-bottom:8px}
   ${ZK} .zentrale-glieder{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   ${ZK}>.zentrale-kopf{padding-right:8px}
