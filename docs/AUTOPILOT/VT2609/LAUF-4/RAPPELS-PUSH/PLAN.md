@@ -141,3 +141,38 @@ Constat (§4 bis) :
 - Avis plus vieux de 6 h (à partir de `sichtbar_ab`) jamais poussés : voulu.
 - Ordre de pose : 140000 AVANT le client dispoteam ; sinon la cloche échoue.
 - Le vrai levier reste humain : faire activer le push (rappel déjà dans §10 « faire activer le push par les 12 comptes Dispo »).
+
+## 7. P3 et P4 LIVRÉS (ordre de Wilfrid dans cette fenêtre, 06.11 : « ok fait p3 et p4 »)
+**P4, côté serveur** : migration `20261106150350_rappels_push_abdeckung.sql`, NON posée.
+- `push_abdeckung()` :
+  - chacun lit SES appareils : le nombre, et s'il y a un téléphone ;
+  - seuls administrator et geschaeftsfuehrung (`config.write`) lisent les chiffres de tous : comptes, abonnés, téléphones, actifs sur 30 j, par rôle. Rien que des chiffres, sans les comptes test ;
+  - `verwaltung.write` a été écarté : un Einsatzleiter l'a.
+- `push_abo_erinnern(p_jetzt)`, lancé chaque jour par pg_cron `push-abo-erinnerung` (`37 7 * * *` UTC = 08:37 à Berlin en hiver) :
+  - le LUNDI, une cloche « Benachrichtigungen fehlen auf deinem Handy » à chaque compte actif (Dispo ou MA) sans appareil, connecté depuis 30 jours, hors comptes test ;
+  - JAMAIS poussée : marquée `nur_glocke` tout de suite, l'horloge ne la prend pas, et elle ne compte pas « ohne_abo » ;
+  - un clic ouvre le Konto (Dispo) ou l'onglet profil (MA), à l'ancre des notifications ;
+  - chaque jour, elle est retirée (pas supprimée) dès qu'un appareil arrive, et celles des semaines passées aussi ;
+  - interrupteur sans DDL : `app_config.read_from["push:abo_erinnerung"] = "aus"` ;
+  - le retour en arrière est écrit dans l'en-tête de la migration.
+- Banc `push-abdeckung-pglite` 14/14 ; rouge sans la migration ; 11 mutants tués.
+
+**P3 et P4, côté client** (aucune ligne d'App.jsx, ni de PushEinladung.jsx, ni de notifications/repository.js) :
+- `src/modules/notifications/pushAbdeckung.js` : la seule lecture serveur, la RPC `push_abdeckung`.
+- `src/modules/notifications/components/PushAufsHandy.jsx`, la carte QR « Benachrichtigungen aufs Handy holen » :
+  - seulement sur PC, quand le serveur dit « pas de téléphone » ;
+  - « Später » la tait 7 jours ;
+  - le QR ne porte que l'adresse de l'app (ni chemin, ni jeton).
+- `Lage.jsx` : la carte est montée juste après l'invite (+2 lignes ; l'épingle du 03.11 tient).
+- `PushOptIn.jsx` : la ligne « X von Y Konten mit Push (davon Z aufs Handy) », visible seulement par l'admin.
+- Banc `push-aufs-handy` 11/11 ; rouge sur la base ; 9 mutants tués.
+- Captures : `p3-mobil-390-{hell,dunkel}.png` et `p3-pc-1280-{hell,dunkel}.png`, prises depuis le HTML rendu côté serveur avec les vraies feuilles de style (`styles.js`). Le dépôt n'a pas de DOM de banc. La ligne de l'admin y est reproduite à la main avec le même balisage que `PushAbdeckungZeile` : elle ne vient pas d'un rendu du composant.
+
+**Limite connue** : sur un PC sans abonnement, la Lage peut montrer deux cartes le même jour, l'invite (« Benachrichtigungen aktivieren » pour le PC) et la carte QR. Pour l'éviter, il faudrait toucher `PushEinladung.jsx`, en conflit jusqu'au train 22. Le plafond « une invite par jour » du §4 quater viendra après.
+
+**Ordre de pose** : 150350 après 140000. 150350 est autonome : la règle des comptes test y est recopiée, elle ne dépend pas d'`ist_testkonto`. Le client reste muet si la migration manque : la RPC échoue, il ne montre ni carte ni chiffre.
+
+**Rouges déclarés (régression : 145 bancs qui lisent PushOptIn, Lage, les ancres ou les migrations)** :
+- `lauf4/leser-anker-poser` ⑬ : l'artefact fabriqué `ANKER-APP-A-POSER.md` compte les `data-anker` littéraux, et P3/P4 en ajoutent 3. Un lot n'a pas le droit de le refabriquer : il naît au train.
+- `flex-zeilen.sweep` : déjà rouge sur 0da52d588 (TeamleiterBereich.jsx:438/440), pas de moi.
+- `audit-schirm-rendu` ⑨ : vert. `notifications/PushAufsHandy` y est déclaré sur la ligne de NotifyAbweisung, avec sa raison.

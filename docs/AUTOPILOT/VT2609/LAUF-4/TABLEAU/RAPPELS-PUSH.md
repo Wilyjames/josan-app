@@ -8,3 +8,4 @@
   - analyse des abonnés (PLAN §4 bis) + `lecture-abonnes.sql`.
   - Les deux bancs sont ROUGES sur cette branche seule (voulu : ils attendent les lots) ; ils sont verts sur la fusion ma-erreichbarkeit + dispoteam-modern + anrufen-glocke.
   - Propositions P2 à P4 : aucune codée, en attente de l'accord du coordinateur.
+- 06.11 · Wilfrid, dans cette fenêtre : « ok fait p3 et p4 ». Livrés : migration 20261106150350 (non posée), carte QR sur PC (Lage), ligne de l'admin (PushOptIn), 2 bancs, captures. Détails dans PLAN §7.
