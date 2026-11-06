@@ -69,3 +69,12 @@ Migration : `20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql`.
   - CONDITION DE TRAIN : glocke-droits ne passe qu'AVEC droits-fuites ET glocke-zwei-masken
     d772bf88e.
   - Cadence : je n'ai plus de chaîne de rappels (ordre de A, 21:49Z). B joue le facteur.
+- 06.11 22:5xZ — rebasé par MERGE de la prod train 23 dcccbfb32 (sans force).
+  - Delta sur dcccbfb32 : les 9 fichiers du lot seulement ; patch-id 317422706271 sur cette base.
+  - Branche : les 29 fichiers pglite qui touchent glocke_senden et glocke_zurueckziehen →
+    296/305. Les 9 rouges sont tous rappels-push-integration, rouge connu de la prod : 9/9 rouges
+    sur dcccbfb32 SANS le lot.
+  - Garde : ce17d6730 + d772bf88e + delta du lot (droits-fuites ne fusionne pas proprement avec
+    le train 23 : conflits echtzeitKarte.js et lohn/repository.js, hors lot) → droits-fuites +
+    glocke-droits + anrufen 355/355.
+  - RENDU delta envoyé à A.rel-droits (C en pause).
