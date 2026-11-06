@@ -115,24 +115,28 @@ function teilHatInhalt(b, behalten) {
  *  personnes d'un Kasten repris le sont TOUTES, vides comprises, pour que
  *  leur rang ne bouge pas. Le matériel suit son jour (`mat.tag`) ; celui
  *  d'avant sans jour reste avec son Kasten, celui du classeur sans jour ou
- *  hors de `tage` n'entre pas et est compté (`materialVerworfen`).
+ *  hors de `tage` n'entre pas et est compté (`materialVerworfen`). Les sept
+ *  jours remplacés : chaque Kasten du classeur entre, tel quel.
  *  Rend `{ woche, herkunft: [{ quelle: "alt"|"neu", bi }], materialVerworfen }`.
  */
 export function wocheTeilweiseErsetzen(alt, neu, tage) {
   const T = tageLesen(tage);
   const ersetzt = (d) => T.has(d);
   const altTeil = (d) => d >= 0 && !ersetzt(d) || d === -1;
-  const neuTeil = (d) => d >= 0 && ersetzt(d);
+  //  Les sept jours remplacés : la semaine est le classeur tel quel (Kästen
+  //  vides et matériel sans jour compris), comme l'outil l'écrivait avant.
+  const ganz = T.size === 7;
+  const neuTeil = (d) => (d >= 0 ? ersetzt(d) : ganz);
   const blocks = [], herkunft = [];
   ((alt && alt.blocks) || []).forEach((b, bi) => {
-    if (!b || T.size === 7 || !teilHatInhalt(b, altTeil)) return;
+    if (!b || ganz || !teilHatInhalt(b, altTeil)) return;
     blocks.push(kastenTeil(b, altTeil)); herkunft.push({ quelle: "alt", bi });
   });
   let materialVerworfen = 0;
   ((neu && neu.blocks) || []).forEach((b, bi) => {
     if (!b) return;
-    materialVerworfen += (b.mat || []).filter((m) => { const d = tagVon(m); return t(m && m.name) && (d == null || !ersetzt(d)); }).length;
-    if (!teilHatInhalt(b, neuTeil)) return;
+    materialVerworfen += (b.mat || []).filter((m) => { const d = tagVon(m); return t(m && m.name) && (d == null ? !ganz : !ersetzt(d)); }).length;
+    if (!ganz && !teilHatInhalt(b, neuTeil)) return;
     blocks.push(kastenTeil(b, neuTeil)); herkunft.push({ quelle: "neu", bi });
   });
   const basis = alt && alt.tag ? alt : (neu || {});

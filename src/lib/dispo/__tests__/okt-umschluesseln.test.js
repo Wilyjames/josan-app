@@ -55,8 +55,11 @@ describe("① wocheTeilweiseErsetzen", () => {
     expect(r.herkunft).toEqual([{ quelle: "alt", bi: 0 }, { quelle: "neu", bi: 0 }]);
   });
   it("tous les jours : la semaine est le classeur", () => {
-    const t = wocheTeilweiseErsetzen(alt, neu, [0, 1, 2, 3, 4, 5, 6]);
-    expect(t.herkunft).toEqual([{ quelle: "neu", bi: 0 }]);
+    const leerKasten = { ...kasten("Leer", {}), mat: [{ tag: "", name: "Schild" }] };
+    const t = wocheTeilweiseErsetzen(alt, woche(...neu.blocks, leerKasten), [0, 1, 2, 3, 4, 5, 6]);
+    expect(t.herkunft).toEqual([{ quelle: "neu", bi: 0 }, { quelle: "neu", bi: 1 }]);
+    expect(t.woche.blocks[1].mat).toEqual([{ tag: "", name: "Schild" }]);
+    expect(t.materialVerworfen).toBe(0);
   });
 });
 

@@ -39,6 +39,21 @@
 //    node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=12.10 --klassor="<xlsx>"
 //    node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=12.10 --klassor="<xlsx>" --anwenden
 //    node scripts/dispo/woche-ersetzen.mjs --welt=prod --wiederherstellen=<ts> [--anwenden]
+//    … --tage=3,4,5,6   seuls ces jours (0 = lundi) viennent du classeur ; les
+//                       autres restent ceux de la base, Schicht pour Schicht.
+//
+//  OKT-UMSCHLÜSSELN (06.11.2026). Remplacer la semaine change le RANG des
+//  Kästen et des lignes ; les magasins qui désignent une Schicht par sa
+//  position (state:ist, state:anwesen, state:psaq, state:conf2, state:warueck,
+//  `tag|bi|d`…) suivaient alors la position, pas la personne : l'heure réelle
+//  d'un homme passait à un autre (incident du 06.11). Le recalage est décidé
+//  dans `src/lib/dispo/wocheUmschluesseln.js` et TOUJOURS joué : imprimé sans
+//  `--anwenden` ; avec `--anwenden`, la photo couvre chaque clé recalée, chaque
+//  écriture est un compare-and-swap, et le Verlauf le trace. Ce qui n'a pas
+//  de correspondance unique n'est ni deviné ni supprimé : il est gardé sous
+//  `backup:okt-umschluesseln:<tag>` et listé. Les magasins de VALEURS qui
+//  visent la semaine par position ne sont pas recalés : l'écriture est
+//  refusée tant que `--unbehandelt-gesehen` ne dit pas qu'on les a lus.
 //
 //  Codes de sortie : 0 plan imprimé ou écriture réussie ; 1 le monde a bougé
 //  ou une écriture a échoué ; 2 arguments, accès ou classeur en cause, rien
@@ -53,6 +68,7 @@ import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
 import { planTabellenSchreiben } from "./plan-tabellen.mjs";   // R3.4 : le KV seul ne se voit plus (read_from = tables, plus de rapprochement à la lecture)
@@ -90,10 +106,13 @@ async function wiederherstellen(welt, weltKurz, ts) {
   if (!p || !p.schluessel) { console.error(`REFUS : ${key} ne porte pas de table \`schluessel\`.`); process.exit(2); }
   if (!hatFlag("anwenden")) {
     console.log(`PLAN DE RETOUR depuis ${key} (rien n'est écrit, ajouter --anwenden) :`);
-    for (const [k, v] of Object.entries(p.schluessel)) console.log(`  · ${k} reviendrait au contenu de la version ${v.version}`);
+    for (const [k, v] of Object.entries(p.schluessel)) console.log(v && v.neuAngelegt ? `  · ${k} créée par l'écriture : gardée` : `  · ${k} reviendrait au contenu de la version ${v.version}`);
     process.exit(0);
   }
   for (const [k, v] of Object.entries(p.schluessel)) {
+    //  Une clé que l'écriture a CRÉÉE (la sauvegarde « beiseite ») n'a pas
+    //  d'avant : elle reste, c'est une sauvegarde, et on le dit.
+    if (v && v.neuAngelegt) { console.log(`  · ${k} créée par l'écriture : gardée telle quelle (sauvegarde)`); continue; }
     const jetzt = await lesen(welt, k);
     if (!jetzt) { console.error(`REFUS : ${k} n'existe plus.`); process.exit(1); }
     const wert = typeof v.value === "string" ? v.value : JSON.stringify(v.value);
@@ -117,6 +136,9 @@ async function main() {
 
   const montag = argOf("montag");
   if (!/^\d{2}\.\d{2}$/.test(montag)) { console.error("REFUS : --montag=JJ.MM (le lundi de la semaine, par ex. 12.10)."); process.exit(2); }
+  let tage;
+  try { tage = argOf("tage") ? [...tageLesen(argOf("tage"))].sort() : [0, 1, 2, 3, 4, 5, 6]; }
+  catch (e) { console.error(`REFUS : --tage=<liste de 0..6, lundi = 0> : ${e.message}`); process.exit(2); }
   const klassor = argOf("klassor");
   if (!klassor) { console.error("REFUS : --klassor=<chemin du classeur> est obligatoire."); process.exit(2); }
 
@@ -175,7 +197,15 @@ async function main() {
   neueFiches.push(...aufgeloest.neueFiches);
   const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches]);
   const sids = sidsUebernehmen(alt, neu);
-  const kompakt = packWeek(unpackWeek(packWeek(neu)));
+  //  OKT-UMSCHLÜSSELN : la semaine finale (jours partiels) et le recalage des
+  //  clés positionnelles, lus dans le MÊME monde, avec leur version.
+  const lesWerte = {}, lesVersion = {};
+  for (const k of umschluesselnZuLesen(tag)) {
+    const r = await lesen(welt, k);
+    if (r) { lesWerte[k] = jsonOderNull(r.value); lesVersion[k] = { value: r.value, version: r.version }; }
+  }
+  const recal = seitenUmschluesseln({ tag, alt, neu, werte: lesWerte, tage });
+  const kompakt = packWeek(unpackWeek(packWeek(recal.woche)));
   const vorher = wocheZaehlen(alt, true), nachher = wocheZaehlen(kompakt);
   const vergleich = schichtenVergleich(alt, unpackWeek(kompakt));
 
@@ -208,9 +238,20 @@ async function main() {
   console.log(`  Schichten qui ARRIVENT (${vergleich.neu.length}) :`);
   for (const k of vergleich.neu) console.log(`    + ${k}`);
   for (const a of ausKlassor.absenzen || []) console.log(`  ABSENCE lue (l'aperçu de l'écran la montre, il ne l'écrit pas dans le plan) : ${a.roh}`);
+  console.log(`\n  JOURS REMPLACÉS : ${tage.map((d) => ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"][d]).join(", ")}${tage.length < 7 ? " (les autres restent ceux de la base)" : ""}`);
+  console.log(`\n  RECALAGE DES CLÉS POSITIONNELLES (okt-umschluesseln) :`);
+  for (const f of recal.familien) {
+    console.log(`    ${f.key} : ${f.verschoben.length} déplacée(s), ${f.unveraendert} inchangée(s), ${f.beiseite.length} mise(s) de côté`);
+    for (const v of f.verschoben) console.log(`      → ${v.von}  ⇒  ${v.nach}`);
+    for (const b of f.beiseite) console.log(`      ! ${b.von} : ${b.grund}`);
+  }
+  if (recal.beiseiteNeu) console.log(`    mises de côté gardées sous ${recal.beiseiteKey} (${recal.beiseiteNeu.eintraege.length} entrée(s))`);
+  for (const u of recal.unbehandelt) console.log(`    ⚠ ${u.key} : ${u.eintraege} valeur(s) visent la semaine par position, NON recalées`);
+  const zuSchreiben = umschluesselnZuSchreiben(recal);
   console.log(`  sauvegarde fichier : ${sicherung}`);
 
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
+  if (recal.unbehandelt.length && !hatFlag("unbehandelt-gesehen")) { console.error("REFUS : des valeurs visent la semaine par position et ne sont pas recalées (⚠ ci-dessus). Les lire, puis ajouter --unbehandelt-gesehen. Rien n'est écrit."); process.exit(2); }
 
   //  ⑥ LA PHOTO dans la base, relue, puis le compare-and-swap.
   const nochmal = await lesen(welt, key);
@@ -219,13 +260,20 @@ async function main() {
     const sdNochmal = await lesen(welt, "app:stammdaten");
     if (!sdNochmal || Number(sdNochmal.version) !== Number(sdRoh.version)) { console.error(`REFUS : app:stammdaten a bougé pendant le plan (version ${sdRoh.version} → ${sdNochmal && sdNochmal.version}). Rien n'est écrit.`); process.exit(1); }
   }
+  for (const z of zuSchreiben) {
+    const n = await lesen(welt, z.key); const v = lesVersion[z.key];
+    if ((n ? n.version : null) !== (v ? v.version : null)) { console.error(`REFUS : ${z.key} a bougé pendant le plan (version ${v ? v.version : "absente"} → ${n ? n.version : "absente"}). Rien n'est écrit.`); process.exit(1); }
+  }
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG,
     grund: "Wortlaut 527 : la semaine remplacée par l'onglet du classeur de la Dispo", tags: [tag],
     schluessel: { [key]: { value: jetzt.value, version: jetzt.version },
-      ...(neueFiches.length ? { "app:stammdaten": { value: sdRoh.value, version: sdRoh.version } } : {}) } }));
+      ...(neueFiches.length ? { "app:stammdaten": { value: sdRoh.value, version: sdRoh.version } } : {}),
+      //  OKT-UMSCHLÜSSELN : chaque clé recalée est dans la photo ; la clé de
+      //  sauvegarde qui n'existait pas encore y est notée comme créée.
+      ...Object.fromEntries(zuSchreiben.map((z) => [z.key, lesVersion[z.key] ? { value: lesVersion[z.key].value, version: lesVersion[z.key].version } : { neuAngelegt: true }])) } }));
   const rp = jsonOderNull((await lesen(welt, photoKey) || {}).value);
-  if (!rp || !rp.schluessel || !rp.schluessel[key] || (neueFiches.length && !rp.schluessel["app:stammdaten"])) { console.error(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`); process.exit(1); }
+  if (!rp || !rp.schluessel || !rp.schluessel[key] || (neueFiches.length && !rp.schluessel["app:stammdaten"]) || zuSchreiben.some((z) => !rp.schluessel[z.key])) { console.error(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`); process.exit(1); }
   console.log(`\nPhoto ${photoKey} écrite ET relue.`);
   //  La fiche d'abord : une case qui nommerait une fiche absente serait le
   //  « Kein Mitarbeiter » que ce geste doit éviter. Seule la liste change,
@@ -239,6 +287,19 @@ async function main() {
   try { await schreiben(welt, key, JSON.stringify(kompakt), jetzt.version); console.log(`  · ${key} remplacée`); }
   catch (e) { console.error(`ÉCHEC : ${e && e.message ? e.message : e}`); process.exit(1); }
   await tabellenNachziehen(welt, tag, kompakt);
+  //  OKT-UMSCHLÜSSELN : la sauvegarde « beiseite » d'abord (rien ne quitte sa
+  //  clé avant d'être gardé ailleurs), puis chaque magasin, en compare-and-swap.
+  const recalGeschrieben = [];
+  for (const z of [...zuSchreiben].sort((a, b) => Number(!!b.beiseite) - Number(!!a.beiseite))) {
+    try {
+      if (lesVersion[z.key]) await schreiben(welt, z.key, JSON.stringify(z.neu), lesVersion[z.key].version);
+      else await anlegen(welt, z.key, JSON.stringify(z.neu));
+      recalGeschrieben.push(z.key); console.log(`  · ${z.key} recalée`);
+    } catch (e) {
+      console.error(`ÉCHEC sur ${z.key} : ${e && e.message ? e.message : e}\n  La semaine EST écrite ; recalées : ${recalGeschrieben.join(", ") || "aucune"}.\n  Retour : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
+      process.exit(1);
+    }
+  }
 
   try {
     const log = await lesen(welt, EVENTLOG_KEY);
@@ -252,6 +313,9 @@ async function main() {
       for (const f of neueFiches) log2 = eventlogAnhaengen(log2, { ...verlaufEintrag({ aktion: "mitarbeiter_angelegt", ref: f.id,
         vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Wilfrid du 09.10.2026" }), domaene: "stammdaten" }).neu;
       log2 = eventlogAnhaengen(log2, eintrag).neu;
+      if (recalGeschrieben.length) log2 = eventlogAnhaengen(log2, verlaufEintrag({ aktion: "plan_positionen_umgeschluesselt", ref: { tags: [tag], schluessel: recalGeschrieben },
+        details: recal.familien.filter((f) => f.neu !== undefined).map((f) => `${f.key} : ${f.verschoben.length} déplacée(s), ${f.beiseite.length} de côté`).join(" ; ") + ` ; photo ${photoKey}`,
+        grund: "okt-umschluesseln : les clés positionnelles suivent la personne, pas le rang", vorher: null, nachher: recal.beiseiteNeu ? recal.beiseiteKey : null })).neu;
       await schreiben(welt, EVENTLOG_KEY, JSON.stringify(log2), log.version);
       console.log("  · trace posée au Verlauf");
     }
@@ -263,6 +327,7 @@ async function main() {
   const rapport = sicherungZiel(`WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, photo: photoKey, vonVersion: jetzt.version,
     vorher, nachher, kontrolle, entschieden, namen, neueFiches, keineNamen: aufgeloest.keineNamen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
+    tage, umschluesseln: { familien: recal.familien.map(({ neu: _n, ...f }) => ({ ...f, beiseite: f.beiseite.map(({ wert: _w, ...b }) => b) })), beiseiteKey: recal.beiseiteNeu ? recal.beiseiteKey : null, unbehandelt: recal.unbehandelt, geschrieben: recalGeschrieben },
     rueckweg: `node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden` }, null, 2), "utf8");
   console.log(`\nFait. Rapport : ${rapport}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
