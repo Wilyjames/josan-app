@@ -1888,6 +1888,7 @@ const kv = {
     await sSet(FUELREQ_KEY, { ...S,
       bewegungen: [...S.bewegungen, ausgleich],
       lohnabzuege: (S.lohnabzuege || []).map((l) => (l.id === id ? neu : l)) });
+    await glockeZurueckziehen("ks-lohnabzug:" + id);   // 06.11.2026 (AUDIT-KOSTEN K09) : la demande « Lohnabzug prüfen » est tranchée — elle quitte la Lohnbuchhaltung
     await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
       id: "ks-lohnabzug-ma:" + id,
       titel: "Vom Lohn abgezogen",
@@ -1955,6 +1956,7 @@ const kv = {
     // MÊME id que la proposition : l'annonce n'est pas doublée, elle est
     // REMPLACÉE par son issue — sinon la cloche annoncerait à la fois une
     // coupure à l'étude et une coupure abandonnée pour le même euro.
+    await glockeZurueckziehen("ks-lohnabzug:" + id);   // 06.11.2026 (AUDIT-KOSTEN K09) : refusée = tranchée
     await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
       id: "ks-lohnabzug-ma:" + id,
       titel: "Kein Abzug vom Lohn",

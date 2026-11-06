@@ -911,8 +911,17 @@ const kv = {
   /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
    *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
    *  ausgabe. Retourne la bewegung créée. */
-  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null }) {
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null, clientRequestId = null }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
+    // 06.11.2026 · AUDIT-KOSTEN K12 — LA CLEF D'ENVOI, comme Kraftstoff, Unterkunft et Fuhrpark.
+    // La seule garde était « même ligne que la DERNIÈRE, moins de 10 s » : un envoi rejoué
+    // après 10 s (réseau lent, renvoi après une erreur alors que la 1re écriture était passée)
+    // posait une 2e sortie — stock et coût du chantier doublés. Le même clientRequestId rend
+    // la bewegung déjà posée, AVANT toute garde (le stock a déjà baissé : le rejeu ne doit pas
+    // se faire refuser « nicht im Lager »).
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf ? S.bewegungen.find((b) => b && b.clientRequestId === ruf) : null;
+    if (schon) return schon;
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
@@ -1001,7 +1010,7 @@ const kv = {
       geplantFuer: geplant,
       uebergabeArt: clean(uebergabeArt) || "direkt",
       zustand: clean(zustand) || "einsatzbereit", notiz: clean(notiz) || null,
-      ts: new Date().toISOString(),
+      ts: new Date().toISOString(), ...(ruf ? { clientRequestId: ruf } : {}),   // K12
     };
     const audit = [...S.audit, {
       id: uid(), aktion: typ === "rueckgabe" ? "rueckgabe_gebucht" : "ausgabe_gebucht",

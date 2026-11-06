@@ -750,10 +750,11 @@ export async function werksReset(akteur, rolle, grund) {
   // 3) Les magasins MIXTES : la configuration reste, les opérations partent.
   const material = await sGet("state:material", {});
   await sSet("state:material", { ...material, bewegungen: [], rueckgaben: [],
-    vorschlagEntscheidungen: {}, audit: [] });                    // l'inventaire du Lager RESTE
+    vorschlagEntscheidungen: {}, audit: [],
+    verbrauch: [], nichtErhalten: [] });                          // l'inventaire du Lager RESTE — 06.11.2026 (AUDIT-KOSTEN K15) : consommation déclarée et « nicht erhalten » sont des SAISIES (artikelStand lit `verbrauch`)
   const fuhrpark = await sGet("state:fuhrpark", {});
   await sSet("state:fuhrpark", { ...fuhrpark, ereignisse: [], kfzKosten: [],
-    zuordnungen: [] });                                           // les véhicules RESTENT
+    zuordnungen: [], fahrzeugAnfragen: [], protokolle: [] });     // les véhicules RESTENT — 06.11.2026 (AUDIT-KOSTEN K15) : demandes de véhicule et protocoles (maId) sont des SAISIES
   const verwaltung = await sGet("state:verwaltung", {});
   // Le DROIT à congé se paramètre (anspruch, uebertrag) : il reste. Ce qui a
   // été CONSOMMÉ pendant la recette part — `state:antraege` vient d'être vidé,
