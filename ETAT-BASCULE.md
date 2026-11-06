@@ -152,3 +152,47 @@ Aucun. Tous les verdicts arrivés ont été envoyés à leur fenêtre.
 3. Je transmets les verdicts encore en vol, s'ils arrivent, dans ANTWORTEN.md. Ce que je ne peux pas finir, je l'écris ici comme « à relancer ».
 4. Je désactive ma tâche horaire, j'arrête ma boucle de 30 s et j'écris « BASCULE FAITE » avec l'état final dans ANTWORTEN.md.
 5. Toi : `git fetch`, tu relis ce fichier, puis tu ouvres une session par lot vivant, dans l'ordre de la passation §12.4.
+
+---
+
+## MISE À JOUR 17:30 UTC — usage presque épuisé chez l'ancien coordinateur (Wilfrid)
+
+**Ordre envoyé à TOUTES les fenêtres** : tout committer et pousser maintenant (le travail inachevé dans un commit « WIP »), passation détaillée OBLIGATOIRE, puis plus rien de nouveau.
+
+**Verdicts et décisions depuis 17:25 :**
+- **anrufen-glocke tour 2 (03af31c40) : ACCEPTÉ.** Preuve : coord/preuves-anrufen, PREUVE-B2.md, 483ef2a40.
+  - Il entre au train 22, avec la migration 140200 posée AVANT le client.
+  - Tour 3 NON bloquant : n1, une fonction structuralSharing qui garde aussi les clés Symbol ; n2 ; n3, les bancs K3, S1, S2, S5, S8 et K9 ; n4, refuser une paire de parenthèses vide ; n5, le commentaire du stichtag.
+  - n6 (un compte test en rôle disposition reçoit anrufen_ma, qui est une clé et non un numéro) : limite ACCEPTÉE.
+- **okt R6 tour 2 : REJETÉ.** Preuve : coord/preuves-r6, PREUVE-R6-T2.md, e43724d3e.
+  - MAJ-1 : dans woche-ersetzen.mjs (l.560 et 569-573), un CAS qui échoue après la photo sort sans trace ni secours.
+  - Le tour 3 est demandé :
+    - toute sortie après la photo passe par : traces, sinon secours, puis relecture, rapport, et rc 1 ;
+    - m-1 : zu_gross mesure la charge exacte envoyée ;
+    - m-2 : details null ne vaut pas « différent » ;
+    - m-3 : la garde voit aussi une clé coupée et un import de constante ;
+    - m-4 : garde if-main dans staging-sol ;
+    - m-5 : fichier de secours sans aucun nom, reconnu par PROD_SICHERUNG et ignoré par git, refus si JOSAN_SICHERUNG_DIR manque, et option R6 `--aus-secours` ;
+    - m-6 : woche-leeren a aussi un secours ;
+    - m-7 : tuer les mutants A5, A7, A9 et B3 ;
+    - m-8 : nurLesend reconnaît le nom entre guillemets.
+  - R6 n'est PAS joué.
+- **K3 t21 : STOP, puis 3 correctifs ACCEPTÉS** (je les ai relus moi-même) :
+  - `k3/anrufen-a-audit` **41f3c7a0f** (patch-id 673ef3a06861) : SERVEUR_SQL déclare umgeleitet et ohne_empfaenger. Preuve relue : 20261031123600, lignes 319-320.
+  - `k3/fn-datencenter-fix` **e9181ce93** (cbbace985c93) : queryKey ["abschluss","befundMonateZu",…] (la carte echtzeit reste IDENTIQUE), préfixe `josan.datencenter.` dans ERLAUBTE_PREFIXE, title sur le bouton grisé de DatencenterPlan.jsx:36 (S38).
+  - `k3/fn-kette-fix` **f4597b0d7** (f9b711e59980) : title sur « Abbrechen bestätigen » (S38).
+  - **GO conditionnel donné à K3 pour deploy:beide, sans repasser par moi :**
+    - (a) suite entière finie, avec pour seuls rouges sim5-t6u ⑨, flex-zeilen et g6 ② (charge), ou des rouges couverts par les 3 correctifs ;
+    - (b) les 3 correctifs fusionnés dans t21, et les 5 suspects verts quand on les joue seuls ;
+    - (c) chaîne au point fixe, 2 portes à 0, banc lauf4 à 0, build à 0, bancs des fichiers touchés à 0 ;
+    - (d) App.jsx 22520, roles.js 1901, styles.js 21440.
+    - Pas de deploy:beide si l'usage ne suffit pas pour le finir ET le vérifier.
+    - **Le nouveau coordinateur vérifie la prod par curl** : l'index servi doit changer et correspondre au build de t21. Sinon, la prod reste sur 78c7a3e0d.
+- **Relectures encore en vol chez moi** (elles mourront avec ma session ; relance-les avec relectures/README.md si la preuve n'apparaît pas) :
+  - K3-t3 → coord/preuves-k3-t3 ;
+  - mae T7 → coord/preuves-mae-t4 PREUVE-T7 ;
+  - h2b T7 → coord/preuves-h2b-t3 PREUVE-T7.
+  - droits-fuites T3 : NON lancée. Son RENDU n'est pas encore arrivé.
+- **Passations détaillées reçues :** anrufen-glocke (374 lignes), ma-erreichbarkeit (331), serene-h3 (373), h2-bis (276).
+  - Attendues : k3, dispoteam-modern et droits-fuites (déjà écrite en version courte), okt (version courte).
+  - Celle de dispoteam-modern est sur SA branche : docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/DISPOTEAM-MODERN-UEBERGABE.md. Si elle n'est pas recopiée ici, prends-la là-bas.
