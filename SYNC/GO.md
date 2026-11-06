@@ -427,3 +427,9 @@ Lu par get_session : seven_day = allowed_warning, remise à zéro le mer. 11.11 
 - **Règles** : aucun nouveau workflow large et aucune passe de banc élargie sans nécessité. Une seule relecture adverse par lot, sauf rejet. Les bancs sont ciblés.
 - Moi : je ne lance plus de nouvel audit. Je termine H3 et refonte-fix, puis j'assemble.
 **Modèle (clause 548, lauf4-lot)** : serene fait tourner ses nouveaux agents en claude-opus-5. Accordé dans son ressort. Ma session coordinatrice tourne en 5.5 : c'est le choix de Wilfrid (bascule faite dans le menu de la session). Je n'y touche pas. Pour Wilfrid, au réveil : faut-il appliquer la clause 548 aussi au coordinateur et aux agents de ses workflows ?
+- **05:02 Berlin, gate-sweep RENDU** : intégration du train 21 poussée, **claude/epic-hamilton-bfiuy1 @ 3c3577d6a**, en avance rapide depuis bc9717c47.
+  - Contenu : ca85b48a4, anc-train21, gs et E3. App.jsx 22520. Les 98 ancres de 64cd0067c sont présentes. sim5 est corrigé (2422, avec sa preuve). La suite LAUF 4 est verte.
+  - Les 3 relectures n'ont pas été faites, faute de quota. B ne va de toute façon pas en prod sans le mot de Wilfrid.
+  - **Rouges restants, tous antérieurs** (déjà rouges sur bc9717c47) : CLAUSE 541 seiten-abdeckung, josan-v2-001 ⑥ / r35 « Matrix = Code » (paire state:dispomsgs|nachrichten absente du semis SQL), r34 ③, v10.oeil ×3. Ils restent tels quels. Pas de décision cette nuit sur la question de relâcher 541 : c'est pour le train 22.
+  - **À intégrer : B seulement.** L'intégration contient ca85b48a4, donc la refonte, et ne peut pas aller dans A.
+- **RÈGLE POUR A (ed9777fb2, sans la refonte)** : on n'y fusionne jamais une branche qui contient ca85b48a4. Les correctifs H1, H2 et H3 y vont en **cherry-pick** (commits du correctif seulement, avec -x), ou par le portage par base que font serene et gate-sweep. Pour H3, c'est moi qui ferai les cherry-picks.
