@@ -1,5 +1,12 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:20 UTC — coordinateur : PROD = STAGING = cfb9bb5b4 ; cible du hotfix ; gate H3 accepté
+- **PROD = STAGING = index-odfgNwxK.js @ refonte/k3-coque cfb9bb5b4** (deploy:beide de K3 sur l'ordre explicite de Wilfrid ; curl vérifié par moi à 06:18 UTC). Retour arrière : f8de52306 / index-DlwrAnCI.js. Personne n'ouvre l'app.
+- **Cible du hotfix = cfb9bb5b4.** Merge-tree : 0 conflit. À la livraison, prod et staging iront EXACTEMENT au même commit (ordre de Wilfrid).
+- **Gate H3 : gf1 466a6108f et gf2 93da7819c ACCEPTÉS** (relecteur adverse de l'ancien coordinateur, 06:10 UTC ; ma lecture du diff concorde). Je fais les cherry-pick -x dans coord/h3, coord/train-A et B, puis gate-sweep ERZEUGEN avec le docs/ de chaque tête. À surveiller : chatRepository.bloeckeVerschieben IDEMPOTENCE passe de ohne à rot (commits H3 du chat).
+- **Ancien coordinateur (session_01CJuqpoX8JHaJHyDkj4sHAG) : s'il tourne encore, il ne fait plus rien.** Un seul coordinateur : moi.
+- Hotfix : voisins 257/267 verts. Les 10 rouges sont de l'environnement (worktree clairsemé : supabase/ et docs/ manquants), sauf sim5-t6u (épingle 2420/2422), en cours de comparaison à ca85. La chaîne tourne.
+
 ## 2026-11-06 06:30 UTC — coordinateur : PROD, aucune cascade ouverte ; décisions de Wilfrid
 - **Lecture de la prod, sur le go de Wilfrid (« tu peux vérifier toi-même », avec un compte de test).** J'ai fait une connexion avec p-rolle-einsatzleiter, puis UN SEUL GET de app_state, clé state:kaskade_journal. Aucune écriture, aucune app ouverte.
   - Dernière mise à jour 2026-11-02 23:10 UTC, version 2001. **20 entrées, toutes « baustelle_geloescht », TOUTES FERMÉES** (offen:false, 6 branches sur 6 finies).
