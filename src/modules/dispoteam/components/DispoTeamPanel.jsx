@@ -25,7 +25,7 @@ import {
   gruppenFiltern, anzeigeArt, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
-import { anwesenheit, statusVon, statusBauen, statusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
+import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
@@ -552,12 +552,15 @@ function reaktionenGesehenMerken(set) { try { localStorage.setItem(GESEHEN_KEY, 
 /** 06.11 · Teil 4.3 : mein Status — NUR mein Eintrag in state:dispoprofiles (setDispoProfiles). */
 function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
   const [offen, setOffen] = useState(false);
-  const jetzig = statusVon(dispoProfiles, { email: ich.email, id: ich.kontoId });
+  // m7 : en mode serveur, la vue locale de MON statut, posée dès la réponse ; l'annuaire suivant la remplace.
+  const [lokal, setLokal] = useState(null);
+  const sicht = lokal && lokal.basis === dispoProfiles ? lokal.sicht : dispoProfiles;
+  const jetzig = statusVon(sicht, { email: ich.email, id: ich.kontoId });
   const speichern = async (wahl) => {
     const status = wahl ? statusBauen(wahl) : null;
     try {
       // Nur MEIN Eintrag — statusSpeichern weist alles andere ab, bevor geschrieben wird.
-      const ok = await statusSpeichern({ dispoProfiles, ich, fuer: ich, status, schreiben: setDispoProfiles, rpc: DEMO ? null : dispoRpc });
+      const ok = await meinStatusSpeichern({ dispoProfiles, ich, status, schreiben: setDispoProfiles, rpc: DEMO ? null : dispoRpc, lokal: (v) => setLokal({ basis: dispoProfiles, sicht: v }) });
       setOffen(false);
       if (ok !== false) toast && toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
     } catch (e) { toast && toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }

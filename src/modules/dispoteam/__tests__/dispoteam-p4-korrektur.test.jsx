@@ -4,7 +4,7 @@
 //  Mineurs : voir chaque bloc. Noms et adresses INVENTÉS.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
-import { statusSpeichern, statusBauen } from "../modern.js";
+import { statusSpeichern, statusBauen, meinStatusSpeichern } from "../modern.js";
 
 const P = {
   "tom.leiter@example.test": { email: "tom.leiter@example.test", name: "Tom Leiter", drole: "teamleiter", id: "k-tom" },
@@ -121,5 +121,27 @@ describe("mutant M14 · zustellen : une arrivée pendant une écriture en vol n'
     expect(lauf.mock.calls[1][0]).toBe("zwei");
     fertig(); await new Promise((f) => setTimeout(f, 0));
     expect(lauf).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("m7 · après dispo_status_setzen, mon statut local suit tout de suite", () => {
+  it("mode serveur : la vue locale prend MON statut renvoyé par le serveur ; l'annuaire n'est jamais écrit", async () => {
+    const schreiben = vi.fn(), rpc = vi.fn(async () => ({ text: "Auf Baustelle", emoji: "🏗️", bis: null })), lokal = vi.fn();
+    await meinStatusSpeichern({ dispoProfiles: P, ich: TOM, status: statusBauen({ text: "Auf Baustelle", emoji: "🏗️", dauer: "aendern" }), schreiben, rpc, lokal });
+    expect(schreiben).not.toHaveBeenCalled();
+    expect(lokal).toHaveBeenCalledTimes(1);
+    const sicht = lokal.mock.calls[0][0];
+    expect(statusVon(sicht, TOM)).toMatchObject({ text: "Auf Baustelle", emoji: "🏗️" });
+    expect(sicht["eva.einsatz@example.test"]).toBe(P["eva.einsatz@example.test"]);
+  });
+  it("mode serveur, effacer : la vue locale n'a plus de statut ; démo : pas de vue locale (le setter suffit)", async () => {
+    const mitStatus = { ...P, "tom.leiter@example.test": { ...P["tom.leiter@example.test"], status: { text: "alt", emoji: "", bis: null } } };
+    const lokal = vi.fn();
+    await meinStatusSpeichern({ dispoProfiles: mitStatus, ich: TOM, status: null, schreiben: vi.fn(), rpc: vi.fn(async () => null), lokal });
+    expect(statusVon(lokal.mock.calls[0][0], TOM)).toBeNull();
+    const lokal2 = vi.fn(), schreiben = vi.fn(async () => true);
+    await meinStatusSpeichern({ dispoProfiles: P, ich: TOM, status: statusBauen({ text: "x" }), schreiben, rpc: null, lokal: lokal2 });
+    expect(schreiben).toHaveBeenCalledTimes(1);
+    expect(lokal2).not.toHaveBeenCalled();
   });
 });

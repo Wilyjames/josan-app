@@ -285,6 +285,17 @@ export function statusSpeichern({ dispoProfiles, ich, fuer, status, schreiben, r
   return schreiben(neu);
 }
 
+/** m7 (relecture finale) : enregistrer MON statut et, en mode serveur, poser tout de suite la vue
+ *  locale avec la réponse de dispo_status_setzen (le Realtime de l'annuaire suit) — sans jamais
+ *  réécrire l'annuaire. En démo, le setter fait déjà la vue. */
+export async function meinStatusSpeichern({ dispoProfiles, ich, status, schreiben, rpc = null, lokal }) {
+  const antwort = await statusSpeichern({ dispoProfiles, ich, fuer: ich, status, schreiben, rpc });
+  if (typeof rpc === "function" && typeof lokal === "function") {
+    lokal(statusSetzen(dispoProfiles, ich, antwort && typeof antwort === "object" ? antwort : null));
+  }
+  return antwort;
+}
+
 const SEGMENTE = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("de", { granularity: "grapheme" }) : null;
 const BILD = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
 /** Eine Nachricht aus 1 bis 3 Emojis (und Leerraum) → groß. */
