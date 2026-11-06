@@ -66,6 +66,7 @@ describe("H2 · storage.js:888 — refus de droit puis changement de droits", ()
   it("③ « teil_verweigert » : après la pause, un changement de droits ne la relance pas ; « erneut versuchen » oui", async () => {
     welt.teamSpeicher.teilSchluessel = (k) => k === "state:msgs";
     welt.teamSpeicher.teilVorlesen = async () => {};
+    welt.teamSpeicher.alsTeilGelesen = (k) => k === "state:msgs";   // comme supabase.js:223 — la clé est toujours lue en part (sans cette réponse, le doute la gare « teil_umfang », H2 · supabase.js:353)
     welt.wirf(TUNNEL());
     await S.sSet("state:msgs", [{ id: "x9", text: "hors ligne" }]).catch(() => {});
     welt.heile();
