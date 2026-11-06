@@ -138,7 +138,9 @@ const ERWARTET = {
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   // r35 (27.10.2026, 20261029180500) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
   // lohn lit les trois entières (exceptions nommées : schreiben.durchfuehrung, schreiben.abschluss).
-  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– e–– e–– e–– e–– e–– LSM LSM e–– e–– e–– L–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
+  // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : la ligne entière seulement avec dokumente.medizinisch.select ;
+  // teamleiter, einsatzleiter, lohn et qm lisent la part « dispo » (tout sauf le médical) et écrivent par elle.
+  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM eS– eS– e–– e–– e–– e–– e–– LSM eSM e–– e–– e–– e–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
@@ -167,9 +169,11 @@ const ERWARTET = {
   "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M ––·",
   "Anträge & Abwesenheiten": "LSM LSM eSM eSM eSM eSM eS– eS– eS– eSM eSM eS– eS– eS– eSM es·",
   // S1 (03.11.2026, 20261103180290 EIN) : écriture hors matrice fermée (Ergänzung : domaine du plan/LN requis).
-  "Durchführung": "LSM LSM LSM LSM L–– L–– L–– LS– LS– LS– LSM LS– LS– L–– L–M Ls·",
+  // DROITS-FUITES B1 (06.11.2026, 20261106120000) : le Mitarbeiter ne lit plus la clé entière, sa part (« e »).
+  "Durchführung": "LSM LSM LSM LSM L–– L–– L–– LS– LS– LS– LSM LS– LS– L–– L–M es·",
   // S1 (03.11.2026, 20261103180290 EIN) : écriture hors matrice fermée (Ergänzung : domaine du plan/LN requis).
-  "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM L–– L–– L–– LS– LS– LS– L–– LS– LS– L–– L–M Ls·",
+  // DROITS-FUITES B1 (06.11.2026, 20261106120000) : le Mitarbeiter lit sa part (« e »).
+  "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM L–– L–– L–– LS– LS– LS– L–– LS– LS– L–– L–M es·",
   // r35 (20261029180600, E3) : le Mitarbeiter lit son fil seulement.
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM es·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
@@ -182,7 +186,8 @@ const ERWARTET = {
   // S1 (03.11.2026, 20261103180290 EIN) : clé hors liste blanche du MA (aucun écran MA ne la lit).
   "Dateien & Datencenter": "LSM LSM LSM LSM L–M L–M L–M LSM LSM LSM LSM L–M LSM L–M L–M ––·",
   // S1 (03.11.2026, 20261103180290 EIN) : écriture hors matrice fermée (Ergänzung : domaine du plan/LN requis).
-  "Bestätigungen": "LSM LSM LS– LS– L–– L–– L–– LS– LS– LSM LS– LS– LS– L–– L–M Ls·",
+  // DROITS-FUITES B1 (06.11.2026, 20261106120000) : le Mitarbeiter lit sa part (« e »).
+  "Bestätigungen": "LSM LSM LS– LS– L–– L–– L–– LS– LS– LSM LS– LS– LS– L–– L–M es·",
   "Diagnose / Sicherungen": "LSM LS– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––Mᵗ ––·",
 };
 

@@ -38,6 +38,17 @@ KONTEN.mitarbeiter.ma = MA_ID; KONTEN.mitarbeiter.name = MA_NAME;
 
 const { werte: WERTE } = welt();
 WERTE["state:dispoprofiles"]["einsatzleiter@lotc.test"] = { name: "EL", tel: "0", geburtstag: "1970-01-01" };
+// DROITS-FUITES B1 (06.11.2026, 20261106120000) : sept clés ont désormais une part « ma » — la Welt les porte.
+{
+  const k = (n) => `KW45_${String(n).toLowerCase()}`;
+  WERTE["state:conf"] = { [k(MA_NAME)]: "2026-11-01T10:00:00Z", [k(MA2_NAME)]: "2026-11-01T10:00:00Z" };
+  WERTE["state:conf2"] = { [k(MA_NAME)]: { ts: 1, schichten: { "b0:t1:p0": { st: "ok" } } }, [k(MA2_NAME)]: { ts: 1, schichten: { "b0:t1:p1": { st: "nein", grund: GEHEIM_M2 } } } };
+  WERTE["state:wa"] = { [k(MA_NAME)]: "2026-11-01T09:00:00Z", [k(MA2_NAME)]: "2026-11-01T09:00:00Z" };
+  WERTE["state:durchfuehrung"] = { [k(MA_NAME)]: { ts: 1, schichten: { "b0:t1:p0": { st: "durchgefuehrt" } } }, [k(MA2_NAME)]: { ts: 1, schichten: {} } };
+  WERTE["state:ist"] = { KW45_0_1_0: { von: "07:00", bis: "15:00", maId: MA_ID }, KW45_1_1_0: { von: "06:00", bis: "18:00", maId: MA2_ID, notiz: GEHEIM_M2 } };
+  WERTE["state:verf"] = { [MA_ID]: { "2026-11-03": "ja" }, [MA2_ID]: { "2026-11-03": "nein" } };
+  WERTE["state:qualis"] = [{ id: "q1", maId: MA_ID, name: "Kran" }, { id: "q2", maId: MA2_ID, name: GEHEIM_M2 }];
+}
 
 const DBS = {};
 let db;
@@ -140,7 +151,10 @@ describe("LOT C · ① dieselbe Part, jede Rolle × jeder eigen-Schlüssel", () 
     expect(el.einzeln["state:zeitbefunde"], "EL ohne lohn.betraege_lesen : ohne Sätze").not.toEqual(lohn.einzeln["state:zeitbefunde"]);
     expect(JSON.parse(el.einzeln["state:zeitbefunde"]).value).not.toContain("satzCentProStunde");
     expect(JSON.parse(lohn.einzeln["state:zeitbefunde"]).value).toContain("satzCentProStunde");
-    expect(JSON.parse(el.einzeln["state:verwaltung"]).value).not.toContain("urlaubKonto");
+    // DROITS-FUITES B2 (06.11.2026, 20261106120500) : verwaltung.daten_lesen | schreiben.abschluss gardent dans la part
+    // « dispo » tout sauf le médical (ils lisaient la ligne entière) ; un profil sans ces droits ne lit pas les congés.
+    expect(JSON.parse(el.einzeln["state:verwaltung"]).value).toContain("urlaubKonto");
+    expect(JSON.parse((await parts("nachher", "kraftstoff")).einzeln["state:verwaltung"]).value).not.toContain("urlaubKonto");
     // ohne Profil / deaktiviert : keine id, kein Name — nie das Merkmal eines anderen
     for (const k of SCHLUESSEL) expect(ohne.einzeln[k] || "", `ohne Profil ${k}`).not.toContain(GEHEIM_M2);
   }, 120000);
@@ -222,7 +236,10 @@ describe("LOT C · ④ Zeit je Part, vorher / nachher (PGlite, Serverzeit)", () 
       const f = (k) => k.startsWith("eigen_lesen ") && k.endsWith(`/ ${konto}`);
       expect(summe(nachher, f), `Summe der Parts / ${konto}`).toBeLessThan(summe(vorher, f) * (konto === "master" ? 1.2 : 0.7));
     }
-    for (const k of ["eigen_lesen state:zeitbefunde / einsatzleiter", "eigen_lesen state:verwaltung / einsatzleiter", "eigen_lesen app:stammdaten / einsatzleiter",
+    // DROITS-FUITES B2 (06.11.2026) : « state:verwaltung / einsatzleiter » sort de cette liste — l'Einsatzleitung
+    // (verwaltung.daten_lesen | schreiben.abschluss) ne passe plus par les règles par entrée que le LOT C accélère,
+    // seulement par le projecteur sans pièce médicale (le même des deux côtés) ; « pas plus lente » vaut toujours.
+    for (const k of ["eigen_lesen state:zeitbefunde / einsatzleiter", "eigen_lesen app:stammdaten / einsatzleiter",
       "eigen_lesen state:zeitbefunde / mitarbeiter", "eigen_viele_lesen (10 Schlüssel MA-Start) / einsatzleiter"])
       expect(nachher[k] * 2.5, `${k} : ${vorher[k]} → ${nachher[k]} ms`).toBeLessThan(vorher[k]);
   }, 900000);

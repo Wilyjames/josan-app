@@ -66,7 +66,7 @@ import {
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
-} from "../logic.js";
+} from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
@@ -763,7 +763,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
               <label className="lbl">{tt("Name")} *
                 <input className="inp" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
               <label className="lbl">{tt("Kategorie")}
-                <JosanWahl className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
+                <JosanWahl className="inp" value={form.kategorie} disabled={!!form.id && medizinVerdeckt()} title={form.id && medizinVerdeckt() ? tt("Die Kategorie eines bestehenden Dokumenttyps ändert nur, wer medizinische Dokumente lesen darf") : undefined} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
                   {DOKUMENT_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(kategorieLabel(k))}</option>)}
                 </JosanWahl></label>
               {/* 05.09.2026 — S22 « Die Ablauf-Treppe ». Le magasin porte
@@ -983,21 +983,21 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   // 11.09.2026 — l'état de CHAQUE fonction de cet homme, à la date du jour.
   // La liste suit son registre : la vider revient à n'avoir aucune fonction,
   // et le bloc disparaît alors de lui-même.
-  const lage = useMemo(() => funktionsLage(
+  const medTaktL = medizinStand(); const lage = useMemo(() => { void medTaktL; return funktionsLage(   // B2 : la réponse du serveur refait le calcul
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
-    vw.dokumentTypen, fn, new Date(), einstellungen),
-  [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+    vw.dokumentTypen, fn, new Date(), einstellungen, { maId }); },   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
+  [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTaktL]);
   // 07.10.2026 · clause 385, chaîne « Aufnahme » — la MÊME question que la
   // porte de planification, posée pour toutes ses fonctions à la fois
   // (`maPlanbar`). La chaîne ne s'offre qu'à une personne qui n'est pas
   // planifiable : c'est là qu'une entrée reste à mener. Les motifs se disent
   // par `sperrGruendeText`, la phrase de la cellule du Wochenplan.
-  const aufnahme = useMemo(() => {
+  const medTakt = medizinStand(); const aufnahme = useMemo(() => { void medTakt;   // B2 : medTakt — la réponse du serveur (planbar_medizinisch) refait le calcul
     if (!Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen)) return aufnahmeLage({});
     const p = maPlanbar(vw.maDokumente.filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
-      vw.dokumentTypen, fn, new Date(), einstellungen);
+      vw.dokumentTypen, fn, new Date(), einstellungen, { maId });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur (QM)
     return { ...aufnahmeLage({ planbar: p }), gruendeText: p.gruende.length ? sperrGruendeText(p.gruende) : "" };
-  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTakt]);
   // ============================================================
   //  01.10.2026 · S1 (Wortlaut 274) — LES SOURCES DE LA LECTURE DE COUVERTURE.
   //

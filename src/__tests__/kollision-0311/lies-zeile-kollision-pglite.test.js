@@ -21,6 +21,7 @@
 //  ERFUNDENE DATEN (Musterstadt).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { teilAendern } from "../droits-fuites/_teil-schreiben.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -56,7 +57,7 @@ const tuerVon = (sub, key, zl) => alsKonto(sub, async () => {
   try { return (await roh(tuerSql[key], [key, JSON.stringify(alsText(zl))]))[0].r; }
   catch (e) { return { fehler: String(e.message || e) }; }
 });
-const lesungen = (key) => G.protokoll.filter((p) => p.rpc === "kv_zeilen_lesen");
+const lesungen = () => G.protokoll.filter((p) => p.rpc === "kv_zeilen_lesen");
 const blobLesungen = (key) => G.protokoll.filter((p) => (p.tabelle === "app_state" && p.op === "select" && (!key || p.key === key))
   || ["kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_lesen"].includes(p.rpc));
 const ganzVomClient = (key) => G.protokoll.filter((p) => (p.tabelle === "app_state" && p.op !== "select" && (!p.key || p.key === key))
@@ -324,29 +325,37 @@ describe("KOLLISION 03.11 · Lesen je Zeile (dokumente, conf2)", { timeout: 3000
 
   describe("④ die Garde « Schicht vorbei » auf dem Weg je Zeile", () => {
     const mitSt = (w, sk, st) => ({ ...w[WA], schichten: { ...w[WA].schichten, [sk]: { ...w[WA].schichten[sk], st, ts: new Date().toISOString() } } });
-    it("Mitarbeiterin über kv_zeilen_setzen : vergangene Schicht → abgewiesen mit dem Wortlaut, Zeilen und KV unverändert", async () => {
+    // DROITS-FUITES B1 (06.11.2026, 20261106120000) : state:conf2 est cachée à la Mitarbeiterin (part « ma »).
+    // La porte des lignes lui répond « aus/eigen » (seconde sûreté, le client ne la prend pas : zeileEigen) ;
+    // elle écrit sur SA part (app_state_eigen_schreiben) — la garde « Schicht vorbei » y juge pareil.
+    const maTeil = (fn) => teilAendern(G.db, (f) => alsKonto(MA, f), CK, fn);
+    it("Mitarbeiterin über kv_zeilen_setzen : « aus/eigen », nichts gebucht ; über ihre Part : vergangene Schicht → abgewiesen mit dem Wortlaut", async () => {
       await karte({ ...KARTE, ...LIES });
       await neu(CK, C0(), "bestaetigungen");
       const w = (await zeile(CK)).wert;
       const vorher = await zeile(CK), zVorher = await zeilen(CK);
       const r = await tuerVon(MA, CK, [{ teil: "", id: WA, alt: w[WA], neu: mitSt(w, "b1:t1:p1", "bestaetigt") }]);
-      expect(r.fehler, JSON.stringify(r)).toContain(WORTLAUT);
+      expect(r, JSON.stringify(r)).toMatchObject({ ok: false, grund: "aus", eigen: true });
       expect(await zeile(CK)).toEqual(vorher);
       expect(await zeilen(CK), "keine Zeile gebucht").toEqual(zVorher);
+      const r2 = await maTeil((t) => ({ ...t, [WA]: mitSt(t, "b1:t1:p1", "bestaetigt") }));
+      expect(r2.message, JSON.stringify(r2)).toContain(WORTLAUT);
+      expect(await zeile(CK)).toEqual(vorher);
       // entfernen ist auch ändern
-      const ohne = { ...w[WA], schichten: { "b2:t1:p1": w[WA].schichten["b2:t1:p1"] } };
-      expect((await tuerVon(MA, CK, [{ teil: "", id: WA, alt: w[WA], neu: ohne }])).fehler).toContain(WORTLAUT);
+      const r3 = await maTeil((t) => ({ ...t, [WA]: { ...t[WA], schichten: { "b2:t1:p1": t[WA].schichten["b2:t1:p1"] } } }));
+      expect(r3.message, JSON.stringify(r3)).toContain(WORTLAUT);
       expect(await zeile(CK)).toEqual(vorher);
     });
 
-    it("Mitarbeiterin, KOMMENDE Schicht über die Zeile : geht ; Einsatzleitung, vergangene Schicht : geht", async () => {
+    it("Mitarbeiterin, KOMMENDE Schicht über ihre Part : geht ; Einsatzleitung, vergangene Schicht über die Zeile : geht", async () => {
       await karte({ ...KARTE, ...LIES });
       await neu(CK, C0(), "bestaetigungen");
       const w = (await zeile(CK)).wert;
       const kommend = mitSt(w, "b2:t1:p1", "bestaetigt");
-      const r1 = await tuerVon(MA, CK, [{ teil: "", id: WA, alt: w[WA], neu: kommend }]);
+      const r1 = await maTeil((t) => ({ ...t, [WA]: kommend }));
       expect(r1, JSON.stringify(r1)).toMatchObject({ ok: true });
-      expect((await zeilen(CK))[WA]).toEqual(kommend);
+      expect((await zeile(CK)).wert[WA]).toEqual(kommend);
+      expect((await zeile(CK)).wert[WB], "le fil de Bert intact").toEqual(w[WB]);
       const w2 = (await zeile(CK)).wert;
       const nachtraeglich = mitSt(w2, "b1:t1:p1", "bestaetigt");
       const r2 = await tuerVon(EL, CK, [{ teil: "", id: WA, alt: w2[WA], neu: nachtraeglich }]);
