@@ -11,7 +11,7 @@ import { useState, useRef, useEffect } from "react"; import { useAnkerUnterkante
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen, tieflinkLesen } from "../logic.js";import { usePostfach } from "../postfach.js";
+import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
@@ -47,6 +47,11 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  touche à rien. C'est l'effet plus bas qui retire le paramètre de l'adresse.
   const [open, setOpen] = useState(() => typeof window !== "undefined" && !!window.location
     && !!tieflinkLesen(window.location.href));
+  //  06.11.2026 · notif-bout-en-bout P6 — l'ID du lien est gardé aussi :
+  //  l'avis désigné s'ouvre dès que la liste est lue (effet plus bas).
+  const [tiefId] = useState(() => (typeof window !== "undefined" && window.location
+    && (tieflinkLesen(window.location.href) || {}).id) || null);
+  const tiefErledigt = useRef(false);
   const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
@@ -138,6 +143,18 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     setOpen(false);
     if (onOpen) onOpen(n);
   };
+
+  //  P6 — le doigt a désigné UN avis : une fois la liste lue, il s'ouvre par
+  //  le même chemin qu'un clic (lu, puis l'écran visé). Une seule fois par
+  //  chargement. Absent de la liste (retiré, résumé) : la cloche reste ouverte.
+  useEffect(() => {
+    if (!tiefId || tiefErledigt.current || !bereit) return;
+    tiefErledigt.current = true;
+    const n = tieflinkMeldung(list, tiefId);
+    // Hors du tour de l'effet : ouvrir ferme la cloche (un état), et l'hôte
+    // navigue — rien de cela ne doit cascader dans le rendu en cours.
+    if (n) Promise.resolve().then(() => oeffne(n));
+  });
 
   // REFINEMENT #11 — exécute une Handlung du registre :
   //  - nav        → ferme la cloche et ouvre l'écran pré-positionné (ziel de

@@ -42,3 +42,14 @@ Aucun type « sans cloche » trouvé : chaque domaine nommé émet. Les défauts
 3. **P6** — banc unitaire `tieflink-oeffnet-die-meldung.test.jsx` : `?notif=<id>` ouvre la cloche ET met l'avis en tête/en évidence (id de ligne ou `quelle_id`). Correctif : NotificationBell.jsx (+ logic.js).
 4. **E2'** — banc unitaire : en `kv`, `an:"dispo"` suit la même règle push qu'en tables. Correctif : PUSH_ADRESSE (repository.js:2341) — seulement si le comptage (Q1) montre `read_from.notifications = kv` en prod ; sinon, déclaré sans objet.
 5. **Mail** — rien sans décision.
+
+## Après (tour 1, 06.11.2026)
+| Maillon | Avant | Après | Banc |
+|---|---|---|---|
+| P3 prise push | ⚠ lu/accusé/refusé sonnait | ✓ non pris, motif `erledigt_vor_push` (migration 20261107120000, non posée) | p3-gelesen-sonnt-nicht-pglite (4) |
+| P6 clic | ⚠ cloche ouverte, id ignoré | ✓ l'avis désigné s'ouvre comme sous un clic ; absent → cloche ouverte | p6-tieflink-oeffnet-die-meldung (6) |
+| P7 SW `?frisch` | ⚠ garde dans un commentaire | ✓ garde exécuté | p7-sw-frisch (4) |
+| E2' kv `dispo` nu | diverge | en attente de Q1 (comptages) | — |
+| Mail | ✗ | ✗ (décision Wilfrid) | — |
+Dans la matrice par famille, les colonnes P et Clic passent de ⚠ à ✓ pour toutes les familles. La colonne Mail reste ✗.
+Mutants : 10 sur 10 tués (P7 ×3, P6 ×3, P3 ×4). Limite : l'effet P6 est tenu par la fonction pure et la source, car il n'y a pas de DOM dans le dépôt.
