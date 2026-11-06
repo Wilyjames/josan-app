@@ -119,6 +119,19 @@ describe("maVorratLaden — public/sw.js", () => {
     expect(w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0, uhr: () => t + 999999 })).toBeNull();   // fini
     expect(w.geloescht).toEqual([]);
   });
+  it("n-2 : le vorrat attend VORRAT_VERZUG_MS avant de partir — le démarrage de la page passe d'abord", async () => {
+    vi.useFakeTimers();
+    try {
+      const w = ladeVorrat({ fetchImpl: ok, vorrat: ["/assets/A.js"] });
+      const laden = vi.fn(async () => ({ geholt: 1, fehlt: [] }));
+      const p = w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, laden });
+      await vi.advanceTimersByTimeAsync(7900);
+      expect(laden).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(200);
+      expect(laden).toHaveBeenCalledTimes(1);
+      await p;
+    } finally { vi.useRealTimers(); }
+  });
   it("m-3 : install ne porte plus le vorrat (skipWaiting n'attend pas) ; fetch le déclenche ; aucun import()", () => {
     const inst = stueck(/addEventListener\("install"[\s\S]*?\n\}\);/, "install");
     expect(inst).not.toMatch(/maVorratLaden\(|vorratAnstossen\(/);
