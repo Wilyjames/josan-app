@@ -11,21 +11,22 @@
 //  montre ce texte ; l'aperçu de la ligne et la cloche aussi. Le push dit
 //  « Sprachnachricht von <Name> ». Fonctions pures, sans dépendance.
 // ============================================================
+import { DATEI_DATA_URL_MAX } from "../../../lib/dateiGrenze.js";   // module feuille : le contrat reste sans dépendance
+
 export const AUDIO_ART = "audio";
 export const AUDIO_MAX_MS = 2 * 60 * 1000;
-import { DATEI_DATA_URL_MAX } from "../../../lib/files.js";
 // UNE seule limite : celle de prepFile (lib/files.js), traduite en octets. Une data-URL fait
 // « data:<mime>;base64, » + 4 caractères par bloc de 3 octets ; on prend le type le plus long
 // que l'app enregistre, pour que la borne tienne pour tous.
-export function audioMaxBytes(mime = "audio/webm;codecs=opus") {
+export function audioMaxBytes(mime = "audio/webm;codecs=opus") {   // le plus long de AUDIO_MIMES
   const kopf = ("data:" + mime + ";base64,").length;
   return Math.floor((DATEI_DATA_URL_MAX - kopf) / 4) * 3;
 }
 export const AUDIO_MAX_BYTES = audioMaxBytes();
 export const AUDIO_MAX_TEXT = "Sprachnachricht zu groß (max. " + (AUDIO_MAX_BYTES / 1e6).toFixed(1).replace(".", ",") + " MB)";
-// Liste blanche des types lus et écrits (codecs facultatif).
-export const AUDIO_MIME_MUSTER = /^audio\/(webm|ogg|mp4|mpeg)(;\s*codecs=("?)[a-z0-9.,+\- ]+\3)?$/i;
-export const mimeErlaubt = (m) => AUDIO_MIME_MUSTER.test(String(m || ""));
+// Liste blanche des types lus et écrits — comparaison EXACTE (les types que l'enregistreur produit).
+export const AUDIO_MIMES = Object.freeze(["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/ogg", "audio/mp4", "audio/mpeg"]);
+export const mimeErlaubt = (m) => AUDIO_MIMES.includes(m);
 export const WELLENFORM_MAX = 64;
 // Ordre de préférence : Opus en WebM (Chrome, Firefox, Android), sinon MP4/AAC (Safari iOS).
 export const AUDIO_MIME_KANDIDATEN = ["audio/webm;codecs=opus", "audio/mp4"];

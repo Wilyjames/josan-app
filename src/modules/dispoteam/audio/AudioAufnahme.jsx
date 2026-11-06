@@ -12,7 +12,7 @@
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
 import AudioIcon from "./AudioIcon.jsx";
-import { aufnahmeErstellen, FEHLER_TEXTE } from "./aufnahme.js";
+import { aufnahmeErstellen, FEHLER_TEXTE, HINWEIS_STOPPT } from "./aufnahme.js";
 import { AUDIO_MAX_MS, AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, dauerText } from "./vertrag.js";
 import { anmelden } from "./wiedergabe.js";
 import { audioStilEinhaengen } from "./audioStil.js";
@@ -27,17 +27,27 @@ export const zuGross = (ergebnis) => !!(ergebnis && ergebnis.blob && ergebnis.bl
 export function AufnahmeAnsicht({ zustand, balken = [], vorhoerUrl = "", vorhoerRef, busy = false, sendeFehler = "", gesperrt = false, tt = id,
   onStart, onAbbrechen, onAnhoeren, onSenden, onVerwerfen }) {
   const z = zustand || { phase: "bereit" };
-  if (z.phase === "nimmt-auf") {
+  if (z.phase === "startet") {
+    return (
+      <div className="dta-leiste" role="group" aria-label={tt("Mikrofon wird geöffnet")}>
+        <button type="button" className="dta-knopf dta-gefahr" onClick={onAbbrechen} aria-label={tt("Abbrechen")} title={tt("Abbrechen")}><AudioIcon name="muell" /></button>
+        <button type="button" className="dta-knopf dta-mikro" aria-pressed="true" disabled aria-label={tt("Mikrofon wird geöffnet")}><AudioIcon name="mikro" /></button>
+        <span className="dta-status" role="status">{tt("Mikrofon wird geöffnet…")}</span>
+      </div>
+    );
+  }
+  if (z.phase === "nimmt-auf" || z.phase === "stoppt") {
+    const stoppt = z.phase === "stoppt";
     return (
       <div className="dta-leiste" role="group" aria-label={tt("Sprachaufnahme läuft")}>
         <button type="button" className="dta-knopf dta-gefahr" onClick={onAbbrechen} aria-label={tt("Abbrechen")} title={tt("Abbrechen")}><AudioIcon name="muell" /></button>
         <span className="dta-punkt" aria-hidden="true" />
         <span className="dta-zeit" role="timer" aria-live="off">{dauerText(z.dauerMs)}</span>
-        <span className="dta-pegel" aria-hidden="true">
+        {stoppt ? <span className="dta-status" role="status">{tt(z.hinweis || HINWEIS_STOPPT)}</span> : <span className="dta-pegel" aria-hidden="true">
           {Array.from({ length: PEGEL_BALKEN }, (_, i) => { const v = balken[balken.length - PEGEL_BALKEN + i] || 0; return <i key={i} style={{ height: Math.round(3 + v * 21) + "px" }} />; })}
-        </span>
-        <span className="dta-hinweis">{tt("max.")} {dauerText(AUDIO_MAX_MS)}</span>
-        <button type="button" className="dta-knopf" onClick={onAnhoeren} aria-label={tt("Stopp und anhören")} title={tt("Stopp und anhören")}><AudioIcon name="stopp" /></button>
+        </span>}
+        {!stoppt && <span className="dta-hinweis">{tt("max.")} {dauerText(AUDIO_MAX_MS)}</span>}
+        {!stoppt && <button type="button" className="dta-knopf" onClick={onAnhoeren} aria-label={tt("Stopp und anhören")} title={tt("Stopp und anhören")}><AudioIcon name="stopp" /></button>}
         <button type="button" className="dta-knopf dta-haupt" onClick={onSenden} disabled={busy} aria-label={tt("Senden")} title={tt("Senden")}><AudioIcon name="senden" /></button>
       </div>
     );
@@ -55,11 +65,10 @@ export function AufnahmeAnsicht({ zustand, balken = [], vorhoerUrl = "", vorhoer
       </div>
     );
   }
-  const startet = z.phase === "startet";
   return (
     <div className="dta-start">
-      <button type="button" className="dta-knopf dta-mikro" aria-pressed={startet} disabled={startet} onClick={onStart}
-        aria-label={tt(startet ? "Mikrofon wird geöffnet" : "Sprachnachricht aufnehmen")} title={tt("Sprachnachricht aufnehmen")}><AudioIcon name="mikro" /></button>
+      <button type="button" className="dta-knopf dta-mikro" aria-pressed="false" onClick={onStart}
+        aria-label={tt("Sprachnachricht aufnehmen")} title={tt("Sprachnachricht aufnehmen")}><AudioIcon name="mikro" /></button>
       {z.phase === "fehler" ? <p className="dta-fehler" role="alert">{tt(FEHLER_TEXTE[z.fehler] || FEHLER_TEXTE.fehler)}</p> : null}
     </div>
   );

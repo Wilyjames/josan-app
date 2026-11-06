@@ -12,6 +12,7 @@ export const AUDIO_CSS = `
 .dta-knopf[disabled]{opacity:.5;cursor:default}
 .dta-knopf.dta-haupt{background:var(--akzent);color:var(--akzent-tinte);border-color:var(--akzent)}
 .dta-knopf.dta-gefahr{color:var(--st-gefahr)}
+.dta-mikro[aria-pressed="true"][disabled]{opacity:1}
 .dta-mikro[aria-pressed="true"]{background:var(--st-gefahr);color:var(--flaeche);border-color:var(--st-gefahr)}
 .dta-leiste{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;border:1px solid var(--linie);border-radius:24px;background:var(--flaeche-tief);box-sizing:border-box;width:100%;max-width:560px}
 .dta-zeit{font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--tinte);min-width:3.2em}
@@ -19,6 +20,7 @@ export const AUDIO_CSS = `
 @keyframes dta-puls{50%{opacity:.35}}
 .dta-pegel{display:flex;align-items:center;gap:2px;height:24px;flex:1 1 auto;min-width:40px;overflow:hidden}
 .dta-pegel i{display:block;width:3px;border-radius:2px;background:var(--akzent);min-height:3px;transition:height .1s linear}
+.dta-status{flex:1 1 auto;min-width:0;font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dta-hinweis{font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap}
 @media(max-width:480px){.dta-leiste{gap:4px;padding:4px 6px}.dta-leiste .dta-pegel{min-width:24px}}
 .dta-fehler{font-size:var(--fs-sm);color:var(--st-gefahr);background:var(--st-gefahr-fl);border-radius:12px;padding:8px 12px;max-width:42em}

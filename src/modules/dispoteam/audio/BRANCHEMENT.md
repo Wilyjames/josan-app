@@ -22,7 +22,7 @@ import { audioSpeichern } from "../audio/audioSpeichern.js";
 import { audioNachricht } from "../audio/vertrag.js";
 // état du composer
 const [audioPhase, setAudioPhase] = useState("bereit");
-const nimmtAuf = audioPhase === "startet" || audioPhase === "nimmt-auf" || audioPhase === "fertig";
+const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(audioPhase);   // phases d'AudioAufnahme (aufnahme.js)
 const audioSenden = async (aufnahme) => {            // aufnahme = { blob, mime, dauerMs, pegel }
   const meta = await audioSpeichern(aufnahme.blob, aufnahme);   // prepFile/saveFile → { dateiId, mime, dauerMs, groesse, wellenform }
   const a = audioNachricht(meta);

@@ -4,12 +4,14 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { aufnahmeErstellen, fehlerArt, FEHLER_TEXTE } from "../aufnahme.js";
+import { aufnahmeErstellen, fehlerArt, FEHLER_TEXTE, START_FRIST_MS, HINWEIS_STOPPT } from "../aufnahme.js";
+import { DEKODIER_FRIST_TEXT } from "../audioSpeichern.js";
+import fs from "node:fs";
 import { audioSpeichern, wellenformBerechnen } from "../audioSpeichern.js";
 import { anmelden, spielen, umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, blaseVerbinden, istAngemeldet } from "../wiedergabe.js";
 import { prepFile, DATEI_DATA_URL_MAX } from "../../../../lib/files.js";
 import {
-  audioNachricht, audioFehler, mimeWaehlen, dauerText, audioPushText, istAudioNachricht, AUDIO_MAX_MS, AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, TEXT_NICHT_MOEGLICH, mimeErlaubt,
+  audioNachricht, audioFehler, mimeWaehlen, dauerText, audioPushText, istAudioNachricht, AUDIO_MAX_MS, AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, TEXT_NICHT_MOEGLICH, mimeErlaubt, AUDIO_MIMES,
 } from "../vertrag.js";
 import { AufnahmeAnsicht, zuGross } from "../AudioAufnahme.jsx";
 import AudioBlase, { BlaseAnsicht, dateiSpielbar } from "../AudioBlase.jsx";
@@ -17,14 +19,16 @@ import { AUDIO_CSS } from "../audioStil.js";
 import { anzeigeArt } from "../../logic.js";
 
 // — les simulateurs —
-function fakeUmgebung({ unterstuetzt = ["audio/webm;codecs=opus", "audio/mp4"], gum = "ok", startWirft = false, ctorWirft = false, leer = false } = {}) {
+function fakeUmgebung({ unterstuetzt = ["audio/webm;codecs=opus", "audio/mp4"], gum = "ok", startWirft = false, ctorWirft = false, leer = false, asyncStop = false } = {}) {
   const spuren = [{ stopped: false, stop() { this.stopped = true; } }];
   const stream = { getTracks: () => spuren };
   class MR {
     static isTypeSupported(m) { return unterstuetzt.includes(m); }
     constructor(s, opts) { if (ctorWirft) throw new Error("NotSupportedError"); this.stream = s; this.mimeType = opts.mimeType; this.state = "inactive"; MR.letzter = this; MR.zahl = (MR.zahl || 0) + 1; }
     start() { if (startWirft) throw new Error("InvalidStateError"); this.state = "recording"; }
-    stop() { this.state = "inactive"; this.ondataavailable({ data: new Blob(leer ? [] : ["abc"], { type: this.mimeType }) }); this.onstop(); }
+    stop() { this.state = "inactive"; this.stopZahl = (this.stopZahl || 0) + 1;
+      const ende = () => { this.ondataavailable({ data: new Blob(leer ? [] : ["abc"], { type: this.mimeType }) }); this.onstop(); };
+      if (asyncStop) this.fertig = ende; else ende(); }
   }
   class AC {
     constructor() { AC.offen = (AC.offen || 0) + 1; }
@@ -145,7 +149,7 @@ describe("audioSpeichern (chaîne de fichiers existante)", () => {
     const prep = vi.fn(async (f) => ({ name: f.name, type: f.type, data: "data:audio/webm;base64,AAA" }));
     const b = new Blob(["xyz"], { type: "audio/webm;codecs=opus" });
     const r = await audioSpeichern(b, { mime: "audio/webm;codecs=opus", dauerMs: 42000 }, { prep, save, id: () => "sn-test-1", AudioContextCtor: AC });
-    expect(r).toMatchObject({ dateiId: "sn-test-1", mime: "audio/webm;codecs=opus", dauerMs: 42000, groesse: 3 });
+    expect(r).toMatchObject({ dateiId: "sn-test-1", mime: "audio/webm;codecs=opus", dauerMs: 42300, groesse: 3 });   // durée DÉCODÉE (42,3 s), pas l'horloge (42 000)
     expect(r.wellenform.length).toBeGreaterThan(0); expect(r.wellenform.length).toBeLessThanOrEqual(64);
     expect(r.wellenform.every((v) => v >= 0 && v <= 1)).toBe(true);
     expect(Math.max(...r.wellenform)).toBe(1);
@@ -354,8 +358,120 @@ describe("Lecture unique : bulle et réécoute inscrites", () => {
     expect(dateiSpielbar({ data: "data:image/png;base64,AAA" })).toBe(false);
   });
   it("mime : liste blanche", () => {
-    for (const m of ["audio/webm", "audio/webm;codecs=opus", "audio/ogg; codecs=opus", "audio/mp4", "audio/mpeg"]) expect(mimeErlaubt(m)).toBe(true);
-    for (const m of ["audio/x-evil", "video/mp4", "text/html", "audio/webm;evil=1", ""]) expect(mimeErlaubt(m)).toBe(false);
+    for (const m of ["audio/webm", "audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/ogg", "audio/mp4", "audio/mpeg"]) expect(mimeErlaubt(m)).toBe(true);
+    for (const m of ["audio/x-evil", "video/mp4", "text/html", "audio/webm;evil=1", "", "audio/ogg; codecs=opus", 'audio/ogg; codecs="opus,vorbis"', "AUDIO/WEBM", "audio/webm "]) expect(mimeErlaubt(m)).toBe(false);
+    // la borne de taille est calculée sur le plus long type admis : elle tient pour tous
+    expect(Math.max(...AUDIO_MIMES.map((m) => m.length))).toBe("audio/webm;codecs=opus".length);
     expect(() => audioNachricht({ dateiId: "a", mime: "audio/x-evil", dauerMs: 1000, wellenform: [] })).toThrow("Audioformat");
+  });
+});
+
+// ------------------------------------------------------------
+//  TOUR 3 (relecture coord T2, ff4c1e52a) — rouges posés sur 33aa1d16f.
+// ------------------------------------------------------------
+const fakeDoc = () => { const h = new Set(); return { hidden: false, addEventListener: (n, f) => n === "visibilitychange" && h.add(f), removeEventListener: (n, f) => h.delete(f), verstecken() { this.hidden = true; for (const f of [...h]) f(); }, zahl: () => h.size }; };
+
+describe("Tour 3 — startet, stoppt, annulation, durée", () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-11-06T09:00:00Z")); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("m1 : « startet » montre le texte et Abbrechen ; sans réponse en 15 s → fehler clair, flux tardif fermé", async () => {
+    const h = renderToStaticMarkup(<AufnahmeAnsicht zustand={{ phase: "startet" }} />);
+    expect(h).toContain("Mikrofon wird geöffnet…");
+    expect(h).toContain('aria-label="Abbrechen"');
+    const f = fakeUmgebung({ gum: "spaet" });
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    const p = a.starten(); await flush();
+    vi.advanceTimersByTime(START_FRIST_MS - 1);
+    expect(a.zustand().phase).toBe("startet");
+    vi.advanceTimersByTime(2);
+    expect(a.zustand()).toMatchObject({ phase: "fehler", fehler: "keine-antwort" });
+    expect(renderToStaticMarkup(<AufnahmeAnsicht zustand={a.zustand()} />)).toContain("Keine Antwort auf die Mikrofon-Anfrage");
+    f.freigeben(); await p; await flush();
+    expect(f.spuren[0].stopped).toBe(true); expect(f.MR.zahl || 0).toBe(0);
+  });
+
+  it("m2 : Stopp puis Abbrechen avant la fin de l'arrêt → jamais « fertig »", async () => {
+    const f = fakeUmgebung({ asyncStop: true }); const phasen = [];
+    const a = aufnahmeErstellen({ umgebung: f.umgebung, onZustand: (z) => phasen.push(z.phase) });
+    await a.starten(); vi.advanceTimersByTime(2000);
+    const anhoeren = a.stoppen();
+    expect(a.zustand().phase).toBe("stoppt");
+    expect(await a.abbrechen()).toBeNull();
+    f.MR.letzter.fertig();
+    expect(await anhoeren).toBeNull();
+    expect(a.zustand().phase).toBe("bereit");
+    expect(phasen).not.toContain("fertig");
+    expect(f.spuren[0].stopped).toBe(true);
+  });
+
+  it("m2 : Senden puis Abbrechen avant la fin de stop → rien n'est envoyé", async () => {
+    const f = fakeUmgebung({ asyncStop: true }); const gesendet = [];
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    await a.starten(); vi.advanceTimersByTime(1500);
+    const senden = a.stoppen().then((e) => { if (e) gesendet.push(e); });   // le chemin de « Senden »
+    await a.abbrechen();
+    f.MR.letzter.fertig(); await senden;
+    expect(gesendet).toEqual([]);
+    expect(a.zustand().phase).toBe("bereit");
+  });
+
+  it("m4 : arrêt automatique à 2:00 + Senden pendant l'arrêt → part une fois l'arrêt fini ; micro pendant l'arrêt → retour visible", async () => {
+    const f = fakeUmgebung({ asyncStop: true });
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    await a.starten(); vi.advanceTimersByTime(AUDIO_MAX_MS + 100);
+    expect(a.zustand().phase).toBe("stoppt");
+    const senden = a.stoppen();                       // Senden cliqué pendant l'arrêt
+    await a.starten();                                // clic sur le micro pendant l'arrêt
+    expect(f.getUserMedia).toHaveBeenCalledTimes(1);
+    expect(a.zustand().hinweis).toBe(HINWEIS_STOPPT);
+    expect(renderToStaticMarkup(<AufnahmeAnsicht zustand={a.zustand()} />)).toContain(HINWEIS_STOPPT);
+    f.MR.letzter.fertig();
+    const e = await senden;
+    expect(e && e.blob).toBeInstanceOf(Blob);
+    expect(e.dauerMs).toBe(AUDIO_MAX_MS);
+    expect(f.MR.letzter.stopZahl).toBe(1);
+  });
+
+  it("m3 : page cachée 5 min (minuteur gelé) → pas de 2:00 fictives ; visibilitychange arrête la prise", async () => {
+    const f = fakeUmgebung();
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    await a.starten(); vi.advanceTimersByTime(3000);
+    vi.setSystemTime(Date.now() + 5 * 60 * 1000);    // l'horloge saute, les minuteurs n'ont pas tourné
+    vi.advanceTimersByTime(100);
+    expect(a.zustand().phase).toBe("fertig");
+    expect(a.zustand().ergebnis.dauerMs).toBeLessThan(5000);
+    const g = fakeUmgebung(); const doc = fakeDoc();
+    const b = aufnahmeErstellen({ umgebung: { ...g.umgebung, document: doc } });
+    await b.starten(); vi.advanceTimersByTime(2000);
+    expect(doc.zahl()).toBe(1);
+    doc.verstecken();
+    expect(b.zustand().phase).toBe("fertig");
+    expect(g.spuren[0].stopped).toBe(true);
+    expect(doc.zahl()).toBe(0);
+  });
+});
+
+describe("Tour 3 — décodage, contrat sans dépendance", () => {
+  it("m7 : decodeAudioData qui ne rend jamais la main → erreur après le délai, AudioContext fermé, rien de déposé", async () => {
+    let geschlossen = 0;
+    const haengt = class { decodeAudioData() { return new Promise(() => {}); } close() { geschlossen++; } };
+    const save = vi.fn();
+    await expect(audioSpeichern(new Blob(["x"], { type: "audio/webm" }), { mime: "audio/webm", dauerMs: 1000 },
+      { prep: async (f) => ({ name: f.name, type: f.type, data: "data:x" }), save, AudioContextCtor: haengt, fristMs: 5 })).rejects.toThrow(DEKODIER_FRIST_TEXT);
+    expect(geschlossen).toBe(1); expect(save).not.toHaveBeenCalled();
+  });
+  it("durée : l'audio décodé fait foi ; plus de 2:00 décodées → refusé", async () => {
+    const lang = class { async decodeAudioData() { return { duration: 300, getChannelData: () => new Float32Array(64).fill(0.5) }; } close() {} };
+    await expect(audioSpeichern(new Blob(["x"], { type: "audio/webm" }), { mime: "audio/webm", dauerMs: 120000 },
+      { prep: async (f) => ({ name: f.name, type: f.type, data: "data:x" }), save: async () => {}, AudioContextCtor: lang })).rejects.toThrow("zu lang");
+  });
+  it("m5 : vertrag.js ne dépend que du module feuille dateiGrenze.js, qui n'importe rien", () => {
+    const v = fs.readFileSync(new URL("../vertrag.js", import.meta.url), "utf8");
+    const imports = [...v.matchAll(/^import .* from "([^"]+)"/gm)].map((m) => m[1]);
+    expect(imports).toEqual(["../../../lib/dateiGrenze.js"]);
+    const g = fs.readFileSync(new URL("../../../../lib/dateiGrenze.js", import.meta.url), "utf8");
+    expect(g).not.toMatch(/^import /m);
+    expect(fs.readFileSync(new URL("../../../../lib/files.js", import.meta.url), "utf8")).toMatch(/from "\.\/dateiGrenze\.js"/);
   });
 });
