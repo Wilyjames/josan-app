@@ -1,5 +1,19 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 09:30 UTC — coordinateur : contrôle complet de la prod (d61b5c158) et décisions de Wilfrid
+- **PROD = STAGING = d61b5c158 (index-CIGEn6Je.js)** depuis 08:34 (K3, go de Wilfrid). Plus aucun deploy avant le hotfix (Wilfrid). Cible du hotfix = d61b5c158 : aucun fichier en commun avec cfb9bb5b4..d61b5c158.
+- **Hotfix des cascades** : relecture 2 REFUSÉE (une reprise déclarée sûre efface plan_bloecke, les Kästen remontent, ist/anwesen passent au voisin = classe de l'incident). Tour 3 en cours.
+- **Contrôle (8 volets, lecture seule, comptes de test + 1 audit SQL en lecture seule, autorisé par Wilfrid)** :
+  - schéma : 577/578 migrations (030100 en attente, voulu) ; rien ne manque au code ; 0 table ouverte, 0 fonction anon, 0 definer sans search_path.
+  - code : chaîne verte, portes 0/0, sweep 40/40, banc 194/194 ; MAIS les 25 défauts de l'audit ca85 sont tous en prod, et le sweep ne les voit pas.
+  - données : planung et lohn 0 écart ; stammdaten 7 fiches divergentes ; 12 notifications perdues (notifv2) ; collisions arrêtées depuis le 31.10.
+  - file d'écritures : 303 épisodes ; 20 perdus probables, 59 inconnus (avant le 24.10) ; boucle de refusion (state:dokumente 283 fois en 76 min).
+  - lenteur : serveur sain (140-370 ms, 0 erreur) ; bundle 1,98 Mo br / 6,9 Mo JS ; relecture de tout 2 min après la connexion puis toutes les 30 min ; MA schlank éteint.
+  - **FUITES (BLOQUANT)** : la MA lit ist/conf2/wa/verf/qualis de tous (vérifié par le coordinateur : ist 143 entrées) ; Lohn/QM/TL/EL lisent les métadonnées médicales via state:verwaltung.
+  - Notfall : l'alerte part sans le Sakra (droit de colonne mitarbeiter, 42501).
+- **Décisions de Wilfrid (09:25)** : fermer B1 (MA → ses lignes seulement) ; métadonnées médicales réservées aux rôles qui ont le droit sur les documents médicaux ; paie lue par l'EL : on garde (Q23).
+- **Lots** : serene → H3 (+3 gardes de mois) ; gate-sweep → H2, puis H2-bis (file d'écritures, page Diagnose de relevé) ; okt → étape 6 (--pruefen) ; neufs : **notfall-sakra** (session_01UVC4SuXA39116iahhdXe4S), **droits-fuites** (session_01UVC4SqbcZywXvJyZBfckBN). Ancres (216 noms) : fenêtre à ouvrir. Lenteur et réparation des données : après le hotfix.
+
 ## 2026-11-06 07:55 UTC — coordinateur : Wilfrid, « décide tout selon ton Vorschlag » (octobre, gel, écriture)
 - **1. Les 21 heures réelles et 35 présences d'octobre sans place dans le classeur** : mises de côté par l'outil, dans backup:okt-umschluesseln:<semaine>, et listées. Jamais supprimées. Elles sortent de la semaine, et le classeur fait foi pour octobre (ordre de Wilfrid).
 - **2. Le gel du staging est levé APRÈS le hotfix en prod**, et seulement alors.
