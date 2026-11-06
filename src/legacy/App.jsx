@@ -285,9 +285,9 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
-import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrVon, datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
+import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
 import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -529,7 +529,7 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; import VertragsWochenstunden from "../modules/lohn/components/VertragsWochenstunden.jsx"; import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
-import { KATEGORIE_LOHNART, NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js";
+import { NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js"; import { datevGrundlageCsv } from "../modules/lohn/datevGrundlage.js";   // AUDIT L-B3
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -16523,7 +16523,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const datev=async()=>{
     if(!darfExport)return toast(tt("Export nur für die Lohnbuchhaltung"),"warn");const pnrFehler=datevPnrPruefliste(Object.keys(rows),sd);if(pnrFehler.length)return datevPnrVerweigern(pnrFehler,{frage,oeffne:oeffneZiel,toast});
     const vm=await vermerkFuerExport();
-    const esc=(x)=>String(x??"").replace(/[;\n"]/g," ").trim();
+    const out=datevGrundlageCsv(einheit.res,sd,{vermerk:vm});   /* AUDIT L-B3 (06.11.2026, C.aud-lohn) : le fichier naît du DATEV du module — TOUTES les lignes du Brutto (1005/1006/1007-1009/1012/1013 comprises), sans 2000/2001 (modules/lohn/datevGrundlage.js) */
     // n°292 (Wortlaut 159) : cette porte inventait ses numeros comme celle du
     // module — `laNext=8100` dans l ordre d apparition. Les DEUX lisent
     // desormais le numero ECRIT DANS LA REGLE : deux portes, une autorite.
@@ -16531,15 +16531,15 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // mois exporte (`mk`) — deux versions relayees d une meme regle (decision
     // 3) portent le meme nom, et sans la date c est toujours la premiere
     // ecrite dans la liste qui repondait.
-    const laFor=(zv,zn)=>(zv&&zv.lohnart!=null?zv.lohnart:(lohnartFuerZuschlagName(sd,zn,mk)??ZUSCHLAG_LOHNART_BASIS));
+    /* L-B3 : datevGrundlage */
     // JOSAN-P1-018 : même colonne, même place que `csvDatev` du module.
-    let out="Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"+VERMERK_SPALTEN+"\n";
+    /* L-B3 : datevGrundlage */
     // n°377 : idem ici — la colonne « Name » du DATEV disait la clé. La
     // « Personalnummer » garde son repli sur la clé (un identifiant ne
     // change pas de valeur parce qu'un affichage etait faux).
-    Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
-      const ma=maByName(sd,n);const pnr=datevPnrVon(sd,n);
-      const stkl=esc((ma&&ma.steuerklasse)||"");let hSum;
+    /* L-B3 : datevGrundlage */
+    /* L-B3 : datevGrundlage */
+    /* L-B3 : datevGrundlage */
       // n°195 : le DATEV part au Lohnbuero. Sa colonne « Stunden » additionnait
       // le PLAN pendant que sa colonne « Betrag » venait du REEL — deux
       // colonnes de la MEME ligne qui ne se recoupaient plus.
@@ -16550,27 +16550,27 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // que ce fichier tenait pour lui seul. Deux sommes des mêmes minutes
       // peuvent s'écarter dès que l'une des deux change de filtre — et c'est
       // le fichier du Lohnbüro qui aurait arbitré. `v.net` EST cette somme.
-      hSum=v.net;
+    /* L-B3 : datevGrundlage */
       // n°230 : ce fichier ne recompose plus ses propres lignes de Zuschlag. Il
       // ecrit CELLES de l ecran (`v.zuschlaege`, deja arrondies au centime) —
       // sinon la somme de ses lignes ne redonne pas le Brutto de la colonne
       // voisine, et le Steuerberater arbitre un centime tout seul.
-      const zAgg=v.zuschlaege||{};
-      out+=[esc(pnr),esc(v.nom),stkl,mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2),vm].join(";")+"\n";
+    /* L-B3 : datevGrundlage */
+    /* L-B3 : datevGrundlage */
       // n°224 : les catégories payées sortent AUSSI par cette porte — mêmes
       // Lohnarten stables (1001..1004) que le DATEV du module, pas de ligne à 0 €.
-      Object.entries(v.katJe||{}).forEach(([kid,k])=>{
-        if(!KATEGORIE_LOHNART[kid]||!(k&&k.summe>0))return;
-        out+=[esc(pnr),esc(v.nom),stkl,mk,KATEGORIE_LOHNART[kid],esc(k.kuerzel),k.stunden.toFixed(2),k.summe.toFixed(2),vm].join(";")+"\n";});
+    /* L-B3 : datevGrundlage */
+    /* L-B3 : datevGrundlage */
+    /* L-B3 : datevGrundlage */
       // n229 : l'UZ mensuel (regime « ausbezahlt ») sort par la meme porte, sous
       // sa Lohnart — comme chaque autre Zuschlag-Art. n°230 : il EST desormais
       // une entree de `v.zuschlaege`, donc cette boucle l ecrit, une fois.
-      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(v.nom),stkl,mk,laFor(zv,zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2),vm].join(";")+"\n";});});
+    /* L-B3 : datevGrundlage */
     // n°241 : le DATEV du BRUT porte desormais son propre nom. Il n a pas de
     // ligne `Lohnart 2000` (les retenues) : sous le nom du fichier de
     // reference, le Steuerberater ne pouvait pas savoir lequel des deux il
     // avait ouvert — et le second effacait le premier dans son dossier.
-    out=csvDeutsch(out);downloadText(lohnDateiname("DATEV_Lohn","grundlage",mk),out,"text/csv");toast(tt("DATEV-Export erstellt"));};
+    downloadText(lohnDateiname("DATEV_Lohn","grundlage",mk),out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
   // ============================================================
   //  21.08 · DÉFAUT n°322 — LE MÊME ÉCRAN PAYAIT L'HOMME ET NIAIT SON TRAVAIL.
