@@ -6,6 +6,9 @@ Auditeur adverse, sous C. Rien corrigé. Bancs : `bancs/` (à copier sous `src/_
 
 | # | Gravité | Fichier:ligne | Constat | Banc |
 |---|---|---|---|---|
+| L-1 | **Bloquant — ALERTE droits** | `supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1008` (règle MA `state:ln` = `karte/blocktag`, clé seule) ; `20261028020300_r32_feldprojektion_ln.sql:31` ; garde client seule `src/modules/ln/repository.js:101` | Le Sakra/MA, par `app_state_eigen_schreiben`, ① s'accepte lui-même son LN (`st:"geprueft"`, `pruefer` = lui), ② rabat un LN déjà accepté en `hochgeladen` avec une autre pièce, ③ efface `anzahlAblehnungen` (escalade S-085). Les trois sont acceptés. | `bancs/ln-ma-selbst-akzeptiert-pglite.test.js` ①②③ ROUGES |
+| L-2 | **Bloquant — ALERTE fuite** | `supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:134-136` (`state:sakrakanal`, `state:lnklaerung`, `state:lnanfragen` = `offen`, « DÉCISION : projection » jamais faite) | Tout compte MA lit en REST le message du LN-Management adressé à un autre MA (avec pièce), la Klärung interne LN-Management ↔ Einsatzleitung d'un chantier étranger, la réclamation de LN adressée à un autre. | `bancs/ln-ma-liest-fremdes-pglite.test.js` ①②③ ROUGES (témoin `ln_postfach` VERT) |
+| L-3 | Majeur (notifications perdues) | `src/modules/ln/repository.js:327, 381` ; `managementRepository.js:288, 577` | Cloches LN à id fixe et texte identique : un nouveau dépôt après retrait, un 2e refus au même motif, la 2e escalade Einsatzleitung/PM restent « lues » (`meldungUnveraendert`) ; `entfernen` laisse la cloche d'un LN retiré (clic mort). | `bancs/ln-glocke-stumm.test.js` 4 ROUGES |
 | N-1 | **Bloquant — ALERTE droits** | `supabase/migrations/20261027040100_app_state_eigen.sql:569-577` (spec `state:notation`, part `notenVorschlaege`) + `app_state_eigen_mischen` l.320-360 | Le MA réécrit le `delta` de sa propre proposition de malus ouverte (−5 → +1, notiz « pünktlich ») via `app_state_eigen_schreiben` ; accepté, puis posé tel quel par `ereignisEntscheiden` (`notation/repository.js:540`). | `bancs/notation-ma-eigen-schreiben-pglite.test.js` N4 ROUGE |
 | N-2 | **Bloquant — ALERTE droits** | idem | Le MA dépose lui-même une proposition `{quelle:"puenktlichkeit", status:"vorgeschlagen", delta:40}` : acceptée (`delta` non borné). | même banc, N5 ROUGE |
 | Z-1 | **Bloquant — ALERTE droits** | `supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:131` (`state:anschlaege` = `offen` pour le MA) ; filtre seulement client `anschlaege/logic.js:41`, `hooks.js:79` | Un Aushang adressé à la seule Dispo (`zielgruppe:["dispo"]`) est rendu à tout compte Mitarbeiter par le serveur. | `bancs/brett-zielgruppe-rest-pglite.test.js` Z1 ROUGE |
@@ -31,6 +34,10 @@ Auditeur adverse, sous C. Rien corrigé. Bancs : `bancs/` (à copier sous `src/_
 - **Scénario.** Le Sakra dépose le LN d'un poste Fr–Mo sur le vendredi (KW45), puis, le lundi, le même PDF sur le lundi (KW46) → même `fileId`. Le bureau vérifie KW45 et clique « Speicher freigeben » KW45 (mot LÖSCHEN). Le LN du lundi (KW46, `hochgeladen`, non vérifié) pointe vers un binaire `null` : la preuve est perdue, « nur über ein Backup ». Même effet sur un billet de corbeille LN (`dateiPapierkorb.fileId`) qui partage le binaire : sa restauration raccroche un fichier vide.
 - **Même trou, geste de masse.** `freigebenAlle` (l. 14909-14917) ne libère que des LN à `fileId` non nul : il épargne les billets de corbeille LN mais détruit leur binaire s'il est partagé.
 - **Banc.** `bancs/a2-speicher-woche-geteilte-datei.test.js` — ROUGE : `expected null to be truthy`.
+
+## LN / Postfach (sous-audit, bancs rejoués par moi : 10 rouges / 3 verts)
+
+Vérifié conforme : projection `state:ln` du MA limitée à ses Block-Tags, écriture sur le jour d'un autre refusée (42501) ; `state:ln_postfach` illisible pour le MA ; `ln_einreichen` (SQL) contrôle le propriétaire et le statut ; dates Europe/Berlin du LN cohérentes ; aucun calcul d'heures LN ne remonte en paie. Non établi : écran mort LnPostfach, doublon d'upload hors ligne.
 
 ## Notation / Schwarzes Brett (sous-audit, bancs rejoués par moi : 10 rouges / 5 verts)
 
