@@ -6,6 +6,7 @@ Lot B.notation (compte B, coordinateur B), relecteur C.aud-doku. Branche `coord/
 | Date (Berlin) | État | Quoi |
 |---|---|---|
 | 07.11.2026 | RENDU | N-1, N-2, N-3, N-4, Z-1, Z-2, B-1 corrigés. Bancs de l'audit copiés sous `src/__tests__/notation-brett/` : 10 rouges sur a1f95e4a4, 15/15 verts ici ; deux bancs du chemin légitime ajoutés (12/12). Voisins : 108 fichiers / 1517 tests verts (anschlaege, notation, kvEigen, w4, s1, realtime). Mutants : 6 tués sur 6 (plus 1 équivalent, noté). Migrations 20261107132500, 20261107132600 (jamais posées). App.jsx 22520, roles 1901, styles 21440. |
+| 07.11.2026 | RENDU (complément) | Ajout de B (balayage KV C.aud-droits 29baf9425, point « offen » brett/anschlaege/brettack/anschlag_lesungen) : même correctif, plus state:brett / state:brettack fermés au MA (« zu »). Banc P7 (rouge sans la ligne, mutant tué). notation-brett 28/28, bancs legacy brett 15 fichiers / 139 verts, s1 + realtime verts. |
 
 ## Décisions prises (règle Wilfrid 06.11 : trancher, noter, continuer)
 
@@ -22,7 +23,8 @@ Lot B.notation (compte B, coordinateur B), relecteur C.aud-doku. Branche `coord/
    en PGlite (L6).
 4. **Z-1, « sakra »** : rendu à tout Mitarbeiter (SAKRA est une affectation de Schicht, pas un attribut du
    compte) ; seuls les Aushänge du bureau (dispo, rôles) sortent de la part. state:brett / state:brettack
-   (legacy, toujours « alle ») restent « offen ».
+   (legacy) : fermés au MA sans part — leur seul lecteur, migriereVomLegacy, refuse déjà le Mitarbeiter, et
+   App.jsx les charge avec un défaut.
 5. **Temps réel** : le topic « anschlaege » suivait app_state_lesbar, désormais faux pour le MA ; il s'ouvre au
    MA qui a une part (signal vide). Sans cela le téléphone ne se rafraîchissait plus.
 6. **B-1, signature Dispo** : la cloche vise un rôle (dispo:<drole>) ; elle reste après la signature d'une

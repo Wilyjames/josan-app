@@ -51,6 +51,8 @@ beforeAll(async () => {
   await q("insert into auth.users (id, email) values ($1, 'ma1@lot.test'), ($2, 'el@lot.test')", [MA1, EL]);
   await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'ma1@lot.test', 'mitarbeiter', 'ma-1', 'Anna Muster')", [MA1]);
   await q("insert into public.profiles (id, email, role, drole) values ($1, 'el@lot.test', 'dispo', 'einsatzleiter')", [EL]);
+  await q("insert into public.app_state (key, value, version) values ('state:brett', $1, 1), ('state:brettack', $2, 1) on conflict (key) do update set value = excluded.value",
+    [JSON.stringify([{ id: "b1", text: "Alt", von: "Eva" }]), JSON.stringify({ b1: { "eva@test.invalid": "t1", "ma-2": "t2" } })]);
   for (const k of ["state:anschlaege", "state:anschlag_lesungen"]) {
     await q("insert into public.app_state (key, value, version) values ($1, '{}', 1) on conflict (key) do nothing", [k]);
   }
@@ -92,6 +94,13 @@ describe("LOT notation-brett · la part Brett du Mitarbeiter", () => {
     const p = await eigen(MA1, "state:anschlag_lesungen");
     await fehler(schreibt(MA1, "state:anschlag_lesungen", { ...p.value, "an-buero": { "ma-1": "t6" } }, p.version));
     expect((await voll("state:anschlag_lesungen"))["an-buero"]).toEqual({ "d:eva@test.invalid": "t3" });
+  });
+
+  it("P7 legacy (balayage C.aud-droits) : le MA ne lit plus state:brett ni state:brettack ; la Dispo, si", async () => {
+    for (const k of ["state:brett", "state:brettack"]) {
+      expect((await als(MA1, () => q("select key from public.app_state where key = $1", [k]))).length, k).toBe(0);
+      expect((await als(EL, () => q("select key from public.app_state where key = $1", [k]))).length, k).toBe(1);
+    }
   });
 
   it("P6 la Dispo lit les deux lignes entières, comme avant", async () => {
