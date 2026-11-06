@@ -1,4 +1,4 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 22:11Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 22:28Z
 - 24 fenêtres de lot (nouvelles : B.css css-mobile, B.h2 h2-mineurs-reprise ; B.hotfix recyclé en sante-prod) : voir annuaire/B.md (adresse, session, contenu, branche, relecteur, plage de migrations).
 - ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1, D-2 et D-4 (290fb2b83) ; srv-app-state-declencheurs d181fd797 ; notation-brett dbe607a4f ; r1-reindex 2e05df666 (C.aud-plan) ; glocke-droits 2baca2ca2 (avec droits-fuites + d772bf88e) ; stat ST-06/ST-07 35f448e78 ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
 - Fenêtres archivées : B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
@@ -9,7 +9,9 @@
 - PAUSE C jusqu'à 01:10Z : RENDU vers A.rel-paie / A.rel-droits / A.rel-dispo (voir annuaire) ; 24 fenêtres prévenues.
 - Acceptés en plus : admin-a5 73993b869, kv-droits d1ee9cf33, dokumente-tetes 4af39b082. Refusé : stat f71a6e5f5 (17014 sans porte).
 - D-3 (mineur, doku) : B.doku ne le prend PAS dans son lot. Il faudrait un filtre conditionnel par élément, qui touche app_state_eigen_schreiben (objet droits-fuites), et le PDF est déjà protégé par D-2 ; le banc a3 le tient en it.fails. Décision B : reporté à un lot à part après le train 24.
-- Train 23 : A annonce un sha DÉFINITIF (h2-mineurs retiré) ; aucun rebase avant. Bloquants : B.r1 ZF-06 v3 (ZF-06-g) puis ZF-02 ; K08 à compléter ; A12 rejeté (B.notif) ; rouges-toleres à refaire.
+- TRAIN 23 DÉPLOYÉ dcccbfb32 (22:24Z) : diffusé à 22:27Z aux 24 fenêtres. Rebase en cours, RENDU delta à A.rel-*.
+- Nouveau : kv_paritaet_lesen → B.trig ; S1 corrigé → B.hotfix ; B.ps01 recyclé (nouvelle session …LJj3xb783fAyEHPC5u).
+- Acceptés : h2-mineurs-reprise bb938cdec, lohn-buero d8ff85a06, paie-reelle 473e11bdc, semis dispomsgs 63f55860f, A12 3e28e65fa, ln-l123 2de44f552.
 - J'attends :
   - le sha de la prod du train 23 (A), pour que toutes les fenêtres rebasent ;
   - une plage de migrations supplémentaire (A) ;
