@@ -243,6 +243,9 @@ async function wiederherstellen(welt, weltKurz, ts) {
   //  base dans un essai à blanc, et seulement ensuite écrit.
   console.log(`PLAN DE RETOUR depuis ${key} :`);
   const schritte = [];
+  //  Tour 5 (n5-2) : une clé écrite DEPUIS notre écriture (version > photo + 1) — le retour
+  //  effacerait ce que l'app y a posé après nous. ATTENTION, et un drapeau explicite exigé.
+  const neuer = [];
   for (const { key: k } of schreibReihenfolge(Object.keys(p.schluessel).map((k2) => ({ key: k2 })))) {
     const v = p.schluessel[k];
     //  Une clé que l'écriture a CRÉÉE (la sauvegarde « beiseite ») n'a pas
@@ -258,24 +261,58 @@ async function wiederherstellen(welt, weltKurz, ts) {
     else if (v.nurWoche) wert = JSON.stringify(wocheZurueckspielen({ tag: v.nurWoche, key: k, jetzt: jsonOderNull(jetzt.value), photo: jsonOderNull(wert), wi: Number.isInteger(v.wi) ? v.wi : -1 }));
     const gleich = JSON.stringify(jsonOderNull(wert)) === JSON.stringify(jsonOderNull(jetzt.value));
     console.log(`  · ${k} (version ${jetzt.version}) ${gleich ? "déjà au contenu d'avant : réécrite à l'identique" : `reviendrait au contenu de la version ${v.version}${v.nurWoche ? ` pour la semaine ${v.nurWoche} seulement` : ""}`}${k.startsWith("plan:week:") ? ", et plan_wochen/plan_bloecke avec elle" : ""}`);
+    if (Number(jetzt.version) > Number(v.version) + 1) neuer.push({ key: k, jetzt: Number(jetzt.version), photo: Number(v.version), teil: Array.isArray(v.ersetzungen) || !!v.nurWoche });
     schritte.push({ key: k, value: wert, version: jetzt.version });
+  }
+  for (const n of neuer) console.error(`ATTENTION : ${n.key} est à la version ${n.jetzt}, la photo à ${n.photo} : ${n.jetzt - n.photo - 1} écriture(s) APRÈS la nôtre${n.teil ? " (le retour ne remet que la part recalée, le reste est gardé)" : " ; le retour les effacerait"}.`);
+  if (neuer.length && (hatFlag("anwenden") || hatFlag("probe")) && !hatFlag("trotz-neuerer-version")) {
+    console.error(`REFUS : ${neuer.length} clé(s) écrite(s) depuis la photo (voir ATTENTION). Relire, puis rejouer avec --trotz-neuerer-version pour remettre quand même. Rien n'est écrit.`);
+    process.exit(2);
   }
   if (!hatFlag("anwenden") && !hatFlag("probe")) { console.log("Rien n'est écrit. Ajouter --probe pour l'essai à blanc côté serveur, --anwenden pour appliquer."); process.exit(0); }
   const pr = await probeLaufen(SQL, welt, schritte);
   if (!pr.ok) { console.error(`REFUS : l'essai à blanc du retour est refusé par la base : ${pr.fehler}\n  Rien n'est écrit.`); process.exit(2); }
   console.log(`  essai à blanc du retour : le serveur accepte les ${schritte.length} écriture(s) (annulées)`);
   if (!hatFlag("anwenden")) { console.log("Rien n'est écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
-  //  06.11 (relecture R6, « C ») : les tables du retour sont écrites au nom d'un profil NOMMÉ.
-  const akteurId = schritte.some((z) => z.key.startsWith("plan:week:")) ? await akteurGenannt(argOf("akteur"), welt) : null;
+  //  06.11 (relecture R6, « C ») : le retour est écrit au nom d'un profil NOMMÉ.
+  //  Tour 4 (n-4c, décision de la coordination : « rien sans trace ») : TOUJOURS
+  //  nommé, car le retour porte sa trace au Verlauf par la porte de l'app —
+  //  éprouvée à blanc AVANT d'écrire, posée APRÈS (ce qui EST remis), sinon le
+  //  fichier de secours, puis rc 1.
+  const akteurId = await akteurGenannt(argOf("akteur"), welt);
+  const spurVon = (keys, abbruch) => {
+    const sorted = [...keys].sort();
+    const tags = [...new Set(sorted.filter((k) => k.startsWith("plan:week:")).map((k) => k.slice(10)))];
+    return verlaufEintrag({ aktion: "plan_woche_zurueckgespielt",
+      ref: { photo: key, tags, schluessel: sorted.length, hash: createHash("sha256").update(sorted.join("\n")).digest("hex").slice(0, 12) },
+      details: { schluessel: sorted, photo: key, ...(abbruch ? { abbruch: String(abbruch).slice(0, 500), geplant: schritte.length } : {}) },
+      grund: `retour depuis la photo ${key}${abbruch ? " (INTERROMPU : voir details.abbruch)" : ""}`, vorher: null, nachher: null });
+  };
+  const vp = await verlaufProbe(verlaufPorte(SQL, welt), akteurId, [spurVon(schritte.map((z) => z.key), "essai : interrompu après n clé(s)")]);
+  if (!vp.ok) { console.error(`REFUS : la trace du retour serait refusée par la porte du Verlauf (essai à blanc annulé) : ${vp.fehler}\n  Rien n'est écrit.`); process.exit(2); }
+  console.log("  essai à blanc de la trace du retour (verlauf_anhaengen, annulé) : acceptée");
   const fertig = [];
+  let abbruch = null;
   for (const z of schritte) {
     try { await schreiben(welt, z.key, z.value, z.version); }
-    catch (e) { console.error(`ÉCHEC du retour sur ${z.key} : ${e && e.message ? e.message : e}\n  Remises : ${fertig.join(", ") || "aucune"}. La photo ${key} reste ; relancer le même retour.`); process.exit(1); }
+    catch (e) { abbruch = `ÉCHEC du retour sur ${z.key} : ${e && e.message ? e.message : e}`; break; }
     fertig.push(z.key);
     console.log(`  · ${z.key} remis`);
     if (z.key.startsWith("plan:week:")) await tabellenNachziehen(welt, z.key.slice(10), jsonOderNull(z.value), akteurId);
   }
-  console.log(`Retour fait depuis ${key}.`);
+  let spurFehler = null;
+  if (fertig.length) {
+    const spur = spurVon(fertig, abbruch);
+    try { await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, spur, { schonGetan: `Remises : ${fertig.join(", ")}. Photo ${key}.` }); }
+    catch (e) {
+      spurFehler = e && e.message ? e.message : String(e);
+      try { secoursSchreiben({ weltKurz, ts: new Date().toISOString().replace(/[:.]/g, "-"), werkzeug: WERKZEUG, akteur: akteurId, photo: key, fehler: spurFehler, spuren: [spur] }); }
+      catch (x) { console.error(`ÉCHEC : le fichier de secours n'a pas pu être écrit (${x && x.message ? x.message : x}). Trace attendue : ${spur.id} ${spur.aktion}`); }
+    }
+  }
+  if (abbruch) { console.error(`${abbruch}\n  Remises : ${fertig.join(", ") || "aucune"}${fertig.length ? ` (trace ${spurFehler ? "au fichier de secours" : "posée au Verlauf"})` : ""}. La photo ${key} reste ; relancer le même retour.`); process.exit(1); }
+  if (spurFehler) { console.error(`ÉCHEC : le retour EST fait depuis ${key}, mais sa trace au Verlauf manque (fichier de secours ci-dessus).`); process.exit(1); }
+  console.log(`Retour fait depuis ${key} ; trace posée au Verlauf (plan_woche_zurueckgespielt).`);
   process.exit(0);
 }
 
@@ -599,23 +636,28 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
     catch (e) { console.error(`ÉCHEC : le fichier de secours n'a pas pu être écrit (${fehlerText(e)}). Traces attendues (ids) : ${spurenEcht.map((x) => `${x.id} ${x.aktion}`).join(", ")}`); }
   }
 
-  const nachLesen = await lesen(welt, key);
-  const kontrolle = wocheZaehlen(jsonOderNull(nachLesen && nachLesen.value));
-  console.log(`  relu en base : version ${nachLesen && nachLesen.version}, ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels, ${kontrolle.zellenMitId} cases avec identifiant`);
+  //  tour 4 (n-4b) : une relecture qui échoue APRÈS les écritures ne dit pas « rien n'est écrit » :
+  //  la semaine EST écrite ; le rapport part quand même (sans le contrôle relu), puis rc 1.
+  let nachLesen = null, relFehler = null;
+  try { nachLesen = await lesen(welt, key); } catch (e) { relFehler = fehlerText(e); }
+  const kontrolle = relFehler ? null : wocheZaehlen(jsonOderNull(nachLesen && nachLesen.value));
+  if (relFehler) console.error(`ATTENTION : la relecture de ${key} a échoué APRÈS les écritures (${relFehler}). Ce qui est écrit EST écrit ; le rapport part sans le contrôle relu.`);
+  else console.log(`  relu en base : version ${nachLesen && nachLesen.version}, ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels, ${kontrolle.zellenMitId} cases avec identifiant`);
   const rapport = sicherungZiel(`WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, photo: photoKey, vonVersion: jetzt.version,
     vorher, nachher, kontrolle, entschieden, material, ohneFiche: aufgeloest.ohneFiche, namen, neueFiches, keineNamen: aufgeloest.keineNamen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
-    tage, abbruch, geschrieben: { fiches: geschrieben.fiches, woche: geschrieben.woche, recal: recalGeschrieben }, spuren: spurenEcht.map((e) => ({ id: e.id, aktion: e.aktion })), spurFehler,
+    tage, abbruch, geschrieben: { fiches: geschrieben.fiches, woche: geschrieben.woche, recal: recalGeschrieben }, spuren: spurenEcht.map((e) => ({ id: e.id, aktion: e.aktion })), spurFehler, relFehler,
     umschluesseln: { familien: recal.familien.map(({ neu: _n, ...f }) => ({ ...f, beiseite: f.beiseite.map(({ wert: _w, ...b }) => b) })), beiseiteKey: recal.beiseiteNeu ? recal.beiseiteKey : null, unbehandelt: recal.unbehandelt, geschrieben: recalGeschrieben },
     rueckweg: `node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}` }, null, 2), "utf8");
   console.log(`\nFait. Rapport : ${rapport}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}`);
   if (abbruch) {
     console.error(`ÉCHEC : l'écriture s'est arrêtée après la photo (${abbruch.split("\n")[0]}). Écrit : fiches ${geschrieben.fiches ? "oui" : "non"}, semaine ${geschrieben.woche ? "oui" : "non"}, recalées ${recalGeschrieben.length}/${reihenfolge.length}. `
-      + `Traces de ce qui est écrit : ${spurFehler ? "au fichier de secours (voir ci-dessus)" : `${spurenEcht.length} posée(s)`}. Relu et rapporté. Jouer le retour ci-dessus, ne PAS relancer l'écriture.`);
+      + `Traces de ce qui est écrit : ${spurFehler ? "au fichier de secours (voir ci-dessus)" : `${spurenEcht.length} posée(s)`}. ${relFehler ? "Relecture ÉCHOUÉE (voir ATTENTION), rapporté" : "Relu et rapporté"}. Jouer le retour ci-dessus, ne PAS relancer l'écriture.`);
     process.exit(1);
   }
-  if (spurFehler) { console.error("ÉCHEC : la semaine est écrite, relue et rapportée, mais sa trace au Verlauf manque (voir le fichier de secours ci-dessus)."); process.exit(1); }
+  if (spurFehler) { console.error(`ÉCHEC : la semaine est écrite${relFehler ? "" : ", relue"} et rapportée, mais sa trace au Verlauf manque (voir le fichier de secours ci-dessus).`); process.exit(1); }
+  if (relFehler) { console.error(`ÉCHEC : la semaine EST écrite et ses ${spurenEcht.length} trace(s) sont posées au Verlauf, mais la relecture a échoué (${relFehler}). Rapport : ${rapport}. Relecture : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --pruefen=${ts} --akteur=${akteurId}. Ne PAS relancer l'écriture.`); process.exit(1); }
   process.exit(0);
 }
 

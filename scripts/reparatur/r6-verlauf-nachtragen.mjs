@@ -34,6 +34,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, verlaufAnhaengen, verlaufProbe, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
 import { r6Plan, r6Zaehlen, kurzId } from "../../src/lib/reparatur/r6Verlauf.js";
+import { NAMENSFELDER } from "../lib/verlaufSecours.mjs";
 
 const WERKZEUG = "r6-verlauf-nachtragen";
 //  Les clés du journal en texte (la même liste que verlauf_uebernahme_aus_kv).
@@ -158,6 +159,15 @@ async function r6AusSecours(porte, { datei, weltKurz, argOf, hatFlag, freigabe, 
   try { s = JSON.parse(readFileSync(datei, "utf8")); } catch (e) { refus(`REFUS : le fichier de secours ${basename(String(datei))} ne se lit pas (${String(e && e.message ? e.message : e).slice(0, 120)}). Rien n'est écrit.`); }
   if (!s || typeof s !== "object" || !Array.isArray(s.spuren)) refus(`REFUS : ${basename(String(datei))} n'est pas un fichier de secours du Verlauf (pas de « spuren »). Rien n'est écrit.`);
   if (s.welt !== weltKurz) refus(`REFUS : le fichier de secours est du monde « ${s.welt} », --welt=${weltKurz}. Rien n'est écrit.`);
+  //  tour 4 (n-3) : le fichier n'est pas cru sur parole. Sans akteur (uuid), on refuse plutôt que de deviner ;
+  //  un champ à relire hors de la liste de l'outil (NAMENSFELDER) : le fichier a été retouché, refus.
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s.akteur || ""))) refus(`REFUS : le fichier de secours ne nomme pas l'akteur de l'écriture (uuid) : refuser plutôt que deviner. Rien n'est écrit.`);
+  for (const e of s.spuren) {
+    const felder = e && e.namenAus ? e.namenAus.felder : null;
+    if (felder == null) continue;
+    const erlaubt = NAMENSFELDER[e.aktion] || [];
+    if (!Array.isArray(felder) || !felder.length || felder.some((f) => !erlaubt.includes(f))) refus(`REFUS : ${kurzId(e.id)} (${e.aktion}) : namenAus.felder hors de la liste de l'outil (${erlaubt.join(", ") || "aucun"}) — fichier retouché. Rien n'est écrit.`);
+  }
   const fiches = new Map();
   if (s.spuren.some((e) => e && e.namenAus)) {
     const z = await porte.abfrage("stammdaten", R6_ABFRAGEN.stammdaten);
@@ -181,9 +191,9 @@ async function r6AusSecours(porte, { datei, weltKurz, argOf, hatFlag, freigabe, 
   for (const x of schon) console.log(`  = ${kurzId(x.id)} ${x.aktion} : déjà en base (non recopiée)`);
   for (const b of beiseite) console.log(`  ! de côté ${kurzId(b.id)} (${b.aktion ?? "?"}) : ${b.grund}`);
   erwartetPruefen(argOf, hatFlag, zu.length);
-  if (!hatFlag("anwenden")) { console.log(`\n${zu.length} trace(s) à recopier. Rien n'a été écrit (essai à blanc). Ajouter --erwartet=${zu.length} --akteur=${s.akteur || "<uuid>"} --anwenden pour appliquer.`); return; }
+  if (!hatFlag("anwenden")) { console.log(`\n${zu.length} trace(s) à recopier. Rien n'a été écrit (essai à blanc). Ajouter --erwartet=${zu.length} --akteur=${s.akteur} --anwenden pour appliquer.`); return; }
   if (!zu.length) { console.log("Rien à recopier."); return; }
-  if (s.akteur && String(s.akteur).toLowerCase() !== String(akteurId).toLowerCase()) refus(`REFUS : la trace porte l'akteur de l'écriture (${s.akteur}) ; --akteur=${akteurId} diffère. Rien n'est écrit.`);
+  if (String(s.akteur).toLowerCase() !== String(akteurId).toLowerCase()) refus(`REFUS : la trace porte l'akteur de l'écriture (${s.akteur}) ; --akteur=${akteurId} diffère. Rien n'est écrit.`);
   await sichtBeweisen(porte, { freigabe });
   await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") });
   const vp = await verlaufProbe(porte, akteurId, zu);

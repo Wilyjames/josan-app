@@ -35,6 +35,7 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import process from "node:process";
+import { secoursName } from "../../scripts/lib/verlaufSecours.mjs";
 import {
   sicherungZiel, sicherungsOrdner, istProdSicherung, prodSicherungenIn,
   imDepot, ORDNER_ENV, ORDNER_STANDARD, PROD_SICHERUNG,
@@ -148,6 +149,23 @@ describe("② Erkannt wird, was eine Produktions-Sicherung ist", () => {
       "a-SAUVEGARDE-prod-1.json", "docs/LIENS.json",
     ]);
     expect(l).toEqual(["a-SAUVEGARDE-prod-1.json", "b-SAUVEGARDE-prod-2.json"]);
+  });
+
+  //  tour 4 (n-2, X6/X7) : le fichier de secours du Verlauf (scripts/lib/verlaufSecours.mjs).
+  it("X6 · der Notfall-Datei des Verlaufs (VERLAUF-SECOURS-prod-…) ist eine Produktions-Sicherung", () => {
+    const n = secoursName("prod", "2026-11-06T18-00-00-000Z");
+    expect(n).toBe("VERLAUF-SECOURS-prod-2026-11-06T18-00-00-000Z.json");
+    expect(istProdSicherung(n)).toBe(true);
+    expect(istProdSicherung(`scripts/${n}`)).toBe(true);
+  });
+
+  it("X7 · .gitignore deckt die Notfall-Datei in ALLEN Welten, an der Wurzel und in Unterordnern", () => {
+    for (const welt of ["prod", "staging"]) for (const ort of ["", "scripts/", "docs/AUTOPILOT/"]) {
+      const n = `${ort}${secoursName(welt, "2026-11-06T18-00-00-000Z")}`;
+      let ignoriert = true;
+      try { execFileSync("git", ["check-ignore", "-q", "--no-index", n], { cwd: process.cwd(), stdio: "ignore" }); } catch { ignoriert = false; }
+      expect(ignoriert, n).toBe(true);
+    }
   });
 
   it("das Muster verlangt die Welt prod UND ein Wort vom Sichern", () => {

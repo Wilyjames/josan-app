@@ -196,6 +196,21 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
     expect(fs.readdirSync(dir).sort()).toEqual(dateienVor);
   });
 
+  //  tour 4 (n-2, X5) : un dossier DANS le dépôt est refusé AVANT toute écriture (pas rattrapé plus tard par sicherungZiel, après les écritures).
+  it("tour 4 (X5) · JOSAN_SICHERUNG_DIR dans le dépôt : rc 2 AVANT toute écriture (ni sauvegarde, ni photo)", async () => {
+    const vorDir = process.env.JOSAN_SICHERUNG_DIR;
+    const dateienVor = fs.readdirSync(dir).sort();
+    process.env.JOSAN_SICHERUNG_DIR = join(process.cwd(), "scripts", "josan-sicherungen-banc");
+    try {
+      const r = await unberuehrt(async () => {}, ANWENDEN(), { sqlTuer: sqlSp, freigabe: true });
+      expect(r.code).toBe(2);
+      expect(r.text).toMatch(/REFUS : JOSAN_SICHERUNG_DIR désigne un dossier DANS le dépôt/);
+      expect(r.nach).toEqual(r.vor);
+    } finally { process.env.JOSAN_SICHERUNG_DIR = vorDir; }
+    expect(fs.existsSync(join(process.cwd(), "scripts", "josan-sicherungen-banc"))).toBe(false);
+    expect(fs.readdirSync(dir).sort()).toEqual(dateienVor);
+  });
+
   it("A · 17 familles + 6 chat:konv (ref de 572 signes avant) : ref borné, la liste complète dans details ; la porte accepte ; le hash ne dépend pas de l'ordre (A5)", async () => {
     const familien = [...Array.from({ length: 17 }, (_, i) => `state:familie_${String(i).padStart(2, "0")}_positionen`),
       ...Array.from({ length: 6 }, (_, i) => `chat:konv:b_28-09-04-10-26_baustelle-mit-langem-namen-${i}_b${i}`)];
@@ -301,6 +316,31 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
     expect(n.spuren.map((e) => e.aktion)).toContain("plan_woche_ersetzt");
     expect(r.text).toMatch(/Fait\. Rapport : /);
     expect(r.text).toMatch(/Traces de ce qui est écrit : au fichier de secours/);
+  });
+
+  //  tour 4 (n-4b) : la relecture finale échoue APRÈS les écritures et les traces : pas de « Rien n'est écrit », le rapport, rc 1.
+  it("n-4b · la relecture de la semaine tombe APRÈS les écritures et les traces : message juste, rapport (relFehler), rc 1", async () => {
+    let gepostet = false;
+    const faux = async (w, q) => {
+      const t = q.trim();
+      if (/^with c as materialized .* select public\.verlauf_anhaengen/s.test(t)) { const r = await sqlSp(w, q); gepostet = true; return r; }
+      if (gepostet && t.includes(`where key = 'plan:week:${TAG}'`) && /^select value, version from/.test(t)) throw new Error("réseau coupé (banc)");
+      return sqlSp(w, q);
+    };
+    const r = await mitAenderung(async () => {}, async () => {
+      const res = await jouer(ANWENDEN(), { sqlTuer: faux, freigabe: true });
+      return { ...res, ev: await evAktion() };
+    });
+    expect(r.code, r.text).toBe(1);
+    expect(r.text).not.toMatch(/Rien n'est écrit/);
+    expect(r.ev.plan_woche_ersetzt).toBe(1);
+    expect(r.text).toMatch(/ATTENTION : la relecture de plan:week:12\.10-18\.10\.26 a échoué APRÈS les écritures \(réseau coupé \(banc\)\)/);
+    const rapport = /Fait\. Rapport : (\S+)/.exec(r.text);
+    expect(rapport).not.toBeNull();
+    const rp = JSON.parse(fs.readFileSync(rapport[1], "utf8"));
+    expect(rp.relFehler).toMatch(/réseau coupé/);
+    expect(rp.kontrolle).toBe(null);
+    expect(r.text).toMatch(/ÉCHEC : la semaine EST écrite et ses \d+ trace\(s\) sont posées au Verlauf, mais la relecture a échoué \(réseau coupé \(banc\)\)\. Rapport : \S+\. Relecture : node scripts\/dispo\/woche-ersetzen\.mjs --welt=staging --pruefen=\S+ --akteur=/);
   });
 
   it("--anwenden (déverrouillé pour le banc) avec un compte qui voit tout : écrit, photo posée", async () => {
