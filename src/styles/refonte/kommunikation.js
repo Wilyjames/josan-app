@@ -18,7 +18,7 @@
 // Couleurs : jetons de la maison (var(--…), redéfinis par la maison sous [data-theme=dark]) ; les valeurs
 // du canvas qui n'en ont pas sont posées en jetons LOCAUX ci-dessous, bornés aux racines, et reprises
 // sous [data-theme=dark]. Tailles de texte : px exacts des planches (le titre de carte
-// en capitales : le h2 capitales de 12,5 px de la planche 32 ; le chiffre .sec-n, propre à l'app, garde son jeton) ; rayons et marges : px du canvas.
+// .sec-t : la taille de la coque, basis.js, rien ici ; le chiffre .sec-n, propre à l'app, garde son jeton) ; rayons et marges : px du canvas.
 // La feuille de la maison src/styles/mitteilungen.js et mitteilungenChat.js passent AVANT celle-ci.
 
 const ROOT = ".rf-komm";
@@ -36,11 +36,13 @@ ${ROOT},.seg.rf-komm-volet{--rf-k-nacht:#1B2537;--rf-k-nacht-tx:#FFFFFF;--rf-k-p
 
 /* == le jeu commun : cartes, en-têtes, tuiles, tableaux, pastilles, boutons, champs == */
 ${SEC()}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN}}
-${SEC(">.sec-h")}{background:var(--flaeche);padding:14px 18px;gap:10px;min-height:0;align-items:center;border-bottom:1px solid var(--linie-weich)}
+${SEC(">.sec-h")}{background:var(--flaeche);padding:14px 18px;gap:10px 14px;min-height:0;align-items:center;border-bottom:1px solid var(--linie-weich);letter-spacing:0}
 ${SEC(">.sec-h:after")}{display:none}
-${SEC(">.sec-h>.sec-n")}{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:10px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-md)}
-${SEC(">.sec-h>.sec-n>.sec-ic")}{width:32px;height:32px;border-radius:10px;background:transparent}
-${SEC(">.sec-h>.sec-t")}{color:var(--tinte);font-size:12.5px;font-weight:650;letter-spacing:.06em;line-height:1.3;text-shadow:none;padding:0}
+${SEC(">.sec-h>.sec-n")}{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:11px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-md)}
+/* la case d icône : 36 px, rayon 11, comme Koordination et la coque (basis.js .sec-ic) — un en-tête de même hauteur d un écran à l autre */
+${SEC(">.sec-h>.sec-n>.sec-ic")}{width:36px;height:36px;border-radius:11px;background:transparent}
+${SEC(">.sec-h .sec-t")}{color:var(--tinte);line-height:1.3;text-shadow:none;padding:0;min-width:0}
+${SEC(">.sec-h .sec-sub")}{letter-spacing:0}
 ${SEC(">.sec-sub")}{padding:12px 18px 0;color:var(--tx-muted);font-size:12.5px}
 ${SEC(">.sec-b")}{padding:16px 18px}
 ${k(".kpis")}{gap:14px}
@@ -54,11 +56,14 @@ ${k(".kpi.klickbar:hover")}{border-color:var(--akzent);box-shadow:${SCHATTEN}}
  ${k(".tbl thead th")}{background:var(--rf-k-papier);color:var(--tx-muted);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:10px 12px;box-shadow:none;border-bottom:1px solid var(--linie)}
  ${k(".tbl td")}{padding:11px 12px;border-bottom:1px solid var(--linie-weich);vertical-align:middle}
  ${k(".tbl tbody tr:hover td")}{background:var(--rf-k-papier)}
+ ${k(".table-scroll .tbl thead th:first-child")}{background:var(--rf-k-papier)}
 }
-${k(".kf-chip,.wchip,.bst-pill,.ub-chip,.stpill")}{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none;border:0}
+${k(".kf-chip,.wchip,.bst-pill,.ub-chip,.stpill,.abw-pille")}{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:break-word;max-width:100%;line-height:1.35;box-shadow:none;border:0}
+/* une pastille longue (« Schicht liegt in der Vergangenheit — … ») passe à la ligne au lieu de sortir de sa carte : elle s arrondit moins */
+${k(".ub-meta .kf-chip,.pkx-name .wchip")}{padding-top:3px;padding-bottom:3px;border-radius:12px}
 ${k(".kf-chip.gruen,.wchip.green,.bst-pill.gruen,.stpill.g")}{background:var(--st-ok-fl);color:var(--st-ok)}
-${k(".kf-chip.orange,.wchip.amber,.bst-pill.orange,.ub-chip.orange")}{background:var(--st-warn-fl);color:var(--st-warn)}
-${k(".kf-chip.rot,.wchip.red,.bst-pill.rot,.ub-chip.rot,.ub-chip.rot2")}{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+${k(".kf-chip.orange,.wchip.amber,.bst-pill.orange,.ub-chip.orange,.abw-pille.kommend")}{background:var(--st-warn-fl);color:var(--st-warn)}
+${k(".kf-chip.rot,.wchip.red,.bst-pill.rot,.ub-chip.rot,.ub-chip.rot2,.abw-pille.aktiv")}{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 ${k(".kf-chip.blau,.ub-chip.blau")}{background:var(--st-info-fl);color:var(--st-info)}
 ${k(".kf-chip.slate,.kf-chip.grau,.wchip.slate")}{background:var(--st-neutral-fl);color:var(--rf-k-neu-tx)}
 ${k(".btn-ghost")}{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:13px;font-weight:600;box-shadow:none}
@@ -72,7 +77,12 @@ ${k(".btn-dark")}{min-height:40px;padding:0 18px;border-radius:12px;border:0;bac
 ${k(".btn-mini")}{border-radius:8px;font-weight:600}
 ${k(".bst-ok")}{min-height:32px;padding:0 12px;border-radius:10px;border:0;background:var(--akzent);color:var(--rf-k-nacht);font-size:12px;font-weight:650;box-shadow:none}
 ${k(".bst-nein")}{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600;box-shadow:none}
-${k(".inp,select,textarea,input[type=date]")}{border:1px solid var(--rf-k-rand);border-radius:10px;background:var(--rf-k-papier)}
+/* les champs (canvas : filet D9D3C6, rayon 10, fond papier) — préfixés .shell pour passer devant .shell .inp:not(.jw) de la maison, thème sombre compris */
+.shell ${ROOT} .inp:not(.jw),.shell ${ROOT} select,.shell ${ROOT} textarea,.shell ${ROOT} .jw-knopf{border:1px solid var(--rf-k-rand);border-radius:10px;background:var(--rf-k-papier);color:var(--tinte)}
+@media screen and (min-width:1021px){.shell ${ROOT} .jw-knopf{min-height:38px;font-size:13.5px}}
+/* le libellé d'un champ : le sourcil de la planche (.ey, comme « Mitarbeiter suchen »), au-dessus du champ, pas un texte gras collé au champ */
+.shell ${ROOT} .lbl{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted);line-height:1.3}
+.shell ${ROOT} label.lbl:has(>.inp,>input,>select,>textarea,>.jw){display:flex;flex-direction:column;gap:6px;margin:0;min-width:0}
 ${k("div.hint:not(.orange)")}{background:var(--rf-k-papier);border:1px dashed var(--rf-k-rand);border-radius:12px;color:var(--tx-muted);font-size:12.5px;line-height:1.45;padding:10px 14px}
 ${k(".empty")}{background:transparent;border:1px dashed var(--rf-k-rand);border-radius:14px;color:var(--tx-muted)}
 ${k(".kf-item")}{background:transparent;box-shadow:none;border-style:solid;border-color:var(--linie-weich);border-width:1px 0 0 3px;border-left-color:transparent;border-radius:0;padding:14px 16px}
@@ -113,7 +123,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-msgs .mz-chip,.rf-komm-msgs .mz-dringend{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;box-shadow:none}
 .rf-komm-msgs .mz-dringend{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .rf-komm-msgs .mz-titel{color:var(--tinte)}
-.rf-komm-msgs .mz-detail{font-size:12.5px;color:var(--tx-muted)}
+.rf-komm-msgs .mz-detail{font-size:12.5px;color:var(--tx-muted);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 .rf-komm-msgs .mz-meta{font-size:11.5px}
 .rf-komm-msgs .mz-btn{min-height:32px;padding:0 14px;border-radius:12px;font-size:12.5px}
 .rf-komm-msgs .mz-btn-prim,.rf-komm-msgs .mz-btn-prim:hover:not(:disabled){background:var(--akzent);border-color:var(--akzent);color:var(--rf-k-nacht);font-weight:650}
@@ -172,6 +182,9 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-best .ub-name>b{font-weight:650;color:var(--tinte)}
 .rf-komm-best .ub-meta{color:var(--tx-muted);font-size:12px}
 .rf-komm-best .ub-stufe{border-radius:999px}
+/* Entschieden : les lignes « Bestätigt / Abgelehnt » et le bouton « Nur unbestätigte zeigen » respirent ; le bouton a la forme d un bouton */
+.rf-komm-best .sec-b>.ub-meta{margin:0 0 8px}
+.rf-komm-best .sec-b>.ub-meta>.linkbtn{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--rf-k-rand);border-radius:10px;background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600;text-decoration:none}
 .rf-komm-best .ub-rk{gap:12px;padding:12px 16px;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none}
 .sec.rf-komm-best>.sec-h>.sec-act{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--linie);border-radius:10px;background:var(--rf-k-papier)}
 .sec.rf-komm-best>.sec-h>.sec-act>button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--tx-muted);font-size:13px;font-weight:600;text-decoration:none;box-shadow:none}
@@ -185,10 +198,16 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-df .kf-item-h{gap:8px 12px}
 .rf-komm-df .kf-item .kf-lt-akt{gap:8px}
 .rf-komm-df .sec-act>.btn-ghost.sm{min-height:32px}
+@media screen and (min-width:621px){
+ .rf-komm-df .pkx-ist{max-width:100%;min-width:0}
+ .rf-komm-df .pkx-ist .inp.mini{flex:0 1 66px;width:66px;min-width:46px;padding-left:6px;padding-right:6px}
+}
 
 /* == 35 Anträge : la ligne de demande, ses boutons == */
-.rf-komm-antr{display:flex;flex-direction:column;gap:16px}
+.rf-komm-antr:not(.antrag-dispo-split){display:flex;flex-direction:column;gap:16px}
 .kf-lt.rf-komm-antr{gap:16px}
+/* la grille Dispo (SonstigeAntraegeBereich) suit la racine Anträge dans .content (bloc) : même respiration que la pile */
+.rf-komm-antr + .rf-komm-antr{margin-top:16px}
 .rf-komm-antr>.sec,.rf-komm-antr>.hint{margin:0}
 .rf-komm-antr .antrag-row{gap:12px;padding:14px 18px;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none}
 .rf-komm-antr .sec-b>.antrag-row:first-child{border-top-color:transparent}
@@ -199,11 +218,15 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-antr .antrag-btns{gap:8px}
 .rf-komm-antr .antrag-btns>button.ok{min-height:32px;padding:0 12px;border-radius:10px;border:0;background:var(--st-ok);color:var(--flaeche);font-size:12px;font-weight:650}
 .rf-komm-antr .antrag-btns>button.no{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600}
-.rf-komm-antr .antrag-tl-schritt{border-radius:999px}
+.rf-komm-antr .antrag-tl-schritt{border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
 
 /* == 36 Abwesenheiten : la carte « wer fehlt wann », le tableau == */
 .kf-lt.rf-komm-abw{gap:16px}
 .rf-komm-abw .abw-heute{font-weight:600;color:var(--tinte)}
+@media screen and (min-width:621px){
+ .rf-komm-abw .tbl thead th:nth-child(2),.rf-komm-abw .tbl thead th:nth-child(3){text-align:right}
+ .rf-komm-abw .tbl thead th.c{text-align:center}
+}
 .rf-komm-abw .abw-tgl{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:600;color:var(--tx-muted)}
 
 /* == 37 Showroom : le fil d'équipe, le choix des destinataires == */
@@ -239,6 +262,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
  .rf-komm-antr .antrag-row{padding:12px 14px;flex-wrap:wrap}
  .rf-komm-antr .antrag-btns>button.ok,.rf-komm-antr .antrag-btns>button.no{min-height:44px}
  .rf-komm-best .ub-row,.rf-komm-best .ub-rk{padding:12px}
+ .rf-komm-best .sec-b>.ub-meta>.linkbtn{min-height:44px}
 }
 @media print{${SEC()}{box-shadow:none}}
 `;

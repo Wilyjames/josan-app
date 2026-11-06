@@ -30,12 +30,15 @@ export const REFONTE_KOORDINATION_CSS = `
 .ko-schirm .sec:hover{box-shadow:var(--sh-2)}
 /* l'en-tête de carte (canvas .sech) : plat, filet doux, pas de liseré d'or */
 .ko-schirm .sec>.sec-h{background:var(--flaeche);border-bottom:1px solid var(--linie-weich);
- min-height:52px;column-gap:var(--sp-2)}
+ min-height:52px;column-gap:var(--sp-2);letter-spacing:0}
 .ko-schirm .sec>.sec-h::after{content:none}
 .ko-schirm .sec>.sec-h>.sec-n{color:var(--akzent-tx);background:transparent;
  padding:14px 0 14px 18px;font-size:16px}
-.ko-schirm .sec>.sec-h>.sec-t{color:var(--tinte);font-size:16px;font-weight:700;
- letter-spacing:.04em;padding:14px 10px 14px 6px;line-height:1.3}
+/* l'en-tête sans pictogramme (« + » de Ziele) garde la même colonne que ceux qui en ont un :
+   le titre commence au même x d'une carte à l'autre */
+.ko-schirm .sec>.sec-h>.sec-n:not(:has(>.sec-ic)),.aufg ~ .kf-lt>.sec>.sec-h>.sec-n:not(:has(>.sec-ic)){
+ display:inline-flex;align-items:center;justify-content:center;min-width:54px;flex:0 0 auto}
+.ko-schirm .sec>.sec-h>.sec-t{color:var(--tinte);padding:14px 10px 14px 6px;line-height:1.3;min-width:0}
 .ko-schirm .sec>.sec-h>.kf-chip{margin:0 0 0 2px}
 .ko-schirm .sec>.sec-b{padding:16px 18px}
 
@@ -68,14 +71,18 @@ export const REFONTE_KOORDINATION_CSS = `
 .ko-schirm .kf-item-z,.ko-schirm .kf-item-g{color:var(--tx-muted);font-size:12px}
 
 /* ---- 6 · LES TUILES DE CHIFFRES (canvas .kpi) ---- */
-.ko-schirm .koo-betraege{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
-.ko-schirm .koo-betraege .kf-lt-b,.ko-schirm .koo-betraege .kf-lt-b.frei{
+.ko-schirm .koo-betraege,.aufg ~ .kf-lt .kf-lt-betraege{display:flex;flex-wrap:wrap;gap:14px}
+.ko-schirm .koo-betraege>.kf-lt-b,.aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex:1 1 220px;min-width:0;margin:0;
  background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;
- padding:16px 18px;gap:6px}
-.ko-schirm .koo-betraege .lbl{font-size:11.5px;font-weight:600;letter-spacing:.09em;
- text-transform:uppercase;color:var(--tx-muted)}
-.ko-schirm .koo-betraege b{font-size:28px;font-weight:700;letter-spacing:-.025em;
- line-height:1.05;color:var(--tinte);overflow-wrap:break-word}
+ padding:16px 18px;gap:6px;font-style:normal}
+.ko-schirm .koo-betraege .lbl,.aufg ~ .kf-lt .kf-lt-betraege .lbl{margin:0;font-size:11.5px;font-weight:600;letter-spacing:.09em;
+ text-transform:uppercase;color:var(--tx-muted);font-style:normal}
+.ko-schirm .koo-betraege b,.aufg ~ .kf-lt .kf-lt-betraege b{font-size:28px;font-weight:700;letter-spacing:-.025em;
+ line-height:1.05;color:var(--tinte);font-style:normal;overflow-wrap:break-word}
+/* les tuiles DANS une ligne (Überwachung, Kraftstoff : Vorschlag/Gesendet/Differenz) : le sourcil de la planche, pas du 900 */
+.ko-schirm .kf-lt-betraege>.kf-lt-b.frei{margin-left:0;font-style:normal}
+.ko-schirm .kf-lt-betraege .kf-k{font-size:11.5px;font-weight:600;letter-spacing:.09em;color:var(--tx-muted);font-style:normal}
+.ko-schirm .kf-lt-betraege>.kf-lt-b>b{font-weight:700;font-style:normal}
 .ko-schirm .koo-zahl.neg,.ko-schirm .koo-neg{color:var(--st-gefahr)}
 .ko-schirm .koo-zahl.pos{color:var(--st-ok)}
 .ko-schirm .koo-wartet{color:var(--st-warn)}
@@ -88,6 +95,22 @@ export const REFONTE_KOORDINATION_CSS = `
  line-height:1.05;color:var(--tinte)}
 .ko-schirm .kpi .ka{width:3px}
 .ko-schirm .kpi.taa-kpi-an{border-color:var(--akzent);box-shadow:0 0 0 1px var(--akzent)}
+
+/* ---- 6b · LIBELLÉS ET CHAMPS : le libellé d'un champ est le sourcil de la planche (.ey),
+        posé au-dessus du champ ; le champ a le rayon de 10 px du canvas ---- */
+.shell :is(.ko-schirm,.aufg,.aufg ~ .kf-lt) .lbl{font-size:11.5px;font-weight:600;letter-spacing:.09em;
+ text-transform:uppercase;color:var(--tx-muted);line-height:1.3}
+.shell :is(.ko-schirm,.aufg,.aufg ~ .kf-lt) label.lbl:has(>.inp,>input,>select,>textarea,>.jw){display:flex;flex-direction:column;gap:6px;margin:0;min-width:0}
+.shell :is(.ko-schirm,.aufg,.aufg ~ .kf-lt) :is(.inp:not(.jw),.jw-knopf){border-radius:10px}
+/* au bureau, la liste déroulante (44 px) et le champ texte (38 px, basis.js) d'une même rangée de filtre ont la même hauteur */
+@media(min-width:1021px){.shell :is(.ko-schirm,.aufg,.aufg ~ .kf-lt) .jw-knopf{min-height:38px;font-size:13.5px}}
+/* Berichte : Status, Abteilung, Sortierung, Suche sur une rangée de filtre (comme Alle Aufgaben) */
+.ko-berichte .koo-wrap:has(>label.lbl){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
+ gap:12px 14px;align-items:end;padding:12px 14px;margin-bottom:14px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche-tief)}
+.ko-berichte .koo-wrap:has(>label.lbl)>:not(label){grid-column:1/-1;justify-self:start}
+
+/* le mois du calendrier (Meine/Alle Aufgaben) : 45505F sur le bleu nuit, contraste 2:1 — l'ivoire de la nuit (jeton de la maison, même dans les deux thèmes) */
+:is(.ko-schirm,.aufg ~ .kf-lt) .td-cal-h b{color:var(--nacht-elfenbein)}
 
 /* ---- 7 · LES BANDEAUX D'ÉTAT ---- */
 .ko-schirm .warnrow{border-radius:12px;border-left-width:3px}
@@ -151,11 +174,10 @@ export const REFONTE_KOORDINATION_CSS = `
 .aufg ~ .kf-lt{gap:var(--sp-4)}
 .aufg ~ .kf-lt>.sec{margin-bottom:0;background:var(--flaeche);border:1px solid var(--linie);
  border-radius:var(--r-l);box-shadow:var(--sh-2)}
-.aufg ~ .kf-lt>.sec>.sec-h{background:var(--flaeche);border-bottom:1px solid var(--linie-weich);min-height:52px}
+.aufg ~ .kf-lt>.sec>.sec-h{background:var(--flaeche);border-bottom:1px solid var(--linie-weich);min-height:52px;letter-spacing:0}
 .aufg ~ .kf-lt>.sec>.sec-h::after{content:none}
 .aufg ~ .kf-lt>.sec>.sec-h>.sec-n{color:var(--akzent-tx);padding:14px 0 14px 18px;font-size:16px}
-.aufg ~ .kf-lt>.sec>.sec-h>.sec-t{color:var(--tinte);font-size:16px;font-weight:700;
- letter-spacing:.04em;padding:14px 10px 14px 6px;line-height:1.3}
+.aufg ~ .kf-lt>.sec>.sec-h>.sec-t{color:var(--tinte);padding:14px 10px 14px 6px;line-height:1.3;min-width:0}
 .aufg ~ .kf-lt>.sec>.sec-b{padding:16px 18px}
 .aufg ~ .kf-lt .hint{background:transparent;border:1px dashed var(--linie-stark);border-radius:12px;
  color:var(--tx-muted);font-size:12.5px;padding:12px 14px}
@@ -174,10 +196,11 @@ export const REFONTE_KOORDINATION_CSS = `
  .ko-schirm{gap:var(--sp-3)}
  .ko-schirm .sec>.sec-b,.aufg ~ .kf-lt>.sec>.sec-b{padding:14px}
  .ko-schirm .sec>.sec-h>.sec-n,.aufg ~ .kf-lt>.sec>.sec-h>.sec-n{padding:12px 0 12px 14px}
- .ko-schirm .sec>.sec-h>.sec-t,.aufg ~ .kf-lt>.sec>.sec-h>.sec-t{padding:12px 8px 12px 6px}
+ .ko-schirm .sec>.sec-h>.sec-t,.aufg ~ .kf-lt>.sec>.sec-h>.sec-t{padding:12px 8px 12px 6px;box-sizing:border-box;flex:1 1 calc(100% - 64px)}
  .ko-schirm .koo-betraege{gap:10px}
  .ko-schirm .koo-betraege .kf-lt-b,.ko-schirm .koo-betraege .kf-lt-b.frei{padding:12px 14px}
- .ko-schirm .koo-betraege b,.ko-schirm .kpi .kv{font-size:22px}
+ .ko-schirm .koo-betraege>.kf-lt-b,.aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex-basis:140px;padding:12px 14px}
+ .ko-schirm .koo-betraege b,.ko-schirm .kpi .kv,.aufg ~ .kf-lt .kf-lt-betraege b{font-size:22px}
  .ko-schirm .kpi{padding:12px 14px}
  .ko-schirm .kf-item,.aufg ~ .kf-lt .kf-item{padding:12px}
  .ko-aufgaben .taa-filter{padding:10px}
