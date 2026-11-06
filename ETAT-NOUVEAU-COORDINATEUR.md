@@ -45,6 +45,16 @@ Dernière mise à jour : 06.11, ~19:10 (Berlin).
 | anrufen T3 | session_016ocQJbuijUcarjZk8w8ApH | coord/preuves-anrufen PREUVE-B3 |
 File : k3/mineurs (6d457f613 + commit drole à venir) ; droits-fuites T3, hotfix, rouges-charge à leur RENDU.
 
+## Règle de Wilfrid (06.11 ~20:15)
+Aucune fenêtre ne reste sans étape suivante jusqu'à son but ; une fenêtre qui a atteint son but et ne sert plus est ARCHIVÉE.
+
+## Travaux parallèles donnés pendant les relectures (têtes relues gelées)
+- okt → lot « maId dans ist » (coord/ist-maid, depuis 0da52d588 ; outil de réparation préparé, non joué).
+- anrufen → portee() qui tronque en silence (coord/portee-troncature).
+- H2-bis → plan + bancs rouges des défauts gate-sweep §13.8 points 1-4, 6, 8 (coord/h2-ter depuis 4aeeb0f2c).
+- ma-erreichbarkeit → kit de pose 120600/150200 (coord/mae-pose).
+- dispoteam-modern → kit de pose 140000/140100/150050/150100 (coord/dispoteam-pose) + bancs rouges de la garde dispomsgs (coord/dispomsgs-garde).
+
 ## Mesures prod (lecture seule) du 06.11 ~19:10
 - S1 EIN en prod (s1_lesen, s1_schreiben, e16 = true ; 11 lignes lesematrix S1) : les MA ne lisent pas state:dispomsgs.
 - Push : chaîne serveur OK (push-uhr chaque minute, 0 erreur http/1 h) ; abonnés disposition 2/29, mitarbeiter 5/82 ; 7 jours : 1451 ohne_abo, 36 gesendet.
