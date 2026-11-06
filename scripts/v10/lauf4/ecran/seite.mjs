@@ -526,6 +526,32 @@ export async function verlaufArchivSchliessen(page, { timeoutMs = 4000 } = {}) {
   }
 }
 
+/**
+ * LES LIGNES DU VERLAUF TELLES QU'ELLES SONT RENDUES (cause M n°2) : pour
+ * chaque `verlauf-zeile`, son code (data-wert), son heure (`.vlf-zeit`,
+ * berlinZeit, VerlaufView.jsx:546) et son texte, qui porte l'acteur
+ * (werName + werMail, VerlaufView.jsx:555). Sans le plafond de vingt
+ * d'`ankerInDerSeite` : une mesure qui ne voit pas toutes les lignes le DIT
+ * (`unvollstaendig`), et le juge n'en conclut rien. Autonome : s'exécute
+ * dans la page.
+ */
+export const VERLAUF_ZEILEN_MAX = 5000;
+export function verlaufZeilenInDerSeite(els, max) {
+  const t = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  const alle = Array.isArray(els) ? els : [];
+  const zeilen = alle.slice(0, max).map((el) => {
+    let zeit = null;
+    try { const z = el.querySelector && el.querySelector(".vlf-zeit"); zeit = z ? t(z.textContent) : null; } catch (e) { zeit = null; }
+    return { wert: el.getAttribute("data-wert"), zeit, text: t(el.textContent).slice(0, 600), sichtbar: el.getClientRects().length > 0 };
+  });
+  return { anzahl: alle.length, zeilen, unvollstaendig: alle.length > zeilen.length };
+}
+export async function verlaufZeilenLesen(page) {
+  const sel = ankerSelektor("verlauf-zeile");
+  try { return await page.locator(sel).evaluateAll(verlaufZeilenInDerSeite, VERLAUF_ZEILEN_MAX); }
+  catch (err) { return { anzahl: 0, zeilen: [], unvollstaendig: true, fehler: String((err && err.message) || err).slice(0, 200) }; }
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
   if (leser && istGlocke(leser.anker) && typeof leser.wert === "string") leser = { ...leser, wert: glockeWert(leser.anker, leser.wert) };

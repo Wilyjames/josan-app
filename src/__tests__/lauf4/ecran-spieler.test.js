@@ -949,7 +949,11 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
     // a écrit (l'archive porte tout l'historique, même code) : non concluant.
     expect(l.ok).toBe(false);
     expect(l.ursache).toBe("verlauf-archiv");
-    expect(l.archiv).toMatch(/archive du Verlauf dépliée/);
+    // 06.11.2026 (cause M n°2) : la mesure « avant » du Verlauf déplie
+    // l'archive avant le geste ; cette doublure n'a pas de « Archiv
+    // ausblenden », l'archive ne se replie pas, la vue vive est souillée :
+    // le lecteur est refusé AVANT de relire, et il le dit.
+    expect(l.grund).toMatch(/n'a pas pu replier l'archive/);
     expect(r.statut).toBe("BLOCKED");
     expect(r.ursache).toBe("verlauf-archiv");
     await b.spieler.pool.alleSchliessen();
