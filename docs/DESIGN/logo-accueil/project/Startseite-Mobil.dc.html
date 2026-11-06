@@ -65,7 +65,12 @@ a{color:#D4BC85}a:hover{color:#F3E3B8}
         <input class="sm-inp" type="email" placeholder="name@beispiel.de" autocomplete="username">
       </label>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #C7D0DB">Passwort
-        <input class="sm-inp" type="password" placeholder="••••••••" autocomplete="current-password">
+        <span style="position: relative; display: block">
+          <input class="sm-inp" type="{{pwTyp}}" placeholder="••••••••" autocomplete="current-password" style="padding-right: 50px">
+          <button type="button" aria-label="{{pwLabel}}" title="{{pwLabel}}" onClick="{{togglePw}}" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: none; background: none; color: #C7D0DB; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </span>
       </label>
       <button type="button" style="margin-top: 4px; min-height: 52px; border: none; border-radius: 14px; background: linear-gradient(135deg, #E3C47F 0%, #C29A4B 55%, #A9823D 100%); color: #131A26; font: 800 16px Inter, system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 12px 28px -10px rgba(194,154,75,.55), inset 0 1px 0 rgba(255,255,255,.45)">
         <span>{{cta}}</span>
@@ -74,20 +79,20 @@ a{color:#D4BC85}a:hover{color:#F3E3B8}
       <button type="button" style="min-height: 44px; background: none; border: none; color: #C7D0DB; font: 700 13px Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Passwort vergessen?</button>
     </form>
 
-    <div style="margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; color: rgba(255,255,255,.62)">
+    <div style="margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 12px; color: rgba(255,255,255,.62); text-shadow: 0 1px 8px rgba(0,0,0,.6)">
+      <span>© 2026 · Entwickelt von <span style="color: #D4BC85; font-weight: 700">Romuald Wilfrid Nya</span></span>
       <div style="display: flex; gap: 4px">
         <a href="#" style="display: inline-block; min-height: 44px; line-height: 44px; padding: 0 8px; color: #C7D0DB">Impressum</a>
         <a href="#" style="display: inline-block; min-height: 44px; line-height: 44px; padding: 0 8px; color: #C7D0DB">Datenschutz</a>
         <a href="#" style="display: inline-block; min-height: 44px; line-height: 44px; padding: 0 8px; color: #C7D0DB">App installieren</a>
       </div>
-      <span>© 2026 · Josan-Bahnbetrieb</span>
     </div>
   </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { tab: 'ma' }; }
+constructor(p) { super(p); this.state = { tab: 'ma', pw: false }; }
 renderVals() {
 const ma = this.state.tab === 'ma';
 return {
@@ -95,7 +100,10 @@ tabMa: ma ? 'sm-tab on' : 'sm-tab',
 tabDi: ma ? 'sm-tab' : 'sm-tab on',
 maOn: ma ? 'true' : 'false',
 diOn: ma ? 'false' : 'true',
-cta: ma ? 'Anmelden' : 'Disposition öffnen',
+cta: 'Anmelden',
+pwTyp: this.state.pw ? 'text' : 'password',
+pwLabel: this.state.pw ? 'Passwort verbergen' : 'Passwort anzeigen',
+togglePw: () => this.setState({ pw: !this.state.pw }),
 pickMa: () => this.setState({ tab: 'ma' }),
 pickDi: () => this.setState({ tab: 'di' })
 };
