@@ -56,7 +56,14 @@ Vérifié conforme : le MA ne lit pas `state:notation` en REST ; sa projection n
   pièce effacée (Art. 17, value null) non réécrite par un autre MA. Témoins positifs (lohn et MA-2 lisent) verts.
   Le lot droits-fuites ne touche pas `file:*` : rien à déduire.
 
-## Reste à lire
-- Nachweise / échéances (`verwaltung/logic.js` dokumentStatus, warnStufe, `ablaufBestand.js`) : survolé, pas de constat ; recoupe le domaine Verwaltung et droits-fuites Ma-2 (120510).
-- DokumentAnsicht (« In der App senden », `file:dokp-*` via `c15_e16_dokp_beteiligt`) : recoupe droits-fuites `dokumente_vor_ganzer_geste` ; non rejoué.
-- Upload hors ligne d'un LN (`ln/hooks.js:80-95`, pas de file d'attente, l'erreur réseau remonte) : à juger (Wortlaut : hors ligne = planning + Anfragen).
+## Points lus sans constat (décisions écrites, PROTOCOLE §0)
+- **Nachweise / échéances** : `verwaltung/logic.js` (`tageBis` à minuit local, `dokumentStatus`, `warnStufe` par palier, `laeuftAbListe` par type avec renouvellement et contrôle) cohérents ; cloches `dok-ablauf:*` idempotentes par palier (`ablaufBestand.js`) ; GF-Cockpit lit `laeuftAbListe` (digest « documents expirant », Wortlaut l.27). Le masquage médical côté EL est le Ma-2 de droits-fuites (120510). Pas de constat.
+- **DokumentAnsicht / `file:dokp-*`** : `c15_e16_dokp_beteiligt` n'ouvre au MA que sa propre pièce (auteur) d'un document qu'il a signé, sans pointeur. Le reste des Ausgangsdokumente relève de droits-fuites (`dokumente_vor_ganzer_geste`). Pas de constat.
+- **Upload LN hors ligne** : `ln/hooks.js:80-95` n'a pas de file d'attente ; l'erreur réseau remonte à l'écran, rien n'est perdu en silence. Décision : le Wortlaut (l.24) limite le hors-ligne au planning et aux Anfragen ; le dépôt de LN n'en fait pas partie → pas de constat.
+- **QM** : « sieht alles, nur lesend » tenu pour `state:ln` et `state:anschlaege` (A4), PAS pour `file:*` → D-4.
+
+## Suivi des correctifs
+- D-1, D-2, D-3 → B.doku (`coord/doku-d123`), RENDU attendu chez C.aud-doku ; verdict à B et A avec les bancs a2/a3.
+
+## Fin d'audit
+Audit du domaine terminé sur a1f95e4a4. À rejouer sur le train 23 dès que C donne le sha : `cp bancs/*.js src/__tests__/audit-dokumente/ && npx vitest run src/__tests__/audit-dokumente/`.
