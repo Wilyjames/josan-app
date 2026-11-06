@@ -2965,9 +2965,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m01"
+     "konto": "p-vt2609-m01",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3062,9 +3063,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m03"
+     "konto": "p-vt2609-m03",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3219,9 +3221,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m13"
+     "konto": "p-vt2609-m13",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],

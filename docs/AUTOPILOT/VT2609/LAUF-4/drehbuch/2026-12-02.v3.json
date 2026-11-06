@@ -955,8 +955,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "beantragt"
+     "anker": "ma-antrag-status",
+     "zustand": "beantragt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "einsatzleiter",
@@ -1320,8 +1321,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "beantragt"
+     "anker": "ma-antrag-status",
+     "zustand": "beantragt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "einsatzleiter",
@@ -1385,8 +1387,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "beantragt"
+     "anker": "ma-antrag-status",
+     "zustand": "beantragt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "einsatzleiter",
@@ -1450,8 +1453,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "beantragt"
+     "anker": "ma-antrag-status",
+     "zustand": "beantragt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "einsatzleiter",
@@ -3307,8 +3311,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "genehmigt"
+     "anker": "ma-antrag-status",
+     "zustand": "genehmigt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "mitarbeiter",
@@ -3427,8 +3432,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "genehmigt"
+     "anker": "ma-antrag-status",
+     "zustand": "genehmigt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "mitarbeiter",
@@ -3501,8 +3507,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "genehmigt"
+     "anker": "ma-antrag-status",
+     "zustand": "genehmigt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "mitarbeiter",
@@ -3575,8 +3582,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "genehmigt"
+     "anker": "ma-antrag-status",
+     "zustand": "genehmigt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "mitarbeiter",

@@ -17279,8 +17279,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
-     "zustand": "eingereicht"
+     "anker": "ma-antrag-status",
+     "zustand": "eingereicht",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "teamleiter",
