@@ -1,5 +1,12 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 07:10 UTC — coordinateur : OCTOBRE dans le Wochenplan (ordre de Wilfrid), préparation seulement
+- **L'ordre de Wilfrid** : le mois d'octobre du Wochenplan doit être EXACTEMENT le classeur Excel de la Dispo, du 01 au 31.10. Fiches créées seulement si nécessaire. Notifications acceptées si on ne peut pas les éviter. Puis Wilfrid : « gère tout seul ».
+- **Essai à blanc fait, rien d'écrit.** Lecture seule de la prod, comptes de test. Fonctions de l'app (dispoLesen, wocheErsetzenPlan). Résultat : ~150 Schichten arrivent et ~80 disparaissent. La KW 41 est vide en prod (Wortlaut 515). Les décisions sur les noms et le matériel sont prises par le coordinateur. La liste et les décisions restent HORS du dépôt (données personnelles).
+- **BLOQUANT trouvé : octobre porte des données rangées par POSITION** : state:ist 143, state:anwesen 177, conf/conf2 141, plus psaq, warueck et chat. Remplacer les semaines telles quelles attacherait des heures réelles à la mauvaise personne.
+  - Lot neuf **okt-umschluesseln** (session_01UVC4Suq5JXKNDi1vPkzwr2, branche coord/okt-umschluesseln) : recalage pur, avec banc rouge puis vert. Une entrée sans correspondance unique est mise de côté, jamais supprimée.
+- **Ordre** : recalage, puis essai à blanc complet. Ensuite, APRÈS le hotfix en prod et la levée du gel par Wilfrid : staging, puis prod. L'écriture en prod est lancée par Wilfrid.
+
 ## 2026-11-06 07:00 UTC — coordinateur : gate H3 prouvé sur B ; e09 posé ; d5 tour 3 sur l'ordre de Wilfrid
 - **B local** = a208f94d7 + cherry-pick -x de gf1 et gf2 + e09 pour B (git am, patch-id 82cffd32) + fusion de cfb9bb5b4 (la prod). **gate-sweep ERZEUGEN : 40/40 VERT.** coord/h3 poussé à bbd3cc566 (gf1 et gf2 en cherry-pick -x). A (d19286778, gf1 et gf2 en cherry-pick -x) : ERZEUGEN en cours, pas poussé.
 - **POINT OUVERT, chatRepository.bloeckeVerschieben IDEMPOTENCE : ohne → rot sur B.** La preuve est un banc FAIL tiré de BEWEIS-BANC-2026-11-28.jsonl, une campagne plus récente arrivée par epic-hamilton. Ce n'est pas un rejeu sur B. Sur la prod, l'ancien BEWEIS donne PASS. Une régression de H3 chat (4aac70102, e68a5b5d2) n'est donc PAS prouvée. Il faut un rejeu double de bloeckeVerschieben, sur B et sur cfb9bb5b4.
