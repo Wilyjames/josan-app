@@ -586,7 +586,8 @@
   "20261106150320",
   "20261106150330",
   "20261106150350",
-  "20261106150351"
+  "20261106150351",
+  "20261106150600"
  ],
  "schema": {
   "constraint": {
@@ -2805,10 +2806,13 @@
    "s2_profil_folgt_austritt_trg()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "s2_profile_austritt_abgleichen(p_mitarbeiter uuid)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "schicht_ablehnen(p_zuweisung_id uuid, p_grund text, p_request_id text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
+   "schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
+   "schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "schicht_bestaetigen(p_zuweisung_id uuid, p_request_id text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "schicht_chat_archivieren()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "schicht_konversation_sichern(p_schicht uuid)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "schicht_pendeln(p_zuweisung_id uuid, p_request_id text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
+   "schicht_sicht_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "schicht_storno_benachrichtigen()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "schicht_team_entfernen()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "schicht_team_sync()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
@@ -2861,6 +2865,7 @@
    "todo_rolle_aus_kv()": "f definer=false config=search_path=public, pg_temp exec=service_role public=false",
    "todo_rueckmeldung()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "todo_zuweisung_melden()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
+   "trg_zuweisung_status_richter()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "uebernahme_antraege()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "uebernahme_anzeige_standard()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "uebernahme_bestaetigungen()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
@@ -4792,7 +4797,7 @@
    "rolle_aus_drole(p_role text, p_drole text)": "74032ae3e4b667b88df0a4865d6ed809",
    "rolle_v2(p_v1 text)": "42dea24a8578ad9396d8370f40084ac3",
    "rollen_von(p_uid uuid)": "0542985355dd34fda7abcf602b36b8f9",
-   "rpc_schicht_antwort(p_zuweisung uuid, p_status zuweisung_status, p_grund text, p_request_id text, p_rpc_name text)": "8a50929b6540d272a24264d1a238a36b",
+   "rpc_schicht_antwort(p_zuweisung uuid, p_status zuweisung_status, p_grund text, p_request_id text, p_rpc_name text)": "346c21de9713439d2a9b0f97e6d64119",
    "rueckmeldung_entscheid_schutz()": "6c4a68ecc6b570cce1b76177976eb091",
    "s2_aufbewahrung_purgen(p_anwenden boolean, p_stichtag timestamp with time zone)": "8a0469deab8690331821b538e2b58397",
    "s2_event_log_geheim_trg()": "bb073229cfe0231851cfe1020f263a88",
@@ -4802,10 +4807,13 @@
    "s2_profil_folgt_austritt_trg()": "deac8d04d78fbaa5a114e59d903823ee",
    "s2_profile_austritt_abgleichen(p_mitarbeiter uuid)": "8149a3893b52a8eeb1c15fbb9b518feb",
    "schicht_ablehnen(p_zuweisung_id uuid, p_grund text, p_request_id text)": "1958f1b0e3c3ae5e96598b6cee0d55b2",
+   "schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)": "a3be703c72a863454e3875cbb34b12bb",
+   "schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)": "f218d825585cb89809ec08bb1e5c0a2e",
    "schicht_bestaetigen(p_zuweisung_id uuid, p_request_id text)": "6464eb54fadefbab1f4651eef9d3c0f7",
    "schicht_chat_archivieren()": "511954367eb1d0029f3fc499ad5a0d99",
    "schicht_konversation_sichern(p_schicht uuid)": "8aae5f49ead4e3ec20f6c79e19b6e561",
    "schicht_pendeln(p_zuweisung_id uuid, p_request_id text)": "3fcd7d2711c369d1f821fd0f0a1520ac",
+   "schicht_sicht_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)": "eea85ba38dbc08cea81b66bb95a6e2fb",
    "schicht_storno_benachrichtigen()": "4f553da5f76650dbaaec364594118ced",
    "schicht_team_entfernen()": "d14367039129b961030ba7e98a07f4ea",
    "schicht_team_sync()": "19f0138b8f429c9d27c922770cd9f16c",
@@ -4858,6 +4866,7 @@
    "todo_rolle_aus_kv()": "7e25bb1574697b961fac9e47dba63083",
    "todo_rueckmeldung()": "afc090390aecf1e49157f7e421516c9f",
    "todo_zuweisung_melden()": "f460864e332481400647fa0ef6cad131",
+   "trg_zuweisung_status_richter()": "0a5ed7dc72e213dcb04c2fcffd7b75ea",
    "uebernahme_antraege()": "02e8bf4f04e35bb6e2d17360e9d259b2",
    "uebernahme_anzeige_standard()": "d90f39146a2869cffde735c2182c0697",
    "uebernahme_bestaetigungen()": "9a043bcc86cf40e4d7070ec0aa4452d4",
@@ -4924,7 +4933,7 @@
    "whatsapp_rueckmeldung_erfassen(p_zuweisung_id uuid, p_antwort whatsapp_antwort, p_zeitpunkt timestamp with time zone, p_notiz text, p_request_id text)": "1f2fb3e9867e8735136448a25448b61e",
    "whatsapp_rueckmeldung_validieren(p_id uuid, p_akzeptiert boolean, p_request_id text)": "7eb1b0aab10e4aa7e46df8d8a32e54b2",
    "wiederherstellung_tabellen(p_sicherung_id uuid)": "5bdd36a9ca4aadaf33e7f5770b48e72f",
-   "woche_bestaetigen(p_jahr integer, p_kw integer, p_request_id text)": "9e495ff1080f8b58db8a79a8639060ae",
+   "woche_bestaetigen(p_jahr integer, p_kw integer, p_request_id text)": "f243df8a0281a87ab83428064b58f2b9",
    "ziel_rolle_aus_kv()": "1450095683a725a4a29bf565ef54e6b6",
    "zuverlaessigkeit_neu(p_ma uuid)": "31847e4d7ee30796b6f29d5f868b11cc",
    "zuweisung_antwort_anwenden(p_zuweisung uuid, p_status zuweisung_status, p_grund text, p_quelle bestaetigung_quelle, p_antwort_am timestamp with time zone, p_validiert_von uuid)": "3012d98e74daaf3ed1ad3cd601997411",
@@ -11104,6 +11113,7 @@
    "zuweisungen.trg_00_spalten_check": "CREATE TRIGGER trg_00_spalten_check BEFORE UPDATE ON public.zuweisungen FOR EACH ROW EXECUTE FUNCTION pruefe_spalten_rechte()",
    "zuweisungen.trg_04_created_by": "CREATE TRIGGER trg_04_created_by BEFORE INSERT ON public.zuweisungen FOR EACH ROW EXECUTE FUNCTION erzwinge_created_by()",
    "zuweisungen.trg_05_basis": "CREATE TRIGGER trg_05_basis BEFORE INSERT OR UPDATE ON public.zuweisungen FOR EACH ROW EXECUTE FUNCTION zuweisung_basis()",
+   "zuweisungen.trg_05_status_richter": "CREATE TRIGGER trg_05_status_richter BEFORE UPDATE OF status ON public.zuweisungen FOR EACH ROW EXECUTE FUNCTION trg_zuweisung_status_richter()",
    "zuweisungen.trg_06_deadline_reset": "CREATE TRIGGER trg_06_deadline_reset BEFORE UPDATE ON public.zuweisungen FOR EACH ROW EXECUTE FUNCTION zuweisung_deadline_reset()",
    "zuweisungen.trg_20_verbuchung": "CREATE TRIGGER trg_20_verbuchung BEFORE INSERT OR DELETE OR UPDATE ON public.zuweisungen FOR EACH ROW EXECUTE FUNCTION zuweisung_verbuchung()",
    "zuweisungen.trg_70_benachrichtigung": "CREATE TRIGGER trg_70_benachrichtigung AFTER INSERT OR DELETE OR UPDATE ON public.zuweisungen FOR EACH ROW EXECUTE FUNCTION zuweisung_benachrichtigen()",
@@ -11122,5 +11132,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-06T22:13:12.885Z"
+ "gelesen_am": "2026-11-06T23:14:05.353Z"
 }
