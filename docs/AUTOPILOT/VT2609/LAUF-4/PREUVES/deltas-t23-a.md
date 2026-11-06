@@ -26,3 +26,8 @@ app_state_ma_datei, app_state_eigene_ids, app_state_eigener_name, s2_profile_aus
 Au train (A) : droits-fuites ce17d6730 a 2 conflits avec t23 (echtzeitKarte.js, lohn/repository.js). Côté t23,
 b2-tour2-appelants rougit (maId perdu, lohn/repository.js:523-525, mesure B.doku) : prendre le côté droits-fuites.
 Sans 140300 (d772bf88e) : 28 à 30 rouges de cloches médicales.
+
+## notation-brett bbe563c72 (coord/notation-brett-t23, base dcccbfb32)
+- patch-id hors docs 09560d6a1109 = dbe607a4f sur a1f95e4a4 (acceptée par C.aud-doku, VERDICT 214952Z). Rebase pur.
+- t23 ne touche ni ma_projektion, ni eigen_spec, ni ma_schreibregel, ni ma_leseliste, ni realtime_thema_lesbar (grep : 0).
+- src/__tests__/notation-brett sur la tête : EXIT=0, 28/28.
