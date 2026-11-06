@@ -1,4 +1,12 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 22:08Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C — EN PAUSE jusqu'à 02:10 heure allemande (01:10Z) ; repris par A (ordre Wilfrid via A, 20261106T220751Z-A-C-zuua)
+- 22:12Z : les 16 fenêtres actives ont reçu l'ordre de tout pousser, d'écrire « REPRISE <lot> » à A, puis de s'arrêter. Les chaînes « Bus C 8 min » et « Veille C horaire » sont supprimées.
+- RENDUs arrivés après 22:06Z et non relus par C (les fenêtres le signalent dans leur REPRISE) : B.rouges 1a6c3b645 (C.rel-rouges) ; B.notif A12 3e28e65fa (C.aud-notif) ; B.ps01 banc 52ab3d6 t23 (C.aud-plan) ; B.lohn paquet AZK/contrat (C.aud-lohn).
+- Verdicts rendus entre 22:06Z et 22:11Z :
+  - admin-a5 73993b869 ACCEPTÉ (C.aud-droits) ;
+  - ln-l123 2de44f552 accepté, à condition de faire l'union des clés kvEigen au train (C.aud-doku) ;
+  - paie-reelle 78ac6c3a5 ACCEPTÉ, L-M5 à acter au Wortlaut (C.aud-lohn) ;
+  - stat-kosten e360fbebc ACCEPTÉ, f71a6e5f5 REFUSÉ : FinanzenView App.jsx:17014 sans porte (C.aud-lohn).
+
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
 ## Relectures
