@@ -12,7 +12,7 @@
 | faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | T2 mineurs | 540834a02 | **ACCEPTÉ** (21:12Z) ; gardé pour le delta du rebase sur le train 23 |
 | rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | b40e6776f | **REJET PARTIEL** (2 bloquants : 150000 posée réécrite ; ausstehend faux) ; attend B.rouges |
 | srv-app-state-declencheurs (B) | (archivé 21:58Z) | première | d181fd797 → 2794d0737 (M1 ESLint corrigé) | **ACCEPTÉ** ; fusion droits-fuites : 0 rouge ajouté (13b1b8f46) |
-| dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 | **REJETÉ** (1 Majeur : lecture serveur ignore les écritures en file → écrase la saisie locale), preuve d040dba19 ; contre-relecture 4af39b082 en cours (22:01Z) |
+| dokumente-tetes (B) | (archivé 22:05Z) | contre-relecture | 4af39b082 | **ACCEPTÉ** (Majeur file d'attente corrigé, 131/131, preuve 591000e37 ; Y3 mineur) |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
 ## Audit de toute l'app (ordre Wilfrid 20:40Z), cible a1f95e4a4, rapport d'étape horaire
@@ -69,4 +69,4 @@ Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 
 - admin-a1 d6da2a335 : ACCEPTÉ (C.aud-droits) ; glocke df41066dc : ACCEPTÉ 1 réserve (C.aud-notif) ; notif-bout-en-bout e1982b6f3 : ACCEPTÉ 2 réserves ; kosten-k02 3a1d0ba60 : K01/K02 ACCEPTÉS, K03 à compléter.
 
 ## Fenêtres archivées (règle Wilfrid 21:20Z)
-- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z), srv-declencheurs (21:58Z), hotfix RPC (22:01Z).
+- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z), srv-declencheurs (21:58Z), hotfix RPC (22:01Z), dokumente-tetes (22:05Z).
