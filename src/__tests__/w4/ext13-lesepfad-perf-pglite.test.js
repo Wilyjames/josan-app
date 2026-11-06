@@ -168,7 +168,8 @@ describe("EXT-13 · ② la part du Mitarbeiter", () => {
     const parts = DOMAENEN.filter((d) => NACHHER[`${d}/ma`].quelle === "eigen");
     // 28.10.2026 · train-r35 : avec fix/r34-lesen-a4-a8 (20261029180000, « le Mitarbeiter lit material par SA part »),
     // material rejoint les parts du MA — gewollt (A4/A8). La même borne de coût vaut désormais aussi pour material.
-    expect(parts.sort()).toEqual(["fuelreq", "fuhrpark", "material", "notation"]);
+    // 06.11.2026 · droits-fuites B1 (20261106120000) : conf2 / conf (bestaetigungen, bestaetigungen_v1) sont des parts du MA.
+    expect(parts.sort()).toEqual(["bestaetigungen", "bestaetigungen_v1", "fuelreq", "fuhrpark", "material", "notation"]);
     for (const d of parts) {
       const m = NACHHER[`${d}/ma`];
       expect(m.max, `${d}/ma max`).toBeLessThan(100);
@@ -274,7 +275,8 @@ describe("EXT-13 · ③ la mesure du Deploy-Agent : lecture seule, égale", () =
     }
     const ma = rows.filter((z) => z.konto === KONTEN.ma.id);
     // 28.10.2026 · train-r35 : material est une part du MA depuis 20261029180000 (A4/A8, gewollt).
-    expect(ma.filter((z) => !z.lesbar).map((z) => z.domaene).sort()).toEqual(["fuelreq", "fuhrpark", "material", "notation"]);
+    expect(ma.filter((z) => !z.lesbar).map((z) => z.domaene).sort())   // + bestaetigungen(_v1) : droits-fuites B1
+      .toEqual(["bestaetigungen", "bestaetigungen_v1", "fuelreq", "fuhrpark", "material", "notation"]);
     for (const z of ma.filter((x) => !x.lesbar)) expect(Number(z.eigen_bytes), z.domaene).toBeGreaterThan(0);
     expect(plan.join("\n")).toMatch(/Execution Time/);
   });

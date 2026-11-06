@@ -21,7 +21,8 @@ describe("un avis « Dokument läuft ab » suit la date de son document", () => 
     const repo = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
     const i = repo.indexOf("async dokumentAblaufMelden(");
     const body = repo.slice(i, repo.indexOf("async einsatzFreigaben(", i));
-    expect(body).toMatch(/veralteteAblaufMeldungen\(schonDa, S\.maDokumente\)/);
+    // droits-fuites B2 tour 2 : 3e argument { unbekanntBleibt } — une pièce invisible au profil ne retire pas sa cloche
+    expect(body).toMatch(/veralteteAblaufMeldungen\(schonDa, S\.maDokumente(, \{ unbekanntBleibt: medizinVerdeckt\(\) \})?\)/);
     expect(body).toMatch(/inPaketen\(veraltet\.map\(\(v\) => v\.maId\), "Mitarbeiter"\)/);
     expect(body).toMatch(/ids\.slice\(i, i \+ 50\)/);
   });

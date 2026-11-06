@@ -105,8 +105,8 @@ revoke all on function public.app_state_ma_wochen_zellen(text, text[], text, tex
 -- karte) — GREFFÉE sur la version en place, ce seul prédicat changé ; absente (monde sans le lot C) : rien.
 do $do$
 declare
-  v_def text := case when to_regprocedure('public.app_state_ma_schichten_sicht(text, text[], text, text)') is not null
-                     then pg_get_functiondef('public.app_state_ma_schichten_sicht(text, text[], text, text)'::regprocedure) end;
+  v_oid oid := to_regprocedure('public.app_state_ma_schichten_sicht(text, text[], text, text)');
+  v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
   v_alt text := '((p_id is not null and z.maid = p_id) or (p_name is not null and n.nk = p_name)) as eigen';
   v_neu text := 'case when z.maid is not null then p_id is not null and z.maid = p_id'
              || ' else (p_id is not null and z.maid = p_id) or (p_name is not null and n.nk = p_name) end as eigen  /* DROITS-FUITES B1 tour 2 ① */';
@@ -118,7 +118,11 @@ begin
   execute replace(v_def, v_alt, v_neu);
 end
 $do$;
-revoke all on function public.app_state_ma_schichten_sicht(text, text[], text, text) from public, anon, authenticated;
+do $do$ begin
+  if to_regprocedure('public.app_state_ma_schichten_sicht(text, text[], text, text)') is not null then
+    revoke all on function public.app_state_ma_schichten_sicht(text, text[], text, text) from public, anon, authenticated;
+  end if;
+end $do$;
 
 -- TOUR 2 ⑥ LE COÛT. La projection ne lit que les semaines UTILES à la MA : la paie du mois précédent
 -- (le lundi au plus 70 jours avant aujourd'hui) jusqu'à la planification (+ 63 jours), jours de Berlin.
