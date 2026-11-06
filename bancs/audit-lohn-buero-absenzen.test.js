@@ -6,16 +6,30 @@ import { kalenderVorschlag } from "../../bueroKalender.js";
 const lohn = (sd, monat, antraege, konfig) => bueroAbwesenheitDazu(bueroLohnMonat([], sd, monat, konfig), sd, monat,
   bueroKategorienJeMa({ sd, monat, antraege, konfig }));
 
-describe("Wortlaut n°64 / n°179 : côté Büro, Krank payé SEULEMENT en Vollzeit", () => {
-  // buero.js:1240 force `krank: true` pour toute Vertragsart (« R355 Nachtrag », consigne de coordination
-  // #25 6480248442 — absente du Wortlaut ; n°179, mot de Wilfrid : « c'est le contrat, jamais le lieu »).
-  const TINA = { id: "t1", name: "P-Tina", einsatzbereich: "buero", einsatzbereichAb: "2026-01-01", eintritt: "2026-01-01", vertrag: "teilzeit_80" };
-  const SD = { mitarbeiter: [TINA], loehne: { t1: { std: 20 } }, zuschlaege: { feiertage: [] },
-    absenzRegeln: { teilzeit_80: { krank: false, urlaub: false } } };   // la grille de production (n°153/179)
+describe("L-B2 (tranché par A, 06.11) : Krank Büro payé (EFZG §3), SAUF Wartezeit de 4 semaines (§3 Abs. 3)", () => {
+  // Décision A : on ne retire PAS le paiement du Krank Büro (buero.js:1240 reste). À corriger : la Wartezeit.
+  // Contrats sans droit : AUCUNE des VERTRAGSARTEN (lib/vertrag.js:21-30) — toutes sont des Arbeitnehmer
+  // (Geringfügig, Teilzeit, Werkstudent, Vollzeit relèvent tous de l'EFZG) ; décision de l'auditeur, notée au RENDU.
+  const regeln = { teilzeit_80: { krank: false, urlaub: false } };   // la grille de production (n°153/179)
   const KRANK = [{ id: "k", typ: "krank", status: "genehmigt", name: "P-Tina", von: "2026-10-20", bis: "2026-10-21" }];
-  it("Teilzeit 80 au Büro, 2 jours Krank, grille krank=false → 0 € de Krank", () => {
-    const r = lohn(SD, "2026-10", KRANK, { t1: { modus: "stunden", stundenWoche: 20 } }).t1;
-    expect(r ? r.betrag : 0).toBe(0);   // mesuré : 160 € (2 × 4 h × 20 €)
+  const konfig = { t1: { modus: "stunden", stundenWoche: 20 } };
+  it("témoin : Teilzeit 80, entrée le 01.01, 2 jours Krank en octobre → 160 € (2 × 4 h × 20 €)", () => {
+    const TINA = { id: "t1", name: "P-Tina", einsatzbereich: "buero", einsatzbereichAb: "2026-01-01", eintritt: "2026-01-01", vertrag: "teilzeit_80" };
+    const SD = { mitarbeiter: [TINA], loehne: { t1: { std: 20 } }, zuschlaege: { feiertage: [] }, absenzRegeln: regeln };
+    const r = lohn(SD, "2026-10", KRANK, konfig).t1;
+    expect(r ? r.betrag : 0).toBe(160);
+  });
+  it("Wartezeit : entrée le 01.10, Krank les 20-21.10 (3e semaine) → 0 € de Krank", () => {
+    const TINA = { id: "t1", name: "P-Tina", einsatzbereich: "buero", einsatzbereichAb: "2026-10-01", eintritt: "2026-10-01", vertrag: "teilzeit_80" };
+    const SD = { mitarbeiter: [TINA], loehne: { t1: { std: 20 } }, zuschlaege: { feiertage: [] }, absenzRegeln: regeln };
+    const r = lohn(SD, "2026-10", KRANK, konfig).t1;
+    expect(r && r.abwesenheit ? r.abwesenheit.betrag : 0).toBe(0);   // attendu 0 : Anspruch seulement après 4 semaines
+  });
+  it("Wartezeit (Vollzeit aussi) : entrée le 01.10, Krank les 20-21.10 → 0 € de Krank", () => {
+    const V = { id: "t1", name: "P-Tina", einsatzbereich: "buero", einsatzbereichAb: "2026-10-01", eintritt: "2026-10-01", vertrag: "vollzeit_168" };
+    const SD = { mitarbeiter: [V], loehne: { t1: { std: 20 } }, zuschlaege: { feiertage: [] }, absenzRegeln: {} };
+    const r = lohn(SD, "2026-10", KRANK, { t1: { modus: "stunden", stundenWoche: 40 } }).t1;
+    expect(r && r.abwesenheit ? r.abwesenheit.betrag : 0).toBe(0);
   });
 });
 
