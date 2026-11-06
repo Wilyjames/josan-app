@@ -25,3 +25,7 @@ sont effacés en fin de lot.
     m9 (le DATEV sort SZ et FZ sur deux Lohnarten ; la part steuerfrei est l'affaire du Steuerberater, Wortlaut 159).
   - merge-tree avec coord/lohn-buero (36d93a677) et coord/zf01 (a53fed10e) : 0 conflit ; les 13 rouges du trio
     existent sur coord/lohn-buero seul.
+- 06.11 · 21:58Z · L-M7 et L-M12 (ajouté par B à 21:31Z) : B.stat les a corrigés de son côté (coord/stat-kosten
+  e360fbebc, même porte, câblage plus complet). UNE seule correction : la sienne. Les miennes sont retirées
+  (1e2d6c649) ; mes deux bancs de l'audit lui sont transférés par le bus (verts sur la fusion, 6/6). Je garde m7
+  (`mindestAusGeld` lit `sd`, repli `G.sd`). merge-tree 0 avec stat-kosten, lohn-buero, zf01.
