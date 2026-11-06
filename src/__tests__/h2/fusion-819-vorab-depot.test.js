@@ -61,4 +61,19 @@ describe("H2 · storage.js:819 · dépôts pré-réseau et pagehide", () => {
     expect(e.wartetAufBestaetigung, "visible").toBe(true);
     expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].json, "conservée entière").toBe(JSON.stringify({ km: 1250, farbe: "weiss" }));
   });
+  it("③ tour 2 · dépôt pré-réseau, puis l'erreur RÉSEAU redépose la même saisie : la marque vorab reste, rejeu sans base → garé", async () => {
+    W.legeAn(K, { km: 1000, farbe: "weiss", halter: "Nowak" }, T0);
+    await S.sGet(K, null);
+    P.voll("ausstand:basis");                                        // la lecture de départ ne tient pas sur le disque
+    W.wirf(NETZ());
+    await S.sSet(K, { km: 1250, farbe: "weiss", halter: "Nowak" }).catch(() => {});
+    W.heile();
+    expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].vorab, "la marque du dépôt pré-réseau survit au redépôt du catch").toBe(true);
+    S = await ladeStorage(W, P);                                     // rechargement : la base n'a vécu qu'en mémoire
+    W.fremdSchreibt(K, { km: 1000, farbe: "blau", halter: "Nowak" }, T0 + 30_000);
+    const r = await S.ausstandSenden();
+    expect(r.gesendet, "rien n'est parti").toBe(0);
+    expect(W.wert(K), "la couleur du bureau n'est pas écrasée").toEqual({ km: 1000, farbe: "blau", halter: "Nowak" });
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === K).geparkt, "garée").toBeTruthy();
+  });
 });
