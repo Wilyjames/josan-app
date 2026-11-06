@@ -23,7 +23,9 @@ const WOCHE = { tag: "KW45", monday: "2026-11-02T00:00:00.000Z", blocks: [
 async function bauen(mitFix) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== MIGRATION) await spielen(db, f);
+  // 06.11.2026 · R1/ZF-06 (B.r1) : 20261107137500 redéfinit la MÊME garde (déplacement pur) et
+  // rapporte donc aussi la règle G2-005 ; le monde « sans la migration » la saute aussi.
+  for (const f of migrationsListe()) if (mitFix || (f !== MIGRATION && !String(f).includes("20261107137500_r1_ist_garde_reine_verschiebung"))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

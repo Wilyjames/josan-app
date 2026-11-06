@@ -604,7 +604,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, loeschplanWochenText, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { positionsUmbau } from "../lib/umzug/d6Ziele.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../lib/duplikationFrisch.js"; import { offenerKastenSchritt } from "../lib/offenerKasten.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { positionsUmbau } from "../lib/umzug/d6Ziele.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../lib/duplikationFrisch.js"; import { offenerKastenSchritt } from "../lib/offenerKasten.js"; import { zeileEinsatzSpeicherNachziehen } from "../lib/zeileEinsatzNachziehen.js"; import { ZEILE_EINSATZ_SPEICHER } from "../lib/schichtSpeicher.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele, leseImFlugVergessen } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
@@ -2049,7 +2049,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  compter sur la forme de ses données.
   const setIst=(v,opt)=>{const alt=frisch.current.ist||ist;const n=frischerWert(frisch,"ist",istSetzerWert(v,alt,zbWochen,opt));
     const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(alt,n);
-    setIstS(n);
+    setIstS(n);if(opt&&opt.nurAnzeige)return Promise.resolve(true);   // R1 m1 : le magasin est DÉJÀ écrit (réindexation), l'écran suit seul — jamais une 2e écriture
     if(einzeln){
       const p=istDurchZeitbefund(einzeln.id,einzeln.wert,opt&&opt.grund);
       // Le verdict a la MÊME forme que celui de `spiegelSchreiben` (n°119) :
@@ -2079,13 +2079,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // ============================================================
   const setBrett=(v)=>{setBrettS(v);};
   const setBrettAck=(v)=>{setBrettAckS(v);};
-  const setPsaq=(v)=>{setPsaqS(v);spiegelSchreiben("state:psaq",v);};
+  const setPsaq=(v,opt)=>{setPsaqS(v);if(opt&&opt.nurAnzeige)return;spiegelSchreiben("state:psaq",v);};   // R1 m1 : `nurAnzeige`, comme setIst
   // Z4 — MÊME RÈGLE QUE `setIst` ci-dessus, et pour la même raison : une case
   // touchée passe par la porte (droit, mois clos, Verlauf, provenance,
   // cloche) ; une carte entière est une restauration et garde sa plume.
   const setAnwesen=(v,opt)=>{
     const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(anwesen,v);
-    setAnwesenS(v);
+    setAnwesenS(v);if(opt&&opt.nurAnzeige)return Promise.resolve(true);   // R1 m1 : comme setIst
     if(einzeln){
       const p=anwesenDurchZeitbefund(einzeln.id,einzeln.wert);
       if(p)return p.then(()=>true).catch(e=>{zbFehlschlag("state:anwesen",setAnwesenS,e);return false;});
@@ -6931,7 +6931,7 @@ const VU_KANDIDATEN=10;
 //  legacy n'aient rien à changer.
 // ============================================================
 export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten };   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
-function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setQualis,setMsgs,setWaState,waState,
+function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setAnwesen,setPsaq,setQualis,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
   planKonflikte,setPlanKonflikte,oeffneZiel=null,
   // I1 (update 16) — la carte des Befunds, avec le décompte du Lohn-Manager.
@@ -8593,7 +8593,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // ============================================================
     (async()=>{if(dupEnde)return;if(await dupGespeichert!=="ok"){toast(tt(DUPLIKAT_NICHT_NACHGEZOGEN),"err");return;}/* ans Ende : nichts rückt, nichts nachzuziehen */
       const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,
-        ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")];
+        ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2"),...ZEILE_EINSATZ_SPEICHER];   // ZF-06 bis : ist/anwesen/psaq (`tag_bi_d_pi`) suivent leur Kasten
       try{
         const gelesen=await Promise.all(namen.map(async k=>[k,await sGet(k,{})]));
         const neu=nachDuplikationReindexieren(
@@ -8613,7 +8613,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         // sans eux, la table des LN et la porte de la Durchführung liraient
         // encore les anciens index jusqu'au prochain chargement.
         if(setLnState&&neu["state:ln"])setLnState(neu["state:ln"]);if(setHinweise&&neu["state:hinweise"])setHinweise(neu["state:hinweise"]);
-        if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);
+        if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);if(neu["state:ist"])setIst(neu["state:ist"],{nurAnzeige:true});if(neu["state:anwesen"])setAnwesen(neu["state:anwesen"],{nurAnzeige:true});if(neu["state:psaq"])setPsaq(neu["state:psaq"],{nurAnzeige:true});
       }catch(e){console.warn("[plan] dup-reindex",e);
         toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}
     })();};
@@ -9479,13 +9479,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // rangée : rien à déplacer. Best-effort APRÈS le geste, comme dupB ; un
     // échec se DIT, un décalage muet serait la faute qu'on répare.
     const tagW=week.tag;
-    (async()=>{try{
+    (async()=>{try{const z=await zeileEinsatzSpeicherNachziehen(tagW,bi,pi),zn=z.neu;if(zn["state:ist"])setIst(zn["state:ist"],{nurAnzeige:true});if(zn["state:anwesen"])setAnwesen(zn["state:anwesen"],{nurAnzeige:true});if(zn["state:psaq"])setPsaq(zn["state:psaq"],{nurAnzeige:true});   // R1 (audit remontée, 06.11.2026) : ist/anwesen/psaq (`tag_bi_d_pi`) suivent leur rangée, AVANT la porte des Bestätigungen — un refus là ne laisse plus la paie glisser
       const rb=await bestaetigungRepository.zeileEntfernt(tagW,bi,pi,zeileGrund);
       if(rb&&rb.refus)throw new Error("zeileEntfernt: "+rb.refus);
       const alt=await sGet("state:durchfuehrung",{});
       const r=nachZeilenLoeschungReindexieren({weekTag:tagW,speicher:{"state:durchfuehrung":alt||{}}},bi,pi);
       if(r.geaendert.length){const neu=r.speicher["state:durchfuehrung"];
-        await positionsUmbau(()=>sSeriell("state:durchfuehrung",()=>sSet("state:durchfuehrung",neu)));setDurchfuehrung(neu);}   // UMZUG U6 R9 : Zeilen-Löschung nummeriert um, heutiger Weg
+        await positionsUmbau(()=>sSeriell("state:durchfuehrung",()=>sSet("state:durchfuehrung",neu)));setDurchfuehrung(neu);}if(z.gefallen.length)throw new Error("zeile-reindex: "+z.gefallen.join(","));   // UMZUG U6 R9 : Zeilen-Löschung nummeriert um, heutiger Weg
     }catch(e){console.warn("[plan] zeile-reindex",e);
       toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}})();
   };
