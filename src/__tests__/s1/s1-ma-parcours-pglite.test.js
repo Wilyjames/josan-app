@@ -54,7 +54,10 @@ describe("S1 · parcours MA avec les interrupteurs EIN", () => {
     expect(s).toEqual({ l: true, w: true });
   });
   it("boot : ses clés publiques et sa part ; plus le journal ni les clés Dispo", async () => {
-    for (const k of ["plan:index", "app:ui", "state:hinweise"]) expect(await restLesen(k), k).toBe(true);
+    for (const k of ["plan:index", "app:ui"]) expect(await restLesen(k), k).toBe(true);
+    // KV-DROITS (06.11.2026, 20261108100000) : state:hinweise se lit par sa part (les Kästen où il travaille).
+    expect(await restLesen("state:hinweise"), "state:hinweise").toBe(false);
+    expect((await eigenLesen(db, "anna", "state:hinweise")).value, "state:hinweise").toEqual({});
     // DROITS-FUITES B1 (06.11.2026, 20261106120000) : conf2 et qualis se lisent par sa part, plus en entier.
     for (const k of ["state:conf2", "state:qualis"]) {
       expect(await restLesen(k), k).toBe(false);
@@ -99,6 +102,6 @@ describe("S1 · parcours MA avec les interrupteurs EIN", () => {
     expect(await restLesen("state:dokumente")).toBe(vorher);
   });
   it("Material : sa sortie", async () => {
-    ok(await aendern(db, "anna", "state:material", (m) => ({ ...m, bewegungen: [{ id: "b1", typ: "ausgabe", empfaengerId: "anna-a", wer: "Anna Arndt" }], audit: [{ x: 1 }] })));
+    ok(await aendern(db, "anna", "state:material", (m) => ({ ...m, bewegungen: [{ id: "b1", typ: "ausgabe", empfaengerId: "anna-a", wer: "Anna Arndt" }], audit: [{ id: "au1", aktion: "material_nicht_erhalten_gemeldet", wer: "Anna Arndt" }] })));   // KV-DROITS (20261108100100) : une ligne de journal porte son auteur
   });
 });
