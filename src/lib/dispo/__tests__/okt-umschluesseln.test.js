@@ -1,7 +1,7 @@
 // OKT-UMSCHLÜSSELN — le banc. Données INVENTÉES : aucun nom réel, aucune
 // donnée de paie réelle. Les semaines sont DÉPLIÉES (forme d'unpackWeek).
 import { describe, it, expect } from "vitest";
-import { wocheTeilweiseErsetzen, seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen,
+import { wocheTeilweiseErsetzen, seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, wocheZurueckspielen,
   EINSATZ_FAMILIEN, PERSONEN_FAMILIEN, KASTEN_FAMILIEN } from "../wocheUmschluesseln.js";
 import { zuLesende } from "../kw41Loeschplan.js";
 
@@ -56,8 +56,8 @@ describe("① wocheTeilweiseErsetzen", () => {
   });
   it("tous les jours : la semaine est le classeur", () => {
     const leerKasten = { ...kasten("Leer", {}), mat: [{ tag: "", name: "Schild" }] };
-    const t = wocheTeilweiseErsetzen(alt, woche(...neu.blocks, leerKasten), [0, 1, 2, 3, 4, 5, 6]);
-    expect(t.herkunft).toEqual([{ quelle: "neu", bi: 0 }, { quelle: "neu", bi: 1 }]);
+    const t = wocheTeilweiseErsetzen(alt, woche(...neu.blocks, leerKasten, kasten("Ganz leer", {})), [0, 1, 2, 3, 4, 5, 6]);
+    expect(t.herkunft).toEqual([{ quelle: "neu", bi: 0 }, { quelle: "neu", bi: 1 }, { quelle: "neu", bi: 2 }]);
     expect(t.woche.blocks[1].mat).toEqual([{ tag: "", name: "Schild" }]);
     expect(t.materialVerworfen).toBe(0);
   });
@@ -218,5 +218,44 @@ describe("② seitenUmschluesseln", () => {
     const w = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]));
     const p = seitenUmschluesseln({ tag: TAG, alt: w, neu: w, werte: { "state:koordination": [{ ref: { baustelleKey: `${TAG}|0` } }, { ref: { baustelleKey: "x|0" } }] } });
     expect(p.unbehandelt).toEqual([{ key: "state:koordination", eintraege: 1 }]);
+  });
+
+  it("wa (clé d'Einsatz dans un magasin de personnes) suit aussi sa personne", () => {
+    const alt = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]), kasten("Sued", S(0, "s"), [{ 0: BERT }]));
+    const neu = woche(kasten("Sued", S(0, "s"), [{ 0: BERT }]), kasten("Nord", S(0, "n"), [{ 0: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:wa": { [k(1, 0, 0)]: { ts: "w" }, [`${TAG}_anna beispiel`]: { ts: "p" } } } });
+    expect(fam(p, "state:wa").neu).toEqual({ [k(0, 0, 0)]: { ts: "w" }, [`${TAG}_anna beispiel`]: { ts: "p" } });
+  });
+
+  it("un sid retrouvé un AUTRE jour ne désigne pas la Schicht", () => {
+    const alt = woche(kasten("Nord", S(0, "a", "07:00-15:00", "A-1"), [{ 0: ANNA }]));
+    const neu = woche(kasten("Nord", { ...S(2, "a", "07:00-15:00", "A-1"), ...S(0, "b", "09:00-17:00", "A-9") }, [{ 0: ANNA, 2: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:ist": { [k(0, 0, 0)]: { a: 1 } } } });
+    expect(fam(p, "state:ist").neu).toEqual({});
+    expect(fam(p, "state:ist").beiseite[0].grund).toMatch(/Schicht disparue/);
+  });
+
+  it("un Kasten d'avant qui ne garde que du matériel sans jour n'est pas perdu", () => {
+    const alt = woche({ ...kasten("Nord", S(3, "n3"), [{ 3: ANNA }]), mat: [{ tag: "", name: "Schild" }] });
+    const r = wocheTeilweiseErsetzen(alt, woche(), [3, 4, 5, 6]);
+    expect(r.woche.blocks.map((b) => b.mat)).toEqual([[{ tag: "", name: "Schild" }]]);
+  });
+
+  it("hinweise sans plan:index : signalé, pas tu", () => {
+    const w = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt: w, neu: w, werte: { "state:hinweise": { "3_0": "x" } } });
+    expect(p.unbehandelt.map((u) => u.key)).toEqual(["state:hinweise"]);
+  });
+});
+
+describe("le retour ne remet que la semaine", () => {
+  it("les entrées des autres semaines écrites depuis la photo restent", () => {
+    const photo = { [k(0, 0, 0)]: { a: "avant" }, "05.10-11.10.26_0_0_0": { a: "vieux" } };
+    const jetzt = { [k(1, 0, 0)]: { a: "avant" }, "05.10-11.10.26_0_0_0": { a: "saisi depuis" }, "12.10-18.10.26_0_0_0": { a: "neuf" } };
+    expect(wocheZurueckspielen({ tag: TAG, key: "state:ist", jetzt, photo })).toEqual({
+      [k(0, 0, 0)]: { a: "avant" }, "05.10-11.10.26_0_0_0": { a: "saisi depuis" }, "12.10-18.10.26_0_0_0": { a: "neuf" } });
+    expect(wocheZurueckspielen({ tag: TAG, key: "state:warueck", jetzt: [{ id: "x", tag: "05.10-11.10.26" }, { id: "y", tag: TAG, schichtKey: "b1:t0:p0" }], photo: [{ id: "y", tag: TAG, schichtKey: "b0:t0:p0" }] }))
+      .toEqual([{ id: "x", tag: "05.10-11.10.26" }, { id: "y", tag: TAG, schichtKey: "b0:t0:p0" }]);
+    expect(wocheZurueckspielen({ tag: TAG, key: "state:ln", jetzt: { [`${TAG}|1|0`]: 1, "x|0|0": 2 }, photo: { [`${TAG}|0|0`]: 1, "x|0|0": 9 } })).toEqual({ "x|0|0": 2, [`${TAG}|0|0`]: 1 });
   });
 });

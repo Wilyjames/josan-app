@@ -104,7 +104,10 @@ function teilHatInhalt(b, behalten) {
     if (aktiv(b.days && b.days[d])) return true;
     if ((b.pers || []).some((p) => zelleBelegt(p && p.perDay && p.perDay[d]))) return true;
   }
-  return (b.mat || []).some((m) => { const d = tagVon(m); return d != null && behalten(d) && t(m.name); });
+  //  Le matériel compte : avec son jour, ou sans jour pour la part qui le
+  //  garde (`behalten(-1)`). Un Kasten qui ne porte plus que du matériel
+  //  n'est pas perdu.
+  return (b.mat || []).some((m) => { const d = tagVon(m); return t(m && m.name) && (d == null ? behalten(-1) : behalten(d)); });
 }
 
 /**
@@ -153,7 +156,7 @@ function schichtenSammeln(week) {
   ((week && week.blocks) || []).forEach((b, bi) => (b.days || []).forEach((D, d) => {
     if (!aktiv(D)) return;
     const s = t(D.sid);
-    if (s) nachSid.set(s, [...(nachSid.get(s) || []), bi]);
+    if (s) nachSid.set(`${d}|${s}`, [...(nachSid.get(`${d}|${s}`) || []), bi]);
     const r = schichtRepere(b, d);
     nachRepere.set(r, [...(nachRepere.get(r) || []), bi]);
   }));
@@ -174,8 +177,10 @@ function schichtTabelle(alt, fin, herkunft, T) {
     }
     if (!aktiv(D)) { tab.set(k, { grund: "case d'avant sans Schicht (ni heure, ni client, ni A-Nr.)" }); return; }
     const s = t(D.sid);
-    const parSid = s ? (F.nachSid.get(s) || []).filter((x) => aktiv(fin.blocks[x].days[d])) : [];
-    if (parSid.length === 1 && (A.nachSid.get(s) || []).length === 1) { tab.set(k, { bi: parSid[0] }); return; }
+    //  Le sid est cherché LE MÊME JOUR : un sid retrouvé un autre jour ne
+    //  désigne pas cette Schicht-ci.
+    const parSid = s ? (F.nachSid.get(`${d}|${s}`) || []) : [];
+    if (parSid.length === 1 && (A.nachSid.get(`${d}|${s}`) || []).length === 1) { tab.set(k, { bi: parSid[0] }); return; }
     if (parSid.length > 1) { tab.set(k, { grund: `sid ${s} porté par ${parSid.length} Schichten finales` }); return; }
     const r = schichtRepere(b, d);
     const vor = A.nachRepere.get(r) || [], nach = F.nachRepere.get(r) || [];
@@ -242,7 +247,7 @@ function anderswo(fin, d, p, ausser) {
 export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2, 3, 4, 5, 6] } = {}) {
   const M = wochenMerkmale(tag);
   const T = tageLesen(tage);
-  const { woche: fin, herkunft } = wocheTeilweiseErsetzen(alt, neu, [...T]);
+  const { woche: fin, herkunft, materialVerworfen } = wocheTeilweiseErsetzen(alt, neu, [...T]);
   fin.tag = M.tag;
   const schichten = schichtTabelle(alt, fin, herkunft, T);
   const kaesten = kastenTabelle(alt, schichten);
@@ -278,30 +283,33 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     return weg;
   };
 
-  //  ⓐ LES CLÉS D'EINSATZ `tag_bi_d_pi`.
+  //  ⓐ LES CLÉS D'EINSATZ `tag_bi_d_pi`. kw41Loeschplan range TOUTES les
+  //     familles `tag_…` sous « clé d'Einsatz OU de personne » : la même
+  //     passe sert donc aussi aux magasins de personnes (ⓑ).
   const einsatzRe = new RegExp(`^${M.tag.replace(/\./g, "\\.")}_(\\d+)_(\\d+)_(\\d+)$`);
-  for (const key of EINSATZ_FAMILIEN) {
-    if (!hat(key) || !istObjekt(werte[key])) continue;
-    const alt0 = werte[key]; const f = neueFamilie(key);
-    const paare = [], bleibende = new Set(), ausWoche = {};
+  function einsatzKeysRecalen(key, f, alt0, neuWert, sonst) {
+    const paare = [];
     for (const [k, v] of Object.entries(alt0)) {
       const m = einsatzRe.exec(k);
-      //  Une clé qui n'a pas la forme `tag_bi_d_pi` ne désigne pas de position :
-      //  elle reste où elle est (comptée si elle nomme la semaine).
-      if (!m) { if (k.startsWith(M.unterstrich)) f.nichtPositional += 1; ausWoche[k] = v; continue; }
-      const erwartet = key === "state:anwesen" && istObjekt(v) && t(v.name) ? namensSchluessel(v.name) : "";
+      if (!m) { sonst(k, v); continue; }
+      const erwartet = istObjekt(v) && t(v.name) ? namensSchluessel(v.name) : "";
       const z = einsatzZiel(+m[1], +m[2], +m[3], erwartet);
       if (z.grund) { f.beiseite.push({ von: k, wert: v, grund: z.grund }); continue; }
-      const nach = `${M.tag}_${z.bi}_${z.d}_${z.pi}`;
-      paare.push({ von: k, nach, wert: v });
+      paare.push({ von: k, nach: `${M.tag}_${z.bi}_${z.d}_${z.pi}`, wert: v });
     }
-    const weg = kollisionen(paare, bleibende);
-    const neuWert = { ...ausWoche };
+    const weg = kollisionen(paare, new Set());
     for (const p of paare) {
       if (weg.has(p)) { f.beiseite.push({ von: p.von, wert: p.wert, grund: `collision : plusieurs entrées iraient sur ${p.nach}` }); continue; }
       neuWert[p.nach] = p.wert;
       if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: p.von, nach: p.nach });
     }
+  }
+  for (const key of EINSATZ_FAMILIEN) {
+    if (!hat(key) || !istObjekt(werte[key])) continue;
+    const f = neueFamilie(key); const neuWert = {};
+    //  Une clé qui n'a pas la forme `tag_bi_d_pi` ne désigne pas de position :
+    //  elle reste où elle est (comptée si elle nomme la semaine).
+    einsatzKeysRecalen(key, f, werte[key], neuWert, (k, v) => { if (k.startsWith(M.unterstrich)) f.nichtPositional += 1; neuWert[k] = v; });
     f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
     abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
   }
@@ -312,8 +320,11 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
   const refRe = /^b(\d+):t(\d+)(?::p(\d+))?$/;
   for (const key of PERSONEN_FAMILIEN) {
     if (!hat(key) || !istObjekt(werte[key])) continue;
-    const alt0 = werte[key]; const f = neueFamilie(key); const neuWert = {}; let geaendert = false;
-    for (const [k, v] of Object.entries(alt0)) {
+    const f = neueFamilie(key); const neuWert = {}; let geaendert = false;
+    const rest = {};
+    einsatzKeysRecalen(key, f, werte[key], neuWert, (k, v) => { rest[k] = v; });
+    if (f.verschoben.length || f.beiseite.length) geaendert = true;
+    for (const [k, v] of Object.entries(rest)) {
       if (!k.startsWith(M.unterstrich) || !istObjekt(v) || (!istObjekt(v.schichten) && !(istObjekt(v.gedeckt) && Array.isArray(v.gedeckt.schluessel)))) {
         neuWert[k] = v; if (k.startsWith(M.unterstrich)) f.nichtPositional += 1; continue;
       }
@@ -410,6 +421,7 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
   }
 
+  let hinweiseOffen = false;
   //  ⓔ state:hinweise `wi_bi` (wi = rang de l'étiquette dans plan:index).
   if (hat("state:hinweise") && istObjekt(werte["state:hinweise"])) {
     const idx = werte["plan:index"];
@@ -430,7 +442,7 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
       neuWert[p.nach] = p.wert;
       if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: p.von, nach: p.nach });
     }
-    if (wi < 0) f.nichtPositional = -1;
+    if (wi < 0 && Object.keys(werte[key]).length) hinweiseOffen = true;
     f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
     abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
   }
@@ -438,6 +450,7 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
   //  ⓕ CE QUE CE LOT NE RECALE PAS : les valeurs qui visent la semaine par
   //     une clé de Kasten ou d'Einsatz (pas par `sid`, qui ne bouge pas).
   const unbehandelt = [];
+  if (hinweiseOffen) unbehandelt.push({ key: "state:hinweise", eintraege: Object.keys(werte["state:hinweise"]).length, grund: "plan:index ne nomme pas la semaine : les clés `wi_bi` ne se résolvent pas" });
   for (const key of WERT_FAMILIEN) {
     if (!hat(key)) continue;
     let n = 0;
@@ -455,7 +468,7 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     ? { tag: M.tag, eintraege: [...(vorher ? vorher.eintraege : []), ...beiseiteAlle.map((b) => ({ key: b.key, von: b.von, wert: b.wert, grund: b.grund }))] }
     : undefined;
 
-  return { merkmale: M, woche: fin, herkunft, familien, beiseiteKey, beiseiteNeu, unbehandelt };
+  return { merkmale: M, woche: fin, herkunft, materialVerworfen, familien, beiseiteKey, beiseiteNeu, unbehandelt };
 }
 
 /** Les clés que le recalage ÉCRIT (avec leur nouvelle valeur). */
@@ -468,4 +481,30 @@ export function umschluesselnZuSchreiben(plan) {
 /** Les clés que l'outil doit LIRE pour le recalage. */
 export function umschluesselnZuLesen(tag) {
   return ["plan:index", ...EINSATZ_FAMILIEN, ...PERSONEN_FAMILIEN, "state:warueck", ...KASTEN_FAMILIEN, "state:hinweise", ...WERT_FAMILIEN, beiseiteSchluessel(tag)];
+}
+
+// ------------------------------------------------------------
+//  LE RETOUR NE REMET QUE LA SEMAINE.
+//  La photo garde la valeur ENTIÈRE de chaque magasin recalé ; ces magasins
+//  portent toutes les semaines. Remettre la valeur entière effacerait ce que
+//  l'app a écrit depuis pour les AUTRES semaines (des heures réelles, par
+//  exemple). Le retour reprend donc la valeur d'aujourd'hui, en retire les
+//  entrées de la semaine `tag` et y remet celles de la photo, selon la même
+//  règle d'appartenance (kw41Loeschplan) que le recalage.
+// ------------------------------------------------------------
+export function wocheZurueckspielen({ tag, key, jetzt, photo, wi = -1 }) {
+  const M = wochenMerkmale(tag);
+  if (key === "state:warueck") {
+    const gehoert = (r) => istObjekt(r) && t(r.tag) === M.tag;
+    return [...(Array.isArray(jetzt) ? jetzt : []).filter((r) => !gehoert(r)), ...(Array.isArray(photo) ? photo : []).filter(gehoert)];
+  }
+  const gehoert = EINSATZ_FAMILIEN.includes(key) || PERSONEN_FAMILIEN.includes(key) ? (k) => k.startsWith(M.unterstrich)
+    : KASTEN_FAMILIEN.includes(key) ? (k) => k.startsWith(M.pipe)
+    : key === "state:hinweise" ? (k) => wi >= 0 && new RegExp(`^${wi}_\\d+$`).test(k)
+    : null;
+  if (!gehoert) throw new Error(`${key} n'est pas un magasin recalé : pas de retour partiel`);
+  const neu = {};
+  for (const [k, v] of Object.entries(istObjekt(jetzt) ? jetzt : {})) if (!gehoert(k)) neu[k] = v;
+  for (const [k, v] of Object.entries(istObjekt(photo) ? photo : {})) if (gehoert(k)) neu[k] = v;
+  return neu;
 }

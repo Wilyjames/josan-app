@@ -68,7 +68,7 @@ import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
-import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen } from "../../src/lib/dispo/wocheUmschluesseln.js";
+import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
 import { planTabellenSchreiben } from "./plan-tabellen.mjs";   // R3.4 : le KV seul ne se voit plus (read_from = tables, plus de rapprochement à la lecture)
@@ -106,7 +106,7 @@ async function wiederherstellen(welt, weltKurz, ts) {
   if (!p || !p.schluessel) { console.error(`REFUS : ${key} ne porte pas de table \`schluessel\`.`); process.exit(2); }
   if (!hatFlag("anwenden")) {
     console.log(`PLAN DE RETOUR depuis ${key} (rien n'est écrit, ajouter --anwenden) :`);
-    for (const [k, v] of Object.entries(p.schluessel)) console.log(v && v.neuAngelegt ? `  · ${k} créée par l'écriture : gardée` : `  · ${k} reviendrait au contenu de la version ${v.version}`);
+    for (const [k, v] of Object.entries(p.schluessel)) console.log(v && v.neuAngelegt ? `  · ${k} créée par l'écriture : gardée` : `  · ${k} reviendrait au contenu de la version ${v.version}${v.nurWoche ? ` pour la semaine ${v.nurWoche} seulement` : ""}`);
     process.exit(0);
   }
   for (const [k, v] of Object.entries(p.schluessel)) {
@@ -115,7 +115,11 @@ async function wiederherstellen(welt, weltKurz, ts) {
     if (v && v.neuAngelegt) { console.log(`  · ${k} créée par l'écriture : gardée telle quelle (sauvegarde)`); continue; }
     const jetzt = await lesen(welt, k);
     if (!jetzt) { console.error(`REFUS : ${k} n'existe plus.`); process.exit(1); }
-    const wert = typeof v.value === "string" ? v.value : JSON.stringify(v.value);
+    let wert = typeof v.value === "string" ? v.value : JSON.stringify(v.value);
+    //  OKT-UMSCHLÜSSELN : un magasin recalé porte TOUTES les semaines ; le
+    //  retour n'y remet que la semaine de la photo, et garde ce que l'app a
+    //  écrit depuis pour les autres.
+    if (v.nurWoche) wert = JSON.stringify(wocheZurueckspielen({ tag: v.nurWoche, key: k, jetzt: jsonOderNull(jetzt.value), photo: jsonOderNull(wert), wi: Number.isInteger(v.wi) ? v.wi : -1 }));
     await schreiben(welt, k, wert, jetzt.version);
     console.log(`  · ${k} remis`);
     if (k.startsWith("plan:week:")) await tabellenNachziehen(welt, k.slice(10), jsonOderNull(wert));
@@ -246,7 +250,8 @@ async function main() {
     for (const b of f.beiseite) console.log(`      ! ${b.von} : ${b.grund}`);
   }
   if (recal.beiseiteNeu) console.log(`    mises de côté gardées sous ${recal.beiseiteKey} (${recal.beiseiteNeu.eintraege.length} entrée(s))`);
-  for (const u of recal.unbehandelt) console.log(`    ⚠ ${u.key} : ${u.eintraege} valeur(s) visent la semaine par position, NON recalées`);
+  for (const u of recal.unbehandelt) console.log(`    ⚠ ${u.key} : ${u.eintraege} entrée(s) NON recalées — ${u.grund || "des valeurs visent la semaine par position"}`);
+  if (recal.materialVerworfen) console.log(`    ⚠ ${recal.materialVerworfen} matériel(s) du classeur hors des jours remplacés : NON repris`);
   const zuSchreiben = umschluesselnZuSchreiben(recal);
   console.log(`  sauvegarde fichier : ${sicherung}`);
 
@@ -260,7 +265,10 @@ async function main() {
     const sdNochmal = await lesen(welt, "app:stammdaten");
     if (!sdNochmal || Number(sdNochmal.version) !== Number(sdRoh.version)) { console.error(`REFUS : app:stammdaten a bougé pendant le plan (version ${sdRoh.version} → ${sdNochmal && sdNochmal.version}). Rien n'est écrit.`); process.exit(1); }
   }
-  for (const z of zuSchreiben) {
+  //  Toutes les clés LUES, pas seulement celles qui s'écrivent : une entrée
+  //  posée entre le plan et l'écriture dans un magasin que le plan laissait
+  //  tel quel resterait sinon sur une position qui a changé de personne.
+  for (const z of umschluesselnZuLesen(tag).map((key2) => ({ key: key2 }))) {
     const n = await lesen(welt, z.key); const v = lesVersion[z.key];
     if ((n ? n.version : null) !== (v ? v.version : null)) { console.error(`REFUS : ${z.key} a bougé pendant le plan (version ${v ? v.version : "absente"} → ${n ? n.version : "absente"}). Rien n'est écrit.`); process.exit(1); }
   }
@@ -271,7 +279,8 @@ async function main() {
       ...(neueFiches.length ? { "app:stammdaten": { value: sdRoh.value, version: sdRoh.version } } : {}),
       //  OKT-UMSCHLÜSSELN : chaque clé recalée est dans la photo ; la clé de
       //  sauvegarde qui n'existait pas encore y est notée comme créée.
-      ...Object.fromEntries(zuSchreiben.map((z) => [z.key, lesVersion[z.key] ? { value: lesVersion[z.key].value, version: lesVersion[z.key].version } : { neuAngelegt: true }])) } }));
+      ...Object.fromEntries(zuSchreiben.map((z) => [z.key, !lesVersion[z.key] ? { neuAngelegt: true }
+        : { value: lesVersion[z.key].value, version: lesVersion[z.key].version, ...(z.beiseite ? {} : { nurWoche: tag, wi: tags.map(String).indexOf(tag) }) }])) } }));
   const rp = jsonOderNull((await lesen(welt, photoKey) || {}).value);
   if (!rp || !rp.schluessel || !rp.schluessel[key] || (neueFiches.length && !rp.schluessel["app:stammdaten"]) || zuSchreiben.some((z) => !rp.schluessel[z.key])) { console.error(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`); process.exit(1); }
   console.log(`\nPhoto ${photoKey} écrite ET relue.`);
