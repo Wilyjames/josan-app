@@ -50,3 +50,17 @@ describe("R2 · buildGeld (Statistik) = paie", () => {
     expect(summe(buildGeld(DATA, {}, { ist: IST }))).toBeCloseTo(150, 2);
   });
 });
+
+import { lohnPforte } from "../../modules/statistik/lohnPforte.js";
+describe("R2b · la porte ne juge que la Bestätigung", () => {
+  it("une Schicht future reste un coût (bisTag effacé)", () => {
+    const g = buildGeld(DATA, {}, { ist: IST, lohnZaehlt: lohnPforte({ nurBestaetigt: false, bisTag: "2026-09-01" }, null) });
+    expect(summe(g)).toBeCloseTo(150, 2);
+  });
+  it("une Schicht non comptée n'a ni minutes ni taux (pas de plancher 8 h)", () => {
+    const g = buildGeld(DATA, {}, { ist: IST, lohnZaehlt: () => false });
+    const id = EINS[0].id;
+    expect(g.netBy[id]).toBe(0);
+    expect(id in g.rateBy).toBe(false);
+  });
+});

@@ -14,7 +14,10 @@ import { lohnMonatKonfig, useLohnStatusMap } from "../lohn/lohnMonatQuelle.js";
 
 /** Pur : la porte de la paie pour une Konfig et une carte de statuts. */
 export function lohnPforte(konfig, statusMap) {
-  return (e) => zaehltMit(e, konfig, statusMap);
+  // Le coût d'un chantier PLANIFIÉ reste visible : seule la Bestätigung juge, pas « après aujourd'hui »
+  // (bisTag effacé — même règle que useLohnZaehlt de L-M7, coord/paie-reelle).
+  const ohneBis = { ...(konfig || {}), bisTag: null };
+  return (e) => zaehltMit(e, ohneBis, statusMap);
 }
 
 export function useLohnPforte(data) {
