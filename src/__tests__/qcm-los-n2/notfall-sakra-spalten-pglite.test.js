@@ -49,6 +49,8 @@ const wocheMit = (pers) => ({
 const WOCHE = wocheMit([person("Sakra Eins", "ma-sakra", "150 SAKRA"), person("Helfer Zwei", "ma-helfer", "200 HELFER")]);
 // Une semaine d'AVANT W1 : aucune cellule ne porte d'id — seul le recours par nom.
 const WOCHE_ALT = wocheMit([person("Sakra Eins", "", "150 SAKRA"), person("Leiter Drei", "", "200 HELFER")]);
+const wocheAltMit = (sakraName) => wocheMit([person(sakraName, "", "150 SAKRA"), person("Leiter Drei", "", "200 HELFER")]);
+const LEITER_WER = { maId: "ma-leiter", name: "Leiter Drei" };
 AKT.woche = WOCHE;
 vi.mock("../../data/repositories/planung.js", () => ({
   planungRepository: { listWeeks: async () => [AKT.woche.tag], readWeek: async () => AKT.woche },
@@ -176,5 +178,58 @@ describe("Notfall-Sakra unter dem Spaltenrecht der Produktion", () => {
     expect(mit.error).toBe(null);
     expect(mit.data.umgeleitet || []).not.toContain("ma-meldung:k2:ma:ma-sakra");
     expect(mit.data.ohne_empfaenger || []).not.toContain("ma-meldung:k2:ma:ma-sakra");
+  });
+
+  // ---- tour 2, ajouts du coordinateur (6, 7) et cas du relecteur ----
+  it("⑧ (6) source_key préfixé « ma: » → id sans préfixe, adresse « ma:ma-pref » et non « ma:ma:ma-pref »", async () => {
+    G.sub = LEITER; AKT.woche = wocheAltMit("Sakra Präfix");
+    await roh("insert into public.mitarbeiter (name, source_key, funktionen, aktiv) values ('Sakra Präfix', 'ma:ma-pref', '{sakra}', true)");
+    try {
+      expect(await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: LEITER_WER })).toEqual({ id: "ma-pref", name: "Sakra Präfix" });
+      expect(M.maMeldungNotifs("notfall", { msgId: "m1", text: "t", rollen: [], sakra: { id: "ma-pref" } }).map((n) => n.an)).toEqual(["ma:ma-pref"]);
+    } finally { await roh("delete from public.mitarbeiter where source_key = 'ma:ma-pref'"); }
+  });
+
+  it("⑨ (P4) seule une fiche inactive ou supprimée porte le nom → null", async () => {
+    G.sub = LEITER;
+    await roh(`insert into public.mitarbeiter (name, source_key, funktionen, aktiv, deleted_at) values
+      ('Sakra Parti', 'ma-parti', '{sakra}', false, null), ('Sakra Geloescht', 'ma-geloescht', '{sakra}', true, now())`);
+    try {
+      AKT.woche = wocheAltMit("Sakra Parti");
+      expect(await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: LEITER_WER })).toBe(null);
+      AKT.woche = wocheAltMit("Sakra Geloescht");
+      expect(await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: LEITER_WER })).toBe(null);
+    } finally { await roh("delete from public.mitarbeiter where source_key in ('ma-parti', 'ma-geloescht')"); }
+  });
+
+  it("⑩ (L5) Stammdaten qui tombent + cellule W1 → le Sakra de la cellule est gardé", async () => {
+    G.sub = MELDER; AKT.woche = WOCHE;
+    const T2 = await import("../../data/repositories/stammdatenTabellen.js");
+    const spion = vi.spyOn(T2, "notfallMitarbeiterLesen").mockRejectedValue(new Error("Netz weg"));
+    try {
+      expect(await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: { maId: "ma-helfer", name: "Helfer Zwei" } }))
+        .toEqual({ id: "ma-sakra", name: "Sakra Eins" });
+    } finally { spion.mockRestore(); }
+  });
+
+  it("⑪ (L6) un homonyme avec un autre id ne l'emporte pas sur le maId de la cellule", async () => {
+    G.sub = LEITER;
+    AKT.woche = wocheMit([person("Sakra Eins", "ma-sakra", "150 SAKRA"), person("Leiter Drei", "ma-leiter", "200 HELFER")]);
+    await roh("insert into public.mitarbeiter (name, source_key, funktionen, aktiv) values ('Sakra Eins', 'ma-faux', '{sakra}', true)");
+    try {
+      expect(await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: LEITER_WER })).toEqual({ id: "ma-sakra", name: "Sakra Eins" });
+    } finally { await roh("delete from public.mitarbeiter where source_key = 'ma-faux'"); }
+  });
+
+  it("⑫ (P6) homonymes dont l'ordre physique change après un UPDATE → toujours « nicht eindeutig »", async () => {
+    G.sub = LEITER; AKT.woche = WOCHE_ALT;
+    await roh("insert into public.mitarbeiter (name, source_key, funktionen, aktiv) values ('Sakra Eins', 'ma-sakra-2', '{sakra}', true)");
+    try {
+      for (const k of ["ma-sakra", "ma-sakra-2", "ma-sakra"]) {
+        await roh("update public.mitarbeiter set tel = tel where source_key = $1", [k]);
+        const sak = await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: LEITER_WER });
+        expect(sak).toEqual({ name: "Sakra Eins", mehrdeutig: true });
+      }
+    } finally { await roh("delete from public.mitarbeiter where source_key = 'ma-sakra-2'"); }
   });
 });
