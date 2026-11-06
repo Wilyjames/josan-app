@@ -205,3 +205,26 @@ B.ps01, B.ln, B.lohndroits, B.notation et B.doku touchent des gardes d'app_state
   - La fusion git de ma branche avec droits-fuites heurte le TRAIN 23 (echtzeitKarte.js, lohn/repository.js), pas mon lot : droits-fuites n'est pas dans t23. À arbitrer au train 24, côté droits-fuites.
 - Voisins de la matrice (16 bancs qui lisent `app_state_schreibmatrix` ou `bereich_standard`) : EXIT=0, 275/275.
 - B.dispo est prévenu par le bus.
+
+## Lot A.sante 222215Z §1 : kv_paritaet_lesen (20261107100200)
+- La porte : `public.kv_paritaet_lesen()`, stable, security definer, `search_path = public, pg_temp`. Elle rend `{ domaene: { kv, tabelle, fehlt, ueberzaehlig, abweichend } }`, des entiers seulement.
+  - Chaque `kvs_*_paritaet` du registre est appelée dans son propre bloc. Une erreur donne `{ fehler: sqlstate }`.
+  - Une clé absente de la fonction est absente de la sortie.
+- Droits : revoke de public, anon, authenticated et service_role. grant execute au seul `supabase_read_only_user`, confirmé par A (lancer-ro, 22:47Z).
+- Banc `kv-paritaet-lesen-pglite.test.js`, sur le schéma t23 :
+  - (a) 121 domaines sous le rôle read-only ;
+  - (b) chaque domaine = l'appel direct ;
+  - (c) un écart injecté dans ist_zeiten donne ist.abweichend = 1 ;
+  - (d) des entiers seulement ;
+  - (e) authenticated, anon et service_role : 42501 ;
+  - (f) une fonction en erreur donne 22012, une fonction absente 42883, et les autres domaines restent intacts ;
+  - (g) rejouable ;
+  - (h) 9 mutants, tous tués.
+  - ROUGE : EXIT=1 (7 échecs). VERT : EXIT=0 (8/8).
+  - Le décor rejoue les droits par défaut de la plateforme (execute accordé à anon, authenticated et service_role sur toute fonction neuve). Sans eux, le mutant « revoke sans service_role » survivait.
+- Défaut trouvé en jouant les voisins, et corrigé dans 20261107100000 :
+  - la table Probe de LOT B (`dokumente_wache_probe`) copie les BEFORE UPDATE d'app_state ;
+  - les nouvelles WHEN la désalignaient : `dokumente_probe_paritaet` signalait 8 déclencheurs manquants et 8 en trop ;
+  - la migration rejoue maintenant `dokumente_probe_wachen_angleichen()` à la fin, comme 20261104095000.
+- Voisins : registre de parité, probe LOT B, matrice, josan-v2-001 et mes 3 bancs. EXIT=0, 44 fichiers, 663/663.
+- droits-fuites : aucun objet touché. Bancs-gardes sur ce17d6730 + d772bf88e + mes 3 migrations : EXIT=0, 193/193.
