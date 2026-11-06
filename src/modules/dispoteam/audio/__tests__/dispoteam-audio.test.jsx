@@ -205,9 +205,11 @@ describe("Contrat de données", () => {
     expect(() => audioNachricht({ ...meta, dauerMs: AUDIO_MAX_MS + 5000 })).toThrow("zu lang");
     expect(audioFehler({ ...meta, wellenform: new Array(65).fill(0) })).toBe("Wellenform ungültig");
   });
-  it("un ancien client (logic.js d'aujourd'hui) voit le texte, comme un message", () => {
+  it("un ancien client (règle de logic.js à 073e02c4c, sans « audio ») voit le texte, comme un message", () => {
+    const ALT = ["nachricht", "frage", "aufgabe", "empfehlung", "verweis", "erinnerung"];
+    const altAnzeige = (m) => (ALT.includes(m.art) ? m.art : "nachricht");   // anzeigeArt d'avant le branchement
     const n = { id: "dm-1", from: "tom.leiter@example.test", ...audioNachricht(meta) };
-    expect(anzeigeArt(n)).toBe("nachricht");
+    expect(altAnzeige(n)).toBe("nachricht");
     expect(n.text).toBe("🎤 Sprachnachricht (0:42)");
   });
   it("CSS : seulement des jetons", () => {

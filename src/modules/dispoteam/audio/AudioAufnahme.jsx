@@ -65,7 +65,8 @@ export function AufnahmeAnsicht({ zustand, balken = [], vorhoerUrl = "", vorhoer
   );
 }
 
-export default function AudioAufnahme({ onAufnahme, tt = id, umgebung }) {
+export default function AudioAufnahme({ onAufnahme, tt = id, umgebung, onPhase }) {
+  const phaseRef = useRef(onPhase); phaseRef.current = onPhase;
   const [zustand, setZustand] = useState({ phase: "bereit", dauerMs: 0 });
   const [balken, setBalken] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -83,6 +84,7 @@ export default function AudioAufnahme({ onAufnahme, tt = id, umgebung }) {
   useEffect(() => {
     const a = aufnahmeErstellen({ umgebung, onZustand: (z) => {
       setZustand(z);
+      if (phaseRef.current) phaseRef.current(z.phase);   // le panneau cache la saisie pendant la prise
       if (z.phase === "nimmt-auf") setBalken((b) => (b.length >= 64 ? b.slice(-63) : b).concat(z.pegel || 0));
     } });
     ref.current = a;
