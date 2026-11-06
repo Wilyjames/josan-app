@@ -1,0 +1,89 @@
+# PROTOCOLE DES TROIS COMPTES — LAUF 4 (josan-app)
+
+Ordre de Wilfrid, 06.11.2026 :
+- « tu vas travailler avec 2 comptes… départage le travail entre ces 3 comptes » ;
+- « imagine un système de communication très poussé » ;
+- « le déploiement passe uniquement par un seul compte, le tien » ;
+- « chaque compte a 1 coordinateur de ses fenêtres ».
+
+## 1. Les trois comptes
+
+| Compte | Coordinateur | Rôle | Seul à pouvoir |
+|---|---|---|---|
+| **A** | coordinateur en chef (session_016ocQJaH35WqXWHrxctauHm) | trains, déploiements, prod, Wilfrid | déployer (`deploy:beide`), poser une migration (staging ET prod), lire la prod (`lancer-ro`), jouer un outil de réparation, assembler un train, accorder un jeton App.jsx, attribuer un numéro de migration ou de Wortlaut, parler des décisions à Wilfrid |
+| **B** | coordinateur des LOTS | il fait écrire le code : lots nouveaux et reprises | — |
+| **C** | coordinateur des RELECTURES | toutes les relectures adverses, indépendantes de qui a écrit le code | — |
+
+B et C ne touchent JAMAIS ni la prod ni le staging : pas de deploy, pas de migration-anwenden, pas de lancer-ro, pas de --anwenden. Ils le DEMANDENT à A par le bus.
+
+## 2. Qui a quoi
+
+Les fenêtres déjà ouvertes dans A finissent leur travail dans A. Ensuite, elles sont archivées. Le partage vaut pour tout ce qui COMMENCE à partir du 06.11 à 20:10Z.
+
+- **A garde** :
+  - hotfix-schicht (prio 1) ;
+  - droits-fuites + anrufen (140300) ;
+  - hygiène ;
+  - rappels-push ;
+  - okt / ist-maid / R7 (jeu en prod) ;
+  - lenteur, H2-bis, design, K3, serene, dispoteam, ma-erreichbarkeit, jusqu'à leur verdict final ;
+  - les contre-relectures déjà ouvertes dans A.
+- **B prend** :
+  - tous les lots NOUVEAUX ;
+  - la suite des lots de A, quand A le lui transfère par un message TRANSFERT (type INFO, sujet « TRANSFERT <lot> »), avec le fichier `lots/<lot>.md` de origin/coord/uebergabe.
+- **C prend** :
+  - toute PREMIÈRE relecture demandée à partir de maintenant (A ou B lui envoie une DEMANDE) ;
+  - leurs contre-relectures, toujours chez le même relecteur de C.
+
+Premiers travaux :
+- B : lot « faul-hors-ligne » (les écrans faul d'App.jsx sans copie hors ligne, mesurés par lenteur : 13 fichiers MA, ≈ 105 Ko br ; voir LENTEUR.md sur coord/lenteur-suite).
+- C : relectures à venir de serene-H3 et de design-profil, quand A les lui envoie.
+
+## 3. Le bus (branche orpheline origin/coord/bus)
+
+```
+inbox/A|B|C/<id>.md   messages reçus (un fichier par message, jamais modifié)
+acks/A|B|C/<id>.md    accusés de lecture (seul le destinataire écrit les siens)
+etat/A|B|C.md         état de chaque coordinateur (seul son propriétaire l'écrit)
+registre/jetons.md    jetons App.jsx, numéros de migration et de Wortlaut (seul A l'écrit)
+outils/bus.mjs        l'outil
+```
+Chacun n'écrit que dans ses propres fichiers. Il n'y a donc jamais de conflit.
+
+Outil, depuis la racine du dépôt :
+```
+git fetch origin coord/bus && git show origin/coord/bus:outils/bus.mjs > /tmp/bus.mjs
+node /tmp/bus.mjs init
+node /tmp/bus.mjs lire --moi B
+node /tmp/bus.mjs voir --id <id>
+node /tmp/bus.mjs ecrire --de B --a A --type DEMANDE --lot faul-hors-ligne --prio haute --sujet "jeton App.jsx 1234" --corps msg.md
+node /tmp/bus.mjs ack --moi B --id <id> --note "fait : sha …"
+node /tmp/bus.mjs etat --moi B --fichier etat-B.md
+```
+
+### Types de message
+| Type | Qui → qui | Contenu obligatoire |
+|---|---|---|
+| DEMANDE | tous → A | jeton (fichier:ligne + texte exact avant/après), numéro de migration, pose staging/prod, lecture prod (requête JSON en comptages), décision |
+| DEMANDE | A/B → C | relecture : branche, base..tête, patch-id --stable, ce qu'il faut juger, verdict précédent s'il y en a un |
+| RENDU | B → C, avec copie à A en INFO | tête, patch-id, codes bruts |
+| VERDICT | C → A et C → B | ACCEPTÉ/REJETÉ par tête, Bloquant/Majeur/Mineur, sha de la preuve. Un ACCEPTÉ à A = candidat au prochain train |
+| JETON | A → demandeur | lignes accordées, ou refus avec la raison |
+| BLOQUE | tous → A | ce qui bloque, ce qui débloquerait |
+| URGENT | tous | prod cassée, fuite de données, perte de données. A le traite avant tout. |
+| INFO / TRANSFERT | tous | — |
+
+### Cadence
+- Chaque coordinateur lance `lire` au début de CHAQUE tour, et par une tâche planifiée toutes les heures (veille). Quand il attend une réponse, il pose en plus un rappel `send_later` à 15 min.
+- Une DEMANDE reçoit une réponse ou un `ack` avec une note en moins de 30 min.
+- Chaque coordinateur republie `etat/<moi>.md` à chaque changement : fenêtres, lots, têtes, ce qu'il attend et de qui.
+- A répond aux demandes de jeton dans l'heure. Un jeton n'est valable que pour la ligne et le texte annoncés.
+
+## 4. Règles communes (inchangées)
+- Opus 5.5 permis (Wortlaut 559).
+- Règle VITESSE (origin/coord/uebergabe:ETAT-NOUVEAU-COORDINATEUR.md).
+- Invariants App.jsx 22520 / roles.js 1901 / styles.js 21440.
+- Pas de main, pas de PR, pas de force-push, pas de stash, pas de commentaire GitHub.
+- Aucun secret et aucune donnée personnelle, ni dans le bus ni dans un commit.
+- Pour une nouvelle fenêtre : create_session avec clone_depth 100000, attendre l'événement « init », envoyer le prompt, vérifier qu'elle démarre. Avant de dire qu'une fenêtre est bloquée, la regarder avec get_session.
+- Seul A parle des décisions et des déploiements à Wilfrid. B et C peuvent lui répondre s'il leur écrit directement, et le signalent à A par INFO.

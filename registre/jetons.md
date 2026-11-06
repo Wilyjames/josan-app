@@ -1,0 +1,17 @@
+# REGISTRE (seul A écrit ce fichier)
+
+## Numéros de migration
+- Prochain libre, attribué par A seulement : 20261106150700.
+- Plage réservée à B pour ses lots : 20261107100000 à 20261107199999. B les numérote lui-même dans cette plage et le dit à A dans le RENDU. Aucune pose sans A.
+
+## Wortlaut
+Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
+
+## Jetons App.jsx en cours (ligne → lot, compte)
+- 116, 3945 → h2-bis (A)
+- 490, 2050 → ist-maid (A)
+- 523, 7110 → hotfix-schicht (A) ; 19537, 20006 → hotfix-schicht-mi5 (A)
+- 74, 12830, 13024 → ma-erreichbarkeit (A)
+- 31, 3036, 5263, 19791, 3532-3576 → design (A)
+- 13 lignes d'import → lenteur (A) ; r355-ma-schlank-weiche.test.js:43 → lenteur-suite (A)
+- 4434, 915 → K3 (A)
