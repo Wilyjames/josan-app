@@ -13,6 +13,6 @@
   "M10_divergenz_policies": "select polname, polpermissive, pg_get_expr(polqual, polrelid) as qual from pg_policy where polrelid = 'public.divergenz_marken'::regclass order by 1",
   "M10_schalter_e22_14": "select tuer, scharf from public.app_state_c15_schalter where tuer = 'e22_14'",
   "M10_ansicht_diagnose": "select permission, count(*) from public.ansicht_rechte where ansicht = 'diagnose' group by 1 order by 1",
-  "M11_pgss": "select stats_reset, dealloc from pg_stat_statements_info",
+  "M11_pgss": "select e.extnamespace::regnamespace::text as schema, e.extversion, to_regclass(e.extnamespace::regnamespace::text || '.pg_stat_statements_info') is not null as info_visible from pg_extension e where e.extname = 'pg_stat_statements'",
   "M11_cron": "select jobname, schedule, active from cron.job order by jobname"
 }
