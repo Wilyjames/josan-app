@@ -19,7 +19,8 @@
 //  ⑤ la rangee compacte d une Zentrale (data-kompakt, au-dessus d un module
 //    qui porte sa propre scene) devient la Ressort-Leiste de Band.dc.html :
 //    une bande de 56 px, le nom du Ressort en or, les modules en pilules ;
-//  ⑥ telephone : les Bereiche passent a la ligne, rien ne deborde.
+//  ⑥ telephone : les Bereiche passent a la ligne, rien ne deborde ; un libelle plus
+//    long que la ligne passe a la ligne DANS son bouton (jamais hors du bouton).
 // La largeur de bord a bord suit le padding de .content (styles.js : 10/14/26/30/36/44 px,
 // haut 10/16/22 px) : deux jetons locaux --sz-x / --sz-o, redits aux memes paliers.
 // Couleurs : les valeurs EXACTES du canvas, posees une fois en jetons locaux --rf-* (comme side.js), puis --fs-* :
@@ -179,6 +180,7 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
   ${ZB} .zentrale-glied,${MB} .mod-bereich{flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;scroll-snap-align:start;white-space:nowrap}
   ${MB} .mod-bereich{flex:0 1 auto;max-width:100%}
   ${ZB} .zentrale-glied-t,${MB} .mod-bereich .ln-card-t{white-space:nowrap;font-size:12.5px}
+  ${MB} .mod-bereich .ln-card-t{white-space:normal;overflow-wrap:anywhere;text-align:left}
   ${ZK}{min-height:50px;padding-top:8px;padding-bottom:8px}
   ${ZK} .zentrale-glieder{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   ${ZK}>.zentrale-kopf{padding-right:8px}
