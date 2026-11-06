@@ -19,6 +19,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
+import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
+import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 
@@ -165,6 +167,13 @@ export default function ErsatzKetteHost({
             onClick={mitVerrou(async () => nachGeste(await kettenRepository.vorbereiten({
               kette: ketteCode, kontext, von, drole })))}>{tt(oeffnenLabel)}</button>
         </div>)}
+      {/* K3/fn-kette : arrêter la chaîne — confirmation + motif, Verlauf par la porte. */}
+      <KetteAbbrechen kette={kette} drole={drole} laeuft={laeuft}
+        onAbbrechen={id ? mitVerrou(async (grund) => nachGeste(await abbrechenGeste({
+          kette, grund, bestaetigt: true, von, drole }))) : null} />
+      <FehlgeschlageneSchritte kette={kette} drole={drole} laeuft={laeuft}
+        onWiederholen={id ? mitVerrou(async (code) => nachGeste(await wiederholenGeste({
+          kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }))) : null} />
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
