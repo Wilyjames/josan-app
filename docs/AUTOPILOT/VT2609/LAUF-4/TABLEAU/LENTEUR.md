@@ -1,0 +1,31 @@
+# LOT LENTEUR — plan chiffré (avant code)
+
+Branche `coord/lenteur`, partie de `0da52d588` (= `k3/deploy-t21`, la prod, vérifié).
+Mesures locales : `vite build` de 0da52d588 (sans `VITE_MA_SCHLANK`, comme la prod), fermeture des imports statiques par chunk, Brotli q9.
+Les octets de données viennent de l'audit 3-lenteur-serveur.md (prod, 06.11).
+
+| # | Point | Coût mesuré | Gain attendu | Risque | Fichiers | Jeton App.jsx |
+|---|---|---|---|---|---|---|
+| 2 | MA schlank éteint | MA : premier écran après **1,664 Mo br / 6,93 Mo bruts** (7 chunks : App 374k, geteilt 851k, stil 195k…). Coque : **0,224 Mo br / 0,83 Mo bruts** (MaSchlank, index, vendor-start) | onglets du MA visibles après 0,22 Mo au lieu de 1,66 Mo (≈ −87 % avant la première peinture, local 30.10 : 2,0–2,2 s au lieu de 5,6–6,4 s). Le contenu reste la pleine App : temps « utilisable » inchangé tant que (1) n'est pas fait | faible : code en staging depuis le 28.10, bancs r355 ; changement d'une règle (`maSchlankEntscheid` : prod → AN, `VITE_MA_SCHLANK=aus` reste l'interrupteur de secours) | `src/lib/maSchlank.js` (+ banc) | aucun |
+| 7 | écran bloqué 30 s | `setLoaded(true)` attend 6 lectures (`App.jsx:1517-1636`) ; une seule à 30 s (`mitLeseFrist`, `PLAN_LESE_FRIST_MS`) bloque tout | écran métier après ≤ 8 s même si une lecture traîne (repli miroir + bandeau « Lesefehler » déjà existants) | **moyen-haut** : touche la sémantique « lecture tombée » (lot serene-h3) et storage.js (h2-bis : +498 lignes) ; une valeur de repli ne doit jamais être réécrite au serveur | `src/lib/ladeplan.js` (`bootVorab` avec délai de démarrage, valeur « tombée » = null comme aujourd'hui) | probablement 0 ; sinon 1517, 1636 |
+| 5 | `state:msgs` 417 Ko | 66 % de la vague d'état ; +1 message complet par MA à chaque Plan senden (`planSenden.js:230`) ; relu par chaque onglet Dispo à chaque écho | a) Plan senden **remplace** le message « plan » non lu du même MA pour la même semaine au lieu d'empiler ; b) ARCHIVAGE (pas de suppression) des messages lus > N jours vers une clé d'archive : décision requise (N) | conflit **certain** avec ma-erreichbarkeit (planSenden.js +345) ; b) = déplacement de données → décision coordinateur | `planSenden.js` (après merge ma-erreichbarkeit), nouveau `lib/msgsArchiv.js` | à voir, 0 visé |
+| 3 | passe complète T+2 min puis /30 min | ≈ 1,0–1,2 Mo décodés et 22 requêtes de semaines + 3–5 lectures groupées par onglet et par passe ; ≈ 2–2,4 Mo/h/onglet | 1er tic : comparer les versions du relevé aux versions lues au démarrage → relecture ciblée (0 Mo si rien n'a bougé). Passe /30 min : relevé avec marge élargie au lieu de tout relire | faible-moyen : `versionsTout.js` seul ; l'horloge en retard (S060-2) reste couverte par la marge | `src/lib/versionsTout.js` (+ getter de versions dans storage.js, 1 ligne) | aucun |
+| 4 | relecture de la semaine avant chaque sauvegarde | ≈ 150–200 Ko et 3 requêtes par pause de frappe | sauter `readWeek` quand la version serveur = version de la base (en-tête seul) : ≈ 41 Ko et 1–2 requêtes | **haut** : cœur de la fusion H2 ; h2-bis réécrit `planung.js` (+76). À faire APRÈS la pose de h2-bis, ou à leur confier | `src/data/repositories/planung.js` | aucun |
+| 1 | bundle | chemin critique Dispo 1,66 Mo br / 6,93 Mo bruts local (prod 1,98 Mo) ; `geteilt` 851k br à lui seul | leviers STAND-30-10 1–3 / DISPO-FROID C1–C5 ; objectif : `stil` et les bureaux non visités hors chemin critique | haut, long ; App.jsx imports statiques → jetons sur les lignes d'import | `vite.config.*`, modules | liste après analyse (lignes d'import) |
+| 6 | `state:dokumente` 3,25 Mo | 873 ms, relu en entier à chaque écriture de document | bascule D2 (`read_from["kvs:dokumente"]=tables`) : le code existe (`lib/dokument/einDokument.js`) ; geste de configuration, pas de code. Je fournis le contrôle de parité | moyen (parité) | aucun ou banc | aucun |
+| 8 | Realtime 45 % | cumul depuis le 22.10, avant les allègements des 03.11/05.11 | remesure seulement ; pas d'action avant `pg_stat_statements_reset` (geste du propriétaire, lot hygiène prio 11) | — | — | — |
+| 9 | PATCH app_state, 13 Go temp, 52 déclencheurs | requête SQL ci-dessous | inventaire des déclencheurs → proposition (migration, numéro à demander) | moyen | migration | — |
+| 10 | 10 lignes BLOQUANT de PERF.csv | jamais remesurées | remesure par les bancs locaux existants (`scripts/k4/boot-messung.mjs`, perf-0311/0511) après chaque point | — | — | — |
+
+Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seuil de 60 semaines latent (rien) ; rejeu 10 s sans recul : recul exponentiel dans `OfflineLeiste.jsx` (petit, sûr) ; `a20833299` à cherry-pick (Diagnose).
+
+## Conflits relevés (diff 0da52d588...)
+- h2-bis : `planung.js`, `storage.js`, `AuthGate.jsx`, App.jsx → points 4 et 7.
+- ma-erreichbarkeit : `planSenden.js`, App.jsx → point 5.
+- dispoteam-modern : App.jsx seulement. hotfix-schicht : branche absente.
+
+## Ordre proposé
+2 → 3 → 7 (si accord sur la sémantique de repli) → 5a (après ma-erreichbarkeit) → mineur rejeu → 1 → 6 → 4 (après h2-bis) → 8/9/10.
+
+## État
+- 06.11 : plan envoyé au coordinateur, en attente de l'ordre.

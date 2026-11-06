@@ -1,0 +1,11 @@
+{
+  "msgs_total": "select count(*) as n, sum(pg_column_size(m)) as octets from app_state a, jsonb_array_elements(a.value::jsonb) m where a.key = 'state:msgs'",
+  "msgs_par_mois_lu_sujet": "select left(m->>'ts', 7) as mois, coalesce(m->>'topic','?') as sujet, (m->>'rd')::text as lu, (m->>'from') as de, count(*) as n, sum(pg_column_size(m)) as octets from app_state a, jsonb_array_elements(a.value::jsonb) m where a.key = 'state:msgs' group by 1,2,3,4 order by 1,2,3,4",
+  "msgs_doublons_plan": "select count(*) as groupes, sum(n - 1) as en_trop, sum(oct) as octets_groupes from (select m->>'maId' as ma, left(m->>'ts', 10) as jour, count(*) as n, sum(pg_column_size(m)) as oct from app_state a, jsonb_array_elements(a.value::jsonb) m where a.key = 'state:msgs' and m->>'from' = 'dispo' group by 1,2 having count(*) > 1) g",
+  "app_state_declencheurs": "select tgname, tgenabled, pg_get_triggerdef(oid) like '%FOR EACH ROW%' as par_ligne, pg_get_triggerdef(oid) like '% WHEN %' as avec_when from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal order by tgname",
+  "realtime_depuis_reset": "select stats_reset from pg_stat_statements_info",
+  "realtime_part": "select round(100.0 * sum(total_exec_time) filter (where query like '%wal%' and query like '%realtime%') / nullif(sum(total_exec_time),0), 1) as pct_realtime, sum(calls) filter (where query like '%wal%' and query like '%realtime%') as appels from pg_stat_statements",
+  "patch_app_state_temp": "select calls, round(mean_exec_time::numeric,1) as ms, temp_blks_written, left(query, 60) as debut from pg_stat_statements where query ilike 'update%app_state%' or query ilike 'with%app_state%update%' order by temp_blks_written desc limit 5",
+  "dokumente_taille_version": "select pg_column_size(value) as octets, version from app_state where key = 'state:dokumente'",
+  "read_from_dokumente": "select value::jsonb -> 'kvs:dokumente' as d2, value::jsonb -> 'dateien' as dateien from app_config where key = 'read_from'"
+}
