@@ -19,7 +19,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
-import { readdirSync } from "node:fs";
+import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as H from "./_harmonie.js";
@@ -63,13 +63,71 @@ describe("1 · la feuille d'avant est celle de l'ANCRE, modules et jetons compri
     expect(String(l.nachher.wert).toUpperCase()).toBe("#8A6A1F");
   }, 60000);
 
-  it("une ancre n'est construite qu'une fois, et ne laisse aucun dossier temporaire", async () => {
+  // Tour 2 — deux constructions de la même ancre rendent deux chaînes ÉGALES :
+  // `toBe` ne voit pas qu'on a reconstruit. On compte donc à la SONDE.
+  it("une ancre n'est construite qu'une fois (compté, pas comparé), et ne laisse aucun dossier temporaire", async () => {
     const avant = dossiersHarmonie();
-    const a = await H.feuilleVon(`${ANCRE_RECENTE}^`);
-    const b = await H.feuilleVon(`${ANCRE_RECENTE}^`);
-    expect(a).toBe(b);
-    const restes = [...dossiersHarmonie()].filter((n) => !avant.has(n));
+    const ref = `${ANCRE_RECENTE}^`;
+    const c0 = H.SONDE.constructions, g0 = H.SONDE.gitShow, d0 = H.SONDE.dossiers.length;
+    const a = await H.feuilleVon(ref);
+    expect(H.SONDE.constructions - c0, "la première demande construit").toBe(1);
+    expect(H.SONDE.gitShow - g0, "la construction lit l'ancre par git show").toBeGreaterThan(1);
+    const c1 = H.SONDE.constructions, g1 = H.SONDE.gitShow;
+    const b = await H.feuilleVon(ref);
+    const c = await H.feuilleVon(ref);
+    expect(b).toBe(a);
+    expect(c).toBe(a);
+    expect(H.SONDE.constructions - c1, "le cache a été contourné : l'ancre a été reconstruite").toBe(0);
+    expect(H.SONDE.gitShow - g1, "git show relancé pour une ancre en cache").toBe(0);
+    const crees = H.SONDE.dossiers.slice(d0);
+    expect(crees).toHaveLength(1);
+    expect(crees.filter((d) => existsSync(d)), "le dossier de la construction est resté").toEqual([]);
+    const restes = [...dossiersHarmonie()].filter((n) => !avant.has(n) && crees.some((d) => d.endsWith(n)));
     expect(restes, "des dossiers harmonie-* sont restés dans le tmp").toEqual([]);
+  }, 60000);
+
+  // `index.html` existe à l'ancre (donc pas de `null`) mais ne s'importe pas :
+  // l'échec d'évaluation, sans dépendre d'aucune feuille de style.
+  it("une ancre qui ne s'évalue pas lève toujours la même erreur, sans relancer git, ni laisser de dossier", async () => {
+    const c0 = H.SONDE.constructions, g0 = H.SONDE.gitShow, d0 = H.SONDE.dossiers.length;
+    const e1 = await H.feuilleVon(FIGE, "index.html").then(() => null, (e) => e);
+    expect(e1, "l'ancre devait lever").toBeInstanceOf(Error);
+    expect(e1.message).toMatch(/la feuille de « ca85b48a4 » ne s'évalue pas/);
+    expect(H.SONDE.constructions - c0).toBe(1);
+    const g1 = H.SONDE.gitShow;
+    expect(g1 - g0).toBeGreaterThan(0);
+    const crees = H.SONDE.dossiers.slice(d0);
+    expect(crees).toHaveLength(1);
+    expect(existsSync(crees[0]), `le dossier ${crees[0]} d'une construction ÉCHOUÉE est resté`).toBe(false);
+    for (let i = 0; i < 2; i++) {
+      const e = await H.feuilleVon(FIGE, "index.html").then(() => null, (x) => x);
+      expect(e, "l'échec n'a pas été mis en cache : nouvelle erreur").toBe(e1);
+    }
+    expect(H.SONDE.constructions - c0, "l'échec a été reconstruit").toBe(1);
+    expect(H.SONDE.gitShow - g1, "git show relancé pour un échec en cache").toBe(0);
+    expect(H.SONDE.dossiers.length - d0, "un dossier de plus par appel échoué").toBe(1);
+  }, 60000);
+
+  it("une ancre qui n'existe pas rend null (une fois construite, mise en cache, sans dossier restant)", async () => {
+    const c0 = H.SONDE.constructions, d0 = H.SONDE.dossiers.length;
+    expect(await H.feuilleVon(FIGE, "src/n-existe-pas-du-tout.js")).toBe(null);
+    expect(await H.feuilleVon(FIGE, "src/n-existe-pas-du-tout.js")).toBe(null);
+    expect(H.SONDE.constructions - c0).toBe(1);
+    expect(H.SONDE.dossiers.slice(d0).filter((d) => existsSync(d))).toEqual([]);
+  });
+
+  it("la copie de l'ancre est déclarée en module (package.json « type: module ») avant l'import", async () => {
+    const vus = [];
+    H.SONDE.avantImport = (dossier) => {
+      const p = join(dossier, "package.json");
+      vus.push(existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null);
+    };
+    try {
+      expect(typeof await H.feuilleVon(`${ANCRE_RECENTE}~2`)).toBe("string");
+    } finally {
+      H.SONDE.avantImport = null;
+    }
+    expect(vus).toEqual([{ type: "module" }]);
   }, 60000);
 
   it(`le juge à ${ANCRE_RECENTE} ne rend plus NON_JUGEABLE pour tout`, () => {
@@ -91,6 +149,15 @@ describe("2 · l'égalité modulo palette est symétrique", () => {
     expect(gleichNachPalette("#1B2537", "#0C1826")).toBe(true);
     expect(gleichNachPalette("#0C1826", "#000000")).toBe(false);
     expect(gleichNachPalette("#8F7434", "#6F5926")).toBe(false);
+  });
+  it("deux couleurs d'avant DIFFÉRENTES qui ont la même sœur ne sont pas égales", () => {
+    // #F4EBD6 et #F8EFE3 deviennent toutes deux #F8EFD8 : porter les deux côtés
+    // les confondrait. Ce n'est pas un remplacement validé, c'est un changement.
+    expect(gleichNachPalette("#F4EBD6", "#F8EFE3")).toBe(false);
+    expect(gleichNachPalette("#f8efe3", "#F4EBD6")).toBe(false);
+    // …chacune vers la sœur reste, elle, une égalité.
+    expect(gleichNachPalette("#F4EBD6", "#F8EFD8")).toBe(true);
+    expect(gleichNachPalette("#F8EFD8", "#F8EFE3")).toBe(true);
   });
 });
 

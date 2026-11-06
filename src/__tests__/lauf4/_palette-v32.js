@@ -30,10 +30,17 @@ export function nachPalette(wert) {
  *  une valeur INCHANGÉE écrite dans l'ancienne palette (« #0C1826 » des deux
  *  côtés) devenait « #1B2537 » contre « #0C1826 », donc « changée » — un faux
  *  CORRIGE pour toute règle restée immobile qui garde une ancienne couleur
- *  (#B0893C, #1A2738… vivent encore dans la feuille). Les deux côtés sont donc
- *  portés dans la palette avant d'être comparés. Aucune sœur validée n'est
- *  elle-même une couleur d'avant, donc porter une valeur déjà neuve la laisse
- *  telle quelle. */
+ *  (#B0893C, #1A2738… vivent encore dans la feuille).
+ *
+ *  06.11.2026 (tour 2) — MAIS PAS EN PORTANT LES DEUX CÔTÉS. La palette n'est
+ *  pas injective : #F4EBD6 et #F8EFE3 deviennent tous deux #F8EFD8. Porter a
+ *  ET b faisait passer « #F4EBD6 → #F8EFE3 » pour une égalité, alors que ce
+ *  sont deux couleurs d'avant différentes. L'égalité est donc : la même
+ *  valeur (casse ignorée), OU le remplacement validé dans un sens ou dans
+ *  l'autre (a porté = b, ou a = b porté) — jamais « mêmes images ». */
 export function gleichNachPalette(a, b) {
-  return String(nachPalette(a)).toUpperCase() === String(nachPalette(b)).toUpperCase();
+  const A = String(a).toUpperCase(), B = String(b).toUpperCase();
+  return A === B
+    || String(nachPalette(a)).toUpperCase() === B
+    || A === String(nachPalette(b)).toUpperCase();
 }

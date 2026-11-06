@@ -67,7 +67,17 @@ export function importsRelatifs(source) {
   return [...out];
 }
 
+// 06.11.2026 (tour 2) — CE QUE LES BANCS DE L'OUTIL PEUVENT VOIR. Le cache
+// rend des chaînes : deux constructions de la même ancre donnent deux chaînes
+// ÉGALES, et `toBe` ne sait pas les distinguer. On compte donc ce qui se
+// passe vraiment (constructions, `git show`), on garde la trace des dossiers
+// temporaires créés, et un crochet `avantImport(dossier)` permet de regarder
+// la copie juste avant qu'elle ne s'évalue. Rien de tout cela ne change le
+// résultat ; les compteurs ne font que monter.
+export const SONDE = { constructions: 0, gitShow: 0, dossiers: [], avantImport: null };
+
 function gitShow(ref, chemin) {
+  SONDE.gitShow++;
   try {
     return execFileSync("git", ["show", `${ref}:${chemin}`], {
       cwd: RACINE, encoding: "utf8", maxBuffer: 64 * 1024 * 1024,
@@ -86,6 +96,7 @@ let nettoyageArme = false;
 function dossierTemporaire() {
   const d = mkdtempSync(join(tmpdir(), "harmonie-"));
   DOSSIERS.add(d);
+  SONDE.dossiers.push(d);
   if (!nettoyageArme) {
     nettoyageArme = true;
     process.once("exit", () => { for (const x of DOSSIERS) { try { rmSync(x, { recursive: true, force: true }); } catch { /* rien */ } } });
@@ -147,6 +158,7 @@ export async function feuilleVon(ref, chemin = "src/styles.js") {
 }
 
 async function construireFeuille(ref, chemin) {
+  SONDE.constructions++;
   // Chaque ancre a son propre dossier, donc ses propres URL : deux versions
   // ne se partagent pas le cache d'ESM.
   const dossier = dossierTemporaire();
@@ -156,6 +168,7 @@ async function construireFeuille(ref, chemin) {
     // La maison est en `"type": "module"` : la copie doit l'être aussi, sinon
     // node lirait ces `.js` comme du CommonJS.
     writeFileSync(join(dossier, "package.json"), '{ "type": "module" }\n');
+    if (typeof SONDE.avantImport === "function") SONDE.avantImport(dossier);
     const mod = await import(pathToFileURL(join(dossier, ...posix.normalize(chemin).split("/"))).href);
     return String(mod.css || "");
   } catch (e) {
