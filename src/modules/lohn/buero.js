@@ -24,7 +24,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
-import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
+import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
 import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
@@ -1205,6 +1205,24 @@ export function bueroStundenJeAbwesenheitstag(konfigMa, modus = BUERO_ABWESENHEI
   return t != null && t > 0 ? Math.round(t * 100) / 100 : 8;
 }
 
+const _isoTag = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : null);
+/** 06.11.2026 · AUDIT L-M1/L-M2 — le jour `iso` tombe-t-il dans le contrat (Eintritt…Austritt, bornes
+ *  comprises) ? Sans date lisible, la borne n'existe pas (comme `bueroFixAnteil`). */
+export function bueroImArbeitsverhaeltnis(ma, iso) {
+  const t = _isoTag(iso); if (!t) return true;
+  const ein = _isoTag(ma && ma.eintritt), aus = _isoTag(ma && ma.austritt);
+  return !(ein && t < ein) && !(aus && t > aus);
+}
+/** 06.11.2026 · AUDIT L-B2, TRANCHÉ PAR A (20261106T205849Z-A-B-7h5o) : le Krank Büro reste payé pour
+ *  tout contrat (EFZG §3, PROTOCOLE §0) — SAUF pendant la Wartezeit : « Der Anspruch … entsteht nach
+ *  vierwöchiger ununterbrochener Dauer des Arbeitsverhältnisses » (EFZG §3 Abs. 3). Eintritt le 01.10 →
+ *  le droit naît le 29.10 (Eintritt + 28 jours). Sans Eintritt lisible : pas de Wartezeit (rien à inventer). */
+export function bueroKrankInWartezeit(ma, iso) {
+  const t = _isoTag(iso), ein = _isoTag(ma && ma.eintritt); if (!t || !ein) return false;
+  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
+  return t < d.toISOString().slice(0, 10);
+}
+
 /** maId → die Abwesenheitstage des Monats (ohne die Büro-Arbeitstage), für
  *  jede Büro-Fiche im Modus Stundenlohn. Rein. */
 export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) {
@@ -1216,7 +1234,7 @@ export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], 
     if (k && k.modus === "fix") continue;
     const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
       stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd })
-      .filter((x) => x && x.kuerzel !== "Büro");
+      .filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
     if (kats.length) map.set(ma.id, kats);
   }
   return map;
@@ -1237,10 +1255,12 @@ export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
     if (aus.has(maId) || (je[maId] && je[maId].fix)) continue;
     const ma = mas.find((m) => m && m.id === maId);
     if (!ma) continue;
-    const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit" }; const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, kats || []);   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
+    const wartezeit = (kats || []).filter((x) => x && zeitKategorie(x.kuerzel) && zeitKategorie(x.kuerzel).id === "krank" && bueroKrankInWartezeit(ma, x.datum));   // L-B2 : EFZG §3 Abs. 3
+    const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit" }; const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, (kats || []).filter((x) => !wartezeit.includes(x)));   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
     if (!(+kl.stunden > 0) && !(+kl.betrag > 0)) continue;
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[maId].abwesenheit = { stunden: Math.round((+kl.stunden || 0) * 100) / 100, betrag: Math.round((+kl.betrag || 0) * 100) / 100, je: kl.je };
+    if (wartezeit.length) je[maId].abwesenheit.wartezeit = { tage: wartezeit.map((x) => x.datum), stunden: Math.round(wartezeit.reduce((a, x) => a + (+x.stunden || 0), 0) * 100) / 100 };   // documenté, non payé
     je[maId].betrag = Math.round((je[maId].betrag + (+kl.betrag || 0)) * 100) / 100;
   }
   return je;

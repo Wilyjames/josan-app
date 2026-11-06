@@ -169,8 +169,9 @@ describe("② AZK · octobre hérite du NEU de septembre, septembre une fois clo
     // les chiffres du mois, elle n'interrompt pas la chaîne qui les traverse.
     const okt = azkVon("nw03", "2026-10", "baustelle");
     // B-05 (K1E-16, 31.10.2026) : septembre/octobre sont avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
-    expect(E2(okt.vormonat)).toBe(96.5);
-    expect(E2(okt.neu)).toBe(187.19);
+    // 06.11.2026 · AUDIT L-B1 (décision A 20261106T205849Z-A-B-7h5o) : les 8 h de Krank NON payé de NW03 (Teilzeit, 182,5 h payées ≫ Soll 100) ne créent plus d'Aufbau — Ist 09 190,5 → 182,5, NEU 09 96,5 → 88,5, NEU 10 187,19 → 179,19.
+    expect(E2(okt.vormonat)).toBe(88.5);
+    expect(E2(okt.neu)).toBe(179.19);
   });
 });
 
@@ -290,7 +291,8 @@ describe("④ AZK · le chantier et le bureau tiennent deux comptes qui ne se to
     // NW03 : 190,5 h de chantier en septembre, 8 h de bureau — deux Ist, et
     // aucune heure n'est comptée deux fois.
     // B-05 (K1E-16, 31.10.2026) : septembre/octobre sont avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
-    expect(E2(azkVon("nw03", "2026-09", "baustelle").ist)).toBe(190.5);
+    // 06.11.2026 · AUDIT L-B1 (décision A 20261106T205849Z-A-B-7h5o) : les 8 h de Krank NON payé de NW03 (Teilzeit, 182,5 h payées ≫ Soll 100) ne créent plus d'Aufbau — Ist 09 190,5 → 182,5, NEU 09 96,5 → 88,5, NEU 10 187,19 → 179,19.
+    expect(E2(azkVon("nw03", "2026-09", "baustelle").ist)).toBe(182.5);
     expect(E2(azkVon("nw03", "2026-09", "buero").ist)).toBe(8);
     const jChantier = azkJournalFuer({ name: maVonQ(Q, "nw03").name, sd: Q.sd,
       einsaetze: Q.einsaetze, ist: Q.ist, kategorienVon: kategorienVonFuer(Q, "nw03", "baustelle"),
@@ -300,7 +302,7 @@ describe("④ AZK · le chantier et le bureau tiennent deux comptes qui ne se to
       merk: Q.merk, maId: "nw03", bisMonat: "2026-10", bereich: "buero",
       sollStunden: bueroSollMonat(Q, "nw03") });
     const derniers = (j) => j.filter((z) => z.monat === "2026-10" && z.art !== "korrektur");
-    expect(derniers(jChantier)[0].danach).toBe(187.19);
+    expect(derniers(jChantier)[0].danach).toBe(179.19);
     expect(derniers(jBuero)[0].danach, "deux journaux, deux soldes").toBe(8);
   });
 });

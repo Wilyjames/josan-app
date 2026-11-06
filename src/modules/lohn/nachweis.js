@@ -31,7 +31,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
 import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
-import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js";
+import { absenzBezahlt, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
 import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
@@ -437,8 +437,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // dans l'Ist serait circulaire.
   const azkKategorien = R2(zeilen
     .filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie) && !(z.kategorie === "up" && upRegelNeu(sd, z.datum || monat) && katLohn.je.up && !katLohn.je.up.bezahlt))   // QCM W1I.5 : la Schulung ne se crédite que si elle est du temps de travail PAYÉ (B3 : Vollzeit) · B-05 (K1E-16) : seulement à partir du Stichtag `sd.upRegelAb` ; avant, toute UP reste dans l'Ist
-    .reduce((s, z) => s + z.std, 0));
-  const azkIstStunden = R2(einsatzStd + azkKategorien);
+    .reduce((s, z) => s + z.std, 0)); const katBezahltAm = (z) => { const zk = zeitKategorie(z.als); return !!(zk && zk.bezahlt && absenzBezahlt(sd, ma, zk.id, z.datum)); }, azkKatUnbezahlt = R2(zeilen.filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie) && !(z.kategorie === "up" && upRegelNeu(sd, z.datum || monat) && katLohn.je.up && !katLohn.je.up.bezahlt) && !katBezahltAm(z)).reduce((s, z) => s + z.std, 0)), azkIstBasis = R2(einsatzStd + azkKategorien - azkKatUnbezahlt);   // 06.11.2026 · AUDIT L-B1 (décision A 20261106T205849Z-A-B-7h5o, pt 4) — LE KRANK NON PAYÉ NE CRÉE PAS D'AUFBAU. Mesuré : Werkstudent 80 h (= Soll) + 16 h Krank non payé (n°64) → Ist 96 → Aufbau 16 h « einbehalten » (−240 € en octobre, +240 € en novembre) : le Krank non payé finissait payé, décalé d'un mois (azkFolgemonat.js : « Ist = Arbeit + BEZAHLTE Abwesenheiten »). n°104 reste vrai : une heure non payée COMBLE le Soll (Lili 15 h + 8 h Krank → Ist 23), elle ne le DÉPASSE jamais (`azkIstMitSoll`, la même règle de paie que kategorienLohn ligne par ligne)
+  const azkIstStunden = R2(einsatzStd + azkKategorien), azkIstMitSoll = (soll) => R2(azkIstBasis + (Number.isFinite(+soll) && +soll > 0 ? Math.min(azkKatUnbezahlt, Math.max(0, +soll - azkIstBasis)) : azkKatUnbezahlt));
   // n°230 : chaque `summe` ci-dessous est une LIGNE D'ARGENT (une Lohnart du
   // mois). Son arrondi ne s'écrit plus ici : il vit dans
   // `lib/lohn.js#geldLinie`, la même autorité que lit la porte de la paie.
@@ -651,9 +651,9 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const gefuehrt = zeilen.some((z) =>
     z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag")); const stdRef = !vertrag && !ohneEigenenSoll && grundsatz > 0 ? azkStandardReferenz(sd, monat) : null, azkSoll = vertrag || (stdRef ? { label: "Standard-Referenz", stunden: stdRef.sollMonat, sollQuelle: "standard-referenz" } : null);   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : sans Vertragsart mais AVEC Grundlohn, le compte calcule contre la Standard-Referenz (8 h × 5 jours, réglable : règle ÜZ, AZK-Einstellung « Standard ») au lieu de se taire ; sans Grundlohn ou au Büro (n°63), le silence d'hier
   const azkSollBekannt = !!azkSoll && Number.isFinite(+azkSoll.stunden) && +azkSoll.stunden > 0; const azk = azkSollBekannt && gefuehrt   // 04.11.2026 · AZK-AUFBAU > GEARBEITET : ohne bekanntes Soll (0, leer, keine Zahl) KEIN Aufbau — `azkMonat` machte aus Soll 0 das ganze Ist zum Aufbau, und das LN-ABGLEICH behielt es vom Lohn ein. Das Konto steht still, `ohneSoll` sagt es.
-    ? azkMonat({ soll: azkSoll.stunden, ist: azkIstStunden, vormonat: azkVormonat })
+    ? azkMonat({ soll: azkSoll.stunden, ist: azkIstMitSoll(azkSoll.stunden), vormonat: azkVormonat })
     : azkSoll
-    ? { soll: azkSoll.stunden, ist: azkIstStunden, vormonat: +azkVormonat || 0,
+    ? { soll: azkSoll.stunden, ist: azkIstMitSoll(azkSoll.stunden), vormonat: +azkVormonat || 0,
       aufbau: 0, abbau: 0, neu: +azkVormonat || 0,
       unterdeckung: (+azkVormonat || 0) < 0, nichtGefuehrt: true, ...(azkSollBekannt ? {} : { ohneSoll: true }) }
     // n°63 : deux silences — « aucun contrat » vs « pas de Soll pour CE document » ; l'écran nomme la bonne cause.
