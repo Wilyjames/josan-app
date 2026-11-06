@@ -101,3 +101,10 @@ Tête : coord/ps01-conf2-t23 (base origin/k3/deploy-t23 @ 4c2e0cfca). coord/ps01
   lecteurs (torBestaetigt, wochenStatus, D4, statusFuer, planSenden…) : lot dédié, avec migration de données.
 - Déjà séparé : les cloches MA de D4 (par maId), et PS-03 (par maId ; le nom seulement sans maId). Résiduel PS-03 : deux
   homonymes SANS maId la même semaine → une seule cloche planification (même clé n:<nom>).
+
+## REBASE sur le train 23 DÉFINITIF (dcccbfb32) — 07.11
+- Branche neuve coord/ps01-conf2-t23f (rebase --onto dcccbfb32 4c2e0cfca, 10 commits, sans conflit) ; coord/ps01-conf2-t23 figée.
+- BASE A gardée : 20261106120600/150200 ne sont pas dans dcccbfb32.
+- Fixture droits-fuites/b1 : NON posée ici — le fichier (et tout src/__tests__/droits-fuites/, et ses migrations 120000…120500)
+  n'existe pas sur dcccbfb32 ; il vit sur coord/ma-erreichbarkeit (fichier de A, train 24). Les 2 lignes, exactes, sont
+  données à A dans le RENDU, à poser quand droits-fuites et 20261107180000 se rencontrent. Bancs-gardes droits-fuites : absents de la base.
