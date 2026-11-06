@@ -1,16 +1,16 @@
 # Kit de pose — migrations du lot dispoteam-modern (avant le train 22)
 
-Tête du lot (relue) : `cf745b585` · cette page : branche `coord/dispoteam-pose` (doc seulement).
-Pose par la coordinatrice, **dans cet ordre, toutes avant le client** :
+Tête du lot : `cf745b585` + corrections de la relecture finale (MJ-A, MJ-B, m3, m5 : **150100 corrigée sur place**) sur `coord/dispoteam-modern` · cette page : branche `coord/dispoteam-pose` (doc seulement ; m6, 06.11).
+Pose par la coordinatrice, **dans cet ordre, de préférence avant le client** (un client parti avant se replie, cf. « Si le client part avant la pose ») :
 
 | # | Fichier | Contenu | Pourquoi à ce rang |
 |---|---|---|---|
-| 1 | `20261106140000_dispoteam_erinnerung_sichtbar_ab.sql` | colonne `notifications.sichtbar_ab`, `ist_testkonto(email)`, trigger `trg_10_sichtbar_ab`, `notification_upsert_geplant`, `push_faellige_beanspruchen` et `push_uhr_ticken` (remplacées) | Pose **avant le client** : `glockeZeilen` lit `sichtbar_ab`. Définit `ist_testkonto`, dont ont besoin 140100 et 150100. |
+| 1 | `20261106140000_dispoteam_erinnerung_sichtbar_ab.sql` | colonne `notifications.sichtbar_ab`, `ist_testkonto(email)`, trigger `trg_10_sichtbar_ab`, `notification_upsert_geplant`, `push_faellige_beanspruchen` et `push_uhr_ticken` (remplacées) | Avant le client de préférence : sans elle, `glockeZeilen` et la lecture complète de la cloche voient 42703 sur `sichtbar_ab` et **se replient** (lecture sans la colonne). Définit `ist_testkonto`, dont ont besoin 140100 et 150100. |
 | 2 | `20261106140100_dispoteam_konten_aktiv.sql` | `dispo_team_konten()` (lecture seule, comptes actifs, hors test) | Utilise `ist_testkonto` (1). |
 | 3 | `20261106150050_dispoteam_status_setzen.sql` | `dispo_status_setzen(text, text, timestamptz)` | Indépendante ; à poser avant le client (le statut passe par la RPC). |
-| 4 | `20261106150100_dispoteam_gruppe.sql` | 4 tables `dispo_gruppe_*` (RLS sans policy), 7 fonctions SECURITY DEFINER | Utilise `ist_testkonto` (1) et `notification_upsert` (existant). |
+| 4 | `20261106150100_dispoteam_gruppe.sql` | 4 tables `dispo_gruppe_*` (RLS sans policy), 7 fonctions `dispo_gruppe_*` SECURITY DEFINER (contenu en liste blanche, m5) ; `dispo_anzeige_vorname(text, text)` (titre du push, MJ-A) ; présence (MJ-B, m3) : `dispo_praesenz_broadcast_darf()`, `dispo_praesenz_kanal_darf()` **remplacée** (exclut les comptes test), 2 policies `dispo_praesenz_broadcast_lesen/_senden` sur `realtime.messages` | Utilise `ist_testkonto` (1) et `notification_upsert` (existant). |
 
-Aucune ne touche `state:*`, ni `role_permissions`, ni une donnée existante (seulement une colonne nullable ajoutée).
+Aucune ne touche `state:*`, ni `role_permissions`, ni une donnée existante (seulement une colonne nullable ajoutée). 150100 remplace une fonction existante (`dispo_praesenz_kanal_darf`, de 20261103140000) et ajoute 2 policies Realtime bornées au topic `dispo-praesenz`.
 
 ## Vérification après pose (lecture seule ; comptes seulement, aucune donnée personnelle)
 
@@ -46,7 +46,13 @@ Valeurs attendues = colonne « pglite » (base vide + seed) ; en PROD, les COMPT
     "arten_abgewiesen": "select (prosrc like '%In der Gruppe nicht möglich%') as ja from pg_proc where proname = 'dispo_gruppe_senden'",
     "kein_testmitglied": "select count(*) as n from public.profiles p where public.dispo_gruppe_mitglied(p.id) and public.ist_testkonto(p.email)",
     "mitglieder": "select count(*) as n from public.profiles p where public.dispo_gruppe_mitglied(p.id)",
-    "zeilen": "select (select count(*) from public.dispo_gruppe_nachrichten) as nachrichten, (select count(*) from public.dispo_gruppe_vermerke) as vermerke"
+    "zeilen": "select (select count(*) from public.dispo_gruppe_nachrichten) as nachrichten, (select count(*) from public.dispo_gruppe_vermerke) as vermerke",
+    "inhalt_liste_blanche": "select (prosrc like '%''text'', ''art'', ''titel'', ''verweis'', ''zitat'', ''audio''%') as ja from pg_proc where proname = 'dispo_gruppe_senden'",
+    "praesenz_policies": "select count(*) as n, string_agg(policyname || ':' || cmd, ' ' order by policyname) as p from pg_policies where schemaname = 'realtime' and tablename = 'messages' and policyname like 'dispo_praesenz_broadcast_%'",
+    "praesenz_funktionen": "select string_agg(p.proname || '(' || pg_get_function_identity_arguments(p.oid) || '):' || p.prosecdef, ' | ' order by p.proname) as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('dispo_praesenz_broadcast_darf', 'dispo_praesenz_kanal_darf', 'dispo_anzeige_vorname')",
+    "praesenz_rechte": "select has_function_privilege('anon', 'public.dispo_praesenz_broadcast_darf()', 'execute') as broadcast_anon, has_function_privilege('authenticated', 'public.dispo_praesenz_broadcast_darf()', 'execute') as broadcast_auth, has_function_privilege('anon', 'public.dispo_praesenz_kanal_darf()', 'execute') as kanal_anon, has_function_privilege('authenticated', 'public.dispo_anzeige_vorname(text, text)', 'execute') as vorname_auth",
+    "kanal_ohne_test": "select (prosrc like '%ist_testkonto%') as ja from pg_proc where proname = 'dispo_praesenz_kanal_darf'",
+    "vorname_nie_mail": "select public.dispo_anzeige_vorname('Tom Leiter', 'tom.leiter@example.test') as mit_name, public.dispo_anzeige_vorname('', 'tom.leiter@example.test') as ohne_name, public.dispo_anzeige_vorname('', '') as nichts"
   }
 }
 ```
@@ -75,6 +81,12 @@ Valeurs attendues = colonne « pglite » (base vide + seed) ; en PROD, les COMPT
 | 150100 · kein_testmitglied | 0 | **0** (aucun compte test n'est membre) |
 | 150100 · mitglieder | 0 | = dispo actifs hors test |
 | 150100 · zeilen | 0 / 0 | 0 / 0 juste après la pose |
+| 150100 · inhalt_liste_blanche (m5) | true | true |
+| 150100 · praesenz_policies (MJ-B) | n = 2 : `dispo_praesenz_broadcast_lesen:SELECT dispo_praesenz_broadcast_senden:INSERT` | idem (Realtime présent) |
+| 150100 · praesenz_funktionen | `dispo_anzeige_vorname(p_name text, p_email text):false \| dispo_praesenz_broadcast_darf():true \| dispo_praesenz_kanal_darf():true` | idem |
+| 150100 · praesenz_rechte | broadcast_anon = false, broadcast_auth = true, kanal_anon = false, vorname_auth = true | idem |
+| 150100 · kanal_ohne_test (m3) | true | true |
+| 150100 · vorname_nie_mail (MJ-A) | mit_name = `Tom`, ohne_name = `Tom`, nichts = `Kollege` | idem |
 
 ## Idempotence (pglite, 06.11)
 Base = toutes les migrations sauf les 4, plus le seed et les droits Supabase ; puis chaque fichier joué **deux fois** dans l'ordre :
@@ -85,19 +97,25 @@ Base = toutes les migrations sauf les 4, plus le seed et les droits Supabase ; p
 150050 #1 = 0   150050 #2 = 0
 150100 #1 = 0   150100 #2 = 0
 ```
-Après la double pose : toutes les vérifications ci-dessus ont la valeur attendue (exécution EXIT=0).
+Après la double pose : toutes les vérifications ci-dessus ont la valeur attendue (exécution EXIT=0). Les 6 vérifications ajoutées le 06.11 (m6 : m5, MJ-A, MJ-B, m3) mesurées sur pglite avec 150100 corrigée (toutes les migrations + seed + droits Supabase + morceau Realtime) : EXIT=0, valeurs ci-dessus.
 
 ## Si le client part avant la pose
-- **140000 manquante** : la cloche (`glockeZeilen`) lit `sichtbar_ab`, une colonne absente ⇒ erreur de lecture de la cloche. **Interdit : poser 140000 d'abord.**
+- **140000 manquante** : **repli, pas d'erreur.** `glockeZeilen` lit `sichtbar_ab` ; la colonne absente ⇒ 42703 ⇒ lecture complète ; et la lecture complète (`notifications/repository.js`) voit aussi 42703 et relit **une fois sans la colonne** (m1). Effet : pas de rappel « visible à partir de » tant que 140000 n'est pas posée (aucune ligne n'en porte). Poser 140000 quand même avant 140100 et 150100 (`ist_testkonto`).
 - **140100 manquante** : la fenêtre « Team & Nachrichten » montre le registre comme avant (anciens collègues compris) avec une petite mention ; rien ne casse.
 - **150050 manquante** : changer son statut ⇒ RPC inconnue ⇒ toast d'erreur, rien n'est écrit ; le reste fonctionne.
-- **150100 manquante** : le groupe « Dispo » est invisible (`lesen` → null) ; les messages directs fonctionnent.
+- **150100 manquante** : le groupe « Dispo » est invisible (`lesen` → null) ; les messages directs fonctionnent ; sans les 2 policies broadcast, « schreibt… » et le signal du groupe ne passent pas (Realtime les refuse sans bruit) ; la présence reste celle de 20261103140000 (compte test admis).
 
 ## Retour arrière si la pose échoue à mi-chemin
 Chaque fichier est rejouable : si un fichier échoue, le corriger et le **rejouer** est la voie normale. Si un fichier s'exécute dans une transaction (`supabase db push`, un fichier = une transaction), un échec ne laisse rien de ce fichier. Retour arrière complet, **dans l'ordre inverse**, client pas encore parti :
 
 ```sql
 -- 4 · 150100 (tables vides juste après la pose : rien n'est perdu)
+drop policy if exists dispo_praesenz_broadcast_senden on realtime.messages;
+drop policy if exists dispo_praesenz_broadcast_lesen on realtime.messages;
+drop function if exists public.dispo_praesenz_broadcast_darf();
+--   dispo_praesenz_kanal_darf() : remettre le corps de 20261103140000_dispo_praesenz_kanal.sql
+--   (bloc « create or replace function … » seul ; même signature, droits gardés).
+drop function if exists public.dispo_anzeige_vorname(text, text);
 drop function if exists public.dispo_gruppe_zurueckziehen(text);
 drop function if exists public.dispo_gruppe_stumm_setzen(boolean);
 drop function if exists public.dispo_gruppe_reagieren(text, text);
