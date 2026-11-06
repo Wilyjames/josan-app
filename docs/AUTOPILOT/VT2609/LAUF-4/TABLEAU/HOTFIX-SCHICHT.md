@@ -36,3 +36,12 @@ RPC rouge sans le fichier / vert avec, joué ×2 ; 7/7 mutants SQL tués.
   prend aussi `faellige: wochenplanListe(week, wer, statusMap, { ausser }).faellige`.
 - Ouvert : `lauf4/banc-spielen` ② — le monde VT2609 n'envoie jamais le plan, la cloche
   `durchfuehrung|M01` du 26.11 se tait désormais (question à la coordinatrice).
+
+**06.11 · RPC, relecture (coord/hotfix-schicht-rpc, au-dessus de 303c0f97f)** · 150600 complétée
+avant pose : juge à trois réponses (`schicht_sicht_fuer_ma`), refus/pendeln bloqués si jamais
+envoyée, ouverts si datée après l'envoi (`schicht_antwort_richter`, après le gate d'idempotence) ;
+KV fait foi ; espaces Unicode ; tampon MA par `plan` ; déclencheur `trg_05_status_richter` (UPDATE
+direct). Banc `hotfix-0611-rpc-relecture-pglite` (14 cas). Client a)–e) fusionné pour la parité.
+`union-hooks.diff` régénéré (fusion réelle 3d9565d99 × ma-erreichbarkeit 410ca576f, ESLint 0) : plus
+de `faelligOhne`/`faelligeVon` ; `faellige: wochenplanListe(week, wer, statusMap, { ausser }).faellige`.
+Sur hotfix-schicht-rpc (R7'), les deux appels prennent aussi `conf2: daten.conf2`.

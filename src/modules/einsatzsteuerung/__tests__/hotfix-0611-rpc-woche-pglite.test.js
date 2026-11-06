@@ -163,21 +163,26 @@ describe("② la RPC woche_bestaetigen ne confirme que le visible", () => {
 });
 
 describe("③ la forme du fichier", () => {
-  it("search_path fixé sur les trois fonctions ; aucun DELETE ; le juge n'a pas d'EXECUTE client", () => {
-    expect((SQL.match(/security definer set search_path = public, pg_temp/g) || []).length).toBe(3);
+  it("search_path fixé sur les six fonctions ; aucun DELETE ; le juge n'a pas d'EXECUTE client", () => {
+    //  relecture 06.11 : + schicht_sicht_fuer_ma, schicht_antwort_richter, trg_zuweisung_status_richter
+    expect((SQL.match(/security definer set search_path = public, pg_temp/g) || []).length).toBe(6);
+    for (const f of ["schicht_sicht_fuer_ma(text, uuid, date)", "schicht_antwort_richter(text, uuid, public.zuweisung_status)"])
+      expect(SQL, f).toContain(`revoke all on function public.${f} from public, anon, authenticated;`);
     expect(SQL).not.toMatch(/^\s*delete\s/im);
     expect(SQL).toMatch(/revoke all on function public\.schicht_bestaetigbar_fuer_ma\(text, uuid, date\) from public, anon, authenticated;/);
     expect(SQL).toMatch(/grant execute on function public\.woche_bestaetigen\(int, int, text\) to authenticated, service_role;/);
     //  grants de rpc_schicht_antwort remis à l'identique (interne : service_role seul)
     expect(SQL).toMatch(/revoke execute on function public\.rpc_schicht_antwort\(uuid, public\.zuweisung_status, text, text, text\) from public;\ngrant execute on function public\.rpc_schicht_antwort\(uuid, public\.zuweisung_status, text, text, text\) to service_role;/);
   });
-  it("rpc_schicht_antwort est l'originale plus UN bloc", () => {
+  it("rpc_schicht_antwort est l'originale plus UN appel, après le gate d'idempotence", () => {
     const alt = fs.readFileSync(path.join(MIG, "20260717100001_p2_bestaetigung_rpcs.sql"), "utf8");
     const koerper = (s) => s.slice(s.indexOf("create or replace function public.rpc_schicht_antwort("))
       .split("end $$;")[0].replace(/\s*--[^\n]*/g, "").replace(/\s+/g, " ");
-    const block = /if p_status = 'bestaetigt' and not public\.schicht_bestaetigbar_fuer_ma\([^;]*;\s*end if;/;
+    //  relecture 06.11 (R-m5) : le juge APRÈS le gate d'idempotence, juste avant l'application.
+    const block = /perform public\.schicht_antwort_richter\([^;]*;/;
     const neu = koerper(SQL);
     expect(neu).toMatch(block);
+    expect(neu.indexOf("schicht_antwort_richter")).toBeGreaterThan(neu.indexOf("bereits_verarbeitet"));
     expect(neu.replace(block, "").replace(/\s+/g, " ")).toBe(koerper(alt).replace(/\s+/g, " "));
   });
   it("la RPC est l'originale plus UNE condition", () => {
@@ -209,11 +214,11 @@ describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", (
     await setzeWa(db, {});
     await expect(direkt(db, 2)).rejects.toThrow(/noch nicht gesendet/);
   }, 120000);
-  it("refuser et « pendeln » restent possibles (hors de l'ordre) : seule la confirmation est gardée", async () => {
+  it("décision du coordinateur (06.11) : semaine JAMAIS envoyée → « pendeln » refusé aussi (ouvert après l'envoi : banc rpc-relecture)", async () => {
     const db = await welt();
     await setzeWa(db, {});
-    await alsMa(db, async () => db.query("select public.schicht_pendeln($1)", [await zuweisung(db, 3)]));
-    expect((await db.query("select count(*)::int n from public.zuweisungen where status = 'pendeln'")).rows[0].n).toBe(1);
+    await expect(alsMa(db, async () => db.query("select public.schicht_pendeln($1)", [await zuweisung(db, 3)]))).rejects.toThrow(/noch nicht gesendet/);
+    expect((await db.query("select count(*)::int n from public.zuweisungen where status = 'pendeln'")).rows[0].n).toBe(0);
   }, 120000);
   it("cas mae : une clé « ohne: » dans state:wa, ou une liste dans state:wa_ohne, n'ouvre JAMAIS la confirmation", async () => {
     const db = await welt();
