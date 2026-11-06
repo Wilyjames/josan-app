@@ -129,3 +129,11 @@ Sur ordre de Wilfrid, « go tour 8 » envoyé à session_01UVC4Sv2yfRzuGE9wcGDXG
 - okt : lots/okt.md @ bb0ccb176 (455 lignes, PROMPT DE REPRISE en §12). Le tour 3 R6 est sur a0420205c (au-dessus de a1f8d7964, verrous à false). MAJ-1 et m-1 à m-8 sont faits, les 23 bancs verts. Mutants : 14 morts sur 24 jusqu'ici. RENDU complet à venir ; relecture adverse à faire par le repreneur. Comptes prod d'après le tour 3 : 11 689 entrées / 9 274 ids. Plans : prod 14, staging 21 (--erwartet inchangés).
 - anrufen-glocke : passation @ 45f5e5803, fenêtre ARRÊTÉE.
 - Encore attendus : la passation rafraîchie de dispoteam-modern, les verdicts K3-t3 et H2-bis T7.
+
+## 2026-11-06 18:42 · dispoteam-modern : passation recopiée
+- Sa session ne peut pas pousser sur coord/uebergabe (garde-fou). J'ai recopié sa note docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/DISPOTEAM-MODERN-UEBERGABE.md, version de sa tête ba5ed8abe (18:30), vers lots/dispoteam-modern.md : coord/uebergabe 02743393e.
+- Elle couvre M1–M4 (af202151a … 61f605bdd), les mineurs 858002532 et le groupe (Empfehlung et Verweis admis ; Aufgabe, Frage et Erinnerung refusés par le serveur ; WIP).
+- Migrations, dans l'ordre de pose : 140000 → 140100 → 150050 → 150100. AUCUNE n'est posée. 140000 passe AVANT le client.
+- Il reste le RENDU final unique, puis la relecture complète 2cf3a1ca2 → tête.
+- Si sa note bouge encore : recopier la dernière version de ce fichier depuis origin/coord/dispoteam-modern.
+- Toutes les passations sont maintenant sur coord/uebergabe. Encore en vol : K3 t21 (condition c), les relectures K3-t3 et H2-bis T7, les mutants d'okt et le tour 8 de mae.
