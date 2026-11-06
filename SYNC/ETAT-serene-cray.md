@@ -1,5 +1,7 @@
 # ÉTAT serene-cray (K2) — 2026-11-06 07:15 Berlin
 
+- **REPRISE 06:07 UTC (nouvelle serene, session_01UVC4StnbSuGa6tkEU2dNzF)** : e09 pour B lancé (workflow, sur 58a20d623). d5#2 : W et W97 recréés, 60 variantes reconstituées (lr/mx/nx), lancer-t2.sh tourne. LACUNE : les 264 variantes du tour 1 (ev, ev2, ev3, fr, leg, mut, t2, trans) et leurs générateurs (rel-9d79-evasions, garde-d5/outils, contre-d5) n'ont pas été sauvés ; les campagnes se rejouent sur les 31 présentes (liste-*.complete.txt gardées, partiels de serene gardés en *.partiel-serene.tsv). Hotfix : pas moi (coordinateur).
+
 ## ARRÊT 07:15 Berlin (06:15 UTC)
 Il reste 5 % de quota. serene a arrêté ses trois workflows (hotfix, e09, d5#2) et sauvé chaque worktree. **L'état exact et l'ordre de reprise sont en tête de SYNC/REPRISE-serene-cray.md.** Le bandeau de 07:00 ci-dessous reste juste, sauf ceci : plus rien ne tourne chez serene.
 
