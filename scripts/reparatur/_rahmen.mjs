@@ -33,7 +33,10 @@ export const refus = (text, code = 2) => { throw new Ende(code, text); };
 /** Une requête de LECTURE : un seul énoncé, select/with, aucun mot qui écrit
  *  hors des chaînes. Une porte qui écrit est refusée avant d'être envoyée. */
 export function nurLesend(q) {
-  const ohne = String(q).replace(/'(?:[^']|'')*'/g, "''").trim();
+  //  La seule fonction de réglage admise : les claims d'un profil, pour lire
+  //  par une porte de l'app (dokument_lesen…) avec ses droits.
+  const ohne = String(q).replace(/set_config\('request\.jwt\.claims', '(?:[^']|'')*', true\)/g, "1")
+    .replace(/'(?:[^']|'')*'/g, "''").trim();
   if (!/^(select|with)\b/i.test(ohne)) return false;
   if (/;\s*\S/.test(ohne)) return false;
   return !/\b(insert|update|delete|merge|truncate|drop|alter|create|grant|revoke|copy|call|do)\b/i.test(ohne)
