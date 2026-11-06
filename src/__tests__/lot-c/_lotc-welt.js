@@ -139,6 +139,15 @@ export function welt(saat = 31103) {
 
   // --- state:tankbelegzuordnung (Beleg → Kasten) --------------------------------
   W["state:tankbelegzuordnung"] = Object.fromEntries(Array.from({ length: 30 }, (_, k) => [`fb${k}`, { kasten: `K${k}`, wer: name((k % 4) + 1) }]));
+  // --- LAUF 4 ln-l123 L-2 : Kanal SAKRA, LN-Klärung, LN-Anfragen (Parts des MA) ----
+  W["state:sakrakanal"] = { messages: Array.from({ length: 60 }, (_, k) => ({ id: `sk${k}`, ts: `2026-11-0${1 + (k % 5)}T08:${String(k % 60).padStart(2, "0")}:00Z`,
+    vonName: k % 5 === 0 ? name(1) : "LN-Management", vonId: k % 5 === 0 ? mid(1) : "", vonRolle: k % 5 === 0 ? "sakra" : "lnb",
+    text: k % 4 === 1 ? GEHEIM_M2 : `Kanal ${k}`, gelesenVon: [],
+    ...(k % 4 === 1 ? { an: { id: mid(2), name: name(2) } } : k % 4 === 2 ? { anListe: [{ id: mid(1), name: name(1) }] } : {}) })) };
+  W["state:lnklaerung"] = wochen.slice(0, 4).flatMap((tag, w) => Array.from({ length: 8 }, (_, bi) => ({ id: `kl${w}-${bi}`,
+    ref: { weekTag: tag, bi, tag: bi % 5 }, status: "offen", frage: bi === 7 ? GEHEIM_M2 : `Frage ${bi}`, von: "LN-Management" })));
+  W["state:lnanfragen"] = Array.from({ length: 24 }, (_, k) => ({ id: `la${k}`, key: `K${k}|box`, status: "offen",
+    titel: k % 3 === 1 ? GEHEIM_M2 : `Anfrage ${k}`, empfaenger: [{ id: mid((k % 3) + 1), name: name((k % 3) + 1) }] }));
 
   // --- state:fuhrpark ------------------------------------------------------------
   W["state:fuhrpark"] = {

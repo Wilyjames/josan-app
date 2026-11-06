@@ -124,7 +124,7 @@ begin
   if cardinality(v_tags) = 0 then return '[]'::jsonb; end if;
   return coalesce((
     with s as materialized (select distinct z.tag, z.bi, z.d
-                              from public.app_state_ma_schichten_sicht(p_praefix, v_tags, p_id, p_name) z where z.eigen)
+                              from public.app_state_ma_wochen_zellen(p_praefix, v_tags, p_id, p_name) z where z.eigen)
     select jsonb_agg(k.e order by k.n)
       from jsonb_array_elements(p_wert) with ordinality k(e, n)
      where jsonb_typeof(k.e) = 'object' and jsonb_typeof(k.e -> 'ref') = 'object'
@@ -139,10 +139,15 @@ revoke all on function public.app_state_ma_lnklaerung_sicht(text, jsonb, text, t
 -- ② LE VERTEILER : trois arts greffés sur la version en place -------------------
 do $do$
 declare
-  v_def text := pg_get_functiondef('public.app_state_ma_projektion(text, text, jsonb)'::regprocedure);
+  v_def text;
   v_alt text := E'    else null end;\n';
   v_neu text;
 begin
+  if to_regprocedure('public.app_state_ma_projektion(text, text, jsonb)') is null then
+    raise notice 'ln-l2 ② : app_state_ma_projektion absente dans ce monde — rien à greffer';
+    return;
+  end if;
+  v_def := pg_get_functiondef('public.app_state_ma_projektion(text, text, jsonb)'::regprocedure);
   if position('app_state_ma_sakrakanal_sicht' in v_def) > 0 then return; end if;   -- rejeu
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
     raise exception 'ln-l2 : app_state_ma_projektion — le motif « else null end » n''est pas unique' using errcode = 'P0001';
@@ -153,12 +158,19 @@ begin
     || E'    when ''lnanfragen''  then public.app_state_ma_lnanfragen_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)\n'
     || v_alt;
   execute replace(v_def, v_alt, v_neu);
+  execute 'revoke all on function public.app_state_ma_projektion(text, text, jsonb) from public, anon, authenticated';
 end
 $do$;
-revoke all on function public.app_state_ma_projektion(text, text, jsonb) from public, anon, authenticated;
 
 -- ③ LA PART (Dispo : la ligne ; MA : ce qui le regarde) -----------------------
-insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values
+-- (③ et ④ : seulement dans un monde qui porte W4 et S1 — un banc qui les omet garde le sien.)
+do $do$
+begin
+  if to_regclass('public.app_state_eigen_spec') is null then
+    raise notice 'ln-l2 ③ : app_state_eigen_spec absente — pas de part';
+    return;
+  end if;
+  insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values
   ('state:sakrakanal', '{"ma": {"projektor": "sakrakanal"}}',
    'LAUF 4 ln-l123 L-2 (20261107192600) : le MA lit les messages du canal entier, les siens et ceux qui le nomment ; ecrit sur sa part (app_state_eigen_schreiben, trg_15 juge).'),
   ('state:lnklaerung', '{"ma": {"projektor": "lnklaerung"}}',
@@ -166,28 +178,43 @@ insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values
   ('state:lnanfragen', '{"ma": {"projektor": "lnanfragen"}}',
    'LAUF 4 ln-l123 L-2 (20261107192600) : le MA lit les Anfragen dont il est destinataire (fuerMitarbeiter).')
 on conflict (grundschluessel) do update set spec = excluded.spec, notiz = excluded.notiz;
+end
+$do$;
 
 -- ④ LA LIGNE ENTIÈRE N'EST PLUS SERVIE AU MA -----------------------------------
-insert into public.app_state_ma_leseliste (muster, regel, notiz) values
+do $do$
+begin
+  if to_regclass('public.app_state_ma_leseliste') is null then
+    raise notice 'ln-l2 ④ : app_state_ma_leseliste absente (monde sans S1) — inchangé';
+    return;
+  end if;
+  insert into public.app_state_ma_leseliste (muster, regel, notiz) values
   ('state:lnanfragen',  'zu', 'LN-Anfragen : la part (app_state_ma_lnanfragen_sicht), pas la ligne. LAUF 4 ln-l123 L-2.'),
   ('state:lnklaerung',  'zu', 'LN-Klärung : la part (app_state_ma_lnklaerung_sicht), pas la ligne. LAUF 4 ln-l123 L-2.'),
   ('state:sakrakanal',  'zu', 'Kanal SAKRA : la part (app_state_ma_sakrakanal_sicht), pas la ligne. LAUF 4 ln-l123 L-2.')
 on conflict (muster) do update set regel = excluded.regel, notiz = excluded.notiz;
+end
+$do$;
 
 -- ⑤ LE SIGNAL DU CANAL (sans contenu) reste au MA qui lit sa part ----------------
 do $do$
 declare
-  v_def text := pg_get_functiondef('public.realtime_thema_lesbar(text)'::regprocedure);
+  v_def text;
   v_alt text := $a$when p_topic = 'sakra_kanal' then public.app_state_lesbar('state:sakrakanal')$a$;
   v_neu text := $a$when p_topic = 'sakra_kanal' then public.app_state_lesbar('state:sakrakanal') or (public.app_state_ma_sitzung() and public.app_state_hat_eigen('state:sakrakanal'))$a$;
 begin
+  if to_regprocedure('public.realtime_thema_lesbar(text)') is null or to_regprocedure('public.app_state_hat_eigen(text)') is null then
+    raise notice 'ln-l2 ⑤ : realtime_thema_lesbar ou app_state_hat_eigen absente — inchangée';
+    return;
+  end if;
+  v_def := pg_get_functiondef('public.realtime_thema_lesbar(text)'::regprocedure);
   if position('app_state_hat_eigen(''state:sakrakanal'')' in v_def) > 0 then return; end if;   -- rejeu
   if position(v_alt in v_def) = 0 then
     raise notice 'ln-l2 ⑤ : realtime_thema_lesbar sans le motif sakra_kanal attendu — inchangée';
     return;
   end if;
   execute replace(v_def, v_alt, v_neu);
+  execute 'revoke all on function public.realtime_thema_lesbar(text) from public, anon';
+  execute 'grant execute on function public.realtime_thema_lesbar(text) to authenticated';
 end
 $do$;
-revoke all on function public.realtime_thema_lesbar(text) from public, anon;
-grant execute on function public.realtime_thema_lesbar(text) to authenticated;
