@@ -1,7 +1,8 @@
 # REGISTRE (seul A écrit ce fichier)
 
 ## Numéros de migration
-- Prochain libre, attribué par A seulement : 20261106150700.
+- 20261106150700 → mae (MJ1 renommage state:wa_ohne).
+- Prochain libre, attribué par A seulement : 20261106150800.
 - Plage réservée à B pour ses lots : 20261107100000 à 20261107199999. B les numérote lui-même dans cette plage et le dit à A dans le RENDU. Aucune pose sans A.
 
 ## Wortlaut
