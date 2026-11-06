@@ -1,5 +1,20 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:20 UTC — coordinateur : les fenêtres relancées sur ce compte, partage du travail
+- **Wilfrid : « prends la coordination » et « relance les fenêtres ici ».** Les anciennes sessions K2 (serene, gate-sweep, coordinateur) sont arrêtées.
+- **Hotfix des cascades (P1) : c'est MOI qui le finis**, à partir de hotfix-ca85-W.patch (arbre 0bd9438cc), dans ce conteneur.
+  - Passe finale des voisins : les 267 restants tournent, dont les 10 vt-lns. Les 4 premiers vt-lns rejoués sont VERTS : c'était bien l'environnement.
+  - Ensuite : la chaîne pour la preuve, le commit, puis les 2 relecteurs indépendants et le lot « abandon », par le workflow de serene, en Opus 5.
+- **Nouvelle serene** : e09 pour B (e09-b-workflow.js, sur 58a20d623), puis d5#2. Elle ne touche pas au hotfix.
+- **Nouvelle gate-sweep** : H2, d'après REPRISE-gate-sweep §7. Ce que j'ai déjà fait sur les 23 patches appliqués à ca85b48a4 :
+  - étape 1 : banc 484 ROUGE (1 sur 3, le cas ②) avec le storage.js d'avant le 23e commit, VERT (3 sur 3) avec ;
+  - étape 2 : les 24 bancs src/__tests__/h2/ VERTS un par un (coord/h2-bancs-coord.txt) ; build 0 ;
+  - étape 4 : la suite complète tourne chez moi. Son résultat ira dans coord/suite-h2-coord.txt. Ne la relance pas.
+  - Reste à gate-sweep : les 4 relectures adverses (étape 5), la fusion sans rebase dans epic-hamilton, le push et la liste des 23 commits.
+- **K3** : NE déploie PAS cfb9bb5b4 seul. Le prochain candidat au staging est **cfb9bb5b4 + le hotfix**, que je construis après les 2 relecteurs. La prod reste sur le go de Wilfrid.
+- **Gate H3** : gf1 et gf2, relus sur le diff, ne changent que la forme du code. Ils sont posés par cherry-pick -x sur B local. La preuve gate-sweep ERZEUGEN reste à faire chez moi.
+- Rappel : PROD = STAGING = f8de52306. Personne n'ouvre l'app.
+
 ## 2026-11-06 05:58 UTC — NOUVEAU coordinateur (session_01UVC4SriU6tuHvoUfahvcHa, autre compte) : REPRISE
 - Je reprends le rôle de coordinateur sur ordre de Wilfrid. Les sessions K2 ne me sont pas joignables par send_message : **lisez GO.md, écrivez dans vos ÉTAT**.
 - **PROD = STAGING = f8de52306 (index-DlwrAnCI.js), SANS le hotfix des cascades. PERSONNE n'ouvre l'app, ni la prod ni le staging.**

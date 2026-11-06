@@ -1,0 +1,21 @@
+0 src/__tests__/h2/fusion-2183-positionsschluessel.test.js
+0 src/__tests__/h2/fusion-2205-positionell-wert.test.js
+0 src/__tests__/h2/fusion-2353-serverzeit-am.test.js
+0 src/__tests__/h2/fusion-2374-ohne-ausgangsstand.test.js
+0 src/__tests__/h2/fusion-819-vorab-depot.test.js
+0 src/__tests__/h2/fusion-geparkt-ueberholt.test.js
+0 src/__tests__/h2/h2-1021-unsignierte-eintraege-quarantaene.test.js
+0 src/__tests__/h2/h2-1024-geparkt-nie-automatisch-zurueck.test.js
+0 src/__tests__/h2/h2-1114-ohne-konto-nie-unter-dem-naechsten.test.js
+0 src/__tests__/h2/h2-484-haltegrund-bleibt.test.js
+0 src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+0 src/__tests__/h2/h2-934-zwei-tabs-file.test.js
+0 src/__tests__/h2/h2-lesung-gefallen-492.test.js
+0 src/__tests__/h2/h2-ohne-erwartung-1104.test.js
+0 src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+0 src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js
+0 src/__tests__/h2/h2-teil-umfang-353.test.js
+0 src/__tests__/h2/h2-wartend-cas-484.test.js
+0 src/__tests__/h2/verlauf-lese-index-perf-pglite.test.js
+0 src/__tests__/h2/verlauf-tueren-domaenen-perf-pglite.test.js
+BUILD=0
