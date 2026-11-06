@@ -169,9 +169,12 @@ describe("⑦ branchements", () => {
   const QR = lies("src/modules/notifications/components/PushAufsHandy.jsx");
   it("PushEinladung : rythme, plafond (« einladung »), remise à zéro si abonné, « Später » compté", () => {
     expect(PE).toMatch(/from "\.\.\/einladungRhythmus\.js"/);
-    expect(PE).toMatch(/tagBelegen\("einladung"\)/);
+    expect(PE).toMatch(/const wer = "einladung";/);
+    expect(PE).toMatch(/tagBelegen\(wer\)/);
+    expect(PE).toMatch(/const frei = tagFrei\(wer\);/);
     expect(PE).toMatch(/if \(status === "aktiv"\) zuruecksetzen\(\);/);
-    expect(PE.match(/spaeterMerken\(\); setWeg\(true\);/g)).toHaveLength(2);
+    expect(PE).toMatch(/const spaeterGeste = \(\) => \{ spaeterMerken\(\); setWeg\(true\); \};/);
+    expect(PE.match(/onClick=\{spaeterGeste\}/g)).toHaveLength(2);
     expect(PE).not.toMatch(/EINLADUNG_RUHE_TAGE \* 864e5/);
   });
   it("PushAufsHandy : prend le jour (« qr ») et le respecte", () => {

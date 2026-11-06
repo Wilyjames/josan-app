@@ -83,15 +83,17 @@ export default function PushEinladung({ toast = null }) {
   useEffect(() => { if (status === "aktiv") zuruecksetzen(); }, [status]);
 
   const bereit = mobil || abdeckung !== undefined;
-  const frei = tagFrei("einladung");
+  const wer = "einladung";   // l'endroit qui prend le jour (plafond) ; la fenêtre Team (dispoteam) dira "team" à l'union
+  const frei = tagFrei(wer);
   const qr = qrHatVorrang(mobil, abdeckung);
   const ios = bereit && frei && !qr && installHinweisZeigen(status, weg, iosOhneInstallation());
   const art = bereit ? einladungArt({ status, ruht: weg, verweigertRuht: vRuht, frei, qrHatVorrang: qr }) : null;
   const sichtbar = ios || !!art;
   //  D5 : le jour se note dès que l'invite (activer, ou iPhone : installer) se montre ; et elle prend le jour (plafond).
   useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);
-  useEffect(() => { if (sichtbar) tagBelegen("einladung"); }, [sichtbar]);
+  useEffect(() => { if (sichtbar) tagBelegen(wer); }, [sichtbar, wer]);
   useEffect(() => { if (art === "verweigert") verweigertMerken(); }, [art]);
+  const spaeterGeste = () => { spaeterMerken(); setWeg(true); };
 
   if (ios) return (
     <aside className="push-einladung" data-anker="start.push-installieren" aria-label={tt("Benachrichtigungen")}>
@@ -102,14 +104,13 @@ export default function PushEinladung({ toast = null }) {
       </div>
       <div className="push-einladung-knoepfe">
         <a className="push-einladung-ja" href="/download/" data-anker="start.push-installieren.ja">{tt("So geht’s")}</a>
-        <button type="button" className="push-einladung-spaeter" onClick={() => { spaeterMerken(); setWeg(true); }}>{tt("Später")}</button>
+        <button type="button" className="push-einladung-spaeter" onClick={spaeterGeste}>{tt("Später")}</button>
       </div>
     </aside>
   );
   if (art === "verweigert") return <VerweigertZeile onOk={() => setVRuht(true)} />;
   if (art !== "einladung") return null;
 
-  const spaeter = () => { spaeterMerken(); setWeg(true); };
   const aktivieren = async () => {
     setBusy(true);
     try {
@@ -136,7 +137,7 @@ export default function PushEinladung({ toast = null }) {
       <div className="push-einladung-knoepfe">
         <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker="start.push-einladung.ja">
           {busy ? "…" : tt("Benachrichtigungen aktivieren")}</button>
-        <button type="button" className="push-einladung-spaeter" onClick={spaeter} disabled={busy}>{tt("Später")}</button>
+        <button type="button" className="push-einladung-spaeter" onClick={spaeterGeste} disabled={busy}>{tt("Später")}</button>
       </div>
     </aside>
   );
