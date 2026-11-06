@@ -194,6 +194,6 @@ describe("renvoi (d) · la couleur ambre de l'inventaire est retiree, fait a l'a
 
   it("la branche morte n'est plus dans l'ecran, et le rouge reste", () => {
     expect(APP).not.toContain("a.verfuegbar<0?C.amber:undefined");
-    expect(APP).toContain('<td className="r mono b" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>');
+    expect(APP).toContain('<td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>');
   });
 });
