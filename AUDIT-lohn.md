@@ -1,6 +1,6 @@
 # AUDIT-lohn — LAUF 4, cible prod a1f95e4a4 (train 22)
 
-État : EN COURS (5 volets : Büro/absences, calcul, exports/clôture/retenues, droits rendus ; AZK-Soll/Konditionen datées/statuts rendus — 7 volets rendus (+ volet « reste »)). Bancs PGlite : jouent toutes les migrations (≈ 1-2 min).. Bancs calcul : lancer avec `TZ=Europe/Berlin`.
+État : LECTURE TERMINÉE (7 volets) sur a1f95e4a4. Bilan : 12 Bloquants (5 paie : L-B1..B5 ; 7 droits : L-D1..D5, D8, D9) · 12 Majeurs · 12 Mineurs. Prochaine étape : rejeu des RENDU de B puis du train 23. Bancs calcul : `TZ=Europe/Berlin`.
 Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `npx vitest run <fichier>`.
 
 | id | gravité | fichier:ligne | scénario | banc |
