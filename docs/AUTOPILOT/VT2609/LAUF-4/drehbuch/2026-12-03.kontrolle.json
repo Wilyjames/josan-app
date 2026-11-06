@@ -1407,9 +1407,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:809)",
    "tor": "zeitbefundRepository.abrechnungSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:780",
+   "torOrt": "src/modules/zeitbefund/repository.js:809",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -1486,9 +1486,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:809)",
    "tor": "zeitbefundRepository.abrechnungSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:780",
+   "torOrt": "src/modules/zeitbefund/repository.js:809",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -1576,7 +1576,7 @@
      "porte": "zeitbefundRepository.abrechnungSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1341",
+     "zeile": "src/modules/zeitbefund/repository.js:1370",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1584,7 +1584,7 @@
      "porte": "zeitbefundRepository.abrechnungSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:838",
+     "zeile": "src/modules/zeitbefund/repository.js:867",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1604,7 +1604,7 @@
      "porte": "zeitbefundRepository.abrechnungSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:869",
+     "zeile": "src/modules/zeitbefund/repository.js:898",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_abgerechnet",
@@ -1614,7 +1614,7 @@
      "porte": "zeitbefundRepository.abrechnungSetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:886",
+     "zeile": "src/modules/zeitbefund/repository.js:915",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1659,9 +1659,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:809)",
    "tor": "zeitbefundRepository.abrechnungSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:780",
+   "torOrt": "src/modules/zeitbefund/repository.js:809",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -1713,7 +1713,7 @@
      "porte": "zeitbefundRepository.abrechnungSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1341",
+     "zeile": "src/modules/zeitbefund/repository.js:1370",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -1760,9 +1760,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:809)",
    "tor": "zeitbefundRepository.abrechnungSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:780",
+   "torOrt": "src/modules/zeitbefund/repository.js:809",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -7830,9 +7830,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1660)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1687)",
    "tor": "fuhrparkRepository.ereignisSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1660",
+   "torOrt": "src/modules/fuhrpark/repository.js:1687",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w2",
     "fahrzeugId": "vt2609-fz-02",
@@ -7900,9 +7900,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1662)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1689)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1662",
+   "torOrt": "src/modules/fuhrpark/repository.js:1689",
    "eingabe": {
     "id": "vt2609-kk-lauf4-2",
     "art": "kfz_steuer",
@@ -7970,9 +7970,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1677)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1704)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1677",
+   "torOrt": "src/modules/fuhrpark/repository.js:1704",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -8001,7 +8001,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1431",
+     "zeile": "src/modules/fuhrpark/repository.js:1458",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
@@ -8040,9 +8040,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1678)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1705)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1678",
+   "torOrt": "src/modules/fuhrpark/repository.js:1705",
    "eingabe": {
     "id": "<id d'une panne datée de novembre 2026>",
     "panneStatus": "geschaetzt",
@@ -8069,7 +8069,7 @@
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1489",
+     "zeile": "src/modules/fuhrpark/repository.js:1516",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
@@ -8109,9 +8109,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1664)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1691)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1664",
+   "torOrt": "src/modules/fuhrpark/repository.js:1691",
    "eingabe": {
     "id": "vt2609-vs-lauf4-2",
     "fahrzeugId": "vt2609-fz-05",
@@ -8144,7 +8144,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:812",
+     "zeile": "src/modules/fuhrpark/repository.js:822",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
@@ -9034,9 +9034,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptieren (src/modules/ln/managementRepository.js:324)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptieren (src/modules/ln/managementRepository.js:328)",
    "tor": "lnManagementRepository.akzeptieren",
-   "torOrt": "src/modules/ln/managementRepository.js:324",
+   "torOrt": "src/modules/ln/managementRepository.js:328",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "rec": {
@@ -9108,9 +9108,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:913)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:919)",
    "tor": "lnManagementRepository.alsErhalten",
-   "torOrt": "src/modules/ln/managementRepository.js:913",
+   "torOrt": "src/modules/ln/managementRepository.js:919",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "rec": {
@@ -9181,9 +9181,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxAkzeptieren (src/modules/ln/managementRepository.js:662)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxAkzeptieren (src/modules/ln/managementRepository.js:668)",
    "tor": "lnManagementRepository.boxAkzeptieren",
-   "torOrt": "src/modules/ln/managementRepository.js:662",
+   "torOrt": "src/modules/ln/managementRepository.js:668",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -9261,9 +9261,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:688)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:694)",
    "tor": "lnManagementRepository.boxManuellZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:688",
+   "torOrt": "src/modules/ln/managementRepository.js:694",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -9343,9 +9343,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:796)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:802)",
    "tor": "lnManagementRepository.boxNeuZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:796",
+   "torOrt": "src/modules/ln/managementRepository.js:802",
    "eingabe": {
     "vonBoxKey": "23.11-29.11.26|5|box",
     "zielBoxKey": "23.11-29.11.26|6|box",
@@ -9428,9 +9428,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:842)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:848)",
    "tor": "lnManagementRepository.lnHochladen",
-   "torOrt": "src/modules/ln/managementRepository.js:842",
+   "torOrt": "src/modules/ln/managementRepository.js:848",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "fileId": "<fileId du document depose>",
@@ -9507,9 +9507,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.neuZuordnen (src/modules/ln/managementRepository.js:630)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.neuZuordnen (src/modules/ln/managementRepository.js:636)",
    "tor": "lnManagementRepository.neuZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:630",
+   "torOrt": "src/modules/ln/managementRepository.js:636",
    "eingabe": {
     "vonKey": "23.11-29.11.26|3|4",
     "zielKey": "23.11-29.11.26|3|5",
@@ -9583,9 +9583,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:716)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:722)",
    "tor": "lnManagementRepository.zeitraumAlleZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:716",
+   "torOrt": "src/modules/ln/managementRepository.js:722",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "von": "2026-11-23",
@@ -11902,9 +11902,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2041)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2099)",
    "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
-   "torOrt": "src/modules/unterkunft/repository.js:2041",
+   "torOrt": "src/modules/unterkunft/repository.js:2099",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -11945,7 +11945,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2047",
+     "zeile": "src/modules/unterkunft/repository.js:2105",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -11984,9 +11984,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2017)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2075)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2017",
+   "torOrt": "src/modules/unterkunft/repository.js:2075",
    "eingabe": {
     "id": "<id d'une Entscheidung wahl unterkunft dont le von tombe en novembre, posée par entscheidungFesthalten>",
     "schritt": "beendet",
@@ -12014,7 +12014,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2025",
+     "zeile": "src/modules/unterkunft/repository.js:2083",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12271,9 +12271,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.freigeben (src/modules/unterkunft/repository.js:666)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.freigeben (src/modules/unterkunft/repository.js:672)",
    "tor": "unterkunftRepository.freigeben",
-   "torOrt": "src/modules/unterkunft/repository.js:666",
+   "torOrt": "src/modules/unterkunft/repository.js:672",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 dans vt2609-uk-02>",
@@ -12301,7 +12301,7 @@
      "porte": "unterkunftRepository.freigeben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:692",
+     "zeile": "src/modules/unterkunft/repository.js:698",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -12339,9 +12339,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:527)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:529)",
    "tor": "unterkunftRepository.tagSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:527",
+   "torOrt": "src/modules/unterkunft/repository.js:529",
    "eingabe": {
     "maId": null,
     "name": "Tobias Reim",
@@ -12370,7 +12370,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:530",
+     "zeile": "src/modules/unterkunft/repository.js:532",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12402,9 +12402,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:592)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:598)",
    "tor": "unterkunftRepository.zahlungErfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:592",
+   "torOrt": "src/modules/unterkunft/repository.js:598",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlung": {
@@ -12436,7 +12436,7 @@
      "porte": "unterkunftRepository.zahlungErfassen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:602",
+     "zeile": "src/modules/unterkunft/repository.js:608",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12476,9 +12476,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1451)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1463)",
    "tor": "unterkunftVertragRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1451",
+   "torOrt": "src/modules/unterkunft/repository.js:1463",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
@@ -12500,7 +12500,7 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1457",
+     "zeile": "src/modules/unterkunft/repository.js:1470",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12535,9 +12535,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1410)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1422)",
    "tor": "unterkunftVertragRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1410",
+   "torOrt": "src/modules/unterkunft/repository.js:1422",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -12573,7 +12573,7 @@
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1435",
+     "zeile": "src/modules/unterkunft/repository.js:1447",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12611,9 +12611,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1517)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1531)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1517",
+   "torOrt": "src/modules/unterkunft/repository.js:1531",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
@@ -12641,7 +12641,7 @@
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1555",
+     "zeile": "src/modules/unterkunft/repository.js:1569",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12682,9 +12682,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1674)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1717)",
    "tor": "unterkunftZahlungRepository.erfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:1674",
+   "torOrt": "src/modules/unterkunft/repository.js:1717",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
@@ -12715,7 +12715,7 @@
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1682",
+     "zeile": "src/modules/unterkunft/repository.js:1725",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12747,7 +12747,7 @@
    ]
   },
   {
-   "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planen#kontrolle",
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planAbgleichen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T20:39",
    "akteur": {
@@ -12755,9 +12755,81 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1618)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planAbgleichen (src/modules/unterkunft/repository.js:1660)",
+   "tor": "unterkunftZahlungRepository.planAbgleichen",
+   "torOrt": "src/modules/unterkunft/repository.js:1660",
+   "eingabe": {
+    "v": {
+     "id": "<id d'un contrat de vt2609-uk-04 commençant le 2026-11-01, posé par unterkunftVertragRepository.anlegen>",
+     "von": "2026-11-01",
+     "bis": "2026-11-30",
+     "betrag": 800,
+     "nebenkosten": 0
+    },
+    "akteur": "Rita Falk"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+    "quelle": "src/modules/unterkunft/repository.js:70"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
+     "ort": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftZahlungRepository.planAbgleichen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1670",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "refus",
+     "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+     "quelle": "src/modules/unterkunft/repository.js:70"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftZahlungRepository.planAbgleichen|CLOSED MONTH",
+    "tor:unterkunftZahlungRepository.planAbgleichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk écrit unterkunftZahlungRepository.planAbgleichen daté de novembre après la clôture : refus",
+   "rezept": {
+    "schirm": "unterkunft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planAbgleichen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen »"
+   },
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-uk-vertraege"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planen#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T20:40",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1633)",
    "tor": "unterkunftZahlungRepository.planen",
-   "torOrt": "src/modules/unterkunft/repository.js:1618",
+   "torOrt": "src/modules/unterkunft/repository.js:1633",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-04",
@@ -12789,7 +12861,7 @@
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1628",
+     "zeile": "src/modules/unterkunft/repository.js:1643",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12818,15 +12890,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planErzeugen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:40",
+   "uhr": "2026-12-03T20:41",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1643)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1685)",
    "tor": "unterkunftZahlungRepository.planErzeugen",
-   "torOrt": "src/modules/unterkunft/repository.js:1643",
+   "torOrt": "src/modules/unterkunft/repository.js:1685",
    "eingabe": {
     "vertragId": "<id d'un contrat de vt2609-uk-04 commençant le 2026-11-01, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
@@ -12853,7 +12925,7 @@
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1628",
+     "zeile": "src/modules/unterkunft/repository.js:1643",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12885,15 +12957,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:41",
+   "uhr": "2026-12-03T20:42",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1248)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1260)",
    "tor": "unterkunftZuordnungRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1248",
+   "torOrt": "src/modules/unterkunft/repository.js:1260",
    "eingabe": {
     "id": "<id de la Zuordnung B02 de vt2609-uk-01>",
     "patch": {
@@ -12922,7 +12994,7 @@
      "porte": "unterkunftZuordnungRepository.aendern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1258",
+     "zeile": "src/modules/unterkunft/repository.js:1270",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -12948,15 +13020,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:42",
+   "uhr": "2026-12-03T20:43",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1194)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1206)",
    "tor": "unterkunftZuordnungRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1194",
+   "torOrt": "src/modules/unterkunft/repository.js:1206",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-02",
@@ -12989,7 +13061,7 @@
      "porte": "unterkunftZuordnungRepository.anlegen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1233",
+     "zeile": "src/modules/unterkunft/repository.js:1245",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -13021,15 +13093,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:43",
+   "uhr": "2026-12-03T20:44",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1272)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1284)",
    "tor": "unterkunftZuordnungRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1272",
+   "torOrt": "src/modules/unterkunft/repository.js:1284",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
     "bis": "2026-11-29",
@@ -13057,7 +13129,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1287",
+     "zeile": "src/modules/unterkunft/repository.js:1299",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -13089,7 +13161,7 @@
   {
    "id": "2026-12-03|verwaltung|ohne-m3|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:44",
+   "uhr": "2026-12-03T20:45",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13136,7 +13208,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:45",
+   "uhr": "2026-12-03T20:46",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -13205,7 +13277,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:46",
+   "uhr": "2026-12-03T20:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13279,7 +13351,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungLiefern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:47",
+   "uhr": "2026-12-03T20:48",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13344,7 +13416,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:48",
+   "uhr": "2026-12-03T20:49",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13415,7 +13487,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:49",
+   "uhr": "2026-12-03T20:50",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13486,7 +13558,7 @@
   {
    "id": "2026-12-03|verwaltung|ohne-m3|verwaltungRepository.standardTypenSicherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:50",
+   "uhr": "2026-12-03T20:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13533,15 +13605,15 @@
   {
    "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:51",
+   "uhr": "2026-12-03T20:52",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:809)",
    "tor": "zeitbefundRepository.abrechnungSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:780",
+   "torOrt": "src/modules/zeitbefund/repository.js:809",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -13617,15 +13689,15 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:52",
+   "uhr": "2026-12-03T20:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitEintragen (src/modules/zeitbefund/repository.js:521)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitEintragen (src/modules/zeitbefund/repository.js:550)",
    "tor": "zeitbefundRepository.abwesenheitEintragen",
-   "torOrt": "src/modules/zeitbefund/repository.js:521",
+   "torOrt": "src/modules/zeitbefund/repository.js:550",
    "eingabe": {
     "person": {
      "name": "Emre Kaya"
@@ -13689,7 +13761,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.istSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:53",
+   "uhr": "2026-12-03T20:54",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -13770,15 +13842,15 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.kastenNachPlan#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:54",
+   "uhr": "2026-12-03T20:55",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1115)",
    "tor": "zeitbefundRepository.kastenNachPlan",
-   "torOrt": "src/modules/zeitbefund/repository.js:1086",
+   "torOrt": "src/modules/zeitbefund/repository.js:1115",
    "eingabe": {
     "bestaetigt": true,
     "eintraege": [
@@ -13852,7 +13924,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|zeitbefundRepository.melden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:55",
+   "uhr": "2026-12-03T20:56",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -13932,7 +14004,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.qualifizieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:56",
+   "uhr": "2026-12-03T20:57",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14010,7 +14082,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:57",
+   "uhr": "2026-12-03T20:58",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -14080,7 +14152,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:58",
+   "uhr": "2026-12-03T20:59",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14147,7 +14219,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:59",
+   "uhr": "2026-12-03T21:00",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14239,7 +14311,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:00",
+   "uhr": "2026-12-03T21:01",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14306,7 +14378,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:01",
+   "uhr": "2026-12-03T21:02",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -14377,7 +14449,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.fahrerWechseln#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:02",
+   "uhr": "2026-12-03T21:03",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14441,7 +14513,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftenRepository.fahrerZurueck#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:03",
+   "uhr": "2026-12-03T21:04",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14508,7 +14580,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:04",
+   "uhr": "2026-12-03T21:05",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m15"
@@ -14579,7 +14651,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:05",
+   "uhr": "2026-12-03T21:06",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14629,7 +14701,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.aussteigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:06",
+   "uhr": "2026-12-03T21:07",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14700,7 +14772,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:07",
+   "uhr": "2026-12-03T21:08",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14767,7 +14839,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:08",
+   "uhr": "2026-12-03T21:09",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14838,15 +14910,15 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:09",
+   "uhr": "2026-12-03T21:10",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1661)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1688)",
    "tor": "fuhrparkRepository.ereignisLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1661",
+   "torOrt": "src/modules/fuhrpark/repository.js:1688",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w2",
     "grund": "LAUF 4, essai : Ereignis de novembre retiré après la clôture"
@@ -14904,15 +14976,15 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:10",
+   "uhr": "2026-12-03T21:11",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1663)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1690)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1663",
+   "torOrt": "src/modules/fuhrpark/repository.js:1690",
    "eingabe": {
     "id": "vt2609-kk-lauf4-2",
     "grund": "LAUF 4, essai : Position de novembre retirée après la clôture"
@@ -14938,7 +15010,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:783",
+     "zeile": "src/modules/fuhrpark/repository.js:793",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
@@ -14970,15 +15042,15 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:11",
+   "uhr": "2026-12-03T21:12",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1675)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1702)",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1675",
+   "torOrt": "src/modules/fuhrpark/repository.js:1702",
    "eingabe": {
     "id": "<id d'un PV signé en novembre, le plus récent de son véhicule>",
     "grund": "LAUF 4, essai : PV de novembre révoqué après la clôture",
@@ -15007,7 +15079,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1361",
+     "zeile": "src/modules/fuhrpark/repository.js:1388",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -15039,7 +15111,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:12",
+   "uhr": "2026-12-03T21:13",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15109,7 +15181,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:13",
+   "uhr": "2026-12-03T21:14",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15178,7 +15250,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:14",
+   "uhr": "2026-12-03T21:15",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15247,7 +15319,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.freigabeKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:15",
+   "uhr": "2026-12-03T21:16",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15317,7 +15389,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:16",
+   "uhr": "2026-12-03T21:17",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -15384,7 +15456,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:17",
+   "uhr": "2026-12-03T21:18",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -15453,7 +15525,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:18",
+   "uhr": "2026-12-03T21:19",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15522,7 +15594,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:19",
+   "uhr": "2026-12-03T21:20",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15591,7 +15663,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:20",
+   "uhr": "2026-12-03T21:21",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15658,7 +15730,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnDossierRepository.phaseZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:21",
+   "uhr": "2026-12-03T21:22",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15723,15 +15795,15 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:22",
+   "uhr": "2026-12-03T21:23",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.ablehnen (src/modules/ln/managementRepository.js:483)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.ablehnen (src/modules/ln/managementRepository.js:487)",
    "tor": "lnManagementRepository.ablehnen",
-   "torOrt": "src/modules/ln/managementRepository.js:483",
+   "torOrt": "src/modules/ln/managementRepository.js:487",
    "eingabe": {
     "key": "23.11-29.11.26|3|4",
     "rec": {
@@ -15801,15 +15873,15 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:23",
+   "uhr": "2026-12-03T21:24",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptanzZuruecknehmen (src/modules/ln/managementRepository.js:368)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptanzZuruecknehmen (src/modules/ln/managementRepository.js:372)",
    "tor": "lnManagementRepository.akzeptanzZuruecknehmen",
-   "torOrt": "src/modules/ln/managementRepository.js:368",
+   "torOrt": "src/modules/ln/managementRepository.js:372",
    "eingabe": {
     "key": "23.11-29.11.26|5|4",
     "rec": {
@@ -15882,15 +15954,15 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxZuordnungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:24",
+   "uhr": "2026-12-03T21:25",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxZuordnungAufheben (src/modules/ln/managementRepository.js:762)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxZuordnungAufheben (src/modules/ln/managementRepository.js:768)",
    "tor": "lnManagementRepository.boxZuordnungAufheben",
-   "torOrt": "src/modules/ln/managementRepository.js:762",
+   "torOrt": "src/modules/ln/managementRepository.js:768",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -15952,15 +16024,15 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:25",
+   "uhr": "2026-12-03T21:26",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.entkoppeln (src/modules/ln/managementRepository.js:441)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.entkoppeln (src/modules/ln/managementRepository.js:445)",
    "tor": "lnManagementRepository.entkoppeln",
-   "torOrt": "src/modules/ln/managementRepository.js:441",
+   "torOrt": "src/modules/ln/managementRepository.js:445",
    "eingabe": {
     "key": "23.11-29.11.26|4|4",
     "rec": {
@@ -16033,7 +16105,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:26",
+   "uhr": "2026-12-03T21:27",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -16101,7 +16173,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.aufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:27",
+   "uhr": "2026-12-03T21:28",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -16168,7 +16240,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:28",
+   "uhr": "2026-12-03T21:29",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16229,7 +16301,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|azkKorrekturRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:29",
+   "uhr": "2026-12-03T21:30",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16293,7 +16365,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.konditionEntfernen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:30",
+   "uhr": "2026-12-03T21:31",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16361,7 +16433,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:31",
+   "uhr": "2026-12-03T21:32",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16429,7 +16501,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:32",
+   "uhr": "2026-12-03T21:33",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16497,7 +16569,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.pruefungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:33",
+   "uhr": "2026-12-03T21:34",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16568,7 +16640,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.fallVerwerfen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:34",
+   "uhr": "2026-12-03T21:35",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16639,7 +16711,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:35",
+   "uhr": "2026-12-03T21:36",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16707,7 +16779,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabeZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:36",
+   "uhr": "2026-12-03T21:37",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16777,7 +16849,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:37",
+   "uhr": "2026-12-03T21:38",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16845,7 +16917,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|sonderfallRepository.aufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:38",
+   "uhr": "2026-12-03T21:39",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16910,7 +16982,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:39",
+   "uhr": "2026-12-03T21:40",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -16983,7 +17055,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:40",
+   "uhr": "2026-12-03T21:41",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17050,7 +17122,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.bewegungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:41",
+   "uhr": "2026-12-03T21:42",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17118,7 +17190,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.bewegungMengeKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:42",
+   "uhr": "2026-12-03T21:43",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17188,7 +17260,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:43",
+   "uhr": "2026-12-03T21:44",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17257,7 +17329,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:44",
+   "uhr": "2026-12-03T21:45",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17324,7 +17396,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.verbrauchZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:45",
+   "uhr": "2026-12-03T21:46",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17387,7 +17459,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:46",
+   "uhr": "2026-12-03T21:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17455,7 +17527,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|notationRepository.bewertungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:47",
+   "uhr": "2026-12-03T21:48",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17508,7 +17580,7 @@
   {
    "id": "2026-12-03|einsatzleiter|ohne-m3|notationRepository.puenktlichkeitStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:48",
+   "uhr": "2026-12-03T21:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17563,7 +17635,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:49",
+   "uhr": "2026-12-03T21:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17623,7 +17695,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:50",
+   "uhr": "2026-12-03T21:51",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17677,7 +17749,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:51",
+   "uhr": "2026-12-03T21:52",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17731,7 +17803,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:52",
+   "uhr": "2026-12-03T21:53",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17785,7 +17857,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:53",
+   "uhr": "2026-12-03T21:54",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17853,7 +17925,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:54",
+   "uhr": "2026-12-03T21:55",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17922,7 +17994,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:55",
+   "uhr": "2026-12-03T21:56",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17995,7 +18067,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:56",
+   "uhr": "2026-12-03T21:57",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -18071,15 +18143,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:57",
+   "uhr": "2026-12-03T21:58",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2156)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2214)",
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/unterkunft/repository.js:2156",
+   "torOrt": "src/modules/unterkunft/repository.js:2214",
    "eingabe": {
     "id": "<id d'une décision dont le von tombe en novembre, posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Rücknahme nach Abschluss",
@@ -18106,7 +18178,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2166",
+     "zeile": "src/modules/unterkunft/repository.js:2224",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -18141,15 +18213,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:58",
+   "uhr": "2026-12-03T21:59",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungWiederOeffnen (src/modules/unterkunft/repository.js:729)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungWiederOeffnen (src/modules/unterkunft/repository.js:735)",
    "tor": "unterkunftRepository.belegungWiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:729",
+   "torOrt": "src/modules/unterkunft/repository.js:735",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 close le 2026-11-28, rendue par unterkunftRepository.freigeben>",
@@ -18177,7 +18249,7 @@
      "porte": "unterkunftRepository.belegungWiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:736",
+     "zeile": "src/modules/unterkunft/repository.js:742",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -18212,7 +18284,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:59",
+   "uhr": "2026-12-03T22:00",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18280,15 +18352,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.zahlungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:00",
+   "uhr": "2026-12-03T22:01",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:644)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:650)",
    "tor": "unterkunftRepository.zahlungLoeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:644",
+   "torOrt": "src/modules/unterkunft/repository.js:650",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlungId": "<id d'une Zahlung du mois 2026-11>",
@@ -18316,7 +18388,7 @@
      "porte": "unterkunftRepository.zahlungLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:650",
+     "zeile": "src/modules/unterkunft/repository.js:656",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -18348,15 +18420,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:01",
+   "uhr": "2026-12-03T22:02",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1485)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1499)",
    "tor": "unterkunftVertragRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1485",
+   "torOrt": "src/modules/unterkunft/repository.js:1499",
    "eingabe": {
     "id": "<id d'un contrat Beendet, clos par unterkunftVertragRepository.beenden, dont le bis tombe en novembre>",
     "grund": "LAUF 4, essai : Wiedereröffnung nach Abschluss",
@@ -18383,7 +18455,7 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1491",
+     "zeile": "src/modules/unterkunft/repository.js:1505",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -18418,15 +18490,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:02",
+   "uhr": "2026-12-03T22:03",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1751)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1794)",
    "tor": "unterkunftZahlungRepository.korrigieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1751",
+   "torOrt": "src/modules/unterkunft/repository.js:1794",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
@@ -18456,7 +18528,7 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1768",
+     "zeile": "src/modules/unterkunft/repository.js:1811",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -18488,15 +18560,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:03",
+   "uhr": "2026-12-03T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1789)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1847)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1789",
+   "torOrt": "src/modules/unterkunft/repository.js:1847",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "akteur": "Rita Falk",
@@ -18523,7 +18595,7 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1794",
+     "zeile": "src/modules/unterkunft/repository.js:1852",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -18555,15 +18627,15 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:04",
+   "uhr": "2026-12-03T22:05",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1358)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1370)",
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1358",
+   "torOrt": "src/modules/unterkunft/repository.js:1370",
    "eingabe": {
     "id": "<id d'une Zuordnung close dont le bis tombe en novembre, rendue par unterkunftZuordnungRepository.beenden>",
     "grund": "LAUF 4, essai : Wiedereröffnung nach Abschluss",
@@ -18590,7 +18662,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1365",
+     "zeile": "src/modules/unterkunft/repository.js:1377",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -18625,7 +18697,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:05",
+   "uhr": "2026-12-03T22:06",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18694,7 +18766,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:06",
+   "uhr": "2026-12-03T22:07",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18761,7 +18833,7 @@
   {
    "id": "2026-12-03|master|ohne-m3|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:07",
+   "uhr": "2026-12-03T22:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -18814,7 +18886,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:08",
+   "uhr": "2026-12-03T22:09",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18881,7 +18953,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:09",
+   "uhr": "2026-12-03T22:10",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18949,7 +19021,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:10",
+   "uhr": "2026-12-03T22:11",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19016,7 +19088,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:11",
+   "uhr": "2026-12-03T22:12",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19084,7 +19156,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:12",
+   "uhr": "2026-12-03T22:13",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -19153,15 +19225,15 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:13",
+   "uhr": "2026-12-03T22:14",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1203)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1232)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1203",
+   "torOrt": "src/modules/zeitbefund/repository.js:1232",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Hakan Öz",
@@ -19221,15 +19293,15 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:14",
+   "uhr": "2026-12-03T22:15",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlanZuruecknehmen (src/modules/zeitbefund/repository.js:1243)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlanZuruecknehmen (src/modules/zeitbefund/repository.js:1272)",
    "tor": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1243",
+   "torOrt": "src/modules/zeitbefund/repository.js:1272",
    "eingabe": {
     "eintraege": [
      {
@@ -19301,15 +19373,15 @@
   {
    "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:15",
+   "uhr": "2026-12-03T22:16",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:647)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:676)",
    "tor": "zeitbefundRepository.korrigieren",
-   "torOrt": "src/modules/zeitbefund/repository.js:647",
+   "torOrt": "src/modules/zeitbefund/repository.js:676",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-27",
@@ -19378,15 +19450,15 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:16",
+   "uhr": "2026-12-03T22:17",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1164)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1193)",
    "tor": "zeitbefundRepository.qualifizierungZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1164",
+   "torOrt": "src/modules/zeitbefund/repository.js:1193",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-27",
@@ -19454,7 +19526,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:17",
+   "uhr": "2026-12-03T22:18",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -19521,7 +19593,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:18",
+   "uhr": "2026-12-03T22:19",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -19592,7 +19664,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:19",
+   "uhr": "2026-12-03T22:20",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -19661,7 +19733,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:20",
+   "uhr": "2026-12-03T22:21",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -19730,7 +19802,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.vorschlagWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:21",
+   "uhr": "2026-12-03T22:22",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19797,7 +19869,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:22",
+   "uhr": "2026-12-03T22:23",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19864,7 +19936,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:23",
+   "uhr": "2026-12-03T22:24",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19932,7 +20004,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:24",
+   "uhr": "2026-12-03T22:25",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -20001,7 +20073,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:25",
+   "uhr": "2026-12-03T22:26",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -20069,7 +20141,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:26",
+   "uhr": "2026-12-03T22:27",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20140,7 +20212,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:27",
+   "uhr": "2026-12-03T22:28",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20211,7 +20283,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:28",
+   "uhr": "2026-12-03T22:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20279,7 +20351,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:29",
+   "uhr": "2026-12-03T22:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20347,7 +20419,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:30",
+   "uhr": "2026-12-03T22:31",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20415,7 +20487,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.annahmeKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:31",
+   "uhr": "2026-12-03T22:32",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -20485,7 +20557,7 @@
   {
    "id": "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:32",
+   "uhr": "2026-12-03T22:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20555,7 +20627,7 @@
   {
    "id": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:33",
+   "uhr": "2026-12-03T22:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20733,7 +20805,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:34",
+   "uhr": "2026-12-03T22:35",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -20824,7 +20896,7 @@
   {
    "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:35",
+   "uhr": "2026-12-03T22:36",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -20925,7 +20997,7 @@
   {
    "id": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:36",
+   "uhr": "2026-12-03T22:37",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -21103,7 +21175,7 @@
   {
    "id": "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:37",
+   "uhr": "2026-12-03T22:38",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -21176,7 +21248,7 @@
   {
    "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:38",
+   "uhr": "2026-12-03T22:39",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -21343,7 +21415,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:39",
+   "uhr": "2026-12-03T22:40",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -21428,7 +21500,7 @@
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:40",
+   "uhr": "2026-12-03T22:41",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -21524,7 +21596,7 @@
   {
    "id": "2026-12-03|qm|ohne-r2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:41",
+   "uhr": "2026-12-03T22:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -21611,7 +21683,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|lohnRepository.konditionenSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:42",
+   "uhr": "2026-12-03T22:43",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -21701,15 +21773,15 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:43",
+   "uhr": "2026-12-03T22:44",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:809)",
    "tor": "zeitbefundRepository.abrechnungSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:780",
+   "torOrt": "src/modules/zeitbefund/repository.js:809",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
