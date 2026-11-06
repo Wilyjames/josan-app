@@ -71,3 +71,14 @@ describe("H2-ter · 8 — pruefenUndSenden (ausstandDatei.js), le geste du tiroi
     expect(welt.schreibungen).toHaveLength(0);
   });
 });
+
+// r2-mi-1 (PREUVE 01aec10ed) : le catch de « Prüfen & senden » (App.jsx:3947) parle, en erreur — tue R1 (catch muet)
+// et R4 (sans « err »).
+describe("H2-ter · 8 — r2-mi-1 : l'échec du geste se dit à l'écran", () => {
+  it("le catch du bouton fuss-pruefen dit « nicht gesendet » en erreur", () => {
+    const z = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8").split("\n")[3946];
+    const i = z.indexOf('className="fuss-verwerfen fuss-pruefen"');
+    expect(i).toBeGreaterThan(0);
+    expect(z.slice(i)).toContain('.catch(()=>sagen(tt("nicht gesendet"),"err"))');
+  });
+});

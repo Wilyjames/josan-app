@@ -48,14 +48,15 @@ export async function dateiSichernUndBehalten(key, umgebung = {}) {
   let r;
   try { r = await kollegenVersionBehalten(key, { ...umgebung, dateiGesichert: true }); }
   catch (e) { console.warn("[warteschlange] behalten", e); return { ok: false, fehler: GESICHERT_NICHTS_VERWORFEN }; }
-  return r && !r.ok ? { ...r, fehler: GESICHERT_NICHTS_VERWORFEN } : r;
+  return r && !r.ok ? { ...r, fehler: GESICHERT_NICHTS_VERWORFEN, ursache: r.fehler || null } : r;   // t8m-mi-1 : la cause précise du refus reste dite
 }
 
 /** La phrase à montrer après l'un des deux gestes (rien si la personne a refermé la boîte). */
 export function gestenMeldung(r) {
   if (r && r.ok) return tt("Eingabe verworfen — sie liegt im Papierkorb.");
   if (r && r.abgebrochen) return null;
-  return tt((r && r.fehler) || "Nichts wurde verworfen");
+  const satz = tt((r && r.fehler) || "Nichts wurde verworfen");
+  return r && r.ursache ? `${satz} (${tt(r.ursache)})` : satz;
 }
 
 /** H2-ter · 8a — « Prüfen & senden » d'UNE ligne retenue, en ligne (même geste que OfflineLeiste) :

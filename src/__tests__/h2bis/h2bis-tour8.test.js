@@ -85,7 +85,7 @@ describe("mi-T8-3 · fichier parti, Papierkorb refusé : la phrase est juste", (
     const r = await D.dateiSichernUndBehalten("state:x", { frage });
     expect(a.click).toHaveBeenCalled();
     expect(r.ok).toBe(false);
-    expect(D.gestenMeldung(r)).toBe(GESICHERT_NICHTS_VERWORFEN);
+    expect(D.gestenMeldung(r), "t8m-mi-1 : la cause précise du refus reste dite").toBe(`${GESICHERT_NICHTS_VERWORFEN} (Dieser Eintrag wartet nicht mehr)`);
   });
   it("ausstandVerwerfen jette → même phrase, aucune exception vers l'écran", async () => {
     const { D, frage } = await mitVerwerfen(async () => { throw new Error("Verlauf nicht erreichbar"); });
