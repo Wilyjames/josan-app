@@ -124,3 +124,8 @@ Sur ordre de Wilfrid, « go tour 8 » envoyé à session_01UVC4Sv2yfRzuGE9wcGDXG
 - Contenu : n1–n5 (glockeTeilen remplace structuralSharing:false et sert de défaut racine pour ["notifications"] ; bancs K3/S1/S2/S5/S8/K9 ; paire de tête jamais vide). 12 mutants tués.
 - Relecture adverse NON lancée, faute d'usage. Le tour 3 n'est pas bloquant : le train 22 peut prendre 03af31c40 (accepté), ou 935734250 après relecture par le repreneur.
 - Prompt de relecture : objet 03af31c40..935734250, patch-id 830cecf23a5d, sur le gabarit de relectures/README.md. Points à attaquer : la copie de l'avis neuf quand le Symbol diffère, le setQueryDefaults sur la racine (effet sur les autres requêtes notifications), n4 « ()0171 ».
+
+## 2026-11-06 18:38 · Passations à jour : okt et anrufen-glocke
+- okt : lots/okt.md @ bb0ccb176 (455 lignes, PROMPT DE REPRISE en §12). Le tour 3 R6 est sur a0420205c (au-dessus de a1f8d7964, verrous à false). MAJ-1 et m-1 à m-8 sont faits, les 23 bancs verts. Mutants : 14 morts sur 24 jusqu'ici. RENDU complet à venir ; relecture adverse à faire par le repreneur. Comptes prod d'après le tour 3 : 11 689 entrées / 9 274 ids. Plans : prod 14, staging 21 (--erwartet inchangés).
+- anrufen-glocke : passation @ 45f5e5803, fenêtre ARRÊTÉE.
+- Encore attendus : la passation rafraîchie de dispoteam-modern, les verdicts K3-t3 et H2-bis T7.
