@@ -1,3 +1,71 @@
+# ÉTAT gate-sweep — 2026-11-06 01:35 UTC — INCIDENT CASCADE : analyse pour serene (copie de /root/droits-staging/enquete.md §0, §1 et §5 ; §2 et §3 résumés SANS données personnelles ni montants)
+
+Enquête faite en LECTURE SEULE sur le staging (sbiwnyrmfroabvnbjslj), compte master de campagne. Rien en prod. Gel maintenu, rien rétabli.
+
+### 0. En bref
+
+- Ce n'est **pas** une file hors ligne héritée de l'état stocké. Dans `/root/lauf4-state/p-rolle-master.json`, `ausstand:schreiben` = `{}`, `verlauf:offen` = `[]`, il n'y a ni IndexedDB (`indexedDB` absent du storageState, Schalter `v2:outbox_idb` absent) ni sessionStorage.
+- La cause est une **reprise de cascade de suppression de Baustelle** (`baustelleKaskadenWiederaufnehmen`, lancée par OfflineLeiste). L'app la garde de côté jusqu'au **premier geste réel** (pointerdown/keydown `isTrusted`), puis la lance. Ici ce premier geste est le `page.keyboard.press("Shift")` du script, pendant la phase « laden », avant le clic. Le journal `state:kaskade_journal` du staging contient 6 cascades `baustelle_geloescht:vt2609-b0X-*` restées ouvertes (branche `tabellen` jamais finie).
+- La garde du script a **désarmé le garde-fou de l'app**. La pré-vérification `baustelle_lohnmonate_gesperrt` (une lecture) ne correspond pas à la regex LESE du script. Elle a donc été avortée (2 fois dans « laden »). `kaskadeLohnmonateGesperrt` laisse passer en cas d'échec (`catch {}` → `[]`). La cascade a donc continué, alors qu'elle aurait dû s'arrêter avant toute écriture (« Lohnmonat abgeschlossen »).
+- Les écritures avortées en « laden » sont allées dans la file **de la session** (`ausstandMerken(..., "netz")`). Elles sont reparties dès la phase « klick » : minuteur OfflineLeiste toutes les 10 s, `ausstandSenden`. Elles se sont ajoutées aux écritures directes de la cascade, qui tournait encore.
+- **Côté tables, rien n'a été supprimé.** `baustelle_tabellen_loeschen` a été refusé par le serveur (« Lohnmonat abgeschlossen (2026-09, 2026-10) : die Baustelle «VT2609-B02 Mannheim» wird nicht gelöscht ») : aucune ligne dans `baustellen_loeschungen` après 00:30Z, et la ligne `baustellen` de B02 est toujours `aktiv`.
+- **Côté KV, la purge de B02 Mannheim a bien eu lieu** (branches chat, dateien, dateiindex, speicher). Les données positionnelles des semaines 21.09, 28.09 et 05.10 ont été **ré-indexées** alors que les semaines du plan **n'ont pas bougé** (les Kästen B02 y sont toujours). Les données de chaque Kasten suivant sont maintenant sur le mauvais Kasten.
+- `dokumente_entfernen` a retiré 3 fiches de B02. Elles sont au **Papierkorb**, donc restaurables.
+- 5 binaires ont été **détruits** (`file:<id>` = null au KV, objet `null` déposé dans le bucket `kv-dateien`). Aucune copie trouvée.
+
+### 1. D'où vient la file
+
+**État stocké (lu).** `p-rolle-master.json`, mtime 01:07:25 +0100, soit **00:07:25Z**. Les trois passes disent « session inchangée : état non réécrit ». C'est donc l'état d'avant. Il contient 252 clés localStorage, dont `ausstand:schreiben` = `{}` et `verlauf:offen` = `[]`. Il n'a pas de `josan:kaskade:nachgeholt`, qui vit dans sessionStorage, et le storageState n'en porte pas. La reprise est donc armée à chaque nouveau contexte. Le miroir `spiegel:state:kaskade_journal` (v6726) montre 7 entrées ouvertes : `alles` (sans cible, toujours sautée), B07, B05, B01, B02, B06 et B03. Pour ces six-là, `fehler.tabellen` = « Diese Rolle darf keinen Loeschlauf oeffnen » (2026-11-26T03:30, horloge de campagne) : la branche tables n'avait été tentée que par un rôle sans ce droit. Le master, lui, a ce droit, et `kaskadenNachholenErlaubt` est vrai pour lui.
+
+**Le code (src = build BFaQpXmh, même logique).**
+- `src/components/OfflineLeiste.jsx` l.140-180 : `kaskadenVormerken(kaskadenNachholenJetzt)` au montage, puis `document.addEventListener("pointerdown"/"keydown", geste, true)`. Avec `src/lib/kaskadeNachholen.js`, cela donne : le premier geste `isTrusted` lance `baustelleKaskadenWiederaufnehmen()`, une fois par session d'onglet.
+- `src/lib/baustelleCascade.js` `baustelleKaskadenWiederaufnehmen` (l.2286) : pour chaque entrée ouverte, on reconstruit le plan à partir des semaines **actuelles** (`baustellenLoeschplan(weeks, {baustellen: namen})`), puis on rejoue `baustelleSidecarsLoeschen(..., {wiederaufnahme:true})` **en entier**.
+- `baustelleSidecarsLoeschen` (l.949) fait d'abord deux vérifications. `kaskadeVorpruefung`, puis `kaskadeLohnmonateGesperrt` (l.890, `rpc("baustelle_lohnmonate_gesperrt")`, laisse passer en cas d'erreur réseau). Viennent ensuite les branches :
+  - chat (l.1454) : les `chat:konv:*` des Kästen retirés sont mis à null, ceux des Kästen suivants déplacés à l'indice décalé ;
+  - dateien (l.1729) : `sSet("file:"+id, null)` pour les fichiers des éléments retirés ;
+  - dateiindex : `fileindexZeilenEntfernen` → `d9_index_setzen` ;
+  - tabellen (l.1866) : `baustellen_loeschlauf_oeffnen`, puis `baustelle_tabellen_loeschen`. En cas d'erreur : `divergenz_setzen`, et la cascade **continue** ;
+  - speicher (l.1999) : `lotSchreiben`, la réécriture parallèle d'une trentaine de `state:*` purgés ou ré-indexés. En reprise, les semaines du plan ne sont **pas** réécrites (`!wiederaufnahme`, l.1966).
+- `dokumente_entfernen` : `sEntfernen` (storage.js l.778). Seule porte qui retire des fiches de `state:dokumente`. Le trigger serveur dépose chaque fiche au `papierkorb` (`quelle = loeschgeste`).
+- File : `ausstandMerken` (storage.js l.1099), renvoi par `ausstandSenden` (l.1418). Déclencheurs : `online`, `ausstandBeimStart`, et le minuteur OfflineLeiste de 10 s (l.209).
+- Bucket : `src/lib/dateienSpeicher.js`. « Effacer (`sSet(key, null)`) dépose `null` : le contenu quitte le bucket comme il quitte le KV. »
+
+**La chronologie le prouve (passe buero/lohn).**
+- goto à 01:06:49.9. Shift (après l'apparition de la nav). « geh stamm » à 01:06:59.5. Clic à 01:07:03.6.
+- Table `kaskaden` : B01 `letzter_versuch_am` = **01:06:56.1**, B02 = **01:07:01.3**, soit **avant le clic**. C'est donc la touche Shift qui a lancé la reprise. Le clic a seulement ouvert la vanne.
+- Dans « laden », le script a avorté entre autres 2× `baustelle_lohnmonate_gesperrt` (B01 puis B02), 81 PATCH et 13 POST `app_state`, 5 `kv_zeilen_setzen`.
+- Journal serveur (v6730, 01:07:06.86) pour B02 : `dateien` 01:07:04.48 (3 fichiers), `dateiindex` 01:07:05.76 (3 lignes), `fehler.tabellen` 01:07:06.60 (refus Lohnmonat).
+- Le reste a suivi : `baustellen_loeschlaeufe` b188c15b ouvert à 01:07:06.29, `divergenz_marken` 4bb41942 posée à 01:07:07.08, lot speicher entre 01:07:07.85 et 01:07:08.53 (≈30 clés à la milliseconde), `dokumente_entfernen` → Papierkorb à 01:07:07.997.
+- Verlauf (verlauf_seite 00:50–01:20Z) : il n'y a que 5 lignes. 3 × `schreibrechte_geaendert` (01:07:04, 01:07:37, 01:07:58) et 2 × `ausstand_nachsenden_abgebrochen` : 01:07:40.5 (offen 13, gesendet 9) et 01:07:59.6 (offen 18, gesendet 4). Ces deux lignes prouvent que la file née en « laden » a été renvoyée. La trace `kaskade_wiederaufgenommen` n'est pas arrivée : la page a été fermée avant.
+
+**Les écritures des journaux, une par une.**
+- `rechte_setzen` : l'effet voulu du clic.
+- `glocke_senden` ×3 : les cloches « Schreibrecht geändert/erhalten » de rechte_setzen (12 notifications `recht_geaendert` entre 01:07:04 et 01:07:58).
+- `verlauf_anhaengen` : schreibrechte_geaendert et ausstand_*.
+- Tout le reste vient de la cascade, ou de la file née de l'ouverture :
+  - `baustellen_loeschlauf_oeffnen`, `baustelle_tabellen_loeschen` (refusé), `divergenz_setzen` ;
+  - `dokumente_entfernen` ;
+  - `d9_index_setzen` (state:fileindex −3) ;
+  - `kv_zeilen_setzen` ×16 : porte par ligne des clés du lot. Table `kv_zeilen` illisible pour le master (403), donc non vérifié ligne à ligne ;
+  - PATCH `app_state` ×32 ;
+  - 3 POST storage `kv-dateien/file:<id>` : le dépôt de `null` ;
+  - les POST `app_state` (upserts) : `chat:konv` neufs et `dokumente` nés au démarrage.
+
+### 2. Ce qui a changé (résumé, cible VT2609-B02, passe buero/lohn)
+- Tables : `baustelle_tabellen_loeschen` refusé par le serveur (Lohnmonat 2026-09 et 2026-10 clos) ; aucune ligne dans `baustellen_loeschungen` ; la ligne `baustellen` de B02 est toujours `aktiv`.
+- `dokumente_entfernen` : 3 fiches B02 retirées de `state:dokumente`, au Papierkorb (`quelle loeschgeste`), donc restaurables. +2 fiches B07 nées au démarrage, parties par la file.
+- Fichiers : 3 binaires B02 détruits (KV `file:<id>` = null, objet `null` dans le bucket `kv-dateien`). Lignes retirées de `state:fileindex`. Aucune copie trouvée.
+- Lot speicher (purge par nom de B02, 01:07:07.8–08.5) : `app:stammdaten` 2145→2146 (seule l'adresse de B02 retirée) ; `state:material`, `finanzen` (1 facture B02), `verwaltung` (2 kostenPositionen), `fuelreq`, `tankbelegzuordnung`, `statistik`, `fahrgemeinschaften`, `fahrgemeinschaft_vorschlaege`, `unterkunft`, `unterkunft_zuordnungen` et `unterkunft_entscheidungen` sont purgés de B02.
+- **Ré-indexation positionnelle = corruption.** Les semaines `plan:week:21.09-27.09.26`, `28.09-04.10.26` et `05.10-11.10.26` n'ont PAS été réécrites (`!wiederaufnahme`, l.1966) et portent toujours les Kästen B02. Pourtant, `state:anwesen`, `ist`, `durchfuehrung`, `conf2` et `conf` ont été purgés des Kästen B02 et DÉCALÉS : les données du Kasten n+1 sont passées au Kasten n. `conf2` et `conf` débordent aussi sur le 12.10 et le 23.11. Même décalage pour `psaq`, `rechnungzuordnung`, `lnanfragen`, `ln_postfach` et `planungsfaelle`. `erinner`, `warueck` et `lnklaerung` sont touchés aussi.
+- Chat : 41 `chat:konv:*` des trois semaines réécrits, dont 40 valent maintenant null. Ils ont été déplacés ou vidés sous trois plans (B01 par la file, B02, B03). `state:chatindex` est réécrit.
+- `state:kaskade_journal` 6726→6730 : compteurs et horodatages de reprise mis à jour ; toutes les entrées restent ouvertes.
+### 3. Passes anschlaege et entscheidung_vorschlag (résumé)
+- anschlaege (01:07:23–42) : effet voulu, plus 9 POST app_state renvoyés depuis la file et 1 `chat:konv` créé à null. Le seul `baustelle_lohnmonate_gesperrt` passé pendant le clic a arrêté proprement la cascade suivante : la garde marche quand elle répond.
+- entscheidung_vorschlag (01:07:44–01:08:04) : reprise de la cascade B03. Environ 22 `chat:konv:*` créés ou vidés, `chatindex` réécrit, 2 binaires B03 détruits. dateiindex, tables et speicher ne sont PAS passés (page fermée), donc `fileindex` et `material` référencent encore ces 2 fichiers vides.
+### 5. Point non élucidé
+
+Le journal des cascades et la table `kaskaden` montrent une écriture à **00:58:39–49Z** : reprises `alles`, B07 et B05, `kaskaden.updated_at` = 00:58:49.883. Elle coïncide avec la passe `--nur-lesen` (scratchpad `lauf/lauf-buero.lohn.json`, 00:58:35–49Z). Pourtant cette passe dit 0 écriture transmise et 64 avortées, dont 2 `lohnmonate_gesperrt`. Je n'ai trouvé dans le code ni Worker, ni keepalive, ni Service Worker (sw.js laisse passer tout ce qui n'est pas un GET et tout ce qui vient d'une autre origine) qui contournerait `context.route`. L'origine de cette écriture n'est pas établie.
+
 # ÉTAT gate-sweep — 2026-11-06 01:18 UTC
 ## DROITS DU STAGING : 3 remis
 Geste de l'app (case schreibrecht.<b>.<r>, compte master), joué une à une entre 01:07 et 01:12 UTC, en staging seulement. Décision : Wilfrid, puis délégation (01:47 Berlin).
