@@ -214,7 +214,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
           ? <div className="dt-aufgabe-ok"><DtIcon name="haken" groesse={14} />{tt("erledigt")}</div>
           : mein ? <div className="dt-aufgabe-offen">{m.aufgabe && m.aufgabe.id ? tt("offen") : tt("noch nicht geöffnet")}</div>
           : <label className="dt-erledigt"><input type="checkbox" disabled={busy || !(m.aufgabe && m.aufgabe.id)} checked={false} onChange={() => onErledigt(m)} /><span>{tt("Erledigt")}</span></label>)}
-        {empf && !mein && (m.aufgabe && m.aufgabe.id
+        {empf && !mein && !mitglieder && (m.aufgabe && m.aufgabe.id
           ? <div className="dt-aufgabe-ok"><DtIcon name="haken" groesse={14} />{tt("Als Aufgabe übernommen")}</div>
           : <button type="button" className="dt-aufgabe" disabled={busy} onClick={() => onAufgabe(m)}><DtIcon name="plus" groesse={14} />{tt("Als Aufgabe übernehmen")}</button>)}
         {empf && mein && m.aufgabe && m.aufgabe.id && <div className="dt-aufgabe-ok"><DtIcon name="haken" groesse={14} />{tt("Als Aufgabe übernommen")}</div>}

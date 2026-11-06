@@ -10,12 +10,14 @@
 // ============================================================
 import { DEMO, sGet, sSet } from "../../lib/storage.js";
 import { personName } from "../../lib/roles.js";
-import { em, kennungen, istTestkonto, uhrzeit } from "./logic.js";
+import { em, kennungen, istTestkonto, uhrzeit, verweisNorm, TITEL_MAX } from "./logic.js";
 
 export const GRUPPE_ID = "gruppe:dispo";
 export const GRUPPE_NAME = "Dispo";
 /** Was im Gruppen-Faden geschrieben werden kann (Wilfrid : Text, Emojis, Reaktionen, Antworten, Audio). */
-export const GRUPPE_ARTEN = Object.freeze(["nachricht", "audio"]);
+// Décision coordination 06.11 : Nachricht, Sprachnachricht, Empfehlung, Verweis — jamais Aufgabe, Frage, Erinnerung
+// (non proposées au composer ; refusées par dispo_gruppe_senden, 20261106150100).
+export const GRUPPE_ARTEN = Object.freeze(["nachricht", "audio", "empfehlung", "verweis"]);
 const DEMO_KEY = "demo:dispogruppe";
 const liste = (x) => (Array.isArray(x) ? x : []);
 const clean = (s) => String(s == null ? "" : s).trim();
@@ -105,11 +107,17 @@ export function gruppeSchreibt(signale, mitglieder, ich, jetzt = Date.now(), aus
 }
 
 /** Der Inhalt, wie er zum Server geht : nie Absender-Felder (der Server nimmt auth.uid()). */
-export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null } = {}) {
-  const t = clean(text).slice(0, 4000);
+export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null, titel = "", verweis = null } = {}) {
+  let t = clean(text).slice(0, 4000);
   if (!GRUPPE_ARTEN.includes(art)) throw new Error("In der Gruppe nicht möglich");
   if (art === "nachricht" && !t) throw new Error("Nachricht eingeben");
+  const v = art === "verweis" ? verweisNorm(verweis) : null;
+  if (art === "empfehlung" && !clean(titel)) throw new Error("Titel der Empfehlung fehlt");
+  if (art === "verweis" && !v) throw new Error("Verweis wählen");
+  if (art === "verweis" && !t) t = "Verweis: " + v.label;
   const aus = { text: t };
+  if (art === "empfehlung") aus.titel = clean(titel).slice(0, TITEL_MAX);
+  if (v) aus.verweis = v;
   if (art !== "nachricht") aus.art = art;
   if (zitat && clean(zitat.id)) aus.zitat = { id: clean(zitat.id), name: clean(zitat.name).includes("@") ? "" : clean(zitat.name).slice(0, 80), text: clean(zitat.text).slice(0, 120) };
   if (art === "audio" && audio) aus.audio = audio;

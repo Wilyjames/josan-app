@@ -10,6 +10,8 @@
 --  SECURITY-DEFINER-Funktionen unten lesen und schreiben, und jede prüft
 --  zuerst die Mitgliedschaft. Ein Mitarbeiter liest nichts. KEIN DELETE :
 --  eine zurückgezogene Nachricht wird markiert (zurueckgezogen_am), nie gelöscht.
+--  ARTEN (Entscheid 06.11) : Nachricht, Sprachnachricht, Empfehlung, Verweis ;
+--  Aufgabe, Frage, Erinnerung werden von dispo_gruppe_senden abgewiesen.
 --
 --  PUSH : jede Nachricht klingelt bei allen Mitgliedern außer dem Autor —
 --  « Dispo · <Vorname> », nie der Text — über notification_upsert (die
@@ -115,6 +117,10 @@ declare
 begin
   if ich is null or not public.dispo_gruppe_mitglied(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
   if p_inhalt is null or jsonb_typeof(p_inhalt) <> 'object' then raise exception 'Inhalt fehlt' using errcode = '22023'; end if;
+  -- Décision 06.11 : Nachricht, Sprachnachricht, Empfehlung, Verweis — jamais Aufgabe, Frage, Erinnerung.
+  if coalesce(nullif(p_inhalt ->> 'art', ''), 'nachricht') not in ('nachricht', 'audio', 'empfehlung', 'verweis') then
+    raise exception 'In der Gruppe nicht möglich' using errcode = '22023';
+  end if;
   insert into public.dispo_gruppe_nachrichten (id, von, inhalt)
   values (p_id, ich, p_inhalt - 'from' - 'fromId' - 'von')   -- der Absender kommt NUR aus auth.uid()
   on conflict (id) do nothing

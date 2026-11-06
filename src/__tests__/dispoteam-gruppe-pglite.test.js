@@ -145,4 +145,14 @@ describe("Gruppe « Dispo » (20261106150100)", () => {
     await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DIESE), "utf8")));
     expect(Number((await un("select count(*) as c from public.dispo_gruppe_nachrichten")).c)).toBeGreaterThanOrEqual(4);
   });
+  it("Arten : Nachricht, Sprachnachricht, Empfehlung, Verweis ja ; Aufgabe, Frage, Erinnerung : abgewiesen", async () => {
+    for (const [i, art] of ["audio", "empfehlung", "verweis"].entries()) {
+      const r = await alsNutzer(EVA, () => un("select public.dispo_gruppe_senden($1, $2::jsonb) as r", ["art-ok-" + i, JSON.stringify({ text: "x", art, titel: "T" })]));
+      expect(r.r.neu, art).toBe(true);
+    }
+    for (const art of ["aufgabe", "frage", "erinnerung", "irgendwas"]) {
+      await expect(alsNutzer(EVA, () => q("select public.dispo_gruppe_senden($1, $2::jsonb)", ["art-nein-" + art, JSON.stringify({ text: "x", art })])), art).rejects.toThrow(/In der Gruppe nicht möglich/);
+    }
+    expect((await un("select count(*)::int as n from public.dispo_gruppe_nachrichten where id like 'art-nein-%'")).n).toBe(0);
+  });
 });

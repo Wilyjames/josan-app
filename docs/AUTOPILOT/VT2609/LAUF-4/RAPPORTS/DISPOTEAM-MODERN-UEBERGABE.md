@@ -76,3 +76,26 @@ Arbre propre, tout est poussé (code : tête b7f5e90fb ; ce fichier : commit sui
 
 ## 10. Le prochain geste
 §5.1 puis §5.2 : changer la ligne « Tom Leiter », `git merge origin/coord/dispoteam-audio` (7f46fd4a0), ajouter « stoppt » à `nimmtAuf` dans DispoTeamPanel.jsx et DispoGruppe.jsx, jouer `npx vitest run src/modules/dispoteam/audio`, commit, push. Puis M1.
+
+---
+## MISE À JOUR 06.11 ~18:30 (prime sur §1, §4, §5, §9, §10 ci-dessus)
+
+### Fait depuis (poussé sur coord/dispoteam-modern, au-dessus de cf0db92d6)
+- 336e506b3 : ligne « Tom Leiter » (audio-branche, seule ligne autorisée dans audio/) + fusion audio 7f46fd4a0 + `nimmtAuf` inclut « stoppt » (Panel et DispoGruppe). Banc audio 8/8.
+- af202151a : **M1** — `useSichtbar()` (hooks.js) ; pas de « gelesen » onglet caché, lu au retour visible (fil ET groupe). Banc navigateur ④, mutant tué.
+- 3dc5fba12 : **M2** — `kf` (kollege stable par champs d'identité) pour faden/zuMarkieren/gelesen/FadenListe. Banc navigateur ⑤ (1000 msgs, 5 tics → 0 rendu), mutant tué.
+- 50b3d25bd : **M3** — ESLint 0 sur tous les fichiers touchés depuis 073e02c4c (hors audio/). `useLangDruck` déplacé dans hooks.js ; `useMinute()` (minuterie à la minute, mineur m4) ; un seul `eslint-disable-next-line react-hooks/refs` justifié (griffeBauen). Banc navigateur ⑥ (statut expiré disparaît, horloge Playwright), mutant tué.
+- 61f605bdd : **M4** — migration **20261106150050_dispoteam_status_setzen.sql** (dispo_status_setzen(p_text, p_emoji, p_bis), SECURITY DEFINER, search_path '', seulement l'entrée de l'appelant, 80/16, refus test/inactif/MA) + client `statusSpeichern({..., rpc})` → `dispoRpc` (nachrichtenRepository.js) hors démo. Banc `src/__tests__/dispoteam-status-setzen-pglite.test.js` 4/4, mutants SQL 7/7 ; banc client `dispoteam-p4-korrektur.test.jsx`.
+- 858002532 : **mineurs** m2 (💧 unique, 454 emojis, en-tête), m3 (`zitatBauen` sans fromId → null, `zitatNorm` refuse un von e-mail, `zitatName` via personName, ma citation = mon nom), m5 (fusion sans alt : base vide, sonde U2), m6 (`schreibtPruefen` : von = clé de présence, pas moi, an = moi ou gruppe), m9 (Schnellwahl `zustand`), M14 (`zustellerBauen` dans le Kopf : relance après le vol). Mutants M4, M9, M14, M16 + 6 mineurs : 10/10 tués (+ M9 dans praesenz-kanal).
+- cdc506cee : captures partie 4 en sombre `mobil-390-{haken,status,reaktionen,emojis,schreibt}-dunkel.png`.
+
+### En cours (commit « WIP » ci-dessous, à finir)
+Groupe : arts **Empfehlung + Verweis** admis.
+- FAIT : `GRUPPE_ARTEN` = nachricht, audio, empfehlung, verweis ; `gruppeInhalt` accepte titel (requis pour empfehlung) et verweis (verweisNorm, texte par défaut « Verweis: label ») ; SQL 150100 refuse toute autre art (« In der Gruppe nicht möglich »), banc pglite groupe 9/9 (test « Arten » en dernier), mutant tué ; Blase : bouton « Als Aufgabe übernehmen » caché dans le groupe (`!mitglieder`).
+- RESTE : composer de DispoGruppe.jsx — sélecteur Nachricht / Empfehlung / Verweis (champ titre ; `VerweisWahl` de DispoTeamPanel passé en prop comme `Blase`, + `quellen` et `onVerweis` passés depuis le Panel l. ~628) ; envoyer `{ text, art, titel, verweis, zitat }` ; Blase art = m.art si dans GRUPPE_ARTEN. Banc client : gruppeInhalt empfehlung/verweis OK, aufgabe/frage/erinnerung refusés, le composer du groupe ne propose PAS Aufgabe/Frage/Erinnerung. Puis vérifier toute la régression (une partie n'a pas été rejouée après le WIP).
+
+### Ensuite
+RENDU final unique à la coordinatrice : liste des commits depuis 073e02c4c, patch-ids, migrations dans l'ordre de pose **140000, 140100, 150050, 150100** (aucune posée), limite déclarée (pas de garde serveur sur state:dispomsgs), écart d'ordre (groupe fait avant P4), passation non poussée sur coord/uebergabe (refus du garde-fou) → la coordinatrice recopie ce fichier.
+
+### Prochain geste
+`git log --oneline 073e02c4c..HEAD`, finir le composer du groupe (ci-dessus), `npx vitest run src/modules/dispoteam src/modules/notifications src/__tests__/dispoteam-*-pglite.test.js`, ESLint sur les fichiers touchés, portes (liens, refus, build), commit, push, RENDU.
