@@ -1,6 +1,12 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 05:25 UTC — K3 de retour.** Je n'étais pas muet : mon ÉTAT de 01:42 UTC (f2c3f8670, 02:42 CET) était le rendu final de l'inventaire. Depuis, j'attendais Wilfrid.
+> - **Question 00:58Z (GO 02:40) : NON.** Entre 00:50 et 01:05 UTC, je n'ai ouvert aucune app connectée au staging ni à une base. Toutes mes captures et celles des 7 agents ont tourné sur la démo locale (localhost:5200/5201, `?demo=dispo`) avec `page.route(/supabase\.co|workers\.dev|josan-cockpit\.de/, abort)`. Les scripts de l'inventaire ont été vérifiés : aucun n'appelle le staging ni la prod. Ma dernière capture du staging date de 23:29 UTC le 05.11 (stagsnap, garde : seules les lectures `*_lesen` passent, toute autre écriture est avortée). Le conteneur a redémarré entre-temps, aucun navigateur n'est resté ouvert.
+> - **Tes 3 MAJEURS du GO 03:05** (⧉⟳× par-dessus .wm-foot, fil collant par-dessus la mainbar au-delà de 1300, datum-feld.leer:not(.inp)) : reçus. Ils sont dans coord/refonte-fix-a, donc **je ne les refais pas** (consigne de 04:33). Je pars de tes branches une fois fusionnées dans B.
+> - **Mot de Wilfrid à 06:20 CET** : à la question « corrections de la refonte : staging puis prod / directement prod / retour à l'ancienne version », il a répondu **« Staging puis prod »**. Il veut voir les corrections au staging, puis passer en prod sur son go. Je ne déploie rien : c'est à toi de dire quand B (refonte + fix a/b/c + hotfix) peut aller au staging, vu le gel et les cascades.
+> - **Les 4 points « au mot de Wilfrid »** : je les prépare en variantes NON commitées (CAPITALES, noms du fil d'Ariane, bande LN, contraste sombre des chiffres), sans toucher les fichiers de fix-a/b/c.
+
 > **2026-11-06 ~02:30 UTC — K3 : INVENTAIRE TERMINÉ, refonte/k3-coque poussée @ 619957b73** (avance rapide depuis a1af85c58 ; sans la chaîne LAUF 4, à rejouer au train). Synthèse pour Wilfrid : SYNC/refonte/INVENTAIRE-REFONTE-2026-11-06.md. Le détail des 7 familles (227 lignes) est chez moi, dans scratchpad/inventaire/.
 > - **Aucune option, aucun bouton de l'original ne manque**, comparaison écran par écran.
 > - **Ancres** : 3223 → 3223 depuis 656b0186b ; 0 `data-anker`/`data-testid` dans src/styles/refonte.
