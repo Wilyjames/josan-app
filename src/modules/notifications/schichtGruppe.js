@@ -6,9 +6,12 @@
 //  fois, sur `ziel.block/tag` — la 1re Schicht — puis accusait l'avis : les
 //  autres restaient offen, sans plus rien pour les rappeler.
 //  Ici : l'hôte est appelé pour CHAQUE Schicht de l'avis ; l'avis n'est
-//  accusé que si TOUTES ont réussi. Un refus de l'hôte (Schicht passée,
-//  plus au plan) n'arrête pas les autres confirmations ; un « Ablehnen »
-//  annulé (la boîte du motif fermée) arrête le geste.
+//  accusé que si TOUTES ont réussi. En « Bestätigen », un refus de l'hôte
+//  (Schicht passée, plus au plan) n'arrête pas les autres. En « Ablehnen »,
+//  TOUT refus arrête le geste — la boîte du motif fermée comme un refus de
+//  l'hôte : l'hôte (App.jsx) rend `false` dans les deux cas et ne les
+//  distingue pas (verdict A.rel-dispo m1). La boîte du motif s'ouvre une
+//  fois par Schicht (m2, à regrouper plus tard côté hôte).
 // ============================================================
 
 /** Les ziels d'une Schicht que porte l'avis : un par Schicht de `ziel.schichten`, sinon le sien. */
