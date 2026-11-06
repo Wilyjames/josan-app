@@ -12,6 +12,8 @@ import ChatAnhang from "../../chat/components/ChatAnhang.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { koordinationRepository } from "../../koordination/repository.js";
 import { dispoNachrichtenRepository } from "../repository.js";
+import { dispoRpc } from "../nachrichtenRepository.js";
+import { DEMO } from "../../../lib/storage.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
 import PushEinladung from "../../notifications/components/PushEinladung.jsx";
@@ -555,7 +557,7 @@ function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
     const status = wahl ? statusBauen(wahl) : null;
     try {
       // Nur MEIN Eintrag — statusSpeichern weist alles andere ab, bevor geschrieben wird.
-      const ok = await statusSpeichern({ dispoProfiles, ich, fuer: ich, status, schreiben: setDispoProfiles });
+      const ok = await statusSpeichern({ dispoProfiles, ich, fuer: ich, status, schreiben: setDispoProfiles, rpc: DEMO ? null : dispoRpc });
       setOffen(false);
       if (ok !== false) toast && toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
     } catch (e) { toast && toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }

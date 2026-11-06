@@ -185,3 +185,11 @@ const _nachrichtenRoh = {
 export const dispoNachrichtenRepository = seriellesRepository(NACHRICHTEN_KEY, _nachrichtenRoh);
 
 export const _fuerBank = { _nachrichtenRoh };
+
+/** M4 (relecture P4) : un appel RPC du Dispo-Team (ex. dispo_status_setzen) — jamais en démo. */
+export async function dispoRpc(name, args) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw new Error(error.message || "Nicht gespeichert");
+  return data;
+}

@@ -268,8 +268,14 @@ export function reaktionsMarken(msgs) {
 
 /** 4.3 · Den Status schreiben — NUR den eigenen. Ein Versuch für jemand anderen
  *  wird abgewiesen, BEVOR geschrieben wird. Rendet die Promise des Setters. */
-export function statusSpeichern({ dispoProfiles, ich, fuer, status, schreiben }) {
+export function statusSpeichern({ dispoProfiles, ich, fuer, status, schreiben, rpc = null }) {
   if (!ich || !em(ich.email) || em(fuer && fuer.email) !== em(ich.email)) throw new Error("Nur der eigene Status");
+  // M4 (relecture P4) : au serveur, SEULEMENT mon statut — dispo_status_setzen (20261106150050) ne touche que
+  // l'entrée de l'appelant ; l'annuaire n'est jamais réécrit en entier.
+  if (typeof rpc === "function") {
+    const s = status || {};
+    return rpc("dispo_status_setzen", { p_text: clean(s.text).slice(0, STATUS_MAX), p_emoji: clean(s.emoji).slice(0, 16), p_bis: s.bis || null });
+  }
   const neu = statusSetzen(dispoProfiles, ich, status);
   const alle = objekt(dispoProfiles);
   const geaendert = Object.keys(neu).filter((k) => neu[k] !== alle[k]);
