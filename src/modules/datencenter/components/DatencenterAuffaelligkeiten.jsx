@@ -28,7 +28,7 @@ const zuIso = (t) => {
 const plusTage = (heute, n) => { const d = new Date(heute + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschlaege = [], darfSchreiben = false,
-  onPlan, toast, heute, zurueckgestellt = null }) {
+  onPlan, onZuordnen = null, toast, heute, zurueckgestellt = null }) {
   const [rep, setRep] = useState(() => zurueckgestellt || zurueckLesen());
   const liste = auffaelligkeiten && Array.isArray(auffaelligkeiten.anomalien) ? auffaelligkeiten.anomalien : null;
   const sichtbar = liste ? liste.filter((a) => !ausgeblendet(rep[a.id], a, heute)) : [];
@@ -74,6 +74,9 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
                 {darfSchreiben && <div className="dc-akt">
                   <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.plan"
                     onClick={() => plan(a)}>{tt("Plan ansehen")}</button>
+                  {onZuordnen && (a.art === "zeiger_ohne_ziel" || a.art === "ohne_zeiger") && a.wurzeln && a.wurzeln[0] &&
+                    <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.ziel-zuordnen"
+                      onClick={() => onZuordnen(a.wurzeln[0])}>{tt("Ziel zuordnen")}</button>}
                   <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.zurueckstellen"
                     onClick={() => zurueckstellen(a)}>{tt("Zurückstellen")}</button>
                   <span className="hint" data-anker="datencenter.auffaelligkeit.nur-geraet">{tt("nur auf diesem Gerät")}</span>
