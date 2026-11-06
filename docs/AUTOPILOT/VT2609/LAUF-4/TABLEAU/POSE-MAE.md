@@ -5,7 +5,7 @@
 - **Fichiers** :
   - A = `supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql` (248 lignes) ;
   - B = `supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql` (corrigée sur place au tour 9 : `bestaetigung_erinnern` lit `state:wa_ohne`) ;
-  - C = `supabase/migrations/20261106150500_lauf4_wa_ohne_schluessel.sql` (tour 9 : UNE ligne de `app_state_schreibmatrix_ergaenzung`).
+  - C = `supabase/migrations/20261106150500_lauf4_wa_ohne_schluessel.sql` (tour 9 : UNE ligne de `app_state_schreibmatrix_ergaenzung`, dans un bloc `do` gardé : sans la table de S1, il ne fait rien et ne lève pas).
 - **Rien n'est posé** : ni en staging, ni en prod.
 - **Les empreintes** viennent de pglite : `src` = `md5(prosrc)`, `fd` = `md5(pg_get_functiondef(oid))` (la méthode du coordinateur ; vérifiée sur la prod pour `ma_fristen_glocken` : `8d5494c8…`). La transformation du banc (`ohneSupabaseExtension`) ne touche que les lignes `create extension pg_cron|pg_net`, jamais un corps de fonction : les empreintes valent donc pour la vraie base, si le fichier est joué tel quel.
 
@@ -19,7 +19,7 @@
 | 1 | les 6 de droits-fuites `20261106120000` … `120500`, si elles ne sont pas déjà posées | Ordre des numéros. A n'en dépend pas fonctionnellement (SECURITY DEFINER, lecture directe d'`app_state`), mais le registre des migrations doit rester monotone. |
 | 2 | **A** `20261106120600` | Crée `bestaetigung_offen` (4 arg.) et `bestaetigung_erinnern`, et ajoute le 5e bloc « bestaetigung » à `ma_fristen_glocken`. |
 | 3 | **B** `20261106150200`, dans la même séance que A | B REMPLACE `bestaetigung_offen` (même signature, + `ma_zelle`) et `bestaetigung_erinnern` (absence, liste `ohne:`), et crée les 6 autres fonctions. |
-| 4 | **C** `20261106150500`, AVANT le client | Le droit d'écriture de `state:wa_ohne` (= celui de `state:wa`). Sans C, le client du tour 9 voit l'écriture de la liste refusée : il ne pose alors PAS l'heure d'envoi (voir §4). C est indépendante de A et B. |
+| 4 | **C** `20261106150500`, AVANT le client (rappel du coordinateur : la pose mae suit droits-fuites 120000–120500, puis 120600, 150200, 150500 ; elle n'entre pas au train 22) | Le droit d'écriture de `state:wa_ohne` (= celui de `state:wa`). Sans C, le client du tour 9 voit l'écriture de la liste refusée : il ne pose alors PAS l'heure d'envoi (voir §4). C est indépendante de A et B. |
 | 5 | le client, avec le train 22 | Il lit la RPC `bestaetigung_erinnerungen_woche`, écrit la liste des orphelines dans `state:wa_ohne` puis les clés d'envoi dans `state:wa` (voir §4). |
 
 **Ne jamais poser B avant A.** A, rejouée après B, remet l'ANCIENNE `bestaetigung_offen` et l'ANCIENNE `bestaetigung_erinnern`. D4 perdrait alors l'absence accordée et la liste `ohne:`, sans erreur visible. Si c'est arrivé : rejouer B, qui est idempotente (§3).
@@ -120,7 +120,7 @@ Attendu après B :
 | `bestaetigung_erinnerungen_woche(text)` | `19ed815cc330d67991fa137a0e7572b8` | true |
 | `bestaetigung_iso_tag(text)` | `50ed39dcf95d484e3611231adffa1643` | false |
 | `bestaetigung_name_norm(text)` | `be18d685224d16ec876ae3e2e8939538` | false |
-| `bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)` | `9b7c72b82dfe3a3daa4393c80150c6bb` (fd `77b030205169859f7bb280e29259e7b9`) — tour 9, commentaire seul | true |
+| `bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)` | `cb33d85da5c88be71e1940cf750af5d9` (fd `41b328f53f6af8370dcca3ff25bf98fc`) — tour 9 : entrées « position@maId », liste périmée (mi-1) | true |
 | `bestaetigung_offen_anwesend(timestamp with time zone,jsonb,jsonb,jsonb,jsonb,jsonb)` | `64ed77d7b8daf9db590619904f83b317` | true |
 | `bestaetigung_trim(text)` | `9a0613d6eff8c9eb10aa75263d32a6c0` | false |
 | `ma_fristen_glocken(date)` | `e979a5746a843eb29b0c32bda5ed1cf0` (inchangée par B) | true |
