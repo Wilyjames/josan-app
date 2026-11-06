@@ -15,13 +15,14 @@
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
 | B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
 | B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
-| B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-M1, L-M2 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
+| B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-B4, L-B5, L-M1, L-M2, L-M9, m11 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
 | B.zf01 | session_013TyqLJeUdZ39TkvoU3CXeY | ZF-01 (PRIO 0) ; puis ZF-03, ZF-04, ZF-05 | coord/zf01(-suite) | C.aud-zeit | 157500-159999 |
 | B.hotfix | session_013TyqLGH6CkUnt6vSrb1gft | hotfix-schicht mi5 + rondes RPC | coord/hotfix-schicht-mi5 | C.rel-rpc | 160000-169999 |
 | B.glocke | session_013TyqLGsHFuNxZoXxCNLZR7 | glocke_senden (décision A) ; A6 zurueckziehen si droits-fuites ne le couvre pas | coord/glocke-droits | C.aud-notif | 170000-179999 |
-| B.ps01 | session_013TyqLEaDHgAYHoayUATAkb | PS-01 (PRIO 0), PS-02, PS-05 ; propriétaire d'app_state_ma_eigene_garde | coord/ps01-conf2 | C.aud-plan | 180000-189999 |
+| B.ps01 | session_013TyqLEaDHgAYHoayUATAkb | PS-01 (PRIO 0), PS-02, PS-03, PS-05, conf homonymes ; propriétaire d'app_state_ma_eigene_garde | coord/ps01-conf2 | C.aud-plan | 180000-189999 |
 | B.kosten | session_013TyqLFAaWaHvzR4CP98Diu | K02 + K03 (PRIO 0) ; K01, K04, K05, K07, K08, K09, K12 | coord/kosten-k02 | C.aud-kosten | 190000-192499 |
 | B.ln | session_013TyqLJi9Pto5rqt4uzwPg4 | LN L-1, L-2, L-3 | coord/ln-l123 | C.aud-doku | 192500-194999 |
-| B.fuhrpark | session_013TyqLHGrr3ZKRQuEjbgvNN | F1-1..F1-4 | coord/fuhrpark-f1 | C.aud-kosten | 195000-197499 |
+| B.fuhrpark | session_013TyqLHGrr3ZKRQuEjbgvNN | F1-1..F1-4, K13 | coord/fuhrpark-f1 | C.aud-kosten | 195000-197499 |
 | B.unterkunft | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
-Migrations : toutes en 20261107xxxxxx ; aucune pose (geste de A).
+| B.kvdroits | session_013TyqLG8Mqwq4ntPigqQTAP | balayage KV MA : unterkunft, hinweise, ist/durchfuehrung/wa, anhaengen, repli par le nom | coord/kv-droits | C.aud-droits | 20261108100000-109999 |
+Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
