@@ -119,10 +119,10 @@ export function medizinFenster(jetzt = new Date()) {
   return { von: lokalerTag(tag(unten, 1)), bis: lokalerTag(tag(h, 61)) };
 }
 
-const schluessel = (maId, datum, regel) => `${maId}|${datum}|${regel || "*"}`;
+const schluessel = (maId, datum) => `${maId}|${datum}`;   // tour 3 : le régime est celui de la maison, fixé au serveur
 
 /**
- *  La réponse du serveur pour (personne, jour[, régime]) — TOUS les motifs de
+ *  La réponse du serveur pour (personne, jour) — TOUS les motifs de
  *  la personne ce jour-là, chacun avec les fonctions qu'il ferme (clés
  *  calculées au serveur) ; l'appelant garde ceux de SES fonctions.
  *  Rend `{ urteil, stand }` : stand = "da" | "offen" (question en route) |
@@ -130,18 +130,18 @@ const schluessel = (maId, datum, regel) => `${maId}|${datum}|${regel || "*"}`;
  *  envoyée) | "ohne" (sans personne). `urteil` est `null` sauf pour "da" (ou
  *  une réponse ancienne gardée pendant qu'on la redemande).
  */
-export function urteilLesen({ maId, datum, regel = null } = {}) {
+export function urteilLesen({ maId, datum } = {}) {
   const id = String(maId == null ? "" : maId).trim();
   if (!id || !datum) return { urteil: null, stand: "ohne" };
   const f = medizinFenster();
   if (datum < f.von || datum > f.bis) return { urteil: null, stand: "ausserhalb" };
-  const k = schluessel(id, datum, regel);
+  const k = schluessel(id, datum);
   const c = CACHE.get(k);
   const jetzt = Date.now();
   if (c && jetzt - c.zeit < FRISCH_MS) return { urteil: c.urteil, stand: "da" };
   const e = FEHLER.get(k);
   if (!(e && jetzt - e < FEHLER_PAUSE_MS)) {
-    if (!IM_FLUG.has(k)) { OFFEN.set(k, { maId: id, datum, ...(regel ? { regel } : {}) }); planen(); }
+    if (!IM_FLUG.has(k)) { OFFEN.set(k, { maId: id, datum }); planen(); }
     return { urteil: c ? c.urteil : null, stand: c ? "da" : "offen" };
   }
   return { urteil: c ? c.urteil : null, stand: c ? "da" : "fehler" };
@@ -241,8 +241,7 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
   const lokal = h.maPlanbar(maDokumente, alle.filter((t) => !serverTyp(t)), funktionen, now, einstellungen, { lokal: true });
   const rel = alle.filter(serverTyp).filter((t) => h.istVoraussetzung(t, funktionen));
   if (!rel.length) return lokal;
-  const { urteil, stand } = urteilLesen({ maId: opt && opt.maId, datum: lokalerTag(now),
-    regel: h.dokumentRegel ? h.dokumentRegel(einstellungen) : null });
+  const { urteil, stand } = urteilLesen({ maId: opt && opt.maId, datum: lokalerTag(now) });   // le régime : celui de la maison, au serveur (tour 3)
   const nachweis = { dokumentId: null, typId: null, typName: MEDIZIN_NACHWEIS_TEXT, maskiert: true };
   let extra;
   if (urteil) {

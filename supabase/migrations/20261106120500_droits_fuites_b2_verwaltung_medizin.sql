@@ -56,7 +56,7 @@
 --     _fn_kontext copient src/lib/funktionen.js funktionsCode et verwaltung/logic.js fnSchluessel (catalogue
 --     intégré, anciennes écritures, fonctions maison et combinaisons d'app:stammdaten) ; le client n'envoie
 --     plus que (maId, datum[, regel]) ; le serveur rend TOUS les motifs du jour, chacun avec ses fonctions ;
---  ③b les dates sont bornées : planbar_medizinisch_fenster() = [min(J − 45, 1er du mois précédent), J + 62]
+--  ③b les dates sont bornées : planbar_medizinisch_fenster([p_heute]) = [min(J − 45, 1er du mois précédent), J + 62]
 --     (Berlin) ; une question hors borne refuse l'appel (22023) ;
 --  ③c qui peut demander : planbar_medizinisch_berechtigt() — plan.anlegen | schreiben.plan | lohn.write |
 --     schreiben.lohn | sonder.lohnsperren_baustelle | dokumente.medizinisch.select. Droits de production :
@@ -68,13 +68,28 @@
 --  ⑧–⑪ (fin du fichier) : glocke_zurueckziehen, glocke_meldungen, le journal (verlauf_* et event_log).
 --  ⑧ (deletedAt) : une pièce supprimée ne compte pas — inchangé, désormais prouvé par le banc (gus).
 --
+-- TOUR 3 (relecture T2 rejetée, règle du coordinateur 06.11 — corrigé dans ce fichier, jamais posé) :
+--  règle : le détail médical d'une pièce ne se lit que par la personne et par public.med_detail_erlaubt()
+--    (20261106120300) ; pour les autres, la ligne / la cloche n'est pas rendue (masque = absente) ;
+--  B-1 : l'audit générique de ma_dokumente dans event_log (typ ma_dokumente.*, aktion NULL : typ_id,
+--    ablauf_am) — audit_med_verdeckt, par la policy event_log_select (verlauf_med_verdeckt à 4 arguments) ;
+--  B-2 : le journal lit ref_text OBJET (dokument_geprueft|unklar|ungueltig) et details.kategorie ;
+--  B-3 / M-1 : glocke_meldungen et glocke_zurueckziehen : toute cloche d'une pièce (glocke_ist_stueck),
+--    FAIL-CLOSED — pièce inconnue ou purgée, quelle_id illisible : masquée (med_stueck_verdeckt, une règle) ;
+--  M-2 : ⑫ aucune cloche d'une pièce n'est posée dans state:notifv2 (trg_13_notifv2_ohne_stueck) ;
+--  M-3 : toute greffe dont le motif manque lève une exception (P0001) ;
+--  c / d : planbar_medizinisch_fenster(p_heute date default null) ; le régime est celui de la maison.
 -- ROLLBACK :
+--   (tour 3) drop trigger trg_13_notifv2_ohne_stueck on public.app_state ; drop function public.notifv2_ohne_stueck(),
+--     public.med_stueck_verdeckt(text, text, text, text, boolean), public.audit_med_verdeckt(jsonb),
+--     public.verlauf_med_verdeckt(text, text, jsonb, text), public.glocke_ist_stueck(text, text) — après avoir
+--     reposé la policy event_log_select (ci-dessous) ;
 --   update public.app_state_lesematrix set permission = 'verwaltung.daten_lesen|schreiben.abschluss'
 --    where grundschluessel = 'state:verwaltung';
 --   rejouer la part « dispo » de 20261029180500 (update app_state_eigen_spec … 'dispo') ;
 --   rejouer app_state_eigen_schreiben de 20261029180600, app_state_ma_projektion et
 --   app_state_zeile_nur_teil de 20261106120000 ;
---   drop function public.planbar_medizinisch(jsonb), public.planbar_medizinisch_berechtigt(), public.planbar_medizinisch_fenster(),
+--   drop function public.planbar_medizinisch(jsonb), public.planbar_medizinisch_berechtigt(), public.planbar_medizinisch_fenster(date),
 --     public.app_state_fn_kontext(jsonb), public.app_state_fn_schluessel(text, jsonb), public.app_state_fn_code(text, jsonb),
 --     public.app_state_fn_gross(text), public.med_maske(), public.verlauf_med_verdeckt(text, text, jsonb),
 --     public.verlauf_med_verdeckt_pruefen(text, jsonb), public.glocke_med_verdeckt(text, text),
@@ -151,8 +166,7 @@ declare
 begin
   if position('verwaltung_dispo' in v_def) > 0 then return; end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
-    raise notice 'B2 : app_state_ma_projektion — le motif « else null end » n''est pas unique, rien de change';
-    return;
+    raise exception 'B2 : app_state_ma_projektion — le motif « else null end » n''est pas unique' using errcode = 'P0001';   -- TOUR 3 (M-3)
   end if;
   execute replace(v_def, v_alt, v_neu);
 end
@@ -268,8 +282,7 @@ begin
   if position('verwaltung_dispo' in v_def) > 0 then return; end if;
   if (length(v_def) - length(replace(v_def, v_a1, ''))) / length(v_a1) <> 1
      or (length(v_def) - length(replace(v_def, v_a2, ''))) / length(v_a2) <> 1 then
-    raise notice 'B2 : app_state_eigen_schreiben — motifs introuvables ou multiples, rien de change';
-    return;
+    raise exception 'B2 : app_state_eigen_schreiben — motifs introuvables ou multiples' using errcode = 'P0001';   -- TOUR 3 (M-3)
   end if;
   execute replace(replace(v_def, v_a1, v_n1), v_a2, v_n2);
 end
@@ -462,16 +475,19 @@ grant execute on function public.planbar_medizinisch_berechtigt() to authenticat
 
 -- L'horizon utile (tour 2, ③b) : la paie du mois précédent (au plus tôt aujourd'hui − 45 j, ou le 1er
 -- du mois précédent s'il est plus loin) jusqu'à la planification (+ 62 j). Jours de Berlin.
-create or replace function public.planbar_medizinisch_fenster()
+-- TOUR 3 (mineur c) : le jour de référence en paramètre (défaut : aujourd'hui à Berlin) — les bancs
+-- fixent l'horloge (J − 45 / J − 46, et le 1er du mois précédent quand il est plus loin).
+drop function if exists public.planbar_medizinisch_fenster();
+create or replace function public.planbar_medizinisch_fenster(p_heute date default null)
 returns daterange
 language sql
 stable
 as $$
   select daterange(least(t - 45, (date_trunc('month', t) - interval '1 month')::date), t + 62, '[]')
-    from (select (now() at time zone 'Europe/Berlin')::date as t) x
+    from (select coalesce(p_heute, (now() at time zone 'Europe/Berlin')::date) as t) x
 $$;
-revoke all on function public.planbar_medizinisch_fenster() from public, anon;
-grant execute on function public.planbar_medizinisch_fenster() to authenticated, service_role;
+revoke all on function public.planbar_medizinisch_fenster(date) from public, anon;
+grant execute on function public.planbar_medizinisch_fenster(date) to authenticated, service_role;
 
 drop function if exists public.planbar_medizinisch(jsonb, jsonb);
 create or replace function public.planbar_medizinisch(p_fragen jsonb)
@@ -570,7 +586,7 @@ begin
   for f in select x from jsonb_array_elements(p_fragen) x loop
     v_ma := btrim(f ->> 'maId');
     v_tag := (f ->> 'datum')::date;
-    v_regel := case f ->> 'regel' when 'auch_fehlend' then 'auch_fehlend' when 'nur_abgelaufen' then 'nur_abgelaufen' else v_regel0 end;
+    v_regel := v_regel0;   -- TOUR 3 (mineur d) : le régime de la maison (app:stammdaten), jamais celui du client
     v_gr := '[]'::jsonb;
     for t in select x from jsonb_array_elements(v_typen) x loop
       -- l'exemplaire qui compte : celui qui SATISFAIT s'il existe, sinon le plus récent
@@ -613,7 +629,7 @@ $$;
 revoke all on function public.planbar_medizinisch(jsonb) from public, anon;
 grant execute on function public.planbar_medizinisch(jsonb) to authenticated, service_role;
 comment on function public.planbar_medizinisch(jsonb) is
-  'DROITS-FUITES B2 06.11.2026 (tour 2) : pour un profil qui planifie ou libère la paie, par personne et date (JJJJ-MM-TT, horizon planbar_medizinisch_fenster), la planifiabilité au regard des pièces MÉDICALES (types medizinisch ou non classés) — planbar, et des motifs fehlt / abgelaufen / ungeprueft avec les fonctions fermées (clés calculées au serveur). Ni type, ni échéance. Régime : celui de la question (regel) ou d''app:stammdaten, comme verwaltung/logic.js maPlanbar.';
+  'DROITS-FUITES B2 06.11.2026 (tour 2) : pour un profil qui planifie ou libère la paie, par personne et date (JJJJ-MM-TT, horizon planbar_medizinisch_fenster), la planifiabilité au regard des pièces MÉDICALES (types medizinisch ou non classés) — planbar, et des motifs fehlt / abgelaufen / ungeprueft avec les fonctions fermées (clés calculées au serveur). Ni type, ni échéance. Régime : celui d''app:stammdaten (le client ne le choisit pas, tour 3). Limite acceptée : interrogé jour par jour, il dit à un profil autorisé le jour où une pièce cesse de valoir.';
 
 -- =============================================================================
 -- TOUR 2 (relecture B2, 06.11.2026) — CE QUE LES PROFILS NON MÉDICAUX LISAIENT ENCORE
@@ -633,6 +649,8 @@ comment on function public.planbar_medizinisch(jsonb) is
 -- =============================================================================
 
 -- ⑧ ---------------------------------------------------------------------------
+-- TOUR 3 : « V » = public.med_detail_erlaubt() (20261106120300), la seule règle ; sinon
+-- « M|,pièces cachées,|,types cachés,|,mes ids,|,pièces connues non médicales,|,types non médicaux, ».
 create or replace function public.med_maske()
 returns text
 language plpgsql
@@ -644,25 +662,32 @@ declare
   v_schl text := coalesce(auth.uid()::text, '-') || '#' || md5(coalesce(current_setting('request.jwt.claims', true), ''));
   v_alt  text := coalesce(current_setting('josan.med_maske', true), '');
   v_vw   jsonb;
+  v_frei text[];
   v_med  jsonb;
   v_aus  text;
 begin
   if v_alt <> '' and split_part(v_alt, '§', 1) = v_schl then return split_part(v_alt, '§', 2); end if;
-  if not public.app_state_ma_sitzung() and public.authorize('dokumente.medizinisch.select') then
+  if public.med_detail_erlaubt() then
     v_aus := 'V';
   else
     begin
       select a.value::jsonb into v_vw from public.app_state a where a.key = 'state:verwaltung';
     exception when others then v_vw := null;
     end;
-    v_med := public.app_state_verwaltung_med_eintraege(v_vw, public.app_state_verwaltung_frei_typen(v_vw));
+    v_frei := public.app_state_verwaltung_frei_typen(v_vw);
+    v_med := public.app_state_verwaltung_med_eintraege(v_vw, v_frei);
     v_aus := 'M|,' || coalesce((select string_agg(e ->> 'id', ',') from jsonb_array_elements(v_med) e where e ? 'id'), '') || ',|,'
           || coalesce((select string_agg(distinct x, ',') from (
                select e ->> 'typId' as x from jsonb_array_elements(v_med) e where e ? 'typId'
                union
                select t ->> 'id' from jsonb_array_elements(case when jsonb_typeof(v_vw -> 'dokumentTypen') = 'array' then v_vw -> 'dokumentTypen' else '[]' end) t
-                where jsonb_typeof(t) = 'object' and not ((t ->> 'id') = any (public.app_state_verwaltung_frei_typen(v_vw)))) y), '') || ',|,'
-          || coalesce(array_to_string(public.app_state_eigene_ids(), ','), '') || ',';
+                where jsonb_typeof(t) = 'object' and not ((t ->> 'id') = any (v_frei))) y), '') || ',|,'
+          || coalesce(array_to_string(public.app_state_eigene_ids(), ','), '') || ',|,'
+          || coalesce((select string_agg(e ->> 'id', ',')
+                         from jsonb_array_elements(case when jsonb_typeof(v_vw -> 'maDokumente') = 'array' then v_vw -> 'maDokumente' else '[]' end) e
+                        where jsonb_typeof(e) = 'object' and e ? 'id' and (e ->> 'typId') = any (v_frei)
+                          and not exists (select 1 from jsonb_array_elements(v_med) h where h ->> 'id' = e ->> 'id')), '') || ',|,'
+          || coalesce(array_to_string(v_frei, ','), '') || ',';
   end if;
   perform set_config('josan.med_maske', v_schl || '§' || v_aus, true);
   return v_aus;
@@ -671,8 +696,11 @@ $$;
 revoke all on function public.med_maske() from public, anon;
 grant execute on function public.med_maske() to authenticated, service_role;
 
--- Une ligne du journal touche-t-elle une pièce cachée à cette session ? (le test coûteux)
-create or replace function public.verlauf_med_verdeckt_pruefen(p_ref text, p_details jsonb)
+-- Le jugement d'une pièce, la même règle pour le journal et les cloches (TOUR 3 : FAIL-CLOSED).
+-- Rend vrai (masqué) sauf : profil médical ; la porteuse (p_wer est à elle) ; une pièce connue non
+-- médicale ou un type non médical ; une catégorie nommée non médicale. Une pièce ou un type inconnus
+-- (purgés, motif illisible) : masqués.
+create or replace function public.med_stueck_verdeckt(p_dok text, p_typ text, p_wer text, p_kategorie text, p_medizinisch boolean)
 returns boolean
 language plpgsql
 stable
@@ -681,16 +709,50 @@ set search_path to 'public', 'pg_temp'
 as $$
 declare
   m text := public.med_maske();
-  v_ids text; v_typen text; v_ich text;
-  v_wer text := coalesce(p_details ->> 'mitarbeiterId', p_details ->> 'maId', '');
+  v_dok text := nullif(btrim(coalesce(p_dok, '')), '');
+  v_typ text := nullif(btrim(coalesce(p_typ, '')), '');
+  v_wer text := nullif(btrim(coalesce(p_wer, '')), '');
+  v_kat text := nullif(btrim(coalesce(p_kategorie, '')), '');
 begin
   if m = 'V' then return false; end if;
-  v_ids := split_part(m, '|', 2); v_typen := split_part(m, '|', 3); v_ich := split_part(m, '|', 4);
-  if v_wer <> '' and position(',' || v_wer || ',' in v_ich) > 0 then return false; end if;   -- la porteuse
-  return coalesce(p_details ->> 'medizinisch', '') = 'true'
-      or (p_ref is not null and p_ref <> '' and position(',' || p_ref || ',' in v_ids) > 0)
-      or (coalesce(p_details ->> 'typId', '') <> '' and position(',' || (p_details ->> 'typId') || ',' in v_typen) > 0)
-      or (coalesce(p_details ->> 'dokumentId', '') <> '' and position(',' || (p_details ->> 'dokumentId') || ',' in v_ids) > 0);
+  if v_wer is not null and position(',' || v_wer || ',' in split_part(m, '|', 4)) > 0 then return false; end if;   -- la porteuse
+  if coalesce(p_medizinisch, false) or v_kat = 'medizinisch' then return true; end if;
+  if v_dok is not null and position(',' || v_dok || ',' in split_part(m, '|', 2)) > 0 then return true; end if;
+  if v_typ is not null and position(',' || v_typ || ',' in split_part(m, '|', 3)) > 0 then return true; end if;
+  if v_typ is not null and position(',' || v_typ || ',' in split_part(m, '|', 6)) > 0 then return false; end if;
+  if v_dok is not null and position(',' || v_dok || ',' in split_part(m, '|', 5)) > 0 then return false; end if;
+  if v_kat is not null then return false; end if;                                   -- catégorie nommée, non médicale
+  return true;                                                                      -- inconnue : masquée
+end;
+$$;
+revoke all on function public.med_stueck_verdeckt(text, text, text, text, boolean) from public, anon;
+grant execute on function public.med_stueck_verdeckt(text, text, text, text, boolean) to authenticated, service_role;
+
+-- Une ligne du journal touche-t-elle une pièce cachée à cette session ? (le test coûteux)
+-- TOUR 3 (B-2) : ref_text peut être un OBJET (dokument_geprueft|unklar|ungueltig : {dokumentId, typId,
+-- mitarbeiterId}) ; details.kategorie = 'medizinisch' compte (pièce purgée dont le type a disparu).
+create or replace function public.verlauf_med_verdeckt_pruefen(p_ref text, p_details jsonb)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+declare
+  r jsonb;
+  d jsonb := case when jsonb_typeof(p_details) = 'object' then p_details else '{}'::jsonb end;
+begin
+  if public.med_maske() = 'V' then return false; end if;
+  if left(btrim(coalesce(p_ref, '')), 1) = '{' then
+    begin r := p_ref::jsonb; exception when others then r := null; end;
+    if jsonb_typeof(r) <> 'object' then r := '{}'::jsonb; end if;
+  end if;
+  return public.med_stueck_verdeckt(
+    coalesce(nullif(r ->> 'dokumentId', ''), nullif(d ->> 'dokumentId', ''), case when r is null then p_ref end),
+    coalesce(nullif(d ->> 'typId', ''), nullif(r ->> 'typId', '')),
+    coalesce(nullif(d ->> 'mitarbeiterId', ''), nullif(d ->> 'maId', ''), nullif(r ->> 'mitarbeiterId', '')),
+    d ->> 'kategorie',
+    (d ->> 'medizinisch') = 'true');
 end;
 $$;
 revoke all on function public.verlauf_med_verdeckt_pruefen(text, jsonb) from public, anon;
@@ -704,13 +766,62 @@ stable
 as $$
   select case when left(coalesce(p_aktion, ''), 9) = 'dokument_' or left(coalesce(p_aktion, ''), 11) = 'medizinisch'
                    or coalesce(p_payload -> 'details' ->> 'medizinisch', '') = 'true'
+                   or coalesce(p_payload -> 'details' ->> 'kategorie', '') = 'medizinisch'
               then public.verlauf_med_verdeckt_pruefen(p_ref, p_payload -> 'details')
               else false end
 $$;
 revoke all on function public.verlauf_med_verdeckt(text, text, jsonb) from public, anon;
 grant execute on function public.verlauf_med_verdeckt(text, text, jsonb) to authenticated, service_role;
 
--- Une cloche « dok-ablauf » touche-t-elle une pièce cachée à cette session ?
+-- TOUR 3 (B-1) : l'audit générique (trg_99_audit, audit_zeile) de ma_dokumente — typ « ma_dokumente.* »,
+-- aktion NULL, payload = la ligne (insert/delete) ou {alt, neu} (update) : typ_id et ablauf_am. Masquée
+-- sauf profil médical, la porteuse (mitarbeiter_id = la sienne) et une pièce dont TOUS les types nommés
+-- sont connus et non médicaux (dokument_typen.kategorie nommée, autre que medizinisch) — fail-closed.
+create or replace function public.audit_med_verdeckt(p_payload jsonb)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+declare
+  v_zeilen jsonb[];
+  v_typen  text[];
+  v_ma     text[];
+  v_ich    uuid;
+begin
+  if public.med_maske() = 'V' then return false; end if;
+  v_zeilen := array_remove(array[case when p_payload ? 'neu' or p_payload ? 'alt' then p_payload -> 'neu' else p_payload end,
+                                 p_payload -> 'alt'], null);
+  v_typen := array(select distinct nullif(btrim(coalesce(z ->> 'typ_id', '')), '') from unnest(v_zeilen) z);
+  v_ma    := array(select distinct nullif(btrim(coalesce(z ->> 'mitarbeiter_id', '')), '') from unnest(v_zeilen) z);
+  v_ich := public.eigene_mitarbeiter_id();
+  if v_ich is not null and cardinality(v_ma) > 0 and v_ich::text = all (v_ma) then return false; end if;   -- la porteuse
+  if cardinality(v_typen) = 0 or null = any (v_typen) then return true; end if;
+  return exists (select 1 from unnest(v_typen) ty
+                  where not exists (select 1 from public.dokument_typen t
+                                     where t.id::text = ty and nullif(btrim(coalesce(t.kategorie::text, '')), '') is not null
+                                       and t.kategorie::text <> 'medizinisch'));
+end;
+$$;
+revoke all on function public.audit_med_verdeckt(jsonb) from public, anon;
+grant execute on function public.audit_med_verdeckt(jsonb) to authenticated, service_role;
+
+-- La lecture directe d'event_log : le journal (verlauf) ET l'audit de ma_dokumente.
+create or replace function public.verlauf_med_verdeckt(p_aktion text, p_ref text, p_payload jsonb, p_tabelle text)
+returns boolean
+language sql
+stable
+as $$
+  select case when p_tabelle = 'ma_dokumente' then public.audit_med_verdeckt(p_payload)
+              else public.verlauf_med_verdeckt(p_aktion, p_ref, p_payload) end
+$$;
+revoke all on function public.verlauf_med_verdeckt(text, text, jsonb, text) from public, anon;
+grant execute on function public.verlauf_med_verdeckt(text, text, jsonb, text) to authenticated, service_role;
+
+-- Une cloche d'une pièce (dok-ablauf, dok-ablauf-ma, dok-pruefung, dokument-geloescht ; tout typ
+-- dokument_*) touche-t-elle une pièce cachée à cette session ? TOUR 3 (M-1) : FAIL-CLOSED — une pièce
+-- inconnue (purgée) ou une quelle_id illisible : masquée. La porteuse : « an » = ma:<elle>.
 create or replace function public.glocke_med_verdeckt(p_quelle_id text, p_an text)
 returns boolean
 language plpgsql
@@ -720,18 +831,26 @@ set search_path to 'public', 'pg_temp'
 as $$
 declare
   m text := public.med_maske();
-  v_dok text := (regexp_match(coalesce(p_quelle_id, ''), '^dok-ablauf(?:-ma)?:([^:]+):'))[1];
-  v_ich text;
+  v_dok text := (regexp_match(coalesce(p_quelle_id, ''), '^(?:dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):([^:]+)'))[1];
 begin
   if m = 'V' then return false; end if;
-  v_ich := split_part(m, '|', 4);
-  if p_an like 'ma:%' and position(',' || substr(p_an, 4) || ',' in v_ich) > 0 then return false; end if;
-  if v_dok is null then return false; end if;
-  return position(',' || v_dok || ',' in split_part(m, '|', 2)) > 0;
+  return public.med_stueck_verdeckt(v_dok, null, case when p_an like 'ma:%' then substr(p_an, 4) end, null, false);
 end;
 $$;
 revoke all on function public.glocke_med_verdeckt(text, text) from public, anon;
 grant execute on function public.glocke_med_verdeckt(text, text) to authenticated, service_role;
+
+-- La cloche est-elle celle d'une pièce ? (le test bon marché, avant glocke_med_verdeckt)
+create or replace function public.glocke_ist_stueck(p_typ text, p_quelle_id text)
+returns boolean
+language sql
+immutable
+as $$
+  select left(coalesce(p_typ, ''), 9) = 'dokument_'
+      or coalesce(p_quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):'
+$$;
+revoke all on function public.glocke_ist_stueck(text, text) from public, anon;
+grant execute on function public.glocke_ist_stueck(text, text) to authenticated, service_role;
 
 -- ⑨ ---------------------------------------------------------------------------
 create or replace function public.glocke_zurueckziehen(p_ids text[])
@@ -759,8 +878,8 @@ begin
      -- TOUR 2 (relecture B1 ④) : le critère du lot — une session sans droit (Mitarbeiter, ou profil Dispo
      -- sans aucun droit : app_state_ma_sitzung) ne retire que ce qu'elle a émis ou sa propre copie
      and (not public.app_state_ma_sitzung() or n.absender_id = v_uid or n.empfaenger_id = v_uid)
-     -- DROITS-FUITES B2 tour 2 : l'échéance d'une pièce que ce profil ne voit pas reste
-     and not (n.quelle_id like 'dok-ablauf%' and public.glocke_med_verdeckt(n.quelle_id, null));
+     -- DROITS-FUITES B2 tour 2 / 3 : la cloche d'une pièce que ce profil ne voit pas reste (fail-closed)
+     and not (public.glocke_ist_stueck(n.typ, n.quelle_id) and public.glocke_med_verdeckt(n.quelle_id, n.an));
   get diagnostics v_n = row_count;
   perform set_config('josan.intern', '', true);
   return v_n;
@@ -797,8 +916,9 @@ begin
        and n.zurueckgezogen_am is null
        and n.typ <> 'push_probe'
        and (p_typen is null or n.typ = any (p_typen))
-       -- DROITS-FUITES B2 tour 2 : l'échéance d'une pièce médicale, aux profils médicaux et à la porteuse
-       and not (n.typ = 'dokument_ablauf' and public.glocke_med_verdeckt(n.quelle_id, n.an))
+       -- DROITS-FUITES B2 tour 2 / 3 (B-3, M-1) : la cloche d'une pièce (échéance, contrôle, suppression)
+       -- aux profils médicaux, à la porteuse, et pour une pièce connue non médicale — sinon masquée
+       and not (public.glocke_ist_stueck(n.typ, n.quelle_id) and public.glocke_med_verdeckt(n.quelle_id, n.an))
      order by n.quelle_id, n.created_at desc, n.id;
 end;
 $$;
@@ -816,12 +936,13 @@ begin
   foreach v_fn in array array['public.verlauf_seite(text, timestamptz, timestamptz, text, timestamptz, bigint, integer)',
                               'public.verlauf_richtigstellungen(text, integer, text[])',
                               'public.verlauf_zu_refs(text[], integer)'] loop
-    if to_regprocedure(v_fn) is null then continue; end if;
+    if to_regprocedure(v_fn) is null then
+      raise exception 'B2 : % introuvable — le masque du journal ne peut pas être posé', v_fn using errcode = 'P0001';
+    end if;
     v_def := pg_get_functiondef(v_fn::regprocedure);
     if position('verlauf_med_verdeckt' in v_def) > 0 then continue; end if;
-    if position(v_alt in v_def) = 0 then
-      raise notice 'B2 tour 2 : % — motif « where l.quelle_key = verlauf » introuvable, rien de change', v_fn;
-      continue;
+    if position(v_alt in v_def) = 0 then   -- TOUR 3 (M-3) : jamais en silence (chaque occurrence est greffée)
+      raise exception 'B2 : % — motif « where l.quelle_key = verlauf » introuvable', v_fn using errcode = 'P0001';
     end if;
     execute replace(v_def, v_alt, v_neu);
   end loop;
@@ -834,7 +955,7 @@ declare
   r record;
   v_def text;
   v_alt text := 'using ((select public.authorize(''''verlauf.select'''')))';
-  v_neu text := 'using ((select public.authorize(''''verlauf.select'''')) and not public.verlauf_med_verdeckt(aktion, ref_text, payload))';
+  v_neu text := 'using ((select public.authorize(''''verlauf.select'''')) and not public.verlauf_med_verdeckt(aktion, ref_text, payload, tabelle))';
 begin
   for r in select c.relname from pg_class c join pg_namespace s on s.oid = c.relnamespace
             where s.nspname = 'public' and (c.relname = 'event_log' or c.oid in (
@@ -842,18 +963,64 @@ begin
               and exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname and p.policyname = 'event_log_select') loop
     execute format('drop policy event_log_select on public.%I', r.relname);
     execute format('create policy event_log_select on public.%I for select to authenticated using '
-                || '((select public.authorize(''verlauf.select'')) and not public.verlauf_med_verdeckt(aktion, ref_text, payload))', r.relname);
+                || '((select public.authorize(''verlauf.select'')) and not public.verlauf_med_verdeckt(aktion, ref_text, payload, tabelle))', r.relname);
   end loop;
-  if to_regprocedure('public.event_log_partition_anlegen(date)') is not null then
-    v_def := pg_get_functiondef('public.event_log_partition_anlegen(date)'::regprocedure);
-    if position('verlauf_med_verdeckt' in v_def) = 0 and position(v_alt in v_def) > 0 then
-      execute replace(v_def, v_alt, v_neu);
-    elsif position('verlauf_med_verdeckt' in v_def) = 0 then
-      raise notice 'B2 tour 2 : event_log_partition_anlegen — policy introuvable, rien de change';
+  if to_regprocedure('public.event_log_partition_anlegen(date)') is null then
+    raise exception 'B2 : event_log_partition_anlegen introuvable' using errcode = 'P0001';
+  end if;
+  v_def := pg_get_functiondef('public.event_log_partition_anlegen(date)'::regprocedure);
+  -- tour 2 déjà greffé (3 arguments) : on passe au tour 3 (4 arguments, avec tabelle)
+  v_def := replace(v_def, 'verlauf_med_verdeckt(aktion, ref_text, payload))', 'verlauf_med_verdeckt(aktion, ref_text, payload, tabelle))');
+  if position('verlauf_med_verdeckt' in v_def) = 0 then
+    if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then   -- TOUR 3 (M-3)
+      raise exception 'B2 : event_log_partition_anlegen — policy introuvable ou multiple' using errcode = 'P0001';
     end if;
+    v_def := replace(v_def, v_alt, v_neu);
+  end if;
+  execute v_def;
+  if not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = 'event_log' and p.policyname = 'event_log_select') then
+    raise exception 'B2 : policy event_log_select introuvable sur event_log' using errcode = 'P0001';
   end if;
 end
 $do$;
+
+-- ⑫ TOUR 3 (M-2) ---------------------------------------------------------------
+-- state:notifv2 (la copie KV des cloches) est lue en entier par les profils Dispo et par la MA. Décision
+-- du coordinateur : aucune cloche d'une pièce (glocke_ist_stueck : dok-ablauf, dok-ablauf-ma, dok-pruefung,
+-- dokument-geloescht, typ dokument_*) n'y est jamais écrite — elles vivent dans la table notifications,
+-- lue par glocke_meldungen (masque ⑩). Mesuré en prod (lecture seule) : 1 clé, 4952 octets, 0 « dok-ablauf »,
+-- 0 « dokument_ » — rien à nettoyer. Le garde est au serveur : toute écriture de la copie (navigateur,
+-- restauration, rejeu) la perd avant d'être posée ; le navigateur ne l'envoie plus (notifications/repository.js).
+create or replace function public.notifv2_ohne_stueck()
+returns trigger
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+declare
+  v     jsonb;
+  v_neu jsonb;
+begin
+  if new.value is null or position('dok' in new.value) = 0 then return new; end if;   -- le cas courant : rien à lire
+  begin
+    v := new.value::jsonb;
+  exception when others then return new;
+  end;
+  if jsonb_typeof(v) <> 'array' then return new; end if;
+  select coalesce(jsonb_agg(x.e order by x.n), '[]'::jsonb) into v_neu
+    from jsonb_array_elements(v) with ordinality x(e, n)
+   where not (jsonb_typeof(x.e) = 'object' and public.glocke_ist_stueck(x.e ->> 'typ', x.e ->> 'id'));
+  if jsonb_array_length(v_neu) <> jsonb_array_length(v) then
+    new.value := v_neu::text;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.notifv2_ohne_stueck() from public, anon, authenticated;
+drop trigger if exists trg_13_notifv2_ohne_stueck on public.app_state;
+create trigger trg_13_notifv2_ohne_stueck before insert or update of value on public.app_state
+  for each row when (new.key = 'state:notifv2' or new.key like '%:state:notifv2')
+  execute function public.notifv2_ohne_stueck();
 
 -- LECTURE SEULE, POUR LE COORDINATEUR (à jouer en prod, rien n'est réécrit) — les lignes anciennes du
 -- journal qui portent une pièce médicale (typId médical ou non classé, ou ref d'une pièce cachée) :

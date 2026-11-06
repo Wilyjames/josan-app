@@ -54,7 +54,14 @@
 --    les tests par entrée sont des recherches dans un ensemble (jsonb ?), plus des balayages.
 --    Effet : une entrée ist SANS maId d'une semaine hors de la fenêtre ne part plus chez la MA (ses
 --    entrées à sa maId, si) ; la Dispo lit toujours tout.
--- Banc : src/__tests__/droits-fuites/b1-ma-eigene-zeilen-pglite.test.js et b1-tour2-pglite.test.js
+-- TOUR 3 (relecture T2, décisions du coordinateur 06.11 — corrigé dans ce fichier, jamais posé) :
+--  a  une session Mitarbeiter sans maId ne résout plus par le nom de son profil (app_state_eigene_ids,
+--     app_state_eigener_name : ma_von_name / profiles.name seulement hors session MA) — fail-closed ;
+--  b  une entrée ist sans maId posée dans une cellule dont la maId est la sienne lui est livrée QUELLE
+--     QUE SOIT la semaine ; la fenêtre ne borne plus que le repli par le nom (app_state_ma_wochen_kurz) ;
+--     une semaine hors fenêtre où son id n'apparaît pas n'est pas lue. Coût (pglite, b1-kosten-perf) :
+--     monde du tour 2 68–71 ms ; ist sur 26 semaines (16 hors fenêtre) 86–98 ms.
+-- Banc : src/__tests__/droits-fuites/b1-ma-eigene-zeilen-pglite.test.js, b1-tour2-pglite.test.js et b3-tour3-pglite.test.js
 --   (rouges sans ce fichier).
 -- ROLLBACK (immédiat, sans deploy) :
 --   update public.app_state_eigen_spec set spec = spec - 'ma'
@@ -64,6 +71,7 @@
 --    fonctions restent inoffensives.)
 --   La règle des homonymes de app_state_ma_schichten_sicht : rejouer sa définition de
 --    20261103172100 (« maid = moi OU nom = mon nom »).
+--   (tour 3) app_state_eigene_ids / app_state_eigener_name : rejouer leur définition de 20261027040100.
 -- =============================================================================
 
 -- ② ---------------------------------------------------------------------------
@@ -128,6 +136,49 @@ end $do$;
 -- (le lundi au plus 70 jours avant aujourd'hui) jusqu'à la planification (+ 63 jours), jours de Berlin.
 -- Une étiquette de semaine « jj.mm-jj.mm.aa » (weekTagFor, lib/dates.js) se date sans lire le plan ;
 -- une étiquette d'une autre forme (KW45…) reste prise : on ne devine pas.
+-- TOUR 3 (relecture T2, mineur a) : UNE MA SANS maId NE RÉSOUT PLUS PAR LE NOM DE SON PROFIL.
+-- Avant (20261027040100) : sans mitarbeiter_uuid ni mitarbeiter_id, ma_von_name(profiles.name) désignait
+-- une fiche — une MA « Bert Brandt » sans maId recevait verf / qualis / ist de la fiche Bert Brandt, et
+-- était « porteuse » de ses cloches et de son journal. Pour une session Mitarbeiter (app_state_ma_sitzung),
+-- seuls mitarbeiter_uuid et mitarbeiter_id comptent : sans eux, rien (fail-closed). Les sessions Dispo :
+-- inchangées. (Mesuré en prod par le coordinateur : 1 MA réelle active sans mitarbeiter_id, à relier.)
+create or replace function public.app_state_eigene_ids()
+returns text[]
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+  select coalesce(array_agg(distinct i) filter (where i is not null and i <> ''), '{}')
+    from public.profiles p
+    left join public.mitarbeiter m
+      on m.id = coalesce(p.mitarbeiter_uuid, public.ma_von_source(p.mitarbeiter_id),
+                         case when not public.app_state_ma_sitzung() then public.ma_von_name(p.name) end)
+    cross join lateral unnest(array[p.mitarbeiter_id, m.source_key,
+                                    regexp_replace(coalesce(m.source_key, ''), '^ma:', ''), m.id::text]) as t(i)
+   where p.id = auth.uid() and coalesce(p.aktiv, true);
+$$;
+revoke all on function public.app_state_eigene_ids() from public, anon;
+grant execute on function public.app_state_eigene_ids() to authenticated, service_role;
+
+create or replace function public.app_state_eigener_name()
+returns text
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+  select nullif(lower(btrim(coalesce(m.name, case when not public.app_state_ma_sitzung() then p.name end, ''))), '')
+    from public.profiles p
+    left join public.mitarbeiter m
+      on m.id = coalesce(p.mitarbeiter_uuid, public.ma_von_source(p.mitarbeiter_id),
+                         case when not public.app_state_ma_sitzung() then public.ma_von_name(p.name) end)
+   where p.id = auth.uid() and coalesce(p.aktiv, true)
+   limit 1;
+$$;
+revoke all on function public.app_state_eigener_name() from public, anon;
+grant execute on function public.app_state_eigener_name() to authenticated, service_role;
+
 create or replace function public.app_state_ma_woche_im_fenster(p_tag text)
 returns boolean
 language plpgsql
@@ -181,28 +232,34 @@ begin
     -- app_state_ma_schichten_sicht 20261103172100 : l'id, ou chaque mot du nom, dans le texte des
     -- personnes du Block ; une id ou un nom hors de l'ASCII simple : tous les Blocks).
     with roh as materialized (
-           select t, public.app_state_ma_json(s.value) as j
-             from unnest(v_fehlt) t
-             join public.app_state s on s.key = coalesce(p_praefix, '') || 'plan:week:' || t),
+           select x.t, public.app_state_ma_json(x.value) as j, x.im_fenster
+             from (select t, s.value, public.app_state_ma_woche_im_fenster(t) as im_fenster
+                     from unnest(v_fehlt) t
+                     join public.app_state s on s.key = coalesce(p_praefix, '') || 'plan:week:' || t) x
+            -- hors de la fenêtre, seule la maId compte : une semaine où son id n'apparaît pas n'est pas lue
+            where x.im_fenster or v_alle or not v_id_ok or strpos(x.value, '"' || p_id || '"') > 0),
+         -- TOUR 3 (mineur b) : la maId de la cellule vaut pour TOUTES les semaines ; la fenêtre
+         -- (app_state_ma_woche_im_fenster) ne borne que le repli par le nom.
          w as materialized (
-           select roh.t,
-                  case when v_alle or jsonb_typeof(roh.j -> 'blocks') is distinct from 'array' then roh.j
+           select f.t, f.im_fenster,
+                  case when v_alle or jsonb_typeof(f.j -> 'blocks') is distinct from 'array' then f.j
                        else jsonb_build_object('blocks', (
                          select coalesce(jsonb_agg(case
                                   when jsonb_typeof(b.blk -> 'p') = 'array'
                                        and ((v_id_ok and strpos((b.blk -> 'p')::text, p_id) > 0)
-                                            or (v_name_ok and cardinality(v_worte) > 0
+                                            or (f.im_fenster and v_name_ok and cardinality(v_worte) > 0
                                                 and not exists (select 1 from unnest(v_worte) x(wort)
                                                                  where strpos(lower((b.blk -> 'p')::text), x.wort) = 0)))
                                   then jsonb_build_object('p', b.blk -> 'p') else '{}'::jsonb end order by b.nr), '[]'::jsonb)
-                           from jsonb_array_elements(roh.j -> 'blocks') with ordinality b(blk, nr))) end as j
-             from roh),
-         c as materialized (select w.t as tag, c.* from w cross join lateral public.app_state_ma_woche_zellen(w.j) c),
+                           from jsonb_array_elements(f.j -> 'blocks') with ordinality b(blk, nr))) end as j
+             from roh f),
+         c as materialized (select w.t as tag, w.im_fenster, c.* from w cross join lateral public.app_state_ma_woche_zellen(w.j) c),
          z as materialized (
            select c.tag, c.bi, c.d, c.pi, c.name, c.funktion, c.zweit,
                   case when nullif(btrim(coalesce(c.maid, '')), '') is not null
                        then p_id is not null and btrim(c.maid) = p_id
-                       else (p_id is not null and c.maid = p_id) or (p_name is not null and public.app_state_ma_namensschluessel(c.name) = p_name) end as eigen
+                       else (p_id is not null and c.maid = p_id)
+                            or (c.im_fenster and p_name is not null and public.app_state_ma_namensschluessel(c.name) = p_name) end as eigen
              from c),
          sk as materialized (select distinct z.tag, z.bi, z.d from z
                               where z.eigen and (public.app_state_ma_ist_sakra(z.funktion) or public.app_state_ma_ist_sakra(z.zweit))),
@@ -245,11 +302,9 @@ begin
   end if;
   -- l'étiquette = la clé sans ses trois derniers segments (sans expression régulière par entrée : une clé
   -- mal formée donne une étiquette sans plan, sans effet)
-  v_tags := array(select distinct left(k2, length(k2) - strpos(reverse(k2), '_'))
-                    from (select left(k1, length(k1) - strpos(reverse(k1), '_')) k2
-                            from (select left(k, length(k) - strpos(reverse(k), '_')) k1 from jsonb_object_keys(p_wert) k) a) b
-                   where strpos(k2, '_') > 0);
-  v_tags := array(select t from unnest(v_tags) t where public.app_state_ma_woche_im_fenster(t));   -- une fois par semaine, pas par entrée
+  -- TOUR 3 : l'étiquette n'a jamais de « _ » (« jj.mm-jj.mm.aa ») — le premier segment d'une clé à quatre segments
+  v_tags := array(select distinct split_part(k, '_', 1) from jsonb_object_keys(p_wert) k where split_part(k, '_', 4) <> '');
+  -- TOUR 3 (mineur b) : toutes les semaines — la fenêtre ne borne plus que le repli par le nom (wochen_kurz)
   with k as (select w.tag, w.j from jsonb_each(public.app_state_ma_wochen_kurz(p_praefix, v_tags, p_id, p_name)) w(tag, j))
   select coalesce((select jsonb_object_agg(k.tag || '_' || e.x, true) from k, jsonb_object_keys(k.j -> 'e') e(x)), '{}'::jsonb),
          coalesce((select jsonb_object_agg(k.tag || '_' || e.x, true) from k, jsonb_object_keys(k.j -> 's') e(x)), '{}'::jsonb)
@@ -286,13 +341,16 @@ begin
   end if;
   if p_name is null then return '{}'::jsonb; end if;
   if not coalesce(p_team, false) then
-    -- « endet:_{name} » (app_state_ma_schluessel_eigen), en ligne : la clé de nom calculée une fois par entrée
-    return coalesce((select jsonb_object_agg(x.k, x.v) from jsonb_each(p_wert) x(k, v)
-                      where strpos(x.k, '_') > 0 and length(x.k) > length(p_name) + 1
-                        and public.app_state_ma_namensschluessel(substr(x.k, strpos(x.k, '_') + 1)) = p_name), '{}'::jsonb);
+    -- « endet:_{name} » (app_state_ma_schluessel_eigen) ; TOUR 3 : la clé de nom une fois par NOM distinct
+    return coalesce((select jsonb_object_agg(x.k, x.v)
+                       from jsonb_each(p_wert) x(k, v)
+                       join (select a.s from (select distinct substr(k, strpos(k, '_') + 1) as s from jsonb_object_keys(p_wert) k
+                                               where strpos(k, '_') > 0) a
+                              where public.app_state_ma_namensschluessel(a.s) = p_name) n
+                         on n.s = substr(x.k, strpos(x.k, '_') + 1)
+                      where strpos(x.k, '_') > 0 and length(x.k) > length(p_name) + 1), '{}'::jsonb);
   end if;
-  v_tags := array(select distinct split_part(k, '_', 1) from jsonb_object_keys(p_wert) k where strpos(k, '_') > 1);
-  v_tags := array(select t from unnest(v_tags) t where public.app_state_ma_woche_im_fenster(t));   -- une fois par semaine, pas par entrée
+  v_tags := array(select distinct split_part(k, '_', 1) from jsonb_object_keys(p_wert) k where strpos(k, '_') > 1);   -- TOUR 3 : toutes les semaines (la fenêtre : repli par nom, wochen_kurz)
   select coalesce(jsonb_object_agg(w.tag || '|' || t.nk, t.pfs), '{}'::jsonb) into v_team
     from jsonb_each(public.app_state_ma_wochen_kurz(p_praefix, v_tags, p_id, p_name)) w(tag, j),
          jsonb_each(w.j -> 't') t(nk, pfs);
@@ -307,8 +365,10 @@ begin
                          where exists (select 1 from jsonb_array_elements_text(v_team -> (split_part(x.k, '_', 1) || '|' || n.nk)) p(pf)
                                         where left(s.k, length(p.pf)) = p.pf))
              end as v
-        from jsonb_each(p_wert) x(k, v),
-             lateral (select public.app_state_ma_namensschluessel(substr(x.k, strpos(x.k, '_') + 1)) as nk) n
+        from jsonb_each(p_wert) x(k, v)
+        join (select a.s, public.app_state_ma_namensschluessel(a.s) as nk   -- TOUR 3 : une fois par nom distinct
+                from (select distinct substr(k, strpos(k, '_') + 1) as s from jsonb_object_keys(p_wert) k where strpos(k, '_') > 1) a) n
+          on n.s = substr(x.k, strpos(x.k, '_') + 1)
        where strpos(x.k, '_') > 1) y
      where y.v is not null), '{}'::jsonb);
 end;

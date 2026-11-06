@@ -253,12 +253,15 @@ describe("B2 · ④ planbar_medizinisch", () => {
       expect(new Set(alle)).toEqual(new Set(regel === "auch_fehlend" ? ["abgelaufen", "ungeprueft", "fehlt"] : ["abgelaufen", "ungeprueft"]));
     });
   }
-  it("la question porte son régime (prévisualisation d'un changement) : il prime sur celui des Stammdaten", async () => {
+  it("tour 3 (d) : le régime est celui de la maison — un « regel » dans la question n'y change rien", async () => {
     await regelSetzen("nur_abgelaufen");
     const [a, b] = await fragenAls("lohn", [{ maId: "carl-c", datum: P(0) }, { maId: "carl-c", datum: P(0), regel: "auch_fehlend" }]);
     expect(a.planbar).toBe(true);
-    expect(b.planbar).toBe(false);
-    expect(b.gruende.map((g) => g.motiv)).toContain("fehlt");
+    expect(b).toEqual(a);   // avant (tour 2) : « fehlt » — le client révélait une pièce Pflicht absente en régime nur_abgelaufen
+    await regelSetzen("auch_fehlend");
+    const [c] = await fragenAls("lohn", [{ maId: "carl-c", datum: P(0), regel: "nur_abgelaufen" }]);
+    expect(c.planbar).toBe(false);
+    expect(c.gruende.map((g) => g.motiv)).toContain("fehlt");
   });
   it("⑧ une pièce SUPPRIMÉE ne rend pas planbar (gus : sa seule G25 valable est supprimée ; sa seule Psy aussi)", async () => {
     await regelSetzen("auch_fehlend");

@@ -79,4 +79,28 @@ describe("B1 tour 2 · ⑥ le coût de la projection", () => {
     expect(groesse).toBeGreaterThan(300 * 1024);
     expect(median).toBeLessThan(100);
   }, 600000);
+
+  // TOUR 3 (mineur b) : la maId de la cellule vaut pour TOUTES les semaines — le pire cas : des entrées ist
+  // dans 16 semaines HORS de la fenêtre (J − 140 … J − 35 ; une sur deux sans maId), chacune fait lire son plan.
+  it("tour 3 (b) : + 16 semaines anciennes dans state:ist — médiane mesurée, sous 100 ms", async () => {
+    const ist = JSON.parse((await q("select value from public.app_state where key = 'state:ist'"))[0].value);
+    for (let w = -20; w < -4; w += 1) {
+      const mon = montagVon(heute()); mon.setDate(mon.getDate() + 7 * w);
+      const tag = tagVon(mon);
+      for (let b = 0; b < 12; b += 1) for (let d = 0; d < 5; d += 1)
+        ist[`${tag}_${b}_${d}_0`] = { von: "07:00", bis: "15:30", st: "bestaetigt", ...(b % 2 ? { maId: `p-${b}` } : {}) };
+    }
+    await setzen(db, "state:ist", ist);
+    const keys = ["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"];
+    const lesen = () => als("bert", () => q("select * from public.app_state_eigen_viele_lesen($1::text[])", [keys]));
+    await lesen(); await lesen();
+    const zeiten = [];
+    for (let i = 0; i < 9; i += 1) { const t0 = performance.now(); await lesen(); zeiten.push(performance.now() - t0); }
+    zeiten.sort((a, b) => a - b);
+    const groesse = (await q("select sum(length(value))::int n from public.app_state where key = any($1)", [keys]))[0].n;
+    const bericht = `[B1 tour 3 b] ${Math.round(groesse / 1024)} Ko, ist sur 26 semaines · eigen_viele (MA) : médiane ${zeiten[4].toFixed(1)} ms (${zeiten.map((x) => x.toFixed(0)).join(", ")})`;
+    console.log(bericht);
+    if (process.env.DF_MESSUNG) fs.appendFileSync(process.env.DF_MESSUNG, bericht + "\n");
+    expect(zeiten[4]).toBeLessThan(100);
+  }, 600000);
 });
