@@ -39,6 +39,6 @@ const res = await parallel(GRAPPES.map((g) => () => agent(`${REGLES}
 
 ${g.txt}
 Le commit de ta grappe : ${g.c} (son parent est la grappe précédente ou ${BASE}). Joue sur la tête 0ea37c4cf, sur 54396fd42 (tour 3) ET sur ${BASE} pour les comparaisons. Ton dossier de travail : ${S}/h3rel4/${g.k}/ (worktrees W pour la tête, B pour la base).`,
-  { label: `relecture4:h3-${g.k}`, phase: 'Relecture', schema: VERDICT, model: 'claude-opus-5' })
+  { label: `relecture4:h3-${g.k}`, phase: 'Relecture', schema: VERDICT })
   .then((v) => ({ grappe: g.k, ...v }), (e) => ({ grappe: g.k, verdict: 'absent', problemes: [], resume: String(e) }))))
 return res
