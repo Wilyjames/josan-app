@@ -20,6 +20,8 @@
 //   ④ les colonnes demandées par le chemin Notfall ⊂ grant de la migration.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// tour 2 : la semaine que la porte du plan rend se change par cas.
+const AKT = vi.hoisted(() => ({ woche: null }));
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -36,20 +38,32 @@ const zelle = (name, maId, funktion) => ({ gemeldet: name, maId, funktion });
 const person = (name, maId, funktion, tag = 1) => ({
   name, perDay: Array.from({ length: 7 }, (_, d) => (d === tag ? zelle(name, maId, funktion) : {})),
 });
-const WOCHE = {
+const wocheMit = (pers) => ({
   tag: "23.11-29.11.26", monday: MONTAG.toISOString(),
   blocks: [{
     titles: ["", "Baustelle Nord", "", "", "", "", ""],
     days: Array.from({ length: 7 }, (_, d) => (d === 1 ? { uhrzeit: "07:00-16:00" } : {})),
-    pers: [person("Sakra Eins", "ma-sakra", "150 SAKRA"), person("Helfer Zwei", "ma-helfer", "200 HELFER")],
+    pers,
   }],
-};
+});
+const WOCHE = wocheMit([person("Sakra Eins", "ma-sakra", "150 SAKRA"), person("Helfer Zwei", "ma-helfer", "200 HELFER")]);
+// Une semaine d'AVANT W1 : aucune cellule ne porte d'id — seul le recours par nom.
+const WOCHE_ALT = wocheMit([person("Sakra Eins", "", "150 SAKRA"), person("Leiter Drei", "", "200 HELFER")]);
+AKT.woche = WOCHE;
 vi.mock("../../data/repositories/planung.js", () => ({
-  planungRepository: { listWeeks: async () => [WOCHE.tag], readWeek: async () => WOCHE },
+  planungRepository: { listWeeks: async () => [AKT.woche.tag], readWeek: async () => AKT.woche },
 }));
 
 const MELDER = "00000000-0000-4000-8000-0000000e5a01";
-const roh = async (text, p) => (await G.db.query(text, p)).rows;
+const LEITER = "00000000-0000-4000-8000-0000000e5a02";   // Einsatzleiter : mitarbeiter.select
+const SAKRA_KONTO = "00000000-0000-4000-8000-0000000e5a03";
+const BUERO = "00000000-0000-4000-8000-0000000e5a04";   // dispo:verwaltung, où le serveur dévie
+// En superutilisateur ET sans les claims de la dernière requête REST : sinon un
+// trigger (profiles → state:dispoprofiles) juge l'écriture comme celle du Mitarbeiter.
+const roh = async (text, p) => G.reihe(async () => {
+  await G.db.query("select set_config('request.jwt.claims', '', false)");
+  return (await G.db.query(text, p)).rows;
+});
 const mitarbeiterFehler = () => G.protokoll.filter((p) => p.tabelle === "mitarbeiter" && p.status >= 400);
 
 let S, M, T;
@@ -60,8 +74,12 @@ beforeAll(async () => {
   await G.db.exec(fs.readFileSync(SEED, "utf8"));
   await roh("insert into auth.users (id, email) values ($1, 'helfer@notfall.test')", [MELDER]);
   await roh("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'helfer@notfall.test', 'mitarbeiter', 'ma-helfer', 'Helfer Zwei')", [MELDER]);
+  await roh("insert into auth.users (id, email) values ($1, 'leiter@notfall.test'), ($2, 'sakra@notfall.test')", [LEITER, SAKRA_KONTO]);
+  await roh("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name) values ($1, 'leiter@notfall.test', 'disposition', 'einsatzleiter', 'ma-leiter', 'Leiter Drei')", [LEITER]);
+  // Un homonyme INACTIF du Sakra (parti) : il ne doit ni gagner ni rendre le nom ambigu.
   await roh(`insert into public.mitarbeiter (name, source_key, funktionen, aktiv, tel, pin) values
-    ('Sakra Eins', 'ma-sakra', '{sakra}', true, '000', 'x'), ('Helfer Zwei', 'ma-helfer', '{helfer}', true, '000', 'y')`);
+    ('Sakra Eins', 'ma-sakra', '{sakra}', true, '000', 'x'), ('Helfer Zwei', 'ma-helfer', '{helfer}', true, '000', 'y'),
+    ('Leiter Drei', 'ma-leiter', '{helfer}', true, '000', 'z'), ('Sakra Eins', 'ma-alt', '{sakra}', false, '000', 'w')`);
   G.sub = MELDER;
   const ls = new Map();
   vi.stubGlobal("localStorage", {
@@ -82,24 +100,34 @@ beforeAll(async () => {
 afterAll(async () => { await G.db?.close(); });
 
 describe("Notfall-Sakra unter dem Spaltenrecht der Produktion", () => {
-  it("① + ② der Sakra der Schicht wird gefunden, die Lesung von mitarbeiter antwortet 200", async () => {
+  it("① la lecture du chemin Notfall répond 200 au Mitarbeiter, sans aucune colonne refusée", async () => {
+    G.sub = MELDER;
     G.protokoll.length = 0;
-    const sak = await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: { maId: "ma-helfer", name: "Helfer Zwei" } });
+    const sd = await T.notfallMitarbeiterLesen();
     expect(mitarbeiterFehler().map((p) => p.status + " " + p.fehler)).toEqual([]);
     expect(G.protokoll.some((p) => p.tabelle === "mitarbeiter" && p.status === 200)).toBe(true);
-    expect(sak).toEqual({ id: "ma-sakra", name: "Sakra Eins" });
+    expect(sd.mitarbeiter.map((m) => m.id)).toContain("ma-helfer");   // RLS : sa propre fiche
   });
 
-  it("③ die Notfall-Glocke geht auch an ma:ma-sakra", async () => {
+  it("② cellule W1 : le Sakra de la Schicht est trouvé", async () => {
+    G.sub = MELDER; AKT.woche = WOCHE;
+    expect(await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: { maId: "ma-helfer", name: "Helfer Zwei" } }))
+      .toEqual({ id: "ma-sakra", name: "Sakra Eins" });
+  });
+
+  it("③ die Notfall-Glocke geht auch an ma:ma-sakra (eigenes Lot, nach der Einsatzleitung)", async () => {
+    G.sub = MELDER; AKT.woche = WOCHE;
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(DIENSTAG_MITTAG);
     const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
     setVerlaufAkteur({ maId: "ma-helfer", name: "Helfer Zwei" });
     const gesendet = [];
+    let nach;
     try {
-      const ok = await M.maMeldungSenden({ sendeAlle: async (l) => { gesendet.push(...l); } }, "notfall",
-        { msgId: "m1", text: "Notfall auf der Baustelle" });
+      const ok = await M.maMeldungSenden({ sendeAlle: async (l) => { gesendet.push(...l); return l; } }, "notfall",
+        { msgId: "m1", text: "Notfall auf der Baustelle", nachlauf: (p) => { nach = p; } });
       expect(ok).toBe(true);
+      expect(await nach).toBe(true);
     } finally { vi.useRealTimers(); setVerlaufAkteur(null); }
     expect(gesendet.map((n) => n.an)).toContain("ma:ma-sakra");
   });
@@ -112,5 +140,41 @@ describe("Notfall-Sakra unter dem Spaltenrecht der Produktion", () => {
     const spalten = String(T.NOTFALL_MA_SPALTEN || "").split(",").filter(Boolean);
     expect(spalten.length).toBeGreaterThan(0);
     expect(spalten.filter((s) => !grant.has(s))).toEqual([]);
+  });
+
+  it("⑤ semaine sans maId, déclencheur habilité : id = source_key, l'homonyme parti ne compte pas", async () => {
+    G.sub = LEITER; AKT.woche = WOCHE_ALT;
+    G.protokoll.length = 0;
+    const sak = await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: { maId: "ma-leiter", name: "Leiter Drei" } });
+    expect(mitarbeiterFehler().map((p) => p.status + " " + p.fehler)).toEqual([]);
+    expect(sak).toEqual({ id: "ma-sakra", name: "Sakra Eins" });
+  });
+
+  it("⑥ deux fiches ACTIVES de même nom → mehrdeutig, personne n'est adressé", async () => {
+    G.sub = LEITER; AKT.woche = WOCHE_ALT;
+    await roh("insert into public.mitarbeiter (name, source_key, funktionen, aktiv) values ('Sakra Eins', 'ma-sakra-2', '{sakra}', true)");
+    try {
+      const sak = await S.notfallSakraFinden({ jetzt: DIENSTAG_MITTAG, akteur: { maId: "ma-leiter", name: "Leiter Drei" } });
+      expect(sak).toEqual({ name: "Sakra Eins", mehrdeutig: true });
+    } finally { await roh("delete from public.mitarbeiter where source_key = 'ma-sakra-2'"); }
+  });
+
+  it("⑦ contrat serveur : ma:<id> sans compte est dévié et NOMMÉ dans `umgeleitet` ; avec compte, non", async () => {
+    G.sub = MELDER;
+    const { supabase } = await import("../../supabase.js");
+    const glocke = (id) => ({ id, an: "ma:ma-sakra", typ: "ma_notfall", prioritaet: "kritisch", titel: "🚨 Notfall-Standort", text: "Notfall", ziel: { view: "msgs" } });
+    // Sans aucun profil Verwaltung, le serveur range l'avis dans `ohne_empfaenger` (maMeldung lit les deux) :
+    const niemand = await supabase.rpc("glocke_senden", { p_liste: [glocke("ma-meldung:k0:ma:ma-sakra")] });
+    expect(niemand.data.ohne_empfaenger).toContain("ma-meldung:k0:ma:ma-sakra");
+    await roh("insert into auth.users (id, email) values ($1, 'buero@notfall.test')", [BUERO]);
+    await roh("insert into public.profiles (id, email, role, drole, name) values ($1, 'buero@notfall.test', 'disposition', 'verwaltung', 'Büro')", [BUERO]);
+    const ohne = await supabase.rpc("glocke_senden", { p_liste: [glocke("ma-meldung:k1:ma:ma-sakra")] });
+    expect(ohne.error).toBe(null);
+    expect(ohne.data.umgeleitet).toContain("ma-meldung:k1:ma:ma-sakra");
+    await roh("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'sakra@notfall.test', 'mitarbeiter', 'ma-sakra', 'Sakra Eins')", [SAKRA_KONTO]);
+    const mit = await supabase.rpc("glocke_senden", { p_liste: [glocke("ma-meldung:k2:ma:ma-sakra")] });
+    expect(mit.error).toBe(null);
+    expect(mit.data.umgeleitet || []).not.toContain("ma-meldung:k2:ma:ma-sakra");
+    expect(mit.data.ohne_empfaenger || []).not.toContain("ma-meldung:k2:ma:ma-sakra");
   });
 });
