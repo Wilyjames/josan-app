@@ -130,4 +130,19 @@ describe("P3 · la prise du push ignore ce qui est déjà lu, accusé ou refusé
       has_function_privilege('service_role', 'public.push_faellige_beanspruchen(int)', 'execute') as s`);
     expect(recht).toEqual({ a: false, s: true });
   });
+  it("R2 (C.aud-notif) : un kritisch LU mais non accusé sonne encore — l'accusé est obligatoire (§5)", async () => {
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    await senden([
+      { id: "k-gelesen", an: "ma:MA-777", typ: "ma_notfall", prioritaet: "kritisch", titel: "Notfall gelesen" },
+      { id: "k-quittiert", an: "ma:MA-777", typ: "ma_notfall", prioritaet: "kritisch", titel: "Notfall quittiert" },
+      { id: "w-gelesen", an: "ma:MA-777", typ: "schicht_aenderung", prioritaet: "wichtig", titel: "wichtig gelesen" }]);
+    await db.exec(`
+      update public.notifications set gelesen_am = now() where quelle_id in ('k-gelesen', 'w-gelesen');
+      update public.notifications set bestaetigt_am = now(), gelesen_am = now() where quelle_id = 'k-quittiert';`);
+    expect(await genommen()).toEqual(["k-gelesen"]);
+    expect((await zeile("k-gelesen")).push_ergebnis).toBeNull();
+    expect((await zeile("k-quittiert")).push_ergebnis).toBe("erledigt_vor_push");
+    expect((await zeile("w-gelesen")).push_ergebnis).toBe("erledigt_vor_push");
+  });
 });

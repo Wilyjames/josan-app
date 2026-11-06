@@ -10,7 +10,10 @@
 --  plus tard, sur reprise d'un appareil injoignable.
 --
 --  Changement : deux choses seulement.
---   ① la prise exige gelesen_am, bestaetigt_am et abgelehnt_am nuls ;
+--   ① la prise exige gelesen_am, bestaetigt_am et abgelehnt_am nuls — sauf
+--      pour un `kritisch` : là, LIRE ne vaut pas accuser (§5, accusé
+--      obligatoire ; sw.js requireInteraction). Seuls l'accusé ou le refus
+--      l'éteignent (réserve 2 de C.aud-notif, 06.11) ;
 --   ② un avis réglé avant d'être poussé reçoit push_ergebnis
 --      'erledigt_vor_push' (parole seule : push_gesendet_am reste nul).
 --  Signature, droits (service_role seul) et colonnes rendues : inchangés.
@@ -56,7 +59,8 @@ begin
    where n.push_gesendet_am is null
      and n.push_ergebnis is null
      and n.zurueckgezogen_am is null
-     and (n.gelesen_am is not null or n.bestaetigt_am is not null or n.abgelehnt_am is not null);
+     and ((n.gelesen_am is not null and n.prioritaet::text <> 'kritisch')
+          or n.bestaetigt_am is not null or n.abgelehnt_am is not null);
 
   update public.notifications n
      set push_ergebnis = case
@@ -75,7 +79,7 @@ begin
       from public.notifications n
      where n.push_gesendet_am is null
        and n.empfaenger_id is not null
-       and n.gelesen_am is null
+       and (n.gelesen_am is null or n.prioritaet::text = 'kritisch')
        and n.bestaetigt_am is null
        and n.abgelehnt_am is null
        and n.zurueckgezogen_am is null
