@@ -23,14 +23,31 @@
 import { sGet, sSet, sSeriell } from "./storage.js";
 import { positionsUmbau } from "./umzug/d6Ziele.js";
 import { nachZeilenLoeschungReindexieren, ZEILE_EINSATZ_SPEICHER } from "./schichtSpeicher.js";
+import { planGeschriebenAbonnieren } from "../data/repositories/planung.js";
+
+/** v3 · ZF-06-g — la garde serveur ne reconnaît un déplacement que si le plan
+ *  porte DÉJÀ, à la cible, l'homme de la case (migration 20261107137600). Le
+ *  splice part par `saveWeekDebounced` : on attend que la semaine soit écrite
+ *  (`planGeschriebenMelden`), au plus `frist` ms. Au-delà on écrit quand même :
+ *  un refus de la garde est alors NOMMÉ (`gefallen`), jamais tu. */
+export function planGeschriebenAbwarten(weekTag, { abonnieren = planGeschriebenAbonnieren, frist = 10000 } = {}) {
+  return new Promise((fertig) => {
+    let aus = false, weg = () => {};
+    const ende = (r) => { if (aus) return; aus = true; clearTimeout(uhr); weg(); fertig(r); };
+    const uhr = setTimeout(() => ende("zeit"), frist);
+    weg = abonnieren((t) => { if (t === weekTag) ende("ok"); }) || (() => {});
+  });
+}
 
 /**
  *  @returns `{ neu: { [magasin]: carte écrite }, gefallen: [magasin] }`.
  *           Un magasin inchangé n'est ni écrit ni rendu.
  */
-export async function zeileEinsatzSpeicherNachziehen(weekTag, bi, pi, io = { sGet, sSet, sSeriell }) {
+export async function zeileEinsatzSpeicherNachziehen(weekTag, bi, pi, ioTeil = {}) {
+  const io = { sGet, sSet, sSeriell, planWarten: () => planGeschriebenAbwarten(weekTag), ...ioTeil };
   const neu = {};
   const gefallen = [];
+  await io.planWarten();
   await positionsUmbau(() => Promise.all(ZEILE_EINSATZ_SPEICHER.map((key) =>
     io.sSeriell(key, async () => {
       const alt = await io.sGet(key, {});

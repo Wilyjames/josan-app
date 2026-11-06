@@ -115,7 +115,8 @@ describe("R1 · Zeile löschen : l'Ist reste à son homme", () => {
       sSet: async (k, v) => { if (k === "state:psaq") throw new Error("refus"); journal.push("écrire " + k); magasin[k] = v; },
       sSeriell: (k, fn) => { journal.push("file " + k); return fn(); },
     };
-    const z = await zeileEinsatzSpeicherNachziehen(TAG, 0, 0, io);
+    const z = await zeileEinsatzSpeicherNachziehen(TAG, 0, 0, { ...io, planWarten: async () => { journal.push("plan écrit"); } });
+    expect(journal[0], "v3 : le plan d'abord").toBe("plan écrit");
     expect(Object.keys(z.neu)).toEqual(["state:ist"]);
     expect(z.neu["state:ist"]).toEqual(magasin["state:ist"]);
     expect(magasin["state:ist"][`${TAG}_0_0_0`]).toEqual(IST[`${TAG}_0_0_1`]);
