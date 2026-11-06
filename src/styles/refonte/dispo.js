@@ -168,4 +168,15 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-quartal .matrix th{padding:8px}
 .ln-mgmt.rf-dispo-postfach .ln-card{border-radius:16px;padding:14px}
 }
+
+/* 06.11 (Wilfrid : « sur le Wochenplan, où est la duplication et toutes les fonctions ? ») : à la souris,
+   ⧉ dupliquer, ⟳ Zwilling et × supprimer n'apparaissaient qu'au survol de la carte, déjà dans l'original,
+   donc on ne les voyait pas. Au bureau ils restent visibles en permanence, un peu atténués, et
+   prennent leur pleine couleur au survol ou au focus. Rien ne change au toucher (déjà visibles, 44 px)
+   ni à l'impression (toujours retirés). */
+@media screen and (hover:hover){
+ .shell .wm-card .wm-dup,.shell .wm-card .wm-del{opacity:.6}
+ .shell .wm-card:hover .wm-dup,.shell .wm-card:hover .wm-del,.shell .wm-card:focus-within .wm-dup,.shell .wm-card:focus-within .wm-del,.shell .wm-card .wm-dup:hover,.shell .wm-card .wm-dup:focus-visible{opacity:1}
+ .shell .wm-linien .wm-card .wm-k1 .wm-dup,.shell .wm-linien .wm-card .wm-k1 .wm-del{display:inline-flex}
+}
 `;
