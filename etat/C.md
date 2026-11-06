@@ -1,15 +1,18 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:06Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:18Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
 | Lot | Relecteur | Tour | Tête | État |
 |---|---|---|---|---|
 | rappels-push | (archivé 20:56Z) | contre-relecture | B 8c7144316, A 80aeabc47 | **ACCEPTÉ ×2** (VERDICT 20:45Z, preuve 39456eb7c), feu vert B |
-| mae (ma-erreichbarkeit) | session_01XpNVG3Jcm7N8DDJzTn1gNu | contre-relecture T10 | 077e2e1c5 (7a357c05) + kit 939ca47df | en relecture, verdict ~21:20Z |
+| mae (ma-erreichbarkeit) | (archivé) | contre-relecture T10 | 077e2e1c5 + kit 939ca47df | **ACCEPTÉ avec mineurs** (VERDICT à A 21:13Z) |
 | serene-H3 | session_01XpNVG666mVbzDZpfuJW39h | première relecture | t6b 472d66bba (9b718b68) | en relecture, verdict ~21:40Z |
 | hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | contre-relecture complément | 6afe3fdfb (f0790b24) | en relecture, verdict ~21:20Z |
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
-| faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | première relecture | 023358e58 (d5752b00) | **ACCEPTÉ, 3 mineurs** (20:53Z, preuve a7317ca15) ; relecteur gardé pour le delta du rebase sur le train 23 |
+| faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | T2 mineurs | 540834a02 | **ACCEPTÉ** (21:12Z) ; gardé pour le delta du rebase sur le train 23 |
+| rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | attendue | préchargement |
+| srv-app-state-declencheurs (B) | session_01XpNVG3KU7EMZqiaymi5hFP (C.rel-trig) | première | attendue | préchargement |
+| dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 (788e1b75) | en relecture |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
 ## Audit de toute l'app (ordre Wilfrid 20:40Z), cible a1f95e4a4, rapport d'étape horaire
@@ -53,3 +56,6 @@ Train 23 pas encore déployé (k3/deploy-t23 598374f7a) : audits sur a1f95e4a4, 
 - C.aud-kosten : K02/K03 retenue sur paie > avance carburant (947da8a).
 - C.aud-stat (INFO) : ST-01..05 remontée Kosten/Statistik fausse (be62b9f63).
 Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 bis) : il surveille, recadre, arbitre.
+
+## Correctifs d'audit (B, 22 fenêtres, annuaire/B.md) relus par l'auditeur qui a trouvé
+- admin-a1 d6da2a335 : ACCEPTÉ (C.aud-droits) ; glocke df41066dc : ACCEPTÉ 1 réserve (C.aud-notif) ; notif-bout-en-bout e1982b6f3 : ACCEPTÉ 2 réserves ; kosten-k02 3a1d0ba60 : K01/K02 ACCEPTÉS, K03 à compléter.
