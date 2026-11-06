@@ -123,3 +123,15 @@ Aucune fenêtre ne reste sans étape suivante jusqu'à son but ; une fenêtre qu
   2. Attendre l'événement system subtype « init » dans list_events.
   3. Alors seulement, send_message avec le prompt complet (ligne clause 548 en tête).
   4. Vérifier par list_events qu'un message user puis un message assistant apparaissent. Ne pas renvoyer le prompt avant « init » : ce serait un doublon.
+
+## 19:55Z — RÈGLE « VITESSE » (ordre de Wilfrid : « optimiser les relectures et les tests… trop de temps perdu »)
+RELECTURES
+1. Une contre-relecture ne lit QUE le delta (base..tête). Elle rejoue seulement les sondes qui avaient trouvé le défaut, et 3 à 6 mutants ciblés au maximum. Pas de nouvelle exploration.
+2. Le même relecteur garde le lot jusqu'au verdict final : il a déjà le contexte. On n'ouvre jamais une nouvelle fenêtre pour une contre-relecture.
+3. Durée cible : 20 min pour une contre-relecture, 40 min pour une première relecture. Au-delà, on rend ce qu'on a.
+4. Un MINEUR ne bloque jamais. Verdict « ACCEPTÉ avec mineurs ». Les mineurs se corrigent dans le lot suivant, sans contre-relecture, sauf s'ils touchent du SQL de droits ou de la paie.
+5. merge-tree seulement contre la prod actuelle et les branches qui touchent les MÊMES fichiers.
+TESTS
+6. Un lot ou un relecteur ne lance JAMAIS la suite entière. Il lance : les bancs du lot, plus les fichiers de test qui importent les fichiers touchés (voisins directs).
+7. La suite entière tourne UNE fois, au train, en 4 morceaux (--shard) en parallèle.
+8. Portes (liens, refus), ESLint sur les fichiers touchés, build : une fois par RENDU, pas à chaque commit.
