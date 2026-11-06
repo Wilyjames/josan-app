@@ -53,11 +53,37 @@ const jetons = (css) => {
   return t;
 };
 
+/** Les deux arguments de couleur de « color-mix(in srgb,A P%,B) », coupés à la virgule de premier niveau. */
+const mischung = (v) => {
+  const m = v.match(/^color-mix\(in srgb,\s*([\s\S]+)\)$/);
+  if (!m) return null;
+  let tiefe = 0, i = 0;
+  for (; i < m[1].length; i++) {
+    const c = m[1][i];
+    if (c === "(") tiefe++;
+    else if (c === ")") tiefe--;
+    else if (c === "," && tiefe === 0) break;
+  }
+  const a = m[1].slice(0, i).trim().match(/^([\s\S]+?)\s+(\d+(?:\.\d+)?)%$/);
+  if (!a) return null;
+  return { a: a[1], p: +a[2] / 100, b: m[1].slice(i + 1).trim() };
+};
+const hex2 = (h) => {
+  const f = h.replace("#", "");
+  const g = f.length === 3 ? f.split("").map((c) => c + c).join("") : f;
+  return [0, 2, 4].map((i) => parseInt(g.slice(i, i + 2), 16));
+};
+/** color-mix en srgb : interpolation des composantes (la règle CSS Color 5, sans alpha). */
+const mischen = (a, b, p) =>
+  "#" + hex2(a).map((c, i) => Math.round(c * p + hex2(b)[i] * (1 - p)).toString(16).padStart(2, "0")).join("");
+
 const aufloesen = (wert, lokal, theme, tiefe = 0) => {
   const v = String(wert).trim();
+  if (tiefe > 8) throw new Error("boucle " + v);
+  const mx = mischung(v);
+  if (mx) return mischen(aufloesen(mx.a, lokal, theme, tiefe + 1), aufloesen(mx.b, lokal, theme, tiefe + 1), mx.p);
   const m = v.match(/^var\((--[\w-]+)\)$/);
   if (!m) return v;
-  if (tiefe > 8) throw new Error("boucle " + v);
   const naechst = (theme === "dunkel" && lokal.dunkel[m[1]]) || lokal.hell[m[1]] || MAISON[theme][m[1]];
   if (!naechst) throw new Error("jeton inconnu " + m[1]);
   return aufloesen(naechst, lokal, theme, tiefe + 1);
@@ -171,6 +197,41 @@ describe("refonte c · textes ≥ 4,5:1, clair et sombre", () => {
       const farbe = aufloesen(wert(css, sel, "color"), lokal, theme);
       const g = aufloesen(fond, lokal, theme);
       expect(ratio(farbe, g), `${farbe} sur ${g}`).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+});
+
+// Le survol d'un champ (.shell .inp:not(.jw):hover de hautDeGamme.js, 0,6,0, encre 26-28 % transparente,
+// ~1,5:1) ne doit pas affaiblir le filet de repos : chaque feuille pose son propre survol, au moins aussi
+// fort que le repos sur chaque fond, et ≥ 3:1.
+const H = ":hover:not(:disabled):not(:focus)";
+describe("refonte c · survol des champs ≥ repos et ≥ 3:1, clair et sombre", () => {
+  for (const [name, css, sel, fonds] of FELDER) for (const theme of THEMES) {
+    it(`${name} ${sel}${H} (${theme})`, () => {
+      const lokal = jetons(css);
+      const rand = aufloesen(wert(css, sel, "border-color"), lokal, theme);
+      const hover = aufloesen(wert(css, sel + H, "border-color"), lokal, theme);
+      for (const f of fonds) {
+        const g = aufloesen(f, lokal, theme);
+        expect(ratio(hover, g), `${hover} sur ${g}`).toBeGreaterThanOrEqual(3);
+        expect(ratio(hover, g), `survol ${hover} vs repos ${rand} sur ${g}`).toBeGreaterThanOrEqual(ratio(rand, g));
+      }
+    });
+  }
+});
+
+// La digue (wortlaut-444) : les filets de champ ne posent aucune couleur hors de la palette v32 ;
+// ils sont des mélanges de jetons existants.
+describe("refonte c · filets de champ sans hex en dur", () => {
+  for (const [name, css] of [["assistenz", REFONTE_ASSISTENZ_CSS], ["material", REFONTE_MATERIAL_CSS],
+    ["kommunikation", REFONTE_KOMMUNIKATION_CSS], ["logistik", REFONTE_LOGISTIK_CSS], ["fuhrpark", REFONTE_FUHRPARK_CSS],
+    ["qm", REFONTE_QM_CSS], ["verwaltung", REFONTE_VERWALTUNG_CSS]]) {
+    it(name, () => {
+      const lokal = jetons(css);
+      const feld = Object.entries({ ...lokal.hell, ...Object.fromEntries(Object.entries(lokal.dunkel).map(([k, v]) => [k + "@d", v])) })
+        .filter(([k]) => /-feld(@d)?$/.test(k));
+      expect(feld.length).toBeGreaterThan(0);
+      for (const [k, v] of feld) expect(v, k).toMatch(/^color-mix\(in srgb,var\(--[\w-]+\) \d+%,var\(--[\w-]+\)\)$/);
     });
   }
 });
