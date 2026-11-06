@@ -200,3 +200,45 @@ describe("témoins L-D6 · Sperre du mois", () => {
     expect(r.ok, JSON.stringify(r)).toBe(false);
   }, 120000);
 });
+
+// ---------- L-D8 / L-D9 ----------
+describe("témoins L-D8 / L-D9 · photo Büro et pièces archivées", () => {
+  const BUERO = { "2026-08": { monat: "2026-08", status: "geschlossen", schnappschuss: { monat: "2026-08", lohn: { mitarbeiter: 1, stunden: 160, betrag: 7777.77, unlesbar: 0,
+    jeMitarbeiter: [{ maId: "anna-a", name: "Anna Arndt", stunden: 160, betrag: 4444.44, brutto: 4444.44, fix: false, ausgleich: 456.78, abwesenheitStunden: 8 }] } } } };
+  const DATEI = { name: "x.pdf", type: "application/pdf", data: "data:application/pdf;base64,eA==", inhalt: "Brutto 9191,91 €" };
+  const ent = (id, extra) => ({ id, nummer: id, version: 1, abteilungId: "mitarbeiter", variante: "", dateiId: id, dateiName: "x.pdf", erstelltAm: "2026-10-01T10:00:00Z", ...extra });
+  const liest = (sub, key) => alsRolle(sub, async () => {
+    const z = await q("select value from public.app_state where key = $1", [key]);
+    if (z.length) return String(z[0].value);
+    try { const p = (await q("select public.app_state_eigen_lesen($1) r", [key]))[0].r; return p ? String(p.value) : ""; } catch { return ""; }
+  });
+  beforeAll(async () => {
+    await setzen(db, "state:bueroabschluss", BUERO);
+    await setzen(db, "state:dokumentationen", { zaehler: {}, eintraege: [
+      ent("doku-alt-ma"), ent("doku-alt-un", { abteilungId: "unternehmen" }), ent("doku-ohne", { betraege: false }),
+      ent("doku-variante", { betraege: true, variante: "ohneBetraege" }), ent("doku-qm", { abteilungId: "qm" })] });
+    for (const id of ["doku-alt-ma", "doku-alt-un", "doku-ohne", "doku-variante", "doku-qm"]) await setzen(db, "file:" + id, DATEI);
+  }, 120000);
+  it("L-D8 · l'EL garde heures, Abwesenheit et total de la photo Büro, sans ausgleich ni brut par personne", async () => {
+    const v = JSON.parse(await liest(U.einsatzleiter, "state:bueroabschluss"))["2026-08"].schnappschuss.lohn;
+    expect(v.betrag).toBe(7777.77);
+    expect(v.jeMitarbeiter[0]).toMatchObject({ maId: "anna-a", stunden: 160, abwesenheitStunden: 8 });
+    expect(v.jeMitarbeiter[0].ausgleich).toBeUndefined();
+    expect(v.jeMitarbeiter[0].brutto).toBeUndefined();
+  }, 120000);
+  it("L-D8 · Lohn lit l'ausgleich de chacun", async () => {
+    expect(await liest(U.lohn, "state:bueroabschluss")).toContain("456.78");
+  }, 120000);
+  it("L-D8 · la table de forme lohn_kv_eintraege ne rend aucun EUR par personne à l'EL", async () => {
+    const r = await alsRolle(U.einsatzleiter, () => q("select daten::text d from public.lohn_kv_eintraege"));
+    expect(r.map((x) => x.d).join("").match(/4444\.44|456\.78/g) || []).toEqual([]);
+  }, 120000);
+  it("L-D9 · Chronik et Unternehmensbuch d'AVANT le drapeau : fermés au TL et à l'EL, ouverts à Lohn", async () => {
+    for (const p of ["teamleiter", "einsatzleiter"])
+      for (const id of ["doku-alt-ma", "doku-alt-un"]) expect(await liest(U[p], "file:" + id), `${p} ${id}`).not.toMatch(/9191/);
+    expect(await liest(U.lohn, "file:doku-alt-ma")).toMatch(/9191/);
+  }, 120000);
+  it("L-D9 · betraege:false, variante ohneBetraege et une autre Abteilung restent lisibles au TL", async () => {
+    for (const id of ["doku-ohne", "doku-variante", "doku-qm"]) expect(await liest(U.teamleiter, "file:" + id), id).toMatch(/9191/);
+  }, 120000);
+});
