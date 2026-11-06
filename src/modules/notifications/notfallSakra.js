@@ -27,8 +27,8 @@
 //  an die Einsatzleitung — so wie vorher.
 // ============================================================
 import { sakraOf, weekEinsaetze } from "../../lib/woche.js";
-import { maByName } from "../../lib/lohn.js";
-import { berlinTag, berlinTagPlus, montagVonWeekTag } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, berlinTeile, montagVonWeekTag } from "../../lib/dates.js";
+import { mitFrist } from "./maMeldung.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 
@@ -51,29 +51,88 @@ export function tagInWoche(week, jetzt = new Date()) {
   return null;
 }
 
-/** Der Sakra der Schicht, in der `wer` an Tag `tag` steht — `{ id, name }`
- *  oder `null`.
- *
- *  `null` heißt hier immer dasselbe: es gibt niemanden zu rufen. Kein Einsatz
- *  an diesem Tag, kein Sakra im Kasten, keine Id zur Adresse — oder der
- *  Melder IST der Sakra. Niemand bekommt seinen eigenen Notruf. */
-export function sakraFuerMeldung({ week = null, tag = null, wer = null, sd = null } = {}) {
+// ============================================================
+//  06.11.2026 · LAUF 4, lot notfall-sakra (tour 2).
+//   · ZWEI SCHICHTEN AM SELBEN TAG : es zählt die, die zur Stunde der
+//     Meldung LÄUFT ; läuft keine, die nächstgelegene. (Vorher: der erste
+//     Kasten, ohne auf die Uhr zu sehen — der Sakra der Frühschicht bekam den
+//     Notruf der Spätschicht.)
+//   · HOMONYME : der Rückweg über den Namen (Woche ohne Id) ruft nur, wenn
+//     der Name GENAU EINE aktive Fiche trifft. Zwei Treffer → niemand wird
+//     über diesen Weg gerufen, das Ergebnis sagt `mehrdeutig`, und die
+//     Einsatzleitung liest « Sakra nicht eindeutig » (maMeldung.js).
+//   · DIE STAMMDATEN NUR, WENN NÖTIG : trägt die Zelle die Id (W1), wird
+//     nichts gelesen ; sonst mit Frist (`STAMMDATEN_FRIST_MS`).
+// ============================================================
+export const STAMMDATEN_FRIST_MS = 3000;
+
+const minuten = (hhmm) => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+};
+
+/** Wie weit (Minuten) liegt `jetztMin` von der Schicht `e` (`von`/`bis`)?
+ *  0 = sie läuft. Eine Nachtschicht (bis <= von) endet am Folgetag. Ohne
+ *  Uhrzeit: unbekannt, also hinter jeder bekannten. */
+export function abstandZurSchicht(e, jetztMin) {
+  const von = minuten(e && e.von);
+  const bis0 = minuten(e && e.bis);
+  if (von == null || bis0 == null || jetztMin == null) return Number.MAX_SAFE_INTEGER;
+  const bis = bis0 <= von ? bis0 + 1440 : bis0;
+  if (jetztMin >= von && jetztMin <= bis) return 0;
+  return jetztMin < von ? von - jetztMin : jetztMin - bis;
+}
+
+/** Die Minute des Tages in Berlin, oder `null`. */
+function berlinMinute(jetzt) {
+  const t = jetzt ? berlinTeile(jetzt) : null;
+  return t ? t.stunde * 60 + t.minute : null;
+}
+
+/** Die Auflösung. `sd === undefined` heißt « noch nicht gelesen » : braucht
+ *  der Weg den Namen, rend sie `{ braucheSd: true }`. */
+function aufloesen({ week, tag, wer, sd, jetzt }) {
   const d = Number(tag);
   if (!week || !wer || !Number.isInteger(d) || d < 0 || d > 6) return null;
   const eins = weekEinsaetze(week);
   const meine = eins.filter((e) => e.tag === d && istEr(e, wer));
-  for (const e of meine) {
-    const sak = sakraOf(week, e.block, d, sd, eins);
+  if (!meine.length) return null;
+  const jm = berlinMinute(jetzt);
+  const abst = meine.map((e) => abstandZurSchicht(e, jm));
+  const best = Math.min(...abst);
+  const gewaehlt = meine.filter((_, i) => abst[i] === best);
+  for (const e of gewaehlt) {
+    const sak = sakraOf(week, e.block, d, null, eins);
     if (!sak || !clean(sak.name)) continue;
     // Seine Zelle in DIESEM Kasten trägt die Id (W1) ; die Stammdaten sind
     // der Rückweg für eine Woche, die vor W1 geschrieben wurde.
     const zeile = eins.find((x) => x.block === e.block && x.tag === d && gleicherName(x.name, sak.name));
-    const id = clean(zeile && zeile.maId) || clean((maByName(sd, sak.name) || {}).id);
+    let id = clean(zeile && zeile.maId);
+    if (!id) {
+      if (istEr({ maId: "", name: sak.name }, wer)) continue;
+      if (sd === undefined) return { braucheSd: true };
+      const ids = [...new Set(((sd && sd.mitarbeiter) || [])
+        .filter((m) => m && m.aktiv !== false && gleicherName(m.name, sak.name))
+        .map((m) => clean(m.id)).filter(Boolean))];
+      if (ids.length > 1) return { name: sak.name, mehrdeutig: true };
+      id = ids[0] || "";
+    }
     if (!id) continue;
     if (istEr({ maId: id, name: sak.name }, wer)) continue;
     return { id, name: sak.name };
   }
   return null;
+}
+
+/** Der Sakra der Schicht, in der `wer` an Tag `tag` steht — `{ id, name }`,
+ *  `{ name, mehrdeutig: true }` (zwei aktive Fiches dieses Namens, Woche ohne
+ *  Id) oder `null`.
+ *
+ *  `null` heißt hier immer dasselbe: es gibt niemanden zu rufen. Kein Einsatz
+ *  an diesem Tag, kein Sakra im Kasten, keine Id zur Adresse — oder der
+ *  Melder IST der Sakra. Niemand bekommt seinen eigenen Notruf. */
+export function sakraFuerMeldung({ week = null, tag = null, wer = null, sd = null, jetzt = null } = {}) {
+  return aufloesen({ week, tag, wer, sd: sd === undefined ? null : sd, jetzt });
 }
 
 /** Die echten Türen: Plan und Stammdaten, beide erst beim ersten Notfall
@@ -101,7 +160,7 @@ const echteTore = {
  *
  *  Ohne Sitzung wird keine Tür angefasst: ohne Akteur gibt es keinen Melder,
  *  also auch keine Schicht, in der man suchen könnte. */
-export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = null } = {}) {
+export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = null, sdFrist = STAMMDATEN_FRIST_MS } = {}) {
   const wer = akteur === undefined ? verlaufAkteur() : akteur;
   if (!wer || (!clean(wer.maId) && !clean(wer.name))) return null;
   const t = tore || echteTore;
@@ -118,12 +177,14 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
     const week = await t.readWeek(tag);
     const d = tagInWoche(week, jetzt);
     if (d == null) return null;
-    // Les Stammdaten ne sont qu'un recours (semaine d'avant W1, téléphone) :
-    // la cellule W1 porte déjà l'id du Sakra. Une lecture qui échoue ne doit
-    // donc pas effacer un Sakra que le plan connaît.
+    const r = aufloesen({ week, tag: d, wer, sd: undefined, jetzt });
+    if (!r || !r.braucheSd) return r;
+    // Der Rückweg über den Namen : die Stammdaten, mit Frist. Scheitert die
+    // Lesung, bleibt der Name ohne Adresse — niemand wird geraten.
     let sd = null;
-    try { sd = await t.sdLesen(); } catch (e) { console.warn("[ma] Notfall-Sakra Stammdaten", e); }
-    return sakraFuerMeldung({ week, tag: d, wer, sd });
+    try { sd = await mitFrist(t.sdLesen(), sdFrist, "Notfall-Stammdaten"); }
+    catch (e) { console.warn("[ma] Notfall-Sakra Stammdaten", e); }
+    return aufloesen({ week, tag: d, wer, sd, jetzt });
   } catch (e) {
     console.warn("[ma] Notfall-Sakra", e);
     return null;
