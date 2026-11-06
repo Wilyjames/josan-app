@@ -129,7 +129,7 @@ describe("R3.4 · Kraftstoff — un geste, une écriture, même quand le rejeu t
   });
 
   it("③ une saisie VRAIMENT restée en file (réseau tombé) repart, une fois, avec sa version", async () => {
-    G.sub = KS;
+    G.anmelden(KS);   // H2-ter · 2 : la saisie hors ligne porte le compte connecté (sans compte connu, elle serait garée konto_unbekannt) ; aucune assertion retirée
     const lu = await S.sGet(KEY, null);
     const vor = (await zeile()).v;
     const echt = window.storage.set;

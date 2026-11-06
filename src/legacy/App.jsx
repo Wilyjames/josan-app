@@ -3942,9 +3942,9 @@ function WarteschlangeFuss({onHome,toast}){
         pas, on cesse d'en faire la seule chose lisible. */}
     {halt.map(x=>{const z=haltZeile(x);return(<div key={x.key} className="fuss-halt no-print">
       <span className="fuss-konto" title={z.roh}>{z.was}</span>
-      <span className="fuss-grund">{z.warum}{z.wann?` · ${z.wann}`:""}</span>{z.zuGross?((g)=><><button className="fuss-verwerfen fuss-sichern" onClick={g("datei")}>{tt("Meine Version als Datei sichern")}</button><button className="fuss-verwerfen fuss-behalten" onClick={g("kollege")}>{tt("Version des Kollegen behalten")}</button></>)((art)=>()=>{const m=ausstandDatei;(art==="datei"?m.dateiSichernUndBehalten:m.kollegenVersionBehalten)(x.key,{frage,wer}).then(r=>{neuZaehlen();const t=m.gestenMeldung(r);if(t)sagen(t,r&&r.ok?undefined:"err");}).catch(()=>sagen(tt(art==="datei"?m.DATEI_FEHLER:"Nichts wurde verworfen"),"err"));}):
+      <span className="fuss-grund">{z.warum}{z.wann?` · ${z.wann}`:""}</span>{z.zuGross?((g)=><><button className="fuss-verwerfen fuss-sichern" onClick={g("datei")}>{tt("Meine Version als Datei sichern")}</button><button className="fuss-verwerfen fuss-behalten" onClick={g("kollege")}>{tt("Version des Kollegen behalten")}</button></>)((art)=>()=>{const m=ausstandDatei;(art==="datei"?m.dateiSichernUndBehalten:m.kollegenVersionBehalten)(x.key,{frage,wer}).then(r=>{neuZaehlen();const t=m.gestenMeldung(r);if(t)sagen(t,r&&r.ok?undefined:"err");}).catch(()=>sagen(tt(art==="datei"?m.DATEI_FEHLER:"Nichts wurde verworfen"),"err"));}):<>
       <button className="fuss-verwerfen" onClick={()=>{verwerfen(x.key).catch(e=>console.warn("[warteschlange] verwerfen",e));}}
-        title={tt("Diese Eingabe verwerfen")}>✕ {tt("Verwerfen")}</button>}
+        title={tt("Diese Eingabe verwerfen")}>✕ {tt("Verwerfen")}</button><button className="fuss-verwerfen fuss-pruefen" onClick={()=>{const m=ausstandDatei;m.pruefenUndSenden(x.key).then(r=>{neuZaehlen();sagen(r.meldung,r.ok?undefined:"err");}).catch(()=>sagen(tt("nicht gesendet"),"err"));}}>{tt("Prüfen & senden")}</button></>}
     </div>);})}
     {korb.length>0&&<div className="fuss-korb no-print">
       <button className="fuss-korb-kopf" onClick={()=>setKorbOffen(!korbOffen)}>
