@@ -21,7 +21,30 @@ export const REFONTE_BASIS_CSS = `
 .shell .sec{border-color:var(--linie)}
 .shell .sec-h{background:var(--flaeche);border-bottom-color:var(--linie-weich)}
 .shell .sec-h:after{display:none}
-.shell .sec-t{color:var(--tinte);font-weight:650;letter-spacing:-.005em}
+.shell .sec-t{color:var(--tinte);font-weight:700;letter-spacing:.02em}
+/* 06.11 (inventaire coque D6) : 119 des 138 titres de carte sont écrits EN CAPITALES dans le code. En
+   16 px gras ils criaient (« LEISTUNGSNACHWEISE · AUSGABE · … » sur toute la ligne). Sans toucher au
+   texte, ils redeviennent l'intitulé tenu de l'original : 14 px, gras, légèrement espacé, et le titre
+   long passe à la ligne au lieu de déborder. */
+.shell .sec-t{overflow-wrap:break-word}
+@media(max-width:760px){.shell .sec-h .sec-t{white-space:normal;overflow:visible;text-overflow:clip}}
+
+/* 06.11 (inventaire coque D2-D4) : ce qui gardait le style natif du navigateur (13,333 px, texte noir,
+   cadre en relief) prend la voix de la maison. Spécificité NULLE (:where) : seul le style natif est
+   remplacé, toute règle de classe garde la main. */
+:where(.shell .content) :where(button,input,select,textarea){font-family:inherit;font-size:13px;line-height:inherit;color:inherit}
+:where(.shell .content) :where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea):not([class]){border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);padding:6px 10px;min-height:34px;box-sizing:border-box}
+.shell .content :where(input[type=checkbox],input[type=radio]){accent-color:var(--st-ok)}
+:where(.shell .content) :where(h2,h3,h4){font-size:16px;font-weight:650;line-height:1.3}
+/* 06.11 (inventaire controlling-qm) : un champ de date VIDE porte la classe « leer » (DatumFeld.jsx:107), et
+   la règle d'état vide de la maison (.shell .leer, hautDeGamme.js : 28 px de marge, filet tireté, texte
+   centré) le gonflait à 102 px de haut dans toute l'app. Le champ garde la forme d'un champ. */
+.shell .datum-feld.leer{padding:11px 12px;text-align:left;line-height:normal}
+.shell .datum-feld.leer:not(.inp){border:0;border-radius:0;background:none}
+/* 06.11 (exigence de Wilfrid : « tous les textes s'adaptent à la largeur ») : la description d'un Bereich
+   (LN, modules) était coupée à 2 lignes, puis 1, avec « … » (zentraleV2.js:76 et :166). Elle s'affiche
+   entière et passe à la ligne. Au téléphone, la maison la retire toujours (lnModul.js:29), inchangé. */
+.shell .mod-bereich-unter,.shell .ln-bereich-unter{-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
 
 .shell .kpi{display:flex;flex-direction:column;border-color:var(--linie);background:var(--flaeche)}
 .shell .kpi>.kl{order:-1;margin:0 0 var(--sp-2);font-weight:600;letter-spacing:.09em;color:var(--tx-muted)}
@@ -42,12 +65,15 @@ export const REFONTE_BASIS_CSS = `
 .shell .empty{background:color-mix(in srgb,var(--akzent) 3%,var(--flaeche));border:1px dashed color-mix(in srgb,var(--linie-stark) 93%,var(--tinte));border-radius:var(--hg-r-kachel);color:var(--tx-muted)}
 
 @media(min-width:641px){
- .shell .sec-t{font-size:16px}
+ .shell .sec-t{font-size:14px}
  .shell .kpi>.kl{font-size:11.5px}
  .shell .tbl thead th{font-size:11px}
  .shell .wchip,.shell .kf-chip{font-size:12px;padding:3px 10px}
  .shell .lbl{font-size:13.5px}
+ /* D1 : un seul champ .inp (il en existait trois tailles, 15/13/12 px) ; le téléphone garde 15 px et 44 px (cible tactile, pas de zoom iOS) */
+ .shell :where(.content) .inp:not(.jw){font-size:13.5px;border-width:1px;border-color:var(--linie-stark);border-radius:10px}
 }
+@media(min-width:1021px){.shell :where(.content) input.inp{min-height:38px;padding-top:7px;padding-bottom:7px}}
 @media(min-width:761px){
  .shell .sec-n:has(>.sec-ic){padding:10px 2px 10px 18px}
  .shell .sec-ic{width:36px;height:36px;border-radius:11px;background:var(--akzent-weich)}

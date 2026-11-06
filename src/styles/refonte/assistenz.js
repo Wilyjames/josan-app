@@ -96,6 +96,13 @@ ${LAGE} .sx-stats{margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-w
 ${LAGE} .sx-stat+.sx-stat{border-left-color:var(--rfa-weich)}
 ${LAGE} .sx-stat-n{font-size:30px;font-weight:700;letter-spacing:-.025em;color:var(--rfa-tinte)}
 ${LAGE} .sx-stat-w{color:var(--rfa-leise);font-weight:400}
+/* Les quatre chiffres du jour selon la largeur de LA CARTE (pas de l'écran) : sous 520 px de carte (Lage à 1024,
+   carte à deux colonnes), deux chiffres par ligne — « 06:00 » ne déborde plus de sa case (mesuré 82 px dans 63). */
+${LAGE} .sx-heute{container-type:inline-size}
+@container (max-width:520px){
+${LAGE} .sx-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+${LAGE} .sx-stat:nth-child(3){padding-left:0;border-left:0}
+}
 ${LAGE} .sx-zeilen{margin:0;border-top:0}
 ${LAGE} .sx-zeile-li{border-bottom:0}
 ${LAGE} .sx-zeile-li+.sx-zeile-li{border-top:1px solid var(--rfa-weich)}
@@ -103,7 +110,7 @@ ${LAGE} .sx-zeile{width:100%;min-height:0;margin:0;padding:14px 20px;gap:4px 14p
 ${LAGE} button.sx-zeile:hover{background:var(--rfa-papier)}
 ${LAGE} .sx-zeit{font-size:15px;font-weight:700;color:var(--rfa-tinte)}
 ${LAGE} .sx-zeit-bis{font-weight:400;color:var(--rfa-leise)}
-${LAGE} .sx-ort b{font-size:16px;font-weight:650;color:var(--rfa-tinte)}
+${LAGE} .sx-ort b{font-size:16px;font-weight:650;color:var(--rfa-tinte);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word} /* le nom entier de la Baustelle, à la ligne au téléphone (il était coupé par « … ») */
 ${LAGE} .sx-ort-k{font-size:12.5px;color:var(--rfa-leise)}
 ${LAGE} .sx-wer{font-size:13px;font-weight:400;color:var(--rfa-leise)}
 ${LAGE} .sx-wer .sx-ic{color:var(--rfa-leise)}
@@ -175,13 +182,15 @@ ${ASSI} .ja-faden{gap:14px;padding-top:6px}
 ${ASSI} .ja-briefing{align-self:center;font-size:11.5px;font-weight:400;letter-spacing:.08em;color:var(--rfa-blass)}
 ${ASSI} .ja-frage{max-width:72%;padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--rfa-nacht);color:var(--rfa-nacht-tx);font-size:14.5px;line-height:1.45}
 ${ASSI} .ja-frage .ja-ic{color:var(--rfa-nacht-tx)}
-${ASSI} .ja-antwort{align-self:flex-start;max-width:86%;gap:10px;padding:14px 18px;border:1px solid var(--rfa-linie);border-radius:4px 18px 18px 18px;background:var(--rfa-karte);box-shadow:none;font-size:14.5px;line-height:1.5;color:var(--rfa-tinte)}
+${ASSI} .ja-antwort{align-self:stretch;max-width:none;gap:10px;padding:14px 18px;border:1px solid var(--rfa-linie);border-radius:4px 18px 18px 18px;background:var(--rfa-karte);box-shadow:none;font-size:14.5px;line-height:1.5;color:var(--rfa-tinte)}
 ${ASSI} .ja-kopf{font-size:14.5px;font-weight:700;line-height:1.5;color:var(--rfa-tinte)}
 ${ASSI} .ja-karte{border:1px solid var(--rfa-weich);border-radius:12px;background:var(--rfa-papier)}
 ${ASSI} .ja-quelle{color:var(--rfa-leise)}
 ${ASSI} a.ja-quelle,${ASSI} button.ja-quelle{${CHIP};height:26px;border:1px solid var(--rfa-linie);background:var(--rfa-papier);color:var(--rfa-link)}
 ${ASSI} .ja-chip{${GHOST};min-height:34px;border-radius:999px;font-size:13px}
 ${ASSI} .ja-chip:hover{background:var(--rfa-papier)}
+/* « Verstanden » : le mot et sa valeur dans le flux du texte (« GEMEINT: wer », pas « GEMEINT : wer » — l'écart de la puce s'insérait avant les deux-points) */
+${ASSI} .ja-vst-chip{gap:0}
 ${ASSI} .ja-btn{${GHOST};min-height:34px}
 ${ASSI} .ja-btn:hover:not(:disabled){background:var(--rfa-papier)}
 ${ASSI} .ja-btn-stark{${PRIM}}
@@ -234,9 +243,9 @@ ${EF} .ef-f-an{background:var(--rfa-karte);color:var(--rfa-tinte);box-shadow:var
 ${EF} .ef-f-z{color:var(--rfa-leise)}
 ${EF} .ef-liste{gap:16px}
 /* la carte d'une décision : le filet d'or de la planche, l'en-tête crème */
-${EF} .ef-e{display:flex;flex-direction:column;flex-shrink:0;gap:14px;padding:0 18px 16px;border:1px solid var(--rfa-gold);border-radius:20px;background:var(--rfa-karte);box-shadow:var(--rfa-schatten);overflow:hidden}
+${EF} .ef-e{display:flex;flex-direction:column;flex-shrink:0;gap:14px;padding:0 18px 16px;border:1px solid var(--rfa-gold);border-radius:20px;background:var(--rfa-karte);box-shadow:var(--rfa-schatten)}
 ${EF} .ef-e-stumm{border-color:var(--rfa-linie);background:var(--rfa-karte)}
-${EF} .ef-e-kopf{align-items:center;gap:10px;margin:0 -18px;padding:14px 18px;border-bottom:1px solid var(--rfa-weich);background:var(--rfa-creme)}
+${EF} .ef-e-kopf{align-items:center;gap:10px;margin:0 -18px;padding:14px 18px;border-bottom:1px solid var(--rfa-weich);border-radius:19px 19px 0 0;background:var(--rfa-creme)}
 ${EF} .ef-e-stumm .ef-e-kopf{background:var(--rfa-papier)}
 ${EF} .ef-e-t{font-size:16px;font-weight:650;color:var(--rfa-tinte)}
 ${EF} .ef-chip{${CHIP}}
@@ -267,7 +276,7 @@ ${EF} .ef-fuss-r{color:var(--rfa-link)}
 ${EF} .ef-leer{border-radius:12px;border:1px dashed var(--rfa-knopf);color:var(--rfa-leise)}
 @media (max-width:620px){
 ${EF} .ef-e{padding:0 14px 14px;border-radius:16px}
-${EF} .ef-e-kopf{margin:0 -14px;padding:12px 14px}
+${EF} .ef-e-kopf{margin:0 -14px;padding:12px 14px;border-radius:15px 15px 0 0}
 ${EF} .ef-f{min-height:44px}
 ${EF} .ef-btn{min-height:44px}
 }

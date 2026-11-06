@@ -92,6 +92,25 @@ const KNOEPFE = [
   r([".btn-prim", ".btn.ok"], "background:var(--akzent);border-color:transparent;border-radius:var(--r-s);color:var(--auf-akzent);font-weight:650;box-shadow:none"),
   // les pastilles du canvas (.chip) : pilule, casse de la phrase
   r(".wchip", "border-radius:var(--r-voll);padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none"),
+  // dans une cellule de tableau, la pastille reste d un seul tenant (« Unvollständig · vorläufig »
+  // se cassait en deux lignes dans une pilule ronde)
+  r(".tbl td .wchip", "white-space:nowrap"),
+  // le bouton « Speichern » du Kostenmodell : la taille du .prim de la planche
+  r(".st-form>.btn", "font-size:13.5px"),
+].join("");
+
+// ---- Statistik : libellés du formulaire, sommaires dépliables ----
+const FORM = [
+  // les libellés du formulaire « Eigene Kosten erfassen » : 10 px graisse 800 serrés → sourcil de la planche
+  r(".st-form>label", "font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--tx-muted)"),
+  // « ▸ DATEV-Einstellungen … » : un sommaire natif en 16 px maigre, sans style
+  r("details>summary", "font-size:13.5px;font-weight:600;color:var(--tinte);cursor:pointer"),
+  // l inventaire des coûts sous 1100 px : sa grille (≥ 818 px) était rognée, la colonne « Betrag »
+  // sortait de l écran sans défilement → le tableau défile au lieu de rogner
+  r(".ki-tabelle", "overflow-x:auto"),
+  // « Rentabilität je Kunde » au téléphone : le tableau (1 240 px) n est pas mis en cartes et son
+  // enveloppe rognait tout au-delà de 334 px → l enveloppe défile
+  r(".tbl-wrap", "overflow-x:auto"),
 ].join("");
 
 // ---- Monat : colonne principale + colonne de côté, barres fines, lignes filetées ----
@@ -104,6 +123,16 @@ const MONAT = `
 .co-monat .bv{font-size:13.5px;color:var(--tinte)}
 .co-monat .drow{padding:8px 0;font-size:13.5px}
 .co-monat .drow+.drow{border-top:1px solid var(--linie-weich)}
+@media(min-width:561px){
+.co-monat .bl{width:auto;flex:0 1 110px;min-width:0;overflow-wrap:anywhere}
+.co-monat .bv{width:auto;flex:0 0 auto;min-width:44px;text-align:right}
+}
+`;
+
+// ---- Finanzen : la carte de chaque Baustelle est blanche comme les cartes de la planche
+// (son dégradé froid laissait la 1re colonne collante, blanche, en bande sur fond teinté) ----
+const FINANZEN = `
+.co-finanzen .bst-card{background:var(--flaeche);border-color:var(--linie)}
 `;
 
 // ---- Wirtschaft : en-tête en carte, trois niveaux en tuiles, tableau papier ----
@@ -117,6 +146,13 @@ const WIRTSCHAFT = `
 .wis .wis-tabelle th{background:var(--grund);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
 .wis .wis-tabelle tbody tr:hover{background:var(--grund)}
 .wis .wis-rang-z{border-radius:var(--r-m)}
+.wis .wis-titel{font-weight:700;letter-spacing:-.01em}
+.wis .wis-h3{font-size:16px;font-weight:650}
+.wis .wis-tabelle-halt+.wis-h3{margin-top:16px}
+.wis .wis-rang-t{font-size:13.5px;overflow-wrap:anywhere}
+.wis .field>span{font-size:13px;font-weight:600;color:var(--tinte)}
+.wis .wis-form{align-items:start}
+.wis .datum-feld.leer{padding:0 12px;border-style:solid;background:var(--flaeche);text-align:left;font-size:13px}
 `;
 
 // ---- tablette et téléphone : une colonne, deux tuiles par rang, le pouce ----
@@ -124,9 +160,9 @@ const SCHMAL = `
 @media(max-width:1020px){
 ${r(".cock-cols", "grid-template-columns:minmax(0,1fr)")}}
 @media(max-width:640px){
-${r(".kpis", "grid-template-columns:repeat(2,minmax(0,1fr));gap:10px")}${r(".kpi", "padding:14px")}${r(".kpi .kv", "font-size:22px")}${r(".kpi .kv.long", "font-size:var(--fs-xl)")}${r([".seg2 button", ".st-period .seg button"], "min-height:var(--tap)")}}
+${r(".kpis", "grid-template-columns:repeat(2,minmax(0,1fr));gap:10px")}${r(".kpi", "padding:14px")}${r(".kpi .kv", "font-size:22px")}${r(".kpi .kv.long", "font-size:var(--fs-xl)")}${r([".seg2 button", ".st-period .seg button"], "min-height:var(--tap)")}${r(".st-form", "grid-template-columns:minmax(0,1fr)")}}
 `;
 
 export const REFONTE_CONTROLLING_CSS = `
 /* REFONTE 2026-11 · Controlling (planches 12-17) — racines : .co-monat, .co-finanzen, .wis, et les racines kf-lt stk de la Statistik reconnues par :has */
-${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${MONAT}${WIRTSCHAFT}${SCHMAL}`;
+${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCHAFT}${SCHMAL}`;

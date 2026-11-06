@@ -39,7 +39,7 @@ export const REFONTE_KOPF_CSS = `
 .shell .main>.mainbar>.wp .jw .jw-knopf:hover:not(:disabled){background:var(--flaeche-tief)}
 .shell .main>.mainbar>.wp .jw-pfeil{color:var(--tx-muted)}
 /* ④ les gestes de droite : carrés bordés, rayon 10 */
-.shell .main>.mainbar .mainbar-tools{gap:var(--sp-2)}
+/* 06.11 (inventaire coque B5) : 8 px entre les gestes au bureau seulement ; au téléphone la maison garde 4 px, le titre en a besoin */
 .shell .main>.mainbar .mainbar-tools .mbt,.shell .main>.mainbar .mainbar-tools .nbell.nbell,.shell .main>.mainbar .mainbar-tools .tut-anstoss{border-radius:10px;outline:1px solid var(--linie);outline-offset:-1px;color:var(--tx-muted)}
 .shell .main>.mainbar .mainbar-tools .nbell.nbell.has{color:var(--tinte)}
 .shell .main>.mainbar .mainbar-tools .mbt:focus-visible,.shell .main>.mainbar .mainbar-tools .nbell.nbell:focus-visible,.shell .main>.mainbar .mainbar-tools .tut-anstoss:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
@@ -49,6 +49,7 @@ export const REFONTE_KOPF_CSS = `
 .shell .main>.mainbar .dt-kopf-online{box-shadow:0 0 0 2px var(--flaeche)}
 /* ⑤ au bureau : 56 px de haut, la semaine collée au titre, les gestes à 40 px */
 @media screen and (min-width:621px){
+ .shell .main>.mainbar .mainbar-tools{gap:var(--sp-2);flex-wrap:wrap;justify-content:flex-end}
  .shell .main>.mainbar{min-height:56px;padding-top:var(--sp-2);padding-bottom:var(--sp-2);column-gap:14px;flex-wrap:wrap;row-gap:var(--sp-2)}
  .shell .main>.mainbar>.mainbar-t{flex:0 1 auto;min-width:0;font-size:18px}
  .shell .main>.mainbar>.wp{flex:0 0 auto}
@@ -73,8 +74,13 @@ export const REFONTE_KOPF_CSS = `
    Le fil devient « transparent » (display:contents) pour que ses morceaux prennent leur
    place dans la grille. Seul le dernier morceau du fil (.nav-faden-hier, sans ancre, même
    texte que le titre) est retiré de l'œil : il ne se lit pas deux fois. Sans fil (moins de
-   deux morceaux), la barre reste telle quelle. Téléphone et tablette : inchangés. */
-@media screen and (min-width:1021px){
+   deux morceaux), la barre reste telle quelle. Téléphone et tablette : inchangés.
+   06.11 (inventaire coque B1/B2) : la ligne unique commence à 1300 px, et non plus à 1021. En dessous,
+   .main ne fait que 744 à 1020 px : l'en-tête montait à 88-136 px et « Abmelden » sortait à droite.
+   Il garde donc ses deux lignes, et les gestes passent à la ligne au lieu d'être rognés. Avec trois
+   niveaux de fil, celui-ci prend sa propre ligne de 36 px au-dessus du titre : la ligne unique
+   débordait (105 px à 1440). */
+@media screen and (min-width:1300px){
  .shell .main:has(>.mainbar+.nav-faden){display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;align-content:start}
  .shell .main:has(>.mainbar+.nav-faden)>*{grid-column:1/-1;min-width:0}
  /* .content est centré par margin:auto : en grille, des marges auto la rétrécissent à son contenu
@@ -85,7 +91,7 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar+.nav-faden>:is(.nav-faden-liste,.nav-faden-stern,.nav-faden-link){grid-row:1;position:sticky;top:0;z-index:20;align-self:stretch;box-sizing:border-box;min-height:56px;margin:0;background:var(--flaeche);border-bottom:1px solid var(--linie)}
  .shell .main>.mainbar+.nav-faden>.nav-faden-liste{grid-column:1;display:flex;flex-wrap:nowrap;align-items:center;gap:0;padding:0 0 0 24px;list-style:none;font-size:14px}
  .shell .main>.mainbar+.nav-faden>.nav-faden-stern{grid-column:3;display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 6px;border-top:0;border-left:0;border-right:0;border-radius:0;color:var(--tx-muted)}
- .shell .main>.mainbar+.nav-faden>.nav-faden-link{grid-column:4;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 24px 0 6px;border-top:0;border-left:0;border-right:0;border-radius:0;color:var(--tx-muted);font-size:var(--fs-sm)}
+ .shell .main>.mainbar+.nav-faden>.nav-faden-link{grid-column:4;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 24px 0 6px;border-top:0;border-left:0;border-right:0;border-radius:0;color:var(--tx-muted);font-size:12.5px}
  .shell .main>.mainbar+.nav-faden>:is(.nav-faden-stern,.nav-faden-link):hover{color:var(--tinte)}
  .shell .main>.mainbar+.nav-faden>.nav-faden-stern.an{color:var(--akzent-tx)}
  .shell .main>.mainbar+.nav-faden .nav-faden-liste li{display:inline-flex;align-items:center;min-width:0}
@@ -93,10 +99,17 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar+.nav-faden .nav-faden-teil{padding:0;border:0;background:transparent;color:var(--tx-muted);font-size:14px;font-weight:400;white-space:nowrap}
  .shell .main>.mainbar+.nav-faden .nav-faden-teil:hover{color:var(--tinte)}
  .shell .main>.mainbar+.nav-faden .nav-faden-hier{display:none}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)){grid-template-columns:minmax(0,1fr) max-content max-content}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-liste{grid-column:1;grid-row:1;min-height:36px;border-bottom:0}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-stern{grid-column:2;grid-row:1;min-height:36px;border-bottom:0}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-link{grid-column:3;grid-row:1;min-height:36px;border-bottom:0}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.mainbar{grid-column:1/-1;grid-row:2;padding-left:24px}
  .shell .main>.mainbar+.nav-faden :is(.nav-faden-teil,.nav-faden-stern,.nav-faden-link):focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 }
 @media screen and (min-width:1500px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:30px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:30px}}
 @media screen and (min-width:1900px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:36px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:36px}}
 @media screen and (min-width:2400px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:44px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:44px}}
+/* 06.11 (inventaire coque B5) : au téléphone, le titre ne se coupe plus au milieu d'un mot (« Abweich|ungen ») ; césure allemande (html lang=de) */
+@media (max-width:620px){.shell .main>.mainbar>.mainbar-t{overflow-wrap:normal;word-break:normal;hyphens:auto}}
 /* ---- fin REFONTE · KOPF ---- */
 `;

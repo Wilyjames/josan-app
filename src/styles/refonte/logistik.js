@@ -9,7 +9,7 @@
 // (le contenu sous un enfant qui n'est pas le bandeau) ou `R>…` (un enfant direct nommé) — jamais `R …`.
 //
 // Couleurs : jetons de la maison ; les valeurs du canvas qui n'en ont pas sont des jetons LOCAUX bornés
-// aux racines et repris sous [data-theme=dark]. Tailles de texte : px exacts des planches (le titre de carte en capitales : 12,5 px de la planche 32 ; le chiffre .sec-n, propre à l'app, garde son jeton) ; rayons et marges : px du canvas.
+// aux racines et repris sous [data-theme=dark]. Tailles de texte : px exacts des planches (le titre de carte .sec-t : taille, graisse et chasse de la coque (basis.js), aucune surcharge ici ; le chiffre .sec-n, propre à l'app, garde son jeton) ; rayons et marges : px du canvas.
 
 const RACINES = [".rf-log.rf-log-uk", ".rf-log.rf-log-fg"];
 /** Contenu sous la racine, hors bandeau de la coque : « R>:not(bandeau) sel » et « R>sel ». */
@@ -33,7 +33,7 @@ ${l(".sec>.sec-h")}{background:var(--flaeche);padding:14px 18px;gap:10px;min-hei
 ${l(".sec>.sec-h:after")}{display:none}
 ${l(".sec>.sec-h>.sec-n")}{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:10px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-md)}
 ${l(".sec>.sec-h>.sec-n>.sec-ic")}{width:32px;height:32px;border-radius:10px;background:transparent}
-${l(".sec>.sec-h>.sec-t")}{padding:0;color:var(--tinte);font-size:12.5px;font-weight:650;letter-spacing:.06em;line-height:1.3;text-shadow:none}
+${l(".sec>.sec-h>.sec-t")}{padding:0;color:var(--tinte);line-height:1.3;text-shadow:none}
 ${l(".sec>.sec-sub")}{padding:12px 18px 0;color:var(--tx-muted);font-size:12.5px}
 ${l(".sec>.sec-b")}{padding:16px 18px}
 ${l(".kpi")}{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 20px;background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;box-shadow:none}

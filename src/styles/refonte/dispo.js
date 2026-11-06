@@ -41,9 +41,6 @@ ${alle(".sec", `background:var(--flaeche);border:1px solid var(--linie);border-r
 ${alle(".sec-h", "background:var(--flaeche);padding:14px 20px;gap:12px;min-height:0;align-items:center;border-bottom:1px solid var(--linie-weich)")}
 ${alleDunkel(".sec-h", "background:var(--flaeche);border-bottom-color:var(--linie-weich)")}
 ${alle(".sec-n", "display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:0;border-radius:12px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-lg)")}
-${alle(".sec-t", "font-size:16px;font-weight:650;letter-spacing:.06em;line-height:1.3;color:var(--tinte)")}
-${alleDunkel(".sec-t", "color:var(--tinte)")}
-.dispo-cockpit .sec-t{font-size:17px}
 ${alle(".sec-sub", "padding:12px 20px 0;color:var(--tx-muted)")}
 ${alle(".sec-b", "padding:16px 20px")}
 
@@ -63,6 +60,9 @@ ${alle(".kpi.klickbar:hover", `border-color:var(--akzent);box-shadow:${SCHATTEN}
 ${alle(".tbl th", `background:${PAPIER_ALT};color:var(--tx-muted);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:10px 12px;box-shadow:none;border-bottom:1px solid var(--linie)`)}
 ${alle(".tbl td", "padding:11px 12px;border-bottom:1px solid var(--linie-weich);vertical-align:middle")}
 ${alle(".tbl tbody tr:hover td", `background:${PAPIER_ALT}`)}
+}
+@media screen and (min-width:621px) and (max-width:1199px){
+${alle(".tbl th,.tbl td", "padding-left:8px;padding-right:8px")}
 }
 
 ${alle(".drow", "border-color:var(--linie-weich)")}
@@ -90,6 +90,8 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 [data-theme=dark] .dispo-cockpit .warnrow{background:var(--flaeche);color:var(--tinte)}
 .dispo-cockpit .warnrow.klickbar:hover{background:${PAPIER_ALT}}
 .dispo-cockpit .okrow{color:var(--st-ok)}
+.dispo-cockpit .ring-wrap text{fill:var(--tinte)}
+[data-theme=dark] .dispo-cockpit .ring-wrap text{fill:var(--tinte)}
 .dispo-cockpit .trend-lbl{color:var(--tx-muted)}
 
 /* ---- Wochen-Übersicht (planche 21) : la grille dans une carte, en-tête ivoire ---- */
@@ -97,7 +99,7 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 .dispo-quartal>*{margin-top:0;margin-bottom:0}
 .dispo-quartal .matrix-scroll{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN}}
 [data-theme=dark] .dispo-quartal .matrix-scroll{background:var(--flaeche);border-color:var(--linie)}
-.dispo-quartal .matrix th{background:${PAPIER_ALT};color:var(--tx-muted);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--linie)}
+.dispo-quartal .matrix th{background:${PAPIER_ALT};color:var(--tx-muted);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--linie);padding:10px 12px}
 [data-theme=dark] .dispo-quartal .matrix th{background:${PAPIER_ALT};color:var(--tx-muted)}
 .dispo-quartal .matrix th.kwcol:hover{background:var(--akzent-weich);color:var(--akzent-tx)}
 .dispo-quartal .matrix .kwcol small{display:block;margin-top:2px;color:var(--tx-muted);font-weight:500;letter-spacing:0;text-transform:none}
@@ -111,9 +113,10 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 .dispo-quartal .matrix .totrow td{background:${PAPIER_ALT};color:var(--tinte);font-weight:700;border-top:1px solid var(--linie)}
 [data-theme=dark] .dispo-quartal .matrix .totrow td{background:${PAPIER_ALT};color:var(--tinte)}
 
-/* ---- Wochenbilanz (planche 22) : les tuiles en tête, les cartes en deux colonnes au bureau ---- */
+/* ---- Wochenbilanz (planche 22) : les tuiles en tête, une seule colonne de cartes pleine largeur ---- */
 .wb-bilanz{display:flex;flex-direction:column;gap:16px}
 .wb-bilanz>.sec{margin:0}
+.wb-bilanz .table-scroll .totrow2 td{position:sticky;bottom:0;z-index:1}
 .wb-bilanz .bar .bt{height:8px;border-radius:4px;background:var(--linie-weich);overflow:hidden}
 .wb-bilanz .bar .bf{border-radius:4px}
 .wb-bilanz .bar .bv{font-variant-numeric:tabular-nums;color:var(--tinte)}
@@ -147,8 +150,6 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 }
 @media screen and (min-width:1100px){
 .dispo-cockpit .cock-cols{grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr)}
-.wb-bilanz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.wb-bilanz>.sec:first-child,.wb-bilanz>.sec:has(.kpis),.wb-bilanz>.sec:has(.table-scroll){grid-column:1/-1}
 }
 
 /* ---- Téléphone (planches 82-83) : tout rentre dans 390 px, le pouce garde ses 44 px ---- */
@@ -164,6 +165,18 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-cockpit .cock-head{flex-wrap:wrap;align-items:flex-start}
 .dispo-cockpit .cock-date{font-size:26px}
 .dispo-quartal .matrix-scroll{border-radius:16px}
+.dispo-quartal .matrix th{padding:8px}
 .ln-mgmt.rf-dispo-postfach .ln-card{border-radius:16px;padding:14px}
+}
+
+/* 06.11 (Wilfrid : « sur le Wochenplan, où est la duplication et toutes les fonctions ? ») : à la souris,
+   ⧉ dupliquer, ⟳ Zwilling et × supprimer n'apparaissaient qu'au survol de la carte, déjà dans l'original,
+   donc on ne les voyait pas. Au bureau ils restent visibles en permanence, un peu atténués, et
+   prennent leur pleine couleur au survol ou au focus. Rien ne change au toucher (déjà visibles, 44 px)
+   ni à l'impression (toujours retirés). */
+@media screen and (hover:hover){
+ .shell .wm-card .wm-dup,.shell .wm-card .wm-del{opacity:.6}
+ .shell .wm-card:hover .wm-dup,.shell .wm-card:hover .wm-del,.shell .wm-card:focus-within .wm-dup,.shell .wm-card:focus-within .wm-del,.shell .wm-card .wm-dup:hover,.shell .wm-card .wm-dup:focus-visible{opacity:1}
+ .shell .wm-linien .wm-card .wm-k1 .wm-dup,.shell .wm-linien .wm-card .wm-k1 .wm-del{display:inline-flex}
 }
 `;

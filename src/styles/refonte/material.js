@@ -58,7 +58,7 @@ ${alle(".sec", "background:var(--rfm-karte);border:1px solid var(--rfm-linie);bo
 ${alle(".sec>.sec-h", "background:var(--rfm-karte);background-image:none;min-height:0;column-gap:10px;padding:0 18px 0 0;border-bottom:1px solid var(--rfm-weich);border-radius:20px 20px 0 0")}
 ${alle(".sec>.sec-h::after", "content:none")}
 ${alle(".sec>.sec-h>.sec-n", "background:transparent;color:var(--rfm-link);box-shadow:none;padding:14px 0 14px 18px;font-size:var(--fs-lg)")}
-${alle(".sec>.sec-h>.sec-t", "padding:14px 6px;font-size:16px;font-weight:650;letter-spacing:.01em;line-height:1.3;color:var(--rfm-tinte)")}
+${alle(".sec>.sec-h>.sec-t", "padding:14px 6px;line-height:1.3;color:var(--rfm-tinte)")}
 ${alle(".sec>.sec-b", "padding:16px 18px")}
 
 /* — la tuile de chiffre (.kpi) : sourcil au-dessus, chiffre fort, sans barre de couleur — */
@@ -75,6 +75,14 @@ ${alle(".kf-lt-betraege", "gap:14px")}
 ${alle(".kf-lt-b", "display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 18px;background:var(--rfm-karte);border:1px solid var(--rfm-linie);border-radius:16px;box-shadow:none;color:var(--rfm-tinte)")}
 ${alle(".kf-lt-b .lbl", `margin:0;${EY};font-style:normal`)}
 ${alle(".kf-lt-b b", "font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--rfm-tinte)")}
+/* la case « Freigegeben » est le CHAMP À REMPLIR : elle garde sa mise en avant (fond or pâle, filet or, comme
+   l'original .kf-lt-b.frei) au lieu de se fondre dans la tuile blanche ; le champ (ex. « 18,69 ») porte un filet
+   D9D3C6 franc (le 15 % d'encre du champ commun disparaissait sur le blanc) et l'anneau or au focus. */
+${alle(".kf-lt-b.frei", "background:var(--rfm-warn-fl);border-color:var(--rfm-gold)")}
+${alle(".kf-lt-b.frei .lbl", "color:var(--rfm-link)")}
+${alle(".kf-lt-b .inp.kf-betrag", "min-height:40px;background:var(--rfm-karte);border:1px solid var(--rfm-knopf);border-radius:10px;color:var(--rfm-tinte);font-size:15px;font-weight:650;box-shadow:none;opacity:1")}
+${alle(".kf-lt-b .inp.kf-betrag:hover:not(:disabled):not(:focus)", "border-color:var(--rfm-gold)")}
+${alle(".kf-lt-b .inp.kf-betrag:focus", "border-color:var(--rfm-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--rfm-gold) 28%,transparent);outline:none")}
 
 /* — le tableau (.tbl) : tête ivoire en capitales, lignes au filet doux (bureau seulement) — */
 @media screen and (min-width:621px){
