@@ -148,7 +148,18 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     const sch = await W.schalter();
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
     expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
-    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
+    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) {
+      if (k === "state:monatsabschluss") {   // LAUF4 lohn-droits L-D1 (07.11) : la projection retire PLUS de chemins qu'au Stichtag (EUR par personne de LN-ABGLEICH) — chaque chemin du 27.10 reste, sous le même droit
+        const jetzt = ohneDispo(sch["C1.b"][k]).spec.ohne;
+        for (const o of v.spec.ohne) {
+          const g = jetzt.find((x) => x.recht === o.recht);
+          expect(g, `${k} ${o.recht}`).toBeTruthy();
+          for (const pf of o.pfade) expect(g.pfade, `${k} ${o.recht}`).toContainEqual(pf);
+        }
+        continue;
+      }
+      expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
+    }
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).

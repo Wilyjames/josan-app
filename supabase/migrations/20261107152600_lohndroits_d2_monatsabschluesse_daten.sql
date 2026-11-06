@@ -44,6 +44,8 @@ as $$
       #- '{bereitsAusgezahlt,jeMitarbeiter}')
   end;
 $$;
+revoke all on function public.monatsabschluss_ohne_personen(jsonb) from public, anon;
+grant execute on function public.monatsabschluss_ohne_personen(jsonb) to authenticated, service_role;
 comment on function public.monatsabschluss_ohne_personen(jsonb) is
   'LAUF4 lohn-droits L-D2 : une entrée de state:monatsabschluss sans EUR par personne (pour monatsabschluesse.daten).';
 
