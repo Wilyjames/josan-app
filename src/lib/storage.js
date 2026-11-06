@@ -252,7 +252,7 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 // serveur, qui refuse si la version a bougé — c'est ainsi qu'on détecte qu'un
 // AUTRE navigateur est passé entre notre lecture et notre écriture.
 const zuletztBekannt=new Map(),versionen=new (class extends Map{delete(k){if(this.parken===k){this.parken=null;const v=super.get(k);if(v&&v.da&&v.v!=null)zuletztBekannt.set(k,v);}else zuletztBekannt.delete(k);return super.delete(k);}})(),memUnsicher=new Set(),memVersion=new Map();   // EXT-19 (3.5.2) memUnsicher : state:dokumente servi depuis MEM hors ligne — la version garée n'est pas celle de cette valeur (EXT-18 ②) · SIM5 conf2 : la derniere version LUE survit a une lecture tombee, a part ; tout AUTRE oubli (versionVergessen, collision) l'oublie aussi ; une version null n'est jamais gardee (base sans colonne version : aucune condition possible) · 3.5.4 (Listen-Wache) memVersion : la version dont la valeur de MEM est issue (écriture aboutie) — servie hors ligne sous une AUTRE version garée, MEM est « unsicher » pour TOUTE clé
-export function versionVergessen(key){versionen.delete(key);zuletztBekannt.delete(key);leseOhneVersion.delete(key);}   // H2-bis : le geste EXPLICITE « repars sans attente » l'emporte sur le repli de H2 · 492 (version du miroir après une lecture tombée) — aucun appelant de production
+export function versionVergessen(key){versionen.delete(key);zuletztBekannt.delete(key);leseOhneVersion.delete(key);}   // H2-bis : le geste EXPLICITE « repars sans attente » l'emporte sur le repli de H2 · 492 (version du miroir après une lecture tombée). Appelant de production : planung.js kvVomServerMerken (D9, le serveur a écrit la copie plan:week:<tag> lui-même) — banc src/__tests__/h2bis/h2bis-7-version-vergessen-d9.test.js
 /**
  *  01.10.2026 · concept LN digital §6.3 — LA RÉVISION QU'UNE PAGE A LUE.
  *
@@ -1135,7 +1135,7 @@ function ausstandGrundSetzen(key,grund){
 /** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
  *  une entrée retenue pour session morte se libère, et c'est l'appelant
  *  (l'écran, après que la personne a relu sa saisie) qui le dit. */
-export function ausstandBestaetigen(key){
+export function ausstandBestaetigen(key){schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité
   const o=ausstandLesen();
   if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;
   if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];void geparkt;ausstandSchreiben({...o,[key]:{...rest,grund:"bestaetigt",entschieden:true}});meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
@@ -1332,7 +1332,7 @@ const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);ret
   const o=ausstandLesen();
   if(!o[key])return;
   if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
-  const n={...o};delete n[key];basisVergessen(key);if(!(art==="gesendet"&&fileVorabStill(key,o[key])))fileJournal(art,key,o[key]);   // H2-bis · 3 : la sortie au journal
+  const n={...o};delete n[key];basisVergessen(key);fileJournal(art,key,o[key]);   // H2-bis · 3 : la sortie au journal
   ausstandSchreiben(n);
 }
 
@@ -2228,13 +2228,13 @@ const voll=(x)=>{let t;try{t=JSON.stringify(x);}catch{t=String(x);}return t===un
 const kurz=(x)=>{const t=voll(x);return t===null?null:t.length>VERLAUF_WERT_GRENZE?t.slice(0,VERLAUF_WERT_GRENZE)+"…":t;};
 /** La ligne de Verlauf d'un règlement automatique, hors file (même règle que
  *  `ausstandAbbruchSpur`). Ne jette jamais ; rend VRAI si elle est écrite. */
-async function ausstandAutomatischSpur(aktion,key,eintrag,details){
+async function ausstandAutomatischSpur(aktion,key,eintrag,details,ganz=false){
   spurOhneWarteschlange+=1;
   try{
     const{logEreignis}=await import("./verlauf.js");
     await logEreignis({domaene:"system",aktion,akteur:null,ref:key,grund:(eintrag&&eintrag.grund)||null,
       vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":"beiseitegelegt",
-      details:spurDetailsKappen({key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details})});   // H2-bis · 4 : coupée sous 60 Kio (la table refuse au-delà de 64)
+      details:spurDetailsFuer({key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details},ganz)});   // H2-bis · 4 : coupée sous 60 Kio (la table refuse au-delà de 64)
     return true;
   }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));return false;}
   finally{spurOhneWarteschlange-=1;}
@@ -2253,7 +2253,7 @@ const mitFrist=(p,ms,sonst)=>{
   if(p&&typeof p.catch==="function")p.catch(()=>{});   // un échec APRÈS la borne n'est pas un rejet orphelin
   return Promise.race([p,new Promise((ok)=>{uhr=setTimeout(()=>ok(sonst),ms);})]).finally(()=>clearTimeout(uhr));
 };
-const spurBegrenzt=(z)=>mitFrist(ausstandAutomatischSpur(z.aktion,z.key,z.eintrag,z.details),SPUR_FRIST_MS,false);
+const spurBegrenzt=(z,ganz=false)=>mitFrist(ausstandAutomatischSpur(z.aktion,z.key,z.eintrag,z.details,ganz),SPUR_FRIST_MS,false);   // H2-bis · M1 : `ganz` = la trace est la SEULE copie des valeurs — jamais coupée
 /** Une ligne de Verlauf attend ici DÈS qu'elle naît, et n'en sort qu'écrite :
  *  un onglet fermé, une borne dépassée ou un journal figé ne la perdent pas. */
 let spurNr=0;
@@ -2339,7 +2339,7 @@ async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serv
   if(!eintrag)return"offen";
   if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
   if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
-  if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);schleifeZaehlen(key,eintrag);return r;}
+  if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");schleifeSpur(key,eintrag);return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);schleifeZaehlen(key,eintrag);return r;}
   catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
 }
 const lies=(t)=>{try{return typeof t==="string"?JSON.parse(t):t;}catch{return t;}};
@@ -2397,7 +2397,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,200)});
     if(!lokal){
       const ganz=konflikte.every((k)=>{const t=voll(k.gewinner==="meins"?k.server:k.meins);return t===null||t.length<=VERLAUF_WERT_GRENZE;});
-      if(!ganz||!(await spurBegrenzt(zeile))){
+      if(!ganz||!(await spurBegrenzt(zeile,true))){
         console.warn("[storage] Keine Spur moeglich — Zusammenfuehrung bleibt in der Warteschlange:",key);return"offen";}
       imVerlauf=true;
     }
@@ -3104,27 +3104,32 @@ const FILE_JOURNAL_KEY="ausstand:journal";const FILE_JOURNAL_MAX=500;
 function h2bisHash(t){let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0;b=(b^(b>>>15))>>>0;}return a.toString(16).padStart(8,"0")+b.toString(16).padStart(8,"0");}
 function fileKontoHash(k){return k?"k-"+h2bisHash("josan-konto:"+k):null;}
 function fileEmpreinte(json){return typeof json==="string"?"f-"+h2bisHash(json)+"-"+json.length:null;}
-function fileJournalRoh(){try{const v=localStorage.getItem(FILE_JOURNAL_KEY);const l=v?JSON.parse(v):[];return Array.isArray(l)?l:[];}catch{return[];}}
+// Relecture du coordinateur : « eingereiht » s'écrit AU DÉPÔT, avant l'envoi (un onglet qui meurt pendant la
+// requête laissait « gesendet » sans « eingereiht »). Pour que ce soit bon marché sur chaque écriture, le journal
+// est en LIGNES AJOUTÉES (une ligne JSON par mouvement) : ajouter = concaténer, sans relire ni réécrire tout le
+// JSON ; on ne recoupe à FILE_JOURNAL_MAX lignes que quand le texte dépasse FILE_JOURNAL_TEXT_MAX signes.
+const FILE_JOURNAL_TEXT_MAX=FILE_JOURNAL_MAX*400;
+function fileJournalRoh(){
+  try{const v=localStorage.getItem(FILE_JOURNAL_KEY);if(!v)return[];
+    if(v[0]==="[")return JSON.parse(v);   // forme d'avant (tableau)
+    const l=[];for(const t of v.split("\n")){if(!t)continue;try{l.push(JSON.parse(t));}catch{/* ligne coupée */}}return l;}
+  catch{return[];}
+}
 function fileJournal(ev,key,e,motiv){
   try{
     const z={ev,am:Date.now(),key:key==null?null:String(key),ts:(e&&Number.isFinite(e.ts))?e.ts:null,
       konto:fileKontoHash((e&&e.konto)||null),motiv:motiv!=null?String(motiv).slice(0,200):(e&&e.grund)||null,fp:fileEmpreinte(e&&e.json)};
-    const l=fileJournalRoh();l.push(z);
-    localStorage.setItem(FILE_JOURNAL_KEY,JSON.stringify(l.length>FILE_JOURNAL_MAX?l.slice(-FILE_JOURNAL_MAX):l));
+    let v=localStorage.getItem(FILE_JOURNAL_KEY)||"";
+    if(v[0]==="[")v=fileJournalRoh().map((x)=>JSON.stringify(x)+"\n").join("");
+    v+=JSON.stringify(z)+"\n";
+    if(v.length>FILE_JOURNAL_TEXT_MAX){const l=v.split("\n").filter(Boolean);v=l.slice(-FILE_JOURNAL_MAX).join("\n")+"\n";}
+    localStorage.setItem(FILE_JOURNAL_KEY,v);
   }catch{/* quota : le journal ne retient jamais la file */}
 }
-// relecture (perf) : le dépôt pré-réseau d'une écriture EN LIGNE (`vorab`) n'est pas une mise en file tant
-// qu'il n'y reste pas : il est noté en mémoire (FILE_VORAB) ; s'il sort aussitôt par un envoi réussi, rien
-// n'est écrit au journal (mesuré : 300 écritures en ligne, 287 ms avec le journal, 4 ms sans) ; s'il reste
-// (réseau tombé, refus), la ligne « eingereiht » s'écrit à ce moment-là. Un remplacement est toujours noté.
-const FILE_VORAB=new Map();
-function fileVorabStill(key,e){const j=FILE_VORAB.get(key);if(j===undefined)return false;FILE_VORAB.delete(key);return !!e&&e.json===j;}
-function h2bisMerkJournal(key,vor,neu,vorab){
+function h2bisMerkJournal(key,vor,neu){
   if(!neu)return;
-  if(vor&&vor.json!==neu.json&&!(FILE_VORAB.get(key)===vor.json))fileJournal("ersetzt",key,vor,"ersetzt durch "+fileEmpreinte(neu.json));
-  if(vorab){if(!vor||vor.json!==neu.json||FILE_VORAB.get(key)===neu.json)FILE_VORAB.set(key,neu.json);return;}
-  if(FILE_VORAB.get(key)===neu.json){FILE_VORAB.delete(key);fileJournal("eingereiht",key,neu);return;}
-  if(!vor||vor.json!==neu.json){FILE_VORAB.delete(key);fileJournal("eingereiht",key,neu);}
+  if(vor&&vor.json!==neu.json)fileJournal("ersetzt",key,vor,"ersetzt durch "+fileEmpreinte(neu.json));
+  if(!vor||vor.json!==neu.json)fileJournal("eingereiht",key,neu);
 }
 function fileRetenues(){try{const o=ausstandLesen();return Object.keys(o).filter((k)=>o[k]&&HALTEGRUENDE.has(o[k].grund)).slice(0,200).map((k)=>({key:k,ts:Number.isFinite(o[k].ts)?o[k].ts:null,konto:fileKontoHash(o[k].konto||null),grund:o[k].grund,fp:fileEmpreinte(o[k].json)}));}catch{return[];}}
 function fileJournalAbbruch(abbruch){try{const o=ausstandLesen();for(const k of Object.keys(o))if(o[k]&&HALTEGRUENDE.has(o[k].grund))fileJournal("abgebrochen",k,o[k],abbruch&&abbruch.grund);}catch{/* témoin */}}
@@ -3164,7 +3169,7 @@ function spurDetailsKappen(d){
 // ============================================================
 const SCHLEIFE_KEY="ausstand:fusionen";const SCHLEIFE_MAX=5;
 function schleifeLesen(){try{const v=localStorage.getItem(SCHLEIFE_KEY);const o=v?JSON.parse(v):{};return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch{return{};}}
-function schleifeErreicht(key,e){if(e&&(e.entschieden||e.grund==="bestaetigt"))return false;const z=schleifeLesen()[key];return !!(z&&e&&z.ts===e.ts&&z.n>=SCHLEIFE_MAX);}   // relecture : une décision humaine (ausstandBestaetigen) n'est jamais arrêtée par la borne
+function schleifeErreicht(key,e){const z=schleifeLesen()[key];return !!(z&&e&&z.ts===e.ts&&z.n>=SCHLEIFE_MAX);}   // M2 : pas d'exemption définitive — c'est la décision (ausstandBestaetigen) qui remet le compte à zéro
 function schleifeZaehlen(key,e){
   try{
     const o=schleifeLesen();const z=o[key];
@@ -3173,3 +3178,20 @@ function schleifeZaehlen(key,e){
     localStorage.setItem(SCHLEIFE_KEY,JSON.stringify(o));
   }catch{/* quota : pas de borne, comme avant */}
 }
+// H2-bis · M1 (relecture du coordinateur) — LA COUPE NE SERT QU'À `spur-offen`, QUAND LA COPIE LOCALE EXISTE.
+// Dans la branche `imVerlauf` de zusammenfuehrenUndSenden, la trace est la SEULE copie des valeurs écrasées :
+// une trace coupée déclarée écrite laissait partir la fusion, et les valeurs n'étaient plus nulle part. Là, la
+// ligne part ENTIÈRE ou ne part pas (au-delà de la borne de la table, rien n'est envoyé : l'entrée reste en file,
+// comme à la base). Banc : src/__tests__/h2bis/zz-spur-kappe-verlust.test.js
+const SPUR_TABELLE_GRENZE=65536;
+function spurDetailsFuer(d,ganz){
+  if(!ganz)return spurDetailsKappen(d);
+  if(spurBytes(d)>SPUR_TABELLE_GRENZE)throw new Error("Spur zu groß für den Verlauf — nichts gesendet, der Eintrag bleibt in der Warteschlange");
+  return d;
+}
+// H2-bis · M2 (relecture du coordinateur) — la décision humaine remet le compte de la clé à zéro (la borne rejoue
+// après SCHLEIFE_MAX nouvelles fusions, et l'on redemande), et l'arrêt est DIT au serveur : une ligne au Verlauf
+// (clé, motif, compte, empreinte — jamais la valeur), par la même voie que les traces de fusion (spur-offen).
+// Bancs : src/__tests__/h2bis/zz-schleife-entschieden.test.js, h2bis-5-schleife.test.js
+function schleifeVergessen(key){try{const o=schleifeLesen();if(!Object.prototype.hasOwnProperty.call(o,key))return;delete o[key];localStorage.setItem(SCHLEIFE_KEY,JSON.stringify(o));}catch{/* quota : la borne garde son compte */}}
+function schleifeSpur(key,e){try{spurOhneWarten({aktion:"ausstand_schleife_gestoppt",key,eintrag:{grund:(e&&e.grund)||null,konto:(e&&e.konto)||null,ts:(e&&e.ts)||null},details:{motiv:"schleife",fusionen:SCHLEIFE_MAX,fp:fileEmpreinte(e&&e.json)}});}catch{/* la ligne attendra : spur-offen */}}

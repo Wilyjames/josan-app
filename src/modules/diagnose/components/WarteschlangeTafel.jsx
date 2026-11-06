@@ -31,12 +31,16 @@ function herunterladen({ dateiname, inhalt }) {
 function TafelInhalt() {   // sans prop : memo, comme GateSweepTafel (la vue Diagnose se redessine à chaque source arrivée)
   const [stand, setStand] = useState(0);
   const [laeuft, setLaeuft] = useState(null);
+  const [meldung, setMeldung] = useState(null);   // relecture : un rejeu qui n'a rien envoyé est DIT
   const konto = storage.kontoAktuell();
   const bild = warteschlangeBild(platte(), konto);
   void stand;
   const rejeu = async (key) => {
     setLaeuft(key);
-    try { await warteschlangeRejeu(storage, key, "Diagnose"); } finally { setLaeuft(null); setStand((n) => n + 1); }
+    setMeldung(null);
+    try { const r = await warteschlangeRejeu(storage, key, "Diagnose"); if (!r.ok) setMeldung({ key, text: r.fehler }); }
+    catch (e) { setMeldung({ key, text: String((e && e.message) || e) }); }
+    finally { setLaeuft(null); setStand((n) => n + 1); }
   };
   return (
     <section className="sec">
@@ -49,6 +53,7 @@ function TafelInhalt() {   // sans prop : memo, comme GateSweepTafel (la vue Dia
           <span>{tt("Konto")}: <code>{konto || "—"}</code></span>
           <button type="button" className="btn klein" onClick={() => herunterladen(warteschlangeExport(platte(), konto))}>{tt("Herunterladen")}</button>
         </div>
+        {meldung && <div className="hint" role="alert">⚠ <code>{meldung.key}</code> : {tt(meldung.text || "Änderungen noch nicht gesendet")}</div>}
         {bild.zeilen.length > 0 && (
           <table className="dg-log klein">
             <thead><tr><th></th><th>{tt("Schlüssel")}</th><th>{tt("Zeitpunkt")}</th><th>{tt("Grund")}</th><th>{tt("Größe")}</th><th></th></tr></thead>

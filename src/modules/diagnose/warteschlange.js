@@ -39,7 +39,7 @@ export function warteschlangeBild(platte, konto) {
     l.forEach((e, i) => {
       if (!meins(e, konto)) return;
       // ausstandWiederherstellen(key) rétablit la DERNIÈRE entrée de la clé : le bouton n'est que sur elle
-      zeilen.push({ quelle: "ausstand:papierkorb", key, ts: zahl(e.ts), am: zahl(e.verworfenAm), grund: motiv(e.verworfenGrund, !e.verworfenGrund && e.grund), groesse: groesse(e.json), wiederherstellbar: i === l.length - 1 });
+      zeilen.push({ quelle: "ausstand:papierkorb", key, ts: zahl(e.ts), am: zahl(e.verworfenAm), grund: motiv(e.verworfenGrund, !e.verworfenGrund && e.grund, e.geparkt && ("geparkt: " + (e.geparkt.ursache || "?"))), groesse: groesse(e.json), wiederherstellbar: i === l.length - 1 });
     });
   }
   const fremd = lies(() => platte.getItem("ausstand:fremd"), {});
@@ -71,10 +71,22 @@ export function warteschlangeExport(platte, konto, jetzt = Date.now) {
   return { dateiname: `warteschlange-${stempel}.json`, inhalt: JSON.stringify({ erstellt: t, ...b }, null, 2) };
 }
 
-/** Le rejeu d'une entrée du Papierkorb : rétablie dans la file, puis la file part. */
+/** Le rejeu d'une entrée du Papierkorb : rétablie dans la file, puis la file part.
+ *  Relecture du coordinateur : une entrée GARÉE (marque `geparkt`, gardée par le Papierkorb) ne partait pas,
+ *  et le rejeu rendait ok:true sans rien envoyer. Le rejeu depuis la Diagnose EST la décision : il passe par
+ *  ausstandBestaetigen (la fusion tracée de H2). Ce qui reste en file après l'envoi est un REFUS nommé
+ *  (phrases existantes de l'application), jamais un succès. */
+export const REJEU_NICHT_GESENDET = "Änderungen noch nicht gesendet";
+export const REJEU_BESTAETIGUNG = "wartet auf Bestätigung";
 export async function warteschlangeRejeu(storage, key, akteur) {
   const r = await storage.ausstandWiederherstellen(key, akteur);
   if (!r || !r.ok) return { ok: false, fehler: (r && r.fehler) || null };
+  const wartet = () => (typeof storage.ausstehendeSchreibungen === "function" ? storage.ausstehendeSchreibungen() : []).find((x) => x && x.key === key);
+  const e = wartet();
+  if (e && e.geparkt && !(typeof storage.ausstandBestaetigen === "function" && storage.ausstandBestaetigen(key)))
+    return { ok: false, fehler: REJEU_BESTAETIGUNG };
   const s = await storage.ausstandSenden();
+  const rest = wartet();
+  if (rest) return { ok: false, fehler: rest.geparkt ? REJEU_BESTAETIGUNG : REJEU_NICHT_GESENDET, senden: s };
   return { ok: true, senden: s };
 }

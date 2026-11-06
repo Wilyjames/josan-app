@@ -37,6 +37,10 @@ describe("H2-bis · 5 — borne contre la boucle", () => {
     expect(e && e.json, "l'entrée est retenue, pas perdue").toBe(EINTRAG.json);
     expect(e.geparkt && e.geparkt.ursache, "garée avec un motif").toBe("schleife");
     expect(S.ausstandJournal().some((z) => z.ev === "schleife" && z.key === K), "le journal le dit").toBe(true);
+    const zeile = log.find((z) => z.aktion === "ausstand_schleife_gestoppt" && z.ref === K);
+    expect(zeile, "relecture : le serveur voit l'arrêt (une ligne au Verlauf)").toBeTruthy();
+    expect(zeile.details).toMatchObject({ motiv: "schleife", fusionen: 5 });
+    expect(JSON.stringify(zeile), "sans valeur").not.toContain("meins");
   });
 
   it("des tours tombés au réseau ne comptent pas", async () => {

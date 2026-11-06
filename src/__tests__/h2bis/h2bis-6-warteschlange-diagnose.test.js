@@ -94,4 +94,23 @@ describe("H2-bis · 6 — Warteschlange & Papierkorb", () => {
     const z = warteschlangeBild(p, ICH).zeilen.filter((x) => x.quelle === "ausstand:papierkorb");
     expect(z.filter((x) => x.wiederherstellbar).map((x) => x.key + ":" + x.ts)).toEqual(["state:k:2"]);
   });
+
+  it("⑦ relecture : un rejeu qui n'a rien envoyé est un REFUS nommé, jamais ok:true", async () => {
+    const wartend = [{ key: "state:weg", geparkt: { ursache: "schleife" } }];
+    const s = { ausstandWiederherstellen: async () => ({ ok: true }), ausstehendeSchreibungen: () => wartend,
+      ausstandBestaetigen: vi.fn(() => false), ausstandSenden: vi.fn(async () => ({ gesendet: 0 })) };
+    expect(await warteschlangeRejeu(s, "state:weg", "D"), "garée, la décision refusée").toEqual({ ok: false, fehler: "wartet auf Bestätigung" });
+    expect(s.ausstandSenden).not.toHaveBeenCalled();
+    s.ausstandBestaetigen = vi.fn(() => { wartend[0] = { key: "state:weg" }; return true; });
+    const r = await warteschlangeRejeu(s, "state:weg", "D");
+    expect(s.ausstandBestaetigen, "la garée passe par la décision").toHaveBeenCalledWith("state:weg");
+    expect(r.ok, "toujours en file après l'envoi").toBe(false);
+    expect(r.fehler).toBe("Änderungen noch nicht gesendet");
+  });
+
+  it("⑧ relecture : la marque geparkt est DITE sur la ligne du Papierkorb", () => {
+    const korb = { "state:g": { json: "1", ts: 1, konto: ICH, verworfenGrund: "test", geparkt: { ursache: "schleife" } } };
+    const p = { getItem: (k) => (k === "ausstand:papierkorb" ? JSON.stringify(korb) : null) };
+    expect(warteschlangeBild(p, ICH).zeilen[0].grund).toBe("test / geparkt: schleife");
+  });
 });

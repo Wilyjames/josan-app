@@ -72,9 +72,18 @@ describe("H2-bis · 3 — journal des sorties de file", () => {
     expect(P.ls.getItem("ausstand:journal"), "aucune valeur").not.toContain(GEHEIM);
   });
 
-  it("③ relecture (perf) : une écriture en ligne qui part aussitôt n'écrit rien au journal", async () => {
+  it("③ relecture : une écriture en ligne journalise « eingereiht » AVANT l'envoi, puis « gesendet » ; en lignes ajoutées", async () => {
+    let avantEnvoi = null;
+    const { set } = W.teamSpeicher;
+    W.teamSpeicher.set = async (k, v, e) => { if (k === "state:w0" && avantEnvoi === null) avantEnvoi = S.ausstandJournal().map((z) => z.ev + ":" + z.key); return set(k, v, e); };
     await laden();
-    for (let i = 0; i < 60; i++) await S.sSet("state:w" + (i % 7), { i });
-    expect(P.ls.getItem("ausstand:journal"), "aucune ligne : rien n'est resté en file").toBeNull();
+    for (let i = 0; i < 60; i++) await S.sSet("state:w" + (i % 7), { i, geheim: GEHEIM });
+    expect(avantEnvoi, "eingereiht est sur le disque quand la requête part").toContain("eingereiht:state:w0");
+    const j = S.ausstandJournal();
+    expect(j.filter((z) => z.ev === "eingereiht").length).toBe(60);
+    expect(j.filter((z) => z.ev === "gesendet").length).toBe(60);
+    const roh = P.ls.getItem("ausstand:journal");
+    expect(roh[0], "lignes ajoutées, pas un tableau réécrit").not.toBe("[");
+    expect(roh).not.toContain(GEHEIM);
   });
 });
