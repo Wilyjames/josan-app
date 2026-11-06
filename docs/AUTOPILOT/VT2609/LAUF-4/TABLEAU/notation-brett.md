@@ -7,6 +7,8 @@ Lot B.notation (compte B, coordinateur B), relecteur C.aud-doku. Branche `coord/
 |---|---|---|
 | 07.11.2026 | RENDU | N-1, N-2, N-3, N-4, Z-1, Z-2, B-1 corrigés. Bancs de l'audit copiés sous `src/__tests__/notation-brett/` : 10 rouges sur a1f95e4a4, 15/15 verts ici ; deux bancs du chemin légitime ajoutés (12/12). Voisins : 108 fichiers / 1517 tests verts (anschlaege, notation, kvEigen, w4, s1, realtime). Mutants : 6 tués sur 6 (plus 1 équivalent, noté). Migrations 20261107132500, 20261107132600 (jamais posées). App.jsx 22520, roles 1901, styles 21440. |
 | 07.11.2026 | RENDU (complément) | Ajout de B (balayage KV C.aud-droits 29baf9425, point « offen » brett/anschlaege/brettack/anschlag_lesungen) : même correctif, plus state:brett / state:brettack fermés au MA (« zu »). Banc P7 (rouge sans la ligne, mutant tué). notation-brett 28/28, bancs legacy brett 15 fichiers / 139 verts, s1 + realtime verts. |
+| 07.11.2026 | ACCEPTÉ | VERDICT C.aud-doku 20261106T214952Z-C_aud-doku-B_notation-z8s9 sur dbe607a4f (N-1…B-1). Règle droits-fuites : bancs-gardes 193/193 sur droits-fuites + 140300 + lot. |
+| 07.11.2026 | RENDU (rebase t23) | Branche neuve `coord/notation-brett-t23` sur la prod du train 23 `dcccbfb32` (cherry-pick des 2 commits, sans conflit ; aucune migration du train ne touche mes objets). Voisins 113 fichiers / 1573 verts ; t23 + droits-fuites + 140300 + lot : 20 fichiers / 221 verts. Relecteur pendant la pause de C : A.rel-dispo. |
 
 ## Décisions prises (règle Wilfrid 06.11 : trancher, noter, continuer)
 
