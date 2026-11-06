@@ -416,7 +416,7 @@ const SUPABASE_SPEICHER = {
       if (error) versionSpalteDa = false;
     }
 
-    if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler); if (ohne) return ohne; }   // 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
+    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
     const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
     if (error) throw mitStatus(error, status); return { version: null };
@@ -1101,17 +1101,27 @@ SUPABASE_SPEICHER._praefixSeiteFuerBank = () => { praefixSeiteTuerFehlt = false;
 //     version relue = refus de la RLS (lib/nullZeilenRefus.js), comme le CAS.
 //  Rend null quand la base n'a pas la colonne : l'upsert d'avant.
 // ============================================================
-async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler) {
+async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, erwartung) {
   const { data: zeile, error: le, status: ls } = await sb.from("app_state").select("version").eq("key", key).maybeSingle();
   if (le) { if (OHNE_SPALTE(le)) { versionSpalteDa = false; return null; } throw mitStatus(le, ls); }
   versionSpalteDa = true;
+  // H2 · supabase.js:1104 (06.11.2026) — FERMÉ EN CAS DE DOUTE. (b) Une attente DONNÉE (la version sur laquelle la
+  // valeur a été composée — p. ex. celle qui date le miroir) vaut contre la ligne, même quand la colonne n'était pas
+  // encore connue de la page (`kannCas` faux) : on ne la remplace jamais par la version relue. (a) Sans attente, une
+  // clé dont la dernière lecture de CETTE session est tombée (`leseGefallen`) n'est pas écrite par-dessus une ligne
+  // existante : la valeur vient d'un miroir ou d'un repli. Collision, nommée par `set` ; storage.js la garde en file.
+  const erw = erwartung && typeof erwartung === "object" ? erwartung : null;
+  const erwV = erw && erw.da && erw.v != null && Number.isFinite(Number(erw.v)) ? Number(erw.v) : null;
+  if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);
+  if (!zeile && erwV != null) throw await kollisionsFehler(key);
+  if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });   // H2 tour 2 : refus « lecture tombée » — personne n'a relu, storage.js garde la saisie en file
   if (!zeile) {
     const { data, error, status } = await sb.from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
     if (!error) return { version: data && data.length && data[0].version != null ? data[0].version : 1 };
     if (/duplicate key|23505/i.test(error.message || error.code || "")) { const kol = await kollisionsFehler(key); throw kol; }
     throw mitStatus(error, status);
   }
-  const v = zeile.version == null ? null : Number(zeile.version);
+  const v = erwV != null ? erwV : zeile.version == null ? null : Number(zeile.version);
   let q = sb.from("app_state").update({ value, version: (v == null ? 0 : v) + 1, updated_at: jetzt }).eq("key", key);
   q = v == null ? q.is("version", null) : q.eq("version", v);
   const { data, error, status } = await q.select("version");
@@ -1122,3 +1132,9 @@ async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler) {
   if (v != null && nullZeilenIstRefus(jetztV, { da: true, v })) throw nurLesenRefus(key);
   const kol = await kollisionsFehler(key); throw kol;
 }
+// H2 · supabase.js:1104 (06.11.2026) — les clés dont la DERNIÈRE lecture (get / getViele) de cette session est tombée ;
+// levée par la lecture réussie suivante. Lu par `ohneErwartungSchreiben` et `set` (clé « à part »).
+const leseGefallen = new Set();
+{ const getRoh = SUPABASE_SPEICHER.get, vieleRoh = SUPABASE_SPEICHER.getViele;
+  SUPABASE_SPEICHER.get = async function get(key, ...rest) { try { const r = await getRoh.call(this, key, ...rest); leseGefallen.delete(key); return r; } catch (e) { leseGefallen.add(key); throw e; } };
+  if (typeof vieleRoh === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, ...rest) { try { const r = await vieleRoh.call(this, keys, ...rest); for (const k of Array.isArray(keys) ? keys : []) leseGefallen.delete(k); return r; } catch (e) { for (const k of Array.isArray(keys) ? keys : []) leseGefallen.add(k); throw e; } }; }

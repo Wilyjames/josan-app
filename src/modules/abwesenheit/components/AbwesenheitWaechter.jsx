@@ -33,6 +33,7 @@ import { useEffect, useRef, useState } from "react";
 //  une copie de son gabarit — le dépôt n'a ni jsdom ni testing-library, aucun
 //  banc ne peut monter ce composant.
 import { auMahnungen } from "../logic.js";
+import MaAntragZurueckziehen from "./MaAntragZurueckziehen.jsx";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 
@@ -76,3 +77,8 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
 
   return null;
 }
+
+// 06.11.2026 · K3/fn-retours — le bouton « Antrag zurückziehen » du Mitarbeiter
+// voyage avec ce composant, que App.jsx importe déjà (l. 404) : MaAntraege le
+// monte par UNE ligne, sans ajouter d'import à App.jsx (22520 lignes constantes).
+AbwesenheitWaechter.Zurueckziehen = MaAntragZurueckziehen;

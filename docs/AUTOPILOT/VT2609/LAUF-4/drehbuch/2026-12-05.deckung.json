@@ -502,7 +502,7 @@
    "text": "Verwaltung essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "teamleiter-entscheidung-umsetzen"
+     "entscheidung.status-weiter"
     ]
    }
   },
@@ -803,7 +803,7 @@
    "text": "Statistiker essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "kontrolle-vorbereiten-r8"
+     "kontrolle.freigeben"
     ]
    }
   },
@@ -935,7 +935,7 @@
    "text": "Unterkunft essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -1280,7 +1280,7 @@
    "text": "Fahrgemeinschaft essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « abwesenheiten » : refusé.",
    "rezept": {
     "anker": [
-     "lohn-abzuege-vorschuss-storno"
+     "lohn-abzuege.storno-oeffnen."
     ]
    }
   },
@@ -1357,7 +1357,7 @@
    "text": "Einsatzleitung essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -1505,7 +1505,7 @@
    "text": "Projektmanager essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   }

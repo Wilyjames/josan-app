@@ -95,13 +95,18 @@ describe("LAUF 4 · exécuteurs · la porte juste", () => {
     expect(Z.ergebnis.erhalten).toBe("ok");
   });
 
-  it("② dix contrôles sur onze sont PASS ; la version périmée reste hors du banc", () => {
+  it("② les onze contrôles sont PASS ; la version périmée se mesure sur le serveur à versions", () => {
+    // 05.11.2026 : STALE VERSION/CAS n'est plus « hors du banc ». Il se joue sur le
+    // serveur à versions (banc/teamspeicher.mjs) : l'autre onglet écrit seul, puis
+    // mon écriture tombe sur sa version. Son vert porte sa mesure (clés, piège).
     const parVerdict = {};
     for (const k of Z.kontrollen) (parVerdict[k.verdict] = parVerdict[k.verdict] || []).push(k.kontrolle);
-    expect((parVerdict.PASS || []).sort()).toEqual(KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS").sort());
+    expect((parVerdict.PASS || []).sort()).toEqual([...KONTROLLEN].sort());
     expect(parVerdict.FAIL).toBeUndefined();
-    expect(kon(Z, "STALE VERSION/CAS").verdict).toBe("NICHT_SPIELBAR");
-    expect(kon(Z, "STALE VERSION/CAS").motif).toMatch(/storage\.js:691/);
+    const stale = kon(Z, "STALE VERSION/CAS");
+    expect(stale.verdict).toBe("PASS");
+    expect(stale.mesure.kas).toMatchObject({ cles: expect.any(Array) });
+    expect(stale.mesure.kas.cles.length).toBeGreaterThan(0);
   });
 
   it("③ chaque vert porte sa mesure, pas seulement son mot", () => {

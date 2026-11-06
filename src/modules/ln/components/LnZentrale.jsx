@@ -25,6 +25,7 @@ import { quelleMeta } from "../logic.js";
 import { C } from "../../../styles.js";
 import KpiKachel from "../../../components/KpiKachel.jsx";
 import { LN_ZENTRALE_MENUES, lnZentrale, lnZentraleStart, boxStandChip } from "../arZentrale.js";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 
 // 02.11.2026 · Inhaber : « les couleurs doivent être harmonieuses … faire
 // en fonction de ce qui est dans l'application ». Aucune couleur propre :
@@ -136,7 +137,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
                   </div>))}
               </div>)}
             {!art.einreichungen.length && box.needsLn && (
-              <div className="fns" style={{ margin: 0, color: C.amber, fontWeight: 700 }}>⏳ {tt("Noch kein Leistungsnachweis eingegangen.")}</div>)}
+              <div className="fns" style={{ margin: 0, color: lesbar(C.amber), fontWeight: 700 }}>⏳ {tt("Noch kein Leistungsnachweis eingegangen.")}</div>)}
             {offen && (
               <div className="lnz-werkzeuge">
                 {typeof boxKarte === "function" && boxKarte(box)}

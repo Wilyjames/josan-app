@@ -1558,7 +1558,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
   };
 
   return (
-    <section className="sec rf-personal-root rf-personal-schulungen">
+    <section data-anker="schulungen" className="sec rf-personal-root rf-personal-schulungen">
       <div className="sec-h"><span className="sec-n">{secIkone("🎓")}</span>
         <span className="sec-t">{tt("AUSBILDUNG & SCHULUNGEN")} ({list.length})</span>
         {/* §72 — ce qui reste DEVANT : la liste mélangeait passé et avenir. */}
@@ -1931,7 +1931,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                   toast={toast}
                   onGrund={(g) => vw.urlaubVorlageEntfernen({ grund: g, akteur, drole: rolle })} /></>
             : <span className="fns">{tt("noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.")}</span>}
-          <button className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
+          <button data-anker="verwaltung-urlaub-vorlage" className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
         <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")}</div>

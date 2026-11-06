@@ -42,6 +42,7 @@
 //    node scripts/v10/balayage/kaskade-von-hand-schliessen.mjs --welt=prod --anwenden --id=baustelle_geloescht:alles --motif="…"
 //    node scripts/v10/balayage/kaskade-von-hand-schliessen.mjs --welt=prod --wiederherstellen=<ts>
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { randomUUID } from "node:crypto";
 import { sql } from "./sql-mondes.mjs";
 
@@ -148,4 +149,5 @@ async function main() {
   console.log(`\nRetour possible : node scripts/v10/balayage/kaskade-von-hand-schliessen.mjs --welt=${o.welt} --wiederherstellen=${ts}`);
 }
 
+historischGesperrt("kaskade-von-hand-schliessen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error("ARRÊT :", e.message); process.exitCode = 1; });

@@ -229,7 +229,7 @@ function verschiebe(anker, periode, richtung) {
 // PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
 function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
   return (
-    <div className="st-period">
+    <div data-anker="statistiker-periode" className="st-period">
       <div className="seg">
         {PERIODEN.map((p) => (
           <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)}>
@@ -587,7 +587,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
 
   return (
     <div className="kf-lt stk">
-      <section className="sec">
+      <section data-anker="statistiker-remontees" className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
         <div className="sec-b">
@@ -596,7 +596,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
             <button className="btn ok" disabled={busy} onClick={alleAnnehmen}>
               ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
             </button>
-            <button className="btn warn" disabled={busy} onClick={() => massenEntscheid(offen, "abgelehnt")}>
+            <button className="btn warn" data-anker="statistiker-masse-ablehnen" disabled={busy} onClick={() => massenEntscheid(offen, "abgelehnt")}>
               🚫 {busy ? tt("…") : tt("Alle ablehnen → pauschal")} ({offen.length})
             </button>
             {gewaehlt.length > 0 && <>
@@ -636,7 +636,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
           <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({erledigt.length})</span></div>
         <div className="sec-b">
           {erledigt.length > 0 && darf &&
-            <button className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>
+            <button data-anker="statistiker-alle-zuruecksetzen" className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>
               ↩ {busy ? tt("…") : tt("Alle Zuordnungen zurücksetzen")} ({erledigt.length})
             </button>}
           {!erledigt.length && <div className="empty">
@@ -701,7 +701,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       {!manuell && darf && (
         <div className="st-actions">
           {kp.status !== "bestaetigt" &&
-            <button className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
+            <button data-anker="statistiker-vorschlag-entscheiden" className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
           <button className="btn" onClick={() => setManuell(true)}>{tt("Manuell zuordnen")}</button>
           {kp.status !== "abgelehnt" &&
             <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt("Ablehnen → pauschal")}</button>}
@@ -843,7 +843,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
   const offeneVorschlaege = rows.filter((r) => !regZeit[r.nr]).length;
 
   return (
-    <section className="sec">
+    <section data-anker="statistiker-leistungszeitraum" className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🗓")}</span>
         <span className="sec-t">{tt("RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG)")}</span>
         {offeneVorschlaege > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{offeneVorschlaege} {tt("offen")}</span>}
@@ -898,7 +898,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
                   <button className="btn ok sm" onClick={() => aenderungUebernehmen(r)}>✓ {tt("Änderung übernehmen")}</button>}
                 {darf && akz &&
                   <button className="btn ok sm" onClick={() => aenderungUebernehmen(r)}>✎ {tt("Änderung übernehmen")}</button>}
-                {darf && ov && <button className="btn ghost sm" onClick={() => reset(r.nr)}>↩ {tt("zurücksetzen")}</button>}
+                {darf && ov && <button data-anker="statistiker-leistungszeitraum-reset" className="btn ghost sm" onClick={() => reset(r.nr)}>↩ {tt("zurücksetzen")}</button>}
               </td>
             </tr>);
           })}</tbody>
@@ -1243,7 +1243,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               le titre et six boutons sur une ligne unique. Les classes de la
               maison font le travail : `.sec-act` la range a droite, `.kf-lt-akt`
               la replie avec sa gouttiere et ses cibles de 44 px. */}
-          <div className="sec-act kf-lt-akt">
+          <div data-anker="statistiker-rentab-export" className="sec-act kf-lt-akt">
             <label className="st-sortl">{tt("Sortierung")}
               <JosanWahl className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
                 {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
@@ -1365,7 +1365,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 </tr></thead>
                 <tbody>
                   {res.zeilen.map((r) => (
-                    <tr key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
+                    <tr data-anker="pm-rentabilitaet" key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
                       <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
@@ -1380,7 +1380,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
                       <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
                       <td className="r">
-                        <button className="btn ghost sm" onClick={() => analyse(r)}>
+                        <button data-anker="statistiker-rentab-analysieren" className="btn ghost sm" onClick={() => analyse(r)}>
                           {r.defizit ? tt("Analysieren") : tt("Details")}
                         </button>
                       </td>
@@ -1577,7 +1577,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   };
 
   return (
-    <div className="kf-lt stk">
+    <div data-anker="statkosten" className="kf-lt stk">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("➕")}</span>
           <span className="sec-t">{tt("EIGENE KOSTEN ERFASSEN")}</span></div>
@@ -1714,7 +1714,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                 <DatumFeld className="inp" value={form.guelltigBis} onChange={(e) => setForm({ ...form, guelltigBis: e.target.value })} />
               </label>
             )}
-            {darf && <button className="btn ok" onClick={speichern}>
+            {darf && <button data-anker="statistiker-eigene-kosten-erfassen" className="btn ok" onClick={speichern}>
               {form.id ? `✏ ${tt("Korrektur speichern")}` : tt("Speichern")}</button>}
             {darf && form.id &&
               <button className="btn ghost" onClick={() => setForm(leer)}>{tt("Abbrechen")}</button>}
@@ -1775,7 +1775,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                 </div>
                 <div className="st-actions">
                   {darf && <button className="btn sm" onClick={() => bearbeiten(k)}>✏ {tt("Bearbeiten")}</button>}
-                  {darf && <button className="btn ghost sm" onClick={() => loeschen(k)}>{tt("Löschen")}</button>}
+                  {darf && <button data-anker="statistiker-eigene-kosten-loeschen" className="btn ghost sm" onClick={() => loeschen(k)}>{tt("Löschen")}</button>}
                 </div>
               </div>
             ))}
@@ -1812,7 +1812,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                     {k.geloeschtGrund ? ` · ${k.geloeschtGrund}` : ""}
                   </div>
                   {darf && <div className="st-actions">
-                    <button className="btn ok sm" onClick={() => wiederherstellen(k)}>↩ {tt("Wiederherstellen")}</button>
+                    <button data-anker="statistiker-eigene-kosten-wiederherstellen" className="btn ok sm" onClick={() => wiederherstellen(k)}>↩ {tt("Wiederherstellen")}</button>
                   </div>}
                 </div>
               ))}
@@ -2094,7 +2094,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
        de typographie scopées `.stk` (boutons, chiffres tabulaires). Deux
        moitiés d'un même écran ne peuvent pas parler deux langues de
        mise en page. Un seul cadre les tient — aucun comportement ne bouge. */
-    <div className="kf-lt stk">
+    <div data-anker="statzuord" className="kf-lt stk">
       {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
           déplace des milliers d'euros restait ouvert à tout le monde, et sa
           ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux.

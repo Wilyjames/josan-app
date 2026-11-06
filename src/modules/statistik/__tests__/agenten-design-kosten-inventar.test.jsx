@@ -123,7 +123,7 @@ describe("① le tableau rendu nomme le rôle de chaque texte au lieu de le pein
     const h = rendu();
     // La catégorie réglée hors standard : le retour au standard est un BOUTON,
     // mais habillé comme la pastille voisine (même hauteur, même graisse).
-    expect(h).toMatch(/<button class="wchip ki-reset"/);
+    expect(h).toMatch(/<button (?:data-anker="[^"]*" )?class="wchip ki-reset"/);
     // La position qui porte sa propre règle : une pastille NOMMÉE, pas une
     // couleur posée en style en ligne.
     expect(h).toContain('class="wchip amber"');

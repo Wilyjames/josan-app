@@ -158,8 +158,11 @@ describe("LAUF 4 · K9 · la preuve d'écran, lue par le comparateur du socle", 
       expect(code, f).not.toMatch(/\baufrufer\b/);
       for (const m of code.matchAll(/from\s+"((?:\.\.\/)+src\/[^"]+)"/g)) ausSrc.add(m[1].replace(/^(\.\.\/)+/, ""));
     }
+    // src/lib/leseAufrufe.js (relecture de 90a3900d3) : la liste de la maison des POST
+    // qui ne font que lire (sans import, que des tables et deux prédicats) — verbot.mjs
+    // s'en sert pour ne pas compter une lecture comme écriture du clic.
     expect([...ausSrc].sort()).toEqual([
-      "src/lib/navigation/adresse.js", "src/lib/umgebung.js", "src/modules/todo/aufgabe.js",
+      "src/lib/leseAufrufe.js", "src/lib/navigation/adresse.js", "src/lib/umgebung.js", "src/modules/todo/aufgabe.js",
     ]);
 
     // ET LA RÈGLE VAUT QUAND MÊME : ce qui a agi sur le verdict est lisible

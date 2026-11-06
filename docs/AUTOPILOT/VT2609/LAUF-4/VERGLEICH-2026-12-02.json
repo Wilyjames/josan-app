@@ -1,9 +1,13 @@
 {
   "herkunft": {
-    "kopf": "7cb96669406755edead9c413d54080a476af5717",
-    "kopfKurz": "7cb966694",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "5616c24eb22d72bdffc2ef5dda6b7ffe08217959",
+    "kopfKurz": "5616c24eb",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/ecran/uhr.mjs",
+      "scripts/v10/schirm/schirm.mjs",
+      "src/__tests__/lauf4/ecran-uhr.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-02T22:59:00.000Z"
@@ -12,7 +16,7 @@
   "erzeugt": "2026-12-02T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-02.jsonl",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-02.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -778,11 +782,11 @@
       "id": "2026-12-02|einsatzleiter|lage-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 200 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 197 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "200 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+        "motif": "197 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -968,11 +972,11 @@
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 200 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 197 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "200 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+        "motif": "197 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1435,10 +1439,10 @@
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M02#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande de Emre Kaya au registre des absences (12 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande de Emre Kaya au registre des absences (13 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande de Emre Kaya au registre des absences (12 en tout)"
+        "motif": "aucune demande de Emre Kaya au registre des absences (13 en tout)"
       },
       "ecran": null,
       "orakel": {

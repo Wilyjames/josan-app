@@ -1,0 +1,43 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-erfassen",
+  "schirm": "abweichungen",
+  "braucht": [
+    "herkunft",
+    "ziel",
+    "titel",
+    "beschreibung"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.erfassen"
+  ],
+  "schritte": [
+    {
+      "klick": "nk.geste.erfassen",
+      "nav": true
+    },
+    {
+      "waehle": "nk.panel.herkunft",
+      "wert": "$eingabe.herkunft"
+    },
+    {
+      "waehle": "nk.panel.ziel-art",
+      "wert": "$eingabe.ziel.art"
+    },
+    {
+      "waehle": "nk.panel.ziel",
+      "wert": "$eingabe.ziel.bezeichnung"
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.titel\"] input",
+      "wert": "$eingabe.titel"
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.beschreibung\"] textarea",
+      "wert": "$eingabe.beschreibung"
+    },
+    {
+      "klick": "nk.panel.senden"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx (lu à 1b043f71b) : bouton Geste data-anker=nk.geste.erfassen (:247-252, composant Geste :113-131 qui pose data-anker et disabled selon darfSchreiben) → setPanel({geste:\"erfassen\"}) → ErfassenPanel (:266-274, :848-910) : JosanWahl dans Feld data-anker=nk.panel.herkunft (:878-885, options = clefs de NK_HERKUNFT, value=h, donc data-wert = eingabe.herkunft « kontrolle »), nk.panel.ziel-art (:886-891, value=z.art), nk.panel.ziel (:892-900, JosanWahl si des candidats existent) ; input dans nk.panel.titel (:901-903), textarea dans nk.panel.beschreibung (:904-907) ; bouton nk.panel.senden (PanelRahmen :570-572, kannSenden = herkunft && titel && zielId) → onErfassen({herkunft, ziel:{art,id:zielId,bezeichnung}, titel, beschreibung}) → porte(\"erfassen\", a) (:270, :186-195) → REGISTER.erfassen. ÉCART NOMMÉ : la liste des Baustellen passée par l'app (src/legacy/App.jsx:6011-6014) a id = name = le TITRE du bloc (« VT2609-B03 Karlsruhe »), donc l'option se vise par eingabe.ziel.bezeichnung et la porte reçoit ziel.id = la bezeichnung, pas « VT2609-B03 » ; herkunftRef, von, jetzt ne sont pas saisissables à l'écran (l'écran ne les envoie pas). Si le Bezug n'a pas de candidats, le Feld est un input et le pas waehle échoue nommément (pas de faux vert)."
+}

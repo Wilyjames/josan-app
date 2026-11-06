@@ -4,7 +4,7 @@ import ZugVideo from "./components/ZugVideo.jsx";
 import { useState, useEffect, useRef } from "react";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
-import LOGO_GOLD from "./assets/logo-gold.png";   // PERF 03.11 : le logo de la connexion en fichier haché (21 ko, cache d'abord dans sw.js) — plus 58 ko de base64 (lib/logo.js) dans le morceau de démarrage. Même image, octet pour octet (LOGO_GOLD de lib/logo.js).
+import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Wilfrid) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
 import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
@@ -52,7 +52,7 @@ import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./
 import { imLeerlauf } from "./lib/imLeerlauf.js";
 import { abmeldeGrundNehmen } from "./lib/abmeldeGrund.js";
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
-import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js";
+import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -607,7 +607,7 @@ export default function AuthGate() {
         if (istSitzungTot(error, status)) { sitzungTotGesehen = true; sitzungTotMelden(); return; }   // K4-MA-SPINNER : KEIN fertig() — endet die Sitzung nicht (schon gemeldet, Refresh « gelungen » und wieder 401, Refresh hängt), spricht der Veilleur
         const erg = profilLadeErgebnis({ error, data });
         if (erg.zustand === "ok") maStartVorladen(data && data.role); if (erg.zustand === "ok") rechteWecken();   // r3638 TEMPO Folge 3) : die schlafende MA-Rechte-Lesung (20-M7) startet mit den Daten, nicht nach ihnen   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
-        if (erg.zustand === "ok") maSchlankNachProfil(data && data.role);   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
+        if (erg.zustand === "ok") maSchlankNachProfil(data && data.role); if (erg.zustand === "ok") faulVorladen();   // LENTEUR B-1 : les 14 écrans faul au repos (hors ligne)   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
         if (erg.zustand !== "ok") {
           fertig();
           // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si
@@ -1122,13 +1122,13 @@ export default function AuthGate() {
       {/* Fond animé navy/or (par-dessus la vidéo) */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(100deg, rgba(185,154,86,.06) 0 2px, transparent 2px 46px)", animation: "josanRails 9s linear infinite", opacity: .7 }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} /><style>{CSS_DESIGN}</style><div className="jg-voile-links" aria-hidden="true" /><div className="jg-rahmen" aria-hidden="true" />   {/* 06.11 design : ≥1024 px, voile gauche (n’éclaircit jamais) ; liseré or sur tous les écrans */}
 
       {/* Contenu */}
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
-        <img className="jg-in" src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{ width: "min(250px, 62vw)", height: "auto", display: "block", margin: "0 auto 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
+        <div className="jg-held"><LinienLogo farbe="gold" breite={260} animiert className="jg-in jg-marke" style={{ margin: "0 0 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
         <h1 className="jg-in" style={{ margin: 0, lineHeight: .92, fontWeight: 900, letterSpacing: -2, color: "#fff", fontSize: "clamp(40px, 10.5vw, 84px)" }}>
-          <span style={{ color: "#B99A56" }}>Josan</span> Cockpit
+          <span className="jg-gold" style={{ color: "#B99A56" }}>Josan</span> Cockpit
         </h1>
         <p className="jg-in2" style={{ color: "#C7D0DB", fontSize: "clamp(15px, 3.5vw, 19px)", fontWeight: 500, margin: "14px 0 3px", maxWidth: 480 }}>
           {tt("Willkommen zurück.")}
@@ -1141,9 +1141,9 @@ export default function AuthGate() {
             (defaut d'instrument K-1827). #AEBAC8 rend 6.77 contre le fond compose. */}
         <p className="jg-in2" style={{ color: "#AEBAC8", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
           {tt("Planung · Sicherheit · Team — alles im Blick.")}
-        </p>
+        </p></div>
 
-        <form onSubmit={login} className="jg-in3" style={formStyle}>
+        <form data-anker="mitarbeiter-connexion" onSubmit={login} className="jg-in3" style={formStyle}>
           <div className="jg-tabs">
             <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} data-welt="mitarbeiter" aria-pressed={mode === "mitarbeiter"} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
             <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} data-welt="disposition" aria-pressed={mode === "disposition"} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
@@ -1168,8 +1168,8 @@ export default function AuthGate() {
             {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
         </form>
-        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
-          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
+        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.82)", fontSize: "var(--fs-sm)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
+          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#E8BE5C", fontWeight: 800, fontSize: "var(--fs-md)" }}>Romuald Wilfrid Nya</span>
           <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
         </div>
       </div>
@@ -1199,3 +1199,29 @@ const formStyle = {
 const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
 const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
 const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: "var(--fs-lg)", fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });
+
+// 06.11.2026 · design : en fin de fichier pour ne décaler aucune ligne des registres (liens.mjs)
+const CSS_DESIGN = `
+/* 06.11.2026 · design (maquettes validées par Wilfrid, docs/DESIGN/logo-accueil/) —
+   le trait or, « Josan » qui luit, le liseré or ; à partir de 1024 px, deux colonnes
+   (marque à gauche, carte + crédit + liens juste dessous à droite). En dessous :
+   une colonne centrée, comme avant. Rien n'est retiré, rien n'est éclairci. */
+.jg-held{display:flex;flex-direction:column;align-items:center;width:100%}
+.jg-marke svg{width:min(260px,62vw);height:auto}
+.jg-gold{background:linear-gradient(100deg,#C29A4B 0%,#F3E3B8 35%,#D9B36A 55%,#A9823D 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:jgGlanz 7s ease-in-out infinite}
+@keyframes jgGlanz{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.jg-rahmen{position:absolute;inset:10px;border:1px solid rgba(217,179,106,.24);border-radius:24px;pointer-events:none;z-index:1}
+.jg-voile-links{display:none}
+@media(min-width:640px){.jg-rahmen{inset:18px;border-radius:28px}}
+@media(min-width:1024px){
+  .jg-voile-links{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,14,23,.72) 0%,rgba(7,14,23,.5) 38%,rgba(7,14,23,0) 64%)}
+  .jg-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(360px,420px);grid-template-rows:auto auto;align-content:center;column-gap:clamp(40px,6vw,104px);max-width:1440px;margin:0 auto;padding:clamp(40px,7vh,88px) clamp(56px,6vw,104px)!important;text-align:left!important}
+  .jg-held{grid-column:1;grid-row:1/3;align-self:center;align-items:flex-start}
+  .jg-held .jg-marke{margin-left:-10px!important}
+  .jg-held h1{font-size:clamp(64px,6.4vw,104px)!important}
+  .jg-wrap>form{grid-column:2;grid-row:1;align-self:end;max-width:none!important}
+  .jg-wrap>.jg-desktop-credit{grid-column:2;grid-row:2;align-self:start}
+}
+@media(prefers-reduced-motion:reduce){.jg-gold{animation:none}}
+@media(max-width:1023px){.jg-held p{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75)}.jg-voile-links{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,14,23,.42) 0%,rgba(7,14,23,.42) 48%,rgba(7,14,23,0) 72%)}}   /* tagline lisible sur la vidéo claire (≤1023 px) */
+`;
