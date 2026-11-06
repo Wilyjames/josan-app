@@ -23,7 +23,7 @@ import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, 
 import { baustelleKaskadenWiederaufnehmen, kaskadenNachholenErlaubt } from "../lib/baustelleCascade.js"; import { kaskadenVormerken, kaskadenGeste } from "../lib/kaskadeNachholen.js";
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
-import { frage } from "../lib/frage.js"; import { dateiSichern } from "../lib/ausstandDatei.js";
+import { frage } from "../lib/frage.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
@@ -68,6 +68,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // ============================================================
   const [fremd, setFremd] = useState([]);
   const [busy, setBusy] = useState(false);
+  // H2-bis tour 7 · B-1 : TOUS les hooks avant le premier retour anticipé (l'ancien `useRef` vivait après
+  // `if (online) return null;` et faisait planter l'app au passage hors ligne). Banc : h2bis-tour7.
+  const einzeln = useRef(null);   // la clé que « Prüfen & senden » de SA ligne décide (tour 5)
   // ============================================================
   //  05.09.2026 · S41 — LE GESTE PARTAIT, ET PERSONNE NE DISAIT QU'IL AVAIT
   //  ÉCHOUÉ.
@@ -283,8 +286,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // n°404-suite : la reconfirmation est un GESTE — la personne relit, puis
   // dit oui ; alors seulement ce qu'une session morte a refusé repart.
   // H2-bis tour 5 (décision du coordinateur) : plus de geste GROUPÉ sur les entrées garées. Chaque ligne
-  // décide la sienne (`einzeln`) ; une entrée `spur_zu_gross` n'a pas d'envoi (haltGesten, kollisionsText.js).
-  const einzeln = useRef(null);
+  // décide la sienne (`einzeln`, déclaré avec les autres hooks) ; une entrée `spur_zu_gross` n'a pas d'envoi.
   const bestaetigen = async () => {
     setBusy(true);
     try {
@@ -337,10 +339,17 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     } finally { setBusy(false); }
   };
 
-  // H2-bis tour 5 · (1)b : MES valeurs dans un fichier sur l'appareil, puis la même mise au Papierkorb.
-  const sichernUndVerwerfen = async (key) => {
-    if (!dateiSichern(key)) { setMeldung(tt("Nichts wurde verworfen")); return; }   // tour 6 : même module que le tiroir du bureau
-    await verwerfen(key);
+  // H2-bis tour 7 : les deux gestes d'une entrée spur_zu_gross, par le module du tiroir (import dynamique, un seul mode).
+  // Le Papierkorb n'est atteint QUE si le fichier est parti ; un échec se dit à l'écran.
+  const zuGrossGeste = async (key, art) => {
+    setBusy(true);
+    try {
+      const m = await import("../lib/ausstandDatei.js");
+      const r = art === "datei" ? await m.dateiSichernUndBehalten(key, { frage, wer }) : await m.kollegenVersionBehalten(key, { frage, wer });
+      setOffen(ausstehendeSchreibungen().length);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w); teilZaehlen();
+      const t = m.gestenMeldung(r); if (t) setMeldung(t);
+    } finally { setBusy(false); }
   };
 
   return (
@@ -394,11 +403,16 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
               {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
           {g.datei &&
             <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-              onClick={() => { setMeldung(""); sichernUndVerwerfen(x.key).catch((e) => console.warn("[warteschlange] sichern", e)); }}>
+              onClick={() => { setMeldung(""); zuGrossGeste(x.key, "datei").catch(() => setMeldung(tt("Datei konnte nicht gesichert werden — nichts wurde verworfen"))); }}>
               {tt("Meine Version als Datei sichern")}</button>}
+          {g.zuGross &&
+            <button className="off-btn off-verwerfen" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+              onClick={() => { setMeldung(""); zuGrossGeste(x.key, "kollege").catch((e) => console.warn("[warteschlange] behalten", e)); }}>
+              {tt("Version des Kollegen behalten")}</button>}
+          {!g.zuGross &&
           <button className="off-btn off-verwerfen" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Diese Eingabe verwerfen")}
             onClick={() => { setMeldung(""); verwerfen(x.key).catch((e) => console.warn("[warteschlange] verwerfen", e)); }}>
-            {g.zuGross ? <>✕ {tt("Version des Kollegen behalten")}</> : <>✕ {tt("Verwerfen")}</>}</button>
+            ✕ {tt("Verwerfen")}</button>}
         </span>); })}
       {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>
