@@ -266,7 +266,10 @@ const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kolleg
 function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bezug, go, onZurueck, quellen, onVerweis, onReaktionenGesehen = () => {}, konten = null }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const jetzt = useMemo(() => Date.now(), [dispoMsgs]);
-  const msgs = useMemo(() => faden(dispoMsgs, ich, kollege, jetzt), [dispoMsgs, ich, kollege, jetzt]);
+  // M2 (relecture P4) : le fil ne dépend PAS de la présence — un « kollege » stable, par ses champs d'identité.
+  const kf = useMemo(() => ({ email: kollege.email, id: kollege.id, kontoId: kollege.kontoId, name: kollege.name, drole: kollege.drole, kennung: kollege.kennung, ehemalig: !!kollege.ehemalig }),
+    [kollege.email, kollege.id, kollege.kontoId, kollege.name, kollege.drole, kollege.kennung, kollege.ehemalig]);
+  const msgs = useMemo(() => faden(dispoMsgs, ich, kf, jetzt), [dispoMsgs, ich, kf, jetzt]);
   const eintraege = useMemo(() => mitTagen(msgs, jetzt), [msgs, jetzt]);
   // Der Faden ist offen : seine Reaktionen gelten als gesehen (nur dieses Gerät, keine Schreibung).
   const marken = useMemo(() => reaktionsMarken(msgs).join("\n"), [msgs]);
@@ -310,7 +313,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
 
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen. 06.11 : auch die Antworten auf meine Fragen.
   // 06.11 · Teil 4 (perf) : nur, wenn die Liste sich bewegt — nie je Taste.
-  const offenAlle = useMemo(() => zuMarkieren(dispoMsgs, ich, kollege), [dispoMsgs, ich, kollege]);
+  const offenAlle = useMemo(() => zuMarkieren(dispoMsgs, ich, kf), [dispoMsgs, ich, kf]);
   const offen = offenAlle.filter((id) => !markiert.current.has(id));
   const antwortNeu = useMemo(() => msgs.some((m) => antwortOffen(m, ich)), [msgs, ich]);
   // M1 (relecture P4) : onglet caché → rien n'est lu (au plus 2 coches grises) ; au retour visible, lu à ce moment.
@@ -319,7 +322,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   useEffect(() => {
     if (!sichtbar || (!offen.length && !antwortNeu)) return;
     offen.forEach((id) => markiert.current.add(id));
-    dispoNachrichtenRepository.gelesen({ email: ich.email, kontoId: ich.kontoId }, offen, kollege)
+    dispoNachrichtenRepository.gelesen({ email: ich.email, kontoId: ich.kontoId }, offen, kf)
       .then((r) => { if (r && r.liste) onListe(r.liste); })
       .catch((e) => { offen.forEach((id) => markiert.current.delete(id)); console.warn("[dispoteam] gelesen", e); });
   }, [offenSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -482,7 +485,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>
           <p>{tt("Schreib das erste Wort, stell eine Frage, verweise auf eine Baustelle oder setz eine Erinnerung — nur ihr beide seht dieses Gespräch.")}</p>
         </div>}
-        <FadenListe eintraege={eintraege} ausstehend={ausstehend} ich={ich} kollege={kollege} dispoProfiles={dispoProfiles} quellen={quellen} busy={busy} jetzt={jetzt} h={h} konten={konten} />
+        <FadenListe eintraege={eintraege} ausstehend={ausstehend} ich={ich} kollege={kf} dispoProfiles={dispoProfiles} quellen={quellen} busy={busy} jetzt={jetzt} h={h} konten={konten} />
         <div ref={endeRef} />
       </div>
       {neuUnten && <button type="button" className="dt-neu-unten" onClick={zumEnde} data-anker="dispoteam.neu-unten"><DtIcon name="runter" groesse={14} />{tt("neue Nachrichten")}</button>}

@@ -106,6 +106,19 @@ describe("Teil 4 · im Browser", () => {
     await page.close();
   }, 60000);
 
+  it("⑤ M2 (relecture P4) : 1000 messages, 5 changements de présence → 0 rendu du fil", async () => {
+    const page = await oeffnen("szene=haken&n=1000&p=40");
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { window.__bank.faden = 0; });
+    for (let i = 0; i < 5; i++) {
+      await page.evaluate((i) => window.__bank.praesenz((p) => ({ ...p, personen: p.personen.map((x, j) => (j === 0 ? { ...x, zustand: i % 2 ? "aktiv" : "abwesend", abwesendSeit: i % 2 ? null : new Date().toISOString(), seit: new Date(Date.now() - i * 1000).toISOString() } : x)) })), i);
+      await page.waitForTimeout(120);
+    }
+    expect(await page.locator(".dt-anw-aktiv, [data-anker=\"dispoteam.anwesenheit\"]").count(), "l'en-tête suit la présence").toBeGreaterThan(0);
+    expect(await page.evaluate(() => window.__bank.faden)).toBe(0);
+    await page.close();
+  }, 90000);
+
   it("kein Netz außer localhost", () => { expect(fremd).toEqual([]); });
 
   it.runIf(process.env.DT_FOTOS === "1")("Aufnahmen 1440 / 390", async () => {

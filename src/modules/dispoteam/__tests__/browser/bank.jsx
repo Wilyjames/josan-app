@@ -73,13 +73,15 @@ if (szene === "schreibt") setTimeout(() => schreibtEmpfangen({ von: BEN.id, an: 
 function Buehne() {
   const [liste, setListe] = useState(msgs);
   const [prof, setProf] = useState(profile);
+  const [pr, setPr] = useState(praesenz);
+  window.__bank.praesenz = setPr;
   // Neue Nachricht « vom Server » : in den Speicher (MEM) UND in die Anzeige.
   window.__bank.neu = async (n) => { const l = [...window.__bank.liste, n]; window.__bank.liste = l; await sSet(NACHRICHTEN_KEY, l); setListe(l); };
   window.__bank.liste = liste;
   window.__bank.lesen = () => sGet(NACHRICHTEN_KEY, []);
   return (
     <Profiler id="fenster" onRender={onRender}>
-      <DispoTeamPanel ich={ICH} dispoProfiles={prof} dispoMsgs={liste} praesenz={praesenz} start={szene === "liste" || szene === "status" ? "" : szene === "gruppe" || szene === "gruppe-info" ? GRUPPE_ID : BEN.email}
+      <DispoTeamPanel ich={ICH} dispoProfiles={prof} dispoMsgs={liste} praesenz={pr} start={szene === "liste" || szene === "status" ? "" : szene === "gruppe" || szene === "gruppe-info" ? GRUPPE_ID : BEN.email}
         onListe={setListe} konten={null} toast={() => {}} setDispoProfiles={(v) => { setProf(v); return true; }} />
     </Profiler>
   );
