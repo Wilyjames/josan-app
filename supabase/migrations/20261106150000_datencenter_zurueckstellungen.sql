@@ -75,3 +75,15 @@ create policy dc_zurueck_aendern on public.datencenter_zurueckstellungen
 revoke all on public.datencenter_zurueckstellungen from public, anon, authenticated;
 grant select, insert, update on public.datencenter_zurueckstellungen to authenticated;
 grant select, insert, update on public.datencenter_zurueckstellungen to service_role;
+
+-- Klasse der Tabelle (Wache ① : « dans la migration QUI LA CRÉE », lot rouges-toleres 06.11.2026).
+-- betrieb : von Dispo und Büro im Betrieb geschriebene Reports, kein Stammdatum und
+-- keine Referenz ; sie ersetzt den localStorage-Eintrag, keinen KV-Schlüssel (quelle_key null).
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
+  ('datencenter_zurueckstellungen', 'betrieb',
+   'K3/wiedervorlage-geteilt (06.11.2026) : Report einer Auffaelligkeit des Datencenters (bis, fakt, zustand), im Betrieb gesetzt und aufgehoben, '
+   'nie geloescht. Ersetzt den Eintrag im localStorage, keine KV-Kopie.',
+   null)
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung,
+      quelle_key = excluded.quelle_key, geaendert_am = now();

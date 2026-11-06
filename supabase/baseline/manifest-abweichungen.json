@@ -25,6 +25,36 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261106140200": [
+      "funktion:glocke_meldungen(p_typen text[])",
+      "funktion:glocke_senden(p_liste jsonb)",
+      "funktion:glocke_uebernehmen(p_anwenden boolean, p_rest_zurueckziehen boolean)",
+      "koerper:glocke_meldungen(p_typen text[])",
+      "koerper:glocke_senden(p_liste jsonb)",
+      "koerper:glocke_uebernehmen(p_anwenden boolean, p_rest_zurueckziehen boolean)"
+    ],
+    "20261106150000": [
+      "constraint:datencenter_zurueckstellungen.datencenter_zurueckstellungen_anomalie_id_check",
+      "constraint:datencenter_zurueckstellungen.datencenter_zurueckstellungen_pkey",
+      "constraint:datencenter_zurueckstellungen.datencenter_zurueckstellungen_zustand_check",
+      "funktion:datencenter_zurueckstellung_stempel()",
+      "index:datencenter_zurueckstellungen_pkey",
+      "koerper:datencenter_zurueckstellung_stempel()",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_aendern",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_anlegen",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_lesen",
+      "recht:datencenter_zurueckstellungen anon",
+      "recht:datencenter_zurueckstellungen authenticated",
+      "recht:datencenter_zurueckstellungen service_role",
+      "spalte:datencenter_zurueckstellungen.anomalie_id",
+      "spalte:datencenter_zurueckstellungen.bis",
+      "spalte:datencenter_zurueckstellungen.fakt",
+      "spalte:datencenter_zurueckstellungen.gesetzt_am",
+      "spalte:datencenter_zurueckstellungen.von",
+      "spalte:datencenter_zurueckstellungen.zustand",
+      "tabelle:datencenter_zurueckstellungen",
+      "trigger:datencenter_zurueckstellungen.datencenter_zurueckstellung_stempel"
     ]
   }
 }
