@@ -506,6 +506,20 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     const je = istJeHaus.get(z.unterkunftId);
     je.set(monat, r2((je.get(monat) || 0) + ist));
   }
+  // AUDIT-KOSTEN F2-1 (Wortlaut 45) — la porte legacy `zahlungErfassen` écrit
+  // `u.zahlungen[].betrag` (Pension sans contrat ni échéance) : même argent sorti,
+  // même règle — il ne parle que là où le Soll se tait. Le mois que la clé sœur
+  // tient déjà lui échappe (doublon, cf. unterkunft/logic.js offeneZahlungen).
+  const neuGehalten = new Set((unterkunftZahlungen || []).filter((z) => z && z.unterkunftId && z.monat)
+    .map((z) => z.unterkunftId + "|" + String(z.monat).slice(0, 7)));
+  for (const u of haeuser) for (const z of u.zahlungen || []) {
+    const monat = z && String(z.monat || "").slice(0, 7);
+    if (!monat || !/^\d{4}-\d{2}$/.test(monat) || monat > bisMonat || !(zahl(z.betrag) > 0)) continue;
+    if (neuGehalten.has(u.id + "|" + monat)) continue;
+    if (!istJeHaus.has(u.id)) istJeHaus.set(u.id, new Map());
+    const je = istJeHaus.get(u.id);
+    je.set(monat, r2((je.get(monat) || 0) + zahl(z.betrag)));
+  }
 
   /** Les positions d'UN mois pour UN logement, à partir d'un montant donné.
    *  `art` dit d'où vient le montant : "soll" (le loyer dû, l'autorité) ou
