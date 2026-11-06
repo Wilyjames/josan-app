@@ -1,3 +1,13 @@
+# ÉTAT gate-sweep — 2026-11-06 ~13:10 UTC : H2-bis RELU — coord/h2-bis @ 29dbdaecd (avance rapide depuis 287fab6da)
+- Relecture adverse faite par la fenêtre elle-même, sur le diff, avec mutants (une seule, sans sous-agent ni workflow : règle quota de GO.md 04:42). 4 défauts trouvés, chacun rouge → corrigé → vert :
+  · point 5 : une entrée « schleife » CONFIRMÉE par l'utilisateur était regarée aussitôt → exemptée ;
+  · point 2 : deux sorties de plus perdaient R (écriture sans geste refusée :888 ; porte des lignes, même mécanisme, sans banc propre) ;
+  · point 3 : perf — chaque écriture en ligne réécrivait 2× le journal (300 écritures : 287 ms contre 4 ms à la base) → 7 ms ;
+  · point 6 : « Wiederherstellen » seulement sur l'entrée que le rétablissement prend ; tafel mémorisée.
+- Chaîne au point fixe (2 passes), portes 0/0, banc du train + h2bis + audit-schirm-rendu : 20 fichiers / 465 tests / 0 rouge, ERZEUGEN gate-sweep 40/40, JOUBAR 5338/7820. App.jsx 22520.
+- Commits ajoutés : voir `git log --oneline 287fab6da..29dbdaecd` (relecture + artefacts).
+- Reste ouvert, à la décision du coordinateur : fusion/cherry-pick de coord/h2-bis vers epic-hamilton (B) et vers A (règle « A : cherry-pick -x des correctifs seulement »).
+
 # ÉTAT gate-sweep — 2026-11-06 ~12:35 UTC : H2-bis RENDU — coord/h2-bis @ 287fab6da (base 57734cf9b, avance rapide, sans force)
 - Les 6 points, chacun banc ROUGE → correctif → VERT → mutants (tous tués). Bancs : src/__tests__/h2bis/ (6 fichiers, 14 tests).
   1 ausstand:basis sous plattePruefen · 2 collision sur clé retenue rend R · 3 journal des sorties (ausstand:journal + details.retenues, sans valeur, compte haché)
