@@ -128,3 +128,9 @@ Il faut donc l'une de deux choses :
 
 ## Ligne d'état
 - 06.11 : RENDU-plan, inventaire seul, sans code. J'attends l'accord du coordinateur sur A, B, C, la note 2 et O1.
+- 06.11 21:10Z : décisions prises en autonomie (§0 du PROTOCOLE).
+  - Vorschuss n° 15 : NON touché, pour ne pas changer la sémantique avec des claims non JSON.
+  - O1 : FAIT. C'est un pur réordonnancement des sorties ; aucun lot en vol ne redéfinit cette fonction.
+  - B sans `auth.uid()` dans la WHEN (droits de l'appelant).
+  - Migration 20261107100000 rédigée. Banc en cours : pas encore de verdict.
+  - Partage avec B.ps01 : je garde la WHEN de ma_eigene, B.ps01 garde le corps. Il est prévenu par le bus.
