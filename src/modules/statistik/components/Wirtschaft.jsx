@@ -665,7 +665,10 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {befunde.length === 0
+        {qB.isPending
+          ? <div className="wis-leer" role="status" data-anker="wirtschaft.befunde.laedt">
+            {tt("Befunde werden geladen …")}</div>
+          : befunde.length === 0
           ? <div className="wis-leer" data-anker="wirtschaft.befunde.leer">
             {tt("Noch kein Befund auf dieser Baustelle.")}</div>
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">
@@ -727,7 +730,8 @@ function WirtschaftInhalt({ ctx }) {
                   </>}
                   <BefundRueckwege befund={b} akteur={akteur} drole={drole}
                     schreibRechte={ctx.schreibRechte} ruf={ruf}
-                    monatZu={!!(qZu.data && qZu.data[clean(b.monat)])} />
+                    monatZu={!!(qZu.data && qZu.data[clean(b.monat)])}
+                    monatLaedt={/^\d{4}-\d{2}$/.test(clean(b.monat)) && qZu.isPending} />
                 </div>
               </li>
             ))}
