@@ -63,7 +63,8 @@ Après la double pose, l'enveloppe de 150400 n'est présente qu'**une** fois (`1
  "150400 dispomsgs_zeile": "select count(*) as n from public.app_state where key = 'state:dispomsgs'",
  "150400 master_weg": "select count(*) as n from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = '_dispo_dispomsgs_master_weg' and p.prosecdef and not has_function_privilege('anon', p.oid, 'execute')",
  "150400 schreibmatrix": "select count(*) as n from public.app_state_schreibmatrix where grundschluessel = 'state:dispomsgs' and bereich = 'nachrichten'",
- "150400 bereich_standard": "select count(*) as n from public.app_state_bereich_standard where bereich = 'nachrichten'"
+ "150400 bereich_standard": "select count(*) as n from public.app_state_bereich_standard where bereich = 'nachrichten'",
+ "150400 ausloeser_when": "select count(*) as n from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'public.app_state'::regclass and p.proname = 'dispo_dispomsgs_garde' and t.tgqual is not null and not t.tgisinternal"
 }
 ```
 
@@ -97,10 +98,11 @@ Après la double pose, l'enveloppe de 150400 n'est présente qu'**une** fois (`1
 | 150400 master_weg | 1 | idem |
 | 150400 schreibmatrix | 1 | idem |
 | 150400 bereich_standard | 15 | idem |
+| 150400 ausloeser_when | 3 | idem (B.trig : insert / update / delete, chacun avec WHEN sur state:dispomsgs) |
 
 Tout écart à cette table **arrête la pose** (pas de client) ; retour arrière : kit `coord/dispoteam-pose` §« Retour arrière » pour 140000–150100, en-tête ROLLBACK de 150400 (y compris : remettre le `prosrc` sauvé de `app_state_lese_urteil` (§0.3) — à défaut le bloc de 20261031160500 —, puis `drop function _dispo_dispomsgs_testkonto_zu(text)` et `_dispo_dispomsgs_master_weg()`, et retirer les semis MJ-D), dans l'ordre inverse.
 
 ## 4. Après la pose, avant le client
-- staging : les 28 requêtes = la colonne « En PROD » (comptes de staging) ; un compte Dispo réel lit `state:dispomsgs`, un compte test non (bancs `dispoteam-dispomsgs-garde-pglite` ⑤ ⑥ ⑩ comme référence).
+- staging : les 29 requêtes = la colonne « En PROD » (comptes de staging) ; un compte Dispo réel lit `state:dispomsgs`, un compte test non (bancs `dispoteam-dispomsgs-garde-pglite` ⑤ ⑥ ⑩ comme référence).
 - prod : idem, **avec** le client du lot (§0.1).
 - m-f (info) : `rpcAusDiff` envoie plusieurs RPC sans transaction commune ; un échec au milieu laisse les gestes déjà passés (chacun est juste en soi). Pas d'action de pose.

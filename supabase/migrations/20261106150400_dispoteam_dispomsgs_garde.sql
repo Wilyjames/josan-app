@@ -40,6 +40,8 @@
 --  Wiederholbar.
 --  ROLLBACK :
 --    drop trigger if exists trg_00_dispomsgs_garde on public.app_state;
+--    drop trigger if exists trg_00_dispomsgs_garde_neu on public.app_state;
+--    drop trigger if exists trg_00_dispomsgs_garde_weg on public.app_state;
 --    drop function if exists public.dispo_dispomsgs_garde();
 --    drop function if exists public._dispo_dispomsgs_master_weg();
 --    drop function if exists public.dispo_nachricht_feld(text, text, text);
@@ -112,9 +114,17 @@ end;
 $$;
 revoke execute on function public.dispo_dispomsgs_garde() from public, anon, authenticated;
 
+-- B.trig (reprise 3) : nur für state:dispomsgs gerufen (WHEN) ; drei Auslöser, weil ein
+-- INSERT-WHEN kein OLD und ein DELETE-WHEN kein NEW liest. Gleiche Bedeutung wie zuvor.
 drop trigger if exists trg_00_dispomsgs_garde on public.app_state;
-create trigger trg_00_dispomsgs_garde before insert or update or delete on public.app_state
-  for each row execute function public.dispo_dispomsgs_garde();
+drop trigger if exists trg_00_dispomsgs_garde_neu on public.app_state;
+drop trigger if exists trg_00_dispomsgs_garde_weg on public.app_state;
+create trigger trg_00_dispomsgs_garde before update on public.app_state
+  for each row when (new.key = 'state:dispomsgs' or old.key = 'state:dispomsgs') execute function public.dispo_dispomsgs_garde();
+create trigger trg_00_dispomsgs_garde_neu before insert on public.app_state
+  for each row when (new.key = 'state:dispomsgs') execute function public.dispo_dispomsgs_garde();
+create trigger trg_00_dispomsgs_garde_weg before delete on public.app_state
+  for each row when (old.key = 'state:dispomsgs') execute function public.dispo_dispomsgs_garde();
 
 -- c15-38-10 ④ (reprise 3) : keine Funktion in public für anon. ist_testkonto (140000) und
 -- dispo_anzeige_vorname (150100) erbten EXECUTE über PUBLIC ; authenticated/service_role behalten es.

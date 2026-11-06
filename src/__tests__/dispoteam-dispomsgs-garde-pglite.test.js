@@ -236,6 +236,11 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     await spielen(db, "20261106150400_dispoteam_dispomsgs_garde.sql");
     await spielen(db, "20261106150400_dispoteam_dispomsgs_garde.sql");
     expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_00_dispomsgs_garde'"))[0].n).toBe(1);
+    // B.trig : la garde ne s'appelle QUE pour state:dispomsgs (WHEN) — 3 déclencheurs, chacun avec sa condition, aucun sans
+    expect((await q("select count(*) filter (where tgqual is not null)::int a, count(*) filter (where tgqual is null)::int o from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'public.app_state'::regclass and p.proname = 'dispo_dispomsgs_garde' and not t.tgisinternal"))[0]).toEqual({ a: 3, o: 0 });
+    // (pglite ne tient pas pg_stat_user_functions : on lit la condition elle-même) chaque WHEN nomme state:dispomsgs, rien d'autre
+    const defs = (await q("select pg_get_triggerdef(t.oid) d from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'public.app_state'::regclass and p.proname = 'dispo_dispomsgs_garde' and not t.tgisinternal order by 1")).map((r) => r.d.replace(/^.*WHEN \((.*)\) EXECUTE.*$/, "$1"));
+    expect(defs.every((d) => /key = 'state:dispomsgs'::text/.test(d) && !/true|<>|!=/i.test(d))).toBe(true);
     // note de pose (m-e) : les trois contrôles neufs, après le rejeu ×2
     expect((await q("select count(*)::int n from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = '_dispo_dispomsgs_master_weg' and p.prosecdef and not has_function_privilege('anon', p.oid, 'execute')"))[0].n).toBe(1);
     expect((await q("select count(*)::int n from public.app_state_schreibmatrix where grundschluessel = 'state:dispomsgs' and bereich = 'nachrichten'"))[0].n).toBe(1);
