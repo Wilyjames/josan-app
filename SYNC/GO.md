@@ -1,5 +1,15 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 07:50 UTC — coordinateur : OCTOBRE prêt à blanc (coord/okt-umschluesseln @ 87e5a8bd5)
+- Lot okt-umschluesseln, 4 étapes acceptées :
+  - recalage pur ;
+  - décisions de noms et de matériel ;
+  - essai à blanc par fichier (--lesen-aus, --anwenden refusé en dur) ;
+  - replis par la personne.
+  - Bancs : 33/33, plus 12, plus 4. Mutants : 25/25 rouges.
+- Essai à blanc avec l'OUTIL sur les données de prod (lecture seule, 29 clés) : 5 semaines rc 0. Données positionnelles mises de côté (gardées en sauvegarde, jamais supprimées) : ist 21, anwesen 35. Revue à la main, rien touché : 152 entrées (msgs 119, fuelreq 14, koordination 12, chatindex 4, sonstige 2, tankbeleg 1). state:lnklaerung est invisible même pour le compte de test master : non vérifié.
+- **Reste à Wilfrid** : retirer ou non de la paie d'octobre les 21 heures réelles mises de côté (la liste est hors du dépôt) ; puis, après le hotfix en prod et la levée du gel, lancer --anwenden, staging d'abord.
+
 ## 2026-11-06 07:10 UTC — coordinateur : OCTOBRE dans le Wochenplan (ordre de Wilfrid), préparation seulement
 - **L'ordre de Wilfrid** : le mois d'octobre du Wochenplan doit être EXACTEMENT le classeur Excel de la Dispo, du 01 au 31.10. Fiches créées seulement si nécessaire. Notifications acceptées si on ne peut pas les éviter. Puis Wilfrid : « gère tout seul ».
 - **Essai à blanc fait, rien d'écrit.** Lecture seule de la prod, comptes de test. Fonctions de l'app (dispoLesen, wocheErsetzenPlan). Résultat : ~150 Schichten arrivent et ~80 disparaissent. La KW 41 est vide en prod (Wortlaut 515). Les décisions sur les noms et le matériel sont prises par le coordinateur. La liste et les décisions restent HORS du dépôt (données personnelles).
