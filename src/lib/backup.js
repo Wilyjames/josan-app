@@ -424,8 +424,8 @@ export const RUECKWEG_VERLOREN_KEY = "backup:rueckweg_verloren";
 const VOR_WH_TEIL = (k) => `backup:vor_wiederherstellung:t:${k}`;
 
 /** Dépose le filet en morceaux. JETTE si l index ne passe pas : sans index,
- *  il n y a pas de filet, et l appelant doit le savoir. */
-async function vorWiederherstellungAblegen(bk) {
+ *  il n y a pas de filet, et l appelant doit le savoir. H3 (fin du fichier) : `vorher.wert` recoit la tete du filet d AVANT, lue avant toute ecriture ; une cle qui tombe leve sa garde (`filetGardeLoesen`) avant de jeter. */
+async function vorWiederherstellungAblegen(bk, vorher = null) {
   const keys = (bk && bk.keys) || {};
   const noms = Object.keys(keys);
   // S041-8 — L INDEX D AVANT NOMMAIT UN FILET MELANGE. Les morceaux portent
@@ -441,10 +441,10 @@ async function vorWiederherstellungAblegen(bk) {
   // plus de chemin de retour, et c est la verite ; l appelant qui echoue le
   // DIT (`rueckwegVerloren`, backupWiederherstellen l.1588ff) au lieu de
   // montrer un retour qui mentirait.
-  await filetSchreiben(VOR_WIEDERHERSTELLUNG_KEY, null);   // H3 tour 2 : `filetSchreiben` = `sSet` qui nomme la cle tombee (fin du fichier)
+  if (vorher) vorher.wert = (await vorWiederherstellungBackup()) || (frischGelesen(VOR_WIEDERHERSTELLUNG_KEY) ? null : "unbekannt"); try { await filetSchreiben(VOR_WIEDERHERSTELLUNG_KEY, null);   // H3 tour 2 : `filetSchreiben` = `sSet` qui nomme la cle tombee (fin du fichier)
   for (const k of noms) await filetSchreiben(VOR_WH_TEIL(k), keys[k] === undefined ? null : keys[k]);
   const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
-  await filetSchreiben(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms });
+  await filetSchreiben(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms }); } catch (e) { await filetGardeLoesen(e); throw e; }   // H3 tour 2 : la garde de collision ne survit pas au refus (fin du fichier)
 }
 
 /** LE FILET ENTIER, pour le retour. Lit l index, puis chaque morceau.
@@ -1669,7 +1669,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // plus légère n'écrase pas une plus lourde » protège une sauvegarde de
   // secours, mais elle rendrait cet instantané-ci FAUX — l'annulation doit
   // ramener l'instant d'AVANT, fût-il plus maigre, pas un instant plus ancien.
-  let rueckwegVerloren = null; let filetVorher = null;   // H3 tour 2 : le filet d AVANT ce geste (tete seule), pour savoir si un refus l a detruit
+  let rueckwegVerloren = null; const filetVorher = { wert: null };   // H3 tour 2 : le filet d AVANT ce geste (tete seule, lue par vorWiederherstellungAblegen avant d ecrire), pour savoir si un refus l a detruit
   if (schnappschuss) {
     try {
       // S041-5 — LE FILET NE PORTAIT QUE LE MAGASIN. Sans
@@ -1685,7 +1685,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       });
       if (fotoVor && fotoVor.sicherungId) filet.tabellenSicherungId = fotoVor.sicherungId;
       else if (fotoVor && fotoVor.fehler) filet.tabellenFehler = String(fotoVor.fehler);
-      filetVorher = (await vorWiederherstellungBackup()) || (frischGelesen(VOR_WIEDERHERSTELLUNG_KEY) ? null : "unbekannt"); await vorWiederherstellungAblegen(filet);
+      await vorWiederherstellungAblegen(filet, filetVorher);
       // Le filet est posé : un motif d'échec d'avant n'a plus rien à dire. On
       // n'écrit que s'il y en avait un (même retenue que la coupure S94).
       try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); }
@@ -1693,7 +1693,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     } catch (e) {
       const grund = String((e && e.message) || e).slice(0, 300);
       rueckwegVerloren = grund;
-      console.warn("[backup] Schnappschuss vor der Wiederherstellung", e); await filetGardeLoesen(e); if (!ohneRueckweg) await rueckwegAbgelehnt({ grund, wer, obj, filetVorher });   // H3 : REFUS avant tout plan (fin du fichier)
+      console.warn("[backup] Schnappschuss vor der Wiederherstellung", e); if (!ohneRueckweg) await rueckwegAbgelehnt({ grund, wer, obj, filetVorher: filetVorher.wert });   // H3 : REFUS avant tout plan (fin du fichier) ; la garde d une cle tombee, vorWiederherstellungAblegen l a deja levee
       // La mémoire, puis la ligne. Les deux best-effort : un journal cassé ne
       // transforme pas une restauration en panne — mais il ne l'efface pas non
       // plus du dossier.
@@ -2155,7 +2155,7 @@ async function kvAusGlocke() {
 // ============================================================
 
 /** `sSet` d'une clé du filet, qui NOMME la clé quand elle tombe : le refus doit
- *  pouvoir relire CETTE clé-là (voir `filetGardeLoesen`). */
+ *  pouvoir relire CETTE clé-là (voir `filetGardeLoesen`, appelée par `vorWiederherstellungAblegen`). */
 async function filetSchreiben(k, v) {
   try { await sSet(k, v); }
   catch (e) { if (e && typeof e === "object" && !e.filetSchluessel) e.filetSchluessel = k; throw e; }
@@ -2206,7 +2206,7 @@ async function filetZuruecklegen(e, backup) {
         await vorWiederherstellungAblegen(backup);
         try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); } catch { /* best effort */ }
       }
-    } catch (f) { await filetGardeLoesen(f); }
+    } catch { /* best effort — la garde d une cle tombee, vorWiederherstellungAblegen l a deja levee */ }
   }
   throw e;
 }
