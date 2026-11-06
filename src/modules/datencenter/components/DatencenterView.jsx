@@ -462,7 +462,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
           {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
           {blick === "situationen" &&
-            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien}
+            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien} drole={drole} neuBerechnen={lz.refresh}
               toast={toast} onFiche={ficheVonEintrag} registerFehler={lz.registerFehler} />}
 
           {blick === "dokumente" && <>
