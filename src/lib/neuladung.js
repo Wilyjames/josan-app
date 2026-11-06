@@ -59,7 +59,26 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* stockage bloqué */ }
     hartNeuLaden({ fenster });   // 03.11. : ohne den alten Worker-Cache (Safari bekam sonst die alte Seite zurück)
   };
-  fenster.addEventListener("vite:preloadError", (e) => {
+  // LENTEUR 06.11 · RELECTURE T3 B-1bis — HORS LIGNE, ON NE RECHARGE PAS.
+  // Un import tombé faute de réseau n'est pas un build périmé ; recharger
+  // hors ligne passait par hartNeuLaden, qui EFFACE les caches josan-cockpit-*
+  // (coquille KERN comprise) : l'onglet tombait sur la page d'erreur du
+  // navigateur et l'app ne s'ouvrait plus hors ligne. On laisse l'erreur se
+  // voir (la barrière de faul() la montre) et on attend `online`, comme
+  // planeNachholen (FaulerBildschirm.jsx) ; au retour du réseau, la règle
+  // ordinaire décide (fenêtre d'une minute, saisie en cours).
+  let wartetNetz = null;
+  const offline = () => {
+    try { const nav = fenster.navigator || (typeof navigator !== "undefined" ? navigator : null); return !!nav && nav.onLine === false; } catch { return false; }
+  };
+  const beimFehler = (e) => {
+    if (offline()) {
+      if (!wartetNetz) {
+        wartetNetz = () => { wartetNetz = null; beimFehler({}); };
+        fenster.addEventListener("online", wartetNetz, { once: true });
+      }
+      return;
+    }
     let letzte = 0;
     try { letzte = +(lager && lager.getItem(MARKE)) || 0; } catch { /* stockage bloqué */ }
     if (!sollNeuLaden(letzte, Date.now())) return; // déjà tenté : on laisse l'erreur se voir
@@ -88,5 +107,6 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     if (wartet) { wartet(); wartet = null; }
     if (typeof e.preventDefault === "function") e.preventDefault();
     neuLaden();
-  });
+  };
+  fenster.addEventListener("vite:preloadError", beimFehler);
 }
