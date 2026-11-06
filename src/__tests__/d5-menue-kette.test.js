@@ -181,29 +181,46 @@ describe("D5 — la coque appelle les fonctions nommées, pas une copie locale",
     expect(APP).toMatch(/weltFuerKoordination \} from "\.\.\/modules\/koordination\/sichten\.js"/);
     // 05.11.2026 (K3, ordre de Wilfrid) : la prod a ajouté `anzeigeAnwenderMelden` EN FIN de cet
     // import ; l'ancienne épingle exigeait `lokalesMenueSchreiben }` en dernier. La règle reste celle
-    // de la l.174 — les VRAIES fonctions, pas la liste exacte — et se lit désormais sur l'ARBRE :
+    // de la l.177-179 — les VRAIES fonctions, pas la liste exacte — et se lit désormais sur l'ARBRE :
     // un import écrit en commentaire ne compte pas, et une copie locale (déclarateur, fonction,
     // motif de déstructuration, paramètre, à n'importe quelle portée) fait rougir.
-    const ast = parse(APP, { sourceType: "module", plugins: ["jsx"] });
+    // 06.11.2026 (relecture adverse de serene, 11 évasions E33-E44) : « référencée » ne suffit pas,
+    // le menu pouvait appeler une copie pendant que la vraie fonction restait citée. On exige l'APPEL
+    // à la place même où le menu le fait : lokalesMenue() lu par menueAnsichtNorm dans l'état
+    // initial de [menueGeraet,…], lokalesMenueSchreiben() appelé en instruction dans menueSetzen.
+    // Contrepartie assumée : un refactor par alias ou espace de noms rougit aussi, comme toute
+    // épingle de ce fichier.
+    const ast = parse(APP, { sourceType: "module", plugins: ["jsx"], attachComment: false });
     const NOMS = ["lokalesMenue", "lokalesMenueSchreiben"];
     let racine = null;
     const copies = new Set();
     traverse(ast, {
       Program(p) { racine = p.scope; },
       Scopable(p) {
-        for (const n of NOMS) if (p.scope !== racine && p.scope.hasOwnBinding(n)) copies.add(`${n} redéclaré l.${p.scope.getOwnBinding(n).path.node.loc?.start.line}`);
+        if (p.isProgram()) return;
+        for (const n of NOMS) if (p.scope.hasOwnBinding(n)) copies.add(`${n} redéclaré l.${p.scope.getOwnBinding(n).path.node.loc?.start.line}`);
       },
     });
+    expect([...copies], "une copie locale masque la vraie fonction").toEqual([]);
+    const appelDirect = (r) => r.parentPath.isCallExpression() && r.parentPath.node.callee === r.node;
+    const sous = (r, pred) => !!r.findParent(pred);
+    const PLACE = {
+      lokalesMenue: (r) => appelDirect(r) && r.parentPath.parentPath.isCallExpression()
+        && r.parentPath.parentPath.node.callee.type === "Identifier" && r.parentPath.parentPath.node.callee.name === "menueAnsichtNorm"
+        && r.parentPath.parentPath.node.arguments[0] === r.parent
+        && sous(r, (p) => p.isVariableDeclarator() && p.node.id.type === "ArrayPattern" && p.node.id.elements[0]?.name === "menueGeraet"),
+      lokalesMenueSchreiben: (r) => appelDirect(r) && r.parentPath.parentPath.isExpressionStatement()
+        && sous(r, (p) => p.isVariableDeclarator() && p.node.id.type === "Identifier" && p.node.id.name === "menueSetzen"),
+    };
     for (const n of NOMS) {
       const b = racine.getBinding(n);
       expect(b, `${n} n'est lié nulle part au niveau du module`).toBeTruthy();
       expect(b.kind, `${n} est une copie locale (${b.kind}), pas un import`).toBe("module");
       expect(b.path.isImportSpecifier(), `${n} : import par défaut ou espace de noms`).toBe(true);
-      expect(b.path.node.imported.name).toBe(n);
+      expect(b.path.node.imported.name ?? b.path.node.imported.value, `${n} est importé sous un autre nom`).toBe(n);
       expect(b.path.parent.source.value, `${n} ne vient pas de lib/ui-schrift.js`).toBe("../lib/ui-schrift.js");
-      expect(b.referenced, `${n} est importé mais jamais appelé`).toBe(true);
+      expect(b.referencePaths.some(PLACE[n]), `${n} n'est pas appelé là où le menu l'appelle`).toBe(true);
     }
-    expect([...copies], "une copie locale masque la vraie fonction").toEqual([]);
   });
 
   it("l'ancien `badge(id)` A DISPARU — un seul chiffre par entrée, une seule source", () => {
