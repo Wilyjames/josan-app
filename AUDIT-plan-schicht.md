@@ -101,3 +101,7 @@ Attendu si le constat tient : `z14 = 0`, `e14 = 0` et `n14 = 0`, alors que le pl
 **Scénario.** Lundi, Hans (rangée 0) et Udo (rangée 1) travaillent sur la même Baustelle. Ist : Hans 06:00-18:00, Udo 06:00-10:00. Mercredi, la Dispo efface la rangée de Hans (motif obligatoire ; novembre est ouvert, donc rien ne l'en empêche). `pers.splice(0,1)` fait remonter Udo en rangée 0. `zeileEntfernt` renumérote conf2, et la suite renumérote durchfuehrung. `state:ist` reste en place, et `zeitbefundFuerEinsatz` lit `I[e.id]` sans vérifier la personne : **Udo est payé 12 h au lieu de 4**. Sa présence (`anwesen`) et sa PSA (`psaq`) sont aussi celles de Hans. Ses propres 4 h restent sous `_p1`, et le prochain homme ajouté en rangée 1 en héritera.
 
 **Piste.** Dans `delPersonenZeile`, renuméroter aussi `state:ist`, `state:anwesen` et `state:psaq` (et `hinweise`/`elkontrolle` si elles sont positionnelles), par le même `positionsUmbau` que la cascade Baustelle (`remapEinsatzMap`), ou étendre `nachZeilenLoeschungReindexieren` aux cartes clées par `e.id`. Défense en profondeur : `adapter.js` refuse une case Ist dont le `maId`/`name` (posés depuis le 04.11) ne correspondent pas à la cellule.
+
+## Relectures de correctifs
+
+- **PS-06 · lot r1-reindex (B.r1) · 145fb1cfc + patch App.jsx : ACCEPTÉ.** Banc PS-06 3/3 vert sur la tête. Réserve **m1** : les setters App.jsx (`durchTor:false`, `setPsaq`) réécrivent la clé entière juste après l'écriture du module, d'où une double écriture et un risque de fusion positionnelle en cas de collision.
