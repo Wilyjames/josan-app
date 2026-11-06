@@ -15,6 +15,50 @@ Ajouts du coordinateur : pas de `git stash`, aucun DELETE en prod.
 
 ---
 
+## 0. ÉTAT ACTUEL — T4 rendu (06.11.2026, ~20:45). PRIME sur §1, §4, §5, §7 (7 migrations), §9, §10 et §11.
+
+### Têtes (poussées, arbres propres)
+- **Lot `coord/droits-fuites` = `ce17d6730`** (patch-id `e00c22cf8708`, un commit au-dessus de `d62f27259`).
+- **Kit `coord/droits-fuites-pose` = `d5ef38fbc`** (commit seul `998ef5a04a17`, delta depuis `14141a87b` : `799b1770d21f`). Le kit reprend le lot par fusion (`0dd017b7e`).
+- Ne réécris rien : commits au-dessus seulement. Patch-id : `git show <sha> | git patch-id --stable`.
+- **Il y a 7 migrations** : 120000, 120100, 120200, 120300, 120400, 120500, **120510** (Ma-2 : texte EL, garde `waechter_uhr`, policy `erinnerungen`). Plus **140300** d'anrufen (`coord/glocke-zwei-masken` `d772bf88e`, ACCEPTÉE, inséparable du lot : Z-1).
+
+### Historique depuis le T3
+| tête | contenu | verdict |
+|---|---|---|
+| `781db5849`, `d5019bcb0` | 120510 (Ma-2), mi-1, mi-2, MV16, inventaire | — |
+| kit `784798b3c` → `74355e997` | kit de pose : script `scripts/pose/droits-fuites-kit.mjs`, `docs/DROITS-FUITES/kit-de-pose.md`, contrôles SQL, md5 attendu, banc kit-pose | REJETÉ (K-1) |
+| `d62f27259` / kit `14141a87b` | Ma-3 (fixture k4 `bleibt:1` en `nachricht`), K-1, mi-K1 (`set transaction read only;` + `q`), mi-K2 (contrôle 10, 7 greffes) | kit ACCEPTÉ ; lot REJETÉ (Ma-4, Ma-5, Ma-6) — preuve `coord/preuves-df-t3` `3c8debfff` |
+| **`ce17d6730` / kit `d5ef38fbc`** | Ma-4, Ma-5, Ma-6, banc b5-t4, mutants T4 recalés ; le kit reprend le lot (md5 et contrôle 9) | **RENDU, en contre-relecture (compte C)** |
+
+### Ce que fait le T4
+- **Ma-4 :** `audit_med_verdeckt` (120500) juge « libre » d'après le KV (id KV `source_key` dans le champ 6 de `med_maske`). Hors KV (ni champ 3 ni champ 6), il juge d'après `dokument_typen.daten->>'kategorie'` (miroir). Jamais d'après l'enum, où le miroir écrit `sonstiges` pour un type sans catégorie. Sans `source_key` → caché. 120510 ② suit, puisqu'il appelle cette fonction.
+- **Ma-5 :** dans `_basis.js`, `DF_ALLE` = le lot seul (anrufen/glocke-zwei-masken:65 le joue comme « droits-fuites »). `DF_OHNE` = lot + 140300 si présente, pour les mondes « sans le lot » (matrix-16 `vorher`, `DF_ROT` de b3, b4, b5, ajouts).
+- **Ma-6 :** 120510 ① → l'EL reçoit toujours « Ein Nachweis läuft in N Tagen ab. ». `typ_frei` est retiré ; la cloche est gardée ; la Verwaltung garde le nom du type.
+
+### Chiffres du RENDU T4 (codes bruts)
+- Lot : 11 fichiers, 187/187 (+ k4). Banc b5-t4 (vrai miroir `kv_spiegel_angleichen`) : 6/6. Sur le SQL de d62f27259 : 3 rouges sur 5. `DF_ROT` : 5 rouges sur 6.
+- Arbre fusionné (kit + d772bf88e) : anrufen/glocke-zwei-masken, kit-pose, matrix-16, b3, b4, b5, k4 → 97/97. `DF_ROT` : b3 29/39, b4 19/24, ajouts 9/12, construction OK.
+- Mutants T4 (`docs/DROITS-FUITES/mutanten/mutanten-t4.py`, bancs b4 + b5) : tous tués, sauf `mi2-medical-aveugle`, équivalent (écrit).
+- Voisins waechter_uhr / erinnerungen / audit (22 fichiers) : 695/695. Rejeu des 241 + 18 fichiers sur d62f27259 : 258 verts, 1 sauté.
+- Coût : 76,8 ms et 99,5 ms (B1 non touché, machine chargée ; à remesurer seul si besoin). Manifeste `vergleich` : 0 écart. ESLint : 0. Chaîne et portes : 0 ; lauf4 1859 verts.
+
+### Ce qui reste
+1. Verdict de la contre-relecture T4 (compte C ; la ronde suivante est chez le compte B). Elle lit seulement le delta `d62f27259..ce17d6730` et `14141a87b..d5ef38fbc`.
+2. Si REJETÉ : corriger au-dessus de `ce17d6730`, puis le kit reprend le lot par fusion : `md5-attendu --schreiben`, contrôle 9 si une fonction change, kit-pose.
+3. mi-T4 (la garde de `waechter_uhr` se contente du repère « DROITS-FUITES Ma-2 ») : non durci, secondaire depuis Ma-6.
+4. mi-K1 : la forme `set transaction read only;\n<q>` est prouvée sur PGlite seulement. Un essai unique en staging revient au coordinateur.
+5. Pose : par le coordinateur seulement (staging ×2, puis prod). Ordre : le lot, puis 140300 juste après 120510, même session. Rollback : 140300 d'abord.
+6. Après acceptation : le tour 3 du propriétaire (§2.5).
+
+### Pièges nouveaux
+- **Lignes de 120500 :** `src/__tests__/anrufen/glocke-zwei-masken-pglite.test.js:33` lit 120500 **par numéros de ligne (897–930)**. Garde 120500 à 1050 lignes, et la queue (≥ l. 820) identique. Vérifie avec `wc -l`.
+- **Fixtures des types :** un `dokument_typen` inséré à la main sans `source_key` ni `daten` est caché (fail-closed Ma-4). Donne-lui `source_key` + `daten {"kategorie": …}`, comme le miroir.
+- **Lecture dans les bancs :** Verwaltung n'a ni `erinnerungen.select` ni l'audit : le profil médical de référence est `master`. La session TL ne peut pas joindre `ma_dokumente` / `dokument_typen` : lire les ids dans la session, et les noms hors session.
+- **Mutants :** `python3` crée `docs/DROITS-FUITES/mutanten/__pycache__` ; le supprimer avant le commit (ne jamais faire `git add -A` sur ce dossier).
+- **Arbres jetables :** `git worktree add` (+ lien `node_modules` et `dist`) pour le kit et la fusion avec 140300. Jamais de fusion poussée avec 140300.
+- **K-1 :** tout monde « sans le lot » saute aussi 140300 (`DF_OHNE`, et `F140300` dans kit-pose). Toute pose du lot, ou tout rejeu de 120500, est suivie de 140300.
+
 ## 1. Identité et historique tour par tour
 
 - Branche : `coord/droits-fuites`. Push en avance rapide seulement, jamais de force-push.
@@ -357,16 +401,13 @@ Survivants équivalents connus : aucun. Si un mutant survit après recalage, pro
 ## 11. PROMPT DE REPRISE (à coller tel quel)
 
 ```
-Tu reprends le lot « droits-fuites » du LAUF 4 de josan-app (branche coord/droits-fuites, tête bd3a9f153, base d61b5c158).
+Tu reprends le lot « droits-fuites » du LAUF 4 de josan-app. Têtes : lot coord/droits-fuites ce17d6730, kit coord/droits-fuites-pose d5ef38fbc.
 1. Charge le skill lauf4-lot et suis-le (pas de sous-agent, verdict par code de sortie, pas de stash, pas de force-push).
-2. Lis en entier lots/droits-fuites.md sur la branche orpheline coord/uebergabe :
-   git fetch origin coord/uebergabe && git show origin/coord/uebergabe:lots/droits-fuites.md
-   et copie les scripts de mutants : git show origin/coord/uebergabe:lots/droits-fuites-mutanten/<f>.py
-3. INTERDITS : deploy, merge, base réelle (prod/staging), SQL sur une vraie base, PR, force-push, main,
-   identifiant de modèle ou donnée personnelle dans le dépôt. Les migrations ne partent en base que par le coordinateur.
-4. Ne réécris rien à ou sous 8f4fa7e04 ; commits au-dessus de bd3a9f153.
-5. Exécute la file du §10 dans l'ordre (voisins, mutants B2 recalés, manifeste, db-test, eslint, chaîne, portes,
-   commit, push), puis envoie le RENDU tour 3 au coordinateur (send_message, français, ≤ 12 lignes :
-   sha, patch-id, rouges, mutants, coût, limites). BLOQUÉ si un critère ne passe pas après correction.
+2. Lis la section 0 de lots/droits-fuites.md sur coord/uebergabe (git fetch origin coord/uebergabe && git show origin/coord/uebergabe:lots/droits-fuites.md),
+   puis la fin de PREUVE-T3.md sur origin/coord/preuves-df-t3 (verdict de la dernière contre-relecture).
+3. INTERDITS : deploy, merge, base réelle (prod/staging), SQL sur une vraie base, PR, force-push, main, identifiant de modèle ou donnée personnelle
+   dans le dépôt. Les migrations ne partent en base que par le coordinateur.
+4. Commits au-dessus des têtes seulement. Le kit reprend le lot par fusion (md5-attendu --schreiben, contrôle 9, kit-pose).
+5. RENDU au coordinateur (send_message, français, ≤ 12 lignes) : sha et patch-id lus après push, codes bruts, sans suite entière.
 Réponds en français, court. Ne demande rien au propriétaire : le coordinateur tranche.
 ```
