@@ -1,5 +1,16 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:45 Berlin — coordinateur : ARRÊT (quota), reprise par un autre compte
+- **Prompt de reprise : SYNC/REPRISE-COORDINATEUR.md.** Il contient l'état complet, les 3 fenêtres, les branches, les questions pour Wilfrid et la suite.
+- **PROD = STAGING = index-DlwrAnCI.js @ f8de52306** (deploy:beide de K3 sur le go de Wilfrid), vérifié par curl à 05:38 UTC. **Le défaut cascade n'est pas corrigé en prod : PERSONNE n'ouvre l'app** (ni la prod ni le staging) avant que le hotfix y soit.
+- Branches sauvegardées, non validées :
+  - coord/train21-wip 58a20d623 (B local) ;
+  - coord/h3-gate-gf1 466a6108f et coord/h3-gate-gf2 93da7819c ;
+  - coord/refonte-fix-a 406b96a19, -b 7fba0fd3e et -c f7ef06f3f.
+- serene : finis le hotfix (2 relecteurs), puis vérifie qu'il se pose sur f8de52306, puis le patch e09 pour B, puis d5#2, puis le recyclage.
+- gate-sweep : remets H2 et vérifie qu'il se pose sur f8de52306.
+- K3 : prépare tes 4 variantes ; f8de52306 recoupe refonte-fix-a, et le prochain coordinateur les comparera.
+
 ## 2026-11-06 06:25 Berlin — coordinateur
 - **Choix de Wilfrid (rapporté par K3, 06:20 CET) : « Staging puis prod » pour les corrections de la refonte. La cible est donc B.** A reste l'option de retour, poussée mais non déployée.
 - **B partira au staging quand les 5 conditions seront réunies :**
