@@ -11,17 +11,20 @@
 // ============================================================
 import { ZEIGER_ROLLEN } from "../../lib/dokument/register.js";
 import { planFuerZuordnung } from "../../lib/dokument/aktionsplan.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
 /** Les mois (AAAA-MM) qu'une semaine du plan touche : celui du lundi et celui
- *  du dimanche (une semaine à cheval en a deux). Sans lundi lisible : aucun. */
+ *  du dimanche (une semaine à cheval en a deux). Sans lundi lisible : aucun.
+ *  t5 (relecture K3-t4) : `monday` est le minuit LOCAL du lundi écrit en ISO
+ *  (addWeek, App.jsx:2598) — « 2026-05-31T22:00Z » pour le lundi 01.06. Le
+ *  jour se lit donc en jour de BERLIN (berlinTag), jamais en UTC. */
 export function kastenMonate(w) {
-  const mo = new Date(w && w.monday);
-  if (!w || !w.monday || Number.isNaN(mo.getTime())) return [];
-  const so = new Date(mo.getTime() + 6 * 864e5);
-  const mk = (d) => d.toISOString().slice(0, 7);
-  return [...new Set([mk(mo), mk(so)])];
+  const mo = w && w.monday ? berlinTag(w.monday) : "";
+  if (!mo) return [];
+  const so = berlinTagPlus(mo, 6);
+  return [...new Set([mo.slice(0, 7), String(so || mo).slice(0, 7)])];
 }
 
 /** Les cibles connues : `[{ art, id, label, key }]`. Une source absente n'en
