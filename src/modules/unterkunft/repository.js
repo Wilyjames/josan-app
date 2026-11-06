@@ -1456,6 +1456,7 @@ const _vertraege = {
     const fehler = vertragFehler(nv);
     if (fehler) throw new Error(fehler); for (const m of vertragPatchMonate({ alt: v, neu: nv, patch })) await monatSperrePruefen(m, "Vertrag ändern"); // VERROU ABSENT 23.10 : ce crayon change les DATES mais aussi le MONTANT, et `monatsKostenAm` lit betrag+nebenkosten pour CHAQUE mois recouvert — le coût d'un mois clos changeait sans que rien ne le demande
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await _zahlungenNeu.planAbgleichen(nv, akteur); // AUDIT-KOSTEN F2-3 : le plan suit le loyer
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
       vorher: `${euro(v.betrag)} · ${v.von}→${v.bis || "offen"}`,
       nachher: `${euro(nv.betrag)} · ${nv.von}→${nv.bis || "offen"}`,
@@ -1560,6 +1561,7 @@ const _vertraege = {
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
       grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
+    await _zahlungenNeu.planAbgleichen(nv, akteur); // AUDIT-KOSTEN F2-2 : pas d'échéance après le terme
     invalidiere();
     // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
     // l'UUID quand il est vide — alors que la maison, elle, est toujours là.
@@ -1637,6 +1639,33 @@ const _zahlungenNeu = {
     return z;
   },
 
+  /** AUDIT-KOSTEN F2-2/F2-3 — le plan suit le CONTRAT (n°253 : le terme et le
+   *  montant font autorité). Une échéance OUVERTE (rien versé, pas « In Klärung »,
+   *  mois non clos) hors du terme se retire, tracée ; dans le terme, son Soll
+   *  reprend betrag+nebenkosten. Un versement déjà reçu ne se touche jamais :
+   *  l'argent encaissé reste lisible tel quel. */
+  async planAbgleichen(v, akteur) {
+    if (!v || !v.id) return;
+    const alt = await _zahlungenNeu.liste();
+    const von = String(v.von || "").slice(0, 7); const bis = String(v.bis || "").slice(0, 7);
+    const imTerm = { has: (m) => !!m && (!von || m >= von) && (!bis || m <= bis) };
+    const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
+    const neu = []; const weg = []; const geaendert = [];
+    for (const z of alt) {
+      const offen = z && z.vertragId === v.id && !(+z.betragIst > 0) && z.status !== "In Klärung";
+      let frei = offen;
+      if (offen) try { await monatSperrePruefen(z.monat, "Zahlungsplan abgleichen"); } catch (e) { if (!e || !e.monatGeschlossen) throw e; frei = false; }
+      if (frei && !imTerm.has(z.monat)) { weg.push(z); continue; }
+      if (frei && +z.betragSoll !== soll) { geaendert.push(z); neu.push({ ...z, betragSoll: soll }); continue; }
+      neu.push(z);
+    }
+    if (!weg.length && !geaendert.length) return;
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: neu });
+    await logEreignis({ domaene: "unterkunft", aktion: "zahlungsplan_abgeglichen", akteur, ref: v.id,
+      details: { entfernt: weg.map((z) => z.monat), sollNeu: soll, angepasst: geaendert.map((z) => z.monat) } });
+    invalidiere();
+  },
+
   /** Le plan d'échéances d'un contrat, mois par mois jusqu'à `bisMonat` —
    *  idempotent grâce aux ids déterministes : les mois déjà plantés restent. */
   /** @rueckweg loeschen — une échéance du plan se retire. */
@@ -1644,6 +1673,7 @@ const _zahlungenNeu = {
     const v = (await _vertraege.liste()).find((x) => x.id === vertragId);
     if (!v) throw new Error("Vertrag nicht gefunden."); if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag hat keinen Zahlungsplan.");
     const proxy = { vertragsBeginn: v.von, vertragsEnde: v.bis, belegungen: [], zahlungen: [] };
+    await _zahlungenNeu.planAbgleichen(v, akteur); // AUDIT-KOSTEN F2-3 : « l'existante fait foi » sauf contre le contrat
     // LOT 524 (09.10.2026, audit LAUF 3, classe B) : LE MOIS CLOS EST SAUTE,
     // PAS LA SUITE. Mesure au code : `planen` refuse un mois clos (verrou du
     // mois, juste), et ce refus sortait de la boucle ; les mois OUVERTS qui
@@ -1769,6 +1799,21 @@ const _zahlungenNeu = {
     if (monat !== z.monat) await monatSperrePruefen(monat, "Zahlung korrigieren");
     const fehler = zahlungFehler({ ...nz, betragSoll: nz.betragSoll, faelligAm: nz.faelligAm });
     if (fehler) throw new Error(fehler);
+    // AUDIT-KOSTEN F2-4 — l'id d'une échéance de contrat NOMME son mois
+    // (uz:<v>:<mois>). Corriger le mois, c'est porter le VERSEMENT sur l'échéance
+    // du mois visé ; celle d'origine reste due (le contrat la réclame).
+    const zielId = z.vertragId && monat !== z.monat ? `uz:${z.vertragId}:${monat}` : null;
+    if (zielId) {
+      const ziel = alt.find((x) => x.id === zielId);
+      const nziel = ziel ? { ...ziel, betragIst: Math.round(((+ziel.betragIst || 0) + betragIst) * 100) / 100,
+        bezahltAm: bezahltAm || ziel.bezahltAm || "", korrigiertVon: nz.korrigiertVon, korrigiertGrund: nz.korrigiertGrund,
+        korrigiertTs: nz.korrigiertTs } : { ...nz, id: zielId, faelligAm: `${monat}-01` };
+      const quelle = { ...z, betragIst: 0, bezahltAm: "", korrigiertVon: nz.korrigiertVon,
+        korrigiertGrund: nz.korrigiertGrund, korrigiertTs: nz.korrigiertTs };
+      const rest = alt.filter((x) => x.id !== zielId).map((x) => (x.id === id ? quelle : x));
+      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: ziel ? [...rest, nziel] : rest.filter((x) => x.id !== id).concat(nziel) });
+      Object.assign(nz, nziel);
+    } else
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_korrigiert", akteur,
       grund: clean(grund), ref: id,
