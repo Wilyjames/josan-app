@@ -1,0 +1,149 @@
+From 149d7478c0232f09375ec1b08b662931918e9fc6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 06:49:46 +0100
+Subject: [PATCH] =?UTF-8?q?H2=20=C2=B7=20assemblage=20storage.js:484=20?=
+ =?UTF-8?q?=C3=97=20888=20:=20une=20entr=C3=A9e=20d=C3=A9j=C3=A0=20retenue?=
+ =?UTF-8?q?=20garde=20son=20motif?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Au recollement des grappes « lecture » et « file-comptes », la garde 484
+(`wartendBasisVerloren`, grappe lecture) réécrivait en « kollision » le motif
+d'une entrée DÉJÀ retenue. Le seul motif réellement atteignable est
+« teil_verweigert » : « verweigert » et « teil_umfang » sont déjà écartés en
+amont par `ausstandWert` (HALTEGRUENDE / TEIL_UMFANG). Conséquences du
+déguisement :
+  · la porte Material (rueckgabeTuer.js, GEPARKT_GRUENDE) ne voyait plus la
+    Rückgabe garée ;
+  · le rejeu repartait par la voie de collision, hors de la garde des droits
+    (888), donc hors de l'empreinte `rf`.
+
+Correctif fermé en cas d'échec : le motif de l'entrée retenue est conservé, la
+version fraîche n'est toujours PAS posée et `nachKollision` reste posé — le CAS
+reste fermé et rien ne part seul. Aucune entrée n'est supprimée.
+
+Le jeu des motifs déjà retenus est déclaré en fin de module, dans le bloc H2,
+pour ne décaler aucune ligne citée. C'est un `var`, donc hoisté ; il est
+initialisé pendant l'évaluation du module, avant tout appel : les deux seuls
+appels de `wartendBasisVerloren` (l.470, l.542) sont dans `sGet` et la lecture
+groupée, et aucune dépendance de storage.js ne réimporte storage.js (pas de
+cycle), ni n'appelle de lecture à son propre chargement. Le seul appel au
+niveau du module, l.2637, ne fait qu'enregistrer un rappel.
+
+Banc : src/__tests__/h2/h2-484-haltegrund-bleibt.test.js
+  ROUGE sur 184beff2d : ② « expected 'kollision' to be 'teil_verweigert' » ;
+  ① (« verweigert ») et ③ (témoin « netz » → « kollision ») sont les témoins.
+  VERT : 3/3.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+---
+ .../h2/h2-484-haltegrund-bleibt.test.js       | 67 +++++++++++++++++++
+ src/lib/storage.js                            | 12 +++-
+ 2 files changed, 78 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/h2/h2-484-haltegrund-bleibt.test.js
+
+diff --git a/src/__tests__/h2/h2-484-haltegrund-bleibt.test.js b/src/__tests__/h2/h2-484-haltegrund-bleibt.test.js
+new file mode 100644
+index 000000000..ea5abee59
+--- /dev/null
++++ b/src/__tests__/h2/h2-484-haltegrund-bleibt.test.js
+@@ -0,0 +1,67 @@
++// ============================================================
++//  LOT H2 · assemblage des grappes — storage.js:484 × storage.js:888.
++//
++//  La garde 484 (`wartendBasisVerloren`) : quand la lecture rapporte une autre
++//  version que la base de l'entrée en file, la version fraîche n'est pas posée
++//  et l'entrée est GARÉE « kollision ». Assemblée avec la grappe file-comptes,
++//  elle réécrivait aussi le motif d'une entrée DÉJÀ retenue :
++//   · « verweigert » devenait « kollision » — le rejeu passait alors par la
++//     voie de collision, hors de la garde des droits (888) : la saisie refusée
++//     partait toute seule sous les droits nouveaux ;
++//   · « teil_verweigert » devenait « kollision » — la porte Material
++//     (rueckgabeTuer.js, GEPARKT_GRUENDE) ne voyait plus la Rückgabe garée
++//     (banc k1/material-rueckgabe-einreichen-pglite ① ③).
++//  Règle tenue : une entrée déjà retenue garde son motif ; la version fraîche
++//  n'est toujours pas posée (CAS fermé).
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { stubWelt, stubLocalStorage, montieren, platte, A } from "./_file-konten-welt.js";
++
++const ZEILEN_ALT = [{ rolle: "lohn", permission: "schreiben.lohn" }];
++const ZEILEN_NEU = [{ rolle: "lohn", permission: "schreiben.lohn" }, { rolle: "lohn", permission: "schreiben.buero" }];
++
++describe("H2 · storage.js:484 × 888 — une lecture ne réécrit pas le motif d'une entrée retenue", () => {
++  let welt, ls, S, R;
++  beforeEach(async () => {
++    vi.spyOn(console, "warn").mockImplementation(() => {});
++    vi.spyOn(console, "info").mockImplementation(() => {});
++    welt = stubWelt(); ls = stubLocalStorage();
++    S = await montieren(welt, ls);
++    R = await import("../../lib/rechteSpeicher.js");
++    R.setRechteZeilen(ZEILEN_ALT);
++    welt.anmelden(A);
++  });
++  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++  it("① « verweigert », puis une lecture voit la ligne d'un autre : le refus reste un refus, rien ne part sous les droits nouveaux", async () => {
++    welt.rlsSetzen((k) => k === "state:buero");
++    await expect(S.sSet("state:buero", { kosten: 400 })).rejects.toBeTruthy();
++    expect(platte(ls)["state:buero"].grund).toBe("verweigert");
++
++    welt.lager.set("state:buero", JSON.stringify({ kosten: 999, von: "buero" }));   // un autre écrit la ligne
++    await S.sGet("state:buero", null);
++    expect(platte(ls)["state:buero"].grund, "le motif du refus est gardé").toBe("verweigert");
++
++    R.setRechteZeilen(ZEILEN_NEU);
++    welt.rlsSetzen(null);
++    await S.ausstandSenden();
++    expect(welt.schreibungen.filter((s) => s.k === "state:buero"), "aucune écriture automatique").toHaveLength(0);
++    expect(JSON.stringify([platte(ls), ls.getItem("ausstand:papierkorb")]), "conservée").toContain("400");
++  });
++
++  it("② « teil_verweigert » garée, puis une lecture voit une autre version : le motif reste, la version fraîche n'est pas posée", async () => {
++    welt.lager.set("state:msgs", JSON.stringify([{ id: "srv" }]));
++    ls.setItem("ausstand:schreiben", JSON.stringify({ "state:msgs": { json: JSON.stringify([{ id: "x9" }]), ts: Date.now() - 3600000,
++      grund: "teil_verweigert", konto: A, teilAm: Date.now() - 3600000, teilVersuche: 3 } }));
++    await S.sGet("state:msgs", null);
++    expect(platte(ls)["state:msgs"].grund).toBe("teil_verweigert");
++    expect(platte(ls)["state:msgs"].json, "la saisie est intacte").toBe(JSON.stringify([{ id: "x9" }]));
++  });
++
++  it("③ témoin : une entrée « netz » sans base, la ligne existe → garée « kollision » (garde 484 inchangée)", async () => {
++    welt.lager.set("state:alt", JSON.stringify({ a: 2 }));
++    ls.setItem("ausstand:schreiben", JSON.stringify({ "state:alt": { json: JSON.stringify({ a: 1 }), ts: Date.now(), grund: "netz", konto: A } }));
++    await S.sGet("state:alt", null);
++    expect(platte(ls)["state:alt"].grund).toBe("kollision");
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 8fc06caaa..b97345ef6 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -359,7 +359,7 @@ function ausstandWert(key){
+   if(HALTEGRUENDE.has(e.grund)||e.grund===TEIL_UMFANG)return null;
+   if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
+   return e.json;
+-}const TEIL_UMFANG="teil_umfang";function teilUmfangPruefen(key){const e=ausstandLesen()[key];if(!e||typeof e.json!=="string"||e.grund===TEIL_UMFANG||e.teil===false||!eigenSchluesselLokal(key)||!teilSchluessel(key))return false;if(e.konto){const j=kontoJetzt();if(j&&e.konto!==j)return false;}const s=typeof window!=="undefined"?window.storage:null;if(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)return false;ausstandGrundSetzen(key,TEIL_UMFANG);console.warn("[storage] Teil-Eingabe, die Clé wird nicht mehr als Teil gelesen — nicht als ganzer Wert gesendet, wartet:",key);return true;}function wartendBasisVerloren(key,stand){teilUmfangPruefen(key);if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
++}const TEIL_UMFANG="teil_umfang";function teilUmfangPruefen(key){const e=ausstandLesen()[key];if(!e||typeof e.json!=="string"||e.grund===TEIL_UMFANG||e.teil===false||!eigenSchluesselLokal(key)||!teilSchluessel(key))return false;if(e.konto){const j=kontoJetzt();if(j&&e.konto!==j)return false;}const s=typeof window!=="undefined"?window.storage:null;if(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)return false;ausstandGrundSetzen(key,TEIL_UMFANG);console.warn("[storage] Teil-Eingabe, die Clé wird nicht mehr als Teil gelesen — nicht als ganzer Wert gesendet, wartet:",key);return true;}function wartendBasisVerloren(key,stand){teilUmfangPruefen(key);if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;if(!H2_SCHON_ZURUECKGEHALTEN.has(e.grund))ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
+ 
+ // ============================================================
+ //  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
+@@ -3092,3 +3092,13 @@ function plattePruefen(k,roh,aufPlatte){
+   }catch{return false;}
+ }
+ function haltWegGeraeumt(key,e){if(!HALTEGRUENDE.has(e.grund))return false;const jetzt=ausstandLesen()[key];return !jetzt||jetzt.json!==e.json;}
++// ============================================================
++//  LOT H2 · assemblage (storage.js:484 × 888 / porte Material) — une entrée
++//  DÉJÀ retenue (« teil_verweigert », « verweigert », « teil_umfang ») garde
++//  son motif quand une lecture voit une autre version : la garde 484 ne pose
++//  toujours pas la version fraîche (CAS fermé, `nachKollision`), mais ne
++//  déguise plus le refus en « kollision » — la garde des droits (888) et la
++//  porte Material (GEPARKT_GRUENDE) continuent de la voir.
++//  Banc : src/__tests__/h2/h2-484-haltegrund-bleibt.test.js
++// ============================================================
++var H2_SCHON_ZURUECKGEHALTEN=new Set(["teil_verweigert","verweigert","teil_umfang"]);
+-- 
+2.43.0
+

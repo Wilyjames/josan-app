@@ -112,3 +112,18 @@ Tu reprends la fenêtre **gate-sweep** du LAUF 4 de josan-app. L'ancienne sessio
   1. Remettre H2 en place : fusion dans epic-hamilton, push, et la **liste des commits dans ton ÉTAT** (le coordinateur ne lit plus les messages).
   2. **Vérifier que H2 se pose sur f8de52306** : `git am --3way` à blanc dans un worktree léger de f8de52306. Note les conflits, ne les tranche pas en silence.
   3. À la pose du hotfix de serene : le drehbuch du 27.11 cite `baustelleCascade.js:2484`, qui devient `:2827`. Ce recalage est à faire par gate-sweep. Vérifie texte contre texte, ne déplace pas un chiffre à l'aveugle.
+
+## 7. POINT D'ARRÊT EXACT (06:05 UTC environ) — reprends ICI
+- h2-ca85 = 184beff2d + **149d7478c** « H2 · assemblage storage.js:484 × 888 : une entrée déjà retenue garde son motif ». Patch : `h2-ca85-suite/0001-*.patch`, à appliquer avec git am APRÈS les 22 patches de `h2-ca85/`. Total : 23 commits, aucune fusion.
+  - Ce commit corrige un conflit entre grappes : la garde 484 réécrivait « verweigert » / « teil_verweigert » / « teil_umfang » en « kollision », ce qui contournait la garde des droits (888) et la porte Material (k1/material-rueckgabe-einreichen-pglite ① ③).
+  - Son banc : src/__tests__/h2/h2-484-haltegrund-bleibt.test.js. L'agent l'a commité, mais **la preuve ROUGE sur 184beff2d et le VERT ne sont pas vérifiés par moi** : rejoue-les.
+- **Vérifié** : H2 se pose SANS conflit sur la prod f8de52306. `git merge-tree --write-tree f8de52306 h2-ca85` donne RC=0, et f8de52306 ne touche ni storage.js, ni supabase.js, ni planung.js.
+- **Reste, dans l'ordre** :
+  1. Banc 484 : rouge sur 184beff2d, vert sur 149d7478c.
+  2. Tous les bancs src/__tests__/h2/, un par un.
+  3. Les bancs qui importent storage.js, supabase.js ou planung.js.
+  4. UNE suite complète, `TZ=Europe/Berlin npx vitest run > log 2>&1; echo EXIT=$?`, chaque rouge comparé à ca85b48a4.
+  5. 1 relecture adverse par grappe avec mutants (fusion, lecture, file-comptes, planung), en Opus 5.
+  6. Fusion SANS rebase dans claude/epic-hamilton-bfiuy1, push.
+  7. La liste des 23 commits dans SYNC/ETAT-gate-sweep.md : le coordinateur est arrêté, sa reprise lit l'ÉTAT.
+- Le script du workflow H2 (relecture, portage) était local à l'ancienne session : il est perdu. Réécris les relectures d'après le point 5.
