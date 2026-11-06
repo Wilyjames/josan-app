@@ -29,7 +29,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 05.09.2026 · S63 — le constat négatif touche le TRANSPORT du lendemain :
 // la règle du conducteur manquant vit chez la Fahrgemeinschaft et y reste,
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
-import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js";
+import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
 import { logEreignis } from "../../lib/verlauf.js";
 import { korrekturPruefen } from "./abschluss.js";
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
@@ -99,14 +99,14 @@ async function ziehOkGlockeZurueck(tag, schichtKey) {
 async function fahrerAusfall(maId, schichtDatum, { grund, akteur } = {}) {
   const tag = tagIso(schichtDatum);
   if (!maId || !tag) return;
-  try { await fahrerAusgefallen(maId, tag, { grund, akteur }); }
-  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); }
+  try { await fahrerAusgefallen(maId, tag, { grund, akteur, hintergrund: true }); }   // H3 · tour 2 : écrivain de fond (conséquence d'un constat), « inconnu » vaut « fermé »
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); fgKaskadeRefusMelden(e, "ausfall"); }
 }
 async function fahrerWiederDa(maId, schichtDatum, { akteur } = {}) {
   const tag = tagIso(schichtDatum);
   if (!maId || !tag) return;
-  try { await fahrerZurueck(maId, tag, { akteur }); }
-  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); }
+  try { await fahrerZurueck(maId, tag, { akteur, hintergrund: true }); }   // H3 · tour 2 : idem
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); fgKaskadeRefusMelden(e, "zurueck"); }
 }
 
 /** SCÉNARIO 1B, en un seul geste : la pénalité de fiabilité posée par un

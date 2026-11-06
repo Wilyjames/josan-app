@@ -20,7 +20,7 @@ import { darfSchreiben } from "../../lib/roles.js";
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
 // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
 // silence : son « durchgeführt » nourrit l'économie réelle de la Statistik.
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository, ABSCHLUSS_KEY } from "../abschluss/repository.js"; import { frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { h3MonateZu, monatVonFahrt, h3ListeSicher } from "./monateZu.js";   // H3 (06.11.2026) : gardes en ligne (monatGeschlossen, l.54) ; tour 3 : mitarbeiterEntfernt (monateZu.js)
 
 export const FAHRG_KEY = "state:fahrgemeinschaft";
 // 04.09.2026, constructeur B — la CORBEILLE de la Fahrt supprimée (règle du
@@ -51,18 +51,18 @@ const gleich = (x) => String(x || "").trim().toLowerCase();
  *  pouvoir SAUTER celles d'un mois clos, pas lever au premier venu. Même
  *  lecture, même indulgence devant l'inconnu (date illisible, magasin muet :
  *  « pas fermé »), deux usages. */
-async function monatGeschlossen(datum) {
+async function monatGeschlossen(datum, { hintergrund = false } = {}) {   // H3 (garde en ligne, l.57-58) : pour un écrivain de fond, « inconnu » vaut « fermé »
   const m = String(datum || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(m)) return false;
-  try { return !!(await abschlussRepository.istGeschlossen(m)); }
-  catch { return false; }
+  try { if (await abschlussRepository.istGeschlossen(m)) return true; } catch { return hintergrund && "unlesbar"; }   // H3 · tour 2 : « unlesbar » (vrai) dit pourquoi
+  return (frischGelesen(ABSCHLUSS_KEY) && !leseFehlerFuer(ABSCHLUSS_KEY)) ? false : hintergrund && "unlesbar";   // H3 · audit prod 06.11.2026 : `sGet` ne jette pas — un Monatsabschluss lu en échec (repli `{}`) n'est pas « ouvert » pour aktualitaetPruefen et stornoKaskade, qui écrivent sans personne devant ; les GESTES gardent « inconnu = ouvert » (la porte du serveur peut encore refuser). Même motif que H1.3 du hotfix.
 }
 
-async function monatSperrePruefen(datum, was) {
+async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   // H3 · tour 2 : la cascade de la Durchführung (fahrerAusgefallen / fahrerZurueck) écrit sans personne devant
   const m = String(datum || "").slice(0, 7);
-  const geschlossen = await monatGeschlossen(datum);
+  const geschlossen = await monatGeschlossen(datum, { hintergrund });
   if (geschlossen)
-    throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+    throw Object.assign(new Error(geschlossen === "unlesbar" ? `Stand des Monatsabschlusses nicht lesbar — wie geschlossen behandelt (${m}): ${was} wird nicht ausgeführt.` : `Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`), { monatUnlesbar: geschlossen === "unlesbar" });   // H3 · tour 3 : la marque que l'annonce lit (kaskadeRefus.js)
 }
 
 /** Bloc 25 — combien de véhicules roulent DÉJÀ vers ce chantier ce jour-là
@@ -392,9 +392,9 @@ const _roh = {
   // ------------------------------------------------------------
   async mitarbeiterEntfernt(maId, akteur = null) {
     if (!maId) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
-    const alt = await _roh.liste();
+    const alt = await _roh.liste(); const h3Nein = h3ListeSicher(FAHRG_KEY); if (h3Nein) return h3Nein;   // H3 · tour 4 : la liste elle-même (monateZu.js, fin)
     const erIst = (m) => !!(m && m.maId && m.maId === maId);
-    const betroffen = alt.filter((f) => f
+    const zu = await h3MonateZu(alt.filter((f) => f && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((f) => f && !zu.has(monatVonFahrt(f))   // H3 · tour 3 : un mois clos (ou passé et illisible) reste de l'histoire (monateZu.js)
       && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst)));
     if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
     const jetzt = new Date().toISOString();
@@ -451,13 +451,13 @@ const _roh = {
   //  Le NOM du conducteur reste, comme chez sa voisine : savoir qui devait
   //  conduire est un fait. C'est le LIEN qui se coupe.
   // ------------------------------------------------------------
-  async fahrerAusgefallen(maId, datum, { grund, akteur, rolle = null, schreibRechte = null } = {}) {
+  async fahrerAusgefallen(maId, datum, { grund, akteur, rolle = null, schreibRechte = null, hintergrund = false } = {}) {
     // VT10F-G4-001 — le droit AVANT le magasin.
     const rfAusgefallen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
     if (rfAusgefallen) throw new Error(rfAusgefallen);
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
-    await monatSperrePruefen(tag, "Fahrerausfall melden");
+    await monatSperrePruefen(tag, "Fahrerausfall melden", { hintergrund });
     const alt = await _roh.liste();
     const betroffen = alt.filter((f) => f && f.fahrerId === maId
       && String(f.datum || "").slice(0, 10) === tag && !f.fahrerFehlt);
@@ -482,13 +482,13 @@ const _roh = {
    *  place. On ne rend QUE ce que cette porte-ci a retiré (`fahrerAusgefallenId`) :
    *  un conducteur retiré parce qu'il a quitté la maison ne revient pas
    *  parce qu'une Schicht a été rectifiée. */
-  async fahrerZurueck(maId, datum, { akteur, rolle = null, schreibRechte = null } = {}) {
+  async fahrerZurueck(maId, datum, { akteur, rolle = null, schreibRechte = null, hintergrund = false } = {}) {
     // VT10F-G4-001 — le droit AVANT le magasin.
     const rfZurueck = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
     if (rfZurueck) throw new Error(rfZurueck);
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
-    await monatSperrePruefen(tag, "Fahrer zurückmelden");
+    await monatSperrePruefen(tag, "Fahrer zurückmelden", { hintergrund });
     const alt = await _roh.liste();
     const betroffen = alt.filter((f) => f && f.fahrerFehlt
       && f.fahrerAusgefallenId === maId
@@ -713,7 +713,7 @@ const _vorschlaege = {
     // proposer un covoiturage pour un jour déjà payé n'a pas d'objet, et
     // l'écran qui recalcule en feuilletant les semaines passées n'a pas à
     // être arrêté par une exception.
-    if (await monatGeschlossen(datum)) return [];
+    if (await monatGeschlossen(datum)) return [];   // H3 · tour 2 : `speichern` est un GESTE (« Analyse aktualisieren »), la règle des gestes
     // 17.09.2026 (Gate Sweep ⑦) — LE MÊME CALCUL DEUX FOIS N'EST PAS UN
     // NOUVEAU CALCUL. L'écran recalcule à chaque ouverture : sans cette
     // comparaison, chaque coup d'œil réécrivait la clé, posait une ligne au
@@ -1042,11 +1042,11 @@ const _fahrgemeinschaften = {
   // ------------------------------------------------------------
   async mitarbeiterEntfernt(maId, akteur = null) {
     if (!maId) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
-    const alt = await _fahrgemeinschaften.liste();
+    const alt = await _fahrgemeinschaften.liste(); const h3Nein = h3ListeSicher(FAHRGN_KEY); if (h3Nein) return h3Nein;   // H3 · tour 4 : idem
     const erIst = (p) => !!(p && p.maId && p.maId === maId);
     // Un trajet clos (Beendet) ou refusé est de l'HISTOIRE : on n'y touche pas.
     const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
-    const betroffen = alt.filter((fg) => lebt(fg)
+    const zu = await h3MonateZu(alt.filter((fg) => lebt(fg) && (erIst(fg.fahrer) || (fg.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((fg) => lebt(fg) && !zu.has(monatVonFahrt(fg))   // H3 · tour 3 : idem
       && (erIst(fg.fahrer) || (fg.mitfahrer || []).some(erIst)));
     if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
     const jetzt = new Date().toISOString();
@@ -1116,10 +1116,10 @@ const _fahrgemeinschaften = {
   //  passagers, ni à celui qui manque. Nommer un transport sans conducteur
   //  n'est pas accuser quelqu'un.
   // ------------------------------------------------------------
-  async fahrerAusgefallen(maId, datum, { grund, akteur } = {}) {
+  async fahrerAusgefallen(maId, datum, { grund, akteur, hintergrund = false } = {}) {
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
-    await monatSperrePruefen(tag, "Fahrerausfall melden");
+    await monatSperrePruefen(tag, "Fahrerausfall melden", { hintergrund });
     const alt = await _fahrgemeinschaften.liste();
     const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
     const betroffen = alt.filter((fg) => lebt(fg) && !fg.fahrerFehlt
@@ -1153,10 +1153,10 @@ const _fahrgemeinschaften = {
   /** L'inverse : le constat est démenti, l'équipage retrouve son conducteur
    *  et la cloche part avec le fait qu'elle nommait (n°184). On ne rend que
    *  ce que CETTE porte a retiré — `fahrerAusgefallenId`. */
-  async fahrerZurueck(maId, datum, { akteur } = {}) {
+  async fahrerZurueck(maId, datum, { akteur, hintergrund = false } = {}) {
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
-    await monatSperrePruefen(tag, "Fahrer zurückmelden");
+    await monatSperrePruefen(tag, "Fahrer zurückmelden", { hintergrund });
     const alt = await _fahrgemeinschaften.liste();
     const betroffen = alt.filter((fg) => fg && fg.fahrerFehlt
       && fg.fahrerAusgefallenId === maId
@@ -1393,7 +1393,7 @@ const _fahrgemeinschaften = {
     // ferme. Ce qu il contient reste tel qu il a ete arrete.
     const betroffen = [];
     for (const b of roh) {
-      if (await monatGeschlossen(b.fg && b.fg.datum)) continue;
+      if (await monatGeschlossen(b.fg && b.fg.datum, { hintergrund: true })) continue;
       betroffen.push(b);
     }
     if (!betroffen.length) return [];
@@ -1444,7 +1444,7 @@ const _fahrgemeinschaften = {
       // exception emporterait les autres Fahrten avec elle) : il SAUTE la
       // pièce d'un mois payé, exactement comme les portes de ce module
       // refusent de la toucher.
-      if (await monatGeschlossen(fg.datum)) { neu.push(fg); continue; }
+      if (await monatGeschlossen(fg.datum, { hintergrund: true })) { neu.push(fg); continue; }
       const probleme = fgAktualitaet(fg, { eintraege, fahrzeuge, sperreFn, fuehrerscheine });
       if (!probleme.length) { neu.push(fg); continue; }
       geaendert = true;
