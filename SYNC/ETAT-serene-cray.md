@@ -42,11 +42,11 @@
     Il y a aussi 5 mineurs. Le tour 2 est en cours ;
   - 1 : e09, 4e et dernier tour : commits refaits (d177ec706, 0bdfb7a8d).
     - preuve-b ACCEPTE (2 mineurs).
-    - regression REJETTE (02:46 UTC), avec 3 bloquants, tous de déclaration :
+    - mutants-a REJETTE (02:44 UTC), avec 3 bloquants, tous de déclaration. CORRECTION de 04:20 Berlin : le push 7a5103115 attribuait ce rejet à regression, à tort (vu au journal du workflow) :
       - les évasions E1 et E2b : une lecture dans le comparateur du memo ou dans un useEffect, que renderToStaticMarkup n'appelle jamais ;
       - l'évasion E3 : une écriture dans le registre depuis un gestionnaire ;
       - la fausse promesse « une ligne du plugin changée rougit ici ».
-    - mutants-a est encore en cours.
+    - regression#4 est encore en cours (dernière activité 03:19 UTC).
     - Selon la décision de 23:46 UTC, le script passe ensuite seul au tour de DÉCLARATION (commentaire exact et it.skip « connu-limité »), puis à une vérification de conformité. Ces commits seront refaits ; rien n'est poussé avant ;
   - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; reprise à 02:42 UTC (4e reprise), les points 2 et 5 sont faits et le 6 est en cours ;
   - option A : la relecture du tutoriel sur ed9777fb2 est FINIE (03:15 UTC). Elle REJETTE 59643206f pour sa ROBUSTESSE, pas pour son exactitude.
@@ -61,9 +61,8 @@
     - DÉCISION 7 (03:20 UTC, mon Vorschlag, dit au coordinateur) :
       - 59643206f reste utilisable pour A tel quel : la phrase est vraie sur cette base, qui ne bougera plus. La limite est déclarée ici.
       - Le correctif du générateur va au train 22, en priorité basse, pour les trois bases : écran tiré de la feuille chargée, bouton vérifié dans le nav, un banc qui garde la phrase, le préfixe de basis et la l.129.
-  - train 22, priorité basse, après le hotfix, d5 et r355 (coordinateur, 03:37 Berlin) : sim5-t6u-cascade-16:241. Il faut prouver, rouge d'abord, si 7aed5e9b6 a changé unterkunft/repository.js à tort ou si seule l'épingle de longueur est à mettre à jour.
-    - Première lecture : 7aed5e9b6 n'ajoute que 2 lignes, la garde d'idempotence de _zuordnungen.beenden, avec son banc w6. Le banc sim5 n'épingle que la longueur, 2420 attendus pour 2422 à présent.
-    - C'est très probablement l'épingle seule, mais ce n'est pas encore prouvé.
+  - ~~train 22 : sim5-t6u-cascade-16:241~~ RETIRÉ par le coordinateur (04:18 Berlin) : gate-sweep l'a corrigé dans son intégration (aea1ddedd, épingle de unterkunft/repository.js mise à 2422). Pas de doublon de mon côté.
+  - DÉCISION 7 ACCEPTÉE par le coordinateur (04:16 Berlin, notée dans GO).
 - Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
 ## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 01:15 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
@@ -127,7 +126,7 @@
       - 6 mineurs : kontrast-kopfzeile, wortlaut-444, ui-bilanz, schrift-einheitlich, annonce incomplète, styles-zitate.
     - bancs-larges : ACCEPTÉ, 2 mineurs ; contre-vérification ACCEPTÉE.
       - 1174 fichiers verts sur 1175, 15 759 tests.
-      - Le seul rouge, sim5-t6u-cascade-16:241, est une épingle de longueur rouge depuis 7aed5e9b6 (train 19), et aussi sur 4bc7f3320. Il est chez moi au train 22.
+      - Le seul rouge, sim5-t6u-cascade-16:241, est une épingle de longueur rouge depuis 7aed5e9b6 (train 19), et aussi sur 4bc7f3320. Corrigé par gate-sweep (aea1ddedd).
       - La refonte a changé 19 bancs pour 8 annoncés ; _harmonie.js assouplit le verdict « geaendert » de 15 bancs.
   - **Non regardé par les angles** (le coordinateur prend les trois premiers, 03:19 Berlin) :
     - les display:none, overflow et pointer-events de la refonte face aux ancres ;
