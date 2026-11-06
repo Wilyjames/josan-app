@@ -1,6 +1,16 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 04:22 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 04:50 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
+- **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
+  1. **QUOTA DU COMPTE EN ALERTE.** La limite hebdomadaire est à « allowed_warning » (lue par get_session à 03:35 UTC). Elle se remet à zéro le mercredi 11.11 à 21:00 Berlin. Si elle tombe d'ici là, toutes les sessions du compte s'arrêtent jusqu'à cette heure-là. De mon côté :
+     - j'ai mis en pause le travail de priorité basse (générateur du tutoriel, train 22) ;
+     - je garde le hotfix, d5, r355, s53 et e09.
+  2. **CLAUSE 548 (« Sonnet 5 et Opus 5, jamais 5.5 »), signalée par la relecture regression#4 d'e09.**
+     - Cette session K2 tourne en claude-opus-5-5 : c'est le modèle avec lequel le coordinateur l'a créée (configured_model), et je ne peux pas le changer moi-même.
+     - Depuis le 25.10, 4480 commits de la flotte sont signés « Claude Opus 5.5 », contre 721 « Opus 5 », dont tout le train 21 et refonte/k3-coque.
+     - La skill lauf4-lot le dit aussi : « Un modèle 5.5 : seulement Sonnet 5 ou Opus 5 (clause 548) ».
+     - Pour mettre K2 en Opus 5 : choisis Opus 5 dans le menu de cette session. Rien ne se perd.
+     - Pour mes agents, voir la décision 9 : je l'ai fait dans mon ressort.
 - **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. Relancé à 01:35 UTC avec les décisions du coordinateur de 01:33 (wf_12c60431-544), en local, sans base réelle, sans suppression de données ni droit touché :
   - 1 : le verrou des mois de paie ferme sur échec (erreur, exception, réponse illisible ou client absent hors DEMO : arrêt avant toute écriture) ; 1 bis : un refus du serveur à la branche tabellen arrête la cascade avant speicher ; décision du coordinateur : pas de réordonnancement des branches dans ce correctif, la limite (ce qui est déjà écrit quand tabellen refuse) est déclarée dans le commit ;
   - 2 : plus de reprise automatique (ni démarrage, ni réseau, ni geste) ; avis « Löschung unterbrochen – prüfen » ; reprise explicite après l'aperçu, refusée si le plan a changé ou s'il n'a pas été enregistré ; 2 bis : jamais de ré-indexation positionnelle en reprise (la corruption du staging) ;
@@ -22,6 +32,16 @@
      - Tuto-retour, qui a besoin de la chaîne, attend la fin des vérificateurs d'e09.
   5. (02:26 UTC) remettre en pause K3 trois : la moyenne de charge sur 5 min a atteint 8,0, et c'est la consigne du coordinateur (03:19 Berlin). Les points 2 et 5 semblaient faits, le 6 était en cours. Le worktree allégé et les notes sont gardés, la note de reprise est prête.
   6. (02:30 UTC) intégrer H1 au hotfix plutôt qu'en faire un lot à part : il touche les mêmes fonctions (verrou fermé, reprise, ré-indexation), et deux commits parallèles sur baustelleCascade.js se seraient contredits.
+  8. (03:26 UTC) lancer tout de suite le correctif du générateur du tutoriel (train 22, priorité basse), parce que la machine était calme (wf_79abd9b5-1c5). Il vise les deux bases du train 22, B 4bc7f3320 et A 59643206f, et pas ca85 : c'est un outil de doc, pas un hotfix.
+     - Mis en PAUSE à 03:36 UTC à cause de l'alerte de quota : il passe après le hotfix, d5 et r355, comme le coordinateur l'a ordonné.
+     - Il n'avait encore rien produit. Son worktree propre a été retiré, ses notes gardées (scratchpad/tuto-gen/explore).
+     - Il repartira en Opus 5.
+  9. (03:40 UTC) **clause 548 : chaque NOUVEL agent de mes workflows tourne en claude-opus-5.**
+     - Vérifié avant : un agent d'essai (wf_16c046e1-9cb) est servi par claude-opus-5, d'après le champ model de sa réponse.
+     - Ses commits portent la trace vraie : Co-Authored-By: Claude Opus 5.
+     - Les agents en cours finissent leur tâche : les couper perdrait le travail du hotfix.
+     - Leurs suites basculent à la frontière : arrêt du workflow, script passé par scratchpad/bascule548.py (les agents finis restent identiques, donc servis par le cache), puis reprise.
+     - Ma propre session reste en 5.5 (voir « Pour Wilfrid »).
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
@@ -46,7 +66,8 @@
       - les évasions E1 et E2b : une lecture dans le comparateur du memo ou dans un useEffect, que renderToStaticMarkup n'appelle jamais ;
       - l'évasion E3 : une écriture dans le registre depuis un gestionnaire ;
       - la fausse promesse « une ligne du plugin changée rougit ici ».
-    - regression#4 est encore en cours (dernière activité 03:19 UTC).
+    - regression ACCEPTE (03:31 UTC), avec 4 mineurs, dont la clause 548 (voir « Pour Wilfrid »).
+    - fix:declaration a démarré à 03:32 UTC, encore en 5.5 : il finit sa tâche. verif:declaration tournera en Opus 5 (décision 9).
     - Selon la décision de 23:46 UTC, le script passe ensuite seul au tour de DÉCLARATION (commentaire exact et it.skip « connu-limité »), puis à une vérification de conformité. Ces commits seront refaits ; rien n'est poussé avant ;
   - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; reprise à 02:42 UTC (4e reprise), les points 2 et 5 sont faits et le 6 est en cours ;
   - option A : la relecture du tutoriel sur ed9777fb2 est FINIE (03:15 UTC). Elle REJETTE 59643206f pour sa ROBUSTESSE, pas pour son exactitude.
