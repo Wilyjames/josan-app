@@ -274,7 +274,7 @@ function anomalieFrage(n, kontext, welt) {
   const sicht = mass === MASS.ABWEICHUNGEN ? sichtbareAbweichungen(kontext, welt) : null;
   // Une série = une valeur par semaine chargée. Un point non lisible est
   // NOMMÉ non lu (le module le compte), jamais ramené à zéro.
-  const punkte = weeks.map((w, i) => {
+  const punkte = weeks.map((w) => {
     const von = isoDay(dayDate(w && w.monday, 0)), bis = isoDay(dayDate(w && w.monday, 6));
     const titel = `${von} – ${bis}`;
     if (mass === MASS.ABWEICHUNGEN) {

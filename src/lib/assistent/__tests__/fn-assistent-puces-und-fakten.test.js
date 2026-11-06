@@ -6,6 +6,9 @@
 //  Lecture seule : rien n'écrit (voir fn-assistent-die-vier-module-am-schirm).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AssistentFrage from "../../../modules/assistent/components/AssistentFrage.jsx";
@@ -113,21 +116,37 @@ describe("② les faits des procédures viennent du monde lu", () => {
   });
 });
 
-describe("③ le ctxFuer proposé pour l'écran « assistent » (App.jsx l.5973, NON appliqué ici)", () => {
-  //  Cette fonction est la copie, à la lettre, de l'expression proposée dans
-  //  le rapport : si elle donne une simulation LUE avec les seules données
-  //  que l'écran tient déjà (stammdaten, antraege, verf, qualis), la ligne
-  //  de remplacement tient. Elle ne remplace pas `assistCtx` du Wochenplan :
-  //  ni heures du mois ni ArbZG (`{}`), et l'écran le dit (Vorbehalt).
-  const data = { stammdaten: { mitarbeiter: MITARBEITER.map((m) => ({ ...m })) } };
-  const props = { verf: VERF, qualis: QUALIS };
-  const antraege = ANTRAEGE, vwAssistent = null;
-  const ctxFuer = (dd) => ({ stammdaten: data.stammdaten, sd: data.stammdaten, qualis: Array.isArray(props.qualis) ? props.qualis : null, monatsMinuten: {}, wochenMinuten: {}, arbzg: {}, verfuegbar: () => "", tuerKontext: planungsKontext({ stammdaten: data.stammdaten, maFunktionen: (vwAssistent && vwAssistent.maFunktionen) || null, antraege: Array.isArray(antraege) ? antraege : [], schulungen: (vwAssistent && vwAssistent.schulungen) || [], verfuegbarkeit: props.verf != null ? props.verf : {}, qualis: Array.isArray(props.qualis) ? props.qualis : null }) });
-  it("avec ce ctxFuer, « Was wäre wenn » est LU sur le grand écran", () => {
-    const e = frageStellen("Was wäre wenn Adel Muster ausfällt?", EINSATZLEITUNG, W({ ctxFuer, verfuegbarGelesen: false }));
-    expect(e.antwort.gemessen).toBe(true);
-    expect(e.antwort.ohne).toBe("Adel Muster");
-    const sans = frageStellen("Was wäre wenn Adel Muster ausfällt?", EINSATZLEITUNG, W({ ctxFuer: null }));
-    expect(sans.antwort.gemessen).toBe(false);
+describe("③ le ctxFuer de l'écran « assistent » : la VRAIE ligne d'App.jsx, extraite du source", () => {
+  //  On lit App.jsx, on prend les lignes 5973 et 6167 (les deux hôtes « assistent »
+  //  de Dispo), on en extrait l'expression `ctxFuer:…` et on l'évalue avec les
+  //  seules variables que la portée de Dispo tient (data, props, antraege,
+  //  vwAssistent, planungsKontext). Rien n'est recopié dans le banc.
+  const SRC = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
+  const ligne = (n) => SRC[n - 1];
+  const ausdruck = (n) => {
+    const m = /ctxFuer:(.*?),verfuegbarGelesen:false/.exec(ligne(n));
+    return m ? m[1] : null;
+  };
+  const baue = (n) => {
+    const data = { stammdaten: { mitarbeiter: MITARBEITER.map((m) => ({ ...m })) } };
+    const props = { verf: VERF, qualis: QUALIS };
+    const f = ausdruck(n);
+    if (!f) return null;
+    return new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", `return (${f});`)(data, props, ANTRAEGE, null, planungsKontext);
+  };
+  for (const n of [5973, 6167]) {
+    it(`ligne ${n} : ctxFuer n'est plus null et « Was wäre wenn » est LU`, () => {
+      expect(ligne(n)).toContain("welt={()=>({data,ctxFuer:");
+      expect(ligne(n)).not.toContain("ctxFuer:null");
+      const ctxFuer = baue(n);
+      expect(typeof ctxFuer).toBe("function");
+      const e = frageStellen("Was wäre wenn Adel Muster ausfällt?", EINSATZLEITUNG, W({ ctxFuer, verfuegbarGelesen: false }));
+      expect(e.antwort.gemessen).toBe(true);
+      expect(e.antwort.ohne).toBe("Adel Muster");
+    });
+  }
+  it("le témoin : avec ctxFuer:null la simulation reste non lue", () => {
+    const e = frageStellen("Was wäre wenn Adel Muster ausfällt?", EINSATZLEITUNG, W({ ctxFuer: null }));
+    expect(e.antwort.gemessen).toBe(false);
   });
 });
