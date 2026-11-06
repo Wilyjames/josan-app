@@ -13,7 +13,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import DispoTeamPanel from "../components/DispoTeamPanel.jsx";
-import { dispoGruppeRepository, mitgliederAus, gruppeHaken, gruppeInfo, gruppeUngelesen, gruppeSchreibt, gruppeInhalt, GRUPPE_ID } from "../gruppe.js";
+import { dispoGruppeRepository, stabileId, mitgliederAus, gruppeHaken, gruppeInfo, gruppeUngelesen, gruppeSchreibt, gruppeInhalt, GRUPPE_ID } from "../gruppe.js";
 import { gruppeSetzen, gruppeLeeren } from "../gruppeSpeicher.js";
 
 const mal = (el) => renderToStaticMarkup(<QueryClientProvider client={queryClient}>{el}</QueryClientProvider>);
@@ -135,5 +135,18 @@ describe("Gruppe « Dispo » · Arten : Empfehlung und Verweis, sonst nichts", (
     expect(html).not.toContain('data-art="aufgabe"');
     expect(html).not.toContain('data-art="frage"');
     expect(html).toContain('data-art="empfehlung"');
+  });
+  it("m4 : même brouillon → même id au nouvel essai (réponse perdue) ; brouillon changé ou succès → id neuf ; le serveur ne double pas", async () => {
+    let n = 0; const neu = () => "id-" + (++n);
+    const merker = { id: null, schluessel: null };
+    const e = { text: "Tor 3", art: "nachricht" };
+    expect(stabileId(merker, e, neu)).toBe("id-1");
+    expect(stabileId(merker, { ...e }, neu)).toBe("id-1");          // nouvel essai, même contenu
+    expect(stabileId(merker, { ...e, text: "Tor 4" }, neu)).toBe("id-2");
+    merker.id = null;                                                  // succès
+    expect(stabileId(merker, { ...e, text: "Tor 4" }, neu)).toBe("id-3");
+    await dispoGruppeRepository.senden(TOM, "id-9", { text: "einmal" });
+    await dispoGruppeRepository.senden(TOM, "id-9", { text: "einmal" });
+    expect((await dispoGruppeRepository.lesen(EVA, P)).nachrichten.filter((m) => m.id === "id-9")).toHaveLength(1);
   });
 });

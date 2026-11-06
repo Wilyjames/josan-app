@@ -106,6 +106,16 @@ export function gruppeSchreibt(signale, mitglieder, ich, jetzt = Date.now(), aus
   }).map((x) => x.name);
 }
 
+/** 06.11 (relecture finale m4) : l'id d'un envoi reste LA MÊME tant que le brouillon ne change
+ *  pas — un nouvel essai après une réponse perdue ne double pas le message (le serveur :
+ *  on conflict do nothing). `merker` = { id, schluessel } (un useRef) ; `inhalt` = ce qui part ;
+ *  après un succès : `merker.id = null`. */
+export function stabileId(merker, inhalt, neu) {
+  const k = JSON.stringify(inhalt == null ? null : inhalt);
+  if (!merker.id || merker.schluessel !== k) { merker.id = neu(); merker.schluessel = k; }
+  return merker.id;
+}
+
 /** Der Inhalt, wie er zum Server geht : nie Absender-Felder (der Server nimmt auth.uid()). */
 export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null, titel = "", verweis = null } = {}) {
   let t = clean(text).slice(0, 4000);

@@ -13,7 +13,7 @@ import { EmojiWahl } from "./Moderne.jsx";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
 import { audioNachricht } from "../audio/vertrag.js";
-import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, GRUPPE_ID, GRUPPE_NAME, GRUPPE_ARTEN } from "../gruppe.js";
+import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, stabileId, GRUPPE_ID, GRUPPE_NAME, GRUPPE_ARTEN } from "../gruppe.js";
 import { gruppeLaden, gruppeAnkuendigen, gruppeSetzen } from "../gruppeSpeicher.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useMinute } from "../hooks.js";
@@ -40,6 +40,8 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
   const [audioPhase, setAudioPhase] = useState("bereit");
   const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(audioPhase);   // Phasen von AudioAufnahme (BRANCHEMENT.md:25)
   const endeRef = useRef(null);
+  const sendeId = useRef({ id: null, schluessel: null });   // m4 : même brouillon, même id au nouvel essai
+  const audioIds = useRef(new WeakMap());                    // m4 : même enregistrement, même id
   const fadenRef = useRef(null);
   const taRef = useRef(null);
   const signale = useSchreibt();
@@ -66,7 +68,9 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
     if (art === "verweis" && !verweis) { toast && toast(tt("Verweis wählen"), "warn"); return; }
     setBusy(true);
     try {
-      await dispoGruppeRepository.senden(meinIch, neueId(), { text: t, art, titel: art === "empfehlung" ? titel : "", verweis: art === "verweis" ? verweis : null, zitat });
+      const eingabe = { text: t, art, titel: art === "empfehlung" ? titel : "", verweis: art === "verweis" ? verweis : null, zitat };
+      await dispoGruppeRepository.senden(meinIch, stabileId(sendeId.current, eingabe, neueId), eingabe);
+      sendeId.current.id = null;
       setText(""); setZitat(null); setEmojiOffen(false); setTitel(""); setVerweis(null); setArt("nachricht");
       await nachSenden();
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gesendet"), "err"); }
@@ -75,7 +79,8 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
   const audioSenden = async (aufnahme) => {
     const meta = await audioSpeichern(aufnahme.blob, aufnahme);
     const a = audioNachricht(meta);
-    await dispoGruppeRepository.senden(meinIch, neueId(), { text: a.text, art: a.art, audio: a.audio, zitat });
+    if (!audioIds.current.has(aufnahme)) audioIds.current.set(aufnahme, neueId());
+    await dispoGruppeRepository.senden(meinIch, audioIds.current.get(aufnahme), { text: a.text, art: a.art, audio: a.audio, zitat });
     setZitat(null);
     await nachSenden();
   };
