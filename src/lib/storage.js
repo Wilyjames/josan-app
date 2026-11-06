@@ -2959,15 +2959,15 @@ async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){co
 //  une décision explicite : `ausstandBestaetigen` (envoyer) ou
 //  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
 // ============================================================
-import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT } from "./umzug/d6Ziele.js";
-const H2_POSITIONELL=new Set([...H2_D6_WERT]);
+import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js";
+const H2_POSITIONELL=new Set([...H2_D6_WERT,...H2_D6_POS]);   // 2183 : index du Kasten dans la CLÉ (ist, anwesen, psaq, hinweise, elkontrolle)
 const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
 const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
 function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
 /** La cause qui interdit la fusion automatique, ou null. */
 function h2ParkGrund(key,{da,basis,meins,server,konflikte}){
   if(!da||gleichwertig(meins,server))return null;                     // rien à écraser / déjà là
-  if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 : index du Kasten dans la valeur
+  if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici
   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
   return null;
 }
