@@ -214,3 +214,32 @@ export const todoRepository = {
    *  écran qui veut dire « relancé le … » sans le deviner. */
   async erinnerungsBuch() { return { ...(await sGet(ERINNERUNG_KEY, null) || {}) }; },
 };
+
+// ------------------------------------------------------------
+//  FN-RAPPELS — LA PORTE DES RAPPELS, SERIALISEE (posé EN BAS du fichier pour
+//  ne pas décaler les lignes que les Kontrollen citent).
+//
+//  Deux appels simultanés lisaient le même registre vide et sonnaient deux
+//  fois (neu = 2 et neu = 2). Les appels sont mis en file, un à la fois dans
+//  ce processus : le second relit le registre écrit par le premier et rend
+//  neu = 0. (Deux onglets/appareils distincts ne partagent pas ce verrou ;
+//  `meldungUnveraendert` de la cloche reste leur filet.)
+// ------------------------------------------------------------
+let ERINNERUNG_SCHLOSS = Promise.resolve();
+const erinnerungenSendenRoh = todoRepository.aufgabeErinnerungenSenden;
+todoRepository.aufgabeErinnerungenSenden = function (arg) {
+  const lauf = ERINNERUNG_SCHLOSS.then(() => erinnerungenSendenRoh.call(todoRepository, arg));
+  ERINNERUNG_SCHLOSS = lauf.then(() => {}, () => {});
+  return lauf;
+};
+
+/** Combien de rappels partiraient VRAIMENT maintenant (registre du jour et
+ *  retraits du jour déduits) ? Lecture seule : n'écrit rien, ne sonne rien. */
+todoRepository.aufgabeErinnerungenVorschau = async function ({ now = new Date() } = {}) {
+  const S = { ...LEER, ...(await sGet(KOORD_KEY, null) || {}) };
+  const faellig = aufgabenErinnerungen(S.todos || [], now);
+  const buch = { ...(await sGet(ERINNERUNG_KEY, null) || {}) };
+  const zurueck = { ...(await sGet(ERINNERUNG_ZURUECK_KEY, null) || {}) };
+  const neu = faellig.filter((n) => buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag);
+  return { faellig: faellig.length, neu: neu.length };
+};

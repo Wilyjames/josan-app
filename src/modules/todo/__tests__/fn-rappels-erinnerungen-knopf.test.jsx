@@ -33,7 +33,7 @@ describe("fn-rappels — Erreichbarkeit", () => {
 });
 
 describe("fn-rappels — Verhalten", async () => {
-  const mod = await import("../components/ErinnerungenSenden.jsx");
+  const mod = { ...(await import("../components/ErinnerungenSenden.jsx")), ...(await import("../components/erinnerungenAusloesen.js")) };
   const Knopf = mod.default;
   const html = (p) => renderToStaticMarkup(<Knopf todos={TODOS} drole="teamleiter" now={HEUTE} {...p} />);
 
@@ -49,9 +49,27 @@ describe("fn-rappels — Verhalten", async () => {
     expect(html({ todos: [todo("z", "2027-01-01")] })).not.toContain("todo.erinnerungen-senden");
   });
   it("Bestätigungsphase fragt nach und bietet Abbrechen", () => {
-    const h = html({ phase: "bestaetigen" });
+    const h = html({ phase: "bestaetigen", vorschau: { faellig: 2, neu: 2 } });
     expect(h).toContain("todo.erinnerungen-bestaetigen");
     expect(h).toContain("todo.erinnerungen-abbrechen");
+  });
+  it("kein Versprechen vor dem Klick: der Ruhezustand sagt nur « fällige Aufgaben »", () => {
+    expect(html({})).not.toMatch(/würden/);
+  });
+  it("Vorschau 0 neue (Register des Tages): « Heute bereits gesendet », kein Senden-Knopf", () => {
+    const h = html({ phase: "bestaetigen", vorschau: { faellig: 2, neu: 0 } });
+    expect(h).toContain("Heute bereits gesendet");
+    expect(h).not.toContain("todo.erinnerungen-bestaetigen");
+  });
+  it("Vorschau n neue: die Bestätigung nennt n (nicht faellig)", () => {
+    const h = html({ phase: "bestaetigen", vorschau: { faellig: 5, neu: 1 } });
+    expect(h).toMatch(/>1<?[^0-9]*Erinnerungen an die/);
+  });
+  it("Vorschau liest über das Repository, ohne zu senden", async () => {
+    const repo = { aufgabeErinnerungenVorschau: vi.fn(async () => ({ faellig: 2, neu: 1 })), aufgabeErinnerungenSenden: vi.fn() };
+    const r = await mod.erinnerungenVorschau({ repo });
+    expect(r).toMatchObject({ ok: true, neu: 1 });
+    expect(repo.aufgabeErinnerungenSenden).not.toHaveBeenCalled();
   });
   it("Senden ruft die Funktion mit Akteur/Rechten und meldet n gesendet", async () => {
     const repo = { aufgabeErinnerungenSenden: vi.fn(async () => ({ faellig: 2, neu: 2, ids: [] })) };
