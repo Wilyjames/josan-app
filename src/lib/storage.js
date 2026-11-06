@@ -841,8 +841,8 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
       // 03.09.2026, agents — la valeur REFUSEE sort de `MEM` (voir `memZurueck`).
       // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
       // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
-      if((ausSpiegel||(e&&e.leseGefallen))&&istKollision(e)){memZurueck(key,memGab,memVorher);ausstandGrundSetzen(key,"kollision");versionen.delete(key);nachKollision.add(key);throw e;}if(ausSpiegel)versionen.delete(key);if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);h2bisHaltZurueck(key,h2bisVor);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision · H2 · storage.js:492 (06.11.2026) : le CAS posé sur la version du MIROIR (lecture tombée) refusé → la saisie RESTE en file, retenue « kollision » (personne ne l'a relue : jamais retirée) ; tombé autrement → la version redevient inconnue (le dépôt porte celle du miroir)
-      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);h2bisHaltZurueck(key,h2bisVor);versionen.delete(key);nachKollision.add(key);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}   // EXT-19 (3.5.2) : la Schrumpf-Wache a refusé — NEU LADEN, jamais réécrire (ni file, ni miroir : la liste tenue était partielle)
+      if((ausSpiegel||(e&&e.leseGefallen))&&istKollision(e)){memZurueck(key,memGab,memVorher);ausstandGrundSetzen(key,"kollision");versionen.delete(key);nachKollision.add(key);throw e;}if(ausSpiegel)versionen.delete(key);if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json,"kollision_raus");h2bisHaltZurueck(key,h2bisVor);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision · H2 · storage.js:492 (06.11.2026) : le CAS posé sur la version du MIROIR (lecture tombée) refusé → la saisie RESTE en file, retenue « kollision » (personne ne l'a relue : jamais retirée) ; tombé autrement → la version redevient inconnue (le dépôt porte celle du miroir)
+      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json,"schrumpf_raus");h2bisHaltZurueck(key,h2bisVor);versionen.delete(key);nachKollision.add(key);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}   // EXT-19 (3.5.2) : la Schrumpf-Wache a refusé — NEU LADEN, jamais réécrire (ni file, ni miroir : la liste tenue était partielle)
       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
       // sous un tunnel, et faux sur un 401 — le réseau est là, il n'y a plus
@@ -885,7 +885,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
       // fait enregistrer pendant la coupure (banc speicher-warteschlange ③).
       // C'est la version d'AVANT la coupure qui compte, pas celle qu'une
       // lecture d'apres aurait rafraichie : elle voyage donc avec l'entree.
-      if(teil&&teil.ohneGeste&&!tot&&(verweigert||!teil.dok)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);meldeSchreiben(key);throw e;}   /* R3.5.4 (EXT-25, Koordinator 17:43Z, Zusatz B) : une écriture SANS GESTE (dépôt d'ouverture) refusée sort de la file (le dépôt préventif « netz » compris) et la mémoire revient — ni timer ni démarrage ne la rejouent ; l'ouverture suivante recalcule  — 29.10.2026 (Koordinator #36 6498012217, H1 PRÜFER-6) : AUSSI au réseau coupé (rien n'est arrivé : l'appelant le sait, pas de Verlauf menteur) ; sauf une naissance de DOCUMENT (planFolger, einmalJeTab) qui garde sa file, et une session morte qui garde la sienne */ const warSchonNetz=ausstandHat(key);ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchonNetz);
+      if(teil&&teil.ohneGeste&&!tot&&(verweigert||!teil.dok)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json,"ohne_geste_raus");meldeSchreiben(key);throw e;}   /* R3.5.4 (EXT-25, Koordinator 17:43Z, Zusatz B) : une écriture SANS GESTE (dépôt d'ouverture) refusée sort de la file (le dépôt préventif « netz » compris) et la mémoire revient — ni timer ni démarrage ne la rejouent ; l'ouverture suivante recalcule  — 29.10.2026 (Koordinator #36 6498012217, H1 PRÜFER-6) : AUSSI au réseau coupé (rien n'est arrivé : l'appelant le sait, pas de Verlauf menteur) ; sauf une naissance de DOCUMENT (planFolger, einmalJeTab) qui garde sa file, et une session morte qui garde la sienne */ const warSchonNetz=ausstandHat(key);ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchonNetz);
       // S50 (05.09) — À DÉFAUT DE LA VERSION LUE À L'INSTANT, CELLE QUI DATE
       // LE MIROIR SUR LEQUEL LA SAISIE A ÉTÉ COMPOSÉE. Sans elle, un
       // démarrage à froid sans réseau produisait une entrée de file SANS
@@ -1035,7 +1035,7 @@ function kontoAngleichen(){
   if(fremdGeaendert&&!fremdSchreiben(fremd))return id;
   if(fremdGeaendert)for(const k of Object.keys(aktiv)){
     const kt=aktiv[k]&&aktiv[k].konto;
-    if(kt&&kt!==id){delete aktiv[k];aktivGeaendert=true;}
+    if(kt&&kt!==id){fileJournal("fremd_geparkt",k,aktiv[k]);delete aktiv[k];aktivGeaendert=true;}
   }
   if(aktivGeaendert)ausstandSchreiben(aktiv);
   letztesKonto=id;
@@ -1112,7 +1112,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){ 
   const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))console.warn("[storage] Papierkorb voll — die zurückgehaltene Eingabe wird von der neuen ersetzt:",key);/* H2 · fusion tour 5 : Papierkorb plein → la NOUVELLE saisie entre quand même (comme ca85), jamais perdue en silence */o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&vor.entschieden&&vor.json===json)o[key].entschieden=true;/* tour 7 : la décision survit au redépôt de la MÊME saisie */if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
-  return ausstandSchreiben(o);
+  {const ok=ausstandSchreiben(o);h2bisMerkJournal(key,vor,o[key]);return ok;}   // H2-bis · 3 : mise en file / remplacement au journal
 }function ausstandEntfernenMerken(key,ent){const o={...ausstandLesen()};if(!o[key])return;const alt=o[key].entfernen;o[key]={...o[key],entfernen:{ids:[...new Set([...(alt?alt.ids:[]),...ent.ids])],grund:ent.grund!=null?ent.grund:alt?alt.grund:null}};ausstandSchreiben(o);}   // 3.5.4 (Listen-Wache) : la file garde les entrées annoncées — le rejeu repart par la geste, jamais par une écriture entière qui perd
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
 // rejeu l'oppose au serveur au lieu d'ecraser sans condition. Geste separe de
@@ -1261,7 +1261,7 @@ export async function ausstandVerwerfen(key,grund,akteur){
   // ④ le dépôt d'abord : quota plein → l'entrée reste où elle est.
   if(!korbAnhaengen(key,{...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:akteur||null}))   // M1 : en liste, jamais par-dessus une entrée précédente
     return{ok:false,fehler:"Kein Platz im Papierkorb — der Eintrag bleibt in der Warteschlange"};
-  const n={...o};delete n[key];
+  const n={...o};delete n[key];fileJournal("verworfen",key,e,motiv);
   ausstandSchreiben(n);
   return{ok:true,key};
 }
@@ -1328,11 +1328,11 @@ export async function ausstandWiederherstellen(key,akteur){
  *  conditionnel : l'entree ne part que si elle porte encore la meme valeur.
  *  Sans argument, le comportement d'avant (pour les appelants qui retirent une
  *  entree quelle qu'elle soit). */
-const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);return()=>REJEU_HOERER.delete(f);}function rejeuMelden(key,json){for(const f of[...REJEU_HOERER]){try{Promise.resolve(f(key,json)).catch((e)=>console.warn("[storage] rejeu",key,e));}catch(e){console.warn("[storage] rejeu",key,e);}}}function ausstandErledigt(key,gesendetJson=undefined){   // R3.4 (27.10.2026) : aufRejeu, à gauche sur cette ligne (storage.js est cité par numéro de ligne)
+const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);return()=>REJEU_HOERER.delete(f);}function rejeuMelden(key,json){for(const f of[...REJEU_HOERER]){try{Promise.resolve(f(key,json)).catch((e)=>console.warn("[storage] rejeu",key,e));}catch(e){console.warn("[storage] rejeu",key,e);}}}function ausstandErledigt(key,gesendetJson=undefined,art="gesendet"){   // R3.4 (27.10.2026) : aufRejeu, à gauche sur cette ligne (storage.js est cité par numéro de ligne)
   const o=ausstandLesen();
   if(!o[key])return;
   if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
-  const n={...o};delete n[key];basisVergessen(key);
+  const n={...o};delete n[key];basisVergessen(key);fileJournal(art,key,o[key]);   // H2-bis · 3 : la sortie au journal
   ausstandSchreiben(n);
 }
 
@@ -1438,14 +1438,14 @@ export async function ausstandSenden(){
  *  rejeu partiel en echec — ce qui est parti est parti. */
 async function ausstandAbbruchSpur(abbruch,ergebnis){
   spurOhneWarteschlange+=1;
-  try{
+  try{fileJournalAbbruch(abbruch);   // H2-bis · 3 : le journal local d'abord (un Verlauf injoignable ne le retient pas)
     const{logEreignis}=await import("./verlauf.js");
     await logEreignis({domaene:"system",aktion:"ausstand_nachsenden_abgebrochen",
       akteur:null,ref:abbruch.key||null,grund:abbruch.grund,
       vorher:"nachsenden",nachher:"abgebrochen",
       details:{key:abbruch.key||null,grund:abbruch.grund,
         gesendet:ergebnis.gesendet,offen:ergebnis.offen,
-        zurueckgehalten:ergebnis.zurueckgehalten,fremd:ergebnis.fremd}});
+        zurueckgehalten:ergebnis.zurueckgehalten,fremd:ergebnis.fremd,retenues:fileRetenues()}});   // H2-bis · 3 : TOUTES les clés retenues, sans valeur
   }catch(e){
     console.warn("[storage] Abbruch des Nachsendens konnte nicht protokolliert werden:",
       String(e&&e.message||e));
@@ -2317,7 +2317,7 @@ async function verweigertBeiseitelegen(key,eintrag){
   const neu={...eintrag,verworfenAm:Date.now(),
     verworfenGrund:BEISEITE_GRUND,verworfenVon:null,gesehen:false};   /* K3-FIX-BEISEITE 29.10 : `gesehen:false` — chaque mise de côté se dit (OfflineLeiste), même la deuxième après « Wiederherstellen » */
   if(!korbAnhaengen(key,neu))return"offen";   // K1-BAU-MAT3 (M1) : la 2e et la 3e mise de côté s'ajoutent, la 1re reste
-  const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n);basisVergessen(key);
+  const n={...ausstandLesen()};fileJournal("beiseitegelegt",key,n[key]);delete n[key];ausstandSchreiben(n);basisVergessen(key);
   spurOhneWarten({aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}});meldeSchreiben(key);   // K3-FIX-BEISEITE : le bus réveille la Leiste et le pied du tiroir — la mise de côté n'est plus muette
   return"beiseitegelegt";
 }
@@ -2819,8 +2819,8 @@ async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,t
   let r;
   try{ZEILE_GESTE.jetzt=(wart&&zeileKontoPasst(wart)&&wart.zeileGeste)||zeileGesteNeu();ZEILE_GESTE.basisV=wart&&zeileKontoPasst(wart)&&typeof wart.zeileBasis==="string"&&wart.zeileBasisV!=null?wart.zeileBasisV:zeileTextVersion(key,basisJson);const lauf=ohne?t.ohneBasis(key,val,teil,ent):t.schreiben(key,val,basis,ent,wart&&Array.isArray(wart.zeilePruefen)?wart.zeilePruefen:zp);ZEILE_GESTE.jetzt=null;ZEILE_GESTE.basisV=null;r=await lauf;}
   catch(e){
-    if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);zeileBasisVerwerfen(key);throw e;}   // comme une VRAIE collision d'aujourd'hui : rien n'est écrit, le geste le sait
-    if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}
+    if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json,"kollision_raus");zeileBasisVerwerfen(key);throw e;}   // comme une VRAIE collision d'aujourd'hui : rien n'est écrit, le geste le sait
+    if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json,"schrumpf_raus");e.schrumpf=true;schrumpfRefusMelden(key);throw e;}
     if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");throw e;}
     ausstandGrundSetzen(key,"verweigert");throw e;   // refus du serveur (droit, forme) : l'attente reste, nommée
   }
@@ -3086,3 +3086,39 @@ function h2bisHaltZurueck(key,vor){
   ausstandSchreiben({...o,[key]:vor.e});
   if(typeof vor.b==="string")basisSchreiben({...basisLesen(),[key]:vor.b});
 }
+// ============================================================
+//  H2-bis · 3 (06.11.2026) — LE JOURNAL DES SORTIES DE FILE.
+//  Avant : une seule ligne `system.ausstand_nachsenden_abgebrochen` par tour,
+//  qui ne nommait que la PREMIÈRE clé. Désormais :
+//   · la ligne d'abandon porte `retenues` : TOUTES les entrées retenues de la
+//     file à la fin du tour (clé, ts, compte HACHÉ, motif, empreinte) ;
+//   · un journal local borné (`ausstand:journal`, FILE_JOURNAL_MAX lignes,
+//     les plus anciennes tombent) garde chaque mouvement : eingereiht,
+//     ersetzt, gesendet, verworfen, beiseitegelegt, fremd_geparkt,
+//     kollision_raus, schrumpf_raus, ohne_geste_raus, abgebrochen.
+//  JAMAIS une valeur : l'empreinte est un hachage du texte et sa longueur,
+//  le compte est haché. Un journal plein ou refusé (quota) ne bloque rien.
+//  Banc : src/__tests__/h2bis/h2bis-3-file-journal.test.js
+// ============================================================
+const FILE_JOURNAL_KEY="ausstand:journal";const FILE_JOURNAL_MAX=500;
+function h2bisHash(t){let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0;b=(b^(b>>>15))>>>0;}return a.toString(16).padStart(8,"0")+b.toString(16).padStart(8,"0");}
+function fileKontoHash(k){return k?"k-"+h2bisHash("josan-konto:"+k):null;}
+function fileEmpreinte(json){return typeof json==="string"?"f-"+h2bisHash(json)+"-"+json.length:null;}
+function fileJournalRoh(){try{const v=localStorage.getItem(FILE_JOURNAL_KEY);const l=v?JSON.parse(v):[];return Array.isArray(l)?l:[];}catch{return[];}}
+function fileJournal(ev,key,e,motiv){
+  try{
+    const z={ev,am:Date.now(),key:key==null?null:String(key),ts:(e&&Number.isFinite(e.ts))?e.ts:null,
+      konto:fileKontoHash((e&&e.konto)||null),motiv:motiv!=null?String(motiv).slice(0,200):(e&&e.grund)||null,fp:fileEmpreinte(e&&e.json)};
+    const l=fileJournalRoh();l.push(z);
+    localStorage.setItem(FILE_JOURNAL_KEY,JSON.stringify(l.length>FILE_JOURNAL_MAX?l.slice(-FILE_JOURNAL_MAX):l));
+  }catch{/* quota : le journal ne retient jamais la file */}
+}
+function h2bisMerkJournal(key,vor,neu){
+  if(!neu)return;
+  if(!vor){fileJournal("eingereiht",key,neu);return;}
+  if(vor.json!==neu.json){fileJournal("ersetzt",key,vor,"ersetzt durch "+fileEmpreinte(neu.json));fileJournal("eingereiht",key,neu);}
+}
+function fileRetenues(){try{const o=ausstandLesen();return Object.keys(o).filter((k)=>o[k]&&HALTEGRUENDE.has(o[k].grund)).slice(0,200).map((k)=>({key:k,ts:Number.isFinite(o[k].ts)?o[k].ts:null,konto:fileKontoHash(o[k].konto||null),grund:o[k].grund,fp:fileEmpreinte(o[k].json)}));}catch{return[];}}
+function fileJournalAbbruch(abbruch){try{const o=ausstandLesen();for(const k of Object.keys(o))if(o[k]&&HALTEGRUENDE.has(o[k].grund))fileJournal("abgebrochen",k,o[k],abbruch&&abbruch.grund);}catch{/* témoin */}}
+/** Le journal des mouvements de la file (sans valeur), le plus récent en dernier. */
+export function ausstandJournal(){return fileJournalRoh().map((z)=>({...z}));}
