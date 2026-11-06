@@ -47,25 +47,26 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("R3.4 · Werkzeug-Schreibungen: KV = Tabellen", () => {
-  it("④ ohne Profil mit Planrecht: nichts, und es wird gesagt", async () => {
-    const r = await planTabellenSchreiben(sql, null, TAG, woche(["A"]));
-    expect(r).toEqual({ ok: false, code: "kein_akteur_mit_planrecht" });
+  it("④ ohne GENANNTES Profil: nichts, und es wird gesagt (06.11 : kein « erster Master » mehr) ; ein Profil ohne Planrecht: nichts", async () => {
+    expect(await planTabellenSchreiben(sql, null, TAG, woche(["A"]))).toEqual({ ok: false, code: "akteur_fehlt" });
+    expect(await planTabellenSchreiben(sql, null, TAG, woche(["A"]), "-")).toEqual({ ok: false, code: "akteur_fehlt" });
+    await expect(planTabellenSchreiben(sql, null, TAG, woche(["A"]), MASTER)).rejects.toThrow(/Keine Berechtigung/);
   });
 
   it("① neue Woche, ② ersetzte Woche, ③ geleerte Woche", async () => {
     await db.query("insert into auth.users (id, email) values ($1, 'm@r34.test')", [MASTER]);
     await db.query("insert into public.profiles (id, email, role, drole) values ($1, 'm@r34.test', 'disposition', 'master')", [MASTER]);
     const eins = woche(["( FSG ) Karlsruhe", "Mannheim Rbf"]);
-    expect((await planTabellenSchreiben(sql, null, TAG, eins)).ok).toBe(true);
+    expect((await planTabellenSchreiben(sql, null, TAG, eins, MASTER)).ok).toBe(true);
     expect(gleichwertig(ohneStand(await ausTabellen()), ohneStand(unpackWeek(eins)))).toBe(true);
     const zwei = woche(["Mannheim Rbf", "Bruchsal"]);
-    expect((await planTabellenSchreiben(sql, null, TAG, zwei)).ok).toBe(true);
+    expect((await planTabellenSchreiben(sql, null, TAG, zwei, MASTER)).ok).toBe(true);
     expect(gleichwertig(ohneStand(await ausTabellen()), ohneStand(unpackWeek(zwei)))).toBe(true);
     // die lesende Divergenz-Prüfung (scripts/r34/plan-divergenz.mjs) sieht nichts — und sieht Karlsruhe, wenn es nur im KV steht
     expect(wochenUrteil(zwei, packWeek(await ausTabellen()))).toBe(null);
     expect(wochenUrteil(eins, packWeek(await ausTabellen()))).toMatchObject({ grund: "inhalt", nurKv: ["( FSG ) Karlsruhe"], nurTab: ["Bruchsal"] });
     const leer = { tag: TAG, monday: unpackWeek(zwei).monday, blocks: [] };
-    expect((await planTabellenSchreiben(sql, null, TAG, leer)).ok).toBe(true);
+    expect((await planTabellenSchreiben(sql, null, TAG, leer, MASTER)).ok).toBe(true);
     const w = await ausTabellen();
     expect(w ? w.blocks.length : 0).toBe(0);
   });

@@ -136,19 +136,19 @@ describe("LAUF 4 · GS-0 · D2 ② les deux portes du verrou, jugées comme si e
     expect(clos.ok.minuten).toBe(360);               // l'écriture passe, et c'est son métier
   });
 
-  it("③ LE MOIS JUGÉ EST CELUI DU JOUR DE JEU : `monatDes` ne lit que `datum`", () => {
+  // 05.11.2026 — RÉPARÉ : le mois jugé est celui de l'ACTE. `monatDes` lit
+  // `datum`, puis le jour ISO sous `tag`, puis `monat`, puis la clé LN, et ne
+  // retombe sur le jour de jeu qu'à défaut. Les deux gestes de cette porte
+  // (Nachtrag : `tag`, Büro : `monat`) parlent donc de NOVEMBRE.
+  it("③ LE MOIS JUGÉ EST CELUI DE L'ACTE : `monatDes` lit datum, tag ISO, monat, clé LN", () => {
     const p = readFileSync(PRUEFER, "utf8");
-    expect(p).toContain('const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);');
-    // le champ que les deux gestes nomment vraiment — et que `monatDes` ignore
-    const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
-    expect(monatDes({ geste: { eingabe: { monat: "2026-11" } }, tag: "2026-12-03" })).toBe("2026-12");
-    expect(monatDes({ geste: { eingabe: { tag: "2026-11-26" } }, tag: "2026-12-04" })).toBe("2026-12");
-    expect(monatDes({ geste: { eingabe: { datum: "2026-11-26" } }, tag: "2026-12-04" })).toBe("2026-11");
+    expect(p).toContain("if (e.datum) return String(e.datum).slice(0, 7);");
+    expect(p).toContain('if (/^\\d{4}-\\d{2}-\\d{2}/.test(String(e.tag || ""))) return String(e.tag).slice(0, 7);');
+    expect(p).toContain('if (/^\\d{4}-\\d{2}$/.test(String(e.monat || ""))) return e.monat;');
+    expect(p).toContain("return ausKey || String(k.tag).slice(0, 7);");
     // et rien ne le nomme en amont : deux branches, et pas celle-là
     const k = readFileSync(KONTROLLEN, "utf8");
     expect(k.match(/kontrollParameter = \{/g).length).toBe(2);
-    expect(k).toContain('kontrollParameter = { RÜCKWEG:');
-    expect(k).toContain('kontrollParameter = { "LIVE RIGHT REMOVED": { bereich: Bw.bereich } };');
     expect(k.includes('kontrollParameter = { "CLOSED MONTH"')).toBe(false);
   });
 

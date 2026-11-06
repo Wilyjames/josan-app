@@ -192,7 +192,9 @@ describe("SPEICHER · apres une collision, le tunnel", () => {
     // condition de la garde est vraie pour toujours.
     expect(SPEICHER_SRC).toMatch(/versionen\.delete\(key\);\s*\/\/ version inconnue/);
     // Le seul levier qui pourrait la lever est exporte... et appele nulle part.
-    expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(key\)\{versionen\.delete\(key\);\}/);
+    // H2-bis (06.11.2026) : le levier efface AUSSI zuletztBekannt et leseOhneVersion (le repli H2 · 492
+    // ne doit pas reprendre une attente que le geste vient d'oublier) — il commence toujours par la version.
+    expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(key\)\{versionen\.delete\(key\);(?:zuletztBekannt\.delete\(key\);leseOhneVersion\.delete\(key\);)?\}/);
   });
 
   // DELTA (R47 #43 6547022090) — le COMPORTEMENT à AUS, pas seulement le texte :

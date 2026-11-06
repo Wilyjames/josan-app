@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
+import { historischGesperrt } from "./lib/historisch.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..");
@@ -515,6 +516,7 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  historischGesperrt("production-factory-reset");   // 06.11.2026 : fermé (décision du coordinateur) — rouvert le jour d'une remise à zéro décidée explicitement
   main().catch((error) => {
     console.error(`RESET FAILED: ${error.message}`);
     process.exitCode = 1;

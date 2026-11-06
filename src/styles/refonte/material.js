@@ -112,7 +112,7 @@ ${alle(".btn-mini", "min-height:28px;padding:0 9px;border-radius:8px;border:1px 
 /* — le segment (.seg) : les volets et les vues — */
 ${alle(".seg2", "display:inline-flex;flex-wrap:wrap;gap:0;padding:3px;border:1px solid var(--rfm-linie);border-radius:10px;background:var(--rfm-papier);box-shadow:none")}
 ${alle(".seg2>button", "min-height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--rfm-leise);font-size:13px;font-weight:600;box-shadow:none")}
-${alle(".seg2>button:hover", "color:var(--rfm-tinte)")}
+${alle(".seg2>button:hover", "color:var(--rfm-tinte)")}${alle(".seg2.wide", "width:auto;max-width:720px")}
 ${alle(".seg2>button.on", "background:var(--rfm-karte);color:var(--rfm-tinte);box-shadow:var(--rfm-seg-schatten)")}
 ${alle(".seg-badge", "border-radius:999px")}
 /* les filtres (Alle, Baustelle …) : la puce-bouton de la planche */

@@ -239,7 +239,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma/antr",
-     "anker": "ma/antr"
+     "anker": "ma-antr",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "deckt": [
@@ -569,7 +570,7 @@
    "text": "Projektmanager essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "U-ZE-06"
+     "ze-abschluss"
     ]
    }
   },
@@ -609,7 +610,7 @@
    "text": "Lohnbuchhaltung essaie nichtkonformitaetenRepository.bewerten depuis « Abweichungen & Maßnahmen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -1003,7 +1004,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "unbest"
+     "anker": "einsatzleiter-unbest-board-lecture"
     }
    ],
    "deckt": [
@@ -1055,7 +1056,7 @@
    "text": "LN-Management essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "einsatzleiter-durch-alle-bestaetigen"
+     "df.alle-bestaetigen"
     ]
    }
   },
@@ -1106,7 +1107,7 @@
     {
      "profil": "gf",
      "schirm": "unbest",
-     "anker": "unbest"
+     "anker": "einsatzleiter-unbest-board-lecture"
     }
    ],
    "deckt": [
@@ -1349,7 +1350,7 @@
    "text": "LN-Management essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "teamleiter-entscheidung-umsetzen"
+     "entscheidung.status-weiter"
     ]
    }
   },
@@ -1452,7 +1453,7 @@
    "text": "Fahrgemeinschaft essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   }

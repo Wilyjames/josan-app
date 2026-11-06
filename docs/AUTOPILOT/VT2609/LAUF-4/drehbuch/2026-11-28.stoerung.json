@@ -166,12 +166,12 @@
         "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-nicht-durchgefuehrt"
+            "klick": "df.nicht-durchgefuehrt"
           }
         ],
         "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Nicht durchgeführt » (Schicht non payée, motif obligatoire) »",
         "ankerVorschlag": [
-          "einsatzleiter-durch-nicht-durchgefuehrt"
+          "df.nicht-durchgefuehrt"
         ]
       }
     },
@@ -334,13 +334,13 @@
         {
           "profil": "gf",
           "schirm": "notation",
-          "anker": "hoch474-notation",
+          "anker": "notation",
           "wert": "Jonas Weber -5"
         },
         {
           "profil": "teamleiter",
           "schirm": "notation",
-          "anker": "hoch474-notation",
+          "anker": "notation",
           "wert": "Jonas Weber -5"
         }
       ],
@@ -686,7 +686,7 @@
         {
           "profil": "gf",
           "schirm": "notation",
-          "anker": "hoch474-notation",
+          "anker": "notation",
           "wert": "Jonas Weber, aucune pénalité du 28.11"
         }
       ],

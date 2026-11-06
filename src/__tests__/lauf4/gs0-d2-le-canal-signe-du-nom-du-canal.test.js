@@ -103,9 +103,12 @@ describe("LAUF 4 · GS-0 · D2 ③ le canal signe du nom du canal", () => {
     expect(j.akteur).toBe("Carla Ihde");
   });
 
-  it("③ LA MAIN N'A AUCUN CHEMIN JUSQU'À LA PORTE : ni adaptateur, ni champ de session", () => {
+  // 05.11.2026 — LE CHEMIN EST POSÉ : un adaptateur joue l'écran (ln/hooks.js:1360-1365),
+  // `vonName`/`vonRolle`/`vonId` viennent de la SESSION. La table générale, elle, reste sans.
+  it("③ LA MAIN A SON CHEMIN JUSQU'À LA PORTE : un adaptateur, pas un champ de session", () => {
     const a = readFileSync(AUFRUFER, "utf8");
-    expect(a.includes("kanalRepository.senden")).toBe(false);
+    expect(a).toContain('"kanalRepository.senden": async (eingabe, ctx) => {');
+    expect(a).toContain("vonName: a.name || e.vonName");
     // la table des champs de session, telle qu'elle est — et ce qui n'y est pas
     const i = a.indexOf("const SITZUNGSFELD = {");
     const tabelle = a.slice(i, a.indexOf("\n};", i));

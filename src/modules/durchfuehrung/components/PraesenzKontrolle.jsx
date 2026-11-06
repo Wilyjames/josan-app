@@ -701,7 +701,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         {zu && darf && <div className="fns">🔒 {tt("Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.")}</div>}
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">
-          {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+          {st !== "abgeschlossen" && <button data-anker="teamleiter-praesenz-kontrolle" className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
             onClick={() => entscheiden(g, "bestaetigt")}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
           {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
             onClick={() => entscheiden(g, "abgeschlossen")}>{tt("🔒 Kontrolle abschließen")}</button>}

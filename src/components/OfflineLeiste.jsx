@@ -11,11 +11,12 @@
 //  Il ne s'affiche QUE s'il y a quelque chose à dire. Un bandeau permanent
 //  finit par ne plus être lu.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
+import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
 import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
-import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { dateiSichernUndBehalten, kollegenVersionBehalten, gestenMeldung, DATEI_FEHLER } from "../lib/ausstandDatei.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus   // H2-bis tour 8 · MA-1 : ausstandDatei statique (un seul mode) — hors ligne, le module doit être là
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
@@ -43,6 +44,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // J-LOHN-BLOCK — les entrées RETENUES elles-mêmes, pour leur offrir la sortie
   // (voir `verwerfen` plus bas), et ce que le dernier geste a donné.
   const [halt, setHalt] = useState([]); const [meldung, setMeldung] = useState("");
+  // H2-bis tour 7 · B-1 : TOUS les hooks avant le premier retour anticipé (l'ancien `useRef` vivait après
+  // `if (online) return null;` et faisait planter l'app au passage hors ligne). Banc : h2bis-tour7.
+  const einzeln = useRef(null);   // la clé que « Prüfen & senden » de SA ligne décide (tour 5)
   // Le mot du geste ne survit pas au fait (même règle que S41) : il se retire
   // de lui-même, et le bandeau redevient muet s'il n'a plus rien à dire.
   useEffect(() => {
@@ -185,15 +189,18 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // quand quelque chose est réellement parti (`gesendet > 0`) — un tunnel
     // qui dure ou un rejeu déjà en route (`schonUnterwegs`) ne touchent pas
     // à ce qu'un geste précédent a établi.
+    const recul = rejeuRecul();   // LENTEUR 06.11 : 20 s, 40 s, puis 60 s au plus après un rejeu sans envoi (lib/rejeuRecul.js)
     const automatischSenden = async () => {
       if (typeof navigator !== "undefined" && navigator.onLine === false) return;
       const liste = ausstehendeSchreibungen();
-      if (!liste.some((x) => !x.wartetAufBestaetigung)) return;
+      if (!liste.some((x) => !x.wartetAufBestaetigung)) { recul.ergebnis({ offen: 0 }); return; }   // file vidée (geste, online) : le recul repart de zéro
+      if (!recul.darf()) return;
       try {
         const r = await ausstandSenden();
+        recul.ergebnis(r);
         zaehlen();
         if (sitzungTotBeimGeste(r) || (r && r.gesendet > 0)) setNichtGesendet(sitzungTotBeimGeste(r));
-      } catch { /* toujours coupé — le bandeau reste */ }
+      } catch (e) { recul.ergebnis(e); /* toujours coupé — le bandeau reste */ }
     };
     const autoTimer = setInterval(automatischSenden, 10000);
     return () => {
@@ -305,10 +312,12 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  lecture pour le rejeu automatique et pour le geste de la personne.)
   // n°404-suite : la reconfirmation est un GESTE — la personne relit, puis
   // dit oui ; alors seulement ce qu'une session morte a refusé repart.
+  // H2-bis tour 5 (décision du coordinateur) : plus de geste GROUPÉ sur les entrées garées. Chaque ligne
+  // décide la sienne (`einzeln`, déclaré avec les autres hooks) ; une entrée `spur_zu_gross` n'a pas d'envoi.
   const bestaetigen = async () => {
     setBusy(true);
     try {
-      for (const x of ausstehendeSchreibungen()) if (x.wartetAufBestaetigung) ausstandBestaetigen(x.key);
+      for (const x of ausstehendeSchreibungen()) if (x.wartetAufBestaetigung && x.key === einzeln.current && haltGesten(x).senden) ausstandBestaetigen(x.key);
       const r = await ausstandSenden();
       setOffen(r.offen);
       const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w); teilZaehlen();
@@ -357,8 +366,21 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     } finally { setBusy(false); }
   };
 
+  // H2-bis tour 7 : les deux gestes d'une entrée spur_zu_gross, par le module du tiroir. Tour 8 · MA-1 : import STATIQUE
+  // (le bandeau ne montre ces gestes que hors ligne : un chunk chargé au clic y était inatteignable).
+  // Le Papierkorb n'est atteint QUE si le fichier est parti ; un échec se dit à l'écran, pour CHAQUE geste.
+  const zuGrossGeste = async (key, art) => {
+    setBusy(true);
+    try {
+      const r = art === "datei" ? await dateiSichernUndBehalten(key, { frage, wer }) : await kollegenVersionBehalten(key, { frage, wer });
+      setOffen(ausstehendeSchreibungen().length);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w); teilZaehlen();
+      const t = gestenMeldung(r); if (t) setMeldung(t);
+    } finally { setBusy(false); }
+  };
+
   return (
-    <div className="off-leiste no-print" role="status" aria-live="polite"
+    <div data-anker="mitarbeiter-hors-ligne" className="off-leiste no-print" role="status" aria-live="polite"
       style={{ background: online ? C.amber : C.slate }}>
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>
@@ -398,15 +420,26 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
             ? tt("Eintrag ist auf einem anderen Konto geparkt")
             : tt("Einträge sind auf einem anderen Konto geparkt")} — {tt("sie gehen erst mit dessen nächster Anmeldung raus.")}
         </span>))}
-      {online && wartend > 0 &&
-        <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={bestaetigen}>
-          {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
-      {halt.map((x) => { const z = haltZeile(x); return (
+      {halt.map((x) => { const z = haltZeile(x); const g = haltGesten(x); return (
         <span key={x.key} className="off-halt">
           <span title={z.roh}>{z.was}</span>{" "}
+          {g.zuGross && <span>{tt("zu groß, um die Kollegen-Version zu sichern")}</span>}{" "}
+          {online && wartend > 0 && g.senden &&
+            <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+              onClick={() => { einzeln.current = x.key; bestaetigen().finally(() => { einzeln.current = null; }); }}>
+              {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
+          {g.datei &&
+            <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+              onClick={() => { setMeldung(""); zuGrossGeste(x.key, "datei").catch(() => setMeldung(tt(DATEI_FEHLER))); }}>
+              {tt("Meine Version als Datei sichern")}</button>}
+          {g.zuGross &&
+            <button className="off-btn off-verwerfen" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+              onClick={() => { setMeldung(""); zuGrossGeste(x.key, "kollege").catch(() => setMeldung(tt("Nichts wurde verworfen"))); }}>
+              {tt("Version des Kollegen behalten")}</button>}
+          {!g.zuGross &&
           <button className="off-btn off-verwerfen" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Diese Eingabe verwerfen")}
             onClick={() => { setMeldung(""); verwerfen(x.key).catch((e) => console.warn("[warteschlange] verwerfen", e)); }}>
-            ✕ {tt("Verwerfen")}</button>
+            ✕ {tt("Verwerfen")}</button>}
         </span>); })}
       {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>

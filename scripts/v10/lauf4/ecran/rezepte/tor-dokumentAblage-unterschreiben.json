@@ -1,0 +1,14 @@
+{
+  "familie": "tor-dokumentAblage-unterschreiben",
+  "schirm": "ma/heute",
+  "braucht": ["id", "zone"],
+  "toren": ["dokumentAblage.unterschreiben"],
+  "schritte": [
+    { "klick": "[data-anker=\"sakra-mappe-dokument-oeffnen\"][data-dokument=\"${eingabe.id}\"]", "nav": true },
+    { "warte": "[data-anker=\"ma-dokument\"][data-dokument=\"${eingabe.id}\"]" },
+    { "klick": "[data-anker=\"dokument.unterschrift-zone\"][data-zone=\"${eingabe.zone}\"] [data-anker=\"dokument.unterschrift-oeffnen\"]", "nav": true },
+    { "zeichne": "[data-anker=\"dokument.unterschrift-zone\"][data-zone=\"${eingabe.zone}\"] [data-anker=\"vorlage-unterschrift\"] canvas.signatur-pad" },
+    { "klick": "[data-anker=\"dokument.unterschrift-zone\"][data-zone=\"${eingabe.zone}\"] [data-anker=\"dokument.unterschrift-speichern\"]" }
+  ],
+  "anmerkung": "Lu au commit déployé 1b043f71b. Porte : src/components/MaDokument.jsx:387 (dokumentAblage.unterschreiben(dokId, gabarit, {zone, bild, person, kundenName, …}) dans onUnterschreiben, MaDokument.jsx:370) ; MaDokument rend DokumentAnsicht (MaDokument.jsx:490) dans [data-anker=\"ma-dokument\"][data-dokument=id] (MaDokument.jsx:470). Arrivée : onglet Heute du Mitarbeiter, SakraMappe.jsx:429-433 bouton [data-anker=\"sakra-mappe-dokument-oeffnen\"][data-dokument=d.id]. Dans DokumentAnsicht.jsx : la zone li [data-anker=\"dokument.unterschrift-zone\"][data-zone=z.id] (:1592), le bouton [data-anker=\"dokument.unterschrift-oeffnen\"] (:1620, n'ouvre que le pad, état local), le pad VorlageUnterschrift [data-anker=\"vorlage-unterschrift\"] (src/components/VorlageUnterschrift.jsx:64) qui porte SignaturPad canvas.signatur-pad (src/components/SignaturPad.jsx:121), puis [data-anker=\"dokument.unterschrift-speichern\"] (:1668) → unterschriftSpeichern (:718-722) → onUnterschreiben. LIMITE CONNUE : pour une zone Kunde (eingabe.zone « auftraggeber », kundenName non vide, ex. 2026-11-27|mitarbeiter|veraltet) l'écran demande en plus le nom du signataire (input aria-label « Name des Unterzeichners beim Kunden », :1631-1633) ; ce gabarit ne le remplit pas, le bouton reste désactivé (:1663) et le geste s'arrête en rouge nommé, sans rien écrire. Les variantes falscher-akteur jouent les mêmes pas : l'onglet ma/heute n'est pas au menu d'un profil de bureau, le joueur constate le refus."
+}

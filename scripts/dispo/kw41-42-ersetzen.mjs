@@ -55,6 +55,7 @@
 //  a bougé, ou une écriture a échoué ; 2 les arguments, l'accès ou le classeur
 //  sont en cause et rien n'a été touché.
 // ============================================================
+import { historischGesperrt } from "../lib/historisch.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import * as XLSX from "xlsx";
@@ -373,4 +374,5 @@ async function main() {
   process.exit(0);
 }
 
+historischGesperrt("kw41-42-ersetzen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });

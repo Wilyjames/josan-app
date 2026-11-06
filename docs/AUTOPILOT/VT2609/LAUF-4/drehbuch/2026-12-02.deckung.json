@@ -148,7 +148,7 @@
    "text": "Verwaltung essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "einsatzleiter-durch-alle-bestaetigen"
+     "df.alle-bestaetigen"
     ]
    }
   },
@@ -296,7 +296,7 @@
    "text": "Projektmanager essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -474,7 +474,7 @@
    "text": "Verwaltung essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "kontrolle-vorbereiten-r8"
+     "kontrolle.freigeben"
     ]
    }
   },
@@ -623,7 +623,7 @@
    "text": "Qualitätsmanagement essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "lohn-abzuege-vorschuss-storno"
+     "lohn-abzuege.storno-oeffnen."
     ]
    }
   },
@@ -1220,7 +1220,7 @@
    "text": "Unterkunft essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "U-ZE-06"
+     "ze-abschluss"
     ]
    }
   },
@@ -1335,12 +1335,12 @@
    "text": "Kraftstoff essaie fuhrparkRepository.ereignisLoeschen depuis « Ereignisse » : refusé.",
    "rezept": {
     "anker": [
-     "fuhrpark-ereignis-loeschen"
+     "fuhrpark.fuhrpark.ereignis-loeschen"
     ],
     "schirm": "fzereignis",
     "quelle": "fiche BE|fuhrpark|fuhrpark-ereignis-loeschen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
     "ankerVorschlag": [
-     "fuhrpark-ereignis-loeschen"
+     "fuhrpark.fuhrpark.ereignis-loeschen"
     ]
    }
   },

@@ -1,0 +1,11 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-tauschKollegeAntwort",
+  "schirm": "ma:antr",
+  "braucht": ["id", "antwort"],
+  "toren": ["sonstigeAntraegeRepository.tauschKollegeAntwort"],
+  "schritte": [
+    { "klick": ".antr-btns button.kf-entry.antr-tausch", "nav": true },
+    { "klick": "[data-anker=\"mitarbeiter-tausch-antwort\"][data-id=\"${eingabe.id}\"] .kf-lt-akt button.bst-ok" }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b. Onglet Mitarbeiter « Anträge » (ma:antr) : entrée « 🔄 Schicht-Tausch » button.kf-entry.antr-tausch data-anker=\"mitarbeiter-tausch\" (src/legacy/App.jsx:21526) → setBereich(\"tausch\") → <MaSonstigeAntraege ansicht=\"tausch\"> (App.jsx:21505-21507). Section « TAUSCH-ANFRAGEN AN MICH » (MaSonstigeAntraege.jsx:401-430) : carte div.kf-item.orange data-anker=\"mitarbeiter-tausch-antwort\" data-id={a.id} (:408), eingabe.id réel (« vt2609-av-m09-tausch »). ⚠ CE GABARIT NE JOUE QUE LA ZUSAGE (antwort === \"ja\") : bouton button.bst-ok « ✓ Ich tausche mit dir » (:423-424) → kollegeAntwort(a, \"ja\") (:316-343), qui n'ouvre AUCUNE boîte pour un oui (la frage n'existe que pour \"nein\", :319-333) → sa.tauschKollegeAntwort({ id: a.id, mitarbeiterId: me.id, antwort, grund }) (:343). L'ABSAGE (button.bst-nein :425-426 puis frage « Absage senden » avec Grund) est un autre chemin : ses gestes nomment leur famille (« tausch-kollege-antwort-nein ») et ne passent pas par ce gabarit de porte (rezepte.mjs:119). Vérifié geste par geste le 05.11 : les 4 gestes appariés par la porte (ohne-grund, falscher-akteur, recht-entzogen, ohne-m2) portent tous antwort \"ja\". Un geste « nein » sans famille ne doit PAS être apparié ici : lui donner sa famille, ou scinder ce gabarit. mitarbeiterId n'est pas saisissable (me.id du compte joué)."
+}
