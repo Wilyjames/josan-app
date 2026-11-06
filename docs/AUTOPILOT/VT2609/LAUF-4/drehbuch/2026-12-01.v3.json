@@ -2451,10 +2451,7 @@
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
      "anker": "unterkunft-entscheidung.fall",
-     "voletAnker": [
-      "unterkunft.bereich-entscheiden",
-      "unterkunft.seg-entscheidung"
-     ]
+     "voletAnker": "unterkunft.bereich-entscheiden"
     }
    ],
    "kontrollen": [],
@@ -2505,10 +2502,7 @@
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
      "anker": "unterkunft-entscheidung.fall",
-     "voletAnker": [
-      "unterkunft.bereich-entscheiden",
-      "unterkunft.seg-entscheidung"
-     ]
+     "voletAnker": "unterkunft.bereich-entscheiden"
     }
    ],
    "kontrollen": [],
@@ -5403,10 +5397,7 @@
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
      "anker": "unterkunft-entscheidung.fall",
-     "voletAnker": [
-      "unterkunft.bereich-entscheiden",
-      "unterkunft.seg-entscheidung"
-     ]
+     "voletAnker": "unterkunft.bereich-entscheiden"
     }
    ],
    "kontrollen": [],
@@ -5507,10 +5498,7 @@
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
      "anker": "ue-r2",
-     "voletAnker": [
-      "unterkunft.bereich-entscheiden",
-      "unterkunft.seg-entscheidung"
-     ]
+     "voletAnker": "unterkunft.bereich-entscheiden"
     },
     {
      "profil": "kraftstoff",
@@ -5566,10 +5554,7 @@
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahlen",
-     "voletAnker": [
-      "unterkunft.bereich-bestand",
-      "unterkunft.seg-uebersicht"
-     ]
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [],

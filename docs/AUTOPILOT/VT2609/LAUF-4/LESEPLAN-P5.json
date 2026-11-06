@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-05T17:50:43.831Z",
+  "erzeugt": "2026-11-06T00:09:53.185Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -262,6 +262,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r1#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser",
             "unterkunft.seg-uebersicht"
           ],
@@ -300,6 +301,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r2#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -327,6 +329,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r3#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -383,6 +386,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r5#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -451,6 +455,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r6#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -564,6 +569,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r7#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -602,6 +608,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r8#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -8108,6 +8115,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|uebersicht-lesen|4-haeuser#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8287,6 +8295,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r1#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8325,6 +8334,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r2#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8363,6 +8373,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r3#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8401,6 +8412,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r4#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -12487,6 +12499,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-anlegen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -12652,6 +12665,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-beenden#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -12837,6 +12851,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-wieder-oeffnen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -12955,6 +12970,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-anlegen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13066,6 +13082,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-aendern#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -13174,6 +13191,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-loeschen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13401,6 +13419,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-belegung-datum#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13457,6 +13476,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-auszieht-heute#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13551,6 +13571,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-auszug-zuruecknehmen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13605,6 +13626,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zahlung-erfassen-legacy#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -18997,6 +19019,7 @@
           "ueberall": false,
           "nach": "2026-11-29|unterkunft|funktion|unterkunft-zahlung-loeschen-legacy#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -24683,6 +24706,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|ue-r1#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -24710,6 +24734,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|ue-r2#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -24872,6 +24897,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-anlegen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -24980,6 +25006,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-beenden#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25127,6 +25154,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-wieder-oeffnen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25210,6 +25238,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-zahlung-korrigieren#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25388,6 +25417,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-faelligkeit-loeschen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25442,6 +25472,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-regeln#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -28873,6 +28904,7 @@
           "ueberall": false,
           "nach": "2026-12-01|unterkunft|waechter-lesen|entscheidung#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -28995,6 +29027,7 @@
           "ueberall": false,
           "nach": "2026-12-01|unterkunft|entscheidung-lesen|B02#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -29032,6 +29065,7 @@
           "ueberall": false,
           "nach": "2026-12-01|unterkunft|vertrag-lesen|U01-dezember#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -30026,6 +30060,7 @@
           "ueberall": false,
           "nach": "2026-12-02|unterkunft|auszug|U03#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -30053,6 +30088,7 @@
           "ueberall": false,
           "nach": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -30080,6 +30116,7 @@
           "ueberall": false,
           "nach": "2026-12-02|master|cas-sitzung-a|unterkunft#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -30107,6 +30144,7 @@
           "ueberall": false,
           "nach": "2026-12-02|master|cas-sitzung-b|unterkunft#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
