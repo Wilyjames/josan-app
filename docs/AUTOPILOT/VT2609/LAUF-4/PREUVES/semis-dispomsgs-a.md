@@ -11,3 +11,11 @@
   nachrichtenRepository du train 23 (torWache("nachrichten") : 0 occurrence), donc le code ne dérive pas la paire.
   Condition d'ordre : poser 100100 seulement avec le code du train 23 (train 24, comme prévu).
 - Commute avec 150400 ④bis (même contenu, on conflict do nothing).
+
+## kv_paritaet_lesen 479dd14ee (20261107100200) + probe LOT B dans 100000
+- Fonction security definer et STABLE : elle ne rend que des entiers (kv, tabelle, fehlt, ueberzaehlig, abweichend) par
+  domaine, ou { fehler: sqlstate }. Aucun id, aucune liste. Révoquée à public, anon, authenticated et service_role ;
+  exécutable par supabase_read_only_user seulement. STABLE : une fonction de parité qui écrirait échoue (lecture seule).
+- 100000 : rappel gardé de dokumente_probe_wachen_angleichen() en fin de fichier (comme 20261104095000).
+- srv-app-state-declencheurs + lot-b sur la tête : EXIT=0, 7 fichiers, 37/37. SRV_PARITAET_OHNE=1 : 7 rouges / 8.
+Mineur : 2 délais par test portés à 120 s dans schreibmatrix-dispomsgs (ce n'est pas un seuil d'assertion).
