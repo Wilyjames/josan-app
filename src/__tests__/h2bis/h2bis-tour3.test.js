@@ -108,7 +108,7 @@ describe("m4 · journal", () => {
     P.ls.setItem("ausstand:journal", alt);
     const S = await laden(W, P);
     await S.sSet("state:neu", { x: 1 });
-    expect(P.ls.getItem("ausstand:journal"), "l'ancienne clé n'est pas touchée").toBe(alt);
+    expect(P.ls.getItem("ausstand:journal"), "l'ancienne clé n'est jamais réécrite (tour 4 · mi-6 : purgée)").toBeNull();
     expect(P.ls.getItem("ausstand:journal2")).toContain("state:neu");
     expect(S.ausstandJournal().map((z) => z.key)).not.toContain("state:alt");
   });

@@ -1312,7 +1312,7 @@ export async function ausstandWiederherstellen(key,akteur){
   if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
     return{ok:false,fehler:"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb"};
   const n={...korb};delete n[key];
-  korbSchreiben(n);fileJournal("wiederhergestellt",key,ohneKorb,akteur||null);   // H2-bis tour 3 · m5
+  korbSchreiben(n);fileJournal("wiederhergestellt",key,ohneKorb,fileAkteurHash(akteur));   // H2-bis tour 3 · m5 (tour 4 · mi-4 : la personne HACHÉE)
   return{ok:true,key};
 }
 
@@ -2233,7 +2233,7 @@ async function ausstandAutomatischSpur(aktion,key,eintrag,details,ganz=false){
   try{
     const{logEreignis}=await import("./verlauf.js");
     await logEreignis({domaene:"system",aktion,akteur:null,ref:key,grund:(eintrag&&eintrag.grund)||null,
-      vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":aktion==="ausstand_schleife_gestoppt"?"geparkt":"beiseitegelegt",
+      vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":aktion==="ausstand_schleife_gestoppt"||aktion==="ausstand_spur_zu_gross"?"geparkt":"beiseitegelegt",
       details:spurDetailsFuer({key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details},ganz)});   // H2-bis · 4 : coupée sous 60 Kio (la table refuse au-delà de 64)
     return true;
   }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));return false;}
@@ -2397,9 +2397,9 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,200)});
     if(!lokal){
       const ganz=konflikte.length<=200&&konflikte.every((k)=>{const t=voll(k.gewinner==="meins"?k.server:k.meins);return t===null||t.length<=VERLAUF_WERT_GRENZE;});
-      if(ganz&&spurZuGross(zeile))return zurEntscheidungParken(key,eintrag,"spur_zu_gross");   /* H2-bis tour 3 · m1 : garée, jamais une boucle */ if(!ganz||!(await spurBegrenzt(zeile,true))){
-        console.warn("[storage] Keine Spur moeglich — Zusammenfuehrung bleibt in der Warteschlange:",key);return"offen";}
-      imVerlauf=true;
+      if(!ganz||spurZuGross(zeile)){if(!eintrag.entschieden)return spurZuGrossParken(key,eintrag,zeile);}   /* H2-bis tour 4 · MA-1 : la trace ne peut pas partir ENTIÈRE → garée et dite ; mi-5 : décidée, elle part (trace coupée après l'envoi) */
+      else if(!(await spurBegrenzt(zeile,true))){
+        console.warn("[storage] Keine Spur moeglich — Zusammenfuehrung bleibt in der Warteschlange:",key);return"offen";} else imVerlauf=true;
     }
   }
   if(!h.durch&&!schonDa)r=await seriellSchreiben(key,async()=>await window.storage.set(key,json,
@@ -3107,10 +3107,10 @@ function fileEmpreinte(json){return typeof json==="string"?"f-"+h2bisHash(json)+
 // Relecture du coordinateur : « eingereiht » s'écrit AU DÉPÔT, avant l'envoi (un onglet qui meurt pendant la
 // requête laissait « gesendet » sans « eingereiht »). Tour 3 · m4 : le journal est en LIGNES (une ligne JSON par
 // mouvement), JAMAIS plus de FILE_JOURNAL_MAX, et une écriture de saisie ne coûte qu'UNE lecture et UNE écriture :
-// les mouvements d'après l'envoi attendent en mémoire et partent avec la mise en file suivante (ou au plus tard
-// FILE_JOURNAL_FRIST_MS après, ou à pagehide) ; « eingereiht » et « ersetzt » vident la mémoire sur-le-champ.
+// seuls « ersetzt » (suivi aussitôt de « eingereiht ») et « gesendet » attendent en mémoire (au plus FILE_JOURNAL_FRIST_MS,
+// ou pagehide) ; tout autre mouvement (eingereiht, verworfen, geparkt, …) est écrit sur-le-champ. Pourquoi « gesendet » attend : tour 4, fin du fichier.
 // Banc : src/__tests__/h2bis/h2bis-tour3.test.js (m4).
-const FILE_JOURNAL_SOFORT=new Set(["eingereiht","ersetzt"]);const FILE_JOURNAL_FRIST_MS=500;let fileJournalWartend="";let fileJournalUhr=null;
+const FILE_JOURNAL_SPAETER=new Set(["ersetzt","gesendet"]);const FILE_JOURNAL_FRIST_MS=500;let fileJournalWartend="";let fileJournalUhr=null;
 function fileJournalRoh(){
   try{const v=(localStorage.getItem(FILE_JOURNAL_KEY)||"")+fileJournalWartend;if(!v)return[];
     const l=[];for(const t of v.split("\n")){if(!t)continue;try{l.push(JSON.parse(t));}catch{/* ligne coupée */}}
@@ -3122,7 +3122,7 @@ function fileJournal(ev,key,e,motiv){
     const z={ev,am:Date.now(),key:key==null?null:String(key),ts:(e&&Number.isFinite(e.ts))?e.ts:null,
       konto:fileKontoHash((e&&e.konto)||null),motiv:motiv!=null?String(motiv).slice(0,200):(e&&e.grund)||null,fp:fileEmpreinte(e&&e.json)};
     fileJournalWartend+=JSON.stringify(z)+"\n";
-    if(FILE_JOURNAL_SOFORT.has(ev))fileJournalLeeren();
+    if(!FILE_JOURNAL_SPAETER.has(ev))fileJournalLeeren();
     else if(!fileJournalUhr){fileJournalUhr=setTimeout(fileJournalLeeren,FILE_JOURNAL_FRIST_MS);if(fileJournalUhr&&typeof fileJournalUhr.unref==="function")fileJournalUhr.unref();}
   }catch{/* quota : le journal ne retient jamais la file */}
 }
@@ -3186,7 +3186,7 @@ function schleifeZaehlen(key,e){
 const SPUR_TABELLE_GRENZE=65536;
 function spurDetailsFuer(d,ganz){
   if(!ganz)return spurDetailsKappen(d);
-  if(spurBytes(d)>SPUR_TABELLE_GRENZE)throw new Error("Spur zu groß für den Verlauf — nichts gesendet, der Eintrag bleibt in der Warteschlange");
+  if(spurPgBytes(d)>SPUR_TABELLE_GRENZE)throw new Error("Spur zu groß für den Verlauf — nichts gesendet, der Eintrag bleibt in der Warteschlange");
   return d;
 }
 // H2-bis · M2 (relecture du coordinateur) — la décision humaine remet le compte de la clé à zéro (la borne rejoue
@@ -3202,16 +3202,49 @@ function schleifeSpur(key,e){try{spurOhneWarten({aktion:"ausstand_schleife_gesto
 //  m4 : vidage du journal en mémoire — une lecture, une écriture, au plus FILE_JOURNAL_MAX lignes.
 //  Banc : src/__tests__/h2bis/h2bis-tour3.test.js
 // ============================================================
-function spurZuGross(z){const e=z.eintrag||{};return spurBytes({key:z.key,konto:e.konto||null,ts:e.ts||null,...z.details})>SPUR_TABELLE_GRENZE;}
+function spurZuGross(z){const e=z.eintrag||{};return spurPgBytes({key:z.key,konto:e.konto||null,ts:e.ts||null,...z.details})>SPUR_TABELLE_GRENZE;}
 function fileJournalLeeren(){
   if(fileJournalUhr){clearTimeout(fileJournalUhr);fileJournalUhr=null;}
   if(!fileJournalWartend)return;
   const neu=fileJournalWartend;fileJournalWartend="";
   try{
-    let v=(localStorage.getItem(FILE_JOURNAL_KEY)||"")+neu;
+    if(!fileJournalAltWeg){fileJournalAltWeg=true;try{localStorage.removeItem("ausstand:journal");}catch{/* elle restera */}}   // tour 4 · mi-6 : l'ancienne clé, purgée une fois
+    let alt=localStorage.getItem(FILE_JOURNAL_KEY)||"";if(alt&&alt[alt.length-1]!=="\n")alt+="\n";   // tour 4 · mi-2 : une fin coupée ne mange pas la ligne suivante
+    let v=alt+neu;
     let n=0;for(let i=v.indexOf("\n");i!==-1;i=v.indexOf("\n",i+1))n++;
     if(n>FILE_JOURNAL_MAX){let i=-1;for(let k=n-FILE_JOURNAL_MAX;k>0;k--)i=v.indexOf("\n",i+1);v=v.slice(i+1);}
     localStorage.setItem(FILE_JOURNAL_KEY,v);
   }catch{/* quota : le journal ne retient jamais la file */}
 }
 if(typeof window!=="undefined"&&window&&typeof window.addEventListener==="function")window.addEventListener("pagehide",fileJournalLeeren);
+// ============================================================
+//  H2-bis · TOUR 4 (06.11.2026) — rejet de 2097587ee. Banc : src/__tests__/h2bis/h2bis-tour4.test.js
+//  MA-1 : sans copie locale, la trace part ENTIÈRE ou l'entrée est garée `spur_zu_gross` au premier tour :
+//         plus de 200 conflits, une valeur au-delà de VERLAUF_WERT_GRENZE, ou plus de 65 536 octets MESURÉS
+//         COMME LA TABLE (octet_length(details::jsonb::text) : une espace après « : » et « , »). Le parcage est
+//         dit : une ligne au journal (« geparkt », motif spur_zu_gross) et une au Verlauf (ausstand_spur_zu_gross,
+//         sans valeur). Une fusion qui ne part pas n'est jamais comptée comme boucle.
+//  mi-5 : après la décision (ausstandBestaetigen → `entschieden`), la saisie part ; la trace suit l'envoi, coupée
+//         (chemins gardés), comme quand la copie locale existe.
+//  mi-3 : « gesendet » attend en mémoire (FILE_JOURNAL_FRIST_MS au plus, ou pagehide) — c'est ce qui tient UNE
+//         écriture du journal par écriture de saisie (m4). Le perdre sur un plantage ne perd rien de vrai : la file
+//         (`ausstand:schreiben`) ne porte plus l'entrée, le serveur a la valeur, et « eingereiht » est sur le disque.
+//         verworfen, geparkt, wiederhergestellt et les autres sorties partent sur-le-champ.
+// ============================================================
+let fileJournalAltWeg=false;
+function spurPgBytes(x){
+  let t;try{t=JSON.stringify(x===undefined?null:x);}catch{return Infinity;}
+  let n=0,inS=false;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);if(inS){if(c===92)i++;else if(c===34)inS=false;}else if(c===34)inS=true;else if(c===58||c===44)n++;}
+  return new TextEncoder().encode(t).length+n;
+}
+function fileAkteurHash(a){return a?"a-"+h2bisHash("josan-akteur:"+String(a)):null;}
+function spurZuGrossParken(key,eintrag,zeile){
+  const r=zurEntscheidungParken(key,eintrag,"spur_zu_gross");
+  const e=ausstandLesen()[key];
+  if(e&&e.json===eintrag.json&&e.geparkt&&e.geparkt.ursache==="spur_zu_gross"){
+    fileJournal("geparkt",key,eintrag,"spur_zu_gross");
+    try{spurOhneWarten({aktion:"ausstand_spur_zu_gross",key,eintrag:{grund:eintrag.grund||null,konto:eintrag.konto||null,ts:eintrag.ts||null},
+      details:{motiv:"spur_zu_gross",konflikte:(zeile.details&&zeile.details.konflikte)||0,fp:fileEmpreinte(eintrag.json)}});}catch{/* la ligne attendra : spur-offen */}
+  }
+  return r;
+}
