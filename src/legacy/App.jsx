@@ -13805,7 +13805,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
         {selMa&&<><MaTon name={selMa.name}><Avatar id={selMa.id} name={selMa.name} size={36}/></MaTon>
           <div className="th-info">
             <b className="th-name">{selMa.name}</b>
-            <span className="th-meta">{selMa.tel?formatTel(selMa.tel):tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
+            <span className="th-meta">{selMa.tel?(normTel(selMa.tel).length>=7?<a href={"tel:+"+normTel(selMa.tel)} title={tt("Anrufen")}>📞 {formatTel(selMa.tel)}</a>:formatTel(selMa.tel)):tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
           </div></>}
       </div>
       <div className="bubbles">
@@ -20739,7 +20739,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     const t=clean(ptxt);if(!t||!me||!prob)return;
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";const m={id:uid(),maId:me.id,name,from:"ma",topic:"problem",
       text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);
-    setProb(null);setPtxt("");const ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});
+    setProb(null);setPtxt("");const ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text,melder:{name:me?.name||name,tel:me?.tel||""}});
     ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
   // ============================================================
   //  08.10.2026 · Wortlaut 477 et clause 460 — LE BOUTON « BROWSER-ERINNERUNG »
@@ -21117,7 +21117,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                     okLabel:tt("Absagen")});
                   if(!a.ok)return;const g=a.text;
                   const m={id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
-                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text});
+                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text,melder:{name:me?.name||name,tel:me?.tel||""}});
                   ok?toast(tt("Absage gemeldet — die Einsatzleitung plant um")):toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");}}><MaIcon n="absage"/>{ohneEmoji(tt("✋ Kann nicht — Einsatzleitung informieren"))}</button>}
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
@@ -21183,7 +21183,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         navigator.geolocation.getCurrentPosition(async pos=>{
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
           const m={id:uid(),maId:me?.id,name,from:"ma",topic:"problem",
-            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});
+            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text,melder:{name:me?.name||name,tel:me?.tel||""}});
           ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}><MaIcon n="standort"/>{ohneEmoji(tt("📍 Meinen Standort senden"))}</button>
     </div></div>
     <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>

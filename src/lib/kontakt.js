@@ -23,6 +23,19 @@ export function telHref(tel) {
   return d ? "tel:" + d : "";
 }
 
+/** 06.11.2026 · lot « anrufen » — LE LIEN D'APPEL DES BOUTONS 📞.
+ *  Le numéro passe par `normTel` (la règle de la maison : espaces, « / », « - »,
+ *  parenthèses retirés ; « 0… » → « 49… » ; « 00… » → indicatif ; « +49 (0)… »
+ *  sans le zéro), puis reçoit son « + » : `tel:+49…`. Sans ce « + », un
+ *  numéro stocké « 49170… » (la forme des Stammdaten) serait composé comme
+ *  un numéro LOCAL. Moins de 7 chiffres : pas un numéro joignable → "" (pas
+ *  de bouton). */
+export const ANRUF_MIN_ZIFFERN = 7;
+export function anrufHref(tel) {
+  const d = normTel(tel);
+  return d && d.length >= ANRUF_MIN_ZIFFERN ? "tel:+" + d : "";
+}
+
 /** Lien mailto: (vide si pas d'adresse). */
 export function mailHref(mail) {
   const m = String(mail || "").trim();

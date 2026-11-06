@@ -9,7 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { telHref } from "../../../lib/kontakt.js";
+import { anrufHref } from "../../../lib/kontakt.js";
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
@@ -151,7 +151,7 @@ function Ruecknahme({ n, onKorrigieren }) {
 // ============================================================
 export function AnrufKnoepfe({ n }) {
   const liste = (Array.isArray(n && n.anrufen) ? n.anrufen : [])
-    .map((x) => ({ name: String((x && x.name) || ""), href: telHref(x && x.tel) }))
+    .map((x) => ({ name: String((x && x.name) || ""), href: anrufHref(x && x.tel) }))
     .filter((x) => x.href);
   if (!liste.length) return null;
   return (

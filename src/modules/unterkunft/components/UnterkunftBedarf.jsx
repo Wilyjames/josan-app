@@ -22,7 +22,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
-import { telHref } from "../../../lib/kontakt.js";
+import { anrufHref } from "../../../lib/kontakt.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 import { optionenAus, datumDe, zahlDe, einheitFuer } from "../../gemeinsam/modulNavigation.js";
@@ -117,7 +117,7 @@ function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweise
             <span className={"wchip " + (h.freiMin > 0 ? "green" : "red")} data-frei={h.freiMin}>{h.freiMin > 0 ? "✓" : "✕"} {zahlDe(h.freiMin)} {tt("frei")}</span>
             <span className="wchip slate">{tt(h.naeheText)}</span>
           </div>
-          <div className="ukb-unter">{h.adresse || tt("Adresse fehlt")}{h.eigentuemer ? ` · ${tt("Vermieter")}: ${h.eigentuemer}` : ""}{h.telefon ? <> · <a href={telHref(h.telefon)}>📞 {h.telefon}</a></> : ""}{h.kostenMonat ? ` · ${zahlDe(h.kostenMonat)} €/${tt("Monat")}` : ""}</div>
+          <div className="ukb-unter">{h.adresse || tt("Adresse fehlt")}{h.eigentuemer ? ` · ${tt("Vermieter")}: ${h.eigentuemer}` : ""}{h.telefon ? <> · {anrufHref(h.telefon) ? <a href={anrufHref(h.telefon)}>☎ {h.telefon}</a> : `☎ ${h.telefon}`}</> : ""}{h.kostenMonat ? ` · ${zahlDe(h.kostenMonat)} €/${tt("Monat")}` : ""}</div>
           <div className="ukb-aktionen">
             <Link href={kartenLink(h.adresse)}>🗺 {tt("In Karte öffnen")}</Link>
             <Link href={routenLink(adresse, h.adresse)}>🚗 {tt("Route Baustelle → Unterkunft")}</Link>
@@ -171,7 +171,7 @@ function Adressbuch({ unterkuenfte, onHaus, onNeu, onAdressen }) {
             <td data-label={tt("Adresse")}>{u.adresse || "—"} <Link href={kartenLink(u.adresse)}>🗺</Link></td>
             <td data-label={tt("Vermieter")}>{u.eigentuemer || "—"}</td>
             <td data-label={tt("Kontakt")}>{/* 06.11.2026 · lot « anrufen » : le numéro est un lien d'appel */}{(u.kontakt || u.telefon || u.email)
-              ? [u.kontakt, u.telefon && <a key="tel" href={telHref(u.telefon)}>📞 {u.telefon}</a>, u.email].filter(Boolean).flatMap((x, i) => (i ? [" · ", x] : [x]))
+              ? [u.kontakt, u.telefon && (anrufHref(u.telefon) ? <a key="tel" href={anrufHref(u.telefon)}>☎ {u.telefon}</a> : `☎ ${u.telefon}`), u.email].filter(Boolean).flatMap((x, i) => (i ? [" · ", x] : [x]))
               : "—"}</td>
             <td className="r tnum" data-label={tt("Betten")}>{zahlDe(+u.plaetze || 0)}</td>
             <td className="r tnum" data-label={tt("Preis/Monat")}>{u.kostenMonat ? `${zahlDe(u.kostenMonat)} €` : "—"}</td>

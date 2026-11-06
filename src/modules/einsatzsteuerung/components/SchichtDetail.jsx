@@ -57,7 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
-import { telHref } from "../../../lib/kontakt.js";
+import { anrufHref } from "../../../lib/kontakt.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
 // l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -356,7 +356,7 @@ export default function SchichtDetail({
             <span className="wchip slate">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
             <span className="sd-wert">{k.name || tt("noch einzutragen")}</span>
             {/* 06.11.2026 · lot « anrufen » : le numéro du contact s'appelle d'un geste. */}
-            <span className="sd-wert sd-tel">{telHref(k.tel) ? <a href={telHref(k.tel)} data-anker="schicht-detail.kontakte.anrufen">📞 {k.tel}</a> : (k.tel || "")}</span>
+            <span className="sd-wert sd-tel">{anrufHref(k.tel) ? <a href={anrufHref(k.tel)} data-anker="schicht-detail.kontakte.anrufen">📞 {k.tel}</a> : (k.tel || "")}</span>
             <span className="sd-wert">{k.ort || ""}</span>
             <span className="sd-wert">{k.zeit || ""}</span>
             <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[k.geltung] || k.geltung)}</span>

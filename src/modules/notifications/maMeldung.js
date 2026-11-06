@@ -31,6 +31,7 @@
 // ============================================================
 import { schreibRollen, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
+import { anrufHref } from "../../lib/kontakt.js";
 
 export const MA_MELDUNG_PRAEFIX = "ma-meldung:";
 
@@ -51,13 +52,19 @@ export function maMeldungEmpfaenger(rechte = schreibRechteAktuell()) {
  *  (Meldung × Adresse): ein zweiter Versuch läutet nicht doppelt.
  *  `[]` ohne Art, ohne Meldungs-Id, ohne Text oder ohne Empfänger. */
 /** 06.11.2026 · lot « anrufen » — QUI APPELER DEPUIS LA CLOCHE. Le Melder
- *  (`{ name, tel }`) voyage avec chaque glocke de sa Meldung : l'Einsatzleitung
- *  et le Sakra le rappellent d'un geste (`NotificationCenter`, bouton tel:).
- *  Sans numéro, rien n'est ajouté — la glocke reste celle d'avant. */
+ *  (`{ name, tel }`) voyage avec les glocken de sa Meldung adressées à la
+ *  DISPO (`dispo:<rolle>`) : l'Einsatzleitung le rappelle d'un geste
+ *  (`NotificationCenter`, bouton tel:).
+ *  DONNÉE PERSONNELLE (condition 4 du coordinateur) : le numéro ne part
+ *  JAMAIS vers un compte de Mitarbeiter — ni `ma:<id>` (le Sakra), ni
+ *  `konto:`. Seulement à la Dispo, qui le voit déjà dans les Stammdaten.
+ *  Sans numéro joignable (`anrufHref`), rien n'est ajouté. */
 export function anrufenFuer(melder) {
   const tel = clean(melder && melder.tel);
-  return tel ? [{ name: clean(melder && melder.name), tel }] : null;
+  return anrufHref(tel) ? [{ name: clean(melder && melder.name), tel }] : null;
 }
+/** Seule une adresse Dispo reçoit le numéro du Melder. */
+export const anrufenErlaubt = (an) => /^dispo:./.test(String(an || ""));
 
 export function maMeldungNotifs(art, { msgId, text, rollen, sakra, melder } = {}) {
   const a = MA_MELDUNG_ARTEN[art];
@@ -80,7 +87,7 @@ export function maMeldungNotifs(art, { msgId, text, rollen, sakra, melder } = {}
     titel: a.titel,
     text: t.slice(0, 500),
     ziel: { view: "msgs" },
-    ...(anrufen ? { anrufen } : {}),
+    ...(anrufen && anrufenErlaubt(an) ? { anrufen } : {}),
   }));
 }
 
@@ -132,7 +139,7 @@ export function sakraHinweisNotifs(art, { msgId, text, rollen, grund, name, meld
     titel: a.titel,
     text: t.slice(0, 500),
     ziel: { view: "msgs" },
-    ...(anrufen ? { anrufen } : {}),
+    ...(anrufen && anrufenErlaubt("dispo:" + r) ? { anrufen } : {}),
   }));
 }
 export const SAKRA_HINWEIS = Object.freeze({

@@ -18,7 +18,7 @@
 //  Ne rend rien si aucun moyen de contact n'est connu.
 // ============================================================
 import { tt } from "../i18n.js";
-import { telHref, mailHref, waHref } from "../lib/kontakt.js";
+import { anrufHref, mailHref, waHref } from "../lib/kontakt.js";
 
 export default function ContactActions({
   name = "",
@@ -30,7 +30,7 @@ export default function ContactActions({
   call = true,           // 📞 tel: — ACTIF par défaut depuis le 06.11.2026 (demande de l'utilisateur : « ajoute partout où c'est utile ») ; remplace la décision du 18.07 « laisse les appels ». `call={false}` l'éteint où il ne sert pas.
   className = "",
 }) {
-  const t = call ? telHref(tel) : "";
+  const t = call ? anrufHref(tel) : "";   // 06.11.2026 : anrufHref (normTel + « + »), le numéro stocké « 49… » n'est plus composé en local
   const wa = waHref(tel, waMsg);
   const m = mailHref(mail);
   if (!t && !wa && !m) return null;
