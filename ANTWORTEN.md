@@ -246,3 +246,12 @@ Wilfrid : « lance un audit pour savoir toutes les fonctions qui ont été enlev
 - **Rendu :** un tableau « fonction | où elle était (be62c5417) | état en prod | commit, date et auteur du retrait | voulu par une décision datée de Wilfrid OU perte ». Les pertes sont rangées par gravité (Mitarbeiter, paie et sécurité d'abord).
 - **Règles :** on ne corrige rien pendant l'audit. Les pertes deviennent des lots normaux (rouge → vert → mutants, relecture, train). On ne présente jamais à Wilfrid comme une perte une décision qu'il a prise, sans montrer les deux dates.
 - **Exemple déjà trouvé :** la confirmation de toute la semaine dans le plan du MA est coupée (sammeln={false}, 03.11). Elle est traitée dans le hotfix Schicht.
+
+## 2026-11-06 20:35 · CHANTIERS SERVEUR NON COMMENCÉS et rapports d'audit (demandé par Wilfrid)
+Les rapports de l'audit prod de ce matin n'étaient QUE dans mon scratchpad. Ils sont maintenant sur coord/uebergabe @ bf1e7aad8, dans audit-prod-0611/ (vérifiés : aucune donnée personnelle). Le script SQL en lecture seule y est aussi, rejouable.
+Synthèse et ordre : **lots/serveur-chantiers.md**
+- lot « lenteur » : bundle de 1,98 Mo ; MA schlank éteint en prod ; passe complète toutes les 30 min ; state:msgs à 417 Ko ; state:dokumente à 3,25 Mo ; Realtime à 45 % ; écran bloqué jusqu'à 30 s ; PERF.csv jamais remesuré ;
+- lot « hygiène base » (8-analyse §6, prio 5 à 11) : parités, rétention d'environ 47 Mo (archiver), index role_permissions, praesenz, stockage en double, divergenz_marken, pg_stat_statements ;
+- rappels envoyés par le serveur et push téléphone (ordre de Wilfrid, 14:52) ;
+- gestes de Wilfrid : comptes test, KW46 Plan senden.
+Ce qui est déjà pris par d'autres lots est listé en tête du fichier, pour ne rien refaire.
