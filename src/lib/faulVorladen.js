@@ -6,46 +6,77 @@
 //  cache qu'à son premier fetch. Sans ce module, un écran jamais ouvert en
 //  ligne (Zeiterfassung, sicht « sakra », sur le chantier) ne s'ouvrait plus
 //  hors ligne. Ici : une fois la session établie, au repos (leerlaufNach,
-//  après `VERZOEGERUNG_MS`), on importe les 14 modules — mêmes chemins
-//  qu'App.jsx, donc mêmes chunks ; le SW les met en cache au passage.
-//  Une seule fois par chargement. Un import qui échoue ne casse rien (le
-//  faul() d'App garde sa barrière d'erreur et son rechargement).
+//  après `VERZOEGERUNG_MS`), on demande les fichiers de ces écrans ; le SW
+//  les met en cache au passage. Une seule fois par chargement.
+//
+//  RELECTURE T3 · B-1bis — PAR fetch(), JAMAIS PAR import(). Un import()
+//  tombé (réseau coupé juste après la connexion) émet `vite:preloadError`
+//  même attrapé : installiereChunkNeuladung rechargeait alors en EFFAÇANT les
+//  caches — l'app ne s'ouvrait plus hors ligne. Un fetch() qui échoue ne
+//  touche ni la carte des modules ni cet événement. Les URL (chunk de chaque
+//  écran + ses imports statiques + CSS) sont écrites au build par
+//  scripts/lib/faul-karte.mjs à la place de `URLS_ROH` ; en dev : aucune.
+//  Pas de départ hors ligne (on attend `online`), jamais en données économisées.
 //  Liste = cibles de src/__tests__/lenteur-0611/l1-ecrans-a-la-demande.test.js
-//  (banc l1b-faul-vorladen.test.js ; hors ligne : scripts/lenteur/faul-offline.mjs).
+//  (banc l1b-faul-vorladen.test.js ; navigateur : scripts/lenteur/faul-offline.mjs
+//  et scripts/lenteur/sonde-coupure.mjs).
 // ============================================================
 import { leerlaufNach } from "./leerlauf.js";
 
 export const VERZOEGERUNG_MS = 8000;
 
-export const FAUL_LADER = Object.freeze([
-  () => import("../modules/einsatzsteuerung/components/AssistentPanel.jsx"),
-  () => import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"),
-  () => import("../modules/zeitbefund/components/Zeiterfassung.jsx"),
-  () => import("../modules/smart/components/LageMitarbeiter.jsx"),
-  () => import("../modules/smart/components/KatalogSchirm.jsx"),
-  () => import("../modules/smart/components/DossierSchirm.jsx"),
-  () => import("../modules/lohn/components/BueroPersonal.jsx"),
-  () => import("../modules/einsatzsteuerung/components/ImportVorschau.jsx"),
-  () => import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"),
-  () => import("../modules/einsatzsteuerung/components/SaatPanel.jsx"),
-  () => import("../modules/einsatzsteuerung/components/GeoLauf.jsx"),
-  () => import("../modules/einsatzsteuerung/components/AdressenErfassen.jsx"),
-  () => import("../modules/lohn/components/VertragsWochenstunden.jsx"),
-  () => import("../modules/material/components/LagerAbgleich.jsx"),
+/** Les 14 modules (chemins sous src/) — lus par le plugin de build. */
+export const FAUL_ZIELE = Object.freeze([
+  "modules/einsatzsteuerung/components/AssistentPanel.jsx",
+  "modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+  "modules/zeitbefund/components/Zeiterfassung.jsx",
+  "modules/smart/components/LageMitarbeiter.jsx",
+  "modules/smart/components/KatalogSchirm.jsx",
+  "modules/smart/components/DossierSchirm.jsx",
+  "modules/lohn/components/BueroPersonal.jsx",
+  "modules/einsatzsteuerung/components/ImportVorschau.jsx",
+  "modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+  "modules/einsatzsteuerung/components/SaatPanel.jsx",
+  "modules/einsatzsteuerung/components/GeoLauf.jsx",
+  "modules/einsatzsteuerung/components/AdressenErfassen.jsx",
+  "modules/lohn/components/VertragsWochenstunden.jsx",
+  "modules/material/components/LagerAbgleich.jsx",
 ]);
+
+/** Remplacé au build par un JSON (liste d'URL) ; tel quel, ce n'est pas du JSON → aucune URL. */
+const URLS_ROH = "__JOSAN_FAUL_URLS__";
+export function faulUrls(roh = URLS_ROH) {
+  try { const l = JSON.parse(roh); return Array.isArray(l) ? l.filter((u) => typeof u === "string" && u.startsWith("/")) : []; } catch { return []; }
+}
+
+const navJetzt = () => (typeof navigator !== "undefined" ? navigator : null);
+const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
+const holenStandard = (u) => fetch(u, { credentials: "same-origin" });
 
 let gestartet = false;
 
-/** Lance une fois, au repos, l'import des 14 écrans. Rend la fonction qui
- *  annule l'attente (sans effet une fois partie). */
-export function faulVorladen({ nach = leerlaufNach, lader = FAUL_LADER, verzoegerung = VERZOEGERUNG_MS } = {}) {
+/** Lance une fois, au repos, la demande des fichiers des 14 écrans. Rend la
+ *  fonction qui annule l'attente. */
+export function faulVorladen({ nach = leerlaufNach, urls = faulUrls(), holen = holenStandard, nav = navJetzt(), fenster = fensterJetzt(), verzoegerung = VERZOEGERUNG_MS } = {}) {
   if (gestartet) return () => {};
+  try { if (nav && nav.connection && nav.connection.saveData) return () => {}; } catch { /* pas d'API connection */ }
   gestartet = true;
-  return nach(() => {
-    for (const l of lader) {
-      try { Promise.resolve(l()).catch(() => {}); } catch { /* chunk absent : l'écran le redira à l'ouverture */ }
+  let abbrechen = () => {};
+  let beiNetz = null;
+  const los = () => {
+    if (nav && nav.onLine === false) {
+      if (fenster && typeof fenster.addEventListener === "function") {
+        beiNetz = () => { beiNetz = null; abbrechen = nach(los, { verzoegerung }); };
+        fenster.addEventListener("online", beiNetz, { once: true });
+      }
+      return;
     }
-  }, { verzoegerung });
+    for (const u of urls) {
+      try { Promise.resolve(holen(u)).catch(() => {}); } catch { /* le fichier attendra l'ouverture de l'écran */ }
+    }
+  };
+  abbrechen = nach(los, { verzoegerung });
+  return () => { abbrechen(); if (beiNetz && fenster) fenster.removeEventListener("online", beiNetz); };
 }
 
 export function _faulVorladenVergessen() { gestartet = false; }
