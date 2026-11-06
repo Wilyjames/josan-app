@@ -2280,10 +2280,10 @@ const kv = {
     if (maId) await melde({ an: "ma:" + maId, typ: "kraftstoff_aufrechnung",
       prioritaet: an ? "wichtig" : "info",
       id: "ks-aufrechnung:" + maId,
-      titel: an ? "Verrechnung mit dem Lohn freigeschaltet" : "Verrechnung mit dem Lohn aufgehoben",
+      titel: an ? "Verrechnung mit der nächsten Kraftstoff-Auszahlung freigeschaltet" : "Verrechnung mit der nächsten Kraftstoff-Auszahlung aufgehoben",   // 06.11.2026 (AUDIT-KOSTEN K16) : le drapeau ne sert qu'à `annehmen` — compensation sur la PROCHAINE avance, jamais sur la paie
       text: an
-        ? "Dein offener Kraftstoff-Saldo darf jetzt mit dem Lohn verrechnet werden."
-        : "Dein Kraftstoff-Saldo wird nicht mehr mit dem Lohn verrechnet.",
+        ? "Dein offener Kraftstoff-Saldo wird mit der nächsten Kraftstoff-Auszahlung verrechnet."
+        : "Dein Kraftstoff-Saldo wird nicht mehr mit der nächsten Kraftstoff-Auszahlung verrechnet.",
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     // Q7 (03.09) : la levee ou le retrait du droit de compenser touche le
     // salaire — elle se lit au Verlauf, avec le solde en jeu.
@@ -3238,6 +3238,29 @@ async function glockeZurueckziehen(id) {
 //  la range sous ses cinq domaines ; écrite depuis un fichier sans porte,
 //  la clé sortait de la matrice). Le LN en garde la même copie, même raison.
 // ============================================================
+// ============================================================
+//  06.11.2026 · AUDIT-KOSTEN K18 — LA ZUORDNUNG D'UN TANKBELEG EST UN COÛT DE
+//  CHANTIER, ET UN MOIS CLOS NE BOUGE JAMAIS (décision 33). Les portes humaines
+//  du LN-Management (poser, poser sur plusieurs cibles, lever, libérer une
+//  proposition) déplaçaient le Beleg d'une Anfrage de septembre clos de BS-Nord
+//  à BS-Süd sans rien demander. Le mois est celui que les portes d'argent de ce
+//  module lisent déjà : celui de l'Anfrage (`monatDerAnfrage`), ou, pour un
+//  Beleg direct du Postfach, celui de son Einsatzzeitraum (comme
+//  `tankbelegDirektLoeschen`). La PREMIÈRE pose est refusée aussi (décision de
+//  l'auditeur : un mois clos ne reçoit plus de coût). Beleg inconnu ou mois
+//  illisible : pas d'interdit inventé (mêmes bords que `monatsTor`).
+// ============================================================
+export async function tankbelegMonatsTor(belegId) {
+  let S;
+  try { S = norm(await sGet(FUELREQ_KEY, null)); } catch { return; }
+  const b = (S.belege || []).find((x) => x && x.id === belegId);
+  if (!b) return;
+  if (b.direkt || !b.transaktionId) return monatsTor(monatAus(b.von || b.datum) || monatAus(b.createdAt));
+  const tx = (S.transaktionen || []).find((t) => t && t.id === b.transaktionId);
+  const a = tx ? (S.anfragen || []).find((x) => x && x.id === tx.anfrageId) : null;
+  return monatsTor(a ? monatDerAnfrage(a) : monatAus((tx && tx.createdAt) || b.createdAt));
+}
+
 function zuordnungAendern(belegId, fn) {
   return sSeriell(TANKBELEG_ZUORDNUNG_KEY, async () => {
     const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
