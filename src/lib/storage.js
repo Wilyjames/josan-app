@@ -359,7 +359,7 @@ function ausstandWert(key){
   if(HALTEGRUENDE.has(e.grund))return null;
   if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
   return e.json;
-}function wartendBasisVerloren(key,stand){teilUmfangPruefen(key,true);/* H2-ter · 4 : une part composée avant un changement de droits est GARÉE, sGet sert le serveur */if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;if(!H2_SCHON_ZURUECKGEHALTEN.has(e.grund))ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
+}function wartendBasisVerloren(key,stand){if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;if(!H2_SCHON_ZURUECKGEHALTEN.has(e.grund))ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
 
 // ============================================================
 //  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
@@ -1018,7 +1018,7 @@ function kontoAngleichen(){
   let fremdGeaendert=false,aktivGeaendert=false;
   for(const k of Object.keys(aktiv)){
     const kt=aktiv[k]&&aktiv[k].konto;
-    if(!kt){if(!h2Geparkt(aktiv[k])){aktiv[k]={...aktiv[k]};kontoUnbekanntParken(aktiv[k]);aktivGeaendert=true;}continue;}if(kt===id)continue;   // H2-ter · 3/6 : sans signature = GARÉE (konto_unbekannt), jamais rangée sous le compte connecté ni dans un dépôt « ? »
+    if(!kt||kt===id)continue;      // sans marque = d'avant ce jour : elle repart comme avant
     fremd[kt]={...(fremd[kt]||{}),[k]:aktiv[k]};fremdGeaendert=true;
   }
   const meins=fremd[id];
@@ -1026,7 +1026,7 @@ function kontoAngleichen(){
     for(const [k,e] of Object.entries(meins)){
       const da=aktiv[k];
       // UNE entrée par clé (n°404) : la plus RÉCENTE fait foi, comme partout ici.
-      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=kontoRueckkehrParken(e);aktivGeaendert=true;}   // H2-ter · 1 : revenue GARÉE (konto_rueckkehr) — jamais renvoyée seule, sans regard
+      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=e;aktivGeaendert=true;}
     }
     delete fremd[id];fremdGeaendert=true;
   }
@@ -1111,7 +1111,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){ 
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))console.warn("[storage] Papierkorb voll — die zurückgehaltene Eingabe wird von der neuen ersetzt:",key);/* H2 · fusion tour 5 : Papierkorb plein → la NOUVELLE saisie entre quand même (comme ca85), jamais perdue en silence */o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&vor.entschieden&&vor.json===json){o[key].entschieden=true;if(vor.entschiedenAuf!==undefined)o[key].entschiedenAuf=vor.entschiedenAuf;}/* tour 7 : la décision survit au redépôt de la MÊME saisie */if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
-  if(konto)o[key].konto=konto;else kontoUnbekanntParken(o[key]);teilMerken(o[key],key,vor,json);/* H2-ter · 4 : la portée « part » (LUE) et sa base voyagent avec la saisie *//* H2-ter · 2 : sans compte connu, GARÉE (jamais envoyée sous le compte suivant) */{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+  if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   {const ok=ausstandSchreiben(o);h2bisMerkJournal(key,vor,o[key],vorab);return ok;}   // H2-bis · 3 : mise en file / remplacement au journal
 }function ausstandEntfernenMerken(key,ent){const o={...ausstandLesen()};if(!o[key])return;const alt=o[key].entfernen;o[key]={...o[key],entfernen:{ids:[...new Set([...(alt?alt.ids:[]),...ent.ids])],grund:ent.grund!=null?ent.grund:alt?alt.grund:null}};ausstandSchreiben(o);}   // 3.5.4 (Listen-Wache) : la file garde les entrées annoncées — le rejeu repart par la geste, jamais par une écriture entière qui perd
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
@@ -1138,7 +1138,7 @@ function ausstandGrundSetzen(key,grund){
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
   if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;if(h2Geparkt(o[key])&&o[key].geparkt.ursache==="spur_zu_gross")return false;/* tour 5 · B-1 : jamais envoyée, décidée ou non */schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité (tour 3 · m2 : seulement sur une entrée RETENUE)
-  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
+  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
   // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
   // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
   // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
@@ -1515,7 +1515,7 @@ async function ausstandSendenIntern(){
       // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
       // cela — et pas une saisie arrivee entre-temps.
       const gesendetJson=o[key].json;
-      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw,o[key].fb):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;if(r===TEIL_GEPARKT){zurueckgehalten++;continue;}if(r===TEIL_FUSION){if((await teilFusion(key))==="gesendet")gesendet++;else zurueckgehalten++;continue;}/* H2-ter · 4 : garée, ou décidée → fusion à trois voies sur la part lue, jamais un CAS de la part sur la valeur entière */   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
+      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw,o[key].fb):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
@@ -3291,45 +3291,3 @@ export function ausstandAlsDatei(key){
 //  entière (copie locale ou Verlauf), ou elle est garée `spur_zu_gross`.
 //  Banc : src/__tests__/h2bis/h2bis-tour6.test.js (6)
 // ============================================================
-
-// ============================================================
-//  H2-ter (06.11.2026, §13.8 · 1, 2, 3, 6) — LA FILE ET LES COMPTES. Une entrée dont le compte n'est pas sûr
-//  (déposée sans compte connu, sans signature, ou revenue d'un autre compte) est GARÉE comme une collision
-//  (`kollision` + `geparkt.ursache`) : conservée, visible, jamais envoyée seule. Ses sorties sont celles qui
-//  existent : « Prüfen & senden » (ausstandBestaetigen : le compte CONNECTÉ l'assume et la signe) et
-//  « Verwerfen » (Papierkorb). Aucun dépôt « ? ». Seulement quand l'hôte CONNAÎT les comptes (`kontoId`) :
-//  un poste sans identité (local, démo) garde son comportement. Bancs : src/__tests__/h2ter/.
-// ============================================================
-function hostKenntKonten(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
-function kontoUnbekanntParken(e){if(!e||!hostKenntKonten()||h2Geparkt(e))return;e.grund=HALTEGRUENDE.has(e.grund)?e.grund:"kollision";e.geparkt={ursache:"konto_unbekannt",am:Date.now()};}
-function geparktKontoSignieren(e){if(e&&e.konto)return{};const k=kontoJetzt();return k?{konto:k}:{};}
-function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return e;return{...e,grund:HALTEGRUENDE.has(e.grund)?e.grund:"kollision",geparkt:{ursache:"konto_rueckkehr",am:Date.now()}};}   // H2-ter · 1 : sorties existantes (« Prüfen & senden », « Verwerfen »)
-// ------------------------------------------------------------
-//  H2-ter · 4 (supabase.js:353) — UNE PART LUE AVANT UN CHANGEMENT DE DROITS. Une saisie composée sur une PART
-//  (clé « à part » lue en part : `teil` ; la base de la fusion est celle que le dépôt note déjà) ne s'écrit jamais comme valeur
-//  ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) : elle est GARÉE (« kollision »,
-//  geparkt.ursache « teil_umfang »), conservée, visible, sGet sert le serveur. Sorties existantes : « Verwerfen »,
-//  ou « Prüfen & senden » → au rejeu, fusion à trois voies (base = la part lue, la mienne, le serveur entier),
-//  jamais un CAS de la part sur la valeur entière. Toujours lue en part : elle repart par eigen_schreiben.
-//  Reprend c34265b29 / 17b26727c (retirés par 2c107f52c faute de sortie à l'écran). Banc : h2ter-teil-353.
-// ------------------------------------------------------------
-import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js";
-const TEIL_GEPARKT=Symbol("teil-umfang"),TEIL_FUSION=Symbol("teil-fusion");
-function alsTeilGelesenJetzt(key){const s=typeof window!=="undefined"?window.storage:null;return !!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true);}
-function teilMerken(e,key,vor,json){if(!e||!eigenSchluesselLokal(key)||!teilSchluessel(key))return;if(alsTeilGelesenJetzt(key))e.teil=true;else if(vor&&vor.teil&&vor.json===json)e.teil=true;}
-function teilUmfangPruefen(key,nurParken){
-  const o=ausstandLesen();const e=o[key];
-  if(!e||e.teil!==true||typeof e.json!=="string"||h2Geparkt(e)||e.grund==="teil_verweigert"||e.grund==="verweigert"||!eigenSchluesselLokal(key)||!teilSchluessel(key))return null;
-  if(e.konto){const j=kontoJetzt();if(j&&e.konto!==j)return null;}
-  if(alsTeilGelesenJetzt(key))return null;
-  if(e.grund==="bestaetigt")return nurParken?null:TEIL_FUSION;
-  ausstandSchreiben({...o,[key]:{...e,grund:"kollision",geparkt:{ursache:"teil_umfang",am:Date.now()}}});meldeSchreiben(key);
-  console.warn("[storage] Teil-Eingabe, die Clé wird nicht mehr als Teil gelesen — nicht als ganzer Wert gesendet, wartet:",key);
-  return TEIL_GEPARKT;
-}
-async function teilFusion(key){
-  const e=ausstandLesen()[key];if(!e)return"offen";
-  const g=await window.storage.get(key);
-  const stand=g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:{value:null,version:null,updated_at:null};
-  return zusammenfuehrenUndSenden(key,e,stand);
-}
