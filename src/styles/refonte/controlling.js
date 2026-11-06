@@ -164,9 +164,12 @@ ${r(".kpis", "grid-template-columns:repeat(2,minmax(0,1fr));gap:10px")}${r(".kpi
 `;
 
 // ---- téléphone : une liste de cartes (tableau replié) reste dans sa boîte, la case à cocher a une vraie cible ----
+// Finanzen, Erlös je Baustelle : l enveloppe .fin-bst-liste ne compte pas au bureau (display:contents),
+// au téléphone elle devient la boîte de 62vh — une liste de chantiers n allonge plus la page sans fin.
 const KARTENLISTE = `
+.co-finanzen .fin-bst-liste{display:contents}
 @media(max-width:620px){
-${r(".table-scroll:has(>.tbl.tbl-karten)", "max-height:62vh;overflow-y:auto;overscroll-behavior:auto")}${r(".st-wahl", "min-width:44px;justify-content:center")}}
+${r(".table-scroll:has(>.tbl.tbl-karten)", "max-height:62vh;overflow-y:auto;overscroll-behavior:auto")}${r(".st-wahl", "min-width:44px;justify-content:center")}.co-finanzen .fin-bst-liste{display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto}}
 `;
 
 // ---- très grand écran : un paragraphe de note ne court pas sur 2000 px, la carte garde sa pleine largeur ----

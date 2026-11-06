@@ -155,7 +155,9 @@ describe("le cadre du contenu", () => {
     // 01.10.2026 · clause 311 : les compteurs du Datencenter (`.dz-kpis`) gardent
     // deux colonnes au téléphone ; la règle les exempte par un `:not`, sans
     // force nouvelle. Le FAIT tenu reste : `.kpis` passe à une colonne sous 420 px.
-    expect(medien(420)).toMatch(/\.kpis(:not\(\.dz-kpis\))?,\.kpis\.big\{grid-template-columns:1fr!important\}/);
+    // 06.11.2026 · K3, jeton styles.js:3604 accordé par la coordination : les tuiles de Monat
+    // (enfant direct de `.co-monat`) gardent aussi deux colonnes ; les autres `.kpis.big` restent à une.
+    expect(medien(420)).toMatch(/\.kpis(:not\(\.dz-kpis\))?(:not\(\.big\),:not\(\.co-monat\)>\.kpis\.big|,\.kpis\.big)\{grid-template-columns:1fr!important\}/);
     expect(medien(820)).toMatch(/\.kpis,\.kpis\.big\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
   });
   it(".kv descend d'un cran sous 390 px, dans l'échelle de la maison", () => {

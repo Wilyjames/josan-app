@@ -3601,7 +3601,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    besoin d'environ 170 px pour poser son grand chiffre ET sa sous-ligne ;
    a 400 px d'ecran, deux colonnes laissaient 175 px moins les gouttieres et
    le grand chiffre repliait au milieu d'un montant. Une colonne sous 420. */
-@media(max-width:420px){.kpis:not(.dz-kpis),.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) */
+@media(max-width:420px){.kpis:not(.dz-kpis):not(.big),:not(.co-monat)>.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) ; 06.11 K3 : sauf aussi les tuiles de Monat, a deux par rangee comme au bloc 540 */
 
 /* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
 .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
