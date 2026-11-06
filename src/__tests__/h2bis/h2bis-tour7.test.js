@@ -10,7 +10,7 @@
 //   mi-5 · « Version des Kollegen behalten » ouvre une boîte au même libellé, sans « Verwerfen » ni ✕.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { welt, platte } from "../h2/_fusion-welt.js";

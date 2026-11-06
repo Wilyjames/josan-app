@@ -14,6 +14,7 @@ import { ausstandAlsDatei, ausstandVerwerfen, ausstandBestaetigen, ausstandSende
 import { schluesselText } from "./kollisionsText.js";
 
 export const DATEI_FEHLER = "Datei konnte nicht gesichert werden — nichts wurde verworfen";
+export const GESICHERT_NICHTS_VERWORFEN = "Deine Version ist als Datei gesichert — nichts wurde verworfen";   // tour 8 · mi-T8-3 (PHRASES.md)
 
 /** Le téléchargement : vrai seulement quand le fichier est réellement parti (clic fait, sans erreur). */
 export function dateiSichern(key) {
@@ -42,7 +43,12 @@ export async function kollegenVersionBehalten(key, { frage, wer, dateiGesichert 
 /** « Meine Version als Datei sichern » : le fichier d'abord ; sans fichier, RIEN n'est mis au Papierkorb. */
 export async function dateiSichernUndBehalten(key, umgebung = {}) {
   if (!dateiSichern(key)) return { ok: false, fehler: DATEI_FEHLER };
-  return kollegenVersionBehalten(key, { ...umgebung, dateiGesichert: true });
+  // Tour 8 · mi-T8-3 : le fichier EST parti ; si la mise au Papierkorb échoue (refus rendu ou exception), la phrase
+  // le dit — la version est sauvée, rien n'est jeté — et rien ne remonte comme un « fichier raté ».
+  let r;
+  try { r = await kollegenVersionBehalten(key, { ...umgebung, dateiGesichert: true }); }
+  catch (e) { console.warn("[warteschlange] behalten", e); return { ok: false, fehler: GESICHERT_NICHTS_VERWORFEN }; }
+  return r && !r.ok ? { ...r, fehler: GESICHERT_NICHTS_VERWORFEN } : r;
 }
 
 /** La phrase à montrer après l'un des deux gestes (rien si la personne a refermé la boîte). */
