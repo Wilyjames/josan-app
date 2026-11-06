@@ -1,0 +1,124 @@
+// ============================================================
+//  LOT « RÉPARATION DES DONNÉES » (06.11.2026) — LE CADRE COMMUN DES OUTILS
+//  R1…R4. Les garanties d'octobre (woche-ersetzen.mjs), une fois pour toutes :
+//
+//   · TOUTE LECTURE EST UNE REQUÊTE NOMMÉE. `--abfragen` imprime le fichier
+//     de requêtes (JSON { nom: sql }), toutes en LECTURE SEULE : le
+//     coordinateur l'exécute par la voie read-only et rend { nom: lignes }.
+//     `--lesen-aus=<fichier>` rejoue l'outil sur ce fichier (essai à blanc) ;
+//     une requête absente du fichier est un REFUS, jamais un « vide ».
+//   · L'ÉCRITURE EST VERROUILLÉE DANS LE CODE (REPARATUR_FREIGEGEBEN) ; avec
+//     --lesen-aus elle est refusée en dur ; elle exige la preuve que le rôle
+//     voit toute la base (sichtLesen) ; une PHOTO backup:daten-reparatur:… est
+//     posée et relue avant la première écriture ; jamais de DELETE, jamais
+//     d'upsert sans version : chaque écriture est la porte de l'app.
+//   · `--pruefen=<ts>` relit après l'écriture, en lecture seule.
+//   · Codes : 0 plan / écriture / 0 écart ; 1 le monde a bougé, un écart,
+//     une écriture a échoué ; 2 arguments, accès, refus : rien n'est touché.
+// ============================================================
+import { readFileSync } from "node:fs";
+import { refs, sql as sqlMonde } from "../v10/balayage/sql-mondes.mjs";
+import { sichtLesen, appStateAnlegen } from "../dispo/woche-ersetzen.mjs";
+
+export const REPARATUR_FREIGEGEBEN = false;
+export const PHOTO_PREFIX = "backup:daten-reparatur:";
+export const REF_NAME = { prod: "production", staging: "staging" };
+export const lit = (s) => `'${String(s).replace(/'/g, "''")}'`;
+export const jsonOderNull = (v) => { if (v == null) return null; if (typeof v === "object") return v; try { return JSON.parse(v); } catch { return null; } };
+
+/** Une sortie qui s'arrête : le banc l'attrape, l'outil sort avec ce code. */
+export class Ende extends Error { constructor(code, text) { super(text); this.code = code; } }
+export const refus = (text, code = 2) => { throw new Ende(code, text); };
+
+/** Une requête de LECTURE : un seul énoncé, select/with, aucun mot qui écrit
+ *  hors des chaînes. Une porte qui écrit est refusée avant d'être envoyée. */
+export function nurLesend(q) {
+  const ohne = String(q).replace(/'(?:[^']|'')*'/g, "''").trim();
+  if (!/^(select|with)\b/i.test(ohne)) return false;
+  if (/;\s*\S/.test(ohne)) return false;
+  return !/\b(insert|update|delete|merge|truncate|drop|alter|create|grant|revoke|copy|call|do)\b/i.test(ohne)
+    && !/(setzen|senden|schreiben|anlegen|entfernen|loeschen|zurueckziehen|nachziehen|upsert|set_config)\s*\(/i.test(ohne);
+}
+
+export function argvLesen(argv) {
+  const argOf = (nom) => { const a = argv.find((x) => x.startsWith(`--${nom}=`)); return a ? a.slice(nom.length + 3) : ""; };
+  const hatFlag = (nom) => argv.includes(`--${nom}`);
+  return { argOf, hatFlag };
+}
+
+/** La porte d'un outil : lecture nommée (fichier ou base), écriture à part. */
+export function porteOeffnen({ weltKurz, lesenAus, sqlTuer }) {
+  if (lesenAus) {
+    let d;
+    try { d = JSON.parse(readFileSync(lesenAus, "utf8")); }
+    catch (e) { refus(`REFUS : --lesen-aus ne se lit pas : ${lesenAus} (${e && e.message ? e.message : e})`); }
+    return {
+      datei: true,
+      abfrage: async (name) => {
+        if (!d || typeof d !== "object" || !Object.prototype.hasOwnProperty.call(d, name)) refus(`REFUS : la requête « ${name} » manque dans ${lesenAus} (une requête absente n'est pas un résultat vide). Rien n'est écrit.`);
+        if (!Array.isArray(d[name])) refus(`REFUS : « ${name} » dans ${lesenAus} n'est pas une liste de lignes. Rien n'est écrit.`);
+        return d[name];
+      },
+      schreiben: async () => refus("REFUS : essai à blanc, aucune écriture."),
+      roh: null,
+    };
+  }
+  const welt = REF_NAME[weltKurz];
+  const sqlFn = sqlTuer || sqlMonde;
+  if (!sqlTuer && !refs[welt]) refus(`REFUS : aucune référence pour « ${welt} » dans le .env du dépôt.`);
+  return {
+    datei: false, welt,
+    abfrage: async (name, q) => {
+      if (!nurLesend(q)) refus(`REFUS : la requête « ${name} » n'est pas une lecture. Rien n'est envoyé.`);
+      let l;
+      try { l = await sqlFn(welt, q); }
+      catch (e) { refus(`REFUS : la lecture « ${name} » a échoué (${e && e.message ? e.message : e}). Rien n'est écrit.`); }
+      if (!Array.isArray(l)) refus(`REFUS : la lecture « ${name} » est illisible. Rien n'est écrit.`);
+      return l;
+    },
+    schreiben: async (q) => sqlFn(welt, q),
+    roh: sqlFn,
+  };
+}
+
+/** Le verrou, la preuve de visibilité, la photo relue : ce qui précède toute écriture. */
+export async function sichtBeweisen(porte, { freigabe }) {
+  if (porte.datei) refus("REFUS : --lesen-aus est un essai à blanc ; --anwenden y est interdit.");
+  if (!(REPARATUR_FREIGEGEBEN || freigabe)) refus("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (REPARATUR_FREIGEGEBEN = false).");
+  const sicht = await sichtLesen(porte.roh, porte.welt);
+  if (!sicht.beweis) refus(`REFUS : le rôle ${sicht.rolle} ne prouve pas qu'il voit toute la table app_state${sicht.fehler ? ` (${sicht.fehler})` : ""} ; une ligne cachée se lirait comme absente. Rien n'est écrit.`);
+  console.log(`  visibilité : rôle ${sicht.rolle} voit toute la base (RLS contournée ou absente)`);
+  porte.sichtBewiesen = true;
+}
+export async function vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, photo) {
+  if (!porte.sichtBewiesen) await sichtBeweisen(porte, { freigabe });
+  await appStateAnlegen(porte.roh, porte.welt, photoKey, JSON.stringify(photo));
+  const r = await porte.roh(porte.welt, `select value from public.app_state where key = ${lit(photoKey)}`);
+  const relu = jsonOderNull(Array.isArray(r) && r[0] ? r[0].value : null);
+  if (!relu || JSON.stringify(relu) !== JSON.stringify(jsonOderNull(JSON.stringify(photo)))) refus(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`, 1);
+  console.log(`  photo ${photoKey} écrite ET relue`);
+  void hatFlag;
+}
+
+/** --pruefen : la preuve de visibilité, puis la photo de l'écriture. */
+export async function photoFuerPruefen(porte, photoKey) {
+  if (porte.datei) refus("REFUS : --pruefen relit la base ; --lesen-aus y est interdit.");
+  const sicht = await sichtLesen(porte.roh, porte.welt);
+  if (!sicht.beweis) refus(`REFUS : le rôle ${sicht.rolle} ne prouve pas qu'il voit toute la base. Rien n'est comparé.`);
+  const r = await porte.abfrage("photo", `select value, version from public.app_state where key = ${lit(photoKey)}`);
+  const p = jsonOderNull(r[0] ? r[0].value : null);
+  if (!p) refus(`REFUS : ${photoKey} est absente. Rien n'est comparé.`);
+  return p;
+}
+
+/** Lance un outil : imprime l'argv, traduit `Ende` en code de sortie. */
+export async function laufen(fn, argv, opts) {
+  console.log(`argv : ${argv.join(" ")}`);
+  try { await fn(argv, opts || {}); return 0; }
+  catch (e) {
+    if (e instanceof Ende) { (e.code === 0 ? console.log : console.error)(e.message); return e.code; }
+    console.error(`ÉCHEC : ${e && e.message ? e.message : e}`); return 1;
+  }
+}
+
+export const zeitstempel = () => new Date().toISOString().replace(/[:.]/g, "-");
