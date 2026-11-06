@@ -53,7 +53,7 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - Parité : kv_n 527 = miroir_n 527 ; kv_sans_miroir 0 ; miroir_sans_kv 0 ; contenu_different 0. `read_from["kvs:dokumente"]` = null (kv), `kv_spiegel.dokumente` = an (le miroir est alimenté à chaque écriture).
 - Critère de parité rempli. Le geste et ses contrôles sont dans LENTEUR-KIT-D2.md : ni `konfig` ni `scripts/w4/lese-schalter.mjs` n'acceptent ce domaine (liste blanche, verrou), donc le geste est une écriture SQL ; les contrôles du miroir (§1 b et c du kit) restent à jouer. Retour arrière : remettre `kv` (le serveur lit le même interrupteur ; un client en retard sur la carte, 5 min, reçoit au pire la fiche du KV).
 - Effet attendu : l'ouverture d'UNE fiche (DokumentAnsicht, MaDokument) ne lit plus `state:dokumente` (1,45 Mo en prod, pas 3,25). Les 12 lecteurs du catalogue entier ne changent pas (voir plus haut) : c'est le chantier des TÊTES, à cadrer.
-- Geste : coordinateur (konfig), staging d'abord.
+- Geste : coordinateur, par SQL (une écriture `app_config.read_from`, LENTEUR-KIT-D2.md §2 — `konfig` refuse les domaines `kvs:*`), staging d'abord ; parité rejouée à +1 h et +24 h (kit §3).
 
 ## Point 1 — livré
 - `e547b14f8` : 14 écrans en `faul()` sur 13 lignes d'import (jetons 160 203 214 225 252 294 367 438 519 520 527 531 597). 348 et 570 sont restées statiques : les bancs b4-…-phase-b et s79 figent leur `import … from` (fichiers d'autres lots). La Lage (accueil de tous les profils Dispo, `startAnsicht`) reste statique.

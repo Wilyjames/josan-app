@@ -39,6 +39,10 @@ select public.ext28_dokumente_lesemodus() as modus_serveur,                -- at
 -- les écarts que la porte aurait notés (attendu : 0 ; en tables elle ne compare plus, ce compte doit rester stable)
 select count(*) as abweichungen_1h from public.kv_lese_abweichungen where domaene = 'dokumente' and am > now() - interval '1 hour';
 ```
+Puis la parité, rejouée à **+1 h** et à **+24 h** après la bascule : c'est la requête a) du §1 (`d2_parite_comptes`, = `apres_2_parite` du JSON). En `tables`, la porte ne compare plus le miroir au KV : seule cette requête voit une dérive.
+- attendu : `contenu_different = 0`, `kv_sans_miroir = 0`, `miroir_sans_kv = 0` (kv_n peut avoir grandi, miroir_n avec lui) ;
+- si `contenu_different > 0` (ou un des deux autres comptes > 0) : retour arrière du §4 tout de suite, puis signalement. On ne répare pas le miroir en `tables`.
+
 Puis les scripts de lecture existants (ils n'écrivent rien) :
 - staging : `node scripts/w4-storage/retest-d2-dokumente.mjs --ref <staging> --modus tables` (16 rôles, fiche et chaîne = celles du KV, retour arrière sans appel serveur), puis `node scripts/schalter/d2-pruefen.mjs --ref <staging>` ;
 - prod : `node scripts/schalter/d2-pruefen.mjs --ref <prod> --nur-lesen-prod` (compte de lecture, jamais en argument).
