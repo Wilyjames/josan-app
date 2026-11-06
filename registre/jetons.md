@@ -21,3 +21,11 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - B : 20261108100000-20261108999999 (en plus de 20261107100000-199999). B la redécoupe entre ses fenêtres et la note dans etat/B.md.
 - 420, 14891-14892, 14914 → doku-d123 (B.doku), accordé 06.11 21:18Z
 - 607, 6934, 9482, 9488 → r1-reindex (B.r1), accordé 06.11 21:26Z
+
+## 06.11 21:58Z — jetons accordés (texte vérifié identique sur a1f95e4a4 et sur le train 23 598374f7a)
+- 2052, 2082, 2088, 8596, 8616 (+ 607, 9482 déjà à lui) → r1-reindex (B.r1), extension. Migration 20261107137500 : posée par A seulement après un VERDICT C.aud-zeit sur ZF-06.
+- 608, 14126 → lohn-buero L-B4 (B.lohn). Migration 20261107155000 : posée après un VERDICT C.
+- 288, 290, 532, 16526, 16534, 16536, 16540-16542, 16553, 16558-16559, 16562-16564, 16568, 16573 → paie-reelle L-B3 (B.paie)
+- 18180, 18191, 18254 → dispoteam-modern MJ-F (B.dispo). Résolution de fusion : 18191 diffère du train 23 par nature.
+- 584, 17014, 17180, 17190, 17191, 17195 → kosten-k02 K08 (B.kosten)
+- 505, 6104, 6223, 6239, 17008, 17185 + 17014 PARTAGÉE → stat-kosten R2 (B.stat). 17014 est aussi à K08 : stat-kosten se fusionne APRÈS kosten-k02 et sa ligne 17014 = celle de K08 + l'ajout R2 (B.stat refait son patch sur K08).
