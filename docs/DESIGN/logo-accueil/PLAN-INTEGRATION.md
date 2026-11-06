@@ -48,7 +48,8 @@ Le bouton de connexion garde le texte « Anmelden » dans les deux onglets. « D
 - **l.1129** `<img src={LOGO_GOLD}>` → `<LinienLogo farbe="gold" breite={260} animiert className="jg-in"/>`.
 - **l.1130-1145** : le titre, « Willkommen zurück. » et la ligne de slogan sont gardés tels quels. Ajout du reflet doré sur « Josan ».
 - **l.1146-1170**, le formulaire : style de la carte (`formStyle` l.1191), style du bouton (`btnStyle`), étiquettes visibles « E-Mail » et « Passwort » (mots déjà traduits). Les champs, l'œil, `err`/`info`, « vergessen » et `jg-hinweis` ne bougent pas.
-- **l.1171-1174**, `jg-desktop-credit` : **gardé mot pour mot**, avec le nom, Impressum, Datenschutz et App installieren. Sur ordinateur, il est seulement placé en bas de page.
+- **l.1171-1174**, `jg-desktop-credit` : **gardé mot pour mot et à sa place**, juste sous la carte de connexion (pas en bas de page, consigne de Wilfrid), avec le nom, Impressum, Datenschutz et App installieren.
+- Transparence de la carte : celle de la première maquette (verre clair, validée par Wilfrid ; une version opaque a été refusée).
 - CSS l.185-280 : nouvelles règles ajoutées. Les classes existantes ne sont pas renommées.
 - **Mots nouveaux** dans la maquette : « EINSATZPLANUNG · BAHNBETRIEB » au-dessus du titre et « RUND UM DIE BAHN » dans le pied de page. Il faut les traduire en passant par `tt()`, ou bien les abandonner. **Par défaut, je les abandonne**, pour ne créer aucun mot nouveau.
 
