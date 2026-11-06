@@ -33,8 +33,8 @@ const k = (liste) =>
 
 export const REFONTE_FUHRPARK_CSS = `
 /* == jetons locaux (valeurs exactes de la planche ; reprise sombre) == */
-${R}{--rf-fp-filet:#D9D3C6;--rf-fp-papier:#FAF8F3;--rf-fp-offen:#FFFBF0;--rf-fp-offen-rand:#E9D9AE;--rf-fp-nacht:#1B2537;--rf-fp-gold-tx:#8A6A1F;--rf-fp-neu:#4B5563;--rf-fp-ombre:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);--rf-fp-seg-ombre:0 1px 2px rgba(28,32,39,.08);--tbl-grund:var(--flaeche);--tbl-grund-zebra:var(--flaeche)}
-[data-theme=dark] ${R}{--rf-fp-filet:var(--linie-stark);--rf-fp-papier:var(--flaeche-hoch);--rf-fp-offen:var(--akzent-weich);--rf-fp-offen-rand:color-mix(in srgb,var(--akzent) 38%,var(--linie));--rf-fp-nacht:#1B2537;--rf-fp-gold-tx:var(--akzent-tx);--rf-fp-neu:var(--st-neutral);--rf-fp-ombre:var(--sh-2);--rf-fp-seg-ombre:var(--sh-1)}
+${R}{--rf-fp-filet:#D9D3C6;--rf-fp-feld:#878071;--rf-fp-papier:#FAF8F3;--rf-fp-offen:#FFFBF0;--rf-fp-offen-rand:#E9D9AE;--rf-fp-nacht:#1B2537;--rf-fp-gold-tx:#8A6A1F;--rf-fp-neu:#4B5563;--rf-fp-ombre:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22);--rf-fp-seg-ombre:0 1px 2px rgba(28,32,39,.08);--tbl-grund:var(--flaeche);--tbl-grund-zebra:var(--flaeche)}
+[data-theme=dark] ${R}{--rf-fp-filet:var(--linie-stark);--rf-fp-feld:#717C8E;--rf-fp-papier:var(--flaeche-hoch);--rf-fp-offen:var(--akzent-weich);--rf-fp-offen-rand:color-mix(in srgb,var(--akzent) 38%,var(--linie));--rf-fp-nacht:#1B2537;--rf-fp-gold-tx:var(--akzent-tx);--rf-fp-neu:var(--st-neutral);--rf-fp-ombre:var(--sh-2);--rf-fp-seg-ombre:var(--sh-1)}
 
 /* == pile des cartes (.pad : gap 16) == */
 ${k(".kf-lt")},.shell .kf-lt${R},[data-theme=dark] .shell .kf-lt${R}{gap:16px}
@@ -104,7 +104,7 @@ ${k(".kf-lt-betraege>.kf-lt-b.frei .lbl")}{color:var(--rf-fp-gold-tx)}
 ${k(".kf-lt-betraege>.kf-lt-b.frei>b")}{color:var(--st-warn)}
 
 /* == champs (.in) et étiquettes == */
-${k(".inp:not(.jw)")}{background:var(--flaeche);border:1px solid var(--rf-fp-filet);border-radius:9px;color:var(--tinte);box-shadow:none}
+${k(".inp:not(.jw)")}{background:var(--flaeche);border:1px solid var(--rf-fp-feld);border-radius:9px;color:var(--tinte);box-shadow:none}
 ${k(".lbl")}{color:var(--tinte);font-weight:600}
 
 /* == tableau (.tbl : tête papier, capitales 11 px, lignes au filet doux) == */
