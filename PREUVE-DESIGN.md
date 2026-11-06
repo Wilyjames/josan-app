@@ -89,3 +89,42 @@ Correctif le plus petit : l'ombre déjà portée par le crédit, `textShadow: "0
 Je ne reproduis pas le 5,29 annoncé, qui vient d'un autre instrument. Mon instrument, plus sévère car il prend le pire pixel, mesure 7,0 : la ligne passe le seuil de 4,5 avec de la marge.
 - Rien n'est enlevé : dans les 12 passages, les liens et le crédit sont cliquables, il n'y a aucun défilement horizontal, aucune requête logo et aucune requête externe. Le voile garde `pointer-events:none`.
 - Remarque : l'ombre s'applique aussi à « Willkommen zurück. » (`.jg-held p`), ce qui ne gêne pas. Les rgba de cette ligne sont hors du périmètre du plafond (même remarque que le mineur 3).
+
+---
+# Ajout : coord/design-profil 7493a63b0 (au-dessus de 8cc93745a), écran « Profil wählen »
+
+## VERDICT : ACCEPTÉ (0 bloquant, 0 majeur, 2 mineurs)
+
+- Patch-id --stable du code (`-- src`) : **020bff2e51a8daf8af82713aac24ed76bfaba5f3**, il correspond.
+- App.jsx : 22 520 lignes avant et après. Seules les lignes 31, 3535, 3538, 3543, 3553 et 3568 changent, chacune par remplacement pur.
+- Fichiers neufs : `ProfilWahlZier.jsx`, `profilWahlStil.js`, plus leur test.
+- Le build passe : index.js reste à 355,78 ko (ProfilWahl est chargé à part). ESLint est propre et les deux portes liens rendent 0. Les tests profil-wahl-zier, linien-logo, p0, p2 et les 3 bancs qui citent pw-/ProfilWahl passent : 7 fichiers, 204/204 tests.
+- merge-tree :
+  - avec 7fb06424d (tagline) : propre ;
+  - avec h2-bis 6d095f76b : même liste exacte de 19 conflits qu'a1f95e4a4 + h2-bis, donc 0 ajouté.
+
+## Rendu réel
+Harnais jetable : ProfilWahl exporté seulement dans le worktree, sous vite dev, avec les 15 rôles et une Akte. Fichiers `sondes/probe-pw.cjs`, `pw-390.png` et `pw-1440.png`. Résultats à 320, 390 et 1440 px, dans les deux thèmes :
+- **Rien n'est enlevé** : 16 tuiles ; les familles Führung, Einsatz, Büro, Technik, Weitere et Mitarbeiter ; l'Akte avec ses deux data-anker, cliquable (`onPickAkte` est appelé) ; `.pw-bg1` et `.pw-bg2` ; l'animation (`animationDelay` intact).
+- `pw-out` appelle bien onHome au clic, et il reste **dans l'écran sans défilement** à 320 et 390 px (top 661, hauteur 48, fenêtre de 760). À 1440 px, il est en haut à droite, sans chevaucher l'en-tête.
+- 16 icônes au trait sur 16, 0 émoji (DROLE_IC reste le repli). Les descriptions tiennent sur 2 lignes au plus. Défilement horizontal : 0. Erreurs JS : 0.
+- Titre : la seule clé `tt("Profil wählen")` s'affiche « Profil wählen », avec « wählen » dans `.pw-h1-gold`.
+- **Contraste**, pire pixel du fond réel. L'écran est sombre dans les deux thèmes : `.pw-root` vaut #070E17 et aucune règle ne dépend du thème.
+
+| élément | 320/390 | 1440 |
+|---|---|---|
+| « wählen » or #E8BE5C | 6,75 | 6,95 |
+| Abmelden #F3E3B8 | 14,38 | 12,49 |
+| pw-desc #B6C1CE | 7,21-7,23 | 6,59 |
+Les valeurs sont identiques en clair et en sombre. L'icône #E3C47F sur sa pastille translucide est un objet graphique, mesuré comme le texte : au-dessus de 3:1.
+
+## Mutants
+| # | Mutation | Résultat |
+|---|---|---|
+| P1 | `pw-out` sans `onClick={onHome}` | tué (2 tests) |
+| P2 | Akte sans `data-anker="pw-eigene-akte-tile"` | tué (1 test) |
+| P3 | `@media(max-width:899px){.pw-out{display:none}}` | **survit** : les bancs sont textuels, la sonde le voit (`outInView`) |
+
+## Mineurs
+1. `src/components/profilWahlStil.js:39-53` (PW_STIL) : une dizaine de couleurs en dur, hors du périmètre du plafond p2 (même remarque que le mineur 3 du design). P3 montre en plus qu'aucun banc ne voit si Abmelden est masqué en CSS.
+2. `src/components/ProfilWahlZier.jsx:18-22` (PwTitel) : une langue sans espaces (CJK) met toute la phrase en or, et dans d'autres langues le dernier mot n'est pas forcément le verbe. C'est cohérent avec la règle « dernier mot » et sans mot nouveau, donc acceptable.
