@@ -17,8 +17,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { befundRepository } from "../befunde.js";
-import { BefundRueckwege, rueckwegeFuer, rueckwegAusfuehren }
-  from "../components/BefundRueckwege.jsx";
+import { rueckwegeFuer, rueckwegAusfuehren } from "../befundRueckwege.js";
+import { BefundRueckwege } from "../components/BefundRueckwege.jsx";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SCHIRM = readFileSync(join(ICI, "..", "components", "Wirtschaft.jsx"), "utf8");
@@ -39,7 +39,7 @@ describe("erreichbar : Wirtschaft.jsx monte les trois gestes", () => {
     expect(SCHIRM).toMatch(/<BefundRueckwege\s+befund=\{b\}/);
   });
   it("les trois ancres existent dans le composant", () => {
-    const src = readFileSync(join(ICI, "..", "components", "BefundRueckwege.jsx"), "utf8");
+    const src = readFileSync(join(ICI, "..", "befundRueckwege.js"), "utf8");
     for (const a of ["wirtschaft.befund.zuruecknehmen", "wirtschaft.befund.wiedereroeffnen",
       "wirtschaft.befund.aufgabe-trennen"]) expect(src).toContain(a);
     for (const f of ["befundZuruecknehmen", "befundWiedereroeffnen", "aufgabeTrennen"])
@@ -77,6 +77,26 @@ describe("droits", () => {
       expect(html, r).toContain('data-anker="wirtschaft.befund.zuruecknehmen"');
       expect(html, r).toContain('data-anker="wirtschaft.befund.aufgabe-trennen"');
     }
+  });
+});
+
+describe("mois clos : les boutons ne sont pas offerts", () => {
+  const b = { id: "B1", status: "in_arbeit", aufgabeId: "T1", monat: "2026-09" };
+  const knoepfe = (monatZu) => (renderToStaticMarkup(<BefundRueckwege befund={b} akteur="x" drole="statistiker"
+    ruf={() => {}} monatZu={monatZu} />).match(/<button[^>]*>/g) || []);
+  it("mois clos : deux boutons (zurücknehmen, trennen), tous désactivés", () => {
+    const k = knoepfe(true);
+    expect(k.length).toBe(2);
+    for (const x of k) expect(x).toContain("disabled");
+  });
+  it("mois ouvert : aucun désactivé", () => {
+    const k = knoepfe(false);
+    expect(k.length).toBe(2);
+    for (const x of k) expect(x).not.toContain("disabled");
+  });
+  it("Wirtschaft passe l'état du mois au composant", () => {
+    expect(SCHIRM).toMatch(/monatZu=\{!!\(qZu\.data/);
+    expect(SCHIRM).toContain("abschlussRepository.istGeschlossen");
   });
 });
 
