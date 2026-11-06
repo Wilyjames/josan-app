@@ -1,6 +1,6 @@
 // ============================================================
 //  R3.5.5 · EXT-27 (28.10.2026, Entscheid Koordinator #20 6480818663) — DER
-//  SCHLANKE MA-EINSTIEG, HINTER `ma_schlank` (Prod AUS, Staging AN).
+//  SCHLANKE MA-EINSTIEG, HINTER `ma_schlank` (Prod AN seit LENTEUR 06.11, Staging AN).
 //  Gedrosselt (Slow 4G, EXT-52) lädt der Mitarbeiter heute App.jsx und den
 //  Chunk `geteilt` (≈ 1,2 MB gz, ≈ 9 s bei 200 KB/s), bevor er etwas sieht.
 //  Mit dem Schalter AN rendert AuthGate für `profile.role === "mitarbeiter"`
@@ -16,17 +16,26 @@
 //  was die Maske vorlädt — App, den MA-Einstieg, oder (ohne Merker) nichts.
 //  Bank : src/__tests__/r355-ma-schlank-weiche.test.js
 // ============================================================
-import { umgebungVonHost } from "./umgebung.js";
+import { umgebungVonHost, HOSTS_PRODUKTION } from "./umgebung.js";
 // R3637A · 31.10.2026 : der Merker lebt in lib/letzteRolle.js (ohne Seiteneffekt) ; hier weitergereicht.
 import { letzteRolleLesen } from "./letzteRolle.js";
 export { LETZTE_ROLLE_KEY, letzteRolleMerken, letzteRolleLesen } from "./letzteRolle.js";
 export const UEBERSTEUERUNG_KEY = "v2:ma_schlank";
 
-/** Der Schalter, rein : `env` = VITE_MA_SCHLANK, `umgebung` = die Welt des Hosts, `ueber` = der Merker (nur Staging). */
-export function maSchlankEntscheid({ env, umgebung, ueber } = {}) {
+// LENTEUR 06.11 · point 2 (ordre du coordinateur) : AN aussi sur l'hôte de prod RÉEL
+// (josan-cockpit.de, www.) — sans la coque le MA chargeait 1,66 Mo br avant son premier
+// écran, avec elle 0,22 Mo. Tout autre hôte « produktion » (localhost, vite preview,
+// Capacitor, bancs) reste AUS. Secours : build avec VITE_MA_SCHLANK=aus.
+// Banc : src/__tests__/lenteur-0611/l2-ma-schlank-prod-an.test.js
+const hostJetzt = () => (typeof location !== "undefined" ? location.hostname : "");
+const istProdHost = (h) => HOSTS_PRODUKTION.includes(String(h || "").trim().toLowerCase());
+
+/** Der Schalter, rein : `env` = VITE_MA_SCHLANK, `umgebung` = die Welt des Hosts, `ueber` = der Merker (nur Staging), `host` = der Hostname. */
+export function maSchlankEntscheid({ env, umgebung, ueber, host = hostJetzt() } = {}) {
   const e = String(env || "").trim().toLowerCase();
   if (e === "an") return true;
   if (e === "aus") return false;
+  if (umgebung === "produktion") return istProdHost(host);
   if (umgebung !== "staging") return false;
   const u = String(ueber || "").trim().toLowerCase();
   return u !== "aus";
