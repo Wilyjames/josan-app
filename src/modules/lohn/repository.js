@@ -522,11 +522,7 @@ const _lohnRepositoryRoh = {
     const urteil = () => (lohnRes
       ? maPlanbarFuerEinsaetze(docs, typen,
         gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date(), { maId: ma.id })
-      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd, { maId: ma.id }));
-    // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la question part au serveur ; la porte
-    // attend sa réponse avant de juger — une réponse qui manque ferme (« Prüfung nicht möglich »).
-    let p = urteil();
-    if (medizinVerdeckt()) { await medizinAbwarten(); p = urteil(); }
+      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd, { maId: ma.id })); let p = urteil(); if (medizinVerdeckt()) { await medizinAbwarten(); p = urteil(); }   // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la question part au serveur ; la porte attend sa réponse avant de juger — une réponse qui manque ferme (« Prüfung nicht möglich »). Une seule ligne : ce fichier est cité par numéro de ligne.
     if (!p || p.planbar) return null;
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },
