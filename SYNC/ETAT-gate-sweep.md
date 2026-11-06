@@ -1,3 +1,27 @@
+# ÉTAT gate-sweep — 2026-11-06 01:18 UTC
+## DROITS DU STAGING : 3 remis
+Geste de l'app (case schreibrecht.<b>.<r>, compte master), joué une à une entre 01:07 et 01:12 UTC, en staging seulement. Décision : Wilfrid, puis délégation (01:47 Berlin).
+- Relevé AVANT (/root/droits-staging/avant.json, 00:59 UTC) : role_permissions = 1878 lignes, dont 342 schreiben.*.
+- Relevé APRÈS (/root/droits-staging/apres-remise.json) : 1881 lignes.
+- **Diff : exactement +schreiben.buero|lohn, +schreiben.anschlaege|projektmanager, +schreiben.entscheidung_vorschlag|statistiker ; −0.**
+- Preuve de l'état antérieur : journal verlauf, server_id 75260 (19:14:16Z), 75263 (19:14:52Z) et 75266 (19:21:04Z), champ vorher ; traces rpc/rechte_setzen an:false. La fenêtre « 20:14 » était l'heure de Berlin.
+- Pas de 4e entrée : lohn_export et sakra n'ont jamais été retirés le soir (aucun rechte_setzen).
+- Détail dans /root/droits-staging/preuve.md.
+## ⚠ INCIDENT : file d'écritures vidée pendant les clics. GEL TOTAL du staging.
+- Au clic, la session master de l'app a envoyé des écritures que la garde retenait avant le clic : 141 écritures (70 au clic buero, 28 au clic anschlaege, 43 au clic entscheidung_vorschlag). Parmi elles : baustellen_loeschlauf_oeffnen, baustelle_tabellen_loeschen, dokumente_entfernen, divergenz_setzen, d9_index_setzen, kv_zeilen_setzen, PATCH/POST app_state et 3 uploads storage. app:stammdaten est passée de la version 2145 à 2146.
+- **Point 2 : la PROD n'a rien reçu.** La garde réseau de rueckgabe.mjs:38 refuse tout hôte autre que sbiwnyrmfroabvnbjslj (le staging). Les 141 écritures et les 255 requêtes retenues visent toutes ce projet. Aucune requête n'a été tentée vers uvtruhrykxkvjutbzkup (la prod).
+- Points 3 (inventaire, archive ou suppression dure) et 4 (origine et âge de la file) : enquête en LECTURE SEULE en cours (wy8l2tvu2). Rapport dans /root/droits-staging/enquete.md, puis ici.
+- Point 5 (profil neuf, garde limitée aux endpoints du geste, assertion « file vide avant clic ») : à faire avant toute reprise.
+## Branche, train 21
+- Item 6 tenu, 3 lentilles sur 3. anc-train21 sur ca85b48a4 : 1815d386e, 8399aeadd, d3ed8c304, a23b6e4f8, 25a13640c, f128a13ef, 372fcb982.
+  - App.jsx : 1 ligne (21556, ma-antrag-status), 22520 lignes.
+  - Ancres src : 2773 → 2781, aucune retirée. Introuvables : 474 → 436. Les 12 « beantragt » sont rendues ; le « beantragt » du Drehbuch d'origine est un défaut antérieur.
+- wt-gs : les 4 rouges sont corrigés, 2 relectures sur 2 tiennent (3940a48ae, 550d8ad20, dd3e00503, 89574c58d, 2ef9f47f8).
+- ag-E3 : 1a620f348 est annulé par 52763eccf (faux PASS possible) ; 1fca390de et 18f7748d8 sont gardés.
+- Intégration de ma branche en cours (waa8wu7nt), par fusions sans rebase : ca85b48a4 → anc-train21 → wt-gs → ag-E3. Classe K3 ET data-anker gardés ; chaîne, suite, 3 relectures, puis push.
+- 64cd0067c (98 ancres) : lot à part, commit neuf sur ca85b48a4, conditions (1) à (5) de 01:15. Il passe après l'intégration.
+- Disque : 2,6 → 7,7 Go libres (16 worktrees finis retirés, branches gardées).
+
 # ÉTAT gate-sweep — 2026-11-06 00:50 UTC
 - **DROITS DU STAGING** : Wilfrid a dit « Oui, remets-les » dans ma fenêtre, puis la délégation de 01:47 Berlin. La remise est en cours (workflow warn4uol1), aux conditions 1 à 5 de 01:09 : staging seulement, par les gestes de l'app, état d'avant 20:14 UTC prouvé, relevé complet avant et après, différence limitée à ces entrées. Les relevés viendront ici. L'écran reste arrêté jusque-là ; le 26.11 sur BFaQpXmh s'est arrêté à 5 PASS · 1 FAIL (recette) · 163 BLOCKED · 0 × 23514.
 - **ag-E3** (écran, recettes et lecteurs) :
