@@ -89,4 +89,9 @@ export function audioNachricht(meta) {
   return { art: AUDIO_ART, audio, text: audioText(audio.dauerMs) };
 }
 
+// Trop lourde pour la chaîne de fichiers ? (même borne que audioSpeichern)
+export const audioZuGross = (ergebnis) => !!(ergebnis && ergebnis.blob && ergebnis.blob.size > AUDIO_MAX_BYTES);
+// Le fichier lu est-il jouable ici ? (data:audio/…)
+export const dateiSpielbar = (f) => !!f && typeof f.data === "string" && f.data.startsWith("data:audio/");
+
 export function istAudioNachricht(n) { return !!n && n.art === AUDIO_ART && !audioFehler(n.audio); }

@@ -10,18 +10,16 @@
 //  ici et la prise reste disponible. Une prise trop lourde est annoncée dès
 //  la réécoute, et « Senden » est alors désactivé.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AudioIcon from "./AudioIcon.jsx";
 import { aufnahmeErstellen, FEHLER_TEXTE, HINWEIS_STOPPT } from "./aufnahme.js";
-import { AUDIO_MAX_MS, AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, dauerText } from "./vertrag.js";
+import { AUDIO_MAX_MS, AUDIO_MAX_TEXT, audioZuGross, dauerText } from "./vertrag.js";
 import { anmelden } from "./wiedergabe.js";
 import { audioStilEinhaengen } from "./audioStil.js";
 
 const id = (s) => s;
 const PEGEL_BALKEN = 24;
 
-// Trop lourde pour la chaîne de fichiers ? (même borne que audioSpeichern)
-export const zuGross = (ergebnis) => !!(ergebnis && ergebnis.blob && ergebnis.blob.size > AUDIO_MAX_BYTES);
 
 // La vue pure : rendue telle quelle dans les bancs (renderToStaticMarkup).
 export function AufnahmeAnsicht({ zustand, balken = [], vorhoerUrl = "", vorhoerRef, busy = false, sendeFehler = "", gesperrt = false, tt = id,
@@ -75,12 +73,12 @@ export function AufnahmeAnsicht({ zustand, balken = [], vorhoerUrl = "", vorhoer
 }
 
 export default function AudioAufnahme({ onAufnahme, tt = id, umgebung, onPhase }) {
-  const phaseRef = useRef(onPhase); phaseRef.current = onPhase;
+  const phaseRef = useRef(onPhase);
+  useEffect(() => { phaseRef.current = onPhase; }, [onPhase]);
   const [zustand, setZustand] = useState({ phase: "bereit", dauerMs: 0 });
   const [balken, setBalken] = useState([]);
   const [busy, setBusy] = useState(false);
   const [sendeFehler, setSendeFehler] = useState("");
-  const [vorhoerUrl, setVorhoerUrl] = useState("");
   const ref = useRef(null);
   const busyRef = useRef(false);   // verrou d'envoi : synchrone, insensible au double clic
   const vorhoerAb = useRef(null);
@@ -99,18 +97,16 @@ export default function AudioAufnahme({ onAufnahme, tt = id, umgebung, onPhase }
     ref.current = a;
     return () => a.entsorgen();   // démontage : pistes du micro arrêtées, même pendant la demande
   }, [umgebung]);
-  useEffect(() => {
-    const e = zustand.ergebnis;
-    if (zustand.phase !== "fertig" || !e) { setVorhoerUrl(""); return undefined; }
-    if (zuGross(e)) setSendeFehler(AUDIO_MAX_TEXT);
-    if (typeof URL === "undefined" || !URL.createObjectURL) return undefined;
-    const u = URL.createObjectURL(e.blob); setVorhoerUrl(u);
-    return () => URL.revokeObjectURL(u);
-  }, [zustand.phase, zustand.ergebnis]);
+  // L'adresse de réécoute découle de la prise (aucun setState dans un effet) ; l'effet ne fait que la libérer.
+  const fertigErgebnis = zustand.phase === "fertig" ? zustand.ergebnis : null;
+  const vorhoerUrl = useMemo(() => (fertigErgebnis && typeof URL !== "undefined" && URL.createObjectURL ? URL.createObjectURL(fertigErgebnis.blob) : ""), [fertigErgebnis]);
+  useEffect(() => () => { if (vorhoerUrl) URL.revokeObjectURL(vorhoerUrl); }, [vorhoerUrl]);
+  const gesperrt = audioZuGross(fertigErgebnis);
+  const angezeigterFehler = sendeFehler || (gesperrt ? AUDIO_MAX_TEXT : "");
 
   const senden = async (ergebnis) => {
     if (!ergebnis || busyRef.current) return;
-    if (zuGross(ergebnis)) { setSendeFehler(AUDIO_MAX_TEXT); return; }
+    if (audioZuGross(ergebnis)) { setSendeFehler(AUDIO_MAX_TEXT); return; }
     busyRef.current = true; setBusy(true); setSendeFehler("");
     try { await onAufnahme(ergebnis); await ref.current.abbrechen(); setBalken([]); }
     catch (e) { setSendeFehler((e && e.message) || "Nicht gesendet"); }
@@ -118,7 +114,7 @@ export default function AudioAufnahme({ onAufnahme, tt = id, umgebung, onPhase }
   };
   return (
     <AufnahmeAnsicht zustand={zustand} balken={balken} vorhoerUrl={vorhoerUrl} vorhoerRef={vorhoerRef} busy={busy}
-      sendeFehler={sendeFehler} gesperrt={zuGross(zustand.ergebnis)} tt={tt}
+      sendeFehler={angezeigterFehler} gesperrt={gesperrt} tt={tt}
       onStart={() => { setBalken([]); setSendeFehler(""); ref.current.starten(); }}
       onAbbrechen={() => { ref.current.abbrechen(); setBalken([]); }}
       onAnhoeren={() => ref.current.stoppen()}

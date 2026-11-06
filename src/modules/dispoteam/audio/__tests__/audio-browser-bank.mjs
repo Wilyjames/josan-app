@@ -56,8 +56,27 @@ try {
   await page.evaluate(() => { document.querySelector('#b1 button[aria-label="Abspielen"]').click(); document.querySelector("#b2 audio").play().catch(() => {}); });
   await ruhe(page); r.klickNativ = await stand();
   const gleich = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  // Chemins Senden du COMPOSANT (tour 4, N17/N18) — enregistreur à arrêt asynchrone, envoi lent.
+  const envois = () => page.evaluate(() => window.__envois.length);
+  const auf2 = (label) => `#auf2 button[aria-label="${label}"]`;
+  // N18 : Senden cliqué pendant « stoppt » → part UNE fois l'arrêt fini (pas ignoré)
+  schritt = "senden-waehrend-stoppt";
+  await page.click(auf2("Sprachnachricht aufnehmen")); await page.waitForSelector(auf2("Stopp und anhören"), { timeout: 5000 });
+  await page.click(auf2("Stopp und anhören")); await page.waitForSelector("#auf2 .dta-status", { timeout: 5000 });
+  await page.click(auf2("Senden"));
+  await page.waitForFunction(() => window.__envois.length >= 1, null, { timeout: 5000 }).catch(() => {});
+  r.sendenWaehrendStoppt = await envois();
+  await page.waitForSelector(auf2("Sprachnachricht aufnehmen"), { timeout: 5000 });   // retour à « bereit » après l'envoi
+  // N17 : double clic sur Senden (même tâche) pendant la réécoute → UN seul envoi
+  schritt = "doppelklick-senden";
+  await page.click(auf2("Sprachnachricht aufnehmen")); await page.waitForSelector(auf2("Stopp und anhören"), { timeout: 5000 });
+  await page.click(auf2("Stopp und anhören")); await page.waitForSelector("#auf2 audio.dta-vorhoeren", { timeout: 5000 });
+  await page.evaluate((sel) => { const k = document.querySelector(sel); k.click(); k.click(); }, auf2("Senden"));
+  await page.waitForSelector(auf2("Sprachnachricht aufnehmen"), { timeout: 5000 });
+  r.doppelklickEnvois = (await envois()) - r.sendenWaehrendStoppt;
+  r.sendenOk = r.sendenWaehrendStoppt === 1 && r.doppelklickEnvois === 1;
   r.rennenOk = gleich(r.nativ12, [true, false, true]) && gleich(r.nativ21, [false, true, true]) && gleich(r.klickNativ, [true, false, true]);
-  ok = r.blaseEinzeln && r.blaseNativ && r.vorhoerPausiertBlase && r.blasePausiertVorhoer && r.rennenOk && !r.fehler.length;
+  ok = r.blaseEinzeln && r.blaseNativ && r.vorhoerPausiertBlase && r.blasePausiertVorhoer && r.rennenOk && r.sendenOk && !r.fehler.length;
 } catch (e) { r.abbruch = schritt + " : " + String(e).slice(0, 160); }
 finally { await browser.close(); await server.close(); }
 console.log(JSON.stringify(r));

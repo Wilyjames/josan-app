@@ -11,12 +11,11 @@ import { audioSpeichern, wellenformBerechnen } from "../audioSpeichern.js";
 import { anmelden, spielen, umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, blaseVerbinden, istAngemeldet } from "../wiedergabe.js";
 import { prepFile, DATEI_DATA_URL_MAX } from "../../../../lib/files.js";
 import {
-  audioNachricht, audioFehler, mimeWaehlen, dauerText, audioPushText, istAudioNachricht, AUDIO_MAX_MS, AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, TEXT_NICHT_MOEGLICH, mimeErlaubt, AUDIO_MIMES,
+  audioNachricht, audioFehler, mimeWaehlen, dauerText, audioPushText, istAudioNachricht, AUDIO_MAX_MS, AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, TEXT_NICHT_MOEGLICH, mimeErlaubt, AUDIO_MIMES, audioZuGross as zuGross, dateiSpielbar,
 } from "../vertrag.js";
-import { AufnahmeAnsicht, zuGross } from "../AudioAufnahme.jsx";
-import AudioBlase, { BlaseAnsicht, dateiSpielbar } from "../AudioBlase.jsx";
+import { AufnahmeAnsicht } from "../AudioAufnahme.jsx";
+import AudioBlase, { BlaseAnsicht } from "../AudioBlase.jsx";
 import { AUDIO_CSS } from "../audioStil.js";
-import { anzeigeArt } from "../../logic.js";
 
 // — les simulateurs —
 function fakeUmgebung({ unterstuetzt = ["audio/webm;codecs=opus", "audio/mp4"], gum = "ok", startWirft = false, ctorWirft = false, leer = false, asyncStop = false } = {}) {
@@ -313,7 +312,7 @@ describe("Aufnahme — courses et erreurs (relecture coord 07a9a2661)", () => {
 
 describe("Limite unique, avec le VRAI prepFile", () => {
   beforeEach(() => {
-    globalThis.FileReader = class { readAsDataURL(b) { b.arrayBuffer().then((buf) => { this.result = "data:" + b.type + ";base64," + Buffer.from(buf).toString("base64"); this.onload(); }, (e) => this.onerror(e)); } };
+    globalThis.FileReader = class { readAsDataURL(b) { b.arrayBuffer().then((buf) => { this.result = "data:" + b.type + ";base64," + globalThis.Buffer.from(buf).toString("base64"); this.onload(); }, (e) => this.onerror(e)); } };
   });
   afterEach(() => { delete globalThis.FileReader; });
   const mime = "audio/webm;codecs=opus";
@@ -439,8 +438,8 @@ describe("Tour 3 — startet, stoppt, annulation, durée", () => {
     await a.starten(); vi.advanceTimersByTime(3000);
     vi.setSystemTime(Date.now() + 5 * 60 * 1000);    // l'horloge saute, les minuteurs n'ont pas tourné
     vi.advanceTimersByTime(100);
-    expect(a.zustand().phase).toBe("fertig");
-    expect(a.zustand().ergebnis.dauerMs).toBeLessThan(5000);
+    expect(a.zustand().phase).toBe("nimmt-auf");     // tour 4 : un trou n'arrête plus la prise…
+    expect(a.zustand().dauerMs).toBeLessThan(5000);  // …et ne fabrique pas 2:00
     const g = fakeUmgebung(); const doc = fakeDoc();
     const b = aufnahmeErstellen({ umgebung: { ...g.umgebung, document: doc } });
     await b.starten(); vi.advanceTimersByTime(2000);
@@ -517,5 +516,58 @@ describe("Lecture unique — course de deux play() dans la même tâche", () => 
     x();
     expect(Object.prototype.hasOwnProperty.call(a, "play")).toBe(false);
     expect(a.play).toBe(FileAudio.prototype.play);
+  });
+});
+
+// ------------------------------------------------------------
+//  TOUR 4 (relecture coord T3, 7193285f9)
+// ------------------------------------------------------------
+describe("Tour 4", () => {
+  afterEach(() => { vi.useRealTimers(); });
+  it("m-T3-1 : un fil principal bloqué 1,6 s n'arrête plus la prise", async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date("2026-11-06T09:00:00Z"));
+    const f = fakeUmgebung();
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    await a.starten(); vi.advanceTimersByTime(2000);
+    vi.setSystemTime(Date.now() + 1600); vi.advanceTimersByTime(100);
+    expect(a.zustand().phase).toBe("nimmt-auf");
+    expect(f.spuren[0].stopped).toBe(false);
+    vi.advanceTimersByTime(3000);
+    expect(a.zustand().phase).toBe("nimmt-auf");
+    await a.stoppen();
+  });
+  it("m-T3-1 : tics réels de 2 s (appareil lent) → la prise continue jusqu'au geste", async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date("2026-11-06T09:00:00Z"));
+    const f = fakeUmgebung();
+    const a = aufnahmeErstellen({ umgebung: f.umgebung, takt: 2000 });
+    await a.starten(); vi.advanceTimersByTime(10000);
+    expect(a.zustand().phase).toBe("nimmt-auf");
+    expect(a.zustand().dauerMs).toBeGreaterThan(0);
+    await a.stoppen();
+  });
+  // un élément qui suit la spec quand l'autoplay est refusé : play() rejette, pas d'événement, paused inchangé
+  class RefusAudio extends FileAudio { constructor() { super(); this.refus = false; } play() { if (this.refus) return Promise.reject(Object.assign(new Error("no"), { name: "NotAllowedError" })); return super.play(); } }
+  it("m-T3-6 : B joue, A reprend en natif après un play() rejeté → A joue, B en pause", async () => {
+    const a = new RefusAudio(), b = new RefusAudio(); const x = anmelden(a), y = anmelden(b);
+    a.refus = true; await a.play().catch(() => {}); await flush(); a.refus = false;
+    expect(a.paused).toBe(true);
+    await spielen(b); await flush();
+    a.paused = false; a.feuer("play"); await flush();     // commande native (écran verrouillé, casque)
+    expect(a.paused).toBe(false); expect(b.paused).toBe(true);
+    x(); y();
+  });
+  it("m-T3-6 : même cas après désinscription puis réinscription (aucun numéro périmé gardé)", async () => {
+    const a = new RefusAudio(), b = new RefusAudio(); let x = anmelden(a); const y = anmelden(b);
+    a.refus = true; await a.play().catch(() => {}); await flush(); a.refus = false;
+    x(); x = anmelden(a);
+    await spielen(b); await flush();
+    a.paused = false; a.feuer("play"); await flush();
+    expect(a.paused).toBe(false); expect(b.paused).toBe(true);
+    x(); y();
+  });
+  it("le rejet de play() reste visible pour l'appelant", async () => {
+    const a = new RefusAudio(); const x = anmelden(a); a.refus = true;
+    await expect(a.play()).rejects.toThrow("no");
+    x();
   });
 });

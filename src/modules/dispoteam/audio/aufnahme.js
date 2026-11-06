@@ -21,7 +21,7 @@
 import { AUDIO_MAX_MS, mimeWaehlen } from "./vertrag.js";
 
 export const START_FRIST_MS = 15000;
-export const SPRUNG_MS = 1500;   // un pas de minuteur plus long = interruption (page cachée, veille)
+export const SPRUNG_MS = 1500;   // borne d'UN pas pour l'affichage (la durée envoyée vient du décodage)
 export const FEHLER_TEXTE = {
   "nicht-moeglich": "Sprachaufnahme auf diesem Gerät nicht möglich",
   verweigert: "Mikrofon blockiert. Bitte den Zugriff erlauben: auf das Schloss-Symbol links neben der Adresse tippen → Mikrofon → Erlauben, dann die Seite neu laden. (iPhone: Einstellungen → Safari → Mikrofon → Erlauben.)",
@@ -121,16 +121,16 @@ export function aufnahmeErstellen({ umgebung, onZustand, takt = 100 } = {}) {
     if (doc) doc.addEventListener("visibilitychange", beiSichtbarkeit);
     melden({ phase: "nimmt-auf", fehler: null, ...LEER_Z });
     uhr = u.setInterval(() => {
-      // Durée = somme des pas MESURÉS, chacun borné : un minuteur gelé (page cachée, veille)
-      // ne fabrique pas 2:00 d'un coup ; un trou se lit comme une interruption → arrêt.
+      // Durée affichée = somme des pas MESURÉS, chacun borné : un minuteur gelé ne fabrique pas
+      // 2:00 d'un coup. Un trou n'arrête PAS la prise (tour 4) : un fil principal bloqué ou un
+      // appareil lent enregistrent normalement ; la page cachée a son propre arrêt ; la durée
+      // envoyée vient de l'audio décodé.
       const jetzt = u.jetzt(), schritt = jetzt - zuletzt; zuletzt = jetzt;
-      const luecke = schritt > SPRUNG_MS;
       gemessen += Math.max(0, Math.min(schritt, SPRUNG_MS));
       const p = pegelMessen();
       pegelReihe.push(p);
       if (gemessen >= AUDIO_MAX_MS) { gemessen = AUDIO_MAX_MS; melden({ dauerMs: AUDIO_MAX_MS, pegel: p }); stoppen(); return; }
       melden({ dauerMs: gemessen, pegel: p });
-      if (luecke) stoppen();
     }, takt);
     return z;
   }

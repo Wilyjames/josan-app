@@ -22,7 +22,14 @@ export function anmelden(el) {
   if (!el) return () => {};
   const eigen = Object.prototype.hasOwnProperty.call(el, "play"), vorher = el.play;
   if (typeof vorher === "function") {
-    el.play = function (...args) { stand.set(el, { nr: ++zaehler, perAufruf: true }); return vorher.apply(el, args); };
+    el.play = function (...args) {
+      stand.set(el, { nr: ++zaehler, perAufruf: true });
+      const r = vorher.apply(el, args);
+      // play() refusé (autoplay, iOS hors geste) : aucun événement « play » ne viendra consommer ce
+      // numéro — on le libère, pour qu'une reprise native plus tard soit numérotée à son événement.
+      if (r && typeof r.catch === "function") r.catch(() => { const s = stand.get(el); if (s && el.paused) s.perAufruf = false; });
+      return r;
+    };
   }
   const beimSpielen = () => {
     const s = stand.get(el);
@@ -41,6 +48,7 @@ export function anmelden(el) {
     angemeldet.delete(el);
     if (el.removeEventListener) el.removeEventListener("play", beimSpielen);
     if (typeof vorher === "function") { if (eigen) el.play = vorher; else delete el.play; }
+    stand.delete(el);   // réinscrit plus tard : aucun numéro périmé
   };
 }
 export function istAngemeldet(el) { return angemeldet.has(el); }
@@ -62,6 +70,7 @@ export function naechsteGeschwindigkeit(v) {
   const i = GESCHWINDIGKEITEN.indexOf(v);
   return GESCHWINDIGKEITEN[(i + 1) % GESCHWINDIGKEITEN.length];
 }
+export function geschwindigkeitSetzen(el, v) { if (el) { try { el.playbackRate = v; } catch { /* rien */ } } }
 export function geschwindigkeitText(v) { return String(v).replace(".", ",") + "×"; }
 
 // La bulle branchée sur son élément : inscription, écouteurs, vitesse.

@@ -7,18 +7,16 @@
 //  « lädt » et « nicht verfügbar » (fichier absent, illisible, pas un
 //  data:audio/, ou forme d'onde invalide) ne plantent pas.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { getFile } from "../../../lib/files.js";
 import AudioIcon from "./AudioIcon.jsx";
-import { audioAriaText, dauerText, wellenformGueltig } from "./vertrag.js";
-import { umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, blaseVerbinden } from "./wiedergabe.js";
+import { audioAriaText, dateiSpielbar, dauerText, wellenformGueltig } from "./vertrag.js";
+import { umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, geschwindigkeitSetzen, blaseVerbinden } from "./wiedergabe.js";
 import { audioStilEinhaengen } from "./audioStil.js";
 
 const id = (s) => s;
 const LEER = Array.from({ length: 32 }, () => 0.3);
 
-// Le fichier lu est-il jouable ici ? (data:audio/…)
-export const dateiSpielbar = (f) => !!f && typeof f.data === "string" && f.data.startsWith("data:audio/");
 
 export function BlaseAnsicht({ zustand = "bereit", spielt = false, positionMs = 0, dauerMs = 0, wellenform, tempo = 1, tt = id,
   onUmschalten, onSpringen, onTempo }) {
@@ -63,24 +61,24 @@ export function BlaseAnsicht({ zustand = "bereit", spielt = false, positionMs = 
 export default function AudioBlase({ audio, tt = id, ladeDatei = getFile }) {
   const dateiId = audio && audio.dateiId;
   const welleOk = !audio || audio.wellenform == null || wellenformGueltig(audio.wellenform);
-  const [datei, setDatei] = useState(() => (dateiId && welleOk ? undefined : null));
+  // Le fichier lu, rangé sous SA dateiId : l'état « lädt » se déduit (aucun setState synchrone dans un effet).
+  const [geladen, setGeladen] = useState({ key: null, datei: undefined });
   const [spielt, setSpielt] = useState(false);
   const [positionMs, setPositionMs] = useState(0);
   const [tempo, setTempo] = useState(1);
   const [el, setEl] = useState(null);   // ref par état : l'effet suit le changement d'élément
-  const tempoRef = useRef(1);
   const dauerMs = Number(audio && audio.dauerMs) || 0;
+  const datei = !dateiId || !welleOk ? null : geladen.key === dateiId ? geladen.datei : undefined;
 
   useEffect(() => { audioStilEinhaengen(); }, []);
   useEffect(() => { let aktiv = true;
-    if (!dateiId || !welleOk) { setDatei(null); return undefined; }
-    setDatei(undefined);
-    Promise.resolve().then(() => ladeDatei(dateiId)).then((f) => { if (aktiv) setDatei(dateiSpielbar(f) ? f : null); })
-      .catch(() => { if (aktiv) setDatei(null); });
+    if (!dateiId || !welleOk) return undefined;
+    Promise.resolve().then(() => ladeDatei(dateiId)).then((f) => { if (aktiv) setGeladen({ key: dateiId, datei: dateiSpielbar(f) ? f : null }); })
+      .catch(() => { if (aktiv) setGeladen({ key: dateiId, datei: null }); });
     return () => { aktiv = false; };
   }, [dateiId, welleOk, ladeDatei]);
-  useEffect(() => blaseVerbinden(el, { tempo: tempoRef.current, onSpielt: setSpielt, onPosition: setPositionMs, onFehler: () => setDatei(null) }), [el]);
-  useEffect(() => { tempoRef.current = tempo; if (el) el.playbackRate = tempo; }, [tempo, el]);
+  useEffect(() => blaseVerbinden(el, { onSpielt: setSpielt, onPosition: setPositionMs, onFehler: () => setGeladen({ key: dateiId, datei: null }) }), [el, dateiId]);
+  useEffect(() => { geschwindigkeitSetzen(el, tempo); }, [tempo, el]);
 
   const zustand = datei === undefined ? "laedt" : datei === null ? "fehlt" : "bereit";
   return (

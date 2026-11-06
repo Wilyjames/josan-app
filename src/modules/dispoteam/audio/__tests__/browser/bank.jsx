@@ -22,14 +22,22 @@ class FakeMR {
   start() { this.state = "recording"; }
   stop() { this.state = "inactive"; this.ondataavailable({ data: new Blob([WAV], { type: "audio/wav" }) }); this.onstop(); }
 }
+// Arrêt ASYNCHRONE comme un vrai navigateur (onstop 400 ms plus tard) : pour les chemins Senden.
+class LangsamMR extends FakeMR { stop() { this.state = "inactive"; setTimeout(() => { this.ondataavailable({ data: new Blob([WAV], { type: "audio/wav" }) }); this.onstop(); }, 400); } }
 const spur = { stop() {} };
+window.__envois = [];
+// un envoi LENT (dépôt + réseau) : un second clic pendant l'envoi ne doit rien envoyer de plus
+const langsamSenden = async (e) => { window.__envois.push(e.dauerMs); await new Promise((r) => setTimeout(r, 800)); };
 const umgebung = { navigator: { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [spur] }) } }, MediaRecorder: FakeMR, AudioContext: null, document: null };
+
+const umgebung2 = { ...umgebung, MediaRecorder: LangsamMR };
 
 createRoot(document.getElementById("root")).render(
   <div>
     <div id="b1"><AudioBlase audio={A} ladeDatei={ladeDatei} /></div>
     <div id="b2"><AudioBlase audio={A} ladeDatei={ladeDatei} /></div>
     <div id="auf"><AudioAufnahme umgebung={umgebung} onAufnahme={async () => {}} /></div>
+    <div id="auf2"><AudioAufnahme umgebung={umgebung2} onAufnahme={langsamSenden} /></div>
   </div>
 );
 window.__bankBereit = true;
