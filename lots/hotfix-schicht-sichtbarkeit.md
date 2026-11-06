@@ -28,3 +28,10 @@ C. Zwilling : actif jusqu'à la désactivation explicite ; sortir du Baustelleka
 D. Bestätigung du mois : un geste « Ganzen Monat bestätigen » dans la vue du Mitarbeiter, qui ne prend QUE les Schichten envoyées et non encore confirmées du mois. Après un update, la barre ne propose QUE les `neue` (même logique que GanzeWocheLeiste). Wortlaut allemand neuf : à déclarer.
 E. Bancs : visibilité (non envoyé passé, en cours, futur → invisible ; envoyé → visible), import Excel sans envoi → invisible, Schicht ajoutée après envoi → invisible jusqu'au renvoi, Zwilling, mois et update seul. Mutants sur chaque garde.
 F. Déploiement : relecture adverse, puis deploy:beide (staging AVANT prod), curl des 3 URL. Retour arrière actuel : 0da52d588 / index-CQvIsAM2.js (et avant : 78c7a3e0d).
+
+## CORRECTION DE WILFRID (20:15) : pas le MOIS, la SEMAINE
+« pas pour confirmer tout le mois mais toute la semaine ». Les points 4 et D sont donc REMPLACÉS par ceci :
+- Le geste existe déjà : `GanzeWocheLeiste.jsx` (`onAlle`, `sammeln`, `neue`). Mais `sammel = sammeln && anzahl >= 2`, et le plan du Mitarbeiter le passe avec `sammeln={false}` (03.11, « DESIGN PLAN » : la Sammel-Geste est portée par « Deine Woche »). VÉRIFIER que « toute la semaine bestätigen » est bien atteignable dans la vue du Mitarbeiter, sinon le rétablir.
+- Après un update (une Schicht changée ou ajoutée, puis renvoyée par Plan senden), la barre ne propose QUE les `neue`, pas toute la semaine.
+- La barre ne prend que des Schichten ENVOYÉES (state:wa) et non confirmées, jamais une Schicht du passé non envoyée (point A).
+- Bancs : semaine envoyée → un geste confirme tout ; update → seul l'update est proposé ; une Schicht non envoyée n'est jamais prise.
