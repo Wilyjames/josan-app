@@ -30,11 +30,10 @@ describe("lenteur B-1 · préchargement des écrans faul", () => {
     expect(vorZiele).toEqual(appZiele);
     expect(FAUL_LADER.length).toBe(14);
   });
-  it("AuthGate le lance avec le profil (maSchlankNachProfil), quel que soit le schalter", () => {
-    const z = GATE.split("\n").find((l) => l.startsWith("const maSchlankNachProfil"));
-    expect(z).toMatch(/\bfaulVorladen\(\)/);
-    expect(z.indexOf("faulVorladen()")).toBeGreaterThan(z.indexOf("if (MA_SCHLANK_AN)"));
-    expect(z).toMatch(/\(\); faulVorladen\(\); \}/);   // après l'instruction du schalter, pas dans sa branche
+  it("AuthGate le lance avec le profil (ligne du profil « ok »), quel que soit le schalter — la ligne maSchlankNachProfil reste figée (r355)", () => {
+    const z = GATE.split("\n").find((l) => l.includes('if (erg.zustand === "ok") maSchlankNachProfil(data && data.role);'));
+    expect(z).toMatch(/maSchlankNachProfil\(data && data\.role\); if \(erg\.zustand === "ok"\) faulVorladen\(\);/);
+    expect(GATE.split("\n").find((l) => l.startsWith("const maSchlankNachProfil"))).not.toMatch(/faulVorladen/);
     // chargé À LA DEMANDE : un import statique depuis AuthGate (chunk de démarrage) mettrait les 14 écrans dans
     // l'enveloppe du boot (scripts/lib/chunk-plan.mjs, HÜLLE) — mesuré : 4 écrans passent dans `geteilt`, +63 ko br au démarrage.
     expect(GATE).not.toMatch(/import \{[^}]*\bfaulVorladen\b[^}]*\} from/);
