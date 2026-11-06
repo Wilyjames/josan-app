@@ -5,6 +5,14 @@
 > - Aucun secret, aucun e-mail, aucun nom réel, aucun identifiant de modèle. Un profil se désigne par son uuid.
 > - Le bloc **PROMPT DE REPRISE** est au § 12.
 
+> **MISE À JOUR FINALE (06.11 ~18 h 40, bascule ordonnée par Wilfrid)**
+> - Tête `coord/okt-umschluesseln` = **`a0420205c`**. Patch-id `a1f8d7964..a0420205c` = **`f09965ccdcb3`**. ETAT `0b71b7ed0`.
+> - **Mutants du tour 3 : 24/24 MORTS** : MAJ1a–f, A5, A7, A9, B3, m-5 ×3, m-6, m-1, m-2, m-8, secours ×4, m-4, Mb4b, Mb4c. **Il n'en reste aucun.**
+> - Rouges sur `a1f8d7964` : garde 2, okt-pruefen 5, R6 6, woche-leeren 2. 23 bancs liés verts. Lint propre. liens et refus-motif verts (codes nus, rc 0).
+> - **RENDU du tour 3 ENVOYÉ** à la coordination (06.11 ~18 h 35). Verrous : les 3 false. Aucun `--anwenden`.
+> - **File restante** : attendre le verdict de la relecture de `a1f8d7964..a0420205c`. Si rejeté : corriger au-dessus (même méthode). Si accepté : rien, la coordination joue R6 staging (21) puis prod (14).
+> - Les § 7 et § 11 ci-dessous datent d'avant la fin des mutants : **ce bloc les remplace.**
+
 ---
 
 ## 0. Qui tu es, et les règles dures
@@ -450,6 +458,6 @@ git fetch origin coord/uebergabe && git show FETCH_HEAD:lots/okt.md
 puis la dernière preuve de la coordination : git fetch origin coord/preuves-r6 && git show FETCH_HEAD:PREUVE-R6-T2.md
 Ta coordination est la session session_01UVC4SriU6tuHvoUfahvcHa : tu lui écris par send_message (MCP claude-code-remote), en français, court, sans accusé de réception ; tu lis ses messages par ReadNotifications.
 Règles dures : ni prod, ni staging, ni base réelle en écriture, ni SQL à la main, ni deploy, ni droit changé ; n'ouvre aucune app. Lectures et essais à blanc prod/staging autorisés. Les écritures prod/staging : la coordination seule. Ne touche ni src/legacy/App.jsx, ni src/styles*, ni src/lib/baustelleCascade.js, ni storage.js, supabase.js, planung.js, chat/repository.js. Aucune donnée personnelle (ni nom, ni e-mail, ni secret, ni identifiant de modèle) dans le dépôt ou les messages. Pas de PR, pas de stash, pas de force-push. Tu pousses seulement sur coord/okt-umschluesseln, et ta ligne d'état en tête de SYNC/ETAT-okt-umschluesseln.md sur coord/sync-fenetres. Un fichier vitest à la fois. Les verrous (REPARATUR_FREIGEGEBEN, LEEREN_FREIGEGEBEN, ANWENDEN_FREIGEGEBEN) restent false dans le dépôt.
-État : tête coord/okt-umschluesseln = a0420205c (tour 3 de la relecture R6, au-dessus de a1f8d7964, poussé, RENDU pas encore envoyé). Prochain geste : § 11 du fichier — finir les 24 mutants du tour 3 (liste § 7 ; 13 déjà morts : MAJ1a–f, A5, A7, A9, m-5 ×2, B3, m-6), puis patch-id a1f8d7964..tête, eslint, les deux contrôles LAUF 4, ligne d'état, et le RENDU (sha, patch-id, rouges sur a1f8d7964 : garde 2, okt-pruefen 5, R6 6, woche-leeren 2 ; mutants n/24 ; compte prod m-2 = 11 689 entrées / 9 274 ids ; verrous false). Ensuite attendre le verdict ; accepté → la coordination joue R6 staging (21) puis prod (14), toi rien.
+État : tête coord/okt-umschluesseln = a0420205c (tour 3 de la relecture R6, au-dessus de a1f8d7964, patch-id f09965ccdcb3), poussé ; mutants 24/24 morts ; RENDU envoyé ; ETAT 0b71b7ed0. Prochain geste : lire les messages de la coordination et attendre le verdict de la relecture a1f8d7964..a0420205c. Rejeté → corriger au-dessus (rouge sur le parent, vert, mutants, eslint, deux contrôles LAUF 4, push, ligne d'état, RENDU). Accepté → rien : la coordination joue R6 staging (21) puis prod (14). Aucun --anwenden de ta part.
 Fin des messages de commit : « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> » et « Claude-Session: https://claude.ai/code/session_01UVC4Suq5JXKNDi1vPkzwr2 ».
 ```
