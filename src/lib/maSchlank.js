@@ -73,9 +73,18 @@ export function schaleNehmen({ role, konto, appBereit, an = MA_SCHLANK_AN } = {}
 /** Pour les bancs. */
 export function _schaleVergessen() { schaleKonto = null; }
 
-/** Was vor dem Profil vorgeladen wird : "app" (Schalter AUS : immer, wie bisher), "ma", oder null. */
-export function vorladenZiel({ an = MA_SCHLANK_AN, letzteRolle = letzteRolleLesen() } = {}) {
+/** LENTEUR 06.11 · point 10 : le seuil de la mise en page MA (téléphone ≤ 620 px ; la tablette `.maapp`
+ *  commence à 621 px, styles.js ; = TELEFON_HOCH de lib/planung/dispoReihenfolge.js, recopié ici :
+ *  ce module vit dans le chunk de démarrage). Banc : lenteur-0611/l10-vorladen-neues-geraet. */
+export const MA_TELEFON_MEDIA = "(max-width:620px)";
+const schmalJetzt = () => { try { return typeof globalThis.matchMedia === "function" && !!globalThis.matchMedia(MA_TELEFON_MEDIA).matches; } catch { return false; } };
+
+/** Was vor dem Profil vorgeladen wird : "app" (Schalter AUS : immer, wie bisher) oder "ma". Nie null.
+ *  LENTEUR 06.11 · point 10 (Entscheid Koordinator) : ohne gemerkte Rolle (neues Gerät) entschied
+ *  `null` — nichts lud vor dem Profil, App + `geteilt` warteten (gemessen : MA 390 +638 ms, Dispo
+ *  desktop +0,9 bis +1,1 s gegenüber Schalter AUS). Jetzt nach dem Bildschirm : schmal → "ma", breit → "app". */
+export function vorladenZiel({ an = MA_SCHLANK_AN, letzteRolle = letzteRolleLesen(), schmal } = {}) {
   if (!an) return "app";
-  if (!letzteRolle) return null;
+  if (!letzteRolle) return (schmal === undefined ? schmalJetzt() : !!schmal) ? "ma" : "app";
   return letzteRolle === "mitarbeiter" ? "ma" : "app";
 }

@@ -40,7 +40,7 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
 
   it("③ Vorladen", () => {
     for (const l of [null, "mitarbeiter", "disposition"]) expect(vorladenZiel({ an: false, letzteRolle: l })).toBe("app");
-    expect(vorladenZiel({ an: true, letzteRolle: null })).toBeNull();
+    expect([vorladenZiel({ an: true, letzteRolle: null, schmal: true }), vorladenZiel({ an: true, letzteRolle: null, schmal: false })]).toEqual(["ma", "app"]);   // LENTEUR 10 (jeton coordinateur 06.11) : appareil neuf — d'après l'écran, jamais null
     expect(vorladenZiel({ an: true, letzteRolle: "mitarbeiter" })).toBe("ma");
     expect(vorladenZiel({ an: true, letzteRolle: "disposition" })).toBe("app");
     letzteRolleMerken("mitarbeiter");
