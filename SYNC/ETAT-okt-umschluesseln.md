@@ -1,5 +1,6 @@
 # ÉTAT okt-umschluesseln
 
+- 2026-11-06 · okt-umschluesseln · réparation des données RENDU 6ebf51601..c6f1d606f · R1 avis notifv2 → table, R2 stammdaten blob/ligne, R3 fiches dokumente v2, R4 audit ouvert (lecture seule) ; verrou REPARATUR_FREIGEGEBEN, essai à blanc, --pruefen · bancs R1 10, R2 8, R3 8, R4 4 ; 38 mutants rouges · rien contre une base
 - 2026-11-06 · okt-umschluesseln · étape 6 RENDU a3a5589c3 · --anwenden verrouillé dans le code, preuve de visibilité avant écriture, --pruefen=<ts> lecture seule ; compte et séquence ci-dessous · okt-pruefen-pglite 13, okt-essai-a-blanc 10 ; 18 mutants rouges · rien contre une base
 - 2026-11-06 · okt-umschluesseln · étape 5 RENDU b61be8f6b + 241b091c1 · fils de chat, lectures strictes, revue d'octobre traitée, preuve PGlite tables/lignes · okt-revue 17, okt-tabellen-pglite 6, okt-umschluesseln 33, okt-essai-a-blanc 9 ; 45 mutants rouges · rien contre une base
 - 2026-11-06 · okt-umschluesseln · étape 4 RENDU 87e5a8bd5 · replis 1 et 2 par la personne, conf2 compris, familles de valeurs recalées ou listées · okt-umschluesseln 33/33, 25 mutants rouges · rien contre une base
@@ -19,3 +20,16 @@
 3. Plan direct, sans écrire : la même commande sans --lesen-aus → même plan que 2.
 4. Écriture : la même commande + `--anwenden` → noter `<ts>` dans « Photo backup:woche-ersetzen:<ts> écrite ET relue » et vérifier « visibilité : rôle postgres voit toute la table ».
 5. Relecture : `node scripts/dispo/woche-ersetzen.mjs --welt=staging --pruefen=<ts> --klassor="<xlsx>"` → « PRÜFUNG backup:woche-ersetzen:<ts> : 0 écart », code 0. Code 1 : écarts listés ; ne pas passer à la semaine suivante ; retour par `--wiederherstellen=<ts>` (plan), puis `--wiederherstellen=<ts> --anwenden`.
+
+## Lot « réparation des données » — R1…R4 (06.11.2026)
+
+Outils : `scripts/reparatur/r{1,2,3,4}-*.mjs`, décision pure dans `src/lib/reparatur/`, cadre commun `scripts/reparatur/_rahmen.mjs`. Écriture verrouillée dans le code (`REPARATUR_FREIGEGEBEN = false`, un commit au signal). Compte : le même que pour octobre (porte `sql-mondes.mjs`, rôle postgres) ; l'outil exige la preuve qu'il voit toute la base avant d'écrire et avant --pruefen.
+
+**Fichier de requêtes en lecture seule** (pour la voie read-only du coordinateur) : `node scripts/reparatur/<outil> --abfragen [--von=… --bis=…]` imprime `{ nom: sql }`, toutes des select. Exécuter chacune, rendre `{ nom: [lignes] }` → c'est le fichier de `--lesen-aus`. Une requête absente du fichier = refus (pas « vide »).
+
+**Séquence par cas, staging puis prod** (`--welt=staging`, puis `--welt=prod`) :
+1. `--abfragen` → fichier ; 2. essai à blanc `--lesen-aus=<f.json>` ; 3. plan direct (sans --lesen-aus) → même plan ; 4. `--anwenden` (après le signal) → noter `<ts>` ; 5. `--pruefen=<ts>` → « 0 écart ».
+- R1 : `node scripts/reparatur/r1-glocken.mjs --welt=staging --am=2026-11-02 --erwartet=12 [--lesen-aus=… | --anwenden]` ; refus si un seul avis est déjà en table (typ+ref+an+ziel ou quelle_id) ; écrit par glocke_senden, un avis par appel, revérifié absent juste avant ; le KV n'est pas touché.
+- R2 : `node scripts/reparatur/r2-stammdaten.mjs --welt=staging --erwartet=7 [...]` ; liste les 7 avec la source retenue par champ (journal stammdaten) ; ligne réécrite par stammdaten_fiche_schreiben (CAS fiche_version), blob par CAS sur sa version ; indécidable / côtés mêlés / blob sans nom qui ferait foi : de côté pour Wilfrid. Fiches sans nom comptées. Aucune valeur imprimée.
+- R3 : `node scripts/reparatur/r3-dokumente.mjs --welt=staging --von=2026-10-30T07:45:00Z --bis=2026-10-30T08:05:00Z --erwartet=2 [...]` (08:53 heure de Berlin = 07:53Z) ; v2 reconstruite depuis payload.details.ueberschrieben ; lit d'abord les lignes ausgangsdokumente ; reposée par dokument_setzen (CAS par fiche) seulement si la v2 manque en ligne et dans le KV ; saisie changée depuis, valeur coupée « … » ou nulle : de côté. --pruefen relit par le KV et par dokument_lesen.
+- R4 : `node scripts/reparatur/r4-loeschaudit.mjs --welt=staging [--lesen-aus=…]` — LECTURE SEULE, pas de --anwenden : dit si la suppression est finie côté tables, liste les lignes kaskaden sans entrée au journal (fermée hors fenêtre / OUVERTE). La clôture : la reprise de l'app, après le hotfix.
