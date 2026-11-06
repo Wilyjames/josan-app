@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T16:01:00.318Z",
+ "erzeugtAm": "2026-11-06T17:28:03.972Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -1736,7 +1736,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -1761,7 +1761,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -1841,17 +1841,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kontrolle.aktionen",
@@ -7687,7 +7687,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -7712,7 +7712,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -7792,17 +7792,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kosten",
@@ -9136,7 +9136,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -9161,7 +9161,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -9241,17 +9241,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kosten",
@@ -15321,7 +15321,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -15346,7 +15346,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -15426,17 +15426,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kosten",
@@ -23753,7 +23753,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -23778,7 +23778,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -23858,17 +23858,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kosten",
@@ -25421,7 +25421,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -25446,7 +25446,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.fenster",
@@ -25536,17 +25536,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kraftstoff-postfach-entfernen",
@@ -28257,7 +28257,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -28282,7 +28282,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -28362,17 +28362,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kosten",
@@ -29495,7 +29495,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -29520,7 +29520,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -29600,17 +29600,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kosten",
@@ -33332,7 +33332,7 @@
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 53
+    "zeile": 54
    },
    {
     "anker": "kette.abgebrochen",
@@ -33357,7 +33357,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kette.gesperrt",
@@ -33437,17 +33437,17 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 66
+    "zeile": 67
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 76
+    "zeile": 77
    },
    {
     "anker": "kosten",
@@ -35086,12 +35086,12 @@
      {
       "anker": "kette.abbrechen-zurueck",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 53
+      "zeile": 54
      },
      {
       "anker": "kette.wiederholen-zurueck",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 76
+      "zeile": 77
      }
     ]
    }
@@ -37469,7 +37469,7 @@
      {
       "anker": "kette.fehlgeschlagen",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 92
+      "zeile": 93
      },
      {
       "anker": "verwaltung.unterlagenkasten",
@@ -39616,7 +39616,7 @@
      {
       "anker": "kette.abbrechen-zurueck",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 53
+      "zeile": 54
      },
      {
       "anker": "kette.abgebrochen",
