@@ -30,4 +30,5 @@
 - de B : tête dispoteam-modern ; banc notif-bout-en-bout à relire.
 
 ## Alertes relayées à A
+- 20:54Z URGENT droits+paie (C.aud-plan) PS-01 : garde KV conf2 ne juge que la clé, MA forge « bestaetigt » lu par torBestaetigt (prod), banc rouge b948664 ; 150600 ne couvre pas. Décision A attendue.
 - 20:53Z URGENT droits (C.aud-notif) : glocke_senden, un MA écrit une cloche/push libre à tout collègue `ma:` (prod), banc rouge be69fc2ad. Décision A attendue.
