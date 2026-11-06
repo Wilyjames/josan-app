@@ -561,13 +561,10 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // quand sa feuille est ouverte ; il LIT la cible du clic pour refermer la
       // feuille, aucun preventDefault, aucun stopPropagation. Fond neutre relu.
       "modules/gemeinsam/JosanWahl.jsx": ["mousedown"],
-      // 28.10.2026 · R3.5.1 (RETEST B7, kaskade_journal) : la reprise des cascades
-      // attend le premier geste (lib/kaskadeNachholen.js). Capture sur `document`,
-      // pose au montage de la barre hors ligne ; il LIT `isTrusted` (un clic de
-      // script ne compte pas) et lance au plus UNE reprise par session — aucun
-      // preventDefault, aucun stopPropagation, rien n'est écrit à l'ouverture.
-      // Fond neutre relu : src/lib/__tests__/r351-kaskade-nachholen-geste.test.js ⑥.
-      "components/OfflineLeiste.jsx": ["pointerdown"],
+      // 28.10.2026 · R3.5.1 : la barre hors ligne posait ici un `pointerdown` (la reprise
+      // des cascades attendait le premier geste). HOTFIX 06.11.2026 (incident staging) :
+      // RETIRÉ — un geste ne lance plus aucune reprise (lib/kaskadeNachholen.js inerte ;
+      // banc src/lib/__tests__/r351-kaskade-nachholen-geste.test.js ⑤ ⑥).
       // 28.10.2026 · train-r355 (EXT-14) — R3.5.5 EXT-25 f4cbd1a9b : le cache geo
       // n ecrit plus a l ouverture, il attend le premier vrai geste DANS le contenu
       // (lib/geo.js `gesteHorchen`). Capture sur `document`, pose a la premiere mise
