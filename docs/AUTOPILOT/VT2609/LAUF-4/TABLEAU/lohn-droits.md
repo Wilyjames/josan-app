@@ -17,3 +17,4 @@ Relecteur : C.aud-lohn. Migrations (NON posées ; la coordination pose, staging 
 | Date | Tête | État |
 |---|---|---|
 | 07.11.2026 | 3c49e0b8d | Bancs d'audit 9 rouges → verts (droits) + reste ①②②b verts ; témoins 31 ; mutants 33 SQL, 32 tués, 1 équivalent (D3-f). Voisins : bancs du miroir, de la Kraftstoff, des Anträge, des pièces, rechte/ ; Rückweg 27.10 adapté (ohneLD1). |
+| 07.11.2026 | (ce commit) | RENDU — merge de la prod t23 dcccbfb32 (sans conflit, aucun objet commun) ; patch-id 232ddcf7a378 sur dcccbfb32. Bancs lot 106/106. Arbre t23 + droits-fuites ce17d6730 + 140300 + doku-d123 + lot : df/ + anrufen + audit 283/284 (zz-rv-t5 t4 : fichier d'une autre session), rechte/ 195/196 (rollen-inventar : r8Testkonten.js, rouge sur la prod), voisins 89/91 (2 w4 : mondes « sans df » sans 140300, verts sans df). Mutants 33 SQL : 32 tués, 1 équivalent. App.jsx 22520, non touché. |
