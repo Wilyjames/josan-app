@@ -15,6 +15,7 @@ import { tt } from "../../i18n.js";
 import { frage } from "../../lib/frage.js";
 import { TOR } from "../../lib/dokument/aktionsplan.js";
 import { planAusfuehren, PLAN_STAND } from "./planAusfuehrung.js";
+import { registerRepository } from "./registerRepository.js";
 
 export const RUECKWEG_LABEL = Object.freeze({
   zeigerSchliessen: "Zeiger schließen", zeigerWiederOeffnen: "Zeiger wieder öffnen",
@@ -70,5 +71,27 @@ export async function planSchrittAusfuehren({ plan, schritt, von = null, drole =
   } catch (e) {
     return { ausgefuehrt: false, stand: PLAN_STAND.REFUS, ton: "warn",
       text: tt((e && e.message) || "Speichern fehlgeschlagen") };
+  }
+}
+
+/** zeigerWiederOeffnen (le Rückweg nommé de zeigerSchliessen) : question avec
+ *  motif obligatoire, puis la porte du registre, qui trace et prévient. */
+export async function zeigerWiederOeffnenAusfuehren({ id, von = null, fragen = frage, repo = registerRepository }) {
+  const a = await fragen({
+    titel: tt("Zuordnung wieder öffnen?"),
+    text: tt("Die geschlossene Zuordnung wird wieder offen."),
+    details: tt("Der Zeiger bekommt seinen Autor und sein Datum zurück; wer sich darauf stützt, wird benachrichtigt. Der Grund bleibt im Verlauf."),
+    eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+    okLabel: tt("Wieder öffnen"),
+  });
+  const grund = String((a && a.text) || "").trim();
+  if (!a || !a.ok) return { ausgefuehrt: false, text: "", ton: "info" };
+  if (!grund) return { ausgefuehrt: false, text: tt(STAND_TEXT[PLAN_STAND.GRUND_FEHLT]), ton: "warn" };
+  try {
+    const r = await repo.zeigerWiederOeffnen(id, { von, grund });
+    if (r && r.refus) return { ausgefuehrt: false, ton: "warn", text: tt(r.refus.text || r.refus.code || "Speichern fehlgeschlagen") };
+    return { ausgefuehrt: true, ton: "ok", text: tt("Zuordnung wieder offen — im Verlauf dokumentiert.") };
+  } catch (e) {
+    return { ausgefuehrt: false, ton: "warn", text: tt((e && e.message) || "Speichern fehlgeschlagen") };
   }
 }

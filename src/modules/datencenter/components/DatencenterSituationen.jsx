@@ -26,6 +26,8 @@ import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { planFuerVorschlag, planFuerFehlendeDeckung } from "../../../lib/dokument/aktionsplan.js";
 import { planSchrittAusfuehren } from "../planSchritt.js";
 import DatencenterPlan from "./DatencenterPlan.jsx";
+import DatencenterAuffaelligkeiten from "./DatencenterAuffaelligkeiten.jsx";
+import { berlinTag } from "../../../lib/dates.js";
 
 const tagLabel = (iso) => {
   const s = String(iso || "");
@@ -48,7 +50,7 @@ async function porte(aufruf, { toast, ok }) {
 
 // R3.3 — `darfSchreiben` : die Porte des Registers (Wache « dateien ») lehnt
 // Rollen ohne dieses Recht ab ; ihre Knöpfe erscheinen dann nicht (QM liest).
-export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true, drole = "", neuBerechnen = null }) {
+export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true, drole = "", neuBerechnen = null, auffaelligkeiten = null }) {
   const [laeuft, setLaeuft] = useState(null);
   // K3/fn-datencenter : le plan OUVERT (un instantané : il survit à la ligne qui
   // disparaît quand sa première étape est faite) et les étapes déjà confirmées.
@@ -208,6 +210,9 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
             ))}
           </ul>}
       </section>
+      {/* ④ LA VEILLE : ses Auffälligkeiten, leur plan, leur report */}
+      <DatencenterAuffaelligkeiten auffaelligkeiten={auffaelligkeiten} vorschlaege={s.vorschlaege || []}
+        darfSchreiben={darfSchreiben} onPlan={planOeffnen} toast={toast} heute={berlinTag(new Date())} />
     </div>
   );
 }

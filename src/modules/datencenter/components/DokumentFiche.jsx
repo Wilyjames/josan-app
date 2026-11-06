@@ -21,7 +21,7 @@ const datum = (iso) => {
     : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 };
 
-export default function DokumentFiche({ fiche, zielName }) {
+export default function DokumentFiche({ fiche, zielName, onWiederOeffnen = null }) {
   if (!fiche) {
     return <div className="hint dc-fiche" data-anker="datencenter.fiche">
       {tt("Nicht gemessen: zu dieser Zeile liegt noch keine Lesung des Datencenters vor.")}</div>;
@@ -75,7 +75,9 @@ export default function DokumentFiche({ fiche, zielName }) {
             : <ul className="dc-unterliste">
               {fiche.geschlossen.map((z) => (
                 <li key={z.id} className="fns">✕ {zielText(z)} · {z.geschlossenVon || "—"} · {datum(z.geschlossenAm)}
-                  {z.grund ? ` · ${z.grund}` : ""}</li>
+                  {z.grund ? ` · ${z.grund}` : ""}
+                  {onWiederOeffnen && <button type="button" className="linkbtn dc-tap" data-anker="datencenter.fiche.zeiger-wiederoeffnen"
+                    onClick={() => onWiederOeffnen(z)}> ↺ {tt("Wieder öffnen")}</button>}</li>
               ))}
             </ul>}
       </div>
