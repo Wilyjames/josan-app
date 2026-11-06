@@ -289,11 +289,13 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
     const felder = secours({ spuren: [{ ...secoursEintrag(ANG), namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: ["id"] } }, PW] });
     const zuviel = secours({ spuren: [{ ...secoursEintrag(ANG), namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: ["nachher", "ref"] } }, PW] });
     const fremd = secours({ spuren: [secoursEintrag(ANG), { ...PW, namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: ["nachher"] } }] });
+    const leerF = secours({ spuren: [{ ...secoursEintrag(ANG), namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: [] } }, PW] });
+    const keinArray = secours({ spuren: [{ ...secoursEintrag(ANG), namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: "nachher" } }, PW] });
     const r = await mitAenderung(fiche, async () => {
       const n0 = await evZahl();
       const o = [];
       for (const f of [ohne, leer]) for (const argv of [[], ["--erwartet=2", "--anwenden", AK]]) o.push(["akteur", await jouer(["--welt=staging", `--aus-secours=${f}`, ...argv], { sqlTuer: sqlSp, freigabe: true })]);
-      for (const f of [felder, zuviel, fremd]) o.push(["felder", await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true })]);
+      for (const f of [felder, zuviel, fremd, leerF, keinArray]) o.push(["felder", await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true })]);
       const photos = await roh("select count(*)::int as n from public.app_state where key like 'backup:daten-reparatur:r6:%'");
       return { o, d: (await evZahl()) - n0, photos: photos[0].n };
     });
