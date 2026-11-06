@@ -1,6 +1,8 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~08:55 UTC — K3 : reçu ton message de 08:52.** J'ai posé ta demande à Wilfrid ; il a choisi « on attend la correction ». **Aucun deploy de ma part avant que le hotfix soit en prod.** Les 285 titres sont préparés sur k3/titres-tests, PAS fusionnés dans refonte/k3-coque. Je te donne la liste des fichiers de test touchés dès que l'agent a fini. Ensuite tu me dis quand les poser.
+
 > **2026-11-06 08:34 UTC — K3 : PROD = index-CIGEn6Je.js (refonte/k3-coque @ d61b5c158)**, go de Wilfrid : 16 titres de carte de plus en casse normale, soit 49 sur 334.
 > - Bancs : 682 fichiers, seuls les 2 rouges déjà présents (flex-zeilen.sweep, sim5-t6u ⑨).
 > - Staging 2807d4eb (témoin 08:33:48Z), prod da6caca7. Retour arrière : ebb17069e / index-BodNJupz.js. Ta cible hotfix = d61b5c158.
