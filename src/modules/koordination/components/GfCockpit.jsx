@@ -23,7 +23,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useLohnZaehlt } from "../../lohn/lohnMonatQuelle.js"; import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js"; import { lohnkostenRepository, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js";
+import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js"; import { lohnkostenRepository, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js";
 // 29.09.2026 · D4 — LES DEUX COCKPITS LISENT LA MÊME SOURCE. `problemSchichten`
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
@@ -177,7 +177,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const lohnZaehlt = useLohnZaehlt(data);   /* AUDIT L-M7 : la porte de la paie */   // 26.10.2026 : les entrées de la Statistik « Jahr »
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });   // 26.10.2026 : les entrées de la Statistik « Jahr »
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -203,7 +203,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     let geldFehler = false, jahr = null;
     try {
       if (data && data.weeks && data.weeks.length) {
-        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), lohnZaehlt }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
+        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date() }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
         erloese = +S.erloes || 0;
         lohn = +S.lohn || 0;   // les chantiers + les seaux de paie « ohne Baustelle » (plancher 8 h, absences payées, Büro)
         kraftstoff = +S.kraftstoff || 0;   // payé, sinon estimation (echterKraftstoff)
@@ -354,7 +354,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, lohnZaehlt, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis]);
 }

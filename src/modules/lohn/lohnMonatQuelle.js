@@ -35,7 +35,7 @@ import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sGet } from "../../lib/storage.js";
 import { kategorienAusDaten } from "./nachweis.js";
-import { normLohnKonfig, statusMapAlle, berechneLohnMonat, zaehltMit } from "./logic.js";
+import { normLohnKonfig, statusMapAlle, berechneLohnMonat } from "./logic.js";
 import { ausgleichFuer as ausgleichKette, naechsterMonat } from "./lohnAusgleich.js";
 import { azkAuszahlungBauer } from "./azkAuszahlungMonat.js";
 import { netMinutes, mitPausenregelAb } from "../../lib/lohn.js";
@@ -167,17 +167,6 @@ export function useLohnStatusMap(data, kfg) {
       : null),
     [kfg, confQ.data, data]);
   return { statusMap, confQ };
-}
-
-/** 06.11.2026 · AUDIT L-M7 — la porte « cette Schicht compte-t-elle dans le Lohn ? » pour les écrans de COÛT
- *  (Statistik, GF-Cockpit) : la MÊME que la paie (`zaehltMit`, Bestätigung « nur bestätigt »).
- *  Rend `null` tant que la configuration est en lecture (rien n'est jugé sur une absence). */
-export function useLohnZaehlt(data) {
-  const kf = useLohnKonfig(); const heute = heuteIso();
-  const konfig = useMemo(() => lohnMonatKonfig(kf.konfig, heute), [kf.konfig, heute]);
-  const { statusMap } = useLohnStatusMap(data, konfig);
-  const ohneBis = useMemo(() => ({ ...konfig, bisTag: null }), [konfig]);   // le coût d'un chantier planifié reste visible : seule la Bestätigung juge, pas « après aujourd'hui »
-  return useMemo(() => (kf.laedt ? null : (e) => zaehltMit(e, ohneBis, statusMap)), [kf.laedt, ohneBis, statusMap]);
 }
 
 /** Pour un écran HORS du module (App.jsx, LohnMonatView) : tout ce que

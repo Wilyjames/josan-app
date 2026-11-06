@@ -485,15 +485,7 @@ export function buildGeld(data,fin,opts){
   //  numéro de Lohnart et avec son arrondi à lui. En régime « hinweis » il
   //  vaut 0 et rien ne change — pas un centime de Rentabilität ne bouge.
   const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};const rateBy={}; // A (26.10) : le taux voyage, pour que le plancher 8 h se relise (`lohn/logic.js#mindestAusGeld`)
-  // 06.11.2026 · AUDIT L-M7 (ECR-2) : `O.lohnZaehlt(e)` — la MÊME porte que la paie (`zaehltMit`, Bestätigung
-  // « nur bestätigt »). Une Schicht que la paie ne compte pas coûte 0 € au chantier : ni Lohn, ni Zuschlag, ni
-  // VMA, ni plancher 8 h (pas de `rateBy`). Sans prédicat (appelant d'avant) : rien ne change.
-  const zaehltLohn=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null;
-  // AUDIT L-M12 : `O.befund` — la carte des Zeitbefunde de la paie (`istFuer` : décompte du Lohn-Manager > Ist « ok » > plan,
-  // Wortlaut 222/223). Sans carte : l'Ist brut d'avant.
-  const befundIst=O.befund&&typeof O.befund.istFuer==="function"?(e)=>O.befund.istFuer(e):null;
-  all.forEach(e=>{if(zaehltLohn&&!zaehltLohn(e)){lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};return;}
-    const L=lohnVoll(sd,e,e.date,befundIst?befundIst(e):istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
+  all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(L.net,vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
@@ -508,7 +500,7 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen,sd};}   // AUDIT m7 : `sd` voyage — `mindestAusGeld` lit le Stichtag `sd.mindestAusAb` de la paie (repli G.sd)
+  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen};}
 
 // ------------------------------------------------------------
 //  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
