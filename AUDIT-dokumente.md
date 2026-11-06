@@ -74,3 +74,4 @@ Vérifié conforme : le MA ne lit pas `state:notation` en REST ; sa projection n
 Audit du domaine terminé sur a1f95e4a4. À rejouer sur le train 23 dès que C donne le sha : `cp bancs/*.js src/__tests__/audit-dokumente/ && npx vitest run src/__tests__/audit-dokumente/`.
 - **doku-d123 @ e61ff108a — D-1 ACCEPTÉ (jeton App.jsx posé, identique au diff ; 61 verts + 10 it.fails D-3)**. D-4 toujours refusé.
 - **Arbre fusionné (règle C 21:36Z)** : doku-d123 + droits-fuites ce17d6730 → aucune régression propre au lot (28 rouges identiques avec et sans lot). Hors lot : droits-fuites + prod a1f95e4a4 seuls → 28 rouges médicaux (b2/b3/b4), transféré à C.
+- **doku-d123 @ 290fb2b83 — D-4 ACCEPTÉ** (A6 réécrit, un geste par transaction : vert ; rouge sur efcf193c3). Fusion prod + droits-fuites + lot : 28 rouges droits-fuites identiques sans le lot. Lot doku-d123 : D-1, D-2, D-4 acceptés ; D-3 ouvert.
