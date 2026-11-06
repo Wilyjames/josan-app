@@ -31,8 +31,9 @@ ne monte :
 
 ## A6 — glocke_zurueckziehen : la cloche de fil se retire chez son lecteur seul
 Migration : `20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql`.
-- Elle reprend mot pour mot la définition de droits-fuites (`20261106120100`), qui couvre le
-  cas ②.
+- Elle reprend mot pour mot la DERNIÈRE définition de droits-fuites, `20261106120500` ⑨, qui couvre
+  le cas ② et garde la clause médicale (C.rel-df, BLOQUE du 21:33Z). Sans droits-fuites dans le
+  monde, une garde `to_regprocedure` fait tourner la même porte sans la clause médicale.
 - Elle ajoute la porte lecteur pour les `chat:%`. Le cas ① restait ROUGE sur la tête de
   droits-fuites `ce17d6730`, mesuré : DF_EXIT=1.
 - Les cloches de maison et le relais restent retirables chez tous par un Büro-Platz.
@@ -50,3 +51,8 @@ Migration : `20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql`.
   - 9 mutants SQL, 9 tués.
 - Hors du lot : App.jsx et absender.js sont intacts.
 - RENDU envoyé à C.aud-notif.
+- 06.11 21:5xZ — 787f7aa99 (patch-id 047d272b322e) : BLOQUE de C.rel-df levé, 170100 part de 120500.
+  - Arbre ce17d6730 + d772bf88e + lot : droits-fuites + glocke-droits 216/216, EXIT=0.
+  - Le même arbre sans le lot : 182/183 ; le seul rouge est le banc de durée b1-kosten-perf, sans
+    rapport avec le lot.
+- VERDICT C.aud-notif sur b5dd804c5 : ACCEPTÉ, A1 et A6 clos.
