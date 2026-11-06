@@ -170,6 +170,20 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
   reconnaître par la garde un DÉPLACEMENT pur (même contenu sous une autre clé) ; et ne pas effacer
   la rangée si la renumérotation n'a pas tenu.
 
+### ZF-03 / ZF-04 / ZF-05 — coord/zf01-suite ec38d1cfd (B.zf01)
+- Mes bancs : zf03 2/2, zf04 4/4, zf05 2/2 **verts**.
+- **ZF-03 : ACCEPTÉ** (drapeau `vorschlagGeaendert`, clôture rouverte, cloche `dispo:lohn` depuis `istSetzen`).
+- **ZF-05 : ACCEPTÉ** (`krankGeplantWirkung` → `dispo:einsatzleiter` kritisch, id `antrag:<id>` = celui de la
+  Krankmeldung du MA, pas de doublon).
+- **ZF-04 : REFUSÉ partiel** — contre-épreuve `bancs/zf04-gegenprobe.test.js` 2 rouges :
+  - la seconde porte d'écriture (Präsenz-Kontrolle, `PraesenzKontrolle.jsx:506` → `istMarkeNachKorrektur`)
+    rend toujours `null` pour un profil sans Freigabe : pas de « offen », donc pas de cloche (la cloche de
+    `istSetzen` ne part que sur `st === "offen"`) ;
+  - `LohnBereich.jsx:466` compte toujours `r.st === "offen"` seulement : les cases sans marque qui s'écartent du
+    plan (Präsenz-Kontrolle, et toutes les anciennes) restent hors du point « Ist-Zeiten entschieden ».
+  La clôture de la Zeiterfassung (`istUnentschieden`) les voit, elle : il faut la même règle aux deux clôtures
+  et la même marque aux deux portes (`istMarkeNachKorrektur` → « offen » si ≠ plan, comme `abgleichBeimSpeichern`).
+
 ## Couvert / conforme / reste à lire
 
 **Lu et conforme (preuve par lecture ou sonde)** : Krank avec AU pendant un Urlaub (le Krank
