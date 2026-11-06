@@ -348,7 +348,23 @@ export function wasFehlt(zb) {
   // heures d'un absent, c'est réclamer des heures qui n'existent pas.
   if (zb.praesenz && zb.praesenz.status === "anwesend"
     && !(zb.ist && clean(zb.ist.von) && clean(zb.ist.bis))) out.push("ist");
+  // 06.11.2026 · ZF-04 — UNE IST-ZEIT NON TRANCHÉE N'EST PAS UNE IST-ZEIT RÉGLÉE. La clôture ne regardait
+  // que les bornes : l'Ist du Sakra (07–19 pour un plan 07–15) passait, le mois fermait, la paie restait
+  // au plan et personne n'avait tranché. Des heures sans « ok » qui sont « offen », ou qui s'écartent du
+  // plan (anciennes cases écrites sans marque), restent à trancher par l'Einsatzleitung.
+  if (istUnentschieden(zb)) out.push("ist_entscheidung");
   return out;
+}
+
+/** ZF-04 — l'Ist porte deux bornes, n'est pas « ok », et il est « offen » ou s'écarte du plan. */
+export function istUnentschieden(zb) {
+  const ist = zb && zb.ist;
+  if (!ist || !clean(ist.von) || !clean(ist.bis)) return false;
+  const marke = clean(ist.abgleich != null ? ist.abgleich : ist.st);
+  if (marke === "ok") return false;
+  if (marke === "offen") return true;
+  const plan = zb.plan || null;
+  return !plan || clean(plan.von) !== clean(ist.von) || clean(plan.bis) !== clean(ist.bis);
 }
 
 /** Les personnes encore `offen` d'un lot — ce que la clôture de mois NOMME
