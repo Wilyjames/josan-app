@@ -88,10 +88,12 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
 - MA sortis (lohnStamm), dédoublonnage Ereignis ↔ kfzKosten, Schulung datée de son `von`, Belegungen Unterkunft par Schichten confirmées.
 - Lohn-Agregat (mitLohnkosten) pour les profils sans taux : pas de double compte des seaux.
 - Unterkunft `aufteilungJeBaustelle` (méthode « naechte » du collecteur) : résidu au plus gros, Leerstand nicht_umlegen — RAS (« Nächte » compte en fait des jours d'occupation, cohérent num./dénom.).
+- Droits de lecture des chiffres : vues/RPC SQL (`stats_rentabilitaet_baustelle`, `agg_kosten_baustelle`, `kosten_zuordnungen`) obsolètes et révoquées (20261104060000, 20261104100000) ; le calcul vit dans le client (statistik/logic.js) sur les clés KV. `state:lohnkosten` = lohn.select|personalkosten.select ; `state:finanzen` lisible par tout le Dispo tant que la porte e20 (rentabilitaet.select) reste éteinte — décision K1E-03 derrière interrupteur, conforme au Wortlaut « tous les profils ont les statistiques ». RAS.
+- Datencenter : pièces Dokumentation avec montants de paie routées en catégorie confidentielle « lohn » (logic.js:644), voile `sichtbareKategorien` aussi en « Ganzes Haus ». RAS.
 - diagnose : contrôles de stockage, pas de chiffres de gestion.
 - Verlauf : bornes élargies d'un jour puis filtrées ; masque Fixgehalt (décision QCM).
 - Noté sans banc (Mineur) : « Kosten/Erlös je Mitarbeiterstunde » (WirtschaftCockpit.jsx:536) divise un Lohn calculé sur les minutes POINTÉES (istEinsatz) par les minutes du PLAN (wirtschaft.js:1467 `e.net`).
 
 ## Reste à lire
 
-Droits SQL des chiffres (laissés à C.aud-droits), Datencenter (registre documentaire, pas d'agrégat chiffré), module audit (QM).
+Module audit (QM) : pas de chiffres de gestion, non lu ligne à ligne. Audit du domaine terminé sur a1f95e4a4 ; à rejouer sur le sha du train 23.
