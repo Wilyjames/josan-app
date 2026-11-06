@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 04:12 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 04:22 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. Relancé à 01:35 UTC avec les décisions du coordinateur de 01:33 (wf_12c60431-544), en local, sans base réelle, sans suppression de données ni droit touché :
@@ -49,7 +49,18 @@
     - mutants-a est encore en cours.
     - Selon la décision de 23:46 UTC, le script passe ensuite seul au tour de DÉCLARATION (commentaire exact et it.skip « connu-limité »), puis à une vérification de conformité. Ces commits seront refaits ; rien n'est poussé avant ;
   - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; reprise à 02:42 UTC (4e reprise), les points 2 et 5 sont faits et le 6 est en cours ;
-  - option A : la relecture du tutoriel sur ed9777fb2, reprise à 02:58 UTC, règle du gel comprise. Son correctif 59643206f vient du cache, inchangé ; seul le relecteur repart ;
+  - option A : la relecture du tutoriel sur ed9777fb2 est FINIE (03:15 UTC). Elle REJETTE 59643206f pour sa ROBUSTESSE, pas pour son exactitude.
+    - Vrai aujourd'hui, et prouvé :
+      - rendu Chrome hors réseau, avec la vraie feuille : Tutorial au rang 1/5 à 1024, 1280, 1440 et 1920 px ;
+      - JSON reproductible octet pour octet ; 198 tests verts ; chaîne et portes à 0/0 ;
+      - le patch-id d'inventar.mjs est celui de 70b1affa7.
+    - 2 bloquants, dans le générateur scripts/tutorial/inventar.mjs, donc AUSSI dans 70b1affa7, en prod :
+      - la partie « écran » ne teste que l'existence de src/styles/refonte/side.js ; sans ce fichier, la tête est écrite à la main ;
+      - la partie DOM ne vérifie pas que le bouton est dans le nav.
+    - 3 mineurs : le préfixe « origin/v2-socle » écrit en dur, la 2e promesse du Übungsmodus notée l.113 au lieu de l.129, aucun banc qui garde la phrase.
+    - DÉCISION 7 (03:20 UTC, mon Vorschlag, dit au coordinateur) :
+      - 59643206f reste utilisable pour A tel quel : la phrase est vraie sur cette base, qui ne bougera plus. La limite est déclarée ici.
+      - Le correctif du générateur va au train 22, en priorité basse, pour les trois bases : écran tiré de la feuille chargée, bouton vérifié dans le nav, un banc qui garde la phrase, le préfixe de basis et la l.129.
   - train 22, priorité basse, après le hotfix, d5 et r355 (coordinateur, 03:37 Berlin) : sim5-t6u-cascade-16:241. Il faut prouver, rouge d'abord, si 7aed5e9b6 a changé unterkunft/repository.js à tort ou si seule l'épingle de longueur est à mettre à jour.
     - Première lecture : 7aed5e9b6 n'ajoute que 2 lignes, la garde d'idempotence de _zuordnungen.beenden, avec son banc w6. Le banc sim5 n'épingle que la longueur, 2420 attendus pour 2422 à présent.
     - C'est très probablement l'épingle seule, mais ce n'est pas encore prouvé.
