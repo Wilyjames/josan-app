@@ -301,7 +301,7 @@ function WirtschaftInhalt({ ctx }) {
   // Les mois des Befunde affichés, et lesquels sont CLOS (lecture seule) : les
   // boutons de retour se grisent là où la porte refuserait. Inconnu = ouvert.
   const befundMonate = useMemo(() => [...new Set(befunde.map((b) => clean(b.monat)).filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort(), [befunde]);
-  const qZu = useQuery({ queryKey: ["statistik", "befundMonateZu", befundMonate.join(",")], enabled: befundMonate.length > 0,
+  const qZu = useQuery({ queryKey: ["abschluss", "befundMonateZu", befundMonate.join(",")], enabled: befundMonate.length > 0,
     queryFn: async () => {
       const zu = {};
       for (const m of befundMonate) { try { zu[m] = !!(await abschlussRepository.istGeschlossen(m)); } catch { zu[m] = false; } }
