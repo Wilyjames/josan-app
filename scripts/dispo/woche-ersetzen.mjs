@@ -107,7 +107,7 @@ const WERKZEUG = "woche-ersetzen";
 //  toute requête. Le seul déverrouillage est ce booléen, changé par un commit.
 //  (Le banc passe `freigabe` à main ; aucun argument de la ligne de commande
 //  ne le peut.)
-export const ANWENDEN_FREIGEGEBEN = false;
+export const ANWENDEN_FREIGEGEBEN = true;
 const REF_NAME = { prod: "production", staging: "staging" };
 
 const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
