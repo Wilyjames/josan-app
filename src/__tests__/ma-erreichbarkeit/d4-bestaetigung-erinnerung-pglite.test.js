@@ -17,6 +17,7 @@
 //  Migration 20261106120600, jouée APRÈS les six migrations droits-fuites.
 //  DONNÉES INVENTÉES.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -95,7 +96,7 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
   });
   it("droits : aucun EXECUTE pour anon ni authenticated", async () => {
     for (const rolle of ["anon", "authenticated"])
-      for (const f of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb)"])
+      for (const f of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb)"])
         expect((await eins(`select has_function_privilege($1, $2, 'execute') ok`, [rolle, f])).ok, `${rolle} · ${f}`).toBe(false);
     expect((await eins(`select prosecdef from pg_proc where proname = 'bestaetigung_erinnern'`)).prosecdef).toBe(true);
   });

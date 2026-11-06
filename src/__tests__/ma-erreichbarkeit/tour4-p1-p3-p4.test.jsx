@@ -14,6 +14,7 @@
 //      d'absence), M7 (veraltet sur le seul nom canonique).
 //  DONNÉES INVENTÉES.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -81,20 +82,9 @@ describe("P1 · « reçu » par nom de cellule ; UN message par personne", () =>
     const ws = { [wKey(TAG, "Jon Doe")]: T, [wKey(TAG, "John Doe")]: "2026-11-06T12:00:00Z", ...MAX };
     expect(PS.planSendenLage({ week: W, waState: ws, stammdaten: STAMM }).veraltet).toEqual(["John Doe"]);
   });
-  it("le lien wa.me : waSchluesselDerPerson rend TOUS les noms de la personne ; un homonyme, seulement le sien", () => {
-    const W = woche();
-    const eins = PS.planSendenEinsaetze(W);
-    expect(PS.waSchluesselDerPerson(W, eins, "Jon Doe").sort()).toEqual([wKey(TAG, "John Doe"), wKey(TAG, "Jon Doe")].sort());
-    expect(PS.waSchluesselDerPerson(W, eins, "John Doe").sort()).toEqual([wKey(TAG, "John Doe"), wKey(TAG, "Jon Doe")].sort());
-    expect(PS.waSchluesselDerPerson(W, eins, "Max Muster")).toEqual([wKey(TAG, "Max Muster")]);
-    // l'homonyme ma-1 porte aussi « Maxi Muster » : marquer « Max Muster » ne touche pas ses autres noms
-    const W2 = woche(); W2.blocks[0].pers.push({ perDay: [{}, {}, {}, {}, {}, {}, {}] }); W2.blocks[0].days[3] = tp();
-    W2.blocks[0].pers[3].perDay[3] = z("Maxi Muster", "ma-1");
-    expect(PS.waSchluesselDerPerson(W2, PS.planSendenEinsaetze(W2), "Max Muster")).toEqual([wKey(TAG, "Max Muster")]);
-    // et marquer « Maxi Muster » n'écrit PAS la clé « Max Muster », partagée avec l'homonyme ma-2
-    expect(PS.waSchluesselDerPerson(W2, PS.planSendenEinsaetze(W2), "Maxi Muster")).toEqual([wKey(TAG, "Maxi Muster")]);
-    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselDerPerson(week,eins,cur).map(k=>[k,t]))});};");
-  });
+  // Tour 5 (B1) : la règle du tour 4 (« toutes les clés du maId ») est REMPLACÉE —
+  // elle déclarait reçu un mardi absent du texte. Le banc du tour 5
+  // (tour5-b1-m1-m4.test.jsx) porte la règle « seuls les noms DANS le texte ».
 });
 
 describe("P4 · M5/M6 — l'absence se juge sur le nom ÉCRIT dans la cellule", () => {
@@ -152,7 +142,9 @@ describe("P3 · freigaben pas encore lues / illisibles ; envoi qui ne trouve per
   });
   it("PlanEdit : la ligne reçoit l'état de lecture ; aucune marque tant que les freigaben ne sont pas lues", () => {
     expect(APP).toContain("ausser={planAusser} pruefung={vw.urlaubFreigabenStand} telefon={telefon} schreibtPlan/>");
-    expect(APP).toContain("const nichtGesendet=useMemo(()=>vw.urlaubFreigaben===undefined?new Map():nichtGesendeteSchichten(");
-    expect(VW_HOOK).toContain('urlaubFreigabenStand: q.data ? "gelesen" : q.isError ? "fehler" : "laedt",');
+    // tour 5 (m4) : les marques ne se taisent que pendant la LECTURE (« laedt ») — en
+    // « fehler », la grille et la ligne disent la même chose
+    expect(APP).toContain('const nichtGesendet=useMemo(()=>vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten(');
+    expect(VW_HOOK).toContain("urlaubFreigabenStand: fSicht.urlaubFreigabenStand,");
   });
 });

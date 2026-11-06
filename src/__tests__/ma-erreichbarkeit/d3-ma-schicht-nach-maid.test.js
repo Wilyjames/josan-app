@@ -9,6 +9,7 @@
 //  Et la Schicht rendue visible doit pouvoir être confirmée : la garde
 //  « Nur die eigene Schicht » du magasin reconnaît aussi le `maId` de la session.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

@@ -11,6 +11,7 @@
 //  d'une 2 vivante).
 //  DONNÉES INVENTÉES.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -83,46 +84,44 @@ describe("P2 · une cellule refusée n'ancre pas le palier", () => {
   });
 });
 
-describe("P2 · une absence ACCORDÉE couvre la cellule (règle du client)", () => {
-  const offen = async (antraege, verwaltung) => {
-    await kv("state:antraege", antraege);
-    await kv("state:verwaltung", verwaltung);
+// Tour 5 (M2, décision de la coordination) : l'extension « absence accordée »
+// côté SQL est RETIRÉE de ce lot — bestaetigung_offen garde la règle du tour 3,
+// sans lire state:antraege ni urlaubFreigaben. Elle reviendra dans un lot à part
+// (règle IDENTIQUE à deckung.js, dates invalides sans plantage, doctrine client
+// si la lecture échoue, coût borné).
+describe("M2 · la règle d'« offen » ne lit ni state:antraege ni state:verwaltung", () => {
+  it("une seule signature (4 arguments) ; un antrag à date impossible n'arrête rien", async () => {
+    const sig = await q(`select p.oid::regprocedure::text s from pg_proc p where proname = 'bestaetigung_offen'`);
+    expect(sig.map((x) => x.s)).toEqual(["bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)"]);
+    const src = (await eins(`select string_agg(prosrc, ' ') s from pg_proc where proname in ('bestaetigung_offen', 'bestaetigung_erinnern')`)).s;
+    expect(src).not.toMatch(/state:antraege|urlaubFreigaben/);
+    await kv("state:antraege", [{ id: "x", typ: "urlaub", mitarbeiterId: "h1", von: "2026-02-30", bis: "2026-02-30", status: "genehmigt" }]);
     await db.exec(`delete from public.notifications`);
     await kv("state:conf2", {});
     await kv("state:wa", { [`${TAG}_max muster`]: "2026-11-05T09:00:00.000Z" });
-    await lauf("2026-11-06T08:00:00Z");
-    return lebend();
-  };
-  const urlaub = (status = "genehmigt") => [{ id: "u1", typ: "urlaub", mitarbeiterId: "h1", name: "Max Muster", von: "2026-11-09", bis: "2026-11-09", status }];
-  it("Urlaub genehmigt sans saisine (h1) : h1 n'est pas rappelé, h2 si", async () => {
-    expect(await offen(urlaub(), {})).toEqual([Q("h2", 1)]);
-  });
-  it("Urlaub genehmigt, Freigabe « abgelehnt » ou « offen » : h1 travaille → rappelé", async () => {
-    for (const st of ["abgelehnt", "offen"])
-      expect(await offen(urlaub(), { urlaubFreigaben: { u1: { status: st } } }), st).toEqual([Q("h1", 1), Q("h2", 1)]);
-  });
-  it("Freigabe « freigegeben » : couvert", async () => {
-    expect(await offen(urlaub(), { urlaubFreigaben: { u1: { status: "freigegeben" } } })).toEqual([Q("h2", 1)]);
-  });
-  it("Antrag non accordé (offen) ou supprimé : ne couvre pas", async () => {
-    expect(await offen(urlaub("offen"), {})).toEqual([Q("h1", 1), Q("h2", 1)]);
-    expect(await offen([{ ...urlaub()[0], deletedAt: "2026-11-04T10:00:00Z" }], {})).toEqual([Q("h1", 1), Q("h2", 1)]);
-  });
-  it("Antrag SANS mitarbeiterId : par le nom de la cellule ; date illisible : ne couvre pas, le passage tient", async () => {
-    const krankJon = [{ id: "k1", typ: "krank", name: "Jon Doe", von: "2026-11-09", status: "genehmigt" }];
-    await kv("state:antraege", krankJon);
-    await kv("state:verwaltung", {});
-    await kv("state:wa", { [`${TAG}_jon doe`]: "2026-11-05T09:00:00.000Z", [`${TAG}_john doe`]: "2026-11-05T09:00:00.000Z" });
-    const r = await eins(`select array_agg(wk order by wk) w from public.bestaetigung_offen('2026-11-06T08:00:00Z'::timestamptz, $1::jsonb, '{}'::jsonb, '{}'::jsonb, $2::jsonb, '{}'::jsonb) where ma_id = 'm7'`,
-      [JSON.stringify({ [`${TAG}_jon doe`]: "2026-11-05T09:00:00.000Z", [`${TAG}_john doe`]: "2026-11-05T09:00:00.000Z" }), JSON.stringify(krankJon)]);
-    expect(r.w).toEqual([`${TAG}_john doe`]);
-    expect((await offen([{ id: "x", typ: "krank", mitarbeiterId: "h1", von: "bald", status: "genehmigt" }], {}))).toEqual([Q("h1", 1), Q("h2", 1)]);
-  });
-  it("state:antraege illisible : rien ne couvre, le passage tient", async () => {
-    await kv("state:antraege", "kaputt{");
-    await db.exec(`delete from public.notifications`);
     const r = await lauf("2026-11-06T08:00:00Z");
     expect(r.lauf).toBe("gelaufen");
     expect(await lebend()).toEqual([Q("h1", 1), Q("h2", 1)]);
+  });
+});
+
+describe("m5 · la « Letzte Erinnerung » est finale jusqu'à la réponse (décision de la coordination)", () => {
+  it("Letzte le 06.11 ; renvoi : elle RESTE, pas de Stufe 1 ; les jours suivants, pas de seconde Letzte ; la réponse la retire", async () => {
+    await db.exec(`delete from public.notifications`);
+    await kv("state:conf2", {});
+    await kv("state:wa", { [`${TAG}_max muster`]: "2026-11-03T09:00:00.000Z" });
+    await lauf("2026-11-06T06:23:00Z");
+    expect(await lebend()).toEqual([Q("h1", 2), Q("h2", 2)]);
+    const neu = await neuJetzt();
+    await kv("state:wa", { [`${TAG}_max muster`]: neu });
+    const r1 = await lauf("2026-11-06T10:00:00Z");
+    expect(r1).toMatchObject({ erinnert: 0, zurueckgezogen: 0 });
+    expect(await lebend()).toEqual([Q("h1", 2), Q("h2", 2)]);
+    for (const tag of ["2026-11-07T06:23:00Z", "2026-11-08T06:23:00Z"])
+      expect((await lauf(tag)).erinnert, tag).toBe(0);
+    expect(await alle(), "jamais de Stufe 1 ni de seconde Letzte").toBe(2);
+    await kv("state:conf2", { [`${TAG}_max muster`]: { schichten: { "b0:t0:p0": { st: "bestaetigt" } } } });
+    await lauf("2026-11-08T09:00:00Z");
+    expect(await lebend()).toEqual([Q("h2", 2)]);   // h1 a répondu : sa Letzte tombe
   });
 });

@@ -19,6 +19,7 @@
 //  M6 : libellé « Nicht gesendete Schichten senden ».
 //  DONNÉES INVENTÉES.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

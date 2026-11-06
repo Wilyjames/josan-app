@@ -11,6 +11,7 @@
 //  La normalisation des noms de cellule sur la fiche : train 22.
 //  DONNÉES INVENTÉES.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../../lib/storage.js";

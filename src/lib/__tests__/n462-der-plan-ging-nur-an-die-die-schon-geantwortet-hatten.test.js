@@ -199,7 +199,9 @@ describe("n°462 · un homme, un message", () => {
 // ============================================================
 describe("n°462 · un geste, un seul écran", () => {
   it("⑧  l'écran d'envoi lit l'autorité du plan, plus `wirk.zaehlt`", () => {
-    expect(APP).toContain("const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);");
+    // LAUF 4 · ma-erreichbarkeit tour 5 (B1) : la liste est canonisée par personne
+    // (personenKanon) — l'autorité lue reste `geplanteSchicht`, c'est ce que ⑧ garde.
+    expect(APP).toMatch(/const eins=useMemo\(\(\)=>(personenKanon\()?weekEinsaetze\(week\)\.filter\(geplanteSchicht\)/);
     expect(APP, "le filtre fautif a disparu de cet écran")
       .not.toContain("const eins=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);");
   });

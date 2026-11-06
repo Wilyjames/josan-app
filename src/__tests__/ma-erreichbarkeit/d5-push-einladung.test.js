@@ -12,6 +12,7 @@
 //  d'arrivée (MaPlan), le jour où elle s'est montrée est noté, et « Später »
 //  la tait jusqu'au lendemain (jour de Berlin), pas 14 jours.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

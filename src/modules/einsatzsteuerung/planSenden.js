@@ -27,7 +27,7 @@
 // ============================================================
 import { frage } from "../../lib/frage.js"; import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { tt } from "../../i18n.js";
-import { uid, namensSchluessel } from "../../lib/format.js";
+import { uid, namensSchluessel, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
@@ -264,22 +264,27 @@ export function personenKanon(einsaetze, stammdaten = null) {
   };
   return { eins, namenVon };
 }
-/** Tour 4 (P1) — les clés state:wa d'UNE personne : celles de TOUS ses noms
- *  de cellule (même maId). Le lien wa.me n'écrivait que le nom choisi : le
- *  reste de la semaine (« John Doe ») comptait comme jamais reçu. Deux
- *  homonymes (un nom, deux maId) : seule la clé de ce nom — on ne marque pas
- *  les cellules d'un autre. */
-export function waSchluesselDerPerson(week, eins, name) {
-  const tag = week && week.tag;
-  const k = wKey(tag, name);
-  const ids = new Set((eins || []).filter((e) => e && e.maId && wKey(tag, e.zellName || e.name) === k).map((e) => String(e.maId).trim()));
-  if (ids.size !== 1) return [k];
-  const [id] = ids;
-  //  une clé que partage un AUTRE maId (homonyme) n'est jamais écrite : on ne
-  //  déclare pas reçu le plan de quelqu'un d'autre
-  const fremd = new Set((eins || []).filter((e) => e && e.maId && String(e.maId).trim() !== id).map((e) => wKey(tag, e.zellName || e.name)));
-  return [...new Set([k, ...(eins || []).filter((e) => e && String(e.maId || "").trim() === id)
-    .map((e) => wKey(tag, e.zellName || e.name)).filter((x) => !fremd.has(x))])];
+/** Tour 5 (B1, règle de la coordination) — LES CLÉS state:wa D'UN TEXTE ENVOYÉ :
+ *  on n'écrit la clé d'un nom de cellule QUE si les cellules de ce nom sont dans
+ *  le texte. Le texte d'un destinataire porte les Einsätze dont le nom est le
+ *  sien (`planNachricht` : `gleicherName(e.name, name)`) ; sur des Einsätze
+ *  canonisés (personenKanon), ce sont TOUTES les cellules de la personne, et
+ *  `zellName` garde le nom écrit au plan. Au tour 4, le lien wa.me écrivait les
+ *  clés de tous les noms du maId alors que le texte (Einsätze bruts) ne portait
+ *  que le lundi : le mardi passait pour reçu. */
+export function zellNamenImText(eins, name) {
+  const m = new Map();
+  for (const e of eins || []) {
+    if (!e || !gleicherName(e.name, name)) continue;
+    const roh = e.zellName || e.name;
+    const k = namensSchluessel(roh);
+    if (k && !m.has(k)) m.set(k, roh);
+  }
+  return [...m.values()];
+}
+export function waSchluesselImText(week, eins, name) {
+  const namen = zellNamenImText(eins, name);
+  return namen.length ? namen.map((n) => wKey(week && week.tag, n)) : [wKey(week && week.tag, name)];
 }
 const zellSicht = (e) => (e && e.zellName ? { ...e, name: e.zellName } : e);
 

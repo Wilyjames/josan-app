@@ -9,6 +9,7 @@
 //  a reçu le plan. Règle : le refus (false ou exception) se dit en erreur, et
 //  l'envoi est marqué « unvollständig » pour la semaine et ces personnes.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect } from "vitest";
 import { planAnAlleSenden, versandUnvollstaendig } from "../../modules/einsatzsteuerung/planSenden.js";
 

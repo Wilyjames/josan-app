@@ -13,6 +13,7 @@
 //  Tour 2 : les refus de l'étape ③ schreiben (garde du magasin « Nur die
 //  eigene Schicht », refus du serveur) sont journalisés aussi.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { schichtBestaetigen } from "../../modules/bestaetigung/befehle.js";
 import { verlaufDienst } from "../../lib/dienste.js";

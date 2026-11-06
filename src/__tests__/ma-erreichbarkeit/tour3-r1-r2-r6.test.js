@@ -15,6 +15,7 @@
 //      (le mutant X18 — sans e.name — survivait).
 //  DONNÉES INVENTÉES.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 
@@ -88,7 +89,7 @@ describe("R1 · Urlaub genehmigt : seule une Freigabe « freigegeben » écarte 
   it("PlanEdit lit les VRAIES urlaubFreigaben (useVerwaltung), plus `freigaben:null`", () => {
     expect(APP).toContain("planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}),[best.statusMap,antraege,vw.urlaubFreigaben,week]);");
     expect(APP).not.toMatch(/planAusschluss\(\{[^}]*freigaben:null/);
-    expect(VW_HOOK).toContain("urlaubFreigaben: q.data ? (daten.urlaubFreigaben || {}) : undefined,");
+    expect(VW_HOOK).toContain("urlaubFreigaben: fSicht.urlaubFreigaben,");   // tour 5 (M1) : lues avec leur état (urlaubFreigabenLesen)
   });
 });
 

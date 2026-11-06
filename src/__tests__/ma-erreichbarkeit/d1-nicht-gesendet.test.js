@@ -10,6 +10,7 @@
 //  (stand.am > state:wa) porte « nicht gesendet » dans le Wochenplan ; et le
 //  bouton renvoie à ces seules personnes, en un geste.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -66,7 +67,7 @@ describe("D1 ② le renvoi : ces seules personnes, en un geste", () => {
 
 describe("D1 ③ l'écran : la marque sur chaque Schicht, et le bouton qui dit à qui il renvoie", () => {
   it("PlanEdit calcule nichtGesendeteSchichten une fois, et la table du Kasten marque la cellule", () => {
-    expect(APP).toMatch(/const nichtGesendet=useMemo\(\(\)=>vw\.urlaubFreigaben===undefined\?new Map\(\):nichtGesendeteSchichten\(/);   // tour 4 (P3) : aucune marque tant que les urlaubFreigaben ne sont pas lues
+    expect(APP).toMatch(/const nichtGesendet=useMemo\(\(\)=>vw\.urlaubFreigabenStand==="laedt"\?new Map\(\):nichtGesendeteSchichten\(/);   // tour 5 (m4) : silence pendant la LECTURE seulement   // tour 4 (P3) : aucune marque tant que les urlaubFreigaben ne sont pas lues
     expect(APP).toMatch(/<NichtGesendetMarke grund=\{ngS\}\/>/);
   });
   it("la carte de la grille de semaine porte la même marque", () => {

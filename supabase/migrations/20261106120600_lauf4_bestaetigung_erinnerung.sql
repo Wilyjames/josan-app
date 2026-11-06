@@ -62,7 +62,7 @@
 -- ROLLBACK :
 --   20261105050100 (Abschnitt ma_fristen_glocken) erneut ausführen ;
 --   drop function if exists public.bestaetigung_erinnern(timestamptz);
---   drop function if exists public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb);
+--   drop function if exists public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb);
 -- Bank : src/__tests__/ma-erreichbarkeit/d4-bestaetigung-erinnerung-pglite.test.js
 -- =============================================================================
 
@@ -70,16 +70,8 @@
 -- ① EINE Regel für « offen » : Erinnern UND Zurückziehen lesen dieselbe.
 -- ---------------------------------------------------------------------------
 drop function if exists public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb);   -- Tour 3 : neue Spalte erst_gesendet
-drop function if exists public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb);   -- Tour 4 : Abwesenheiten
--- Tour 4 (P2) : OFFEN heißt auch « nicht durch eine GENEHMIGTE Abwesenheit gedeckt » —
---  dieselbe Regel wie der Client (src/modules/abwesenheit/deckung.js,
---  deckendeAbwesenheit) : Urlaub/Krank/abwesend, status « genehmigt », nicht
---  gelöscht, Tag zwischen von und bis ; die Person über mitarbeiterId (gegen die
---  maId der ZELLE), sonst über den Namen ; ein Urlaub, zu dem die Einsatzleitung
---  befragt wurde (urlaubFreigaben[id]) und NICHT « freigegeben » hat, deckt
---  nicht. Im Zweifel (unlesbares Datum, fehlende Quellen) deckt nichts.
-create function public.bestaetigung_offen(p_jetzt timestamptz, p_wa jsonb, p_conf2 jsonb, p_conf jsonb,
-  p_antraege jsonb default '[]'::jsonb, p_freigaben jsonb default '{}'::jsonb)
+drop function if exists public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb);   -- Tour 5 : die Erweiterung (Abwesenheiten) ist aus diesem Lot genommen
+create function public.bestaetigung_offen(p_jetzt timestamptz, p_wa jsonb, p_conf2 jsonb, p_conf jsonb)
 returns table (tag text, wk text, name text, ma_id text, beginn timestamp, erst_gesendet timestamptz)
 language sql stable security definer set search_path = public, pg_temp as $$
   with zellen as (
@@ -119,30 +111,14 @@ language sql stable security definer set search_path = public, pg_temp as $$
            not in ('bestaetigt', 'abgelehnt')
        and not coalesce(not (p_conf2 ? e.wk) and jsonb_typeof(p_conf -> e.wk) = 'string'
                         and btrim(p_conf ->> e.wk) <> '', false)                  -- alte Wochen-Bestätigung
-       and not exists (                                                          -- Tour 4 : genehmigte Abwesenheit
-         select 1 from jsonb_array_elements(case when jsonb_typeof(p_antraege) = 'array' then p_antraege else '[]'::jsonb end) a(v)
-          where jsonb_typeof(a.v) = 'object'
-            and a.v ->> 'typ' in ('urlaub', 'krank', 'abwesend')
-            and a.v ->> 'status' = 'genehmigt'
-            and coalesce(a.v ->> 'deletedAt', '') = ''
-            and coalesce(a.v ->> 'von', '') ~ '^\s*\d{4}-\d{2}-\d{2}'
-            and e.beginn::date >= left(btrim(a.v ->> 'von'), 10)::date
-            and e.beginn::date <= (case when coalesce(a.v ->> 'bis', '') ~ '^\s*\d{4}-\d{2}-\d{2}'
-                                        then left(btrim(a.v ->> 'bis'), 10) else left(btrim(a.v ->> 'von'), 10) end)::date
-            and (case when coalesce(btrim(a.v ->> 'mitarbeiterId'), '') <> ''
-                      then btrim(a.v ->> 'mitarbeiterId') = coalesce(btrim(e.ma_zelle), '')
-                      else public.namens_schluessel(coalesce(a.v ->> 'name', '')) = public.namens_schluessel(e.name) end)
-            and not coalesce(a.v ->> 'typ' = 'urlaub'
-                             and jsonb_typeof(p_freigaben) = 'object' and p_freigaben ? (a.v ->> 'id')
-                             and coalesce(p_freigaben -> (a.v ->> 'id') ->> 'status', '') <> 'freigegeben', false))
   )
   -- R4 / Tour 4 (P2) : das ERSTE Senden der Person (maId) unter ihren OFFENEN Zellen
-  --  (eine abgelehnte, gedeckte oder vergangene Zelle ist kein Anker)
+  --  (eine bestätigte, abgelehnte oder vergangene Zelle ist kein Anker)
   select e.tag, e.wk, e.name, e.ma_id, e.beginn,
          min(public.kv_ts(p_wa ->> e.wk)) over (partition by e.tag, coalesce(e.ma_id, 'wk:' || e.wk)) as erst_gesendet
     from offen e
 $$;
-revoke all on function public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- ② Der Lauf
@@ -154,7 +130,7 @@ declare
   v_jetzt timestamptz := coalesce(p_jetzt, now());
   v_heute date := (coalesce(p_jetzt, now()) at time zone 'Europe/Berlin')::date;
   v_stunde int := extract(hour from (coalesce(p_jetzt, now()) at time zone 'Europe/Berlin'))::int;
-  v_wa jsonb; v_conf2 jsonb; v_conf jsonb; v_text text; v_antr jsonb; v_frei jsonb;
+  v_wa jsonb; v_conf2 jsonb; v_conf jsonb; v_text text;
   x record; r jsonb; v_basis text; v_stufe int; v_alt int; v_tage int; v_n int; v_grund text;
   v_personen int := 0; v_erinnert int := 0; v_unver int := 0; v_zurueck int := 0; v_ohne_ma int := 0;
 begin
@@ -187,39 +163,30 @@ begin
     if jsonb_typeof(v_conf) <> 'object' then v_conf := '{}'::jsonb; end if;
   exception when others then v_conf := '{}'::jsonb;
   end;
-  -- Tour 4 (P2) : Abwesenheiten (state:antraege) und Freigaben (state:verwaltung) ;
-  --  unlesbar → keine (im Zweifel deckt nichts : die Schicht bleibt offen).
-  begin
-    select coalesce((select regexp_replace(a.value, '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g')::jsonb from public.app_state a where a.key = 'state:antraege'), '[]'::jsonb) into v_antr;
-    if jsonb_typeof(v_antr) <> 'array' then v_antr := '[]'::jsonb; end if;
-  exception when others then v_antr := '[]'::jsonb;
-  end;
-  begin
-    select coalesce((select regexp_replace(a.value, '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g')::jsonb -> 'urlaubFreigaben' from public.app_state a where a.key = 'state:verwaltung'), '{}'::jsonb) into v_frei;
-    if jsonb_typeof(v_frei) <> 'object' then v_frei := '{}'::jsonb; end if;
-  exception when others then v_frei := '{}'::jsonb;
-  end;
-
   perform set_config('josan.intern', 'on', true);
   for x in
     -- R3/R4 : je (Woche, maId) — ohne maId je wk ; Stufe ab dem ERSTEN Senden der Person
     select o.tag, o.ma_id, min(o.erst_gesendet) as gesendet
-      from public.bestaetigung_offen(v_jetzt, v_wa, v_conf2, v_conf, v_antr, v_frei) o
+      from public.bestaetigung_offen(v_jetzt, v_wa, v_conf2, v_conf) o
      group by o.tag, o.ma_id, case when o.ma_id is null then o.wk end
   loop
     v_personen := v_personen + 1;
     if x.ma_id is null then v_ohne_ma := v_ohne_ma + 1; continue; end if;
     v_basis := 'bestaetigung-erinnerung:' || x.tag || ':' || x.ma_id || ':';
-    -- neu gesendet : Erinnerungen von vor der Sendezeit zurück
+    -- neu gesendet : Erinnerungen der Stufe 1 von vor der Sendezeit zurück. Tour 5 (m5,
+    --  Entscheid der Koordination) : die « Letzte Erinnerung » (Stufe 2) ist ENDGÜLTIG,
+    --  bis die Person antwortet — ein neues Senden holt weder Stufe 1 zurück noch
+    --  eine zweite « Letzte » ; zurückgezogen wird sie nur von ③ (nichts mehr offen).
     update public.notifications n set zurueckgezogen_am = now()
-     where n.zurueckgezogen_am is null and n.quelle_id like v_basis || '%' and n.created_at < x.gesendet;
+     where n.zurueckgezogen_am is null and n.quelle_id like v_basis || '%' and n.created_at < x.gesendet
+       and n.quelle_id <> v_basis || '2';
     get diagnostics v_n = row_count; v_zurueck := v_zurueck + v_n;
     v_tage := v_heute - (x.gesendet at time zone 'Europe/Berlin')::date;
     v_stufe := case when v_tage >= 3 then 2 when v_tage >= 1 then 1 else 0 end;
-    -- Tour 4 : eine seit diesem Senden erreichte Stufe sinkt nicht (eine beantwortete
-    --  Zelle verschiebt den Anker : keine neue Stufe-1-Glocke neben der lebenden Stufe 2)
+    -- Tour 4/5 : eine erreichte (lebende) Stufe sinkt nicht — weder wenn eine beantwortete
+    --  Zelle den Anker verschiebt, noch nach einem neuen Senden (m5)
     select max((substring(n.quelle_id from ':(\d+)$'))::int) into v_alt from public.notifications n
-     where n.zurueckgezogen_am is null and n.quelle_id like v_basis || '%' and n.created_at >= x.gesendet;
+     where n.zurueckgezogen_am is null and n.quelle_id like v_basis || '%';
     v_stufe := greatest(v_stufe, coalesce(v_alt, 0));
     if v_stufe = 0 then continue; end if;
     r := public.e6_glocke_setzen('ma:' || x.ma_id, v_basis || v_stufe, 'bestaetigung_erinnerung', 'wichtig',
@@ -241,7 +208,7 @@ begin
   update public.notifications n set zurueckgezogen_am = now()
    where n.zurueckgezogen_am is null and n.typ = 'bestaetigung_erinnerung'
      and n.quelle_id like 'bestaetigung-erinnerung:%'
-     and not exists (select 1 from public.bestaetigung_offen(v_jetzt, v_wa, v_conf2, v_conf, v_antr, v_frei) o
+     and not exists (select 1 from public.bestaetigung_offen(v_jetzt, v_wa, v_conf2, v_conf) o
                       where o.ma_id is not null
                         and n.quelle_id like 'bestaetigung-erinnerung:' || o.tag || ':' || o.ma_id || ':%');
   get diagnostics v_n = row_count; v_zurueck := v_zurueck + v_n;

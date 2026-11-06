@@ -13,6 +13,7 @@
 //       Seule la vraie séquence (nombre PAIR de barres avant) est retirée.
 //  DONNÉES INVENTÉES.
 // ============================================================
+process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -104,12 +105,15 @@ describe("R4 · un maId sous deux noms de cellule, envoyés à des heures diffé
     expect(r).toMatchObject({ erinnert: 0, zurueckgezogen: 0 });
     expect(await lebend()).toEqual([Q("m7", 2)]);
   });
-  it("renvoi sous ses deux noms : l'ancienne cloche se retire (comportement d'avant, gardé)", async () => {
+  it("renvoi sous ses deux noms : la « Letzte » (palier 2) RESTE — tour 5, m5 : finale jusqu'à la réponse", async () => {
+    // Tour 5 (m5, décision de la coordination) — ce banc attendait le retrait de la
+    // cloche au renvoi ; c'était une Stufe 2. Elle est désormais FINALE jusqu'à la
+    // réponse : le renvoi ne la retire pas et n'en pose pas d'autre.
     const neu = new Date(Date.now() + 1000).toISOString();   // après la création de la cloche (horloge réelle, comme la sonde S5)
     await kv("state:wa", { [`${TAG}_jon doe`]: neu, [`${TAG}_john doe`]: neu });
     const r = await lauf("2026-11-06T11:00:00Z");
-    expect(r.zurueckgezogen).toBeGreaterThanOrEqual(1);
-    expect(await lebend()).toEqual([]);
+    expect(r).toMatchObject({ erinnert: 0, zurueckgezogen: 0 });
+    expect(await lebend()).toEqual([Q("m7", 2)]);
   });
 });
 
@@ -141,7 +145,7 @@ describe("S6 · la migration se rejoue, sans ouvrir de droit", () => {
     await spielen(db, f); await spielen(db, f);
     expect((await lauf("2026-11-06T12:00:00Z")).lauf).toBe("gelaufen");
     for (const rolle of ["anon", "authenticated"])
-      for (const fn of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb)", "public.ma_fristen_glocken(date)"])
+      for (const fn of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb)", "public.ma_fristen_glocken(date)"])
         expect((await eins(`select has_function_privilege($1,$2,'execute') ok`, [rolle, fn])).ok, `${rolle} · ${fn}`).toBe(false);
   });
 });
