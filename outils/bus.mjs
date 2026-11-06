@@ -47,7 +47,8 @@ const lsMd = (d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".m
 
 function sync() {
   git(["fetch", "-q", "origin", BRANCHE]);
-  git(["merge", "-q", "--ff-only", `origin/${BRANCHE}`]);
+  // rebase (et non ff-only) : un message resté local après un push raté repart au prochain envoi.
+  git(["rebase", "-q", `origin/${BRANCHE}`]);
 }
 function pousser(msg) {
   git(["add", "-A"]);
