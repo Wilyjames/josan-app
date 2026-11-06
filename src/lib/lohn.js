@@ -819,20 +819,27 @@ const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 //    que ce lot repare.
 // 06.11.2026 · ZF-01 (audit Zeiterfassung, décision de A) — UNE IST-ZEIT APRÈS MINUIT EST DATÉE DU JOUR VÉCU.
 // Plan Sa 23:00–07:00, Ist 00:15–07:00 : l Ist COMMENCE le dimanche. Lu au jour du plan, il tombait sur
-// samedi 00:15 et le Sonntagszuschlag disparaissait (−6,25 h). Le début de l Ist se rattache au jour le
-// plus proche du début du plan : un écart de plus de 12 h vaut ±1 jour (`istTagVersatz`), porté par l Einsatz
-// jusqu à `gelebteMinuten` — les règles (barème, Stichtage) restent jugées au jour de la Schicht.
-export function istTagVersatz(planVon,istVon){const p=parseHM(planVon),s=parseHM(istVon);
-  if(!echteUhrzeit(p)||!echteUhrzeit(s))return 0;const d=s-p;return d<-720?1:d>720?-1:0;}
+// samedi 00:15 et le Sonntagszuschlag disparaissait (−6,25 h). L Ist se rattache au jour
+// qui RECOUVRE le plus la fenêtre du plan (`istTagVersatz`, −1/0/+1 jour), porté par l Einsatz jusqu à
+// `gelebteMinuten` — les règles (barème, Stichtage) restent jugées au jour de la Schicht.
+// Contre-épreuve de C (8461b5c35) : une Schicht du matin DÉPLACÉE au soir du même jour (plan 07–15, Ist
+// 19:30–23:30) ne recouvre le plan d aucun côté : elle reste au jour du plan. À égalité, ou sans
+// recouvrement, le jour du plan tient (on ne déplace pas sans preuve).
+export function istTagVersatz(planVon,planBis,istVon,istBis){
+  const fenster=(v,b)=>{const a=parseHM(v),z=parseHM(b);if(!echteUhrzeit(a)||!echteUhrzeit(z))return null;return[a,z>a?z:z+1440];};
+  const p=fenster(planVon,planBis),i=fenster(istVon,istBis);if(!p||!i)return 0;
+  const deckung=(t)=>Math.max(0,Math.min(p[1],i[1]+t*1440)-Math.max(p[0],i[0]+t*1440));
+  const d0=deckung(0),dp=deckung(1),dm=deckung(-1);
+  if(dp>d0&&dp>dm)return 1;if(dm>d0&&dm>dp)return -1;return 0;}
 const mitVersatz=(e,v)=>{if(!v){if(e&&e.istTagVersatz!=null){const{istTagVersatz:_x,...r}=e;return r;}return e;}return{...e,istTagVersatz:v};};
 const tagPlus=(datum,v)=>{if(!v||!datum)return datum;const d=revDate(datum);return d?isoDay(new Date(d.getFullYear(),d.getMonth(),d.getDate()+v)):datum;};
 export function istEinsatz(e,istRec,datum){
   const abr=istRec&&istRec.abrechnung?istRec.abrechnung:null;
   if(e&&abr&&Number.isInteger(abr.minuten)&&abr.minuten>=0){
     const von=clean(istRec.von)||e.von;
-    return{e:mitVersatz({...e,von,bis:clean(istRec.bis)||e.bis,net:abr.minuten},clean(istRec.von)?istTagVersatz(e.von,von):0),ist:true,abrechnung:true};}
+    return{e:mitVersatz({...e,von,bis:clean(istRec.bis)||e.bis,net:abr.minuten},clean(istRec.von)?istTagVersatz(e.von,e.bis,von,clean(istRec.bis)||e.bis):0),ist:true,abrechnung:true};}
   if(e&&istRec&&istMarke(istRec)==="ok"&&istRec.von&&istRec.bis){
-    const v=istTagVersatz(e.von,istRec.von);
+    const v=istTagVersatz(e.von,e.bis,istRec.von,istRec.bis);
     const n=netMinutes(istRec.von,istRec.bis,tagPlus(datum||(e&&(e.date||e.datum))||null,v));   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag · ZF-01 : au jour VÉCU de l Ist
     if(n>0)return{e:mitVersatz({...e,von:istRec.von,bis:istRec.bis,net:n},v),ist:true};}
   return{e,ist:false};}

@@ -9,12 +9,16 @@ const plan = { von: "23:00", bis: "07:00", net: 450 };
 
 describe("ZF-01 · istTagVersatz", () => {
   it("rattache au jour le plus proche du début du plan", () => {
-    expect(istTagVersatz("23:00", "00:15")).toBe(1);
-    expect(istTagVersatz("00:00", "23:30")).toBe(-1);
-    expect(istTagVersatz("22:00", "21:50")).toBe(0);
-    expect(istTagVersatz("23:00", "23:20")).toBe(0);
-    expect(istTagVersatz("07:00", "19:00")).toBe(0);   // 12 h pile : même jour
-    expect(istTagVersatz("", "00:15")).toBe(0);
+    expect(istTagVersatz("23:00", "07:00", "00:15", "07:00")).toBe(1);
+    expect(istTagVersatz("00:00", "08:00", "23:30", "08:00")).toBe(-1);
+    expect(istTagVersatz("22:00", "06:00", "21:50", "06:00")).toBe(0);
+    expect(istTagVersatz("23:00", "07:00", "23:20", "07:00")).toBe(0);
+    expect(istTagVersatz("23:00", "07:00", "01:00", "03:00")).toBe(1);   // Ist court, entièrement après minuit
+    expect(istTagVersatz("07:00", "15:00", "19:30", "23:30")).toBe(0);   // contre-épreuve C : déplacée au soir, même jour
+    expect(istTagVersatz("06:00", "14:00", "18:30", "23:00")).toBe(0);
+    expect(istTagVersatz("07:00", "15:00", "03:00", "06:00")).toBe(0);   // avancée avant l'aube, même jour
+    expect(istTagVersatz("20:00", "10:00", "09:00", "21:00")).toBe(0);   // égalité (1 h de chaque côté) : le jour du plan tient
+    expect(istTagVersatz("", "07:00", "00:15", "07:00")).toBe(0);
   });
 });
 
