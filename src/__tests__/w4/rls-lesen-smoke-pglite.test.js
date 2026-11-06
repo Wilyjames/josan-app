@@ -256,6 +256,10 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
   });
 
   it("③ ses gestes passent, et le reste de la maison reste intact", async () => {
+    // notation-brett 07.11.2026 (20261107132500, N-2) : la proposition de ponctualité nomme SON check-in,
+    // que le téléphone écrit d'abord (antraege#checkinBuchen) ; le banc le pose comme lui.
+    await roh("insert into public.app_state (key, value, version) values ('state:sonstige_antraege', $1, 1) on conflict (key) do update set value = excluded.value",
+      [JSON.stringify({ antraege: [], checkins: [{ id: "ci-1", mitarbeiterId: "ma-1", am: "2026-10-27T06:55:00Z", minuten: 0, stufe: "puenktlich" }] })]);
     await als(MA1, async () => {
       await KS.chatSenden({ transaktionId: "t1", von: "ma", name: "Anna Muster", text: "Beleg kommt" });
       await NO.stellungnahmeAntworten({ id: "s1", mitarbeiterId: "ma-1", text: "Stau auf der A3.", sprache: "de", wer: "Anna Muster" });
@@ -280,7 +284,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     expect(n.stellungnahmen[0].status).toBe("erledigt");
     expect(n.stellungnahmen[0].text).toBe("intern");
     expect(n.bewertungEreignisse).toEqual(WERTE["state:notation"].bewertungEreignisse);
-    expect(n.notenVorschlaege.map((x) => [x.mitarbeiterId, x.quelle, x.status])).toEqual([["ma-1", "puenktlichkeit", "vorgeschlagen"]]);
+    expect(n.notenVorschlaege.map((x) => [x.mitarbeiterId, x.quelle, x.status, x.delta])).toEqual([["ma-1", "puenktlichkeit", "vorgeschlagen", 1]]);
     const f = await voll("state:fuhrpark");
     expect(f.fahrzeugAnfragen.map((a) => a.maId)).toEqual(["ma-1"]);
     expect(f.ereignisse.map((e) => [e.fahrzeugId, e.meldungMaId])).toEqual([["f2", "ma-1"]]);

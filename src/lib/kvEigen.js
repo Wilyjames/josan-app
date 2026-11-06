@@ -26,6 +26,8 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)
   // 27.10.2026 — sans PIN ni part personnelle des autres fiches (20261027040750)
   "app:stammdaten",
+  // notation-brett 07.11.2026 — Schwarzes Brett : sa Zielgruppe, sa signature (20261107132600)
+  "state:anschlaege", "state:anschlag_lesungen",
   // 27.10.2026 — Anträge (MA : les siens, l'absence des autres), dispoprofiles (20261027040770)
   "state:antraege", "state:sonstige_antraege", "state:dispoprofiles",
   // 27.10.2026 — Personalakte pour personal.akte_lesen : sans santé ni € (20261027040820)
