@@ -30,3 +30,8 @@ Liste : 20 fichiers, 1 473 745 o br, dont les chunks de démarrage que le MA té
   - Ce que ça apporte en plus : le démarrage de la page passe avant le vorrat, et un vorrat empêché hors ligne à l'installation est repris au retour du réseau.
 - État 06.11 : unitaire 0 (14 cas) ; offline 0 (13/13) ; coupure 0 (28/28) ; 18 fichiers de test voisins du SW 0 ; mutants R5, R8, R9, R10, R11, R12, R13, R14, M1 et M2 tous à 1 (tués) ; ESLint 0, liens 0, refus 0, build 0.
 - 06.11 (2) : l'appel `vorratAnstossen(e)` est descendu sous `const istSkript` pour ne pas toucher la ligne ?frisch que corrige B.notif. merge-tree 0 contre coord/notif-bout-en-bout, ad4ddf8e8 et k3/deploy-t23. Unitaire 0, offline 0 (13/13), coupure 0, ESLint 0, build 0.
+
+## Rebase sur la prod du train 23 (dcccbfb32) — branche coord/faul-hors-ligne-t23
+- Contenu : 540834a02 (ACCEPTÉ T2) plus n-2 (a1a2b9d33, test de VORRAT_VERZUG_MS, qui tue N9), appliqués en UN commit (diff net a1f95e4a4..a1a2b9d33). Aucune ligne de LENTEUR touchée ; sw.js est identique entre les trains 22 et 23.
+- n-1 gardé tel quel : la connexion MA déclenche le vorrat. Un repli « sans attente » dans activate ne garantit pas que le worker reste en vie.
+- État 22:3xZ : unitaire 0 (15) ; ma-offline offline 0 (13/13, 131 assets, borne 140) ; coupure 0 (28/28) ; 29 fichiers SW + lenteur-0611 0 (259 tests) ; lenteur faul-offline 0 (14/14) ; lenteur sonde-coupure 0 ; merge-tree notif-bout-en-bout 0 ; ESLint 0, liens 0, refus 0, build 0 ; invariants 22520/1901/21440.
