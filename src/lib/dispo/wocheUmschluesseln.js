@@ -728,6 +728,38 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     if (gesehen) abschliessen(f, f.verschoben.length > 0 || f.beiseite.length > 0, neuWert);
   }
 
+  //  ⓖ 06.11.2026 (2e essai au staging, semaine 28.09) — UN TANKBELEG NE
+  //     SUIT PAS SON CHANTIER SANS SA FREIGABE. trg_10_tankbeleg_freigabe
+  //     refuse un rattachement « tag|bi » qui CHANGE si la demande du Beleg
+  //     porte une liste freigegebenFuer sans Schicht de ce Kasten. Quand la
+  //     Freigabe a été coupée (sa Schicht a disparu) alors que le Beleg suit
+  //     son chantier par le nom, le déplacement serait refusé, et étendre la
+  //     Freigabe au chantier reviendrait à autoriser du carburant pour une
+  //     Schicht que personne n'a validée (décision du Inhaber, 27.10).
+  //     RÈGLE : la même que le déclencheur, jouée sur la fuelreq FINALE ; un
+  //     rattachement qu'elle refuserait est MIS DE CÔTÉ entier (sauvegarde,
+  //     retour par `weg`) : le Beleg redevient « à rattacher » dans l'app.
+  const tf = familien.find((f) => f.key === "state:tankbelegzuordnung" && f.neu !== undefined && istObjekt(f.neu));
+  if (tf) {
+    const ff = familien.find((f) => f.key === "state:fuelreq" && f.neu !== undefined);
+    const frFinal = ff ? ff.neu : werte["state:fuelreq"];
+    const altZ = istObjekt(werte["state:tankbelegzuordnung"]) ? werte["state:tankbelegzuordnung"] : {};
+    for (const [beleg, rec] of Object.entries(tf.neu)) {
+      if (JSON.stringify(altZ[beleg]) === JSON.stringify(rec)) continue;
+      const ziel = tankbelegFreigabeFehler(frFinal, beleg, rec);
+      if (ziel == null) continue;
+      delete tf.neu[beleg];
+      const drin = (pf) => pf === beleg || pf.startsWith(`${beleg}.`) || pf.startsWith(`${beleg}[`);
+      tf.verschoben = tf.verschoben.filter((v) => !drin(String(v.von).split("=")[0]));
+      tf.ersetzungen = tf.ersetzungen.filter((e) => !(Array.isArray(e.pfad) && e.pfad[0] === beleg));
+      tf.beiseite = tf.beiseite.filter((b) => !drin(String(b.von)));
+      for (let i = beiseiteAlle.length - 1; i >= 0; i--) if (beiseiteAlle[i].key === tf.key && drin(String(beiseiteAlle[i].von))) beiseiteAlle.splice(i, 1);
+      const b = { von: beleg, wert: altZ[beleg], grund: `rattachement → ${ziel} : la Freigabe de sa demande ne couvre plus ce Kasten après le recalage (Freigabe coupée) ; le Beleg est à rattacher à la main` };
+      tf.beiseite.push(b); beiseiteAlle.push({ key: tf.key, ...b });
+      tf.ersetzungen.push({ pfad: [beleg], von: altZ[beleg], weg: true });
+    }
+  }
+
   //  LA CLÉ DE SAUVEGARDE : ce qui va beiseite s'AJOUTE à ce qu'elle porte.
   const beiseiteKey = beiseiteSchluessel(M.tag);
   const vorher = istObjekt(werte[beiseiteKey]) && Array.isArray(werte[beiseiteKey].eintraege) ? werte[beiseiteKey] : null;
@@ -766,6 +798,37 @@ export function schreibReihenfolge(liste) {
   const fi = l.findIndex((z) => z.key === "state:fuelreq"), ti = l.findIndex((z) => z.key === "state:tankbelegzuordnung");
   if (fi > -1 && ti > -1 && fi > ti) { const [f] = l.splice(fi, 1); l.splice(ti, 0, f); }
   return l;
+}
+
+/**
+ * La règle de public.tankbeleg_freigabe_ziele_pruefen (20261027100000), en JS,
+ * pour UN rattachement : le premier baustelleKey « tag|bi » que la demande du
+ * Beleg (beleg → transaktionId → anfrageId → freigegebenFuer) ne couvre pas,
+ * ou null. Pas de demande, pas de liste, liste vide : rien n'est jugé.
+ */
+export function tankbelegFreigabeFehler(fr, beleg, rec) {
+  if (!istObjekt(fr) || !istObjekt(rec)) return null;
+  const liste = (x) => (Array.isArray(x) ? x : []);
+  const txt = (x) => (x == null ? "" : typeof x === "string" ? x : JSON.stringify(x));
+  const b = liste(fr.belege).find((x) => istObjekt(x) && txt(x.id) === beleg);
+  const tx = b ? txt(b.transaktionId) : "";
+  if (!tx) return null;
+  const t = liste(fr.transaktionen).find((x) => istObjekt(x) && txt(x.id) === tx);
+  const anf = t ? txt(t.anfrageId) : "";
+  if (!anf) return null;
+  const a = liste(fr.anfragen).find((x) => istObjekt(x) && txt(x.id) === anf);
+  const frei = a ? a.freigegebenFuer : null;
+  if (!Array.isArray(frei) || !frei.length) return null;
+  const ziele = Array.isArray(rec.ziele) ? rec.ziele : rec.baustelleKey ? [{ baustelleKey: rec.baustelleKey }] : [];
+  for (const z of ziele) {
+    const kk = istObjekt(z) ? txt(z.baustelleKey) : "";
+    if (!kk) continue;
+    const m = /^([\s\S]*)\|([0-9]+)$/.exec(kk);
+    if (!m) continue;
+    const praefix = `${m[1]}_${m[2]}_`;
+    if (!frei.some((f) => txt(f).startsWith(praefix))) return kk;
+  }
+  return null;
 }
 
 /** Les clés que l'outil doit LIRE pour le recalage. */
@@ -814,6 +877,14 @@ export function wertZurueckspielen(jetzt, ersetzungen) {
     const weg = Array.isArray(e && e.pfad) ? e.pfad : null;
     if (!weg) continue;
     if (!weg.length) { if (neu === e.nach) return e.von; continue; }
+    //  Une entrée RETIRÉE par le recalage (`weg`) : remise si sa place est
+    //  toujours vide (rien de ce que l'app a posé depuis n'est écrasé).
+    if (e.weg) {
+      let o2 = neu;
+      for (const s2 of weg.slice(0, -1)) { o2 = o2 == null ? undefined : o2[s2]; }
+      if (o2 != null && typeof o2 === "object" && !Object.prototype.hasOwnProperty.call(o2, weg[weg.length - 1])) o2[weg[weg.length - 1]] = e.von;
+      continue;
+    }
     let o = neu;
     for (const s2 of weg.slice(0, -1)) { o = o == null ? undefined : o[s2]; }
     const letzt = weg[weg.length - 1];

@@ -36,7 +36,7 @@ import { main, probeLaufen } from "../../scripts/dispo/woche-ersetzen.mjs";
 
 const MASTER = "00000000-0000-4000-8000-00000000c701";
 const TAG = "12.10-18.10.26";
-let db, dir, xlsx;
+let db, dir, xlsx, xlsx3;
 const sql = async (_w, q) => (await db.query(q)).rows;
 //  La porte des cas : chaque requête dans son point de sauvegarde, comme une
 //  requête de l'API Management est sa propre transaction ; une requête refusée
@@ -66,11 +66,36 @@ function klassor(pfad) {
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([kopf, leer, abw, kSued, pYann, leer, kNord, pZora]), "12.10.26-18.10.26");
   writeFileSync(pfad, XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
 }
+//  Le cas du staging (06.11, 2e essai) : un 3e Kasten « Probe West » (Wim,
+//  lundi) dont la Schicht disparaît ; le classeur le garde un mercredi et le
+//  met EN TÊTE. Son Tankbeleg suit le chantier par le nom (|2 → |0), mais la
+//  Freigabe de sa demande (la Schicht du lundi) est coupée.
+function klassor3(pfad) {
+  const kopf = [], leer = [], abw = [], kWest = [], pWim = [], kSued = [], pYann = [], kNord = [], pZora = [];
+  for (let d = 0; d < 7; d++) {
+    kopf.push(46307 + d, "", ["MO", "DI", "MI", "DO", "FR", "SA", "SO"][d], "", "Gemeldet als", "Abgerechnet als");
+    leer.push("", "", "", "", "", "");
+    abw.push(d === 0 ? "Mitarbeiter Abwesendheit" : "", "", "", "", "", "");
+    kWest.push(...(d === 2 ? ["Probe West", "LN", "LO", "RE", "05:00-13:00", "Kunde West"] : ["", "", "", "", "", ""]));
+    pWim.push(...(d === 2 ? ["HIBA", "", "", "", "Wim Test", "Wim Test"] : ["", "", "", "", "", ""]));
+    kSued.push(...(d < 2 ? ["Probe Sued", "LN", "LO", "RE", "07:00-15:00", "Kunde Sued"] : ["", "", "", "", "", ""]));
+    pYann.push(...(d < 2 ? ["HIBA", "", "", "", "Yann Probe", "Yann Probe"] : ["", "", "", "", "", ""]));
+    kNord.push(...(d < 2 ? ["Probe Nord", "LN", "LO", "RE", "06:00-14:00", "Kunde Nord"] : ["", "", "", "", "", ""]));
+    pZora.push(...(d < 2 ? ["HIBA", "", "", "", "Zora Erfunden", "Zora Erfunden"] : ["", "", "", "", "", ""]));
+  }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([kopf, leer, abw, kWest, pWim, leer, kSued, pYann, leer, kNord, pZora]), "12.10.26-18.10.26");
+  writeFileSync(pfad, XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
+}
 const zelle = (n) => ({ funktion: "HIBA", gemeldet: n, abgerechnet: n, auto: "" });
 const kasten = (titel, kunde, uhr, sidP, n) => ({ addr: "", rechnr: "", titles: [titel, "", "", "", "", "", ""],
   days: Array.from({ length: 7 }, (_, d) => ({ uhrzeit: d < 2 ? uhr : "", kunde: d < 2 ? kunde : "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: d < 2 ? `${sidP}-${d}` : "" })),
   pers: [{ perDay: Array.from({ length: 7 }, (_, d) => (d < 2 ? zelle(n) : zelle(""))) }], mat: [] });
-const ALT = packWeek({ tag: TAG, monday: "2026-10-12", blocks: [kasten("Probe Nord", "Kunde Nord", "06:00-14:00", "n", "Zora Erfunden"), kasten("Probe Sued", "Kunde Sued", "07:00-15:00", "s", "Yann Probe")] });
+const BLOECKE = () => [kasten("Probe Nord", "Kunde Nord", "06:00-14:00", "n", "Zora Erfunden"), kasten("Probe Sued", "Kunde Sued", "07:00-15:00", "s", "Yann Probe")];
+const ALT = packWeek({ tag: TAG, monday: "2026-10-12", blocks: BLOECKE() });
+const westKasten = () => { const k = kasten("Probe West", "Kunde West", "05:00-13:00", "w", "Wim Test");
+  k.days = k.days.map((x, d) => (d === 0 ? x : { ...x, uhrzeit: "", kunde: "", sid: "" }));
+  k.pers[0].perDay = k.pers[0].perDay.map((x, d) => (d === 0 ? x : zelle(""))); return k; };
 //  Zora (Nord, Kasten 0) a une demande de carburant freigegeben pour sa
 //  Schicht ; son Tankbeleg est rattaché au Kasten 0. Après le classeur, Nord
 //  est le Kasten 1 : les deux doivent suivre, fuelreq d'abord.
@@ -108,6 +133,7 @@ beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "okt-reihenfolge-"));
   process.env.JOSAN_SICHERUNG_DIR = dir;
   xlsx = join(dir, "klassor.xlsx"); klassor(xlsx);
+  xlsx3 = join(dir, "klassor3.xlsx"); klassor3(xlsx3);
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
@@ -233,6 +259,47 @@ describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour comp
       expect(gut).toEqual({ ok: true });
       expect(await stand()).toEqual(vorher);
       expect(await roh("select key from public.app_state where key = 'okt:neu'")).toEqual([]);
+    });
+  });
+
+  it("⑦ Freigabe coupée, Tankbeleg qui suit son chantier : le Tankbeleg est mis de côté (réversible), la semaine s'écrit, le retour le remet", async () => {
+    await inTx(async () => {
+      const ALT3 = packWeek({ tag: TAG, monday: "2026-10-12", blocks: [...BLOECKE(), westKasten()] });
+      await roh("update public.app_state set value = $1 where key = $2", [JSON.stringify(ALT3), `plan:week:${TAG}`]);
+      expect((await planTabellenSchreiben(sqlSp, null, TAG, ALT3)).ok).toBe(true);
+      await roh("update public.app_state set value = $1 where key = 'app:stammdaten'", [JSON.stringify({ mitarbeiter: [{ id: "w1", name: "Wim Test" }, { id: "y1", name: "Yann Probe" }, { id: "z1", name: "Zora Erfunden" }] })]);
+      const fr = JSON.parse(JSON.stringify(START["state:fuelreq"]));
+      fr.anfragen.push({ id: "a2", schichtId: `${TAG}_2_0_0`, freigegebenFuer: [`${TAG}_2_0_0`] });
+      fr.transaktionen.push({ id: "t2", anfrageId: "a2" });
+      fr.belege.push({ id: "be-2", transaktionId: "t2" });
+      //  be-3 : une autre semaine, Freigabe qui ne le couvre pas — inchangé, donc pas jugé, il reste.
+      //  be-4 : demande sans liste freigegebenFuer — rien n'est jugé, il suit Nord.
+      fr.anfragen.push({ id: "a3", freigegebenFuer: ["05.10-11.10.26_9_0_0"] }, { id: "a4", freigegebenFuer: [] });
+      fr.transaktionen.push({ id: "t3", anfrageId: "a3" }, { id: "t4", anfrageId: "a4" });
+      fr.belege.push({ id: "be-3", transaktionId: "t3" }, { id: "be-4", transaktionId: "t4" });
+      await roh("update public.app_state set value = $1 where key = 'state:tankbelegzuordnung'", [JSON.stringify({ "be-1": { baustelleKey: `${TAG}|0` }, "be-2": { baustelleKey: `${TAG}|2`, von: "dispo" }, "be-3": { baustelleKey: "05.10-11.10.26|3" }, "be-4": { baustelleKey: `${TAG}|0` } })]);
+      //  La demande APRÈS le rattachement : be-3 existait avant que sa Freigabe change.
+      await roh("update public.app_state set value = $1 where key = 'state:fuelreq'", [JSON.stringify(fr)]);
+      const vorher = await stand(), tabVorher = await tabellen();
+
+      const r = await jouer(["--welt=staging", "--montag=12.10", `--klassor=${xlsx3}`, "--anwenden", "--unbehandelt-gesehen"], OPTS);
+      expect(r.text).not.toMatch(/REFUS|ÉCHEC/);
+      expect(r.code).toBe(0);
+      const fNeu = await wert("state:fuelreq");
+      expect(fNeu.anfragen.find((a) => a.id === "a2").freigegebenFuer).toEqual([`beiseite:${TAG}_2_0_0`]);
+      //  Nord (Zora) est maintenant le Kasten 2 : be-1 suit, sa Freigabe aussi.
+      expect(fNeu.anfragen.find((a) => a.id === "a1").freigegebenFuer).toEqual([`${TAG}_2_0_0`]);
+      expect(await wert("state:tankbelegzuordnung")).toEqual({ "be-1": { baustelleKey: `${TAG}|2` }, "be-3": { baustelleKey: "05.10-11.10.26|3" }, "be-4": { baustelleKey: `${TAG}|2` } });
+      const bs = await wert("backup:okt-umschluesseln:12.10-18.10.26");
+      expect(bs.eintraege).toEqual(expect.arrayContaining([expect.objectContaining({ key: "state:tankbelegzuordnung", von: "be-2", wert: { baustelleKey: `${TAG}|2`, von: "dispo" } })]));
+      expect(r.text).toMatch(/be-2.*Freigabe/);
+
+      const z = await jouer(["--welt=staging", `--wiederherstellen=${photoTs(r.text)}`, "--anwenden"], OPTS);
+      expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
+      expect(z.code).toBe(0);
+      const ohneIst = (l) => l.map(({ key, value }) => ({ key, value: JSON.parse(value) })).filter((x) => !x.key.startsWith("state:ist"));
+      expect(ohneIst(await stand())).toEqual(ohneIst(vorher));
+      expect(await tabellen()).toEqual(tabVorher);
     });
   });
 });
