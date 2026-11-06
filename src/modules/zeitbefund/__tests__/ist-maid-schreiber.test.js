@@ -98,4 +98,8 @@ describe("ist-maid — l'écrivain pose le maId de la cellule", () => {
     expect(I[eKey(TAG, 0, 0, 0)].maId).toBe(ID_A);
     expect(Object.prototype.hasOwnProperty.call(I[eKey(TAG, 0, 0, 2)], "maId")).toBe(false);
   });
+  it("⑥ istSetzen : la cellule l'emporte sur le maId que l'appelant passe", async () => {
+    await setzen(0, "Anna Erfunden", { person: { name: "Anna Erfunden", maId: "ma-falsch" } });
+    expect((await ist())[eKey(TAG, 0, 0, 0)].maId).toBe(ID_A);
+  });
 });

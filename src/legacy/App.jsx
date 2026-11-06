@@ -487,7 +487,7 @@ import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js"
 //  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
 // ============================================================
 import { zeitbefundRepository, abwesenheitMonatsWache } from "../modules/zeitbefund/repository.js";
-import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";import { zeitKanal } from "../lib/bugs947/zeitKanal.js";
+import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";import { zeitKanal } from "../lib/bugs947/zeitKanal.js";import { istKarteMitMaId } from "../modules/zeitbefund/istMaId.js";
 // ============================================================
 //  30.09.2026 · I1 (update 16, Wortlaut 222 / 222 bis) — LE POINT DE LECTURE
 //  UNIQUE DES HEURES, CÂBLÉ.
@@ -2047,7 +2047,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  écarte déjà. Mais une démo à UNE SEULE journée y tomberait par accident,
   //  et l'appelant qui SAIT qu'il restaure doit pouvoir le dire au lieu de
   //  compter sur la forme de ses données.
-  const setIst=(v,opt)=>{const alt=frisch.current.ist||ist;const n=frischerWert(frisch,"ist",v);
+  const setIst=(v,opt)=>{const alt=frisch.current.ist||ist;const n=frischerWert(frisch,"ist",typeof v==="function"?(x)=>istKarteMitMaId(v(x),x,zbWochen()):istKarteMitMaId(v,alt,zbWochen()));
     const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(alt,n);
     setIstS(n);
     if(einzeln){

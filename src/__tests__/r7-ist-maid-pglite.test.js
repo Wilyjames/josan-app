@@ -16,6 +16,14 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { packWeek, emptyBlock } from "../lib/woche.js";
 import { r7Plan, r7Anwenden, R7_MOTIFS } from "../lib/reparatur/r7IstMaId.js";
+import { createHash } from "node:crypto";
+
+//  Les empreintes de la règle : l'outil R7 (coord/ist-maid-r7) en porte une COPIE IDENTIQUE,
+//  et son banc (reparatur-r7-ist-maid-pglite) exige les mêmes valeurs. Changer la règle ici
+//  sans la recopier là-bas fait rougir l'un des deux bancs.
+export const R7_REGEL_SHA256 = "2f138bd453119f439d859ce7b66e872e426cfb53b81903eb9038e8f83bbc8899";
+export const IST_MAID_SHA256 = "53eec88be6429c5214f0fc7c6095ca1b03118d603ceed28212fccf578e744be7";
+export const R7_SQL_SHA256 = "b9f2f31b36c89f77ec06daddd2a885d55d9eb200b1ed0b3e602367e3448ead8f";
 
 const SQL = readFileSync(new URL("../../docs/IST-MAID/r7-comptage-ist-maid-sur.sql", import.meta.url), "utf8");
 
@@ -114,5 +122,11 @@ describe("R7 ist-maid — la règle « sûr »", () => {
     const p2 = r7Plan({ ist, wochen: { [T1]: W1, [T2]: W2 }, stammdaten: STAMM });
     expect(p2.zaehler.sicher).toBe(0);
     expect(r7Anwenden(ist, p.sicher).gesetzt).toBe(0);
+  });
+  it("⑤ identité : la règle, son module et la requête ont les empreintes que l'outil R7 exige", () => {
+    const h = (p) => createHash("sha256").update(readFileSync(new URL(p, import.meta.url))).digest("hex");
+    expect(h("../lib/reparatur/r7IstMaId.js")).toBe(R7_REGEL_SHA256);
+    expect(h("../modules/zeitbefund/istMaId.js")).toBe(IST_MAID_SHA256);
+    expect(h("../../docs/IST-MAID/r7-comptage-ist-maid-sur.sql")).toBe(R7_SQL_SHA256);
   });
 });
