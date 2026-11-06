@@ -7029,8 +7029,7 @@
     {
      "profil": "gf",
      "schirm": "ziele",
-     "anker": "ziele",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1370"
+     "anker": "chefin-ziel-pruefen"
     },
     {
      "profil": "teamleiter",

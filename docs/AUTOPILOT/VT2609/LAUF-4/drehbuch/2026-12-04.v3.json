@@ -4535,9 +4535,8 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "pm-rentabilitaet",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
     },
     {
      "profil": "projektmanager",

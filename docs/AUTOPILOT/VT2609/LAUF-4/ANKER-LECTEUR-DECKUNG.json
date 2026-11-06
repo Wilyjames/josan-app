@@ -302,11 +302,14 @@
    "vocabulaire": "nom-de-vue"
   },
   "schulungen": {
-   "proposition": "resolu",
-   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:1561), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `schulungen`, lire `schulungen` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#SchulungenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"schulungen\"` sur l'element racine de `SchulungenTab`.",
-   "anker": [
-    "schulungen"
-   ],
+   "proposition": "ancre-a-poser",
+   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : la re-signature automatique « resolu » du lot ANC (leser-anker.mjs --resigner, 2026-11-05) est RETIRÉE : l'ancre « schulungen » a été retirée par train 20 à src/modules/verwaltung/components/VerwaltungBereich.jsx:1561 (l'élément y est, nu ; ni déplacée ni renommée) ; la décision d'origine est rendue telle quelle.] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `schulungen`, lire `schulungen` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#SchulungenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"schulungen\"` sur l'element racine de `SchulungenTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "SchulungenTab",
+    "von": 1360,
+    "quoi": "l'ELEMENT RACINE de l'ecran « schulungen », avec le nom de la vue lui-meme (`data-anker=\"schulungen\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
    "vocabulaire": "nom-de-vue"
   },
   "urlaubverw": {
@@ -358,19 +361,25 @@
    "vocabulaire": "nom-de-vue"
   },
   "todosall": {
-   "proposition": "resolu",
-   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/koordination/components/TeamleiterBereich.jsx:1005), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `todosall`, lire `todosall` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#AlleAufgaben`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"todosall\"` sur l'element racine de `AlleAufgaben`.",
-   "anker": [
-    "todosall"
-   ],
+   "proposition": "ancre-a-poser",
+   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : la re-signature automatique « resolu » du lot ANC (leser-anker.mjs --resigner, 2026-11-05) est RETIRÉE : l'ancre « todosall » a été retirée par train 20 à src/modules/koordination/components/TeamleiterBereich.jsx:1005 (l'élément y est, nu ; ni déplacée ni renommée) ; la décision d'origine est rendue telle quelle.] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `todosall`, lire `todosall` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#AlleAufgaben`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"todosall\"` sur l'element racine de `AlleAufgaben`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "AlleAufgaben",
+    "von": 880,
+    "quoi": "l'ELEMENT RACINE de l'ecran « todosall », avec le nom de la vue lui-meme (`data-anker=\"todosall\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
    "vocabulaire": "nom-de-vue"
   },
   "ziele": {
-   "proposition": "resolu",
-   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/koordination/components/TeamleiterBereich.jsx:1370), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `ziele`, lire `ziele` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#ZieleTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"ziele\"` sur l'element racine de `ZieleTab`.",
-   "anker": [
-    "ziele"
-   ],
+   "proposition": "ancre-a-poser",
+   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : la re-signature automatique « resolu » du lot ANC (leser-anker.mjs --resigner, 2026-11-05) est RETIRÉE : l'ancre « ziele » a été retirée par train 20 à src/modules/koordination/components/TeamleiterBereich.jsx:1370 (l'élément y est, nu ; ni déplacée ni renommée) ; la décision d'origine est rendue telle quelle.] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `ziele`, lire `ziele` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#ZieleTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"ziele\"` sur l'element racine de `ZieleTab`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "ZieleTab",
+    "von": 1228,
+    "quoi": "l'ELEMENT RACINE de l'ecran « ziele », avec le nom de la vue lui-meme (`data-anker=\"ziele\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
    "vocabulaire": "nom-de-vue"
   },
   "ueberwachung": {
@@ -385,11 +394,14 @@
    "vocabulaire": "nom-de-vue"
   },
   "koord": {
-   "proposition": "resolu",
-   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/koordination/components/TeamleiterBereich.jsx:402), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `koord`, lire `koord` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#KoordCockpit`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"koord\"` sur l'element racine de `KoordCockpit`.",
-   "anker": [
-    "koord"
-   ],
+   "proposition": "ancre-a-poser",
+   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : la re-signature automatique « resolu » du lot ANC (leser-anker.mjs --resigner, 2026-11-05) est RETIRÉE : l'ancre « koord » a été retirée par train 20 à src/modules/koordination/components/TeamleiterBereich.jsx:402 (l'élément y est, nu ; ni déplacée ni renommée) ; la décision d'origine est rendue telle quelle.] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `koord`, lire `koord` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#KoordCockpit`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"koord\"` sur l'element racine de `KoordCockpit`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "KoordCockpit",
+    "von": 364,
+    "quoi": "l'ELEMENT RACINE de l'ecran « koord », avec le nom de la vue lui-meme (`data-anker=\"koord\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
    "vocabulaire": "nom-de-vue"
   },
   "berichte": {
@@ -423,19 +435,25 @@
    "vocabulaire": "nom-de-vue"
   },
   "statkosten": {
-   "proposition": "resolu",
-   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/StatistikBereich.jsx:1579), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `statkosten`, lire `statkosten` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture (StatistikBereich.jsx:1901, `if (view === \"statkosten\") return <KostenTab .../>`). L'ecran existe et se resout (`src/modules/statistik/components/StatistikBereich.jsx#KostenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"statkosten\"` sur l'element racine de `KostenTab`.",
-   "anker": [
-    "statkosten"
-   ],
+   "proposition": "ancre-a-poser",
+   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : la re-signature automatique « resolu » du lot ANC (leser-anker.mjs --resigner, 2026-11-05) est RETIRÉE : l'ancre « statkosten » a été retirée par train 20 à src/modules/statistik/components/StatistikBereich.jsx:1579 (l'élément y est, nu ; ni déplacée ni renommée) ; la décision d'origine est rendue telle quelle.] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `statkosten`, lire `statkosten` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture (StatistikBereich.jsx:1901, `if (view === \"statkosten\") return <KostenTab .../>`). L'ecran existe et se resout (`src/modules/statistik/components/StatistikBereich.jsx#KostenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"statkosten\"` sur l'element racine de `KostenTab`.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "KostenTab",
+    "von": 1281,
+    "quoi": "l'ELEMENT RACINE de l'ecran « statkosten », avec le nom de la vue lui-meme (`data-anker=\"statkosten\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
    "vocabulaire": "nom-de-vue"
   },
   "statzuord": {
-   "proposition": "resolu",
-   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/StatistikBereich.jsx:2096), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `statzuord`, lire `statzuord` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. PARTICULARITE : la racine existe DEJA (StatistikBereich.jsx:1879, `<div className=\"kf-lt stk\">`, qui enveloppe KostenInventar + ZuordnungTab) mais ne porte encore AUCUN data-anker -- il suffit d'y AJOUTER l'attribut, pas de creer un wrapper. L'ecran existe et se resout (`src/modules/statistik/components/StatistikBereich.jsx#(div existant)`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"statzuord\"` sur l'element racine de `(div existant)`.",
-   "anker": [
-    "statzuord"
-   ],
+   "proposition": "ancre-a-poser",
+   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : la re-signature automatique « resolu » du lot ANC (leser-anker.mjs --resigner, 2026-11-05) est RETIRÉE : l'ancre « statzuord » a été retirée par train 20 à src/modules/statistik/components/StatistikBereich.jsx:2096 (l'élément y est, nu ; ni déplacée ni renommée) ; la décision d'origine est rendue telle quelle.] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `statzuord`, lire `statzuord` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. PARTICULARITE : la racine existe DEJA (StatistikBereich.jsx:1879, `<div className=\"kf-lt stk\">`, qui enveloppe KostenInventar + ZuordnungTab) mais ne porte encore AUCUN data-anker -- il suffit d'y AJOUTER l'attribut, pas de creer un wrapper. L'ecran existe et se resout (`src/modules/statistik/components/StatistikBereich.jsx#(div existant)`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"statzuord\"` sur l'element racine de `(div existant)`.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "(div existant, l.1879)",
+    "von": 1879,
+    "quoi": "AJOUTER data-anker=\"statzuord\" au `<div className=\"kf-lt stk\">` DEJA PRESENT (l.1879), qui enveloppe KostenInventar et ZuordnungTab -- pas une nouvelle balise"
+   },
    "vocabulaire": "nom-de-vue"
   },
   "qmcockpit": {

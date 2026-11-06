@@ -4560,9 +4560,8 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "pm-rentabilitaet",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
     },
     {
      "profil": "statistiker",
@@ -4882,9 +4881,8 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "pm-rentabilitaet",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
     },
     {
      "profil": "projektmanager",
@@ -5378,9 +5376,8 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "pm-rentabilitaet",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
     }
    ],
    "kontrollen": [],
@@ -7446,23 +7443,20 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "koord",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:402"
+     "anker": "hoch474-koord",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "todosall",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1005"
+     "anker": "hoch474-todosall",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
      "schirm": "ziele",
-     "anker": "ziele",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1370"
+     "anker": "hoch474-ziele",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
@@ -7598,9 +7592,8 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fahrgemeinschaft",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:286"
+     "anker": "hoch474-fahrgemeinschaft",
+     "ankerArt": "be"
     }
    ],
    "kontrollen": [],
@@ -7735,23 +7728,20 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "koord",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:402"
+     "anker": "hoch474-koord",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "todosall",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1005"
+     "anker": "hoch474-todosall",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
      "schirm": "ziele",
-     "anker": "ziele",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1370"
+     "anker": "hoch474-ziele",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
@@ -7875,9 +7865,8 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fahrgemeinschaft",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:286"
+     "anker": "hoch474-fahrgemeinschaft",
+     "ankerArt": "be"
     }
    ],
    "kontrollen": [],
@@ -8002,23 +7991,20 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "koord",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:402"
+     "anker": "hoch474-koord",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "todosall",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1005"
+     "anker": "hoch474-todosall",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
      "schirm": "ziele",
-     "anker": "ziele",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1370"
+     "anker": "hoch474-ziele",
+     "ankerArt": "be"
     },
     {
      "profil": "teamleiter",
@@ -8142,9 +8128,8 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fahrgemeinschaft",
-     "ankerArt": "be",
-     "ankerQuelle": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:286"
+     "anker": "hoch474-fahrgemeinschaft",
+     "ankerArt": "be"
     }
    ],
    "kontrollen": [],
