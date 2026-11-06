@@ -95,7 +95,7 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe("R0 · reconciliation-prod.json — forme", () => {
   it("chaque entrée a id, but, sql (SELECT/WITH seul, une instruction), attendu", () => {
-    expect(QUERIES.length).toBeGreaterThanOrEqual(14);
+    expect(QUERIES.length).toBeGreaterThanOrEqual(15);
     for (const Q of QUERIES) {
       expect(Object.keys(Q).sort(), Q.id).toEqual(["attendu", "but", "id", "sql"]);
       expect(Q.sql, Q.id).toMatch(/^(select|with) /i);
@@ -143,6 +143,7 @@ describe("R0 · données saines → 0 écart", () => {
     expect(Number((await lauf("R4-11-plan-index-doublons"))[0].doublons)).toBe(0);
     expect(await lauf("R5-12-kasten-dupliziert-mitte-je-monat")).toEqual([]);
     expect(await lauf("R6-13-offline-fusionen-ist-je-monat")).toEqual([]);
+    expect(await lauf("R6-14-fusionen-ist-verdaechtig")).toEqual([]);
   });
 });
 
@@ -186,6 +187,17 @@ describe("R0 · fautes injectées → l'écart se voit", () => {
     await q(`insert into public.event_log (am, typ, aktion, domaene, payload) values ('2026-10-08T10:00:00Z', 'kv', 'ausstand_automatisch_zusammengefuehrt', 'app', $1)`, [JSON.stringify({ details: { key: "state:ist", pfade: ["x.ts"] } })]);
     const r = (await lauf("R6-13-offline-fusionen-ist-je-monat")).map((z) => ({ ...z, fusionen: Number(z.fusionen) }));
     expect(r).toEqual([{ monat: "2026-10", quelle: "event_log", schluessel: "state:ist", fusionen: 1 }]);
+  });
+  it("R6-14 : une fusion qui ne heurte que « .ts » sur un pointage est suspecte, une qui heurte « .bis » ne l'est pas", async () => {
+    await q(`insert into public.event_log (am, typ, aktion, domaene, payload) values ('2026-10-09T10:00:00Z', 'kv', 'ausstand_automatisch_zusammengefuehrt', 'app', $1)`,
+      [JSON.stringify({ key: "state:ist", details: { konflikte: 1, ueberschrieben: [{ pfad: "KW41-2026_0_2_1.ts", vorher: "a", nachher: "b" }] } })]);
+    await q(`insert into public.event_log (am, typ, aktion, domaene, payload) values ('2026-10-09T11:00:00Z', 'kv', 'ausstand_automatisch_zusammengefuehrt', 'app', $1)`,
+      [JSON.stringify({ key: "state:ist", details: { konflikte: 2, ueberschrieben: [{ pfad: "KW42-2026_0_1_0.ts" }, { pfad: "KW42-2026_0_1_0.bis" }] } })]);
+    const r = (await lauf("R6-14-fusionen-ist-verdaechtig")).filter((z) => z.quelle === "event_log");
+    expect(r).toHaveLength(1);
+    expect(Number(r[0].verdaechtig)).toBe(1);
+    expect(r[0].wochen).toEqual(["KW41-2026"]);
+    expect(Number(r[0].mit_konflikt)).toBeGreaterThanOrEqual(2);
   });
   it("plan:index avec un tag en double → R4-11 doublons = 1", async () => {
     await setze("plan:index", ["KW36-2026", TAG, TAG]);
