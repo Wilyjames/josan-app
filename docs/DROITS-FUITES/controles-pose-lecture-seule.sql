@@ -6,10 +6,10 @@
 -- Les contrôles 7 et 8 appellent des fonctions de 120500 : ne les jouer qu'APRÈS 120500.
 -- =============================================================================
 
--- 1. Registre : les 6 versions du lot sont posées (attendu 6), 120100 avant 120500 par construction.
-select '1 registre droits-fuites' as controle, 6 as attendu, count(*)::int as obtenu
+-- 1. Registre : les 7 versions du lot sont posées (attendu 7), 120100 avant 120500 par construction.
+select '1 registre droits-fuites' as controle, 7 as attendu, count(*)::int as obtenu
   from supabase_migrations.schema_migrations
- where version in ('20261106120000','20261106120100','20261106120200','20261106120300','20261106120400','20261106120500');
+ where version in ('20261106120000','20261106120100','20261106120200','20261106120300','20261106120400','20261106120500','20261106120510');
 
 -- 2. Fonctions et vues présentes (attendu : toutes vraies) ; l'ancienne fenêtre sans argument a disparu.
 select '2 objet ' || n as controle, true as attendu, (to_regprocedure(n) is not null) as obtenu
@@ -28,7 +28,9 @@ select '2 objet ' || n as controle, true as attendu, (to_regprocedure(n) is not 
     'public.glocke_ist_stueck(text,text)',
     'public.glocke_med_verdeckt(text,text)',
     'public.verlauf_med_verdeckt(text,text,jsonb,text)',
-    'public.notifv2_ohne_stueck()']) n
+    'public.notifv2_ohne_stueck()',
+    'public.erinnerung_med_verdeckt(text,uuid)',
+    'public.waechter_uhr_ma2_garde()']) n
 union all
 select '2 ancienne planbar_medizinisch_fenster() absente', true, to_regprocedure('public.planbar_medizinisch_fenster()') is null
 union all
@@ -93,3 +95,20 @@ select '8 MA actives sans maId (info ; 0 après reliage)' as controle, null::int
   from public.profiles p
  where coalesce(p.aktiv, true) and p.role::text = 'mitarbeiter'
    and p.mitarbeiter_uuid is null and nullif(btrim(coalesce(p.mitarbeiter_id, '')), '') is null;
+
+-- 9. 120510 (Ma-2, mi-2) : le correctif de dokumente_ablauf_pruefen, la garde de waechter_uhr, la policy d'erinnerungen.
+select '9 dokumente_ablauf_pruefen porte le correctif Ma-2' as controle, true as attendu,
+       position('DROITS-FUITES Ma-2' in coalesce((select p.prosrc from pg_proc p where p.oid = to_regprocedure('public.dokumente_ablauf_pruefen()')), '')) > 0 as obtenu
+union all
+select '9 trigger trg_df_waechter_ma2_garde', true,
+       exists (select 1 from pg_trigger where tgname = 'trg_df_waechter_ma2_garde' and not tgisinternal)
+union all
+select '9 erinnerungen_select masque les pièces', true,
+       exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'erinnerungen' and policyname = 'erinnerungen_select'
+                 and qual like '%erinnerung_med_verdeckt%')
+union all
+select '9 waechter_uhr allumée (info ; prod avant pose : non)', null::boolean, coalesce((select aktiv from public.waechter_uhr where id = 1), false)
+union all
+select '9 cloches dokument_ablauf déjà chez des EL (info ; posées avant 120510)', null, (select count(*) > 0 from public.notifications n
+         join public.profiles p on p.id = n.empfaenger_id
+        where n.typ = 'dokument_ablauf' and n.ref_tabelle = 'ma_dokumente' and p.rolle::text = 'einsatzleiter');

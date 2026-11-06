@@ -1,7 +1,7 @@
 // ============================================================
 //  KIT DE POSE DU LOT « DROITS-FUITES » (LAUF 4) — 06.11.2026.
 //
-//  CE QU'IL FAIT. Il ordonne les 6 migrations du lot (plus 140300 d'anrufen),
+//  CE QU'IL FAIT. Il ordonne les 7 migrations du lot (plus 140300 d'anrufen),
 //  les pose UNE PAR UNE par l'outil officiel
 //  (scripts/v10/balayage/migration-anwenden.mjs : application, PUIS registre,
 //  PUIS relecture), et relit le monde en LECTURE SEULE : les contrôles de
@@ -43,6 +43,7 @@ export const REIHE = [
   { version: "20261106120300", lot: "droits-fuites", was: "med_detail_erlaubt, vue ma_dokumente_meta — AVANT 120500" },
   { version: "20261106120400", lot: "droits-fuites", was: "team_kollege, vue team_kontakte" },
   { version: "20261106120500", lot: "droits-fuites", was: "B2 : verwaltung sans pièce médicale, planbar_medizinisch, journal, cloches" },
+  { version: "20261106120510", lot: "droits-fuites", was: "Ma-2 / mi-2 : texte EL sans type médical, garde waechter_uhr, erinnerungen masquées — APRÈS 120500" },
   { version: "20261106140300", lot: "anrufen", was: "glocke_meldungen = ⑩ + m6 — JUSTE APRÈS 120500, même session" },
 ];
 /** Pré-requis en prod AVANT la pose (train 22) : 120500 ⑩ le recouvre, 140300 le rétablit. */
@@ -62,6 +63,7 @@ export function planPruefen(dir = MIG) {
   const pos = (v) => REIHE.findIndex((z) => z.version === v);
   if (!(pos("20261106120100") < pos("20261106120500"))) fehler.push("120100 doit précéder 120500");
   if (!(pos("20261106120300") < pos("20261106120500"))) fehler.push("120300 doit précéder 120500");
+  if (!(pos("20261106120500") < pos("20261106120510"))) fehler.push("120510 doit suivre 120500");
   const sortiert = [...REIHE].map((z) => z.version).sort();
   if (sortiert.join() !== REIHE.map((z) => z.version).join()) fehler.push("ordre non numérique");
   const ohne140300 = !zeilen.find((z) => z.version === "20261106140300").datei;

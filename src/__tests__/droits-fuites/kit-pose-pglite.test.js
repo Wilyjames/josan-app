@@ -36,11 +36,11 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("DROITS-FUITES · kit de pose", () => {
-  it("plan : 6 fichiers, ordre numérique, 120100 et 120300 avant 120500 ; 140300 absente → signalée", () => {
+  it("plan : 7 fichiers, ordre numérique, 120100 et 120300 avant 120500, 120510 après ; 140300 absente → signalée", () => {
     const p = planPruefen();
     expect(p.fehler).toEqual([]);
     expect(LOT.every(Boolean)).toBe(true);
-    expect(LOT).toHaveLength(6);
+    expect(LOT).toHaveLength(7);
     expect(p.ohne140300).toBe(true);
     expect(lotFunktionen()).toContain("glocke_meldungen");
   });
@@ -58,7 +58,7 @@ describe("DROITS-FUITES · kit de pose", () => {
     expect(await md5ab()).toEqual([]);
   }, 600000);
 
-  it("rejeu des 6 fichiers : sans erreur, mêmes contrôles, mêmes md5", async () => {
+  it("rejeu des 7 fichiers : sans erreur, mêmes contrôles, mêmes md5", async () => {
     for (const f of LOT) await spielen(db, f);
     expect(await urteil()).toEqual([]);
     expect(await md5ab()).toEqual([]);
