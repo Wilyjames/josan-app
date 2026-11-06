@@ -6,11 +6,11 @@
 | B.rouges | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C.rel-rouges | 130000-132499 |
 | B.notif | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
 | B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
-| B.doktet | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
-| B.doku | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
+| B.doktet (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : dokumente-tetes-t23 90f606336) | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
+| B.doku (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : doku-d123-t23 10b4853c2) | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
 | B.stat | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
 | B.notation | session_013TyqLJ64EybHacpQRJfA6K | N-1..N-4, Z-1, Z-2, B-1 (Brett) | coord/notation-brett | C.aud-doku | 132500-134999 |
-| B.admin | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
+| B.admin (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : admin-a5-t23 e4fe69f30) | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
 | B.r1 | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) — 2e05df666 ACCEPTÉ C.aud-plan ; ZF-02 (rejeu hors ligne state:ist, attribué 21:57Z) ; puis R4, R6 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
 | B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, L-M12, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
@@ -18,15 +18,15 @@
 | B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-B4, L-B5, L-M1, L-M2, L-M9, L-M10, L-M11, m11 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
 | B.zf01 | session_013TyqLJeUdZ39TkvoU3CXeY | ZF-01 (PRIO 0) ; puis ZF-03, ZF-04, ZF-05 | coord/zf01(-suite) | C.aud-zeit | 157500-159999 |
 | B.hotfix | session_013TyqLGH6CkUnt6vSrb1gft | (hotfix clos, ACCEPTÉ sans suite) → sante-prod : S2 erreurs client + S1(a) banc waechter_uhr (A.sante 61ns) | coord/sante-prod | C (à nommer) | 20261108120000-124999 |
-| B.glocke | session_013TyqLGsHFuNxZoXxCNLZR7 | glocke_senden (décision A) ; A6 zurueckziehen si droits-fuites ne le couvre pas | coord/glocke-droits | C.aud-notif | 170000-179999 |
+| B.glocke (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : glocke-droits 099629ea8) | session_013TyqLGsHFuNxZoXxCNLZR7 | glocke_senden (décision A) ; A6 zurueckziehen si droits-fuites ne le couvre pas | coord/glocke-droits | C.aud-notif | 170000-179999 |
 | B.ps01 | session_013TyqLJj3xb783fAyEHPC5u (reprise 22:20Z ; ancienne …LEaDHgAYHoayUATAkb archivée, RECYCLE) | PS-01 (PRIO 0), PS-02, PS-03, PS-05, conf homonymes ; propriétaire d'app_state_ma_eigene_garde | coord/ps01-conf2 | C.aud-plan | 180000-189999 |
 | B.kosten | session_013TyqLFAaWaHvzR4CP98Diu | K02 + K03 (PRIO 0) ; K01, K04, K05, K07, K08, K09, K12, K15, K16, K18 | coord/kosten-k02 | C.aud-kosten | 190000-192499 |
-| B.ln | session_013TyqLJi9Pto5rqt4uzwPg4 | LN L-1, L-2, L-3 | coord/ln-l123 | C.aud-doku | 192500-194999 |
+| B.ln (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : ln-l123-t23 946ebad28) | session_013TyqLJi9Pto5rqt4uzwPg4 | LN L-1, L-2, L-3 | coord/ln-l123 | C.aud-doku | 192500-194999 |
 | B.fuhrpark | session_013TyqLHGrr3ZKRQuEjbgvNN | F1-1..F1-4, K13 | coord/fuhrpark-f1 | C.aud-kosten | 195000-197499 |
 | B.unterkunft (ARCHIVÉE 21:49Z) | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b, K14, K17 : tout ACCEPTÉ, 4a3414d09 (base 598374f7a, patch-id ea0a946b9218) | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
 | B.kvdroits | session_013TyqLG8Mqwq4ntPigqQTAP | balayage KV MA : unterkunft, hinweise, ist/durchfuehrung/wa, anhaengen, repli par le nom, A10, A11 | coord/kv-droits | C.aud-droits | 20261108100000-109999 |
 Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
 | B.css | session_013TyqLFcnMGJwPHLtQh3npm | css-mobile (A 211436Z) : 6 défauts Mitteilungen + tour 360/390/412 | coord/css-mobile | C | aucune |
-| B.h2 | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
+| B.h2 (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : h2-mineurs-reprise-t24 0b1af0b3a) | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
 
 PAUSE C (A 220754Z, jusqu'à 01:10Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
