@@ -31,7 +31,6 @@
 // ============================================================
 import { schreibRollen, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
-import { anrufHref } from "../../lib/kontakt.js";
 
 export const MA_MELDUNG_PRAEFIX = "ma-meldung:";
 
@@ -51,22 +50,7 @@ export function maMeldungEmpfaenger(rechte = schreibRechteAktuell()) {
 /** Die Glocken einer Meldung, eine je Empfänger. Die Id ist abgeleitet
  *  (Meldung × Adresse): ein zweiter Versuch läutet nicht doppelt.
  *  `[]` ohne Art, ohne Meldungs-Id, ohne Text oder ohne Empfänger. */
-/** 06.11.2026 · lot « anrufen » — QUI APPELER DEPUIS LA CLOCHE. Le Melder
- *  (`{ name, tel }`) voyage avec les glocken de sa Meldung adressées à la
- *  DISPO (`dispo:<rolle>`) : l'Einsatzleitung le rappelle d'un geste
- *  (`NotificationCenter`, bouton tel:).
- *  DONNÉE PERSONNELLE (condition 4 du coordinateur) : le numéro ne part
- *  JAMAIS vers un compte de Mitarbeiter — ni `ma:<id>` (le Sakra), ni
- *  `konto:`. Seulement à la Dispo, qui le voit déjà dans les Stammdaten.
- *  Sans numéro joignable (`anrufHref`), rien n'est ajouté. */
-export function anrufenFuer(melder) {
-  const tel = clean(melder && melder.tel);
-  return anrufHref(tel) ? [{ name: clean(melder && melder.name), tel }] : null;
-}
-/** Seule une adresse Dispo reçoit le numéro du Melder. */
-export const anrufenErlaubt = (an) => /^dispo:./.test(String(an || ""));
-
-export function maMeldungNotifs(art, { msgId, text, rollen, sakra, melder } = {}) {
+export function maMeldungNotifs(art, { msgId, text, rollen, sakra } = {}) {
   const a = MA_MELDUNG_ARTEN[art];
   const id = clean(msgId);
   const t = clean(text);
@@ -78,7 +62,6 @@ export function maMeldungNotifs(art, { msgId, text, rollen, sakra, melder } = {}
   // ihn ist die Liste Zeile für Zeile die alte.
   const sakraId = a.anSakra ? clean(sakra && sakra.id) : "";
   if (sakraId) adressen.push("ma:" + sakraId);
-  const anrufen = anrufenFuer(melder);
   return adressen.map((an) => ({
     id: `${MA_MELDUNG_PRAEFIX}${id}:${an}`,
     an,
@@ -87,7 +70,6 @@ export function maMeldungNotifs(art, { msgId, text, rollen, sakra, melder } = {}
     titel: a.titel,
     text: t.slice(0, 500),
     ziel: { view: "msgs" },
-    ...(anrufen && anrufenErlaubt(an) ? { anrufen } : {}),
   }));
 }
 
@@ -124,13 +106,12 @@ export function mitFrist(p, ms, was = "Frist") {
 
 /** Die Hinweis-Glocke an die Einsatzleitung (eine je Rolle), wenn der Sakra
  *  nicht direkt erreicht werden kann. Eigene, abgeleitete Id. */
-export function sakraHinweisNotifs(art, { msgId, text, rollen, grund, name, melder } = {}) {
+export function sakraHinweisNotifs(art, { msgId, text, rollen, grund, name } = {}) {
   const a = MA_MELDUNG_ARTEN[art];
   const id = clean(msgId);
   const satz = SAKRA_HINWEIS[grund];
   if (!a || !id || !satz) return [];
   const t = `${satz}${clean(name) ? ": " + clean(name) : ""} — bitte direkt anrufen. ${clean(text)}`;
-  const anrufen = anrufenFuer(melder);
   return (rollen || []).filter(Boolean).map((r) => ({
     id: `${MA_MELDUNG_PRAEFIX}${id}:sakra-${grund}:dispo:${r}`,
     an: "dispo:" + r,
@@ -139,7 +120,6 @@ export function sakraHinweisNotifs(art, { msgId, text, rollen, grund, name, meld
     titel: a.titel,
     text: t.slice(0, 500),
     ziel: { view: "msgs" },
-    ...(anrufen && anrufenErlaubt("dispo:" + r) ? { anrufen } : {}),
   }));
 }
 export const SAKRA_HINWEIS = Object.freeze({
@@ -163,7 +143,7 @@ async function standardFinden() {
 
 /** Die Suche und die Glocke des Sakra — NACH dem Notruf, nie davor. Rend
  *  `true`, wenn der Sakra seine Glocke bekommen hat. Wirft nie. */
-async function sakraNachsenden(repo, art, { msgId, text, rollen, finden, frist, melder }) {
+async function sakraNachsenden(repo, art, { msgId, text, rollen, finden, frist }) {
   let sak;
   try { sak = await mitFrist(finden(), frist, "Notfall-Sakra"); }
   catch (e) {
@@ -172,7 +152,7 @@ async function sakraNachsenden(repo, art, { msgId, text, rollen, finden, frist, 
   }
   if (!sak) return false;
   const hinweis = async (grund) => {
-    const l = sakraHinweisNotifs(art, { msgId, text, rollen, grund, name: sak.name, melder });
+    const l = sakraHinweisNotifs(art, { msgId, text, rollen, grund, name: sak.name });
     if (!l.length) return;
     try { await repo.sendeAlle(l); } catch (e) { console.warn("[ma] Notfall-Sakra Hinweis", e); }
   };
@@ -181,7 +161,7 @@ async function sakraNachsenden(repo, art, { msgId, text, rollen, finden, frist, 
     await hinweis("mehrdeutig");
     return false;
   }
-  const liste = maMeldungNotifs(art, { msgId, text, rollen: [], sakra: sak, melder });
+  const liste = maMeldungNotifs(art, { msgId, text, rollen: [], sakra: sak });
   if (!liste.length) return false;
   let r;
   try { r = await repo.sendeAlle(liste); }
@@ -203,7 +183,7 @@ async function sakraNachsenden(repo, art, { msgId, text, rollen, finden, frist, 
  *  nennt er ihn nicht, sucht ihn das Modul — NACH dem Notruf (s. oben).
  *  `finden`, `frist` : die Türen der Bank. `nachlauf(p)` bekommt das
  *  Versprechen der Sakra-Glocke (die App wartet nicht darauf). */
-export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, finden, frist = SAKRA_FRIST_MS, nachlauf, melder } = {}) {
+export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, finden, frist = SAKRA_FRIST_MS, nachlauf } = {}) {
   const a = MA_MELDUNG_ARTEN[art];
   if (!repo || typeof repo.sendeAlle !== "function") return false;
   let rollen;
@@ -212,11 +192,11 @@ export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, f
   const suchen = !!(a && a.anSakra) && sakra === undefined;
   // Die Suche beginnt sofort — und niemand wartet auf sie.
   const sakraGlocke = suchen
-    ? sakraNachsenden(repo, art, { msgId, text, rollen, finden: finden || standardFinden, frist, melder })
+    ? sakraNachsenden(repo, art, { msgId, text, rollen, finden: finden || standardFinden, frist })
     : null;
   if (sakraGlocke && typeof nachlauf === "function") nachlauf(sakraGlocke);
   let liste;
-  try { liste = maMeldungNotifs(art, { msgId, text, rollen, sakra: suchen ? null : sakra, melder }); }
+  try { liste = maMeldungNotifs(art, { msgId, text, rollen, sakra: suchen ? null : sakra }); }
   catch (e) { console.warn("[ma] Meldung", e); return false; }
   if (!liste.length) return sakraGlocke ? sakraGlocke : false;
   try { await repo.sendeAlle(liste); return true; }

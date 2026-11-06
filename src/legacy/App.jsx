@@ -405,7 +405,7 @@ import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWa
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; import { uhrzeitAenderungNotif } from "../modules/notifications/uhrzeitGlocke.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
-import { sicheresZiel } from "../modules/notifications/logic.js"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
+import { sicheresZiel } from "../modules/notifications/logic.js"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
 import { useBestaetigung, useUnbestaetigt } from "../modules/bestaetigung/hooks.js"; import SchichtBestaetigung from "../modules/bestaetigung/components/SchichtBestaetigung.jsx"; import GanzeWocheLeiste from "../modules/bestaetigung/components/GanzeWocheLeiste.jsx"; import UnbestaetigtBoard from "../modules/bestaetigung/components/UnbestaetigtBoard.jsx"; import BestaetigungsStand from "../modules/bestaetigung/components/BestaetigungsStand.jsx"; import { seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/repository.js"; import { sKey as bstKey, wKey, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon, uhrzeitMarke } from "../modules/bestaetigung/logic.js"; import { schnappschuss as bstSchnappschuss } from "../lib/woche.js";
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
@@ -13805,7 +13805,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
         {selMa&&<><MaTon name={selMa.name}><Avatar id={selMa.id} name={selMa.name} size={36}/></MaTon>
           <div className="th-info">
             <b className="th-name">{selMa.name}</b>
-            <span className="th-meta">{selMa.tel?(normTel(selMa.tel).length>=7?<a href={"tel:+"+normTel(selMa.tel)} title={tt("Anrufen")}>📞 {formatTel(selMa.tel)}</a>:formatTel(selMa.tel)):tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
+            <span className="th-meta">{selMa.tel?(anrufHref(selMa.tel)?<a href={anrufHref(selMa.tel)} title={tt("Anrufen")}>📞 {formatTel(selMa.tel)}</a>:formatTel(selMa.tel)):tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
           </div></>}
       </div>
       <div className="bubbles">
@@ -20739,7 +20739,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     const t=clean(ptxt);if(!t||!me||!prob)return;
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";const m={id:uid(),maId:me.id,name,from:"ma",topic:"problem",
       text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);
-    setProb(null);setPtxt("");const ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text,melder:{name:me?.name||name,tel:me?.tel||""}});
+    setProb(null);setPtxt("");const ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});
     ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
   // ============================================================
   //  08.10.2026 · Wortlaut 477 et clause 460 — LE BOUTON « BROWSER-ERINNERUNG »
@@ -21117,7 +21117,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                     okLabel:tt("Absagen")});
                   if(!a.ok)return;const g=a.text;
                   const m={id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
-                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text,melder:{name:me?.name||name,tel:me?.tel||""}});
+                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text});
                   ok?toast(tt("Absage gemeldet — die Einsatzleitung plant um")):toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");}}><MaIcon n="absage"/>{ohneEmoji(tt("✋ Kann nicht — Einsatzleitung informieren"))}</button>}
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
@@ -21183,7 +21183,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         navigator.geolocation.getCurrentPosition(async pos=>{
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
           const m={id:uid(),maId:me?.id,name,from:"ma",topic:"problem",
-            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text,melder:{name:me?.name||name,tel:me?.tel||""}});
+            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});
           ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}><MaIcon n="standort"/>{ohneEmoji(tt("📍 Meinen Standort senden"))}</button>
     </div></div>
     <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>

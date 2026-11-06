@@ -9,7 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { anrufHref } from "../../../lib/kontakt.js";
+import { MA_MELDUNG_PRAEFIX } from "../maMeldung.js";
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
@@ -143,25 +143,26 @@ function Ruecknahme({ n, onKorrigieren }) {
 //  un bouton qui ne fait rien.
 // ============================================================
 // ============================================================
-//  06.11.2026 · LOT « anrufen » — APPELER DEPUIS LA CLOCHE.
-//  Une glocke qui porte `anrufen: [{ name, tel }]` (Notfall, Problem, Absage
-//  d'un Mitarbeiter : maMeldung.js) montre un bouton 📞 par personne. Le
-//  lien tel: ouvre le clavier du téléphone ; le clic ne doit PAS ouvrir la
-//  glocke (la ligne entière est un bouton), d'où le stopPropagation.
+//  06.11.2026 · LOT « anrufen » (tour 2, décision (A) de la coordination) —
+//  JOINDRE LE MELDER DEPUIS LA CLOCHE, SANS NUMÉRO DANS LA CLOCHE.
+//  La glocke d'une Meldung (Notfall, Problem, Absage : id `ma-meldung:…`)
+//  ne porte AUCUN numéro ni champ `anrufen` : sa copie `state:notifv2` est
+//  lue par toute session MA, et un payload se forge. Elle montre « Kontakt
+//  öffnen », qui ouvre le fil Dispo↔MA (son `ziel`, `view: "msgs"`) ; l'appel
+//  est dans l'en-tête du fil, numéro des Stammdaten (App.jsx, lien de kontakt.js).
+//  Aucun champ du payload n'est lu : un `anrufen` forgé n'a aucun effet. Le
+//  clic ne se propage pas (la ligne entière est un bouton).
 // ============================================================
-export function AnrufKnoepfe({ n }) {
-  const liste = (Array.isArray(n && n.anrufen) ? n.anrufen : [])
-    .map((x) => ({ name: String((x && x.name) || ""), href: anrufHref(x && x.tel) }))
-    .filter((x) => x.href);
-  if (!liste.length) return null;
+export const istMaMeldung = (n) => String((n && n.id) || "").startsWith(MA_MELDUNG_PRAEFIX);
+export function KontaktOeffnen({ n, onOeffnen }) {
+  if (!istMaMeldung(n) || typeof onOeffnen !== "function") return null;
   return (
-    <div className="nc-x nc-anrufen" data-testid="glocke.anrufen">
-      {liste.map((x) => (
-        <a key={x.href} className="linkbtn" href={x.href}
-          onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-          📞 {x.name ? `${x.name} ${tt("anrufen")}` : tt("Anrufen")}
-        </a>
-      ))}
+    <div className="nc-x nc-kontakt" data-testid="glocke.kontakt">
+      <button type="button" className="linkbtn"
+        onClick={(e) => { e.stopPropagation(); onOeffnen(n); }}
+        onKeyDown={(e) => e.stopPropagation()}>
+        💬 {tt("Kontakt öffnen")}
+      </button>
     </div>
   );
 }
@@ -256,7 +257,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
             est celui de la maison (`DateiVorschau`, le même que le Postfach
             et le Datencenter). Sans `dateien`, rien ne se monte.
             ============================================================ */}
-        <AnrufKnoepfe n={n} />
+        <KontaktOeffnen n={n} onOeffnen={onOeffnen} />
         <Anhaenge n={n} />
         {/* 04.09.2026 — R7 · LE MOTIF D'UN REFUS SE RELIT LÀ OÙ LE REFUS SE
             VOIT. (audit l.300 / SZENARIEN S63.) Il partait au Verlauf et

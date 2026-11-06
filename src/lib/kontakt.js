@@ -23,17 +23,32 @@ export function telHref(tel) {
   return d ? "tel:" + d : "";
 }
 
-/** 06.11.2026 · lot « anrufen » — LE LIEN D'APPEL DES BOUTONS 📞.
- *  Le numéro passe par `normTel` (la règle de la maison : espaces, « / », « - »,
- *  parenthèses retirés ; « 0… » → « 49… » ; « 00… » → indicatif ; « +49 (0)… »
- *  sans le zéro), puis reçoit son « + » : `tel:+49…`. Sans ce « + », un
- *  numéro stocké « 49170… » (la forme des Stammdaten) serait composé comme
- *  un numéro LOCAL. Moins de 7 chiffres : pas un numéro joignable → "" (pas
- *  de bouton). */
+/** 06.11.2026 · lot « anrufen » — LE LIEN D'APPEL DES BOUTONS 📞 (règle M2
+ *  de la coordination, relecture de 64eecaaca). Pas de bouton (→ "") dès que :
+ *   · un caractère autre que chiffres, espaces, + ( ) / - . apparaît (lettres,
+ *     « ; », « , », « ext », « tel: », « javascript: »…) ;
+ *   · un « + » ailleurs qu'en tête ;
+ *   · le numéro ne commence ni par « + », ni par « 00 », ni par « 0 » — sauf la
+ *     forme RANGÉE des Stammdaten, chiffres seuls « 49[1-9]… » (sortie de
+ *     `normTel`) ; « 1234567 » ne devient donc jamais « +1… » ;
+ *   · il reste moins de 7 ou plus de 15 chiffres (E.164).
+ *  « 0 » → « +49 », « 00 » → « + », « +49 (0)… » perd l'interurbain. Le « - »
+ *  reste un séparateur (« 0171-1234567 »). */
 export const ANRUF_MIN_ZIFFERN = 7;
+export const ANRUF_MAX_ZIFFERN = 15;
 export function anrufHref(tel) {
-  const d = normTel(tel);
-  return d && d.length >= ANRUF_MIN_ZIFFERN ? "tel:+" + d : "";
+  const s = String(tel == null ? "" : tel).trim();
+  if (!s || /[^0-9\s+()/.\-]/.test(s) || s.indexOf("+", 1) !== -1) return "";
+  const z = s.replace(/\D/g, "");
+  let d;
+  if (s[0] === "+") d = z;
+  else if (/^00/.test(z) && s[0] === "0") d = z.slice(2);
+  else if (s[0] === "0") d = "49" + z.slice(1);
+  else if (/^49[1-9]\d{6,12}$/.test(s)) d = z;
+  else return "";
+  d = d.replace(/^490+/, "49");
+  if (!/^[1-9]/.test(d) || d.length < ANRUF_MIN_ZIFFERN || d.length > ANRUF_MAX_ZIFFERN) return "";
+  return "tel:+" + d;
 }
 
 /** Lien mailto: (vide si pas d'adresse). */

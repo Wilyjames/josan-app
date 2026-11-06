@@ -30,7 +30,7 @@ export default function ContactActions({
   call = true,           // 📞 tel: — ACTIF par défaut depuis le 06.11.2026 (demande de l'utilisateur : « ajoute partout où c'est utile ») ; remplace la décision du 18.07 « laisse les appels ». `call={false}` l'éteint où il ne sert pas.
   className = "",
 }) {
-  const t = call ? anrufHref(tel) : "";   // 06.11.2026 : anrufHref (normTel + « + »), le numéro stocké « 49… » n'est plus composé en local
+  const t = call && String(name || "").trim() ? anrufHref(tel) : "";   // jamais d'appel anonyme (m3)   // 06.11.2026 : anrufHref (normTel + « + »), le numéro stocké « 49… » n'est plus composé en local
   const wa = waHref(tel, waMsg);
   const m = mailHref(mail);
   if (!t && !wa && !m) return null;

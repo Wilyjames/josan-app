@@ -242,10 +242,10 @@ describe("⑤ Hausregeln", () => {
     expect(q).not.toMatch(/150|175/);
   });
 
-  it("App.jsx zeilenneutral: der Notfall-Knopf ruft `maMeldungSenden` (seit Los « anrufen » mit dem Melder)", () => {
+  it("App.jsx bleibt unberührt: der Notfall-Knopf ruft `maMeldungSenden` wie zuvor", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     // Zeilenneutral, wie `wc -l` zählt: der Schirm bleibt in diesem Los ungeöffnet.
     expect(app.split("\n").length - (app.endsWith("\n") ? 1 : 0)).toBe(22520);
-    expect(app).toMatch(/maMeldungSenden\(notificationsRepository,"notfall",\{msgId:m\.id,text:m\.text,melder:\{name:me\?\.name\|\|name,tel:me\?\.tel\|\|""\}\}\)/);
+    expect(app).toMatch(/maMeldungSenden\(notificationsRepository,"notfall",\{msgId:m\.id,text:m\.text\}\)/);
   });
 });

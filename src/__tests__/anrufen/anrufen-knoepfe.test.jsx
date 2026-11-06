@@ -6,104 +6,128 @@
 //  remplace la décision du 18.07 « laisse les appels » (ContactActions
 //  `call = false`).
 //
-//   ① ContactActions montre 📞 par défaut (Material, LN, Sakra-Kanal,
-//     MA-Chat) ; `call={false}` l'éteint ;
-//   ② la cloche : une glocke qui porte `anrufen` montre « 📞 <Name> anrufen »,
-//     et le clic n'ouvre pas la glocke ;
-//   ③ les glocken d'une Meldung (Notfall, Problem, Absage) adressées à la
-//     DISPO portent le Melder (`anrufen`), et les Hinweise aussi ;
-//   ④ SchichtDetail (contacts) et Unterkunft (Vermieter, contacts) : le numéro
-//     est un lien tel: ;
-//   ⑤ (condition 4 du coordinateur) le numéro du Melder ne part JAMAIS vers
-//     un compte de Mitarbeiter (`ma:`, `konto:`) — ni à son Sakra ;
-//   ⑥ (condition 5) le lien nettoie le numéro (espaces, « / », « - », « +49 »
-//     gardé, « 0… » → « +49… ») ; vide ou invalide → pas de bouton ;
-//   ⑦ App.jsx : l'en-tête du fil Dispo↔MA appelle, les trois Meldungen
-//     passent le Melder.
+//  Tour 2 (relecture de 64eecaaca, décision (A) de la coordination) : LE
+//  NUMÉRO NE VOYAGE JAMAIS DANS UNE NOTIFICATION. La copie `state:notifv2` est
+//  lue par toute session MA (B1) et un payload se forge (M3).
+//
+//   ① ContactActions montre 📞 par défaut ; `call={false}` l'éteint ; jamais
+//     d'appel sans nom (m3) ;
+//   ② la cloche : une Meldung (Notfall, Problem, Absage) montre « Kontakt
+//     öffnen », qui ouvre le fil Dispo↔MA ; aucun champ du payload n'est lu ;
+//   ③ B1 : ni la glocke, ni la valeur écrite dans `state:notifv2` ne portent
+//     de numéro ou de champ `anrufen`, même si l'appelant en passe un ;
+//   ④ SchichtDetail (contacts) et Unterkunft : le numéro est un lien tel: ;
+//   ⑥ M2 : le lien nettoie le numéro, et refuse tout ce qui n'en est pas un ;
+//   ⑦ App.jsx : l'en-tête du fil Dispo↔MA appelle par `anrufHref` (m1) ; les
+//     trois Meldungen partent comme avant le lot.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import ContactActions from "../../components/ContactActions.jsx";
-import { AnrufKnoepfe } from "../../modules/notifications/components/NotificationCenter.jsx";
-import * as M from "../../modules/notifications/maMeldung.js";
-import { anrufHref } from "../../lib/kontakt.js";
 
-const MELDER = { name: "Helfer Zwei", tel: "+49 170 1234567" };
+const kvStore = vi.hoisted(() => ({ werte: {}, geschrieben: [] }));
+vi.mock("../../data/backendFlag.js", async (orig) => {
+  const echt = await orig();
+  return { ...echt, backendFuer: (d) => (d === "notifications" ? "kv" : echt.backendFuer(d)), kvAus: () => false };
+});
+vi.mock("../../lib/storage.js", async (orig) => {
+  const echt = await orig();
+  return {
+    ...echt,
+    sGet: async (k, d) => (k in kvStore.werte ? kvStore.werte[k] : d),
+    sSet: async (k, v) => { kvStore.werte[k] = v; kvStore.geschrieben.push({ k, v }); return true; },
+  };
+});
+
+const { default: ContactActions } = await import("../../components/ContactActions.jsx");
+const { KontaktOeffnen, istMaMeldung } = await import("../../modules/notifications/components/NotificationCenter.jsx");
+const M = await import("../../modules/notifications/maMeldung.js");
+const { anrufHref } = await import("../../lib/kontakt.js");
+const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+
+const TEL = "+49 170 1234567";
+const ZIFFERN = "1701234567";
 const RECHTE = { plan: ["einsatzleiter"] };
+const NC_SRC = fs.readFileSync("src/modules/notifications/components/NotificationCenter.jsx", "utf8");
 
-describe("① ContactActions — l'appel est actif par défaut", () => {
+beforeEach(() => { kvStore.werte = {}; kvStore.geschrieben = []; });
+
+describe("① ContactActions — l'appel est actif par défaut, jamais anonyme", () => {
   it("📞 avec le lien tel: normalisé", () => {
-    const html = renderToStaticMarkup(<ContactActions name="Anna" tel="+49 170 1234567" />);
+    const html = renderToStaticMarkup(<ContactActions name="Anna" tel={TEL} />);
     expect(html).toContain('href="tel:+491701234567"');
     expect(html).toContain("📞");
   });
   it("call={false} l'éteint, WhatsApp reste", () => {
-    const html = renderToStaticMarkup(<ContactActions name="Anna" tel="+49 170 1234567" call={false} />);
+    const html = renderToStaticMarkup(<ContactActions name="Anna" tel={TEL} call={false} />);
     expect(html).not.toContain("tel:");
     expect(html).toContain("whatsapp.com");
   });
-  it("aucun usage de la maison n'éteint l'appel", () => {
+  it("sans nom, pas de bouton d'appel (m3)", () => {
+    for (const name of [undefined, "", "   "]) expect(renderToStaticMarkup(<ContactActions name={name} tel={TEL} />), String(name)).not.toContain("tel:");
+  });
+  it("aucun usage de la maison n'éteint l'appel, tous nomment le destinataire", () => {
     const fichiers = ["src/modules/material/components/MaterialVorschlaege.jsx", "src/modules/material/components/MaterialVerfolgung.jsx",
-      "src/modules/ln/components/LnManagementView.jsx", "src/modules/ln/components/SakraKanal.jsx", "src/modules/chat/components/MaChatSchichten.jsx"];
-    for (const f of fichiers) expect(fs.readFileSync(f, "utf8"), f).not.toMatch(/call=\{false\}/);
-  });
-});
-
-describe("② la cloche — appeler depuis la glocke", () => {
-  it("un bouton par personne, avec son nom", () => {
-    const html = renderToStaticMarkup(<AnrufKnoepfe n={{ anrufen: [MELDER, { name: "Sakra Eins", tel: "0151 222" }] }} />);
-    expect(html).toContain('href="tel:+491701234567"');
-    expect(html).toContain("Helfer Zwei anrufen");
-    expect(html).toContain('href="tel:+49151222"');
-  });
-  it("sans numéro, rien", () => {
-    expect(renderToStaticMarkup(<AnrufKnoepfe n={{ anrufen: [{ name: "X", tel: "" }] }} />)).toBe("");
-    expect(renderToStaticMarkup(<AnrufKnoepfe n={{}} />)).toBe("");
-  });
-  it("le bouton est posé dans la ligne de la glocke, et son clic n'ouvre pas la glocke", () => {
-    const src = fs.readFileSync("src/modules/notifications/components/NotificationCenter.jsx", "utf8");
-    expect(src).toMatch(/<AnrufKnoepfe n=\{n\} \/>/);
-    const knopf = src.slice(src.indexOf("export function AnrufKnoepfe"), src.indexOf("function Anhaenge"));
-    expect(knopf).toMatch(/onClick=\{\(e\) => e\.stopPropagation\(\)\}/);
-  });
-});
-
-describe("③ les glocken d'une Meldung portent le Melder", () => {
-  it("Notfall, Problem, Absage : chaque glocke Dispo a `anrufen`", () => {
-    for (const art of ["notfall", "problem", "absage"]) {
-      const l = M.maMeldungNotifs(art, { msgId: "m1", text: "t", rollen: ["einsatzleiter", "teamleiter"], melder: MELDER });
-      expect(l.length, art).toBe(2);
-      for (const n of l) expect(n.anrufen, art).toEqual([{ name: "Helfer Zwei", tel: "+49 170 1234567" }]);
+      "src/modules/ln/components/LnManagementView.jsx", "src/modules/ln/components/SakraKanal.jsx", "src/modules/chat/components/MaChatSchichten.jsx",
+      "src/modules/dateien/components/BaustellenPostfach.jsx"];
+    for (const f of fichiers) {
+      const src = fs.readFileSync(f, "utf8");
+      expect(src, f).not.toMatch(/call=\{false\}/);
+      for (const m of src.matchAll(/<ContactActions\b[^>]*>/g)) expect(m[0], f).toMatch(/\bname=\{/);
     }
   });
-  it("sans numéro du Melder, la glocke reste celle d'avant (pas de champ)", () => {
-    const [n] = M.maMeldungNotifs("notfall", { msgId: "m1", text: "t", rollen: ["einsatzleiter"], melder: { name: "X" } });
-    expect("anrufen" in n).toBe(false);
+});
+
+describe("② la cloche — « Kontakt öffnen » sur une Meldung, sans rien lire du payload", () => {
+  const MELDUNG = { id: "ma-meldung:m1:dispo:einsatzleiter", an: "dispo:einsatzleiter", ziel: { view: "msgs" } };
+  it("une Meldung montre le bouton, qui ouvre la glocke (son ziel : le fil)", () => {
+    const html = renderToStaticMarkup(<KontaktOeffnen n={MELDUNG} onOeffnen={() => {}} />);
+    expect(html).toContain("Kontakt öffnen");
+    expect(html).not.toContain("tel:");
   });
-  it("maMeldungSenden : l'Einsatzleitung peut rappeler le Melder", async () => {
-    const lots = [];
-    let nach;
-    await M.maMeldungSenden({ async sendeAlle(l) { lots.push(l); return [...l]; } }, "notfall", { msgId: "m2", text: "Notfall", rechte: RECHTE,
-      melder: MELDER, finden: async () => ({ id: "ma-sakra", name: "Sakra Eins" }), nachlauf: (p) => { nach = p; } });
-    await nach;
-    const dispo = lots.flat().filter((n) => n.an.startsWith("dispo:"));
-    expect(dispo.length).toBeGreaterThan(0);
-    for (const n of dispo) expect(n.anrufen, n.an).toEqual([{ name: "Helfer Zwei", tel: "+49 170 1234567" }]);
+  it("une autre glocke : rien", () => {
+    expect(renderToStaticMarkup(<KontaktOeffnen n={{ id: "x-1" }} onOeffnen={() => {}} />)).toBe("");
+    expect(istMaMeldung({ id: "ma-meldung:m1:dispo:x" })).toBe(true);
+    expect(istMaMeldung({})).toBe(false);
   });
-  it("maMeldungSenden : le Hinweis « Sakra nicht eindeutig » à la Dispo porte le Melder", async () => {
-    const lots = [];
-    let nach;
-    await M.maMeldungSenden({ async sendeAlle(l) { lots.push(l); return [...l]; } }, "notfall", { msgId: "m4", text: "Notfall", rechte: RECHTE,
-      melder: MELDER, finden: async () => ({ name: "Sakra Eins", mehrdeutig: true }), nachlauf: (p) => { nach = p; } });
-    await nach;
-    const hinweis = lots.flat().filter((n) => /nicht eindeutig/.test(n.text));
-    expect(hinweis.length).toBeGreaterThan(0);
-    for (const n of hinweis) expect(n.anrufen, n.an).toEqual([{ name: "Helfer Zwei", tel: "+49 170 1234567" }]);
+  it("un payload forgé (anrufen, tel, anrufen_ma) ne donne aucun lien tel:", () => {
+    const forge = { ...MELDUNG, anrufen: [{ name: "Chef Müller", tel: "0900 123456" }], tel: "0900 123456", anrufen_ma: "ma-x" };
+    const html = renderToStaticMarkup(<KontaktOeffnen n={forge} onOeffnen={() => {}} />);
+    expect(html).not.toContain("tel:");
+    expect(html).not.toContain("0900");
+    expect(html).not.toContain("Müller");
   });
-  it("le Hinweis « Sakra nicht eindeutig » porte aussi le Melder", () => {
-    const l = M.sakraHinweisNotifs("notfall", { msgId: "m3", text: "t", rollen: ["einsatzleiter"], grund: "mehrdeutig", name: "Sakra Eins", melder: MELDER });
-    expect(l[0].anrufen).toEqual([{ name: "Helfer Zwei", tel: "+49 170 1234567" }]);
+  it("le bouton est monté dans la ligne, son clic n'ouvre pas deux fois", () => {
+    expect(NC_SRC).toMatch(/<KontaktOeffnen n=\{n\} onOeffnen=\{onOeffnen\} \/>/);
+    const knopf = NC_SRC.slice(NC_SRC.indexOf("export function KontaktOeffnen"), NC_SRC.indexOf("function Anhaenge"));
+    expect(knopf).toMatch(/onClick=\{\(e\) => \{ e\.stopPropagation\(\); onOeffnen\(n\); \}\}/);
+    expect(NC_SRC).not.toMatch(/AnrufKnoepfe|n\.anrufen|anrufHref/);
+  });
+});
+
+describe("③ B1 — aucun numéro dans la glocke ni dans state:notifv2", () => {
+  it("maMeldungNotifs ignore tout Melder passé en plus", () => {
+    for (const art of ["notfall", "problem", "absage"]) {
+      const l = M.maMeldungNotifs(art, { msgId: "m1", text: "t", rollen: ["einsatzleiter"], melder: { name: "X", tel: TEL }, anrufen: [{ tel: TEL }] });
+      expect(l.length, art).toBe(1);
+      expect(JSON.stringify(l), art).not.toMatch(/anrufen|"tel"|1701234567/);
+    }
+    expect(M.anrufenFuer).toBeUndefined();
+  });
+  it("Notfall, Problem, Absage par le vrai repository (KV) : la valeur écrite entière ne porte ni numéro ni `anrufen`", async () => {
+    for (const art of ["notfall", "problem", "absage"]) {
+      let nach;
+      const ok = await M.maMeldungSenden(notificationsRepository, art, { msgId: `b1-${art}`, text: "Meldung", rechte: RECHTE,
+        melder: { name: "Helfer Zwei", tel: TEL }, finden: async () => ({ id: "ma-sakra", name: "Sakra Eins" }), nachlauf: (p) => { nach = p; } });
+      if (nach) await nach;
+      expect(ok, art).toBeTruthy();
+    }
+    const notifv2 = kvStore.geschrieben.filter((x) => x.k === "state:notifv2");
+    expect(notifv2.length).toBeGreaterThan(0);
+    const alles = JSON.stringify(notifv2.map((x) => x.v));
+    expect(alles).toContain("ma-meldung:b1-notfall");
+    expect(alles).not.toMatch(/anrufen/);
+    expect(alles).not.toContain(ZIFFERN);
   });
 });
 
@@ -120,56 +144,53 @@ describe("④ SchichtDetail et Unterkunft : le numéro est un lien tel:", () => 
   });
 });
 
-describe("⑤ condition 4 — le numéro du Melder ne part jamais vers un compte de Mitarbeiter", () => {
-  it("la glocke du Sakra (ma:<id>) ne porte pas `anrufen`, la Dispo oui", async () => {
-    for (const art of ["notfall", "problem", "absage"]) {
-      const lots = [];
-      let nach;
-      await M.maMeldungSenden({ async sendeAlle(l) { lots.push(l); return [...l]; } }, art, { msgId: `c4-${art}`, text: "t", rechte: RECHTE,
-        melder: MELDER, finden: async () => ({ id: "ma-sakra", name: "Sakra Eins" }), nachlauf: (p) => { nach = p; } });
-      await nach;
-      const alle = lots.flat();
-      for (const n of alle.filter((x) => !String(x.an).startsWith("dispo:"))) expect("anrufen" in n, `${art} → ${n.an}`).toBe(false);
-      if (art === "notfall") expect(alle.some((n) => n.an === "ma:ma-sakra")).toBe(true);
-    }
-  });
-  it("seules les adresses dispo:<rolle> sont autorisées", () => {
-    for (const an of ["ma:ma-sakra", "ma:*", "konto:abc", "dispo", "dispo:", "", null]) expect(M.anrufenErlaubt(an), String(an)).toBe(false);
-    for (const an of ["dispo:einsatzleiter", "dispo:master"]) expect(M.anrufenErlaubt(an), an).toBe(true);
-  });
-  it("sans numéro joignable du Melder : ni champ, ni bouton", () => {
-    for (const tel of ["", "  ", "12", "abc"]) {
-      const l = M.maMeldungNotifs("notfall", { msgId: "m9", text: "t", rollen: ["einsatzleiter"], melder: { name: "X", tel } });
-      for (const n of l) expect("anrufen" in n, JSON.stringify(tel)).toBe(false);
-      expect(renderToStaticMarkup(<AnrufKnoepfe n={{ anrufen: [{ name: "X", tel }] }} />), JSON.stringify(tel)).toBe("");
-    }
-  });
-});
-
-describe("⑥ condition 5 — le lien nettoie le numéro", () => {
+describe("⑥ M2 — le lien nettoie le numéro et refuse ce qui n'en est pas un", () => {
   it.each([
     ["+49 170 1234567", "tel:+491701234567"],
+    ["0171 1234567", "tel:+491711234567"],
     ["0151 / 222-333", "tel:+49151222333"],
-    ["0151-222 333", "tel:+49151222333"],
-    ["49170 1234567", "tel:+491701234567"],          // la forme stockée des Stammdaten : « + » ajouté, pas un appel local
-    ["0049 170 1234567", "tel:+491701234567"],
-    ["+49 (0)170 1234567", "tel:+491701234567"],
-    ["", ""], ["   ", ""], ["12", ""], ["abc", ""],
+    ["0171-1234567", "tel:+491711234567"],             // le « - » reste un séparateur
+    ["+49 (0)171 1234567", "tel:+491711234567"],
+    ["0049 171 1234567", "tel:+491711234567"],
+    ["00 49 171 1234567", "tel:+491711234567"],
+    ["0171 1234567", "tel:+491711234567"],
+    ["+49 171 123 4567", "tel:+491711234567"],
+    [" +49/171-1234567 ", "tel:+491711234567"],
+    ["+33 6 12 34 56 78", "tel:+33612345678"],
+    ["+1 212 555 0123", "tel:+12125550123"],
+    ["491711234567", "tel:+491711234567"],             // forme rangée des Stammdaten (normTel)
+    ["4917112345678", "tel:+4917112345678"],
+    ["0900 123456", "tel:+49900123456"],
+    // pas de bouton
+    ["", ""], ["   ", ""], [null, ""], [undefined, ""],
+    ["12", ""], ["123456", ""], ["112", ""],
+    ["1234567", ""],                                   // sans indicatif : jamais « +1 »
+    ["49012345", ""],                                  // 0 après 49
+    ["49171 1234567", ""],                             // forme rangée avec séparateur : refusée
+    ["abc", ""], ["0171 ABC 1234567", ""], ["0800-FLOWERS", ""],
+    ["javascript:alert(1)", ""], ["tel:+491711234567", ""],
+    ["01711234567;ext=9", ""], ["0171 1234567,9", ""], ["0171 1234567 ext 9", ""],
+    ["++49 171 1234567", ""], ["0171+1234567", ""],
+    ["0", ""], ["00000000", ""], ["+49 0 0 0 0 0 0 0", ""],
+    ["+49 171 1234567 8901 234", ""],                  // plus de 15 chiffres
   ])("%j → %j", (ein, aus) => { expect(anrufHref(ein)).toBe(aus); });
-  it("ContactActions et la cloche utilisent ce lien", () => {
-    expect(renderToStaticMarkup(<ContactActions name="A" tel="49170 1234567" />)).toContain('href="tel:+491701234567"');
-    expect(renderToStaticMarkup(<ContactActions name="A" tel="12" />)).not.toContain("tel:");
+  it("ContactActions suit la même règle", () => {
+    expect(renderToStaticMarkup(<ContactActions name="A" tel="491701234567" />)).toContain('href="tel:+491701234567"');
+    expect(renderToStaticMarkup(<ContactActions name="A" tel="1234567" />)).not.toContain("tel:");
   });
 });
 
-describe("⑦ App.jsx — quatre lignes", () => {
+describe("⑦ App.jsx — deux lignes", () => {
   const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
-  it("l'en-tête du fil Dispo↔MA : numéro en lien tel:+ normalisé", () => {
-    expect(app).toMatch(/<a href=\{"tel:\+"\+normTel\(selMa\.tel\)\}/);
+  it("l'en-tête du fil Dispo↔MA appelle par anrufHref, sans recopier la règle (m1)", () => {
+    expect(app).toMatch(/<a href=\{anrufHref\(selMa\.tel\)\}/);
+    expect(app).not.toMatch(/normTel\(selMa\.tel\)/);
+    expect(app).toContain('import { anrufHref } from "../lib/kontakt.js";');
   });
-  it("Notfall, Problem, Absage passent le Melder", () => {
+  it("Notfall, Problem, Absage partent comme avant le lot : pas de Melder", () => {
     for (const art of ["notfall", "problem", "absage"])
-      expect(app, art).toContain(`maMeldungSenden(notificationsRepository,"${art}",{msgId:m.id,text:m.text,melder:{name:me?.name||name,tel:me?.tel||""}})`);
+      expect(app, art).toContain(`maMeldungSenden(notificationsRepository,"${art}",{msgId:m.id,text:m.text})`);
+    expect(app).not.toMatch(/melder:\{/);
   });
   it("App.jsx garde 22520 lignes (compte de wc -l)", () => { expect((app.match(/\n/g) || []).length).toBe(22520); });
 });
