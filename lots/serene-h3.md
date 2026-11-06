@@ -7,6 +7,79 @@
 
 ---------------------------------------------------------------------------------------------------------------
 
+## 00. REPRISE DU 06.11 ~19:55 Berlin — À LIRE AVANT TOUT (remplace §0, §9, §13, §14 pour l'état)
+
+```
+Tu reprends la fenêtre « serene-cray (K2) » / lot serene-H3 (josan-app, LAUF 4). Réponds en français, brièvement.
+Coordinateur : session_016ocQJaH35WqXWHrxctauHm (send_message ; RENDU / BLOQUÉ / RECYCLE, 12 lignes max).
+Clause 548 LEVÉE par le propriétaire (06.11 ~19:57) : ne t'arrête pas sur le modèle.
+Lis ce §00, puis §2 (règles, toutes), §3 (motif), §8 (commandes ; remplace h3-t4 par h3-t5 et l'arbre par 801e5a112).
+Tâche 1 : finir H3 — les verdicts de la relecture adverse du TOUR 5 (verwaltung, chat+backup) sont dans
+  coord/sync-fenetres SYNC/REPRISE-serene/h3-t5-relecture/ s'ils sont arrivés ; sinon relance-les (§00.3).
+  Les 2 acceptent → RENDU final au coordinateur (§00.4). Un rejet → tour 6 sur les seuls constats prouvés.
+Tâche 2 : point 7 (démarrage bloqué 30 s), plan APPROUVÉ (§00.5) : étapes 1 et 4 d'abord, banc rouge d'abord.
+```
+
+### 00.1 Tête H3 TOUR 5 (patchs coord/sync-fenetres 82ca90b39, `SYNC/REPRISE-serene/h3-t5-*`, reconstruits par git am → arbre identique)
+| Grappe | Commit | patch-id (12) | État |
+|---|---|---|---|
+| verwaltung | 1e96664c9 | 9d0531d0c8c4 | t4 REJETÉ → t5 en relecture |
+| chat+backup | 1468889f6 | 19e070316890 | t4 REJETÉ → t5 en relecture |
+| Fahrgemeinschaft | d3cea66c2 | 2c935d482a4e | ACCEPTÉ au t4 (inchangé) |
+| portes de geste | a1c503de8 | 4bc895a597c8 | ACCEPTÉ au t4 (inchangé) |
+| épingle sim5-t6u ⑨ | d3f2e4b0e | dbd983b2a558 | accepté |
+Base d61b5c158 ; arbre de la tête **801e5a1124a78b3e896de87e7b75096be94ed23e**. Reconstruire : §8.1 avec `grep '/h3-t5-[0-9]'`.
+Codes bruts du t5 : 14 fichiers de bancs h3 = 0 (`SYNC/REPRISE-serene/h3-t5-bancs.txt`) ; voisins 109 (backup/chat) + 134
+(verwaltung) + 44 (werksReset) = 0 ; CHAINE=0 PORTE1=0 PORTE2=0 (0/7487) GATE=0 (40/40). RENDU t5 envoyé (~19:45).
+
+### 00.2 Ce que le tour 5 a corrigé (verdicts t4 : `SYNC/REPRISE-serene/h3-t4-relecture/verdict-*.json` + preuves-t4-*.tgz)
+- chat+backup (bloquant : 401 pendant la photo d'avant sur une clé que la photo RETIRE → filet creux, le retour efface la
+  semaine) : backup.js — `h3V(k)` note chaque clé que sammleBackup TENTE de lire (même ligne que la lecture : l.758, 816,
+  820, 824, 838) ; `h3FotoSicher` exige `frischGelesen` pour toute clé tentée ou portée, hors tranches du journal ; le
+  Lesefehler n'est plus un critère (ceinture équivalente, mineur 3) ; drapeau de session plus lu. Mineurs : lecture de
+  fond hors photo ne refuse plus ; verschiebenAnkuendigen.js ne présente plus « state:chatindex » comme un Kasten.
+  Bancs : h3-backup-filet-session-morte (7, neuf ; 6 rouges sur t4), h3-chat ⑦ (2). Banc K6 du relecteur t4 rouge partout
+  (attente fausse : b2 vidé après son départ vers b3, identique sur t4) — pas un défaut.
+- verwaltung bloquant 1 (régression t3 : `h3RegisterGeprueft()` en tête de mitarbeiterEntfernt jetait AVANT les 9
+  branches de la cascade du départ) : l.1099 `h3DokumenteAus` (seule la branche Dokumente saute, l.1101 betroffen=[]),
+  annonce FrageHost + « Erneut versuchen » qui rejoue SEUL l'archivage (austrittDokumente.js, neuf) ; retour et Verlauf
+  portent `dokumenteNichtLesbar`. Recensement : 38 gestes à refus (au lieu de 39).
+- verwaltung bloquant 2 (werksReset, préexistant, hors fichiers ; INCLUS sur décision du coordinateur 06.11 ~19:27) :
+  modules/demo/global.js l.22 (import), l.651 `h3WerksResetVorher()` après la photo (refus nommé avant toute destruction
+  si state:material/fuhrpark/verwaltung/statistik pas sûrement lu), l.751-774 écriture de chaque magasin mixte seulement
+  si sa relecture est sûre, l.950 retour `nichtGelesen`. werksResetSicher.js (neuf). Banc h3-werksreset-magasins-mixtes (5).
+- Mineurs t4 NON traités (déclarés au coordinateur) : FG ×2 (banc ⑨ liste sans 401 ; refus de liste non annoncé dans la
+  cascade de l'Austritt), portes ×3 (catch Rechnung non épinglé ; `stand` du Verlauf Rechnung dit « wie geschlossen » ;
+  course même-tâche du motif H1.3), verwaltung ×3 (dokumentAblaufMelden pas un « lecteur pur » — retire des cloches sur
+  lecture tombée, préexistant ; garde neutralisable textuellement pour ~27 gestes ; texte du refus Verfall + compte 6/5).
+
+### 00.3 Relecture adverse du tour 5 (lancée ~19:40, 2 agents, consignes dans `h3-t5-relecture/CONSIGNES-*.md`)
+Chaque consigne renvoie aux consignes t4 de la grappe (`h3-t4-relecture/` : prompts-relecture-t4.js + le verdict t4 à
+rejouer). Relancer = mêmes consignes, hash : tête t5 d3f2e4b0e, tête t4 3c9db09db (reconstruire depuis h3-t4-*),
+grappes t5 1e96664c9 / 1468889f6. FG et portes ne sont PAS à relire (acceptés, inchangés, patch-id identiques).
+
+### 00.4 RENDU final (quand les 2 acceptent)
+« RENDU <tête> » au coordinateur : 5 hash + patch-id, verdicts t1-t5, codes bruts ; preuves sur une branche
+`coord/preuves-serene-h3` (bancs, verdicts, logs) ; ligne en tête de SYNC/ETAT-serene-cray.md.
+
+### 00.5 Point 7 — démarrage bloqué 30 s (plan APPROUVÉ 06.11 ~19:49 ; `SYNC/REPRISE-serene/plan-point7-demarrage.md`)
+Décisions du coordinateur : délai 8 s ; refus par tt() « Daten werden noch geladen – bitte kurz warten und erneut
+versuchen » ; la ligne storage.js APRÈS h2-bis ; jeton App.jsx 1517/1636 à demander avec les lignes exactes.
+Commencer par les étapes 1 (bootVorab : à 8 s rend repli + Lesefehler, marque la clé « en retard », la vraie lecture
+continue) et 4 (recensement statique des écrivains des clés du boot), banc ROUGE d'abord.
+ARTICULATION avec le lot lenteur (lu : coord/lenteur 51f14f332, versionsTout.js `BOOT_SCHLUESSEL`, au 1er tic : Lesefehler
+ou session morte → alles() ; clé du boot sans version → relue) : les deux se complètent. Lenteur rattrape au 1er tic
+(T+2 min) une lecture du boot TOMBÉE pour de bon (pas de version). Mais une lecture « en retard » qui ARRIVE après 8 s
+pose sa version (sGet) : au 1er tic elle n'est PAS relue (version connue) alors que l'état React porte encore le
+repli — et une écriture depuis cet état passerait le CAS (version égale au serveur). D'où l'étape 3 obligatoire
+(la valeur tardive posée par le même setter AVANT de lever le verrou de l'étape 2) ; réutiliser `BOOT_SCHLUESSEL` de
+versionsTout.js pour le recensement (étape 4) au lieu d'une seconde liste. Base de travail proposée : origin/coord/lenteur
+(8efa2ef21 au 06.11 ~19:50) ; livrer en patchs sur coord/sync-fenetres (pas de branche neuve). À confirmer au coordinateur.
+Écrivains App.jsx des clés du boot repérés (grep sSet("state:…") : durchfuehrung ×2, hinweise, brett, brettack, anwesen ;
+plus sSeriell ×2 et spiegelSchreiben ×19 à trier).
+
+---------------------------------------------------------------------------------------------------------------
+
 ## 0. PROMPT DE REPRISE (à coller tel quel dans la nouvelle session)
 
 ```
