@@ -56,3 +56,11 @@ Migration : `20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql`.
   - Le même arbre sans le lot : 182/183 ; le seul rouge est le banc de durée b1-kosten-perf, sans
     rapport avec le lot.
 - VERDICT C.aud-notif sur b5dd804c5 : ACCEPTÉ, A1 et A6 clos.
+- 06.11 21:5xZ — VERDICT C.rel-df sur 2baca2ca2 : BLOQUE levé (223/223), avec un mineur mi-G1.
+  - Correction : les deux bancs a6 se jouent dans les DEUX mondes : avec les helpers droits-fuites
+    (stubs neutres, branche 1) et sans eux (branche 2). Lot à 40/40.
+  - Mutants : G3 (clause chat retirée de la branche 1) TUÉ ; G3b (retirée de la branche 2) TUÉ.
+  - Ordre de pose : 170100 APRÈS 120500, ce que garantit la version. 120500 ne doit jamais être
+    reposée après 170100, sinon la clause chat s'efface.
+  - B (21:47Z) : glocke_meldungen n'est pas touchée par le lot (aucune des deux migrations) ;
+    140300 fait foi.

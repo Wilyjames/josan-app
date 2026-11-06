@@ -26,31 +26,39 @@ const ADMIN = "33333333-3333-4333-8333-333333333333";
 const EL = "44444444-4444-4444-8444-444444444444";
 const MA = "55555555-5555-4555-8555-555555555555";
 
+const DF_STUB = `create function public.glocke_ist_stueck(p_typ text, p_quelle_id text) returns boolean language sql stable as $$ select false $$;
+    create function public.glocke_med_verdeckt(p_quelle_id text, p_an text) returns boolean language sql stable as $$ select false $$;`;
+// C.rel-df mi-G1 (21:45Z) : la définition a DEUX branches (droits-fuites présent ou non) — chaque cas
+// se juge dans les DEUX mondes, avec les helpers de droits-fuites (stubs neutres) et sans eux.
+const WELTEN = [["avec droits-fuites (branche 1)", DF_STUB], ["sans droits-fuites (branche 2)", ""]];
 let db;
-beforeAll(async () => {
+async function aufbauen(extra) {
   db = new PGlite();
   await db.exec(`
     create schema auth;
     create function auth.uid() returns uuid language sql stable as $$
       select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     create table public.notifications (id uuid primary key default gen_random_uuid(), empfaenger_id uuid,
-      absender_id uuid, quelle_id text, zurueckgezogen_am timestamptz, gelesen_am timestamptz);
+      absender_id uuid, quelle_id text, typ text, an text, zurueckgezogen_am timestamptz, gelesen_am timestamptz);
     create table public.profiles (id uuid primary key, role text, aktiv boolean default true);
     create function public.app_state_ma_sitzung() returns boolean language sql stable as $$
       select exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'mitarbeiter') $$;
     insert into public.profiles (id, role) values ('${LNB1}', 'disposition'), ('${LNB2}', 'disposition'),
       ('${ADMIN}', 'disposition'), ('${EL}', 'disposition'), ('${MA}', 'mitarbeiter');
+    ${extra}
     ${ZURUECK}
     insert into public.notifications (empfaenger_id, absender_id, quelle_id) values
       ('${LNB1}', '${MA}', 'chat:k1:m1:dispo:lnb'), ('${LNB2}', '${MA}', 'chat:k1:m1:dispo:lnb'),
       ('${ADMIN}', '${MA}', 'chat:k1:m1:dispo:lnb'),
       ('${EL}', '66666666-6666-4666-8666-666666666666', 'zuweisung-status:m02:02.11-08.11.26:b0:t1:0:abgelehnt');
   `);
-});
+}
 const als = (uid) => db.exec(`select set_config('request.jwt.claim.sub', '${uid}', false)`);
 const aktiv = async (emp, q) => (await db.query(
   `select count(*)::int n from public.notifications where empfaenger_id = $1 and quelle_id = $2 and zurueckgezogen_am is null`, [emp, q])).rows[0].n;
 
+describe.each(WELTEN)("%s", (_welt, extra) => {
+  beforeAll(() => aufbauen(extra));
 describe("A6 · retirer une cloche ne l'efface pas chez les AUTRES", () => {
   it("① LNB1 ouvre le fil : la cloche reste chez LNB2 et chez l'Admin", async () => {
     await als(LNB1);
@@ -66,4 +74,5 @@ describe("A6 · retirer une cloche ne l'efface pas chez les AUTRES", () => {
     expect({ refus, encoreLa: await aktiv(EL, "zuweisung-status:m02:02.11-08.11.26:b0:t1:0:abgelehnt") })
       .toMatchObject({ encoreLa: 1 });
   });
+});
 });
