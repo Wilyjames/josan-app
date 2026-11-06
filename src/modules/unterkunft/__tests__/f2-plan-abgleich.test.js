@@ -28,6 +28,15 @@ describe("F2 · plan aligné sur le contrat", () => {
     expect((await zs(v)).filter((z) => z.monat > "2026-08").map((z) => z.monat).sort()).toEqual(["2026-10", "2026-11"]);
     expect((await zs(v)).filter((z) => z.monat <= "2026-08")).toHaveLength(8);
   });
+  it("réserve C.aud-kosten : l'échéance payée d'avance suit la hausse (Soll), son versement reste", async () => {
+    const h = await haus();
+    const v = await unterkunftVertragRepository.anlegen({ unterkunftId: h.id, partner: "F2-V", von: "2026-11-01", bis: "2027-06-30", betrag: 700 }, A);
+    await unterkunftZahlungRepository.planErzeugen(v.id, "2027-06", A);
+    await unterkunftZahlungRepository.erfassen(`uz:${v.id}:2027-03`, { betrag: 700 }, A);
+    await unterkunftVertragRepository.aendern(v.id, { betrag: 800 }, A);
+    const z = (await zs(v)).find((x) => x.monat === "2027-03");
+    expect([z.betragSoll, z.betragIst]).toEqual([800, 700]);
+  });
   it("legacy : un mois déjà tenu par la clé sœur n'est pas compté deux fois", async () => {
     const h = await haus();
     await unterkunftRepository.zahlungErfassen(h.id, { monat: "2026-10", betrag: 600 }, A);

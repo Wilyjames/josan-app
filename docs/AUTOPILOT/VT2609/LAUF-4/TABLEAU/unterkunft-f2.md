@@ -6,3 +6,4 @@
   Décisions (sans attendre) : échéance hors terme retirée seulement si OUVERTE (rien versé, pas « In Klärung », mois non clos) ; un versement reçu ne se touche jamais.
   Correction de mois : le versement va sur l'échéance du mois visé, celle d'origine reste due. Données déjà fausses : réparées dans l'app par « Zahlungsplan bis heute » (planErzeugen réaligne), aucun SQL.
 - RENDU (2) 2026-11-06 : K14 (ba36efba5) — futur retiré, chevauchant borné au stichtag. Banc d'audit ROUGE sur la base, vert après ; banc propre k14-austritt-kuenftig ; mutants 6/6. Décision : S33 ④ (séjour futur ramené à une nuit) contredit K14 ; je retire le séjour, l'esprit du banc (« pas d'occupation qui n'a pas eu lieu ») tient. sim5-t6u 2479.
+- RENDU (3) 2026-11-06 : réserve du VERDICT C.aud-kosten (9c6c904) traitée : une échéance payée d'avance reprend le nouveau Soll, et son Ist reste. Mutants 2/2 tués ; le 3e, équivalent, a conduit à retirer la garde.

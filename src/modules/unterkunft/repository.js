@@ -1654,8 +1654,8 @@ const _zahlungenNeu = {
   /** AUDIT-KOSTEN F2-2/F2-3 — le plan suit le CONTRAT (n°253 : le terme et le
    *  montant font autorité). Une échéance OUVERTE (rien versé, pas « In Klärung »,
    *  mois non clos) hors du terme se retire, tracée ; dans le terme, son Soll
-   *  reprend betrag+nebenkosten. Un versement déjà reçu ne se touche jamais :
-   *  l'argent encaissé reste lisible tel quel. */
+   *  reprend betrag+nebenkosten, même payée d'avance (le Soll suit, l'Ist reste).
+   *  Une échéance déjà payée ne se retire jamais : l'argent encaissé reste lisible. */
   async planAbgleichen(v, akteur) {
     if (!v || !v.id) return;
     const alt = await _zahlungenNeu.liste();
@@ -1664,10 +1664,10 @@ const _zahlungenNeu = {
     const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
     const neu = []; const weg = []; const geaendert = [];
     for (const z of alt) {
-      const offen = z && z.vertragId === v.id && !(+z.betragIst > 0) && z.status !== "In Klärung";
-      let frei = offen;
-      if (offen) try { await monatSperrePruefen(z.monat, "Zahlungsplan abgleichen"); } catch (e) { if (!e || !e.monatGeschlossen) throw e; frei = false; }
-      if (frei && !imTerm.has(z.monat)) { weg.push(z); continue; }
+      const eigen = z && z.vertragId === v.id && z.status !== "In Klärung";
+      let frei = eigen;
+      if (eigen) try { await monatSperrePruefen(z.monat, "Zahlungsplan abgleichen"); } catch (e) { if (!e || !e.monatGeschlossen) throw e; frei = false; }
+      if (frei && !(+z.betragIst > 0) && !imTerm.has(z.monat)) { weg.push(z); continue; }
       if (frei && +z.betragSoll !== soll) { geaendert.push(z); neu.push({ ...z, betragSoll: soll }); continue; }
       neu.push(z);
     }
