@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:43Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:49Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
@@ -11,7 +11,7 @@
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
 | faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | T2 mineurs | 540834a02 | **ACCEPTÉ** (21:12Z) ; gardé pour le delta du rebase sur le train 23 |
 | rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | attendue | préchargement |
-| srv-app-state-declencheurs (B) | session_01XpNVG3KU7EMZqiaymi5hFP (C.rel-trig) | première | attendue | préchargement |
+| srv-app-state-declencheurs (B) | (archivé 21:49Z) | première | d181fd797 | **ACCEPTÉ** (1 mineur ESLint, 0 droit affaibli) |
 | dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 | **REJETÉ** (1 Majeur : lecture serveur ignore les écritures en file → écrase la saisie locale), preuve d040dba19 ; attend la contre-relecture |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
@@ -58,6 +58,7 @@ Train 23 pas encore déployé (k3/deploy-t23 598374f7a) : audits sur a1f95e4a4, 
 Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 bis) : il surveille, recadre, arbitre.
 
 ## Correctifs d'audit (B, 22 fenêtres, annuaire/B.md) relus par l'auditeur qui a trouvé
+- 21:48Z : r1-reindex 1205c11a6 REJETÉ par C.aud-zeit ET C.aud-plan (garde ist) ; glocke 170100 2baca2ca2 : BLOQUE levé (223/223), mi-G1 clause chat non gardée (SQL de droits) ; doku-d123 290fb2b83 D-1/D-2/D-4 ACCEPTÉS (fusion droits-fuites vérifiée) ; stat 35f448e78 ST-06/07 VALIDÉ, R3 ok, R2 ouvert (2 lecteurs).
 - 21:42Z : ARBITRAGE r1-reindex (ge00 à A, pgpn à B.r1) : PAS accepté tant que zf06-verdict-server (C.aud-zeit 808c762b0) n'est pas vert ; ni train ni jeton App.jsx avant. hotfix mi-5 9780c8c1d ACCEPTÉ (K1 à corriger) ; notif-bout-en-bout 91a1b150e+f2093dcc8+c69946040 ACCEPTÉ ; zf01-suite ZF-03/05 ok, ZF-04 refusé partiel ; kosten c20a73d01, unterkunft 4a3414d09, stat 35f448e78 (K11) ACCEPTÉS ; glocke b5dd804c5 REJETÉ en attente (rectificatif).
 - 21:35Z : r1-reindex 145fb1cfc ACCEPTÉ (C.aud-plan, C.aud-remontee sous condition jeton App.jsx) ; kosten-k02 93cb9d263 ACCEPTÉ (K03b fermé, K08 ouvert) ; unterkunft-f2 52e07c4e9 ACCEPTÉ ; lohn-buero f624d86e3 ACCEPTÉ ; doku-d123 e61ff108a D-1 OK, D-4 refusé ; admin-a5 208d30380 À REPRENDRE ; glocke b5dd804c5 SUSPENDU (170100 perd la clause médicale de 120500).
 - ARBITRAGE C 21:36Z (bus hmf6 à B) : toute migration qui redéfinit une fonction de droits-fuites part du texte de droits-fuites ; relecteurs SQL rejouent les bancs droits-fuites sur l'arbre fusionné.
@@ -67,4 +68,4 @@ Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 
 - admin-a1 d6da2a335 : ACCEPTÉ (C.aud-droits) ; glocke df41066dc : ACCEPTÉ 1 réserve (C.aud-notif) ; notif-bout-en-bout e1982b6f3 : ACCEPTÉ 2 réserves ; kosten-k02 3a1d0ba60 : K01/K02 ACCEPTÉS, K03 à compléter.
 
 ## Fenêtres archivées (règle Wilfrid 21:20Z)
-- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z).
+- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z), srv-declencheurs (21:49Z).
