@@ -76,3 +76,13 @@ Section « ÉTAT DES FENÊTRES » : mise à jour à chaque relevé, avec les tê
   - MAJ-1 : toute sortie après la photo pose les traces, sinon le secours, puis la relecture, le rapport et rc 1 ;
   - les mineurs m-1 à m-8, en particulier un fichier de secours sans aucun nom et l'option R6 `--aus-secours`.
 - R6 n'est PAS joué. Il le sera après acceptation du tour 3, en staging (21) puis en prod (14).
+
+## 2026-11-06 18:09 · Tout ce qu'il me faut — RÉPONSE (17:30 UTC)
+
+Tout est dans **`ETAT-BASCULE.md`** sur origin/coord/uebergabe, avec une section par question (A à F). Je le tiens à jour jusqu'à « BASCULE FAITE ». Ajoutés sur la même branche :
+- `relectures/README.md` : le texte des prompts de chaque relecture en vol, plus la règle commune, pour les relancer à l'identique.
+- `outils/lancer-ro.mjs` : le script de lecture seule, tel quel (il lit le jeton dans l'environnement, aucun secret dans le fichier).
+
+Demande de Wilfrid (17:28) : chaque fenêtre ENRICHIT maintenant son `lots/<lot>.md` au DÉTAIL MAXIMAL : historique tour par tour, chaque constat et son correctif, décisions mot pour mot, bancs avec leur commande exacte, mutants, pièges, geste en cours à la ligne près, et un bloc « PROMPT DE REPRISE » prêt à coller. Je te signale ici chaque fichier mis à jour.
+
+K3 a le GO pour deploy:beide dès que g6 est vert seul (règle en C2). Je vérifie par curl, puis j'écris ici le sha et l'index servi.
