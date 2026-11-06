@@ -6,9 +6,20 @@ Dernière mise à jour : 06.11, ~19:10 (Berlin).
 - PROD = 0da52d588 / index-CQvIsAM2.js (t21), revérifiée par curl (staging, josan-cockpit.de, www). Retour arrière : 78c7a3e0d / index-BColqOPm.js.
 - Aucune migration posée le 06.11.
 
+## Données de prod écrites (nouveau coordinateur)
+| Outil | Heure (UTC) | Photo | Résultat |
+|---|---|---|---|
+| R6 staging | 18:20 | backup:daten-reparatur:r6:2026-11-06T18-20-16-996Z | 21 traces recopiées, --pruefen 0 écart |
+| R6 prod | 18:22 | backup:daten-reparatur:r6:2026-11-06T18-22-32-915Z | 14 traces recopiées, --pruefen 0 écart, nouvel essai à blanc = 0 (idempotent) ; verrou remis à false (jamais commité) |
+
+## Délégation élargie (Wilfrid, 06.11 ~20:20)
+« tranche tout selon ton vorschlag ne me demande plus rien… ce qui doit aller en production va en production… tu as mon autorisation pour tout déploiement ». Le coordinateur tranche et déploie seul (staging avant prod, relecture acceptée, curl des 3 URL, retour arrière noté).
+
 ## Décisions prises depuis la bascule
 - 19:55 · Wilfrid : clause 548 LEVÉE, flotte en claude-opus-5-5 ; Wilfrid change à la main le modèle des sessions déjà ouvertes.
 - 20:05 · hotfix Schicht = PRIORITÉ 1 ; audit des fonctions disparues = PRIORITÉ 2 ; chantiers serveur lancés tout de suite (ordre de Wilfrid).
+- 20:15 · Wilfrid : passé jamais envoyé = variante (b) (visible en lecture seule, jamais bestätigbar ; strict dès la semaine en cours). Bouton unique « Wochenplan bestätigen » ; après un update, il ne confirme QUE l'update.
+- 20:10 · Wilfrid (via l'audit) : vérification de l'Ist par la Dispo GARDÉE ; reprise manuelle des suppressions GARDÉE.
 - 20:07 · Wilfrid (via la fenêtre d'audit) : le geste de la semaine s'appelle « Wochenplan bestätigen » (remplace 0b60cc9f6 du 03.11) → transmis au hotfix (point D).
 - dispoteam-modern : garde serveur state:dispomsgs = lot de suite, au-dessus de la tête relue, après verdict ; migration 20261106150400 réservée.
 - hygiène base : point 10 (divergenz_marken restreint à admin/master + droit diagnose) ACCORDÉ sous condition de preuve qu'aucun écran/RPC d'un autre rôle n'en dépend ; fichier 20260912155000 repris par ce lot ; 150300/150310 (copie archiv.* md5) et 150320 (marquage) accordés, purge à blanc seulement.
