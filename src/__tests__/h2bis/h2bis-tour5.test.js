@@ -54,6 +54,7 @@ describe("B-1 · (1) une entrée spur_zu_gross décidée n'écrase rien", () => 
     const W = welt(), P = platte(), tab = []; const K = "state:n2";
     setup(W, P, K, F(5, "KOLLEGE-", 15000), F(5, "MEINS-", 15000), F(5, "ALT-", 15000));
     W.teamSpeicher.kontoId = () => "konto-a";   // tour 6 · 4 : l'export exige un compte connu
+    { const f = JSON.parse(P.ls.getItem("ausstand:schreiben")); f[K].konto = "konto-a"; P.ls.setItem("ausstand:schreiben", JSON.stringify(f)); }   // H2-ter · 3 : sans signature, l'hôte connaissant les comptes, elle serait garée konto_unbekannt avant la fusion
     const S = await laden(W, P, tab);
     await S.ausstandSenden();
     expect(S.ausstandBestaetigen(K)).toBe(false);

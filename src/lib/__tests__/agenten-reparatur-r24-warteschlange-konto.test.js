@@ -204,7 +204,10 @@ describe("R24 · A10⑧ — les bords : personne, l'ancien monde, et le disque p
     expect((await S.ausstandSenden()).gesendet, "elle repart, comme avant").toBe(1);
   });
 
-  it("⑦ une entrée d'AVANT ce jour (sans marque) repart pour qui que ce soit", async () => {
+  // H2-ter · 3 (06.11.2026, plan accepté par le coordinateur, gate-sweep §13.8) : le contrat d'avant
+  // (« repart pour qui que ce soit ») envoyait une entrée sans signature sous le compte CONNECTÉ.
+  // Elle est désormais GARÉE (konto_unbekannt), visible, et part sur le geste de celui qui l'assume.
+  it("⑦ une entrée d'AVANT ce jour (sans marque) ne part pas seule ; « Prüfen & senden » la relâche", async () => {
     await monter();
     ls.setItem("ausstand:schreiben", JSON.stringify({
       "state:alt": { json: JSON.stringify({ a: 1 }), ts: 1, grund: "netz" },
@@ -213,7 +216,10 @@ describe("R24 · A10⑧ — les bords : personne, l'ancien monde, et le disque p
     const S2 = await import("../storage.js");
     S2.setDemo(false);
     welt.anmelden(B);
-    expect((await S2.ausstandSenden()).gesendet, "rien n'est bloqué rétroactivement").toBe(1);
+    expect((await S2.ausstandSenden()).gesendet, "pas envoyée sous le compte connecté sans geste").toBe(0);
+    expect(S2.ausstehendeSchreibungen().find((x) => x.key === "state:alt").wartetAufBestaetigung).toBe(true);
+    expect(S2.ausstandBestaetigen("state:alt")).toBe(true);
+    expect((await S2.ausstandSenden()).gesendet, "partie sur le geste").toBe(1);
   });
 
   it("⑧ un hôte dont `kontoId` jette ne fait tomber aucune écriture", async () => {

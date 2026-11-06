@@ -1018,7 +1018,7 @@ function kontoAngleichen(){
   let fremdGeaendert=false,aktivGeaendert=false;
   for(const k of Object.keys(aktiv)){
     const kt=aktiv[k]&&aktiv[k].konto;
-    if(!kt||kt===id)continue;      // sans marque = d'avant ce jour : elle repart comme avant
+    if(!kt){if(!h2Geparkt(aktiv[k])){aktiv[k]={...aktiv[k]};kontoUnbekanntParken(aktiv[k]);aktivGeaendert=true;}continue;}if(kt===id)continue;   // H2-ter · 3/6 : sans signature = GARÉE (konto_unbekannt), jamais rangée sous le compte connecté ni dans un dépôt « ? »
     fremd[kt]={...(fremd[kt]||{}),[k]:aktiv[k]};fremdGeaendert=true;
   }
   const meins=fremd[id];
