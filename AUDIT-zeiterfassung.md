@@ -59,6 +59,18 @@ majorations datées (SZ, FZ, et le changement d'heure) qui glissent.
 **Banc rouge.** `zf01-…` : témoin plan vert ; « Ist 00:15–07:00 garde son SZ » rouge (0 au lieu
 de >6) ; « Ist 23:30(sa)–08:00 » rouge (0,5 au lieu de >7).
 
+### Rejeu du correctif coord/zf01 7546f8b88 (B.zf01)
+- `bancs/zf01-ist-nach-mitternacht-verliert-sonntag.test.js` : **3/3 vert** sur coord/zf01.
+- **Contre-épreuve rouge** `bancs/zf01-gegenprobe.test.js` (2/2 rouges sur coord/zf01) : la règle
+  « écart début Ist/plan > 12 h → ±1 jour » (`istTagVersatz`, lohn.js:825-826) date de la VEILLE une
+  Schicht du matin déplacée au soir du même jour :
+  - lundi 09.11, plan 07:00–15:00, Ist 19:30–23:30 → **4 h de Sonntagszuschlag** payées à tort ;
+  - vendredi 25.12 (férié), plan 06:00–14:00, Ist 18:30–23:00 → **Feiertagszuschlag 0** (lu le 24.12).
+  Une heuristique sur le seul début ne peut pas trancher « arrivé après minuit » contre « Schicht
+  décalée au soir ». Pistes : ne décaler que si l'Ist RECOUVRE la fenêtre du plan décalée (ou
+  si `bis` Ist < `von` Ist franchit minuit dans le même sens que le plan), sinon même jour ; ou
+  laisser la saisie dire le jour (champ « Datum » de l'Ist, prérempli au jour du plan).
+
 ## ZF-02 — l'Ist hors ligne du MA part à la corbeille (Majeur)
 
 **Scénario.** Chantier sans réseau. Anna (MA) saisit son Ist 06:00–14:30 dans l'app : l'écriture
