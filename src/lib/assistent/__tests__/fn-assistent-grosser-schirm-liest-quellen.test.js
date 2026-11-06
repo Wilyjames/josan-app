@@ -12,6 +12,7 @@ import path from "node:path";
 import process from "node:process";
 import { frageStellen } from "../faktenraum.js";
 import { formulieren } from "../formulierung.js";
+import { assistentCtxFuer } from "../assistCtx.js";
 import { planungsKontext } from "../../../modules/einsatzsteuerung/logic.js";
 import { welt as basisWelt, MITARBEITER, QUALIS, ANTRAEGE, VERF } from "./s8-welt.js";
 
@@ -35,8 +36,8 @@ function appWelt(n, repos) {
   if (!m) return null;
   const data = { stammdaten: { mitarbeiter: MITARBEITER.map((x) => ({ ...x })) }, weeks: basisWelt().data.weeks };
   const props = { verf: VERF, qualis: QUALIS, lnState: {} };
-  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", `return (${m[1]});`);
-  return f(data, props, ANTRAEGE, null, planungsKontext, [], repos.z, repos.a)();
+  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", "assistentCtxFuer", "ukMenueQ", `return (${m[1]});`);
+  return f(data, props, ANTRAEGE, null, planungsKontext, [], repos.z, repos.a, assistentCtxFuer, { isSuccess: true, data: [] })();
 }
 const flush = () => new Promise((r) => setTimeout(r, 0));
 const stand = (e, id) => e.antwort.stand.schritte.find((s) => s.id === id).stand;

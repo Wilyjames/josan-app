@@ -14,7 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import AssistentFrage from "../../../modules/assistent/components/AssistentFrage.jsx";
 import { frageStellen, FRAGEN, REFUS } from "../faktenraum.js";
 import { formulieren, SATZ } from "../formulierung.js";
-import { planungsKontext } from "../../../modules/einsatzsteuerung/logic.js";
+import { assistentCtxFuer } from "../assistCtx.js";
 import { welt as basisWelt, EINSATZLEITUNG, LN_STATE, MITARBEITER, QUALIS, ANTRAEGE, VERF } from "./s8-welt.js";
 
 const LOHN = { drole: "lohn", person: { name: "Lo Hn" } };
@@ -117,22 +117,21 @@ describe("② les faits des procédures viennent du monde lu", () => {
 });
 
 describe("③ le ctxFuer de l'écran « assistent » : la VRAIE ligne d'App.jsx, extraite du source", () => {
-  //  On lit App.jsx, on prend les lignes 5973 et 6167 (les deux hôtes « assistent »
-  //  de Dispo), on en extrait l'expression `ctxFuer:…` et on l'évalue avec les
-  //  seules variables que la portée de Dispo tient (data, props, antraege,
-  //  vwAssistent, planungsKontext). Rien n'est recopié dans le banc.
+  //  Lignes 5973 et 6167 (les deux hôtes « assistent » de Dispo). Depuis le
+  //  tour M1 le contexte vient de lib/assistent/assistCtx.js (le même code que
+  //  le Wochenplan) : l'expression est évaluée avec les variables que Dispo
+  //  tient. Le détail (Malik à 59 h, deux chemins) est dans
+  //  fn-assistent-ein-kontext-zwei-wege.test.js.
   const SRC = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
   const ligne = (n) => SRC[n - 1];
-  const ausdruck = (n) => {
-    const m = /ctxFuer:(.*?),verfuegbarGelesen:false/.exec(ligne(n));
-    return m ? m[1] : null;
-  };
+  const ausdruck = (n) => { const m = /ctxFuer:(.*?),verfuegbarGelesen:false/.exec(ligne(n)); return m ? m[1] : null; };
   const baue = (n) => {
-    const data = { stammdaten: { mitarbeiter: MITARBEITER.map((m) => ({ ...m })) } };
+    const data = { stammdaten: { mitarbeiter: MITARBEITER.map((m) => ({ ...m })) }, weeks: W().data.weeks };
     const props = { verf: VERF, qualis: QUALIS };
+    const vw = { laedt: false, maDokumente: [], dokumentTypen: [], schulungen: [] };
     const f = ausdruck(n);
     if (!f) return null;
-    return new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", `return (${f});`)(data, props, ANTRAEGE, null, planungsKontext);
+    return new Function("data", "props", "antraege", "vwAssistent", "ukMenueQ", "assistentCtxFuer", `return (${f});`)(data, props, ANTRAEGE, vw, { isSuccess: true, data: [] }, assistentCtxFuer);
   };
   for (const n of [5973, 6167]) {
     it(`ligne ${n} : ctxFuer n'est plus null et « Was wäre wenn » est LU`, () => {

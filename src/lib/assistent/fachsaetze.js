@@ -66,7 +66,7 @@ function vergleich(a, satz) {
 }
 
 const SIM_GRUND = Object.freeze({
-  kontext_ungelesen: "Der Planungskontext ist auf diesem Bildschirm nicht gelesen; die Simulation steht im Wochenplan zur Verfügung.",
+  kontext_ungelesen: "Nicht gemessen: der Planungskontext (Anträge, Verfügbarkeit, Nachweise, Verwaltung, Unterkünfte) ist noch nicht vollständig gelesen; die Simulation steht im Wochenplan zur Verfügung.",
   plan_ungelesen: "Der Plan wurde nicht gelesen; es wird nichts simuliert.",
   person_fehlt: "Welche Person soll entfallen? Zum Beispiel: Was wäre wenn Adel Muster ausfällt?",
   nur_eine_variante: "Es liegt nur eine Variante vor; ein Vergleich ist nicht möglich.",

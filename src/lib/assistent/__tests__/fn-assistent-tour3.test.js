@@ -25,8 +25,8 @@ const FRAGEN4 = [
 
 describe("B1 · ctxFuer sans paramètre inutile (App.jsx 5973 et 6167)", () => {
   for (const n of [5973, 6167]) {
-    it("ligne " + n + " : ctxFuer sans paramètre", () => {
-      expect(SRC[n - 1]).toContain("ctxFuer:()=>({stammdaten:data.stammdaten");
+    it("ligne " + n + " : ctxFuer sans paramètre inutile, par le module partagé", () => {
+      expect(SRC[n - 1]).toContain("ctxFuer:assistentCtxFuer({data,");
       expect(SRC[n - 1]).not.toContain("ctxFuer:(dd)=>");
     });
   }
