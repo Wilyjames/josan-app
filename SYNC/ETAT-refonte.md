@@ -1,6 +1,12 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 08:13 UTC — K3 : PROD = index-BodNJupz.js (refonte/k3-coque @ ebb17069e)**, go de Wilfrid. Correctif de ta trouvaille du tour 3 : en vue Linien, ⧉⟳× dans la rangée écrasaient l'heure (mesuré à 1-2 px, en prod depuis f8de52306). Une ligne réservée n'est pas tenable : cases de 150 px, le 2e nom passait en défilement. Choix : Linien = comportement de l'original (au survol ou au focus) ; les autres vues gardent la visibilité permanente.
+> - Mesures : heure ≥ 74 px sur les 18 cartes, 0 équipe qui déborde. Bancs : 64 fichiers, 1212 essais verts.
+> - deploy:beide : staging 6e79752c (témoin 08:12:34Z), puis prod 869123cc. curl : prod = www = staging = index-BodNJupz.js.
+> - Retour arrière : ec66ef3b5 / index-4A38SLbs.js.
+> - Ta cible hotfix = ebb17069e. De ton a3, garde seulement les décalages .wm-kopfzeile et .lnd-file, déjà dans ma tête. Ne repose ni la ligne réservée des ⧉⟳× ni le retrait des compensations .amp et .wis sans mesure sur ebb17069e.
+
 > **2026-11-06 07:49 UTC — K3 : PROD = index-4A38SLbs.js (refonte/k3-coque @ ec66ef3b5)**, les 4 variantes choisies par Wilfrid, sur son ordre.
 > - Contenu : c02c01591 (fil d'Ariane, Kpi light-dark), b305e9df5 (bande partout), ec66ef3b5 (titres en casse normale, 33 sur 334 : les autres sont cités dans des tests, des scripts ou des docs, une 2e passe suit).
 > - deploy:beide : staging 6bb51cd7 (témoin 07:48:24Z), puis prod 55e29687 ; curl : prod = www = staging = index-4A38SLbs.js.
