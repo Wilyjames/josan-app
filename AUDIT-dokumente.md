@@ -72,3 +72,4 @@ Vérifié conforme : le MA ne lit pas `state:notation` en REST ; sa projection n
 
 ## Fin d'audit
 Audit du domaine terminé sur a1f95e4a4. À rejouer sur le train 23 dès que C donne le sha : `cp bancs/*.js src/__tests__/audit-dokumente/ && npx vitest run src/__tests__/audit-dokumente/`.
+- **doku-d123 @ e61ff108a — D-1 ACCEPTÉ (jeton App.jsx posé, identique au diff ; 61 verts + 10 it.fails D-3)**. D-4 toujours refusé.
