@@ -272,8 +272,12 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // ne prouve rien, il rend jouable ce qui le suit. S'il en portait un, il doublerait la
     // couverture du passage de sa propre porte — c'est pourquoi la liste reste NOMMÉE ici
     // plutôt qu'ouverte à tout geste sans contrôle.
+    // 05.11.2026 (S1) — LES LECTURES (`|lesung|`, scripts/v10/lauf4/lesungen.mjs) ne
+    // nomment non plus aucun contrôle : une porte « L » n'a pas de contrôle À PROUVER,
+    // et c'est le juge (lesungPruefen) qui nomme les onze s'il la trouve en faute.
+    // Leur banc propre est lesung-portes.test.js.
     for (const g of GESTEN.filter((x) => !x.pruefungen.length))
-      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\||\|(projekt-nachtraege-anlegen|vorab-november)\|/);
+      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\||\|(projekt-nachtraege-anlegen|vorab-november|lesung)\|/);
   });
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {

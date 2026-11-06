@@ -51,6 +51,7 @@
 //  c'est un Mitarbeiter.
 // ============================================================
 import { readFileSync } from "node:fs";
+import { gabaritImMonde } from "../gabarit-aufloesen.mjs";
 import { schreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
@@ -183,6 +184,10 @@ async function anfrageVonNummer(eingabe, ctx) {
   if (!a) return { monde: `aucune Anfrage « nr ${nr} »${ma ? ` de ${ma.name}` : ""} au monde (${anfragen.length} au Leitstand)` };
   return { a, nr, ma };
 }
+
+/** L'entrée sans son essai de base (`basis`, la cible REST du cahier) : la
+ *  porte ne la lit pas. */
+const ohneBasis = (e) => { const { basis, ...rest } = e || {}; void basis; return rest; };
 
 /** L'article que le geste nomme par son nom, ou { monde }. */
 async function artikelVonNamen(eingabe) {
@@ -2225,6 +2230,13 @@ export const AUFRUFER = {
   //  aucune Freigabe, donc aucun Tankbeleg « fehlt » au monde du 04.12 — et les
   //  relances du Leitstand (S09, nr 22 de Kamil Nowak) tombaient en MONDE.
   "kraftstoffRepository.annehmen": async (eingabe, ctx) => {
+    // 05.11.2026 (lot S2) — l'id que le résolveur des gabarits a lue au
+    //  Leitstand (« {anfrageId} » → la demande « eingereicht ») est la carte
+    //  cliquée : elle passe telle quelle.
+    if (typeof eingabe.anfrageId === "string" && eingabe.anfrageId && !beschreibungVon(eingabe.anfrageId) && !eingabe.anfrage)
+      return { args: [{ anfrageId: eingabe.anfrageId, betragFreigegeben: eingabe.betragFreigegeben, notiz: eingabe.notiz,
+        freigegebenFuer: eingabe.freigegebenFuer ?? null, bearbeiter: ctx.akteur.name, rolle: ctx.akteur.drole, schreibRechte: schreibRechteAktuell() }],
+        objekt: { anfrageId: eingabe.anfrageId } };
     const nr = String(eingabe.anfrage ?? eingabe.nr ?? "").match(/(\d+)/);
     if (!nr) return { unspielbar: "Kraftstoff : le geste ne nomme pas la demande par son numéro" };
     const maRoh = eingabe.mitarbeiter ?? eingabe.maId;
@@ -2946,6 +2958,10 @@ export const AUFRUFER = {
   //    veut l'id de la transaction (repository.js:639) pour le dépôt, et l'id
   //    du Beleg (repository.js:1538) pour la vérification.
   "kraftstoffRepository.belegEinreichen": async (eingabe, ctx) => {
+    // 05.11.2026 (lot S2) — la transaction déjà lue au Leitstand par le
+    //  résolveur des gabarits : l'écran du Mitarbeiter envoie sur ELLE.
+    if (typeof eingabe.transaktionId === "string" && eingabe.transaktionId && !beschreibungVon(eingabe.transaktionId) && !(eingabe.nr ?? eingabe.anfrage ?? eingabe.beleg))
+      return { args: [{ ...ohneBasis(eingabe), maId: (maDes(eingabe, ctx) || {}).id || eingabe.maId || null }], objekt: { transaktionId: eingabe.transaktionId } };
     const r = await anfrageVonNummer(eingabe, ctx);
     if (r.monde || r.unspielbar) return r;
     const tx = r.a.transaktion || null;
@@ -2956,6 +2972,8 @@ export const AUFRUFER = {
       objekt: { transaktionId: tx.id, nr: r.nr } };
   },
   "kraftstoffRepository.belegPruefen": async (eingabe, ctx) => {
+    if (typeof eingabe.belegId === "string" && eingabe.belegId && !beschreibungVon(eingabe.belegId) && !(eingabe.nr ?? eingabe.anfrage ?? eingabe.beleg))
+      return { args: [{ ...ohneBasis(eingabe), bearbeiter: ctx.akteur.name }], objekt: { belegId: eingabe.belegId } };
     const r = await anfrageVonNummer(eingabe, ctx);
     if (r.monde || r.unspielbar) return r;
     const b = r.a.beleg || null;
@@ -3912,15 +3930,45 @@ async function dokumentAusPhrase(ctx, phrase) {
 /** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
  *  Rend { eingabe, aufgeloest[], offen[] } : `offen` nomme ce qui n'a pas pu
  *  se résoudre, et c'est au geste qu'il manque, pas au monde. */
-export async function beschreibungenAufloesen(eingabe, ctx) {
+export async function beschreibungenAufloesen(eingabe, ctx, torName = null) {
   const e = eingabe || {};
-  const aufgeloest = []; const offen = [];
+  const aufgeloest = []; const offen = []; const welt = []; const abgelehnt = [];
   let liste = null; let gelesen = false; let listeFeld = null;
   let karte = null; let karteGelesen = false;
   const sortie = { ...e };
   for (const [k, v] of Object.entries(e)) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
+    // 05.11.2026 (lot S2) — LE RÉSOLVEUR DES GABARITS, D'ABORD. Il lit le
+    //  monde par les portes de lecture du module, dans la SESSION du geste,
+    //  et ne choisit que ce que le gabarit nomme (gabarit-aufloesen.mjs).
+    //  `undefined` : pas de son ressort, le résolveur d'ici reprend.
+    // « <même id> », « <le MEME fil> » (l'entrée d'un second onglet ou d'un
+    //  rejeu) : le gabarit que l'entrée PRINCIPALE du geste porte au même
+    //  champ, résolu de la même façon.
+    const roh0 = ctx && ctx.geste && ctx.geste.eingabe ? beschreibungVon(ctx.geste.eingabe[k]) : null;
+    const ziel = /^<\s*(?:le\s+)?m[êe]me\b/i.test(phrase) && roh0 && roh0 !== phrase ? roh0 : phrase;
+    const g = torName ? await gabaritImMonde({ torName, feld: k, phrase: ziel, eingabe: e,
+      sitzung: ctx && ctx.akteur ? { name: ctx.akteur.name, drole: ctx.akteur.drole } : null,
+      gesteId: ctx && ctx.geste ? ctx.geste.id : null, hilfen: { einsatzFinden, personVon } }) : undefined;
+    if (g && g.id != null) { sortie[k] = g.id; aufgeloest.push({ feld: k, phrase, gewaehlt: g.id, gabarit: g.wahl }); continue; }
+    // Une porte qui a son ADAPTATEUR garde sa chance : il relit la phrase
+    // brute (`ctx.geste.eingabe`) par ses propres indices (la date et le
+    // chantier d'une Fahrgemeinschaft, le numéro d'une Anfrage). Le relevé du
+    // lot GS③ l'a mesuré : un filtre juste qui tue le geste AVANT l'adaptateur
+    // tue aussi le résolveur juste. Le refus du gabarit n'arrête donc que les
+    // portes sans adaptateur ; les autres suivent la voie d'avant.
+    const mitAdapter = !!(AUFRUFER[torName] || SELBST_AUFLOESEND.has(torName));
+    if (g && g.monde && !mitAdapter) { welt.push({ feld: k, phrase, motif: g.monde }); continue; }
+    if (g && g.refus && !mitAdapter) { abgelehnt.push({ feld: k, phrase, motif: g.refus }); continue; }
+    // Si la voie d'avant échoue AUSSI, c'est le constat du gabarit qui est
+    // rendu (ce que la lecture a vu), plus la phrase nue.
+    const befund = g && (g.monde || g.refus) ? g : null;
+    const offenOderBefund = () => {
+      if (befund && befund.monde) welt.push({ feld: k, phrase, motif: befund.monde });
+      else if (befund && befund.refus) abgelehnt.push({ feld: k, phrase, motif: befund.refus });
+      else offen.push({ feld: k, phrase });
+    };
     if (!gelesen || (k !== "id" && listeFeld !== k)) { liste = await listeDerTor(ctx && ctx.tor, k, phrase); gelesen = true; listeFeld = k; }
     // La carte des maisons ne se lit que si la phrase nomme une clef : une
     // lecture du parc par geste serait payée par tous pour servir 138 d'entre eux.
@@ -3930,14 +3978,17 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
     // archivé le 2026-11-26} ») ; la pièce porte `typId`, pas le nom du type.
     const dok = await dokumentAusPhrase(ctx, phrase);
     if (dok !== undefined) {
-      if (!dok) { offen.push({ feld: k, phrase }); continue; }
+      // 05.11.2026 (lot S2) — la Personalakte a été LUE, et elle ne porte pas
+      //  la pièce que la phrase nomme : c'est le monde qui manque de cette
+      //  pièce, pas le geste qui manque de mots.
+      if (!dok) { welt.push({ feld: k, phrase, motif: "verwaltungRepository.uebersicht() › maDokumente : aucune pièce de cet homme et de ce type, dans l'état que la phrase nomme (archivée ou vivante)" }); continue; }
       sortie[k] = dok.id;
       aufgeloest.push({ feld: k, phrase, gewaehlt: dok.id, ausSammlung: "maDokumente" });
       continue;
     }
     const satz = liste && liste.length ? satzWaehlen(liste, phrase, k, karte) : null;
     const id = satz && (satz.id ?? satz.key ?? satz.sid);
-    if (id == null) { offen.push({ feld: k, phrase }); continue; }
+    if (id == null) { offenOderBefund(); continue; }
     sortie[k] = id;
     // La trace dit DANS QUOI le banc a choisi : la liste de la porte, ou la
     // collection que le champ nomme, et chez quel hôte. Sans elle, un
@@ -3946,7 +3997,20 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
       ...(satz._sammlung ? { ausSammlung: satz._sammlung } : {}),
       ...(satz._hote ? { beiHote: satz._hote } : {}) });
   }
-  return { eingabe: sortie, aufgeloest, offen };
+  // 05.11.2026 (lot S2) — LE MÊME GABARIT, LA MÊME DONNÉE. Une fiche répète
+  //  le gabarit qu'elle a déjà nommé plus haut DANS une structure
+  //  (`baustellen: [{ schichtId: "{schichtId}" }]` à côté de `schichtId`) : la
+  //  valeur résolue au premier niveau vaut pour chaque répétition à
+  //  l'identique, et pour aucune autre.
+  const gleich = new Map(aufgeloest.filter((a) => a.gabarit && typeof a.phrase === "string").map((a) => [a.phrase, a.gewaehlt]));
+  const tief = (x, oben) => {
+    if (typeof x === "string") return !oben && gleich.has(x.trim()) ? gleich.get(x.trim()) : x;
+    if (Array.isArray(x)) return x.map((v) => tief(v, false));
+    if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([kk, v]) => [kk, tief(v, false)]));
+    return x;
+  };
+  if (gleich.size) for (const [kk, v] of Object.entries(sortie)) if (v && typeof v === "object") sortie[kk] = tief(v, false);
+  return { eingabe: sortie, aufgeloest, offen, welt, abgelehnt };
 }
 
 export async function argumenteBauen(torName, eingabe, ctx) {
@@ -3986,8 +4050,18 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   // décrivent une donnée, les adaptateurs et le repli doivent tous voir un
   // identifiant que le monde porte.
   const hk = await hausSchluesselAufloesen(brut);
-  const aufl = await beschreibungenAufloesen(hk.eingabe, ctx);
+  const aufl = await beschreibungenAufloesen(hk.eingabe, ctx, torName);
   if (hk.aufgeloest.length) aufl.aufgeloest = [...hk.aufgeloest, ...aufl.aufgeloest];
+  // Le résolveur des gabarits a lu le monde et l'a trouvé sans l'objet décrit
+  // (MONDE), ou le gabarit ne désigne rien d'unique (refus nommé). Un
+  // constructeur qui résout lui-même ses phrases garde sa chance.
+  if (!SELBST_AUFLOESEND.has(torName)) {
+    if (aufl.abgelehnt.length)
+      return { unspielbar: `le gabarit de l'entrée ne désigne aucun objet unique : ${aufl.abgelehnt.map((o) => `${o.feld} = ${o.phrase} (${o.motif})`).join(" ; ")}`,
+        modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+    if (aufl.welt.length && !aufl.offen.length)
+      return { monde: aufl.welt.map((o) => `${o.feld} = ${o.phrase} : ${o.motif}`).join(" ; "), modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+  }
   // 05.11.2026 — un constructeur qui résout LUI-MÊME la phrase (dans la maison,
   //  au Leitstand, au parc) la reçoit telle quelle : la liste générale de la
   //  porte n'est pas la sienne (`uebersicht()` du Kraftstoff, sans homme, est
@@ -4024,4 +4098,102 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const einzig = einzelArgument(roh, sauber, ctx);
   if (einzig) return { args: [gabaritAufloesen(einzig.wert, ctx)], modus: "einzig", aufgeloest: aufl.aufgeloest };
   return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(sauber, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
+}
+
+// ------------------------------------------------------------
+//  LES PORTES DE LECTURE, APPELÉES POUR ÊTRE MESURÉES (05.11.2026, LAUF 4 S1)
+// ------------------------------------------------------------
+//  Le registre (gate-sweep.json) range ~170 portes en « L » : elles ne
+//  feraient que LIRE. Aucune fiche de faits, aucun geste : leurs 1 705
+//  cellules du banc restaient « nicht gespielt ». Un geste de la famille
+//  `lesung` (scripts/v10/lauf4/lesungen.mjs) les APPELLE maintenant sur le
+//  monde du jour, et le juge (pruefer.mjs, `lesungPruefen`) mesure qu'elles
+//  n'écrivent rien et rendent une valeur.
+//
+//  L'APPEL EST EXPLICITE, JAMAIS DEVINÉ. `eingabe.lesung` est la liste des
+//  arguments, position par position. Une valeur s'y écrit telle quelle, ou
+//  par un gabarit du jour :
+//    « {{tag}} » « {{monat}} » (le mois du jour, AAAA-MM) « {{uhr}} » (l'ISO
+//    de l'horloge) « {{woche}} » « {{kw}} » « {{akteur.name}} »
+//    « {{ma:m03.id}} » « {{ma:m03.name}} » « {{baustelle:B01}} »
+//  ou par un objet `{ $aus: "<porte de lecture>", args: […], feld: "id",
+//  wo: { champ: valeur }, ganz?: true }` : la valeur est LUE dans le monde par une autre
+//  porte de lecture (le premier élément de sa liste — ou des valeurs de son
+//  objet — qui répond à `wo`, puis son `feld`). Une lecture qui ne trouve
+//  rien rend `monde` avec sa phrase : on n'invente pas un identifiant.
+//  `ganz: true` prend la valeur rendue ENTIÈRE (une pièce composée qu'une
+//  porte pure reçoit telle quelle) ; dans `wo`, « * » veut dire « présent »,
+//  null « absent », « !x » « différent de x ». `{ $monde: "<phrase>" }` dit
+//  qu'aucune porte de lecture ne fournit l'objet : la lecture est MONDE.
+// ------------------------------------------------------------
+const kwVon = (iso) => {
+  const d = D(iso); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
+  const j1 = new Date(d.getFullYear(), 0, 4);
+  return 1 + Math.round(((d - j1) / 86400000 - 3 + ((j1.getDay() + 6) % 7)) / 7);
+};
+function lesungGabarit(x, ctx) {
+  if (typeof x !== "string" || !x.includes("{{")) return x;
+  const wert = (a) => {
+    const s = a.trim();
+    if (s === "monat") return String(ctx.tag).slice(0, 7);
+    if (s === "uhr") return new Date().toISOString();
+    if (s === "kw") return kwVon(ctx.tag);
+    const [kopf, feld] = s.split(".");
+    if (kopf.startsWith("baustelle:")) return feld === "key" ? kopf.slice(10) : baustelleName(kopf.slice(10));
+    return gabaritAufloesen(`{{${s}}}`, ctx);
+  };
+  const ganz = x.match(/^\{\{([^}]+)\}\}$/);
+  if (ganz) return wert(ganz[1]);
+  return x.replace(/\{\{([^}]+)\}\}/g, (_, a) => String(wert(a)));
+}
+const elementeVon = (v) => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.entries(v).map(([k, x]) => (x && typeof x === "object" && !Array.isArray(x) ? { _key: k, ...x } : { _key: k, wert: x })) : []);
+const pfadWert = (o, pfad) => String(pfad || "").split(".").filter(Boolean).reduce((a, k) => (a == null ? a : a[k]), o);
+
+/** Rend { args, aufgeloest } ou { monde } ; `torAufloesen` est passé pour lire les sources. */
+export async function lesungArgumente(eingabe, ctx, { torAufloesen: aufl }) {
+  const roh = (eingabe && eingabe.lesung) || [];
+  if (!Array.isArray(roh)) return { unspielbar: `eingabe.lesung est une liste d'arguments ; reçu : ${JSON.stringify(roh)}` };
+  const aufgeloest = [];
+  let fehlt = null;
+  const aufloesen = async (x) => {
+    if (Array.isArray(x)) { const out = []; for (const v of x) out.push(await aufloesen(v)); return out; }
+    // Un objet que le monde ne peut pas fournir par une porte de lecture : la
+    //  recette le DIT (`$monde`, sa phrase) au lieu d'inventer un identifiant.
+    if (x && typeof x === "object" && typeof x.$monde === "string") { fehlt = fehlt || x.$monde; return null; }
+    if (x && typeof x === "object" && typeof x.$aus === "string") {
+      // Une source du MÊME repository que la porte mesurée se cherche dans son
+      //  fichier : sans cette adresse, la recherche par convention prenait
+      //  « leseRepository » pour src/lib/dokument/leser.js et lisait une liste
+      //  vide (un MONDE emprunté).
+      const kopf = x.$aus.split(".")[0];
+      const t = await aufl(x.$aus, { torDatei: x.torDatei || (ctx.tor && ctx.tor.repository === kopf ? ctx.tor.datei : null) });
+      const args = await aufloesen(x.args || []);
+      const quelle = await t.fn(...args);
+      if (x.ganz) { aufgeloest.push({ feld: x.$aus, gewaehlt: "valeur entière" }); return x.pfad ? pfadWert(quelle, x.pfad) : quelle; }
+      const liste = elementeVon(x.pfad ? pfadWert(quelle, x.pfad) : quelle);
+      const wo = x.wo || {};
+      const passt = liste.find((e) => e && Object.entries(wo).every(([k, v]) => {
+        const w = pfadWert(e, k);
+        if (typeof v === "string" && v.startsWith("!")) return w !== lesungGabarit(v.slice(1), ctx);
+        return v === null ? w == null : v === true ? !!w : v === "*" ? w != null : w === lesungGabarit(v, ctx);
+      }));
+      if (!passt) { fehlt = fehlt || `${x.$aus} ne rend aucun élément${Object.keys(wo).length ? ` où ${JSON.stringify(wo)}` : ""} dans le monde du ${ctx.tag}`; return null; }
+      const v = x.feld ? pfadWert(passt, x.feld) : passt;
+      aufgeloest.push({ feld: x.$aus, gewaehlt: typeof v === "object" ? (v && (v.id || v._key)) || null : v });
+      return v;
+    }
+    // Le crayon de l'APPELANT : une porte « qui n'écrit jamais seule » reçoit
+    //  l'écrivain de l'écran (`schreibe`). Le banc lui passe un crayon qui
+    //  NOTE ce qu'on lui confie et n'écrit rien : ce qui se mesure ensuite est
+    //  l'effet de la porte elle-même.
+    if (x && typeof x === "object" && x.$schreiber === true) {
+      return async (liste) => { aufgeloest.push({ feld: "$schreiber", gewaehlt: Array.isArray(liste) ? `liste de ${liste.length}` : typeof liste }); return true; };
+    }
+    if (x && typeof x === "object") { const o = {}; for (const [k, v] of Object.entries(x)) o[k] = await aufloesen(v); return o; }
+    return lesungGabarit(x, ctx);
+  };
+  const args = [];
+  for (const a of roh) args.push(await aufloesen(a));
+  if (fehlt) return { monde: fehlt, aufgeloest };
+  return { args, modus: "lesung", aufgeloest };
 }

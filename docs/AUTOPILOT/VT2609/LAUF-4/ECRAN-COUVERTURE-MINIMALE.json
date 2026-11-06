@@ -1,12 +1,12 @@
 {
-  "erzeugtAm": "2026-11-05T16:49:47.446Z",
+  "erzeugtAm": "2026-11-05T18:23:20.153Z",
   "quelle": "scripts/v10/lauf4/ecran/couverture-minimale.mjs",
   "methode": "Couverture par les fonctions du registre (register-spalten.mjs : kontrollZiele, funktionsAnker) ; jouable = pruefen.mjs (pruefeTag, catalogue des recettes) sans faute, ni ecran.spielbar=false, ni erwartet still, et toute la fermeture nach du même jour jouable ; glouton par unité (geste + dépendances non choisies) sous deux règles — « maximum » (le plus d'éléments non couverts d'abord) et « rapport » (éléments neufs par geste ajouté) — chacune suivie d'un élagage à rebours, la liste la plus courte gardée ; ordre du jour = ordneTag (tagesplan.mjs).",
   "drehbuch": {
-    "gesten": 7512,
+    "gesten": 7535,
     "schemaFehler": 0,
-    "jouables": 5288,
-    "utiles": 4956
+    "jouables": 5297,
+    "utiles": 4967
   },
   "cellules": {
     "total": 7876,
@@ -15,11 +15,11 @@
     "nonCouvrables": {
       "anzahl": 4722,
       "parCause": {
-        "aucun geste jouable à l'écran (pruefen : aucune recette d'écran)": 1887,
+        "aucun geste jouable à l'écran (pruefen : aucune recette d'écran)": 1891,
         "aucun geste du Drehbuch ne touche cette porte de lecture": 1694,
         "aucun geste jouable à l'écran (écarté par le Drehbuch, ecran.spielbar=false)": 478,
-        "aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action)": 312,
-        "des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable": 270,
+        "aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action)": 311,
+        "des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable": 267,
         "aucun geste jouable à l'écran (pruefen : essai par la base, eingabe.basis fautif ou absent)": 54,
         "aucun geste jouable à l'écran (pruefen : la recette exige des valeurs absentes)": 11,
         "aucun geste jouable à l'écran (pruefen : autre faute)": 11,
@@ -5944,7 +5944,7 @@
         },
         {
           "zelle": "fuhrparkRepository.panneMelden|RÜCKWEG",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte fuhrparkRepository.panneStatusSetzen. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-27|fuhrpark|rueckweg|fuhrparkRepository.panneMelden#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte fuhrparkRepository.panneStatusSetzen. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "fuhrparkRepository.panneStatusSetzen|MISSING REASON",
@@ -5964,7 +5964,7 @@
         },
         {
           "zelle": "fuhrparkRepository.panneStatusSetzen|RÜCKWEG",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte fuhrparkRepository.panneStatusSetzen. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-27|fuhrpark|rueckweg|fuhrparkRepository.panneMelden#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte fuhrparkRepository.panneStatusSetzen. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "fuhrparkRepository.protokollAnlegen|CLOSED MONTH",
@@ -7328,7 +7328,7 @@
         },
         {
           "zelle": "kraftstoffRepository.einreichen|RÜCKWEG",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.erinnern|GOOD ACTOR",
@@ -7372,7 +7372,7 @@
         },
         {
           "zelle": "kraftstoffRepository.erinnern|RÜCKWEG",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.erinnern. L'exécuteur générique ne devine pas un geste (ni par son id, "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.erinnern. L'exécuteur générique ne devine pas un geste (ni par son id, "
         },
         {
           "zelle": "kraftstoffRepository.fahrzeuge|GOOD ACTOR",
@@ -7788,11 +7788,11 @@
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|GOOD ACTOR",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|WRONG ACTOR",
-          "cause": "aucun geste jouable à l'écran (pruefen : essai par la base, eingabe.basis fautif ou absent) ; ex. 2026-12-03|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : essai par la base : eingabe.basis absent : la table ou la rpc de la porte n'est pas nommée"
+          "cause": "aucun geste jouable à l'écran (pruefen : essai par la base, eingabe.basis fautif ou absent) ; ex. 2026-12-04|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : essai par la base : eingabe.basis absent : la table ou la rpc de la porte n'est pas nommée"
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|CLOSED MONTH",
@@ -7800,31 +7800,31 @@
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|MISSING REASON",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|STALE VERSION/CAS",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-03|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte notificationsRepository.sende. L'exécuteur générique ne devine pas un geste (ni par son id, "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte notificationsRepository.sende. L'exécuteur générique ne devine pas un geste (ni par son id, "
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|DOUBLE CLICK",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|IDEMPOTENCE",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|AUDIT",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|NOTIFICATION",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.tuevAbweisen|RÜCKWEG",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte kraftstoffRepository.tuevAbweisen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "kraftstoffRepository.uebersicht|GOOD ACTOR",
@@ -10008,7 +10008,7 @@
         },
         {
           "zelle": "lnDossierRepository.phaseZuruecknehmen|STALE VERSION/CAS",
-          "cause": "des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable ; ex. 2026-11-26|gf|veraltet|lnDossierRepository.phaseZuruecknehmen#kontrolle — dépend le même jour de 2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle, non jouable"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|gf|veraltet|lnDossierRepository.phaseZuruecknehmen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte lnDossierRepository.phaseZuruecknehmen. L'exécuteur générique ne devine pas un geste (ni par"
         },
         {
           "zelle": "lnDossierRepository.phaseZuruecknehmen|DOUBLE CLICK",
@@ -10028,7 +10028,7 @@
         },
         {
           "zelle": "lnDossierRepository.phaseZuruecknehmen|RÜCKWEG",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte lnDossierRepository.phaseZuruecknehmen. L'exécuteur générique ne devine pas un geste (ni par"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte lnDossierRepository.phaseZuruecknehmen. L'exécuteur générique ne devine pas un geste (ni par"
         },
         {
           "zelle": "lnManagementRepository.alsErhalten|RÜCKWEG",
@@ -10304,7 +10304,7 @@
         },
         {
           "zelle": "lnPostfachRepository.kwOeffnen|STALE VERSION/CAS",
-          "cause": "des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable ; ex. 2026-11-28|gf|veraltet|lnPostfachRepository.kwOeffnen#kontrolle — dépend le même jour de 2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle, non jouable"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-28|gf|veraltet|lnPostfachRepository.kwOeffnen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte lnPostfachRepository.kwOeffnen. L'exécuteur générique ne devine pas un geste (ni par son id,"
         },
         {
           "zelle": "lnPostfachRepository.kwOeffnen|DOUBLE CLICK",
@@ -10344,7 +10344,7 @@
         },
         {
           "zelle": "lnPostfachRepository.kwSchliessen|STALE VERSION/CAS",
-          "cause": "aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action) ; ex. 2026-11-28|gf|veraltet|lnPostfachRepository.kwSchliessen#kontrolle — pruefen : essai interdit sans ancre d'action : ni rezept.schritte, ni rezept.anker, ni le gabarit d'une famille ou d'une porte"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-28|gf|veraltet|lnPostfachRepository.kwSchliessen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte lnPostfachRepository.kwSchliessen. L'exécuteur générique ne devine pas un geste (ni par son "
         },
         {
           "zelle": "lnPostfachRepository.kwSchliessen|DOUBLE CLICK",
@@ -12488,7 +12488,7 @@
         },
         {
           "zelle": "materialRepository.rueckgabeEntscheiden|RÜCKWEG",
-          "cause": "des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable ; ex. 2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle — dépend le même jour de 2026-11-30|material|passage|materialRepository.rueckgabeEntscheiden#kontrolle, non jouable"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-28|mitarbeiter|rueckweg|materialRepository.rueckgabeEinreichen#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte materialRepository.rueckgabeEntscheiden. L'exécuteur générique ne devine pas un geste (ni pa"
         },
         {
           "zelle": "materialRepository.transferBuchen|GOOD ACTOR",
@@ -17432,11 +17432,11 @@
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|GOOD ACTOR",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|WRONG ACTOR",
-          "cause": "aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action) ; ex. 2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : essai interdit sans ancre d'action : ni rezept.schritte, ni rezept.anker, ni le gabarit d'une famille ou d'une porte"
+          "cause": "aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action) ; ex. 2026-12-01|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : essai interdit sans ancre d'action : ni rezept.schritte, ni rezept.anker, ni le gabarit d'une famille ou d'une porte"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|LIVE RIGHT REMOVED",
@@ -17448,31 +17448,31 @@
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|MISSING REASON",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|STALE VERSION/CAS",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|DOUBLE CLICK",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|IDEMPOTENCE",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|AUDIT",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|NOTIFICATION",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.klaerung|RÜCKWEG",
-          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
+          "cause": "aucun geste jouable à l'écran (pruefen : aucune recette d'écran) ; ex. 2026-12-01|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle — pruefen : aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte unterkunftZahlungRepository.klaerung. L'exécuteur générique ne devine pas un geste (ni par s"
         },
         {
           "zelle": "unterkunftZahlungRepository.korrigieren|WRONG ACTOR",
@@ -20274,8 +20274,8 @@
   },
   "glouton": {
     "regelGardee": "rapport",
-    "maximum": 2205,
-    "rapport": 2180,
+    "maximum": 2207,
+    "rapport": 2182,
     "gestesSansCouverturePropre": 16
   },
   "jours": {
@@ -20431,10 +20431,6 @@
       "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle",
       "2026-11-26|statistiker|falscher-akteur|materialRepository.nichtErhaltenMelden#kontrolle",
       "2026-11-26|mitarbeiter|veraltet|materialRepository.nichtErhaltenMelden#kontrolle",
-      "2026-11-26|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle",
-      "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
-      "2026-11-26|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle",
-      "2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
       "2026-11-26|material|ohne-grund|materialRepository.verlustBuchen#kontrolle",
       "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle",
       "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.erinnern#kontrolle",
@@ -20463,19 +20459,19 @@
       "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypSpeichern#kontrolle",
       "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypSpeichern#kontrolle",
       "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
-      "2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3",
       "2026-11-26|verwaltung|passage|verwaltungRepository.funktionenSetzen#kontrolle",
       "2026-11-26|qm|falscher-akteur|verwaltungRepository.funktionenSetzen#kontrolle",
       "2026-11-26|gf|veraltet|verwaltungRepository.funktionenSetzen#kontrolle",
       "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelSpeichern#kontrolle",
-      "2026-11-26|mitarbeiter|funktion|menue-r2#v3",
+      "2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3",
       "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaArtikelSpeichern#kontrolle",
       "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelSpeichern#kontrolle",
-      "2026-11-26|mitarbeiter|funktion|menue-r3#v3",
       "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle",
       "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaBestellungLiefern#kontrolle",
+      "2026-11-26|mitarbeiter|funktion|menue-r2#v3",
       "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLiefern#kontrolle",
       "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungSpeichern#kontrolle",
+      "2026-11-26|mitarbeiter|funktion|menue-r3#v3",
       "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaBestellungSpeichern#kontrolle",
       "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungSpeichern#kontrolle",
       "2026-11-26|verwaltung|passage|verwaltungRepository.standardTypenSicherstellen#kontrolle",
@@ -20484,28 +20480,28 @@
       "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
       "2026-11-26|gf|veraltet|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
       "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle",
-      "2026-11-26|mitarbeiter|funktion|hoch474-ueberwachung#v3",
       "2026-11-26|mitarbeiter|veraltet|zeitbefundRepository.melden#kontrolle",
       "2026-11-26|einsatzleiter|ohne-grund|zeitbefundRepository.qualifizieren#kontrolle",
+      "2026-11-26|mitarbeiter|funktion|hoch474-ueberwachung#v3",
       "2026-11-26|mitarbeiter|funktion|hoch474-monat#v3",
-      "2026-11-26|mitarbeiter|funktion|hoch474-finanzen#v3",
       "2026-11-26|verwaltung|ohne-v1|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle",
       "2026-11-26|verwaltung|ohne-v1|verwaltungRepository.standardTypenSicherstellen#kontrolle",
+      "2026-11-26|mitarbeiter|funktion|hoch474-finanzen#v3",
       "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
       "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle",
       "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle",
       "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle",
       "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
       "2026-11-26|lohn|recht-entzogen|bueroRepository.bearbeiten#kontrolle",
-      "2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3",
       "2026-11-26|lohn|recht-entzogen|bueroRepository.eintragen#kontrolle",
       "2026-11-26|lohn|recht-entzogen|bueroRepository.konditionEntfernen#kontrolle",
-      "2026-11-26|mitarbeiter|funktion|hoch474-kosten#v3",
       "2026-11-26|lohn|recht-entzogen|bueroRepository.konditionSetzen#kontrolle",
-      "2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3",
+      "2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3",
       "2026-11-26|lohn|recht-entzogen|bueroRepository.monatOeffnen#kontrolle",
       "2026-11-26|lohn|recht-entzogen|bueroRepository.monatPruefen#kontrolle",
+      "2026-11-26|mitarbeiter|funktion|hoch474-kosten#v3",
       "2026-11-26|lohn|recht-entzogen|bueroRepository.monatSchliessen#kontrolle",
+      "2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3",
       "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
       "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.korrigieren#kontrolle",
       "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.vorschlagen#kontrolle",
@@ -20877,6 +20873,10 @@
       "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungBestaetigen#kontrolle",
       "2026-11-28|gf|veraltet|lnPostfachRepository.erwartungBestaetigen#kontrolle",
       "2026-11-28|mitarbeiter|ohne-grund|materialRepository.uebergabeBestaetigen#kontrolle",
+      "2026-11-28|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle",
+      "2026-11-28|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
+      "2026-11-28|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle",
+      "2026-11-28|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
       "2026-11-28|gf|ohne-g0|notationRepository.schuldEntscheiden#kontrolle",
       "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
       "2026-11-28|gf|veraltet|aktenRepository.konsolidieren#kontrolle",
@@ -20912,28 +20912,28 @@
       "2026-11-28|projektmanager|recht-entzogen|projekteRepository.loeschen#kontrolle",
       "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragErfassen#kontrolle",
       "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle",
+      "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
       "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zeileEntfernt#kontrolle",
+      "2026-11-28|mitarbeiter|funktion|mitarbeiter-neue-version#v3",
       "2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.zeileEntfernt#kontrolle",
       "2026-11-28|gf|veraltet|bestaetigungRepository.zeileEntfernt#kontrolle",
-      "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
       "2026-11-28|teamleiter|falscher-akteur|bestaetigungRepository.zuruecknehmen#kontrolle",
-      "2026-11-28|mitarbeiter|funktion|mitarbeiter-neue-version#v3",
-      "2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle",
       "2026-11-28|mitarbeiter|funktion|sm-r2#v3",
+      "2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle",
       "2026-11-28|mitarbeiter|funktion|sm-r3#v3",
       "2026-11-28|mitarbeiter|funktion|sm-r4#v3",
       "2026-11-28|fahrgemeinschaft|ohne-grund|fgProblemRepository.wiederOeffnen#kontrolle",
+      "2026-11-28|mitarbeiter|funktion|hoch474-notation#v3",
+      "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3",
       "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle",
       "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
-      "2026-11-28|mitarbeiter|funktion|hoch474-notation#v3",
       "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisLoeschen#kontrolle",
       "2026-11-28|gf|veraltet|fuhrparkRepository.ereignisLoeschen#kontrolle",
-      "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3",
       "2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3",
+      "2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3",
       "2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle",
       "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle",
       "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
-      "2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3",
       "2026-11-28|gf|ohne-grund|koordinationRepository.berichtWiederherstellen#kontrolle",
       "2026-11-28|mitarbeiter|funktion|hoch474-konto#v3",
       "2026-11-28|mitarbeiter|funktion|hoch474-showroom#v3",
@@ -21440,24 +21440,24 @@
       "2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
       "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
       "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnen#kontrolle",
-      "2026-11-30|mitarbeiter|funktion|U-ZE-08#v3",
       "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+      "2026-11-30|mitarbeiter|funktion|U-ZE-08#v3",
       "2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.loeschen#kontrolle",
       "2026-11-30|qm|falscher-akteur|fuhrparkRepository.loeschen#kontrolle",
       "2026-11-30|gf|veraltet|fuhrparkRepository.loeschen#kontrolle",
       "2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
-      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r1#v3",
-      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r2#v3",
       "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3",
+      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r1#v3",
       "2026-11-30|lohn|ohne-grund|kraftstoffRepository.lohnabzugStornieren#kontrolle",
       "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugStornieren#kontrolle",
+      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r2#v3",
       "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle",
       "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
-      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r7#v3",
+      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3",
       "2026-11-30|lnb|ohne-grund|lnManagementRepository.dateiLoeschen#kontrolle",
       "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiLoeschen#kontrolle",
       "2026-11-30|gf|veraltet|lnManagementRepository.dateiLoeschen#kontrolle",
+      "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r7#v3",
       "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",
       "2026-11-30|gf|veraltet|materialRepository.ausgabeStornieren#kontrolle",
       "2026-11-30|material|ohne-grund|materialRepository.inventarLoeschen#kontrolle",
@@ -21468,17 +21468,17 @@
       "2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3",
       "2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-woche#v3",
       "2026-11-30|mitarbeiter|funktion|hoch474-lage#v3",
-      "2026-11-30|mitarbeiter|funktion|hoch474-assistent#v3",
       "2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
+      "2026-11-30|mitarbeiter|funktion|hoch474-assistent#v3",
       "2026-11-30|mitarbeiter|funktion|hoch474-fzpostfach#v3",
       "2026-11-30|mitarbeiter|funktion|hoch474-fzfuehrerschein#v3",
       "2026-11-30|mitarbeiter|funktion|hoch474-fzadac#v3",
       "2026-11-30|mitarbeiter|funktion|hoch474-fzwartung#v3",
       "2026-11-30|mitarbeiter|funktion|hoch474-fzereignis#v3",
-      "2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3",
-      "2026-11-30|mitarbeiter|funktion|hoch474-fzversicherung#v3",
       "2026-11-30|teamleiter|ohne-grund|verlaufRepository.richtigstellen#kontrolle",
+      "2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3",
       "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
+      "2026-11-30|mitarbeiter|funktion|hoch474-fzversicherung#v3",
       "2026-11-30|gf|ohne-grund|verwaltungRepository.urlaubStornieren#kontrolle",
       "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle",
       "2026-11-30|lohn|falscher-akteur|verwaltungRepository.urlaubStornieren#kontrolle",
@@ -21528,20 +21528,20 @@
       "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
       "2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle",
       "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
-      "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
       "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle",
       "2026-12-02|mitarbeiter|falscher-akteur|nichtkonformitaetenRepository.erfassen#kontrolle",
       "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle",
       "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
       "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+      "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
       "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle",
       "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.starten#kontrolle",
       "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.vorbereiten#kontrolle",
       "2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
       "2026-12-02|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
       "2026-12-02|gf|veraltet|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
-      "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
       "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+      "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
       "2026-12-02|einsatzleiter|rueckweg|nichtkonformitaetenRepository.erfassen#kontrolle"
     ],
     "2026-12-03": [
@@ -21609,7 +21609,6 @@
       "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
       "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
       "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
-      "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
       "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
       "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
       "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
@@ -21836,6 +21835,8 @@
       "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.kwOeffnen#kontrolle",
       "2026-12-04|lnb|recht-entzogen|rechnungRepository.aufheben#kontrolle",
       "2026-12-04|lnb|recht-entzogen|rechnungRepository.zeitraumZuordnen#kontrolle",
+      "2026-12-04|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle",
+      "2026-12-04|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
       "2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle",
       "2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erfassen#kontrolle",
       "2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
@@ -21908,7 +21909,6 @@
       "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.versionAnlegen#kontrolle",
       "2026-12-04|lnb|ohne-m2|dokumentAblage.zuordnen#kontrolle",
       "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.vorbereiten#kontrolle",
-      "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.bewerten#kontrolle",
       "2026-12-04|einsatzleiter|ohne-m2|nichtkonformitaetenRepository.erfassen#kontrolle",
       "2026-12-04|mitarbeiter|ohne-m2|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
       "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
@@ -21967,6 +21967,7 @@
       "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.loeschen#kontrolle",
       "2026-12-04|gf|ohne-m2|koordinationRepository.berichtLoeschen#kontrolle",
       "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.anManagerZurueck#kontrolle",
+      "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.bewerten#kontrolle",
       "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
       "2026-12-04|lnb|ohne-m2|lnManagementRepository.dateiLoeschen#kontrolle",
       "2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegAufheben#kontrolle",
@@ -22042,6 +22043,11 @@
       "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle",
       "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
       "2026-12-05|einsatzleiter|durchfuehrung|M13#v3",
+      "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle",
+      "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+      "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
+      "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+      "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
       "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
       "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
       "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -22080,13 +22086,13 @@
       "2026-12-06|teamleiter|falscher-akteur|dokumentationRepository.regelnSpeichern#kontrolle",
       "2026-12-06|gf|veraltet|dokumentationRepository.regelnSpeichern#kontrolle",
       "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle",
-      "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle",
-      "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
       "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
       "2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeErteilen#kontrolle",
+      "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle",
+      "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
       "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle",
       "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.erstellen#kontrolle",
       "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.postfachArchiv#kontrolle",
@@ -22096,10 +22102,6 @@
       "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.bewerten#kontrolle",
       "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
       "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-      "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-      "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-      "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
       "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
       "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle",
@@ -22109,9 +22111,9 @@
       "2026-12-06|teamleiter|ohne-m2|dokumentationRepository.postfachArchiv#kontrolle",
       "2026-12-06|gf|ohne-m2|dokumentationRepository.regelnSpeichern#kontrolle",
       "2026-12-06|kraftstoff|ohne-m2|dokumentationRepository.senden#kontrolle",
-      "2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle",
       "2026-12-06|qm|ohne-m2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeErteilen#kontrolle",
+      "2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle",
       "2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
       "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
       "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -22120,8 +22122,8 @@
       "2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.erstellen#kontrolle",
       "2026-12-06|gf|ohne-r2|dokumentationRepository.regelnSpeichern#kontrolle",
       "2026-12-06|kraftstoff|ohne-r2|dokumentationRepository.senden#kontrolle",
-      "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
-      "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
+      "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
+      "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle"
     ],
     "2026-12-07": [
       "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
@@ -22232,9 +22234,9 @@
       "2026-12-08|teamleiter|erfahrung-375|teamleiter#v3",
       "2026-12-08|material|erfahrung-375|material#v3",
       "2026-12-08|qm|erfahrung-375|qm#v3",
-      "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
       "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
       "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle",
+      "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
       "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle",
       "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
       "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
@@ -22281,22 +22283,22 @@
       "2026-12-09|master|datencenter-nachweis-paket|dcnp-r2#v3",
       "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
       "2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle",
+      "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
       "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
       "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
       "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
-      "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
       "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle",
       "2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle",
       "2026-12-09|qm|ohne-m2|auditMappeRepository.anlegen#kontrolle",
+      "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
       "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
       "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
-      "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
       "2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle",
       "2026-12-09|qm|ohne-m2|auditMappeRepository.wiederherstellen#kontrolle",
       "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
+      "2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle",
       "2026-12-09|qm|ohne-r2|auditMappeRepository.befundSetzen#kontrolle",
-      "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle",
-      "2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle"
+      "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle"
     ],
     "2026-12-10": [
       "2026-12-10|gf|digest-lesen|woche3#woche3",
@@ -22507,17 +22509,17 @@
     ]
   },
   "parJour": {
-    "2026-11-26": 362,
+    "2026-11-26": 358,
     "2026-11-27": 140,
-    "2026-11-28": 205,
+    "2026-11-28": 209,
     "2026-11-29": 245,
     "2026-11-30": 258,
     "2026-12-01": 22,
     "2026-12-02": 19,
-    "2026-12-03": 220,
-    "2026-12-04": 231,
-    "2026-12-05": 54,
-    "2026-12-06": 66,
+    "2026-12-03": 219,
+    "2026-12-04": 233,
+    "2026-12-05": 59,
+    "2026-12-06": 62,
     "2026-12-07": 86,
     "2026-12-08": 51,
     "2026-12-09": 32,
@@ -22531,7 +22533,7 @@
     "2027-01-04": 1,
     "2027-01-06": 1
   },
-  "total": 2180,
-  "estimationMinutes": 2180,
+  "total": 2182,
+  "estimationMinutes": 2182,
   "joueur": "node scripts/v10/lauf4/ecran/spielen.mjs --tag <jour> --liste docs/AUTOPILOT/VT2609/LAUF-4/ECRAN-COUVERTURE-MINIMALE.json [options habituelles], un jour après l'autre, dans l'ordre des clés de jours ; un jour absent de la liste est refusé (sortie 2)"
 }

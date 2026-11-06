@@ -797,7 +797,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) : délègue à dateienRepository.statusSetzen qui refuse en silence, l'écran répond alors « Speichern fehlgeschlagen, Keine Berechtigung » (src/modules/datencenter/components/DatencenterView.jsx:330-333). Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81)"
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
    },
    "deckt": [
     "ansicht:datencenter",

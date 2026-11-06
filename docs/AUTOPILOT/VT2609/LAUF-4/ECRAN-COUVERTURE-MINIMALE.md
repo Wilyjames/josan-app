@@ -1,14 +1,14 @@
 # LAUF 4 · Écran · couverture minimale
 
-Calculé le 2026-11-05T16:49:47.446Z par `scripts/v10/lauf4/ecran/couverture-minimale.mjs`.
+Calculé le 2026-11-05T18:23:20.153Z par `scripts/v10/lauf4/ecran/couverture-minimale.mjs`.
 
-**2180 gestes** (≈ 2180 min à 1 min le geste) couvrent au moins une fois **3154 cellules** du registre sur 7876 et **490 fonctions** de la Seiten-Abdeckung sur 767 : tout ce qu'un geste jouable à l'écran peut toucher.
+**2182 gestes** (≈ 2182 min à 1 min le geste) couvrent au moins une fois **3154 cellules** du registre sur 7876 et **490 fonctions** de la Seiten-Abdeckung sur 767 : tout ce qu'un geste jouable à l'écran peut toucher.
 
 ## Méthode
 
 Couverture par les fonctions du registre (register-spalten.mjs : kontrollZiele, funktionsAnker) ; jouable = pruefen.mjs (pruefeTag, catalogue des recettes) sans faute, ni ecran.spielbar=false, ni erwartet still, et toute la fermeture nach du même jour jouable ; glouton par unité (geste + dépendances non choisies) sous deux règles — « maximum » (le plus d'éléments non couverts d'abord) et « rapport » (éléments neufs par geste ajouté) — chacune suivie d'un élagage à rebours, la liste la plus courte gardée ; ordre du jour = ordneTag (tagesplan.mjs).
 
-Drehbuch : 7512 gestes, 5288 jouables à l'écran selon pruefen, 4956 utiles (dépendances du jour jouables).
+Drehbuch : 7535 gestes, 5297 jouables à l'écran selon pruefen, 4967 utiles (dépendances du jour jouables).
 
 ## Les comptes
 
@@ -21,11 +21,11 @@ Drehbuch : 7512 gestes, 5288 jouables à l'écran selon pruefen, 4956 utiles (d�
 
 | cause | nombre |
 |---|---:|
-| aucun geste jouable à l'écran (pruefen : aucune recette d'écran) | 1887 |
+| aucun geste jouable à l'écran (pruefen : aucune recette d'écran) | 1891 |
 | aucun geste du Drehbuch ne touche cette porte de lecture | 1694 |
 | aucun geste jouable à l'écran (écarté par le Drehbuch, ecran.spielbar=false) | 478 |
-| aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action) | 312 |
-| des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable | 270 |
+| aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action) | 311 |
+| des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable | 267 |
 | aucun geste jouable à l'écran (pruefen : essai par la base, eingabe.basis fautif ou absent) | 54 |
 | aucun geste jouable à l'écran (pruefen : la recette exige des valeurs absentes) | 11 |
 | aucun geste jouable à l'écran (pruefen : autre faute) | 11 |
@@ -47,17 +47,17 @@ La liste nominative est dans le JSON (`nonCouvrables.liste`).
 
 | jour | gestes |
 |---|---:|
-| 2026-11-26 | 362 |
+| 2026-11-26 | 358 |
 | 2026-11-27 | 140 |
-| 2026-11-28 | 205 |
+| 2026-11-28 | 209 |
 | 2026-11-29 | 245 |
 | 2026-11-30 | 258 |
 | 2026-12-01 | 22 |
 | 2026-12-02 | 19 |
-| 2026-12-03 | 220 |
-| 2026-12-04 | 231 |
-| 2026-12-05 | 54 |
-| 2026-12-06 | 66 |
+| 2026-12-03 | 219 |
+| 2026-12-04 | 233 |
+| 2026-12-05 | 59 |
+| 2026-12-06 | 62 |
 | 2026-12-07 | 86 |
 | 2026-12-08 | 51 |
 | 2026-12-09 | 32 |
@@ -70,7 +70,7 @@ La liste nominative est dans le JSON (`nonCouvrables.liste`).
 | 2026-12-16 | 10 |
 | 2027-01-04 | 1 |
 | 2027-01-06 | 1 |
-| **total** | **2180** |
+| **total** | **2182** |
 
 ## Monde de la veille
 
@@ -89,7 +89,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 ## Les ids, jour par jour
 
-<details><summary>2026-11-26 — 362 gestes</summary>
+<details><summary>2026-11-26 — 358 gestes</summary>
 
 - `2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung`
 - `2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung`
@@ -242,10 +242,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle`
 - `2026-11-26|statistiker|falscher-akteur|materialRepository.nichtErhaltenMelden#kontrolle`
 - `2026-11-26|mitarbeiter|veraltet|materialRepository.nichtErhaltenMelden#kontrolle`
-- `2026-11-26|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle`
-- `2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle`
-- `2026-11-26|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle`
-- `2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle`
 - `2026-11-26|material|ohne-grund|materialRepository.verlustBuchen#kontrolle`
 - `2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle`
 - `2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.erinnern#kontrolle`
@@ -274,19 +270,19 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypSpeichern#kontrolle`
 - `2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypSpeichern#kontrolle`
 - `2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.funktionenSetzen#kontrolle`
 - `2026-11-26|qm|falscher-akteur|verwaltungRepository.funktionenSetzen#kontrolle`
 - `2026-11-26|gf|veraltet|verwaltungRepository.funktionenSetzen#kontrolle`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelSpeichern#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|menue-r2#v3`
+- `2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3`
 - `2026-11-26|qm|falscher-akteur|verwaltungRepository.psaArtikelSpeichern#kontrolle`
 - `2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelSpeichern#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|menue-r3#v3`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle`
 - `2026-11-26|qm|falscher-akteur|verwaltungRepository.psaBestellungLiefern#kontrolle`
+- `2026-11-26|mitarbeiter|funktion|menue-r2#v3`
 - `2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLiefern#kontrolle`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungSpeichern#kontrolle`
+- `2026-11-26|mitarbeiter|funktion|menue-r3#v3`
 - `2026-11-26|qm|falscher-akteur|verwaltungRepository.psaBestellungSpeichern#kontrolle`
 - `2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungSpeichern#kontrolle`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.standardTypenSicherstellen#kontrolle`
@@ -295,28 +291,28 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallBuchen#kontrolle`
 - `2026-11-26|gf|veraltet|verwaltungRepository.uebertragVerfallBuchen#kontrolle`
 - `2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-ueberwachung#v3`
 - `2026-11-26|mitarbeiter|veraltet|zeitbefundRepository.melden#kontrolle`
 - `2026-11-26|einsatzleiter|ohne-grund|zeitbefundRepository.qualifizieren#kontrolle`
+- `2026-11-26|mitarbeiter|funktion|hoch474-ueberwachung#v3`
 - `2026-11-26|mitarbeiter|funktion|hoch474-monat#v3`
-- `2026-11-26|mitarbeiter|funktion|hoch474-finanzen#v3`
 - `2026-11-26|verwaltung|ohne-v1|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle`
 - `2026-11-26|verwaltung|ohne-v1|verwaltungRepository.standardTypenSicherstellen#kontrolle`
+- `2026-11-26|mitarbeiter|funktion|hoch474-finanzen#v3`
 - `2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle`
 - `2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle`
 - `2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle`
 - `2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle`
 - `2026-11-26|master|rechte-entzug|buero|lohn#kontrolle`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.bearbeiten#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.eintragen#kontrolle`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.konditionEntfernen#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-kosten#v3`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.konditionSetzen#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3`
+- `2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.monatOeffnen#kontrolle`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.monatPruefen#kontrolle`
+- `2026-11-26|mitarbeiter|funktion|hoch474-kosten#v3`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.monatSchliessen#kontrolle`
+- `2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3`
 - `2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle`
 - `2026-11-26|statistiker|recht-entzogen|entscheidungRepository.korrigieren#kontrolle`
 - `2026-11-26|statistiker|recht-entzogen|entscheidungRepository.vorschlagen#kontrolle`
@@ -601,7 +597,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-11-28 — 205 gestes</summary>
+<details><summary>2026-11-28 — 209 gestes</summary>
 
 - `2026-11-28|einsatzleiter|nicht-durchgefuehrt-ohne-grund|B05-M01#stoerung`
 - `2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung`
@@ -694,6 +690,10 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungBestaetigen#kontrolle`
 - `2026-11-28|gf|veraltet|lnPostfachRepository.erwartungBestaetigen#kontrolle`
 - `2026-11-28|mitarbeiter|ohne-grund|materialRepository.uebergabeBestaetigen#kontrolle`
+- `2026-11-28|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle`
+- `2026-11-28|material|passage|materialRepository.verbrauchsartSetzen#kontrolle`
+- `2026-11-28|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle`
+- `2026-11-28|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle`
 - `2026-11-28|gf|ohne-g0|notationRepository.schuldEntscheiden#kontrolle`
 - `2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle`
 - `2026-11-28|gf|veraltet|aktenRepository.konsolidieren#kontrolle`
@@ -729,28 +729,28 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|projektmanager|recht-entzogen|projekteRepository.loeschen#kontrolle`
 - `2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragErfassen#kontrolle`
 - `2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle`
+- `2026-11-28|mitarbeiter|funktion|kfm-r1#v3`
 - `2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zeileEntfernt#kontrolle`
+- `2026-11-28|mitarbeiter|funktion|mitarbeiter-neue-version#v3`
 - `2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.zeileEntfernt#kontrolle`
 - `2026-11-28|gf|veraltet|bestaetigungRepository.zeileEntfernt#kontrolle`
-- `2026-11-28|mitarbeiter|funktion|kfm-r1#v3`
 - `2026-11-28|teamleiter|falscher-akteur|bestaetigungRepository.zuruecknehmen#kontrolle`
-- `2026-11-28|mitarbeiter|funktion|mitarbeiter-neue-version#v3`
-- `2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle`
 - `2026-11-28|mitarbeiter|funktion|sm-r2#v3`
+- `2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle`
 - `2026-11-28|mitarbeiter|funktion|sm-r3#v3`
 - `2026-11-28|mitarbeiter|funktion|sm-r4#v3`
 - `2026-11-28|fahrgemeinschaft|ohne-grund|fgProblemRepository.wiederOeffnen#kontrolle`
+- `2026-11-28|mitarbeiter|funktion|hoch474-notation#v3`
+- `2026-11-28|mitarbeiter|funktion|hoch474-wa#v3`
 - `2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle`
 - `2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle`
-- `2026-11-28|mitarbeiter|funktion|hoch474-notation#v3`
 - `2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisLoeschen#kontrolle`
 - `2026-11-28|gf|veraltet|fuhrparkRepository.ereignisLoeschen#kontrolle`
-- `2026-11-28|mitarbeiter|funktion|hoch474-wa#v3`
 - `2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3`
+- `2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3`
 - `2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle`
 - `2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle`
 - `2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle`
-- `2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3`
 - `2026-11-28|gf|ohne-grund|koordinationRepository.berichtWiederherstellen#kontrolle`
 - `2026-11-28|mitarbeiter|funktion|hoch474-konto#v3`
 - `2026-11-28|mitarbeiter|funktion|hoch474-showroom#v3`
@@ -1263,24 +1263,24 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle`
 - `2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle`
 - `2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnen#kontrolle`
-- `2026-11-30|mitarbeiter|funktion|U-ZE-08#v3`
 - `2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle`
+- `2026-11-30|mitarbeiter|funktion|U-ZE-08#v3`
 - `2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.loeschen#kontrolle`
 - `2026-11-30|qm|falscher-akteur|fuhrparkRepository.loeschen#kontrolle`
 - `2026-11-30|gf|veraltet|fuhrparkRepository.loeschen#kontrolle`
 - `2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle`
-- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r1#v3`
-- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r2#v3`
 - `2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugAblehnen#kontrolle`
-- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3`
+- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r1#v3`
 - `2026-11-30|lohn|ohne-grund|kraftstoffRepository.lohnabzugStornieren#kontrolle`
 - `2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugStornieren#kontrolle`
+- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r2#v3`
 - `2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle`
 - `2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle`
-- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r7#v3`
+- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3`
 - `2026-11-30|lnb|ohne-grund|lnManagementRepository.dateiLoeschen#kontrolle`
 - `2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiLoeschen#kontrolle`
 - `2026-11-30|gf|veraltet|lnManagementRepository.dateiLoeschen#kontrolle`
+- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r7#v3`
 - `2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle`
 - `2026-11-30|gf|veraltet|materialRepository.ausgabeStornieren#kontrolle`
 - `2026-11-30|material|ohne-grund|materialRepository.inventarLoeschen#kontrolle`
@@ -1291,17 +1291,17 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-woche#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-lage#v3`
-- `2026-11-30|mitarbeiter|funktion|hoch474-assistent#v3`
 - `2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle`
+- `2026-11-30|mitarbeiter|funktion|hoch474-assistent#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzpostfach#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzfuehrerschein#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzadac#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzwartung#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzereignis#v3`
-- `2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3`
-- `2026-11-30|mitarbeiter|funktion|hoch474-fzversicherung#v3`
 - `2026-11-30|teamleiter|ohne-grund|verlaufRepository.richtigstellen#kontrolle`
+- `2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3`
 - `2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle`
+- `2026-11-30|mitarbeiter|funktion|hoch474-fzversicherung#v3`
 - `2026-11-30|gf|ohne-grund|verwaltungRepository.urlaubStornieren#kontrolle`
 - `2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle`
 - `2026-11-30|lohn|falscher-akteur|verwaltungRepository.urlaubStornieren#kontrolle`
@@ -1357,25 +1357,25 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle`
 - `2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle`
 - `2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle`
-- `2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle`
 - `2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle`
 - `2026-12-02|mitarbeiter|falscher-akteur|nichtkonformitaetenRepository.erfassen#kontrolle`
 - `2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle`
 - `2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle`
 - `2026-12-02|gf|veraltet|nichtkonformitaetenRepository.sofortmassnahme#kontrolle`
+- `2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle`
 - `2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle`
 - `2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.starten#kontrolle`
 - `2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.vorbereiten#kontrolle`
 - `2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle`
 - `2026-12-02|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle`
 - `2026-12-02|gf|veraltet|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle`
-- `2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle`
 - `2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle`
+- `2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle`
 - `2026-12-02|einsatzleiter|rueckweg|nichtkonformitaetenRepository.erfassen#kontrolle`
 
 </details>
 
-<details><summary>2026-12-03 — 220 gestes</summary>
+<details><summary>2026-12-03 — 219 gestes</summary>
 
 - `2026-12-03|einsatzleiter|schicht-planen|M01#v3`
 - `2026-12-03|material|ausgabe-qr|M02-absperrmaterial#v3`
@@ -1441,7 +1441,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungAnfordern#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tankbelegWiederherstellen#kontrolle`
-- `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.wegToleranzSpeichern#kontrolle`
 - `2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle`
@@ -1600,7 +1599,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-04 — 231 gestes</summary>
+<details><summary>2026-12-04 — 233 gestes</summary>
 
 - `2026-12-04|mitarbeiter|tankbeleg-hochladen|nr19#v3`
 - `2026-12-04|lohn|klaerung-geklaert|2026-11#v3`
@@ -1671,6 +1670,8 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-04|lnb|recht-entzogen|lnPostfachRepository.kwOeffnen#kontrolle`
 - `2026-12-04|lnb|recht-entzogen|rechnungRepository.aufheben#kontrolle`
 - `2026-12-04|lnb|recht-entzogen|rechnungRepository.zeitraumZuordnen#kontrolle`
+- `2026-12-04|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle`
+- `2026-12-04|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle`
 - `2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle`
 - `2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erfassen#kontrolle`
 - `2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle`
@@ -1743,7 +1744,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.versionAnlegen#kontrolle`
 - `2026-12-04|lnb|ohne-m2|dokumentAblage.zuordnen#kontrolle`
 - `2026-12-04|einsatzleiter|ohne-m2|kettenRepository.vorbereiten#kontrolle`
-- `2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.bewerten#kontrolle`
 - `2026-12-04|einsatzleiter|ohne-m2|nichtkonformitaetenRepository.erfassen#kontrolle`
 - `2026-12-04|mitarbeiter|ohne-m2|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle`
 - `2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle`
@@ -1802,6 +1802,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.loeschen#kontrolle`
 - `2026-12-04|gf|ohne-m2|koordinationRepository.berichtLoeschen#kontrolle`
 - `2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.anManagerZurueck#kontrolle`
+- `2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.bewerten#kontrolle`
 - `2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle`
 - `2026-12-04|lnb|ohne-m2|lnManagementRepository.dateiLoeschen#kontrolle`
 - `2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegAufheben#kontrolle`
@@ -1836,7 +1837,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-05 — 54 gestes</summary>
+<details><summary>2026-12-05 — 59 gestes</summary>
 
 - `2026-12-05|einsatzleiter|schicht-planen|M13#v3`
 - `2026-12-05|mitarbeiter|schicht-bestaetigen|M13#v3`
@@ -1880,6 +1881,11 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle`
 - `2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle`
 - `2026-12-05|einsatzleiter|durchfuehrung|M13#v3`
+- `2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle`
+- `2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle`
+- `2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle`
+- `2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle`
+- `2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle`
 - `2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle`
 - `2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle`
 - `2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle`
@@ -1895,7 +1901,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-06 — 66 gestes</summary>
+<details><summary>2026-12-06 — 62 gestes</summary>
 
 - `2026-12-06|einsatzleiter|korrektur-ist-november|M01#v3`
 - `2026-12-06|unterkunft|korrektur-zahlung-november|U02#v3`
@@ -1921,13 +1927,13 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-06|teamleiter|falscher-akteur|dokumentationRepository.regelnSpeichern#kontrolle`
 - `2026-12-06|gf|veraltet|dokumentationRepository.regelnSpeichern#kontrolle`
 - `2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle`
-- `2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle`
-- `2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle`
 - `2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle`
 - `2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle`
 - `2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle`
 - `2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle`
 - `2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeErteilen#kontrolle`
+- `2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle`
+- `2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle`
 - `2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle`
 - `2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.erstellen#kontrolle`
 - `2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.postfachArchiv#kontrolle`
@@ -1937,10 +1943,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.bewerten#kontrolle`
 - `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle`
 - `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle`
-- `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle`
-- `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle`
-- `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle`
-- `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle`
 - `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle`
 - `2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle`
 - `2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle`
@@ -1950,9 +1952,9 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-06|teamleiter|ohne-m2|dokumentationRepository.postfachArchiv#kontrolle`
 - `2026-12-06|gf|ohne-m2|dokumentationRepository.regelnSpeichern#kontrolle`
 - `2026-12-06|kraftstoff|ohne-m2|dokumentationRepository.senden#kontrolle`
-- `2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle`
 - `2026-12-06|qm|ohne-m2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle`
 - `2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeErteilen#kontrolle`
+- `2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle`
 - `2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeZurueckziehen#kontrolle`
 - `2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle`
 - `2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle`
@@ -1961,8 +1963,8 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.erstellen#kontrolle`
 - `2026-12-06|gf|ohne-r2|dokumentationRepository.regelnSpeichern#kontrolle`
 - `2026-12-06|kraftstoff|ohne-r2|dokumentationRepository.senden#kontrolle`
-- `2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle`
 - `2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle`
+- `2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle`
 
 </details>
 
@@ -2079,9 +2081,9 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-08|teamleiter|erfahrung-375|teamleiter#v3`
 - `2026-12-08|material|erfahrung-375|material#v3`
 - `2026-12-08|qm|erfahrung-375|qm#v3`
-- `2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle`
 - `2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle`
 - `2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle`
+- `2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle`
 - `2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle`
@@ -2131,22 +2133,22 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-09|master|datencenter-nachweis-paket|dcnp-r2#v3`
 - `2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle`
 - `2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle`
+- `2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle`
 - `2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle`
 - `2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle`
 - `2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle`
-- `2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle`
 - `2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle`
 - `2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle`
 - `2026-12-09|qm|ohne-m2|auditMappeRepository.anlegen#kontrolle`
+- `2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle`
 - `2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle`
 - `2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle`
-- `2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle`
 - `2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle`
 - `2026-12-09|qm|ohne-m2|auditMappeRepository.wiederherstellen#kontrolle`
 - `2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle`
+- `2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle`
 - `2026-12-09|qm|ohne-r2|auditMappeRepository.befundSetzen#kontrolle`
 - `2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle`
-- `2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle`
 
 </details>
 

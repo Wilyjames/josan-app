@@ -7841,9 +7841,68 @@
    ]
   },
   {
-   "id": "2026-12-07|fuhrpark|ohne-v1|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+   "id": "2026-12-07|verwaltung|ohne-v1|sonstigeAntraegeRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T19:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1799)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/antraege/repository.js:1799",
+   "eingabe": {
+    "mitarbeiterId": "m15",
+    "akteur": "Petra Sommer",
+    "mitarbeiterName": "Burak Şahin",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "erwartung": "V1 : la porte ne juge pas le droit (ohneWache) ; le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt : après le retrait du droit `verwaltung` au profil Verwaltung, la cascade est refusée avant les Anträge",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.mitarbeiterEntfernt|LIVE RIGHT REMOVED",
+    "tor:sonstigeAntraegeRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Anträge (aucun écran propre)"
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de sonstigeAntraegeRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit (ohneWache) ; le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt : après le retrait du droit `verwaltung` au profil Verwaltung, la cascade est refusée avant les Anträge",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
+  },
+  {
+   "id": "2026-12-07|fuhrpark|ohne-v1|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:31",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -7920,7 +7979,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:31",
+   "uhr": "2026-12-07T19:32",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7997,7 +8056,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:32",
+   "uhr": "2026-12-07T19:33",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8082,7 +8141,7 @@
   {
    "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:33",
+   "uhr": "2026-12-07T19:34",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -8152,7 +8211,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:34",
+   "uhr": "2026-12-07T19:35",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8218,9 +8277,64 @@
    ]
   },
   {
+   "id": "2026-12-07|verwaltung|ohne-m3|sonstigeAntraegeRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:36",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1799)",
+   "tor": "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/antraege/repository.js:1799",
+   "eingabe": {
+    "maId": "m15",
+    "akteur": "Petra Sommer",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M3",
+     "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
+     "ergebnis": "ok",
+     "erwartung": "M3 : la porte marque des demandes « entfallen », ni date de prestation ni montant ; elle passe après la clôture"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.mitarbeiterEntfernt|CLOSED MONTH",
+    "tor:sonstigeAntraegeRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Anträge (aucun écran propre)"
+   },
+   "text": "CLOSED MONTH (M3) de sonstigeAntraegeRepository.mitarbeiterEntfernt : M3 : la porte marque des demandes « entfallen », ni date de prestation ni montant ; elle passe après la clôture"
+  },
+  {
    "id": "2026-12-07|verwaltung|ohne-m3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:35",
+   "uhr": "2026-12-07T19:37",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8286,7 +8400,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:36",
+   "uhr": "2026-12-07T19:38",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -8358,7 +8472,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:37",
+   "uhr": "2026-12-07T19:39",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8415,9 +8529,64 @@
    ]
   },
   {
+   "id": "2026-12-07|verwaltung|ohne-m2|notificationsRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:40",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:1917)",
+   "tor": "notificationsRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/notifications/repository.js:1917",
+   "eingabe": {
+    "maId": "m15",
+    "akteur": "Petra Sommer",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notifv2"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "notificationsRepository.mitarbeiterEntfernt",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : la porte retire des cloches, ni date ni montant ; elle passe après la clôture"
+    }
+   ],
+   "deckt": [
+    "kontrolle:notificationsRepository.mitarbeiterEntfernt|CLOSED MONTH",
+    "tor:notificationsRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche cloches (aucun écran propre)"
+   },
+   "text": "CLOSED MONTH (M2) de notificationsRepository.mitarbeiterEntfernt : M2 : la porte retire des cloches, ni date ni montant ; elle passe après la clôture"
+  },
+  {
    "id": "2026-12-07|verwaltung|monat-zu|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:38",
+   "uhr": "2026-12-07T19:41",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8483,9 +8652,66 @@
    ]
   },
   {
+   "id": "2026-12-07|einsatzleiter|ohne-w0|sonstigeAntraegeRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:42",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1799)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/antraege/repository.js:1799",
+   "eingabe": {
+    "mitarbeiterId": "m15",
+    "akteur": "Marek Wolf",
+    "mitarbeiterName": "Burak Şahin",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "ohne",
+     "grund": "W0",
+     "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "erwartung": "W0 : la porte n'est jamais appelée seule ; le départ est décidé par verwaltungRepository.mitarbeiterEntfernt (domaine verwaltung), qui refuse l'Einsatzleitung avant d'atteindre les Anträge",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.mitarbeiterEntfernt|WRONG ACTOR",
+    "tor:sonstigeAntraegeRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Anträge (aucun écran propre)"
+   },
+   "text": "WRONG ACTOR (W0) de sonstigeAntraegeRepository.mitarbeiterEntfernt : W0 : la porte n'est jamais appelée seule ; le départ est décidé par verwaltungRepository.mitarbeiterEntfernt (domaine verwaltung), qui refuse l'Einsatzleitung avant d'atteindre les Anträge",
+   "nach": [
+    "2026-11-26|verwaltung|passage|sonstigeAntraegeRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
    "id": "2026-12-07|verwaltung|ohne-g3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:39",
+   "uhr": "2026-12-07T19:43",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8551,7 +8777,7 @@
   {
    "id": "2026-12-07|gf|veraltet|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:40",
+   "uhr": "2026-12-07T19:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8644,7 +8870,7 @@
   {
    "id": "2026-12-07|fuhrpark|ohne-w0|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:41",
+   "uhr": "2026-12-07T19:45",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -8726,7 +8952,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-grund|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:42",
+   "uhr": "2026-12-07T19:46",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -8801,7 +9027,7 @@
   {
    "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:43",
+   "uhr": "2026-12-07T19:47",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -8888,7 +9114,7 @@
   {
    "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:44",
+   "uhr": "2026-12-07T19:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8985,7 +9211,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-g3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:45",
+   "uhr": "2026-12-07T19:49",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -9044,7 +9270,7 @@
   {
    "id": "2026-12-07|gf|veraltet|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:46",
+   "uhr": "2026-12-07T19:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9125,7 +9351,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:47",
+   "uhr": "2026-12-07T19:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -9198,9 +9424,81 @@
    ]
   },
   {
+   "id": "2026-12-07|mitarbeiter|falscher-akteur|notificationsRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:52",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:1917)",
+   "tor": "notificationsRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/notifications/repository.js:1917",
+   "eingabe": {
+    "maId": "m15",
+    "akteur": "Petra Sommer",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notifv2"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+    "quelle": null
+   },
+   "lesen": [],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "notificationsRepository.mitarbeiterEntfernt",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/notifications/repository.js:2029",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+     "quelle": null,
+     "sieht": false,
+     "bereich": "meldungen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:notificationsRepository.mitarbeiterEntfernt|WRONG ACTOR",
+    "tor:notificationsRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "aucun profil de la matrice n'est sans le droit meldungen (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. meldungen est ouvert aux quinze profils de bureau (la cloche appartient à tout le monde) et le Mitarbeiter échappe à torWache (torwache.js:77) ; la porte ne compare pas le who à la session : aucun profil réel n'est refusé"
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche cloches (aucun écran propre)"
+   },
+   "text": "mitarbeiter (sans le droit) tente notificationsRepository.mitarbeiterEntfernt : refus, l'action est absente de son écran",
+   "nach": [
+    "2026-11-26|verwaltung|passage|notificationsRepository.mitarbeiterEntfernt#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
+  },
+  {
    "id": "2026-12-07|gf|veraltet|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:48",
+   "uhr": "2026-12-07T19:53",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9295,7 +9593,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:49",
+   "uhr": "2026-12-07T19:54",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -9378,7 +9676,7 @@
   {
    "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:50",
+   "uhr": "2026-12-07T19:55",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

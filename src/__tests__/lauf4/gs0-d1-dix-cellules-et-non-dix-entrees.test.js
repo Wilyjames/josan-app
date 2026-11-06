@@ -136,7 +136,22 @@ describe("LAUF 4 · GS-0 · D1 : dix cellules, et non dix entrées", () => {
       "dokumentAblage.rueckgabe#STALE VERSION/CAS": "lot B des agents (05.11.2026)",
       "nichtkonformitaetenRepository.massnahmeHinzufuegen#LIVE RIGHT REMOVED": "lot G des agents (05.11.2026)",
     };
-    for (const c of duRegistre) expect([...duLot, ...Object.keys(NEU_COURSE8)], c).toContain(c);
+    // 06.11.2026 · course 10 (a564b526a, registre 958c0eb90) : starten et
+    // freigeben de la chaîne Abwesenheit se JOUENT pour la première fois — la
+    // reihe de 75d5c7038 (vorbereiten d'abord) n'est entrée au Drehbuch du
+    // 02.12 qu'avec la chaîne 228e1ec2d, fusionnée par 08e0858a9 ; à la course
+    // 9 les deux rendaient NICHT_SPIELBAR (kette_unbekannt). Leur NOTIFICATION
+    // FAIL « aucun avis n'est parti » ne dit pas une app muette : la cloche
+    // kette_freigabe_noetig ne part que pour une étape refusée falsche_rolle
+    // (src/lib/ketten/repository.js:515-518), la preuve porte verweigert: [],
+    // et la fiche le disait en prose (zweifel) sans `bedingung`. La fiche la
+    // porte depuis ce commit ; le juge (banc/pruefer.mjs:1095) rendra NS à la
+    // prochaine course. Nommées, pas comptées dans les onze.
+    const NEU_COURSE10 = {
+      "kettenRepository.starten#NOTIFICATION": "fiche : glocke conditionnelle (bedingung), NS attendu à la course 11",
+      "kettenRepository.freigeben#NOTIFICATION": "fiche : glocke conditionnelle (bedingung), NS attendu à la course 11",
+    };
+    for (const c of duRegistre) expect([...duLot, ...Object.keys(NEU_COURSE8), ...Object.keys(NEU_COURSE10)], c).toContain(c);
     expect(new Set(duLot).size).toBe(11);          // onze cellules distinctes (31.10 : +praesenzSetzen AUDIT)
   });
 
