@@ -10,4 +10,7 @@
 
 - Reprise (verdict 20261106T213435Z, À REPRENDRE) : 135000 part des définitions de droits-fuites B1 120000 (gardes app_state_ma_sitzung gardées, aussi pour ma_von_name dans belegt) + seulement « and not app_state_profil_akte_belegt ». Banc r-a5 vert avec et sans AUDIT_DF_DIR (rouge sur 208d30380 + DF). Arbre droits-fuites ce17d6730 + lot + 140300 d772bf88e : droits-fuites 11 + sondes t5 + glocke + audit-droits + S2 = 214/214 ; t5 identique avec/sans lot.
 
-État 2026-11-06 : RENDU reprise, en relecture chez C.aud-droits (copie C.rel-df).
+- ACCEPTÉ (C.aud-droits 20261106T220819Z, C.rel-df 20261106T220024Z) sur 73993b869.
+- Rebase train 23 : branche neuve coord/admin-a5-t23 depuis dcccbfb32 (cherry-pick des 5 commits, sans conflit). patch-id a1 + a5 identique sur les deux bases. Bancs : audit-droits 21, voisins admin-accounts 150, identité/S2 1101, gardes droits-fuites (arbre fusionné + 140300) 214 — tous EXIT=0.
+
+État 2026-11-06 : RENDU delta t23 chez A.rel-droits (C en pause).
