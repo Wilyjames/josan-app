@@ -11,3 +11,4 @@ Base a1f95e4a4. Décision A : « Zeile löschen » réindexe state:ist / state:a
 
 ## État
 - 2026-11-06 : lib + banc poussés ; DEMANDE de jeton App.jsx envoyée à A.
+- 2026-11-06 : patch App.jsx en attente de jeton rangé dans TABLEAU/r1-reindex-app-jeton.patch (App.jsx non touché sur la branche).
