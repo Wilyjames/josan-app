@@ -11,6 +11,7 @@ import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { verborgenFuer, teilAendern } from "../droits-fuites/_teil-schreiben.js";
 
 const MIGRATION = "20261104080000_audit_g2_ist_garde_und_person.sql";
 const EMRE = "00000000-0000-4000-8000-0000000a0201", EL = "00000000-0000-4000-8000-0000000a0202";
@@ -43,6 +44,9 @@ async function bauen(mitFix) {
     try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
   };
   const ist = async (sub, k, wert) => {
+    // DROITS-FUITES B1 (06.11.2026) : la ligne cachée au Mitarbeiter, le client écrit sur SA part.
+    if (await verborgenFuer(db, (fn) => als(sub, fn), "state:ist"))
+      return teilAendern(db, (fn) => als(sub, fn), "state:ist", (t) => ({ ...(t || {}), [k]: wert }));
     const [z] = await q("select value, version from public.app_state where key = 'state:ist'");
     const neu = { ...JSON.parse(z.value), [k]: wert };
     try {
