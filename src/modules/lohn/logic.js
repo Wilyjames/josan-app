@@ -1888,7 +1888,7 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
 //  reçoit rien : l'attribution reste la décision ouverte du volet 4 (seau
 //  `ohneBaustelle.mindest` de `lohnkostenJeBaustelle`).
 // ============================================================
-export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined } = {}) {
+export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined, sd = null } = {}) {   // AUDIT m7 (ECR-4) : `sd` — le Stichtag `sd.mindestAusAb` de la paie, lu ici aussi (repli : G.sd)
   const jeMannMonat = {};
   for (const e of (G && G.all) || []) {
     if (!e || !e.date || !G.rateBy || !(e.id in G.rateBy)) continue;
@@ -1898,7 +1898,7 @@ export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined 
   }
   const jeName = {}; let summe = 0;
   for (const A of Object.values(jeMannMonat)) {
-    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle, sd: sd || (G && G.sd) || null });
     const tage = imZeitraum ? mi.tage.filter((t) => imZeitraum(new Date(t.tag + "T00:00:00"))) : mi.tage;
     if (!tage.length) continue;
     const eur = geldLinie(tage.reduce((s, t) => s + t.eur, 0));
