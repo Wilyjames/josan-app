@@ -15,7 +15,7 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
 import { tagNachweisbar } from "../../lib/tagMarken.js";
-import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 · tour 3 : le verrou de la case RE
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -202,8 +202,8 @@ const lnRolleFehler = (rolle, schreibRechte) => (!rolle
 const lnMonatVerriegelt = async (monat) => {
   const m = String(monat || "").trim();
   if (!m) return null;
-  const zu = await abschlussRepository.istGeschlossen(m);
-  return zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
+  let zu; try { zu = await abschlussRepository.istGeschlossen(m); } catch { zu = "unlesbar"; } if (!zu && !monatSicherGelesen()) zu = "unlesbar";   // H3 · tour 3 : un registre illisible n'est pas un mois ouvert (décision b) ; le doute sur la CLÉ, lui, ne refuse toujours pas
+  return zu === "unlesbar" ? `${MONAT_UNLESBAR} (${m}). Bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.` : zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
 };
 
 // ------------------------------------------------------------

@@ -20,7 +20,7 @@ import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "./managementRepository.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";
 // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
 import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
 
@@ -109,14 +109,14 @@ async function geschlosseneMonate(...tage) {
   const monate = [...new Set(tage.map((t) => String(t || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))];
   const zu = [];
   for (const m of monate.sort()) {
-    try { if (await abschlussRepository.istGeschlossen(m)) zu.push(m); }
-    catch { /* keine Antwort ist kein Abschluss */ }
+    try { if (await abschlussRepository.istGeschlossen(m)) zu.push(m); else if (!monatSicherGelesen()) h3Zweifel(zu, m); }   // H3 · tour 4 : le doute se NOTE (fin du fichier)
+    catch { h3Zweifel(zu, m); /* keine Antwort ist kein Abschluss — aber sie wird notiert */ }
   }
   return zu;
 }
 
 /** Der Vermerk für den Verlauf — leer, wenn kein Monat geschlossen ist. */
-const vermerk = (monate, art) => (monate.length ? { nachAbschluss: monate, vermerk: NACH_ABSCHLUSS[art] } : {});
+const vermerk = (monate, art) => ({ ...(monate.length ? { nachAbschluss: monate, vermerk: NACH_ABSCHLUSS[art] } : {}), ...h3ZweifelVermerk(monate) });
 
 // ------------------------------------------------------------
 //  16.10.2026 · BUGS-947 S161-1 / S161-2 — LE MOIS D'UNE CLE DE ZUORDNUNG.
@@ -384,3 +384,21 @@ export const rechnungRepository = seriellesRepository(RECHNUNG_ZUORDNUNG_KEY, _r
     ohneWache: ["list"],
   }),
 });
+
+// ============================================================
+//  H3 · tour 4 de la relecture (06.11.2026) — LE DOUTE SE NOTE.
+//  Décision du propriétaire (28.10, « erlauben, aber verfolgen ») : un geste
+//  sur un mois clos passe, et le Verlauf le note. Une lecture du registre
+//  tombée ne refuse toujours rien — mais elle ne se tait plus : le Verlauf
+//  porte `monatUnlesbar` (les mois dont la clôture n'a pas pu être lue), sans
+//  jamais écrire « nach Abschluss », qu'on ne sait pas.
+// ============================================================
+// Le doute vit À CÔTÉ de la liste des mois clos, jamais dedans : cette liste
+// part telle quelle dans la Zuordnung (`nach_abschluss`).
+const H3_ZWEIFEL = new WeakMap();
+function h3Zweifel(zu, m) { const l = H3_ZWEIFEL.get(zu) || []; l.push(m); H3_ZWEIFEL.set(zu, l); }
+function h3ZweifelVermerk(monate) {
+  const u = (monate && H3_ZWEIFEL.get(monate)) || [];
+  return u.length ? { monatUnlesbar: u, stand: MONAT_UNLESBAR } : {};
+}
+

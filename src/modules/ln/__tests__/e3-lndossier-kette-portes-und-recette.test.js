@@ -197,10 +197,13 @@ describe("E3 KETTE ⑤ · CLOSED MONTH — un mois clos refuse", () => {
     expect((await rec("sonderfall-ohne-datum")).phase).toBe("entwurf");
   });
 
-  it("une clôture illisible ne refuse pas non plus — on ne condamne pas sur un doute", async () => {
+  // H3 · 06.11.2026 (contrôle de la prod, décision (b) du coordinateur) : la
+  // règle s'inverse — une clôture illisible est traitée comme close, et le
+  // refus dit « nicht lesbar », pas « geschlossen ». Rien n'est écrit.
+  it("une clôture illisible est traitée comme close — et le refus dit qu'elle était illisible", async () => {
     vi.spyOn(abschlussRepository, "istGeschlossen").mockRejectedValue(new Error("Panne"));
-    await lnDossierRepository.phaseSetzen({ key: KW39, phase: "entwurf", ...AKTEUR });
-    expect((await rec(KW39)).phase).toBe("entwurf");
+    await expect(lnDossierRepository.phaseSetzen({ key: KW39, phase: "entwurf", ...AKTEUR })).rejects.toThrow(/nicht lesbar.*wie geschlossen behandelt/);
+    expect(await rec(KW39), "rien n'est écrit").toBeFalsy();
   });
 });
 

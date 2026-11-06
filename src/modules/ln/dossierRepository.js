@@ -43,7 +43,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 // JOSAN-V2-L06 : l'unique regle de la maison pour le lundi d'un weekTag.
 import { logEreignis } from "../../lib/verlauf.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { notificationsRepository } from "../notifications/repository.js";
 import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusVonRec } from "./dossier.js";
 import { lnMonatAusKey, lnRecMitInhalt } from "./logic.js";
@@ -109,10 +109,10 @@ async function monatGeschlossen(key) {
   // recoivent leur mois par parametre.
   const monat = lnMonatAusKey(key);
   if (!monat) return null;
-  let zu;
+  let zu, unlesbar = false;
   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
-  catch { return null; }
-  return zu ? monat : null;
+  catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : un mois illisible est traité comme clos, et le refus le dit
+  return zu ? monat : (unlesbar || !monatSicherGelesen()) ? { monat, unlesbar: true } : null;
 }
 
 const _roh = {
@@ -137,7 +137,7 @@ const _roh = {
     if (!statusBekannt(p) || !SCHREIBBARE_PHASEN.includes(p)) throw new Error(`${PHASE_UNBEKANNT}: ${p || "—"}`);
     if (PHASEN_MIT_GRUND.includes(p) && !clean(grund)) throw new Error(PHASE_OHNE_GRUND);
     const zu = await monatGeschlossen(k);
-    if (zu) throw new Error(`Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
 
     // ⑥ La relecture est DANS la file : `seriellesRepository` sérialise déjà
     //    cette porte sur `state:ln` (une deuxième file sur la MÊME clé se
@@ -196,7 +196,7 @@ const _roh = {
     if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
     if (!clean(grund)) throw new Error(PHASE_OHNE_GRUND);
     const zu = await monatGeschlossen(k);
-    if (zu) throw new Error(`Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
 
     // ⑥ Même règle que la porte sœur : la relecture vit dans la file de
     //    `seriellesRepository`, jamais dans une seconde file sur la même clé.
