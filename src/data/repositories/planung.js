@@ -482,6 +482,7 @@ const wurf = (error, wo) => { if (error) throw new Error(`${wo}: ${error.message
  *  le serveur n'écrit que les Kästen qui en diffèrent. `null` (ou absent) :
  *  rien n'a été lu des tables pour ce tag. */
 const _gelesen = new Map();
+const _h2Beantwortet = new Set();   // H2 · 1380 tour 2 : les tags pour lesquels le serveur a RÉPONDU à une lecture (semaine, vide ou refus de droits)
 
 /** Les refus du serveur, dits en clair. Une phrase par code, et aucune ne
  *  promet ce qui n'arrive pas : la semaine n'est PAS rechargée à l'écran ; la
@@ -520,10 +521,10 @@ export function istRechtRefus(error) {
 async function tabellenLesen(tag) {
   const supabase = await sb();
   const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag);   // W2 S03 — lecture bornée, fetch coupé
-  if (istRechtRefus(error)) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
+  if (istRechtRefus(error)) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
   wurf(error, "plan_woche_lesen");
-  if (!data || !data.woche) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
-  _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier) · UMZUG D9 : les empreintes d'avant le fix passent par ② (Kästen tels que rendus)
+  if (!data || !data.woche) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
+  _h2Beantwortet.add(tag); _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier) · UMZUG D9 : les empreintes d'avant le fix passent par ② (Kästen tels que rendus)
   return unpackWeek(data.woche);
 }
 
@@ -1285,8 +1286,8 @@ async function tabellenLesenViele(tags) {
   const aus = new Map();
   for (const tag of tags) {
     const d = data && data[tag];
-    if (!d || !d.woche) { _gelesen.delete(tag); _rohMerken(tag, null); aus.set(tag, null); continue; }
-    _gelesen.set(tag, d.gelesen || null); _rohMerken(tag, d);   // FRISCHE WOCHE (fin du fichier)
+    if (!d || !d.woche) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); aus.set(tag, null); continue; }
+    _h2Beantwortet.add(tag); _gelesen.set(tag, d.gelesen || null); _rohMerken(tag, d);   // FRISCHE WOCHE (fin du fichier)
     aus.set(tag, unpackWeek(d.woche));
   }
   return aus;
@@ -1788,7 +1789,8 @@ function _h2BasisMerken(tag, packed) {
     const inhalt = _h2Inhalt(packed);
     const o = { ..._h2BasisSpeicher, ..._h2BasisLesen() };
     if (!inhalt) delete o[tag];   // contenu illisible : rien à noter, le rejeu enverra `null`
-    else if (!_gelesen.get(tag)) o[tag] = { inhalt, gelesen: null, ohneLesung: true, am: new Date().toISOString() };   // K1-OFFLINE G35/G36 : déposée sans AUCUNE lecture (démarrage à froid hors ligne) — le rejeu fait comme ca85
+    else if (!_gelesen.get(tag) && !_h2Beantwortet.has(tag)) o[tag] = { inhalt, gelesen: null, ohneLesung: true, am: new Date().toISOString() };   // K1-OFFLINE G35/G36 : déposée sans qu'AUCUNE lecture ait abouti (démarrage à froid hors ligne) — le rejeu fait comme ca85 ; lue mais vide ou refusée : rien à noter, le rejeu enverra `null` (tour 2)
+    else if (!_gelesen.get(tag)) delete o[tag];
     else o[tag] = { inhalt, gelesen: _gelesen.get(tag), am: new Date().toISOString() };
     const tags = Object.keys(o); if (tags.length > 60) { tags.sort((x, y) => String(o[x].am).localeCompare(String(o[y].am))); for (const t of tags.slice(0, tags.length - 60)) delete o[t]; }
     _h2BasisSpeicher = o;

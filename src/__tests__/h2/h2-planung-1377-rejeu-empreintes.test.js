@@ -114,4 +114,18 @@ describe("H2 · planung.js:1377 — Rejeu mit den Empreintes der Mise en file", 
     expect(JSON.stringify(srv.woche)).toContain("Auf der Baustelle getippt");
     expect(P.planRejeuOffen()).toEqual([]);
   });
+  it("⑤ semaine LUE mais vide (aucune empreinte), dépôt, un collègue crée la semaine, rejeu → garée, rien n'est écrasé", async () => {
+    const T5 = "16.11-22.11.26";
+    const w5 = (titel) => ({ ...woche(titel), tag: T5, monday: new Date(2026, 10, 16).toISOString() });
+    srv.woche = null; srv.gelesen = null;
+    await P.planungRepository.readWeek(T5);                         // la lecture a lieu : aucune semaine au serveur
+    const meine = w5("Mein letzter Atemzug");
+    P.planungRepository.vormerkenWeek(T5, meine);
+    srv.woche = packWeek(w5("Kollege hat die Woche angelegt")); srv.gelesen = { struktur: "s-koll", bloecke: ["h-kollege"] };
+    const ok = await P.rejeuInDieTabellen("plan:week:" + T5, JSON.stringify(packWeek(meine)));
+    expect(ok).toBe(false);
+    expect(JSON.stringify(srv.woche), "la semaine du collègue n'est pas écrasée").toContain("Kollege hat die Woche angelegt");
+    expect(P.planRejeuOffen().map((x) => x.tag)).toContain(T5);
+    P.planRejeuVerstanden(T5);
+  });
 });
