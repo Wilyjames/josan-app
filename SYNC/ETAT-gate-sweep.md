@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-06 02:20 UTC
+- GEL du staging respecté : aucune écriture, aucune ouverture de l'app. L'écran reste arrêté. GO lu jusqu'à 03:05 Berlin (B = audit/train21 @ 4bc7f3320).
+- **Pour B, ce qui manque de mon côté** : l'intégration gate-sweep et les 98 ancres.
+  - **Intégration** (wt-int, int-train21) : fusions e5f93e5c5, 0e52e7346, 82a4d6d6b et e70eb3c8e, puis les correctifs de suite 30efb52c7 (ankerProsa dcz-r2/uw-r6) et ceec8527f (banc ANC : les 9 ancres de 64cd0067c restent posées), chaîne c2cad9724. La suite repasse ; 3 relectures, puis push sur ma branche.
+  - **Lot 64cd0067c** (ag-A64, anc64-train21 sur ca85b48a4) : 624af99e6 (data-anker seuls), c30b2855a (bancs textuels), 5c0be0027 (artefacts). Les relectures (preuve mécanique, compte par nom, point fixe, collage) viennent avec la garde d'écran.
+- **Garde d'écran** (étape 8 du plan), dans ag-E3, sans rien jouer :
+  - fait : 42bc60b25, (a)(b) (état neuf, marque de reprise posée avant le chargement) ; 7e92a1e0a, (c) (file vide et aucune cascade due avant le premier clic qui écrit, sinon BLOCKED umgebung) ;
+  - à venir : (d) garde limitée aux endpoints du geste ; (e) rechte-entzug → rueckgabe le même jour, avec contrôle des droits en fin de jour.
+
 # ÉTAT gate-sweep — 2026-11-06 01:49 UTC
 - GEL du staging respecté : aucune écriture, aucune ouverture de l'app depuis 01:08Z. Écran arrêté. GO lu jusqu'à 02:50 Berlin : hotfix de serene → staging → rétablissement validé par Wilfrid. Le plan de 01:45 UTC tient.
 - **Intégration de ma branche** (worktree wt-int, branche int-train21, pas encore poussée), fusions sans rebase :
