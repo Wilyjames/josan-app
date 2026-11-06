@@ -5,6 +5,11 @@ MA2='supabase/migrations/20261106120510_droits_fuites_ma2_ablauf_einsatzleiter.s
 B2='supabase/migrations/20261106120500_droits_fuites_b2_verwaltung_medizin.sql'
 ME='supabase/migrations/20261106120300_droits_fuites_ma_dokumente_meta.sql'
 T4='src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js'
+# MV14 (relecture T3 : « (f.im_fenster and v_name_ok » → « (v_name_ok », 120000 app_state_ma_wochen_kurz) : ÉQUIVALENT
+#   en sortie. Ce test ne choisit que les Blocks DÉCOUPÉS (coût). Hors fenêtre, un Block gardé par le seul nom n'a
+#   aucune cellule « eigen » : eigen = maId de la cellule, sinon (maid = p_id) ou (c.im_fenster et nom) — c.im_fenster
+#   est faux (MV13, tué, garde ce niveau). Sans cellule eigen : ni e, ni sk (Sakra), donc ni tm. Un Block qui porte
+#   sa maId est gardé par la première branche de toute façon. Seul le coût change (plus de Blocks découpés).
 MUT={
  'Ma2-texte': (MA2, "case when r.typ_frei then r.typ_name else 'Ein Nachweis' end || ' läuft in '", "r.typ_name || ' läuft in '"),
  'Ma2-frei-toujours': (MA2, "(nullif(btrim(coalesce(t.kategorie::text, '')), '') is not null and t.kategorie::text <> 'medizinisch') as typ_frei", "true as typ_frei"),
