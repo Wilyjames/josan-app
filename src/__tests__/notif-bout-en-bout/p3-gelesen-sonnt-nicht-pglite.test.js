@@ -145,4 +145,20 @@ describe("P3 · la prise du push ignore ce qui est déjà lu, accusé ou refusé
     expect((await zeile("k-quittiert")).push_ergebnis).toBe("erledigt_vor_push");
     expect((await zeile("w-gelesen")).push_ergebnis).toBe("erledigt_vor_push");
   });
+  it("droits-fuites : une cloche de PIÈCE ne sort jamais en clair au téléphone (le masque médical vit à la lecture)", async () => {
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    await senden([
+      { id: "dok-ablauf-ma:doc77:MA-777", an: "ma:MA-777", typ: "dokument_ablauf", prioritaet: "wichtig", titel: "Dokument läuft ab", text: "Bahnarzt (G25) läuft in 7 Tagen ab" },
+      { id: "dokument-zurueck-doc78", an: "ma:MA-777", typ: "dokument", prioritaet: "info", titel: "Dokument zurück", text: "Psychologisches Gutachten" },
+      { id: "schicht-normal", an: "ma:MA-777", typ: "schicht_aenderung", prioritaet: "wichtig", titel: "Schicht geändert", text: "Mo 06:00" }]);
+    const r = await q("select quelle_id, titel, inhalt from public.push_faellige_beanspruchen(200) order by quelle_id");
+    const von = (id) => r.find((x) => x.quelle_id === id);
+    for (const id of ["dok-ablauf-ma:doc77:MA-777", "dokument-zurueck-doc78"]) {
+      expect(von(id).titel, id).toBe("Dokument-Hinweis");
+      expect(von(id).inhalt, id).toBe("Details in der App.");
+    }
+    expect(JSON.stringify(r)).not.toMatch(/Bahnarzt|G25|Gutachten/);
+    expect(von("schicht-normal")).toMatchObject({ titel: "Schicht geändert", inhalt: "Mo 06:00" });
+  });
 });
