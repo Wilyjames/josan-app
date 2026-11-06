@@ -35,8 +35,8 @@ const GOLD = [[0, "#C29A4B", .4], [.14, "#F3E3B8", 1], [.42, "#D9B36A", 1], [.72
 const ZEICHNEN_CSS = (schleife) => `
 .linien-zeichnen path{stroke-dasharray:1;stroke-dashoffset:1;animation:${schleife
   ? "linienSchleife 3.6s cubic-bezier(.65,0,.35,1) infinite"
-  : "linienZeichnen 2.2s cubic-bezier(.65,0,.35,1) forwards"}}
-${[2, 3, 4, 5, 6, 7, 8, 9].map((n) => `.linien-zeichnen path:nth-child(${n}){animation-delay:${((n - 1) * .09).toFixed(2)}s}`).join("")}
+  : "linienZeichnen 3.6s cubic-bezier(.65,0,.35,1) forwards"}}
+${[2, 3, 4, 5, 6, 7, 8, 9].map((n) => `.linien-zeichnen path:nth-child(${n}){animation-delay:${((n - 1) * .15).toFixed(2)}s}`).join("")}
 @keyframes linienZeichnen{to{stroke-dashoffset:0}}
 @keyframes linienSchleife{0%{stroke-dashoffset:1;opacity:1}38%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.linien-zeichnen path{animation:none;stroke-dashoffset:0}}`;
