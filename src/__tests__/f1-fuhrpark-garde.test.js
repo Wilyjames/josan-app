@@ -82,3 +82,14 @@ describe("F1-4 familles", () => {
     expect(k.map((p) => p.kategorieFrei || null)).toEqual(["Kfz-Reparatur", "Kfz-Reparatur", "Kfz-Reparatur", null]);
   });
 });
+
+describe("K13 bords", () => {
+  const p = (extra) => kostenAusEreignissen({ fahrzeuge: [{ id: "f" }],
+    ereignisse: [{ id: "e", fahrzeugId: "f", typ: "panne", kosten: 10, datum: "2026-03-01", ...extra }] })[0];
+  it("an_leitung reste provisoire, erledigt est définitif, hors cycle est définitif", () => {
+    expect(p({ panneStatus: "an_leitung" }).vorlaeufig).toBe(true);
+    expect(p({ panneStatus: "erledigt" }).vorlaeufig).toBe(false);
+    expect(p({}).vorlaeufig).toBe(false);
+    expect(p({ panneStatus: "geschaetzt" }).betrag, "la somme ne change pas").toBe(10);
+  });
+});

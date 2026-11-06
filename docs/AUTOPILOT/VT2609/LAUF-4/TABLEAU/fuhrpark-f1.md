@@ -11,4 +11,6 @@ Base : a1f95e4a4. Bancs de l'audit (coord/audit-kosten @ ddee70b, `bancs/f1-*`) 
 
 Bancs anciens réécrits sur la règle F1-2/F1-4 (l'argent reste) : 6 bancs fuhrpark + `statistik/sammler.test.js` (le modèle règle la catégorie de la panne).
 
-État 06.11.2026 : vert, 1630/1630 fuhrpark+statistik, 12/12 f1, 14/14 mutants tués, eslint 0, 22520/21440/1901.
+| K13 mineur | `kostenAusEreignissen` : `vorlaeufig: true` tant que `panneStatus` est posé et ≠ « erledigt » ; Ereignis hors cycle = définitif ; la somme ne change pas. | k13-panne-schaetzung-als-ist + garde |
+
+État 06.11.2026 (2) : vert, 1638/1638 fuhrpark+statistik+f1+k13, mutants 18/18 tués, eslint 0, 22520/21440/1901.
