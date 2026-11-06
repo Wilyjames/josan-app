@@ -22,8 +22,8 @@ Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `np
 | L-m3 | Mineur | buero.js (Fixgehalt) | En Fixgehalt, grille et exception « unbezahlt » sans effet. | recette dans volet |
 | L-M3 | Majeur (paie) | src/modules/lohn/nachweis.js:187/196 | Règle ajoutée « Nachtzuschlag 0–4 Uhr » 15 %, nuit 22–06 : Lohn-Monat/DATEV 193,00 €, Nachweis 182,50 € (la règle est rangée par NOM, toute règle sans colonne est perdue). Renommer « Nachtzuschlag » → « Nachtarbeit » : paie 182,50 €, Nachweis 150,00 €, colonne NZ vide. | bancs/audit-lohn-nachweis-verliert-zuschlag-ohne-spalte.test.js — ROUGE |
 | L-M4 | Majeur (paie) | src/modules/lohn/logic.js:385-387 (+ nachweis.js:325) | VMA jugé par Einsatz, pas par jour civil : 2 Einsätze de 5 h le même jour → 0 € au lieu de 8 € ; 2 × 8 h le même jour → 16 € au lieu de 8 €. | bancs/audit-lohn-vma-je-kalendertag.test.js — ROUGE |
-| L-M5 | Majeur — à trancher | src/lib/lohn.js:1011 (`lnZuschlagVersionen`) | Depuis le 01.09.2026, ÜZ 25 % au-delà de 8 h payé le mois même EN PLUS de l'Aufbau AZK (Schicht 06–18 → +15 €) ; contraire au Wortlaut 154 et au commentaire n°282 ; décision du 04.11 (KONFORMITAET.md) absente du Wortlaut. | recette dans volet-calcul.md |
-| L-M6 | Majeur — à trancher | zuschlagSaetze / lib/lohn.js | Feiertag un dimanche : SZ 50 % + FZ 100 % cumulés = 150 % (pas le max) ; seul le FZ est steuerfrei (R 3b LStR). | bancs/temoin-audit-lohn-feiertag-sonntag-uez.test.js (témoin : mesure le cumul) |
+| L-M5 | Majeur — TRANCHÉ par l'auditeur (Wortlaut n°154 ② « ne se paie JAMAIS en plus le mois où elle est faite » ; le Wortlaut prime sur KONFORMITAET.md) | src/lib/lohn.js:1011 (`lnZuschlagVersionen`) | Depuis le 01.09.2026, ÜZ 25 % au-delà de 8 h payé le mois même EN PLUS de l'Aufbau AZK (Schicht 06–18 → +15 €) ; contraire au Wortlaut 154 et au commentaire n°282 ; décision du 04.11 (KONFORMITAET.md) absente du Wortlaut. | recette dans volet-calcul.md |
+| L-m9 (ex L-M6) | Mineur — TRANCHÉ par l'auditeur : Wortlaut muet ; hypothèse la plus sûre = ne baisser aucune paie, garder le cumul 150 % ; seul le traitement fiscal est à revoir (R 3b LStR : Sonntag-Feiertag steuerfrei seulement jusqu'au taux Feiertag) — la part au-delà ne doit pas sortir en Lohnart steuerfrei | zuschlagSaetze / lib/lohn.js | Feiertag un dimanche : SZ 50 % + FZ 100 % cumulés = 150 % (pas le max) ; seul le FZ est steuerfrei (R 3b LStR). | bancs/temoin-audit-lohn-feiertag-sonntag-uez.test.js (témoin : mesure le cumul) |
 | L-m4 | Mineur | src/lib/vertrag.js:163 | Défaut : Urlaub Teilzeit payé (320 € sur le cas) ; seule une surcharge en données prod le retient. | bancs/audit-lohn-urlaub-teilzeit-standard.test.js — ROUGE |
 | L-m5 | Mineur | logic.js (durée) | Schicht 24 h 07:00–07:00 payée 0 € sans alerte Prüfassistent. | bancs/audit-lohn-24h-schicht-null-euro.test.js — ROUGE |
 | L-m6 | Mineur | logic.js | ÜZ compté par Einsatz, KONFORMITAET dit « par jour ». | recette dans volet-calcul.md |
@@ -41,3 +41,8 @@ Non lus (volet Büro) : bueroPersonal, bueroPlausi, abwesenheitHinweise, sonderf
 
 Non couverts (volet calcul) : AZK et prorata du Soll chantier, Konditionen datées, statuts de bout en bout.
 Non vérifiés (volet export) : rendu PDF Nachweis vs Vorlage, bueroNachweisExcel, DATEV Büro, divergence ist/Zeitbefund dans la Statistik.
+
+## Décisions prises par l'auditeur (règle 06.11 20:56Z : trancher au plus près)
+- L-B2 : décision A (Krank Büro payé, EFZG) appliquée ; contrats sans droit = aucun (tous Arbeitnehmer). Reste : Wartezeit 4 semaines.
+- L-M5 : Wortlaut n°154 appliqué tel quel → pas d'ÜZ payée le mois même.
+- L-M6 → Mineur : cumul SZ+FZ conservé (aucune baisse de paie), à corriger seulement la part steuerfrei à l'export.
