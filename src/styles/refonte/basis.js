@@ -36,12 +36,7 @@ export const REFONTE_BASIS_CSS = `
 :where(.shell .content) :where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea):not([class]){border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);padding:6px 10px;min-height:34px;box-sizing:border-box}
 .shell .content :where(input[type=checkbox],input[type=radio]){accent-color:var(--st-ok)}
 :where(.shell .content) :where(h2,h3,h4){font-size:16px;font-weight:650;line-height:1.3}
-/* 06.11 (inventaire controlling-qm) : un champ de date VIDE porte la classe « leer » (DatumFeld.jsx:107), et
-   la règle d'état vide de la maison (.shell .leer, hautDeGamme.js : 28 px de marge, filet tireté, texte
-   centré) le gonflait à 102 px de haut dans toute l'app. Le champ garde la forme d'un champ. */
-.shell .datum-feld.leer{padding:11px 12px;text-align:left;line-height:normal}
-.shell .datum-feld.leer:not(.inp){border:0;border-radius:0;background:none}
-/* 06.11 (exigence de Wilfrid : « tous les textes s'adaptent à la largeur ») : la description d'un Bereich
+/* 06.11 (exigence du propriétaire : « tous les textes s'adaptent à la largeur ») : la description d'un Bereich
    (LN, modules) était coupée à 2 lignes, puis 1, avec « … » (zentraleV2.js:76 et :166). Elle s'affiche
    entière et passe à la ligne. Au téléphone, la maison la retire toujours (lnModul.js:29), inchangé. */
 .shell .mod-bereich-unter,.shell .ln-bereich-unter{-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
