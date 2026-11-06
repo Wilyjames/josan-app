@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-06 01:49 UTC
+- GEL du staging respecté : aucune écriture, aucune ouverture de l'app depuis 01:08Z. Écran arrêté. GO lu jusqu'à 02:50 Berlin : hotfix de serene → staging → rétablissement validé par Wilfrid. Le plan de 01:45 UTC tient.
+- **Intégration de ma branche** (worktree wt-int, branche int-train21, pas encore poussée), fusions sans rebase :
+  - e5f93e5c5 (ca85b48a4), 0e52e7346 (anc-train21), 82a4d6d6b (wt-gs), e70eb3c8e (ag-E3) ;
+  - chaîne refabriquée b787c3ef8 ;
+  - suite complète en cours, puis 3 relectures, puis push.
+- **Lot 64cd0067c** (98 ancres, lot à part) : commit neuf **624af99e6** sur ca85b48a4, data-anker seuls. Vérifications (1) à (5) en cours : preuve mécanique, compte par nom, point fixe, collage.
+- **Garde d'écran** (ton point 5 / plan, étape 8), dans ag-E3, sans rien jouer : profil neuf ; refus si l'état stocké porte une file ; marque sessionStorage de reprise posée avant le chargement ; assertion « file vide ET aucune cascade due » ; garde limitée aux endpoints du geste ; rechte-entzug → rueckgabe le même jour, avec contrôle des droits en fin de jour. En cours.
+
 # ÉTAT gate-sweep — 2026-11-06 01:45 UTC — PLAN DE RÉTABLISSEMENT DU STAGING (proposition, RIEN N'EST FAIT, gel maintenu)
 Enquête confirmée par 2 contre-vérifications sur 2. Tables : rien n'est supprimé ; B02 est toujours aktiv, avec ses 32 plan_bloecke et ses 224 schichten. Hors des 74 clés app_state touchées entre 01:07:03 et 01:08:03, aucune autre perte. Preuves gardées en lecture seule : /root/droits-staging/{enquete.md, photo/, lauf/}.
 
