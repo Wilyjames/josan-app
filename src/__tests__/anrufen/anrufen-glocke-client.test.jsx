@@ -149,4 +149,12 @@ describe("⑥ la cloche entière", () => {
     const src = fs.readFileSync("src/modules/notifications/components/NotificationBell.jsx", "utf8");
     expect(src).toMatch(/<AnrufStammdaten\.Provider value=\{who && who\.art === "ma" \? null : stammdaten\}>/);
   });
+  it("App.jsx : la cloche Dispo reçoit les Stammdaten, la cloche MA jamais", () => {
+    const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    const glocken = app.match(/<NotificationBell [^\n]*/g) || [];
+    expect(glocken.filter((z) => /stammdaten=\{data&&data\.stammdaten\}/.test(z))).toHaveLength(1);
+    expect(glocken.find((z) => /stammdaten=/.test(z))).toMatch(/who=\{glockeWer\}/);
+    expect(glocken.find((z) => /art:"ma"/.test(z))).not.toMatch(/stammdaten/);
+    expect(app.split("\n")).toHaveLength(22521);   // 22520 lignes + fin de fichier
+  });
 });
