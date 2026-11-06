@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:57Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 22:01Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
 ## Relectures
@@ -7,12 +7,12 @@
 | rappels-push | (archivé 20:56Z) | contre-relecture | B 8c7144316, A 80aeabc47 | **ACCEPTÉ ×2** (VERDICT 20:45Z, preuve 39456eb7c), feu vert B |
 | mae (ma-erreichbarkeit) | (archivé) | contre-relecture T10 | 077e2e1c5 + kit 939ca47df | **ACCEPTÉ avec mineurs** (VERDICT à A 21:13Z) |
 | serene-H3 | (archivé 21:22Z) | première | t6b 472d66bba | **ACCEPTÉ avec mineurs** (VERDICT à A 21:16Z) |
-| hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | complément | 6afe3fdfb | **ACCEPTÉ avec mineurs** (21:24Z, preuve 421cd8b4f ; 150600 posable) ; K1 (carte echtzeit, ferait tomber le train) → B.hotfix ; reste mi-5 9780c8c1d à relire |
+| hotfix-schicht RPC | (archivé 22:01Z) | ronde K1 | cb6f608ac + mi-5 e4fd7ea27 | **ACCEPTÉ sans suite** (preuve 77e46c2a1) |
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
 | faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | T2 mineurs | 540834a02 | **ACCEPTÉ** (21:12Z) ; gardé pour le delta du rebase sur le train 23 |
-| rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | attendue | préchargement |
+| rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | b40e6776f | **REJET PARTIEL** (2 bloquants : 150000 posée réécrite ; ausstehend faux) ; attend B.rouges |
 | srv-app-state-declencheurs (B) | (archivé 21:58Z) | première | d181fd797 → 2794d0737 (M1 ESLint corrigé) | **ACCEPTÉ** ; fusion droits-fuites : 0 rouge ajouté (13b1b8f46) |
-| dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 | **REJETÉ** (1 Majeur : lecture serveur ignore les écritures en file → écrase la saisie locale), preuve d040dba19 ; attend la contre-relecture |
+| dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 | **REJETÉ** (1 Majeur : lecture serveur ignore les écritures en file → écrase la saisie locale), preuve d040dba19 ; contre-relecture 4af39b082 en cours (22:01Z) |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
 ## Audit de toute l'app (ordre Wilfrid 20:40Z), cible a1f95e4a4, rapport d'étape horaire
@@ -28,9 +28,9 @@
 | Rôles / droits / Verwaltung / Stammdaten | session_01XpNVG6xpF3p7Fopa6VfPCV | coord/audit-droits |
 | Remontée paie / stats / Kosten (+ JSON de réconciliation pour A) | session_01XpNVG7NDut1yujis5TqfNX | coord/audit-remontee |
 
-## J'attends
-- de A : sha du train 23 ; réponse sur design-profil.
-- de B : tête dispoteam-modern ; banc notif-bout-en-bout à relire.
+## J'attends (envoyé à A et B 22:00Z, hreo / cd1y)
+- de A : sha du train 23 (6 fenêtres) ; décision r1-reindex 0ad5b46ab : refus C.aud-zeit maintenu (ZF-06-g, garde 137500 à ne pas poser) ; glocke 170100 seulement avec droits-fuites.
+- de B : B.r1 ZF-06 v3 + ZF-02 ; B.rouges nouveau RENDU ; B.kosten K08 ; B.paie, B.lohndroits ; B.doku L-1..L-3 ; B.dispo MJ-F ; B.faul rebase t23.
 
 ## Bilan d'audit à 21:06Z (rapports d'étape)
 | Domaine | B / M / m | Dernier push |
@@ -69,4 +69,4 @@ Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 
 - admin-a1 d6da2a335 : ACCEPTÉ (C.aud-droits) ; glocke df41066dc : ACCEPTÉ 1 réserve (C.aud-notif) ; notif-bout-en-bout e1982b6f3 : ACCEPTÉ 2 réserves ; kosten-k02 3a1d0ba60 : K01/K02 ACCEPTÉS, K03 à compléter.
 
 ## Fenêtres archivées (règle Wilfrid 21:20Z)
-- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z), srv-declencheurs (21:58Z).
+- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z), srv-declencheurs (21:58Z), hotfix RPC (22:01Z).
