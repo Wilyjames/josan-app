@@ -93,7 +93,9 @@ describe("M2 · la règle d'« offen » ne lit ni state:antraege ni state:verwal
   it("une seule signature (4 arguments) ; un antrag à date impossible n'arrête rien", async () => {
     const sig = await q(`select p.oid::regprocedure::text s from pg_proc p where proname = 'bestaetigung_offen'`);
     expect(sig.map((x) => x.s)).toEqual(["bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)"]);
-    const src = (await eins(`select string_agg(prosrc, ' ') s from pg_proc where proname in ('bestaetigung_offen', 'bestaetigung_erinnern')`)).s;
+    // lot suivant (20261106150200, accepté par la coordination) : le LAUF lit désormais les absences accordées
+    // (bestaetigung_offen_anwesend) — la règle d'« offen » elle-même, non
+    const src = (await eins(`select string_agg(prosrc, ' ') s from pg_proc where proname in ('bestaetigung_offen')`)).s;
     expect(src).not.toMatch(/state:antraege|urlaubFreigaben/);
     await kv("state:antraege", [{ id: "x", typ: "urlaub", mitarbeiterId: "h1", von: "2026-02-30", bis: "2026-02-30", status: "genehmigt" }]);
     await db.exec(`delete from public.notifications`);
