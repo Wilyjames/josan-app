@@ -161,7 +161,7 @@ describe("(F) le tableau INVENTAR n'a plus de branche morte", () => {
     expect(APP, "la RAISON du retrait n'est plus écrite")
       .toContain("a.verfuegbar<0` ne peut plus etre vrai");
     // Ce qui reste dit le vrai cas : sous le minimum, en rouge.
-    expect(APP).toContain('<td className="r mono b" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>');
+    expect(APP).toContain('<td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>');
   });
 
   it("② LA RAISON, jouée : `lagerInventar` ne rend jamais un disponible négatif", () => {

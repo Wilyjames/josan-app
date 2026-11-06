@@ -31,7 +31,7 @@ export const REFONTE_SIDE_CSS = `
 .side .side-brand .logo-chip img{display:block;max-height:44px;width:auto}
 /* 06.11.2026 · design (maquettes validées par Wilfrid) : le logo au trait blanc-or + JOSAN COCKPIT, sans tuile blanche */
 .side .side-brand .linien-logo{padding:6px 0 4px;gap:9px}
-.side .side-brand .linien-schrift b{color:#fff;font-weight:900;font-size:17px;letter-spacing:4px}
+.side .side-brand .linien-schrift b{color:#fff;font-weight:800;font-size:17px;letter-spacing:4px}
 .side .side-brand .linien-schrift i{color:#D9B36A;font-style:normal;font-weight:800;font-size:11px;letter-spacing:5px}
 @media(max-width:430px){.mahead-l .linien-logo{display:none}}   /* comme .logo-chip (styles.js) : sous 430 px, le nom passe d'abord */
 .side .side-brand .side-close{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--rf-nacht-leise);box-shadow:none}
