@@ -97,3 +97,14 @@ K3 a le GO pour deploy:beide dès que g6 est vert seul (règle en C2). Je vérif
   - g6 est vert seul : c'était un rouge de charge.
   - Pas encore de GO : j'examine les diffs avant.
 - **Passations détaillées reçues** : anrufen-glocke (374 lignes), ma-erreichbarkeit (331), serene-h3 (373), h2-bis (276). Encore attendues : k3, dispoteam-modern, droits-fuites, okt.
+
+## VERDICT — 17:35 UTC · ma-erreichbarkeit tour 7 (cb83d208b) : REJETÉ
+
+- 1 majeur, MJ1' : une cellule dont le maId ne pointe vers aucune fiche bloque encore la clé, donc le plan est renvoyé sans fin. Preuve : coord/preuves-mae-t4, PREUVE-T7.md, 6bbc9d639.
+- Tour 8 demandé :
+  - une seule fonction partagée, ficheFuer / zelleHatEmpfaenger (MJ1' et m2) ;
+  - m1 : une cellule qui gagne un destinataire redevient « à envoyer » ;
+  - m3 : trim Unicode et collate "C" dans le SQL ;
+  - m4 : tuer N9, N10 et S9 ;
+  - m5 : banc de coût isolé, borne JAMAIS montée.
+- ETAT-BASCULE.md est mis à jour (17:30) : ordre de passation détaillée donné à toutes les fenêtres (usage faible chez moi), et GO conditionnel donné à K3 pour t21.
