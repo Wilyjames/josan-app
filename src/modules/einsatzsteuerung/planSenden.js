@@ -36,7 +36,7 @@ import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlin
 //  URGENCE KW44 (relève, 24.10) : le lundi d'une semaine et le jour
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
-import { berlinTag, heuteIso } from "../../lib/dates.js";
+import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { sGet } from "../../lib/storage.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
@@ -89,6 +89,19 @@ export const planSendenEinsaetze = (week) =>
 //  (comptage en lecture seule), pas par une porte ouverte sans envoi.
 //  `monday` et `heute` restent dans la signature (huit appelants) ; le jour ne
 //  décide plus de rien ici.
+/**
+ *  06.11.2026 · hotfix Schicht c) (m1 du relecteur) — UNE CLOCHE DE SCHICHT
+ *  VERS UN MITARBEITER n'existe que si sa Schicht existe pour lui : semaine
+ *  envoyée (`state:wa`), ou semaine entièrement passée (variante b, lecture
+ *  seule). Semaine illisible → non (« aucune exception »). Fonction pure.
+ */
+export function glockeFuerMaGesendet({ tag, name, waState, heute }) {
+  if ((waState || {})[wKey(tag, name)]) return true;
+  const mo = montagVonWeekTag(tag);
+  if (!mo) return false;
+  return berlinTagPlus(isoDay(mo), 6) < (heute || heuteIso());
+}
+
 export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
   void monday; void heute;
   return !!(waState || {})[wKey(tag, name)];
