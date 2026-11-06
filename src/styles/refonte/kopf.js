@@ -61,12 +61,12 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar .mainbar-tools .tut-anstoss{min-width:40px;min-height:40px}
  .shell .main>.mainbar .mainbar-tools button.mbt.dt-kopf{width:auto;aspect-ratio:1}
 }
-/* la marge de 24 px de Kopf.dc.html (planche à 1440 px, validée par Wilfrid) ; au-delà de
+/* la marge de 24 px de Kopf.dc.html (planche à 1440 px, validée) ; au-delà de
    1500 px l'en-tête reprend la gouttière du contenu (30/36/44 px), que la planche ne dit pas */
 @media screen and (min-width:621px) and (max-width:1499px){
  .shell .main>.mainbar{padding-left:24px;padding-right:24px}
 }
-/* ⑥ LE FIL D'ARIANE SUR LA LIGNE DU TITRE — choix « A » de Wilfrid (05.11.2026), Kopf.dc.html :
+/* ⑥ LE FIL D'ARIANE SUR LA LIGNE DU TITRE — choix « A » (05.11.2026), Kopf.dc.html :
    au bureau, « Ressort › Modul » en une seule ligne de 56 px. Rien ne change dans le DOM et
    AUCUN élément ancré n'est masqué : la page devient une grille dont la première ligne porte
    la liste du fil (colonne 1 : « Ressort › »), la barre avec SON titre visible (.mainbar-t,
@@ -79,7 +79,7 @@ export const REFONTE_KOPF_CSS = `
    .main ne fait que 744 à 1020 px : l'en-tête montait à 88-136 px et « Abmelden » sortait à droite.
    Il garde donc ses deux lignes, et les gestes passent à la ligne au lieu d'être rognés. Avec trois
    niveaux de fil, celui-ci prend sa propre ligne de 36 px au-dessus du titre : la ligne unique
-   débordait (105 px à 1440). */
+   débordait (105 px à 1440). La barre colle alors à 36 px, sous lui. */
 @media screen and (min-width:1300px){
  .shell .main:has(>.mainbar+.nav-faden){display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;align-content:start}
  .shell .main:has(>.mainbar+.nav-faden)>*{grid-column:1/-1;min-width:0}
@@ -103,7 +103,7 @@ export const REFONTE_KOPF_CSS = `
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-liste{grid-column:1;grid-row:1;min-height:36px;border-bottom:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-stern{grid-column:2;grid-row:1;min-height:36px;border-bottom:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-link{grid-column:3;grid-row:1;min-height:36px;border-bottom:0}
- .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.mainbar{grid-column:1/-1;grid-row:2;padding-left:24px}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.mainbar{grid-column:1/-1;grid-row:2;padding-left:24px;top:36px}
  .shell .main>.mainbar+.nav-faden :is(.nav-faden-teil,.nav-faden-stern,.nav-faden-link):focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 }
 @media screen and (min-width:1500px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:30px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:30px}}
