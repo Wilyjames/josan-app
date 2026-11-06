@@ -54,10 +54,17 @@ const APP_STATE = "public.app_state";
 const MEIN_PRAEFIX = "backup:staging-sol";
 
 const args = process.argv.slice(2);
+//  06.11.2026 (décision du coordinateur) : STAGING SEULEMENT. Toute --welt autre
+//  que staging est refusée, nommée, rc 2, AVANT toute connexion (ni jeton, ni .env).
+export const STAGING_REFUS = (w) => `REFUS : staging-sol — outil « staging seulement » : --welt=${w} refusé (seul staging s'écrit, la production jamais). Aucune connexion, rien n'est écrit.`;
+for (const a of args.filter((x) => /^--welt(?:=|$)/.test(x))) {
+  const w = a.includes("=") ? a.slice(a.indexOf("=") + 1) : "";
+  if (w !== "staging") { console.error(STAGING_REFUS(w)); process.exit(2); }
+}
 const ANWENDEN = args.includes("--anwenden");
 const SPIEGEL = args.includes("--spiegel");
 const ZEUGEN = args.includes("--zeugen");
-const inconnu = args.find((x) => !["--anwenden", "--pruefen", "--spiegel", "--zeugen"].includes(x));
+const inconnu = args.find((x) => !["--anwenden", "--pruefen", "--spiegel", "--zeugen", "--welt=staging"].includes(x));
 if (inconnu) { console.error(`drapeau inconnu « ${inconnu} »`); process.exit(2); }
 
 // ---------- LES CLEFS QUI FONT LE SOL (et rien d'autre) ----------

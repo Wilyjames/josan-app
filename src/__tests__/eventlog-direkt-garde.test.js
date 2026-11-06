@@ -37,7 +37,14 @@ export const GESCHLOSSEN = [
   "scripts/dispo/kw41-42-ersetzen.mjs", "scripts/dispo/kw41-loeschen.mjs", "scripts/dispo/kw42-name-korrigieren.mjs", "scripts/dispo/kw43-material-artikel.mjs",
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs", "scripts/v10/balayage/kaskade-von-hand-schliessen.mjs", "scripts/v10/balayage/produktion-putzen.mjs",
   "scripts/v10/balayage/reset-september.mjs", "scripts/v10/balayage/verlauf-zuruecksetzen.mjs", "scripts/v10/balayage/zeugen-wiederherstellen.mjs",
+  //  06.11 (coordinateur) : la remise à zéro d'usine efface state:eventlog sans trace ; rouverte le jour d'une décision explicite.
+  "scripts/production-factory-reset.mjs",
 ];
+//  STAGING SEULEMENT (06.11, coordinateur) : écrit sans trace, mais ne touche que staging ;
+//  refuse toute --welt autre que staging, nommé, rc 2, avant toute connexion (banc ci-dessous).
+export const NUR_STAGING = {
+  "scripts/v10/balayage/staging-sol.mjs": "copie le sol prod → staging (dont state:eventlog, en bloc) ; la production n'est jamais écrite : --welt≠staging refusé avant toute connexion",
+};
 const SCHIRM = "sonde d'écran : l'app joue ses propres gestes ; la sonde LIT ou nomme state:eventlog, n'y écrit pas";
 //  LECTEURS (et fichiers qui ne font que NOMMER le journal), chacun avec sa raison.
 export const LESER = {
@@ -49,7 +56,6 @@ export const LESER = {
   "scripts/k4/duplikat-suche.mjs": "recherche en lecture seule (VERBOTEN refuse toute écriture)",
   "scripts/kollision/messung.mjs": "mesure des collisions : classe les préfixes de clés (select)",
   "scripts/lib/historisch.mjs": "le texte du refus des outils fermés",
-  "scripts/production-factory-reset.mjs": "remise à zéro d'usine (confirmation exacte) : vérifie la liste des clés restantes ; n'écrit AUCUNE trace dans state:eventlog",
   "scripts/r33/boot-bank/bank.mjs": "banc de démarrage : filtre les requêtes observées par nom de clé",
   "scripts/r3541/duplizieren-betroffen.mjs": "recherche en lecture des entrées kasten_dupliziert (select)",
   "scripts/r355/boot-zeit.mjs": "commentaire (mot « Eventlog »)",
@@ -61,7 +67,6 @@ export const LESER = {
   "scripts/v10/balayage/__tests__/lauf3-namen-formen.test.mjs": "banc : vérifie que le récit (state:eventlog) n'est PAS renommé",
   "scripts/v10/balayage/lauf3-namen-formen.mjs": "renommage des noms : state:eventlog est dans la liste EXCLUE (le récit ne se renomme pas)",
   "scripts/v10/balayage/migrationen-477-audit.mjs": "audit en lecture (select)",
-  "scripts/v10/balayage/staging-sol.mjs": "copie du sol prod → staging (liste des clés) ; n'écrit aucune trace — À TRANCHER par le coordinateur (copie en bloc du texte)",
   "scripts/v10/kampagne/diagnose-d0.mjs": "diagnostic : liste des clés techniques connues (lecture)",
   "scripts/v10/lauf4/banc/pruefer.mjs": "banc LAUF 4 : commentaire (l'acte est au journal)",
   "scripts/v10/lauf4/banc/sandkasten.mjs": "bac à sable du banc : compare les journaux avant/après en mémoire",
@@ -101,17 +106,19 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
   const nennen = dateien.filter((p) => /eventlog/i.test(readFileSync(p, "utf8"))).map(rel).sort();
 
   it("la liste est EXACTE dans les deux sens : chaque fichier qui nomme « eventlog » est fermé ou lecteur, et rien d'autre n'est listé", () => {
-    const ohne = nennen.filter((p) => !GESCHLOSSEN.includes(p) && !Object.prototype.hasOwnProperty.call(LESER, p));
+    const ohne = nennen.filter((p) => !GESCHLOSSEN.includes(p) && !Object.prototype.hasOwnProperty.call(LESER, p) && !Object.prototype.hasOwnProperty.call(NUR_STAGING, p));
     expect(ohne, `non classés (à fermer, ou à lister comme lecteur avec une raison) : ${ohne.join(", ")}`).toEqual([]);
-    const ueberfluessig = [...GESCHLOSSEN, ...Object.keys(LESER)].filter((p) => !nennen.includes(p));
+    const ueberfluessig = [...GESCHLOSSEN, ...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => !nennen.includes(p));
     expect(ueberfluessig, `listés mais ne nomment pas le journal (ou n'existent plus) : ${ueberfluessig.join(", ")}`).toEqual([]);
     expect(GESCHLOSSEN.filter((p) => Object.prototype.hasOwnProperty.call(LESER, p))).toEqual([]);
+    expect([...GESCHLOSSEN, ...Object.keys(LESER)].filter((p) => Object.prototype.hasOwnProperty.call(NUR_STAGING, p))).toEqual([]);
+    for (const [p, grund] of Object.entries(NUR_STAGING)) expect(String(grund).length, p).toBeGreaterThan(10);
     for (const [p, grund] of Object.entries(LESER)) expect(String(grund).length, p).toBeGreaterThan(10);
   });
 
   it("chaque fermé porte un appel RÉEL (pas en commentaire) ; aucun lecteur n'en porte", () => {
     expect(GESCHLOSSEN.filter((p) => !geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
-    expect(Object.keys(LESER).filter((p) => geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
+    expect([...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
     expect(geschlossen('// historischGesperrt("x");')).toBe(false);
     expect(geschlossen(' * historischGesperrt("x");')).toBe(false);
     expect(geschlossen('  historischGesperrt("x");')).toBe(true);
@@ -127,5 +134,23 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
     expect(r.stderr).toMatch(/REFUS : .* — outil historique, écrit state:eventlog en direct, passe par verlaufPorte\. Aucune connexion, rien n'est écrit\./);
     expect(r.stderr).not.toMatch(/NETZ-SPERRE/);
     expect(r.stdout).toBe("");
+  });
+
+  //  STAGING SEULEMENT : toute autre --welt refusée, nommée, rc 2, avant toute connexion ;
+  //  --welt=staging passe la serrure (et bute ensuite sur le blocage : il voulait se connecter).
+  const lancer = (datei, args) => spawnSync(process.execPath, ["--import", join(WURZEL, "src/__tests__/fixtures/netz-sperre.mjs"), join(WURZEL, datei), ...args],
+    { cwd: HOME, encoding: "utf8", timeout: 60000, env: { PATH: process.env.PATH, HOME } });
+  it.each(Object.keys(NUR_STAGING))("%s refuse toute --welt autre que staging (prod, production, vide, en second), rc 2, sans connexion", (datei) => {
+    for (const args of [["--welt=prod"], ["--welt=production"], ["--welt="], ["--welt", "prod"], ["--spiegel", "--anwenden", "--welt=prod"], ["--welt=staging", "--welt=prod"]]) {
+      const r = lancer(datei, args);
+      expect(r.status, `${args.join(" ")}\n${r.stdout}\n${r.stderr}`).toBe(2);
+      expect(r.stderr.trim().split("\n"), "le refus seul, rien après").toHaveLength(1);
+      expect(r.stderr).toMatch(/REFUS : staging-sol — outil « staging seulement » : --welt=\S* refusé .*Aucune connexion, rien n'est écrit\./);
+      expect(r.stderr).not.toMatch(/NETZ-SPERRE/);
+      expect(r.stdout).toBe("");
+    }
+    const ok = lancer(datei, ["--welt=staging"]);
+    expect(ok.stderr).not.toMatch(/REFUS : staging-sol/);
+    expect(ok.stderr).toMatch(/NETZ-SPERRE/);
   });
 });
