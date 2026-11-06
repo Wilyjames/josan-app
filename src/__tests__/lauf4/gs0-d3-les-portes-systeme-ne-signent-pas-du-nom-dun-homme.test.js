@@ -83,15 +83,22 @@ describe("LAUF 4 · GS-0 · D3 ③ les portes système ne signent pas du nom d'u
     expect(ligne.akteur).not.toBe(PERSONNE.name);
   });
 
-  it("② aucun doublon : la porte ÉCRIT (le marqueur de version) et ne trace RIEN", async () => {
+  // H3 · audit prod (06.11.2026) : la question laissée à D3 ci-dessus est
+  // tranchée par le coordinateur — SANS FUSION, PAS D'ÉCRITURE. Le marqueur
+  // seul réécrivait TOUT state:verwaltung à chaque premier montage, y compris
+  // par-dessus un registre lu en échec (le défaut de l'audit). Il n'y a donc
+  // plus d'« écriture sans trace » : il n'y a plus d'écriture.
+  it("② aucun doublon : la porte n'ÉCRIT RIEN (ni marqueur ni registre) et ne trace RIEN", async () => {
     await S.sSet(VERWALTUNG_KEY, { dokumentTypen: [{ id: "t1", name: "Führerschein", pflicht: false }], maDokumente: [] });
     const avant = await journal();
+    const vorher = await S.sGet(VERWALTUNG_KEY, {});
     const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
     expect(r.zusammengefuehrt).toBe(0);
-    // l'écriture a bien eu lieu : le marqueur est posé
+    // rien n'est écrit : le registre est celui d'avant, sans marqueur
     const S2 = await S.sGet(VERWALTUNG_KEY, {});
-    expect(+S2.dokumentTypenDublettenVersion).toBeGreaterThanOrEqual(1);
-    // et le journal n'a pas bougé — « il a écrit, il n'a rien tracé »
+    expect(S2).toEqual(vorher);
+    expect(+S2.dokumentTypenDublettenVersion || 0).toBe(0);
+    // et le journal n'a pas bougé
     expect(await journal()).toEqual(avant);
   });
 
@@ -115,6 +122,7 @@ describe("LAUF 4 · GS-0 · D3 ③ les portes système ne signent pas du nom d'u
     // l'appelant : au chargement de l'écran, fire-and-forget
     const schirm = readFileSync("src/modules/verwaltung/components/VerwaltungBereich.jsx", "utf8");
     const j = schirm.indexOf("vw.standardTypenSicherstellen()");
-    expect(schirm.slice(j, j + 260)).toMatch(/catch\(\(\) => \{\}\)|catch\(\) => \{\}/);
+    // H3 (06.11.2026) : toujours sans attendre ni lever — le résultat est lu (un abandon se dit, montageMeldung.js), l'erreur reste avalée.
+    expect(schirm.slice(j, j + 260)).toMatch(/catch\(\(\) => \{\}\)|catch\(\) => \{\}|, \(\) => \{\}\)/);
   });
 });

@@ -40,7 +40,7 @@ import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { istGlobalDemo } from "../../../lib/storage.js";
-import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js";
+import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
@@ -1072,7 +1072,7 @@ export default function DiagnoseView(props) {
       const r = await werksReset(adminName() || "Administrator", "master", a.text);
       const photo = await sGet(r.backup || WERKSRESET_BACKUP_KEY, null);
       const zeile = werksresetToastZeile(photo, seit);
-      toast && toast(zeile.text, zeile.art);
+      const h3Ng = werksResetNichtGelesenText(r); toast && toast(h3Ng ? zeile.text + " ⚠ " + h3Ng : zeile.text, h3Ng ? "err" : zeile.art);   // H3 · tour 6 : un magasin non réécrit se dit à l'écran (werksResetSicher.js)
       setBump((b) => b + 1);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy6(false);

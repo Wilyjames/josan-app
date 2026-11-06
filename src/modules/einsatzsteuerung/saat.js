@@ -36,7 +36,7 @@ import { leereZelle } from "./logic.js";
 // et non des morceaux de texte.
 import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE, schluesselTeil } from "./logic.js";
 import { distanzRepository } from "./repository.js";
-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, VERWALTUNG_UNLESBAR, PERSONALAKTE_UNLESBAR } from "../verwaltung/sichereLesung.js";   // H3 · tour 3 : la purge ne réécrit rien depuis un repli
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** Le préfixe. Un seul endroit — un second aurait fini par diverger, et la
@@ -625,7 +625,7 @@ const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
  *  purge : semer de nouveau la redeplacerait et doublerait la trace). */
 export async function personalakteSaen() {
   return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
-    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
+    const S = await sGet(SAAT_VERWALTUNG_KEY, null); if (!h3SicherGelesen(SAAT_VERWALTUNG_KEY)) return { gesaet: false, grund: VERWALTUNG_UNLESBAR };   // H3 · tour 3 : semer sur un repli réécrirait le registre
     if (!istObjekt(S)) return { gesaet: false, grund: "state:verwaltung ne se relit pas comme un registre : rien n est ecrit" };
     const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
     if (docs.some((d) => d && istSaatAkteId(d.id))) return { gesaet: false, schon: true, grund: "la piece de la semence est deja dans state:verwaltung" };
@@ -643,12 +643,12 @@ export async function personalakteSaen() {
  *  est NOMME (`istSaatAkteId`), rien d autre. Rend les deux comptes. */
 export async function personalaktePurgieren() {
   return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
-    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
-    if (!istObjekt(S)) throw new Error("state:verwaltung ne se relit pas comme un registre : rien n est purge");
+    const S = await sGet(SAAT_VERWALTUNG_KEY, null); const A = await sGet(SAAT_PERSONALAKTE_KEY, null);   // H3 · tour 3 : les DEUX clefs lues d'abord ; une lecture tombée (repli, copie ancienne de l'onglet) arrête tout avant la première écriture
+    for (const k of [SAAT_VERWALTUNG_KEY, SAAT_PERSONALAKTE_KEY]) if (!h3SicherGelesen(k)) throw new Error(k === SAAT_VERWALTUNG_KEY ? VERWALTUNG_UNLESBAR : PERSONALAKTE_UNLESBAR); if (!istObjekt(S)) throw new Error("state:verwaltung ne se relit pas comme un registre : rien n est purge");
     const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
     const weg = docs.filter((d) => d && istSaatAkteId(d.id)).length;
     if (weg) await sSet(SAAT_VERWALTUNG_KEY, { ...S, maDokumente: docs.filter((d) => !(d && istSaatAkteId(d.id))) });
-    const A = await sGet(SAAT_PERSONALAKTE_KEY, null);
+    // H3 · tour 3 : la Personalakte est lue plus haut, avec le registre.
     let akte = 0;
     if (istObjekt(A) && istObjekt(A.dokumente)) {
       const ids = Object.keys(A.dokumente).filter(istSaatAkteId);
