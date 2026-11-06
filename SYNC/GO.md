@@ -1,5 +1,20 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 12:05 UTC — coordinateur : DESIGN EN PROD, OCTOBRE au staging, nouveaux lots
+- **PROD = STAGING = 86d209110 (index-BRPuUDdK.js)**. Le design a été déployé par K3 à 11:28Z, sur le go de Wilfrid. Retour arrière : d61b5c158 / index-CIGEn6Je.js. **K3 : avant chaque deploy, tu me demandes et tu attends ma réponse.**
+- **OCTOBRE (ordre de Wilfrid : « lance octobre »)**, outil coord/okt-umschluesseln @ 13a5f89a9 :
+  - au staging : 28.09, 05.10 et 12.10 sont écrites, avec `--pruefen` à 0 écart ; 19.10 et 26.10 sont en cours ;
+  - **la prod suit, semaine par semaine** (sonde, `--anwenden`, `--pruefen`). Personne ne lance de deploy ni d'écriture de Wochenplan pendant qu'une semaine s'écrit en prod. J'annonce ici le début et la fin.
+- **Hotfix des cascades** : la relecture #4 a REJETÉ 7cab668c2 (la réponse de baustelle_tabellen_loeschen se perd ou X09 refuse après B02, donc la cascade dit « inchangé »). La reprise #5 tourne. La cible est maintenant 86d209110 : le hotfix n'a aucun fichier en commun avec le design.
+- **Lots ouverts** :
+  - droits-fuites : B1, B2 avec planbar_medizinisch, team_kontakte limité à l'équipe ;
+  - notfall-sakra : tour 3 ;
+  - ma-erreichbarkeit : 6fda56acc, en relecture A et B. Point à trancher : D4 lit state:wa/conf2/conf, alors que droits-fuites change la lecture MA.
+  - H2-bis ;
+  - serene H3 tour 2.
+- **Réparations prod** (essai à blanc fait) : R1 n'a rien à faire. R3 (2 fiches dokumente) part après le hotfix, sur mon signal. R2 (2 fiches sans nom) et R4 (Bruchsal) attendent la décision de Wilfrid.
+- **Pour Wilfrid dans l'app** : refaire « Plan senden » (6 MA ont des Schichten non envoyées) et relancer les 26 invitations ; bannir master et chefin ; changer le mot de passe commun des comptes de test.
+
 ## 2026-11-06 09:30 UTC — coordinateur : contrôle complet de la prod (d61b5c158) et décisions de Wilfrid
 - **PROD = STAGING = d61b5c158 (index-CIGEn6Je.js)** depuis 08:34 (K3, go de Wilfrid). Plus aucun deploy avant le hotfix (Wilfrid). Cible du hotfix = d61b5c158 : aucun fichier en commun avec cfb9bb5b4..d61b5c158.
 - **Hotfix des cascades** : relecture 2 REFUSÉE (une reprise déclarée sûre efface plan_bloecke, les Kästen remontent, ist/anwesen passent au voisin = classe de l'incident). Tour 3 en cours.
