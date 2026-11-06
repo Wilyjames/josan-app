@@ -235,3 +235,41 @@ Sortie demandée : **PREUVE-*.md poussée en avance rapide sur une branche orphe
    - L'index a changé → vérifie qu'il correspond au build de `k3/deploy-t21`.
 4. Ouvre une session par lot vivant, avec son `lots/<lot>.md` comme prompt. Ordre : K3, dispoteam-modern, droits-fuites, anrufen-glocke, H2-bis, ma-erreichbarkeit, okt, serene-H3.
 5. Dis à Wilfrid, en 5 lignes : ce qui est en prod, ce qui arrive, et ce que tu attends.
+
+## 13. ÉTAT FINAL DU COORDINATEUR SORTANT — 06.11 18:45 (UTC+1)
+Lis d'abord cette section, puis ETAT-BASCULE.md (sections « MISE À JOUR 17:30 » et « 18:30 »), puis lots/<lot>.md de chaque fenêtre.
+
+### 13.1 Prod
+- PROD = 78c7a3e0d (index-BColqOPm.js sur josan-cockpit.de et www, vérifié par curl à 18:30). Retour arrière : c8c924263 / index-8ROKSHYF.js.
+- Aucune migration posée le 06.11. Prochain numéro libre : 20261106150300.
+
+### 13.2 Fenêtres : session, tête, passation, prochain geste
+| Lot | Session | Tête | Passation (coord/uebergabe) | État | Prochain geste du repreneur |
+|---|---|---|---|---|---|
+| K3 | session_01UVC4SuM3L5N4KTrE9mbG9z | k3/deploy-t21 dd88eeaa0 (3 correctifs fusionnés) | lots/k3.md 3d251818c (§9ter) | GO conditionnel a–d : a, b et d remplis, c en cours (banc lauf4, build, bancs touchés). g6 ② seul : 811 ms (t21) contre 787 ms (78c7a3e0d). | S'il a déployé : curl staging, josan-cockpit.de et www ; l'index doit changer. Sinon : vérifier c, puis deploy:beide (staging avant prod). Relecture K3-t3 : voir 13.3. |
+| droits-fuites | session_01UVC4SqbcZywXvJyZBfckBN | coord/droits-fuites bd3a9f153 (patch-id 511d32ccf546) | lots/droits-fuites.md 8fa111f66 (+ lots/droits-fuites-mutanten/) | ARRÊTÉE, tour 3 non rendu | Nouvelle session avec son PROMPT DE REPRISE §11 : voisins, mutants B2 recalés, manifeste, db-test, chaîne, portes → RENDU → relecture adverse. 6 migrations 120000–120500 non posées (sans 120500, le client affiche « Prüfung nicht möglich »). |
+| ma-erreichbarkeit | session_01UVC4Sv2yfRzuGE9wcGDXGk | base cb83d208b | lots/ma-erreichbarkeit.md c0d4dcb9d (§11) | TOUR 8 LANCÉ à 18:32 sur ordre de Wilfrid : MJ1′ puis m1–m6, un push par point | Attendre son RENDU, puis relecture adverse (preuve T7 6bbc9d639 sur coord/preuves-mae-t4). Migrations 120600 et 150200 non posées. |
+| H2-bis | session_01UVC4SuXeoQ2iyF7Yk5PA7x | coord/h2-bis 4aeeb0f2c, arbre propre | lots/h2-bis.md d1272a9a5 | Attend le verdict T7 | Si coord/preuves-h2b-t3 n'a pas PREUVE-T7 : relancer la relecture (prompt dans relectures/README.md), puis transmettre le verdict. |
+| anrufen-glocke | session_01UVC4SuiYeGLPeaCpm3Ppfh | tour 2 03af31c40 ACCEPTÉ ; tour 3 935734250 (patch-id 830cecf23a5d depuis 03af31c40) | lots/anrufen-glocke.md 45f5e5803 | ARRÊTÉE | Train 22 = 03af31c40, avec la migration 140200 posée AVANT. Relecture adverse du tour 3 (03af31c40..935734250) avant de le prendre. |
+| okt | session_01UVC4Suq5JXKNDi1vPkzwr2 | coord/okt-umschluesseln a0420205c (R6 tour 3, verrous false) | lots/okt.md bb0ccb176 (§12 PROMPT) | Mutants : 14 morts sur 24, RENDU à venir | Relecture adverse du tour 3 (preuve T2 e43724d3e sur coord/preuves-r6). R6 non joué ; --erwartet : staging 21, prod 14. |
+| dispoteam-modern | session_01UVC4St8ax21RmA63oyXmSA | coord/dispoteam-modern bdadb5e5a (WIP ba5ed8abe groupe Empfehlung/Verweis) | lots/dispoteam-modern.md ee9b93434 (copie de sa note RAPPORTS/DISPOTEAM-MODERN-UEBERGABE.md ; sa session NE PEUT PAS pousser sur coord/uebergabe) | ARRÊTÉE | Composer de DispoGruppe, rejouer la régression, RENDU final unique, puis relecture 2cf3a1ca2→tête. Migrations à poser dans l'ordre 140000 → 140100 → 150050 → 150100 ; aucune posée ; 140000 avant le client. |
+| serene-H3 | session_01UVC4StnbSuGa6tkEU2dNzF | voir lots/serene-h3.md | lots/serene-h3.md da257b33e (§14) | ARRÊTÉE | chat+backup REJETÉ (un 401 pendant la photo d'avant perd une semaine) → tour 5 ; relectures verwaltung, FG et portes à relancer (coord/sync-fenetres SYNC/REPRISE-serene/h3-t4-relecture/ bc01d0b60). NON à lnLohnMonatZu et useGeschlosseneMonate. |
+| dispoteam-alle, dispoteam-audio, notfall-sakra-A | — | — | lots/*.md | CLOS | — |
+
+### 13.3 Relectures lancées par moi (sous-agents de ma session, morts avec elle)
+- K3-t3 : fn-datencenter e40076eb6, ecrans-2 42a4ac82d, rouges 974376f61, fin-telefon aab9a5d7f, fn-retours ae59b7248, wiedervorlage-geteilt ed751c4b7, fn-assistent bdd7212be. Preuve attendue : coord/preuves-k3-t3. Absente → relancer (relectures/README.md).
+- H2-bis T7 (4aeeb0f2c). Preuve attendue : coord/preuves-h2b-t3 PREUVE-T7. Absente → relancer.
+- Verdicts déjà rendus et transmis : voir ANTWORTEN.md sur coord/kanal et ETAT-BASCULE 17:30.
+
+### 13.4 Interrupteurs (après le déploiement de fn-retours SEULEMENT)
+`update public.app_config set value = value || '{"abwesenheit:selbstrueckzug":"an","lohn:sammelruecknahme":"an"}'::jsonb where key='read_from'` : staging d'abord, puis prod. Vérifier en relisant la valeur avec outils/lancer-ro.mjs.
+
+### 13.5 Ce que tu recrées dans ton compte
+- Le canal coord/kanal (FRAGEN.md / ANTWORTEN.md) reste valable. Ma boucle de 30 s et ma tâche horaire trig_01JRXAUtkNFrk5uvij2vk4eQ s'arrêtent à la BASCULE FAITE.
+- Recrée une veille (≈ 30 min) qui suit les têtes des branches ci-dessus, les preuves et l'index prod servi.
+- Les sessions ci-dessus appartiennent à l'ancien compte : relance chaque lot non clos dans une session neuve, avec son lots/<lot>.md et le skill lauf4-lot.
+
+### 13.6 Demandes de Wilfrid encore ouvertes
+- Groupe « Dispo » lisible et écrivable par tous : fait côté serveur (150100, non posée) et côté client ; arts Empfehlung et Verweis en WIP.
+- Aucun compte test de la prod dans la messagerie : 140000 (ist_testkonto) et 140100, non posées.
+- Futurs lots à cadrer : lenteur (g6), maId dans ist (106 entrées sans maId), garde serveur sur state:dispomsgs, 1 MA réelle active sans fiche à relier, cloche médicale dans notifv2, 16 comptes test actifs à archiver (jamais DELETE).
