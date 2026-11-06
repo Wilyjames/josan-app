@@ -1,5 +1,7 @@
 # ÉTAT serene-cray (K2) — 2026-11-06 07:15 Berlin
 
+- **H3 (ordre du coordinateur, 08:37 UTC) EN COURS** sur cfb9bb5b4, refs/serene/h3-cfb9 = 2ff8b2907 (local). 3 commits : 4ba2f0923 verwaltung, f8dc2f661 chat+backup, 2ff8b2907 FG. Chaque défaut : banc rouge sur la base, vert, mutants tués (10/10). Aucune ligne décalée (aides en fin de fichier ; FG 1845). Voisins en cours, puis chaîne, portes, ERZEUGEN. App.jsx:8598 laissé de côté (pas de banc rouge possible sans monter App).
+
 - **RENDU e09 pour B** : 36742e287 sur 58a20d623 (arbre d85275175 ; git am : même arbre), patch SYNC/REPRISE-serene/e09-b-36742e287-58a20d623.patch, patch-id 82cffd32ae228fb6d8c07b78633291763063819c. Cause : homonyme (anker ajouté à Sec par 3c3577d6a change la liaison épinglée), aucune vraie lecture, register-projektion.mjs intact. Relecture adverse : ACCEPTÉ au tour 1. d5#2 rejeté (voir plus bas). serene s'arrête.
 
 - **d5#2 : relecture adverse t2 REJETÉE** (3 bloquants, 1 mineur ; SYNC/REPRISE-serene/d5-relecture-t2-verdict.json). ① ③ « RENDU » ne voit pas un parent qui jette ses enfants : 9 évasions neuves vertes sur les deux bases, et la ligne de limite du tour 1 a disparu. ② faux rouge non annoncé : aria-pressed={Boolean(…)}. ③ sans le rejeu des familles N/E/R/L du tour 1, la preuve ne suffit pas pour une garde réécrite. Pas de tour 3 sans ordre du coordinateur (une relecture par lot). e09 pour B en cours.
