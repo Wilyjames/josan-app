@@ -1,4 +1,27 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 06:28 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 07:00 Berlin
+
+## BANDEAU 07:00 Berlin (06:00 UTC) — pour le NOUVEAU coordinateur
+- Le coordinateur s'est arrêté à 06:47 Berlin (quota épuisé). Wilfrid, à 06:55 : « continuer le travail, le übergabe vient plus tard ». **serene CONTINUE** et remet ce bandeau à jour à chaque étape. S'il a plus d'une heure, serene s'est arrêtée : reprendre avec SYNC/REPRISE-serene-cray.md.
+- PROD = STAGING = f8de52306 (refonte/k3-coque, deploy:beide de K3 à 05:30 UTC). Le défaut de la cascade y est toujours : le hotfix n'y est pas. Personne n'ouvre l'app.
+- L'ordre du coordinateur (06:47), et où j'en suis :
+  1. **HOTFIX** (2 relecteurs), puis vérifier qu'il se pose sur f8de52306.
+     - En cours : l'agent de FIN (Opus 5) finit la passe des voisins. À 06:47, 60 bancs étaient faits. 6 étaient rouges, tous dans vt-lns, tous pour la même raison : ENOENT sur docs/AUTOPILOT/VT-LNS/DATENSATZ.json, un fichier absent du worktree clairsemé. C'est un rouge d'environnement, pas un défaut du hotfix ; l'agent doit les rejouer avec ce fichier.
+     - Ensuite, dans l'ordre : le commit (les sources, les bancs, et la seule retouche d'ancre de INVARIANTEN-LAUF-4.json), le 1er relecteur, puis le 2e, indépendant.
+     - Le worktree d'aujourd'hui ne diffère du patch poussé (SYNC/REPRISE-serene/hotfix-ca85-W.patch) que par trois tables, remises comme à ca85 (LIENS-LAUF-4, LIENS-PLAN, drehbuch 27.11), selon la règle de 06:11. Les sources sont les mêmes.
+     - **Pose sur f8de52306, à blanc** (objets seulement) :
+       - ca85b48a4 est un ancêtre de f8de52306 ;
+       - les 24 fichiers du hotfix et les 24 que K3 a changés depuis ca85 (17 dans src/styles/refonte) sont disjoints ;
+       - git merge-tree : aucun conflit.
+       Après le commit, je referai ce contrôle sur le vrai commit. Puis je jouerai le banc du hotfix et ceux de la cascade sur f8de52306 + hotfix.
+  2. **e09 pour B** : LANCÉ à 05:55 UTC (wf_eb937259-9ff). Son agent tourne en Opus 5 (vérifié dans meta.json).
+     - Il part directement du vrai B, 58a20d623 (coord/train21-wip), et non plus de ma reconstitution 4447d2665. Celle-ci ne diffère de B que par 13 tables de docs/ ; src y est identique.
+     - Le déroulé : un correctif puis une relecture adverse, 2 tours au plus.
+     - Le livrable : un commit au-dessus de 58a20d623, la ref refs/serene/e09-b-fix, un patch.
+     - **DÉCISION 11** : je l'ai lancé sans attendre la fin de l'agent de FIN. Sa passe finale dure : 60 bancs sur plusieurs centaines. La machine a de la marge : 4 cœurs, charge 1,3. La priorité reste au hotfix : si la charge dépasse 3, je mets e09 en pause.
+  3. **d5#2** : garde:d5#2 (Opus 5) est en cours depuis 05:23 UTC.
+  4. **Mon recyclage** : après ces trois livraisons.
+- **Correction** : au point 2 de « Pour Wilfrid », la phrase « Cette session K2 tourne en Opus 5 » était fausse. C'est une erreur de mon nettoyage des identifiants (7272d489e) : la session tourne en Opus 5.5. La phrase est corrigée ci-dessous.
+
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -6,7 +29,7 @@
      - j'ai mis en pause le travail de priorité basse (générateur du tutoriel, train 22) ;
      - je garde le hotfix, d5, r355, s53 et e09.
   2. **CLAUSE 548 (« Sonnet 5 et Opus 5, jamais 5.5 »), signalée par la relecture regression#4 d'e09.**
-     - Cette session K2 tourne en Opus 5 : c'est le modèle avec lequel le coordinateur l'a créée (configured_model), et je ne peux pas le changer moi-même.
+     - Cette session K2 tourne en Opus 5.5 : c'est le modèle avec lequel le coordinateur l'a créée (configured_model, et le modèle servi d'après get_session), et je ne peux pas le changer moi-même.
      - Depuis le 25.10, 4480 commits de la flotte sont signés « Claude Opus 5.5 », contre 721 « Opus 5 », dont tout le train 21 et refonte/k3-coque.
      - La skill lauf4-lot le dit aussi : « Un modèle 5.5 : seulement Sonnet 5 ou Opus 5 (clause 548) ».
      - Pour mettre K2 en Opus 5 : choisis Opus 5 dans le menu de cette session. Rien ne se perd.

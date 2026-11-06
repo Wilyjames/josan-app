@@ -1,5 +1,11 @@
 # REPRISE — fenêtre serene-cray (K2) et les 3 autres fenêtres — 2026-11-06 06:40 Berlin (05:40 UTC)
 
+> **BANDEAU 07:00 Berlin** : serene tourne ENCORE. Wilfrid, à 06:55 : « continuer le travail, le übergabe vient plus tard ». Ce prompt servira à la passation, plus tard. L'état courant est en tête de SYNC/ETAT-serene-cray.md.
+> - e09 pour B est lancé chez serene, sur le vrai B 58a20d623 (coord/train21-wip).
+> - Le hotfix est à l'agent de FIN (passe des voisins), avant son commit.
+> - **Avant de lancer un script de SYNC/REPRISE-serene/** : la valeur '<modèle Opus 5>' y tient la place de l'identifiant du modèle, puisqu'aucun identifiant n'est écrit dans un fichier. Remplace-la par l'identifiant d'Opus 5 dans ta copie (scratchpad), jamais dans le dépôt.
+
+
 Écrit par serene-cray à la demande de Wilfrid : « tu n'as plus de Nutzung, un autre compte doit continuer là où tu t'es arrêté ; sauvegarde l'état des 3 autres fenêtres ».
 Tout ce qui n'existait que dans le conteneur de serene est poussé dans **SYNC/REPRISE-serene/** (sur coord/sync-fenetres). Les worktrees, les refs locales refs/serene/* et les workflows en cours de serene seront PERDUS quand sa session s'arrêtera : ne compte pas dessus.
 
