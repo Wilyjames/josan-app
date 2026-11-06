@@ -1,0 +1,17 @@
+SW EXIT=0
+0 src/__tests__/k4/dokumente-nachspielen-kollision-pglite.test.js
+0 src/__tests__/k4/material-rueckgabe-pglite.test.js
+0 src/__tests__/k4/k4-egress-notifv2-conf2-pglite.test.js
+0 src/__tests__/k4/k4-plus-zwei-geraete-pglite.test.js
+0 src/__tests__/k4/k4-notif-kv-aus-pglite.test.js
+0 src/__tests__/k4/signatur-speichern-pglite.test.js
+0 src/__tests__/k4/duplikat-zwei-geraete-pglite.test.js
+0 src/__tests__/k4/offener-kasten-pglite.test.js
+0 src/__tests__/ext19/listen-wache-client-pglite.test.js
+0 src/__tests__/ext19/dokumente-client-schrumpf-pglite.test.js
+0 src/__tests__/k4-welle/k4-welle-kopf-stand-fiche-pglite.test.js
+0 src/__tests__/umzug-u2/dossiers-schreib-zeile-pglite.test.js
+0 src/__tests__/umzug-u2/dokumente-schreib-zeile-pglite.test.js
+0 src/__tests__/umzug-u2/akten-schreib-zeile-pglite.test.js
+124 src/__tests__/umzug-d7/d7-schreib-zeile-pglite.test.js
+0 src/__tests__/k1/material-rueckgabe-grenzen-pglite.test.js

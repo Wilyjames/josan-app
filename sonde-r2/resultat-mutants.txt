@@ -1,0 +1,5 @@
+R1_3947_catch_muet : SURVIT
+R2_3947_import_dynamique : TUÉ par h2bis-tour7.test.js
+R3_anmelden_sans_annonce : TUÉ par r34-kraftstoff-ein-schreiben-je-geste-pglite.test.js
+R4_3947_sans_err : SURVIT
+FIN
