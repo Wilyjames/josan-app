@@ -28,7 +28,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks()
 describe("H2-bis · 3 — journal des sorties de file", () => {
   it("① un tour coupé : la ligne d'abandon nomme TOUTES les clés retenues, sans valeur", async () => {
     const ret = ["state:r1", "state:r2", "state:r3"];
-    const file = { "state:ok": { json: JSON.stringify({ w: 1 }), ts: 10, grund: "netz", konto: KONTO } };   // H2-ter · 3 : signée (sans signature, elle serait garée konto_unbekannt)
+    const file = { "state:ok": { json: JSON.stringify({ w: 1 }), ts: 10, grund: "netz" } };
     for (const [i, k] of ret.entries()) file[k] = { json: JSON.stringify({ geheim: GEHEIM, i }), ts: 20 + i, grund: "kollision", konto: KONTO };
     P.ls.setItem("ausstand:schreiben", JSON.stringify(file));
     const { get, set } = W.teamSpeicher;
