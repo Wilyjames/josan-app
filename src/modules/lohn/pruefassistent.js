@@ -256,6 +256,14 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     //    empêche seulement de CLORE un mois dont des heures n'ont été
     //    constatées par personne. Fail-safe : au pire elle retient une
     //    clôture d'un jour, jamais elle ne paie de travers.
+    // 06.11.2026 · AUDIT m5 (C6) — « 07:00–07:00 » VAUT ZÉRO (lib/lohn.js#netMinutes, ArbZG, audit 25.07), ET
+    //    LE ZÉRO DOIT SE VOIR. La Schicht n'est pas payée (aucune garde de 24 h n'est légale) ; elle retient la
+    //    clôture tant que quelqu'un n'a pas corrigé l'heure ou constaté l'erreur — jamais un euro deviné.
+    const nullSchicht = schichten.filter((s) => s && s.von && s.bis && String(s.von).trim() === String(s.bis).trim());
+    if (nullSchicht.length)
+      add(z, "schicht_beginn_gleich_ende", "hoch",
+        `${nullSchicht.length} Schicht(en) mit Beginn = Ende (z. B. 07:00–07:00) zählen 0 h — Uhrzeit prüfen`,
+        planZiel(nullSchicht[0]));
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);
     if (ohneDurch.length)
       add(z, "stunden_ohne_durchfuehrung", "hoch",
@@ -492,6 +500,7 @@ export const PRUEF_URSACHE = Object.freeze({
   abwesend_mit_stunden: { satz: "Abwesend und trotzdem Stunden", verantwortlich: ["einsatzleiter", "verwaltung"] },
   doppelte_stunden: { satz: "Doppelte Stunden am selben Tag", verantwortlich: ["einsatzleiter"] },
   stunden_tag_hoch: { satz: "Zu viele Stunden an einem Tag", verantwortlich: ["einsatzleiter"] },
+  schicht_beginn_gleich_ende: { satz: "Schicht mit Beginn = Ende (0 h)", verantwortlich: ["einsatzleiter"] },   // AUDIT m5
   zukunft_gezaehlt: { satz: "Schicht nach heute schon gezählt", verantwortlich: ["lohn"] },
   zulage_falsch: { satz: "Zulage passt nicht zur Funktion", verantwortlich: ["lohn", "verwaltung"] },
   zuschlag_ungewoehnlich: { satz: "Zuschläge ungewöhnlich hoch", verantwortlich: ["lohn"] },
