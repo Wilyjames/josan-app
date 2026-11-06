@@ -222,3 +222,15 @@ Constat (§4 bis) :
     - les props de la fenêtre Team restent (ruheKey, ruheTage, anker, titel, satz, klasse)
   - Plus deux rouges déjà déclarés : `leser-anker-poser` ⑬ (artefact ANKER à refabriquer au train) et `flex-zeilen` (déjà rouge sur la base).
 - **Ordre de pose** : 150350 (en cours), puis **150351** (staging, puis prod), avec le kit §6.
+
+## 11. Relecture P2 (preuve coord/preuves-rappels 56b413414), côté A : n1 à n4
+- **n1** (survivants S6, S8, S9 de `push_letzte_aktivitaet`) : le banc `push-abdeckung-pglite` ajoute trois comptes qui n'ont que des sessions :
+  - deux sessions, une ancienne et une récente : c'est la récente qui compte (S6, `max` remplacé par `min`, meurt) ;
+  - `refreshed_at` frais avec `updated_at` ancien (S8 meurt) ;
+  - `updated_at` frais avec `refreshed_at` null (S9 meurt).
+- **n2** (survivant R5 du rollback) : avant le rollback, le banc note les cloches `push_fehlt` déjà retirées, puis vérifie qu'elles gardent leur date `zurueckgezogen_am` au caractère près. R5 (filtre `is null` retiré) meurt.
+- **n3** (survivant S10) : `pg_proc.prosecdef = true` et `proconfig = {search_path=public, pg_temp}`, plus une épingle textuelle sur l'en-tête de la fonction dans 150351. S10 meurt.
+- **n4** (fuseau de `refreshed_at`, aucune action) : dans GoTrue, `auth.sessions.refreshed_at` et `updated_at` sont des `timestamp` SANS fuseau, écrits en UTC.
+  - `to_jsonb(...)::timestamptz` les lit dans le `TimeZone` de la session SQL. Sur Supabase, c'est UTC pour les rôles, pg_cron compris, donc la lecture est juste.
+  - Avec un autre `TimeZone`, l'écart serait au plus de quelques heures, face à un seuil de 30 jours : au pire, un compte bascule un jour plus tôt ou plus tard. Ni cloche en trop ni chiffre faux de façon durable.
+  - Si un jour il faut une lecture exacte : `(… ->> 'refreshed_at')::timestamp at time zone 'UTC'`. Ce serait une migration de plus, pas une retouche de 150351 une fois posée.
