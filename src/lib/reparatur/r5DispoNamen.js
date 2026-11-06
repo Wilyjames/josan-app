@@ -11,7 +11,11 @@
 //   · le name n'est posé QUE s'il est vide ou absent au blob : un nom déjà
 //     saisi n'est JAMAIS écrasé (« déjà rempli », sauté et dit) ;
 //   · aucun autre champ ne change ; une entrée absente du blob est créée
-//     avec { email, name } seulement, et c'est dit.
+//     COMME LE SERVEUR LA CRÉE (dispo_verzeichnis_folgen : { email, drole, id },
+//     lus dans profiles) + name — sans drole, dispoProfile() l'écarterait ; un
+//     profil sans drole est refusé ; et c'est dit.
+//   · la clé du blob est retrouvée SANS tenir compte de la casse (une clé en
+//     casse mêlée est la même entrée, jamais doublée ; deux clés : refus).
 //  Fonctions PURES : le banc les joue sans base.
 // ============================================================
 const t = (v) => (v == null ? "" : String(v).trim());
@@ -39,7 +43,7 @@ export function namenLesen(roh) {
 
 /**
  * @param {Array} p.namen    la liste lue (namenLesen)
- * @param {Array} p.profile  les lignes de public.profiles : { id, email, aktiv, role }
+ * @param {Array} p.profile  les lignes de public.profiles : { id, email, aktiv, role, drole }
  * @param {object} p.blob    la valeur de state:dispoprofiles (objet indexé par e-mail en minuscules)
  * @returns {{ faelle: Array, fehler: Array }}  art : "setzen" | "neu" | "schon"
  */
@@ -53,12 +57,19 @@ export function r5Plan({ namen, profile, blob }) {
     if (p.aktiv !== true) { fehler.push(`${k} : refus — profil inactif`); continue; }
     if (t(p.role) !== "disposition") { fehler.push(`${k} : refus — le profil n'est pas Dispo (role ≠ disposition)`); continue; }
     if (low(p.email) !== n.email) { fehler.push(`${k} : refus — l'e-mail du fichier n'est pas celui du profil`); continue; }
-    const vorher = Object.prototype.hasOwnProperty.call(B, n.email) ? B[n.email] : undefined;
+    const keys = Object.keys(B).filter((x) => low(x) === n.email);
+    if (keys.length > 1) { fehler.push(`${k} : refus — ${keys.length} clés du blob pour cet e-mail (casse différente) : à décider`); continue; }
+    const key = keys.length ? keys[0] : n.email;
+    const vorher = keys.length ? B[key] : undefined;
     if (vorher !== undefined && (!vorher || typeof vorher !== "object" || Array.isArray(vorher))) { fehler.push(`${k} : refus — l'entrée du blob n'est pas un objet`); continue; }
     if (vorher && vorher.email != null && low(vorher.email) !== n.email) { fehler.push(`${k} : refus — l'entrée du blob porte un autre e-mail que sa clé`); continue; }
-    if (vorher === undefined) { faelle.push({ profilId: n.profilId, kurz: k, email: n.email, art: "neu", vorher: null, nachher: { email: n.email, name: n.name } }); continue; }
-    if (t(vorher.name)) { faelle.push({ profilId: n.profilId, kurz: k, email: n.email, art: "schon", vorher, nachher: vorher }); continue; }
-    faelle.push({ profilId: n.profilId, kurz: k, email: n.email, art: "setzen", vorher, nachher: { ...vorher, name: n.name } });
+    if (vorher === undefined) {
+      if (!t(p.drole) || t(p.drole) === "mitarbeiter") { fehler.push(`${k} : refus — entrée absente du blob et profil sans drole Dispo : le serveur ne la créerait pas, l'app l'écarterait`); continue; }
+      faelle.push({ profilId: n.profilId, kurz: k, email: n.email, key, art: "neu", vorher: null, nachher: { email: p.email, drole: p.drole, id: String(p.id).toLowerCase(), name: n.name } });
+      continue;
+    }
+    if (t(vorher.name)) { faelle.push({ profilId: n.profilId, kurz: k, email: n.email, key, art: "schon", vorher, nachher: vorher }); continue; }
+    faelle.push({ profilId: n.profilId, kurz: k, email: n.email, key, art: "setzen", vorher, nachher: { ...vorher, name: n.name } });
   }
   return { faelle, fehler };
 }

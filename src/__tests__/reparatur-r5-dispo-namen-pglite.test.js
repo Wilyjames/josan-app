@@ -17,6 +17,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bu
 import { main } from "../../scripts/reparatur/r5-dispo-namen.mjs";
 import { nurLesend } from "../../scripts/reparatur/_rahmen.mjs";
 import { namenLesen, r5Plan } from "../lib/reparatur/r5DispoNamen.js";
+import { dispoProfile } from "../modules/lohn/bueroPersonal.js";
 
 const MASTER = "00000000-0000-4000-8000-00000000d501";
 //  L'id court (8 premiers signes) doit distinguer les profils, comme les uuid de la prod.
@@ -89,12 +90,24 @@ describe("R5 · les comptes Dispo sans nom", { timeout: 600000 }, () => {
   let ts;
   it("pur : vide ou absent → posé ; déjà saisi → sauté ; inactif, pas Dispo, autre e-mail → refus ; absent du blob → créé {email, name}", () => {
     const { liste } = namenLesen([1, 2, 3, 6].map((n) => ({ profilId: id(n), email: P[n - 1].mail.toUpperCase(), name: ` ${NAMEN[n]} ` })));
-    const profile = P.map((p) => ({ id: id(p.n), email: p.mail, aktiv: p.aktiv, role: p.role }));
+    const profile = P.map((p) => ({ id: id(p.n), email: p.mail, aktiv: p.aktiv, role: p.role, drole: "disponent" }));
     const p = r5Plan({ namen: liste, profile, blob: BLOB });
     expect(p.fehler).toEqual([]);
     expect(p.faelle.map((f) => [f.kurz, f.art])).toEqual([[id(1).slice(0, 8), "setzen"], [id(2).slice(0, 8), "setzen"], [id(3).slice(0, 8), "schon"], [id(6).slice(0, 8), "neu"]]);
     expect(p.faelle[0].nachher).toEqual({ ...BLOB["eins@probe.invalid"], name: "Probe Eins" });
-    expect(p.faelle[3].nachher).toEqual({ email: "sechs@probe.invalid", name: "Probe Sechs" });
+    //  06.11 (relecture du coordinateur) : créée COMME LE SERVEUR (email, drole, id du profil) — sinon dispoProfile() l'écarte.
+    expect(p.faelle[3].nachher).toEqual({ email: "sechs@probe.invalid", drole: "disponent", id: id(6), name: "Probe Sechs" });
+    expect(dispoProfile({ "sechs@probe.invalid": p.faelle[3].nachher }).map((x) => x.name)).toEqual(["Probe Sechs"]);
+    expect(dispoProfile({ "sechs@probe.invalid": { email: "sechs@probe.invalid", name: "Probe Sechs" } })).toEqual([]);
+    //  Sans drole au profil : refus (le serveur ne la créerait pas).
+    expect(r5Plan({ namen: namenLesen([{ profilId: id(6), email: P[5].mail, name: "x" }]).liste, profile: profile.map((x) => ({ ...x, drole: null })), blob: BLOB }).fehler)
+      .toEqual([expect.stringMatching(/refus — entrée absente du blob et profil sans drole Dispo/)]);
+    //  Clé en casse mêlée : la même entrée, retrouvée, jamais doublée ; deux clés : refus.
+    const casse = { ...BLOB, "Sechs@Probe.Invalid": { email: "Sechs@Probe.Invalid", drole: "disponent" } };
+    const c = r5Plan({ namen: namenLesen([{ profilId: id(6), email: P[5].mail, name: "x" }]).liste, profile, blob: casse });
+    expect(c.faelle.map((f) => [f.art, f.key])).toEqual([["setzen", "Sechs@Probe.Invalid"]]);
+    const zwei = r5Plan({ namen: namenLesen([{ profilId: id(6), email: P[5].mail, name: "x" }]).liste, profile, blob: { ...casse, "sechs@probe.invalid": { email: "sechs@probe.invalid" } } });
+    expect(zwei.fehler).toEqual([expect.stringMatching(/refus — 2 clés du blob pour cet e-mail/)]);
     const f = r5Plan({ namen: namenLesen([4, 5].map((n) => ({ profilId: id(n), email: P[n - 1].mail, name: "x" }))).liste, profile, blob: BLOB });
     expect(f.fehler).toEqual([expect.stringMatching(/refus — profil inactif/), expect.stringMatching(/refus — le profil n'est pas Dispo/)]);
     const m = r5Plan({ namen: [{ profilId: id(1), email: "autre@probe.invalid", name: "x" }], profile, blob: BLOB });
@@ -181,6 +194,49 @@ describe("R5 · les comptes Dispo sans nom", { timeout: 600000 }, () => {
     expect(r.text).toMatch(/ÉCHEC : 5000000[0-9] : le miroir dispo_profile ne suit pas/);
   });
 
+  it("un fichier --namen mal formé : refus générique, son contenu n'est JAMAIS imprimé", async () => {
+    const f = join(dir, "kaputt.json"); writeFileSync(f, '[{"profilId": "x", "email": "geheim@probe.invalid", "name": "Geheimer Name"');
+    const r = await jouer(["--welt=staging", `--namen=${f}`, "--erwartet=1"], { sqlTuer: sql });
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/REFUS : fichier --namen illisible \(JSON\)\. Rien n'est lu\./);
+    for (const k of ["geheim", "Geheimer", "profilId"]) expect(r.text).not.toContain(k);
+  });
+
+  it("un profil désactivé entre le plan et l'écriture : relu juste avant, arrêt, rien n'est écrit", async () => {
+    //  La 2e lecture du blob est celle d'après la photo (« jetzt »), juste avant la relecture des profils.
+    let n = 0;
+    const tuer = async (w, q) => {
+      if (/select value, version from public\.app_state where key = 'state:dispoprofiles'/.test(q) && ++n === 2) await roh("update public.profiles set aktiv = false where id = $1", [id(2)]);
+      return sql(w, q);
+    };
+    const vB = await blob();
+    const r = await mitAenderung(async () => {}, async () => {
+      const x = await jouer(["--welt=staging", `--namen=${datei([1, 2, 6])}`, "--erwartet=3", "--anwenden", AK], { sqlTuer: tuer, freigabe: true });
+      return { ...x, nB: await blob() };
+    });
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(new RegExp(`ARRÊT : profil\\(s\\) changé\\(s\\) depuis le plan .* : ${id(2).slice(0, 8)}\\. Rien n'est écrit`));
+    expect(r.nB).toEqual(vB);
+  });
+
+  it("une écriture APRÈS la nôtre (les entrées relues portent les valeurs posées) : pas un ÉCHEC, c'est dit", async () => {
+    let fait = false;
+    const tuer = async (w, q) => {
+      const out = await sql(w, q);
+      if (!fait && q.includes("kv_zeilen_setzen")) {
+        fait = true;
+        await roh("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: MASTER, role: "authenticated" })]);
+        await roh("select public.kv_zeilen_setzen('state:dispoprofiles', $1::jsonb)", [JSON.stringify([{ teil: "", id: "andere@probe.invalid", alt: BLOB["andere@probe.invalid"], neu: JSON.stringify({ ...BLOB["andere@probe.invalid"], tel: "0999" }) }])]);
+      }
+      return out;
+    };
+    const r = await mitAenderung(async () => {}, () => jouer(["--welt=staging", `--namen=${datei([1, 2, 6])}`, "--erwartet=3", "--anwenden", AK], { sqlTuer: tuer, freigabe: true }));
+    expect(fait).toBe(true);
+    expect(r.code, r.text).toBe(0);
+    expect(r.text).toMatch(/une autre écriture a suivi la nôtre \(state:dispoprofiles version 52, la nôtre 51\)/);
+    expect(r.text).not.toMatch(/ÉCHEC/);
+  });
+
   it("la trace au Verlauf ne se pose pas : ÉCHEC rc 1, et il est dit que les noms SONT posés", async () => {
     const tuer = async (w, q) => (/verlauf_anhaengen/.test(q) ? [{ r: { neu: 0, bereits: 0 } }] : sql(w, q));
     const r = await mitAenderung(async () => {}, () => jouer(["--welt=staging", `--namen=${datei([1, 2, 6])}`, "--erwartet=3", "--anwenden", AK], { sqlTuer: tuer, freigabe: true }));
@@ -198,7 +254,8 @@ describe("R5 · les comptes Dispo sans nom", { timeout: 600000 }, () => {
     const nB = await blob();
     expect(nB["eins@probe.invalid"]).toEqual({ ...vB["eins@probe.invalid"], name: "Probe Eins" });
     expect(nB["zwei@probe.invalid"]).toEqual({ ...vB["zwei@probe.invalid"], name: "Probe Zwei" });
-    expect(nB["sechs@probe.invalid"]).toEqual({ email: "sechs@probe.invalid", name: "Probe Sechs" });
+    expect(nB["sechs@probe.invalid"]).toEqual({ email: "sechs@probe.invalid", drole: "disponent", id: id(6), name: "Probe Sechs" });
+    expect(dispoProfile(nB).find((x) => x.kontoId === "sechs@probe.invalid")).toMatchObject({ name: "Probe Sechs", drole: "disponent" });
     for (const k of ["drei@probe.invalid", "vier@probe.invalid", "andere@probe.invalid"]) expect(nB[k]).toEqual(vB[k]);
     expect(Object.keys(nB).sort()).toEqual([...Object.keys(vB), "sechs@probe.invalid"].sort());
     expect(await zeilen()).toEqual(nB);
