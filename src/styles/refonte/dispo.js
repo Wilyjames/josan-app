@@ -170,8 +170,9 @@ ${alle(".kf-item", "padding:12px 14px")}
 }
 
 /* 06.11 : à la souris, ⧉ dupliquer, ⟳ Zwilling et × supprimer n'apparaissaient qu'au survol de la carte,
-   déjà dans l'original. Au bureau ils restent visibles en permanence, un peu atténués, et prennent leur
-   pleine couleur au survol ou au focus. Rien ne change au toucher ni à l'impression.
+   déjà dans l'original. Au bureau ils restent visibles en permanence, un peu atténués (opacité .75 :
+   3,4:1 en clair, 4,2:1 en sombre, au-dessus des 3:1 d'un élément non textuel ; .6 ne donnait que
+   2,5:1 en clair), et prennent leur pleine couleur au survol ou au focus. Rien ne change au toucher ni à l'impression.
    Visibles en permanence, ils ne flottent plus sur le pied de la carte (wochenplan.js les y pose en
    absolu) : ils couvraient le compte « bestätigt » et ⚠. Ils prennent une ligne réservée, à droite sous
    l'heure, et la case grandit d'autant (24 + 4 px) : l'équipe garde sa hauteur. */
@@ -183,7 +184,7 @@ ${alle(".kf-item", "padding:12px 14px")}
  .shell .wm.wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:150px}
  .shell .wm.wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:92px}
  .shell .wm .wm-linien .wm-card .wm-k1{position:relative;padding-bottom:31px}
- .shell .wm .wm-linien .wm-card .wm-k1 :is(.wm-dup,.wm-del){opacity:.6}
+ .shell .wm .wm-linien .wm-card .wm-k1 :is(.wm-dup,.wm-del){opacity:.75}
  .shell .wm .wm-linien .wm-card:is(:hover,:focus-within) .wm-k1 :is(.wm-dup,.wm-del),.shell .wm .wm-linien .wm-card .wm-k1 :is(.wm-dup,.wm-del):is(:hover,:focus-visible){opacity:1}
 }
 `;
