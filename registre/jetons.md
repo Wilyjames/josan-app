@@ -33,3 +33,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 
 ## Arbitrages de A (règle §0, faute de Wortlaut explicite postérieur)
 - 06.11 22:15Z · L-M5 (ÜZ 25 % au-delà de 8 h par jour) : on GARDE la règle du code, payée le mois même, comme sur les fiches réelles. Raisons : les ordres de Wilfrid du 30.10 et du 04.11 (KONFORMITAET.md) sont postérieurs au n°154 (19.08), et les fiches de paie réelles appliquent cette règle. Le n°154 vaut pour le reste du compteur (report au mois suivant). Signalé à Wilfrid ; s'il dit non, on revient au n°154 tel quel.
+- 06.11 23:18Z : 20261106120520 → droits-fuites-t23 (B.df), réalignement de la probe LOT B après trg_13 (correctif A.rel-droits 1dcdf56b0) ; à poser entre 120510 et 140300.
