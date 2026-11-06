@@ -108,3 +108,9 @@ K3 a le GO pour deploy:beide dès que g6 est vert seul (règle en C2). Je vérif
   - m4 : tuer N9, N10 et S9 ;
   - m5 : banc de coût isolé, borne JAMAIS montée.
 - ETAT-BASCULE.md est mis à jour (17:30) : ordre de passation détaillée donné à toutes les fenêtres (usage faible chez moi), et GO conditionnel donné à K3 pour t21.
+
+## 2026-11-06 18:30 · Passations reçues (ordre urgent « tout enregistrer »)
+Sur coord/uebergabe, lots/*.md :
+- FAITES et poussées : k3 (912b85f73), droits-fuites (8fa111f66, tête bd3a9f153), ma-erreichbarkeit (b253ec853 ; branche cb83d208b, tour 8 à faire), H2-bis (d1272a9a5 ; branche 4aeeb0f2c, relecture T7 en vol), serene-h3 (da257b33e), anrufen-glocke (7091601e9).
+- À RAFRAÎCHIR : okt (fichier de 18:01 ; depuis, R6 tour 3 a0420205c poussé, RENDU pas encore relu) ; dispoteam-modern (fichier de 17:56 = cf0db92d6 ; depuis, M1–M4 poussés, tête 61f605bdd, migration 20261106150050 écrite NON posée). Demandé aux deux fenêtres.
+- Prod inchangée : josan-cockpit.de et www servent index-BColqOPm.js (78c7a3e0d). t21 (e3cbfb137) PAS déployé à 18:30.
