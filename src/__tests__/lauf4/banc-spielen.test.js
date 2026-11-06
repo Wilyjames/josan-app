@@ -59,6 +59,13 @@ const BEFUNDE = {
   // une pose RÉELLE (`M03-B01` à 20:00-23:00, une Schicht que le J0 ne porte
   // pas), et c'est elle qui montre le journal muet.
   "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
+  // 06.11.2026 · hotfix Schicht c) — décision du coordinateur. Wortlaut 558 :
+  // rien n'existe pour le MA avant « Plan senden » — la cloche « Schicht
+  // erfasst » vers une Schicht jamais envoyée se tait (glockeFuerMaGesendet).
+  // Le monde VT2609 n'envoie jamais le plan (state:wa vide) : la semaine du
+  // 23.11 est en cours le 26.11 et non envoyée, donc aucun avis ne part. Le
+  // monde n'est pas touché ce soir (il nourrit d'autres attentes).
+  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["NOTIFICATION"],
   // 16.10.2026 — CE CONSTAT EST FERMÉ (BUGS-947, L12), et il quitte la liste
   // par le haut, comme le précédent du 14.10 : « l'entrée est RETIRÉE de la
   // liste, pas mise à vide — un écart nommé est un écart qui existe, et
@@ -167,7 +174,10 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // durchfuehrung|M01 (l'instrument voyait M2 là où la porte refusait ; le
     // monatSoeur de L15 et le bloc de L10 rendent l'essai juste). Le seul FAIL
     // restant est schicht-setzen|M03-B01, le journal muet de la pose (AUDIT).
-    expect(TAG1.summe).toEqual({ PASS: 13, FAIL: 1 });
+    // 06.11.2026 · hotfix Schicht c) : 13 → 12 PASS, 1 → 2 FAIL —
+    // durchfuehrung|M01 NOTIFICATION, nommé dans BEFUNDE (Wortlaut 558 : rien
+    // n'existe pour le MA avant « Plan senden » ; le monde n'envoie pas).
+    expect(TAG1.summe).toEqual({ PASS: 12, FAIL: 2 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {

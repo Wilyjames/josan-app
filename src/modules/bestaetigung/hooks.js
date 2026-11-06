@@ -22,7 +22,7 @@ import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
-  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage, optimistischeAntwort,
+  neueSeitBestaetigung, nichtBestaetigbareTage, optimistischeAntwort,
 } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -75,7 +75,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
   // (Urlaub, Krank) n'est plus « fällig » : « 1 Schicht wartet auf deine
   // Bestätigung » ne se dit pas à un homme en congé. `ausser(e)` vient de
   // l'écran (le jour d'absence qu'il montre déjà).
-  const faelligOhne = (liste) => (typeof ausser === "function" ? liste.filter((e) => !ausser(e)) : liste);
+  //  `ausser` (AUD-D06-G2-007) : appliqué par wochenplanListe, juge du bouton ET du clic (hotfix 06.11 b).
 
   const statusMap = useMemo(
     () => wochenStatus(week, daten.conf, daten.conf2),
@@ -116,8 +116,8 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
     const wocheBestaetigen = async () => {
       if (!name || !tag) return 0;
       // Le même juge que le compteur du bouton : sans ça la barre annonce (2)
-      // et l'acte n'en confirme aucune. `wer` (M3) : la session par maId, le nom en repli.
-      const liste = wochenplanListe(week, wer, statusMap, { ausser });
+      // et l'acte n'en confirme aucune. `wer` (M3) : la session par maId, le nom en repli ; R7' : conf2.
+      const liste = wochenplanListe(week, wer, statusMap, { ausser, conf2: daten.conf2 });
       if (!liste.faellige.length && !liste.aktualisiert.length) return 0;
       const n = await wochenplanBestaetigen({ liste,
         // M3 : une écriture par nom de CELLULE — chacune sous sa clé conf2.
@@ -151,7 +151,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
       // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
       // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
       // i18n, et la langue peut changer sans invalider ce useMemo.
-      faellige: name ? faelligOhne(faelligeVon(week, wer, statusMap)) : [],
+      faellige: name ? wochenplanListe(week, wer, statusMap, { ausser, conf2: daten.conf2 }).faellige : [],   // hotfix 06.11 b) : le juge du clic ; `wer` (M3)
       nichtBestaetigbar: name ? nichtBestaetigbareTage(week, wer, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, wer, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, wer, statusMap) : [],
