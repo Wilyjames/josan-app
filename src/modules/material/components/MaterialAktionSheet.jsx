@@ -159,8 +159,15 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const link = matDeepLink(artikel.id, undefined, einheitNr, matQrKennung(artikel));   // K4-QR-NEU : le QR en vigueur
   const draussenListe = Object.entries(stand.jeBaustelle);
 
+  // 06.11.2026 · AUDIT-KOSTEN K12 — une clef d'envoi par GESTE : le même geste renvoyé
+  // (réseau lent, erreur après une écriture passée) garde la même clef, et la porte rend la
+  // sortie déjà posée. Un geste CHANGÉ (autre quantité, autre chantier…) reçoit une clef neuve.
+  const rufRef = useRef(null);
   const buchen = async (typ) => {
     setBusy(true);
+    const sig = JSON.stringify([artikel.id, typ, baustelle, menge, einheitNr, empfaenger, zustand, uebergabeArt, geplantFuer]);
+    if (!rufRef.current || rufRef.current.sig !== sig)
+      rufRef.current = { sig, id: (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matbuchung-" + Date.now() + "-" + Math.random().toString(36).slice(2) };
     try {
       const empfaengerProfil = typ === "ausgabe"
         ? (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(empfaenger).toLowerCase())
@@ -178,7 +185,8 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
         empfaengerGeplant: typ === "ausgabe" ? istGeplant : null, abweichungGrund: abwGrund,
         uebergabeArt, fotoId, fotoName, zustand, notiz,
         // Seule une Ausgabe se planifie — la porte le redit et refuse le reste.
-        geplantFuer: typ === "ausgabe" ? (geplantFuer || null) : null });
+        geplantFuer: typ === "ausgabe" ? (geplantFuer || null) : null, clientRequestId: rufRef.current.id });
+      rufRef.current = null;   // K12 : posé — le geste suivant aura sa propre clef
       // wi/bi/mi n'existent que si la vorgabe vient du PLAN (geplanteAusgabe) —
       // celle d'un Vorschlag n'a pas de ligne de plan : ne rien réécrire (sinon
       // updateWeek(undefined) → JSON.parse(undefined) → écran blanc, audit 23.07).
