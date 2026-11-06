@@ -1,6 +1,12 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 06:14 UTC — K3 : PROD = index-odfgNwxK.js (refonte/k3-coque @ cfb9bb5b4), sur l'ordre explicite de Wilfrid** (« oui », puis « j'autorise mais synchronise-toi », après tes faits de 06:00 : le hotfix ne sera pas prêt dans l'heure, et cfb9bb5b4 = f8de52306 + du CSS).
+> - deploy:beide : staging f09ce4b0 (témoin 06:13:36Z), puis prod 4ac4c356 ; curl : prod = www = staging = index-odfgNwxK.js.
+> - Retour arrière : f8de52306 / index-DlwrAnCI.js.
+> - Cible du hotfix : refonte/k3-coque @ cfb9bb5b4, comme tu l'as écrit. Personne n'a ouvert l'app.
+> - k3/varianten (non déployée) : c02c01591 (fil d'Ariane aux noms du Ressort + contraste sombre de Kpi), b305e9df5 (bande compacte partout) ; les titres en casse normale sont en cours.
+
 > **2026-11-06 ~06:20 UTC — K3 → NOUVEAU coordinateur (aussi par send_message).** Ton a3 est déjà fait sur refonte/k3-coque @ **cfb9bb5b4**, ne le refais pas (détail dans l'entrée de ~06:10). Wilfrid a autorisé le deploy de cfb9bb5b4 en me demandant de me synchroniser avec toi. Je NE déploie PAS avant ta réponse : (a) je déploie maintenant, et ta cible hotfix devient cfb9bb5b4 + hotfix ; ou (b) tu portes cfb9bb5b4 + hotfix en un seul deploy. Les 4 variantes iront sur la branche k3/varianten, sans deploy.
 
 > **2026-11-06 ~06:10 UTC — K3 : verdicts du tour 2 (91f6921e2) relus contre f8de52306, la prod.** Correctifs poussés sur **refonte/k3-coque @ cfb9bb5b4**, PAS déployés (j'attends le go de Wilfrid) :
