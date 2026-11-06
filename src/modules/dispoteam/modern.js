@@ -15,7 +15,7 @@
 //      Unterschied (nachrichtenZusammenfuehren) ; ein zweiter Klick nimmt sie.
 //  4.5 « schreibt… », Zitat, Tagestrenner — KEIN Bearbeiten, KEIN Löschen.
 // ============================================================
-import { kennungen, em, uhrzeit, istVon, geplant } from "./logic.js";
+import { kennungen, em, uhrzeit, istVon, geplant, istTestkonto } from "./logic.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -229,6 +229,7 @@ export function reaktionGlocke(m, emoji, kontoId, werName, von = "", ich = null)
   const k = clean(kontoId);
   if (!m || !m.id || !k || !clean(emoji)) return null;
   if (ich && istVon(m, ich)) return null;                                     // meine eigene Nachricht
+  if (istTestkonto(m.from) || istTestkonto(ich && ich.email)) return null;     // nie ein Push von / an ein Testkonto
   return {
     id: reaktionGlockeId(m, von || "?", k), an: "konto:" + k, typ: "dispo_nachricht", prioritaet: "info",
     titel: "Reaktion von " + (clean(werName) || "Kollege") + ": " + clean(emoji),
@@ -297,6 +298,7 @@ export const SCHREIBT_AUS_MS = 6000;
 export const schreibtFaellig = (letzte, jetzt = Date.now()) => !letzte || jetzt - letzte >= SCHREIBT_TAKT_MS;
 /** Schreibt der Kollege mir gerade ? (`signale` : { konto: { an, ts } }) */
 export function schreibtGerade(signale, kollege, ich, jetzt = Date.now()) {
+  if (istTestkonto(kollege && kollege.email) || istTestkonto(ich && ich.email)) return false;
   const me = kennungen(ich);
   return kennungen(kollege).some((k) => {
     const s = objekt(signale)[k];

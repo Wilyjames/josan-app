@@ -73,6 +73,12 @@ export const DM_GLOCKE_TYP = "dispo_nachricht";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 export const em = (e) => clean(e).toLowerCase();
+/** 06.11.2026 (Regel Wilfrid, vorrangig) : ein Testkonto der Produktion
+ *  (@josan-test.invalid) erscheint NIRGENDS in der Nachrichtenwelt — Liste,
+ *  Empfänger, Gruppe, Haken, « schreibt… », Glocke/Push. EINE Prüfung ; die SQL-
+ *  Schwester heißt public.ist_testkonto (20261106140100). */
+export const TESTKONTO_DOMAIN = "@josan-test.invalid";
+export const istTestkonto = (email) => em(email).endsWith(TESTKONTO_DOMAIN);
 const zahl = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 
 /** Initialen für den Avatar : « Annie Kunz » → « AK », « leo@x » → « LE ». */
@@ -164,6 +170,7 @@ export function kontoIdVon(praesenz, email) {
  *  (nach « seit »), dann offline (nach « zuletzt », Name). */
 export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungelesen = {} } = {}) {
   const me = em(ich);
+  if (istTestkonto(me)) return { online: [], offline: [] };   // ein Testkonto sieht niemanden
   const lebend = new Map(personenVon(praesenz).filter((p) => em(p.email)).map((p) => [em(p.email), { ...p, email: em(p.email) }]));
   // Im Kanal, aber keinem Eintrag des Registers zuzuordnen : mit seinem Namen
   // sichtbar (online), ohne Adresse — also nicht anschreibbar.
@@ -173,10 +180,10 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
   const alle = new Map();
   for (const p of Object.values(dispoProfiles || {})) {
     const m = em(p && p.email);
-    if (m) alle.set(m, { email: m, id: em(p.id || p.kontoId) || null, name: clean(p.name), drole: clean(p.drole) });
+    if (m && !istTestkonto(m)) alle.set(m, { email: m, id: em(p.id || p.kontoId) || null, name: clean(p.name), drole: clean(p.drole) });
   }
   // Wer gerade da ist, aber (noch) kein Profil im Register hat, fehlt nicht.
-  for (const p of lebend.values()) if (!alle.has(p.email)) alle.set(p.email, { email: p.email, id: em(p.kontoId) || null, name: p.name, drole: "" });
+  for (const p of lebend.values()) if (!alle.has(p.email) && !istTestkonto(p.email)) alle.set(p.email, { email: p.email, id: em(p.kontoId) || null, name: p.name, drole: "" });
   const online = [], offline = [];
   for (const k of alle.values()) {
     if (k.email === me) continue;
@@ -364,6 +371,7 @@ export function nachrichtFehler(n) {
   const x = n || {};
   if (!em(x.from) && !em(x.fromId)) return "Kein Absender";
   if (![...liste(x.to), ...liste(x.toIds)].map(em).filter(Boolean).length) return "Empfänger wählen";
+  if ([x.from, ...liste(x.to), ...liste(x.cc)].some(istTestkonto)) return "Testkonten nehmen nicht am Dispo-Team teil";
   if (x.art && !NACHRICHT_ARTEN.includes(x.art)) return "Unbekannte Art";
   if (x.art === "empfehlung" && !clean(x.titel)) return "Titel der Empfehlung fehlt";
   if (x.art === "aufgabe" && !clean(x.titel)) return "Titel der Aufgabe fehlt";
@@ -656,6 +664,7 @@ export const GLOCKE_TITEL = Object.freeze({
 export function dmGlocke(m, kontoId, { art = null, wer: werName = null } = {}) {
   const k = clean(kontoId);
   if (!m || !m.id || !k) return null;
+  if ([m.from, ...liste(m.to), ...liste(m.cc)].some(istTestkonto)) return null;   // nie ein Push von / an ein Testkonto
   const a = art || (NACHRICHT_ARTEN.includes(m.art) ? m.art : "nachricht");
   const wer = werName || vorname(m.fromName, m.from);
   return {

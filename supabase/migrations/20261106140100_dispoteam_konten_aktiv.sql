@@ -13,7 +13,25 @@
 --  Fehlt die Funktion (noch nicht eingespielt), zeigt das Fenster das
 --  Register wie bisher und sagt es klein dazu.
 --  Wiederholbar.
+--
+--  06.11.2026 (Regel Wilfrid, vorrangig) : KEIN Testkonto der Produktion in
+--  der Nachrichtenwelt. Testkonten = Adressen @josan-test.invalid (16 in der
+--  Prod, alle aktiv). EINE Definition : public.ist_testkonto(email) — auch
+--  die Gruppe « Dispo » (20261106150100) benutzt sie. Ein Testkonto steht in
+--  keiner Liste, und ein Testkonto, das sich anmeldet, liest niemanden.
 -- ============================================================
+create or replace function public.ist_testkonto(p_email text)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select lower(btrim(coalesce(p_email, ''))) like '%@josan-test.invalid';
+$$;
+grant execute on function public.ist_testkonto(text) to authenticated, service_role;
+comment on function public.ist_testkonto(text) is
+  '06.11.2026 · Testkonto der Produktion (@josan-test.invalid) — nie in der Dispo-Nachrichtenwelt (Liste, Gruppe, Push).';
+
 create or replace function public.dispo_team_konten()
 returns table (id uuid, email text, drole text, aktiv boolean)
 language sql
@@ -25,8 +43,10 @@ as $$
     from public.profiles p
    where p.role = 'disposition'
      and coalesce(btrim(p.email), '') <> ''
+     and not public.ist_testkonto(p.email)
      and exists (select 1 from public.profiles ich
-                  where ich.id = auth.uid() and ich.role = 'disposition' and coalesce(ich.aktiv, false));
+                  where ich.id = auth.uid() and ich.role = 'disposition' and coalesce(ich.aktiv, false)
+                    and not public.ist_testkonto(ich.email));
 $$;
 revoke execute on function public.dispo_team_konten() from public, anon;
 grant execute on function public.dispo_team_konten() to authenticated, service_role;

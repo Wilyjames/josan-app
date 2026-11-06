@@ -24,7 +24,7 @@ import { DEMO, istTeamModus } from "../../lib/storage.js";
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalstatus.js";
 import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen } from "./praesenzSpeicher.js";
 import { AKTIV_GRENZE_MS } from "./modern.js";
-import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast } from "./logic.js";
+import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast, istTestkonto } from "./logic.js";
 
 /** Die Präsenz lesen (alle Schirme teilen denselben Speicher des Tabs). */
 export function useDispoPraesenz() {
@@ -86,7 +86,8 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
   const kanalRef = useRef(null);   // { kanal, bereit, sync, supabase }
 
   useEffect(() => {
-    if (!kontoId || !email || DEMO || !istTeamModus()) return undefined;
+    // 06.11 (Regel Wilfrid) : ein Testkonto tritt dem Kanal nicht bei — niemand sieht es, niemand hört sein « schreibt ».
+    if (!kontoId || !email || istTestkonto(email) || DEMO || !istTeamModus()) return undefined;
     let zu = false, uhr = null, versuche = 0;
     const schliessen = (k) => {
       if (!k) return;

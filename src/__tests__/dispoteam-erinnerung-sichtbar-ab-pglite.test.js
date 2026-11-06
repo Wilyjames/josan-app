@@ -182,4 +182,22 @@ describe("Dispo-Team · dispo_team_konten (20261106140100)", () => {
     } finally { await db.exec("reset role"); }
     expect((await un("select has_function_privilege('anon', 'public.dispo_team_konten()', 'EXECUTE') as x")).x).toBe(false);
   });
+
+  // 06.11 (Regel Wilfrid, vorrangig) : kein Testkonto der Produktion (@josan-test.invalid).
+  it("ein Testkonto wird nicht gelesen — und ein angemeldetes Testkonto liest niemanden", async () => {
+    const TK = "00000000-0000-4000-8000-0000000000e4";
+    await alsServer();
+    await db.exec(`update public.profiles set aktiv = true where id = '${EVA}';
+      insert into auth.users (id, email) values ('${TK}', 'p-rolle-lohn@josan-test.invalid');
+      insert into public.profiles (id, email, role, drole, droles, aktiv) values ('${TK}', 'p-rolle-lohn@josan-test.invalid', 'disposition', 'lohn', '{}', true);`);
+    expect((await un("select public.ist_testkonto(' P-Rolle-X@JOSAN-TEST.invalid ') as a, public.ist_testkonto('ida@example.test') as b"))).toEqual({ a: true, b: false });
+    await db.exec("set role authenticated");
+    try {
+      await als(TOM);
+      const r = await q("select email from public.dispo_team_konten() order by email");
+      expect(r.map((x) => x.email)).toEqual(["eva.einsatz@example.test", "tom.leiter@example.test"]);
+      await als(TK);
+      expect(await q("select * from public.dispo_team_konten()")).toEqual([]);
+    } finally { await db.exec("reset role"); }
+  });
 });
