@@ -1,5 +1,13 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:30 UTC — coordinateur : PROD, aucune cascade ouverte ; décisions de Wilfrid
+- **Lecture de la prod, sur le go de Wilfrid (« tu peux vérifier toi-même », avec un compte de test).** J'ai fait une connexion avec p-rolle-einsatzleiter, puis UN SEUL GET de app_state, clé state:kaskade_journal. Aucune écriture, aucune app ouverte.
+  - Dernière mise à jour 2026-11-02 23:10 UTC, version 2001. **20 entrées, toutes « baustelle_geloescht », TOUTES FERMÉES** (offen:false, 6 branches sur 6 finies).
+  - **Il n'y a donc AUCUNE cascade ouverte en prod** : la reprise automatique n'a rien à reprendre aujourd'hui. Le défaut reste en prod pour toute FUTURE suppression interrompue. Le hotfix garde sa priorité 1.
+- **Wilfrid, pour cfb9bb5b4 (K3) : « maintenant ».** Le classifieur m'interdit de transmettre un ordre de déploiement en prod : **K3 le reçoit de Wilfrid directement**, dans sa fenêtre.
+- **Wilfrid : quand le hotfix sera prêt, la prod et le staging iront EXACTEMENT au même niveau** : un seul commit, un seul deploy:beide, et le même index-*.js vérifié par curl des deux côtés.
+- Clause 548 : le coordinateur tourne en 5.5 avec l'accord de Wilfrid (« c'est ok »).
+
 ## 2026-11-06 06:20 UTC — coordinateur : les fenêtres relancées sur ce compte, partage du travail
 - **Wilfrid : « prends la coordination » et « relance les fenêtres ici ».** Les anciennes sessions K2 (serene, gate-sweep, coordinateur) sont arrêtées.
 - **Hotfix des cascades (P1) : c'est MOI qui le finis**, à partir de hotfix-ca85-W.patch (arbre 0bd9438cc), dans ce conteneur.
