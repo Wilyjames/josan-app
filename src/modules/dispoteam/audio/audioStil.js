@@ -6,7 +6,7 @@
 // ============================================================
 export const AUDIO_CSS = `
 .dta-ic{flex:0 0 auto;display:block}
-.dta-knopf{display:inline-grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);cursor:pointer;padding:0}
+.dta-knopf{min-height:0;display:inline-grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);cursor:pointer;padding:0}
 .dta-knopf:hover{background:var(--flaeche-hoch)}
 .dta-knopf:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .dta-knopf[disabled]{opacity:.5;cursor:default}
@@ -19,9 +19,10 @@ export const AUDIO_CSS = `
 @keyframes dta-puls{50%{opacity:.35}}
 .dta-pegel{display:flex;align-items:center;gap:2px;height:24px;flex:1 1 auto;min-width:40px;overflow:hidden}
 .dta-pegel i{display:block;width:3px;border-radius:2px;background:var(--akzent);min-height:3px;transition:height .1s linear}
-.dta-hinweis{font-size:var(--fs-xs);color:var(--tx-muted)}
+.dta-hinweis{font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap}
+@media(max-width:480px){.dta-leiste{gap:4px;padding:4px 6px}.dta-leiste .dta-pegel{min-width:24px}}
 .dta-fehler{font-size:var(--fs-sm);color:var(--st-gefahr);background:var(--st-gefahr-fl);border-radius:12px;padding:8px 12px;max-width:42em}
-.dta-vorhoeren{flex:1 1 auto;min-width:0;height:32px}
+.dta-vorhoeren{flex:1 1 0;width:100%;min-width:0;height:32px}
 /* — Bulle — */
 .dta-blase{display:flex;align-items:center;gap:8px;min-width:0;width:100%;max-width:340px;padding:6px 10px 6px 6px;border-radius:16px;background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche));border:1px solid var(--linie);box-sizing:border-box;color:var(--tinte)}
 .dta-blase[data-zustand="fehlt"]{color:var(--tx-muted)}
@@ -32,7 +33,7 @@ export const AUDIO_CSS = `
 .dta-welle i.dta-gespielt{background:var(--akzent)}
 .dta-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
 .dta-dauer{font-variant-numeric:tabular-nums;font-size:var(--fs-xs);color:var(--tx-muted)}
-.dta-tempo{font-size:var(--fs-xs);font-weight:700;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);color:var(--tinte);padding:1px 6px;cursor:pointer;min-width:3.2em}
+.dta-tempo{min-height:0;height:auto;line-height:1.4;font-size:var(--fs-xs);font-weight:700;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);color:var(--tinte);padding:1px 6px;cursor:pointer;min-width:3.2em}
 .dta-tempo:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 `;
 

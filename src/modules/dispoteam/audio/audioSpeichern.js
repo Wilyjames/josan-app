@@ -7,7 +7,7 @@
 //  les niveaux relevés pendant l'enregistrement (`meta.pegel`), sinon [].
 // ============================================================
 import { prepFile, saveFile } from "../../../lib/files.js";
-import { AUDIO_MAX_BYTES, WELLENFORM_MAX, wellenformNormieren } from "./vertrag.js";
+import { AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, WELLENFORM_MAX, mimeErlaubt, wellenformNormieren } from "./vertrag.js";
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "sn-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 const endung = (mime) => (/mp4|aac|m4a/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : "webm");
@@ -42,8 +42,9 @@ export async function wellenformBerechnen(blob, { AudioContextCtor, pegel } = {}
 export async function audioSpeichern(blob, meta = {}, deps = {}) {
   const { prep = prepFile, save = saveFile, id = neueId, AudioContextCtor } = deps;
   if (!blob || !blob.size) throw new Error("Sprachnachricht ist leer");
-  if (blob.size > AUDIO_MAX_BYTES) throw new Error("Sprachnachricht zu groß (max. 3 MB)");
   const mime = String(meta.mime || blob.type || "audio/webm");
+  if (!mimeErlaubt(mime)) throw new Error("Sprachnachricht ohne Audioformat");
+  if (blob.size > AUDIO_MAX_BYTES) throw new Error(AUDIO_MAX_TEXT);
   const { wellenform, dauerMs: dekodiert } = await wellenformBerechnen(blob, { AudioContextCtor, pegel: meta.pegel });
   const dauerMs = Math.round(Number(meta.dauerMs) || dekodiert || 0);
   const dateiId = id();

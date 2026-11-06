@@ -6,24 +6,25 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { aufnahmeErstellen, fehlerArt, FEHLER_TEXTE } from "../aufnahme.js";
 import { audioSpeichern, wellenformBerechnen } from "../audioSpeichern.js";
-import { anmelden, spielen, umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText } from "../wiedergabe.js";
+import { anmelden, spielen, umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, blaseVerbinden, istAngemeldet } from "../wiedergabe.js";
+import { prepFile, DATEI_DATA_URL_MAX } from "../../../../lib/files.js";
 import {
-  audioNachricht, audioFehler, mimeWaehlen, dauerText, audioPushText, istAudioNachricht, AUDIO_MAX_MS, AUDIO_MAX_BYTES, TEXT_NICHT_MOEGLICH,
+  audioNachricht, audioFehler, mimeWaehlen, dauerText, audioPushText, istAudioNachricht, AUDIO_MAX_MS, AUDIO_MAX_BYTES, AUDIO_MAX_TEXT, TEXT_NICHT_MOEGLICH, mimeErlaubt,
 } from "../vertrag.js";
-import { AufnahmeAnsicht } from "../AudioAufnahme.jsx";
-import AudioBlase, { BlaseAnsicht } from "../AudioBlase.jsx";
+import { AufnahmeAnsicht, zuGross } from "../AudioAufnahme.jsx";
+import AudioBlase, { BlaseAnsicht, dateiSpielbar } from "../AudioBlase.jsx";
 import { AUDIO_CSS } from "../audioStil.js";
 import { anzeigeArt } from "../../logic.js";
 
 // — les simulateurs —
-function fakeUmgebung({ unterstuetzt = ["audio/webm;codecs=opus", "audio/mp4"], gum = "ok" } = {}) {
+function fakeUmgebung({ unterstuetzt = ["audio/webm;codecs=opus", "audio/mp4"], gum = "ok", startWirft = false, ctorWirft = false, leer = false } = {}) {
   const spuren = [{ stopped: false, stop() { this.stopped = true; } }];
   const stream = { getTracks: () => spuren };
   class MR {
     static isTypeSupported(m) { return unterstuetzt.includes(m); }
-    constructor(s, opts) { this.stream = s; this.mimeType = opts.mimeType; this.state = "inactive"; MR.letzter = this; }
-    start() { this.state = "recording"; }
-    stop() { this.state = "inactive"; this.ondataavailable({ data: new Blob(["abc"], { type: this.mimeType }) }); this.onstop(); }
+    constructor(s, opts) { if (ctorWirft) throw new Error("NotSupportedError"); this.stream = s; this.mimeType = opts.mimeType; this.state = "inactive"; MR.letzter = this; MR.zahl = (MR.zahl || 0) + 1; }
+    start() { if (startWirft) throw new Error("InvalidStateError"); this.state = "recording"; }
+    stop() { this.state = "inactive"; this.ondataavailable({ data: new Blob(leer ? [] : ["abc"], { type: this.mimeType }) }); this.onstop(); }
   }
   class AC {
     constructor() { AC.offen = (AC.offen || 0) + 1; }
@@ -31,12 +32,14 @@ function fakeUmgebung({ unterstuetzt = ["audio/webm;codecs=opus", "audio/mp4"], 
     createMediaStreamSource() { return { connect() {} }; }
     close() { AC.offen -= 1; }
   }
+  let freigeben = null;
   const getUserMedia = vi.fn(async () => {
+    if (gum === "spaet") { await new Promise((r) => { freigeben = r; }); return stream; }
     if (gum === "verweigert") { const e = new Error("no"); e.name = "NotAllowedError"; throw e; }
     if (gum === "kein") { const e = new Error("no"); e.name = "NotFoundError"; throw e; }
     return stream;
   });
-  return { umgebung: { navigator: { mediaDevices: { getUserMedia } }, MediaRecorder: MR, AudioContext: AC }, spuren, MR, AC, getUserMedia };
+  return { umgebung: { navigator: { mediaDevices: { getUserMedia } }, MediaRecorder: MR, AudioContext: AC }, spuren, MR, AC, getUserMedia, freigeben: () => freigeben && freigeben() };
 }
 
 describe("Aufnahme (enregistreur simulé)", () => {
@@ -209,5 +212,148 @@ describe("Contrat de données", () => {
   });
   it("CSS : seulement des jetons", () => {
     expect(AUDIO_CSS).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|z-index|position:\s*fixed|!important/);
+  });
+});
+
+const flush = async () => { for (let i = 0; i < 5; i++) await Promise.resolve(); };
+class FakeAudio {
+  constructor() { this.paused = true; this.currentTime = 0; this.duration = 42; this.playbackRate = 1; this.h = {}; }
+  addEventListener(n, f) { (this.h[n] = this.h[n] || new Set()).add(f); }
+  removeEventListener(n, f) { this.h[n] && this.h[n].delete(f); }
+  feuer(n) { for (const f of this.h[n] || []) f(); }
+  play() { this.paused = false; this.feuer("play"); return Promise.resolve(); }
+  pause() { if (!this.paused) { this.paused = true; this.feuer("pause"); } }
+  zahl() { return Object.values(this.h).reduce((a, s) => a + s.size, 0); }
+}
+
+describe("Aufnahme — courses et erreurs (relecture coord 07a9a2661)", () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-11-06T09:00:00Z")); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("démontage pendant getUserMedia : le flux arrivé en retard est fermé, rien n'enregistre", async () => {
+    const f = fakeUmgebung({ gum: "spaet" }); const melde = vi.fn();
+    const a = aufnahmeErstellen({ umgebung: f.umgebung, onZustand: melde });
+    const p = a.starten(); await flush();
+    expect(a.zustand().phase).toBe("startet");
+    a.entsorgen(); melde.mockClear();
+    f.freigeben(); await p; await flush();
+    expect(f.spuren[0].stopped).toBe(true);
+    expect(f.MR.zahl || 0).toBe(0);
+    expect(melde).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(3000); expect(melde).not.toHaveBeenCalled();
+  });
+
+  it("Abbrechen pendant la demande du micro : flux fermé, retour à « bereit »", async () => {
+    const f = fakeUmgebung({ gum: "spaet" });
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    const p = a.starten(); await flush();
+    await a.abbrechen();
+    f.freigeben(); await p; await flush();
+    expect(a.zustand().phase).toBe("bereit");
+    expect(f.spuren[0].stopped).toBe(true);
+    expect(f.MR.zahl || 0).toBe(0);
+  });
+
+  it("double clic : un seul getUserMedia, un seul enregistreur, tout fermé à l'arrêt", async () => {
+    const f = fakeUmgebung({ gum: "spaet" });
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    const p1 = a.starten(), p2 = a.starten(); await flush();
+    expect(f.getUserMedia).toHaveBeenCalledTimes(1);
+    f.freigeben(); await p1; await p2; await flush();
+    expect(f.MR.zahl).toBe(1);
+    expect(f.AC.offen).toBe(1);
+    await a.starten(); expect(f.getUserMedia).toHaveBeenCalledTimes(1);   // pendant l'enregistrement aussi
+    vi.advanceTimersByTime(1000);
+    await a.stoppen();
+    expect(f.spuren[0].stopped).toBe(true); expect(f.AC.offen).toBe(0);
+    vi.advanceTimersByTime(AUDIO_MAX_MS + 1000); expect(a.zustand().phase).toBe("fertig");   // aucun intervalle orphelin
+  });
+
+  it("rec.start() lève : pistes arrêtées, AudioContext fermé, message nommé", async () => {
+    const f = fakeUmgebung({ startWirft: true });
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    await a.starten();
+    expect(a.zustand()).toMatchObject({ phase: "fehler", fehler: "start-fehler" });
+    expect(f.spuren[0].stopped).toBe(true); expect(f.AC.offen).toBe(0);
+    expect(renderToStaticMarkup(<AufnahmeAnsicht zustand={a.zustand()} />)).toContain(FEHLER_TEXTE["start-fehler"]);
+  });
+
+  it("new MediaRecorder lève : pistes arrêtées", async () => {
+    const f = fakeUmgebung({ ctorWirft: true });
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    await a.starten();
+    expect(a.zustand()).toMatchObject({ phase: "fehler", fehler: "nicht-moeglich" });
+    expect(f.spuren[0].stopped).toBe(true);
+  });
+
+  it("un enregistrement de 0 octet ne va pas jusqu'à « fertig »", async () => {
+    const f = fakeUmgebung({ leer: true });
+    const a = aufnahmeErstellen({ umgebung: f.umgebung });
+    await a.starten(); vi.advanceTimersByTime(800);
+    expect(await a.stoppen()).toBeNull();
+    expect(a.zustand()).toMatchObject({ phase: "fehler", fehler: "leer" });
+    expect(f.spuren[0].stopped).toBe(true);
+  });
+
+  it("vue : aria-pressed suit le démarrage ; « zu groß » désactive Senden", () => {
+    expect(renderToStaticMarkup(<AufnahmeAnsicht zustand={{ phase: "startet" }} />)).toMatch(/aria-pressed="true"[^>]*disabled|disabled[^>]*aria-pressed="true"/);
+    expect(renderToStaticMarkup(<AufnahmeAnsicht zustand={{ phase: "bereit" }} />)).toContain('aria-pressed="false"');
+    const gross = { blob: { size: AUDIO_MAX_BYTES + 1 } };
+    expect(zuGross(gross)).toBe(true); expect(zuGross({ blob: { size: AUDIO_MAX_BYTES } })).toBe(false);
+    const h = renderToStaticMarkup(<AufnahmeAnsicht zustand={{ phase: "fertig", dauerMs: 9000 }} gesperrt sendeFehler={AUDIO_MAX_TEXT} />);
+    expect(h).toMatch(/disabled=""[^>]*aria-label="Senden"/);
+  });
+});
+
+describe("Limite unique, avec le VRAI prepFile", () => {
+  beforeEach(() => {
+    globalThis.FileReader = class { readAsDataURL(b) { b.arrayBuffer().then((buf) => { this.result = "data:" + b.type + ";base64," + Buffer.from(buf).toString("base64"); this.onload(); }, (e) => this.onerror(e)); } };
+  });
+  afterEach(() => { delete globalThis.FileReader; });
+  const mime = "audio/webm;codecs=opus";
+  it("la borne est celle de prepFile : max passe, max+1 refusé par un seul message", async () => {
+    expect(AUDIO_MAX_BYTES).toBe(Math.floor((DATEI_DATA_URL_MAX - ("data:" + mime + ";base64,").length) / 4) * 3);
+    const save = vi.fn(async () => {});
+    const r = await audioSpeichern(new Blob([new Uint8Array(AUDIO_MAX_BYTES)], { type: mime }), { mime, dauerMs: 60000 }, { save, AudioContextCtor: null, id: () => "sn-rand" });
+    expect(r.groesse).toBe(AUDIO_MAX_BYTES);
+    expect(save.mock.calls[0][1].data.length).toBeLessThanOrEqual(DATEI_DATA_URL_MAX);
+    await expect(audioSpeichern(new Blob([new Uint8Array(AUDIO_MAX_BYTES + 1)], { type: mime }), { mime, dauerMs: 60000 }, { save, AudioContextCtor: null })).rejects.toThrow(AUDIO_MAX_TEXT);
+    // et prepFile lui-même refuse le bloc suivant : la borne n'est pas plus large que la chaîne
+    await expect(prepFile(new File([new Uint8Array(AUDIO_MAX_BYTES + 3)], "x.webm", { type: mime }))).rejects.toThrow("zu groß");
+    expect(AUDIO_MAX_TEXT).toBe("Sprachnachricht zu groß (max. 2,5 MB)");
+  });
+});
+
+describe("Lecture unique : bulle et réécoute inscrites", () => {
+  it("blaseVerbinden inscrit, applique la vitesse, suit play/pause/error, et retire tout au démontage", () => {
+    const el = new FakeAudio(), autre = new FakeAudio();
+    const spielt = vi.fn(), fehler = vi.fn();
+    const ab = blaseVerbinden(el, { tempo: 1.5, onSpielt: spielt, onPosition: () => {}, onFehler: fehler });
+    expect(istAngemeldet(el)).toBe(true); expect(el.playbackRate).toBe(1.5);
+    const abAutre = anmelden(autre);
+    el.play(); expect(spielt).toHaveBeenLastCalledWith(true);
+    autre.play(); expect(el.paused).toBe(true); expect(spielt).toHaveBeenLastCalledWith(false);
+    el.feuer("error"); expect(fehler).toHaveBeenCalledTimes(1);
+    ab(); abAutre();
+    expect(istAngemeldet(el)).toBe(false); expect(el.zahl()).toBe(0); expect(autre.zahl()).toBe(0);
+  });
+  it("le lecteur de réécoute (commandes natives) met les bulles en pause", () => {
+    const blase = new FakeAudio(), vorhoer = new FakeAudio();
+    const a = blaseVerbinden(blase, {}), b = anmelden(vorhoer);
+    blase.play(); vorhoer.play();
+    expect(blase.paused).toBe(true);
+    a(); b();
+  });
+  it("bulle : wellenform invalide ou fichier qui n'est pas data:audio/ → nicht verfügbar", () => {
+    expect(renderToStaticMarkup(<AudioBlase audio={{ dateiId: "sn-1", dauerMs: 5000, wellenform: new Array(65).fill(0.5) }} />)).toContain("nicht verfügbar");
+    expect(renderToStaticMarkup(<AudioBlase audio={{ dateiId: "sn-1", dauerMs: 5000, wellenform: [2] }} />)).toContain("nicht verfügbar");
+    expect(dateiSpielbar({ data: "data:audio/webm;base64,AAA" })).toBe(true);
+    expect(dateiSpielbar({ data: "data:text/html;base64,AAA" })).toBe(false);
+    expect(dateiSpielbar({ data: "data:image/png;base64,AAA" })).toBe(false);
+  });
+  it("mime : liste blanche", () => {
+    for (const m of ["audio/webm", "audio/webm;codecs=opus", "audio/ogg; codecs=opus", "audio/mp4", "audio/mpeg"]) expect(mimeErlaubt(m)).toBe(true);
+    for (const m of ["audio/x-evil", "video/mp4", "text/html", "audio/webm;evil=1", ""]) expect(mimeErlaubt(m)).toBe(false);
+    expect(() => audioNachricht({ dateiId: "a", mime: "audio/x-evil", dauerMs: 1000, wellenform: [] })).toThrow("Audioformat");
   });
 });

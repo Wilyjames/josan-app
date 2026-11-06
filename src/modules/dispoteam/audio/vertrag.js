@@ -13,7 +13,19 @@
 // ============================================================
 export const AUDIO_ART = "audio";
 export const AUDIO_MAX_MS = 2 * 60 * 1000;
-export const AUDIO_MAX_BYTES = 3 * 1024 * 1024;
+import { DATEI_DATA_URL_MAX } from "../../../lib/files.js";
+// UNE seule limite : celle de prepFile (lib/files.js), traduite en octets. Une data-URL fait
+// « data:<mime>;base64, » + 4 caractères par bloc de 3 octets ; on prend le type le plus long
+// que l'app enregistre, pour que la borne tienne pour tous.
+export function audioMaxBytes(mime = "audio/webm;codecs=opus") {
+  const kopf = ("data:" + mime + ";base64,").length;
+  return Math.floor((DATEI_DATA_URL_MAX - kopf) / 4) * 3;
+}
+export const AUDIO_MAX_BYTES = audioMaxBytes();
+export const AUDIO_MAX_TEXT = "Sprachnachricht zu groß (max. " + (AUDIO_MAX_BYTES / 1e6).toFixed(1).replace(".", ",") + " MB)";
+// Liste blanche des types lus et écrits (codecs facultatif).
+export const AUDIO_MIME_MUSTER = /^audio\/(webm|ogg|mp4|mpeg)(;\s*codecs=("?)[a-z0-9.,+\- ]+\3)?$/i;
+export const mimeErlaubt = (m) => AUDIO_MIME_MUSTER.test(String(m || ""));
 export const WELLENFORM_MAX = 64;
 // Ordre de préférence : Opus en WebM (Chrome, Firefox, Android), sinon MP4/AAC (Safari iOS).
 export const AUDIO_MIME_KANDIDATEN = ["audio/webm;codecs=opus", "audio/mp4"];
@@ -48,16 +60,19 @@ export function wellenformNormieren(werte) {
   return out.map((v) => (max > 0 ? Math.round(Math.min(1, v / max) * 100) / 100 : 0));
 }
 
+export function wellenformGueltig(w) {
+  return Array.isArray(w) && w.length <= WELLENFORM_MAX && w.every((v) => typeof v === "number" && v >= 0 && v <= 1);
+}
+
 // La validation : null si c'est bon, sinon la raison (allemand, pour le toast).
 export function audioFehler(audio) {
   if (!audio || typeof audio !== "object") return "Sprachnachricht fehlt";
   if (!audio.dateiId || typeof audio.dateiId !== "string") return "Sprachnachricht ohne Datei";
-  if (!/^audio\//.test(String(audio.mime || ""))) return "Sprachnachricht ohne Audioformat";
+  if (!mimeErlaubt(audio.mime)) return "Sprachnachricht ohne Audioformat";
   const d = Number(audio.dauerMs);
   if (!Number.isFinite(d) || d <= 0) return "Sprachnachricht ohne Dauer";
   if (d > AUDIO_MAX_MS + 1000) return "Sprachnachricht zu lang (max. 2 Minuten)";
-  const w = audio.wellenform;
-  if (!Array.isArray(w) || w.length > WELLENFORM_MAX || w.some((v) => typeof v !== "number" || !(v >= 0 && v <= 1))) return "Wellenform ungültig";
+  if (!wellenformGueltig(audio.wellenform)) return "Wellenform ungültig";
   return null;
 }
 

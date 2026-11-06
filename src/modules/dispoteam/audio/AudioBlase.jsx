@@ -4,22 +4,25 @@
 //  déplacer, position / durée, vitesse 1× → 1,5× → 2×. Une seule lecture à
 //  la fois dans le fil (wiedergabe.js). Le binaire se lit par `getFile`,
 //  exactement comme ChatAnhang (mêmes droits de fichier, rien de neuf).
-//  « lädt » et « nicht verfügbar » (fichier absent ou illisible) ne
-//  plantent pas.
+//  « lädt » et « nicht verfügbar » (fichier absent, illisible, pas un
+//  data:audio/, ou forme d'onde invalide) ne plantent pas.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { getFile } from "../../../lib/files.js";
 import AudioIcon from "./AudioIcon.jsx";
-import { audioAriaText, dauerText } from "./vertrag.js";
-import { anmelden, umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText } from "./wiedergabe.js";
+import { audioAriaText, dauerText, wellenformGueltig } from "./vertrag.js";
+import { umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, blaseVerbinden } from "./wiedergabe.js";
 import { audioStilEinhaengen } from "./audioStil.js";
 
 const id = (s) => s;
 const LEER = Array.from({ length: 32 }, () => 0.3);
 
+// Le fichier lu est-il jouable ici ? (data:audio/…)
+export const dateiSpielbar = (f) => !!f && typeof f.data === "string" && f.data.startsWith("data:audio/");
+
 export function BlaseAnsicht({ zustand = "bereit", spielt = false, positionMs = 0, dauerMs = 0, wellenform, tempo = 1, tt = id,
   onUmschalten, onSpringen, onTempo }) {
-  const w = Array.isArray(wellenform) && wellenform.length ? wellenform : LEER;
+  const w = Array.isArray(wellenform) && wellenform.length && wellenformGueltig(wellenform) ? wellenform : LEER;
   const anteil = dauerMs > 0 ? Math.min(1, positionMs / dauerMs) : 0;
   const bereit = zustand === "bereit";
   const klick = (e) => {
@@ -35,7 +38,7 @@ export function BlaseAnsicht({ zustand = "bereit", spielt = false, positionMs = 
   };
   return (
     <div className="dta-blase" data-zustand={zustand} role="group" aria-label={tt(audioAriaText(dauerMs))}>
-      <button type="button" className="dta-knopf dta-haupt" disabled={!bereit} onClick={onUmschalten}
+      <button type="button" className="dta-knopf dta-haupt" disabled={!bereit} onClick={onUmschalten} aria-pressed={bereit ? spielt : undefined}
         aria-label={!bereit ? tt(zustand === "laedt" ? "Sprachnachricht lädt" : "Sprachnachricht nicht verfügbar") : tt(spielt ? "Pause" : "Abspielen")}>
         <AudioIcon name={zustand === "fehlt" ? "warn" : spielt ? "pause" : "play"} />
       </button>
@@ -59,41 +62,35 @@ export function BlaseAnsicht({ zustand = "bereit", spielt = false, positionMs = 
 
 export default function AudioBlase({ audio, tt = id, ladeDatei = getFile }) {
   const dateiId = audio && audio.dateiId;
-  const [datei, setDatei] = useState(() => (dateiId ? undefined : null));
+  const welleOk = !audio || audio.wellenform == null || wellenformGueltig(audio.wellenform);
+  const [datei, setDatei] = useState(() => (dateiId && welleOk ? undefined : null));
   const [spielt, setSpielt] = useState(false);
   const [positionMs, setPositionMs] = useState(0);
   const [tempo, setTempo] = useState(1);
-  const el = useRef(null);
+  const [el, setEl] = useState(null);   // ref par état : l'effet suit le changement d'élément
+  const tempoRef = useRef(1);
   const dauerMs = Number(audio && audio.dauerMs) || 0;
 
   useEffect(() => { audioStilEinhaengen(); }, []);
   useEffect(() => { let aktiv = true;
-    if (!dateiId) { setDatei(null); return undefined; }
+    if (!dateiId || !welleOk) { setDatei(null); return undefined; }
     setDatei(undefined);
-    Promise.resolve().then(() => ladeDatei(dateiId)).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+    Promise.resolve().then(() => ladeDatei(dateiId)).then((f) => { if (aktiv) setDatei(dateiSpielbar(f) ? f : null); })
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; };
-  }, [dateiId, ladeDatei]);
-  useEffect(() => {
-    const a = el.current; if (!a) return undefined;
-    const ab = anmelden(a);
-    const an = () => setSpielt(true), aus = () => setSpielt(false);
-    const zeit = () => setPositionMs(Math.round(a.currentTime * 1000));
-    const ende = () => { setSpielt(false); setPositionMs(0); };
-    a.addEventListener("play", an); a.addEventListener("pause", aus); a.addEventListener("timeupdate", zeit);
-    a.addEventListener("ended", ende); a.addEventListener("error", () => setDatei(null));
-    return () => { ab(); try { a.pause(); } catch { /* rien */ } a.removeEventListener("play", an); a.removeEventListener("pause", aus); a.removeEventListener("timeupdate", zeit); a.removeEventListener("ended", ende); };
-  }, [datei]);
+  }, [dateiId, welleOk, ladeDatei]);
+  useEffect(() => blaseVerbinden(el, { tempo: tempoRef.current, onSpielt: setSpielt, onPosition: setPositionMs, onFehler: () => setDatei(null) }), [el]);
+  useEffect(() => { tempoRef.current = tempo; if (el) el.playbackRate = tempo; }, [tempo, el]);
 
   const zustand = datei === undefined ? "laedt" : datei === null ? "fehlt" : "bereit";
   return (
     <>
       <BlaseAnsicht zustand={zustand} spielt={spielt} positionMs={positionMs} dauerMs={dauerMs} wellenform={audio && audio.wellenform}
         tempo={tempo} tt={tt}
-        onUmschalten={() => el.current && umschalten(el.current)}
-        onSpringen={(a) => { if (el.current) setPositionMs(Math.round(springen(el.current, a, dauerMs) * 1000)); }}
-        onTempo={() => { const v = naechsteGeschwindigkeit(tempo); setTempo(v); if (el.current) el.current.playbackRate = v; }} />
-      {datei && datei.data ? <audio ref={el} src={datei.data} preload="metadata" hidden /> : null}
+        onUmschalten={() => el && umschalten(el)}
+        onSpringen={(a) => { if (el) setPositionMs(Math.round(springen(el, a, dauerMs) * 1000)); }}
+        onTempo={() => setTempo(naechsteGeschwindigkeit(tempo))} />
+      {datei && datei.data ? <audio ref={setEl} src={datei.data} preload="metadata" hidden /> : null}
     </>
   );
 }
