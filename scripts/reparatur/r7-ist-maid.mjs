@@ -26,6 +26,18 @@
 //    node scripts/reparatur/r7-ist-maid.mjs --welt=staging|prod [--erwartet=n]                    (plan, lecture seule)
 //    node scripts/reparatur/r7-ist-maid.mjs --welt=prod --erwartet=n --akteur=<uuid> --anwenden   (VERROUILLÉ)
 //    node scripts/reparatur/r7-ist-maid.mjs --welt=prod --pruefen=<ts>
+//    node scripts/reparatur/r7-ist-maid.mjs --welt=prod --zuruecknehmen=<ts> [--erwartet=n]                       (plan du retour, lecture seule)
+//    node scripts/reparatur/r7-ist-maid.mjs --welt=prod --zuruecknehmen=<ts> --erwartet=n --akteur=<uuid> --anwenden (VERROUILLÉ)
+//
+//  RETOUR (--zuruecknehmen=<ts>, 06.11, feu du coordinateur) : retire le champ
+//  maId des SEULES cases de la photo r7:<ts> (faelle) qui portent ENCORE le
+//  maId posé ET qui, maId ôté, sont égales à leur valeur d'avant R7 (photo.value).
+//  Une case réécrite depuis par l'app (même avec le même maId), un maId changé,
+//  une case retirée, une case neuve, tout autre champ : intacts. --testkonto-erlaubt
+//  est refusé en prod (aller comme retour). La valeur entière de la photo n'est
+//  JAMAIS réécrite (elle effacerait ce que l'app a posé depuis). Même chemin
+//  que l'aller : verrou, --erwartet, --akteur, essai à blanc écriture + trace,
+//  photo de la valeur d'avant le retour, CAS, relecture, trace.
 // ============================================================
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -71,14 +83,20 @@ async function r7(argv, { sqlTuer = null, freigabe = false } = {}) {
   const pruefen = argOf("pruefen");
   if (argOf("lesen-aus")) refus("REFUS : R7 n'a pas de --lesen-aus : l'essai à blanc est le plan par défaut, en lecture seule. Rien n'est lu ni écrit.");
   if (pruefen && hatFlag("anwenden")) refus("REFUS : --pruefen ne fait que lire.");
+  const zurueck = argOf("zuruecknehmen");
+  if (zurueck && pruefen) refus("REFUS : --zuruecknehmen et --pruefen ne vont pas ensemble.");
+  if (hatFlag("zuruecknehmen") || (zurueck && !/^[0-9A-Za-z._:-]+$/.test(zurueck))) refus("REFUS : --zuruecknehmen=<ts> attend l'horodatage de la photo r7. Rien n'est lu ni écrit.");
   if (hatFlag("anwenden") && !(REPARATUR_FREIGEGEBEN || freigabe)) refus("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (REPARATUR_FREIGEGEBEN = false). Rien n'est lu ni écrit.");
   const akteurId = hatFlag("anwenden") ? akteurArg(argOf) : null;
   //  Le fichier de secours (trace qui manquerait après l'écriture) va HORS du dépôt : exigé avant toute écriture.
   if (hatFlag("anwenden")) { const fehlt = sicherungsOrdnerFehlt(); if (fehlt) refus(fehlt); }
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
+  //  Contre-relecture T2 (B-2) : un compte de test ne porte jamais une écriture en prod.
+  if (weltKurz === "prod" && hatFlag("testkonto-erlaubt")) refus("REFUS : --testkonto-erlaubt est interdit en prod (staging seulement). Rien n'est lu ni écrit.");
   const porte = porteOeffnen({ weltKurz, lesenAus: null, sqlTuer });
   if (pruefen) return r7Pruefen(porte, pruefen);
+  if (zurueck) return r7Zuruecknehmen(porte, zurueck, { weltKurz, akteurId, hatFlag, argOf, freigabe });
 
   const welt = await weltLesen(porte);
   const plan = r7Plan({ ist: welt.ist, wochen: welt.wochen, stammdaten: welt.stammdaten });
@@ -161,6 +179,113 @@ async function r7Pruefen(porte, ts) {
   for (const e of ecarts) console.log(`  ✗ ${e}`);
   if (weg.length) console.log(`  ⓘ ${weg.length} case(s) retirée(s) depuis par l'app (dit, pas un écart) : ${weg.slice(0, 5).join(", ")}${weg.length > 5 ? ", …" : ""}`);
   if (ecarts.length) refus("", 1);
+}
+
+//  Égalité de contenu, l'ordre des clés n'y entre pas.
+const stabil = (x) => (x && typeof x === "object"
+  ? (Array.isArray(x) ? `[${x.map(stabil).join(",")}]` : `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${stabil(x[k])}`).join(",")}}`)
+  : JSON.stringify(x));
+/** Pur : les cases de la photo restées TELLES QUE R7 les a laissées — maId posé encore là ET, maId ôté,
+ *  égales à leur valeur d'avant R7 (`vorher` = photo.value). Une case réécrite depuis par l'app (même
+ *  avec le même maId : le lien est alors celui de l'app), un maId changé, une case absente de la photo :
+ *  laissées et dites (anders) ; une case retirée : dite (weg). */
+export function r7RueckPlan(ist, faelle, vorher) {
+  const zurueck = [], anders = [], weg = [];
+  const V = vorher && typeof vorher === "object" && !Array.isArray(vorher) ? vorher : {};
+  for (const f of Array.isArray(faelle) ? faelle : []) {
+    const v = f && ist ? ist[f.key] : null;
+    if (!v || typeof v !== "object") { weg.push(f && f.key); continue; }
+    const alt = V[f.key];
+    let unberuehrt = false;
+    if (f.maId && v.maId === f.maId && alt && typeof alt === "object") {
+      const ohne = { ...v }; delete ohne.maId;
+      unberuehrt = stabil(ohne) === stabil(alt);
+    }
+    if (unberuehrt) zurueck.push({ key: f.key, maId: f.maId });
+    else anders.push(f.key);
+  }
+  return { zurueck, anders, weg };
+}
+/** Pur : la carte sans le maId des cases `zurueck` ; toute autre case est la MÊME (référence). */
+export function r7RueckAnwenden(ist, zurueck) {
+  const aus = { ...ist };
+  let entfernt = 0;
+  for (const { key, maId } of zurueck || []) {
+    const v = aus[key];
+    if (!v || typeof v !== "object" || v.maId !== maId) continue;
+    const ohne = { ...v }; delete ohne.maId; aus[key] = ohne; entfernt += 1;
+  }
+  return { ist: aus, entfernt };
+}
+
+async function r7Zuruecknehmen(porte, ts, { weltKurz, akteurId, hatFlag, argOf, freigabe }) {
+  const quelle = `${PHOTO_PREFIX}r7:${ts}`;
+  const p = await photoFuerPruefen(porte, quelle);
+  if (!Array.isArray(p.faelle)) refus(`REFUS : ${quelle} n'a pas de liste « faelle ». Rien n'est écrit.`);
+  const i = await porte.abfrage("ist", R7_ABFRAGEN.ist);
+  if (i.length !== 1) refus(`REFUS : ${KEY} est absente. Rien n'est écrit.`);
+  const ist = jsonOderNull(i[0].value);
+  if (!ist || typeof ist !== "object" || Array.isArray(ist)) refus(`REFUS : ${KEY} n'est pas un objet. Rien n'est écrit.`);
+  const version = Number(i[0].version);
+  const vorher = jsonOderNull(p.value);
+  if (!vorher || typeof vorher !== "object" || Array.isArray(vorher)) refus(`REFUS : ${quelle} ne porte pas la valeur d'avant R7. Rien n'est écrit.`);
+  const plan = r7RueckPlan(ist, p.faelle, vorher);
+  console.log(`\nR7 · RETOUR de ${quelle} · monde « ${weltKurz} » · ${KEY} version ${version} · ${p.faelle.length} case(s) posée(s) alors`);
+  console.log(`  - à retirer (telle que R7 l'a laissée) : ${plan.zurueck.length}`);
+  if (plan.anders.length) console.log(`  = réécrite ou maId changé depuis (laissée) : ${plan.anders.length}`);
+  if (plan.weg.length) console.log(`  = case retirée depuis (laissée) : ${plan.weg.length}`);
+  for (const z of plan.zurueck) console.log(`  - ${z.key} : maId ${kurzId(z.maId)}… retiré`);
+  const erwartet = argOf("erwartet");
+  if (erwartet && !/^\d+$/.test(erwartet)) refus(`REFUS : --erwartet=${erwartet} n'est pas un entier (chiffres seulement). Rien n'est écrit.`);
+  if (!erwartet && hatFlag("anwenden")) refus(`REFUS : --erwartet=<n> est obligatoire pour retirer (${plan.zurueck.length} case(s) à retirer). Rien n'est écrit.`);
+  if (erwartet && Number(erwartet) !== plan.zurueck.length) refus(`REFUS : ${plan.zurueck.length} case(s) à retirer, --erwartet=${erwartet}. Rien n'est écrit.`);
+  if (!hatFlag("anwenden")) { console.log(`\n${plan.zurueck.length} case(s) perdraient le maId posé ; rien d'autre. Rien n'a été écrit (essai à blanc). Ajouter --erwartet=${plan.zurueck.length} --akteur=<uuid> --anwenden pour appliquer.`); return; }
+  if (!plan.zurueck.length) { console.log("Rien à retirer."); return; }
+
+  const { ist: neu, entfernt } = r7RueckAnwenden(ist, plan.zurueck);
+  if (entfernt !== plan.zurueck.length) refus(`REFUS : ${entfernt} case(s) retirée(s) sur ${plan.zurueck.length} prévue(s) : incohérence. Rien n'est écrit.`);
+  const wert = JSON.stringify(neu);
+  await sichtBeweisen(porte, { freigabe });
+  await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") });
+  const pr = await probeLaufen(porte.roh, porte.welt, [{ key: KEY, value: wert, version }]);
+  if (!pr.ok) refus(`REFUS : l'essai à blanc du retour est refusé par la base : ${pr.fehler}. Rien n'est écrit, aucune photo n'est posée.`);
+  console.log("  essai à blanc du retour (CAS + déclencheurs, annulé) : accepté");
+  const ts2 = zeitstempel(), photoKey = `${PHOTO_PREFIX}r7-rueck:${ts2}`, am = new Date().toISOString();
+  const sorted = plan.zurueck.map((z) => z.key).sort();
+  const spur = { id: `r7-ist-maid-rueck-${Date.parse(am)}`, ts: am, domaene: "zeitbefund", aktion: "ist_maid_zurueckgenommen",
+    rolle: "Werkzeug · r7-ist-maid", grund: `retour de R7 : le maId posé par ${quelle} retiré des cases qui le portent encore`,
+    ref: JSON.stringify({ anzahl: sorted.length, von: p.faelle.length }),
+    details: { schluessel: sorted, anders: plan.anders.length, weg: plan.weg.length, quelle, photo: photoKey } };
+  const vp = await verlaufProbe(porte, akteurId, [spur]);
+  if (!vp.ok) refus(`REFUS : la trace « ${vp.aktion} » serait refusée par la porte du Verlauf (essai à blanc annulé) : ${vp.fehler}. Rien n'est écrit, aucune photo n'est posée.`);
+  console.log("  essai à blanc de la trace (verlauf_anhaengen, annulé) : acceptée");
+  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: `${WERKZEUG}:zuruecknehmen`, am, welt: weltKurz, von: akteurId,
+    grund: `R7 retour de ${quelle}`, key: KEY, version, value: JSON.stringify(ist), faelle: plan.zurueck, quelle });
+  try { await appStateCas(porte.roh, porte.welt, KEY, wert, version); }
+  catch (e) { refus(`ARRÊT : ${String(e && e.message ? e.message : e).slice(0, 200)} Rien n'est écrit. Photo ${photoKey}.`, 1); }
+  let relFehler = null;
+  try {
+    const r = await porte.abfrage("relu", R7_ABFRAGEN.ist);
+    const v = jsonOderNull(r[0] ? r[0].value : null) || {};
+    const rv = Number(r[0] && r[0].version);
+    if (!(rv >= version + 1)) relFehler = `${KEY} ne se relit pas comme écrite (version ${r[0] && r[0].version}, attendue ${version + 1})`;
+    else {
+      const faux = plan.zurueck.filter((z) => v[z.key] && typeof v[z.key] === "object" && v[z.key].maId === z.maId);
+      if (faux.length) relFehler = `${faux.length} case(s) relue(s) avec le maId encore là (${faux.slice(0, 5).map((z) => z.key).join(", ")}${faux.length > 5 ? ", …" : ""})`;
+      else console.log(`  · ${KEY} écrite et relue (version ${rv}) : ${plan.zurueck.length} case(s) sans le maId posé`);
+    }
+  } catch (e) { relFehler = `relecture impossible (${e && e.message ? e.message : e})`; }
+  const spurEcht = { ...spur, details: { ...spur.details, ...(relFehler ? { relecture: relFehler } : {}) } };
+  try {
+    await verlaufAnhaengen(porte, akteurId, spurEcht, { schonGetan: `Les maId SONT retirés (${plan.zurueck.length}). Photo ${photoKey}.` });
+  } catch (e) {
+    const fehler = e && e.message ? e.message : String(e);
+    try { secoursSchreiben({ weltKurz, ts: ts2, werkzeug: WERKZEUG, akteur: akteurId, photo: photoKey, fehler, spuren: [spurEcht] }); }
+    catch (x) { console.error(`ÉCHEC : le fichier de secours n'a pas pu être écrit (${x && x.message ? x.message : x}). Trace attendue : ${spurEcht.id} ${spurEcht.aktion}`); }
+    refus(`ÉCHEC : les maId SONT retirés (${plan.zurueck.length}), mais la trace au Verlauf manque (fichier de secours ci-dessus).${relFehler ? ` Et : ${relFehler}.` : ""} Photo ${photoKey}.`, 1);
+  }
+  if (relFehler) refus(`ÉCHEC : le CAS a répondu « écrit », mais ${relFehler}. La trace le dit. Photo ${photoKey}.`, 1);
+  console.log(`\nFait : ${plan.zurueck.length} maId retiré(s). Rejouer --zuruecknehmen=${ts} ne retire plus rien.`);
 }
 
 export const main = (argv = process.argv.slice(2), opts) => laufen(r7, argv, opts);
