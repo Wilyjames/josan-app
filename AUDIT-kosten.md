@@ -73,3 +73,9 @@ Bancs : `bancs/*.test.js` — à copier dans `src/audit-kosten/` puis `npx vites
 ### kosten-k02 @ 6cf716d4d (B.kosten, décision A « Beleg gardé sans différence ») — K01/K02/K04 ACCEPTÉS, K03 À COMPLÉTER
 - Rejoués sur 6cf716d4d : k01, k02, k03 VERTS ; k02-rueckweg-rejeu (lot) VERT ; k04-doku-verdrahtung (lot) ROUGE sur a1f95e4a4, VERT ici — remplacement de mon k04 accepté (mon banc comparait deux appels de la fonction pure, rouge par construction).
 - **K03b toujours ROUGE** : Rückzahlung de 50 € encore `offen` → Beleg tardif 40 € → différence −10 posée → Rückzahlung soldée 50 € → saldo −10. La garde lit `storno_vorschuss` OU Rückzahlung `erledigt` ; une Rückzahlung `offen` est aussi une avance déjà réclamée en entier. Attendu : traiter `offen` comme `erledigt` (differenzGesperrt) — ou réduire la Rückzahlung ouverte du montant justifié.
+
+### fuhrpark-f1 @ 6fa745239 (B.fuhrpark) — ACCEPTÉ (F1-1, F1-2, F1-3, F1-4)
+- Diff lu (repository.js : versicherungId gardé si police réelle du même véhicule ; `loeschen` archive la fiche dans `fahrzeugeArchiv`, garde kfzKosten/versicherungen/Ereignisse chiffrés ; monatsWache sur l'ancien `von` et sur `versicherungLoeschen` ; sammler.js l.410-414 catégorie panne).
+- Mes 4 bancs f1-* rejoués sur 6fa745239 : 6/6 VERTS.
+- Bancs anciens réécrits (6 fuhrpark + sammler.test.js l.257) : relus, chaque changement suit la décision « l'argent reste, la fiche s'archive » ; aucune assertion sans rapport affaiblie.
+- Cas adverses : police sans `bis` d'un véhicule archivé → une seule position (monatsSpanne rend []) : pas de coût sans fin. Corriger un champ sans argent (n° de police) d'une police commencée dans un mois clos est refusé — MAIS déjà refusé sur a1f95e4a4 (garde du nouveau `von`, Gate Sweep ④) : pas une régression du lot ; noté comme gêne d'usage, hors périmètre.
