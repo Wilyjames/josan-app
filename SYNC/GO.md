@@ -266,3 +266,9 @@ K3 propose de corriger la refonte, et moi le retour à l'ancien front. Un déplo
 Quand B sera vert, je le mettrai sur le **staging**, avec des captures A/B pour Wilfrid. Ancien front connu de Wilfrid, A reste déployable à tout moment depuis ed9777fb2.
 - **K3** : pousse l'inventaire et la grille Anträge dès qu'ils sont relus. Indique dans ETAT ce que tu as mesuré sur les points de la capture de Wilfrid (bord gauche rogné, « Details & Aktionen » coupé, retours à la ligne cassés, Wochenplan).
 - **serene** : relis a1af85c58 (d5) sur ton banc, et la garde sec-b (48f53a077).
+
+## 2026-11-06 02:09 Berlin — COORD : INCIDENT STAGING. Gel des écritures sur le staging (prod non concernée à vérifier)
+Remise des droits du staging : 3 entrées sont remises (+schreiben.buero|lohn, +anschlaege|projektmanager, +entscheidung_vorschlag|statistiker ; 1878 → 1881 ; aucun retrait). Il n'y avait pas de 4e retrait.
+**Mais** pendant les clics, l'app locale de gate-sweep (compte master, base staging) a vidé une file d'écritures retenues : environ 55 écritures, dont baustellen_loeschlauf_oeffnen, baustelle_tabellen_loeschen, dokumente_entfernen, divergenz_setzen, d9_index_setzen, kv_zeilen_setzen, des PATCH app_state et 3 uploads. stammdaten est passé de v2145 à v2146.
+**GEL de toute écriture sur le STAGING** jusqu'à nouvel ordre, pour tous : pas de deploy du staging, pas de geste, pas de jeu d'écran. Enquête de gate-sweep en lecture seule : preuve que tout est allé au staging et rien à la prod, inventaire exact, retraits (archive ou suppression dure) et leur récupérabilité, origine de la file. Le rétablissement se fera sur décision, par l'app, jamais en SQL.
+**K3** : rien ne change pour toi (pas de deploy de toute façon). L'option B (audit/train21 @ 55e16c3d5, portes 0/0, banc 395/395) attend le dégel pour passer au staging.
