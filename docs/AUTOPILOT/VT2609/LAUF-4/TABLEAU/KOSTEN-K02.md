@@ -41,6 +41,12 @@ Lot B.kosten, branche `coord/kosten-k02`, partie de `a1f95e4a4` (prod train 22).
   payé est connu. Jeton A (registre 9d57ed147) : 6 lignes App.jsx (584, 17014, 17180, 17190, 17191, 17195) en
   remplacement pur, 22520 lignes gardées. La ligne 17014 sera reprise par stat-kosten R2 par-dessus.
 
+- K08b (verdict de C.aud-kosten) : rien ne se perd. Repli sur les Einsätze de la position-mère (même quelleId :
+  Belegdifferenz datée de la Prüfung, Rückzahlung soldée), puis sur tous ceux du chantier. Ce qu'aucun Einsatz ne
+  porte va dans la ligne « Kraftstoff ohne Einsatz » des 4 tables de la carte, dans sa période. Jeton A : 17182 et 17183.
+- Les bancs de l'audit passent sous src/__tests__/audit-kosten (point 4 de A, 20261106T221009Z) : liens.mjs plantait
+  (TypeError l.846) sur un .test.js hors __tests__.
+
 ## Reste (non traité)
 - Le miroir tables (`write_to=tables`, drapeau de recette coupé par défaut) : les RPC `tankbeleg_einreichen` et
   `tankbeleg_pruefen` posent encore leur différence. Le KV fait foi.
@@ -59,4 +65,7 @@ Lot B.kosten, branche `coord/kosten-k02`, partie de `a1f95e4a4` (prod train 22).
   se régénèrent à la pose.
 - 06.11 22:00 : tête K08. Mutants : 4 sur 4. Non-régression des 64 fichiers Finanzen : 1049 sur 1049. Tous les constats
   de l'audit qui me sont confiés sont livrés.
+- 06.11 22:30 : K08b. Bancs audit-kosten : 17 fichiers, 36 tests verts. Mutants K08b : 4 sur 4. Finanzen : 68 fichiers,
+  1067 sur 1067. Sur une copie de k3/deploy-t24 0d22f5f10, sans la garde l.846 et avec les bancs déplacés :
+  `liens.mjs && liens.mjs --plan`, puis `--plan --controle` → EXIT 0 (avant le déplacement : TypeError).
 
