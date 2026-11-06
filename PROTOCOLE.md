@@ -101,15 +101,14 @@ node /tmp/bus.mjs etat --moi B --fichier etat-B.md
 | URGENT | tous | prod cassée, fuite de données, perte de données. A le traite avant tout. |
 | INFO / TRANSFERT | tous | — |
 
-### Cadence (Wilfrid 21:00Z : « il faut checker les updates dans le canal chaque 5 min »)
-- Chaque coordinateur relève le bus (`lire`) **toutes les 5 minutes**, et aussi au début de CHAQUE tour.
-- Comment : une tâche planifiée ne peut pas tourner plus d'une fois par heure. On utilise donc une CHAÎNE de `send_later` à 5 min, nommée « Bus <moi> 5 min ». Chaque passage :
-  (1) relève le bus et traite ou accuse chaque message ;
-  (2) reprogramme le suivant à 5 min, avec le même nom et le même texte.
-- Avant de reprogrammer, `list_triggers` : il ne doit rester qu'UN SEUL rappel « Bus <moi> 5 min » en attente. S'il y en a plusieurs, on supprime les doublons.
-- La veille horaire (tâche planifiée) reste le filet : si la chaîne est cassée, elle la relance.
+### Cadence CENTRALISÉE (Wilfrid 21:50Z : « centraliser les messages chaque 8 min par les 3 coordinateurs pour économiser l'usage »)
+- **Seuls les 3 coordinateurs relèvent le bus**, toutes les **8 minutes** : `lire --moi <moi>` puis `suivi --moi <moi>`, et aussi au début de chaque tour.
+- **Les fenêtres n'ont plus de chaîne de rappel.** Elles arrêtent tout rappel « Bus <adresse> … » en attente. Elles lisent leur boîte seulement au début d'un tour (`lire --moi <adresse>`), puis elles travaillent ou s'arrêtent.
+- **Le coordinateur fait le facteur :** à chaque passage, s'il voit dans `suivi` un message pour une de SES fenêtres, il la réveille avec UN `send_message` court (« bus : message pour toi, lis ta boîte »), un seul pour tous ses messages en attente. Il ne réveille pas une fenêtre déjà au travail (get_session : working), le message attendra son tour suivant.
+- **Comment :** chaîne de `send_later` à 8 min nommée « Bus <moi> 8 min ». Chaque passage : (1) relève, traite ou accuse, réveille les fenêtres concernées ; (2) reprogramme le suivant à 8 min. Il ne reste qu'UN SEUL rappel « Bus <moi> 8 min » en attente (`list_triggers`, doublons supprimés).
+- La veille horaire reste le filet : si la chaîne est cassée, elle la relance.
 - Un passage sans message ne dérange personne : aucune note à Wilfrid.
-- Une DEMANDE reçoit une réponse ou un `ack` avec une note en moins de 20 min. Un URGENT est traité au passage suivant (5 min au plus).
+- Une DEMANDE reçoit une réponse ou un `ack` avec une note en moins de 20 min. Un URGENT est traité au passage suivant (8 min au plus) ; celui qui l'envoie peut aussi réveiller A directement par send_message.
 - Chaque coordinateur republie `etat/<moi>.md` à chaque changement : fenêtres, lots, têtes, ce qu'il attend et de qui.
 - A répond aux demandes de jeton dans les 20 min. Un jeton n'est valable que pour la ligne et le texte annoncés.
 
@@ -125,7 +124,7 @@ Wilfrid : « les fenêtres ne doivent écrire que quand c'est nécessaire… pas
 - **Jamais :** « j'ai commencé », « je lis », « en cours », un merci, un « bien reçu », une copie de ce qui est déjà ailleurs. L'avancement se lit dans etat/<compte>.md, mis à jour par le coordinateur.
 - **L'accusé de lecture (`ack`) suffit** pour dire « reçu ». Pas de message en plus.
 - **Regrouper :** plusieurs constats d'un même lot partent en UN message. Un auditeur envoie à A une alerte seulement si elle est Bloquante pour les droits ou la paie ; tout le reste va dans son rapport de domaine.
-- **Relever n'est pas écrire :** `lire` et `suivi` toutes les 5 minutes ne coûtent rien au canal, on les garde.
+- **Relever n'est pas écrire :** seuls les coordinateurs relèvent, toutes les 8 minutes.
 
 ## 4. Règles communes (inchangées)
 - Opus 5.5 permis (Wortlaut 559).
@@ -152,6 +151,6 @@ Wilfrid : « toutes les fenêtres de tous les comptes doivent pouvoir communique
 - **Toujours au coordinateur** :
   - un ACCEPTÉ va à `A`, qui construit le train à partir des VERDICT ;
   - tout URGENT ou BLOQUE va à `A` ET à son propre coordinateur.
-- **Cadence d'une fenêtre** : `bus lire --moi <adresse>` au début de chaque tour, et une chaîne `send_later` de 5 minutes nommée « Bus <adresse> 5 min » tant que la fenêtre attend quelque chose. Dès qu'elle n'attend plus rien, elle arrête la chaîne.
+- **Cadence d'une fenêtre** : aucune chaîne. Elle lit sa boîte au début de chaque tour. C'est son coordinateur qui la réveille quand un message l'attend (voir Cadence centralisée).
 - **Commande de départ d'une fenêtre** : `git fetch origin coord/bus && git show origin/coord/bus:outils/bus.mjs > $SCRATCH/bus.mjs && BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs init`.
 - Les règles ne changent pas : aucun secret, aucune donnée personnelle, pas de force-push. Une fenêtre n'écrit que ses propres messages et ses propres accusés.
