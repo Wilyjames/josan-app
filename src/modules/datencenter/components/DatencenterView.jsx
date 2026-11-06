@@ -41,6 +41,8 @@ import { BLICK_LABEL, blickNormal, zielNamen, dossiersAus, situationenAus, suchT
   textStandAnzeige, ficheAus, eintragZurZeile, abgedeckteAnforderungen, FUND_FELD_LABEL, SUCH_ART_LABEL } from "../blicke.js";
 import DatencenterDossiers from "./DatencenterDossiers.jsx";
 import DatencenterSituationen from "./DatencenterSituationen.jsx";
+import { veilleAusLesung } from "../veilleQuelle.js";
+import { zeigerWiederOeffnenAusfuehren } from "../planSchritt.js";
 import DokumentFiche from "./DokumentFiche.jsx";
 import { dokumenteSuchen } from "../../../lib/dokument/suche.js";
 import { textIndexFassade } from "../../../lib/dokument/textIndex.js";
@@ -129,6 +131,15 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const dossiers = useMemo(() => dossiersAus(eintraege, { zielName, lage: lz.lage }), [eintraege, zielName, lz.lage]);
   const situationen = useMemo(() => situationenAus({ eintraege, zeiger: lz.zeiger, lage: lz.lage,
     stand: lz.lesung ? lz.lesung.stand : null }), [eintraege, lz.zeiger, lz.lage, lz.lesung]);
+
+  // K3/fn-datencenter : la veille, LUE (jamais écrite) sur la même lecture que les autres regards.
+  const veilleErgebnis = useMemo(() => veilleAusLesung({ eintraege, stand: lz.lesung ? lz.lesung.stand : null,
+    quellen: dz.quellen }), [eintraege, lz.lesung, dz.quellen]);
+  // Rouvrir un Zeiger clos : un clic, une question avec motif, la porte du registre (droit « dateien »).
+  const zeigerAufmachen = async (z) => {
+    const r = await zeigerWiederOeffnenAusfuehren({ id: z.id, von: akteur });
+    if (r.text && toast) toast(r.text, r.ton);
+  };
 
   // LA RECHERCHE AVEC LES MOTS DE LA MAISON ET LE TEXTE DES PIÈCES (§10).
   // Elle n'agit que quand on l'allume : la recherche d'aujourd'hui reste
@@ -462,7 +473,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
           {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
           {blick === "situationen" &&
-            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien}
+            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien} drole={drole} neuBerechnen={lz.refresh} auffaelligkeiten={veilleErgebnis}
               toast={toast} onFiche={ficheVonEintrag} registerFehler={lz.registerFehler} />}
 
           {blick === "dokumente" && <>
@@ -838,7 +849,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                   versions, « qui s'en sert », liens clos, exigences couvertes. */}
               {!lz.lesung
                 ? <div className="hint dc-fiche">{tt("Wird geladen …")}</div>
-                : <DokumentFiche fiche={fiche} zielName={zielName} />}
+                : <DokumentFiche fiche={fiche} zielName={zielName} onWiederOeffnen={darfDateien ? zeigerAufmachen : null} />}
               <div className="m-actions">
                 <button className="btn-ghost" onClick={() => setAnsicht(null)}>{tt("Schließen")}</button>
                 {ansicht.datei

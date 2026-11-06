@@ -697,6 +697,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
       "ln/PflichtOffen", "ln/LnEinreichungen", "ln/LnPruefDialog", "ln/LnPlanLuecken", /* K3-LN-MITTEL (Audit 13-M1/M2, 12-4/7) : `if (!wert) return null` — le dialogue n'existe qu'après le geste ; `if (!liste.length) return null` — sans Baustelle sautée, rien à dire. NOURRIS : modules/ln/__tests__/k3-ln-mittel-postfach-pruefen, lib/__tests__/k3-ln-mittel-plan-luecken. */ // R35 N1 (28.10.2026) : `if (!liste.length) return null` — sans remise, la box n'a rien à lister ; elle PEINT nourrie (modules/ln/__tests__/r35-n1-pf1-ein-ln-eine-lesung, N1 ③). Posée sur la ligne de sa voisine : aucune ligne citée ne bouge.
       "verwaltung/SchulungOrtFeld",
+      // K3/fn-datencenter : `statistik/BefundRueckwege` rend `null` sans droit « kosten » ou sans geste
+      // possible pour l'état du Befund ; `datencenter/DatencenterPlan` rend `null` sans plan ouvert.
+      // Les deux PEIGNENT nourris : modules/statistik/__tests__/fn-befund-rueckwege-am-schirm (droits)
+      // et modules/datencenter/__tests__/fn-aktionsplan-am-schirm (panneau, étapes).
+      "statistik/BefundRueckwege", "datencenter/DatencenterPlan",
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section
       // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de
