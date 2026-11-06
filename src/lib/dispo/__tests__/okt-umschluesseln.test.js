@@ -144,9 +144,12 @@ describe("② seitenUmschluesseln", () => {
 
   it("le sid gardé suffit quand l'heure change", () => {
     const alt = woche(kasten("Nord", S(0, "n", "07:00-15:00"), [{ 0: ANNA }]), kasten("Ost", S(0, "o"), [{ 0: BERT }]));
-    const neu = woche(kasten("Ost", S(0, "o"), [{ 0: BERT }]), kasten("Nord", S(0, "n", "06:00-14:00"), [{ 0: ANNA }]));
+    //  Un second Kasten Nord porte aussi Anna ce jour-là : le repli 2 ne
+    //  trancherait pas, seul le sid tranche.
+    const neu = woche(kasten("Ost", S(0, "o"), [{ 0: BERT }]), kasten("Nord", S(0, "n", "06:00-14:00"), [{ 0: ANNA }]), kasten("Nord", S(0, "x", "14:00-22:00"), [{ 0: ANNA }]));
     const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:ist": { [k(0, 0, 0)]: { a: 1 } } } });
     expect(fam(p, "state:ist").neu).toEqual({ [k(1, 0, 0)]: { a: 1 } });
+    expect(fam(p, "state:ist").verschoben[0].repli).toBeUndefined();
   });
 
   it("semaine à cheval : les jours hors de tage ne bougent pas, sauf quand leur Kasten bouge", () => {
@@ -217,7 +220,10 @@ describe("② seitenUmschluesseln", () => {
   it("ce qui n'est pas recalé ici est compté, pas tu", () => {
     const w = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]));
     const p = seitenUmschluesseln({ tag: TAG, alt: w, neu: w, werte: { "state:koordination": [{ ref: { baustelleKey: `${TAG}|0` } }, { ref: { baustelleKey: "x|0" } }] } });
-    expect(p.unbehandelt).toEqual([{ key: "state:koordination", eintraege: 1 }]);
+    //  06.11 (étape 4) : la référence complète est recalée par la même règle ;
+    //  rien ne reste à revoir à la main.
+    expect(p.unbehandelt).toEqual([]);
+    expect(fam(p, "state:koordination")).toMatchObject({ unveraendert: 1, verschoben: [] });
   });
 
   it("wa (clé d'Einsatz dans un magasin de personnes) suit aussi sa personne", () => {
@@ -229,7 +235,9 @@ describe("② seitenUmschluesseln", () => {
 
   it("un sid retrouvé un AUTRE jour ne désigne pas la Schicht", () => {
     const alt = woche(kasten("Nord", S(0, "a", "07:00-15:00", "A-1"), [{ 0: ANNA }]));
-    const neu = woche(kasten("Nord", { ...S(2, "a", "07:00-15:00", "A-1"), ...S(0, "b", "09:00-17:00", "A-9") }, [{ 0: ANNA, 2: ANNA }]));
+    //  06.11 (étape 4) : le lundi, Anna n'est plus que sur une AUTRE Baustelle ;
+    //  le mercredi, la même Schicht (sid a) existe. Ni l'un ni l'autre ne la reçoit.
+    const neu = woche(kasten("Nord", S(2, "a", "07:00-15:00", "A-1"), [{ 2: ANNA }]), kasten("Sued", S(0, "b", "09:00-17:00", "A-9"), [{ 0: ANNA }]));
     const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:ist": { [k(0, 0, 0)]: { a: 1 } } } });
     expect(fam(p, "state:ist").neu).toEqual({});
     expect(fam(p, "state:ist").beiseite[0].grund).toMatch(/Schicht disparue/);
@@ -257,5 +265,87 @@ describe("le retour ne remet que la semaine", () => {
     expect(wocheZurueckspielen({ tag: TAG, key: "state:warueck", jetzt: [{ id: "x", tag: "05.10-11.10.26" }, { id: "y", tag: TAG, schichtKey: "b1:t0:p0" }], photo: [{ id: "y", tag: TAG, schichtKey: "b0:t0:p0" }] }))
       .toEqual([{ id: "x", tag: "05.10-11.10.26" }, { id: "y", tag: TAG, schichtKey: "b0:t0:p0" }]);
     expect(wocheZurueckspielen({ tag: TAG, key: "state:ln", jetzt: { [`${TAG}|1|0`]: 1, "x|0|0": 2 }, photo: { [`${TAG}|0|0`]: 1, "x|0|0": 9 } })).toEqual({ "x|0|0": 2, [`${TAG}|0|0`]: 1 });
+  });
+});
+
+describe("③ étape 4 : les replis par la personne (06.11)", () => {
+  const ist = (bi, d, pi, w = { a: 1 }) => ({ "state:ist": { [k(bi, d, pi)]: w } });
+  it("repli 1 : deux équipes, même repère ; la personne n'est que dans l'une", () => {
+    const alt = woche(kasten("Nord", S(0, ""), [{ 0: ANNA }]), kasten("Nord", S(0, ""), [{ 0: BERT }]));
+    const neu = woche(kasten("Nord", S(0, ""), [{ 0: BERT }]), kasten("Nord", S(0, ""), [{ 0: CORA }, { 0: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:ist": { [k(0, 0, 0)]: { a: "anna" }, [k(1, 0, 0)]: { a: "bert" } } } });
+    expect(fam(p, "state:ist").neu).toEqual({ [k(1, 0, 1)]: { a: "anna" }, [k(0, 0, 0)]: { a: "bert" } });
+    expect(fam(p, "state:ist").verschoben.map((v) => v.repli)).toEqual([expect.stringMatching(/^recalée par repli 1/), expect.stringMatching(/^recalée par repli 1/)]);
+  });
+  it("repli 1 refusé : la personne est dans les deux candidates", () => {
+    const alt = woche(kasten("Nord", S(0, ""), [{ 0: ANNA }]), kasten("Nord", S(0, ""), [{ 0: BERT }]));
+    const neu = woche(kasten("Nord", S(0, ""), [{ 0: ANNA }]), kasten("Nord", S(0, ""), [{ 0: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: ist(0, 0, 0) });
+    expect(fam(p, "state:ist").neu).toEqual({});
+    expect(fam(p, "state:ist").beiseite[0].grund).toMatch(/ambiguë.*2 cases candidates/);
+  });
+  it("repli 2 : la Dispo a changé l'heure ; même jour, même Baustelle, la personne y est seule", () => {
+    const alt = woche(kasten("Nord", S(0, "", "07:00-15:00", "A-1"), [{ 0: ANNA }]));
+    const neu = woche(kasten("Sued", S(0, ""), [{ 0: BERT }]), kasten(" nord ", S(0, "", "08:00-16:00", "A-2"), [{ 0: CORA }, { 0: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: ist(0, 0, 0) });
+    expect(fam(p, "state:ist").neu).toEqual({ [k(1, 0, 1)]: { a: 1 } });
+    expect(fam(p, "state:ist").verschoben[0].repli).toBe("recalée par repli 2 : heure ou A-Nr changée (07:00-15:00 / A-1 → 08:00-16:00 / A-2)");
+  });
+  it("repli 2 refusé : seule une AUTRE Baustelle porte la personne ce jour-là", () => {
+    const alt = woche(kasten("Nord", S(0, "", "07:00-15:00"), [{ 0: ANNA }]));
+    const neu = woche(kasten("Sued", S(0, "", "08:00-16:00"), [{ 0: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: ist(0, 0, 0) });
+    expect(fam(p, "state:ist").neu).toEqual({});
+    expect(fam(p, "state:ist").beiseite[0].grund).toMatch(/Schicht disparue/);
+  });
+  it("repli 2 refusé : la même Baustelle n'a la personne qu'un AUTRE jour", () => {
+    const alt = woche(kasten("Nord", S(0, "", "07:00-15:00"), [{ 0: ANNA }]));
+    const neu = woche(kasten("Nord", { ...S(0, "", "08:00-16:00"), ...S(1, "", "07:00-15:00") }, [{ 0: BERT, 1: ANNA }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: ist(0, 0, 0) });
+    expect(fam(p, "state:ist").neu).toEqual({});
+  });
+  it("repli 2 refusé : deux Schichten de la Baustelle ce jour-là portent la personne", () => {
+    const alt = woche(kasten("Nord", S(0, "", "07:00-15:00"), [{ 0: ANNA }]));
+    const neu = woche(kasten("Nord", S(0, "", "06:00-14:00"), [{ 0: ANNA }]), kasten("Nord", S(0, "", "14:00-22:00"), [{ 0: ANNA }]));
+    expect(fam(seitenUmschluesseln({ tag: TAG, alt, neu, werte: ist(0, 0, 0) }), "state:ist").neu).toEqual({});
+  });
+  it("repli 1 n'enchaîne pas sur le repli 2 : ambigu sans la personne reste de côté", () => {
+    const alt = woche(kasten("Nord", S(0, ""), [{ 0: ANNA }]), kasten("Nord", S(0, ""), [{ 0: BERT }]));
+    const neu = woche(kasten("Nord", S(0, ""), [{ 0: BERT }]), kasten("Nord", S(0, ""), [{ 0: CORA }]), kasten("Nord", S(0, "", "09:00-17:00"), [{ 0: ANNA }]));
+    expect(fam(seitenUmschluesseln({ tag: TAG, alt, neu, werte: ist(0, 0, 0) }), "state:ist").neu).toEqual({});
+  });
+  it("conf2 : schichten, référence de Schicht et gedeckt suivent les mêmes replis", () => {
+    const alt = woche(kasten("Nord", S(0, ""), [{ 0: ANNA }]), kasten("Nord", S(0, ""), [{ 0: BERT }]), kasten("Ost", S(1, "", "07:00-15:00"), [{ 1: ANNA }]));
+    const neu = woche(kasten("Nord", S(0, ""), [{ 0: BERT }]), kasten("Nord", S(0, ""), [{ 0: ANNA }]), kasten("Ost", S(1, "", "05:00-13:00"), [{ 1: CORA }, { 1: ANNA }]));
+    const werte = { "state:conf2": { [`${TAG}_anna beispiel`]: { schichten: { "b0:t0:p0": { st: "ok" }, "b0:t0": { st: "s" }, "b2:t1:p0": { st: "di" } }, gedeckt: { schluessel: ["b0:t0:p0", "b2:t1:p0"] } } } };
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte });
+    const e = fam(p, "state:conf2").neu[`${TAG}_anna beispiel`];
+    expect(e.schichten).toEqual({ "b1:t0:p0": { st: "ok" }, "b1:t0": { st: "s" }, "b2:t1:p1": { st: "di" } });
+    expect(e.gedeckt.schluessel).toEqual(["b1:t0:p0", "b2:t1:p1"]);
+    expect(fam(p, "state:conf2").beiseite).toEqual([]);
+    expect(fam(p, "state:conf2").verschoben.filter((v) => /repli 2/.test(v.repli || ""))).toHaveLength(2);
+  });
+  it("les familles de valeurs : référence complète recalée, le reste imprimé pour revue", () => {
+    const alt = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]), kasten("Sued", S(0, "s"), [{ 0: BERT }]));
+    const neu = woche(kasten("Sued", S(0, "s"), [{ 0: BERT }]), kasten("Nord", S(0, "n"), [{ 0: ANNA }]));
+    const werte = {
+      "state:fuelreq": { anfragen: [{ id: "f1", schichtId: k(0, 0, 0) }, { id: "f2", schichtId: k(0, 0, 9) }], transaktionen: [] },
+      "state:tankbelegzuordnung": { b1: { ziele: [{ baustelleKey: `${TAG}|0` }] } },
+      "state:koordination": [{ id: "t1", ref: { baustelleKey: `${TAG}|1|0` } }, { id: "t2", vorschlagKey: `ln-abgelehnt:${TAG}|0|0` }],
+      "state:sonstige_antraege": [{ id: "c1", zuweisungRef: `${TAG}:0:0:Anna Beispiel` }],
+      "state:chatindex": ["b_28-09-04-10-26_b0", "b_autre_b1"],
+    };
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte });
+    expect(fam(p, "state:fuelreq").neu.anfragen).toEqual([{ id: "f1", schichtId: k(1, 0, 0) }, { id: "f2", schichtId: k(0, 0, 9) }]);
+    expect(fam(p, "state:tankbelegzuordnung").neu).toEqual({ b1: { ziele: [{ baustelleKey: `${TAG}|1` }] } });
+    expect(fam(p, "state:koordination").neu).toEqual([{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }, { id: "t2", vorschlagKey: `ln-abgelehnt:${TAG}|0|0` }]);
+    expect(fam(p, "state:sonstige_antraege").neu).toEqual([{ id: "c1", zuweisungRef: `${TAG}:1:0:Anna Beispiel` }]);
+    expect(fam(p, "state:chatindex")).toBeUndefined();
+    const revue = p.unbehandelt.flatMap((u) => (u.eintraege || []).map((e) => `${u.key} ${e.pfad} ${e.ref}`));
+    expect(revue).toEqual(expect.arrayContaining([
+      `state:fuelreq anfragen[1].schichtId ${k(0, 0, 9)}`,
+      `state:koordination [1].vorschlagKey ln-abgelehnt:${TAG}|0|0`,
+      "state:chatindex [0] b_28-09-04-10-26_b0"]));
+    expect(revue).toHaveLength(3);
   });
 });

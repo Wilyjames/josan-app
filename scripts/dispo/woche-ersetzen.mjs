@@ -325,11 +325,18 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   console.log(`\n  RECALAGE DES CLÉS POSITIONNELLES (okt-umschluesseln) :`);
   for (const f of recal.familien) {
     console.log(`    ${f.key} : ${f.verschoben.length} déplacée(s), ${f.unveraendert} inchangée(s), ${f.beiseite.length} mise(s) de côté`);
-    for (const v of f.verschoben) console.log(`      → ${v.von}  ⇒  ${v.nach}`);
+    for (const v of f.verschoben) console.log(`      → ${v.von}  ⇒  ${v.nach}${v.repli ? `   [${v.repli}]` : ""}`);
     for (const b of f.beiseite) console.log(`      ! ${b.von} : ${b.grund}`);
   }
   if (recal.beiseiteNeu) console.log(`    mises de côté gardées sous ${recal.beiseiteKey} (${recal.beiseiteNeu.eintraege.length} entrée(s))`);
-  for (const u of recal.unbehandelt) console.log(`    ⚠ ${u.key} : ${u.eintraege} entrée(s) NON recalées — ${u.grund || "des valeurs visent la semaine par position"}`);
+  //  06.11 (étape 4) : chaque entrée non recalée, avec sa clé et la référence
+  //  positionnelle qu'elle porte, pour une revue à la main.
+  for (const u of recal.unbehandelt) {
+    console.log(`    ⚠ ${u.key} : ${u.eintraege.length} entrée(s) NON recalée(s), à revoir à la main :`);
+    for (const e of u.eintraege) console.log(`      ? ${u.key} ${e.pfad} = ${e.ref} — ${e.grund}`);
+  }
+  const replis = recal.familien.reduce((n, f) => n + f.verschoben.filter((v) => v.repli).length, 0);
+  console.log(`    recalées par repli : ${replis}`);
   if (recal.materialVerworfen) console.log(`    ⚠ ${recal.materialVerworfen} matériel(s) du classeur hors des jours remplacés : NON repris`);
   const zuSchreiben = umschluesselnZuSchreiben(recal);
   console.log(`  sauvegarde fichier : ${sicherung}`);

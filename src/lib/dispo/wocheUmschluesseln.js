@@ -18,8 +18,10 @@
 //  state:psaq, state:conf, state:conf2, state:durchfuehrung, state:wa,
 //  state:erinner) », « une clé de Kasten `tag|bi` ou de cellule `tag|bi|d`
 //  (state:ln, …) », state:hinweise `wi_bi`, state:warueck par `tag`). On en
-//  importe `wochenMerkmale` (les préfixes) et `nenntWoche` (le repérage des
-//  références portées par une valeur) ; les listes de familles ci-dessous
+//  importe `wochenMerkmale` (les préfixes). Les formes des références
+//  portées par une valeur (ⓕ) sont celles que kw41Loeschplan nomme dans son
+//  en-tête (`tag|bi|d`, `tag_bi_d_pi`, `tag:bi:d:<ma>`, le slug des
+//  conversations). Les listes de familles ci-dessous
 //  sont celles de `kw41Loeschplan`, dans son ordre, et le banc vérifie
 //  qu'elles le restent.
 //
@@ -44,7 +46,7 @@
 //  heures : ce serait payer une Baustelle pour une autre. Elle va beiseite,
 //  et le motif dit où elle est maintenant.
 // ============================================================
-import { wochenMerkmale, nenntWoche } from "./kw41Loeschplan.js";
+import { wochenMerkmale } from "./kw41Loeschplan.js";
 import { effektiveZelle } from "../woche.js";
 import { namensSchluessel } from "../format.js";
 
@@ -181,13 +183,17 @@ function schichtTabelle(alt, fin, herkunft, T) {
     //  désigne pas cette Schicht-ci.
     const parSid = s ? (F.nachSid.get(`${d}|${s}`) || []) : [];
     if (parSid.length === 1 && (A.nachSid.get(`${d}|${s}`) || []).length === 1) { tab.set(k, { bi: parSid[0] }); return; }
-    if (parSid.length > 1) { tab.set(k, { grund: `sid ${s} porté par ${parSid.length} Schichten finales` }); return; }
+    if (parSid.length > 1) { tab.set(k, { grund: `sid ${s} porté par ${parSid.length} Schichten finales`, art: "mehrdeutig", kandidaten: parSid }); return; }
     const r = schichtRepere(b, d);
     const vor = A.nachRepere.get(r) || [], nach = F.nachRepere.get(r) || [];
     if (vor.length === 1 && nach.length === 1) { tab.set(k, { bi: nach[0] }); return; }
-    tab.set(k, { grund: nach.length === 0
-      ? `Schicht disparue (${titelAm(b, d)}, A-Nr. ${t(D.anr) || "—"}, ${t(D.uhrzeit) || "—"})`
-      : `Schicht ambiguë : ${vor.length} avant, ${nach.length} après pour le même repère` });
+    //  Ce qui ne se résout pas par la Schicht seule garde de quoi tenter les
+    //  replis PAR LA PERSONNE (06.11, étape 4) : les candidates du même repère
+    //  (repli 1), ou la Baustelle du jour (repli 2).
+    tab.set(k, nach.length === 0
+      ? { grund: `Schicht disparue (${titelAm(b, d)}, A-Nr. ${t(D.anr) || "—"}, ${t(D.uhrzeit) || "—"})`, art: "verschwunden",
+        baustelle: norm(titelAm(b, d)), vorher: `${t(D.uhrzeit) || "—"} / ${t(D.anr) || "—"}` }
+      : { grund: `Schicht ambiguë : ${vor.length} avant, ${nach.length} après pour le même repère`, art: "mehrdeutig", kandidaten: nach });
   }));
   return tab;
 }
@@ -256,14 +262,53 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
   const beiseiteAlle = [];
 
   /** Une référence d'Einsatz (bi, d, pi) de la personne `p` (ou de la case d'avant). */
+  // ------------------------------------------------------------
+  //  06.11.2026 · ÉTAPE 4 — LES DEUX REPLIS, PAR LA PERSONNE, ET RIEN D'AUTRE.
+  //  Mesuré sur l'essai à blanc d'octobre : deux équipes portent la même
+  //  Schicht le même jour (repère ambigu), ou la Dispo a changé l'heure ou
+  //  l'A-Nr. (repère disparu). Dans les deux cas la Schicht seule ne tranche
+  //  pas, la PERSONNE peut trancher :
+  //    · repli 1 (repère ambigu) : la personne figure dans UNE SEULE des
+  //      Schichten finales du même repère → elle y va ;
+  //    · repli 2 (repère disparu) : même jour, même Baustelle (nom
+  //      normalisé), la personne figure dans UNE SEULE Schicht de cette
+  //      Baustelle ce jour-là → elle y va, et le plan dit ce qui a changé.
+  //  Jamais un autre jour, jamais une autre Baustelle. Sinon : de côté.
+  // ------------------------------------------------------------
+  const repliZiel = (s, d, p) => {
+    const kandidaten = s.art === "mehrdeutig" ? s.kandidaten
+      : s.art === "verschwunden" ? (fin.blocks || []).map((b, x) => x).filter((x) => aktiv(fin.blocks[x].days[d]) && norm(titelAm(fin.blocks[x], d)) === s.baustelle)
+      : [];
+    if (!kandidaten.length) return { grund: s.grund };
+    const treffer = kandidaten.map((x) => ({ bi: x, zeilen: personFinden(fin, x, d, p) })).filter((h) => h.zeilen.length);
+    if (treffer.length === 1 && treffer[0].zeilen.length === 1) {
+      const z = treffer[0]; const D = fin.blocks[z.bi].days[d];
+      return { bi: z.bi, d, pi: z.zeilen[0], repli: s.art === "mehrdeutig"
+        ? `recalée par repli 1 : ${kandidaten.length} Schichten finales du même repère, la personne n'est que dans le Kasten ${z.bi}`
+        : `recalée par repli 2 : heure ou A-Nr changée (${s.vorher} → ${t(D.uhrzeit) || "—"} / ${t(D.anr) || "—"})` };
+    }
+    return { grund: `${s.grund} ; ${treffer.length > 1 || (treffer[0] && treffer[0].zeilen.length > 1) ? `la personne figure dans ${treffer.reduce((n, h) => n + h.zeilen.length, 0)} cases candidates` : `la personne n'est dans aucune des ${kandidaten.length} Schicht(en) candidate(s)`}` };
+  };
+  /** La Schicht finale de la personne `p`, pour une Schicht d'avant (bi, d) :
+   *  `{ bi, d, pi?, repli? }` ou `{ grund }`. */
+  const personZiel = (bi, d, p) => {
+    const s = schichten.get(`${bi}:${d}`);
+    if (!s) return { grund: `Kasten ${bi} ou jour ${d} absent de la semaine d'avant` };
+    if (s.bi == null) return repliZiel(s, d, p);
+    const zeilen = personFinden(fin, s.bi, d, p);
+    if (zeilen.length === 1) return { bi: s.bi, d, pi: zeilen[0] };
+    if (zeilen.length > 1) return { grund: `deux candidats ou plus dans la Schicht finale (lignes ${zeilen.join(", ")})` };
+    const ailleurs = anderswo(fin, d, p, s.bi);
+    return { grund: `personne absente de sa Schicht finale${ailleurs.length ? ` ; présente le même jour dans ${ailleurs.join(", ")}` : ""}` };
+  };
   const einsatzZiel = (bi, d, pi, pErwartet) => {
     const s = schichten.get(`${bi}:${d}`);
     if (!s) return { grund: `Kasten ${bi} ou jour ${d} absent de la semaine d'avant` };
-    if (s.bi == null) return { grund: s.grund };
     const zelle = alt.blocks[bi] && alt.blocks[bi].pers && alt.blocks[bi].pers[pi] && alt.blocks[bi].pers[pi].perDay && alt.blocks[bi].pers[pi].perDay[d];
     const p = person(zelle);
-    if (!p.name) return { grund: `ligne ${pi} vide dans la semaine d'avant : l'entrée ne désigne personne` };
+    if (!p.name) return { grund: s.bi == null ? s.grund : `ligne ${pi} vide dans la semaine d'avant : l'entrée ne désigne personne` };
     if (pErwartet && pErwartet !== p.name) return { grund: `l'entrée nomme « ${pErwartet} », la case d'avant porte une autre personne` };
+    if (s.bi == null) return repliZiel(s, d, p);
     const zeilen = personFinden(fin, s.bi, d, p);
     if (zeilen.length === 1) return { bi: s.bi, d, pi: zeilen[0] };
     if (zeilen.length > 1) return { grund: `deux candidats ou plus dans la Schicht finale (lignes ${zeilen.join(", ")})` };
@@ -295,13 +340,13 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
       const erwartet = istObjekt(v) && t(v.name) ? namensSchluessel(v.name) : "";
       const z = einsatzZiel(+m[1], +m[2], +m[3], erwartet);
       if (z.grund) { f.beiseite.push({ von: k, wert: v, grund: z.grund }); continue; }
-      paare.push({ von: k, nach: `${M.tag}_${z.bi}_${z.d}_${z.pi}`, wert: v });
+      paare.push({ von: k, nach: `${M.tag}_${z.bi}_${z.d}_${z.pi}`, wert: v, repli: z.repli });
     }
     const weg = kollisionen(paare, new Set());
     for (const p of paare) {
       if (weg.has(p)) { f.beiseite.push({ von: p.von, wert: p.wert, grund: `collision : plusieurs entrées iraient sur ${p.nach}` }); continue; }
       neuWert[p.nach] = p.wert;
-      if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: p.von, nach: p.nach });
+      if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: p.von, nach: p.nach, ...(p.repli ? { repli: p.repli } : {}) });
     }
   }
   for (const key of EINSATZ_FAMILIEN) {
@@ -335,10 +380,14 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
         const [bi, d] = [+m[1], +m[2]];
         if (m[3] == null) {
           const s = schichten.get(`${bi}:${d}`);
-          return !s ? { grund: `Kasten ${bi} ou jour ${d} absent de la semaine d'avant` } : s.bi == null ? { grund: s.grund } : { ref: `b${s.bi}:t${d}` };
+          if (!s) return { grund: `Kasten ${bi} ou jour ${d} absent de la semaine d'avant` };
+          if (s.bi != null) return { ref: `b${s.bi}:t${d}` };
+          //  La référence de Schicht d'une personne : les mêmes replis, par son nom.
+          const z = repliZiel(s, d, { name, id: "" });
+          return z.grund ? z : { ref: `b${z.bi}:t${d}`, repli: z.repli };
         }
         const z = einsatzZiel(bi, d, +m[3], name);
-        return z.grund ? z : { ref: `b${z.bi}:t${z.d}:p${z.pi}` };
+        return z.grund ? z : { ref: `b${z.bi}:t${z.d}:p${z.pi}`, repli: z.repli };
       };
       const e = { ...v };
       if (istObjekt(v.schichten)) {
@@ -346,14 +395,14 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
         for (const [sk, sv] of Object.entries(v.schichten)) {
           const z = ziel(sk);
           if (z.grund) f.beiseite.push({ von: `${k}#schichten.${sk}`, wert: sv, grund: z.grund });
-          else paare.push({ von: sk, nach: z.ref, wert: sv });
+          else paare.push({ von: sk, nach: z.ref, wert: sv, repli: z.repli });
         }
         const weg = kollisionen(paare, new Set());
         e.schichten = {};
         for (const p of paare) {
           if (weg.has(p)) { f.beiseite.push({ von: `${k}#schichten.${p.von}`, wert: p.wert, grund: `collision : plusieurs entrées iraient sur ${p.nach}` }); continue; }
           e.schichten[p.nach] = p.wert;
-          if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: `${k}#schichten.${p.von}`, nach: `${k}#schichten.${p.nach}` });
+          if (p.nach === p.von) f.unveraendert += 1; else f.verschoben.push({ von: `${k}#schichten.${p.von}`, nach: `${k}#schichten.${p.nach}`, ...(p.repli ? { repli: p.repli } : {}) });
         }
       }
       if (istObjekt(v.gedeckt) && Array.isArray(v.gedeckt.schluessel)) {
@@ -363,7 +412,7 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
           if (z.grund) { f.beiseite.push({ von: `${k}#gedeckt.${sk}`, wert: sk, grund: z.grund }); continue; }
           if (liste.includes(z.ref)) { f.beiseite.push({ von: `${k}#gedeckt.${sk}`, wert: sk, grund: `collision : ${z.ref} déjà couvert` }); continue; }
           liste.push(z.ref);
-          if (z.ref === sk) f.unveraendert += 1; else f.verschoben.push({ von: `${k}#gedeckt.${sk}`, nach: `${k}#gedeckt.${z.ref}` });
+          if (z.ref === sk) f.unveraendert += 1; else f.verschoben.push({ von: `${k}#gedeckt.${sk}`, nach: `${k}#gedeckt.${z.ref}`, ...(z.repli ? { repli: z.repli } : {}) });
         }
         e.gedeckt = { ...v.gedeckt, schluessel: liste };
       }
@@ -387,7 +436,7 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
       if (ziele.has(kl)) { f.beiseite.push({ von: `${key}#${t(r.id)}`, wert: r, grund: `collision sur ${nach}` }); continue; }
       ziele.set(kl, true);
       if (nach === t(r.schichtKey)) { f.unveraendert += 1; neuWert.push(r); }
-      else { f.verschoben.push({ von: `${key}#${t(r.id)}:${r.schichtKey}`, nach: `${key}#${t(r.id)}:${nach}` }); neuWert.push({ ...r, schichtKey: nach }); }
+      else { f.verschoben.push({ von: `${key}#${t(r.id)}:${r.schichtKey}`, nach: `${key}#${t(r.id)}:${nach}`, ...(z.repli ? { repli: z.repli } : {}) }); neuWert.push({ ...r, schichtKey: nach }); }
     }
     f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
     abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
@@ -447,18 +496,74 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
   }
 
-  //  ⓕ CE QUE CE LOT NE RECALE PAS : les valeurs qui visent la semaine par
-  //     une clé de Kasten ou d'Einsatz (pas par `sid`, qui ne bouge pas).
+  //  ⓕ LES MAGASINS DE VALEURS (06.11, étape 4). Une chaîne qui EST une
+  //     référence positionnelle complète de la semaine est recalée par la
+  //     même règle :
+  //       `tag_bi_d_pi` (Einsatz : la personne de la case d'avant),
+  //       `tag:bi:d:<ma>` (Check-in : la personne nommée, fiche ou nom),
+  //       `tag:b<bi>:t<d>[:p<pi>]` (refId), `tag|bi|d` (Schicht), `tag|bi` (Kasten).
+  //     Une chaîne qui NOMME la semaine sans être une telle référence
+  //     (identifiants de conversation, clés composées) n'est pas touchée :
+  //     elle est imprimée avec son chemin pour une revue à la main, comme
+  //     toute référence qui ne trouve pas sa correspondance unique.
   const unbehandelt = [];
-  if (hinweiseOffen) unbehandelt.push({ key: "state:hinweise", eintraege: Object.keys(werte["state:hinweise"]).length, grund: "plan:index ne nomme pas la semaine : les clés `wi_bi` ne se résolvent pas" });
+  if (hinweiseOffen) unbehandelt.push({ key: "state:hinweise", eintraege: Object.keys(werte["state:hinweise"]).map((x) => ({ pfad: x, ref: x, grund: "plan:index ne nomme pas la semaine : les clés `wi_bi` ne se résolvent pas" })) });
+  const esc = M.tag.replace(/\./g, "\\.");
+  const RE_EINSATZ = new RegExp(`^${esc}_(\\d+)_(\\d+)_(\\d+)$`);
+  const RE_ZUWEISUNG = new RegExp(`^${esc}:(\\d+):(\\d+):(.+)$`);
+  const RE_REFID = new RegExp(`^${esc}:b(\\d+):t(\\d+)(?::p(\\d+))?$`);
+  const RE_PIPE = new RegExp(`^${esc}\\|(\\d+)(?:\\|(\\d+))?$`);
+  const nenntTag = (x) => x !== M.tag && (x.includes(M.tag) || x.includes(`_${M.slug}_`) || x.startsWith(`b_${M.slug}_`));
+  /** La nouvelle chaîne, `{ neu, repli? }`, ou `{ grund }`, ou null (pas une référence). */
+  const wertRef = (x) => {
+    let m;
+    if ((m = RE_EINSATZ.exec(x))) { const z = einsatzZiel(+m[1], +m[2], +m[3], ""); return z.grund ? z : { neu: `${M.tag}_${z.bi}_${z.d}_${z.pi}`, repli: z.repli }; }
+    if ((m = RE_ZUWEISUNG.exec(x))) {
+      const ma = t(m[3]);
+      //  `<ma>` est une fiche ou un nom : on essaie les deux, et on n'accepte
+      //  que si les essais qui aboutissent disent la même chose.
+      const essais = [personZiel(+m[1], +m[2], { name: "\u0000", id: ma }), personZiel(+m[1], +m[2], { name: namensSchluessel(ma), id: "" })].filter((z) => !z.grund);
+      const ziele = [...new Set(essais.map((z) => `${z.bi}:${z.d}`))];
+      if (ziele.length !== 1) return { grund: essais.length ? "la personne mène à deux Schichten différentes" : "personne introuvable dans sa Schicht finale" };
+      return { neu: `${M.tag}:${essais[0].bi}:${essais[0].d}:${m[3]}`, repli: essais[0].repli };
+    }
+    if ((m = RE_REFID.exec(x))) {
+      if (m[3] != null) { const z = einsatzZiel(+m[1], +m[2], +m[3], ""); return z.grund ? z : { neu: `${M.tag}:b${z.bi}:t${z.d}:p${z.pi}`, repli: z.repli }; }
+      const s2 = schichten.get(`${m[1]}:${m[2]}`);
+      return !s2 ? { grund: "Schicht absente de la semaine d'avant" } : s2.bi == null ? { grund: s2.grund } : { neu: `${M.tag}:b${s2.bi}:t${m[2]}` };
+    }
+    if ((m = RE_PIPE.exec(x))) {
+      const z = kastenOderSchicht(+m[1], m[2] == null ? null : +m[2]);
+      return z.bi == null ? { grund: z.grund } : { neu: `${M.tag}|${z.bi}${m[2] == null ? "" : `|${m[2]}`}` };
+    }
+    return null;
+  };
   for (const key of WERT_FAMILIEN) {
     if (!hat(key)) continue;
-    let n = 0;
-    const zaehlen = (x) => { if (istObjekt(x) ? nenntWoche(x, M) : new RegExp(`(^|_)b_${M.slug}_b\\d+`).test(t(x))) n += 1; };
-    const w = werte[key];
-    if (Array.isArray(w)) w.forEach(zaehlen);
-    else if (istObjekt(w)) Object.values(w).forEach((v) => (Array.isArray(v) ? v.forEach(zaehlen) : zaehlen(v)));
-    if (n) unbehandelt.push({ key, eintraege: n });
+    const f = neueFamilie(key); const revue = []; let gesehen = false;
+    const gehen = (v, pfad) => {
+      if (typeof v === "string") {
+        const r = wertRef(v);
+        if (r == null) { if (nenntTag(v)) revue.push({ pfad, ref: v, grund: "nomme la semaine sans être une référence positionnelle reconnue" }); return v; }
+        gesehen = true;
+        if (r.grund) { revue.push({ pfad, ref: v, grund: r.grund }); return v; }
+        if (r.neu === v) f.unveraendert += 1; else f.verschoben.push({ von: `${pfad}=${v}`, nach: `${pfad}=${r.neu}`, ...(r.repli ? { repli: r.repli } : {}) });
+        return r.neu;
+      }
+      if (Array.isArray(v)) return v.map((x, i) => gehen(x, `${pfad}[${i}]`));
+      if (istObjekt(v)) {
+        const o = {};
+        for (const [k2, x] of Object.entries(v)) {
+          if (nenntTag(k2)) revue.push({ pfad: `${pfad}${pfad ? "." : ""}${k2}`, ref: k2, grund: "une CLÉ d'objet nomme la semaine : non renommée" });
+          o[k2] = gehen(x, `${pfad}${pfad ? "." : ""}${k2}`);
+        }
+        return o;
+      }
+      return v;
+    };
+    const neuWert = gehen(werte[key], "");
+    if (revue.length) unbehandelt.push({ key, eintraege: revue });
+    if (gesehen) abschliessen(f, f.verschoben.length > 0, neuWert);
   }
 
   //  LA CLÉ DE SAUVEGARDE : ce qui va beiseite s'AJOUTE à ce qu'elle porte.
