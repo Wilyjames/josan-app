@@ -121,7 +121,7 @@ const ANWENDEN = () => ["--welt=staging", "--montag=12.10", `--klassor=${xlsx}`,
 
 describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, () => {
   let ts;
-  //  06.11 : le signal est donné (ANWENDEN_FREIGEGEBEN = true) ; ce banc ne prouve le verrou que tant qu'il est fermé.
+  //  06.11 : le signal est retiré (ANWENDEN_FREIGEGEBEN = false, figé par verrous-im-depot.test.js) ; skipIf garde le banc honnête si on le rouvre.
   it.skipIf(ANWENDEN_FREIGEGEBEN)("--anwenden est verrouillé dans le code : refus avant toute requête", async () => {
     const journal = [];
     const r = await jouer(ANWENDEN(), { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
