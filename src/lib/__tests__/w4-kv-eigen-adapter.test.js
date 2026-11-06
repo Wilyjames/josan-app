@@ -234,7 +234,7 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
       });
     expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
     expect(eigenSchluessel("demo:state:notation")).toBe(true);
-    expect(eigenSchluessel("state:qualis")).toBe(false);
+    expect(eigenSchluessel("state:lnklaerung")).toBe(false);   // neutre : ni qualis (droits-fuites B1) ni hinweise (KV-DROITS) — une clé sans part
     expect(eigenSchluessel("plan:week:KW44")).toBe(true);   // r35 : « plan:week:* », la famille
   });
 });
