@@ -50,3 +50,8 @@ Aucune connexion prod ni staging : les mesures sont des requêtes en lecture seu
   - unterkunft : la racine est un objet de clé `unterkuenfte`, une liste vide aujourd'hui, avec 0 ligne en table. Les 22 lignes de unterkunft_kv_eintraege viennent d'autres clés : state:unterkunft_entscheidung_regeln (1) et state:unterkunft:elmarke (21), d'où le « 25 ≠ 40 » de Q3.13.
   - material et fuhrpark : identiques.
   Seul reste un défaut de MESURE, déjà noté en 8-analyse §3.8 : Q3.13 doit lire kv_spiegel_quellen et non tabellen_klassen.quelle_key. Ce n'est pas un défaut de prod.
+- 06.11 · A-a RETIRÉ par le coordinateur (le lot lenteur l'a codé, coord/lenteur c951efb61) : revert 1603d80d9 de 5b4ca8bcc, sans écart avec f962494d8.
+- 06.11 · RELECTURE e4c70b93d (ACCEPTÉ, 1 Majeur, 4 Mineurs), corrigée en place AVANT la pose :
+  - MAJEUR R3 (150320) : `kv_auch_im_bucket` exige aussi la MÊME TAILLE (metadata.size = octets du KV). Pas de sha256 côté bucket, et l'eTag n'est pas le md5 du texte du KV.
+  - R4 (150300) : la première échéance proposée reste (coalesce) ; une table qui entre sous s2 passe à null.
+  - Banc h6 : R3, R4, m12 (search_path + security definer des 3 fonctions) et m16 (la décision d'un constat ENCORE présent survit) ajoutés. 20/20 ; R3 et R4 rouges avant la correction ; 5 mutants tués (R3, R4, m16, m12, décision de l'inventaire). m5 : équivalent (la chaîne retire déjà le droit par défaut), rien à faire.

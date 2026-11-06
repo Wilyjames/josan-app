@@ -107,7 +107,10 @@ begin
                  else coalesce(v_datum, v_jetzt::date) + 90 end)
     on conflict (objekt) do update set
       octets = excluded.octets, regel = excluded.regel, datum_im_namen = excluded.datum_im_namen,
-      frist_vorschlag = excluded.frist_vorschlag,
+      -- relecture 06.11 (R4) : la PREMIÈRE échéance proposée reste. Elle ne glisse pas de 90 jours à chaque
+      -- passage. Une table qui entre sous s2 (date dans le nom) passe à null : s2 décide.
+      frist_vorschlag = case when excluded.regel = 's2_6_monate' then null
+                             else coalesce(a.frist_vorschlag, excluded.frist_vorschlag) end,
       zuletzt_gesehen = excluded.zuletzt_gesehen, vorhanden = true;
     v_gesehen := v_gesehen || (r.nspname || '.' || r.relname);
     v_n := v_n + 1; v_octets := v_octets + r.octets;

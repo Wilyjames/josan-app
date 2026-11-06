@@ -99,6 +99,23 @@ describe("6a · registre des sauvegardes", () => {
     expect(await eins("select to_regclass('public.audit_g6_nz_sicherung_20261104') is not null as da")).toEqual({ da: true });
   });
 
+  it("R4 · l'échéance proposée ne glisse pas d'un inventaire à l'autre", async () => {
+    await q("update archiv.aufbewahrung_register set frist_vorschlag = '2026-01-01' where objekt = 'sicherung.probe_ohne_datum'");
+    await eins("select public.aufbewahrung_inventar()");
+    const z = await eins("select frist_vorschlag from archiv.aufbewahrung_register where objekt = 'sicherung.probe_ohne_datum'");
+    expect(z.frist_vorschlag.toISOString().slice(0, 10)).toBe("2026-01-01");
+  });
+
+  it("m12 · les trois fonctions gardent search_path = public, pg_temp (security definer)", async () => {
+    const z = await q(`select proname, prosecdef, array_to_string(proconfig, ',') cfg from pg_proc
+      where pronamespace = 'public'::regnamespace and proname in ('aufbewahrung_inventar', 'eventlog_kv_tage_archivieren', 'speicher_befund_markieren') order by 1`);
+    expect(z).toEqual([
+      { proname: "aufbewahrung_inventar", prosecdef: true, cfg: "search_path=public, pg_temp" },
+      { proname: "eventlog_kv_tage_archivieren", prosecdef: true, cfg: "search_path=public, pg_temp" },
+      { proname: "speicher_befund_markieren", prosecdef: true, cfg: "search_path=public, pg_temp" },
+    ]);
+  });
+
   it("une seule tâche cron, inventaire seulement", async () => {
     const jobs = await q("select command from cron.job where jobname = 'aufbewahrung-inventar'");
     expect(jobs).toEqual([{ command: "select public.aufbewahrung_inventar()" }]);
@@ -167,6 +184,27 @@ describe("9 · marquage du stockage", () => {
     const z = await q("select objekt, motiv, vorhanden, entscheidung from archiv.speicher_befunde order by 1, 2");
     expect(z).toHaveLength(5);
     expect(z.find((x) => x.motiv === "objekt_ohne_kv")).toMatchObject({ vorhanden: false, entscheidung: "behalten" });
+  });
+});
+
+describe("9 · R3 et m16", () => {
+  it("R3 · même nom mais taille différente dans le bucket : PAS candidate à la purge du KV", async () => {
+    await kvSetzen("file:file-r3", "RRRR");
+    await q("insert into storage.objects (bucket_id, name, metadata) values ('kv-dateien', 'file:file-r3', '{\"size\":\"99\"}')");
+    await eins("select public.speicher_befund_markieren(true)");
+    const z = await q("select motiv from archiv.speicher_befunde where objekt = 'file:file-r3' and vorhanden order by 1");
+    expect(z.map((r) => r.motiv)).not.toContain("kv_auch_im_bucket");
+    await q("update storage.objects set metadata = '{\"size\":\"4\"}' where name = 'file:file-r3'");
+    await eins("select public.speicher_befund_markieren(true)");
+    const z2 = await q("select motiv from archiv.speicher_befunde where objekt = 'file:file-r3' and vorhanden order by 1");
+    expect(z2.map((r) => r.motiv)).toContain("kv_auch_im_bucket");
+  });
+
+  it("m16 · un constat ENCORE présent garde sa décision au marquage suivant", async () => {
+    await q("update archiv.speicher_befunde set entscheidung = 'behalten', notiz = 'Inhaber' where objekt = 'file:file-b' and motiv = 'doublon'");
+    await eins("select public.speicher_befund_markieren(true)");
+    const d = await eins("select entscheidung, notiz, vorhanden from archiv.speicher_befunde where objekt = 'file:file-b' and motiv = 'doublon'");
+    expect(d).toEqual({ entscheidung: "behalten", notiz: "Inhaber", vorhanden: true });
   });
 });
 

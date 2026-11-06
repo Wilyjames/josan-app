@@ -24,6 +24,7 @@
 --                         (doublon_de = la plus ancienne du groupe, puis la plus petite clé) ;
 --       kv_auch_im_bucket : clé file:/foto: dont l'objet de même nom et de même
 --                         taille existe dans kv-dateien (la candidate à la future purge du KV).
+--                         Taille absente ou différente : pas candidate (relecture 06.11, R3).
 --     Le marquage n'écrit jamais entscheidung ni notiz.
 --  ② public.speicher_befund_markieren(p_anwenden boolean default false)
 --     · false : rien n'est écrit, la fonction rend les comptes par motif ;
@@ -119,7 +120,11 @@ begin
       insert into _sb
       select f.key, 'kv_auch_im_bucket', f.octets, f.md5, null
       from _sb_file f
-      where not f.leer and exists (select 1 from storage.objects o where o.bucket_id = 'kv-dateien' and o.name = f.key)$q$;
+      where not f.leer and exists (select 1 from storage.objects o where o.bucket_id = 'kv-dateien' and o.name = f.key
+        -- relecture 06.11 (R3) : MÊME TAILLE aussi. Un objet périmé (envoi du bucket raté en mode dual)
+        -- ne fait pas d'une clé KV une candidate à la purge. Le bucket ne porte pas de sha256 ;
+        -- son eTag n'est pas le md5 du texte du KV, donc on compare la taille, à l'octet.
+        and case when o.metadata ->> 'size' ~ '^[0-9]+$' then (o.metadata ->> 'size')::bigint end = f.octets)$q$;
   end if;
 
   select jsonb_object_agg(motiv, jsonb_build_object('anzahl', n, 'octets', o)) into v_zaehler
