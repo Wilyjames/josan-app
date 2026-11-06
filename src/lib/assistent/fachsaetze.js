@@ -138,6 +138,8 @@ function prozedur(a, satz, t) {
     satz("{titel}", { titel: s.titel }, "plan", false,
       { block: "schritte", karte: { name: s.titel, pastille: t(STAND_WORT[s.stand] || s.stand), zeile: s.quelle } });
   }
+  if (a.leseStand === "wird_gelesen") satz("Zeitbefunde und Monatsabschlüsse werden gerade gelesen; bitte die Frage in ein paar Sekunden noch einmal stellen.", null, "plan", true);
+  if (a.leseStand === "fehlt") satz("Zeitbefunde oder Monatsabschlüsse konnten nicht gelesen werden; die betroffenen Schritte bleiben ungeprüft.", null, "plan", true);
   if (a.monat) satz("Gelesen für den Monat {monat}.", { monat: a.monat }, "plan", true);
   satz("Ich zeige nur den Stand; ich führe keinen Schritt aus.", null, "rechte", true);
   return (a.gesten || []).map((g) => g);

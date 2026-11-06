@@ -27,6 +27,7 @@ import { lnWarteschlange } from "../../modules/ln/dossier.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { geschlosseneMonate } from "../../modules/abschluss/logic.js";
 import * as wochenLots from "../planung/wochenLots.js";
+import { zeitbefundeLesen, abschluesseLesen } from "./weltLeser.js";
 import { vergleichen, MASS } from "./vergleichen.js";
 import { simulieren, ART as SIM_ART } from "./simulieren.js";
 import { anomalien } from "./anomalien.js";
@@ -318,15 +319,22 @@ function monatDerProzedur(n, welt) {
 export function prozedurFaktenLesen(id, welt, monat) {
   const f = {};
   if (id === "lohn_monatsabschluss" && monat) {
-    if (welt && Array.isArray(welt.zeitbefunde)) {
-      const imMonat = welt.zeitbefunde.filter((z) => z && txt(z.tag).slice(0, 7) === monat);
+    const zb = zeitbefundeLesen(welt).daten;
+    if (zb) {
+      const imMonat = zb.filter((z) => z && txt(z.tag).slice(0, 7) === monat);
       if (imMonat.length) f["lohn.ist_stunden_vollstaendig"] = !imMonat.some((z) => wasFehlt(z).includes("ist"));
     }
-    if (welt && welt.abschluesse && typeof welt.abschluesse === "object") {
-      f["lohn.monat_geschlossen"] = geschlosseneMonate(welt.abschluesse).includes(monat);
-    }
+    const ab = abschluesseLesen(welt).daten;
+    if (ab) f["lohn.monat_geschlossen"] = geschlosseneMonate(ab).includes(monat);
   }
   return f;
+}
+
+/** Où en est la lecture des sources asynchrones de la procédure ? */
+function leseStandVon(id, welt) {
+  if (id !== "lohn_monatsabschluss") return null;
+  const st = [zeitbefundeLesen(welt).stand, abschluesseLesen(welt).stand];
+  return st.includes("wird_gelesen") ? "wird_gelesen" : st.includes("fehlt") ? "fehlt" : "bereit";
 }
 
 /** Le profil a-t-il une procédure à mener ? (droit de la puce d'exemple) */
@@ -371,7 +379,7 @@ function prozedurFrage(n, kontext, welt) {
   const gesten = g && erlaubt.includes(g.ziel)
     ? [{ id: "prozedur_oeffnen", art: "navigation", label: "Schritt öffnen", ziel: { view: g.ziel } }] : [];
   return { ...kopf, parameter: { prozedur: id },
-    antwort: { frage: FACH.PROZEDUR, gemessen: true, stand, titel: prozedurVon(id).titel, monat, gesten } };
+    antwort: { frage: FACH.PROZEDUR, gemessen: true, stand, titel: prozedurVon(id).titel, monat, leseStand: leseStandVon(id, welt), gesten } };
 }
 
 /**
