@@ -116,4 +116,18 @@ describe("P3 · la prise du push ignore ce qui est déjà lu, accusé ou refusé
     await db.exec("update public.notifications set gelesen_am = now() where quelle_id = 'p3-reprise'");
     expect(await genommen()).not.toContain("p3-reprise");
   });
+  it("rejouer la migration ne change rien : mêmes avis pris, mêmes motifs, mêmes droits", async () => {
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    await senden(["r-offen", "r-gelesen"].map((k) => ({ id: k, an: "ma:MA-777", typ: "schicht_zuweisung", titel: k })));
+    await db.exec("update public.notifications set gelesen_am = now() where quelle_id = 'r-gelesen'");
+    const vorher = await q("select quelle_id, push_ergebnis from public.notifications order by quelle_id");
+    await db.exec(fs.readFileSync(path.join(MIG, "20261107120000_notif_gelesen_sonnt_nicht.sql"), "utf8"));
+    await db.exec(fs.readFileSync(path.join(MIG, "20261107120000_notif_gelesen_sonnt_nicht.sql"), "utf8"));
+    expect(await q("select quelle_id, push_ergebnis from public.notifications order by quelle_id")).toEqual(vorher);
+    expect(await genommen()).toEqual(["r-offen"]);
+    const recht = await un(`select has_function_privilege('authenticated', 'public.push_faellige_beanspruchen(int)', 'execute') as a,
+      has_function_privilege('service_role', 'public.push_faellige_beanspruchen(int)', 'execute') as s`);
+    expect(recht).toEqual({ a: false, s: true });
+  });
 });
