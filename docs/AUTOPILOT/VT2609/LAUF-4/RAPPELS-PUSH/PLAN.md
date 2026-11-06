@@ -176,3 +176,11 @@ Constat (§4 bis) :
 - `lauf4/leser-anker-poser` ⑬ : l'artefact fabriqué `ANKER-APP-A-POSER.md` compte les `data-anker` littéraux, et P3/P4 en ajoutent 3. Un lot n'a pas le droit de le refabriquer : il naît au train.
 - `flex-zeilen.sweep` : déjà rouge sur 0da52d588 (TeamleiterBereich.jsx:438/440), pas de moi.
 - `audit-schirm-rendu` ⑨ : vert. `notifications/PushAufsHandy` y est déclaré sur la ligne de NotifyAbweisung, avec sa raison.
+
+## 8. Q3 tranché (coordinateur, 06.11 ~18:43, Q5–Q7 jouées en prod, lecture seule)
+- Q5 : comptes réels actifs, 13 personnes et 876 avis ; comptes test actifs, 13 personnes et 474 avis. Aucun compte inactif ni supprimé.
+- Q6 : la forme `dispo:<rolle>` touche 26 personnes avec 1 347 avis, dont 474 vers des comptes test ; `konto:<id>` touche 2 personnes avec 3 avis.
+- Q7 : 15 comptes test Dispo, tous actifs.
+- Diagnostic confirmé : `glocke_empfaenger` filtre `aktiv` mais pas les comptes test.
+- **Décision : pas de code.** L'archivage des comptes test passe par l'outil R8 (en relecture), joué par le coordinateur après le verdict. Il désactive 14 comptes test ; les 2 comptes communs master et chefin restent.
+- Conséquence pour P4 : rien à changer. `push_abo_erinnern` et `push_abdeckung` excluent déjà `@josan-test.invalid`.

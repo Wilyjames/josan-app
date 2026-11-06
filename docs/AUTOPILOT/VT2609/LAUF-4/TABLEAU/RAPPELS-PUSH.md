@@ -9,3 +9,4 @@
   - Les deux bancs sont ROUGES sur cette branche seule (voulu : ils attendent les lots) ; ils sont verts sur la fusion ma-erreichbarkeit + dispoteam-modern + anrufen-glocke.
   - Propositions P2 à P4 : aucune codée, en attente de l'accord du coordinateur.
 - 06.11 · Wilfrid, dans cette fenêtre : « ok fait p3 et p4 ». Livrés : migration 20261106150350 (non posée), carte QR sur PC (Lage), ligne de l'admin (PushOptIn), 2 bancs, captures. Détails dans PLAN §7.
+- 06.11 · Kit de pose 150350 et Q3 livrés (0476af68c). Q3 tranché : archivage des comptes test par R8, pas de code (PLAN §8). En attente de la relecture de c7f509d98 et du train 22 pour P2 et la relance de l'invite.
