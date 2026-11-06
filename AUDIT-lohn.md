@@ -100,3 +100,6 @@ Restes fermés (volet reste2). Non joués : PDF Büro, Verlauf-PDF.
 - Réserve 1 (L-M17, Majeur, ouvert) : pas de versement du SOLDE AZK à la sortie (Schlussauszahlung) — Wortlaut muet ; décision de l'auditeur par l'esprit (une heure travaillée se paie) : à faire.
 - Réserve 2 (Mineur) : les contrats changés AVANT le correctif n'ont pas de `vertragVerlauf` → rejeu rétroactif inchangé pour eux ; et la migration doit être posée AVEC le code (4 rouges sans elle).
 - m11 retiré par B (Mineur ouvert, proposition notée) : accepté.
+
+### coord/paie-reelle @ 473e11bdc (B.paie, constat fiches réelles) — VERDICT : ACCEPTÉ
+- 473e11bdc = 78ac6c3a5 + docs + banc paie-reelle-faelle-a (aucun code) : banc 12/12 vert ; constat sans nom, identifiant ni montant réel (relu). Le verdict 78ac6c3a5 reste valable. L-M5 : même réserve (à acter au Wortlaut par A).
