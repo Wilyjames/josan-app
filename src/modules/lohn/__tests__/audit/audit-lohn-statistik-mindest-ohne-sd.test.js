@@ -11,6 +11,7 @@ import { describe, it, expect } from "vitest";
 import { statusWirkung } from "../../../../lib/lohn.js";
 import { berechneLohnMonat, mindestAusGeld } from "../../logic.js";
 import { firmenSeaue } from "../../../statistik/firmenkosten.js";
+import { buildGeld } from "../../../../lib/geld.js";
 
 const NAME = "P-AUDIT-MIN";
 const SD = { mitarbeiter: [{ id: "m1", name: NAME, vertrag: "vollzeit_168" }], loehne: { m1: { std: 20 } },
@@ -31,11 +32,17 @@ describe("AUDIT · Aufstockung 8 h : Statistik = Paie", () => {
   });
 });
 
-// m7 (06.11.2026) : la porte de la Statistik elle-même — `firmenSeaue` passe ses Stammdaten.
+// m7 (06.11.2026) : la porte de la Statistik elle-même — `buildGeld` rend `sd`, `mindestAusGeld` le lit (repli G.sd).
 describe("m7 · firmenSeaue lit sd.mindestAusAb", () => {
   it("le seau « mindest » de la Statistik = l'Aufstockung de la paie", () => {
-    const G = { all: E, netBy: { k1: 240 }, rateBy: { k1: 20 } };
+    const G = { all: E, netBy: { k1: 240 }, rateBy: { k1: 20 }, sd: SD };   // m7 : buildGeld rend désormais ses Stammdaten (`geld.sd`)
     const s = firmenSeaue({ geld: G, sd: SD, einsaetze: E, periode: "monat", anker: "2026-10-20" });
     expect(s.mindest).toBe(80);
+  });
+});
+describe("m7 · buildGeld rend ses Stammdaten", () => {
+  it("geld.sd est data.stammdaten", () => {
+    const data = { stammdaten: SD, weeks: [] };
+    expect(buildGeld(data, {}, {}).sd).toBe(SD);
   });
 });

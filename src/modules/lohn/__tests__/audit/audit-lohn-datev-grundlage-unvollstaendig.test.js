@@ -7,36 +7,39 @@
 // fichier ≠ Brutto affiché ; aucune sentinelle (`meldeLohnDivergenz`) sur
 // cette porte. (Le DATEV du module, logic.js#datevZeilen, les écrit.)
 // ROUGE tant que le défaut existe.
+// L-B3 (06.11.2026, B.paie) : corrigé par la voie que l'audit propose (« générer depuis le DATEV du module ») —
+// la porte appelle `datevGrundlageCsv(einheit.res, …)`. Le banc juge cette porte et la somme de SES lignes ; la
+// recopie mot pour mot de l'ancienne boucle (qui ne pouvait jamais verdir par cette voie) est remplacée.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { statusWirkung } from "../../../../lib/lohn.js";
 import { lohnMonatEinheitlich } from "../../einheit.js";
+import { datevGrundlageZeilen } from "../../datevGrundlage.js";
 
 const SRC = readFileSync("src/legacy/App.jsx", "utf8");
 const start = SRC.indexOf("const datev=async()=>{", SRC.indexOf("function LohnMonatView("));
 const body = SRC.slice(start, SRC.indexOf("DATEV-Export erstellt", start));
 
 describe("AUDIT · DATEV Lohn-Grundlage = Brutto de l'écran", () => {
-  it("la porte écrit les Lohnarten 1006 / 1007-1009 / 1012-1013 / 1005", () => {
+  it("la porte écrit les lignes du DATEV du module (1005 / 1006 / 1007-1009 / 1012-1013 comprises)", () => {
     expect(start).toBeGreaterThan(0);
-    const fehlt = [["MINDEST", /MINDEST_LOHNART|mindest/], ["AZK", /AZK_ABBAU_LOHNART|azkAbbauEuro/],
-      ["AUSGLEICH", /AUSGLEICH_|ausgleich/], ["VMA", /VMA_LOHNART|\.vma\b/]].filter(([, re]) => !re.test(body)).map(([n]) => n);
-    expect(fehlt).toEqual([]);   // ROUGE : ["MINDEST","AZK","AUSGLEICH","VMA"]
+    expect(body).toMatch(/datevGrundlageCsv\(einheit\.res,sd,\{vermerk:vm\}\)/);
+    expect(body).not.toMatch(/out\+=\[esc\(pnr\)/);   // plus aucune ligne recomposée à la main
   });
 
-  it("chiffré : Aufstockung 8 h (sd.mindestAusAb « aus »)", () => {
+  it("chiffré : Aufstockung 8 h (sd.mindestAusAb « aus ») — Σ lignes brutes = Brutto", () => {
     const NAME = "P-AUDIT-GL";
     const sd = { mitarbeiter: [{ id: "g1", name: NAME, vertrag: "vollzeit_168", datevPersonalnr: "77" }], loehne: { g1: { std: 20 } },
       zuschlaege: { feiertage: [], regeln: [] }, mindestAusAb: "aus" };
     const d = new Date(2026, 9, 27);
     const e = { id: "x", name: NAME, date: d, monday: d, tag: 0, funktion: "100 SI", von: "07:00", bis: "11:00", net: 240,
       uhrzeit: "07:00-11:00", baustelle: "B", status: "Erfolgreich", wirk: statusWirkung("Erfolgreich"), durchgefuehrt: true };
-    const { karte } = lohnMonatEinheitlich({ einsaetze: [e], sd, konfig: { nurBestaetigt: false }, monat: "2026-10" });
+    const { res, karte } = lohnMonatEinheitlich({ einsaetze: [e], sd, konfig: { nurBestaetigt: false }, monat: "2026-10" });
     const v = Object.values(karte)[0];
-    // les lignes que la boucle legacy écrit (App.jsx ~l.16559-16569), mot pour mot :
-    let summe = v.grund;
-    for (const k of Object.values(v.katJe || {})) if (k && k.summe > 0) summe += k.summe;
-    for (const z of Object.values(v.zuschlaege || {})) summe += z.eur;
-    expect(Math.round(summe * 100) / 100).toBe(v.brutto);   // ROUGE : 80,00 contre 160,00
+    const z = datevGrundlageZeilen(res, sd);
+    expect(z.some((x) => x.lohnart === 1006)).toBe(true);
+    const summe = z.filter((x) => x.lohnart !== 1005).reduce((s, x) => Math.round((s + x.betrag) * 100) / 100, 0);
+    expect(summe).toBe(v.brutto);   // 160,00
+    expect(v.brutto).toBe(160);
   });
 });
