@@ -22,3 +22,15 @@ describe("ZF-04 · la clôture de la Zeiterfassung", () => {
   it("Ist sans marque ≠ plan (ancienne case) : à trancher", () => { expect(wasFehlt(zb({ von: "07:00", bis: "19:00", abgleich: null }))).toEqual(["ist_entscheidung"]); });
   it("Ist offen : à trancher", () => { expect(istUnentschieden(zb({ von: "07:00", bis: "15:00", abgleich: "offen" }))).toBe(true); });
 });
+
+import { istMarkeNachKorrektur, istFreigabeRolleFehler } from "../../modules/zeitbefund/abrechnung.js";
+describe("ZF-04 · Präsenz-Kontrolle (istMarkeNachKorrektur)", () => {
+  const ohne = ["teamleiter", "einsatzleiter", "lnb", "sakra", "mitarbeiter"].find((r) => istFreigabeRolleFehler(r) !== "");
+  const mit = ["master", "chefin", "admin", "einsatzleiter"].find((r) => istFreigabeRolleFehler(r) === "");
+  it("profil avec Freigabe : ok", () => { expect(istMarkeNachKorrektur({ rolle: mit, von: "07:00", bis: "19:00", plan })).toBe("ok"); });
+  it("sans Freigabe, égal au plan : rien à trancher", () => { expect(istMarkeNachKorrektur({ rolle: ohne, von: "07:00", bis: "15:00", plan })).toBe(null); });
+  it("sans Freigabe, ≠ plan : offen", () => { expect(istMarkeNachKorrektur({ rolle: ohne, von: "07:00", bis: "19:00", plan })).toBe("offen"); });
+  it("sans Freigabe, inchangé : la marque d'avant", () => {
+    expect(istMarkeNachKorrektur({ rolle: ohne, vorher: { von: "07:00", bis: "19:00", st: "ok" }, von: "07:00", bis: "19:00", plan })).toBe("ok");
+  });
+});

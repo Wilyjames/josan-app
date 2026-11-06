@@ -390,11 +390,17 @@ export const IST_MARKE_OFFEN = "offen";
  *  libérait pour la paie sans le droit `sonder.ist_freigabe`. Désormais : un
  *  profil qui libère pose « ok » ; les autres gardent la marque d'avant tant
  *  que les heures n'ont pas bougé, et la perdent dès qu'elles bougent. */
-export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis } = {}) {
+export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis, plan = null } = {}) {
   if (istFreigabeRolleFehler(rolle) === "") return IST_MARKE_OK;
   const alt = vorher || {};
   const gleich = clean(von) === clean(alt.von) && clean(bis) === clean(alt.bis);
-  return gleich && clean(alt.st) ? clean(alt.st) : null;
+  if (gleich && clean(alt.st)) return clean(alt.st);
+  // 06.11.2026 · ZF-04 (contre-épreuve C 06b860a06) — la SECONDE porte d'écriture de l'Ist suit la règle de
+  // `abgleichBeimSpeichern` : des heures ≠ plan (ou plan inconnu) d'un profil sans Freigabe sont « offen ».
+  const v = clean(von), b = clean(bis);
+  if (!v || !b) return null;
+  if (plan && v === clean(plan.von) && b === clean(plan.bis)) return null;
+  return IST_MARKE_OFFEN;
 }
 
 export function vorschlagVon(zb) {
