@@ -43,5 +43,8 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 
 - **Balayage systématique des règles KV MA** (demande de C) : voir `BALAYAGE-REGLES-KV.md`. 30 règles d'écriture sur 40 signalées par le classement automatique, 14 clés en lecture « offen ». Priorités : les projections décidées mais non faites (`state:unterkunft`, `state:lnanfragen`), `conf`/`conf2` (clé `<tag>_<nom>`), `state:ln` et `state:ist` (contenu libre sous une clé autorisée), index « anhaengen » sans auteur. Calibrage a9 : `antraege` par le nom ne laisse pas passer un homonyme (maId de l'entrée).
 
-## Reste à lire
-roles.js ↔ role_permissions ↔ Wortlaut (matrice 16 rôles), stammdaten/verwaltung RPC d'écriture, app_state_lesbar « sonst offen » pour les clés hors liste droits-fuites, modules schale/navigation/smart.
+- `src/modules/schale`, `src/modules/navigation` : aucune lecture ni écriture de données (sGet/sSet/rpc/from absents). Interface seule, sans objet pour les droits.
+- `src/modules/stammdaten` / `verwaltung` → `stammdaten_fiche_schreiben` et `stammdaten_fichen_lesen` exigent `mitarbeiter.write` ; le PIN n'est rendu qu'avec `config.write` (il n'est utilisé que par la connexion locale héritée, pas en prod).
+
+## État
+Domaine lu en entier sur a1f95e4a4. Reste : le rejeu de `bancs/` sur le sha du train 23 (C le donnera), la relecture des correctifs A5, A6 et A10 (RENDU de B par le bus), et une piste ouverte : un balayage systématique « garde client plus stricte que la base » sur toutes les clés (A10 en est un cas ; la matrice a7 ne couvre que 10 clés).
