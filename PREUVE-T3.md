@@ -442,3 +442,9 @@ Arbres jetables seulement : kit d5ef38fbc + 140300 d772bf88e + prod a1f95e4a4. P
 - Arbre ce17d6730 + d772bf88e + d698f5ce6 : droits-fuites + glocke-droits + glocke-zwei-masken **230/230** (16 fichiers).
 - Mutants : G1 TUÉ, G2 TUÉ, **G3 TUÉ** (2 rouges ; survivant sur 2baca2ca2). → mi-G1 FERMÉ. 170100 ACCEPTÉ côté droits-fuites.
 - URGENT C.aud-notif (28 rouges sur ce17d6730 + a1f95e4a4) : arbre SANS 140300 ; 140200 (prod) passe après 120500 au rejeu par version et efface ⑩. 140300 (d772bf88e) les compose : 197/197 au T5. Condition de train : droits-fuites seulement AVEC d772bf88e, même fusion.
+
+# Note T5-sexies — admin-a5 73993b869 (BLOQUANT 135000 de T5-ter) et PS-01 (2026-11-06 22:1xZ)
+- 135000 vs 120000 : diff = la seule ligne `and not public.app_state_profil_akte_belegt(p.id)` dans eigene_ids et eigener_name ; les gardes app_state_ma_sitzung sont gardées.
+- Arbre ce17d6730 + d772bf88e + 73993b869 : droits-fuites + glocke-zwei-masken **190/190** (12 fichiers).
+- Mutant A1 (garde ma_sitzung retirée de eigene_ids dans 135000) : TUÉ par b3-tour3 « Bert Brandt sans maId » (1 rouge). → BLOQUANT T5-ter FERMÉ, admin-a5 ACCEPTÉ côté droits-fuites. Ordre : 135000 après 120000, 120000 jamais reposée ensuite.
+- PS-01 (ps01-conf2 524f38836) : 1 rouge b1-ma-eigene-zeilen dû à la fixture (Schicht passée, « ok »). Décision (§3) : B.ps01 porte au rebase la retouche de DONNÉES de la fixture (semaine à venir, « bestaetigt »), assertions intactes ; je la relis au train (diff de la fixture seule).
