@@ -81,6 +81,22 @@ describe("H2-ter · supabase.js:353 — part lue avant un changement de droits",
     expect(aufbewahrt.some((j) => ids(JSON.parse(j)).join() === "m1,m1b")).toBe(true);   // la part garée n'est pas perdue
   });
 
+  it("H2-ter · « Prüfen & senden » : fusion à trois voies sur la part lue — les lignes des autres restent, la mienne s'ajoute", async () => {
+    await sitzungEins();
+    const { S } = await sitzungZwei();
+    await S.ausstandSenden();
+    expect(S.ausstandBestaetigen(K), "le geste existe").toBe(true);
+    await S.ausstandSenden();
+    expect(ids(zeile(K).wert).sort()).toEqual(["m1", "m1b", "o1", "o2"]);
+    expect(DB.rpc.filter((x) => x.name === "app_state_eigen_schreiben").length, "pas une écriture de part").toBe(0);
+    expect(datei(ls, "ausstand:schreiben") || {}).toEqual({});
+  });
+
+  it("H2-ter · la phrase de la ligne retenue", async () => {
+    const { haltZeile } = await import("../../lib/kollisionsText.js");
+    expect(haltZeile({ key: K, grund: "kollision", wartetAufBestaetigung: true, geparkt: { ursache: "teil_umfang" } }).warum).toBe("Nur ein Teil war sichtbar — bitte prüfen");
+  });
+
   it("témoin : toujours lue en part au rejeu — elle repart par la part (eigen_schreiben), pas d'écriture entière", async () => {
     await sitzungEins();
     const { S } = await sitzungZwei({ rechte: false });
