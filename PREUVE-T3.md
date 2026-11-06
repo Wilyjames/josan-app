@@ -436,3 +436,9 @@ Arbres jetables seulement : kit d5ef38fbc + 140300 d772bf88e + prod a1f95e4a4. P
 - Arbre ce17d6730 + d772bf88e + 2baca2ca2 : droits-fuites + glocke-droits + anrufen/glocke-zwei-masken **223/223** (16 fichiers). Log : sondes/t5-glocke/glocke-2baca.log.
 - Mutants (mut-170100.py/.log) : G1 clause médicale retirée → TUÉ (2 rouges) ; G2 branche 2 forcée → TUÉ (2) ; **G3 clause chat retirée de la branche 1 → SURVIVANT (216/216)**.
 - **BLOQUE levé** (les gardes de droits-fuites tiennent). **mi-G1** (SQL de droits, à corriger avant pose) : a6-glocke-zurueckziehen-fuer-alle monte un monde-stub SANS glocke_med_verdeckt/glocke_ist_stueck, donc ne juge que la branche 2 ; en prod (droits-fuites posé) c'est la branche 1 qui tourne, et sa clause chat (le correctif A6 lui-même) n'est gardée par aucun banc. Correctif : stubber les deux fonctions (ou rejouer a6 dans le monde droits-fuites) et juger les deux branches.
+
+# Note T5-quinquies — glocke-droits d698f5ce6 (mi-G1) et URGENT C.aud-notif (2026-11-06 22:0xZ)
+- d698f5ce6 : patch-id 9fca9af0bae7 = annoncé ✓ ; delta 2baca2ca2..d698f5ce6 = bancs a6 seulement (deux mondes : stubs neutres glocke_ist_stueck/glocke_med_verdeckt, puis sans). Migrations inchangées.
+- Arbre ce17d6730 + d772bf88e + d698f5ce6 : droits-fuites + glocke-droits + glocke-zwei-masken **230/230** (16 fichiers).
+- Mutants : G1 TUÉ, G2 TUÉ, **G3 TUÉ** (2 rouges ; survivant sur 2baca2ca2). → mi-G1 FERMÉ. 170100 ACCEPTÉ côté droits-fuites.
+- URGENT C.aud-notif (28 rouges sur ce17d6730 + a1f95e4a4) : arbre SANS 140300 ; 140200 (prod) passe après 120500 au rejeu par version et efface ⑩. 140300 (d772bf88e) les compose : 197/197 au T5. Condition de train : droits-fuites seulement AVEC d772bf88e, même fusion.
