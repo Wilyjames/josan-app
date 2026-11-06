@@ -153,7 +153,9 @@ describe("W4 · lecture des clés personnelles", () => {
     // (schreiben.abschluss ; notation : schreiben.durchfuehrung) ; les autres lisent la projection Dispo (non nulle).
     const RECHT = { "state:notation": "notation.daten_lesen", "state:fuhrpark": "fuhrpark.daten_lesen", "state:verwaltung": "verwaltung.daten_lesen" };
     for (const d of DISPO) for (const k of SCHLUESSEL) {
-      const rechte = k === "state:notation" ? [RECHT[k], "schreiben.abschluss", "schreiben.durchfuehrung"] : [RECHT[k], "schreiben.abschluss"];
+      // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : state:verwaltung ENTIÈRE seulement avec dokumente.medizinisch.select.
+      const rechte = k === "state:notation" ? [RECHT[k], "schreiben.abschluss", "schreiben.durchfuehrung"]
+        : k === "state:verwaltung" ? ["dokumente.medizinisch.select"] : [RECHT[k], "schreiben.abschluss"];
       const soll = k === "state:fuelreq" ? LEITSTAND.includes(d)
         : (await q("select 1 from public.role_permissions where rolle::text = public.rolle_v2($1) and permission = any($2)", [d, rechte])).length > 0;
       expect(await liest(DU[d], k), `${d} ${k}`).toBe(soll);
@@ -373,7 +375,9 @@ describe("W4 · lecture des clés personnelles", () => {
     await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'notation.daten_lesen'");
     try {
       expect(await liest(DU.qm, "state:notation")).toBe(false);
-      expect(await liest(DU.qm, "state:verwaltung")).toBe(true);
+      // DROITS-FUITES B2 : state:verwaltung entière seulement avec dokumente.medizinisch.select — le qm lit sa part
+      expect(await liest(DU.qm, "state:verwaltung")).toBe(false);
+      expect(await eigen(DU.qm, "state:verwaltung")).not.toBeNull();
     } finally {
       await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'notation.daten_lesen')");
     }

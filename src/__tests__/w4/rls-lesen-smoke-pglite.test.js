@@ -155,7 +155,9 @@ const WERTE = {
   },
   "state:verwaltung": {
     maDokumente: [{ id: "d1", mitarbeiterId: "ma-1", typId: "t-fs" }, { id: "d2", mitarbeiterId: "ma-2", typId: "t-fs" }],
-    dokumentTypen: [{ id: "t-fs", name: "Führerschein" }], urlaubKonto: { "ma-1": { anspruch: 30 }, "ma-2": { anspruch: 24 } },
+    // DROITS-FUITES B2 (06.11.2026) : un type SANS catégorie compte pour médical (r35, medizinmaske.js) et ses pièces
+    // quittent la part Dispo ; le client écrit toujours une catégorie (repository.js kategorieOderSonstiges).
+    dokumentTypen: [{ id: "t-fs", name: "Führerschein", kategorie: "schein" }], urlaubKonto: { "ma-1": { anspruch: 30 }, "ma-2": { anspruch: 24 } },
     schulungen: [{ id: "u1", mitarbeiterId: "ma-1", thema: "Gleis", von: "2026-01-01" }, { id: "u2", mitarbeiterId: "ma-2", thema: "Bert" },
       { id: "u3", thema: "Gruppe", von: "2026-02-01" }],
     urlaubVorlage: { fileId: "f-v" }, dokumentTypenStandardVersion: 9, dokumentTypenDublettenVersion: 9,
